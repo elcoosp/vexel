@@ -57,6 +57,30 @@ function markCardFinal(codeCard: Element, pre?: Element | null): void {
   if (preEl) preEl.setAttribute('data-vexel-final-pre', '1')
 }
 
+/**
+ * Count non-Vexel sibling text following `anchorBlock` up to (but not including)
+ * `turnRoot`. Walks each ancestor's `nextElementSibling` chain, skipping elements
+ * stamped with `data-vexel-ui`. Returns the count of such siblings and their total
+ * text length — used to build a stable card signature for incremental re-scan.
+ */
+function countFollowingSiblingText(
+  anchorBlock: Element,
+  turnRoot: Element
+): { count: number; chars: number } {
+  let count = 0
+  let chars = 0
+  let walk: Element | null = anchorBlock
+  while (walk && walk !== turnRoot) {
+    for (let s = walk.nextElementSibling; s; s = s.nextElementSibling) {
+      if (s.hasAttribute('data-vexel-ui')) continue
+      count += 1
+      chars += (s.textContent || '').length
+    }
+    walk = walk.parentElement
+  }
+  return { count, chars }
+}
+
 export function getRepairedCodeForContainer(
   container: HTMLElement
 ): RepairedCodeRecord | undefined {
@@ -110,38 +134,27 @@ function extractCleanSiblingCode(el: HTMLElement, lang = ''): string {
       }
     }
   }
-  if (lang === 'python' || lang === 'py') {
-    for (const strongNode of Array.from(clone.querySelectorAll('strong, b'))) {
-      const inner = (strongNode.textContent || '').trim()
-      if (/^[a-zA-Z0-9_]+$/.test(inner)) {
-        strongNode.replaceWith(document.createTextNode('__' + inner + '__'))
-      }
-    }
-  }
   for (const codeNode of Array.from(clone.querySelectorAll('code'))) {
     const inner = codeNode.textContent || ''
     codeNode.replaceWith(document.createTextNode(BT1 + inner + BT1))
   }
   const tagUpper = el.tagName.toUpperCase()
-  if (tagUpper === "UL" || tagUpper === "OL") {
-    const items = Array.from(clone.querySelectorAll(":scope > li"))
-      .map((li) => (li.textContent || "").replace(/\u00a0/g, " ").trim())
+  if (tagUpper === 'UL' || tagUpper === 'OL') {
+    const items = Array.from(clone.querySelectorAll(':scope > li'))
+      .map((li) => (li.textContent || '').replace(/\u00a0/g, ' ').trim())
       .filter(Boolean)
     if (items.length > 0) {
-      return items.map((item) => (item.startsWith("*") ? item : " * " + item)).join("\n")
+      return items.map((item) => (item.startsWith('*') ? item : ' * ' + item)).join('\n')
     }
   }
   let finalCode = (clone.textContent || '').replace(/\u00a0/g, ' ').trim()
   if (lang === 'sql') {
     finalCode = finalCode.replace(/^[\u2013\u2014]\s*/gm, '-- ')
   }
-  if (lang === 'sql') {
-    finalCode = finalCode.replace(/^[\u2013\u2014]\s*/gm, '-- ')
-  }
   return finalCode
 }
 
-function hasUnclosedBlockComment(code: string): boolean {
+export function hasUnclosedBlockComment(code: string): boolean {
   let inBlock = false
   let inLine = false
   let quote: string | null = null
@@ -149,28 +162,28 @@ function hasUnclosedBlockComment(code: string): boolean {
     const ch = code[i]
     const next = code[i + 1]
     if (inLine) {
-      if (ch === "\n") inLine = false
+      if (ch === '\n') inLine = false
       continue
     }
     if (inBlock) {
-      if (ch === "*" && next === "/") {
+      if (ch === '*' && next === '/') {
         inBlock = false
         i += 1
       }
       continue
     }
     if (quote) {
-      if (ch === "\\") {
+      if (ch === '\\') {
         i += 1
         continue
       }
       if (ch === quote) quote = null
       continue
     }
-    if (ch === "/" && next === "/") {
+    if (ch === '/' && next === '/') {
       inLine = true
       i += 1
-    } else if (ch === "/" && next === "*") {
+    } else if (ch === '/' && next === '*') {
       inBlock = true
       i += 1
     } else if (ch === '"' || ch === "'" || ch === String.fromCharCode(96)) {
@@ -180,7 +193,7 @@ function hasUnclosedBlockComment(code: string): boolean {
   return inBlock
 }
 
-function hasUnclosedCodeDelimiter(code: string): boolean {
+export function hasUnclosedCodeDelimiter(code: string): boolean {
   const heredocMatches = Array.from(code.matchAll(/<<-?\s*['"]?([A-Za-z_][A-Za-z0-9_]*)['"]?/g))
   for (const m of heredocMatches) {
     const [fullMatch, marker] = Array.from(m)
@@ -196,7 +209,6 @@ function hasUnclosedCodeDelimiter(code: string): boolean {
   let rawRustHashes = -1
   let inLineComment = false
   let inBlockComment = false
-  let unescapedBackticks = 0
 
   for (let i = 0; i < code.length; i++) {
     const ch = code[i]
@@ -281,7 +293,6 @@ function hasUnclosedCodeDelimiter(code: string): boolean {
       continue
     }
     if (ch === '`') {
-      unescapedBackticks += 1
       quote = '`'
       continue
     }
@@ -302,8 +313,8 @@ function hasUnclosedCodeDelimiter(code: string): boolean {
     else if (ch === '}' || ch === ']') braceBalance -= 1
   }
 
-  if (inBlockComment || rawRustHashes >= 0 || quote === '"""' || quote === "'''") return true
-  if (unescapedBackticks % 2 === 1) return true
+  if (inBlockComment || rawRustHashes >= 0 || quote === '"""' || quote === "'''" || quote === '`')
+    return true
   if (braceBalance >= 1) return true
 
   const nonEmptyLines = code
@@ -323,7 +334,7 @@ function hasUnclosedCodeDelimiter(code: string): boolean {
   return false
 }
 
-function looksLikeCodeFragment(text: string): boolean {
+export function looksLikeCodeFragment(text: string): boolean {
   const lines = text
     .split('\n')
     .map((l) => l.trim())
@@ -356,9 +367,6 @@ function looksLikeCodeFragment(text: string): boolean {
       /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?\s+(?:TRACE|DEBUG|INFO|WARN|WARNING|ERROR|FATAL)\b/.test(
         line
       ) ||
-      /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?\s+(?:TRACE|DEBUG|INFO|WARN|WARNING|ERROR|FATAL)\b/.test(
-        line
-      ) ||
       /[{};=]$/.test(line) ||
       line.endsWith(';') ||
       /^[\])}][;,]?$/.test(line) ||
@@ -372,7 +380,17 @@ function looksLikeCodeFragment(text: string): boolean {
     }
   }
   if (codeLines === 0) return commentLines > 0
-  if (lines.length === 1 && /:\s*$/.test(lines[0])) return false
+  if (lines.length === 1 && /:\s*$/.test(lines[0])) {
+    // A single-line "label:" is ambiguous. Accept it as code when it carries any
+    // code signal already detected by the hits metric (an ISO-8601 log line, a
+    // keyword, a function call, an assignment, etc.) or when it is a real Python
+    // compound-statement header (else:/except:/finally:/elif x:/case x:). Only
+    // reject the pure "YAML key" / capitalized prose lead-in with no code signal.
+    const isCompoundHeader = /^\s*(?:elif\b|else\b|except\b|finally\b|case\b)[^:]*:\s*$/.test(
+      lines[0]
+    )
+    return isCompoundHeader || hits > 0
+  }
   return hits / codeLines >= 0.45
 }
 
@@ -413,7 +431,7 @@ function isGoogleLegalFooterNode(el: HTMLElement): boolean {
   )
 }
 
-function isNaturalLanguageProseBlock(text: string): boolean {
+export function isNaturalLanguageProseBlock(text: string): boolean {
   const trimmed = text.trim()
   if (!trimmed) return false
   const openFollowUp = String.fromCharCode(60) + 'FollowUp>'
@@ -604,7 +622,9 @@ function mountFormatStatusPill(
             border: UI_COLORS.primaryBorder,
             text: UI_COLORS.primaryText,
             icon: 'sparkles' as const,
-            title: t({ message: 'Reassembled from split blocks (no native syntax check available)' }),
+            title: t({
+              message: 'Reassembled from split blocks (no native syntax check available)',
+            }),
           }
 
   let host = codeCard.querySelector<HTMLElement>('[data-vexel-format-badge="true"]')
@@ -1390,17 +1410,10 @@ async function repairBrokenSequenceFromCodeCard(
     !isActivelyStreaming && (turnRoot.getAttribute('data-complete') === 'true' || hasFollowingZzy)
 
   const rawCodeLen = (codeEl.textContent || '').length
-  let followingSibCount = 0
-  let followingSibChars = 0
-  let sigWalk: Element | null = anchorBlock
-  while (sigWalk && sigWalk !== turnRoot) {
-    for (let s = sigWalk.nextElementSibling; s; s = s.nextElementSibling) {
-      if (s.hasAttribute('data-vexel-ui')) continue
-      followingSibCount += 1
-      followingSibChars += (s.textContent || '').length
-    }
-    sigWalk = sigWalk.parentElement
-  }
+  const { count: followingSibCount, chars: followingSibChars } = countFollowingSiblingText(
+    anchorBlock,
+    turnRoot
+  )
   const cardSig =
     rawCodeLen +
     '|' +
@@ -1556,8 +1569,9 @@ async function repairBrokenSequenceFromCodeCard(
             cleaned
           )
         const inOpenBlockComment = hasUnclosedBlockComment(assembledSoFar)
-        const hasFollowUpTag = cleaned.includes(String.fromCharCode(60) + "FollowUp>")
-        const isProse = !hasFollowUpTag && inOpenBlockComment ? false : isNaturalLanguageProseBlock(cleaned)
+        const hasFollowUpTag = cleaned.includes(String.fromCharCode(60) + 'FollowUp>')
+        const isProse =
+          !hasFollowUpTag && inOpenBlockComment ? false : isNaturalLanguageProseBlock(cleaned)
 
         if (isProse || (!withinWizBudget && !inOpenBlockComment && isNaturalIntroColon)) {
           reachedTerminalBoundary = true
@@ -1608,19 +1622,58 @@ async function repairBrokenSequenceFromCodeCard(
       filenameHint
     )
     if (spilledSiblings.length > 0) {
-      for (const sib of spilledSiblings) sib.remove()
+      // Transactional DOM mutation (C-1): capture each sibling's original parent and
+      // next-sibling anchor BEFORE removing it, so a failure between removal and
+      // tail render can restore the page to its pre-repair state instead of leaving
+      // deleted siblings and no rendered tail. Removal is deferred until the tail
+      // has actually been rendered into the DOM.
+      const removalAnchors: { node: ChildNode; parent: Node | null; next: ChildNode | null }[] =
+        spilledSiblings.map((sib) => ({
+          node: sib,
+          parent: sib.parentNode,
+          next: sib.nextSibling,
+        }))
+
+      const restoreSpilledSiblings = () => {
+        for (const { node, parent, next } of removalAnchors) {
+          if (parent && !node.isConnected) parent.insertBefore(node, next)
+        }
+      }
+
+      // Line-count-safe tail (C-3): the head displayed in <pre> is the ORIGINAL head
+      // (spans preserved). Slicing the formatter output at headCode's line count is
+      // only correct when the formatter kept the head's line count intact. If the
+      // formatter collapsed or expanded the head, the slice would duplicate or drop
+      // lines in the visible tail. Detect divergence and, when the formatter
+      // restructured, render the entire formatted code into <code> (the
+      // "formatter compacts/expands" path) instead of a head+tail split.
       const headLinesCount = headCode.split('\n').length
+      const assembledLineCount =
+        headLinesCount + (combinedTailRaw ? combinedTailRaw.split('\n').length : 0)
       const formattedLines = formatted.split('\n')
-      const formattedTail = formattedLines.slice(headLinesCount).join('\n')
-      if (formattedTail.trim()) {
-        const tailSpan = existingTailEl || document.createElement('span')
-        tailSpan.setAttribute('data-vexel-repaired-tail', 'true')
-        tailSpan.style.whiteSpace = 'pre'
-        renderHighlightedTail(tailSpan, formattedTail, lang)
-        if (!existingTailEl) codeEl.appendChild(tailSpan)
-      } else {
-        codeEl.style.whiteSpace = 'pre'
-        renderHighlightedTail(codeEl, formatted, lang)
+      const formatterRestructured = formattedLines.length !== assembledLineCount
+      const formattedTail = formatterRestructured
+        ? ''
+        : formattedLines.slice(headLinesCount).join('\n')
+
+      try {
+        if (!formatterRestructured && formattedTail.trim()) {
+          const tailSpan = existingTailEl || document.createElement('span')
+          tailSpan.setAttribute('data-vexel-repaired-tail', 'true')
+          tailSpan.style.whiteSpace = 'pre'
+          renderHighlightedTail(tailSpan, formattedTail, lang)
+          if (!existingTailEl) codeEl.appendChild(tailSpan)
+        } else {
+          // Formatter restructured the head, or the tail is empty after formatting:
+          // render the full formatted output so the visible <pre> matches the record.
+          codeEl.style.whiteSpace = 'pre'
+          renderHighlightedTail(codeEl, formatted, lang, true)
+        }
+        // Tail rendered successfully — now commit the sibling removals.
+        for (const sib of spilledSiblings) sib.remove()
+      } catch {
+        restoreSpilledSiblings()
+        throw new Error('vexel code-repair tail render failed')
       }
     }
     const postNextSib = anchorBlock.nextElementSibling
@@ -1653,21 +1706,20 @@ async function repairBrokenSequenceFromCodeCard(
     if (poisonedHost && poisonedHost.parentNode && poisonedRawMarkdown.trim()) {
       renderCleanFollowUpCard(poisonedHost, poisonedRawMarkdown, showToast)
     }
-  } catch {
+  } catch (err) {
+    // Non-destructive bailout (C-1): never silently swallow a repair failure. A
+    // throw here means the repair could not complete; the spilled siblings have
+    // already been restored by the transactional tail-render guard above. Log so
+    // the failure is observable, and do NOT mark the card repaired (so a later
+    // streaming wave can retry once new siblings arrive).
+    console.error('[vexel] code-repair failed, bailing out cleanly:', err)
   } finally {
     inFlightCards.delete(codeCard)
     if (codeCard.isConnected && !codeCard.hasAttribute('data-vexel-repaired-final')) {
-      let postSibCount = 0
-      let postSibChars = 0
-      let w: Element | null = anchorBlock
-      while (w && w !== turnRoot) {
-        for (let s = w.nextElementSibling; s; s = s.nextElementSibling) {
-          if (s.hasAttribute('data-vexel-ui')) continue
-          postSibCount += 1
-          postSibChars += (s.textContent || '').length
-        }
-        w = w.parentElement
-      }
+      const { count: postSibCount, chars: postSibChars } = countFollowingSiblingText(
+        anchorBlock,
+        turnRoot
+      )
       const postSig =
         (codeEl.textContent || '').length +
         '|' +
