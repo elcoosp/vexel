@@ -229,7 +229,8 @@ describe('formatter.ts native CLI routing & fallback matrix', () => {
       tool: 'oxfmt',
       line: 36,
       column: 1,
-      message: "TS(1031): 'export' modifier cannot appear on class elements of this kind.\nhelp: Remove the export modifier.",
+      message:
+        "TS(1031): 'export' modifier cannot appear on class elements of this kind.\nhelp: Remove the export modifier.",
     })
 
     const tfDiag = parseFormatterDiagnostic(

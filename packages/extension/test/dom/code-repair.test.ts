@@ -1555,7 +1555,7 @@ Exécute \`./wr.sh\` avec ce script.
                 '  validate(): boolean { return true }',
                 '}',
                 '/**',
-                ' * Moteur principal d\'ordonnancement de tâches distribuées avec gestion des priorités.',
+                " * Moteur principal d'ordonnancement de tâches distribuées avec gestion des priorités.",
                 ' * Supporte le retry exponentiel avec jitter et le circuit breaker.',
                 ' */',
                 'export class DistributedTaskScheduler {',
@@ -1608,8 +1608,8 @@ Exécute \`./wr.sh\` avec ce script.
     const jsdocList = document.createElement('ul')
     jsdocList.className = 'XSq4R KI3fJ'
     jsdocList.innerHTML = [
-      "<li class=\"Z1qcYe\">Moteur principal d'ordonnancement de tâches distribuées avec gestion des priorités.</li>",
-      "<li class=\"Z1qcYe\">Supporte le retry exponentiel avec jitter et le circuit breaker.</li>",
+      '<li class="Z1qcYe">Moteur principal d\'ordonnancement de tâches distribuées avec gestion des priorités.</li>',
+      '<li class="Z1qcYe">Supporte le retry exponentiel avec jitter et le circuit breaker.</li>',
     ].join('')
 
     const classHead = document.createElement('div')
@@ -1628,7 +1628,8 @@ Exécute \`./wr.sh\` avec ce script.
     const trailingProse = document.createElement('div')
     trailingProse.className = 'n6owBd awi2gc'
     trailingProse.setAttribute('data-sfc-cp', '')
-    trailingProse.textContent = 'Cette implémentation fournit un ordonnanceur complet avec validation de graphe acyclique.'
+    trailingProse.textContent =
+      'Cette implémentation fournit un ordonnanceur complet avec validation de graphe acyclique.'
 
     turn.append(card, jsdocList, classHead, trailingProse)
     document.body.appendChild(turn)

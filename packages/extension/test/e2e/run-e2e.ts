@@ -656,7 +656,9 @@ try {
       timeout: 8000,
     })
 
-    logStep('  ✓ Native fetch/XHR verified intact & passive PerformanceObserver repair trigger succeeded')
+    logStep(
+      '  ✓ Native fetch/XHR verified intact & passive PerformanceObserver repair trigger succeeded'
+    )
   }
 
   console.log(
