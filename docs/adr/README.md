@@ -1,0 +1,13 @@
+# Architecture Decision Records
+
+| ADR                               | Title                                                            | Status   |
+| --------------------------------- | ---------------------------------------------------------------- | -------- |
+| [0001](0001-repair-invariants.md) | Code-Repair Invariants, Conflict Resolution & Bailout Guarantees | Accepted |
+
+## How to add an ADR
+
+1. Copy `0000-template.md` (or the latest accepted ADR) to `00NN-short-title.md`.
+2. Fill in Context, Decision, Consequences.
+3. Link it from this index.
+4. Reference the audit table in `docs/audits/repair-audit.md` for the bug classes
+   the ADR addresses.
