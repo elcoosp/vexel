@@ -14,7 +14,7 @@ describe('code-repair DOM integration', () => {
       <div data-hveid="HEALTHY1">
         <div>
           <div>ts</div>
-          <div><pre><code><span class="tok-kw">export</span> function healthy() {${healthyCode.slice(26)}</code></pre></div>
+          <div><pre><code><span class="tok-kw">export</span> function healthy() {${healthyCode.slice(27)}</code></pre></div>
         </div>
       </div>
       <div data-hveid="PARA1" data-sfc-cp="">Here is how it works:</div>

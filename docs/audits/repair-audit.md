@@ -126,3 +126,53 @@ One explicit revert: `eb4b24d` reverting `c91c919` ("O(1) childNodes signature c
 19 of 31 audited symbols have **zero direct test coverage**: `hasUnclosedBlockComment`, `hasUnclosedCodeDelimiter`, `looksLikeCodeFragment`, `isNaturalLanguageProseBlock`, `isPoisonedMarkdownCodeBlock`, `extractCleanSiblingCode`, `detectSemanticLang`, `extractWizFullCodeFromCard` (object form), `repairBrokenSequenceFromCodeCard` catch path, `initCodeRepair`, `formatWithBridge` throw path, `scrollCodeBlockToLine`, `measureLineOffsetInCode` throw path, `parseOxcBoxDiagnostics` 4-line limit, `runProcessWithStdin` exit-2 path, `isGoogleLegalFooterNode` non-FR/EN, `mountFormatStatusPill` status-flip, `bindNativeCopyOverride` (only 1 indirect), `extractRawMarkdownFromPoisonedCard` HTML-entity branch.
 
 The DOM suite is heavily skewed to **positive** repair scenarios (20 tests). Only **2 negative tests** exist (`dom:832-873` healthy bash with `#[allow]`, `dom:139-167` prose/footer rejection). The vast majority of false-positive risks have no test.
+
+## M2b — Absorption-while-unclosed (user-reported regression) + debug feature
+
+**Trigger:** user-supplied `without-ext.html` / `with-ext.html` snapshots of a
+Google AI Mode TS file using backticks. The repair detected truncation, absorbed
+a 58-line prefix, then broke on a French email-greeting prose sibling
+(`Bonjour ${order.customer.firstName} …`) that was the **content of the open
+`return html\`` template literal**, not a sibling boundary. Result: 35 of 36
+spilled code segments left in the DOM, file brace-unbalanced (+2), entire
+classes missing, yet `data-vexel-repaired-final="1"` stamped.
+
+### Verified bug (M2b-1) — premature prose-break while assembled code is open
+
+| Path                  | `code-repair.ts` (pre-M2b)                                                                                                            | Verdict        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| TEXT_NODE prose break | `if (isNaturalLanguageProseBlock(rawTextNode)) break` (ignored `stillOpen`)                                                           | **bad-repair** |
+| Element prose break   | `if (isProse \|\| ...) { reachedTerminalBoundary = true; break }` (ignored `stillOpen`)                                               | **bad-repair** |
+| Early-return finalize | `if (isTurnFinished) markCardFinal(...)` (ignored `hasUnclosedCodeDelimiter(headCode)`)                                               | **bad-repair** |
+| Finalize decision     | `reachedTerminalBoundary \|\| (isTurnFinished && !stillUnclosed)` — `reachedTerminalBoundary` from a prose-break finalized while open | **bad-repair** |
+
+### Fix (M2b) — the closed-code invariant
+
+A prose break / finalization is only a terminal boundary when the assembled
+code is CLOSED. All four paths now gate on `!stillOpen` / `!stillUnclosed` /
+`!hasUnclosedCodeDelimiter(headCode)`. Eliminates the entire class of
+"open template literal / heredoc whose content is natural-language prose"
+truncations, not just the reported French-email case.
+
+### M2b regression tests (`code-repair-adversarial.test.ts`)
+
+- `absorbs prose siblings that are content of an open template literal, then the
+  closer` — verifies the user-reported case now closes the braces + removes all
+  spilled siblings.
+- `does not finalize a card whose assembled code is still unclosed` — verifies
+  the re-scan early-return no longer freezes a structurally-broken card.
+
+### Debug feature — 1-click repair debug download
+
+| Symbol                                  | Contract                                                                                                           | Path             | Coverage                                  | Verdict      |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------- | ----------------------------------------- | ------------ |
+| `downloadRepairDebugBundle`             | Build a self-contained HTML report (metadata + pre/post card outerHTML + head + tail) and trigger a Blob download. | `code-repair.ts` | `dom/code-repair-debug.test.ts` (2 tests) | **verified** |
+| `RepairedCodeRecord.debug`              | pre/post outerHTML, headCode, combinedTailRaw, finalized, capturedAt.                                              | `code-repair.ts` | indirect via debug tests                  | **verified** |
+| debug button in `mountFormatStatusPill` | download-icon button in pill shadow root; click → `downloadRepairDebugBundle`.                                     | `code-repair.ts` | `dom/code-repair-debug.test.ts`           | **verified** |
+
+### Test/fuzz counts after M2b + debug
+
+- unit: 52 (20 existing + 32 M1 invariants)
+- dom: 47 (37 existing + 2 M2b absorption + 2 debug + 6 M1 adversarial... net 47)
+- property-based runs: 5 (fast-check)
+- e2e: 6 stages (non-strict)

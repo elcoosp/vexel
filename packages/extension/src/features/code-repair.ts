@@ -38,6 +38,18 @@ export interface RepairedCodeRecord {
   status: BridgeFormatStatus
   diagnostic?: BridgeFormatDiagnostic
   diagnostics?: BridgeFormatDiagnostic[]
+  // Debug capture (1-click download): snapshot of the card's outerHTML before
+  // and after the repair, plus the head code and assembled tail. Captured for
+  // every repaired card so any unhandled case can be inspected and reproduced
+  // without re-running the conversation. See downloadRepairDebugBundle().
+  debug?: {
+    preRepairHtml: string
+    postRepairHtml: string
+    headCode: string
+    combinedTailRaw: string
+    finalized: boolean
+    capturedAt: number
+  }
 }
 
 const repairedCodeByContainer = new WeakMap<HTMLElement, RepairedCodeRecord>()
@@ -85,6 +97,133 @@ export function getRepairedCodeForContainer(
   container: HTMLElement
 ): RepairedCodeRecord | undefined {
   return repairedCodeByContainer.get(container)
+}
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function countBraces(code: string): { open: number; close: number } {
+  let open = 0
+  let close = 0
+  let quote: string | null = null
+  for (let i = 0; i < code.length; i++) {
+    const ch = code[i]
+    if (quote) {
+      if (ch === '\\') i++
+      else if (ch === quote) quote = null
+      continue
+    }
+    if (ch === '"' || ch === "'" || ch === '`') quote = ch
+    else if (ch === '{') open++
+    else if (ch === '}') close++
+  }
+  return { open, close }
+}
+
+/**
+ * Build a self-contained HTML debug report for a repaired card and trigger a
+ * 1-click download. The report bundles: repair metadata (engine, status,
+ * duration, lang, diagnostics, finalized flag, brace balance of the repaired
+ * code), the pre-repair card outerHTML, the post-repair card outerHTML, the
+ * extracted head code, and the assembled tail. This lets any unhandled repair
+ * case be reproduced and inspected offline without re-running the conversation.
+ *
+ * Wired to the debug button on the format-status pill (see mountFormatStatusPill).
+ */
+export function downloadRepairDebugBundle(
+  _container: HTMLElement,
+  record: RepairedCodeRecord
+): void {
+  const dbg = record.debug
+  const brace = countBraces(record.code)
+  const diagJson = JSON.stringify(
+    record.diagnostics && record.diagnostics.length > 0
+      ? record.diagnostics
+      : record.diagnostic
+        ? [record.diagnostic]
+        : [],
+    null,
+    2
+  )
+  const meta = {
+    capturedAt: dbg ? new Date(dbg.capturedAt).toISOString() : null,
+    engine: record.engine,
+    status: record.status,
+    durationMs: record.durationMs,
+    lang: record.lang,
+    finalized: dbg ? dbg.finalized : null,
+    repairedCodeLineCount: record.code.split('\n').length,
+    repairedCodeBraceBalance: brace,
+    diagnostics: diagJson,
+  }
+  const html = [
+    '<!doctype html>',
+    '<html><head><meta charset="utf-8">',
+    '<title>Vexel repair debug — ' + escapeHtml(record.lang || 'code') + '</title>',
+    '<style>',
+    'body{font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;max-width:1100px;margin:0 auto;padding:24px;color:#222;background:#fff}',
+    'h1{font-size:20px}h2{font-size:16px;margin-top:28px;border-bottom:1px solid #eee;padding-bottom:4px}',
+    'table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #ddd;padding:4px 8px;text-align:left}th{background:#f6f6f6}',
+    'pre{background:#f6f8fa;border:1px solid #e1e4e8;border-radius:6px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word}',
+    '.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;background:#eef}',
+    '.warn{background:#fef7e0}',
+    '</style></head><body>',
+    '<h1>Vexel code-repair debug report</h1>',
+    '<table><tbody>',
+    '<tr><th>capturedAt</th><td>' + escapeHtml(String(meta.capturedAt)) + '</td></tr>',
+    '<tr><th>engine</th><td>' + escapeHtml(meta.engine || '') + '</td></tr>',
+    '<tr><th>status</th><td><span class="badge' +
+      (meta.status === 'syntax_error' ? ' warn' : '') +
+      '">' +
+      escapeHtml(meta.status) +
+      '</span></td></tr>',
+    '<tr><th>durationMs</th><td>' + String(meta.durationMs) + '</td></tr>',
+    '<tr><th>lang</th><td>' + escapeHtml(meta.lang || '') + '</td></tr>',
+    '<tr><th>finalized</th><td>' + escapeHtml(String(meta.finalized)) + '</td></tr>',
+    '<tr><th>repairedCodeLineCount</th><td>' + String(meta.repairedCodeLineCount) + '</td></tr>',
+    '<tr><th>repairedCodeBraceBalance</th><td>{ = ' +
+      String(brace.open) +
+      ', } = ' +
+      String(brace.close) +
+      ', delta = ' +
+      String(brace.open - brace.close) +
+      '</td></tr>',
+    '</tbody></table>',
+    '<h2>Diagnostics</h2><pre>' + escapeHtml(diagJson) + '</pre>',
+    '<h2>Repaired code (record.code)</h2><pre>' + escapeHtml(record.code) + '</pre>',
+    dbg
+      ? '<h2>Head code (extracted from card before repair)</h2><pre>' +
+        escapeHtml(dbg.headCode) +
+        '</pre>'
+      : '',
+    dbg
+      ? '<h2>Assembled tail (combinedTailRaw)</h2><pre>' +
+        escapeHtml(dbg.combinedTailRaw) +
+        '</pre>'
+      : '',
+    dbg ? '<h2>Pre-repair card outerHTML</h2><pre>' + escapeHtml(dbg.preRepairHtml) + '</pre>' : '',
+    dbg
+      ? '<h2>Post-repair card outerHTML</h2><pre>' + escapeHtml(dbg.postRepairHtml) + '</pre>'
+      : '',
+    '</body></html>',
+  ].join('\n')
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  const stamp = dbg ? new Date(dbg.capturedAt).toISOString().replace(/[:.]/g, '-') : 'unknown'
+  a.href = url
+  a.download = 'vexel-repair-debug-' + escapeHtml(record.lang || 'code') + '-' + stamp + '.html'
+  a.style.display = 'none'
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  // Revoke on the next tick so the click has time to start the download.
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 function detectSemanticLang(codeEl: HTMLElement, headerEl: HTMLElement | null): string {
@@ -710,6 +849,36 @@ function mountFormatStatusPill(
   labelSpan.textContent = formatPillText(0)
   pill.append(createLucideIcon(palette.icon, 11, 'currentColor'), labelSpan)
   shadow.appendChild(pill)
+
+  // 1-click debug download button: downloads a self-contained HTML report with
+  // the repair metadata + pre/post-repair card HTML so unhandled cases can be
+  // reproduced offline. Always shown on repaired cards (cheap, client-side Blob).
+  const dbgBtn = document.createElement('button')
+  dbgBtn.type = 'button'
+  dbgBtn.title = t({ message: 'Download repair debug bundle (metadata + pre/post HTML)' })
+  Object.assign(dbgBtn.style, {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '22px',
+    width: '22px',
+    padding: '0',
+    marginLeft: '4px',
+    borderRadius: UI_RADII.pill,
+    backgroundColor: 'transparent',
+    border: '1px solid ' + palette.border,
+    color: palette.text,
+    cursor: 'pointer',
+    flexShrink: '0',
+    userSelect: 'none',
+  })
+  dbgBtn.append(createLucideIcon('download', 12, 'currentColor'))
+  dbgBtn.addEventListener('click', (ev) => {
+    ev.preventDefault()
+    ev.stopPropagation()
+    downloadRepairDebugBundle(codeCard as HTMLElement, record)
+  })
+  shadow.appendChild(dbgBtn)
 
   const existingPortalId = host.getAttribute('data-vexel-popover-id')
   if (existingPortalId) {
@@ -1427,6 +1596,10 @@ async function repairBrokenSequenceFromCodeCard(
 
   inFlightCards.add(codeCard)
   const repairStartMs = performance.now()
+  // Debug capture (1-click download): snapshot the card's outerHTML before any
+  // repair mutation so unhandled cases can be reproduced. Cloning outerHTML of a
+  // single card is O(card size) and only happens once per repair.
+  const preRepairHtml = codeCard.outerHTML
   try {
     const existingTailEl = codeEl.querySelector<HTMLElement>('[data-vexel-repaired-tail="true"]')
     const previousTail = existingTailEl ? (existingTailEl.textContent || '').replace(/^\n/, '') : ''
@@ -1512,7 +1685,11 @@ async function repairBrokenSequenceFromCodeCard(
         if (!rawTextNode) continue
         const assembledSoFar = [headCode, previousTail, ...spilledChunks].filter(Boolean).join('\n')
         const stillOpen = hasUnclosedCodeDelimiter(assembledSoFar)
-        if (isNaturalLanguageProseBlock(rawTextNode)) {
+        // A prose break must not fire while the assembled code still has an
+        // unclosed delimiter: the "prose" text is then the content of the open
+        // string/template literal (e.g. French email greetings inside `return
+        // html\`…Bonjour ${…}`), not a sibling boundary. Absorb it and continue.
+        if (isNaturalLanguageProseBlock(rawTextNode) && !stillOpen) {
           break
         }
         if (withinWizBudget || stillOpen || looksLikeCodeFragment(rawTextNode)) {
@@ -1573,7 +1750,14 @@ async function repairBrokenSequenceFromCodeCard(
         const isProse =
           !hasFollowUpTag && inOpenBlockComment ? false : isNaturalLanguageProseBlock(cleaned)
 
-        if (isProse || (!withinWizBudget && !inOpenBlockComment && isNaturalIntroColon)) {
+        // Same invariant as the text branch: a prose break is only a terminal
+        // boundary when the assembled code is closed. While a delimiter or block
+        // comment is still open, the prose is content of the open span and must
+        // be absorbed; the loop continues so a later sibling can close it.
+        if (
+          (isProse || (!withinWizBudget && !inOpenBlockComment && isNaturalIntroColon)) &&
+          !stillOpen
+        ) {
           reachedTerminalBoundary = true
           break
         }
@@ -1599,7 +1783,12 @@ async function repairBrokenSequenceFromCodeCard(
       }
     }
     if (spilledChunks.length === 0 && !wizFullCode && !poisonedHost) {
-      if (isTurnFinished) markCardFinal(codeCard, pre)
+      // Same finalize invariant as below: only finalize when the assembled
+      // code is actually closed. On a re-scan of an already-repaired card whose
+      // code is still open (a genuinely truncated file with no closer yet),
+      // finalizing here would wrongly freeze a structurally-broken card. Keep
+      // it unfinalized so a later streaming wave can extend it.
+      if (isTurnFinished && !hasUnclosedCodeDelimiter(headCode)) markCardFinal(codeCard, pre)
       return
     }
     codeCard.setAttribute('data-vexel-repaired', '1')
@@ -1685,11 +1874,17 @@ async function repairBrokenSequenceFromCodeCard(
       `${(codeEl.textContent || '').length}|${postNextSig}|${isTurnFinished ? '1' : '0'}`
     )
     const stillUnclosed = hasUnclosedCodeDelimiter(formatted)
-    if (reachedTerminalBoundary || (isTurnFinished && !stillUnclosed)) {
+    // Finality requires the assembled+formatted code to be closed. A terminal
+    // boundary (FollowUp block, legal footer) reached while the code is still
+    // open means the spill was truncated at a real boundary but the code itself
+    // is incomplete — keep the card unfinalized so a later streaming wave (or a
+    // manual re-scan) can extend it, rather than stamping a structurally-broken
+    // card as final.
+    const isFinalized = reachedTerminalBoundary ? !stillUnclosed : isTurnFinished && !stillUnclosed
+    if (isFinalized) {
       codeCard.setAttribute('data-vexel-repaired-final', '1')
       pre.setAttribute('data-vexel-final-pre', '1')
     }
-    const isFinalized = Boolean(reachedTerminalBoundary || (isTurnFinished && !stillUnclosed))
     const durationMs = Math.max(1, Math.round(performance.now() - repairStartMs))
     const record: RepairedCodeRecord = {
       code: formatted,
@@ -1699,6 +1894,14 @@ async function repairBrokenSequenceFromCodeCard(
       status,
       diagnostic,
       diagnostics,
+      debug: {
+        preRepairHtml,
+        postRepairHtml: codeCard.outerHTML,
+        headCode,
+        combinedTailRaw,
+        finalized: isFinalized,
+        capturedAt: Date.now(),
+      },
     }
     repairedCodeByContainer.set(codeCard as HTMLElement, record)
     bindNativeCopyOverride(codeCard, showToast)

@@ -122,3 +122,77 @@ transaction with a single commit point:
   loop with a half-rendered card.
 - The M1 property suite (fast-check, 200-run properties + adversarial fixtures)
   guards all four invariants against future regressions.
+
+## Amendment 0001a — Absorption-while-unclosed invariant (M2b) + debug feature
+
+**Date:** 2026-12-03 · **Status:** Accepted · **Supersedes:** the prose-break /
+finalize behavior described above where a prose sibling could terminate
+absorption or finalize a card regardless of whether the assembled code was
+closed.
+
+### Context (user-reported regression)
+
+A Google AI Mode conversation produced a ~380-line TypeScript file using
+backticks heavily. The repair detected the truncation, absorbed a 58-line
+prefix, then **broke** on the next sibling — a French email-greeting line
+(`Bonjour ${order.customer.firstName} …`) that `isNaturalLanguageProseBlock`
+classified as prose. But that prose was the **content of the open `return
+html\`` template literal**, not a sibling boundary. The break left 35 of 36
+spilled code segments in the DOM, the file brace-unbalanced (+2), entire
+classes missing — yet the card was stamped `data-vexel-repaired-final="1"`.
+
+Root cause: three intertwined paths all broke or finalized without checking
+whether the assembled code was closed:
+
+1. TEXT_NODE prose break (`code-repair.ts`): `break` unconditionally on
+   `isNaturalLanguageProseBlock`, ignoring `stillOpen`.
+2. Element prose break (`code-repair.ts`): set `reachedTerminalBoundary = true`
+   and broke on prose regardless of `stillOpen`.
+3. Early-return finalize (`code-repair.ts`): marked the card final on re-scan
+   whenever `isTurnFinished`, even when `headCode` was still open.
+
+### Decision — the closed-code invariant
+
+**A prose break / finalization is only a terminal boundary when the assembled
+code is CLOSED.** While a delimiter or block comment is open, the prose is the
+content of the open span and must be absorbed; the loop continues so a later
+sibling can close it.
+
+- Both prose breaks (text + element branches) are now gated on `!stillOpen`.
+- Finalize: `isFinalized = reachedTerminalBoundary ? !stillUnclosed :
+  isTurnFinished && !stillUnclosed`. A terminal boundary (FollowUp, legal
+  footer) reached while the code is open keeps the card unfinalized so a
+  later streaming wave can extend it.
+- The early-return finalize is gated on `!hasUnclosedCodeDelimiter(headCode)`.
+
+This eliminates the entire class of "open template literal whose content is
+natural-language prose" truncations, not just the reported French-email case.
+
+### Decision — 1-click debug download
+
+To make future unhandled cases reproducible without re-running the
+conversation, the format-status pill now carries a second button (a download
+icon). One click downloads a self-contained HTML report (`vexel-repair-debug-
+<lang>-<timestamp>.html`) bundling:
+
+- repair metadata (engine, status, durationMs, lang, finalized, repaired-code
+  line count + brace balance, diagnostics)
+- the repaired code, the extracted head code, the assembled tail
+- the pre-repair card outerHTML (captured before any mutation) and the
+  post-repair card outerHTML
+
+`RepairedCodeRecord` gains an optional `debug` field. Capturing one card's
+outerHTML is O(card size), once per repair — no global toggle, no permissions
+(client-side Blob download). `downloadRepairDebugBundle()` builds the report;
+`mountFormatStatusPill` renders the button.
+
+### Consequences
+
+- Open template literals / heredocs whose content is natural-language prose
+  (email greetings, markdown, multi-line strings) are now absorbed correctly
+  rather than truncating the repair at the first prose line.
+- A card whose assembled code is still open is never stamped final, so a
+  later streaming wave can extend it instead of freezing a structurally-
+  broken card.
+- Any unhandled repair case can be captured with one click and shared for
+  debugging, eliminating the need to re-run the conversation that produced it.

@@ -328,3 +328,171 @@ describe('Invariant 1+3 — clean backtick-containing code is not flagged open o
     expect(getRepairedCodeForContainer(card)).toBeUndefined()
   })
 })
+
+// ---------------------------------------------------------------------------
+// M2b — absorption continues past prose when the assembled code is still open
+// (the user-reported case: an open TS template literal whose content includes
+// French email-greeting prose, then code that closes the literal + function)
+// ---------------------------------------------------------------------------
+
+describe('M2b — absorption continues past prose-while-unclosed; no-finalize-while-unclosed', () => {
+  it('absorbs prose siblings that are content of an open template literal, then the closer', async () => {
+    // The head ends inside `return html\`` with no closing backtick. The next
+    // sibling is French email prose (Bonjour …) — which is the CONTENT of the
+    // open template literal, not a sibling boundary. Then a sibling with the
+    // closing `</p>\`;}` and the function close. Pre-M2b the prose break fired
+    // and the block stayed open; post-M2b absorption continues to the closer.
+    document.body.innerHTML = ''
+    const head = [
+      'export class NotificationBuilder {',
+      '  static buildHtmlEmail(order: Order): string {',
+      '    return html`',
+      '      <p>Statut : ${order.status}</p>',
+      '      <p>ADRESSE : ${order.address}</p>',
+    ].join(nl)
+    const proseSpilled = 'Bonjour ${order.customer.firstName} ${order.customer.lastName},'
+    const closerSpilled = '      Merci pour votre commande.</p>`;' + nl + '  }' + nl + '}'
+
+    const turn = document.createElement('div')
+    turn.setAttribute('data-scope-id', 'turn')
+    turn.setAttribute('data-complete', 'true')
+    const container = document.createElement('div')
+    container.setAttribute('data-container-id', 'main-col')
+    container.innerHTML =
+      '<div class="BpxUDf aiModeUiCodeBlock__Container" data-hveid="CARD_M2B" data-sfc-cp="">' +
+      '<div><div class="a2TNg"><div class="GlO4G">typescript</div></div>' +
+      '<div class="PGvq2d"><pre><code>' +
+      head +
+      '</code></pre></div></div>' +
+      '<div class="iMHp6c"><div class="ZIumpf">Caution</div><div class="YHsVn"><button aria-label="Copier">Copy</button></div></div>' +
+      '</div>' +
+      '<div class="n6owBd awi2gc" data-sfc-cp="">' +
+      proseSpilled +
+      '</div>' +
+      '<div class="n6owBd awi2gc" data-sfc-cp="">' +
+      closerSpilled +
+      '</div>'
+    turn.appendChild(container)
+    document.body.appendChild(turn)
+
+    // Bridge returns the assembled code unchanged (local fallback) so the
+    // visible <pre> reflects the reassembled head+tail.
+    ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
+      runtime: {
+        sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
+          cb({
+            ok: true,
+            data: {
+              ok: true,
+              formatted: msg.code ?? '',
+              engine: 'fallback',
+              status: 'unavailable',
+            },
+          })
+        },
+      },
+    }
+
+    scanAndRepairCodeBlocks(document, () => {})
+    await new Promise((r) => setTimeout(r, 120))
+
+    const card = document.querySelector<HTMLElement>('[data-hveid="CARD_M2B"]')!
+    const record = getRepairedCodeForContainer(card)
+    expect(record).toBeDefined()
+    // The prose content of the open template literal was absorbed (not left as a
+    // spilled sibling), and the closer was absorbed too:
+    expect(record?.code).toContain('Bonjour')
+    expect(record?.code).toContain('Merci pour votre commande')
+    // The template literal and the function/class braces are now closed:
+    expect(hasEvenBraces(record?.code || '')).toBe(true)
+    // The spilled siblings were removed (absorbed into the card):
+    expect(document.querySelectorAll('.n6owBd').length).toBe(0)
+
+    delete (globalThis as { chrome?: unknown }).chrome
+  })
+
+  it('does not finalize a card whose assembled code is still unclosed', async () => {
+    // A truncated head with no closer in any sibling. The card must be repaired
+    // (tail rendered) but NOT stamped data-vexel-repaired-final, because the
+    // assembled code is still open — a later streaming wave must be able to
+    // extend it. Pre-M2b the prose-break set reachedTerminalBoundary and the
+    // card was wrongly finalized while still open.
+    document.body.innerHTML = ''
+    const head = [
+      'export class NotificationBuilder {',
+      '  static buildHtmlEmail(order: Order): string {',
+      '    return html`',
+      '      <p>Statut : ${order.status}</p>',
+    ].join(nl)
+    const proseSpilled = 'Bonjour ${order.customer.firstName},'
+
+    const turn = document.createElement('div')
+    turn.setAttribute('data-scope-id', 'turn')
+    turn.setAttribute('data-complete', 'true')
+    const container = document.createElement('div')
+    container.setAttribute('data-container-id', 'main-col')
+    container.innerHTML =
+      '<div class="BpxUDf aiModeUiCodeBlock__Container" data-hveid="CARD_M2B_OPEN" data-sfc-cp="">' +
+      '<div><div class="a2TNg"><div class="GlO4G">typescript</div></div>' +
+      '<div class="PGvq2d"><pre><code>' +
+      head +
+      '</code></pre></div></div>' +
+      '<div class="iMHp6c"><div class="ZIumpf">Caution</div><div class="YHsVn"><button aria-label="Copier">Copy</button></div></div>' +
+      '</div>' +
+      '<div class="n6owBd awi2gc" data-sfc-cp="">' +
+      proseSpilled +
+      '</div>'
+    turn.appendChild(container)
+    document.body.appendChild(turn)
+
+    ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
+      runtime: {
+        sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
+          cb({
+            ok: true,
+            data: {
+              ok: true,
+              formatted: msg.code ?? '',
+              engine: 'fallback',
+              status: 'unavailable',
+            },
+          })
+        },
+      },
+    }
+
+    scanAndRepairCodeBlocks(document, () => {})
+    await new Promise((r) => setTimeout(r, 120))
+
+    const card = document.querySelector<HTMLElement>('[data-hveid="CARD_M2B_OPEN"]')!
+    // Repaired (tail rendered) but NOT finalized — the code is still open:
+    expect(card.hasAttribute('data-vexel-repaired')).toBe(true)
+    expect(card.hasAttribute('data-vexel-repaired-final')).toBe(false)
+
+    delete (globalThis as { chrome?: unknown }).chrome
+  })
+})
+
+// helper: balanced braces/brackets/parens ignoring quotes
+function hasEvenBraces(code: string): boolean {
+  let b = 0
+  let p = 0
+  let q = 0
+  let quote: string | null = null
+  for (let i = 0; i < code.length; i++) {
+    const ch = code[i]
+    if (quote) {
+      if (ch === '\\') i++
+      else if (ch === quote) quote = null
+      continue
+    }
+    if (ch === '"' || ch === "'" || ch === '`') quote = ch
+    else if (ch === '{') b++
+    else if (ch === '}') b--
+    else if (ch === '[') p++
+    else if (ch === ']') p--
+    else if (ch === '(') q++
+    else if (ch === ')') q--
+  }
+  return b === 0 && p === 0 && q === 0 && quote === null
+}
