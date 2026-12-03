@@ -183,6 +183,14 @@ export function reconstructStructuralIndentation(
   const isPython = l === 'py' || l === 'python'
   const BT1 = String.fromCodePoint(96)
 
+  // Zero false positives + idempotency: an empty tail means there is nothing to
+  // re-indent, so the head must pass through untouched. Appending a trailing
+  // newline here would break idempotency (re-running on the already-reconstructed
+  // output would add another newline each pass).
+  if (strippedTail.length === 0) {
+    return headCode
+  }
+
   if (isPython) {
     let inClass = false
     let depth = 0
@@ -418,7 +426,12 @@ function appendToken(
   span.textContent = text
   frag.appendChild(span)
 }
-export function renderHighlightedTail(tailEl: HTMLElement, code: string, lang: string): void {
+export function renderHighlightedTail(
+  tailEl: HTMLElement,
+  code: string,
+  lang: string,
+  isFullBlock = false
+): void {
   const doc = tailEl.ownerDocument || document
   ensureSemanticTokenStyles(doc)
   const keywords = getKeywordSet(lang)
@@ -426,7 +439,11 @@ export function renderHighlightedTail(tailEl: HTMLElement, code: string, lang: s
   const isPython = l === 'py' || l === 'python' || l === 'sh' || l === 'bash' || l === 'yaml'
   const BT1 = String.fromCodePoint(96)
   const frag = doc.createDocumentFragment()
-  let plainBuf = '\n'
+  // When rendering a tail appended after a head, a leading newline separates the
+  // tail from the head's last line. When rendering a full code block (replacing the
+  // entire <code> contents), there is no preceding head, so the leading newline
+  // would create a spurious blank first line — start empty instead.
+  let plainBuf = isFullBlock ? '' : '\n'
   const emitToken = (tok: string | null, text: string) => {
     if (!text) return
     if (!tok) {
@@ -557,10 +574,7 @@ export function createLightCodeCardElement(
 
   const pre = doc.createElement('pre')
   const codeEl = doc.createElement('code')
-  renderHighlightedTail(codeEl, codeText, lang || 'code')
-  if (codeEl.firstChild?.nodeType === Node.TEXT_NODE && codeEl.firstChild.textContent === '\n') {
-    codeEl.firstChild.remove()
-  }
+  renderHighlightedTail(codeEl, codeText, lang || 'code', true)
   pre.appendChild(codeEl)
   wrapper.append(bar, pre)
   return wrapper
@@ -624,8 +638,7 @@ function measureLineOffsetInCode(
           : prevRect && targetRect.top > prevRect.top + 4
             ? targetRect.top - prevRect.top
             : 0
-      const heightPx =
-        measuredStep > 0 ? Math.round(measuredStep * 100) / 100 : fallbackLineHeight
+      const heightPx = measuredStep > 0 ? Math.round(measuredStep * 100) / 100 : fallbackLineHeight
       const glyphCenterY = targetRect.top - preRect.top + preEl.scrollTop + targetRect.height / 2
       const topPx = Math.max(0, Math.round((glyphCenterY - heightPx / 2) * 100) / 100)
       return { topPx, heightPx }
@@ -692,7 +705,9 @@ export function highlightErrorLinesInCodeBlock(
     .map((d, idx) => ({ diag: d, idx }))
     .filter(
       (entry): entry is { diag: HighlightDiagnosticItem & { line: number }; idx: number } =>
-        typeof entry.diag.line === 'number' && Number.isFinite(entry.diag.line) && entry.diag.line > 0
+        typeof entry.diag.line === 'number' &&
+        Number.isFinite(entry.diag.line) &&
+        entry.diag.line > 0
     )
   if (itemsWithLine.length === 0) return
 
@@ -707,14 +722,22 @@ export function highlightErrorLinesInCodeBlock(
   if (preStyle.position === 'static') preEl.style.position = 'relative'
 
   const parsedLineHeight = parseFloat(codeStyle.lineHeight) || parseFloat(preStyle.lineHeight)
-  const lineHeight = Number.isFinite(parsedLineHeight) && parsedLineHeight > 0 ? parsedLineHeight : 20
-  const paddingTop = (parseFloat(preStyle.paddingTop) || 0) + (parseFloat(codeStyle.paddingTop) || 0)
+  const lineHeight =
+    Number.isFinite(parsedLineHeight) && parsedLineHeight > 0 ? parsedLineHeight : 20
+  const paddingTop =
+    (parseFloat(preStyle.paddingTop) || 0) + (parseFloat(codeStyle.paddingTop) || 0)
   const totalCount = diagnostics.length
 
   for (const { diag, idx } of itemsWithLine) {
     const clampedLine = Math.max(1, Math.min(totalLines, Math.floor(diag.line)))
     const isActive = idx === activeIndex
-    const { topPx, heightPx } = measureLineOffsetInCode(preEl, codeEl, clampedLine, lineHeight, paddingTop)
+    const { topPx, heightPx } = measureLineOffsetInCode(
+      preEl,
+      codeEl,
+      clampedLine,
+      lineHeight,
+      paddingTop
+    )
 
     const marker = doc.createElement('div')
     marker.setAttribute('data-vexel-ui', 'true')
@@ -758,7 +781,8 @@ export function highlightErrorLinesInCodeBlock(
       })
       const toolPrefix = diag.tool ? diag.tool + ' · ' : ''
       const colSuffix = diag.column ? ':' + String(diag.column) : ''
-      const countBadge = totalCount > 1 ? ' (' + String(idx + 1) + '/' + String(totalCount) + ')' : ''
+      const countBadge =
+        totalCount > 1 ? ' (' + String(idx + 1) + '/' + String(totalCount) + ')' : ''
       const leftLbl = doc.createElement('span')
       leftLbl.textContent = toolPrefix + 'L' + String(clampedLine) + colSuffix + countBadge
       headerRow.appendChild(leftLbl)
@@ -788,7 +812,10 @@ export function highlightErrorLinesInCodeBlock(
       const tipRect = tip.getBoundingClientRect()
       const tipW = tipRect.width || 260
       const tipH = tipRect.height || 52
-      const left = Math.max(12, Math.min(window.innerWidth - tipW - 12, ev.clientX - Math.min(48, tipW / 3)))
+      const left = Math.max(
+        12,
+        Math.min(window.innerWidth - tipW - 12, ev.clientX - Math.min(48, tipW / 3))
+      )
       const top =
         markerRect.top > tipH + 14
           ? markerRect.top - tipH - 6
