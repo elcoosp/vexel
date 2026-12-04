@@ -191,6 +191,21 @@ export function reconstructStructuralIndentation(
     return headCode
   }
 
+  // Bash / shell: scope is delimitd by `then/fi`, `do/done`, `case/esac` — NOT by
+  // braces. Heredoc bodies and `${...}`/`$(...)`/`((...))` constructs contain
+  // braces/parens that are string/arithmetic content, not scope structure. The
+  // brace-delimited branch below has no model for any of this, so feeding it a
+  // bash head whose heredoc body or command substitutions have unbalanced braces
+  // seeds a large `depth` and re-indents a flat tail many levels deep — the
+  // "cumulatively increasing indentation" symptom from repair-debug bash 18-35,
+  // and it is non-idempotent across re-scans (the spurious indent is baked back
+  // into the head). Bash tail lines arrive already indented by the model/stream,
+  // so the safe, idempotent, zero-false-positive behavior is to preserve the
+  // tail's own indentation verbatim and only normalize the head/tail join.
+  if (l === 'bash' || l === 'sh' || l === 'shell' || l === 'zsh') {
+    return headCode.replace(/\n+$/, '') + '\n' + strippedTail.replace(/^\n+/, '')
+  }
+
   if (isPython) {
     let inClass = false
     let depth = 0
