@@ -466,3 +466,113 @@ describe('D3 — looksLikeCodeFragment ISO-8601 log line (dedup target)', () => 
     )
   })
 })
+
+// ---------------------------------------------------------------------------
+// B1 — hasUnclosedCodeDelimiter must NOT count braces inside a CLOSED heredoc
+// body. Proven by repair-debug bash 18-35 (SVG/CSS body) and 18-37 (HTML body):
+// a closed heredoc whose body has unbalanced { [ was mis-flagged "still open",
+// cascading into prose absorption (B2), separate-card merging (B3) and runaway
+// indentation (B5). RED pre-fix.
+// ---------------------------------------------------------------------------
+
+describe('B1 — closed heredoc with unbalanced-brace body is not flagged open', () => {
+  it('closed bash heredoc whose body contains unbalanced HTML/CSS braces', () => {
+    // Exact shape of debug report 18-35: the heredoc body is an SVG/HTML/CSS sheet
+    // with unbalanced { } (e.g. `grid-template-columns: repeat(6, ...)` has more
+    // ( than ), and <div>...</div> tags). The heredoc marker EOF closes, so the
+    // block is closed; braces inside the body are string content, not code.
+    const closed = [
+      "cat << 'EOF' > /tmp/icons-v3-sheet.html",
+      '<!doctype html><html><head><style>',
+      '  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }',
+      '  .card { background: #FFFFFF; border: 1px solid #E2E8F0; }',
+      '</style></head><body>',
+      '  <div class="grid"><div class="card">MaterialSteelIcon</div></div>',
+      'EOF',
+      'echo done',
+    ].join(nl)
+    expect(hasUnclosedCodeDelimiter(closed)).toBe(false)
+  })
+
+  it('closed bash heredoc whose body is a JSON object with unbalanced braces', () => {
+    const closed = [
+      "cat << 'EOF' > /tmp/config.json",
+      '{',
+      '  "name": "vexel",',
+      '  "matrix": [1, 2, 3',
+      'EOF',
+      'echo done',
+    ].join(nl)
+    expect(hasUnclosedCodeDelimiter(closed)).toBe(false)
+  })
+
+  it('closed bash heredoc with an unquoted delimiter and unbalanced-brace body', () => {
+    const closed = [
+      'cat <<EOF > /tmp/x',
+      '  body { color: red; }',
+      '  <div data-x="y">',
+      'EOF',
+    ].join(nl)
+    expect(hasUnclosedCodeDelimiter(closed)).toBe(false)
+  })
+
+  it('still flags a GENUINELY unclosed heredoc (marker never closes)', () => {
+    const open = ["cat << 'EOF' > /tmp/x", 'body with { and }', 'echo never closed']
+    expect(hasUnclosedCodeDelimiter(open.join(nl))).toBe(true)
+  })
+
+  it('still flags genuinely unclosed braces OUTSIDE any heredoc', () => {
+    expect(hasUnclosedCodeDelimiter('function f() {\n  return 1\n// missing close')).toBe(true)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// B5 — reconstructStructuralIndentation must not run away on bash heredoc
+// bodies and must be idempotent. Proven by repair-debug bash 18-35: the
+// combinedTailRaw was flat/correct but the Repaired code showed cumulatively
+// increasing indentation per block. RED pre-fix.
+// ---------------------------------------------------------------------------
+
+describe('B5 — reconstructStructuralIndentation bash heredoc body + idempotency', () => {
+  it('does not inflate indentation from braces inside a closed heredoc body', () => {
+    // Head ends right after a closed heredoc whose body had UNBALANCED braces (an
+    // HTML/SVG sheet with extra `(` from `repeat(6, ...)` and unclosed `<div>`).
+    // The tail is a flat follow-up command. Pre-fix the brace-delimited branch
+    // seeds a large depth from the unbalanced heredoc body and re-indents the
+    // flat tail many levels deep — the exact "cumulatively increasing indentation"
+    // symptom from repair-debug bash 18-35.
+    const head = [
+      "cat << 'EOF' > /tmp/icons-v3-sheet.html",
+      '<!doctype html><html><head><style>',
+      '  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr); }',
+      '  <div class="card">MaterialSteelIcon',
+      'EOF',
+    ].join(nl)
+    const tail = ['echo generated', 'open /tmp/icons-v3-sheet.html'].join(nl)
+    const out = reconstructStructuralIndentation(head, tail, 'bash')
+    // The follow-up commands must stay at column 0 (no runaway indentation):
+    expect(out).toContain(nl + 'echo generated')
+    expect(out).toContain(nl + 'open /tmp/icons-v3-sheet.html')
+    // No flat-tail line should be indented (runaway indent symptom):
+    for (const line of out.split(nl).slice(head.split(nl).length)) {
+      if (line.trim().length === 0) continue
+      expect(line.startsWith(' ')).toBe(false)
+    }
+  })
+
+  it('is idempotent on a bash heredoc block (re-running does not compound indent)', () => {
+    const head = ["cat << 'EOF'", '  body { color: red; }', 'EOF'].join(nl)
+    const tail = 'echo done'
+    const r1 = reconstructStructuralIndentation(head, tail, 'bash')
+    const r2 = reconstructStructuralIndentation(r1, '', 'bash')
+    expect(r2).toBe(r1)
+  })
+
+  it('preserves a flat bash tail verbatim (zero false positives)', () => {
+    const head = 'cd rdm-studio && ls -la'
+    const tail = ['git status --short', 'pnpm test'].join(nl)
+    const out = reconstructStructuralIndentation(head, tail, 'bash')
+    expect(out).toContain(nl + 'git status --short')
+    expect(out).toContain(nl + 'pnpm test')
+  })
+})
