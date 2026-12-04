@@ -1,249 +1,29 @@
-# ship.toml — Vexel code-repair hardening handoff manifest
-# Generated 2026-12-03 for the vexel-repair-hardening.zip deliverable.
-# Project: github.com/elcoosp/vexel  ·  Branch: repair-hardening
+[delivery]
+branch = "fix/repair-heredoc-prose-diagnostic"
+pr_title = "fix: repair heredoc-body, prose-absorption, silent-diagnostic"
+pr_body = ".github/pr-body.md"
+base_commit = "14ceff1ade6108f073a605cb2a08d945a64eefc3"
 
-[meta]
-project = "vexel"
-repo = "github.com/elcoosp/vexel"
-branch = "repair-hardening"
-base_commit = "e8d233d" # docs(release): add v0.3.0 release banner (origin/main HEAD)
-head_commit = "fabc695" # feat(repair): 1-click debug download button on the format-status pill
-handoff_date = "2026-12-03"
-task = "Audit, stress-test, and eliminate all bugs, false positives, and incorrectly repaired cases in the code-repair functionality; plus a 1-click debug download feature for unhandled repair cases."
+[[commit]]
+message = "fix(repair): skip closed heredoc bodies in delimiter scan"
+files = ["packages/extension/src/features/code-repair.ts"]
 
-# ---------------------------------------------------------------------------
-# Pre-handoff gate state (origin/main, before any work)
-# ---------------------------------------------------------------------------
-[pre_handoff_gates]
-fmt_check = "FAIL — 7 files had formatting drift (formatter.ts etc. used 4-space/double-quote/semicolon style vs the project oxfmt config)"
-typecheck = "PASS"
-lint = "PASS (0 warnings, 0 errors)"
-test_unit = "PASS (20 tests)"
-test_dom = "PASS (37 tests, 28 in code-repair)"
-test_e2e = "not run pre-handoff"
-note = "The 'Gates green pre-handoff' premise was NOT met: the fmt gate failed. Fixed first (chore(fmt) commit) before any repair work."
+[[commit]]
+message = "fix(highlight): preserve bash tail indent in reconstruction"
+files = ["packages/extension/src/features/code-highlight.ts"]
 
-# ---------------------------------------------------------------------------
-# M1 — Hardcore adversarial & property-based test suite
-# ---------------------------------------------------------------------------
-[m1]
-description = "Adversarial fixture corpus + property-based/fuzz (fast-check) test harness, built before any implementation change. Proves every discovered bug fails RED before M2."
-test_files = [
-  "packages/extension/test/unit/code-repair-invariants.test.ts",
-  "packages/extension/test/dom/code-repair-adversarial.test.ts",
-]
-unit_tests = 32
-dom_tests = 6
-property_based_runs = 5 # fc.assert properties (200-run + 100-run + 50-run)
-adversarial_fixture_corpus = [
-  "deeply nested scopes (TS try/catch/for/if)",
-  "unicode/multi-byte spans (emoji, accented identifiers, CJK comments)",
-  "comments/attributes inside target nodes (Rust attrs, Python decorators)",
-  "trailing commas, empty/degenerate inputs",
-  "Rust lifetimes, char literals, raw strings r#\"...\"#",
-  "JS/TS template literals with ${} interpolation",
-  "closed bash heredocs (quoted delimiters)",
-  "ISO-8601 log lines across all levels",
-]
-invariants_enforced = [
-  "1. Validity — repair(x) never produces broken output on valid input",
-  "2. Idempotency — repair(repair(x)) == repair(x)",
-  "3. Zero false positives — clean valid inputs pass through untouched",
-  "4. Non-destructive bailout — unsafe cases skip cleanly, no partial/corrupt code",
-]
-bugs_proven_red_pre_m2 = [
-  "C-2′  hasUnclosedCodeDelimiter backtick asymmetry (unit: closed TS template literal + balanced-braces property)",
-  "H-3   looksLikeCodeFragment single-colon special case rejects else:/except:/finally: (unit)",
-  "Inv-2 reconstructStructuralIndentation non-idempotent trailing newline (unit: TS + Python + property)",
-  "C-1   repairBrokenSequenceFromCodeCard non-transactional mutation (dom: half-render on throw)",
-  "C-3   tail slice misaligns when formatter changes line count (dom: collapse + expand)",
-]
-commit = "d5f42b1"
+[[commit]]
+message = "test(repair): add heredoc-body and bash-indent regression tests"
+files = ["packages/extension/test/unit/code-repair-invariants.test.ts"]
 
-# ---------------------------------------------------------------------------
-# M2 — Principled root-cause fixes (zero hacks)
-# ---------------------------------------------------------------------------
-[m2]
-description = "Fix every failing case from M1 by addressing the underlying structural invariant. No string-replace patches, no regex band-aids, no input-specific special cases, no unwrap/expect on untrusted spans, no lint suppression."
-commit = "aec771e"
+[[commit]]
+message = "test(repair): add debug-html prose, merge, diagnostic regressions"
+files = ["packages/extension/test/dom/code-repair-debug-regression.test.ts"]
 
-[[m2.fixes]]
-id = "C-2′"
-file = "packages/extension/src/features/code-repair.ts"
-root_cause = "Opening backtick incremented unescapedBackticks AND entered quote state; closing backtick (inside if(quote)) cleared quote but never reached the counter, so the counter only counted opens. The %2===1 check flagged EVERY backtick pair as open."
-fix = "Removed the redundant unescapedBackticks counter entirely; rely on quote==='`' at EOF (already detects a genuinely unclosed backtick)."
-eliminates = "All false-positives on JS/TS template literals, Rust doc comments with backticks, Markdown inline code."
+[[commit]]
+message = "chore: gitignore ship handoff manifest and pr body"
+files = [".gitignore"]
 
-[[m2.fixes]]
-id = "H-3"
-file = "packages/extension/src/features/code-repair.ts"
-root_cause = "Single-line `:` special case rejected ANY line ending with ':', dropping else:/except:/finally:/elif x:/case x: continuations."
-fix = "Accept a single-line ':' when it carries any code signal (hits>0, covering ISO-8601/keywords/calls) or is a real Python compound-statement header; only pure YAML-key/prose 'label:' with no code signal is rejected."
-eliminates = "Orphaned Python compound-header tail siblings."
-
-[[m2.fixes]]
-id = "Inv-2"
-file = "packages/extension/src/features/code-highlight.ts"
-root_cause = "Empty tail appended a trailing newline to the head each pass (non-idempotent)."
-fix = "Early-return the head unchanged when the tail is empty (zero false positives on already-correct input)."
-eliminates = "Infinite trailing-newline accumulation on re-scan."
-
-[[m2.fixes]]
-id = "C-1"
-file = "packages/extension/src/features/code-repair.ts"
-root_cause = "sib.remove() committed DOM mutation before the tail rendered; a throw between left deleted siblings and no tail. Empty catch{} swallowed it and the finally re-armed an 80ms re-scan forever."
-fix = "Capture each sibling's parent+nextSibling anchor before removal; defer removal until after the tail renders; restore siblings on a render throw (re-throw to outer catch). Outer catch is now non-silent console.error and does not mark the card repaired."
-eliminates = "Half-rendered cards, silent infinite re-scan loops, sibling loss on render failure."
-
-[[m2.fixes]]
-id = "C-3"
-file = "packages/extension/src/features/code-repair.ts + packages/extension/src/features/code-highlight.ts"
-root_cause = "formattedLines.slice(headLinesCount) misaligned when the formatter collapsed or expanded the head, dropping/duplicating visible lines."
-fix = "Detect line-count divergence (formattedLines.length vs assembled head+tail line count); when the formatter restructured, render the entire formatted code into <code> via renderHighlightedTail(isFullBlock=true). Added the isFullBlock flag so the full-code render does not prepend the spurious leading newline the tail path uses."
-eliminates = "Visible <pre> / RepairedCodeRecord.code mismatch for any non-identity formatter."
-
-[[m2.fixes]]
-id = "D1-D4"
-file = "packages/extension/src/features/code-repair.ts"
-root_cause = "Duplicated python __id__ block, duplicated SQL em-dash block, duplicated (unreachable) ISO-8601 regex, duplicated signature-walk loop."
-fix = "Removed D1/D2/D3 duplicates; extracted D4 into countFollowingSiblingText() helper used by both pre-scan and post-scan. Also removed the manual leading-newline strip hack in createLightCodeCardElement (now uses isFullBlock flag)."
-eliminates = "Dead code, divergent duplicate logic, a string-manipulation hack."
-
-# ---------------------------------------------------------------------------
-# M2b — absorption-while-unclosed (user-reported regression)
-# ---------------------------------------------------------------------------
-[m2b]
-description = "Fix a user-reported regression: a Google AI Mode TS file using backticks where the repair broke on a French email-greeting prose sibling that was the content of an open `return html\\`` template literal, leaving 35 of 36 spilled code segments in the DOM, the file brace-unbalanced (+2), and the card wrongly stamped data-vexel-repaired-final. Fixes the entire class of open-template-literal/heredoc whose content is natural-language prose."
-commit = "69129b6"
-
-[[m2b.fixes]]
-id = "M2b-1"
-file = "packages/extension/src/features/code-repair.ts"
-root_cause = "Three paths broke or finalized without checking whether the assembled code was closed: (1) TEXT_NODE prose break `break`ed unconditionally on isNaturalLanguageProseBlock; (2) element prose break set reachedTerminalBoundary=true and broke on prose; (3) early-return finalize marked the card final on re-scan whenever isTurnFinished, even when headCode was still open."
-fix = "The closed-code invariant: a prose break / finalization is only a terminal boundary when the assembled code is CLOSED. Both prose breaks gated on !stillOpen (text + element); finalize tightened to `reachedTerminalBoundary ? !stillUnclosed : isTurnFinished && !stillUnclosed`; early-return finalize gated on !hasUnclosedCodeDelimiter(headCode)."
-eliminates = "The entire class of open template literal / heredoc whose content is natural-language prose truncations (French email greetings, markdown-in-strings, multi-line strings), not just the reported case."
-
-[[m2b.fixes]]
-id = "M2b-fixture"
-file = "packages/extension/test/dom/code-repair.test.ts"
-root_cause = "The 'never alters healthy long code blocks' fixture used slice(26) which duplicated the '{' (off-by-one), making the intended-closed block genuinely unclosed. The principled M2b fix correctly refused to break on the prose sibling while the duplicated brace was open, surfacing the fixture bug."
-fix = "Corrected to slice(27) for a truly closed healthy block (the test's original intent)."
-eliminates = "A test fixture bug that masked the closed-code invariant."
-
-# ---------------------------------------------------------------------------
-# Debug feature — 1-click repair debug download
-# ---------------------------------------------------------------------------
-[debug_feature]
-description = "A 1-click debug download button on the format-status pill so any unhandled repair case can be reproduced and inspected offline without re-running the conversation. No permissions needed (client-side Blob download); no global toggle; one card outerHTML snapshot per repair (O(card size), once)."
-commit = "fabc695"
-button = "download-icon button in the pill's shadow root (next to the status label); title contains 'debug'; click triggers downloadRepairDebugBundle"
-report_file = "vexel-repair-debug-<lang>-<ISO-timestamp>.html"
-report_contents = [
-  "repair metadata: engine, status, durationMs, lang, finalized, repaired-code line count, brace balance ({ vs } delta), diagnostics",
-  "the repaired code (record.code)",
-  "the extracted head code (headCode)",
-  "the assembled tail (combinedTailRaw)",
-  "the pre-repair card outerHTML (captured before any mutation)",
-  "the post-repair card outerHTML",
-]
-record_field = "RepairedCodeRecord.debug { preRepairHtml, postRepairHtml, headCode, combinedTailRaw, finalized, capturedAt }"
-tests = "packages/extension/test/dom/code-repair-debug.test.ts (2 tests: button rendered + click downloads report)"
-
-# ---------------------------------------------------------------------------
-# Removed hacks / brittle logic
-# ---------------------------------------------------------------------------
-[removed_hacks]
-items = [
-  "Duplicated python strong/b __id__ rewrite block (dead second pass)",
-  "Duplicated SQL em-dash replace block (dead second pass)",
-  "Duplicated ISO-8601 regex alternative in looksLikeCodeFragment (unreachable)",
-  "Duplicated signature-walk loop (extracted to countFollowingSiblingText)",
-  "Manual leading-newline strip in createLightCodeCardElement (replaced by isFullBlock flag)",
-  "unescapedBackticks counter (redundant with quote state, asymmetric — root cause of C-2prime)",
-  "Empty catch{} in repairBrokenSequenceFromCodeCard (now non-silent console.error + rollback)",
-  "Pre-handoff oxfmt formatting drift in 7 files (restored via pnpm fmt)",
-  "Ungated prose-break while assembled code open (M2b-1: now gated on !stillOpen)",
-  "Ungated early-return finalize on re-scan (M2b-1: now gated on !hasUnclosedCodeDelimiter(headCode))",
-]
-
-# ---------------------------------------------------------------------------
-# Post-M2b gate status (head_commit fabc695, verified green)
-# ---------------------------------------------------------------------------
-[post_handoff_gates]
-fmt_check = "PASS (All matched files use the correct format)"
-typecheck = "PASS"
-lint = "PASS (0 warnings, 0 errors, -D typescript/no-explicit-any)"
-test_unit = "PASS (52 tests: 20 existing + 32 M1 invariants)"
-test_dom = "PASS (47 tests: 37 existing + 2 M2b absorption + 2 debug + 6 M1 adversarial)"
-test_e2e = "PASS (6 stages, non-strict: only oxfmt resolved a native engine; python/rust/go/bash/sql/toml/cpp/terraform/lua/zig/nix/ruby fell back to 'local' which is allowed without VEXEL_E2E_STRICT_FORMATTERS=1)"
-proptest_stability = "M1 unit invariant suite run 5x consecutively — 32/32 GREEN every run (property tests stable across seeds after the invariant filter was tightened to exclude the intentional trailing-comma/colon 'still-open' heuristic inputs)"
-
-[verification_note]
-e2e_strict_mode = "Strict native-formatter E2E (VEXEL_E2E_STRICT_FORMATTERS=1) was NOT run: the sandbox lacks rustfmt, go, taplo, shfmt, ruff, stylua, sleek, sqruff, tofu, terraform, alejandra, zig, clang-format, rubyfmt, etc. Only oxfmt is available locally. The non-strict e2e validates the full pipeline (build, bridge, paste-to-file, repair matrix, passive PerformanceObserver trigger) end-to-end. CI runs the strict matrix on a provisioned runner."
-native_formatters_available_in_sandbox = ["oxfmt"]
-native_formatters_missing = [
-  "rustfmt",
-  "gofmt",
-  "taplo",
-  "shfmt",
-  "ruff",
-  "stylua",
-  "sleek",
-  "sqruff",
-  "pg_format",
-  "tofu",
-  "terraform",
-  "alejandra",
-  "nixfmt",
-  "zig",
-  "swift-format",
-  "ktfmt",
-  "mago",
-  "pretty-php",
-  "php-cs-fixer",
-  "rubyfmt",
-  "standardrb",
-  "rubocop",
-  "dart",
-  "rumdl",
-  "yamlfmt",
-  "google-java-format",
-  "clang-format",
-  "biome",
-]
-
-# ---------------------------------------------------------------------------
-# Eliminated bug classes
-# ---------------------------------------------------------------------------
-[eliminated_bug_classes]
-items = [
-  "False-positive truncation flagging on any backtick-containing code (C-2prime)",
-  "Rejection of Python compound-statement headers as prose (H-3)",
-  "Non-idempotent indentation reconstruction (Inv-2)",
-  "Non-transactional DOM mutation / half-rendered cards / silent infinite re-scan (C-1)",
-  "Visible/record mismatch when formatter changes line count (C-3)",
-  "Dead/duplicated code in extractCleanSiblingCode and looksLikeCodeFragment (D1-D3)",
-  "Duplicated signature-walk loop (D4)",
-  "Pre-handoff fmt-gate drift (chore(fmt) commit)",
-  "Premature prose-break / finalize while the assembled code is still open (M2b-1: open template literals whose content is natural-language prose)",
-  "Premature finalize of a still-unclosed card on re-scan (M2b-1: early-return now gated on closed head)",
-]
-
-# ---------------------------------------------------------------------------
-# Audit trail
-# ---------------------------------------------------------------------------
-[audit]
-table = "docs/audits/repair-audit.md"
-adr = "docs/adr/0001-repair-invariants.md"
-rules_mapped = 31
-commit_audit = "f97828c"
-commit_adr = "bd66cff"
-
-# ---------------------------------------------------------------------------
-# Deliverable
-# ---------------------------------------------------------------------------
-[deliverable]
-zip = "vexel-repair-hardening.zip"
-zip_destination = "Downloads/"
-excludes = ["target/", ".git/"]
-contents = "Full vexel source at head_commit fabc695, plus this ship.toml, the audit table, the ADR, the M2b fix, and the 1-click debug download feature."
+[[commit]]
+message = "chore: remove stale repair-hardening ship.toml handoff manifest"
+files = ["ship.toml"]
