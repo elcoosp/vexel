@@ -126,6 +126,33 @@ function countBraces(code: string): { open: number; close: number } {
 }
 
 /**
+ * Build local `vexel-repair` diagnostics for a repaired code block when the
+ * bridge did not provide any (the fallback path). Currently detects a structural
+ * brace imbalance — the exact `delta != 0` symptom every captured debug report
+ * carried as `Diagnostics: []`. Returns an empty array for balanced code so the
+ * debug report stays clean for valid output (zero false positives).
+ */
+function buildLocalRepairDiagnostics(code: string): BridgeFormatDiagnostic[] {
+  const diags: BridgeFormatDiagnostic[] = []
+  const { open, close } = countBraces(code)
+  const delta = open - close
+  if (delta !== 0) {
+    diags.push({
+      tool: 'vexel-repair',
+      message:
+        'Repaired code has unbalanced braces ({=' +
+        String(open) +
+        ', }=' +
+        String(close) +
+        ', delta=' +
+        String(delta) +
+        '); the card was likely truncated mid-expression',
+    })
+  }
+  return diags
+}
+
+/**
  * Build a self-contained HTML debug report for a repaired card and trigger a
  * 1-click download. The report bundles: repair metadata (engine, status,
  * duration, lang, diagnostics, finalized flag, brace balance of the repaired
@@ -333,14 +360,37 @@ export function hasUnclosedBlockComment(code: string): boolean {
 }
 
 export function hasUnclosedCodeDelimiter(code: string): boolean {
-  const heredocMatches = Array.from(code.matchAll(/<<-?\s*['"]?([A-Za-z_][A-Za-z0-9_]*)['"]?/g))
-  for (const m of heredocMatches) {
-    const [fullMatch, marker] = Array.from(m)
-    if (!marker || !fullMatch) continue
-    const startPos = (m.index ?? 0) + fullMatch.length
-    const afterStart = code.slice(startPos)
-    const closedRe = new RegExp('(?:^|\\n)\\s*' + marker + '\\s*(?:\\n|$)')
-    if (!closedRe.test(afterStart)) return true
+  // Find every heredoc opener (`<< 'EOF'`, `<<-EOF`, `<<"X"` …). For each, decide
+  // whether its body is closed by a later line equal to the marker. A body that
+  // never closes makes the whole block open (return true). A body that DOES close
+  // is string-literal content: braces/brackets/quotes inside it must NOT be
+  // counted as code structure by the scan below. We record the [start, end) index
+  // range of every closed heredoc body and skip those ranges while scanning.
+  //
+  // This is the root fix for the false-positive where a closed bash heredoc whose
+  // body contained unbalanced braces (an HTML/SVG/CSS/JSON sheet) was mis-flagged
+  // "still open" — which then cascaded into prose absorption, separate-card
+  // merging and runaway indentation (see repair-debug reports 18-35 / 18-37).
+  const heredocOpenRe = /<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/g
+  const closedHeredocRanges: Array<[number, number]> = []
+  for (const m of code.matchAll(heredocOpenRe)) {
+    const marker = m[2]
+    if (!marker) continue
+    const bodyStart = (m.index ?? 0) + m[0].length
+    // The closer is a line whose entire content is the marker (optionally indented
+    // for `<<-`), mirroring the original closedRe semantics.
+    const closerRe = new RegExp('(?:^|\\n)(\\s*)(' + marker + ')(\\s*)(?:\\n|$)')
+    const closerMatch = closerRe.exec(code.slice(bodyStart))
+    if (!closerMatch) return true // marker never closes -> genuinely open
+    const bodyEnd = bodyStart + closerMatch.index + closerMatch[0].length
+    closedHeredocRanges.push([bodyStart, bodyEnd])
+  }
+
+  const inClosedHeredoc = (i: number): boolean => {
+    for (const [s, e] of closedHeredocRanges) {
+      if (i >= s && i < e) return true
+    }
+    return false
   }
 
   let braceBalance = 0
@@ -352,6 +402,11 @@ export function hasUnclosedCodeDelimiter(code: string): boolean {
   for (let i = 0; i < code.length; i++) {
     const ch = code[i]
     const next = code[i + 1]
+
+    // A closed heredoc body is opaque string content: skip every structural
+    // character (quotes, comments, braces) inside it. Only the closing-marker
+    // line itself is meaningful, and it has already been accounted for above.
+    if (inClosedHeredoc(i)) continue
 
     if (inLineComment) {
       if (ch === '\n') inLineComment = false
@@ -471,6 +526,160 @@ export function hasUnclosedCodeDelimiter(code: string): boolean {
   }
 
   return false
+}
+
+/**
+ * Reports whether `code` ends inside a genuinely-open STRING-LIKE delimiter: an
+ * unclosed single/double/triple quote, a template-literal backtick, a Rust raw
+ * string, an open block comment, or an unclosed heredoc body.
+ *
+ * Unlike {@link hasUnclosedCodeDelimiter} this deliberately does NOT treat a bare
+ * unbalanced `{`/`[`/`(` (or a trailing comma / `def:` line) as "open". A truncated
+ * brace-delimited expression such as `{paretoPoints.length > 0 ? (` leaves braces
+ * unbalanced, but no string literal is open — so prose appearing after it is a
+ * sibling boundary, NOT the content of an open string. Using the coarse
+ * `hasUnclosedCodeDelimiter` for the prose-absorption guard force-absorbed such
+ * prose as code (repair-debug ts 12-56 / 13-57 / tsx 12-53 / 12-58, all delta=1).
+ *
+ * The absorption loop uses this to decide whether prose may be the content of an
+ * open span (only true when a string-like delimiter is actually open) versus a
+ * real sibling boundary.
+ */
+export function hasOpenStringOrCommentDelimiter(code: string): boolean {
+  const heredocOpenRe = /<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/g
+  for (const m of code.matchAll(heredocOpenRe)) {
+    const marker = m[2]
+    if (!marker) continue
+    const bodyStart = (m.index ?? 0) + m[0].length
+    const closerRe = new RegExp('(?:^|\\n)\\s*' + marker + '\\s*(?:\\n|$)')
+    if (!closerRe.test(code.slice(bodyStart))) return true
+  }
+
+  let quote: '"' | "'" | '`' | '"""' | "'''" | null = null
+  let rawRustHashes = -1
+  let inLineComment = false
+  let inBlockComment = false
+
+  // Closed heredoc bodies are opaque string content: skip them so a `{` inside an
+  // HTML/JSON heredoc body is not mistaken for code structure.
+  const closedHeredocRanges: Array<[number, number]> = []
+  for (const m of code.matchAll(heredocOpenRe)) {
+    const marker = m[2]
+    if (!marker) continue
+    const bodyStart = (m.index ?? 0) + m[0].length
+    const closerRe = new RegExp('(?:^|\\n)(\\s*)(' + marker + ')(\\s*)(?:\\n|$)')
+    const closerMatch = closerRe.exec(code.slice(bodyStart))
+    if (!closerMatch) continue
+    closedHeredocRanges.push([bodyStart, bodyStart + closerMatch.index + closerMatch[0].length])
+  }
+  const inClosedHeredoc = (i: number): boolean => {
+    for (const [s, e] of closedHeredocRanges) {
+      if (i >= s && i < e) return true
+    }
+    return false
+  }
+
+  for (let i = 0; i < code.length; i++) {
+    if (inClosedHeredoc(i)) continue
+    const ch = code[i]
+    const next = code[i + 1]
+    if (inLineComment) {
+      if (ch === '\n') inLineComment = false
+      continue
+    }
+    if (inBlockComment) {
+      if (ch === '*' && next === '/') {
+        inBlockComment = false
+        i += 1
+      }
+      continue
+    }
+    if (rawRustHashes >= 0) {
+      if (ch === '"') {
+        let hashes = 0
+        while (code[i + 1 + hashes] === '#') hashes += 1
+        if (hashes >= rawRustHashes) {
+          i += rawRustHashes
+          rawRustHashes = -1
+        }
+      }
+      continue
+    }
+    if (quote) {
+      if (quote === '"""' || quote === "'''") {
+        if (code.slice(i, i + 3) === quote) {
+          quote = null
+          i += 2
+        }
+        continue
+      }
+      if (ch === '\\' && quote !== '`') {
+        i += 1
+        continue
+      }
+      if (ch === quote) quote = null
+      continue
+    }
+    if (ch === '/' && next === '/') {
+      inLineComment = true
+      i += 1
+      continue
+    }
+    if (ch === '/' && next === '*') {
+      inBlockComment = true
+      i += 1
+      continue
+    }
+    if (ch === '#' && (i === 0 || /\s/.test(code[i - 1]))) {
+      inLineComment = true
+      continue
+    }
+    if (
+      (ch === 'r' || (ch === 'b' && next === 'r')) &&
+      (i === 0 || !/[a-zA-Z0-9_]/.test(code[i - 1]))
+    ) {
+      let scan = ch === 'b' ? i + 2 : i + 1
+      let hashes = 0
+      while (code[scan] === '#') {
+        hashes += 1
+        scan += 1
+      }
+      if (code[scan] === '"') {
+        rawRustHashes = hashes
+        i = scan
+        continue
+      }
+    }
+    if (code.slice(i, i + 3) === '"""') {
+      quote = '"""'
+      i += 2
+      continue
+    }
+    if (code.slice(i, i + 3) === "'''") {
+      quote = "'''"
+      i += 2
+      continue
+    }
+    if (ch === '`') {
+      quote = '`'
+      continue
+    }
+    if (ch === '"') {
+      quote = '"'
+      continue
+    }
+    if (ch === "'") {
+      const nextNl = code.indexOf('\n', i + 1)
+      const restOfLine = code.slice(i + 1, nextNl === -1 ? code.length : nextNl)
+      if (/^[a-zA-Z_][a-zA-Z0-9_]*\b/.test(restOfLine) && !restOfLine.includes("'")) {
+        continue
+      }
+      quote = "'"
+      continue
+    }
+  }
+
+  return inBlockComment || rawRustHashes >= 0 || quote !== null
 }
 
 export function looksLikeCodeFragment(text: string): boolean {
@@ -1684,15 +1893,19 @@ async function repairBrokenSequenceFromCodeCard(
         const rawTextNode = (node.textContent || '').replace(/\u00a0/g, ' ').trim()
         if (!rawTextNode) continue
         const assembledSoFar = [headCode, previousTail, ...spilledChunks].filter(Boolean).join('\n')
-        const stillOpen = hasUnclosedCodeDelimiter(assembledSoFar)
-        // A prose break must not fire while the assembled code still has an
-        // unclosed delimiter: the "prose" text is then the content of the open
-        // string/template literal (e.g. French email greetings inside `return
-        // html\`…Bonjour ${…}`), not a sibling boundary. Absorb it and continue.
-        if (isNaturalLanguageProseBlock(rawTextNode) && !stillOpen) {
+        // A prose break must not fire while a STRING-LIKE delimiter is open: the
+        // prose is then the content of the open string/template literal/heredoc
+        // (e.g. French email greetings inside `return html\`…Bonjour ${…}`), not a
+        // sibling boundary. But a bare unbalanced brace (a truncated expression
+        // like `{paretoPoints.length > 0 ? (`) is NOT an open string — prose after
+        // it is a sibling boundary and must break, otherwise it is force-absorbed
+        // as code and leaves the repaired code structurally unbalanced
+        // (repair-debug ts 12-56 / 13-57 / tsx 12-53 / 12-58, all delta=1).
+        const stringLikeOpen = hasOpenStringOrCommentDelimiter(assembledSoFar)
+        if (isNaturalLanguageProseBlock(rawTextNode) && !stringLikeOpen) {
           break
         }
-        if (withinWizBudget || stillOpen || looksLikeCodeFragment(rawTextNode)) {
+        if (withinWizBudget || stringLikeOpen || looksLikeCodeFragment(rawTextNode)) {
           spilledSiblings.push(node)
           spilledChunks.push(rawTextNode)
           absorbedChars += rawTextNode.length + 1
@@ -1735,6 +1948,7 @@ async function repairBrokenSequenceFromCodeCard(
         if (!cleaned) continue
         const assembledSoFar = [headCode, previousTail, ...spilledChunks].filter(Boolean).join('\n')
         const stillOpen = hasUnclosedCodeDelimiter(assembledSoFar)
+        const stringLikeOpen = hasOpenStringOrCommentDelimiter(assembledSoFar)
         if ((stillOpen || withinWizBudget) && isSemanticHeadingElement(node)) {
           spilledSiblings.push(node)
           spilledChunks.push(`# ${cleaned}`)
@@ -1751,19 +1965,20 @@ async function repairBrokenSequenceFromCodeCard(
           !hasFollowUpTag && inOpenBlockComment ? false : isNaturalLanguageProseBlock(cleaned)
 
         // Same invariant as the text branch: a prose break is only a terminal
-        // boundary when the assembled code is closed. While a delimiter or block
-        // comment is still open, the prose is content of the open span and must
-        // be absorbed; the loop continues so a later sibling can close it.
+        // boundary when NO string-like delimiter is open. A bare unbalanced brace
+        // (truncated expression) is not an open string, so prose after it is a
+        // real sibling boundary and must terminate the spill rather than be
+        // force-absorbed as code (B2: ts/tsx delta=1 reports).
         if (
           (isProse || (!withinWizBudget && !inOpenBlockComment && isNaturalIntroColon)) &&
-          !stillOpen
+          !stringLikeOpen
         ) {
           reachedTerminalBoundary = true
           break
         }
         if (
           !withinWizBudget &&
-          !stillOpen &&
+          !stringLikeOpen &&
           spilledChunks.length === 0 &&
           /^[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zàâäéèêëîïôöùûüç]+(?:\s+[a-zàâäéèêëîïôöùûüçA-Z0-9_-]+){2,}:$/.test(
             cleaned
@@ -1773,7 +1988,7 @@ async function repairBrokenSequenceFromCodeCard(
         }
         const looksLike = looksLikeCodeFragment(cleaned)
 
-        if (withinWizBudget || stillOpen || looksLike) {
+        if (withinWizBudget || stringLikeOpen || looksLike) {
           spilledSiblings.push(node)
           spilledChunks.push(cleaned)
           absorbedChars += cleaned.length + 1
@@ -1885,6 +2100,16 @@ async function repairBrokenSequenceFromCodeCard(
       codeCard.setAttribute('data-vexel-repaired-final', '1')
       pre.setAttribute('data-vexel-final-pre', '1')
     }
+    // B4: every captured debug report showed `Diagnostics: []` even when the
+    // repaired code was structurally unbalanced (delta != 0), because the fallback
+    // bridge path carries no diagnostic and the post-repair brace-balance check
+    // was never emitted. Synthesize a local `vexel-repair` diagnostic when the
+    // formatted output is brace-unbalanced AND the bridge did not already provide
+    // one, so the corruption is observable (and surfaces in the debug report)
+    // instead of being silently swallowed. This never fires for balanced output.
+    const bridgeDiags: BridgeFormatDiagnostic[] = diagnostics ?? (diagnostic ? [diagnostic] : [])
+    const localDiagnostics: BridgeFormatDiagnostic[] =
+      bridgeDiags.length > 0 ? bridgeDiags : buildLocalRepairDiagnostics(formatted)
     const durationMs = Math.max(1, Math.round(performance.now() - repairStartMs))
     const record: RepairedCodeRecord = {
       code: formatted,
@@ -1892,8 +2117,8 @@ async function repairBrokenSequenceFromCodeCard(
       lang,
       durationMs,
       status,
-      diagnostic,
-      diagnostics,
+      diagnostic: bridgeDiags.length > 0 ? diagnostic : localDiagnostics[0],
+      diagnostics: localDiagnostics,
       debug: {
         preRepairHtml,
         postRepairHtml: codeCard.outerHTML,
