@@ -50,3 +50,22 @@ jobs:
         env:
           VEXEL_E2E_STRICT_FORMATTERS: '1'
         run: xvfb-run -a pnpm test:e2e
+
+  security-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      # M13 (milestones/M13.md): "Add a CI job running the harness on every
+      # PR (< 60 s)". Two passes: the in-process probe replay (pnpm security)
+      # and the M0 curl sequence (scripts/security-probe.sh). Both fail
+      # closed on any regression.
+      - name: Security harness (M0.1 probe replay + threat registry check)
+        run: pnpm security
+      - name: Curl-level probe replay (scripts/security-probe.sh)
+        run: bash scripts/security-probe.sh
