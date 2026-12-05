@@ -48,72 +48,67 @@ export function scrollToLastUserPrompt(smooth = false): boolean {
   return true
 }
 
-export function initDomBooster(): void {
+export function initDomBooster(): () => void {
   document.documentElement.classList.add('vexel-booting')
   injectInstantVirtualizationCSS()
 
   const clearBooting = () => {
     document.documentElement.classList.remove('vexel-booting')
   }
-  window.setTimeout(clearBooting, 1200)
+  const bootingTimer = window.setTimeout(clearBooting, 1200)
   for (const evt of ['wheel', 'touchstart', 'scroll'] as const) {
     window.addEventListener(evt, clearBooting, { passive: true, once: true, capture: true })
   }
 
   let resizeClearTimer = 0
-  window.addEventListener(
-    'resize',
-    () => {
-      if (!document.documentElement.classList.contains('vexel-resizing')) {
-        document.documentElement.classList.add('vexel-resizing')
-      }
-      if (resizeClearTimer) window.clearTimeout(resizeClearTimer)
-      resizeClearTimer = window.setTimeout(() => {
-        resizeClearTimer = 0
-        document.documentElement.classList.remove('vexel-resizing')
-      }, 140)
-    },
-    { passive: true }
-  )
+  const handleBoosterResize = () => {
+    if (!document.documentElement.classList.contains('vexel-resizing')) {
+      document.documentElement.classList.add('vexel-resizing')
+    }
+    if (resizeClearTimer) window.clearTimeout(resizeClearTimer)
+    resizeClearTimer = window.setTimeout(() => {
+      resizeClearTimer = 0
+      document.documentElement.classList.remove('vexel-resizing')
+    }, 140)
+  }
+  window.addEventListener('resize', handleBoosterResize, { passive: true })
 
   // Native Blink event: batch height reads then style writes in one rAF to prevent resize layout thrashing
   const pendingTurns = new Set<HTMLElement>()
   let measureScheduled = false
-  document.addEventListener(
-    'contentvisibilityautostatechange',
-    (ev: Event) => {
-      const target = ev.target as HTMLElement | null
-      if (!target || target.getAttribute('data-scope-id') !== 'turn') return
-      const skipped = (ev as Event & { skipped?: boolean }).skipped
-      if (!skipped) {
-        pendingTurns.add(target)
-        if (!measureScheduled) {
-          measureScheduled = true
-          window.requestAnimationFrame(() => {
-            measureScheduled = false
-            const updates: Array<[HTMLElement, number]> = []
-            for (const el of pendingTurns) {
-              if (!el.isConnected) continue
-              const h = el.offsetHeight
-              if (h > 40) updates.push([el, h])
-            }
-            pendingTurns.clear()
-            for (const [el, h] of updates) {
-              el.style.containIntrinsicSize = `auto ${h}px`
-            }
-          })
-        }
+  const handleCvStateChange = (ev: Event) => {
+    const target = ev.target as HTMLElement | null
+    if (!target || target.getAttribute('data-scope-id') !== 'turn') return
+    const skipped = (ev as Event & { skipped?: boolean }).skipped
+    if (!skipped) {
+      pendingTurns.add(target)
+      if (!measureScheduled) {
+        measureScheduled = true
+        window.requestAnimationFrame(() => {
+          measureScheduled = false
+          const updates: Array<[HTMLElement, number]> = []
+          for (const el of pendingTurns) {
+            if (!el.isConnected) continue
+            const h = el.offsetHeight
+            if (h > 40) updates.push([el, h])
+          }
+          pendingTurns.clear()
+          for (const [el, h] of updates) {
+            el.style.containIntrinsicSize = `auto ${h}px`
+          }
+        })
       }
-    },
-    true
-  )
+    }
+  }
+  document.addEventListener('contentvisibilityautostatechange', handleCvStateChange, true)
 
-  window.addEventListener('keydown', (e) => {
+  const handleBoosterKeydown = (e: KeyboardEvent): void => {
     if (e.altKey && e.key === 'ArrowDown') {
       e.preventDefault()
       scrollToLastUserPrompt(true)
     }
-  })
+  }
+  window.addEventListener('keydown', handleBoosterKeydown)
 
   const runInitialAutoScroll = () => {
     let active = true
@@ -193,8 +188,27 @@ export function initDomBooster(): void {
     }
   }
 
-  document.addEventListener('aimRenderComplete', () => window.setTimeout(pruneOldTurns, 400), true)
-  window.setTimeout(pruneOldTurns, 2600)
+  const handlePruneRenderComplete = (): void => {
+    window.setTimeout(pruneOldTurns, 400)
+  }
+  document.addEventListener('aimRenderComplete', handlePruneRenderComplete, true)
+  const pruneTimer = window.setTimeout(pruneOldTurns, 2600)
 
   initInstantThreadCache()
+
+  // M2 dispose() contract: disconnect the pruning observer and drop globals.
+  return () => {
+    window.clearTimeout(bootingTimer)
+    if (resizeClearTimer) window.clearTimeout(resizeClearTimer)
+    window.clearTimeout(pruneTimer)
+    for (const evt of ['wheel', 'touchstart', 'scroll'] as const) {
+      window.removeEventListener(evt, clearBooting, { capture: true })
+    }
+    window.removeEventListener('resize', handleBoosterResize)
+    document.removeEventListener('contentvisibilityautostatechange', handleCvStateChange, true)
+    window.removeEventListener('keydown', handleBoosterKeydown)
+    document.removeEventListener('aimRenderComplete', handlePruneRenderComplete, true)
+    document.documentElement.classList.remove('vexel-booting')
+    document.documentElement.classList.remove('vexel-resizing')
+  }
 }
