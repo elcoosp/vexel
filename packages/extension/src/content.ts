@@ -1,149 +1,76 @@
-import { t } from '@lingui/core/macro'
-import { initLocaleSync } from './i18n'
-import { animate } from 'motion'
-import { onContextInvalidated, rpc } from '@vexel/protocol'
-import { getSettingsController, initLiveSettings } from './settings/store'
-import { getVexelStores } from './storage/namespaces'
-import { createLogger } from './logging/logger'
-import { createHealthMirror } from './logging/health'
-import { showToast } from './features/toast'
-import { createFeatureHost, type FeatureContext } from './features/host'
-import { VEXEL_FEATURES } from './features/registry'
-import { createGoogleAiModeAdapter, setActiveAdapter } from './adapters/google-ai-mode/index'
-import { UI_COLORS, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './features/ui-tokens'
-
 /**
- * M6 (milestones/M6.md): content.ts is the thin content shell — it builds
- * the FeatureContext services, boots the feature host over the VEXEL_FEATURES
- * registry and owns exactly two runtime concerns: the M5 health mirror and
- * the M2 reload notice. Which features run, in which order, behind which
- * kill switches, lives in features/registry.ts and features/host.ts (M6
- * acceptance: "content.ts contains no feature-specific logic").
+ * M11 (milestones/M11.md) — the content entry is a ~3 kB loader.
+ *
+ * M11.md scope line pinned here (quoted verbatim):
+ *   "Switch the content entry to a ~3 kB loader (classic script) that runs
+ *   `detect()` and then `import()`s chunks from `web_accessible_resources`
+ *   (MV3-compliant, no remote code)."
+ *
+ * Acceptance criterion (quoted verbatim):
+ *   "On a non-AI-Mode Google search page the extension injects ≤ 3 kB,
+ *   creates 0 DOM nodes and 0 listeners."
+ *
+ * Contract, enforced by test/unit/content-bundle-diet.test.ts and
+ * test/unit/loader-activation.test.ts:
+ * - the loader has ZERO static imports: the manifest registers it as a
+ *   CLASSIC script (`"js": ["content.js"]`), and a classic script cannot
+ *   execute a static `import` statement — Rollup factoring even one shared
+ *   helper into a chunk would crash the loader at `document_start`. The
+ *   URL gate below therefore carries its own copy of the M7 rule
+ *   (`udm=50` / `atvm=1` on `/search`); the canonical predicate lives in
+ *   `features/ai-mode-url.ts` and BOTH implementations are pinned by the
+ *   same test cases (here and in google-ai-mode-adapter.test.ts), so drift
+ *   between them fails a suite.
+ * - no DOM APIs at all: a dormant page accumulates 0 nodes and 0 listeners
+ *   because the loader cannot create either;
+ * - on an AI Mode conversation the loader dynamically imports `boot.js`
+ *   (an ESM entry emitted next to this script and exposed via
+ *   `web_accessible_resources` in manifest.json — no remote code,
+ *   MV3-compliant). `boot.ts` is the pre-M11 content body.
  */
 
-let reloadNoticeShown = false
+/**
+ * The activation gate: pure, exported for the loader bench and the
+ * loader-activation tests. Same rule as the M7 adapter's
+ * `detectAiModeFromUrl` and features/ai-mode-url.ts (see the duplication
+ * note above), evaluated from the URL the browser already parsed — no host
+ * page markup, no obfuscated classes.
+ */
+export function shouldBootAiMode(href: string): boolean {
+  try {
+    if (!href) return false
+    const url = new URL(href)
+    if (!url.pathname.startsWith('/search')) return false
+    return url.searchParams.get('udm') === '50' || url.searchParams.get('atvm') === '1'
+  } catch {
+    return false
+  }
+}
 
-function showReloadNotice(): void {
-  if (reloadNoticeShown) return
-  reloadNoticeShown = true
-  const target = document.body || document.documentElement
-  if (!target) return
-  const notice = document.createElement('div')
-  notice.dataset.vexelUi = 'true'
-  notice.setAttribute('role', 'status')
-  notice.textContent = t`Vexel was updated — reload the page to re-enable it.`
-  Object.assign(notice.style, {
-    position: 'fixed',
-    bottom: '22px',
-    right: '22px',
-    maxWidth: 'min(420px, calc(100vw - 44px))',
-    backgroundColor: UI_COLORS.surface,
-    color: UI_COLORS.text,
-    border: '1px solid ' + UI_COLORS.border,
-    padding: '10px 14px',
-    borderRadius: UI_RADII.pill,
-    fontSize: '12.5px',
-    fontWeight: '500',
-    fontFamily: UI_FONT_SANS,
-    boxShadow: UI_SHADOWS.floating,
-    zIndex: '2147483647',
-    opacity: '0',
-    transform: 'translateY(8px) scale(0.97)',
+/**
+ * Resolve the boot chunk URL through the extension origin. Returns null in
+ * non-extension contexts (tests, plain Node) — the loader then stays
+ * dormant. `chrome.runtime.getURL` is the only way a classic content script
+ * can build a URL the module system will resolve against the extension
+ * origin (page-relative specifiers resolve against the HOST page).
+ */
+export function resolveBootUrl(): string | null {
+  try {
+    if (typeof chrome === 'undefined') return null
+    const getURL = chrome.runtime?.getURL
+    return typeof getURL === 'function' ? getURL('boot.js') : null
+  } catch {
+    return null
+  }
+}
+
+const bootUrl = resolveBootUrl()
+const href = typeof location !== 'undefined' ? location.href : ''
+
+if (bootUrl !== null && shouldBootAiMode(href)) {
+  import(bootUrl).catch((err: unknown) => {
+    // The boot chunk failed (extension reload race, corrupted cache): the
+    // page stays untouched — a reload re-runs the gate.
+    console.warn('vexel: boot chunk failed to load', err)
   })
-  target.append(notice)
-  animate(
-    notice,
-    { opacity: 1, y: 0, scale: 1 },
-    { type: 'spring', stiffness: 520, damping: 34, mass: 0.7 }
-  )
-}
-
-const scheduleBackground = (fn: () => void): void => {
-  const sched = (
-    globalThis as unknown as {
-      scheduler?: { postTask?: (cb: () => void, opts?: { priority?: string }) => void }
-    }
-  ).scheduler
-  if (typeof sched?.postTask === 'function') {
-    sched.postTask(fn, { priority: 'background' })
-  } else if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(fn, { timeout: 300 })
-  } else {
-    window.setTimeout(fn, 120)
-  }
-}
-
-/**
- * M5 (milestones/M5.md): the structured logger + health mirror publish the
- * degraded state for the popup indicator; the logger's level comes from
- * `advanced.debugLogging`.
- */
-const logger = createLogger({
-  getLevel: () => (getSettingsController().snapshot().advanced.debugLogging ? 'debug' : 'warn'),
-})
-
-/**
- * M6 (milestones/M6.md): the FeatureContext services — `settings`, `log`,
- * `rpc`, `adapter`, `scheduler`, `ui`. The `adapter` slot is filled by the
- * M7 site adapter (adapters/google-ai-mode); until one registers, features
- * fall back to generic DOM behavior.
- */
-// M7 (milestones/M7.md): the google-ai-mode adapter is the ONLY code that
-// knows the site DOM. It backs the feature `when` predicates (AI-Mode-only
-// activation) and the health mirror reads its anchor report.
-// M9 (milestones/M9.md): the adapter's turn-state decision log rides the M5
-// logger (debug-level) so false streaming positives are diagnosable from the
-// diagnostics bundle.
-const adapter = createGoogleAiModeAdapter({ logger })
-setActiveAdapter(adapter)
-
-const ctx: FeatureContext = {
-  settings: getSettingsController(),
-  log: logger,
-  rpc,
-  adapter,
-  scheduler: scheduleBackground,
-  ui: { showToast },
-}
-
-const host = createFeatureHost({
-  features: VEXEL_FEATURES,
-  ctx,
-  url: () => (typeof window !== 'undefined' ? (window.location?.href ?? '') : ''),
-})
-
-/**
- * M2 (milestones/M2.md): on CONTEXT_INVALIDATED the host disposes every
- * booted feature in reverse order (BUG-23: no orphaned content script) and
- * the M5 health mirror stops mirroring.
- */
-let activeHealthMirror: ReturnType<typeof createHealthMirror> | null = null
-
-onContextInvalidated(() => {
-  host.dispose()
-  adapter.dispose()
-  if (activeHealthMirror) {
-    activeHealthMirror.dispose()
-    activeHealthMirror = null
-  }
-  showReloadNotice()
-})
-
-if (window === window.top) {
-  initLocaleSync()
-  // M4: the settings snapshot must exist before features read it; the async
-  // load applies stored values to subscribers the moment it resolves.
-  initLiveSettings()
-  // M5: publish degraded features + crash counters + the redacted log tail
-  // so the popup can show "N features degraded" and copy diagnostics.
-  activeHealthMirror = createHealthMirror({
-    logger,
-    guard: host.guard,
-    area: getVexelStores().areas.local,
-  })
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => host.boot(), { once: true })
-  } else {
-    host.boot()
-  }
 }
