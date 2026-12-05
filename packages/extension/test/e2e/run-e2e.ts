@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { type ChildProcess, spawn } from 'node:child_process'
+import { randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -7,6 +8,11 @@ import { type BrowserContext, chromium } from 'playwright'
 
 const extPath = path.resolve('packages/extension/dist')
 assert.ok(fs.existsSync(path.join(extPath, 'manifest.json')), 'Extension must be built before E2E')
+
+// M0.1: the bridge refuses unauthenticated requests, so the e2e generates a
+// one-off credential, hands it to the bridge via VEXEL_BRIDGE_TOKEN and pairs
+// the extension through the real popup UI (Stage 0 below).
+const BRIDGE_TOKEN = randomBytes(32).toString('base64url')
 
 const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-e2e-profile-'))
 const workspaceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-e2e-ws-'))
@@ -23,7 +29,12 @@ try {
   {
     let stderrBuf = ''
     bridgeProc = spawn(process.execPath, ['packages/bridge/src/server.ts'], {
-      env: { ...process.env, VEXEL_PORT: '49152', VEXEL_ROOT_DIR: workspaceDir },
+      env: {
+        ...process.env,
+        VEXEL_PORT: '49152',
+        VEXEL_ROOT_DIR: workspaceDir,
+        VEXEL_BRIDGE_TOKEN: BRIDGE_TOKEN,
+      },
       stdio: ['ignore', 'pipe', 'pipe'],
     })
     bridgeProc.stderr?.on('data', (c: Buffer) => {
@@ -51,6 +62,29 @@ try {
   })
   const t0 = Date.now()
   const logStep = (msg: string) => console.log(`[e2e +${Date.now() - t0}ms] ${msg}`)
+
+  {
+    // Stage 0 (M0.1): pair the extension with the hardened bridge through
+    // the real popup UI — token storage, Authorization header and the
+    // unauthenticated /health probe are all exercised here.
+    let sw = context.serviceWorkers().find((w) => w.url().startsWith('chrome-extension://'))
+    if (!sw) sw = await context.waitForEvent('serviceworker', { timeout: 8000 })
+    const extId = new URL(sw.url()).host
+    logStep(`Extension service worker ready (${extId})`)
+    const popupPage = await context.newPage()
+    await popupPage.goto(`chrome-extension://${extId}/popup.html`, {
+      waitUntil: 'domcontentloaded',
+    })
+    await popupPage.locator('#pair-row.visible').waitFor({ timeout: 5000 })
+    await popupPage.locator('#pair-input').fill(BRIDGE_TOKEN)
+    await popupPage.locator('#pair-btn').click()
+    await popupPage
+      .locator('#bridge-title')
+      .filter({ hasText: /Local Bridge Connected/ })
+      .waitFor({ timeout: 5000 })
+    logStep('Bridge paired via popup (health probe green)')
+    await popupPage.close()
+  }
 
   const HOME_HTML = [
     '<!doctype html>',
