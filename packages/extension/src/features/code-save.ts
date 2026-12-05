@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro'
 import '../i18n'
+import { rpc } from '@vexel/protocol'
 import { browseLocalFs, writeLocalFsFile } from './local-fs'
 import { animate } from 'motion'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
@@ -135,7 +136,7 @@ function inferSuggestedPath(
   return withFolder(baseName)
 }
 
-export function initCodeSave(showToast: (msg: string) => void): void {
+export function initCodeSave(showToast: (msg: string) => void): () => void {
   const mountSaveButton = (container: HTMLElement) => {
     if (container.getAttribute('data-vexel-save') === 'true') return
     if (container.closest('[data-vexel-repaired-followup]')) return
@@ -547,9 +548,11 @@ export function initCodeSave(showToast: (msg: string) => void): void {
             filterAndShowAc(cachedDirEntries, partial)
             return
           }
-          chrome.runtime.sendMessage({ type: 'BROWSE_DIR', dir, query: '' }, async (res) => {
-            const lastErr = chrome.runtime.lastError?.message
-            if (lastErr || !res?.ok) {
+          void rpc('fs.browse', { dir, query: '' }).then(async (rpcRes) => {
+            const res = rpcRes.ok
+              ? ({ ok: true, data: rpcRes.value } as const)
+              : ({ ok: false } as const)
+            if (!res.ok) {
               const local = await browseLocalFs(dir, '', false)
               if (local.ok && local.entries) {
                 lastQueriedDir = dir
@@ -594,7 +597,7 @@ export function initCodeSave(showToast: (msg: string) => void): void {
               acList.appendChild(infoRow)
               return
             }
-            const list = res?.data?.entries || res?.data?.items || []
+            const list = res?.data?.entries || []
             lastQueriedDir = dir
             cachedDirEntries = list
             filterAndShowAc(cachedDirEntries, partial)
@@ -680,31 +683,33 @@ export function initCodeSave(showToast: (msg: string) => void): void {
         saveBtn.disabled = true
         saveBtn.textContent = t`Saving...`
         const fileBody = codeEl.textContent || ''
-        chrome.runtime.sendMessage(
-          { type: 'WRITE_FILE', relPath, content: fileBody },
-          async (res) => {
-            if (!res?.ok || !res.data?.ok) {
-              const localRes = await writeLocalFsFile(relPath, fileBody)
-              if (!localRes.ok) {
-                saveBtn.disabled = false
-                saveBtn.textContent = t`Save`
-                showToast(localRes.error || res?.data?.error || t`Failed to write file`)
-                return
-              }
-              saveBtn.style.backgroundColor = '#137333'
-              saveBtn.textContent = t`Saved ✓`
-              const localBytes = localRes.bytes ?? 0
-              showToast(t`Saved locally: ${relPath} (${localBytes} B)`)
-              window.setTimeout(() => closeDrawer(), 420)
+        void rpc('fs.write', { relPath, content: fileBody }).then(async (rpcRes) => {
+          const res = rpcRes.ok
+            ? ({ ok: true, data: rpcRes.value } as const)
+            : ({ ok: false } as const)
+          if (!res.ok || !res.data?.ok) {
+            const localRes = await writeLocalFsFile(relPath, fileBody)
+            if (!localRes.ok) {
+              saveBtn.disabled = false
+              saveBtn.textContent = t`Save`
+              showToast(
+                localRes.error || (res.ok ? res.data?.error : undefined) || t`Failed to write file`
+              )
               return
             }
             saveBtn.style.backgroundColor = '#137333'
             saveBtn.textContent = t`Saved ✓`
-            const remoteBytes = res.data.bytes ?? 0
-            showToast(t`Saved ${relPath} (${remoteBytes} B)`)
+            const localBytes = localRes.bytes ?? 0
+            showToast(t`Saved locally: ${relPath} (${localBytes} B)`)
             window.setTimeout(() => closeDrawer(), 420)
+            return
           }
-        )
+          saveBtn.style.backgroundColor = '#137333'
+          saveBtn.textContent = t`Saved ✓`
+          const remoteBytes = res.data.bytes ?? 0
+          showToast(t`Saved ${relPath} (${remoteBytes} B)`)
+          window.setTimeout(() => closeDrawer(), 420)
+        })
       }
       saveBtn.addEventListener('click', (e) => {
         e.preventDefault()
@@ -845,4 +850,9 @@ export function initCodeSave(showToast: (msg: string) => void): void {
 
   document.addEventListener('pointerover', handleCodeHoverOrFocus, { capture: true, passive: true })
   document.addEventListener('focusin', handleCodeHoverOrFocus, { capture: true, passive: true })
+  // M2 dispose() contract: drop the global hover/focus wiring.
+  return () => {
+    document.removeEventListener('pointerover', handleCodeHoverOrFocus, true)
+    document.removeEventListener('focusin', handleCodeHoverOrFocus, true)
+  }
 }
