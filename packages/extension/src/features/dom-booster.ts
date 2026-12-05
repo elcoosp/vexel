@@ -1,5 +1,6 @@
-import { initInstantThreadCache } from './instant-preview'
+import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import {
+  clearRepruneHook,
   isPrunedTurn,
   registerPrunedTurn,
   restoreAllPrunedTurns,
@@ -9,8 +10,10 @@ import {
 import { getSettingsSnapshot, subscribeToSettings } from '../settings/store'
 const DEFAULT_ESTIMATED_HEIGHT = 480
 
-function injectInstantVirtualizationCSS(): void {
-  if (document.getElementById('vexel-fast-load-css')) return
+function injectInstantVirtualizationCSS(): HTMLElement {
+  if (document.getElementById('vexel-fast-load-css')) {
+    return document.getElementById('vexel-fast-load-css') as HTMLElement
+  }
   const style = document.createElement('style')
   style.id = 'vexel-fast-load-css'
   style.textContent = `
@@ -20,34 +23,35 @@ function injectInstantVirtualizationCSS(): void {
       animation-duration: 0.001ms !important;
       transition-duration: 0.001ms !important;
     }
-    html.vexel-booting [data-scope-id="turn"]:not(:last-of-type),
-    html.vexel-resizing [data-scope-id="turn"]:not(:nth-last-of-type(-n+2)) {
+    html.vexel-booting ${A.turnRoot}:not(:last-of-type),
+    html.vexel-resizing ${A.turnRoot}:not(:nth-last-of-type(-n+2)) {
       content-visibility: hidden !important;
       contain-intrinsic-size: auto 480px;
       contain: strict !important;
     }
-    [data-scope-id="turn"]:not(:nth-last-of-type(-n+2)) {
+    ${A.turnRoot}:not(:nth-last-of-type(-n+2)) {
       content-visibility: auto;
       contain-intrinsic-size: auto ${DEFAULT_ESTIMATED_HEIGHT}px;
       contain: layout style paint;
     }
-    [data-scope-id="turn"][data-last-turn="true"],
-    [data-scope-id="turn"]:nth-last-of-type(-n+3),
+    ${A.turnLast},
+    ${A.turnRoot}:nth-last-of-type(-n+3),
     .vexel-active-turn {
       content-visibility: visible !important;
       contain: none !important;
     }
   `
   ;(document.head || document.documentElement).appendChild(style)
+  return style
 }
 
 export function scrollToLastUserPrompt(smooth = false): boolean {
   const lastTurn =
-    document.querySelector<HTMLElement>('[data-scope-id="turn"][data-last-turn="true"]') ||
-    Array.from(document.querySelectorAll<HTMLElement>('[data-scope-id="turn"]')).pop() ||
+    document.querySelector<HTMLElement>(A.turnLast) ||
+    Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot)).pop() ||
     null
   if (!lastTurn) return false
-  const target = lastTurn.querySelector<HTMLElement>('[jsname="eFVkfb"]') || lastTurn
+  const target = lastTurn.querySelector<HTMLElement>(A.userPromptWrapper) || lastTurn
   target.style.scrollMarginTop = '92px'
   target.scrollIntoView({
     behavior: smooth ? 'smooth' : 'instant',
@@ -58,7 +62,7 @@ export function scrollToLastUserPrompt(smooth = false): boolean {
 
 export function initDomBooster(): () => void {
   document.documentElement.classList.add('vexel-booting')
-  injectInstantVirtualizationCSS()
+  const virtualizationStyle = injectInstantVirtualizationCSS()
 
   const clearBooting = () => {
     document.documentElement.classList.remove('vexel-booting')
@@ -84,16 +88,18 @@ export function initDomBooster(): () => void {
   // Native Blink event: batch height reads then style writes in one rAF to prevent resize layout thrashing
   const pendingTurns = new Set<HTMLElement>()
   let measureScheduled = false
+  let measureRaf = 0
   const handleCvStateChange = (ev: Event) => {
     const target = ev.target as HTMLElement | null
-    if (!target || target.getAttribute('data-scope-id') !== 'turn') return
+    if (!target || target.getAttribute(A.scopeIdAttr) !== A.scopeIdTurnValue) return
     const skipped = (ev as Event & { skipped?: boolean }).skipped
     if (!skipped) {
       pendingTurns.add(target)
       if (!measureScheduled) {
         measureScheduled = true
-        window.requestAnimationFrame(() => {
+        measureRaf = window.requestAnimationFrame(() => {
           measureScheduled = false
+          measureRaf = 0
           const updates: Array<[HTMLElement, number]> = []
           for (const el of pendingTurns) {
             if (!el.isConnected) continue
@@ -152,6 +158,10 @@ export function initDomBooster(): () => void {
   const handleAutoScrollKeydown = (e: KeyboardEvent): void => {
     if (CANCEL_KEYS.has(e.key)) cancelAutoScroll()
   }
+  // M6 (leak harness): the once-listeners must be removable even if no event
+  // ever fires before dispose — a pending `{ once: true }` listener is a leak
+  // like any other.
+  const autoScrollCancelers: Array<() => void> = []
 
   const runInitialAutoScroll = () => {
     autoScrollActive = true
@@ -159,10 +169,16 @@ export function initDomBooster(): () => void {
     window.addEventListener('touchstart', cancelAutoScroll, { passive: true, once: true })
     window.addEventListener('pointerdown', cancelAutoScroll, { passive: true, once: true })
     window.addEventListener('keydown', handleAutoScrollKeydown, { once: true })
+    autoScrollCancelers.push(
+      () => window.removeEventListener('wheel', cancelAutoScroll, { capture: false }),
+      () => window.removeEventListener('touchstart', cancelAutoScroll, { capture: false }),
+      () => window.removeEventListener('pointerdown', cancelAutoScroll, { capture: false }),
+      () => window.removeEventListener('keydown', handleAutoScrollKeydown, { capture: false })
+    )
 
     autoScrollTimer = window.setTimeout(() => {
       if (!autoScrollActive) return
-      const turns = document.querySelectorAll('[data-scope-id="turn"]')
+      const turns = document.querySelectorAll(A.turnRoot)
       if (turns.length >= 2) {
         scrollToLastUserPrompt(false)
       }
@@ -215,7 +231,7 @@ export function initDomBooster(): () => void {
     const virtualization = getSettingsSnapshot().virtualization
     if (!virtualization.enabled) return
     const keepRecent = Math.max(2, virtualization.keepRecentTurns)
-    const turns = Array.from(document.querySelectorAll<HTMLElement>('[data-scope-id="turn"]'))
+    const turns = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
     // Prune only well above the keep-N line (keep + 4 headroom; the default
     // 8 + 4 preserves the historical ">12 turns" threshold).
     if (turns.length <= keepRecent + 4) return
@@ -241,7 +257,7 @@ export function initDomBooster(): () => void {
   const pruneOldTurns = () => runPrunePass(true)
 
   // BUG-09 (M0.3): extraction paths re-prune through this hook (and
-  // pruneOldTurnsNow) to reclaim restored turns after reading the thread.
+  // pruneOldTurnsNow) to reclaim restored turns after reading the full thread.
   setRepruneHook(() => runPrunePass(false))
   activePrunePass = () => runPrunePass(false)
 
@@ -267,10 +283,8 @@ export function initDomBooster(): () => void {
   const handlePruneRenderComplete = (): void => {
     window.setTimeout(pruneOldTurns, 400)
   }
-  document.addEventListener('aimRenderComplete', handlePruneRenderComplete, true)
+  document.addEventListener(A.renderCompleteEvent, handlePruneRenderComplete, true)
   const pruneTimer = window.setTimeout(pruneOldTurns, 2600)
-
-  initInstantThreadCache()
 
   // M2 dispose() contract: disconnect the pruning observer and drop globals.
   return () => {
@@ -279,6 +293,15 @@ export function initDomBooster(): () => void {
     window.clearTimeout(pruneTimer)
     window.clearTimeout(autoScrollTimer)
     cancelAutoScroll()
+    // M6 (leak harness): every pending once-listener and the batched rAF
+    // have a teardown — the 50-cycle harness counts them like any listener.
+    for (const cancel of autoScrollCancelers) cancel()
+    autoScrollCancelers.length = 0
+    if (measureRaf) {
+      window.cancelAnimationFrame(measureRaf)
+      measureRaf = 0
+      measureScheduled = false
+    }
     window.removeEventListener('keydown', handleAutoScrollKeydown)
     for (const evt of ['wheel', 'touchstart', 'scroll'] as const) {
       window.removeEventListener(evt, clearBooting, { capture: true })
@@ -287,8 +310,12 @@ export function initDomBooster(): () => void {
     unsubscribeSettings()
     document.removeEventListener('contentvisibilityautostatechange', handleCvStateChange, true)
     window.removeEventListener('keydown', handleBoosterKeydown)
-    document.removeEventListener('aimRenderComplete', handlePruneRenderComplete, true)
+    document.removeEventListener(A.renderCompleteEvent, handlePruneRenderComplete, true)
+    clearRepruneHook()
     activePrunePass = null
+    // M6 (leak harness): the injected <style> is feature-owned — dispose
+    // removes it (M6 acceptance: no leftover [data-vexel-ui]/feature nodes).
+    virtualizationStyle.remove()
     document.documentElement.classList.remove('vexel-booting')
     document.documentElement.classList.remove('vexel-resizing')
   }
