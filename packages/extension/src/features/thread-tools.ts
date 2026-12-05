@@ -1,3 +1,4 @@
+import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
 import '../i18n'
@@ -17,25 +18,18 @@ function getUserTurnElements(): HTMLElement[] {
   const seen = new Set<HTMLElement>()
   const results: HTMLElement[] = []
 
-  const turnBlocks = document.querySelectorAll<HTMLElement>(
-    '.CKgc1d[data-scope-id="turn"], [jsname="CS7uPe"], [data-turn-id]'
-  )
+  const turnBlocks = document.querySelectorAll<HTMLElement>(A.turnRootScan)
 
   for (let i = 0; i < turnBlocks.length; i++) {
     const block = turnBlocks[i]
-    const userEl =
-      block.querySelector<HTMLElement>(
-        '[jsname="eFVkfb"], .VndcI.veK2kb, .tbIZh.Odbbif, [data-user-query], .ryAKYc'
-      ) || null
+    const userEl = block.querySelector<HTMLElement>(A.userPromptExtended) || null
     if (userEl && !seen.has(userEl)) {
       seen.add(userEl)
       results.push(userEl)
     }
   }
 
-  const standalone = document.querySelectorAll<HTMLElement>(
-    '[jsname="eFVkfb"], .VndcI.veK2kb, .tbIZh.Odbbif, [data-user-query]'
-  )
+  const standalone = document.querySelectorAll<HTMLElement>(A.userPromptStandalone)
   for (let i = 0; i < standalone.length; i++) {
     const el = standalone[i]
     if (seen.has(el)) continue
@@ -57,14 +51,11 @@ function getUserTurnElements(): HTMLElement[] {
 
 function extractTurns(): ThreadTurn[] {
   const turns: ThreadTurn[] = []
-  const turnBlocks = Array.from(
-    document.querySelectorAll<HTMLElement>('.CKgc1d[data-scope-id="turn"], [jsname="CS7uPe"]')
-  )
+  const turnBlocks = Array.from(document.querySelectorAll<HTMLElement>(A.turnRootFallback))
 
   if (turnBlocks.length > 0) {
     for (const block of turnBlocks) {
-      const userEl =
-        block.querySelector<HTMLElement>('[jsname="eFVkfb"], .VndcI.veK2kb, .tbIZh.Odbbif') || null
+      const userEl = block.querySelector<HTMLElement>(A.userPromptPrimary) || null
       if (userEl) {
         const userText = (userEl.textContent || '').replace(/\s+/g, ' ').trim()
         if (userText) {
@@ -77,7 +68,7 @@ function extractTurns(): ThreadTurn[] {
         }
       }
 
-      const aiEl = block.querySelector<HTMLElement>('[data-subtree="aimc"]') || null
+      const aiEl = block.querySelector<HTMLElement>(A.answerBody) || null
       if (aiEl) {
         const aiText = (aiEl.textContent || '').replace(/\s+/g, ' ').trim()
         if (aiText) {
@@ -112,23 +103,21 @@ const BT1 = String.fromCharCode(96)
 
 function extractUserAttachments(turnBlock: HTMLElement): string[] {
   const names: string[] = []
-  turnBlock
-    .querySelectorAll<HTMLElement>('[data-sn-container] [role="listitem"]')
-    .forEach((item) => {
-      const leaf = item.firstElementChild as HTMLElement | null
-      const label = (leaf?.textContent || '').trim()
-      if (label && label.length < 120 && !names.includes(label)) {
-        names.push(label)
-      }
-    })
+  turnBlock.querySelectorAll<HTMLElement>(A.attachmentsList).forEach((item) => {
+    const leaf = item.firstElementChild as HTMLElement | null
+    const label = (leaf?.textContent || '').trim()
+    if (label && label.length < 120 && !names.includes(label)) {
+      names.push(label)
+    }
+  })
   return names
 }
 
 function elementToMarkdown(root: HTMLElement, role: 'user' | 'assistant'): string {
   if (role === 'user') {
-    const turnContainer = root.closest<HTMLElement>('[data-scope-id="turn"]')
+    const turnContainer = root.closest<HTMLElement>(A.turnRoot)
     const attachments = turnContainer ? extractUserAttachments(turnContainer) : []
-    const textEl = root.querySelector<HTMLElement>('[jsname="y5v2y"]') || root
+    const textEl = root.querySelector<HTMLElement>(A.userText) || root
     const body = (textEl.innerText || textEl.textContent || '').trim()
     if (attachments.length > 0) {
       return '> Attachments: ' + attachments.map((a) => BT1 + a + BT1).join(', ') + '\n\n' + body
@@ -136,18 +125,18 @@ function elementToMarkdown(root: HTMLElement, role: 'user' | 'assistant'): strin
     return body
   }
 
-  const mainCol = root.querySelector<HTMLElement>('[data-container-id="main-col"]') || root
+  const mainCol = root.querySelector<HTMLElement>(A.mainCol) || root
   const clone = mainCol.cloneNode(true) as HTMLElement
 
   // Strip non-content UI using semantic/ARIA attributes only (zero generated class names)
   clone
     .querySelectorAll(
       [
-        '[data-ignore-copy]',
-        '[data-xid="Gd7Hsc"]',
+        A.exportIgnore,
+        A.exportFeedback,
         '[style*="display: none"]',
         '[style*="display:none"]',
-        '[data-container-id="rhs-col"]',
+        A.rhsCol,
         '[data-vexel-ui]',
         '[aria-live]',
         '[aria-hidden="true"]',
@@ -185,7 +174,7 @@ function elementToMarkdown(root: HTMLElement, role: 'user' | 'assistant'): strin
     let card: HTMLElement = pre
     let curr: HTMLElement | null = pre.parentElement
     while (curr && curr !== clone) {
-      if (curr.querySelectorAll('pre').length === 1 && curr.hasAttribute('data-hveid')) {
+      if (curr.querySelectorAll('pre').length === 1 && curr.hasAttribute(A.codeCardContainerAttr)) {
         card = curr
         break
       }
@@ -279,7 +268,7 @@ function elementToMarkdown(root: HTMLElement, role: 'user' | 'assistant'): strin
     })
 
   // 9. Paragraph blocks
-  clone.querySelectorAll('p, div[data-hveid]').forEach((p) => {
+  clone.querySelectorAll(A.exportParagraph).forEach((p) => {
     if (p.querySelector('ul, ol, hr, [role="heading"]')) return
     const txt = (p.textContent || '').trim()
     if (txt) p.replaceWith(document.createTextNode('\n\n' + txt + '\n\n'))
@@ -542,7 +531,7 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
     const dot = document.createElement('div')
     dot.className = 'tick'
     wrap.appendChild(dot)
-    const turnRoot = (el.closest('.CKgc1d') || el) as HTMLElement
+    const turnRoot = (el.closest(A.turnRootClass) || el) as HTMLElement
     turnEntries.push({ wrap, target: turnRoot })
     const badgeLabel = '#' + (idx + 1)
     wrap.addEventListener('pointerenter', () => {
@@ -663,9 +652,9 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
   const handleTocClick = (ev: MouseEvent): void => {
     const target = ev.target as HTMLElement | null
     if (
-      target?.closest(
-        '[data-xid="aim-mars-input-plate"] button, form button, [aria-label*="Envoyer"], [aria-label*="Send"]'
-      )
+      // M7 locale-neutral: the send control is found structurally (plate
+      // or composer form) — never via localized aria-label text.
+      target?.closest(`${A.composerPlate} button, ${A.searchForm} button`)
     ) {
       scheduleSyncBurst(Array(150, 550, 1400, 2700))
     }
@@ -702,5 +691,8 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
     for (const id of burstTimers) window.clearTimeout(id)
     for (const id of refreshTimers) window.clearTimeout(id)
     rail.remove()
+    // M6 (leak harness): the shadow host itself must leave the document —
+    // removing only the inner rail left an empty `#vexel-toc-host` behind.
+    host.remove()
   }
 }
