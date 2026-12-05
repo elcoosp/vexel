@@ -24,3 +24,12 @@ node examples/protocol-rpc.mts
   port: legacy v0.3.x migration, atomic read-modify-write under the per-key
   lock, the byte budget refusing an oversized write with the typed
   `quota-exceeded` error, and the export/import bundle.
+- `settings.mts` — the M4 typed settings system: defaults derived from the
+  replaced constants, precise validation errors on an invalid import, the
+  managed-policy overlay (`chrome.storage.managed`), the import diff
+  preview, and live propagation to subscribers.
+- `diagnostics.mts` — the M5 developer-telemetry stack: a leveled logger
+  with an in-memory ring buffer that redacts paths/prompts at capture, the
+  feature guard that auto-disables a crashing feature after 3 faults in
+  60 s, and the sanitized diagnostics bundle the popup reviews before
+  copying (canaries prove nothing survives).
