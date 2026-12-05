@@ -4,6 +4,7 @@ import { t } from '@lingui/core/macro'
 import '../i18n'
 import { animate } from 'motion'
 import { withTurnsRestored } from './pruned-turns'
+import { maxBacktickRun } from '@vexel/core'
 
 interface ThreadTurn {
   index: number
@@ -11,8 +12,6 @@ interface ThreadTurn {
   role: 'user' | 'assistant'
   preview: string
 }
-
-const BT3 = String.fromCharCode(96, 96, 96)
 
 function getUserTurnElements(): HTMLElement[] {
   const seen = new Set<HTMLElement>()
@@ -192,7 +191,10 @@ function elementToMarkdown(root: HTMLElement, role: 'user' | 'assistant'): strin
       }
     }
 
-    const fence = codeText.includes(BT3) ? BT3 + BT1 : BT3
+    // BUG-13 (M0): the fence must outgrow any backtick run inside the code —
+    // the fixed 3/4-backtick choice corrupted exports of files that contain
+    // longer runs. Same rule as core/pack's collision-safe fence.
+    const fence = '`'.repeat(Math.max(3, maxBacktickRun(codeText) + 1))
     card.replaceWith(
       document.createTextNode('\n\n' + fence + lang + '\n' + codeText + '\n' + fence + '\n\n')
     )
