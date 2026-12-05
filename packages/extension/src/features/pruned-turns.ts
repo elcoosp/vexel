@@ -105,3 +105,12 @@ let repruneHook: (() => void) | null = null
 export function setRepruneHook(hook: () => void): void {
   repruneHook = hook
 }
+
+/**
+ * M6 (leak harness): the hook holds a closure over the booster's per-init
+ * state — dispose must drop it or each boot/dispose cycle would leave the
+ * stale closure pinned between cycles.
+ */
+export function clearRepruneHook(): void {
+  repruneHook = null
+}
