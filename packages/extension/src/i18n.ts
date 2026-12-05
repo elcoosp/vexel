@@ -6,9 +6,20 @@ import { messages as deMessages } from './locales/de/messages.po'
 import { messages as ptBRMessages } from './locales/pt-BR/messages.po'
 import { messages as jaMessages } from './locales/ja/messages.po'
 import { messages as zhCNMessages } from './locales/zh-CN/messages.po'
+import { messages as zhTWMessages } from './locales/zh-TW/messages.po'
 import { messages as koMessages } from './locales/ko/messages.po'
 
-export const SUPPORTED_LOCALES = ['en', 'fr', 'es', 'de', 'pt-BR', 'ja', 'zh-CN', 'ko'] as const
+export const SUPPORTED_LOCALES = [
+  'en',
+  'fr',
+  'es',
+  'de',
+  'pt-BR',
+  'ja',
+  'zh-CN',
+  'zh-TW',
+  'ko',
+] as const
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]
 export const LOCALE_STORAGE_KEY = 'vexel:locale'
 
@@ -20,9 +31,17 @@ i18n.load({
   'pt-BR': ptBRMessages,
   ja: jaMessages,
   'zh-CN': zhCNMessages,
+  'zh-TW': zhTWMessages,
   ko: koMessages,
 })
 
+/**
+ * BUG-32 (M0.3): locale matching follows SCRIPT, not two-letter prefix
+ * shortcuts. `zh-TW`/`zh-HK`/`zh-Hant` users were force-fed Simplified
+ * Chinese (the wrong script); a full Traditional catalog now exists. `pt-*`
+ * falls back by script to pt-BR (same Latin script, same language) until the
+ * M173 localization platform adds a dedicated pt-PT catalog.
+ */
 export function normalizeLocale(raw: string | null | undefined): SupportedLocale | null {
   if (!raw || raw === 'auto') return null
   const l = raw.toLowerCase().replace('_', '-')
@@ -31,7 +50,10 @@ export function normalizeLocale(raw: string | null | undefined): SupportedLocale
   if (l.startsWith('de')) return 'de'
   if (l.startsWith('pt')) return 'pt-BR'
   if (l.startsWith('ja')) return 'ja'
-  if (l.startsWith('zh')) return 'zh-CN'
+  if (l.startsWith('zh')) {
+    if (/-hant|-tw|-hk|-mo\b/.test(l)) return 'zh-TW'
+    return 'zh-CN'
+  }
   if (l.startsWith('ko')) return 'ko'
   if (l.startsWith('en')) return 'en'
   return null
