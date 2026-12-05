@@ -1,0 +1,46 @@
+# Vexel settings reference
+
+Generated from `packages/extension/src/settings/schema.ts` — do not edit by hand.
+Every user-tunable constant has a setting, a default and a doc line (M4.md).
+
+| Path | Type | Default | Description | Since | Stability |
+|---|---|---|---|---|---|
+## general
+
+| `general.language` | enum: auto \| en \| fr \| es \| de \| pt-BR \| ja \| zh-CN \| zh-TW \| ko | `"auto"` | UI language: Auto follows the browser, or pin one of the Vexel locales. | 0.4.0 | stable |
+| `general.theme` | enum: system \| light \| dark | `"system"` | Theme preference; applied by the design system as themes ship (M29). | 0.4.0 | experimental |
+
+## input
+
+| `input.pasteThreshold` | number 500–200000 | `8000` | Pastes longer than this become .txt attachments instead of text (replaces MAX_SAFE_LENGTH). | 0.4.0 | stable |
+| `input.triggerCharacters` | string | `"/@"` | Characters that open the palette: first = command trigger, optional second = file trigger. | 0.4.0 | stable |
+| `input.triggerMode` | enum: newline-slash \| anywhere \| off | `"newline-slash"` | When triggers fire: newline-slash (BUG-19), anywhere (pre-0.3.1 rule), or off to disable. | 0.4.0 | stable |
+
+## context
+
+| `context.honorIgnore` | boolean | `true` | Respect .gitignore and ignore rules when packing workspace context (M43). | 0.4.0 | experimental |
+| `context.tokenBudget` | number 1000–500000 | `60000` | Token budget the context packer aims for when assembling @file context (M43). | 0.4.0 | experimental |
+
+## repair
+
+| `repair.enabled` | boolean | `true` | Repair truncated or broken code blocks while answers stream. | 0.4.0 | stable |
+| `repair.autoFormat` | boolean | `true` | Run the native formatter on repaired code before rendering it. | 0.4.0 | stable |
+| `repair.scanIntervalMs` | number 150–10000 | `900` | Idle scan interval for the repair engine in milliseconds (replaces 900 ms). | 0.4.0 | stable |
+
+## virtualization
+
+| `virtualization.enabled` | boolean | `true` | Prune offscreen turns to keep long threads fast; disabling restores pruned turns live. | 0.4.0 | stable |
+| `virtualization.keepRecentTurns` | number 2–50 | `8` | Always keep this many recent turns rendered; older offscreen turns may prune. | 0.4.0 | stable |
+
+## privacy
+
+| `privacy.threadCacheOptIn` | boolean | `false` | Cache the last prompt+answer per thread on this device (SEC-14: opt-in). | 0.4.0 | stable |
+| `privacy.threadCacheTtlDays` | number 1–30 | `7` | Days a cached thread stays on this device before expiry (SEC-14 TTL). | 0.4.0 | stable |
+
+## bridge
+
+| `bridge.pairingStatus` | enum: unpaired \| paired | `"unpaired"` | Mirror of the local bridge pairing state; the token itself never lives here. | 0.4.0 | stable |
+
+## advanced
+
+| `advanced.debugLogging` | boolean | `false` | Verbose developer logging (English only, in-memory, never networked). | 0.4.0 | stable |
