@@ -1,8 +1,14 @@
 import { t } from '@lingui/core/macro'
 import '../i18n'
+import { DEFAULT_SETTINGS } from '../settings/schema'
 import type { ToastFn } from './toast'
 
-export const MAX_SAFE_LENGTH = 8000
+/**
+ * M4 (milestones/M4.md): the threshold is the `input.pasteThreshold` setting;
+ * this constant keeps its identity as the DEFAULT (schema-driven, runtime
+ * reads go through `getSettingsSnapshot()` in content.ts).
+ */
+export const MAX_SAFE_LENGTH: number = DEFAULT_SETTINGS.input.pasteThreshold
 
 /**
  * M0.3 (milestones/M0.md, BUG-06): the composer is any editable element —
