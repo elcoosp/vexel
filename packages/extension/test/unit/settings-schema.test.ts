@@ -36,9 +36,10 @@ import {
 const clone = (value: VexelSettings): VexelSettings => JSON.parse(JSON.stringify(value))
 
 describe('M4 — settings schema: defaults cover every plan-listed section', () => {
-  it('defaults derive from the constants M4 replaces (MAX_SAFE_LENGTH, 900 ms interval, keep-N turns)', () => {
+  it('defaults derive from the constants M4 replaces (MAX_SAFE_LENGTH, keep-N turns)', () => {
     expect(DEFAULT_SETTINGS.input.pasteThreshold).toBe(8000)
-    expect(DEFAULT_SETTINGS.repair.scanIntervalMs).toBe(900)
+    // M10 removed repair.scanIntervalMs with the 900 ms polling interval.
+    expect(DEFAULT_SETTINGS.repair.enabled).toBe(true)
     expect(DEFAULT_SETTINGS.virtualization.enabled).toBe(true)
     expect(DEFAULT_SETTINGS.virtualization.keepRecentTurns).toBe(8)
     expect(DEFAULT_SETTINGS.privacy.threadCacheOptIn).toBe(false)
@@ -84,13 +85,9 @@ describe('M4 — settings schema: defaults cover every plan-listed section', () 
     }
   })
 
-  it('the replaced constants keep their identity: threshold/interval/turns are positive numbers with ranges', () => {
+  it('the replaced constants keep their identity: threshold/turns are positive numbers with ranges', () => {
     const fields = new Map(SETTINGS_FIELDS.map((f) => [f.path, f]))
-    for (const path of [
-      'input.pasteThreshold',
-      'repair.scanIntervalMs',
-      'virtualization.keepRecentTurns',
-    ]) {
+    for (const path of ['input.pasteThreshold', 'virtualization.keepRecentTurns']) {
       const field = fields.get(path)
       expect(field, `${path} is a declared field`).toBeTruthy()
       expect(field?.min).toBeGreaterThan(0)
@@ -105,7 +102,7 @@ describe('M4 — validateSettings produces a precise error list', () => {
 
     const bad = clone(DEFAULT_SETTINGS)
     bad.input.pasteThreshold = -5
-    bad.repair.scanIntervalMs = 'fast' as unknown as number
+    bad.repair.autoFormat = 'yes' as unknown as boolean
     bad.general.theme = 'sepia' as VexelSettings['general']['theme']
     ;(bad as Record<string, unknown>).madeUp = { nope: true }
 
@@ -114,7 +111,7 @@ describe('M4 — validateSettings produces a precise error list', () => {
     if (res.ok) return
     const paths = res.issues.map((i) => i.path)
     expect(paths).toContain('input.pasteThreshold')
-    expect(paths).toContain('repair.scanIntervalMs')
+    expect(paths).toContain('repair.autoFormat')
     expect(paths).toContain('general.theme')
     expect(paths).toContain('madeUp')
     for (const issue of res.issues) {
@@ -161,7 +158,7 @@ describe('M4 — patches and imports are validated atomically (nothing partially
     expect(res.ok).toBe(true)
     if (res.ok) return
     expect(res.value.repair.enabled).toBe(false)
-    expect(res.value.repair.scanIntervalMs).toBe(900)
+    expect(res.value.repair.autoFormat).toBe(true)
   })
 
   it('an invalid patch reports every offending path and leaves the base untouched', () => {
@@ -260,12 +257,12 @@ describe('M4 — docs/settings.md is generated from the schema (docs-match-code)
     expect(committed).toBe(settingsToMarkdown())
   })
 
-  it('every replaced constant appears in the doc (MAX_SAFE_LENGTH, scan interval, keep-N turns)', () => {
+  it('every replaced constant appears in the doc (MAX_SAFE_LENGTH, keep-N turns)', () => {
     const md = settingsToMarkdown()
     expect(md).toContain('input.pasteThreshold')
-    expect(md).toContain('repair.scanIntervalMs')
     expect(md).toContain('virtualization.keepRecentTurns')
     expect(md).toContain('8000')
-    expect(md).toContain('900')
+    // M10 removed repair.scanIntervalMs with the polling interval it tuned.
+    expect(md).not.toContain('scanIntervalMs')
   })
 })
