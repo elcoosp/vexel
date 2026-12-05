@@ -1,4 +1,8 @@
 import type { BrowseEntry } from './palette-ui'
+// M1 (milestones/M1.md): the ignore tables and the pack document come from
+// the shared zero-dependency planner, so the zero-server FS-Access path and
+// the bridge produce byte-identical packs for the same fixture tree.
+import { BINARY_EXT, DEFAULT_IGNORED_DIRS, planFolderPack } from '@vexel/core'
 
 const DB_NAME = 'vexel-fs-db'
 const STORE_NAME = 'handles'
@@ -9,43 +13,6 @@ export interface StoredFileSnapshot {
   rootName: string
   files: Array<{ relPath: string; name: string; content: string; size: number }>
 }
-
-const IGNORED_DIRS = new Set([
-  'node_modules',
-  '.git',
-  'dist',
-  'build',
-  '.next',
-  '.astro',
-  '.svelte-kit',
-  '__pycache__',
-  'target',
-  'coverage',
-])
-
-const BINARY_EXT = new Set([
-  '.png',
-  '.jpg',
-  '.jpeg',
-  '.gif',
-  '.webp',
-  '.ico',
-  '.pdf',
-  '.zip',
-  '.tar',
-  '.gz',
-  '.woff',
-  '.woff2',
-  '.ttf',
-  '.eot',
-  '.mp4',
-  '.mp3',
-  '.mov',
-  '.exe',
-  '.dll',
-  '.so',
-  '.dylib',
-])
 
 function openFsDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -157,7 +124,8 @@ function pickViaWebkitDirectory(): Promise<{ name: string } | null> {
         const segments = rawRel.split('/').filter(Boolean)
         // Strip top root folder prefix
         const relSegments = segments.length > 1 ? segments.slice(1) : segments
-        if (relSegments.some((seg) => seg.startsWith('.') || IGNORED_DIRS.has(seg))) continue
+        if (relSegments.some((seg) => seg.startsWith('.') || DEFAULT_IGNORED_DIRS.has(seg)))
+          continue
 
         const dotIdx = f.name.lastIndexOf('.')
         const ext = dotIdx !== -1 ? f.name.slice(dotIdx).toLowerCase() : ''
@@ -309,7 +277,7 @@ export async function browseLocalFs(
         ).values()
 
         for await (const entry of iter) {
-          if (entry.name.startsWith('.') || IGNORED_DIRS.has(entry.name)) continue
+          if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
           const entryRel = cleanDir ? cleanDir + '/' + entry.name : entry.name
           if (entry.kind === 'directory') {
             folders.push({ name: entry.name, relPath: entryRel, isDir: true })
@@ -338,7 +306,7 @@ export async function browseLocalFs(
         ).values()
         for await (const entry of iter) {
           if (matches.length >= 120) break
-          if (entry.name.startsWith('.') || IGNORED_DIRS.has(entry.name)) continue
+          if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
           const entryRel = prefix ? prefix + '/' + entry.name : entry.name
           if (entryRel.toLowerCase().includes(q)) {
             matches.push({
@@ -392,33 +360,26 @@ export async function packLocalFsFolder(relDir: string): Promise<{
   error?: string
 }> {
   const cleanDir = relDir.split('/').filter(Boolean).join('/')
-  const BT4 = String.fromCharCode(96, 96, 96, 96)
-  const BT3 = String.fromCharCode(96, 96, 96)
-  const buildPackOutput = (
+  const plan = async (
     folderName: string,
-    treeLines: string[],
-    files: Array<{ rel: string; ext: string; content: string }>
-  ) => {
-    const sections = [
-      '#### Included Files (' + treeLines.length + ' total, ' + files.length + ' inlined)',
-      BT3 + 'text',
-      treeLines.join('\n') || '(empty)',
-      BT3,
-      '',
-    ]
-    for (const f of files) {
-      sections.push('#### File: ' + f.rel + '', BT4 + f.ext, f.content.trim(), BT4, '')
+    candidates: string[],
+    io: {
+      stat?(relPath: string): Promise<{ size: number; isFile: boolean } | null>
+      read(relPath: string): Promise<string | null>
     }
-    const body = sections.join('\n')
-    const tokensEst = Math.max(1, Math.round(body.length / 4))
-    const packed = [
-      '### Folder Context Pack: ' + (cleanDir || folderName),
-      '',
-      '> ' + files.length + ' file(s) packed locally (~' + tokensEst + ' tokens)',
-      '',
-      body,
-    ].join('\n')
-    return { ok: true, folderName, fileCount: files.length, tokensEst, content: packed }
+  ): Promise<{
+    ok: boolean
+    folderName: string
+    fileCount: number
+    tokensEst: number
+    content: string
+  }> => {
+    const result = await planFolderPack(
+      candidates,
+      { folderName, rootLabel: cleanDir || folderName },
+      io
+    )
+    return { ok: true, ...result }
   }
   const root = await loadDirectoryHandle()
   if (root) {
@@ -426,48 +387,40 @@ export async function packLocalFsFolder(relDir: string): Promise<{
     if (permitted) {
       const target = await resolveSubdir(root, cleanDir)
       const folderName = cleanDir ? cleanDir.split('/').pop() || root.name : root.name
-      const treeLines: string[] = []
-      const files: Array<{ rel: string; ext: string; content: string }> = []
-      let totalBytes = 0
+      const candidates: string[] = []
+      const handles = new Map<string, FileSystemFileHandle>()
       const walk = async (dirHandle: FileSystemDirectoryHandle, prefix: string, depth: number) => {
-        if (depth > 8 || treeLines.length >= 400) return
+        if (depth > 8 || candidates.length >= 400) return
         const iter = (
           dirHandle as unknown as {
             values: () => AsyncIterable<FileSystemHandle>
           }
         ).values()
         for await (const entry of iter) {
-          if (entry.name.startsWith('.') || IGNORED_DIRS.has(entry.name)) continue
+          if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
           const rel = prefix ? prefix + '/' + entry.name : entry.name
           if (entry.kind === 'directory') {
             await walk(entry as FileSystemDirectoryHandle, rel, depth + 1)
           } else {
-            const dotIdx = entry.name.lastIndexOf('.')
-            const ext = dotIdx !== -1 ? entry.name.slice(dotIdx).toLowerCase() : ''
-            if (
-              BINARY_EXT.has(ext) ||
-              entry.name.endsWith('-lock.yaml') ||
-              entry.name === 'package-lock.json'
-            )
-              continue
-            treeLines.push(rel)
-            if (files.length >= 60 || totalBytes >= 180 * 1024) continue
-            try {
-              const f = await (entry as FileSystemFileHandle).getFile()
-              const raw = await f.text()
-              if (raw.includes('\u0000')) continue
-              const clipped =
-                raw.length > 96 * 1024
-                  ? raw.slice(0, 96 * 1024) + '\n\n[... truncated at 96 KB ...]'
-                  : raw
-              totalBytes += clipped.length
-              files.push({ rel, ext: ext.replace(/^./, '') || 'txt', content: clipped })
-            } catch {}
+            candidates.push(rel)
+            handles.set(rel, entry as FileSystemFileHandle)
           }
         }
       }
       await walk(target, '', 0)
-      return buildPackOutput(folderName, treeLines, files)
+      // Filtering (binaries, lockfiles, budgets, truncation) and the document
+      // format live in the shared core/pack planner.
+      return plan(folderName, candidates, {
+        read: async (rel) => {
+          const handle = handles.get(rel)
+          if (!handle) return null
+          try {
+            return await (await handle.getFile()).text()
+          } catch {
+            return null
+          }
+        },
+      })
     }
   }
   const snap = await idbGet<StoredFileSnapshot>(SNAPSHOT_KEY)
@@ -475,14 +428,11 @@ export async function packLocalFsFolder(relDir: string): Promise<{
     const prefix = cleanDir ? cleanDir + '/' : ''
     const matching = snap.files.filter((f) => !prefix || f.relPath.startsWith(prefix))
     const folderName = cleanDir ? cleanDir.split('/').pop() || snap.rootName : snap.rootName
-    const treeLines = matching.map((f) => (prefix ? f.relPath.slice(prefix.length) : f.relPath))
-    const inlined = matching.slice(0, 60).map((f) => {
-      const rel = prefix ? f.relPath.slice(prefix.length) : f.relPath
-      const dotIdx = f.name.lastIndexOf('.')
-      const ext = dotIdx !== -1 ? f.name.slice(dotIdx + 1).toLowerCase() : 'txt'
-      return { rel, ext, content: f.content }
+    const contents = new Map(matching.map((f) => [f.relPath, f.content]))
+    const candidates = matching.map((f) => (prefix ? f.relPath.slice(prefix.length) : f.relPath))
+    return plan(folderName, candidates, {
+      read: async (rel) => contents.get(rel) ?? null,
     })
-    return buildPackOutput(folderName, treeLines, inlined)
   }
   return { ok: false, error: 'No local folder connected' }
 }
