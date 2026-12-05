@@ -7,6 +7,7 @@ import {
 } from './code-highlight'
 import { t } from '@lingui/core/macro'
 import '../i18n'
+import { rpc } from '@vexel/protocol'
 import { createLucideIcon } from './icons'
 import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 
@@ -831,50 +832,26 @@ function formatWithBridge(
     const done = (val: BridgeFormatPayload) => {
       if (settled) return
       settled = true
-      globalThis.clearTimeout(timer)
       resolve(val)
     }
-    const timer = globalThis.setTimeout(
-      () => done({ formatted: code, engine: 'fallback', status: 'timeout' }),
-      9000
-    )
-    try {
-      const runtime = (
-        globalThis as {
-          chrome?: {
-            runtime?: {
-              lastError?: { message?: string }
-              sendMessage?: (
-                msg: unknown,
-                cb: (res?: {
-                  ok?: boolean
-                  formatted?: string
-                  engine?: string
-                  status?: BridgeFormatStatus
-                  diagnostic?: BridgeFormatDiagnostic
-                  data?: {
-                    formatted?: string
-                    engine?: string
-                    status?: BridgeFormatStatus
-                    diagnostic?: BridgeFormatDiagnostic
-                  }
-                }) => void
-              ) => void
-            }
-          }
+    // M2: typed rpc with the plan's 9 s budget; TIMEOUT keeps its status.
+    void rpc('format.code', { code, lang, filename: filenameHint }, { timeoutMs: 9000 }).then(
+      (res) => {
+        if (settled) return
+        if (!res.ok) {
+          done(
+            res.error.code === 'TIMEOUT'
+              ? { formatted: code, engine: 'fallback', status: 'timeout' }
+              : fallbackResult
+          )
+          return
         }
-      ).chrome?.runtime
-      if (!runtime?.sendMessage) {
-        done(fallbackResult)
-        return
-      }
-      runtime.sendMessage({ type: 'FORMAT_CODE', code, lang, filename: filenameHint }, (res) => {
-        const err = runtime.lastError?.message
-        const payload = res?.data ?? res
-        if (!err && res?.ok && typeof payload?.formatted === 'string') {
+        const payload = res.value
+        if (typeof payload.formatted === 'string') {
           const engine = String(payload.engine || 'bridge')
           const status: BridgeFormatStatus =
-            payload.status || (engine === 'fallback' ? 'unavailable' : 'formatted')
+            (payload.status as BridgeFormatStatus | undefined) ||
+            (engine === 'fallback' ? 'unavailable' : 'formatted')
           done({
             formatted: payload.formatted,
             engine,
@@ -884,10 +861,8 @@ function formatWithBridge(
         } else {
           done(fallbackResult)
         }
-      })
-    } catch {
-      done(fallbackResult)
-    }
+      }
+    )
   })
 }
 
@@ -2215,7 +2190,7 @@ export function scanAndRepairCodeBlocks(root: ParentNode, showToast: (msg: strin
   }
 }
 
-export function initCodeRepair(showToast: (msg: string) => void): void {
+export function initCodeRepair(showToast: (msg: string) => void): () => void {
   let scanTimer: number | undefined
 
   const scheduleScan = (delayMs = 180) => {
@@ -2233,9 +2208,10 @@ export function initCodeRepair(showToast: (msg: string) => void): void {
 
   document.addEventListener('aimRenderComplete', runImmediateAndSettle, true)
   document.addEventListener('aimBodyComplete', runImmediateAndSettle, true)
+  let perfObs: PerformanceObserver | null = null
   if (typeof PerformanceObserver !== 'undefined') {
     try {
-      const perfObs = new PerformanceObserver((list) => {
+      perfObs = new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
           if (/\/(?:async\/|search\?|folwr|udm=50)/i.test(entry.name)) {
             runImmediateAndSettle()
@@ -2244,26 +2220,27 @@ export function initCodeRepair(showToast: (msg: string) => void): void {
         }
       })
       perfObs.observe({ type: 'resource', buffered: false })
-    } catch {}
+    } catch {
+      perfObs = null
+    }
   }
   const nav = (window as unknown as { navigation?: EventTarget }).navigation
+  const onNavigateSuccess = () => scheduleScan(250)
   if (nav) {
-    nav.addEventListener('navigatesuccess', () => scheduleScan(250))
+    nav.addEventListener('navigatesuccess', onNavigateSuccess)
   }
-  window.addEventListener('popstate', () => scheduleScan(250))
-  document.addEventListener('visibilitychange', () => {
+  window.addEventListener('popstate', onNavigateSuccess)
+  const onVisibilityChange = () => {
     if (document.visibilityState === 'visible') scheduleScan(120)
-  })
-  document.addEventListener(
-    'contentvisibilityautostatechange',
-    (ev: Event) => {
-      const target = ev.target as HTMLElement | null
-      if (target && target.getAttribute('data-scope-id') === 'turn') scheduleScan(100)
-    },
-    true
-  )
+  }
+  document.addEventListener('visibilitychange', onVisibilityChange)
+  const onCvStateChange = (ev: Event) => {
+    const target = ev.target as HTMLElement | null
+    if (target && target.getAttribute('data-scope-id') === 'turn') scheduleScan(100)
+  }
+  document.addEventListener('contentvisibilityautostatechange', onCvStateChange, true)
 
-  window.setInterval(() => {
+  const repairInterval = window.setInterval(() => {
     if (document.visibilityState !== 'visible') return
     const isStreaming = Boolean(
       document.querySelector(
@@ -2277,4 +2254,16 @@ export function initCodeRepair(showToast: (msg: string) => void): void {
   }, 900)
 
   scheduleScan(80)
+  // M2 dispose() contract: no orphan timers or observers after invalidation.
+  return () => {
+    if (scanTimer) window.clearTimeout(scanTimer)
+    window.clearInterval(repairInterval)
+    perfObs?.disconnect()
+    document.removeEventListener('aimRenderComplete', runImmediateAndSettle, true)
+    document.removeEventListener('aimBodyComplete', runImmediateAndSettle, true)
+    if (nav) nav.removeEventListener('navigatesuccess', onNavigateSuccess)
+    window.removeEventListener('popstate', onNavigateSuccess)
+    document.removeEventListener('visibilitychange', onVisibilityChange)
+    document.removeEventListener('contentvisibilityautostatechange', onCvStateChange, true)
+  }
 }
