@@ -18,6 +18,7 @@ vexel/
 │   │   │   ├── background.ts       # Service worker / background messaging & bridge proxy
 │   │   │   ├── popup.ts            # Extension popup (language switcher, status, settings)
 │   │   │   ├── i18n.ts             # Lingui runtime setup & live locale hot-swap
+│   │   │   ├── storage/            # M3 versioned storage facade (defineStore, namespaces, quotas, locks)
 │   │   │   ├── locales/            # Compiled & source .po message catalogs
 │   │   │   └── features/
 │   │   │       ├── code-repair.ts      # Truncated code reassembly, heredoc/heading recovery, FollowUp renderer
