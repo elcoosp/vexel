@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro'
 import '../i18n'
-import { animate } from 'motion'
+import { animate } from './waapi'
 import { createLucideIcon, type LucideIconName } from './icons'
 import { UI_COLORS, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 
