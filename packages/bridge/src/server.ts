@@ -7,6 +7,13 @@ import os from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
 import {
+  ALLOWED_CODE_EXT,
+  checkRelativePath,
+  DEFAULT_IGNORED_DIRS,
+  parseFrontmatter,
+  planFolderPack,
+} from '@vexel/core'
+import {
   enrichLocalSkill,
   installRemoteSkill,
   removeLocalSkill,
@@ -17,11 +24,6 @@ const PORT = Number(process.env.VEXEL_PORT) || 49152
 const HOME_DIR = os.homedir()
 const ROOT_DIR = process.env.VEXEL_ROOT_DIR ? path.resolve(process.env.VEXEL_ROOT_DIR) : HOME_DIR
 const SKILLS_DIR = path.join(HOME_DIR, '.agents', 'skills')
-interface ParsedSkillMarkdown {
-  name: string
-  description: string
-  body: string
-}
 interface SkillReferenceFile {
   relPath: string
   content: string
@@ -45,32 +47,6 @@ interface BrowseEntry {
   relPath: string
   isDir: boolean
 }
-interface PackedFileItem {
-  rel: string
-  ext: string
-  content: string
-}
-const IGNORED_DIRS = new Set([
-  'node_modules',
-  '.git',
-  'tests',
-  'evals',
-  'pycache',
-  'target',
-  'dist',
-  'build',
-  '.next',
-  '.astro',
-  '.svelte-kit',
-  'coverage',
-  'Library',
-  'Applications',
-  'Movies',
-  'Music',
-  'Pictures',
-  'Public',
-  '.Trash',
-])
 const IGNORED_SKILL_FILES = new Set([
   '.DS_Store',
   'package.json',
@@ -80,37 +56,6 @@ const IGNORED_SKILL_FILES = new Set([
   'CLAUDE.md',
 ])
 const ALLOWED_SKILL_EXT = new Set(['.md', '.txt', '.yaml', '.yml', '.toml', '.json'])
-const ALLOWED_CODE_EXT = new Set([
-  '.ts',
-  '.tsx',
-  '.js',
-  '.jsx',
-  '.mjs',
-  '.cjs',
-  '.rs',
-  '.go',
-  '.py',
-  '.zig',
-  '.c',
-  '.cpp',
-  '.h',
-  '.hpp',
-  '.md',
-  '.mdx',
-  '.json',
-  '.toml',
-  '.yaml',
-  '.yml',
-  '.html',
-  '.css',
-  '.scss',
-  '.sql',
-  '.sh',
-  '.astro',
-  '.svelte',
-  '.vue',
-  '.txt',
-])
 function getErrorMessage(err: unknown): string {
   if (err instanceof Error) return err.message
   return String(err)
@@ -121,43 +66,6 @@ function getErrnoCode(err: unknown): string | undefined {
   }
   return undefined
 }
-function parseSkillMarkdown(raw: string, fallbackName: string): ParsedSkillMarkdown {
-  const lines = raw.split(/\r?\n/)
-  if (lines.at(0) !== '---') {
-    return { name: fallbackName, description: '', body: raw.trim() }
-  }
-  let endIdx = -1
-  for (let i = 1; i < lines.length; i++) {
-    if (lines.at(i) === '---') {
-      endIdx = i
-      break
-    }
-  }
-  if (endIdx === -1) {
-    return { name: fallbackName, description: '', body: raw.trim() }
-  }
-  const yamlLines = lines.slice(1, endIdx)
-  const body = lines
-    .slice(endIdx + 1)
-    .join('\n')
-    .trim()
-  let name = fallbackName
-  let description = ''
-  for (const line of yamlLines) {
-    if (line.startsWith('name:')) {
-      name = line
-        .slice(5)
-        .trim()
-        .replace(/^["']|["']$/g, '')
-    } else if (line.startsWith('description:')) {
-      description = line
-        .slice(12)
-        .trim()
-        .replace(/^["']|["']$/g, '')
-    }
-  }
-  return { name, description, body }
-}
 async function collectReferenceFiles(
   dirPath: string,
   baseSkillDir: string
@@ -165,7 +73,7 @@ async function collectReferenceFiles(
   const entries = await fs.readdir(dirPath, { withFileTypes: true })
   const results: SkillReferenceFile[] = []
   for (const entry of entries) {
-    if (IGNORED_DIRS.has(entry.name) || entry.name.startsWith('.')) continue
+    if (DEFAULT_IGNORED_DIRS.has(entry.name) || entry.name.startsWith('.')) continue
     const fullPath = path.join(dirPath, entry.name)
     if (entry.isDirectory()) {
       const nested = await collectReferenceFiles(fullPath, baseSkillDir)
@@ -182,9 +90,11 @@ async function collectReferenceFiles(
   return results
 }
 function resolveSafePath(relDir = ''): string | null {
+  // Segment policy (traversal, hidden segments, deny globs) is shared with the
+  // extension via core/path-policy; the root confinement stays bridge-local.
   const cleaned = String(relDir || '').replace(/^\/+/, '')
-  const segments = cleaned.split(/[/\\]+/).filter(Boolean)
-  if (segments.some((seg) => seg.startsWith('.'))) {
+  const check = checkRelativePath(cleaned)
+  if (!check.ok) {
     return null
   }
   const resolved = path.resolve(ROOT_DIR, cleaned)
@@ -198,7 +108,7 @@ async function listDirectoryEntries(absDir: string): Promise<BrowseEntry[]> {
   const folders: BrowseEntry[] = []
   const files: BrowseEntry[] = []
   for (const entry of entries) {
-    if (entry.name.startsWith('.') || IGNORED_DIRS.has(entry.name)) continue
+    if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
     const fullPath = path.join(absDir, entry.name)
     const relPath = path.relative(ROOT_DIR, fullPath)
     if (entry.isDirectory()) {
@@ -228,7 +138,7 @@ async function searchEntries(
   }
   for (const entry of entries) {
     if (out.length >= 40) break
-    if (entry.name.startsWith('.') || IGNORED_DIRS.has(entry.name)) continue
+    if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
     const fullPath = path.join(absDir, entry.name)
     const relPath = path.relative(ROOT_DIR, fullPath)
     if (entry.isDirectory()) {
@@ -308,7 +218,7 @@ const server = http.createServer(async (req, res) => {
         } catch {
           continue
         }
-        const parsed = parseSkillMarkdown(rawMain, folder.name)
+        const parsed = parseFrontmatter(rawMain, folder.name)
         const refs = await collectReferenceFiles(skillDir, skillDir)
         refs.sort((a, b) => a.relPath.localeCompare(b.relPath))
         let smartContent = parsed.body
@@ -495,45 +405,6 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ error: 'Cannot pack root directory directly' }))
         return
       }
-      const IGNORED = new Set([
-        'node_modules',
-        '.git',
-        '.next',
-        'dist',
-        'build',
-        '.turbo',
-        '.cache',
-        'coverage',
-        'pycache',
-        '.venv',
-        'vendor',
-      ])
-      const BINARY_EXT = new Set([
-        '.png',
-        '.jpg',
-        '.jpeg',
-        '.gif',
-        '.webp',
-        '.ico',
-        '.pdf',
-        '.zip',
-        '.tar',
-        '.gz',
-        '.woff',
-        '.woff2',
-        '.ttf',
-        '.eot',
-        '.mp4',
-        '.mp3',
-        '.lock',
-      ])
-      const LOCKFILES = new Set([
-        'package-lock.json',
-        'pnpm-lock.yaml',
-        'yarn.lock',
-        'bun.lockb',
-        'Cargo.lock',
-      ])
       const candidateRelPaths: string[] = []
       let usedGit = false
       try {
@@ -562,7 +433,7 @@ const server = http.createServer(async (req, res) => {
           )
           for (const ent of entries) {
             if (ent.name.startsWith('.') && ent.name !== '.env.example') continue
-            if (IGNORED.has(ent.name)) continue
+            if (DEFAULT_IGNORED_DIRS.has(ent.name)) continue
             const full = path.join(dir, ent.name)
             if (ent.isDirectory()) await walkFallback(full, depth + 1)
             else if (ent.isFile()) candidateRelPaths.push(path.relative(resolved, full))
@@ -570,70 +441,42 @@ const server = http.createServer(async (req, res) => {
         }
         await walkFallback(resolved, 0)
       }
-      const files: PackedFileItem[] = []
-      const treeLines: string[] = []
-      let totalBytes = 0
-      const MAX_BYTES = 180 * 1024
-      const MAX_FILES = 60
-      for (const rel of candidateRelPaths) {
-        const parts = rel.split('/')
-        if (parts.some((seg) => seg.startsWith('.') && seg !== '.env.example')) continue
-        if (parts.some((seg) => IGNORED.has(seg))) continue
-        const base = path.basename(rel)
-        const ext = path.extname(base).toLowerCase()
-        if (BINARY_EXT.has(ext) || LOCKFILES.has(base)) continue
-        treeLines.push(rel)
-        if (files.length >= MAX_FILES || totalBytes >= MAX_BYTES) continue
-        try {
-          const full = path.join(resolved, rel)
-          const st = await fs.stat(full)
-          if (!st.isFile()) continue
-          const rawFull = await fs.readFile(full, 'utf8')
-          if (rawFull.includes('\u0000')) continue
-          const MAX_FILE_CHARS = 96 * 1024
-          const raw =
-            rawFull.length > MAX_FILE_CHARS
-              ? rawFull.slice(0, MAX_FILE_CHARS) + '\n\n[... truncated at 96 KB ...]'
-              : rawFull
-          totalBytes += Buffer.byteLength(raw, 'utf8')
-          files.push({ rel, ext: ext.replace(/^./, '') || 'txt', content: raw })
-        } catch {}
-      }
-      const folderName = path.basename(resolved)
-      const bodySections = [
-        '#### Included Files (' + treeLines.length + ' total, ' + files.length + ' inlined)',
-        'text',
-        treeLines.join('\n') || '(empty)',
-        '',
-        '',
-      ]
-      for (const f of files) {
-        const BT4 = String.fromCodePoint(96, 96, 96, 96)
-        bodySections.push('#### File: ' + f.rel, BT4 + f.ext, f.content.trim(), BT4, '')
-      }
-      const bodyText = bodySections.join('\n')
-      const tokensEst = Math.max(1, Math.round(bodyText.length / 4))
-      const packed = [
-        '### Folder Context Pack: ' + (relDir || folderName),
-        '',
-        '> ' +
-          files.length +
-          ' file(s) packed (~' +
-          tokensEst +
-          ' tokens' +
-          (usedGit ? ', .gitignore respected' : '') +
-          ')',
-        '',
-        bodyText,
-      ].join('\n')
+      // The pack document itself comes from the shared planner (core/pack),
+      // so the bridge and the extension produce identical output for the
+      // same fixture tree (M1 parity requirement).
+      const packedResult = await planFolderPack(
+        candidateRelPaths,
+        {
+          folderName: path.basename(resolved),
+          rootLabel: relDir || path.basename(resolved),
+          note: usedGit ? ', .gitignore respected' : '',
+        },
+        {
+          stat: async (rel) => {
+            try {
+              const st = await fs.stat(path.join(resolved, rel))
+              return { size: st.size, isFile: st.isFile() }
+            } catch {
+              return null
+            }
+          },
+          read: async (rel) => {
+            try {
+              return await fs.readFile(path.join(resolved, rel), 'utf8')
+            } catch {
+              return null
+            }
+          },
+        }
+      )
       res.writeHead(200)
       res.end(
         JSON.stringify({
           ok: true,
-          folderName,
-          fileCount: files.length,
-          tokensEst,
-          content: packed,
+          folderName: packedResult.folderName,
+          fileCount: packedResult.fileCount,
+          tokensEst: packedResult.tokensEst,
+          content: packedResult.content,
         })
       )
     } catch (err: unknown) {
