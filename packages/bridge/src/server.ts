@@ -406,15 +406,18 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
           let fullContent = parsed.body
           if (refs.length > 0) {
             const indexLines = refs.map(
-              (r) => '- ' + r.relPath + ' (' + Math.ceil(r.length / 1000) + 'k car.)'
+              (r) => '- ' + r.relPath + ' (' + Math.ceil(r.length / 1000) + 'k chars)'
             )
+            // BUG-31 (M0.3): this footer is injected into user prompts, so it
+            // must be a locale-free English default (the old copy was
+            // unaccented French that bypassed every catalog).
             smartContent =
               parsed.body +
-              '\n\n---\n## References disponibles pour ce skill (' +
+              '\n\n---\n## References available for this skill (' +
               parsed.name +
-              ')\nLes fichiers de reference suivants existent localement mais ne sont pas encore charges pour economiser le contexte :\n' +
+              ')\nThe following reference files exist locally but are not loaded yet, to save context:\n' +
               indexLines.join('\n') +
-              '\n\nInstruction : Si tu as besoin du contenu detaille de un ou plusieurs de ces fichiers pour repondre avec precision, demande-moi explicitement de te fournir le fichier exact avant de poursuivre.'
+              '\n\nInstruction: If you need the detailed content of one or more of these files to answer accurately, explicitly ask me for the exact file before continuing.'
             const refBlocks = refs.map(
               (r) => '\n\n---\n## Reference: ' + r.relPath + '\n\n' + r.content
             )
@@ -891,7 +894,8 @@ export async function startBridge(
     server.listen(port, '127.0.0.1', () => resolve())
   })
   const rootReal = fsSync.realpathSync(path.resolve(rootDir.trim()))
-  console.log('[Vexel Bridge] Pret sur http://127.0.0.1:' + port + ' (Racine: ' + rootReal + ')')
+  // BUG-31 (M0.3): English default instead of the old unaccented French log.
+  console.log('[Vexel Bridge] Ready on http://127.0.0.1:' + port + ' (Root: ' + rootReal + ')')
   if (credential.source === 'state') {
     console.log(
       '[Vexel Bridge] Pairing: paste this token into the Vexel popup ("Pair bridge") once, it is stored in chrome.storage.local: ' +
