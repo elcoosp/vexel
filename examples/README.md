@@ -50,3 +50,15 @@ node examples/protocol-rpc.mts
 - `observer-hub.mts` — the M10 observer hub under plain node: one
   MutationObserver, per-frame dirty-root coalescing, the hint accelerator
   (a no-op with nothing pending), and the perf counters the lab reads.
+- `bridge-v2-api.mts` — the M14 versioned bridge API under plain node: the
+  `/v1` route table (also the docs source), the public health probe with
+  API negotiation, the 401/403/404/400/413/500 status taxonomy (no
+  200-with-error), request-id + Server-Timing middleware, the structured
+  request log, and the deprecated legacy aliases still served behind the
+  `Deprecation` header.
+- `bridge-pairing.mts` — the M15 pairing and HMAC auth lifecycle: the
+  single-use 8-char pairing code (120 s), clear wrong/expired-code errors,
+  the one-time key delivery, a signed request (HMAC over
+  method|path|sha256(body)|ts|nonce), nonce replay rejection (401),
+  on-demand key rotation (old key dies, new key works) and revoke-all
+  ("unpaired bridge serves only /v1/health").
