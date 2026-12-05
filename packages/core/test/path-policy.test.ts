@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
-import { checkRelativePath, isInside, normalizeRelPath, splitSegments } from '../src/path-policy'
+import {
+  checkRelativePath,
+  checkWritePath,
+  isInside,
+  normalizeRelPath,
+  splitSegments,
+} from '../src/path-policy'
 
 /**
  * M1 (milestones/M1.md) — core/path-policy acceptance tests:
@@ -101,5 +107,55 @@ describe('core/path-policy — isInside (path.relative semantics, pure)', () => 
   it('works on relative roots as well', () => {
     expect(isInside('proj', 'proj/a')).toBe(true)
     expect(isInside('proj', 'projectile')).toBe(false)
+  })
+})
+
+/**
+ * M0 (milestones/M0.md, SEC-06 / SEC-11) — the shared write-deny policy.
+ * The plan's deny list covers git internals, CI workflows, LaunchAgents /
+ * StartupItems / systemd user units (login persistence), executables,
+ * shell rc files, plist and desktop entries, and requires "One shared deny
+ * policy in @vexel/core applied on both paths" (bridge /write-file and the
+ * extension save-to-file flow).
+ */
+describe('core/path-policy — checkWritePath deny matrix (M0.1 SEC-06)', () => {
+  it('denies git internals', () => {
+    expect(checkWritePath('.git/hooks/pre-commit').ok).toBe(false)
+    expect(checkWritePath('project/.git/hooks/pre-commit').ok).toBe(false)
+  })
+
+  it('denies CI workflow writes', () => {
+    expect(checkWritePath('.github/workflows/pwn.yml').ok).toBe(false)
+    expect(checkWritePath('app/.github/workflows/pwn.yml').ok).toBe(false)
+  })
+
+  it('denies login-persistence locations (LaunchAgents, Startup)', () => {
+    expect(checkWritePath('Library/LaunchAgents/com.evil.plist').ok).toBe(false)
+    expect(checkWritePath('Library/StartupItems/com.evil').ok).toBe(false)
+    expect(checkWritePath('.config/system/user/service.unit').ok).toBe(false)
+  })
+
+  it('denies executables and shell rc files', () => {
+    expect(checkWritePath('bin/tool.sh').ok).toBe(false)
+    expect(checkWritePath('tool.exe').ok).toBe(false)
+    expect(checkWritePath('run.bin').ok).toBe(false)
+    expect(checkWritePath('src/normal.ts').ok).toBe(true)
+  })
+
+  it('denies macOS login items and desktop entries', () => {
+    expect(checkWritePath('Library/LaunchDaemons/x.plist').ok).toBe(false)
+    expect(checkWritePath('app.desktop').ok).toBe(false)
+  })
+
+  it('keeps traversal and hidden-segment rejections from checkRelativePath', () => {
+    expect(checkWritePath('../outside.ts').ok).toBe(false)
+    expect(checkWritePath('.zshrc').ok).toBe(false)
+    expect(checkWritePath('.env.example').ok).toBe(true)
+  })
+
+  it('reports the matching rule as the reason', () => {
+    const res = checkWritePath('Library/LaunchAgents/com.evil.plist')
+    expect(res.ok).toBe(false)
+    expect(res.reason).toContain('write-deny')
   })
 })
