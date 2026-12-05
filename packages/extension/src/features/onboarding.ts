@@ -1,7 +1,7 @@
 import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
 import '../i18n'
-import { animate } from 'motion'
+import { animate } from './waapi'
 import { getVexelStores } from '../storage/namespaces'
 import { isAiModeConversationUrl } from './ai-mode-url'
 import { BUILTIN_SKILLS } from './builtin-skills'
