@@ -152,21 +152,41 @@ describe('core/ignore — gitignore-style matcher', () => {
 })
 
 describe('core/ignore — one documented default set (M1 acceptance)', () => {
-  it('merges every variant that previously drifted across bridge and extension', () => {
-    // Former packages/bridge/src/server.ts IGNORED_DIRS members:
+  it('keeps the generated/build-system directories hidden', () => {
+    // Generated or third-party output: still hidden at any depth because they
+    // are conventionally never hand-written source.
     for (const name of [
       'node_modules',
       '.git',
-      'tests',
-      'evals',
-      'pycache',
-      'target',
+      '__pycache__',
       'dist',
       'build',
+      'target',
       '.next',
       '.astro',
       '.svelte-kit',
+      '.turbo',
+      '.cache',
+      '.venv',
+      'vendor',
       'coverage',
+    ]) {
+      expect(DEFAULT_IGNORED_DIRS.has(name)).toBe(true)
+    }
+  })
+
+  it('stops hiding legitimate project directories at any depth (M0 BUG-12)', () => {
+    // M0 (milestones/M0.md §M0.4, BUG-12) acceptance:
+    //   "`IGNORED_DIRS` also hides legitimate project dirs at any depth:
+    //    `tests`, `build`, `target`, `Public`, `Library`. … default list fixed;
+    //    tests with a `src/Library` dir and `__pycache__`."
+    // The macOS user-home noise dirs were only meaningful for the pre-M0.1
+    // `$HOME` default root; SEC-06 made roots explicit workspaces, where
+    // `Library`, `Public`, `Movies`, … are legitimate project names.
+    for (const name of [
+      'tests',
+      'evals',
+      'pycache',
       'Library',
       'Applications',
       'Movies',
@@ -175,32 +195,15 @@ describe('core/ignore — one documented default set (M1 acceptance)', () => {
       'Public',
       '.Trash',
     ]) {
-      expect(DEFAULT_IGNORED_DIRS.has(name)).toBe(true)
-    }
-    // Former packages/extension/src/features/local-fs.ts IGNORED_DIRS members:
-    for (const name of [
-      'node_modules',
-      '.git',
-      'dist',
-      'build',
-      '.next',
-      '.astro',
-      '.svelte-kit',
-      '__pycache__',
-      'target',
-      'coverage',
-    ]) {
-      expect(DEFAULT_IGNORED_DIRS.has(name)).toBe(true)
-    }
-    // Former /pack-folder locals in server.ts:
-    for (const name of ['.turbo', '.cache', '.venv', 'vendor']) {
-      expect(DEFAULT_IGNORED_DIRS.has(name)).toBe(true)
+      expect(DEFAULT_IGNORED_DIRS.has(name)).toBe(false)
     }
   })
 
-  it('covers the python bytecode directory with its real name', () => {
-    // BUG (M1 rationale): bridge ignored 'pycache' while python emits '__pycache__'.
+  it('covers the python bytecode directory with its real name only', () => {
+    // BUG-12 (M0 rationale): bridge ignored 'pycache' while python emits '__pycache__';
+    // the misspelled entry also hid any legit directory literally named `pycache`.
     expect(DEFAULT_IGNORED_DIRS.has('__pycache__')).toBe(true)
+    expect(DEFAULT_IGNORED_DIRS.has('pycache')).toBe(false)
   })
 
   it('BINARY_EXT merges the bridge pack set and the extension set', () => {
