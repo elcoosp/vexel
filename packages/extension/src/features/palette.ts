@@ -1,3 +1,4 @@
+import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { ToastFn } from './toast'
 import { t, plural } from '@lingui/core/macro'
 import '../i18n'
@@ -86,7 +87,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   let fileFetchTimer: number | undefined
   let rowElements: HTMLDivElement[] = []
 
-  // 1. Dock integre directement dans la barre d'outils de l'input Google (.o8Wipc)
+  // 1. Dock integre directement dans la barre d'outils de l'input (ancre A.toolbarRow)
   const dockHost = document.createElement('span')
   dockHost.id = 'vexel-input-dock-host'
   const dockShadow = dockHost.attachShadow({ mode: 'open' })
@@ -316,37 +317,43 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     return null
   }
   function findInputPlate(input: HTMLElement): HTMLElement {
-    return (
-      input.closest('[data-xid="aim-mars-input-plate"], .AgWCw') || input.parentElement || input
-    )
+    return input.closest(A.composerPlateSelector) || input.parentElement || input
   }
   let observedPlate: HTMLElement | null = null
-  const plateObserver = new ResizeObserver(() => {
-    if (isOpen) positionPopover()
-  })
+  // Defensive: ResizeObserver is universally available in browsers, but the
+  // DOM test environment (linkedom) may not provide it — the palette stays
+  // fully functional without it (scroll/focus repositioning covers it), the
+  // same way stream-state.ts guards MutationObserver.
+  const plateObserver =
+    typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => {
+          if (isOpen) positionPopover()
+        })
+      : null
   function mountDockIntoInput(): void {
     if (observedPlate && !observedPlate.isConnected) {
-      plateObserver.disconnect()
+      plateObserver?.disconnect()
       observedPlate = null
     }
     if (activeInput && !activeInput.isConnected) activeInput = null
-    if (dockHost.isConnected && dockHost.parentElement?.classList.contains('o8Wipc')) return
+    if (dockHost.isConnected && dockHost.parentElement?.classList.contains(A.toolbarRow.slice(1)))
+      return
     const input = activeInput && document.contains(activeInput) ? activeInput : findVisibleInput()
     if (!input) return
     activeInput = input
     const plate = findInputPlate(input)
     if (plate !== observedPlate) {
-      plateObserver.disconnect()
-      plateObserver.observe(plate)
+      plateObserver?.disconnect()
+      plateObserver?.observe(plate)
       observedPlate = plate
     }
-    const toolbarRow = plate.querySelector('.o8Wipc')
+    const toolbarRow = plate.querySelector(A.toolbarRow)
     if (toolbarRow) {
       if (dockHost.parentElement !== toolbarRow) {
         dockHost.style.position = ''
         dockHost.style.top = ''
         dockHost.style.left = ''
-        const chipsContainer = toolbarRow.querySelector('.rJkohe')
+        const chipsContainer = toolbarRow.querySelector(A.toolbarChips)
         if (chipsContainer) {
           toolbarRow.insertBefore(dockHost, chipsContainer)
         } else {
@@ -356,8 +363,8 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       }
       return
     }
-    const searchForm = input.closest('form[role="search"]') as HTMLElement | null
-    if (searchForm && !input.closest('[data-xid="aim-mars-input-plate"]')) {
+    const searchForm = input.closest(A.searchForm) as HTMLElement | null
+    if (searchForm && !input.closest(A.composerPlate)) {
       const inputRect = input.getBoundingClientRect()
       let row: HTMLElement | null = input.parentElement
       while (row && row !== searchForm) {
@@ -1581,8 +1588,10 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     if (isOpen) positionPopover()
   }
   document.addEventListener('focusin', handlePaletteFocusin, true)
+  let remountTimer = 0
   const handlePalettePopstate = (): void => {
-    window.setTimeout(mountDockIntoInput, 120)
+    if (remountTimer) window.clearTimeout(remountTimer)
+    remountTimer = window.setTimeout(mountDockIntoInput, 120)
   }
   window.addEventListener('popstate', handlePalettePopstate)
   mountDockIntoInput()
@@ -1598,6 +1607,12 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     if (remoteTimer) window.clearTimeout(remoteTimer)
     if (fileFetchTimer) window.clearTimeout(fileFetchTimer)
     if (confirmDeleteTimer) window.clearTimeout(confirmDeleteTimer)
+    if (remountTimer) window.clearTimeout(remountTimer)
+    // M6 (leak harness): the pending reposition rAFs and the plate observer
+    // are teardown-relevant state, not just DOM nodes.
+    if (paletteResizeRaf) window.cancelAnimationFrame(paletteResizeRaf)
+    if (paletteScrollRaf) window.cancelAnimationFrame(paletteScrollRaf)
+    plateObserver?.disconnect()
     dockHost.remove()
     popHost.remove()
   }
