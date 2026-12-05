@@ -12,7 +12,8 @@ import {
 import { openOnboardingModal } from './onboarding'
 import { animate } from 'motion'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
-import { MAX_SAFE_LENGTH, uploadAsTextFile } from './file-upload'
+import { uploadAsTextFile } from './file-upload'
+import { getSettingsSnapshot } from '../settings/store'
 import { matchPaletteTrigger } from './palette-trigger'
 import { copyCleanThread, exportConversationMarkdown } from './thread-tools'
 import { BUILTIN_SKILLS } from './builtin-skills'
@@ -1264,8 +1265,10 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     }
     if (charsToStrip > 0) removeTriggerChars(target, charsToStrip)
     target.focus()
+    // M4: the attachment threshold is the `input.pasteThreshold` setting
+    // (MAX_SAFE_LENGTH remains only as the schema's documented default).
     if (
-      content.length > MAX_SAFE_LENGTH ||
+      content.length > getSettingsSnapshot().input.pasteThreshold ||
       fileName.endsWith('.ts') ||
       fileName.endsWith('.rs') ||
       fileName.endsWith('.mjs')
@@ -1415,7 +1418,14 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     // BUG-19 (M0.3): the trigger rules live in the pure matcher — `/` only
     // at input start or after a newline (typed paths never summon the
     // palette), `@` unchanged. Escape suppresses until the next whitespace.
-    const match = matchPaletteTrigger(textBeforeCursor, { suppressEsc: escSuppressed })
+    // M4: mode and characters are settings (`input.triggerMode`,
+    // `input.triggerCharacters`); the command char decides the menu kind.
+    const triggerSettings = getSettingsSnapshot().input
+    const match = matchPaletteTrigger(textBeforeCursor, {
+      suppressEsc: escSuppressed,
+      mode: triggerSettings.triggerMode,
+      triggerCharacters: triggerSettings.triggerCharacters,
+    })
     if (!match) {
       // BUG-19: Esc suppression lifts as soon as the query is cleared or a
       // whitespace is typed.
@@ -1427,7 +1437,8 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       }
       return
     }
-    const targetMode: MenuMode = match.symbol === '/' ? 'skills' : 'files'
+    const targetMode: MenuMode =
+      match.symbol === triggerSettings.triggerCharacters.charAt(0) ? 'skills' : 'files'
     if (!isOpen || mode !== targetMode) {
       openMenu(targetMode, match.query, match.len)
     } else {
