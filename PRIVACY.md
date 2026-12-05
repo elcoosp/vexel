@@ -1,31 +1,50 @@
 # Privacy Policy — Vexel
 
-Last updated: November 19, 2026
+Last updated: December 5, 2026
 
 ## Overview
 
-Vexel ("the Extension") turns Google AI Mode (`https://google.com*`) into a local coding workspace. Vexel is designed with strict local-first privacy: **we do not collect, transmit, sell, or store any user data on external servers.**
+Vexel ("the Extension") turns Google AI Mode (`https://google.com*`) into a local coding workspace. Vexel is designed with strict local-first privacy: **we do not collect, transmit, sell, or store any user data on external servers.** Vexel contains **zero** third-party analytics SDKs, **zero** tracking pixels, **zero** advertisements, and sends **no** data to any Vexel-operated server. Prompts and attached context are transmitted exclusively to Google AI Mode (`https://google.com`) under Google's Privacy Policy. This policy is generated from the actual data inventory below and is enforced by tests (`packages/extension/test/unit/storage-inventory.test.ts`, `no-network-egress.test.ts`): a new storage key without an inventory entry fails CI.
 
-## Data Handling & Permissions
+## Storage inventory (what Vexel stores on your device)
 
-1. **Local File System Access (`showDirectoryPicker`) & Optional Local Bridge (`127.0.0.1:49152` / `localhost:49152`)**
+Every key the code can write, where it lives, how long it survives, and how to erase it:
+
+| Key | Where | What it holds | Retention | How to erase |
+|---|---|---|---|---|
+| `vexel:locale` | `chrome.storage.local` (extension origin) | Language override you pick in the popup | Until changed or removed | Popup language selector → "Auto" |
+| `vexel:recent-files` | `chrome.storage.local` (extension origin) | Names + relative paths of the last 5 files/folders you attached | Until cleared or overwritten | Palette "Clear" button on the recents section |
+| `vexel_onboarded_v1` | `chrome.storage.local` (extension origin) | Boolean: the first-run tour was shown | Until removed | Removing the extension clears all extension storage |
+| `bridgeToken` | `chrome.storage.local` (extension origin) | The local bridge pairing credential (M0.1) | Until re-paired or removed | Removing the extension clears it |
+| `connectedFolderName` | `chrome.storage.local` (extension origin) | Display name of the folder you connected (no paths, no contents) | Until a new folder is connected | Re-pick a folder or remove the extension |
+| `vexel:thread-cache-enabled` | `chrome.storage.local` (extension origin) | Boolean: opt-in answer cache flag (default **off**) | Until changed | Popup checkbox |
+| `vexel:thread-cache:v7` | `chrome.storage.local` (extension origin) | **Only if you opted in:** the last prompt + answer of up to 25 threads, for the "instant preview" card | 7 days (TTL), capped at 25 threads | Popup "Clear cached threads" button |
+| `project-root` | IndexedDB of the content script's origin | The `FileSystemDirectoryHandle` you explicitly picked with `showDirectoryPicker` (no file contents) | Until you pick a new folder or remove the extension | Removing the extension clears it. Moving the handle to an extension-origin document is tracked as milestone M21 |
+
+Session-only memory (never persisted): while a zero-server folder session is active, a small in-memory cache of files you attached is held in RAM so `@`-attaching stays fast; it disappears when the tab closes and is never written to any storage API. The pre-0.3.1 behavior of persisting that snapshot in page-origin storage was removed (SEC-10).
+
+Nothing from the list above is ever transmitted anywhere except the content of the files **you** explicitly attach to a prompt (delivered to Google AI Mode as part of your prompt).
+
+## Data handling & permissions
+
+1. **Local File System Access (`showDirectoryPicker`) & optional Local Bridge (`127.0.0.1:49152` / `localhost:49152`)**
    - File reads (`@` file context injection) and file writes (`Save to file`) happen exclusively when explicitly triggered by the user.
-   - Selected workspace directory handles are stored locally in the browser (`IndexedDB`) and never leave your machine.
-   - If the optional local companion CLI (`npx vexel-bridge`) is running on `127.0.0.1:49152`, communication stays strictly on the local loopback interface (`127.0.0.1` / `localhost`) and requires a per-session authentication token.
+   - Writes are gated by a shared deny policy (`@vexel/core`): Vexel never writes into `.git/`, CI workflow directories, login-persistence locations (LaunchAgents/LaunchDaemons/StartupItems), executables, or shell scripts, and never falls back to a less-privileged path after a policy denial (SEC-06/SEC-11).
+   - The optional local companion bridge (`pnpm dev:bridge`) listens only on the loopback interface, requires an explicit workspace root (`--root <dir>` — your home directory is never the default), checks the `Host` header (DNS rebinding), pins the extension origin, and requires a per-session authentication token the extension sends as `Authorization: Bearer …` on every call (M0.1). Errors never disclose filesystem paths.
 
-2. **`storage` Permission**
-   - Used solely to persist user preferences locally (selected language `EN`/`FR`, onboarding tour state, and optional local bridge port/token).
+2. **`storage` permission**
+   - Used exclusively for the keys in the inventory above, all inside the extension's own `chrome.storage.local` — never in page-origin `localStorage` (SEC-10/PRIV-02).
 
-3. **`clipboardWrite` Permission**
+3. **`clipboardWrite` permission**
    - Used exclusively when the user clicks **Copy** or **Copy Thread** to copy code blocks or clean Markdown conversations to the system clipboard.
 
 4. **Host Access (`https://google.com*`)**
-   - Used solely to render Vexel's Shadow DOM UI (inline `/` skills and `@` file palette, code block save buttons, floating thread table of contents, and auto-file attachment for long pastes) on Google Search / AI Mode pages.
+   - Used solely to render Vexel's Shadow DOM UI (inline `/` skills and `@` file palette, code block save buttons, floating thread table of contents, and auto-file attachment for long pastes) on Google Search / AI Mode pages. Vexel performs no network requests of its own from content scripts; the extension bundle only ever talks to the loopback bridge (PRIV-04, enforced by tests).
 
-## Analytics & Third Parties
+## Analytics & third parties
 
-Vexel contains **zero** third-party analytics SDKs, **zero** tracking pixels, and **zero** advertisements, and sends **no** data to any Vexel-operated server. Prompts and attached context are transmitted exclusively to Google AI Mode (`https://google.com`) under Google's Privacy Policy.
+Vexel contains **zero** third-party analytics SDKs, **zero** tracking pixels, **zero** advertisements, and sends **no** data to any Vexel-operated server. A CI test (`no-network-egress.test.ts`) fails the build if a network call that is not the loopback bridge ever appears in the extension source.
 
 ## Contact
 
-For privacy questions or security reports, open an issue on the official GitHub repository: https://github.com/issues
+For privacy questions or security reports, open an issue on the official GitHub repository: https://github.com/elcoosp/vexel/issues
