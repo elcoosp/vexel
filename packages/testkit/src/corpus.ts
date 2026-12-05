@@ -11,6 +11,7 @@
  */
 import { ANCHORS } from './anchors.ts'
 import { buildFixtureFromHtml, type BuiltFixture } from './capture.ts'
+import type { TurnState } from '../../extension/src/adapters/types.ts'
 
 export interface TurnSpec {
   user: string
@@ -30,6 +31,11 @@ export interface PageSpec {
   theme?: 'light' | 'dark'
   rhsCol?: boolean
   lang?: string
+  /**
+   * M9 — model the streaming composer: the plate hosts the transient stop
+   * affordance IN ADDITION to the send button (role + position, no text).
+   */
+  stopAffordance?: boolean
 }
 
 function attr(name: string, value: string): string {
@@ -82,7 +88,7 @@ function turnHtml(spec: TurnSpec, index: number): string {
   return (openTag + inner + '</div>').replace(/\$\{i\}/g, String(index))
 }
 
-function composerHtml(kind: PageSpec['composer']): string {
+function composerHtml(kind: PageSpec['composer'], stopAffordance?: boolean): string {
   if (kind === 'none') return ''
   const plate =
     '<form role="search"><div ' +
@@ -93,19 +99,28 @@ function composerHtml(kind: PageSpec['composer']): string {
     '"><div class="' +
     ANCHORS.toolbarChipsClass +
     '"></div></div>'
+  // M9: the streaming shape hosts the stop affordance next to the send
+  // control — the plate's action-button count is the role+position signal.
+  const stopButton = stopAffordance ? '<button type="button"></button>' : ''
   if (kind === 'textarea')
     return (
       plate +
-      '<textarea aria-label="Composer"></textarea><button type="button"></button></div></form>'
+      '<textarea aria-label="Composer"></textarea><button type="button"></button>' +
+      stopButton +
+      '</div></form>'
     )
   if (kind === 'plaintext-only')
     return (
       plate +
-      '<div contenteditable="plaintext-only" role="textbox"></div><button type="button"></button></div></form>'
+      '<div contenteditable="plaintext-only" role="textbox"></div><button type="button"></button>' +
+      stopButton +
+      '</div></form>'
     )
   return (
     plate +
-    '<div contenteditable="true" role="textbox"></div><button type="button"></button></div></form>'
+    '<div contenteditable="true" role="textbox"></div><button type="button"></button>' +
+    stopButton +
+    '</div></form>'
   )
 }
 
@@ -121,7 +136,7 @@ export function buildPage(spec: PageSpec): string {
     theme +
     '><head><meta charset="utf-8">' +
     '<title>AI Mode fixture</title></head><body>' +
-    composerHtml(spec.composer ?? 'textarea') +
+    composerHtml(spec.composer ?? 'textarea', spec.stopAffordance) +
     spec.turns.map((t, i) => turnHtml(t, i)).join('') +
     rhs +
     '</body></html>'
@@ -160,6 +175,8 @@ export interface CorpusScenario {
   viewport: 'desktop' | 'mobile'
   theme: 'light' | 'dark'
   spec: PageSpec
+  /** M9 — declared per-turn `adapter.turnState()` expectations (canary-verified). */
+  turnStates?: TurnState[]
 }
 
 const BASE: CorpusScenario[] = [
@@ -217,6 +234,45 @@ const BASE: CorpusScenario[] = [
       composer: 'textarea',
       turns: [{ user: 'Question', answerHtml: p('Answer not yet finalized.'), complete: false }],
       // No zzy anywhere: the frame is genuinely mid-stream.
+    },
+  },
+  {
+    // M9 — the stop affordance is the frame evidence for the streaming
+    // state: the plate hosts the transient stop control next to send while
+    // the second turn streams. turnStates are evaluated quiesced.
+    scenario: 'streaming-affordance',
+    kind: 'streaming',
+    lang: 'en',
+    viewport: 'desktop',
+    theme: 'light',
+    turnStates: ['complete', 'streaming'],
+    spec: {
+      composer: 'textarea',
+      stopAffordance: true,
+      turns: [
+        { user: 'First question', answerHtml: p('First complete answer.') },
+        { user: 'Second question', answerHtml: p('Partial answer still…'), complete: false },
+      ],
+    },
+  },
+  {
+    // M9 — the user pressed stop: the affordance reverted to send, no
+    // completion stamp, page quiesced → the turn is idle (never streaming).
+    scenario: 'stopped-by-user',
+    kind: 'streaming',
+    lang: 'en',
+    viewport: 'desktop',
+    theme: 'light',
+    turnStates: ['idle'],
+    spec: {
+      composer: 'textarea',
+      turns: [
+        {
+          user: 'Interrupted question',
+          answerHtml: p('Partial answer, stopped.'),
+          complete: false,
+        },
+      ],
     },
   },
   {
@@ -710,6 +766,21 @@ export function buildScenarioTable(): CorpusScenario[] {
         ],
       },
     })
+    // M9 locale matrix: the stopped-by-user state per UI locale — quiesced,
+    // send affordance, no completion stamp → every turn idle in every
+    // locale (the detector never reads the localized text).
+    table.push({
+      scenario: 'stopped-by-user-' + lang,
+      kind: 'locale',
+      lang,
+      viewport: 'desktop',
+      theme: 'light',
+      turnStates: ['idle'],
+      spec: {
+        composer: 'textarea',
+        turns: [{ user: t.user, answerHtml: p(t.answer + '…'), complete: false }],
+      },
+    })
   }
   return table
 }
@@ -722,6 +793,7 @@ export function buildAllFixtures(): BuiltFixture[] {
       lang: s.lang,
       viewport: s.viewport,
       theme: s.theme,
+      ...(s.turnStates ? { turnStates: s.turnStates } : {}),
     })
   )
 }
