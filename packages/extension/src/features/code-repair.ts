@@ -1,3 +1,4 @@
+import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import { franc } from 'franc-min'
 import {
   clearErrorLineHighlight,
@@ -302,7 +303,7 @@ function extractCleanSiblingCode(el: HTMLElement, lang = ''): string {
   const clone = el.cloneNode(true) as HTMLElement
   clone
     .querySelectorAll(
-      'button, [data-amic], [data-vexel-ui], svg, style, script, [aria-hidden="true"]'
+      `button, ${A.amicBlock}, [data-vexel-ui], svg, style, script, [aria-hidden="true"]`
     )
     .forEach((node) => node.remove())
   clone.querySelectorAll('br').forEach((br) => br.replaceWith(document.createTextNode('\n')))
@@ -787,9 +788,9 @@ function isSemanticHeadingElement(el: HTMLElement): boolean {
 function isGoogleLegalFooterNode(el: HTMLElement): boolean {
   // BUG-31 (M0.3): detection is structural/English-default only — the old
   // French-text regex ("Les réponses de l'IA…") was a locale literal and
-  // duplicated what the support.google.com/policies.google.com href check
+  // duplicated what the adapter's legal-footer href check
   // already catches in every locale.
-  if (el.querySelector('a[href*="support.google.com"], a[href*="policies.google.com"]')) return true
+  if (el.querySelector(A.legalFooterLinks)) return true
   const txt = (el.textContent || '').trim()
   return /^AI responses may include mistakes/i.test(txt)
 }
@@ -1634,19 +1635,18 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, showToast: 
       chip.addEventListener('click', () => {
         const isVisible = (el: HTMLElement): boolean =>
           el.getClientRects().length > 0 && window.getComputedStyle(el).visibility !== 'hidden'
-        const plate = document.querySelector<HTMLElement>('[data-xid="aim-mars-input-plate"]')
-        const scopedRoot: ParentNode =
-          plate || document.querySelector('form[role="search"]') || document
+        const plate = document.querySelector<HTMLElement>(A.composerPlate)
+        const scopedRoot: ParentNode = plate || document.querySelector(A.searchForm) || document
         const scopedInputs = Array.from(
-          scopedRoot.querySelectorAll<HTMLElement>('textarea, [contenteditable="true"]')
+          scopedRoot.querySelectorAll<HTMLElement>(A.composerEditable)
         ).filter((el) => !el.closest('[data-vexel-ui]') && isVisible(el))
         const fallbackInputs = Array.from(
-          document.querySelectorAll<HTMLElement>('textarea, [contenteditable="true"]')
+          document.querySelectorAll<HTMLElement>(A.composerEditable)
         ).filter((el) => !el.closest('[data-vexel-ui], [role="dialog"]') && isVisible(el))
         const target =
           scopedInputs.slice(-1).find(Boolean) ||
           fallbackInputs.slice(-1).find(Boolean) ||
-          document.querySelector<HTMLElement>('textarea, [contenteditable="true"]')
+          document.querySelector<HTMLElement>(A.composerEditable)
         if (target) {
           target.focus()
           if (target instanceof HTMLTextAreaElement || target instanceof HTMLInputElement) {
@@ -1709,9 +1709,9 @@ function extractWizFullCodeFromCard(
   const visit = (node: Node): { lang: string; fullCode: string } | null => {
     if (node.nodeType === 8) {
       const val = node.nodeValue || ''
-      if (val.startsWith('TgQPHd|||[[')) {
+      if (val.startsWith(A.wizCodeMarker)) {
         try {
-          const parsed = JSON.parse(val.slice('TgQPHd|||'.length))
+          const parsed = JSON.parse(val.slice(A.wizCodeMarker.slice(0, -2).length))
           const first = Array.isArray(parsed) ? parsed.find(Array.isArray) : null
           const lang = typeof first?.[0] === 'string' ? first[0].toLowerCase() : ''
           const fullCode = typeof first?.[1] === 'string' ? first[1] : ''
@@ -1750,15 +1750,12 @@ async function repairBrokenSequenceFromCodeCard(
     while (
       !anchorBlock.nextElementSibling &&
       anchorBlock.parentElement &&
-      !anchorBlock.parentElement.matches(
-        '[data-scope-id="turn"], [data-subtree="aimc"], main, body'
-      ) &&
+      !anchorBlock.parentElement.matches(`${A.turnRoot}, ${A.answerBody}, main, body`) &&
       anchorBlock.parentElement.querySelectorAll('pre code').length === 1
     ) {
       anchorBlock = anchorBlock.parentElement
     }
-    const turnRoot =
-      anchorBlock.closest('[data-scope-id="turn"]') || anchorBlock.parentElement || document.body
+    const turnRoot = anchorBlock.closest(A.turnRoot) || anchorBlock.parentElement || document.body
     topo = { pre, codeEl, anchorBlock, turnRoot }
     cardTopologyCache.set(codeCard, topo)
   }
@@ -1770,10 +1767,10 @@ async function repairBrokenSequenceFromCodeCard(
   // cards mid-stream.
   const isActivelyStreaming = isAnswerStreaming()
   const hasFollowingZzy = Array.from(
-    (turnRoot.parentElement || turnRoot).querySelectorAll('[data-zzy="1"]')
+    (turnRoot.parentElement || turnRoot).querySelectorAll(A.followingResponse)
   ).some((zzy) => Boolean(anchorBlock.compareDocumentPosition(zzy) & 4))
   const isTurnFinished =
-    !isActivelyStreaming && (turnRoot.getAttribute('data-complete') === 'true' || hasFollowingZzy)
+    !isActivelyStreaming && (turnRoot.getAttribute(A.completeAttr) === 'true' || hasFollowingZzy)
 
   const rawCodeLen = (codeEl.textContent || '').length
   const { count: followingSibCount, chars: followingSibChars } = countFollowingSiblingText(
@@ -1841,7 +1838,7 @@ async function repairBrokenSequenceFromCodeCard(
     const collectSubtreeNode = (node: ChildNode): void => {
       if (node.nodeType === Node.TEXT_NODE) {
         const parentEl = node.parentElement
-        if (parentEl && !parentEl.closest('[data-sfc-cp], [data-vexel-ui], pre, code')) {
+        if (parentEl && !parentEl.closest(`${A.responseChunk}, [data-vexel-ui], pre, code`)) {
           const txt = (node.textContent || '').replace(/\u00a0/g, ' ').trim()
           if (txt) candidateNodes.push(node)
         }
@@ -1851,11 +1848,11 @@ async function repairBrokenSequenceFromCodeCard(
       if (NON_CODE_ELEMENT_TAGS.has(node.tagName.toUpperCase())) return
       if (node.hasAttribute('data-vexel-ui') || isGoogleLegalFooterNode(node)) return
       const isResponseChunkBlock =
-        node.hasAttribute('data-sfc-cp') || node.parentElement === anchorBlock.parentElement
+        node.hasAttribute(A.responseChunkAttr) || node.parentElement === anchorBlock.parentElement
       if (
         isResponseChunkBlock ||
         (node.querySelector('pre code') !== null &&
-          (node.matches('[data-hveid]') || isPoisonedMarkdownCodeBlock(node)))
+          (node.matches(A.codeCardContainer) || isPoisonedMarkdownCodeBlock(node)))
       ) {
         candidateNodes.push(node)
         return
@@ -1927,7 +1924,10 @@ async function repairBrokenSequenceFromCodeCard(
         break
       }
 
-      if (node.hasAttribute('data-sfc-cp') || node.parentElement === anchorBlock.parentElement) {
+      if (
+        node.hasAttribute(A.responseChunkAttr) ||
+        node.parentElement === anchorBlock.parentElement
+      ) {
         if (isGoogleLegalFooterNode(node)) {
           reachedTerminalBoundary = true
           break
@@ -2168,7 +2168,7 @@ export function scanAndRepairCodeBlocks(root: ParentNode, showToast: ToastFn): v
     root.querySelectorAll('pre:not([data-vexel-final-pre]) code')
   )) {
     const cardContainer =
-      codeNode.closest('[data-hveid], [data-sfc-cp]') ||
+      codeNode.closest(`${A.codeCardContainer}, ${A.responseChunk}`) ||
       codeNode.closest('pre')?.parentElement?.parentElement ||
       codeNode.closest('pre')?.parentElement
     if (cardContainer) cardSet.add(cardContainer)
@@ -2200,7 +2200,7 @@ export function scanAndRepairCodeBlocks(root: ParentNode, showToast: ToastFn): v
     const outerHost =
       card.parentElement &&
       card.parentElement.children.length === 1 &&
-      !card.parentElement.hasAttribute('data-container-id')
+      !card.parentElement.hasAttribute(A.containerIdAttr)
         ? card.parentElement
         : card
     const rawMd = extractRawMarkdownFromPoisonedCard(card)
@@ -2228,14 +2228,14 @@ export function initCodeRepair(showToast: ToastFn): () => void {
     scheduleScan(260)
   }
 
-  document.addEventListener('aimRenderComplete', runImmediateAndSettle, true)
-  document.addEventListener('aimBodyComplete', runImmediateAndSettle, true)
+  document.addEventListener(A.renderCompleteEvent, runImmediateAndSettle, true)
+  document.addEventListener(A.bodyCompleteEvent, runImmediateAndSettle, true)
   let perfObs: PerformanceObserver | null = null
   if (typeof PerformanceObserver !== 'undefined') {
     try {
       perfObs = new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
-          if (/\/(?:async\/|search\?|folwr|udm=50)/i.test(entry.name)) {
+          if (A.navUrlPattern.test(entry.name)) {
             runImmediateAndSettle()
             break
           }
@@ -2258,7 +2258,7 @@ export function initCodeRepair(showToast: ToastFn): () => void {
   document.addEventListener('visibilitychange', onVisibilityChange)
   const onCvStateChange = (ev: Event) => {
     const target = ev.target as HTMLElement | null
-    if (target && target.getAttribute('data-scope-id') === 'turn') scheduleScan(100)
+    if (target && target.getAttribute(A.scopeIdAttr) === A.scopeIdTurnValue) scheduleScan(100)
   }
   document.addEventListener('contentvisibilityautostatechange', onCvStateChange, true)
 
@@ -2291,8 +2291,8 @@ export function initCodeRepair(showToast: ToastFn): () => void {
     streamTracker?.dispose()
     streamTracker = null
     perfObs?.disconnect()
-    document.removeEventListener('aimRenderComplete', runImmediateAndSettle, true)
-    document.removeEventListener('aimBodyComplete', runImmediateAndSettle, true)
+    document.removeEventListener(A.renderCompleteEvent, runImmediateAndSettle, true)
+    document.removeEventListener(A.bodyCompleteEvent, runImmediateAndSettle, true)
     if (nav) nav.removeEventListener('navigatesuccess', onNavigateSuccess)
     window.removeEventListener('popstate', onNavigateSuccess)
     document.removeEventListener('visibilitychange', onVisibilityChange)
