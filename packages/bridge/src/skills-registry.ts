@@ -73,7 +73,10 @@ async function saveMetaCache(cache: Record<string, DiskMetaEntry>): Promise<void
   try {
     await fs.promises.mkdir(CACHE_DIR, { recursive: true })
     await fs.promises.writeFile(META_CACHE_FILE, JSON.stringify(cache, null, 2), 'utf8')
-  } catch {}
+  } catch {
+    // PAT-04 (M5): the metadata cache is best-effort; a failed write only
+    // costs a rebuild on the next start.
+  }
 }
 
 const diskMeta: Record<string, DiskMetaEntry> = loadMetaCache()
@@ -139,7 +142,10 @@ async function fetchRemoteSkillDescription(
             break
           }
         }
-      } catch {}
+      } catch {
+        // PAT-04 (M5): a skill ref that cannot be fetched just yields no
+        // description; the install flow treats it as unknown.
+      }
     }
     if (foundDesc) break
   }
@@ -332,9 +338,14 @@ function snapshotManagedDirs(root: string): Map<string, number> {
       if (!entry.isDirectory() || entry.name.startsWith('.')) continue
       try {
         snap.set(entry.name, fs.statSync(path.join(root, entry.name)).mtimeMs)
-      } catch {}
+      } catch {
+        // PAT-04 (M5): an entry that vanished between readdir and stat is
+        // simply absent from the snapshot.
+      }
     }
-  } catch {}
+  } catch {
+    // PAT-04 (M5): an unreadable skills root yields an empty mtime snapshot.
+  }
   return snap
 }
 
@@ -374,7 +385,10 @@ function writeInstallReceipts(
         fs.writeFileSync(path.join(dir, RECEIPT_FILE), JSON.stringify(receipt, null, 2) + '\n', {
           mode: 0o600,
         })
-      } catch {}
+      } catch {
+        // PAT-04 (M5): a failed receipt write must not abort the install of
+        // the remaining managed skills.
+      }
     }
   }
 }
@@ -398,7 +412,10 @@ export async function removeLocalSkill(
     await execFileAsync('npx', ['-y', SKILLS_CLI_SPEC, 'remove', safeId, '-g'], {
       timeout: 30000,
     })
-  } catch {}
+  } catch {
+    // PAT-04 (M5): the npx removal may not be installed; the receipt-guarded
+    // trash sweep below is the actual removal path.
+  }
 
   const removed: string[] = []
   const skipped: string[] = []
@@ -429,7 +446,10 @@ export async function removeLocalSkill(
       const target = path.join(trashDir, safeId + '-' + Date.now())
       fs.renameSync(resolvedReal, target)
       removed.push(dir)
-    } catch {}
+    } catch {
+      // PAT-04 (M5): an untrashable directory is reported as skipped
+      // (removed/skipped are surfaced to the UI).
+    }
   }
   if (diskMeta[safeId.toLowerCase()]) {
     delete diskMeta[safeId.toLowerCase()]
