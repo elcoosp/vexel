@@ -1,0 +1,619 @@
+/**
+ * M4 (milestones/M4.md) — the typed settings schema.
+ *
+ *   "Define `Settings` schema: general (language, theme), input (paste
+ *   threshold, trigger characters, trigger mode), context (default ignore,
+ *   token budget), repair (enabled, auto-format), virtualization (enabled,
+ *   keep-N turns), privacy (thread cache opt-in, TTL), bridge (pairing
+ *   status), advanced (debug logging)."
+ *
+ * Design (ADR 0005):
+ * - PURE module: no chrome.*, no DOM — the same schema validates the stored
+ *   envelope, the `settings.set` rpc patch, the options-page import and the
+ *   enterprise `chrome.storage.managed` overlay.
+ * - `SETTINGS_FIELDS` is the single source of truth: defaults, ranges, doc
+ *   lines and the generated `docs/settings.md` all derive from it (M4:
+ *   "document each in `docs/settings.md` (generated from the schema)").
+ * - Every mutation entry point (`validateSettingsPatch`, `importSettings`)
+ *   validates the WHOLE resulting document before returning it, so callers
+ *   can never apply half of an invalid change (M4 acceptance: "nothing is
+ *   partially applied").
+ * - The replaced constants keep their identity: `input.pasteThreshold` is the
+ *   old `MAX_SAFE_LENGTH` (8000), `repair.scanIntervalMs` the old 900 ms
+ *   interval, `virtualization.keepRecentTurns` the old keep-8 prune budget.
+ */
+
+export type TriggerMode = 'newline-slash' | 'anywhere' | 'off'
+export type PairingStatus = 'unpaired' | 'paired'
+export type ThemePreference = 'system' | 'light' | 'dark'
+
+export interface VexelSettings {
+  general: {
+    /** 'auto' follows the browser UI language (i18n.ts detectBrowserLocale). */
+    language: 'auto' | SettingsLocale
+    theme: ThemePreference
+  }
+  input: {
+    pasteThreshold: number
+    triggerCharacters: string
+    triggerMode: TriggerMode
+  }
+  context: {
+    honorIgnore: boolean
+    tokenBudget: number
+  }
+  repair: {
+    enabled: boolean
+    autoFormat: boolean
+    scanIntervalMs: number
+  }
+  virtualization: {
+    enabled: boolean
+    keepRecentTurns: number
+  }
+  privacy: {
+    threadCacheOptIn: boolean
+    threadCacheTtlDays: number
+  }
+  bridge: {
+    pairingStatus: PairingStatus
+  }
+  advanced: {
+    debugLogging: boolean
+  }
+}
+
+export type SettingsSection = keyof VexelSettings
+
+export interface SettingsField {
+  /** Dotted leaf path, e.g. `input.pasteThreshold`. */
+  path: string
+  section: SettingsSection
+  kind: 'boolean' | 'number' | 'enum' | 'string'
+  default: boolean | number | string
+  min?: number
+  max?: number
+  options?: readonly string[]
+  /** User-facing doc line (options page + docs/settings.md). */
+  description: string
+  since: '0.4.0'
+  stability: 'stable' | 'experimental'
+}
+
+/**
+ * Settings locales are kept as a local literal union so this module stays
+ * dependency-free (the generated docs script compiles under the ROOT
+ * tsconfig, which has no chrome/lingui types). `LANGUAGE_OPTIONS` must stay
+ * in lockstep with `SUPPORTED_LOCALES` — pinned by settings-schema.test.ts.
+ */
+export type SettingsLocale = 'en' | 'fr' | 'es' | 'de' | 'pt-BR' | 'ja' | 'zh-CN' | 'zh-TW' | 'ko'
+
+export const LANGUAGE_OPTIONS = [
+  'auto',
+  'en',
+  'fr',
+  'es',
+  'de',
+  'pt-BR',
+  'ja',
+  'zh-CN',
+  'zh-TW',
+  'ko',
+] as const satisfies readonly ('auto' | SettingsLocale)[]
+
+/**
+ * Defaults are the constants M4 replaces — behavior is identical until the
+ * user changes a value (M4: "replacing hard-coded constants").
+ */
+export const DEFAULT_SETTINGS: VexelSettings = {
+  general: { language: 'auto', theme: 'system' },
+  input: { pasteThreshold: 8000, triggerCharacters: '/@', triggerMode: 'newline-slash' },
+  context: { honorIgnore: true, tokenBudget: 60000 },
+  repair: { enabled: true, autoFormat: true, scanIntervalMs: 900 },
+  virtualization: { enabled: true, keepRecentTurns: 8 },
+  privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
+  bridge: { pairingStatus: 'unpaired' },
+  advanced: { debugLogging: false },
+}
+
+const SECTION_ORDER: SettingsSection[] = [
+  'general',
+  'input',
+  'context',
+  'repair',
+  'virtualization',
+  'privacy',
+  'bridge',
+  'advanced',
+]
+
+export const SETTINGS_FIELDS: readonly SettingsField[] = [
+  {
+    path: 'general.language',
+    section: 'general',
+    kind: 'enum',
+    default: 'auto',
+    options: LANGUAGE_OPTIONS,
+    description: 'UI language: Auto follows the browser, or pin one of the Vexel locales.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'general.theme',
+    section: 'general',
+    kind: 'enum',
+    default: 'system',
+    options: ['system', 'light', 'dark'],
+    description: 'Theme preference; applied by the design system as themes ship (M29).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'input.pasteThreshold',
+    section: 'input',
+    kind: 'number',
+    default: 8000,
+    min: 500,
+    max: 200000,
+    description:
+      'Pastes longer than this become .txt attachments instead of text (replaces MAX_SAFE_LENGTH).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'input.triggerCharacters',
+    section: 'input',
+    kind: 'string',
+    default: '/@',
+    description:
+      'Characters that open the palette: first = command trigger, optional second = file trigger.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'input.triggerMode',
+    section: 'input',
+    kind: 'enum',
+    default: 'newline-slash',
+    options: ['newline-slash', 'anywhere', 'off'],
+    description:
+      'When triggers fire: newline-slash (BUG-19), anywhere (pre-0.3.1 rule), or off to disable.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'context.honorIgnore',
+    section: 'context',
+    kind: 'boolean',
+    default: true,
+    description: 'Respect .gitignore and ignore rules when packing workspace context (M43).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'context.tokenBudget',
+    section: 'context',
+    kind: 'number',
+    default: 60000,
+    min: 1000,
+    max: 500000,
+    description: 'Token budget the context packer aims for when assembling @file context (M43).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'repair.enabled',
+    section: 'repair',
+    kind: 'boolean',
+    default: true,
+    description: 'Repair truncated or broken code blocks while answers stream.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'repair.autoFormat',
+    section: 'repair',
+    kind: 'boolean',
+    default: true,
+    description: 'Run the native formatter on repaired code before rendering it.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'repair.scanIntervalMs',
+    section: 'repair',
+    kind: 'number',
+    default: 900,
+    min: 150,
+    max: 10000,
+    description: 'Idle scan interval for the repair engine in milliseconds (replaces 900 ms).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'virtualization.enabled',
+    section: 'virtualization',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Prune offscreen turns to keep long threads fast; disabling restores pruned turns live.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'virtualization.keepRecentTurns',
+    section: 'virtualization',
+    kind: 'number',
+    default: 8,
+    min: 2,
+    max: 50,
+    description: 'Always keep this many recent turns rendered; older offscreen turns may prune.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'privacy.threadCacheOptIn',
+    section: 'privacy',
+    kind: 'boolean',
+    default: false,
+    description: 'Cache the last prompt+answer per thread on this device (SEC-14: opt-in).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'privacy.threadCacheTtlDays',
+    section: 'privacy',
+    kind: 'number',
+    default: 7,
+    min: 1,
+    max: 30,
+    description: 'Days a cached thread stays on this device before expiry (SEC-14 TTL).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'bridge.pairingStatus',
+    section: 'bridge',
+    kind: 'enum',
+    default: 'unpaired',
+    options: ['unpaired', 'paired'],
+    description: 'Mirror of the local bridge pairing state; the token itself never lives here.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'advanced.debugLogging',
+    section: 'advanced',
+    kind: 'boolean',
+    default: false,
+    description: 'Verbose developer logging (English only, in-memory, never networked).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+]
+
+const FIELD_BY_PATH: Map<string, SettingsField> = new Map(
+  SETTINGS_FIELDS.map((field) => [field.path, field])
+)
+
+export interface SettingsIssue {
+  path: string
+  message: string
+}
+
+export type SettingsValidation<T> = { ok: true; value: T } | { ok: false; issues: SettingsIssue[] }
+
+const isRecord = (raw: unknown): raw is Record<string, unknown> =>
+  !!raw && typeof raw === 'object' && !Array.isArray(raw)
+
+/** The stored/serialized doc must be the full, valid document. */
+export function validateSettings(raw: unknown): SettingsValidation<VexelSettings> {
+  const issues: SettingsIssue[] = []
+  if (!isRecord(raw)) {
+    return { ok: false, issues: [{ path: '', message: 'settings must be a JSON object' }] }
+  }
+  for (const key of Object.keys(raw)) {
+    if (!SECTION_ORDER.includes(key as SettingsSection)) {
+      issues.push({ path: key, message: `unknown setting "${key}"` })
+    }
+  }
+  for (const section of SECTION_ORDER) {
+    const value = raw[section]
+    if (!isRecord(value)) {
+      issues.push({ path: section, message: `section "${section}" must be a JSON object` })
+      continue
+    }
+    const known = new Set(
+      SETTINGS_FIELDS.filter((field) => field.section === section).map((field) =>
+        leafName(field.path)
+      )
+    )
+    for (const key of Object.keys(value)) {
+      if (!known.has(key)) {
+        issues.push({
+          path: `${section}.${key}`,
+          message: `unknown setting "${section}.${key}"`,
+        })
+      }
+    }
+  }
+  for (const field of SETTINGS_FIELDS) {
+    const value = getPath(raw, field.path)
+    const issue = checkField(field, value)
+    if (issue) issues.push(issue)
+  }
+  if (issues.length > 0) return { ok: false, issues }
+  return { ok: true, value: raw as unknown as VexelSettings }
+}
+
+/** Type guard for the M3 facade's StoreDef.validate contract. */
+export function isVexelSettings(raw: unknown): raw is VexelSettings {
+  return validateSettings(raw).ok
+}
+
+/**
+ * Validate a partial patch against the current document. Unknown paths and
+ * invalid values are reported precisely; the returned value is the merged
+ * WHOLE document, validated end-to-end before the caller writes it.
+ */
+export function validateSettingsPatch(
+  base: VexelSettings,
+  patch: unknown
+): SettingsValidation<VexelSettings> {
+  const issues: SettingsIssue[] = []
+  if (!isRecord(patch)) {
+    return { ok: false, issues: [{ path: '', message: 'settings patch must be a JSON object' }] }
+  }
+  const merged: Record<string, unknown> = deepClone(base) as unknown as Record<string, unknown>
+  for (const [section, value] of Object.entries(patch)) {
+    if (!SECTION_ORDER.includes(section as SettingsSection)) {
+      issues.push({ path: section, message: `unknown setting "${section}"` })
+      continue
+    }
+    if (!isRecord(value)) {
+      issues.push({ path: section, message: `section "${section}" must be a JSON object` })
+      continue
+    }
+    for (const [key, leaf] of Object.entries(value)) {
+      const path = `${section}.${key}`
+      const field = FIELD_BY_PATH.get(path)
+      if (!field) {
+        issues.push({ path, message: `unknown setting "${path}"` })
+        continue
+      }
+      const issue = checkField(field, leaf)
+      if (issue) {
+        issues.push(issue)
+        continue
+      }
+      setPath(merged, path, leaf)
+    }
+  }
+  if (issues.length > 0) return { ok: false, issues }
+  // The merged document must be a valid settings doc before it can be applied.
+  const whole = validateSettings(merged)
+  if (!whole.ok) return whole
+  return { ok: true, value: whole.value }
+}
+
+export interface SettingsDiffEntry {
+  path: string
+  before: unknown
+  after: unknown
+}
+
+/** Leaf-level diff used for the import preview (M4: "diff preview before apply"). */
+export function diffSettings(before: VexelSettings, after: VexelSettings): SettingsDiffEntry[] {
+  const diff: SettingsDiffEntry[] = []
+  for (const field of SETTINGS_FIELDS) {
+    const a = getPath(before, field.path)
+    const b = getPath(after, field.path)
+    if (JSON.stringify(a) !== JSON.stringify(b)) {
+      diff.push({ path: field.path, before: a, after: b })
+    }
+  }
+  return diff
+}
+
+export type SettingsImportResult = SettingsValidation<VexelSettings> & {
+  diff?: SettingsDiffEntry[]
+}
+
+/**
+ * Import a JSON export: unknown paths and invalid values reject the WHOLE
+ * import; absent sections keep the current values; on success the resolved
+ * document and its diff preview come back together.
+ */
+export function importSettings(
+  current: VexelSettings,
+  raw: unknown
+):
+  | { ok: true; value: VexelSettings; diff: SettingsDiffEntry[] }
+  | { ok: false; issues: SettingsIssue[] } {
+  if (!isRecord(raw)) {
+    return { ok: false, issues: [{ path: '', message: 'settings export must be a JSON object' }] }
+  }
+  const merged: Record<string, unknown> = deepClone(current) as unknown as Record<string, unknown>
+  const issues: SettingsIssue[] = []
+  for (const [section, value] of Object.entries(raw)) {
+    if (!SECTION_ORDER.includes(section as SettingsSection)) {
+      issues.push({ path: section, message: `unknown setting "${section}"` })
+      continue
+    }
+    if (!isRecord(value)) {
+      issues.push({ path: section, message: `section "${section}" must be a JSON object` })
+      continue
+    }
+    for (const [key, leaf] of Object.entries(value)) {
+      const path = `${section}.${key}`
+      const field = FIELD_BY_PATH.get(path)
+      if (!field) {
+        issues.push({ path, message: `unknown setting "${path}"` })
+        continue
+      }
+      const issue = checkField(field, leaf)
+      if (issue) issues.push(issue)
+    }
+  }
+  if (issues.length > 0) return { ok: false, issues }
+  // Absent sections keep current values; present leaves are merged wholesale
+  // (they were just validated per-field).
+  for (const section of SECTION_ORDER) {
+    const incoming = raw[section]
+    if (!isRecord(incoming)) continue
+    const target = merged[section] as Record<string, unknown>
+    for (const [key, leaf] of Object.entries(incoming)) {
+      target[key] = deepClone(leaf)
+    }
+  }
+  const whole = validateSettings(merged)
+  if (!whole.ok) return whole
+  return { ok: true, value: whole.value, diff: diffSettings(current, whole.value) }
+}
+
+export interface ManagedOverlayResult {
+  settings: VexelSettings
+  /** Paths actually pinned by policy (unknown/invalid managed values are ignored). */
+  pinned: string[]
+}
+
+/**
+ * `chrome.storage.managed` read path (M4: "read-only keys so M149 enterprise
+ * policy needs no refactor"): valid managed values override the user doc;
+ * managed stores are flat maps keyed by dotted path.
+ */
+export function applyManagedOverlay(base: VexelSettings, managed: unknown): ManagedOverlayResult {
+  const result: ManagedOverlayResult = {
+    settings: deepClone(base) as VexelSettings,
+    pinned: [],
+  }
+  if (!isRecord(managed)) return result
+  for (const field of SETTINGS_FIELDS) {
+    if (!(field.path in managed)) continue
+    const value = managed[field.path]
+    if (checkField(field, value)) continue
+    setPath(result.settings as unknown as Record<string, unknown>, field.path, value)
+    result.pinned.push(field.path)
+  }
+  return result
+}
+
+/**
+ * Generate `docs/settings.md` from the schema (M4: "document each in
+ * docs/settings.md (generated from the schema)"). Deterministic output —
+ * the docs-match-code test compares it against the committed file.
+ */
+export function settingsToMarkdown(): string {
+  const lines: string[] = [
+    '# Vexel settings reference',
+    '',
+    'Generated from `packages/extension/src/settings/schema.ts` — do not edit by hand.',
+    'Every user-tunable constant has a setting, a default and a doc line (M4.md).',
+    '',
+    '| Path | Type | Default | Description | Since | Stability |',
+    '|---|---|---|---|---|---|',
+  ]
+  const bySection = new Map<SettingsSection, SettingsField[]>()
+  for (const field of SETTINGS_FIELDS) {
+    const list = bySection.get(field.section) ?? []
+    list.push(field)
+    bySection.set(field.section, list)
+  }
+  const escapeCell = (text: string): string => text.replace(/\|/g, '\\|')
+  for (const section of SECTION_ORDER) {
+    const fields = bySection.get(section) ?? []
+    if (fields.length === 0) continue
+    lines.push(`## ${section}`, '')
+    for (const field of fields) {
+      const type =
+        field.kind === 'enum'
+          ? `enum: ${field.options?.join(' | ') ?? ''}`
+          : field.kind === 'number'
+            ? `number ${field.min}–${field.max}`
+            : field.kind
+      lines.push(
+        `| \`${field.path}\` | ${escapeCell(type)} | \`${JSON.stringify(field.default)}\` | ${escapeCell(field.description)} | ${field.since} | ${field.stability} |`
+      )
+    }
+    lines.push('')
+  }
+  return lines.join('\n')
+}
+
+// ---------------------------------------------------------------------------
+// helpers
+// ---------------------------------------------------------------------------
+
+function leafName(path: string): string {
+  return path.slice(path.lastIndexOf('.') + 1)
+}
+
+function getPath(source: unknown, path: string): unknown {
+  let node: unknown = source
+  for (const part of path.split('.')) {
+    if (!isRecord(node)) return undefined
+    node = node[part]
+  }
+  return node
+}
+
+function setPath(target: Record<string, unknown>, path: string, value: unknown): void {
+  const parts = path.split('.')
+  let node: Record<string, unknown> = target
+  for (let i = 0; i < parts.length - 1; i++) {
+    const next = node[parts[i]]
+    if (!isRecord(next)) {
+      const fresh: Record<string, unknown> = {}
+      node[parts[i]] = fresh
+      node = fresh
+    } else {
+      node = next
+    }
+  }
+  node[parts[parts.length - 1]] = value
+}
+
+function checkField(field: SettingsField, value: unknown): SettingsIssue | null {
+  const path = field.path
+  switch (field.kind) {
+    case 'boolean':
+      if (typeof value !== 'boolean') {
+        return { path, message: `${path} must be true or false` }
+      }
+      return null
+    case 'number': {
+      if (typeof value !== 'number' || !Number.isFinite(value) || !Number.isInteger(value)) {
+        return { path, message: `${path} must be an integer` }
+      }
+      if (field.min !== undefined && value < field.min) {
+        return { path, message: `${path} must be >= ${field.min}` }
+      }
+      if (field.max !== undefined && value > field.max) {
+        return { path, message: `${path} must be <= ${field.max}` }
+      }
+      return null
+    }
+    case 'enum':
+      if (typeof value !== 'string' || !field.options?.includes(value)) {
+        return {
+          path,
+          message: `${path} must be one of: ${field.options?.join(', ') ?? ''}`,
+        }
+      }
+      return null
+    case 'string':
+      // triggerCharacters: 1-2 punctuation characters, no whitespace/word
+      // chars (BUG-19: typing ordinary text must never summon the palette).
+      if (typeof value !== 'string' || !/^[^\w\s]{1,2}$/u.test(value)) {
+        return {
+          path,
+          message: `${path} must be 1-2 punctuation characters (no letters, digits or spaces)`,
+        }
+      }
+      return null
+  }
+}
+
+function deepClone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T
+}
