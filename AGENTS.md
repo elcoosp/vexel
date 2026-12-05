@@ -17,8 +17,11 @@ vexel/
 │   │   │   ├── content.ts          # Main AI Mode content script entrypoint
 │   │   │   ├── background.ts       # Service worker / background messaging & bridge proxy
 │   │   │   ├── popup.ts            # Extension popup (language switcher, status, settings)
+│   │   │   ├── options.ts          # M4 extension options page (schema-driven settings UI)
 │   │   │   ├── i18n.ts             # Lingui runtime setup & live locale hot-swap
 │   │   │   ├── storage/            # M3 versioned storage facade (defineStore, namespaces, quotas, locks)
+│   │   │   ├── settings/           # M4 typed settings schema + live controller (defaults, patch/import validation, managed overlay)
+│   │   │   ├── logging/            # M5 structured logging (redacting ring buffer), feature guard, diagnostics bundle, health mirror
 │   │   │   ├── locales/            # Compiled & source .po message catalogs
 │   │   │   └── features/
 │   │   │       ├── code-repair.ts      # Truncated code reassembly, heredoc/heading recovery, FollowUp renderer
