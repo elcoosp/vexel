@@ -1,8 +1,22 @@
+import {
+  createMessageRouter,
+  PROTOCOL_VERSION,
+  RpcHandlerError,
+  type CatalogRequest,
+  type RpcHandlerMap,
+} from '@vexel/protocol'
+
 console.log('[Vexel Background] Service Worker demarre')
 const LOCAL_HOST = ['http://', '127.0.0.1', ':49152'].join('')
 const ALT_HOST = ['http://', 'localhost', ':49152'].join('')
 const BASES = [LOCAL_HOST, ALT_HOST]
 
+/**
+ * M2 (milestones/M2.md): the string-keyed switch is gone. Every message goes
+ * through the typed @vexel/protocol router, which verifies the sender id and
+ * origin (SEC-13), validates payloads against the catalogue schemas (PAT-05)
+ * and enforces per-method size caps before a handler ever runs.
+ */
 async function fetchBridgeEndpoint(endpoint: string) {
   let lastError = 'Inconnu'
   for (const base of BASES) {
@@ -21,91 +35,71 @@ async function fetchBridgeEndpoint(endpoint: string) {
   return { ok: false, error: lastError }
 }
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  if (!message || !message.type) return
-  if (message.type === 'FETCH_SKILLS') {
-    fetchBridgeEndpoint('/skills').then(sendResponse)
-    return true
-  }
-  if (message.type === 'SEARCH_REMOTE_SKILLS') {
-    fetchBridgeEndpoint('/skills/search?q=' + encodeURIComponent(message.query || '')).then(
-      sendResponse
-    )
-    return true
-  }
-  if (message.type === 'INSTALL_REMOTE_SKILL') {
-    fetch(LOCAL_HOST + '/skills/install', {
+/** GET-style bridge proxy: failures surface as BRIDGE_DOWN on the rpc wire. */
+async function fetchBridgeData(endpoint: string): Promise<unknown> {
+  const res = await fetchBridgeEndpoint(endpoint)
+  if (!res.ok) throw new RpcHandlerError('BRIDGE_DOWN', res.error ?? 'Bridge unreachable')
+  return (res as { data?: unknown }).data
+}
+
+/** POST-style bridge proxy: the bridge's JSON body is the rpc data payload. */
+async function postBridgeData(path: string, body: unknown, timeoutMs: number): Promise<unknown> {
+  try {
+    const res = await fetch(LOCAL_HOST + path, {
       method: 'POST',
-      signal: AbortSignal.timeout(65000),
+      signal: AbortSignal.timeout(timeoutMs),
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ repo: message.repo, name: message.name }),
+      body: JSON.stringify(body),
     })
-      .then((r) => r.json())
-      .then((data) => sendResponse({ ok: true, data }))
-      .catch((e) => sendResponse({ ok: false, error: String(e) }))
-    return true
+    return await res.json()
+  } catch (err: unknown) {
+    throw new RpcHandlerError('BRIDGE_DOWN', String(err))
   }
-  if (message.type === 'REMOVE_LOCAL_SKILL') {
-    fetch(LOCAL_HOST + '/skills/remove', {
-      method: 'POST',
-      signal: AbortSignal.timeout(35000),
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: message.id, dir: message.dir }),
-    })
-      .then((r) => r.json())
-      .then((data) => sendResponse({ ok: true, data }))
-      .catch((e) => sendResponse({ ok: false, error: String(e) }))
-    return true
-  }
-  if (message.type === 'BROWSE_DIR') {
-    const dir = encodeURIComponent(message.dir || '')
-    const q = encodeURIComponent(message.query || '')
-    fetchBridgeEndpoint('/browse?dir=' + dir + '&q=' + q).then(sendResponse)
-    return true
-  }
-  if (message.type === 'FETCH_GIT_DIFF') {
-    const dir = encodeURIComponent(message.dir || '')
-    fetchBridgeEndpoint('/git-diff?dir=' + dir).then(sendResponse)
-    return true
-  }
-  if (message.type === 'PACK_FOLDER') {
-    const p = encodeURIComponent(message.relPath || '')
-    fetchBridgeEndpoint('/pack-folder?path=' + p).then(sendResponse)
-    return true
-  }
-  if (message.type === 'FORMAT_CODE') {
-    fetch(LOCAL_HOST + '/format', {
-      method: 'POST',
-      signal: AbortSignal.timeout(9000),
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        code: message.code,
-        lang: message.lang,
-        filename: message.filename,
-      }),
-    })
-      .then((r) => r.json())
-      .then((data) => sendResponse({ ok: true, data }))
-      .catch((e) => sendResponse({ ok: false, error: String(e) }))
-    return true
-  }
-  if (message.type === 'WRITE_FILE') {
-    fetch(LOCAL_HOST + '/write-file', {
-      method: 'POST',
-      signal: AbortSignal.timeout(8000),
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ relPath: message.relPath, content: message.content }),
-    })
-      .then((r) => r.json())
-      .then((data) => sendResponse({ ok: true, data }))
-      .catch((e) => sendResponse({ ok: false, error: String(e) }))
-    return true
-  }
-  if (message.type === 'FETCH_FILE_CONTENT') {
-    const p = encodeURIComponent(message.relPath || '')
-    fetchBridgeEndpoint('/file?path=' + p).then(sendResponse)
-    return true
-  }
+}
+
+const CAPABILITIES = [
+  'skills.list',
+  'skills.search',
+  'skills.install',
+  'skills.remove',
+  'fs.browse',
+  'fs.read',
+  'fs.write',
+  'fs.pack',
+  'git.diff',
+  'format.code',
+  'bridge.health',
+]
+
+const handlers: RpcHandlerMap = {
+  'skills.list': () => fetchBridgeData('/skills'),
+  'skills.search': ({ query }: CatalogRequest<'skills.search'>) =>
+    fetchBridgeData('/skills/search?q=' + encodeURIComponent(query)),
+  'skills.install': ({ repo, name }: CatalogRequest<'skills.install'>) =>
+    postBridgeData('/skills/install', { repo, name }, 65000),
+  'skills.remove': ({ id, dir }: CatalogRequest<'skills.remove'>) =>
+    postBridgeData('/skills/remove', { id, dir }, 35000),
+  'fs.browse': ({ dir, query }: CatalogRequest<'fs.browse'>) =>
+    fetchBridgeData(
+      '/browse?dir=' + encodeURIComponent(dir) + '&q=' + encodeURIComponent(query ?? '')
+    ),
+  'fs.read': ({ relPath }: CatalogRequest<'fs.read'>) =>
+    fetchBridgeData('/file?path=' + encodeURIComponent(relPath)),
+  'fs.write': ({ relPath, content }: CatalogRequest<'fs.write'>) =>
+    postBridgeData('/write-file', { relPath, content }, 8000),
+  'fs.pack': ({ relPath }: CatalogRequest<'fs.pack'>) =>
+    fetchBridgeData('/pack-folder?path=' + encodeURIComponent(relPath)),
+  'git.diff': ({ dir }: CatalogRequest<'git.diff'>) =>
+    fetchBridgeData('/git-diff?dir=' + encodeURIComponent(dir)),
+  'format.code': ({ code, lang, filename }: CatalogRequest<'format.code'>) =>
+    postBridgeData('/format', { code, lang, filename }, 9000),
+  'bridge.health': () => ({ ok: true, version: PROTOCOL_VERSION, capabilities: CAPABILITIES }),
+}
+
+const route = createMessageRouter(handlers, { extensionId: () => chrome.runtime.id })
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  return route(message, sender, sendResponse)
 })
 
 const AI_MODE_WELCOME_URL = ['https', '://', 'www', '.', 'google', '.', 'com/search?udm=50'].join(
