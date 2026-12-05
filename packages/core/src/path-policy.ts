@@ -86,6 +86,109 @@ export function isInside(root: string, p: string, opts?: IsInsideOptions): boole
 const DEFAULT_ALLOW_DOTFILE_NAME = '.env.example'
 
 /**
+ * M0.1 (milestones/M0.md, SEC-06): the write deny list from the plan —
+ * git internals, CI workflow directories, LaunchAgents / LaunchDaemons /
+ * StartupItems (login persistence), shell rc files, plist and desktop
+ * entries — expressed as gitignore-style globs matched on the normalized
+ * relative path; executables are additionally handled by extension below.
+ */
+export const WRITE_DENY_GLOBS: readonly string[] = [
+  '.git/',
+  '**/.git/',
+  '.github/workflows/',
+  '**/.github/workflows/',
+  'Library/LaunchAgents/',
+  'Library/LaunchDaemons/',
+  'Library/StartupItems/',
+  '**/LaunchAgents/',
+  '**/LaunchDaemons/',
+  '**/StartupItems/',
+  '.config/system/user/',
+  '**/.config/system/user/',
+  '*.plist',
+  '**/*.plist',
+  '*.desktop',
+  '**/*.desktop',
+  '*.sh',
+  '**/*.sh',
+  '*.bash',
+  '**/*.bash',
+  '*.exe',
+  '**/*.exe',
+  '*.msi',
+  '**/*.msi',
+  '*.apk',
+  '**/*.apk',
+  '*.dll',
+  '**/*.dll',
+  '*.so',
+  '**/*.so',
+  '*.dylib',
+  '**/*.dylib',
+  '*.bin',
+  '**/*.bin',
+  '*.command',
+  '**/*.command',
+  '*.bat',
+  '**/*.bat',
+  '*.cmd',
+  '**/*.cmd',
+  '*.ps1',
+  '**/*.ps1',
+  '*.jar',
+  '**/*.jar',
+]
+
+/**
+ * Executable / native-machine-code extensions that must never be written by
+ * the AI save flow, independent of any glob (SEC-06: "executables").
+ */
+export const EXECUTABLE_WRITE_EXTS: ReadonlySet<string> = new Set([
+  '.exe',
+  '.msi',
+  '.apk',
+  '.dll',
+  '.so',
+  '.dylib',
+  '.bin',
+  '.command',
+  '.bat',
+  '.cmd',
+  '.ps1',
+  '.jar',
+  '.sh',
+  '.bash',
+])
+
+/**
+ * M0.1 (SEC-06 / SEC-11): the ONE write policy shared by the bridge
+ * `/write-file` endpoint and the extension save-to-file path. Combines the
+ * segment rules from `checkRelativePath` (traversal, hidden segments, deny
+ * globs) with the write-specific deny matrix above.
+ *
+ * Returns `{ok: false, reason: 'write-deny: …'}` so callers can surface a
+ * stable policy denial instead of a raw filesystem error.
+ */
+export function checkWritePath(rel: string, opts?: PathCheckOptions): PathCheckResult {
+  const base = checkRelativePath(rel, opts)
+  if (!base.ok) return { ok: false, reason: 'write-deny: ' + base.reason }
+  const cleaned = normalizeRelPath(rel)
+  const denyOpts = opts?.denyGlobs ? [...WRITE_DENY_GLOBS, ...opts.denyGlobs] : WRITE_DENY_GLOBS
+  const matcher = compileGitignore(denyOpts)
+  if (matcher.matches(cleaned)) {
+    return { ok: false, reason: 'write-deny: path is on the SEC-06 deny list' }
+  }
+  const last = cleaned.lastIndexOf('/')
+  const fileName = last === -1 ? cleaned : cleaned.slice(last + 1)
+  const dotIdx = fileName.lastIndexOf('.')
+  const ext = dotIdx > -1 ? fileName.slice(dotIdx).toLowerCase() : ''
+  if (EXECUTABLE_WRITE_EXTS.has(ext)) {
+    return { ok: false, reason: 'write-deny: executable files are never written (SEC-06)' }
+  }
+  return { ok: true, segments: base.segments }
+}
+
+/**
  * Check a relative path against the shared policy:
  * traversal (`..`), `.` segments and hidden segments are rejected (with the
  * documented `.env.example` carve-out), and optional `denyGlobs` are enforced.
