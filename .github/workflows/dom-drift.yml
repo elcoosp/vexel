@@ -1,0 +1,68 @@
+name: DOM drift canary (M8)
+
+# M8 (milestones/M8.md): "Scheduled GitHub Action (every 6 h) runs the
+# adapter against live google.com with a Playwright persistent profile that
+# needs no login; when health() drops or any fixture contract fails it
+# files/updates a single issue with the anchor diff and screenshots."
+# Canary failures are warnings for releases, never blockers (M8 risks).
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Fixture contract sweep (committed corpus)
+        run: pnpm canary:check
+      - name: Live capture + contract check (staged drill surface)
+        env:
+          VEXEL_CAPTURE_LIVE: '1'
+        run: |
+          npx playwright install chromium
+          pnpm capture:dom -- --slug capture-scheduled
+          pnpm canary:check
+        continue-on-error: true
+      - name: Upload canary report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canary-report
+          path: packages/testkit/.canary-report.json
+          if-no-files-found: ignore
+      - name: File or update the single drift issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f packages/testkit/.canary-report.json ]; then
+            echo "no report produced; nothing to file" && exit 0
+          fi
+          if ! grep -q "Failures: \*\*[1-9]" packages/testkit/.canary-report.json; then
+            echo "canary green — closing any stale drift issue"
+            gh issue close "DOM drift canary" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+            exit 0
+          fi
+          BODY=$(cat packages/testkit/.canary-report.json)
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --search "DOM drift canary in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "DOM drift canary: AI-Mode anchors drifted" \
+              --body "$BODY"
+          fi
