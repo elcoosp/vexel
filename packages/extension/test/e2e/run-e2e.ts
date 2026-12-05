@@ -149,21 +149,28 @@ try {
   })
 
   logStep('Stage 1: goto Google Home')
-  // 1. Google Home: dock mounts cleanly without overlap
+  // 1. Google Home — M11 (milestones/M11.md) acceptance criterion, quoted
+  // verbatim: "On a non-AI-Mode Google search page the extension injects
+  // ≤ 3 kB, creates 0 DOM nodes and 0 listeners." The loader gate keeps the
+  // page dormant: no Vexel UI hosts mount at all. Give the page a beat so a
+  // wrongly-eager boot would have time to violate the assertion.
   await page.goto(googleHomeUrl, { waitUntil: 'domcontentloaded' })
-  await page.locator('#vexel-input-dock-host').waitFor({ state: 'attached', timeout: 4000 })
-  const ob = page.locator('#vexel-onboarding-host')
-  if ((await ob.count()) > 0) {
-    await ob.evaluate((el) => el.shadowRoot?.querySelector<HTMLButtonElement>('.skip-btn')?.click())
-    await ob.waitFor({ state: 'hidden', timeout: 10000 })
-  }
+  await page.waitForTimeout(700)
+  const dormantNodes = await page.evaluate(
+    () => document.querySelectorAll('[data-vexel-ui="true"]').length
+  )
+  assert.equal(dormantNodes, 0, 'loader must stay dormant on non-AI-Mode pages (0 DOM nodes)')
 
   logStep('Stage 2: goto AI Mode')
   await page.goto(aiModeUrl, { waitUntil: 'domcontentloaded' })
   const boosterCss = await page.locator('#vexel-fast-load-css').textContent()
   assert.ok(boosterCss?.includes('content-visibility: auto'))
 
-  await ob.waitFor({ state: 'attached', timeout: 5000 })
+  // The onboarding tour mounts on the AI Mode page now (M11 loader gate:
+  // nothing mounts on non-AI-Mode pages). Dismiss it so the later stages see
+  // a clean composer.
+  const ob = page.locator('#vexel-onboarding-host')
+  await ob.waitFor({ state: 'attached', timeout: 8000 })
   await ob.evaluate((el) => {
     const chips = Array.from(el.shadowRoot?.querySelectorAll<HTMLButtonElement>('.demo-chip') || [])
     chips[1]?.click()
