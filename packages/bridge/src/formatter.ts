@@ -257,7 +257,22 @@ const FORMATTER_SPECS_BY_EXT: Record<string, FormatterSpec[]> = {
   ],
 }
 
-const binaryPathCache = new Map<string, string | null>()
+interface BinaryCacheEntry {
+  value: string | null
+  at: number
+}
+
+const binaryPathCache = new Map<string, BinaryCacheEntry>()
+// BUG-17 (M0): negative results used to be cached forever, so a formatter
+// installed after the bridge started was never found. Misses expire after
+// 30 s (positive hits keep the resolved path for the process lifetime).
+const BINARY_CACHE_TTL_MS = 30_000
+let binaryCacheTtlMs = BINARY_CACHE_TTL_MS
+
+/** Test seam: shrink/restore the negative-cache TTL (default 30 s). */
+export function setBinaryCacheTtlForTests(ms: number): void {
+  binaryCacheTtlMs = ms
+}
 
 export function resetBinaryPathCacheForTests(): void {
   binaryPathCache.clear()
@@ -299,19 +314,24 @@ function getSearchDirs(): string[] {
 }
 
 async function resolveBinary(binName: string): Promise<string | null> {
-  if (binaryPathCache.has(binName)) {
-    return binaryPathCache.get(binName) ?? null
+  const entry = binaryPathCache.get(binName)
+  // Positive hits keep the resolved path for the process lifetime; only
+  // misses (null) expire — BUG-17: a formatter installed after start must
+  // eventually be found.
+  if (entry && (entry.value !== null || Date.now() - entry.at < binaryCacheTtlMs)) {
+    return entry.value
   }
+  if (entry) binaryPathCache.delete(binName)
   const suffix = process.platform === 'win32' ? '.exe' : ''
   for (const dir of getSearchDirs()) {
     const candidate = path.join(dir, binName + suffix)
     try {
       await fs.promises.access(candidate, fs.constants.X_OK)
-      binaryPathCache.set(binName, candidate)
+      binaryPathCache.set(binName, { value: candidate, at: Date.now() })
       return candidate
     } catch {
       // PAT-04 (M5): a miss in one search dir moves on to the next; the
-      // negative result is cached for this run (BUG-17's TTL cache owns it).
+      // negative result is owned by the BUG-17 TTL cache.
     }
   }
   try {
@@ -322,10 +342,10 @@ async function resolveBinary(binName: string): Promise<string | null> {
         .split(/\r?\n/)
         .map((l) => l.trim())
         .find(Boolean) || null
-    binaryPathCache.set(binName, found)
+    binaryPathCache.set(binName, { value: found, at: Date.now() })
     return found
   } catch {
-    binaryPathCache.set(binName, null)
+    binaryPathCache.set(binName, { value: null, at: Date.now() })
     return null
   }
 }
@@ -333,7 +353,11 @@ async function resolveBinary(binName: string): Promise<string | null> {
 export function resolveTargetExtension(langOrExt: string, filenameHint?: string): string {
   const cleanKey = (langOrExt || '').trim().toLowerCase().replace(/^\./, '')
   const hintExt = filenameHint ? path.extname(filenameHint).toLowerCase().replace(/^\./, '') : ''
-  return hintExt || LANG_TO_EXT[cleanKey] || cleanKey || 'txt'
+  // BUG-29 (M0): plain-object lookups inherit Object.prototype —
+  // LANG_TO_EXT['constructor'] returned a function and ['__proto__'] an
+  // object. Own-property checks only.
+  const mapped = Object.hasOwn(LANG_TO_EXT, cleanKey) ? LANG_TO_EXT[cleanKey] : ''
+  return hintExt || mapped || cleanKey || 'txt'
 }
 
 export function getCandidateSpecs(ext: string): FormatterSpec[] {
@@ -360,13 +384,26 @@ export function getCandidateSpecs(ext: string): FormatterSpec[] {
       },
     ]
   }
-  return FORMATTER_SPECS_BY_EXT[ext] || []
+  // BUG-29 (M0): `FORMATTER_SPECS_BY_EXT[ext]` returned Object.prototype
+  // members for keys like `constructor`/`__proto__`; own-property check only.
+  return Object.hasOwn(FORMATTER_SPECS_BY_EXT, ext) ? FORMATTER_SPECS_BY_EXT[ext] : []
 }
 
 interface ProcessRunOutcome {
-  kind: 'formatted' | 'syntax_error' | 'timeout' | 'spawn_error'
+  kind: 'formatted' | 'syntax_error' | 'timeout' | 'spawn_error' | 'unavailable'
   stdout: string
   stderr: string
+}
+
+/**
+ * BUG-11 (M0): usage/flag errors (exit > 1 with "unknown option" style
+ * stderr) mean the tool cannot run with the requested arguments — the
+ * fallback chain moves on instead of blaming the user's code.
+ */
+function isUsageError(stderr: string): boolean {
+  return /unknown option|unrecognized option|unknown argument|unexpected argument|invalid option|no such option|edition/i.test(
+    stderr
+  )
 }
 
 function stripAnsi(text: string): string {
@@ -375,7 +412,10 @@ function stripAnsi(text: string): string {
 }
 
 export function isPureDecorationLine(line: string): boolean {
-  const stripped = line.replace(/[\s:|│·╭┌╮┐╯┘╰└─~^\-_=[]0-9]+/g, '').trim()
+  // BUG-10 (M0): the class used to close at the first `]` (`…=[]0-9]+`), so
+  // digits were NOT decoration and the literal text `0-9]` was matched
+  // instead. The closing `]` is escaped and the digit range moved inside.
+  const stripped = line.replace(/[\s:|│·╭┌╮┐╯┘╰└─~^\-_=[\]0-9]+/g, '').trim()
   return stripped.length === 0
 }
 
@@ -572,21 +612,44 @@ function runProcessWithStdin(
       cwd: runCwd,
       stdio: ['pipe', 'pipe', 'pipe'],
       windowsHide: true,
+      // BUG-33 (M0): the child leads its own process group (POSIX) so the
+      // timeout reaps grandchildren too; on win32 the plain kill stays until
+      // the M28 CI matrix owns a job-tree strategy.
+      detached: process.platform !== 'win32',
     })
-    const timer = setTimeout(() => {
+    const killTree = (): void => {
       try {
-        child.kill('SIGKILL')
+        if (child.pid !== undefined && process.platform !== 'win32') {
+          process.kill(-child.pid, 'SIGKILL')
+        } else {
+          child.kill('SIGKILL')
+        }
       } catch {
         // PAT-04 (M5): an already-exited child makes the kill a no-op; the
         // timeout finish() below still runs.
       }
+    }
+    const timer = setTimeout(() => {
+      killTree()
       finish({ kind: 'timeout', stdout: '', stderr: '' })
     }, timeoutMs)
 
+    // BUG-33 (M0): captured streams are capped — the buffers used to grow
+    // without bound on chatty tools. The pipe is still drained past the cap
+    // (bytes are discarded) so the child never blocks on a full pipe.
+    const MAX_STREAM_BYTES = 8 * 1024 * 1024
     const outChunks: Buffer[] = []
     const errChunks: Buffer[] = []
-    child.stdout.on('data', (chunk: Buffer) => outChunks.push(chunk))
-    child.stderr.on('data', (chunk: Buffer) => errChunks.push(chunk))
+    let outBytes = 0
+    let errBytes = 0
+    child.stdout.on('data', (chunk: Buffer) => {
+      outBytes += chunk.length
+      if (outBytes <= MAX_STREAM_BYTES) outChunks.push(chunk)
+    })
+    child.stderr.on('data', (chunk: Buffer) => {
+      errBytes += chunk.length
+      if (errBytes <= MAX_STREAM_BYTES) errChunks.push(chunk)
+    })
     child.on('error', () => {
       clearTimeout(timer)
       cleanupCwd(runCwd)
@@ -601,6 +664,11 @@ function runProcessWithStdin(
         finish({ kind: 'formatted', stdout, stderr })
       } else if (code === 0) {
         finish({ kind: 'formatted', stdout: stdinText, stderr })
+      } else if (typeof code === 'number' && code > 1 && isUsageError(stderr)) {
+        // BUG-11 (M0): a tool rejecting its own flags (rustfmt --edition on
+        // an old toolchain) is unavailable, never a syntax error in the
+        // user's code.
+        finish({ kind: 'unavailable', stdout, stderr })
       } else {
         finish({ kind: 'syntax_error', stdout, stderr })
       }
@@ -636,7 +704,8 @@ function safeFilenameHint(filenameHint: string | undefined, ext: string): string
 export async function formatCodeWithNativeTool(
   code: string,
   langOrExt: string,
-  filenameHint?: string
+  filenameHint?: string,
+  deadlineMs = 8_500
 ): Promise<FormatResult> {
   if (!code.trim()) {
     return {
@@ -653,15 +722,24 @@ export async function formatCodeWithNativeTool(
   const specs = getCandidateSpecs(ext)
   let sawTimeout = false
   let firstSyntaxError: { engine: string; diagnostics: FormatDiagnostic[] } | null = null
+  // BUG-33 (M0): the chain runs under one global deadline (the extension
+  // aborts at 9 s) instead of N×8 s; every attempt gets at most the
+  // remaining budget.
+  const started = Date.now()
 
   for (const spec of specs) {
+    const remaining = deadlineMs - (Date.now() - started)
+    if (remaining < 500) {
+      sawTimeout = true
+      break
+    }
     const binPath = await resolveBinary(spec.binName)
     if (!binPath) continue
     const outcome = await runProcessWithStdin(
       binPath,
       spec.args(safeName),
       code,
-      8000,
+      Math.min(8000, remaining),
       Boolean(spec.allowNonZeroWithStdout)
     )
     if (outcome.kind === 'formatted' && outcome.stdout.trim().length > 0) {
@@ -674,6 +752,9 @@ export async function formatCodeWithNativeTool(
     }
     if (outcome.kind === 'timeout') {
       sawTimeout = true
+      continue
+    }
+    if (outcome.kind === 'unavailable') {
       continue
     }
     if (outcome.kind === 'syntax_error' && !firstSyntaxError) {
