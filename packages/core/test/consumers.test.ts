@@ -1,0 +1,65 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+/**
+ * M1 acceptance criterion (milestones/M1.md):
+ *   "Wire both packages to consume core; delete duplicated code" and
+ *   "`grep -R IGNORED_DIRS packages/{bridge,extension}/src` finds no local
+ *    definitions."
+ */
+const REPO = path.join(import.meta.dirname, '..', '..', '..')
+const CONSUMER_SRC_DIRS = [
+  path.join(REPO, 'packages', 'bridge', 'src'),
+  path.join(REPO, 'packages', 'extension', 'src'),
+]
+
+function listSourceFiles(): string[] {
+  const out: string[] = []
+  const walk = (dir: string): void => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name)
+      if (ent.isDirectory()) walk(full)
+      else if (ent.isFile() && ent.name.endsWith('.ts')) out.push(full)
+    }
+  }
+  for (const dir of CONSUMER_SRC_DIRS) walk(dir)
+  return out
+}
+
+describe('M1 consumer migration — one home for the ignore/pack tables', () => {
+  it('no consumer defines its own IGNORED_DIRS/BINARY_EXT/ALLOWED_CODE_EXT/LOCKFILES tables', () => {
+    const violations: string[] = []
+    const localTable = /\b(IGNORED_DIRS|BINARY_EXT|ALLOWED_CODE_EXT|LOCKFILES)\s*[:=]\s*new Set/
+    for (const file of listSourceFiles()) {
+      const src = fs.readFileSync(file, 'utf8')
+      if (localTable.test(src)) violations.push(path.relative(REPO, file))
+    }
+    expect(violations).toEqual([])
+  })
+
+  it('both consumers import their tables from @vexel/core', () => {
+    const bridgeServer = fs.readFileSync(
+      path.join(REPO, 'packages', 'bridge', 'src', 'server.ts'),
+      'utf8'
+    )
+    const localFs = fs.readFileSync(
+      path.join(REPO, 'packages', 'extension', 'src', 'features', 'local-fs.ts'),
+      'utf8'
+    )
+    expect(bridgeServer).toContain("from '@vexel/core'")
+    expect(localFs).toContain("from '@vexel/core'")
+    expect(bridgeServer).toContain('planFolderPack')
+    expect(localFs).toContain('planFolderPack')
+    expect(bridgeServer).toContain('parseFrontmatter')
+  })
+
+  it('both consumers declare the workspace dependency', () => {
+    for (const pkg of ['packages/bridge/package.json', 'packages/extension/package.json']) {
+      const manifest: { dependencies?: Record<string, string> } = JSON.parse(
+        fs.readFileSync(path.join(REPO, pkg), 'utf8')
+      )
+      expect(manifest.dependencies?.['@vexel/core']).toBe('workspace:*')
+    }
+  })
+})
