@@ -19,8 +19,10 @@
  *   can never apply half of an invalid change (M4 acceptance: "nothing is
  *   partially applied").
  * - The replaced constants keep their identity: `input.pasteThreshold` is the
- *   old `MAX_SAFE_LENGTH` (8000), `repair.scanIntervalMs` the old 900 ms
- *   interval, `virtualization.keepRecentTurns` the old keep-8 prune budget.
+ *   old `MAX_SAFE_LENGTH` (8000), `virtualization.keepRecentTurns` the old
+ *   keep-8 prune budget. (`repair.scanIntervalMs`, the old 900 ms interval,
+ *   left the schema in M10: the observer hub replaced repair polling, so
+ *   the interval no longer exists to configure.)
  */
 
 export type TriggerMode = 'newline-slash' | 'anywhere' | 'off'
@@ -45,7 +47,6 @@ export interface VexelSettings {
   repair: {
     enabled: boolean
     autoFormat: boolean
-    scanIntervalMs: number
   }
   virtualization: {
     enabled: boolean
@@ -124,7 +125,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   general: { language: 'auto', theme: 'system' },
   input: { pasteThreshold: 8000, triggerCharacters: '/@', triggerMode: 'newline-slash' },
   context: { honorIgnore: true, tokenBudget: 60000 },
-  repair: { enabled: true, autoFormat: true, scanIntervalMs: 900 },
+  repair: { enabled: true, autoFormat: true },
   virtualization: { enabled: true, keepRecentTurns: 8 },
   privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
   features: {
@@ -241,17 +242,6 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     kind: 'boolean',
     default: true,
     description: 'Run the native formatter on repaired code before rendering it.',
-    since: '0.4.0',
-    stability: 'stable',
-  },
-  {
-    path: 'repair.scanIntervalMs',
-    section: 'repair',
-    kind: 'number',
-    default: 900,
-    min: 150,
-    max: 10000,
-    description: 'Idle scan interval for the repair engine in milliseconds (replaces 900 ms).',
     since: '0.4.0',
     stability: 'stable',
   },
