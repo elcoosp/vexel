@@ -1,0 +1,17 @@
+# Vexel examples
+
+Runnable, dependency-free examples for the shared packages introduced by
+ROADMAP M1 (`@vexel/core`) and M2 (`@vexel/protocol`). They run on Node 22.6+
+(type stripping is enabled by default on Node 24) with no build step:
+
+```bash
+node examples/core-pack.mts
+node examples/protocol-rpc.mts
+```
+
+- `core-pack.mts` — pack a fixture folder with the same planner the bridge
+  `/pack-folder` endpoint and the zero-server FS-Access path use, plus
+  collision-safe `fence` and SKILL.md `parseFrontmatter`.
+- `protocol-rpc.mts` — define a message with the schema DSL, validate a
+  payload, and dispatch it through the typed background router with sender
+  verification, exactly as `background.ts` does in the extension.
