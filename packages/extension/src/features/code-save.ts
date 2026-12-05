@@ -5,7 +5,7 @@ import { browseLocalFs, writeLocalFsFile } from './local-fs'
 import { animate } from 'motion'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
 import { UI_COLORS, UI_RADII, UI_SHADOWS } from './ui-tokens'
-import { loadRecentFiles } from './palette-files'
+import { loadRecentFiles, initRecentFilesCache } from './palette-files'
 import type { BrowseEntry } from './palette-ui'
 
 const EXT_BY_LANG: Record<string, string> = {
@@ -56,6 +56,9 @@ const DEFAULT_NAME_BY_EXT: Record<string, string> = {
 }
 
 function getRecentFolderPaths(): string[] {
+  // PRIV-02 (M0.2): hydrate the chrome.storage-backed recents cache before
+  // reading it; loadRecentFiles() stays synchronous off the mirror.
+  void initRecentFilesCache()
   const entries = loadRecentFiles()
   const folders: string[] = []
   const seen = new Set<string>()
