@@ -15,6 +15,8 @@ export default defineConfig({
         : {
             background: resolve(import.meta.dirname, 'src/background.ts'),
             popup: resolve(import.meta.dirname, 'src/popup.ts'),
+            // M4 (milestones/M4.md): the extension options page.
+            options: resolve(import.meta.dirname, 'src/options.ts'),
           },
       output: {
         entryFileNames: '[name].js',
