@@ -1,5 +1,12 @@
 import { initInstantThreadCache } from './instant-preview'
-import { isPrunedTurn, registerPrunedTurn, setRepruneHook, takePrunedEntry } from './pruned-turns'
+import {
+  isPrunedTurn,
+  registerPrunedTurn,
+  restoreAllPrunedTurns,
+  setRepruneHook,
+  takePrunedEntry,
+} from './pruned-turns'
+import { getSettingsSnapshot, subscribeToSettings } from '../settings/store'
 const DEFAULT_ESTIMATED_HEIGHT = 480
 
 function injectInstantVirtualizationCSS(): void {
@@ -203,9 +210,16 @@ export function initDomBooster(): () => void {
     // The booting guard protects only the automatic passes during initial
     // paint; explicit post-load passes (re-prune after export) skip it.
     if (respectBooting && document.documentElement.classList.contains('vexel-booting')) return
+    // M4: the virtualization budget is a setting — enabled/keepRecentTurns
+    // replace the hard-coded >12 / keep-8 constants (defaults identical).
+    const virtualization = getSettingsSnapshot().virtualization
+    if (!virtualization.enabled) return
+    const keepRecent = Math.max(2, virtualization.keepRecentTurns)
     const turns = Array.from(document.querySelectorAll<HTMLElement>('[data-scope-id="turn"]'))
-    if (turns.length <= 12) return
-    const candidates = turns.slice(0, -8)
+    // Prune only well above the keep-N line (keep + 4 headroom; the default
+    // 8 + 4 preserves the historical ">12 turns" threshold).
+    if (turns.length <= keepRecent + 4) return
+    const candidates = turns.slice(0, -keepRecent)
     for (const turn of candidates) {
       if (isPrunedTurn(turn) || !turn.isConnected) continue
       const rect = turn.getBoundingClientRect()
@@ -231,6 +245,25 @@ export function initDomBooster(): () => void {
   setRepruneHook(() => runPrunePass(false))
   activePrunePass = () => runPrunePass(false)
 
+  // M4 live propagation: the virtualization toggles apply without a reload —
+  // disabling restores ALL pruned turns (acceptance criterion), re-enabling
+  // and keep-N changes re-run the prune pass against the new budget.
+  let lastVirtualization = { ...getSettingsSnapshot().virtualization }
+  const unsubscribeSettings = subscribeToSettings((next) => {
+    if (
+      next.virtualization.enabled === lastVirtualization.enabled &&
+      next.virtualization.keepRecentTurns === lastVirtualization.keepRecentTurns
+    ) {
+      return
+    }
+    lastVirtualization = { ...next.virtualization }
+    if (!next.virtualization.enabled) {
+      restoreAllPrunedTurns()
+      return
+    }
+    runPrunePass(false)
+  })
+
   const handlePruneRenderComplete = (): void => {
     window.setTimeout(pruneOldTurns, 400)
   }
@@ -251,6 +284,7 @@ export function initDomBooster(): () => void {
       window.removeEventListener(evt, clearBooting, { capture: true })
     }
     window.removeEventListener('resize', handleBoosterResize)
+    unsubscribeSettings()
     document.removeEventListener('contentvisibilityautostatechange', handleCvStateChange, true)
     window.removeEventListener('keydown', handleBoosterKeydown)
     document.removeEventListener('aimRenderComplete', handlePruneRenderComplete, true)
