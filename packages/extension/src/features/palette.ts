@@ -1,5 +1,6 @@
 import { t, plural } from '@lingui/core/macro'
 import '../i18n'
+import { rpc } from '@vexel/protocol'
 import { browseLocalFs, packLocalFsFolder, pickLocalFolder, readLocalFsFile } from './local-fs'
 import { openOnboardingModal } from './onboarding'
 import { animate } from 'motion'
@@ -21,7 +22,7 @@ import {
   POPOVER_CSS,
 } from './palette-ui'
 
-export function initCommandPalette(showToast: (msg: string) => void): void {
+export function initCommandPalette(showToast: (msg: string) => void): () => void {
   let isOpen = false
   let mode: MenuMode = 'skills'
   let triggerTextLength = 0
@@ -547,12 +548,13 @@ export function initCommandPalette(showToast: (msg: string) => void): void {
   }
   function fetchSkills(): void {
     setEmptyMessage(t`Loading skills...`)
-    chrome.runtime.sendMessage({ type: 'FETCH_SKILLS' }, (res) => {
-      if (chrome.runtime.lastError || !res?.ok) {
+    void rpc('skills.list', {}).then((rpcRes) => {
+      const res = rpcRes.ok ? ({ ok: true, data: rpcRes.value } as const) : ({ ok: false } as const)
+      if (!res.ok) {
         setEmptyMessage(t`Local bridge unreachable (127.0.0.1:49152)`)
         return
       }
-      skills = res.data?.skills || []
+      skills = (res.data?.skills as SkillItem[] | undefined) || []
       applyFilter(filterInput.value)
     })
   }
@@ -560,8 +562,11 @@ export function initCommandPalette(showToast: (msg: string) => void): void {
     if (fileFetchTimer) window.clearTimeout(fileFetchTimer)
     fileFetchTimer = window.setTimeout(
       () => {
-        chrome.runtime.sendMessage({ type: 'BROWSE_DIR', dir, query }, async (res) => {
-          if (chrome.runtime.lastError || !res?.ok) {
+        void rpc('fs.browse', { dir, query }).then(async (rpcRes) => {
+          const res = rpcRes.ok
+            ? ({ ok: true, data: rpcRes.value } as const)
+            : ({ ok: false } as const)
+          if (!res.ok) {
             isZeroServerFs = true
             const local = await browseLocalFs(dir, query, false)
             if (!local.ok) {
@@ -740,14 +745,17 @@ export function initCommandPalette(showToast: (msg: string) => void): void {
         isSearchingRemote = true
         renderList()
         remoteTimer = window.setTimeout(() => {
-          chrome.runtime.sendMessage({ type: 'SEARCH_REMOTE_SKILLS', query: q }, (res) => {
+          void rpc('skills.search', { query: q }).then((rpcRes) => {
+            const res = rpcRes.ok
+              ? ({ ok: true, data: rpcRes.value } as const)
+              : ({ ok: false } as const)
             isSearchingRemote = false
-            if (!res?.ok) {
+            if (!res.ok) {
               if (mode === 'skills') renderList()
               return
             }
             const localNames = new Set(skills.map((x) => x.name.toLowerCase()))
-            remoteSkills = (res.data?.skills || []).filter(
+            remoteSkills = ((res.data?.skills || []) as RemoteSkill[]).filter(
               (r: RemoteSkill) => r.repo && !localNames.has(r.name.toLowerCase())
             )
             if (mode === 'skills') {
@@ -939,51 +947,53 @@ export function initCommandPalette(showToast: (msg: string) => void): void {
               renderList()
               const removingName = s.name
               statusText.textContent = t`Removing ${removingName}...`
-              chrome.runtime.sendMessage(
-                { type: 'REMOVE_LOCAL_SKILL', id: s.id, dir: s.dir || '' },
-                (res) => {
-                  removingSkills.delete(s.id)
-                  if (!res?.ok || res?.data?.ok === false) {
-                    renderList()
-                    const errMsg = res?.data?.error || res?.error || t`remove error`
-                    statusText.textContent = t`Remove failed: ${errMsg}`
-                    showToast(t`Remove failed: ${errMsg}`)
-                    return
-                  }
-                  const removedName = s.name
-                  showToast(t`✓ Skill "${removedName}" removed!`)
-                  skills = skills.filter((x) => x.id !== s.id)
-                  filteredSkills = filteredSkills.filter((x) => x.id !== s.id)
-                  const remLocal = filteredSkills.length
-                  const remRemote = remoteSkills.length
-                  statusText.textContent =
-                    remRemote > 0
-                      ? t`${remLocal} local • ${remRemote} on skills.sh`
-                      : t`${remLocal} local`
-                  const currentRow = delBtn.closest('.item') as HTMLElement | null
-                  if (currentRow) {
-                    const h = currentRow.offsetHeight
-                    currentRow.style.overflow = 'hidden'
-                    currentRow.style.height = h + 'px'
-                    currentRow.style.boxSizing = 'border-box'
-                    currentRow.style.transition =
-                      'height 0.18s cubic-bezier(0.2, 0, 0, 1), opacity 0.14s ease, padding 0.18s cubic-bezier(0.2, 0, 0, 1), margin 0.18s cubic-bezier(0.2, 0, 0, 1)'
-                    window.requestAnimationFrame(() => {
-                      currentRow.style.opacity = '0'
-                      currentRow.style.height = '0px'
-                      currentRow.style.paddingTop = '0px'
-                      currentRow.style.paddingBottom = '0px'
-                      currentRow.style.marginTop = '0px'
-                      currentRow.style.marginBottom = '0px'
-                    })
-                    window.setTimeout(() => {
-                      if (mode === 'skills') renderList()
-                    }, 190)
-                  } else if (mode === 'skills') {
-                    renderList()
-                  }
+              void rpc('skills.remove', { id: s.id, dir: s.dir || '' }).then((rpcRes) => {
+                const res = rpcRes.ok
+                  ? ({ ok: true, data: rpcRes.value } as const)
+                  : ({ ok: false, error: rpcRes.error } as const)
+                removingSkills.delete(s.id)
+                if (!res.ok || res.data?.ok === false) {
+                  renderList()
+                  const errMsg = res.ok
+                    ? res.data?.error || t`remove error`
+                    : res.error.message || t`remove error`
+                  statusText.textContent = t`Remove failed: ${errMsg}`
+                  showToast(t`Remove failed: ${errMsg}`)
+                  return
                 }
-              )
+                const removedName = s.name
+                showToast(t`✓ Skill "${removedName}" removed!`)
+                skills = skills.filter((x) => x.id !== s.id)
+                filteredSkills = filteredSkills.filter((x) => x.id !== s.id)
+                const remLocal = filteredSkills.length
+                const remRemote = remoteSkills.length
+                statusText.textContent =
+                  remRemote > 0
+                    ? t`${remLocal} local • ${remRemote} on skills.sh`
+                    : t`${remLocal} local`
+                const currentRow = delBtn.closest('.item') as HTMLElement | null
+                if (currentRow) {
+                  const h = currentRow.offsetHeight
+                  currentRow.style.overflow = 'hidden'
+                  currentRow.style.height = h + 'px'
+                  currentRow.style.boxSizing = 'border-box'
+                  currentRow.style.transition =
+                    'height 0.18s cubic-bezier(0.2, 0, 0, 1), opacity 0.14s ease, padding 0.18s cubic-bezier(0.2, 0, 0, 1), margin 0.18s cubic-bezier(0.2, 0, 0, 1)'
+                  window.requestAnimationFrame(() => {
+                    currentRow.style.opacity = '0'
+                    currentRow.style.height = '0px'
+                    currentRow.style.paddingTop = '0px'
+                    currentRow.style.paddingBottom = '0px'
+                    currentRow.style.marginTop = '0px'
+                    currentRow.style.marginBottom = '0px'
+                  })
+                  window.setTimeout(() => {
+                    if (mode === 'skills') renderList()
+                  }, 190)
+                } else if (mode === 'skills') {
+                  renderList()
+                }
+              })
             })
             const headerRow = row.querySelector('.item-row')
             if (headerRow) headerRow.appendChild(delBtn)
@@ -1101,37 +1111,48 @@ export function initCommandPalette(showToast: (msg: string) => void): void {
             closeMenu()
             const dirName = entry.name
             showToast(t`Packing ${dirName}/...`)
-            chrome.runtime.sendMessage(
-              { type: 'PACK_FOLDER', relPath: entry.relPath },
-              async (res) => {
-                let packData = res?.ok && res.data?.ok ? res.data : null
-                if (!packData) {
-                  const localPack = await packLocalFsFolder(entry.relPath)
-                  if (!localPack.ok) {
-                    showToast(localPack.error || res?.data?.error || t`Unable to pack folder`)
-                    return
-                  }
-                  packData = localPack
+            void rpc('fs.pack', { relPath: entry.relPath }).then(async (rpcRes) => {
+              const res = rpcRes.ok
+                ? ({ ok: true, data: rpcRes.value } as const)
+                : ({ ok: false } as const)
+              let packData: {
+                ok: boolean
+                folderName?: string
+                fileCount?: number
+                tokensEst?: number
+                content?: string
+                error?: string
+              } | null = res.ok && res.data?.ok ? res.data : null
+              if (!packData) {
+                const localPack = await packLocalFsFolder(entry.relPath)
+                if (!localPack.ok) {
+                  showToast(
+                    localPack.error ||
+                      (res.ok ? res.data?.error : undefined) ||
+                      t`Unable to pack folder`
+                  )
+                  return
                 }
-                if (packData) {
-                  const target = activeInput || findVisibleInput()
-                  if (target) {
-                    if (stripNow > 0) removeTriggerChars(target, stripNow)
-                    uploadAsTextFile(
-                      packData.content,
-                      target,
-                      showToast,
-                      packData.folderName +
-                        '-pack.md (' +
-                        packData.fileCount +
-                        ' files, ~' +
-                        packData.tokensEst +
-                        ' tok)'
-                    )
-                  }
+                packData = localPack
+              }
+              if (packData) {
+                const target = activeInput || findVisibleInput()
+                if (target) {
+                  if (stripNow > 0) removeTriggerChars(target, stripNow)
+                  uploadAsTextFile(
+                    packData.content ?? '',
+                    target,
+                    showToast,
+                    (packData.folderName ?? dirName) +
+                      '-pack.md (' +
+                      String(packData.fileCount ?? 0) +
+                      ' files, ~' +
+                      String(packData.tokensEst ?? 0) +
+                      ' tok)'
+                  )
                 }
               }
-            )
+            })
           })
           if (headerRow) headerRow.appendChild(packBtn)
         }
@@ -1292,24 +1313,26 @@ export function initCommandPalette(showToast: (msg: string) => void): void {
         const instRepo = remote.repo
         statusText.textContent = t`Installing ${instName} via npx...`
         showToast(t`Installing ${instName} (${instRepo})...`)
-        chrome.runtime.sendMessage(
-          { type: 'INSTALL_REMOTE_SKILL', repo: remote.repo, name: remote.name },
-          (res) => {
-            installingSkills.delete(key)
-            if (!res?.ok || res?.data?.ok === false) {
-              renderList()
-              const errMsg = res?.data?.error || res?.error || t`npx error`
-              statusText.textContent = t`Install failed: ${errMsg}`
-              showToast(t`Install failed: ${errMsg}`)
-              return
-            }
-            const doneName = remote.name
-            showToast(t`✓ Skill "${doneName}" installed!`)
-            statusText.textContent = t`✓ "${doneName}" installed!`
-            remoteSkills = remoteSkills.filter((x) => x.name !== remote.name)
-            fetchSkills()
+        void rpc('skills.install', { repo: remote.repo, name: remote.name }).then((rpcRes) => {
+          const res = rpcRes.ok
+            ? ({ ok: true, data: rpcRes.value } as const)
+            : ({ ok: false, error: rpcRes.error } as const)
+          installingSkills.delete(key)
+          if (!res.ok || res.data?.ok === false) {
+            renderList()
+            const errMsg = res.ok
+              ? res.data?.error || t`npx error`
+              : res.error.message || t`npx error`
+            statusText.textContent = t`Install failed: ${errMsg}`
+            showToast(t`Install failed: ${errMsg}`)
+            return
           }
-        )
+          const doneName = remote.name
+          showToast(t`✓ Skill "${doneName}" installed!`)
+          statusText.textContent = t`✓ "${doneName}" installed!`
+          remoteSkills = remoteSkills.filter((x) => x.name !== remote.name)
+          fetchSkills()
+        })
         return
       }
       const skill = filteredSkills.slice(idx, idx + 1).find(() => true)
@@ -1330,19 +1353,22 @@ export function initCommandPalette(showToast: (msg: string) => void): void {
       if (entry.relPath === '__git_diff__') {
         closeMenu()
         showToast(t`Packing Git diff...`)
-        chrome.runtime.sendMessage({ type: 'FETCH_GIT_DIFF', dir: currentDir }, (res) => {
-          if (!res?.ok || !res.data?.ok) {
-            showToast(res?.data?.error || t`No git repository found here`)
+        void rpc('git.diff', { dir: currentDir }).then((rpcRes) => {
+          const res = rpcRes.ok
+            ? ({ ok: true, data: rpcRes.value } as const)
+            : ({ ok: false } as const)
+          if (!res.ok || !res.data?.ok) {
+            showToast((res.ok ? res.data?.error : undefined) || t`No git repository found here`)
             return
           }
           const target = activeInput || findVisibleInput()
           if (target) {
             if (charsToStrip > 0) removeTriggerChars(target, charsToStrip)
             uploadAsTextFile(
-              res.data.content,
+              res.data.content ?? '',
               target,
               showToast,
-              'git-diff.md (~' + res.data.tokensEst + ' tok)'
+              'git-diff.md (~' + String(res.data.tokensEst ?? 0) + ' tok)'
             )
           }
         })
@@ -1354,28 +1380,28 @@ export function initCommandPalette(showToast: (msg: string) => void): void {
         return
       }
       closeMenu()
-      chrome.runtime.sendMessage(
-        { type: 'FETCH_FILE_CONTENT', relPath: entry.relPath },
-        async (res) => {
-          let fileText = res?.ok && res.data ? res.data.content : null
-          if (fileText === null) {
-            const localFile = await readLocalFsFile(entry.relPath)
-            if (!localFile.ok || typeof localFile.content !== 'string') {
-              const failedPath = entry.relPath
-              showToast(t`Unable to read ${failedPath}`)
-              return
-            }
-            fileText = localFile.content
+      void rpc('fs.read', { relPath: entry.relPath }).then(async (rpcRes) => {
+        const res = rpcRes.ok
+          ? ({ ok: true, data: rpcRes.value } as const)
+          : ({ ok: false } as const)
+        let fileText = res.ok && res.data ? res.data.content : null
+        if (fileText === null) {
+          const localFile = await readLocalFsFile(entry.relPath)
+          if (!localFile.ok || typeof localFile.content !== 'string') {
+            const failedPath = entry.relPath
+            showToast(t`Unable to read ${failedPath}`)
+            return
           }
-          const wrapped =
-            '### File: ' + BT1 + entry.relPath + BT1 + '\n\n' + BT3 + '\n' + fileText + '\n' + BT3
-          const target = activeInput || findVisibleInput()
-          if (target) {
-            if (charsToStrip > 0) removeTriggerChars(target, charsToStrip)
-            uploadAsTextFile(wrapped, target, showToast, entry.name + '.txt')
-          }
+          fileText = localFile.content
         }
-      )
+        const wrapped =
+          '### File: ' + BT1 + entry.relPath + BT1 + '\n\n' + BT3 + '\n' + fileText + '\n' + BT3
+        const target = activeInput || findVisibleInput()
+        if (target) {
+          if (charsToStrip > 0) removeTriggerChars(target, charsToStrip)
+          uploadAsTextFile(wrapped, target, showToast, entry.name + '.txt')
+        }
+      })
     }
   }
   const handleEditableInput = (e: Event) => {
@@ -1414,79 +1440,75 @@ export function initCommandPalette(showToast: (msg: string) => void): void {
       closeMenu()
     }
   }
+  // M2 dispose() contract: every global listener is a named handler so the
+  // content runtime can tear the palette down on CONTEXT_INVALIDATED.
   document.addEventListener('input', handleEditableInput, true)
-  document.addEventListener(
-    'keyup',
-    (e: KeyboardEvent) => {
-      if (e.key === '/' || e.key === '@' || e.key === 'Backspace') {
-        handleEditableInput(e)
+  const handleEditableKeyup = (e: KeyboardEvent): void => {
+    if (e.key === '/' || e.key === '@' || e.key === 'Backspace') {
+      handleEditableInput(e)
+    }
+  }
+  document.addEventListener('keyup', handleEditableKeyup, true)
+  const handlePaletteKeydown = (e: KeyboardEvent): void => {
+    if (!isOpen) return
+    const len =
+      mode === 'refs'
+        ? filteredRefs.length
+        : mode === 'skills'
+          ? filteredSkills.length + remoteSkills.length
+          : visibleFileItems.length || browseEntries.length
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      e.stopPropagation()
+      if (mode === 'refs') switchMode('skills', filterInput.value)
+      else closeMenu()
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      e.stopPropagation()
+      selectedIndex = (selectedIndex + 1) % Math.max(1, len)
+      syncActiveRowHighlight(false)
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      e.stopPropagation()
+      selectedIndex = (selectedIndex - 1 + len) % Math.max(1, len)
+      syncActiveRowHighlight(false)
+    } else if (
+      e.key === 'ArrowLeft' &&
+      mode === 'files' &&
+      filterInput.value === '' &&
+      currentDir
+    ) {
+      e.preventDefault()
+      e.stopPropagation()
+      navigateUp()
+    } else if (e.key === 'ArrowRight' && mode === 'files') {
+      const entry = browseEntries.slice(selectedIndex, selectedIndex + 1).find(() => true)
+      if (entry && entry.isDir) {
+        e.preventDefault()
+        e.stopPropagation()
+        navigateToDir(entry.relPath)
       }
-    },
-    true
-  )
-  document.addEventListener(
-    'keydown',
-    (e: KeyboardEvent) => {
-      if (!isOpen) return
-      const len =
-        mode === 'refs'
-          ? filteredRefs.length
-          : mode === 'skills'
-            ? filteredSkills.length + remoteSkills.length
-            : visibleFileItems.length || browseEntries.length
-      if (e.key === 'Escape') {
+    } else if (
+      e.key === 'ArrowRight' &&
+      mode === 'skills' &&
+      document.activeElement !== activeInput
+    ) {
+      const s = filteredSkills.slice(selectedIndex, selectedIndex + 1).find(() => true)
+      if (s && s.refs.length > 0) {
         e.preventDefault()
-        e.stopPropagation()
-        if (mode === 'refs') switchMode('skills', filterInput.value)
-        else closeMenu()
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault()
-        e.stopPropagation()
-        selectedIndex = (selectedIndex + 1) % Math.max(1, len)
-        syncActiveRowHighlight(false)
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault()
-        e.stopPropagation()
-        selectedIndex = (selectedIndex - 1 + len) % Math.max(1, len)
-        syncActiveRowHighlight(false)
-      } else if (
-        e.key === 'ArrowLeft' &&
-        mode === 'files' &&
-        filterInput.value === '' &&
-        currentDir
-      ) {
-        e.preventDefault()
-        e.stopPropagation()
-        navigateUp()
-      } else if (e.key === 'ArrowRight' && mode === 'files') {
-        const entry = browseEntries.slice(selectedIndex, selectedIndex + 1).find(() => true)
-        if (entry && entry.isDir) {
-          e.preventDefault()
-          e.stopPropagation()
-          navigateToDir(entry.relPath)
-        }
-      } else if (
-        e.key === 'ArrowRight' &&
-        mode === 'skills' &&
-        document.activeElement !== activeInput
-      ) {
-        const s = filteredSkills.slice(selectedIndex, selectedIndex + 1).find(() => true)
-        if (s && s.refs.length > 0) {
-          e.preventDefault()
-          activeSkill = s
-          mode = 'refs'
-          filterInput.value = ''
-          syncSearchControls()
-          applyFilter('')
-        }
-      } else if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault()
-        e.stopPropagation()
-        selectCurrentItem(selectedIndex, e.metaKey || e.ctrlKey)
+        activeSkill = s
+        mode = 'refs'
+        filterInput.value = ''
+        syncSearchControls()
+        applyFilter('')
       }
-    },
-    true
-  )
+    } else if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      e.stopPropagation()
+      selectCurrentItem(selectedIndex, e.metaKey || e.ctrlKey)
+    }
+  }
+  document.addEventListener('keydown', handlePaletteKeydown, true)
   dockBtn.addEventListener('click', (e) => {
     e.preventDefault()
     e.stopPropagation()
@@ -1512,46 +1534,56 @@ export function initCommandPalette(showToast: (msg: string) => void): void {
     syncSearchControls()
     applyFilter(filterInput.value)
   })
-  document.addEventListener('mousedown', (e) => {
+  const handleOutsideMouseDown = (e: MouseEvent): void => {
     if (!isOpen) return
     const path = e.composedPath()
     if (!path.includes(popover) && !path.includes(dockHost) && !resolveEditable(e.target)) {
       closeMenu()
     }
-  })
+  }
+  document.addEventListener('mousedown', handleOutsideMouseDown)
   let paletteResizeRaf = 0
-  window.addEventListener(
-    'resize',
-    () => {
-      if (paletteResizeRaf) return
-      paletteResizeRaf = window.requestAnimationFrame(() => {
-        paletteResizeRaf = 0
-        mountDockIntoInput()
-        if (isOpen) positionPopover()
-      })
-    },
-    { passive: true }
-  )
-  let paletteScrollRaf = 0
-  document.addEventListener(
-    'scroll',
-    () => {
-      if (!isOpen || paletteScrollRaf) return
-      paletteScrollRaf = window.requestAnimationFrame(() => {
-        paletteScrollRaf = 0
-        if (isOpen) positionPopover()
-      })
-    },
-    { capture: true, passive: true }
-  )
-  document.addEventListener(
-    'focusin',
-    (e) => {
-      if (!dockHost.isConnected && resolveEditable(e.target)) mountDockIntoInput()
+  const handlePaletteResize = (): void => {
+    if (paletteResizeRaf) return
+    paletteResizeRaf = window.requestAnimationFrame(() => {
+      paletteResizeRaf = 0
+      mountDockIntoInput()
       if (isOpen) positionPopover()
-    },
-    true
-  )
-  window.addEventListener('popstate', () => window.setTimeout(mountDockIntoInput, 120))
+    })
+  }
+  window.addEventListener('resize', handlePaletteResize, { passive: true })
+  let paletteScrollRaf = 0
+  const handlePaletteScroll = (): void => {
+    if (!isOpen || paletteScrollRaf) return
+    paletteScrollRaf = window.requestAnimationFrame(() => {
+      paletteScrollRaf = 0
+      if (isOpen) positionPopover()
+    })
+  }
+  document.addEventListener('scroll', handlePaletteScroll, { capture: true, passive: true })
+  const handlePaletteFocusin = (e: Event): void => {
+    if (!dockHost.isConnected && resolveEditable(e.target)) mountDockIntoInput()
+    if (isOpen) positionPopover()
+  }
+  document.addEventListener('focusin', handlePaletteFocusin, true)
+  const handlePalettePopstate = (): void => {
+    window.setTimeout(mountDockIntoInput, 120)
+  }
+  window.addEventListener('popstate', handlePalettePopstate)
   mountDockIntoInput()
+  return () => {
+    document.removeEventListener('input', handleEditableInput, true)
+    document.removeEventListener('keyup', handleEditableKeyup, true)
+    document.removeEventListener('keydown', handlePaletteKeydown, true)
+    document.removeEventListener('mousedown', handleOutsideMouseDown)
+    window.removeEventListener('resize', handlePaletteResize)
+    document.removeEventListener('scroll', handlePaletteScroll, true)
+    document.removeEventListener('focusin', handlePaletteFocusin, true)
+    window.removeEventListener('popstate', handlePalettePopstate)
+    if (remoteTimer) window.clearTimeout(remoteTimer)
+    if (fileFetchTimer) window.clearTimeout(fileFetchTimer)
+    if (confirmDeleteTimer) window.clearTimeout(confirmDeleteTimer)
+    dockHost.remove()
+    popHost.remove()
+  }
 }
