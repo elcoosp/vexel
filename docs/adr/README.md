@@ -3,6 +3,8 @@
 | ADR                               | Title                                                            | Status   |
 | --------------------------------- | ---------------------------------------------------------------- | -------- |
 | [0001](0001-repair-invariants.md) | Code-Repair Invariants, Conflict Resolution & Bailout Guarantees | Accepted |
+| [0002](0002-core-package.md) | `@vexel/core` — one pure-TypeScript home for shared logic | Accepted |
+| [0003](0003-typed-rpc-protocol.md) | Typed RPC protocol v1 and wire compatibility | Accepted |
 
 ## How to add an ADR
 
