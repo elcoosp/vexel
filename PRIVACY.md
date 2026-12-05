@@ -13,6 +13,8 @@ Every key the code can write, where it lives, how long it survives, and how to e
 | Key | Where | What it holds | Retention | How to erase |
 |---|---|---|---|---|
 | `vexel:locale` | `chrome.storage.local` (extension origin) | Language override you pick in the popup | Until changed or removed | Popup language selector → "Auto" |
+| `vexel:runtime-health` | `chrome.storage.local` (extension origin) | Feature health for the popup indicator (M5): which features degraded, crash counters, and the last ~200 developer log entries — already redacted at capture (no prompts, answers, file contents or absolute paths) | Overwritten continuously; ~2 min of history | Removing the extension clears it |
+| `vexel:settings` | `chrome.storage.local` (extension origin) | Your Vexel settings (M4): thresholds, triggers, repair, virtualization, privacy toggles — no prompts, answers, tokens or file contents | Until changed or reset | Options page "Reset all", or remove the extension |
 | `vexel:recent-files` | `chrome.storage.local` (extension origin) | Names + relative paths of the last 5 files/folders you attached | Until cleared or overwritten | Palette "Clear" button on the recents section |
 | `vexel_onboarded_v1` | `chrome.storage.local` (extension origin) | Boolean: the first-run tour was shown | Until removed | Removing the extension clears all extension storage |
 | `bridgeToken` | `chrome.storage.local` (extension origin) | The local bridge pairing credential (M0.1) | Until re-paired or removed | Removing the extension clears it |
