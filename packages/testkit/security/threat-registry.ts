@@ -147,4 +147,13 @@ export const THREATS: readonly Threat[] = [
     mitigatedBy: 'M0',
     verifiedBy: 'packages/bridge/test/m0-4-skills.unit.test.ts',
   },
+  {
+    id: 'T-013',
+    stride: 'Spoofing',
+    boundary: 'loopback client → bridge /v1',
+    description:
+      'A request that never paired (or was stolen, replayed or edited after signing) authenticates to the versioned bridge API: no signature, a replayed nonce, a stale timestamp, a tampered body or a foreign key id must all fail closed (M15: HMAC over method|path|sha256(body)|ts|nonce, 30 s skew, 10k-nonce LRU, 30-day rotation, one-time pairing code).',
+    mitigatedBy: 'M15',
+    verifiedBy: 'packages/bridge/test/pairing-auth.unit.test.ts',
+  },
 ]
