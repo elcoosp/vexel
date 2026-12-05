@@ -279,12 +279,19 @@ export function openOnboardingModal(showToast: (msg: string) => void): void {
     { type: 'spring', stiffness: 460, damping: 32, mass: 0.75 }
   )
 }
-export function initOnboarding(showToast: (msg: string) => void): void {
+export function initOnboarding(showToast: (msg: string) => void): (() => void) | undefined {
+  let openTimer: number | undefined
   try {
     chrome.storage?.local?.get([ONBOARDED_KEY], (res) => {
       if (!res || !res[ONBOARDED_KEY]) {
-        window.setTimeout(() => openOnboardingModal(showToast), 650)
+        openTimer = window.setTimeout(() => openOnboardingModal(showToast), 650)
       }
     })
   } catch {}
+  // M2 dispose() contract: the modal is element-scoped; cancel a pending open.
+  return openTimer !== undefined
+    ? () => {
+        window.clearTimeout(openTimer)
+      }
+    : undefined
 }
