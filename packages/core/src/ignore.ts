@@ -14,24 +14,23 @@
 /**
  * Directory names every consumer must skip when walking a tree.
  *
- * Documented union of the historical variants:
- * - bridge browse/pack ignore set (incl. macOS noise dirs and `.Trash`),
- * - extension local-fs set,
- * - bridge /pack-folder locals (`.turbo`, `.cache`, `.venv`, `vendor`).
- *
- * Python bytecode dirs are listed under their real name `__pycache__`; the
- * historical bridge-only `pycache` entry is kept so old caches stay hidden.
+ * Documented union of the historical variants, revised by M0 BUG-12
+ * (milestones/M0.md §M0.4): "IGNORED_DIRS also hides legitimate project dirs
+ * at any depth: `tests`, `build`, `target`, `Public`, `Library`. … default
+ * list fixed". The set now only hides generated/third-party output that is
+ * conventionally never hand-written source. Source-like directories
+ * (`tests`, `evals`), workspace-legitimate names (`Public`, `Library`, the
+ * macOS user-home dirs) and the misspelled `pycache` entry no longer match;
+ * per-directory noise above the default set belongs in `.gitignore`, which
+ * the git-discovered pack path and consumers honor.
  */
 export const DEFAULT_IGNORED_DIRS: ReadonlySet<string> = new Set([
   'node_modules',
   '.git',
-  'tests',
-  'evals',
-  'pycache',
   '__pycache__',
-  'target',
   'dist',
   'build',
+  'target',
   '.next',
   '.astro',
   '.svelte-kit',
@@ -40,13 +39,6 @@ export const DEFAULT_IGNORED_DIRS: ReadonlySet<string> = new Set([
   '.venv',
   'vendor',
   'coverage',
-  'Library',
-  'Applications',
-  'Movies',
-  'Music',
-  'Pictures',
-  'Public',
-  '.Trash',
 ])
 
 /** Binary extensions that must never be packed or browsed as text. */
