@@ -23,6 +23,13 @@ export interface SidecarExpectations {
   detectAiMode: boolean
   /** Adapter health() score must always be >= this floor. */
   minHealthScore: number
+  /**
+   * M9 — optional per-turn `adapter.turnState()` expectations, oldest first.
+   * Declared only where the FRAME carries the evidence (a completion stamp
+   * or the composer's stop affordance); the canary evaluates the state
+   * machine quiesced and compares.
+   */
+  turnStates?: Array<'idle' | 'streaming' | 'complete'>
 }
 
 export interface FixtureSidecar {
@@ -91,6 +98,18 @@ export function validateSidecar(value: unknown): FixtureSidecar {
   if (typeof exp.minHealthScore !== 'number' || exp.minHealthScore < 0 || exp.minHealthScore > 1) {
     throw new SidecarValidationError('sidecar.expected.minHealthScore must be within [0, 1]')
   }
+  if (exp.turnStates !== undefined) {
+    const states: Array<'idle' | 'streaming' | 'complete'> = ['idle', 'streaming', 'complete']
+    if (
+      !Array.isArray(exp.turnStates) ||
+      exp.turnStates.length !== exp.turnCount ||
+      exp.turnStates.some((s) => !states.includes(s))
+    ) {
+      throw new SidecarValidationError(
+        'sidecar.expected.turnStates must be a turnCount-length array of idle|streaming|complete'
+      )
+    }
+  }
   return sidecar
 }
 
@@ -112,6 +131,7 @@ export function serializeSidecar(sidecar: FixtureSidecar): string {
       codeLangs: [...sidecar.expected.codeLangs].sort(),
       detectAiMode: sidecar.expected.detectAiMode,
       minHealthScore: sidecar.expected.minHealthScore,
+      ...(sidecar.expected.turnStates ? { turnStates: [...sidecar.expected.turnStates] } : {}),
     },
   }
   return JSON.stringify(ordered, null, 2) + '\n'
