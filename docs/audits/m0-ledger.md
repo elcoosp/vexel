@@ -62,26 +62,32 @@ milestone (allowed by M0 exit criterion 1 for S2/S3).
 | BUG-31 | S2 | fixed | `packages/extension/test/unit/no-fr-literals.test.ts` (forever guard) |
 | BUG-32 | S2 | fixed (zh-TW catalog added; pt-PT script-fallback documented) | `packages/extension/test/unit/i18n-locale-matrix.test.ts` |
 
-## M0.4 — Bridge correctness (deferred to its own handoff)
+## M0.4 — Bridge correctness (fixed in THIS handoff)
 
-| ID | Sev | Status |
-|---|---|---|
-| BUG-10 | S2 | deferred (formatter `isPureDecorationLine` regex) |
-| BUG-11 | S2 | deferred (exit-code classification) |
-| BUG-12 | S2 | partial (`__pycache__` fixed in core; over-broad DEFAULT_IGNORED_DIRS remains) |
-| BUG-13 | S2 | partial (pack path uses core fence; `/git-diff` + palette 3-backtick fence remain) |
-| BUG-14 | S2 | deferred (`git ls-files -z`) |
-| BUG-15 | S2 | partial (server uses core frontmatter; skills-registry copy remains) |
-| BUG-17 | S2 | deferred (negative-result TTL caches) |
-| BUG-24 | S2 | partial (listen error handled; signal handling + status taxonomy remain) |
-| BUG-25 | S2 | partial (depth/entry caps; `truncated` flag + client abort remain) |
-| BUG-26 | S2 | fixed (earlier, `moz-extension://` origin support) |
-| BUG-27 | S2 | deferred (Windows spawn shims) |
-| BUG-28 | S3 | fixed (earlier, core `isInside` via `path.relative`) |
-| BUG-29 | S3 | deferred (Map/Object.hasOwn lookups) |
-| BUG-33 | S2 | deferred (stdout cap, process-group kill, deadline budget) |
-| BUG-34 | S2 | partial (core planner stats-first; relevance ordering + symlink refusal remain) |
-| BUG-35 | S3 | deferred (XDG cache dirs, atomic writes, `repo/skill` keys) |
+| ID | Sev | Status | Test path |
+|---|---|---|---|
+| BUG-10 | S2 | fixed | `packages/bridge/test/m0-4-formatter.unit.test.ts` (table-driven `isPureDecorationLine`) |
+| BUG-11 | S2 | fixed | `m0-4-formatter.unit.test.ts` (usage-error exit → `unavailable`; exit 1 stays `syntax_error`) |
+| BUG-12 | S2 | fixed | `packages/core/test/ignore.test.ts` (default list fixed: `src/Library`-style names + misspelled `pycache` no longer hidden; `__pycache__` kept; shared module already in core) |
+| BUG-13 | S2 | fixed | `packages/bridge/test/m0-4-server.unit.test.ts` (`/git-diff` fenced via core `fence`), `packages/extension/test/dom/thread-tools.test.ts` (export fence outgrows any backtick run; the palette pack path already used core `planFolderPack`) |
+| BUG-14 | S2 | fixed | `m0-4-server.unit.test.ts` (`git ls-files -z`/`status -z`; accented + CJK filenames packed) |
+| BUG-15 | S2 | fixed | `packages/bridge/test/m0-4-skills.unit.test.ts` (core `parseFrontmatter` — BOM, quoting, folded blocks) |
+| BUG-17 | S2 | fixed | `m0-4-formatter.unit.test.ts` (30 s TTL negative binary cache) + `m0-4-skills.unit.test.ts` (1 h TTL on empty description fetches) |
+| BUG-24 | S2 | fixed | `m0-4-server.unit.test.ts` (install 500 / remove 404 taxonomy, format 500, `installSignalHandlers` graceful shutdown, central `server.on('error')`) |
+| BUG-25 | S2 | fixed | `m0-4-server.unit.test.ts` (`truncated: true` at the 40/1000 caps; search walk aborts on client disconnect) |
+| BUG-26 | S2 | fixed (earlier) | `security.unit.test.ts` (moz-extension origins) |
+| BUG-27 | S2 | fixed (bridge side; store-zip portability → M28) | `packages/bridge/src/spawn.ts` + `m0-4-skills.unit.test.ts` (cmd.exe-aware npx launcher) |
+| BUG-28 | S3 | fixed (earlier, core `isInside`) | `path-policy.test.ts` |
+| BUG-29 | S3 | fixed | `m0-4-formatter.unit.test.ts` (Object.hasOwn for LANG_TO_EXT + spec tables) |
+| BUG-33 | S2 | fixed (deadline budget + stdout cap + process-group kill; queue/LRU cache → M57) | `m0-4-formatter.unit.test.ts` (8.5 s global deadline, 8 MiB stream cap, grandchild reaped via pgrep probe) |
+| BUG-34 | S2 | fixed | `packages/core/test/pack.test.ts` (relevance ordering, maxReadBytes stat-first cap, `.min.js`/`.map`/`.svg`/`.wasm`/`.sqlite` skip) + `m0-4-server.unit.test.ts` (symlink refusal, relevance under the 60-file cap) |
+| BUG-35 | S3 | fixed | `m0-4-skills.unit.test.ts` (XDG/%LOCALAPPDATA% cache dir, tmp+rename atomic write, `owner/repo/skill` keys; server route feeds receipt repo into `enrichLocalSkill`) |
+
+Latent defect found by the new route coverage: `git-runner.ts` inserted the
+subcommand-level `--no-ext-diff --no-textconv` flags **before** `diff`, so
+every `/git-diff` exited 129 (`unknown option`) and silently answered
+`{ok:false, E_GIT}`. Pinned by `m0-4-server.unit.test.ts` (fence + changed-file
+assertions only pass with a working diff).
 
 ## M0.5 — Performance quick wins (deferred; full lab in M27)
 
@@ -107,7 +113,7 @@ milestone (allowed by M0 exit criterion 1 for S2/S3).
 | PAT-04 | S3 | deferred (empty `catch {}` sweep — new code in this handoff adds intent comments) |
 | PAT-05 | S2 | fixed (M2 typed rpc; both-host fallback + English logs in background.ts) |
 | PAT-06 | S2 | deferred (docs-match-code endpoint table) |
-| PAT-07 | S2 | partial (new coverage in this handoff: toast, file-upload, onboarding, trigger, local-fs, stream-state; palette characterization still pending) |
+| PAT-07 | S2 | partial (M0.3 handoff coverage; M8 adds the 43-fixture real-DOM corpus + sidecar contract suite — palette characterization still pending → M34) |
 | PAT-08 | S2 | deferred → M29/M31 |
 | PAT-09 | S3 | fixed (earlier, `createBridgeServer()` factory) |
 | PAT-10 | S3 | deferred → M28 (single version source; `v0.2.5` drift in store-listing.yml/popup.html remains) |
@@ -119,7 +125,7 @@ milestone (allowed by M0 exit criterion 1 for S2/S3).
 - S0/S1 findings: all fixed with red→green tests **except** PERF-01 (S1,
   bundle diet → M11) and PAT-02 (S1, selector ban → its own PR).
 - Gates at handoff: `fmt:check`, `typecheck`, `lint`, `test:unit`,
-  `test:dom`, `pnpm bench`, `i18n:check` green; unit 304→**331**, dom 54→**82**
+  `test:dom`, `pnpm bench`, `i18n:check` green; unit 331→**468**, dom 82→**109**
   vs the 52/47 audit baseline (strictly higher, per exit criterion 2).
 - `scripts/security-probe.sh` replays the audit probes fail-closed (M0.1).
 - `content.js ≤ 120 kB gzip` (PERF-01): **not met yet** — deferred to M11 with
