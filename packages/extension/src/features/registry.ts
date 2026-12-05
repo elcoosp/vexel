@@ -7,8 +7,8 @@
  *   boot sequence in `content.ts`."
  *
  * This array is the ONLY place that knows which capabilities Vexel runs on a
- * page; `content.ts` builds the FeatureContext and boots the host over it,
- * so content.ts contains no feature-specific logic (M6 acceptance
+ * page; `boot.ts` builds the FeatureContext and boots the host over it, so
+ * the boot module contains no feature-specific logic (M6 acceptance
  * criterion 3). Every entry converts an existing init:
  * - `recents` promotes the hidden `initRecentFilesCache()` call (previously
  *   fired inside both palette and code-save) to a registered capability the
@@ -20,17 +20,23 @@
  * - `preview` was previously booted as a hidden call inside dom-booster;
  *   promoting it makes its kill switch and its dispose (leak harness)
  *   explicit.
+ *
+ * M11 (milestones/M11.md) — "Split chunks per feature (paste, palette,
+ * repair, save, export, preview, onboarding) with preload hints for the
+ * likely next one." Every feature module now loads through `import()` —
+ * Rollup emits one chunk per feature with the shared modules factored out —
+ * and the M6 sync contract is preserved exactly:
+ * - `init` still returns (or voids) a dispose SYNCHRONOUSLY; the chunk
+ *   resolves in the background and the real init runs then;
+ * - a dispose called before the chunk resolved cancels the pending init, so
+ *   a kill switch flip or a CONTEXT_INVALIDATED during the load window
+ *   leaks nothing (the M2 dispose-everything contract);
+ * - a failed or throwing chunk load is logged through the M5 logger (the
+ *   guard's `degraded()` set is synchronous and cannot record async
+ *   failures — documented tradeoff, revisited when the bridge v2 work
+ *   hardens the guard API).
  */
 import type { FeatureContext, FeatureDefinition } from './host.ts'
-import { initPasteInterception } from './file-upload.ts'
-import { initCommandPalette } from './palette.ts'
-import { initCodeRepair } from './code-repair.ts'
-import { initCodeSave } from './code-save.ts'
-import { initDomBooster } from './dom-booster.ts'
-import { initThreadTools } from './thread-tools.ts'
-import { initInstantThreadCache } from './instant-preview.ts'
-import { initOnboarding } from './onboarding.ts'
-import { initRecentFilesCache } from './palette-files.ts'
 
 /**
  * M7 (milestones/M7.md): "Add AI-Mode detection (`udm=50`, `atvm`, structural
@@ -41,53 +47,88 @@ import { initRecentFilesCache } from './palette-files.ts'
  */
 const aiModeOnly = (ctx: FeatureContext): boolean => ctx.adapter?.detect() ?? true
 
+/**
+ * The M11 chunk-load seam. Resolves `chunk`, runs the feature's real init,
+ * and hands the host a synchronous dispose that works in both orderings.
+ * Chunk/module failures land in the M5 logger under the feature id.
+ */
+function lazyChunk<M extends object>(
+  ctx: FeatureContext,
+  chunk: Promise<M>,
+  run: (module: M) => (() => void) | void
+): (() => void) | void {
+  let resolved = false
+  let cancelled = false
+  let dispose: (() => void) | void
+  void chunk
+    .then((m) => {
+      if (cancelled) return
+      resolved = true
+      dispose = run(m)
+    })
+    .catch(() => {
+      ctx.log.warn('registry', 'feature chunk failed to load or init threw')
+    })
+  return () => {
+    cancelled = true
+    if (resolved) dispose?.()
+  }
+}
+
 export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
   {
     id: 'recents',
-    init: () => {
-      void initRecentFilesCache()
-    },
+    init: (ctx) =>
+      lazyChunk(ctx, import('./palette-files.ts'), (m) => {
+        void m.initRecentFilesCache()
+      }),
   },
   {
     id: 'paste',
-    init: (ctx) => initPasteInterception(ctx.ui.showToast),
+    init: (ctx) =>
+      lazyChunk(ctx, import('./file-upload.ts'), (m) => m.initPasteInterception(ctx.ui.showToast)),
   },
   {
     id: 'virtualization',
     killSwitchPath: 'virtualization.enabled',
-    init: () => initDomBooster(),
+    init: (ctx) => lazyChunk(ctx, import('./dom-booster.ts'), (m) => m.initDomBooster()),
   },
   {
     when: aiModeOnly,
     id: 'palette',
     deps: ['recents'],
-    init: (ctx) => initCommandPalette(ctx.ui.showToast),
+    init: (ctx) =>
+      lazyChunk(ctx, import('./palette.ts'), (m) => m.initCommandPalette(ctx.ui.showToast)),
   },
   {
     when: aiModeOnly,
     id: 'export',
-    init: () => initThreadTools() ?? undefined,
+    init: (ctx) => lazyChunk(ctx, import('./thread-tools.ts'), (m) => m.initThreadTools()),
   },
   {
     when: aiModeOnly,
     id: 'repair',
     killSwitchPath: 'repair.enabled',
-    init: (ctx) => initCodeRepair(ctx.ui.showToast),
+    init: (ctx) =>
+      lazyChunk(ctx, import('./code-repair.ts'), (m) => m.initCodeRepair(ctx.ui.showToast)),
   },
   {
     when: aiModeOnly,
     id: 'code-save',
     deps: ['recents'],
-    init: (ctx) => initCodeSave(ctx.ui.showToast),
+    init: (ctx) =>
+      lazyChunk(ctx, import('./code-save.ts'), (m) => m.initCodeSave(ctx.ui.showToast)),
   },
   {
     when: aiModeOnly,
     id: 'preview',
-    init: () => initInstantThreadCache(),
+    init: (ctx) =>
+      lazyChunk(ctx, import('./instant-preview.ts'), (m) => m.initInstantThreadCache()),
   },
   {
     when: aiModeOnly,
     id: 'onboarding',
-    init: (ctx) => initOnboarding(ctx.ui.showToast) ?? undefined,
+    init: (ctx) =>
+      lazyChunk(ctx, import('./onboarding.ts'), (m) => m.initOnboarding(ctx.ui.showToast)),
   },
 ]
