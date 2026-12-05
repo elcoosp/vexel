@@ -1,4 +1,5 @@
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
+import { getActiveAdapter } from '../adapters/google-ai-mode/index.ts'
 import { franc } from 'franc-min'
 import {
   clearErrorLineHighlight,
@@ -10,20 +11,18 @@ import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
-import { getSettingsSnapshot, subscribeToSettings } from '../settings/store'
+import { getSettingsSnapshot } from '../settings/store'
 import { createLucideIcon } from './icons'
-import { createStreamStateTracker, type StreamStateTracker } from './stream-state'
+import { getSharedObserverHub } from './observer-hub'
 import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 
 /**
- * BUG-08 (M0.3): the streaming tracker is created by initCodeRepair and
- * consulted by every finalize decision — quiescence of the page's own
- * mutations, never localized button text.
+ * M9 (milestones/M9.md): the per-turn streaming decision lives in
+ * `adapter.turnState(turn)` (completion anchors → adaptive quiescence →
+ * composer affordance). The M0.3 page-level tracker was deleted with the
+ * 900 ms interval by M10 — `initCodeRepair` subscribes to the observer hub
+ * instead of polling.
  */
-let streamTracker: StreamStateTracker | null = null
-export function isAnswerStreaming(): boolean {
-  return streamTracker?.isStreaming() ?? false
-}
 
 const TRUNCATION_MIN_CHARS = 3500
 const BT1 = String.fromCharCode(96)
@@ -1672,31 +1671,35 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, showToast: 
 function bindNativeCopyOverride(codeCard: Element, showToast: ToastFn): void {
   if (codeCard.getAttribute('data-vexel-copy-bound') === '1') return
   codeCard.setAttribute('data-vexel-copy-bound', '1')
-  codeCard.addEventListener(
-    'click',
-    (ev) => {
-      const copyBtn = (ev.target as HTMLElement | null)?.closest('button')
-      if (!copyBtn) return
-      const aria = (copyBtn.getAttribute('aria-label') || '').toLowerCase()
-      if (!aria.includes('copier') && !aria.includes('copy')) return
-      const record = repairedCodeByContainer.get(codeCard as HTMLElement)
-      if (!record) return
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(record.code).catch(() => {})
-      }
-      if (record.status === 'syntax_error') {
-        if (record.diagnostic?.line) {
-          const errLine = record.diagnostic.line
-          showToast(t`Copied with unverified syntax (Line ${errLine})`, { kind: 'error' })
-        } else {
-          showToast(t`Copied with unverified syntax`, { kind: 'error' })
-        }
+  // M9 (milestones/M9.md): the override used to match the clicked button's
+  // localized aria-label text (`copy`/`copier`) — a silent no-op in every
+  // other locale (the BUG-08 pattern on a different button). The `copy`
+  // event is the locale-neutral seam: any clipboard write originating
+  // inside the repaired card (copy control, Ctrl+C) is intercepted. A
+  // collapsed selection means a programmatic whole-code copy → replace the
+  // payload with the repaired code; a real text selection passes through
+  // (the visible text is already the repaired code).
+  codeCard.addEventListener('copy', (ev) => {
+    const record = repairedCodeByContainer.get(codeCard as HTMLElement)
+    if (!record) return
+    const selection =
+      typeof getSelection === 'function' ? getSelection() : (document.getSelection?.() ?? null)
+    if (selection && !selection.isCollapsed) return
+    const clipboard = (ev as ClipboardEvent).clipboardData
+    if (!clipboard) return
+    clipboard.setData('text/plain', record.code)
+    ev.preventDefault()
+    if (record.status === 'syntax_error') {
+      if (record.diagnostic?.line) {
+        const errLine = record.diagnostic.line
+        showToast(t`Copied with unverified syntax (Line ${errLine})`, { kind: 'error' })
       } else {
-        showToast(t`Copied repaired & formatted code (${record.engine})`, { kind: 'success' })
+        showToast(t`Copied with unverified syntax`, { kind: 'error' })
       }
-    },
-    true
-  )
+    } else {
+      showToast(t`Copied repaired & formatted code (${record.engine})`, { kind: 'success' })
+    }
+  })
 }
 
 function extractWizFullCodeFromCard(
@@ -1765,7 +1768,19 @@ async function repairBrokenSequenceFromCodeCard(
   // quiescence tracker — never by reading localized aria-label text
   // (Stop/Arrêter/Interrompre), which made every non-EN/FR locale finalize
   // cards mid-stream.
-  const isActivelyStreaming = isAnswerStreaming()
+  // M9 (milestones/M9.md): the per-turn decision is `adapter.turnState()` —
+  // completion anchors are authoritative, the adaptive quiescence window and
+  // the composer's stop/send affordance (role + position) carry the temporal
+  // and structural evidence. "Repair never finalizes a card while its turn
+  // is streaming in any locale."
+  const turnState =
+    getActiveAdapter()?.turnState({
+      root: turnRoot as HTMLElement,
+      user: null,
+      answer: null,
+      complete: false,
+    }) ?? 'idle'
+  const isActivelyStreaming = turnState === 'streaming'
   const hasFollowingZzy = Array.from(
     (turnRoot.parentElement || turnRoot).querySelectorAll(A.followingResponse)
   ).some((zzy) => Boolean(anchorBlock.compareDocumentPosition(zzy) & 4))
@@ -2162,16 +2177,27 @@ async function repairBrokenSequenceFromCodeCard(
     }
   }
 }
-export function scanAndRepairCodeBlocks(root: ParentNode, showToast: ToastFn): void {
+export function scanAndRepairCodeBlocks(
+  root: ParentNode,
+  showToast: ToastFn,
+  scope?: Iterable<Element>
+): void {
   const cardSet = new Set<Element>()
-  for (const codeNode of Array.from(
-    root.querySelectorAll('pre:not([data-vexel-final-pre]) code')
-  )) {
-    const cardContainer =
-      codeNode.closest(`${A.codeCardContainer}, ${A.responseChunk}`) ||
-      codeNode.closest('pre')?.parentElement?.parentElement ||
-      codeNode.closest('pre')?.parentElement
-    if (cardContainer) cardSet.add(cardContainer)
+  // M10 (milestones/M10.md): with a scope (the hub's dirty turn roots) the
+  // scan collects candidates ONLY inside those roots — no full-document
+  // sweep per delivery. Without a scope (initial pass, navigation and the
+  // sanctioned safety net) the document is scanned once.
+  const scopes: Array<ParentNode> = scope ? [...scope] : [root]
+  for (const scopeRoot of scopes) {
+    for (const codeNode of Array.from(
+      scopeRoot.querySelectorAll('pre:not([data-vexel-final-pre]) code')
+    )) {
+      const cardContainer =
+        codeNode.closest(`${A.codeCardContainer}, ${A.responseChunk}`) ||
+        codeNode.closest('pre')?.parentElement?.parentElement ||
+        codeNode.closest('pre')?.parentElement
+      if (cardContainer) cardSet.add(cardContainer)
+    }
   }
   const candidates = Array.from(cardSet)
 
@@ -2212,8 +2238,13 @@ export function scanAndRepairCodeBlocks(root: ParentNode, showToast: ToastFn): v
 }
 
 export function initCodeRepair(showToast: ToastFn): () => void {
+  // M10 (milestones/M10.md): the scan is driven by the observer hub — ONE
+  // MutationObserver on the page, dirty turn roots coalesced per frame,
+  // scanned scoped to the dirty roots. The 900 ms setInterval (PERF-02),
+  // the resource-timing PerformanceObserver regex hack (PERF-03) and the
+  // full-document scans are gone.
+  const hub = getSharedObserverHub()
   let scanTimer: number | undefined
-  streamTracker = createStreamStateTracker(document)
 
   const scheduleScan = (delayMs = 180) => {
     if (scanTimer) window.clearTimeout(scanTimer)
@@ -2223,29 +2254,23 @@ export function initCodeRepair(showToast: ToastFn): () => void {
     }, delayMs)
   }
 
-  const runImmediateAndSettle = () => {
-    scanAndRepairCodeBlocks(document, showToast)
-    scheduleScan(260)
+  const scanDirtyRoots = (dirty: Set<Element>): void => {
+    scanAndRepairCodeBlocks(document, showToast, dirty)
   }
+  const unsubHub = hub?.subscribe(
+    { priority: 'user-visible', label: 'code-repair' },
+    scanDirtyRoots
+  )
 
-  document.addEventListener(A.renderCompleteEvent, runImmediateAndSettle, true)
-  document.addEventListener(A.bodyCompleteEvent, runImmediateAndSettle, true)
-  let perfObs: PerformanceObserver | null = null
-  if (typeof PerformanceObserver !== 'undefined') {
-    try {
-      perfObs = new PerformanceObserver((list) => {
-        for (const entry of list.getEntries()) {
-          if (A.navUrlPattern.test(entry.name)) {
-            runImmediateAndSettle()
-            break
-          }
-        }
-      })
-      perfObs.observe({ type: 'resource', buffered: false })
-    } catch {
-      perfObs = null
-    }
-  }
+  // Google's custom render events are ACCELERATORS only (M10): they pull
+  // the next hub delivery forward; the observer remains the sole trigger —
+  // a hub without pending mutations ignores the hint.
+  const onRenderEvent = () => hub?.hint()
+  document.addEventListener(A.renderCompleteEvent, onRenderEvent, true)
+  document.addEventListener(A.bodyCompleteEvent, onRenderEvent, true)
+
+  // Navigation and visibility are sanctioned catch-up points (M10 risk
+  // mitigation): one full scan each, not polling.
   const nav = (window as unknown as { navigation?: EventTarget }).navigation
   const onNavigateSuccess = () => scheduleScan(250)
   if (nav) {
@@ -2258,41 +2283,37 @@ export function initCodeRepair(showToast: ToastFn): () => void {
   document.addEventListener('visibilitychange', onVisibilityChange)
   const onCvStateChange = (ev: Event) => {
     const target = ev.target as HTMLElement | null
-    if (target && target.getAttribute(A.scopeIdAttr) === A.scopeIdTurnValue) scheduleScan(100)
+    if (target && target.getAttribute(A.scopeIdAttr) === A.scopeIdTurnValue) hub?.hint()
   }
   document.addEventListener('contentvisibilityautostatechange', onCvStateChange, true)
 
-  // M4 (milestones/M4.md): the idle scan interval is the
-  // `repair.scanIntervalMs` setting (default 900 ms, the historical value);
-  // a live change reschedules the interval without a reload.
-  const runIdleScan = () => {
-    if (document.visibilityState !== 'visible') return
-    const isStreaming = isAnswerStreaming()
-    if (isStreaming) return
-    if (document.querySelector('pre:not([data-vexel-final-pre]) code')) {
-      scanAndRepairCodeBlocks(document, showToast)
-    }
+  // Safety net (M10 risk mitigation, quoted): "safety-net full scan on
+  // visibilitychange, navigation, and every 10 s only while an unfinalized
+  // card exists." A self-rescheduling setTimeout gated on unfinalized
+  // cards — never a setInterval, and silent on an idle page.
+  const SAFETY_SCAN_MS = 10_000
+  const hasUnfinalizedCard = (): boolean =>
+    Boolean(document.querySelector('pre:not([data-vexel-final-pre]) code'))
+  let safetyTimer: number | undefined
+  const scheduleSafetyNet = (): void => {
+    safetyTimer = window.setTimeout(() => {
+      safetyTimer = undefined
+      if (document.visibilityState === 'visible' && hasUnfinalizedCard()) {
+        scanAndRepairCodeBlocks(document, showToast)
+      }
+      if (hasUnfinalizedCard()) scheduleSafetyNet()
+    }, SAFETY_SCAN_MS)
   }
-  let repairInterval = window.setInterval(runIdleScan, getSettingsSnapshot().repair.scanIntervalMs)
-  let lastIntervalMs = getSettingsSnapshot().repair.scanIntervalMs
-  const unsubscribeRepairSettings = subscribeToSettings((next, prev) => {
-    if (next.repair.scanIntervalMs === prev.repair.scanIntervalMs) return
-    lastIntervalMs = next.repair.scanIntervalMs
-    window.clearInterval(repairInterval)
-    repairInterval = window.setInterval(runIdleScan, lastIntervalMs)
-  })
+  scheduleSafetyNet()
 
   scheduleScan(80)
   // M2 dispose() contract: no orphan timers or observers after invalidation.
   return () => {
     if (scanTimer) window.clearTimeout(scanTimer)
-    window.clearInterval(repairInterval)
-    unsubscribeRepairSettings()
-    streamTracker?.dispose()
-    streamTracker = null
-    perfObs?.disconnect()
-    document.removeEventListener(A.renderCompleteEvent, runImmediateAndSettle, true)
-    document.removeEventListener(A.bodyCompleteEvent, runImmediateAndSettle, true)
+    if (safetyTimer) window.clearTimeout(safetyTimer)
+    unsubHub?.()
+    document.removeEventListener(A.renderCompleteEvent, onRenderEvent, true)
+    document.removeEventListener(A.bodyCompleteEvent, onRenderEvent, true)
     if (nav) nav.removeEventListener('navigatesuccess', onNavigateSuccess)
     window.removeEventListener('popstate', onNavigateSuccess)
     document.removeEventListener('visibilitychange', onVisibilityChange)
