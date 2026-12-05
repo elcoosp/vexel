@@ -1,13 +1,30 @@
-import { execFile } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { promisify } from 'node:util'
 
-const execFileAsync = promisify(execFile)
-const CACHE_DIR = path.join(os.homedir(), '.cache')
-const META_CACHE_FILE = path.join(CACHE_DIR, 'vexel-skills-meta.json')
+import { parseFrontmatter } from '@vexel/core'
+import { execNpx } from './spawn.ts'
+
 const MAX_SEARCH_CACHE = 100
+
+/**
+ * BUG-35 (M0): the metadata cache used to be hardcoded to `~/.cache`, which
+ * ignores `XDG_CACHE_HOME` (POSIX) and `%LOCALAPPDATA%` (Windows). The
+ * directory is resolved per call so tests can redirect it too.
+ */
+function resolveCacheDir(): string {
+  if (process.platform === 'win32') {
+    const localAppData = process.env.LOCALAPPDATA
+    if (localAppData) return path.join(localAppData, 'vexel')
+    return path.join(os.homedir(), '.cache', 'vexel')
+  }
+  if (process.env.XDG_CACHE_HOME) return path.join(process.env.XDG_CACHE_HOME, 'vexel')
+  return path.join(os.homedir(), '.cache', 'vexel')
+}
+
+function metaCacheFile(): string {
+  return path.join(resolveCacheDir(), 'skills-meta.json')
+}
 
 export interface RemoteSkillItem {
   id: string
@@ -28,6 +45,8 @@ interface DiskMetaEntry {
   sourceRepo?: string
   installs?: string
   description?: string
+  /** When the (possibly empty) description was fetched — drives BUG-17 TTL. */
+  fetchedAt?: number
 }
 
 interface SearchCacheEntry {
@@ -59,7 +78,7 @@ let rateLimitedUntil = 0
 
 function loadMetaCache(): Record<string, DiskMetaEntry> {
   try {
-    const parsed: unknown = JSON.parse(fs.readFileSync(META_CACHE_FILE, 'utf8'))
+    const parsed: unknown = JSON.parse(fs.readFileSync(metaCacheFile(), 'utf8'))
     if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
       return parsed as Record<string, DiskMetaEntry>
     }
@@ -69,49 +88,68 @@ function loadMetaCache(): Record<string, DiskMetaEntry> {
   }
 }
 
-async function saveMetaCache(cache: Record<string, DiskMetaEntry>): Promise<void> {
+/**
+ * BUG-35 (M0): write through a temp file + rename — a concurrent reader or a
+ * crash mid-write could previously leave a truncated JSON cache behind.
+ * Exported under its internal name so tests can seed the cache.
+ */
+export async function persistMetaCache(cache: Record<string, DiskMetaEntry>): Promise<void> {
+  const target = metaCacheFile()
+  const tmp = target + '.' + process.pid + '-' + Math.random().toString(16).slice(2) + '.tmp'
   try {
-    await fs.promises.mkdir(CACHE_DIR, { recursive: true })
-    await fs.promises.writeFile(META_CACHE_FILE, JSON.stringify(cache, null, 2), 'utf8')
+    await fs.promises.mkdir(resolveCacheDir(), { recursive: true })
+    await fs.promises.writeFile(tmp, JSON.stringify(cache, null, 2), 'utf8')
+    await fs.promises.rename(tmp, target)
   } catch {
     // PAT-04 (M5): the metadata cache is best-effort; a failed write only
     // costs a rebuild on the next start.
+    try {
+      fs.rmSync(tmp, { force: true })
+    } catch {
+      // nothing more to do — the next write retries the whole sequence.
+    }
   }
 }
 
 const diskMeta: Record<string, DiskMetaEntry> = loadMetaCache()
 
-function parseFrontmatterDescription(md: string): string {
-  const match = String(md || '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---/)
-  if (!match) return ''
-  const lines = match[1].split(/\r?\n/)
-  for (let i = 0; i < lines.length; i++) {
-    const m = lines[i].match(/^description:\s*(.*)$/)
-    if (m) {
-      let val = m[1].trim()
-      if (val === '>' || val === '|' || val === '>-' || val === '|-') {
-        const folded: string[] = []
-        for (let j = i + 1; j < lines.length; j++) {
-          if (/^\s+\S/.test(lines[j])) folded.push(lines[j].trim())
-          else if (lines[j].trim() === '') continue
-          else break
-        }
-        val = folded.join(' ')
-      }
-      return val.replace(/^["']|["']$/g, '').trim()
-    }
-  }
-  return ''
+/**
+ * BUG-17 (M0): a failed description fetch used to store `description: ''`
+ * permanently — a transient network timeout erased provenance forever.
+ * Empty results now carry `fetchedAt` and are retried after the TTL (1 h);
+ * non-empty descriptions stay cached for the process lifetime.
+ */
+const EMPTY_DESCRIPTION_TTL_MS = 60 * 60 * 1000
+let emptyDescriptionTtlMs = EMPTY_DESCRIPTION_TTL_MS
+
+/** Test seam: shrink/restore the empty-description retry window. */
+export function setEmptyDescriptionTtlForTests(ms: number): void {
+  emptyDescriptionTtlMs = ms
 }
 
-async function fetchRemoteSkillDescription(
+/**
+ * Fetch a remote skill description from the pinned raw sources.
+ *
+ * BUG-15 (M0): the description is parsed by the ONE frontmatter parser in
+ * `@vexel/core` (BOM, CRLF, quoting, folded/literal block scalars) — the
+ * local reduced copy rendered folded descriptions as literal `>` strings.
+ */
+export async function fetchRemoteSkillDescription(
   repo: string,
   skillName: string,
   skillId: string
 ): Promise<string> {
   const key = (repo + '/' + (skillId || skillName)).toLowerCase()
   const existing = diskMeta[key]
-  if (existing && existing.description !== undefined) return existing.description
+  if (existing && existing.description) return existing.description
+  if (
+    existing &&
+    existing.description === '' &&
+    existing.fetchedAt !== undefined &&
+    Date.now() - existing.fetchedAt < emptyDescriptionTtlMs
+  ) {
+    return ''
+  }
   if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repo)) return ''
 
   const names = Array.from(
@@ -136,7 +174,9 @@ async function fetchRemoteSkillDescription(
         })
         if (res.ok) {
           const text = await res.text()
-          const desc = parseFrontmatterDescription(text)
+          // BUG-15 (M0): the shared core parser — never a local copy.
+          const parsed = parseFrontmatter(text, skillName)
+          const desc = parsed.description || ''
           if (desc) {
             foundDesc = desc
             break
@@ -150,8 +190,8 @@ async function fetchRemoteSkillDescription(
     if (foundDesc) break
   }
 
-  diskMeta[key] = { ...diskMeta[key], description: foundDesc }
-  void saveMetaCache(diskMeta)
+  diskMeta[key] = { ...diskMeta[key], description: foundDesc, fetchedAt: Date.now() }
+  void persistMetaCache(diskMeta)
   return foundDesc
 }
 
@@ -200,8 +240,12 @@ export async function searchRemoteSkills(query = ''): Promise<RemoteSkillItem[]>
         const inst = fmtInstalls(item.installs)
         if (repo && name) {
           const label = inst ? repo + ' (' + inst + ')' : repo
-          if (diskMeta[name.toLowerCase()]?.sourceRepo !== label) {
-            diskMeta[name.toLowerCase()] = { sourceRepo: label, installs: inst }
+          // BUG-35 (M0): metadata is keyed by `repo/skill` — bare names made
+          // two repos with the same skill name overwrite each other's
+          // provenance in the UI.
+          const metaKey = (repo + '/' + name).toLowerCase()
+          if (diskMeta[metaKey]?.sourceRepo !== label) {
+            diskMeta[metaKey] = { sourceRepo: label, installs: inst }
             dirty = true
           }
         }
@@ -213,7 +257,7 @@ export async function searchRemoteSkills(query = ''): Promise<RemoteSkillItem[]>
           description: repo ? repo + (inst ? ' • ' + inst + ' installs' : '') : '',
         }
       })
-      if (dirty) void saveMetaCache(diskMeta)
+      if (dirty) void persistMetaCache(diskMeta)
       await Promise.all(
         items.slice(0, 8).map(async (it) => {
           if (it.repo) {
@@ -239,10 +283,24 @@ export async function searchRemoteSkills(query = ''): Promise<RemoteSkillItem[]>
   return task
 }
 
-export async function enrichLocalSkill<T extends EnrichableSkill>(skill: T): Promise<T> {
-  const hit =
-    diskMeta[String(skill.name || '').toLowerCase()] ||
-    diskMeta[String(skill.id || '').toLowerCase()]
+/**
+ * Look up provenance for a locally installed skill.
+ *
+ * BUG-35 (M0): when the caller knows the owning repo (from the install
+ * receipt), the `repo/skill` composite key wins; the bare legacy keys are
+ * still checked so entries written by older bridges keep working.
+ */
+export async function enrichLocalSkill<T extends EnrichableSkill>(
+  skill: T,
+  repoHint?: string
+): Promise<T> {
+  const bareId = String(skill.id || '').toLowerCase()
+  const bareName = String(skill.name || '').toLowerCase()
+  const composite = repoHint ? (repoHint + '/' + (skill.id || skill.name || '')).toLowerCase() : ''
+  // Read from the cache file (not the write-side accumulator) so entries
+  // persisted by another process or a fresh persistMetaCache call are seen.
+  const stored = loadMetaCache()
+  const hit = (composite ? stored[composite] : undefined) || stored[bareName] || stored[bareId]
   if (hit && hit.sourceRepo) {
     return { ...skill, sourceRepo: hit.sourceRepo, installs: hit.installs }
   }
@@ -262,7 +320,7 @@ const MANAGED_SKILLS_ROOTS = [
   path.join(os.homedir(), '.claude', 'skills'),
 ]
 
-const RECEIPT_FILE = '.vexel-receipt.json'
+export const RECEIPT_FILE = '.vexel-receipt.json'
 
 interface InstallReceipt {
   installedBy: 'vexel-bridge'
@@ -288,7 +346,9 @@ export async function installRemoteSkill(
       args.push('--skill', targetSkill)
     }
     args.push('-g')
-    return execFileAsync('npx', args, { timeout: 60000 })
+    // BUG-27 (M0): platform-correct launcher — `npx` is a batch shim on
+    // Windows and cannot be execFile'd directly.
+    return execNpx(args, { timeout: 60000 })
   }
 
   try {
@@ -409,9 +469,8 @@ export async function removeLocalSkill(
     throw new Error('Invalid skill identifier')
   }
   try {
-    await execFileAsync('npx', ['-y', SKILLS_CLI_SPEC, 'remove', safeId, '-g'], {
-      timeout: 30000,
-    })
+    // BUG-27 (M0): platform-correct launcher (npx is a batch shim on Windows).
+    await execNpx(['-y', SKILLS_CLI_SPEC, 'remove', safeId, '-g'], { timeout: 30000 })
   } catch {
     // PAT-04 (M5): the npx removal may not be installed; the receipt-guarded
     // trash sweep below is the actual removal path.
@@ -419,6 +478,7 @@ export async function removeLocalSkill(
 
   const removed: string[] = []
   const skipped: string[] = []
+  const removedRepos: string[] = []
   const candidates = [
     skillDir,
     ...MANAGED_SKILLS_ROOTS.map((root) => path.join(root, safeId)),
@@ -440,6 +500,16 @@ export async function removeLocalSkill(
       skipped.push(dir)
       continue
     }
+    // BUG-35 (M0): the receipt's repo identifies the composite cache key to
+    // clear — bare-name deletion left `repo/skill` entries orphaned.
+    try {
+      const receipt = JSON.parse(
+        fs.readFileSync(path.join(resolvedReal, RECEIPT_FILE), 'utf8')
+      ) as Partial<InstallReceipt>
+      if (typeof receipt.repo === 'string' && receipt.repo) removedRepos.push(receipt.repo)
+    } catch {
+      // A malformed receipt still allows removal; only cache cleanup degrades.
+    }
     try {
       const trashDir = path.join(managedRoot, '.vexel-trash')
       fs.mkdirSync(trashDir, { recursive: true })
@@ -451,10 +521,18 @@ export async function removeLocalSkill(
       // (removed/skipped are surfaced to the UI).
     }
   }
-  if (diskMeta[safeId.toLowerCase()]) {
-    delete diskMeta[safeId.toLowerCase()]
-    void saveMetaCache(diskMeta)
+  const staleKeys = new Set<string>([safeId.toLowerCase()])
+  for (const repo of removedRepos) {
+    staleKeys.add((repo + '/' + safeId).toLowerCase())
   }
+  let metaDirty = false
+  for (const stale of staleKeys) {
+    if (diskMeta[stale]) {
+      delete diskMeta[stale]
+      metaDirty = true
+    }
+  }
+  if (metaDirty) void persistMetaCache(diskMeta)
   return { ok: true, removed, skipped }
 }
 
