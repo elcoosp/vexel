@@ -1,0 +1,103 @@
+import { describe, expect, it } from 'vitest'
+
+import { CATALOG, PROTOCOL_VERSION, methodByWireType } from '../src/catalog'
+
+/**
+ * M2 (milestones/M2.md) — message catalogue v1:
+ *   "Define message catalogue v1: skills.list, skills.search, skills.install,
+ *    skills.remove, fs.browse, fs.read, fs.write, fs.pack, git.diff,
+ *    format.code, bridge.health, settings.get/set."
+ */
+describe('protocol/catalog — message catalogue v1', () => {
+  it('defines exactly the twelve planned methods', () => {
+    expect(Object.keys(CATALOG).sort()).toEqual(
+      [
+        'bridge.health',
+        'format.code',
+        'fs.browse',
+        'fs.pack',
+        'fs.read',
+        'fs.write',
+        'git.diff',
+        'settings.get',
+        'settings.set',
+        'skills.install',
+        'skills.list',
+        'skills.remove',
+        'skills.search',
+      ].sort()
+    )
+  })
+
+  it('maps catalog names to the legacy wire types', () => {
+    const expected: Record<string, string> = {
+      'skills.list': 'FETCH_SKILLS',
+      'skills.search': 'SEARCH_REMOTE_SKILLS',
+      'skills.install': 'INSTALL_REMOTE_SKILL',
+      'skills.remove': 'REMOVE_LOCAL_SKILL',
+      'fs.browse': 'BROWSE_DIR',
+      'fs.read': 'FETCH_FILE_CONTENT',
+      'fs.write': 'WRITE_FILE',
+      'fs.pack': 'PACK_FOLDER',
+      'git.diff': 'FETCH_GIT_DIFF',
+      'format.code': 'FORMAT_CODE',
+      'bridge.health': 'VEXEL_HEALTH',
+      'settings.get': 'VEXEL_SETTINGS_GET',
+      'settings.set': 'VEXEL_SETTINGS_SET',
+    }
+    for (const [name, wire] of Object.entries(expected)) {
+      expect(CATALOG[name as keyof typeof CATALOG].type).toBe(wire)
+    }
+    expect(methodByWireType('FETCH_SKILLS')).toBe('skills.list')
+    expect(methodByWireType('NOPE')).toBeUndefined()
+  })
+
+  it('every method carries a schema, size cap, timeout and idempotency flag', () => {
+    for (const [name, def] of Object.entries(CATALOG)) {
+      expect({ name, hasRequest: Boolean(def.request) }).toMatchObject({ hasRequest: true })
+      expect({ name, hasResponse: Boolean(def.response) }).toMatchObject({ hasResponse: true })
+      expect(def.maxBytes).toBeGreaterThan(0)
+      expect(def.timeoutMs).toBeGreaterThan(0)
+      expect(typeof def.idempotent).toBe('boolean')
+    }
+  })
+
+  it('write-shaped methods are not idempotent and carry large caps', () => {
+    expect(CATALOG['fs.write'].maxBytes).toBeGreaterThan(500 * 1024)
+    expect(CATALOG['format.code'].maxBytes).toBeGreaterThan(500 * 1024)
+    expect(CATALOG['fs.write'].idempotent).toBe(false)
+    expect(CATALOG['skills.install'].idempotent).toBe(false)
+    expect(CATALOG['fs.browse'].idempotent).toBe(true)
+    expect(CATALOG['skills.install'].timeoutMs).toBeGreaterThan(60000)
+  })
+
+  it('PROTOCOL_VERSION starts at 1', () => {
+    expect(PROTOCOL_VERSION).toBe(1)
+  })
+
+  it('sample payloads validate against the request schemas', () => {
+    expect(CATALOG['fs.browse'].request.validate({ dir: 'src', query: 'app' }).ok).toBe(true)
+    expect(CATALOG['fs.browse'].request.validate({ dir: 3 }).ok).toBe(false)
+    expect(CATALOG['format.code'].request.validate({ code: 'x=1', lang: 'py' }).ok).toBe(true)
+    expect(CATALOG['format.code'].request.validate({ lang: 'py' }).ok).toBe(false)
+    expect(CATALOG['skills.install'].request.validate({ repo: 'a/b' }).ok).toBe(true)
+    expect(CATALOG['fs.write'].request.validate({ relPath: 'a.ts', content: 'x' }).ok).toBe(true)
+    expect(CATALOG['bridge.health'].request.validate({}).ok).toBe(true)
+    expect(CATALOG['settings.get'].request.validate({ keys: ['a'] }).ok).toBe(true)
+    expect(CATALOG['settings.set'].request.validate({ patch: { theme: 'dark' } }).ok).toBe(true)
+  })
+
+  it('settings methods are catalogue-complete but handler-deferred to M3/M4', () => {
+    // M2 scopes the *wire* (schemas + types); storage-backed handlers land
+    // with the versioned storage layer (M3) and settings system (M4).
+    expect(CATALOG['settings.get'].deferHandler).toBe(true)
+    expect(CATALOG['settings.set'].deferHandler).toBe(true)
+    for (const [name, def] of Object.entries(CATALOG)) {
+      if (name === 'settings.get' || name === 'settings.set') continue
+      const deferHandler = (def as { deferHandler?: boolean }).deferHandler ?? false
+      expect({ name, deferHandler }).toMatchObject({
+        deferHandler: false,
+      })
+    }
+  })
+})
