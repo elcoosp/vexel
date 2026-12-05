@@ -1,0 +1,262 @@
+/**
+ * M3 (milestones/M3.md) — the five storage namespaces with their schemas,
+ * versions and forward migrations.
+ *
+ *   "Define storage namespaces: `settings` (sync), `recents` (local),
+ *   `cache` (local, TTL), `secrets-ref` (local, references only),
+ *   `session` (session)." / "Write migrations for existing keys:
+ *   `vexel:locale`, `vexel:recent-files`, `vexel:thread-cache:v7`,
+ *   `vexel_onboarded_v1`."
+ *
+ * Migration model: a raw value without an envelope is legacy "version 0"
+ * (exactly what v0.3.x profiles stored); the chains below upgrade it to the
+ * versioned envelope, preserving locale, onboarding state, recents and the
+ * thread cache across the upgrade (pinned by the facade fixtures test).
+ *
+ * Key names are UNCHANGED — the PRIV-01 storage inventory test and
+ * PRIVACY.md stay authoritative.
+ */
+import { defaultLockRunner, defineStore, memoryAreaPort, promisifyChromeArea } from './store'
+import type {
+  KeyLockRunner,
+  StorageAreaLike,
+  StorageAreaPort,
+  StoreDef,
+  VersionedStore,
+} from './store'
+
+export const STORAGE_KEYS = {
+  locale: 'vexel:locale',
+  onboarded: 'vexel_onboarded_v1',
+  recentFiles: 'vexel:recent-files',
+  connectedFolder: 'connectedFolderName',
+  threadCache: 'vexel:thread-cache:v7',
+  bridgeToken: 'bridgeToken',
+  session: 'vexel:session',
+} as const
+
+/** Per-namespace byte budgets (M3: "byte budget per namespace"). */
+export const NAMESPACE_BUDGETS = {
+  settings: 64 * 1024,
+  recents: 64 * 1024,
+  cache: 2 * 1024 * 1024,
+  secretsRef: 16 * 1024,
+  session: 128 * 1024,
+} as const
+
+export interface RecentFileEntryV1 {
+  name: string
+  relPath: string
+  isDir: boolean
+}
+
+export interface ThreadCacheEntryV1 {
+  prompt: string
+  answerMarkdown: string
+  turnCount: number
+  updatedAt: number
+}
+
+const isRecord = (raw: unknown): raw is Record<string, unknown> =>
+  !!raw && typeof raw === 'object' && !Array.isArray(raw)
+
+const isRecentFileEntry = (raw: unknown): raw is RecentFileEntryV1 =>
+  isRecord(raw) && typeof raw.name === 'string' && typeof raw.relPath === 'string'
+
+const isThreadCacheEntry = (raw: unknown): raw is ThreadCacheEntryV1 =>
+  isRecord(raw) &&
+  typeof raw.updatedAt === 'number' &&
+  typeof raw.turnCount === 'number' &&
+  typeof raw.prompt === 'string' &&
+  typeof raw.answerMarkdown === 'string'
+
+function dropOldestUntilUnderBudget<T extends { updatedAt: number }>(
+  value: Record<string, T>,
+  budgetBytes: number
+): Record<string, T> {
+  // Generic LRU for the cache namespace: keep the newest entries until the
+  // serialized envelope fits the budget.
+  const ENVELOPE_OVERHEAD = 80
+  const entries = Object.entries(value).sort((a, b) => b[1].updatedAt - a[1].updatedAt)
+  const next: Record<string, T> = {}
+  let size = ENVELOPE_OVERHEAD
+  for (const [key, entry] of entries) {
+    const encoded = new TextEncoder().encode(JSON.stringify({ [key]: entry })).length
+    if (size + encoded > budgetBytes) break
+    next[key] = entry
+    size += encoded
+  }
+  return next
+}
+
+export const LOCALE_STORE_DEF: StoreDef<string> = {
+  key: STORAGE_KEYS.locale,
+  version: 1,
+  validate: (raw): raw is string => typeof raw === 'string' && raw.length > 0,
+  migrations: { 0: (raw) => raw },
+  fallback: 'en',
+  maxBytes: NAMESPACE_BUDGETS.settings,
+}
+
+export const ONBOARDED_STORE_DEF: StoreDef<boolean> = {
+  key: STORAGE_KEYS.onboarded,
+  version: 1,
+  validate: (raw): raw is boolean => typeof raw === 'boolean',
+  migrations: { 0: (raw) => raw },
+  fallback: false,
+  maxBytes: NAMESPACE_BUDGETS.settings,
+}
+
+export const RECENT_FILES_STORE_DEF: StoreDef<RecentFileEntryV1[]> = {
+  key: STORAGE_KEYS.recentFiles,
+  version: 1,
+  validate: (raw): raw is RecentFileEntryV1[] => Array.isArray(raw) && raw.every(isRecentFileEntry),
+  migrations: { 0: (raw) => (Array.isArray(raw) ? raw.filter(isRecentFileEntry) : []) },
+  fallback: [],
+  maxBytes: NAMESPACE_BUDGETS.recents,
+}
+
+export const CONNECTED_FOLDER_STORE_DEF: StoreDef<string> = {
+  key: STORAGE_KEYS.connectedFolder,
+  version: 1,
+  validate: (raw): raw is string => typeof raw === 'string',
+  migrations: { 0: (raw) => raw },
+  fallback: '',
+  maxBytes: NAMESPACE_BUDGETS.recents,
+}
+
+export const THREAD_CACHE_STORE_DEF: StoreDef<Record<string, ThreadCacheEntryV1>> = {
+  key: STORAGE_KEYS.threadCache,
+  version: 1,
+  validate: (raw): raw is Record<string, ThreadCacheEntryV1> =>
+    isRecord(raw) && Object.values(raw).every(isThreadCacheEntry),
+  migrations: { 0: (raw) => (isRecord(raw) ? raw : {}) },
+  fallback: {},
+  maxBytes: NAMESPACE_BUDGETS.cache,
+  evict: dropOldestUntilUnderBudget,
+}
+
+export const BRIDGE_TOKEN_STORE_DEF: StoreDef<string> = {
+  key: STORAGE_KEYS.bridgeToken,
+  version: 1,
+  validate: (raw): raw is string => typeof raw === 'string',
+  migrations: { 0: (raw) => raw },
+  fallback: '',
+  maxBytes: NAMESPACE_BUDGETS.secretsRef,
+}
+
+export const SESSION_STORE_DEF: StoreDef<Record<string, unknown>> = {
+  key: STORAGE_KEYS.session,
+  version: 1,
+  validate: (raw): raw is Record<string, unknown> => isRecord(raw),
+  migrations: {},
+  fallback: {},
+  maxBytes: NAMESPACE_BUDGETS.session,
+}
+
+export interface VexelStores {
+  /** Port handles per area (for exportBundle and M4's settings UI). */
+  areas: { local: StorageAreaPort; sync: StorageAreaPort; session: StorageAreaPort }
+  /** `sync` area — follows the user across devices (M4 settings build on it). */
+  settings: {
+    locale: VersionedStore<string>
+    onboarded: VersionedStore<boolean>
+  }
+  /** `local` area — device-local user state. */
+  recents: {
+    recentFiles: VersionedStore<RecentFileEntryV1[]>
+    connectedFolder: VersionedStore<string>
+  }
+  /** `local` area — TTL/LRU-bounded caches. */
+  cache: {
+    threadCache: VersionedStore<Record<string, ThreadCacheEntryV1>>
+  }
+  /** `local` area — references only, never secret material itself. */
+  secretsRef: {
+    bridgeToken: VersionedStore<string>
+  }
+  /** `session` area — cleared when the browser session ends. */
+  session: {
+    session: VersionedStore<Record<string, unknown>>
+  }
+}
+
+export interface VexelStoresOptions {
+  local?: StorageAreaLike
+  sync?: StorageAreaLike
+  session?: StorageAreaLike
+  locks?: KeyLockRunner
+  now?: () => number
+}
+
+export function createVexelStores(opts: VexelStoresOptions): VexelStores {
+  const local: StorageAreaPort = opts.local
+    ? promisifyChromeArea(opts.local, 'local')
+    : memoryAreaPort()
+  // The sync area adapter is kept ready for M4's deliberate inventory
+  // update (see ADR 0004's deviation note); unused today.
+  const _sync: StorageAreaPort = opts.sync
+    ? promisifyChromeArea(opts.sync, 'sync')
+    : memoryAreaPort()
+  const session: StorageAreaPort = opts.session
+    ? promisifyChromeArea(opts.session, 'session')
+    : memoryAreaPort()
+  const locks: KeyLockRunner = opts.locks ?? defaultLockRunner()
+  const ports = { locks, now: opts.now }
+
+  // M3.md names `settings` as the sync area, but PRIVACY.md's enforced
+  // inventory (PRIV-01) documents the locale override and onboarding flag as
+  // device-local chrome.storage entries; a sync area would leave the device.
+  // Settings stay LOCAL until M4 updates the inventory deliberately.
+  // Exposed for exportBundle / M4's settings UI so the sync adapter is
+  // reachable the moment the inventory update lands.
+  return {
+    areas: { local, sync: _sync, session },
+    settings: {
+      locale: defineStore(LOCALE_STORE_DEF, { area: local, ...ports }),
+      onboarded: defineStore(ONBOARDED_STORE_DEF, { area: local, ...ports }),
+    },
+    recents: {
+      recentFiles: defineStore(RECENT_FILES_STORE_DEF, { area: local, ...ports }),
+      connectedFolder: defineStore(CONNECTED_FOLDER_STORE_DEF, { area: local, ...ports }),
+    },
+    cache: {
+      threadCache: defineStore(THREAD_CACHE_STORE_DEF, { area: local, ...ports }),
+    },
+    secretsRef: {
+      bridgeToken: defineStore(BRIDGE_TOKEN_STORE_DEF, { area: local, ...ports }),
+    },
+    session: {
+      session: defineStore(SESSION_STORE_DEF, { area: session, ...ports }),
+    },
+  }
+}
+
+/**
+ * Per-context singleton wired to the real `chrome.storage` areas when they
+ * exist; a missing area degrades to an in-memory port (M3 acceptance:
+ * quota/absence must degrade gracefully, never throw).
+ */
+let singleton: VexelStores | null = null
+
+export function getVexelStores(): VexelStores {
+  if (singleton) return singleton
+  const chromeApi = (
+    globalThis as unknown as {
+      chrome?: {
+        storage?: {
+          local?: StorageAreaLike
+          sync?: StorageAreaLike
+          session?: StorageAreaLike
+        }
+      }
+    }
+  ).chrome?.storage
+  singleton = createVexelStores({
+    local: chromeApi?.local,
+    sync: chromeApi?.sync,
+    session: chromeApi?.session,
+    locks: defaultLockRunner(),
+  })
+  return singleton
+}
