@@ -9,6 +9,7 @@ import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
+import { getSettingsSnapshot, subscribeToSettings } from '../settings/store'
 import { createLucideIcon } from './icons'
 import { createStreamStateTracker, type StreamStateTracker } from './stream-state'
 import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
@@ -1715,7 +1716,10 @@ function extractWizFullCodeFromCard(
           const lang = typeof first?.[0] === 'string' ? first[0].toLowerCase() : ''
           const fullCode = typeof first?.[1] === 'string' ? first[1] : ''
           if (fullCode.length > 0) return { lang, fullCode }
-        } catch {}
+        } catch {
+          // PAT-04 (M5): a malformed embedded payload comment is not code —
+          // the walker treats it as absent and scans the tree normally.
+        }
       }
       return null
     }
@@ -2004,11 +2008,19 @@ async function repairBrokenSequenceFromCodeCard(
         : headCode
     const reindented =
       wizFullCode && wizFullCode.length >= domAssembled.length ? wizFullCode : domAssembled
-    const { formatted, engine, status, diagnostic, diagnostics } = await formatWithBridge(
-      reindented,
-      lang,
-      filenameHint
-    )
+    // M4 (milestones/M4.md): `repair.autoFormat` gates the formatter
+    // round-trip; off means the structural reindentation renders as-is
+    // (engine "local", no formatter diagnostics).
+    const autoFormat = getSettingsSnapshot().repair.autoFormat
+    const { formatted, engine, status, diagnostic, diagnostics } = autoFormat
+      ? await formatWithBridge(reindented, lang, filenameHint)
+      : {
+          formatted: reindented,
+          engine: 'local',
+          status: 'unavailable' as BridgeFormatStatus,
+          diagnostic: undefined,
+          diagnostics: undefined,
+        }
     if (spilledSiblings.length > 0) {
       // Transactional DOM mutation (C-1): capture each sibling's original parent and
       // next-sibling anchor BEFORE removing it, so a failure between removal and
@@ -2250,20 +2262,32 @@ export function initCodeRepair(showToast: ToastFn): () => void {
   }
   document.addEventListener('contentvisibilityautostatechange', onCvStateChange, true)
 
-  const repairInterval = window.setInterval(() => {
+  // M4 (milestones/M4.md): the idle scan interval is the
+  // `repair.scanIntervalMs` setting (default 900 ms, the historical value);
+  // a live change reschedules the interval without a reload.
+  const runIdleScan = () => {
     if (document.visibilityState !== 'visible') return
     const isStreaming = isAnswerStreaming()
     if (isStreaming) return
     if (document.querySelector('pre:not([data-vexel-final-pre]) code')) {
       scanAndRepairCodeBlocks(document, showToast)
     }
-  }, 900)
+  }
+  let repairInterval = window.setInterval(runIdleScan, getSettingsSnapshot().repair.scanIntervalMs)
+  let lastIntervalMs = getSettingsSnapshot().repair.scanIntervalMs
+  const unsubscribeRepairSettings = subscribeToSettings((next, prev) => {
+    if (next.repair.scanIntervalMs === prev.repair.scanIntervalMs) return
+    lastIntervalMs = next.repair.scanIntervalMs
+    window.clearInterval(repairInterval)
+    repairInterval = window.setInterval(runIdleScan, lastIntervalMs)
+  })
 
   scheduleScan(80)
   // M2 dispose() contract: no orphan timers or observers after invalidation.
   return () => {
     if (scanTimer) window.clearTimeout(scanTimer)
     window.clearInterval(repairInterval)
+    unsubscribeRepairSettings()
     streamTracker?.dispose()
     streamTracker = null
     perfObs?.disconnect()
