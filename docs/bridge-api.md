@@ -1,0 +1,64 @@
+# Vexel Bridge API (v1)
+
+Generated from the bridge route table — the single source of truth is
+`packages/bridge/src/v2/routes.ts` (M14). The docs-match-code test
+(`packages/bridge/test/v2-server.unit.test.ts`) fails when this file
+drifts from the table, so do not edit by hand: change a route
+descriptor and regenerate with `node scripts/generate-bridge-api-docs.ts`.
+
+The legacy v0.3.x paths (`/health`, `/skills`, `/browse`, `/file`,
+`/write-file`, `/pack-folder`, `/git-diff`, `/format`, `/skills/*`) stay
+served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
+`Deprecation` response header; new clients use `/v1/*` only.
+
+## Routes
+
+| Method | Path | Auth | Body cap | Since | Summary |
+|---|---|---|---|---|---|
+| GET | `/v1/health` | public | — | v0.5.0 | Unauthenticated liveness probe with API version negotiation |
+| GET | `/v1/skills` | credentialed | — | v0.5.0 | List locally installed skills with smart/full content split and provenance |
+| GET | `/v1/skills/search` | credentialed | — | v0.5.0 | Search remote skill registries by query (degrades to an empty list) |
+| POST | `/v1/skills/install` | credentialed | 64 KB | v0.5.0 | Install a remote skill (repo, optional name) into the managed skills root |
+| POST | `/v1/skills/remove` | credentialed | 64 KB | v0.5.0 | Remove an installed skill by id (optional explicit directory) |
+| GET | `/v1/fs/browse` | credentialed | — | v0.5.0 | List or search workspace files and folders (abort-aware, capped at 1000 entries) |
+| GET | `/v1/fs/file` | credentialed | — | v0.5.0 | Read one workspace file inside the read-allowlist extensions and size cap |
+| POST | `/v1/fs/write` | credentialed | 600 KB | v0.5.0 | Write one workspace file under the shared write-deny policy |
+| GET | `/v1/fs/pack` | credentialed | — | v0.5.0 | Pack a workspace folder into a fenced context document via the core planner |
+| GET | `/v1/git/diff` | credentialed | — | v0.5.0 | Fenced working-tree status and diff for a workspace subdirectory |
+| POST | `/v1/format` | credentialed | 512 KB | v0.5.0 | Format code through the native formatter chain with fallback engines |
+| POST | `/v1/pair/confirm` | public | 4 KB | v0.5.0 | Exchange the printed 8-char pairing code for a signing key (single use, 120 s validity) |
+| POST | `/v1/auth/rotate` | credentialed | — | v0.5.0 | Rotate the calling signing key on demand (new key delivered, old key revoked) |
+
+`Auth: public` routes are reachable without a credential; every other
+/v1 route requires a signed request (M15: HMAC-SHA256 over
+`method\nurl\nsha256(body)\nts\nnonce`, 30 s skew window, 10k-nonce
+replay cache, keys provisioned by the one-time pairing code). The
+legacy aliases keep the M0.1 bearer shim until the flag flips.
+`Body cap` is the enforced JSON body limit — `—` marks routes that
+take no JSON body.
+
+## Status taxonomy
+
+Every route answers errors with a stable code and the correct HTTP
+status — there is no 200-with-error.
+
+| Code | HTTP | Meaning |
+|---|---|---|
+| `E_AUTH` | 401 | Missing or invalid credential (`WWW-Authenticate: Bearer`) |
+| `E_ORIGIN` | 403 | Origin header present but not a pinned extension origin |
+| `E_HOST` | 421 | `Host` header outside the loopback allowlist (DNS rebinding) |
+| `E_DENIED` | 403 | Path/policy denial (traversal, symlink escape, write-deny matrix, extension allowlist) |
+| `E_NOT_FOUND` | 404 | Unknown route or missing resource |
+| `E_TOO_LARGE` | 413 | Body or file exceeds the route cap |
+| `E_INVALID` | 400 | Malformed JSON body or missing required field |
+| `E_INTERNAL` | 500 | Unexpected failure; detail only in the server log |
+
+## Lifecycle
+
+- `createServer(opts)` returns `{listen, close}` and never binds a port
+  at import time (PAT-09); tests start on `--port 0`.
+- EADDRINUSE fails with a remedy message pointing at `--port`.
+- A pidfile in the state directory refuses a second live bridge and is
+  replaced when stale.
+- SIGINT/SIGTERM drain: stop accepting, close, exit 0.
+- Work cancels on client disconnect (`req.close`) for browse/search.
