@@ -18,7 +18,11 @@ describe('i18n browser auto-detection & live sync', () => {
   it('normalizes browser language tags to supported locales with English fallback', () => {
     expect(normalizeLocale('fr-FR')).toBe('fr')
     expect(normalizeLocale('pt-PT')).toBe('pt-BR')
-    expect(normalizeLocale('zh-TW')).toBe('zh-CN')
+    // BUG-32 (M0.3): Traditional Chinese users get the Traditional catalog,
+    // not the Simplified one — the old mapping encoded the defect.
+    expect(normalizeLocale('zh-TW')).toBe('zh-TW')
+    expect(normalizeLocale('zh-HK')).toBe('zh-TW')
+    expect(normalizeLocale('zh-CN')).toBe('zh-CN')
     expect(normalizeLocale('ko-KR')).toBe('ko')
     expect(normalizeLocale('auto')).toBeNull()
     expect(normalizeLocale('sv-SE')).toBeNull()
