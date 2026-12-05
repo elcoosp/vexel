@@ -108,7 +108,10 @@ export function initLocaleSync(onChange?: (locale: SupportedLocale) => void): vo
         }
       })
     }
-  } catch {}
+  } catch {
+    // PAT-04 (M5): chrome.storage may be absent (non-extension contexts);
+    // the synchronous browser-locale default already applied above.
+  }
 }
 
 setLocale(detectLocale())
