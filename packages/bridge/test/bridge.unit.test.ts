@@ -58,16 +58,26 @@ describe('@vexel/bridge HTTP API (full edge-case matrix)', () => {
 
   it('enforces origin/token auth and CORS preflight', async () => {
     const evil = ['https', ':', '//', '://example.com'].join('')
+    const bearer = { Authorization: 'Bearer ' + token }
     expect(
       (await fetch(base + '/skills', { method: 'OPTIONS', headers: { Origin: evil } })).status
     ).toBe(204)
     expect((await fetch(base + '/skills', { headers: { Origin: evil } })).status).toBe(403)
-    const ok = await fetch(base + '/skills', { headers: { Origin: evil, 'X-Vexel-Token': token } })
+    // M0.1 (SEC-01/SEC-03/SEC-04): web origins are never allowed — even with
+    // a valid credential — and every non-OPTIONS request requires the
+    // Authorization: Bearer credential.
+    expect((await fetch(base + '/skills', { headers: { Origin: evil, ...bearer } })).status).toBe(
+      403
+    )
+    const noCred = await fetch(base + '/skills')
+    expect(noCred.status).toBe(401)
+    expect(noCred.headers.get('www-authenticate')).toBe('Bearer')
+    const ok = await fetch(base + '/skills', { headers: bearer })
     expect(ok.status).toBe(200)
   })
 
   it('browses dirs, searches recursively, and blocks traversal', async () => {
-    const h = { 'X-Vexel-Token': token }
+    const h = { Authorization: 'Bearer ' + token }
     const res = (await (await fetch(base + '/browse?dir=project', { headers: h })).json()) as {
       entries: Array<{ name: string }>
     }
@@ -85,7 +95,7 @@ describe('@vexel/bridge HTTP API (full edge-case matrix)', () => {
   })
 
   it('packs git and non-git folders while blocking root pack', async () => {
-    const h = { 'X-Vexel-Token': token }
+    const h = { Authorization: 'Bearer ' + token }
     expect((await fetch(base + '/pack-folder?path=', { headers: h })).status).toBe(403)
     const gp = (await (await fetch(base + '/pack-folder?path=project', { headers: h })).json()) as {
       ok: boolean
@@ -103,7 +113,7 @@ describe('@vexel/bridge HTTP API (full edge-case matrix)', () => {
   })
 
   it('reads files, enforces 512KB limit, and validates write-file', async () => {
-    const h = { 'Content-Type': 'application/json', 'X-Vexel-Token': token }
+    const h = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }
     expect((await fetch(base + '/file?path=project/missing.ts', { headers: h })).status).toBe(404)
     expect((await fetch(base + '/file?path=../../etc/passwd', { headers: h })).status).toBe(403)
     fs.writeFileSync(path.join(tmpDir, 'project', 'big.txt'), 'x'.repeat(600 * 1024))
@@ -148,6 +158,9 @@ describe('@vexel/bridge HTTP API (full edge-case matrix)', () => {
     const fmtJson = (await fmtRes.json()) as { ok: boolean; engine: string; formatted: string }
     expect(fmtJson.ok).toBe(true)
     expect(fmtJson.engine).toBe('oxfmt')
-    expect(fmtJson.formatted).toBe('export const x: number = 42')
+    // SEC-16: the bridge formats in an isolated temp cwd, so the repo's own
+    // .oxfmtrc.json is NOT applied — oxfmt's default style (semicolons on) is
+    // the expected output here.
+    expect(fmtJson.formatted).toBe('export const x: number = 42;')
   })
 })
