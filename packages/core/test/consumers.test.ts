@@ -39,19 +39,22 @@ describe('M1 consumer migration — one home for the ignore/pack tables', () => 
   })
 
   it('both consumers import their tables from @vexel/core', () => {
-    const bridgeServer = fs.readFileSync(
-      path.join(REPO, 'packages', 'bridge', 'src', 'server.ts'),
+    // M14 moved the bridge's route logic from server.ts into engine.ts
+    // (shared by the v2 route table); the M1 invariant is unchanged — the
+    // tables have one home in @vexel/core and the bridge imports them.
+    const bridgeEngine = fs.readFileSync(
+      path.join(REPO, 'packages', 'bridge', 'src', 'engine.ts'),
       'utf8'
     )
     const localFs = fs.readFileSync(
       path.join(REPO, 'packages', 'extension', 'src', 'features', 'local-fs.ts'),
       'utf8'
     )
-    expect(bridgeServer).toContain("from '@vexel/core'")
+    expect(bridgeEngine).toContain("from '@vexel/core'")
     expect(localFs).toContain("from '@vexel/core'")
-    expect(bridgeServer).toContain('planFolderPack')
+    expect(bridgeEngine).toContain('planFolderPack')
     expect(localFs).toContain('planFolderPack')
-    expect(bridgeServer).toContain('parseFrontmatter')
+    expect(bridgeEngine).toContain('parseFrontmatter')
   })
 
   it('both consumers declare the workspace dependency', () => {
