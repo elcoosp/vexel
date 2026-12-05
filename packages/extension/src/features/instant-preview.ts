@@ -1,14 +1,15 @@
 import { marked } from 'marked'
 import { createLightCodeCardElement, mirrorSemanticTokenStyles } from './code-highlight'
-import { extractLastExchangeMarkdown, type LastExchangeSnapshot } from './thread-tools'
+import {
+  pruneCacheEntries,
+  THREAD_CACHE_ENABLED_KEY,
+  THREAD_CACHE_STORAGE_KEY,
+  isCacheFlagEnabled,
+  type CachedTurnSnapshot,
+} from './preview-cache'
+import { extractLastExchangeMarkdown } from './thread-tools'
 import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 
-interface CachedTurnSnapshot extends LastExchangeSnapshot {
-  updatedAt: number
-}
-
-const CACHE_STORAGE_KEY = 'vexel:thread-cache:v7'
-const MAX_CACHED_THREADS = 25
 const ALLOWED_TAGS = new Set([
   'P',
   'BR',
@@ -311,25 +312,45 @@ export const initInstantThreadCache = (): void => {
     if (document.body) attach()
     else document.addEventListener('DOMContentLoaded', attach, { once: true })
   }
+  // SEC-14 (M0.2): the cache is opt-in with a 7-day TTL. Nothing is read or
+  // written unless the user enabled it in the popup; quota errors are
+  // surfaced instead of silently swallowed.
+  const readCacheFlag = (): Promise<boolean> =>
+    new Promise((resolve) => {
+      try {
+        chrome.storage?.local?.get([THREAD_CACHE_ENABLED_KEY], (res) => {
+          resolve(isCacheFlagEnabled(res?.[THREAD_CACHE_ENABLED_KEY]))
+        })
+      } catch {
+        resolve(false)
+      }
+    })
   const saveSnapshot = () => {
     const extracted = extractLastExchangeMarkdown()
     if (!extracted) return
-    try {
-      chrome.storage?.local?.get(CACHE_STORAGE_KEY, (res) => {
-        const map = (res?.[CACHE_STORAGE_KEY] || {}) as Record<string, CachedTurnSnapshot>
-        map[cacheKey] = { ...extracted, updatedAt: Date.now() }
-        const entries = Object.entries(map).sort(([, a], [, b]) => b.updatedAt - a.updatedAt)
-        chrome.storage?.local?.set({
-          [CACHE_STORAGE_KEY]: Object.fromEntries(entries.slice(0, MAX_CACHED_THREADS)),
+    void readCacheFlag().then((enabled) => {
+      if (!enabled) return
+      try {
+        chrome.storage?.local?.get([THREAD_CACHE_STORAGE_KEY], (res) => {
+          const map = (res?.[THREAD_CACHE_STORAGE_KEY] || {}) as Record<string, CachedTurnSnapshot>
+          map[cacheKey] = { ...extracted, updatedAt: Date.now() }
+          const next = pruneCacheEntries(map, Date.now())
+          chrome.storage?.local?.set({ [THREAD_CACHE_STORAGE_KEY]: next }, () => {
+            // BUG-21-adjacent hygiene (SEC-14): storage quota failures are
+            // surfaced, not swallowed.
+            if (chrome.runtime?.lastError) {
+              console.warn('[Vexel] Thread cache write failed:', chrome.runtime.lastError.message)
+            }
+          })
         })
-      })
-    } catch {}
+      } catch {}
+    })
   }
   try {
-    chrome.storage?.local?.get(CACHE_STORAGE_KEY, (res) => {
-      const snap = (res?.[CACHE_STORAGE_KEY] as Record<string, CachedTurnSnapshot> | undefined)?.[
-        cacheKey
-      ]
+    chrome.storage?.local?.get([THREAD_CACHE_ENABLED_KEY, THREAD_CACHE_STORAGE_KEY], (res) => {
+      if (!isCacheFlagEnabled(res?.[THREAD_CACHE_ENABLED_KEY])) return
+      const store = (res?.[THREAD_CACHE_STORAGE_KEY] || {}) as Record<string, CachedTurnSnapshot>
+      const snap = store[cacheKey]
       if (snap && (snap.prompt || snap.answerMarkdown)) mountPreview(snap)
     })
   } catch {}
