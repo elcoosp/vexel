@@ -11,7 +11,7 @@ import {
   saveRecentFiles,
 } from './palette-files'
 import { openOnboardingModal } from './onboarding'
-import { animate } from 'motion'
+import { animate } from './waapi'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
 import { uploadAsTextFile } from './file-upload'
 import { getSettingsSnapshot } from '../settings/store'
