@@ -9,7 +9,7 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: visibleFileItems.length
-#: src/features/palette.ts:249
+#: src/features/palette.ts:250
 #: src/features/palette.ts:1081
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 项}}"
@@ -20,11 +20,11 @@ msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, other {# 个引用}}"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:106
+#: src/popup.ts:115
 msgid "{0} features degraded"
 msgstr "{0} 个功能已降级"
 
-#: src/features/code-repair.ts:933
+#: src/features/code-repair.ts:974
 msgid "{count} errors"
 msgstr "{count} 个错误"
 
@@ -68,7 +68,7 @@ msgstr "✓ 技能 “{doneName}” 已安装！"
 msgid "✓ Skill \"{removedName}\" removed!"
 msgstr "✓ 技能 “{removedName}” 已移除！"
 
-#: src/features/code-save.ts:683
+#: src/features/code-save.ts:684
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "请先添加文件扩展名（例如 .{suggestedExt}）"
 
@@ -76,7 +76,7 @@ msgstr "请先添加文件扩展名（例如 .{suggestedExt}）"
 msgid "Advanced"
 msgstr "高级"
 
-#: src/popup.ts:102
+#: src/popup.ts:111
 msgid "All systems normal"
 msgstr "一切正常"
 
@@ -92,8 +92,8 @@ msgstr "附加文件或打包文件夹"
 msgid "Attach files & pack entire folders with @"
 msgstr "使用 @ 附加文件并打包整个文件夹"
 
-#: src/features/file-upload.ts:122
-#: src/features/file-upload.ts:144
+#: src/features/file-upload.ts:124
+#: src/features/file-upload.ts:146
 msgid "Attached file: {fileName} ({formattedLen} chars)"
 msgstr "已附加文件：{fileName}（{formattedLen} 字符）"
 
@@ -101,7 +101,7 @@ msgstr "已附加文件：{fileName}（{formattedLen} 字符）"
 msgid "Auto"
 msgstr "自动"
 
-#: src/popup.ts:162
+#: src/popup.ts:169
 msgid "Auto ({code})"
 msgstr "自动 ({code})"
 
@@ -121,11 +121,24 @@ msgstr "返回"
 msgid "Bridge"
 msgstr "桥接"
 
+#: src/popup.ts:198
+#: src/popup.ts:490
+msgid "Bridge paired"
+msgstr "已与桥接配对"
+
 #: src/options.ts:62
 msgid "Bridge pairing"
 msgstr "桥接配对"
 
-#: src/popup.ts:181
+#: src/popup.ts:193
+msgid "Bridge pairing expired — pair again"
+msgstr "桥接配对已过期 — 请重新配对"
+
+#: src/popup.ts:498
+msgid "Bridge unreachable — start it and try again"
+msgstr "无法连接桥接 — 请先启动再试"
+
+#: src/popup.ts:207
 msgid "Bridge version: {bridgeRoot}"
 msgstr "桥接版本：{bridgeRoot}"
 
@@ -138,7 +151,7 @@ msgid "Built for effortless keyboard flow"
 msgstr "专为流畅的键盘操作流而打造"
 
 #: src/options.ts:52
-#: src/popup.ts:216
+#: src/popup.ts:242
 msgid "Cache answers on this device"
 msgstr "在本机缓存回答"
 
@@ -147,26 +160,26 @@ msgid "Cached answers expire after (days)"
 msgstr "缓存答案的有效期（天）"
 
 #. placeholder {0}: snap.turnCount
-#: src/features/instant-preview.ts:280
+#: src/features/instant-preview.ts:302
 msgid "Cached last exchange ({0} turns)"
 msgstr "已缓存的最近一次对话（{0} 轮）"
 
 #. placeholder {0}: snap.turnCount
-#: src/features/instant-preview.ts:310
+#: src/features/instant-preview.ts:332
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 
-#: src/features/code-save.ts:405
+#: src/features/code-save.ts:406
 #: src/options.ts:358
 msgid "Cancel"
 msgstr "取消"
 
-#: src/features/code-repair.ts:933
-#: src/features/code-repair.ts:935
+#: src/features/code-repair.ts:974
+#: src/features/code-repair.ts:976
 msgid "Check syntax"
 msgstr "检查语法"
 
-#: src/features/thread-tools.ts:325
+#: src/features/thread-tools.ts:317
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "已将整洁对话复制到剪贴板（{kb} KB）"
 
@@ -174,17 +187,17 @@ msgstr "已将整洁对话复制到剪贴板（{kb} KB）"
 msgid "Clear"
 msgstr "清除"
 
-#: src/popup.ts:219
-#: src/popup.ts:422
+#: src/popup.ts:245
+#: src/popup.ts:451
 msgid "Clear cached threads"
 msgstr "清除已缓存的对话"
 
-#: src/features/palette.ts:224
+#: src/features/palette.ts:225
 msgid "Clear search"
 msgstr "清除搜索"
 
-#: src/popup.ts:218
-#: src/popup.ts:419
+#: src/popup.ts:244
+#: src/popup.ts:448
 msgid "Cleared ✓"
 msgstr "已清除 ✓"
 
@@ -192,7 +205,7 @@ msgstr "已清除 ✓"
 msgid "Click again to delete permanently"
 msgstr "再次点击以永久删除"
 
-#: src/features/thread-tools.ts:328
+#: src/features/thread-tools.ts:320
 msgid "Clipboard write blocked"
 msgstr "剪贴板写入被阻止"
 
@@ -201,7 +214,7 @@ msgid "Code repair"
 msgstr "代码修复"
 
 #: src/options.ts:56
-#: src/popup.ts:277
+#: src/popup.ts:306
 msgid "Command palette"
 msgstr "命令面板"
 
@@ -231,7 +244,7 @@ msgstr "已连接文件夹：{0}"
 msgid "Connected folder: {folderName}"
 msgstr "已连接文件夹：{folderName}"
 
-#: src/popup.ts:186
+#: src/popup.ts:212
 msgid "Connected folder: {localFolderRoot}"
 msgstr "当前文件夹：{localFolderRoot}"
 
@@ -251,46 +264,46 @@ msgstr "上下文 token 预算"
 msgid "Continue"
 msgstr "继续"
 
-#: src/features/thread-tools.ts:351
+#: src/features/thread-tools.ts:343
 msgid "Conversation exported ({kb} KB)"
 msgstr "对话已导出（{kb} KB）"
 
 #: src/features/code-highlight.ts:587
-#: src/features/palette.ts:189
-#: src/popup.ts:435
+#: src/features/palette.ts:190
+#: src/popup.ts:464
 msgid "Copied"
 msgstr "已复制"
 
-#: src/popup.ts:406
+#: src/popup.ts:435
 msgid "Copied ✓"
 msgstr "已复制 ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1695
+#: src/features/code-repair.ts:1741
 msgid "Copied repaired & formatted code ({0})"
 msgstr "已复制修复并格式化的代码 ({0})"
 
-#: src/features/code-repair.ts:1692
+#: src/features/code-repair.ts:1738
 msgid "Copied with unverified syntax"
 msgstr "已复制（语法未验证）"
 
-#: src/features/code-repair.ts:1690
+#: src/features/code-repair.ts:1736
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "已复制（语法未验证，第 {errLine} 行）"
 
 #: src/features/code-highlight.ts:584
 #: src/features/code-highlight.ts:589
-#: src/features/palette.ts:179
-#: src/popup.ts:197
-#: src/popup.ts:437
+#: src/features/palette.ts:180
+#: src/popup.ts:223
+#: src/popup.ts:466
 msgid "Copy"
 msgstr "复制"
 
-#: src/features/palette.ts:176
+#: src/features/palette.ts:177
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "复制整洁的 Markdown 对话到剪贴板"
 
-#: src/popup.ts:409
+#: src/popup.ts:438
 msgid "Copy diagnostics"
 msgstr "复制诊断信息"
 
@@ -302,7 +315,7 @@ msgstr "调试日志"
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "设计务实、可扩展的系统架构，明确技术权衡与数据流向。"
 
-#: src/features/code-repair.ts:1056
+#: src/features/code-repair.ts:1097
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
 msgstr "下载修复调试包（元数据 + 修复前后 HTML）"
 
@@ -318,7 +331,7 @@ msgstr "每个操作都在你需要的那一毫秒之前保持隐身，绝不打
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一项可调行为，一键即可恢复默认。"
 
-#: src/features/palette.ts:157
+#: src/features/palette.ts:158
 msgid "Export .md"
 msgstr "导出 .md"
 
@@ -330,17 +343,17 @@ msgstr "导出设置"
 msgid "Exported"
 msgstr "已导出"
 
-#: src/features/code-save.ts:700
+#: src/features/code-save.ts:701
 msgid "Failed to write file"
 msgstr "写入文件失败"
 
 #: src/options.ts:34
-#: src/popup.ts:288
+#: src/popup.ts:317
 msgid "Features"
 msgstr "功能"
 
-#: src/features/palette.ts:148
-#: src/popup.ts:203
+#: src/features/palette.ts:149
+#: src/popup.ts:229
 msgid "Files"
 msgstr "文件"
 
@@ -353,22 +366,30 @@ msgid "Filter this folder or search files..."
 msgstr "筛选此文件夹或搜索文件..."
 
 #: src/options.ts:60
-#: src/popup.ts:281
+#: src/popup.ts:310
 msgid "First-run onboarding"
 msgstr "首次使用引导"
 
-#: src/features/code-save.ts:508
+#: src/features/code-save.ts:509
 #: src/features/palette.ts:631
 msgid "Folder"
 msgstr "文件夹"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:357
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
-#: src/features/code-repair.ts:1659
+#: src/features/code-repair.ts:1699
 msgid "Follow-up inserted"
 msgstr "已插入跟进提示"
+
+#: src/popup.ts:189
+msgid "Forget bridge"
+msgstr "取消配对"
+
+#: src/popup.ts:510
+msgid "Forgotten ✓"
+msgstr "已取消配对 ✓"
 
 #: src/options.ts:28
 msgid "General"
@@ -421,11 +442,11 @@ msgid "Installing {instName} via npx..."
 msgstr "正在通过 npx 安装 {instName}..."
 
 #: src/options.ts:59
-#: src/popup.ts:280
+#: src/popup.ts:309
 msgid "Instant preview cache"
 msgstr "即时预览缓存"
 
-#: src/features/palette.ts:166
+#: src/features/palette.ts:167
 msgid "Interactive welcome tour & local folder setup"
 msgstr "交互式欢迎导览与本地文件夹设置"
 
@@ -441,12 +462,12 @@ msgstr "JSON 无效 — 未应用任何更改"
 msgid "Jump to last user prompt"
 msgstr "跳转到最后一条用户提问"
 
-#: src/features/code-repair.ts:1262
+#: src/features/code-repair.ts:1303
 msgid "Jump to line"
 msgstr "跳转到行"
 
-#: src/features/instant-preview.ts:288
-#: src/features/instant-preview.ts:292
+#: src/features/instant-preview.ts:310
+#: src/features/instant-preview.ts:314
 msgid "Keep"
 msgstr "保持"
 
@@ -458,9 +479,13 @@ msgstr "语言"
 msgid "Large paste threshold"
 msgstr "大粘贴阈值"
 
-#: src/popup.ts:205
+#: src/popup.ts:231
 msgid "Last prompt"
 msgstr "上一条提示词"
+
+#: src/popup.ts:197
+msgid "Legacy token paired — pair again to upgrade"
+msgstr "旧令牌已配对 — 请重新配对以升级"
 
 #: src/features/palette.ts:689
 msgid "Loading files..."
@@ -475,7 +500,7 @@ msgstr "正在加载技能..."
 msgid "Loading..."
 msgstr "加载中..."
 
-#: src/popup.ts:180
+#: src/popup.ts:206
 msgid "Local Bridge Connected"
 msgstr "已连接本地桥接器"
 
@@ -483,7 +508,7 @@ msgstr "已连接本地桥接器"
 msgid "Local bridge unreachable (127.0.0.1:49152)"
 msgstr "无法连接本地桥接服务 (127.0.0.1:49152)"
 
-#: src/popup.ts:185
+#: src/popup.ts:211
 msgid "Local Folder Connected"
 msgstr "已连接本地文件夹"
 
@@ -491,19 +516,19 @@ msgstr "已连接本地文件夹"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "以清晰的结构化图表梳理数据流、状态边界与性能瓶颈。"
 
-#: src/features/palette.ts:251
+#: src/features/palette.ts:252
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "导航：方向键 | 插入：Enter | 上级目录：左方向键"
 
-#: src/features/code-save.ts:588
+#: src/features/code-save.ts:589
 msgid "new folder"
 msgstr "新建文件夹"
 
-#: src/features/code-save.ts:590
+#: src/features/code-save.ts:591
 msgid "New folder on save"
 msgstr "保存时新建文件夹"
 
-#: src/features/code-repair.ts:1254
+#: src/features/code-repair.ts:1295
 msgid "Next error"
 msgstr "下一个错误"
 
@@ -511,8 +536,8 @@ msgstr "下一个错误"
 msgid "No changes"
 msgstr "无更改"
 
-#: src/features/thread-tools.ts:319
-#: src/features/thread-tools.ts:336
+#: src/features/thread-tools.ts:311
+#: src/features/thread-tools.ts:328
 msgid "No conversation turns found"
 msgstr "未找到对话轮次"
 
@@ -533,7 +558,7 @@ msgstr "没有匹配的技能。"
 msgid "npx error"
 msgstr "npx 错误"
 
-#: src/popup.ts:199
+#: src/popup.ts:225
 msgid "Open Google AI Mode"
 msgstr "打开 Google AI 模式"
 
@@ -545,7 +570,7 @@ msgstr "打开本地文件夹"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "优化慢 SQL 查询、复合索引与执行计划。"
 
-#: src/features/code-save.ts:508
+#: src/features/code-save.ts:509
 msgid "Overwrite"
 msgstr "覆盖"
 
@@ -561,24 +586,24 @@ msgstr "正在打包 {dirName}/..."
 msgid "Packing Git diff..."
 msgstr "正在打包 Git diff..."
 
-#: src/popup.ts:452
+#: src/popup.ts:493
 msgid "Pair"
 msgstr "配对"
 
-#: src/popup.ts:449
+#: src/popup.ts:489
 msgid "Paired ✓"
 msgstr "已配对 ✓"
 
 #: src/options.ts:55
-#: src/popup.ts:276
+#: src/popup.ts:305
 msgid "Paste interception"
 msgstr "粘贴拦截"
 
-#: src/features/file-upload.ts:164
+#: src/features/file-upload.ts:166
 msgid "Paste kept as text — attachment failed"
 msgstr "已按纯文本粘贴——附件添加失败"
 
-#: src/features/instant-preview.ts:292
+#: src/features/instant-preview.ts:314
 msgid "Pinned"
 msgstr "已固定"
 
@@ -586,7 +611,7 @@ msgstr "已固定"
 msgid "Pinned by policy"
 msgstr "由策略锁定"
 
-#: src/features/code-repair.ts:1253
+#: src/features/code-repair.ts:1294
 msgid "Previous error"
 msgstr "上一个错误"
 
@@ -594,20 +619,20 @@ msgstr "上一个错误"
 msgid "Privacy"
 msgstr "隐私"
 
-#: src/features/code-repair.ts:955
+#: src/features/code-repair.ts:996
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "已重组并通过 {engineLabel} 验证（{durationMs} ms）"
 
-#: src/features/code-repair.ts:962
+#: src/features/code-repair.ts:1003
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "已从拆分代码块重组（无可用原生语法检查）"
 
 #: src/options.ts:61
-#: src/popup.ts:282
+#: src/popup.ts:311
 msgid "Recent files cache"
 msgstr "最近文件缓存"
 
-#: src/features/code-save.ts:622
+#: src/features/code-save.ts:623
 msgid "Recent:"
 msgstr "最近："
 
@@ -650,12 +675,12 @@ msgstr "修复"
 msgid "Repair scan interval (ms)"
 msgstr "修复扫描间隔（毫秒）"
 
-#: src/features/code-repair.ts:926
-#: src/features/code-repair.ts:927
+#: src/features/code-repair.ts:967
+#: src/features/code-repair.ts:968
 msgid "Repaired"
 msgstr "已修复"
 
-#: src/popup.ts:212
+#: src/popup.ts:238
 msgid "Report a bug"
 msgstr "报告问题"
 
@@ -676,21 +701,21 @@ msgstr "全部重置"
 msgid "Respect ignore rules"
 msgstr "遵循忽略规则"
 
-#: src/features/code-save.ts:381
-#: src/features/code-save.ts:698
+#: src/features/code-save.ts:382
+#: src/features/code-save.ts:699
 msgid "Save"
 msgstr "保存"
 
-#: src/features/code-save.ts:173
+#: src/features/code-save.ts:174
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "通过 Vexel Bridge 将代码块保存到本地文件"
 
 #: src/options.ts:57
-#: src/popup.ts:278
+#: src/popup.ts:307
 msgid "Save code to file"
 msgstr "代码保存为文件"
 
-#: src/features/code-save.ts:181
+#: src/features/code-save.ts:182
 #: src/features/onboarding.ts:276
 msgid "Save to file"
 msgstr "保存到文件"
@@ -700,24 +725,24 @@ msgstr "保存到文件"
 msgid "Saved"
 msgstr "已保存"
 
-#: src/features/code-save.ts:715
+#: src/features/code-save.ts:716
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "已保存 {relPath}（{remoteBytes} B）"
 
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:713
+#: src/features/code-save.ts:707
+#: src/features/code-save.ts:714
 msgid "Saved ✓"
 msgstr "已保存 ✓"
 
-#: src/features/code-save.ts:708
+#: src/features/code-save.ts:709
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "已保存到本地：{relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:688
+#: src/features/code-save.ts:689
 msgid "Saving..."
 msgstr "正在保存..."
 
-#: src/features/palette.ts:219
+#: src/features/palette.ts:220
 msgid "Search a skill or file..."
 msgstr "搜索技能或文件..."
 
@@ -749,9 +774,9 @@ msgstr "在不改变行为的前提下，将复杂函数重构为整洁、地道
 msgid "Skill \"{addedSkill}\" added"
 msgstr "已插入技能 “{addedSkill}”"
 
-#: src/features/palette.ts:144
-#: src/features/palette.ts:210
-#: src/popup.ts:201
+#: src/features/palette.ts:145
+#: src/features/palette.ts:211
+#: src/popup.ts:227
 msgid "Skills"
 msgstr "技能"
 
@@ -759,7 +784,7 @@ msgstr "技能"
 msgid "Skip"
 msgstr "跳过"
 
-#: src/popup.ts:208
+#: src/popup.ts:234
 msgid "Star on GitHub"
 msgstr "在 GitHub 点星"
 
@@ -783,7 +808,7 @@ msgstr "第 3 步，共 3 步 · 流畅与速度"
 msgid "Switch folder"
 msgstr "切换文件夹"
 
-#: src/features/code-repair.ts:947
+#: src/features/code-repair.ts:988
 msgid "Syntax issue detected by native formatter"
 msgstr "原生格式化工具检测到语法问题"
 
@@ -796,9 +821,13 @@ msgid "Theme"
 msgstr "主题"
 
 #: src/options.ts:58
-#: src/popup.ts:279
+#: src/popup.ts:308
 msgid "Thread export & TOC"
 msgstr "会话导出与目录"
+
+#: src/popup.ts:500
+msgid "Too many attempts — generate a new code on the bridge"
+msgstr "尝试次数过多 — 请在桥接端生成新配对码"
 
 #: src/options.ts:43
 msgid "Trigger characters"
@@ -816,7 +845,7 @@ msgstr "将重复的工程提示词转化为一键斜杠命令——开箱即用
 msgid "Turns to keep rendered"
 msgstr "保持渲染的轮数"
 
-#: src/popup.ts:192
+#: src/popup.ts:218
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "在 Google AI 模式中输入 @ 选择本地文件夹，或启动可选的 CLI 桥接器："
 
@@ -836,7 +865,7 @@ msgstr "无法读取 {failedPath}"
 msgid "Uninstall skill"
 msgstr "卸载技能"
 
-#: src/features/palette.ts:99
+#: src/features/palette.ts:100
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — 技能 (/) 与文件 (@)"
 
@@ -844,7 +873,7 @@ msgstr "Vexel — 技能 (/) 与文件 (@)"
 msgid "Vexel settings"
 msgstr "Vexel 设置"
 
-#: src/content.ts:33
+#: src/boot.ts:43
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel 已更新——请刷新页面以重新启用。"
 
@@ -869,10 +898,14 @@ msgstr "欢迎使用 Vexel"
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "工作区根目录：{bridgeRoot}"
 
+#: src/popup.ts:502
+msgid "Wrong pairing code — check the bridge window"
+msgstr "配对码错误 — 请检查桥接窗口"
+
 #: src/features/palette.ts:628
 msgid "Zero-server mode"
 msgstr "无服务器模式"
 
-#: src/popup.ts:190
+#: src/popup.ts:216
 msgid "Zero-Server Mode Ready"
 msgstr "无服务器模式已就绪"
