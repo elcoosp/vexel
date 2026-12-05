@@ -1,3 +1,4 @@
+import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
@@ -139,7 +140,7 @@ function inferSuggestedPath(
   return withFolder(baseName)
 }
 
-export function initCodeSave(showToast: (msg: string) => void): () => void {
+export function initCodeSave(showToast: ToastFn): () => void {
   const mountSaveButton = (container: HTMLElement) => {
     if (container.getAttribute('data-vexel-save') === 'true') return
     if (container.closest('[data-vexel-repaired-followup]')) return
@@ -679,7 +680,7 @@ export function initCodeSave(showToast: (msg: string) => void): () => void {
           inputShell.style.boxShadow = '0 0 0 3px rgba(197, 34, 31, 0.14)'
           animate(inputShell, { x: Array(-4, 4, -3, 3, 0) }, { duration: 0.24 })
           const suggestedExt = EXT_BY_LANG[lang] || 'txt'
-          showToast(t`Add a file extension first (e.g. .${suggestedExt})`)
+          showToast(t`Add a file extension first (e.g. .${suggestedExt})`, { kind: 'error' })
           input.focus()
           return
         }
@@ -696,21 +697,22 @@ export function initCodeSave(showToast: (msg: string) => void): () => void {
               saveBtn.disabled = false
               saveBtn.textContent = t`Save`
               showToast(
-                localRes.error || (res.ok ? res.data?.error : undefined) || t`Failed to write file`
+                localRes.error || (res.ok ? res.data?.error : undefined) || t`Failed to write file`,
+                { kind: 'error' }
               )
               return
             }
             saveBtn.style.backgroundColor = '#137333'
             saveBtn.textContent = t`Saved ✓`
             const localBytes = localRes.bytes ?? 0
-            showToast(t`Saved locally: ${relPath} (${localBytes} B)`)
+            showToast(t`Saved locally: ${relPath} (${localBytes} B)`, { kind: 'success' })
             window.setTimeout(() => closeDrawer(), 420)
             return
           }
           saveBtn.style.backgroundColor = '#137333'
           saveBtn.textContent = t`Saved ✓`
           const remoteBytes = res.data.bytes ?? 0
-          showToast(t`Saved ${relPath} (${remoteBytes} B)`)
+          showToast(t`Saved ${relPath} (${remoteBytes} B)`, { kind: 'success' })
           window.setTimeout(() => closeDrawer(), 420)
         })
       }
