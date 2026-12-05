@@ -166,7 +166,10 @@ export function openOnboardingModal(showToast: ToastFn): void {
     try {
       // M3: persisted through the versioned settings namespace.
       void getVexelStores().settings.onboarded.set(true)
-    } catch {}
+    } catch {
+      // PAT-04 (M5): persistence is best-effort — the tour also respects the
+      // in-context flag, so a storage failure only risks one repeat tour.
+    }
     animate(backdrop, { opacity: 0 }, { duration: 0.16 })
     animate(card, { opacity: 0, scale: 0.96, y: 8 }, { duration: 0.16 })
     // BUG-30 (M0.3): the modal is torn down on a timer, not on the
@@ -340,7 +343,10 @@ export function initOnboarding(
           openTimer = window.setTimeout(() => openOnboardingModal(showToast), 650)
         }
       })
-  } catch {}
+  } catch {
+    // PAT-04 (M5): storage unavailable → the tour gating stays with the
+    // popup's in-context defaults; never block boot.
+  }
   // M2 dispose() contract: the modal is element-scoped; cancel a pending
   // open. The storage read resolves asynchronously, so the canceller is
   // unconditional and tolerates the timer not being scheduled yet.
