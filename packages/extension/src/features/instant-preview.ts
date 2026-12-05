@@ -6,6 +6,7 @@ import { getVexelStores } from '../storage/namespaces'
 import { getSettingsSnapshot } from '../settings/store'
 import { createLightCodeCardElement, mirrorSemanticTokenStyles } from './code-highlight'
 import { pruneCacheEntries, type CachedTurnSnapshot } from './preview-cache'
+import { getSharedObserverHub } from './observer-hub'
 import { extractLastExchangeMarkdown } from './thread-tools'
 import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 
@@ -382,23 +383,30 @@ export const initInstantThreadCache = (opts?: { href?: string }): (() => void) =
   }
   const waitRealTurns = () => {
     if (!document.body) return
-    let settleTimer = 0
-    const obs = new MutationObserver(() => {
-      if (settleTimer) window.clearTimeout(settleTimer)
-      settleTimer = window.setTimeout(() => {
-        if (isRealLastTurnStable()) {
-          obs.disconnect()
-          dismissPreview(false)
-          saveSnapshot()
-        }
-      }, 900)
-    })
-    obs.observe(document.body, { childList: true, subtree: true })
-    const stopTimer = window.setTimeout(() => obs.disconnect(), 25000)
+    // M10 (milestones/M10.md): the private body MutationObserver + 900 ms
+    // settle loop is a hub subscription on the idle lane — the settle is
+    // the idle cadence itself, and the observer is the page's ONE shared
+    // observer. The 25 s stop timer stays: the preview hand-off is a
+    // bounded-lifetime concern.
+    const hub = getSharedObserverHub()
+    let unsubHub: (() => void) | undefined
+    const onDelivery = (): void => {
+      if (isRealLastTurnStable()) {
+        unsubHub?.()
+        unsubHub = undefined
+        dismissPreview(false)
+        saveSnapshot()
+      }
+    }
+    unsubHub = hub?.subscribe({ priority: 'idle', label: 'instant-preview' }, onDelivery)
+    const stopTimer = window.setTimeout(() => {
+      unsubHub?.()
+      unsubHub = undefined
+    }, 25000)
     teardowns.push(() => {
-      if (settleTimer) window.clearTimeout(settleTimer)
       window.clearTimeout(stopTimer)
-      obs.disconnect()
+      unsubHub?.()
+      unsubHub = undefined
     })
   }
   if (document.body) waitRealTurns()
