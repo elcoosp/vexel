@@ -151,6 +151,17 @@ export function checkFixture(name: string, html: string, dir: string): CanaryChe
           exp.minHealthScore.toFixed(2)
       )
     }
+    // M9 — per-turn state contract: when the sidecar declares turnStates,
+    // the adapter's state machine is evaluated over the quiesced frame (a
+    // capture is not mutating) and compared turn by turn, oldest first.
+    if (exp.turnStates) {
+      const gotStates = turns.map((t) => adapter.turnState(t))
+      const expected = exp.turnStates.join(',')
+      const got = gotStates.join(',')
+      if (expected !== got) {
+        failures.push('turnStates: expected [' + expected + '], got [' + got + ']')
+      }
+    }
   } finally {
     adapter.dispose()
   }
