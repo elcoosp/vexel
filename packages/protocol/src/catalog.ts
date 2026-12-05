@@ -1,0 +1,275 @@
+/**
+ * protocol/catalog — message catalogue v1 and the wire-type mapping.
+ *
+ * M2 (milestones/M2.md): "Define message catalogue v1: skills.list,
+ * skills.search, skills.install, skills.remove, fs.browse, fs.read, fs.write,
+ * fs.pack, git.diff, format.code, bridge.health, settings.get/set."
+ *
+ * Wire compatibility: every message keeps its legacy `type` key (the string
+ * the old background switch dispatched on) plus a `vsn` protocol-version
+ * field, so an updated background worker can still talk to a not-yet-reloaded
+ * content script during extension updates (capabilities handshake via
+ * `bridge.health`).
+ *
+ * Scope note: `settings.get/set` are catalogue-complete (schemas + types) but
+ * their storage-backed handlers are deferred to the versioned storage layer
+ * (M3) and the settings system (M4); the router answers them with INTERNAL
+ * until those milestones register handlers.
+ */
+
+import { s } from './schema.ts'
+import type { Schema } from './schema.ts'
+
+export const PROTOCOL_VERSION = 1
+
+const SkillSummarySchema = s.object({
+  id: s.string(),
+  name: s.string(),
+  description: s.optional(s.string()),
+  smartContent: s.optional(s.string()),
+  smartLength: s.optional(s.number()),
+  fullContent: s.optional(s.string()),
+  fullLength: s.optional(s.number()),
+  refCount: s.optional(s.number()),
+  refs: s.optional(
+    s.array(
+      s.object({
+        relPath: s.string(),
+        content: s.string(),
+        length: s.number(),
+      })
+    )
+  ),
+  sourceRepo: s.optional(s.string()),
+  installs: s.optional(s.union(s.string(), s.number())),
+})
+
+const RemoteSkillSchema = s.object({
+  id: s.string(),
+  name: s.string(),
+  repo: s.string(),
+  installs: s.optional(s.string()),
+  description: s.optional(s.string()),
+})
+
+const BrowseEntrySchema = s.object({
+  name: s.string(),
+  relPath: s.string(),
+  isDir: s.boolean(),
+})
+
+const FormatDiagnosticSchema = s.object({
+  tool: s.string(),
+  line: s.optional(s.number()),
+  column: s.optional(s.number()),
+  message: s.string(),
+})
+
+export interface MethodDef {
+  /** Legacy wire key the message carries in its `type` field. */
+  type: string
+  request: Schema<unknown>
+  response: Schema<unknown>
+  /** JSON payload size cap enforced by the router (bytes). */
+  maxBytes: number
+  /** Client-side timeout budget; larger than the handler's internal timeouts. */
+  timeoutMs: number
+  /** Safe to re-send automatically after a timeout. */
+  idempotent: boolean
+  /** True when the wire is defined in v1 but the handler lands in M3/M4. */
+  deferHandler?: boolean
+}
+
+export const CATALOG = {
+  'skills.list': {
+    type: 'FETCH_SKILLS',
+    request: s.object({}),
+    response: s.object({
+      skills: s.array(SkillSummarySchema),
+      count: s.optional(s.number()),
+      skillsDir: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  'skills.search': {
+    type: 'SEARCH_REMOTE_SKILLS',
+    request: s.object({ query: s.string().min(1).max(200) }),
+    response: s.object({ skills: s.array(RemoteSkillSchema) }),
+    maxBytes: 2048,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  'skills.install': {
+    type: 'INSTALL_REMOTE_SKILL',
+    request: s.object({
+      repo: s.string().min(1).max(300),
+      name: s.optional(s.string().max(120)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      output: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
+    timeoutMs: 70000,
+    idempotent: false,
+  },
+  'skills.remove': {
+    type: 'REMOVE_LOCAL_SKILL',
+    request: s.object({
+      id: s.string().min(1).max(120),
+      dir: s.optional(s.string().max(500)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 2048,
+    timeoutMs: 40000,
+    idempotent: false,
+  },
+  'fs.browse': {
+    type: 'BROWSE_DIR',
+    request: s.object({
+      dir: s.string().max(1024),
+      query: s.optional(s.string().max(200)),
+    }),
+    response: s.object({
+      ok: s.optional(s.boolean()),
+      rootLabel: s.optional(s.string()),
+      dir: s.optional(s.string()),
+      entries: s.optional(s.array(BrowseEntrySchema)),
+      missingDir: s.optional(s.boolean()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  'fs.read': {
+    type: 'FETCH_FILE_CONTENT',
+    request: s.object({ relPath: s.string().min(1).max(1024) }),
+    response: s.object({
+      relPath: s.string(),
+      name: s.string(),
+      content: s.string(),
+      length: s.optional(s.number()),
+    }),
+    maxBytes: 2048,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  'fs.write': {
+    type: 'WRITE_FILE',
+    request: s.object({
+      relPath: s.string().min(1).max(1024),
+      content: s.string().max(513 * 1024),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      relPath: s.optional(s.string()),
+      bytes: s.optional(s.number()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 640 * 1024,
+    timeoutMs: 15000,
+    idempotent: false,
+  },
+  'fs.pack': {
+    type: 'PACK_FOLDER',
+    request: s.object({ relPath: s.string().max(1024) }),
+    response: s.object({
+      ok: s.boolean(),
+      folderName: s.optional(s.string()),
+      fileCount: s.optional(s.number()),
+      tokensEst: s.optional(s.number()),
+      content: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 2048,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  'git.diff': {
+    type: 'FETCH_GIT_DIFF',
+    request: s.object({ dir: s.string().max(1024) }),
+    response: s.object({
+      ok: s.boolean(),
+      changedFiles: s.optional(s.number()),
+      tokensEst: s.optional(s.number()),
+      content: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  'format.code': {
+    type: 'FORMAT_CODE',
+    request: s.object({
+      code: s.string().max(513 * 1024),
+      lang: s.string().max(40),
+      filename: s.optional(s.string().max(200)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      status: s.optional(s.string()),
+      formatted: s.optional(s.string()),
+      engine: s.optional(s.string()),
+      diagnostic: s.optional(FormatDiagnosticSchema),
+      diagnostics: s.optional(s.array(FormatDiagnosticSchema)),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 520 * 1024,
+    timeoutMs: 10000,
+    idempotent: false,
+  },
+  'bridge.health': {
+    type: 'VEXEL_HEALTH',
+    request: s.object({}),
+    response: s.object({
+      ok: s.boolean(),
+      version: s.number(),
+      capabilities: s.array(s.string()),
+    }),
+    maxBytes: 64,
+    timeoutMs: 3000,
+    idempotent: true,
+  },
+  'settings.get': {
+    type: 'VEXEL_SETTINGS_GET',
+    request: s.object({ keys: s.optional(s.array(s.string().max(100))) }),
+    response: s.object({ values: s.array(s.unknown()) }),
+    maxBytes: 1024,
+    timeoutMs: 3000,
+    idempotent: true,
+    deferHandler: true,
+  },
+  'settings.set': {
+    type: 'VEXEL_SETTINGS_SET',
+    request: s.object({ patch: s.record(s.unknown()) }),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 65536,
+    timeoutMs: 3000,
+    idempotent: false,
+    deferHandler: true,
+  },
+} satisfies Record<string, MethodDef>
+
+export type CatalogName = keyof typeof CATALOG
+export type CatalogEntry<M extends CatalogName> = (typeof CATALOG)[M]
+export type CatalogRequest<M extends CatalogName> = InferShape<CatalogEntry<M>['request']>
+export type CatalogData<M extends CatalogName> = InferShape<CatalogEntry<M>['response']>
+
+type InferShape<S extends Schema<unknown>> = S extends Schema<infer U> ? U : never
+
+const WIRE_TYPE_INDEX: Map<string, CatalogName> = new Map(
+  Object.entries(CATALOG).map(([name, def]) => [def.type, name as CatalogName])
+)
+
+/** Look up a catalogue entry by its legacy wire `type` key. */
+export function methodByWireType(type: string): CatalogName | undefined {
+  return WIRE_TYPE_INDEX.get(type)
+}
