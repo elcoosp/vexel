@@ -1,3 +1,4 @@
+import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { marked } from 'marked'
@@ -110,9 +111,22 @@ const renderMarkdown = (container: HTMLElement, md: string) => {
   })
 }
 
-export const initInstantThreadCache = (): void => {
-  const cacheKey = getConversationCacheKey()
-  if (!cacheKey) return
+/**
+ * M6 (milestones/M6.md): the preview cache is a registered feature with a
+ * full Disposable — the MutationObserver, the settle/stop timers, the
+ * `aimRenderComplete` listener and the mounted preview host all have a
+ * teardown now (previously this init registered globals and returned void,
+ * which the leak harness pins against). `opts.href` exists for tests exactly
+ * like `initOnboarding`; production reads the live document URL.
+ */
+export const initInstantThreadCache = (opts?: { href?: string }): (() => void) => {
+  const cacheKey = getConversationCacheKey(
+    opts?.href ?? (typeof window !== 'undefined' ? window.location?.href : undefined)
+  )
+  if (!cacheKey) return () => undefined
+
+  // M6: every global this init registers gets a teardown here.
+  const teardowns: Array<() => void> = []
 
   let previewHost: HTMLElement | null = null
   let previewDismissed = false
@@ -132,10 +146,10 @@ export const initInstantThreadCache = (): void => {
 
   const isRealLastTurnStable = (): boolean => {
     if (document.documentElement.classList.contains('vexel-booting')) return false
-    const turns = document.querySelectorAll<HTMLElement>('[data-scope-id="turn"]')
+    const turns = document.querySelectorAll<HTMLElement>(A.turnRoot)
     if (turns.length < 2) return false
     const last = turns[turns.length - 1]
-    const answerEl = last.querySelector<HTMLElement>('[data-subtree="aimc"]')
+    const answerEl = last.querySelector<HTMLElement>(A.answerBody)
     if ((answerEl?.textContent || '').trim().length < 80) return false
     const rect = last.getBoundingClientRect()
     return rect.height > 100 && rect.width > 240
@@ -319,7 +333,10 @@ export const initInstantThreadCache = (): void => {
       previewHost = host
     }
     if (document.body) attach()
-    else document.addEventListener('DOMContentLoaded', attach, { once: true })
+    else {
+      document.addEventListener('DOMContentLoaded', attach, { once: true })
+      teardowns.push(() => document.removeEventListener('DOMContentLoaded', attach))
+    }
   }
   // SEC-14 (M0.2) + M4: the cache is opt-in with a settings-driven TTL.
   // Nothing is read or written unless `privacy.threadCacheOptIn` is on (the
@@ -377,23 +394,44 @@ export const initInstantThreadCache = (): void => {
       }, 900)
     })
     obs.observe(document.body, { childList: true, subtree: true })
-    window.setTimeout(() => obs.disconnect(), 25000)
+    const stopTimer = window.setTimeout(() => obs.disconnect(), 25000)
+    teardowns.push(() => {
+      if (settleTimer) window.clearTimeout(settleTimer)
+      window.clearTimeout(stopTimer)
+      obs.disconnect()
+    })
   }
   if (document.body) waitRealTurns()
-  else document.addEventListener('DOMContentLoaded', waitRealTurns, { once: true })
-  document.addEventListener(
-    'aimRenderComplete',
-    () => {
-      window.setTimeout(() => {
-        if (isRealLastTurnStable()) dismissPreview(false)
-      }, 500)
-      if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(saveSnapshot, { timeout: 1000 })
-      } else {
-        window.setTimeout(saveSnapshot, 300)
+  else {
+    document.addEventListener('DOMContentLoaded', waitRealTurns, { once: true })
+    teardowns.push(() => document.removeEventListener('DOMContentLoaded', waitRealTurns))
+  }
+  const onAimRenderComplete = (): void => {
+    window.setTimeout(() => {
+      if (isRealLastTurnStable()) dismissPreview(false)
+    }, 500)
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(saveSnapshot, { timeout: 1000 })
+    } else {
+      window.setTimeout(saveSnapshot, 300)
+    }
+  }
+  document.addEventListener('aimRenderComplete', onAimRenderComplete, true)
+  teardowns.push(() => {
+    document.removeEventListener('aimRenderComplete', onAimRenderComplete, true)
+  })
+  const finalSaveTimer = window.setTimeout(saveSnapshot, 6500)
+  teardowns.push(() => window.clearTimeout(finalSaveTimer))
+  // M6 dispose() contract: drop the preview host, then every tracked global.
+  return () => {
+    dismissPreview(true)
+    for (const teardown of teardowns) {
+      try {
+        teardown()
+      } catch {
+        // One teardown must never block the others (M2 contract).
       }
-    },
-    true
-  )
-  window.setTimeout(saveSnapshot, 6500)
+    }
+    teardowns.length = 0
+  }
 }
