@@ -5,11 +5,23 @@ import {
   reconstructStructuralIndentation,
   renderHighlightedTail,
 } from './code-highlight'
+import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
 import { createLucideIcon } from './icons'
+import { createStreamStateTracker, type StreamStateTracker } from './stream-state'
 import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
+
+/**
+ * BUG-08 (M0.3): the streaming tracker is created by initCodeRepair and
+ * consulted by every finalize decision — quiescence of the page's own
+ * mutations, never localized button text.
+ */
+let streamTracker: StreamStateTracker | null = null
+export function isAnswerStreaming(): boolean {
+  return streamTracker?.isStreaming() ?? false
+}
 
 const TRUNCATION_MIN_CHARS = 3500
 const BT1 = String.fromCharCode(96)
@@ -772,12 +784,13 @@ function isSemanticHeadingElement(el: HTMLElement): boolean {
 }
 
 function isGoogleLegalFooterNode(el: HTMLElement): boolean {
+  // BUG-31 (M0.3): detection is structural/English-default only — the old
+  // French-text regex ("Les réponses de l'IA…") was a locale literal and
+  // duplicated what the support.google.com/policies.google.com href check
+  // already catches in every locale.
   if (el.querySelector('a[href*="support.google.com"], a[href*="policies.google.com"]')) return true
   const txt = (el.textContent || '').trim()
-  return (
-    /^Les réponses de l['’]IA peuvent contenir des erreurs/i.test(txt) ||
-    /^AI responses may include mistakes/i.test(txt)
-  )
+  return /^AI responses may include mistakes/i.test(txt)
 }
 
 export function isNaturalLanguageProseBlock(text: string): boolean {
@@ -1486,11 +1499,7 @@ function extractFollowUpBlocks(rawMarkdown: string): {
   return { cleaned: combinedMd, suggestions }
 }
 
-function renderCleanFollowUpCard(
-  host: Element,
-  rawMarkdown: string,
-  showToast: (msg: string) => void
-): void {
+function renderCleanFollowUpCard(host: Element, rawMarkdown: string, showToast: ToastFn): void {
   const { cleaned: cleanedMd, suggestions } = extractFollowUpBlocks(rawMarkdown)
   const cleanHost = document.createElement('div')
   cleanHost.setAttribute('data-vexel-repaired-followup', 'true')
@@ -1646,7 +1655,7 @@ function renderCleanFollowUpCard(
             target.textContent = suggestion
             target.dispatchEvent(new Event('input', { bubbles: true }))
           }
-          showToast('Follow-up inserted')
+          showToast(t`Follow-up inserted`, { kind: 'success' })
         }
       })
       chipsWrap.appendChild(chip)
@@ -1659,7 +1668,7 @@ function renderCleanFollowUpCard(
   host.replaceWith(cleanHost)
 }
 
-function bindNativeCopyOverride(codeCard: Element, showToast: (msg: string) => void): void {
+function bindNativeCopyOverride(codeCard: Element, showToast: ToastFn): void {
   if (codeCard.getAttribute('data-vexel-copy-bound') === '1') return
   codeCard.setAttribute('data-vexel-copy-bound', '1')
   codeCard.addEventListener(
@@ -1677,12 +1686,12 @@ function bindNativeCopyOverride(codeCard: Element, showToast: (msg: string) => v
       if (record.status === 'syntax_error') {
         if (record.diagnostic?.line) {
           const errLine = record.diagnostic.line
-          showToast(t`Copied with unverified syntax (Line ${errLine})`)
+          showToast(t`Copied with unverified syntax (Line ${errLine})`, { kind: 'error' })
         } else {
-          showToast(t`Copied with unverified syntax`)
+          showToast(t`Copied with unverified syntax`, { kind: 'error' })
         }
       } else {
-        showToast(t`Copied repaired & formatted code (${record.engine})`)
+        showToast(t`Copied repaired & formatted code (${record.engine})`, { kind: 'success' })
       }
     },
     true
@@ -1725,7 +1734,7 @@ function extractWizFullCodeFromCard(
 
 async function repairBrokenSequenceFromCodeCard(
   codeCard: Element,
-  showToast: (msg: string) => void
+  showToast: ToastFn
 ): Promise<void> {
   if (inFlightCards.has(codeCard)) return
   let topo = cardTopologyCache.get(codeCard)
@@ -1751,11 +1760,11 @@ async function repairBrokenSequenceFromCodeCard(
   }
 
   const { pre, codeEl, anchorBlock, turnRoot } = topo
-  const isActivelyStreaming = Boolean(
-    document.querySelector(
-      'button[aria-label*="Stop" i], button[aria-label*="Arrêter" i], button[aria-label*="Interrompre" i]'
-    )
-  )
+  // BUG-08 (M0.3): "still streaming?" is answered by the locale-independent
+  // quiescence tracker — never by reading localized aria-label text
+  // (Stop/Arrêter/Interrompre), which made every non-EN/FR locale finalize
+  // cards mid-stream.
+  const isActivelyStreaming = isAnswerStreaming()
   const hasFollowingZzy = Array.from(
     (turnRoot.parentElement || turnRoot).querySelectorAll('[data-zzy="1"]')
   ).some((zzy) => Boolean(anchorBlock.compareDocumentPosition(zzy) & 4))
@@ -2141,7 +2150,7 @@ async function repairBrokenSequenceFromCodeCard(
     }
   }
 }
-export function scanAndRepairCodeBlocks(root: ParentNode, showToast: (msg: string) => void): void {
+export function scanAndRepairCodeBlocks(root: ParentNode, showToast: ToastFn): void {
   const cardSet = new Set<Element>()
   for (const codeNode of Array.from(
     root.querySelectorAll('pre:not([data-vexel-final-pre]) code')
@@ -2190,8 +2199,9 @@ export function scanAndRepairCodeBlocks(root: ParentNode, showToast: (msg: strin
   }
 }
 
-export function initCodeRepair(showToast: (msg: string) => void): () => void {
+export function initCodeRepair(showToast: ToastFn): () => void {
   let scanTimer: number | undefined
+  streamTracker = createStreamStateTracker(document)
 
   const scheduleScan = (delayMs = 180) => {
     if (scanTimer) window.clearTimeout(scanTimer)
@@ -2242,11 +2252,7 @@ export function initCodeRepair(showToast: (msg: string) => void): () => void {
 
   const repairInterval = window.setInterval(() => {
     if (document.visibilityState !== 'visible') return
-    const isStreaming = Boolean(
-      document.querySelector(
-        'button[aria-label*="Stop" i], button[aria-label*="Arrêter" i], button[aria-label*="Interrompre" i]'
-      )
-    )
+    const isStreaming = isAnswerStreaming()
     if (isStreaming) return
     if (document.querySelector('pre:not([data-vexel-final-pre]) code')) {
       scanAndRepairCodeBlocks(document, showToast)
@@ -2258,6 +2264,8 @@ export function initCodeRepair(showToast: (msg: string) => void): () => void {
   return () => {
     if (scanTimer) window.clearTimeout(scanTimer)
     window.clearInterval(repairInterval)
+    streamTracker?.dispose()
+    streamTracker = null
     perfObs?.disconnect()
     document.removeEventListener('aimRenderComplete', runImmediateAndSettle, true)
     document.removeEventListener('aimBodyComplete', runImmediateAndSettle, true)
