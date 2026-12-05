@@ -91,7 +91,10 @@ const logger = createLogger({
 // M7 (milestones/M7.md): the google-ai-mode adapter is the ONLY code that
 // knows the site DOM. It backs the feature `when` predicates (AI-Mode-only
 // activation) and the health mirror reads its anchor report.
-const adapter = createGoogleAiModeAdapter()
+// M9 (milestones/M9.md): the adapter's turn-state decision log rides the M5
+// logger (debug-level) so false streaming positives are diagnosable from the
+// diagnostics bundle.
+const adapter = createGoogleAiModeAdapter({ logger })
 setActiveAdapter(adapter)
 
 const ctx: FeatureContext = {
