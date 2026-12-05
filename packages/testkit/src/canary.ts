@@ -1,0 +1,244 @@
+/**
+ * M8 — the canary engine: fixture contracts + drift report + issue body.
+ *
+ *   "Scheduled GitHub Action (every 6 h) runs the adapter against live
+ *    google.com … when `health()` drops or any fixture contract fails it
+ *    files/updates a single issue with the anchor diff and screenshots."
+ *   "Fixture contract tests: for every fixture, assert turns/code-cards
+ *    counts equal an expected sidecar JSON."
+ *
+ * Every check runs the REAL google-ai-mode adapter over the fixture HTML
+ * (committed corpus, or a live capture served by the fixture server) and
+ * compares against the sidecar. The report is the workflow's payload: it
+ * names each drifted fixture, the expected-vs-actual diff and the adapter
+ * anchor report.
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import { parseHTML } from 'linkedom'
+import { createGoogleAiModeAdapter } from '../../extension/src/adapters/google-ai-mode/index.ts'
+import { readSidecar } from './sidecar.ts'
+import { scanFixturePrivacy, type PrivacyViolation } from './privacy.ts'
+
+export interface CanaryCheck {
+  fixture: string
+  scenario: string
+  ok: boolean
+  failures: string[]
+  healthScore: number
+  missingAnchors: string[]
+  privacy: PrivacyViolation[]
+}
+
+export interface DriftReport {
+  ranAt: string
+  source: string
+  fixtureCount: number
+  failures: number
+  checks: CanaryCheck[]
+}
+
+export interface CanaryOptions {
+  /** Serve fixtures over HTTP (drill / live capture pipeline). */
+  baseUrl?: string
+  /** Read fixtures from disk (CI contract sweep). */
+  fixturesDir?: string
+  fetchImpl?: typeof fetch
+  now?: () => string
+}
+
+function listFixtures(dir: string): string[] {
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.html'))
+    .sort()
+}
+
+async function fetchFixture(name: string, opts: CanaryOptions): Promise<string> {
+  const url = (opts.baseUrl ?? '').replace(/\/$/, '') + '/' + name
+  const doFetch = opts.fetchImpl ?? fetch
+  const res = await doFetch(url)
+  if (!res.ok) throw new Error('fixture fetch failed: ' + name + ' → ' + res.status)
+  return res.text()
+}
+
+/** Run one fixture through the adapter and diff against its sidecar. */
+export function checkFixture(name: string, html: string, dir: string): CanaryCheck {
+  const failures: string[] = []
+  const sidecar = readSidecar(path.join(dir, name.replace(/\.html$/, '.sidecar.json')))
+  const privacy = scanFixturePrivacy(html)
+  if (privacy.length > 0) {
+    failures.push('privacy violations in fixture: ' + privacy.map((v) => v.kind).join(', '))
+  }
+  const { document } = parseHTML(html)
+  if (!document) {
+    return {
+      fixture: name,
+      scenario: sidecar.scenario,
+      ok: false,
+      failures: [...failures, 'fixture does not parse'],
+      healthScore: 0,
+      missingAnchors: [],
+      privacy,
+    }
+  }
+  const adapter = createGoogleAiModeAdapter({ doc: document })
+  let healthScore = 0
+  let missingAnchors: string[] = []
+  try {
+    const detected = adapter.detect()
+    const turns = adapter.turns()
+    const cards = adapter.codeCards()
+    const health = adapter.health()
+    healthScore = health.score
+    missingAnchors = health.anchors.filter((a) => !a.resolved).map((a) => a.anchor)
+    const actual = {
+      turnCount: turns.length,
+      codeCardCount: cards.length,
+      completeTurnCount: turns.filter((t) => t.complete).length,
+      streamingTurnCount: turns.filter((t) => !t.complete).length,
+      codeLangs: cards
+        .map((c) => c.lang ?? '')
+        .filter((l) => l !== '')
+        .sort(),
+      detectAiMode: detected,
+      minHealthScore: health.score,
+    }
+    const exp = sidecar.expected
+    if (actual.turnCount !== exp.turnCount) {
+      failures.push('turnCount: expected ' + exp.turnCount + ', got ' + actual.turnCount)
+    }
+    if (actual.codeCardCount !== exp.codeCardCount) {
+      failures.push(
+        'codeCardCount: expected ' + exp.codeCardCount + ', got ' + actual.codeCardCount
+      )
+    }
+    if (actual.completeTurnCount !== exp.completeTurnCount) {
+      failures.push(
+        'completeTurnCount: expected ' + exp.completeTurnCount + ', got ' + actual.completeTurnCount
+      )
+    }
+    if (actual.streamingTurnCount !== exp.streamingTurnCount) {
+      failures.push(
+        'streamingTurnCount: expected ' +
+          exp.streamingTurnCount +
+          ', got ' +
+          actual.streamingTurnCount
+      )
+    }
+    if (actual.codeLangs.join(',') !== exp.codeLangs.join(',')) {
+      failures.push(
+        'codeLangs: expected [' +
+          exp.codeLangs.join(',') +
+          '], got [' +
+          actual.codeLangs.join(',') +
+          ']'
+      )
+    }
+    if (actual.detectAiMode !== exp.detectAiMode) {
+      failures.push(
+        'detectAiMode: expected ' +
+          String(exp.detectAiMode) +
+          ', got ' +
+          String(actual.detectAiMode)
+      )
+    }
+    if (health.score < exp.minHealthScore) {
+      failures.push(
+        'health score ' +
+          health.score.toFixed(2) +
+          ' dropped below sidecar floor ' +
+          exp.minHealthScore.toFixed(2)
+      )
+    }
+  } finally {
+    adapter.dispose()
+  }
+  return {
+    fixture: name,
+    scenario: sidecar.scenario,
+    ok: failures.length === 0,
+    failures,
+    healthScore,
+    missingAnchors,
+    privacy,
+  }
+}
+
+/** Run the whole corpus; returns the drift report (failures = count). */
+export async function runCanary(opts: CanaryOptions): Promise<DriftReport> {
+  // `fixturesDir` names the corpus (sidecar list lives there); when
+  // `baseUrl` is set the bodies are fetched over HTTP instead of read from
+  // disk — the drill / staged-drift mode.
+  const dir = opts.fixturesDir ?? path.resolve(import.meta.dirname, '..', 'fixtures')
+  const names = listFixtures(dir)
+  const checks: CanaryCheck[] = []
+  for (const name of names) {
+    const html = opts.baseUrl
+      ? await fetchFixture(name, opts)
+      : fs.readFileSync(path.join(dir, name), 'utf8')
+    checks.push(checkFixture(name, html, dir))
+  }
+  const ranAt = (opts.now ?? (() => new Date().toISOString()))()
+  return {
+    ranAt,
+    source: opts.baseUrl ?? dir,
+    fixtureCount: checks.length,
+    failures: checks.filter((c) => !c.ok).length,
+    checks,
+  }
+}
+
+/** Render the GitHub issue body for a report (single issue, updated in place). */
+export function formatIssueBody(report: DriftReport): string {
+  const lines: string[] = []
+  lines.push('## DOM drift canary report')
+  lines.push('')
+  lines.push('- Ran at: `' + report.ranAt + '`')
+  lines.push('- Source: `' + report.source + '`')
+  lines.push('- Fixtures checked: ' + report.fixtureCount)
+  lines.push('- Failures: **' + report.failures + '**')
+  lines.push('')
+  lines.push('The AI-Mode anchors drifted: the adapter no longer resolves a fixture')
+  lines.push('the way its sidecar documents. SLA: triage within **6 h**, hotfix within')
+  lines.push('**24 h** (see docs/runbooks/dom-drift.md).')
+  lines.push('')
+  const drifted = report.checks.filter((c) => !c.ok)
+  if (drifted.length === 0) {
+    lines.push('All fixture contracts passed. (This issue should have been closed.)')
+  } else {
+    lines.push('| fixture | anchor | failure |')
+    lines.push('|---|---|---|')
+    for (const check of drifted) {
+      const anchors =
+        check.missingAnchors.length > 0
+          ? check.missingAnchors.join(', ')
+          : '(resolved but counts drifted)'
+      for (const failure of check.failures) {
+        lines.push('| ' + check.fixture + ' | ' + anchors + ' | ' + failure + ' |')
+      }
+    }
+  }
+  lines.push('')
+  lines.push('<details><summary>full anchor report of the first drifted fixture</summary>')
+  lines.push('')
+  const first = drifted[0]
+  if (first) {
+    lines.push('```json')
+    lines.push(
+      JSON.stringify(
+        {
+          fixture: first.fixture,
+          missingAnchors: first.missingAnchors,
+          healthScore: first.healthScore,
+        },
+        null,
+        2
+      )
+    )
+    lines.push('```')
+  }
+  lines.push('')
+  lines.push('</details>')
+  return lines.join('\n')
+}
