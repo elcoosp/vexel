@@ -25,7 +25,6 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 
 | `repair.enabled` | boolean | `true` | Repair truncated or broken code blocks while answers stream. | 0.4.0 | stable |
 | `repair.autoFormat` | boolean | `true` | Run the native formatter on repaired code before rendering it. | 0.4.0 | stable |
-| `repair.scanIntervalMs` | number 150–10000 | `900` | Idle scan interval for the repair engine in milliseconds (replaces 900 ms). | 0.4.0 | stable |
 
 ## virtualization
 
