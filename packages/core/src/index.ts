@@ -1,0 +1,13 @@
+/**
+ * @vexel/core — shared pure-TypeScript library (M1).
+ *
+ * Zero dependencies, no `node:` or DOM imports (enforced by test): every
+ * module runs unchanged in the bridge (Node), the extension (browser) and
+ * later the companion. The public API is semver-tracked from day one.
+ */
+export * from './ignore.ts'
+export * from './fence.ts'
+export * from './frontmatter.ts'
+export * from './path-policy.ts'
+export * from './pack.ts'
+export * from './tokens-stub.ts'
