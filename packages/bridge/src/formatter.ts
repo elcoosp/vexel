@@ -552,7 +552,18 @@ function runProcessWithStdin(
       resolve(val)
     }
 
+    // SEC-16: formatters run in an isolated empty temp cwd so repo-local
+    // config (`.rubocop.yml` that can `require:` Ruby, `.php-cs-fixer.php`,
+    // biome.json, Vexel's own .oxfmtrc.json) is never picked up implicitly.
+    let runCwd: string | undefined
+    try {
+      runCwd = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-fmt-'))
+    } catch {
+      runCwd = undefined
+    }
+
     const child = spawn(binPath, args, {
+      cwd: runCwd,
       stdio: ['pipe', 'pipe', 'pipe'],
       windowsHide: true,
     })
@@ -569,10 +580,12 @@ function runProcessWithStdin(
     child.stderr.on('data', (chunk: Buffer) => errChunks.push(chunk))
     child.on('error', () => {
       clearTimeout(timer)
+      cleanupCwd(runCwd)
       finish({ kind: 'spawn_error', stdout: '', stderr: '' })
     })
     child.on('close', (code) => {
       clearTimeout(timer)
+      cleanupCwd(runCwd)
       const stdout = Buffer.concat(outChunks).toString('utf8')
       const stderr = Buffer.concat(errChunks).toString('utf8')
       if ((code === 0 || (allowNonZeroWithStdout && code === 1)) && stdout.trim().length > 0) {
@@ -587,6 +600,25 @@ function runProcessWithStdin(
     child.stdin.on('error', () => {})
     child.stdin.end(stdinText, 'utf8')
   })
+}
+
+function cleanupCwd(cwd: string | undefined): void {
+  if (!cwd) return
+  try {
+    fs.rmSync(cwd, { recursive: true, force: true })
+  } catch {}
+}
+
+/**
+ * SEC-16: `filenameHint` is passed as argv, so it must never look like an
+ * option flag and is restricted to plain path characters.
+ */
+function safeFilenameHint(filenameHint: string | undefined, ext: string): string {
+  const base = filenameHint ? path.basename(filenameHint) : ''
+  if (!base || base.startsWith('-') || !/^[A-Za-z0-9._-]+$/.test(base)) {
+    return 'snippet.' + ext
+  }
+  return base
 }
 
 export async function formatCodeWithNativeTool(
@@ -604,8 +636,7 @@ export async function formatCodeWithNativeTool(
   }
 
   const ext = resolveTargetExtension(langOrExt, filenameHint)
-  const safeName =
-    filenameHint && path.basename(filenameHint) ? path.basename(filenameHint) : 'snippet.' + ext
+  const safeName = safeFilenameHint(filenameHint, ext)
 
   const specs = getCandidateSpecs(ext)
   let sawTimeout = false
