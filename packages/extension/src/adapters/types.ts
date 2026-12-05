@@ -57,6 +57,33 @@ export interface AdapterAnchorReport {
   confidence: AdapterConfidence
 }
 
+/**
+ * M9 (milestones/M9.md) — the per-turn lifecycle state produced by
+ * `adapter.turnState(turn)`:
+ *
+ *   "Expose `adapter.turnState(turn)` … producing a reliable
+ *    `idle | streaming | complete` state per turn."
+ */
+export type TurnState = 'idle' | 'streaming' | 'complete'
+
+/**
+ * M9 — the affordance state of the composer's action slot, read by ROLE AND
+ * POSITION (never by localized label text): while an answer streams the
+ * composer hosts the transient stop control, so the slot carries more than
+ * one action button; the idle shape is exactly one (send). `unknown` means
+ * the composer plate did not resolve — the signal abstains.
+ */
+export type ComposerAffordance = 'send' | 'stop' | 'unknown'
+
+/**
+ * M9 — structural subset of the M5 logger the adapter needs for the
+ * decision log. Declared here so `types.ts` stays import-free (pure
+ * typing): the real logger satisfies it structurally.
+ */
+export interface TurnStateDecisionLog {
+  debug(scope: string, msg: string, data?: Record<string, unknown>): void
+}
+
 export interface AdapterHealth {
   adapter: 'google-ai-mode'
   /** Whether the page was detected as AI Mode at the last detect() call. */
@@ -79,10 +106,30 @@ export interface SiteAdapter {
   turns(): AdapterTurn[]
   /** Code cards as `pre>code` blocks plus their card container. */
   codeCards(root?: ParentNode): AdapterCodeCard[]
-  /** Locale-independent streaming state (shared mutation-quiescence tracker). */
+  /** Locale-independent streaming state (derived page-level signal, M9). */
   isStreaming(): boolean
   /** Record user-visible activity for the quiescence tracker. */
   markActivity(): void
+  /**
+   * M9 — the per-turn lifecycle state, combining the completion anchors
+   * (authoritative), the adaptive mutation-quiescence window and the
+   * composer's stop/send affordance (role + position, never label text).
+   * Completion is re-derived from `turn.root` anchors, never trusted from a
+   * cached flag.
+   */
+  turnState(turn: AdapterTurn): TurnState
+  /**
+   * M9 — the composer affordance signal: `stop` while the plate's action
+   * slot hosts the transient stop control, `send` for the idle shape,
+   * `unknown` when the composer plate did not resolve.
+   */
+  composerAffordance(): AdapterResult<ComposerAffordance>
+  /**
+   * M9 — the `turn:complete` event: fires once per turn transitioning into
+   * the `complete` state, evaluated on adapter-observed mutations. Returns
+   * the unsubscribe function.
+   */
+  onTurnComplete(cb: (turn: AdapterTurn) => void): () => void
   /** The scrolling container of the thread. */
   scrollRoot(): AdapterResult<HTMLElement | Document>
   /** Subscribe to thread mutations (M10's observer hub replaces this). */
