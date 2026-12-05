@@ -618,7 +618,10 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
             gitFiles.sort((a, b) => a.localeCompare(b))
             for (const rel of gitFiles) candidateRelPaths.push(rel)
           }
-        } catch {}
+        } catch {
+          // PAT-04 (M5): git ls-files is an optimization — its failure falls
+          // through to the directory walk below.
+        }
         if (!usedGit) {
           const walkFallback = async (dir: string, depth: number): Promise<void> => {
             if (depth > 10 || candidateRelPaths.length >= 400) return
