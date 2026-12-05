@@ -193,6 +193,31 @@
         background: #e8eaed;
         color: #c5221f;
       }
+      .diag-details {
+        margin-top: 6px;
+        font-size: 11px;
+        color: #5f6368;
+      }
+      .diag-details summary {
+        cursor: pointer;
+      }
+      .diag-preview {
+        max-height: 180px;
+        overflow: auto;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 9.5px;
+        line-height: 1.4;
+        background: #f8f9fa;
+        border: 1px solid #e8eaed;
+        border-radius: 6px;
+        padding: 8px;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      #health-line.degraded {
+        color: #b3261e;
+        font-weight: 600;
+      }
       .copy-btn {
         border: none;
         background: #e8f0fe;
@@ -338,6 +363,14 @@
         </label>
         <button type="button" class="cache-clear" id="cache-clear">Clear cached threads</button>
       </div>
+      <div class="cache-row" id="health-row">
+        <span class="cache-label" id="health-line" role="status">All systems normal</span>
+        <button type="button" class="cache-clear" id="diag-copy">Copy diagnostics</button>
+      </div>
+      <details id="diag-details" class="diag-details" hidden>
+        <summary class="cache-label">Diagnostics preview (review before copying)</summary>
+        <pre id="diag-preview" class="diag-preview"></pre>
+      </details>
     </div>
 
     <button type="button" class="cta" id="open-aim">Open Google AI Mode</button>
