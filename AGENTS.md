@@ -9,7 +9,7 @@ This repository contains **Vexel** (`@vexel/extension` + `@vexel/bridge`, plus t
 ```text
 vexel/
 ├── packages/
-│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens
+│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens, bridge-auth (M15 signing primitives)
 │   ├── protocol/                   # @vexel/protocol (M2): typed RPC schema DSL, catalogue v1, rpc() client, background router
 │   ├── extension/                  # @vexel/extension (MV3 WebExtension, Vite + TypeScript + Lingui)
 │   │   ├── public/                 # manifest.json, popup.html, icons/, _locales/
@@ -51,10 +51,13 @@ vexel/
 │   │       └── e2e/run-e2e.ts      # Full-stack Playwright + real bridge E2E suite
 │   └── bridge/                     # @vexel/bridge (Node.js local HTTP server on 127.0.0.1:49152)
 │       ├── src/
-│       │   ├── server.ts           # HTTP endpoints (/health, /files, /read-file, /write-file, /format, /skills)
+│       │   ├── server.ts           # M14 facade: createBridgeServer (legacy shim), installSignalHandlers, startBridge (pidfile, EADDRINUSE remedy, --port 0), pair/revoke subcommands (M15)
+│       │   ├── engine.ts           # M14: the route engine shared by both wire facades (workspace paths, browse/search, skills, git diff, pack)
+│       │   ├── security.ts         # M0.1 gate: credential state file, Host allowlist, origin pinning, bearer shim, error sanitization
+│       │   ├── v2/                 # M14 router: routes.ts (single route table + docs source), router.ts (createServer middleware chain), errors.ts (status taxonomy), lifecycle.ts (pidfile, CLI args), docs.ts (bridge-api.md generator), pairing.ts + auth-middleware.ts (M15 HMAC pairing)
 │       │   ├── formatter.ts        # Native CLI formatter routing over stdin/stdout (Rust, Python, TS, C++, Go, etc.)
 │       │   └── skills-registry.ts  # Remote GitHub skill search & sandboxed local skill install/removal
-│       └── test/                   # Bridge unit & security sandbox tests
+│       └── test/                   # Bridge unit & security sandbox tests (v2 router/taxonomy/lifecycle, M15 pairing-auth)
 ├── examples/                       # Runnable, dependency-free examples for @vexel/core and @vexel/protocol
 ├── SECURITY.md                     # M13 security policy (private reporting, 90-day disclosure, safe harbour)
 ├── docs/security/threat-model.md   # M13 STRIDE threat model (T-001…T-012, registry-checked in CI)
@@ -90,7 +93,7 @@ pnpm security
 - **`pnpm test:unit`**: Fast pure-function and `@vexel/bridge` tests (`vitest --project unit`), including `@vexel/core` and `@vexel/protocol` suites.
 - **`pnpm size`**: M11 bundle budgets against the built dist (`content.js` loader ≤ 3 kB gz, `boot.js` initial payload ≤ 60 kB gz, on-demand chunks ≤ 25 kB gz); regenerates `docs/bundle-budgets.md` and the README build-output block.
 - **`pnpm security`**: M13 security harness — replays every M0.1 lockdown probe against a hardened bridge (symlink farm, malicious git repo, rogue origins), checks the threat registry against the repo; exits 1 on any regression (< 60 s).
-- **`pnpm bench`**: M1/M2 performance gates — rpc validation path ≤ 0.3 ms p95 (M2), the pack planner on a 60-file fixture, and the M11 loader gate (≤ 0.05 ms p95) + boot critical path (≤ 5 ms p95).
+- **`pnpm bench`**: M1/M2/M14 performance gates — rpc validation path ≤ 0.3 ms p95 (M2), the pack planner on a 60-file fixture, the M14 router gate steps (≤ 0.3 ms p95), and the M11 loader gate (≤ 0.05 ms p95) + boot critical path (≤ 5 ms p95).
 - **`pnpm test:dom`**: Real Google AI Mode HTML fixture tests in Happy-DOM (`vitest --project dom`).
 - **`pnpm test:e2e`**: Builds both packages (`pnpm build`) and executes Playwright against mocked Google Home/AI Mode pages with a live `@vexel/bridge` writing real files to disk. Always free port `49152` first.
 
