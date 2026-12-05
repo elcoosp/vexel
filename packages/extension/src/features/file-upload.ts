@@ -1,15 +1,26 @@
 import { t } from '@lingui/core/macro'
 import '../i18n'
+import type { ToastFn } from './toast'
 
 export const MAX_SAFE_LENGTH = 8000
+
+/**
+ * M0.3 (milestones/M0.md, BUG-06): the composer is any editable element —
+ * `contenteditable="true"`, `contenteditable="plaintext-only"`,
+ * `contenteditable=""` (empty), a textarea or a text input. The old selector
+ * only knew `"true"`, so large pastes silently bypassed the feature on
+ * composers using the other variants.
+ */
+const EDITABLE_SELECTOR =
+  'textarea, input[type="text"], [contenteditable="true"], [contenteditable="plaintext-only"], [contenteditable=""]'
 
 export function resolvePromptInput(target: HTMLElement | null): HTMLElement | null {
   if (!target) return null
   if (target.closest('[data-vexel-ui]') || target.id?.startsWith('vexel-')) return null
-  if (target.matches('textarea, [contenteditable="true"], input[type="text"]')) {
+  if (target.matches(EDITABLE_SELECTOR)) {
     return target
   }
-  return target.closest<HTMLElement>('textarea, [contenteditable="true"]')
+  return target.closest<HTMLElement>(EDITABLE_SELECTOR)
 }
 
 export function getProjectedInputLength(inputEl: HTMLElement, incomingText: string): number {
@@ -36,32 +47,83 @@ export function getProjectedInputLength(inputEl: HTMLElement, incomingText: stri
   return Math.max(0, currentLen - selectedLen) + incomingText.length
 }
 
+/** Monotonic suffix so same-second pastes never collide (BUG-05e). */
+let pasteSequence = 0
+
+function buildAttachmentFileName(): string {
+  pasteSequence += 1
+  const stamp = new Date().toISOString().slice(0, 23).replace(/[:T]/g, '-')
+  return 'prompt-' + stamp + '-' + (pasteSequence % 1000).toString().padStart(3, '0') + '.txt'
+}
+
+/**
+ * The composer's own attachment input (BUG-05a): the file input inside the
+ * prompt's form. Picking the first `input[type=file]` on the page used to
+ * target Google's Lens/image-search input.
+ */
+function findComposerFileInput(inputTarget: HTMLElement): HTMLInputElement | null {
+  const form = inputTarget.closest('form')
+  if (!form) return null
+  const inputs = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="file"]'))
+  return inputs.find((input) => !input.disabled) ?? null
+}
+
+function dispatchAttachmentChange(input: HTMLInputElement): void {
+  input.dispatchEvent(new Event('input', { bubbles: true }))
+  input.dispatchEvent(new Event('change', { bubbles: true }))
+}
+
+/**
+ * Attach `content` as a text file (BUG-05). Returns whether an attachment
+ * surface verifiably accepted the file:
+ * - the composer's file input grew by one (existing files are MERGED, never
+ *   replaced — BUG-05b), or
+ * - the drag fallback was accepted (the drop listener `preventDefault`ed —
+ *   BUG-05c: an unverified drop no longer reports success).
+ * Callers must only `preventDefault` the paste when this returns true
+ * (BUG-05d) — otherwise the paste flows into the composer as text and is
+ * never lost.
+ */
 export function uploadAsTextFile(
   content: string,
   inputTarget: HTMLElement,
-  showToast: (msg: string) => void,
+  showToast: ToastFn,
   customFileName?: string
-): void {
-  const timestamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')
-  const fileName = customFileName || 'prompt-' + timestamp + '.txt'
+): boolean {
+  const fileName = customFileName || buildAttachmentFileName()
   const file = new File([content], fileName, { type: 'text/plain' })
 
   const dataTransfer = new DataTransfer()
   dataTransfer.items.add(file)
 
   const formattedLen = content.length.toLocaleString()
-  const fileInputs = Array.from(document.querySelectorAll<HTMLInputElement>('input[type="file"]'))
-  const targetInput = fileInputs.find((input) => !input.disabled) ?? fileInputs.find(() => true)
+  const composerInput = findComposerFileInput(inputTarget)
 
-  if (targetInput) {
-    targetInput.files = dataTransfer.files
-    targetInput.dispatchEvent(new Event('input', { bubbles: true }))
-    targetInput.dispatchEvent(new Event('change', { bubbles: true }))
-    showToast(t`Attached file: ${fileName} (${formattedLen} chars)`)
-    return
+  if (composerInput) {
+    const previous = composerInput.files?.length ?? 0
+    // Merge: keep attachments the user already added (BUG-05b).
+    for (const existing of Array.from(composerInput.files ?? [])) {
+      dataTransfer.items.add(existing)
+    }
+    try {
+      composerInput.files = dataTransfer.files
+    } catch {
+      return false
+    }
+    dispatchAttachmentChange(composerInput)
+    if ((composerInput.files?.length ?? 0) > previous) {
+      showToast(t`Attached file: ${fileName} (${formattedLen} chars)`, { kind: 'success' })
+      return true
+    }
+    return false
   }
 
-  for (const eventName of ['dragenter', 'dragover', 'drop'] as const) {
+  const dropEvent = new DragEvent('drop', {
+    bubbles: true,
+    cancelable: true,
+    dataTransfer,
+  })
+  for (const eventName of ['dragenter', 'dragover'] as const) {
     inputTarget.dispatchEvent(
       new DragEvent(eventName, {
         bubbles: true,
@@ -70,5 +132,28 @@ export function uploadAsTextFile(
       })
     )
   }
-  showToast(t`Attached file: ${fileName} (${formattedLen} chars)`)
+  inputTarget.dispatchEvent(dropEvent)
+  if (dropEvent.defaultPrevented) {
+    showToast(t`Attached file: ${fileName} (${formattedLen} chars)`, { kind: 'success' })
+    return true
+  }
+  return false
+}
+
+/**
+ * The paste-interception decision (BUG-05d): called by content.ts BEFORE it
+ * decides to `preventDefault`. `'attached'` means an attachment surface
+ * verifiably accepted the text file (paste is prevented by the caller);
+ * `'kept'` means nothing accepted it — the caller lets the paste through so
+ * the user's text is never lost.
+ */
+export function interceptLargePaste(
+  inputTarget: HTMLElement,
+  pastedText: string,
+  showToast: ToastFn
+): 'attached' | 'kept' {
+  const attached = uploadAsTextFile(pastedText, inputTarget, showToast)
+  if (attached) return 'attached'
+  showToast(t`Paste kept as text — attachment failed`, { kind: 'error' })
+  return 'kept'
 }
