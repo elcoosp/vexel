@@ -20,7 +20,15 @@ import http from 'node:http'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import {
+  canonicalSigningString,
+  deriveBridgeSigningKey,
+  importHmacKey,
+  sha256Hex,
+  signBridgeRequest,
+} from '../../core/src/bridge-auth.ts'
 import { createBridgeServer } from '../../bridge/src/server.ts'
+import { createServer } from '../../bridge/src/v2/router.ts'
 import { ROGUE_REQUESTS, DNS_REBIND_HOST, OWN_PINNED_ORIGIN } from './rogue-origin.ts'
 import { createSymlinkFarm, type SymlinkFarm } from './symlink-farm.ts'
 import { createMaliciousGitRepo, type MaliciousGitRepo } from './malicious-git-repo.ts'
@@ -41,6 +49,13 @@ export interface HarnessReport {
 }
 
 const TOKEN = 'harness-token'
+
+/** M15: the injected pairing key for the signed-request probe server. */
+const M15_KEY = {
+  keyId: 'kharness00000001',
+  secret: 'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8',
+  createdAt: Date.now(),
+}
 
 function rawRequest(
   port: number,
@@ -238,6 +253,97 @@ export async function runSecurityHarness(opts?: { root?: string }): Promise<Harn
       'error bodies contain no absolute paths',
       bad.status >= 400 && !absoluteLeak,
       `status ${bad.status}; leak ${absoluteLeak ? 'YES' : 'no'}`
+    )
+
+    // --- M15 signed-request hostility ---------------------------------------
+    // M15.md test plan, quoted verbatim: "Security harness: replay, tamper,
+    // skew, foreign ID." A second, paired /v1 server (one injected key)
+    // replays the signed-request rejections the bearer shim cannot express.
+    const m15Server = createServer({
+      rootDir: root,
+      token: TOKEN,
+      pairedKeys: [M15_KEY],
+      legacyPaths: false,
+      log: () => {},
+    })
+    const m15Port = await new Promise<number>((resolve) => {
+      void m15Server.listen(0).then((p) => resolve(p))
+    })
+    cleanup.push(() => void m15Server.close())
+    const signFor = async (
+      m15Method: 'GET' | 'POST',
+      m15Path: string,
+      m15Body: string | undefined,
+      over: { ts?: number; keyId?: string; nonce?: string } = {}
+    ): Promise<Record<string, string>> => {
+      const ts = over.ts ?? Date.now()
+      const nonce = over.nonce ?? 'harness-' + Math.random().toString(36).slice(2)
+      const bodyHash = await sha256Hex(m15Body ?? '')
+      const canonical = canonicalSigningString(m15Method, m15Path, bodyHash, ts, nonce)
+      const keyId = over.keyId ?? M15_KEY.keyId
+      const material = await deriveBridgeSigningKey(M15_KEY.secret, keyId)
+      const signature = await signBridgeRequest(await importHmacKey(material), canonical)
+      return {
+        'X-Vexel-Key-Id': keyId,
+        'X-Vexel-Timestamp': String(ts),
+        'X-Vexel-Nonce': nonce,
+        'X-Vexel-Signature': signature,
+      }
+    }
+    const signedHeaders = await signFor('GET', '/v1/skills', undefined)
+    const signedOk = await rawRequest(m15Port, {
+      method: 'GET',
+      path: '/v1/skills',
+      headers: signedHeaders,
+    })
+    record(
+      'M15 signed request accepted (pair -> use)',
+      signedOk.status === 200,
+      `-> ${signedOk.status}`
+    )
+    // Replay: the EXACT headers of the accepted request, twice more — both
+    // must 401 (the nonce was consumed by the accepted request).
+    const replay = await rawRequest(m15Port, {
+      method: 'GET',
+      path: '/v1/skills',
+      headers: signedHeaders,
+    })
+    const replay2 = await rawRequest(m15Port, {
+      method: 'GET',
+      path: '/v1/skills',
+      headers: signedHeaders,
+    })
+    record(
+      'M15 replayed nonce rejected (401)',
+      replay.status === 401 && replay2.status === 401,
+      `replays -> ${replay.status}/${replay2.status}`
+    )
+    const tamperBody = JSON.stringify({ relPath: 'project/src/x.ts', content: 'honest' })
+    const tamper = await rawRequest(m15Port, {
+      method: 'POST',
+      path: '/v1/fs/write',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(await signFor('POST', '/v1/fs/write', tamperBody.replace('honest', 'tampered'))),
+      },
+      body: tamperBody,
+    })
+    record('M15 tampered body rejected (401)', tamper.status === 401, `-> ${tamper.status}`)
+    const stale = await rawRequest(m15Port, {
+      method: 'GET',
+      path: '/v1/skills',
+      headers: await signFor('GET', '/v1/skills', undefined, { ts: Date.now() - 31_000 }),
+    })
+    record('M15 stale timestamp rejected (401)', stale.status === 401, `-> ${stale.status}`)
+    const foreignKey = await rawRequest(m15Port, {
+      method: 'GET',
+      path: '/v1/skills',
+      headers: await signFor('GET', '/v1/skills', undefined, { keyId: 'kforeign000000001' }),
+    })
+    record(
+      'M15 foreign key id rejected (401)',
+      foreignKey.status === 401,
+      `-> ${foreignKey.status}`
     )
 
     // --- untrusted-input corpus ---------------------------------------------
