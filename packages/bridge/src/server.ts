@@ -33,8 +33,10 @@ import {
   DEFAULT_IGNORED_DIRS,
   checkRelativePath,
   checkWritePath,
+  fence,
   isInside,
   normalizeRelPath,
+  orderPackCandidates,
   parseFrontmatter,
   planFolderPack,
 } from '@vexel/core'
@@ -50,6 +52,7 @@ import {
 } from './security.ts'
 import { runGit } from './git-runner.ts'
 import {
+  RECEIPT_FILE,
   enrichLocalSkill,
   installRemoteSkill,
   removeLocalSkill,
@@ -210,7 +213,32 @@ async function resolveWorkspacePath(
   return { ok: true, abs }
 }
 
-async function listDirectoryEntries(absDir: string, rootReal: string): Promise<BrowseEntry[]> {
+interface BrowsePage {
+  entries: BrowseEntry[]
+  truncated: boolean
+}
+
+/** BUG-14 (M0): `git status -z` records are NUL-terminated, never C-quoted. */
+function parseStatusZ(out: string): number {
+  const fields = out.split('\0')
+  let count = 0
+  let i = 0
+  while (i < fields.length) {
+    const entry = fields[i]
+    if (entry === undefined || entry === '') {
+      i += 1
+      continue
+    }
+    count += 1
+    // Rename/copy records carry the original path as the next NUL field.
+    const xy = entry.slice(0, 2)
+    if (xy.includes('R') || xy.includes('C')) i += 1
+    i += 1
+  }
+  return count
+}
+
+async function listDirectoryEntries(absDir: string, rootReal: string): Promise<BrowsePage> {
   const entries = await fs.readdir(absDir, { withFileTypes: true })
   const folders: BrowseEntry[] = []
   const files: BrowseEntry[] = []
@@ -228,25 +256,37 @@ async function listDirectoryEntries(absDir: string, rootReal: string): Promise<B
   }
   folders.sort((a, b) => a.name.localeCompare(b.name))
   files.sort((a, b) => a.name.localeCompare(b.name))
-  return [...folders, ...files].slice(0, 1000)
+  // BUG-25 (M0): silent truncation at 1000 entries — the response now says so.
+  const all = [...folders, ...files]
+  const truncated = all.length > 1000
+  return { entries: all.slice(0, 1000), truncated }
 }
 
 async function searchEntries(
   absDir: string,
   rootReal: string,
   query: string,
-  depth = 0,
-  out: BrowseEntry[] = []
-): Promise<BrowseEntry[]> {
-  if (depth > 5 || out.length >= 40) return out
+  opts: { depth?: number; out?: BrowseEntry[]; isAborted?: () => boolean } = {}
+): Promise<BrowsePage> {
+  const depth = opts.depth ?? 0
+  const out = opts.out ?? []
+  const isAborted = opts.isAborted ?? (() => false)
+  // BUG-25 (M0): a client disconnect stops the walk instead of burning the
+  // event loop for a response nobody reads.
+  if (depth > 5 || out.length >= 40 || isAborted()) return { entries: out, truncated: false }
   let entries: Dirent[]
   try {
     entries = await fs.readdir(absDir, { withFileTypes: true })
   } catch {
-    return out
+    return { entries: out, truncated: false }
   }
+  let truncated = false
   for (const entry of entries) {
-    if (out.length >= 40) break
+    if (out.length >= 40) {
+      truncated = true
+      break
+    }
+    if (isAborted()) break
     if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
     const fullPath = path.join(absDir, entry.name)
     const relPath = path.relative(rootReal, fullPath)
@@ -254,7 +294,12 @@ async function searchEntries(
       if (entry.name.toLowerCase().includes(query)) {
         out.push({ name: entry.name, relPath, isDir: true })
       }
-      await searchEntries(fullPath, rootReal, query, depth + 1, out)
+      const sub = await searchEntries(fullPath, rootReal, query, {
+        depth: depth + 1,
+        out,
+        isAborted,
+      })
+      truncated = truncated || sub.truncated
     } else if (entry.isFile()) {
       const ext = path.extname(entry.name).toLowerCase()
       if (!ALLOWED_CODE_EXT.has(ext)) continue
@@ -263,7 +308,7 @@ async function searchEntries(
       }
     }
   }
-  return out
+  return { entries: out, truncated }
 }
 
 async function readJsonBody(
@@ -435,7 +480,24 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
             refs,
           })
         }
-        const enriched = await Promise.all(skills.map(enrichLocalSkill))
+        const enriched = await Promise.all(
+          skills.map((skill) => {
+            // BUG-35 (M0): the install receipt names the owning repo, so
+            // provenance resolves through the repo/skill composite key first
+            // (two repos shipping the same skill name no longer overwrite
+            // each other's provenance).
+            let repoHint: string | undefined
+            try {
+              const receipt = JSON.parse(
+                fsSync.readFileSync(path.join(skillsDir, skill.id, RECEIPT_FILE), 'utf8')
+              ) as { repo?: unknown }
+              if (typeof receipt.repo === 'string' && receipt.repo) repoHint = receipt.repo
+            } catch {
+              repoHint = undefined
+            }
+            return enrichLocalSkill(skill, repoHint)
+          })
+        )
         enriched.sort((a, b) => a.name.localeCompare(b.name))
         skills.splice(0, skills.length, ...enriched)
         res.writeHead(200)
@@ -461,11 +523,14 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
         res.writeHead(200)
         res.end(JSON.stringify(result))
       } catch (err: unknown) {
-        res.writeHead(200)
+        // BUG-24 (M0): failures are errors — 500 with the stable code, never
+        // a 200 carrying ok:false.
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' })
         res.end(
           JSON.stringify({
             ok: false,
-            error: sanitizeErrorText(getErrorMessage(err), sanitizeRoots),
+            error: 'E_INTERNAL',
+            message: sanitizeErrorText(getErrorMessage(err), sanitizeRoots),
           })
         )
       }
@@ -477,20 +542,34 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
         const id = typeof body.id === 'string' ? body.id : ''
         const dir = typeof body.dir === 'string' ? body.dir : undefined
         const result = await removeLocalSkill(id, dir)
+        // BUG-24 (M0) status taxonomy: a removal that matched nothing (no
+        // receipt, not a direct child of a managed root) is a real 404, not
+        // a 200 the UI has to guess at.
+        if (result.removed.length === 0) {
+          sendError(res, 404, 'E_NOT_FOUND', 'No managed skill directory matched the request')
+          return
+        }
         res.writeHead(200)
         res.end(JSON.stringify(result))
       } catch (err: unknown) {
-        res.writeHead(200)
+        // BUG-24 (M0): same taxonomy as /skills/install.
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' })
         res.end(
           JSON.stringify({
             ok: false,
-            error: sanitizeErrorText(getErrorMessage(err), sanitizeRoots),
+            error: 'E_INTERNAL',
+            message: sanitizeErrorText(getErrorMessage(err), sanitizeRoots),
           })
         )
       }
       return
     }
     if (parsedUrl.pathname === '/browse') {
+      // BUG-25 (M0): stop the search walk as soon as the client disconnects.
+      let clientGone = false
+      res.on('close', () => {
+        if (!res.writableEnded) clientGone = true
+      })
       try {
         const dirParam = parsedUrl.searchParams.get('dir') || ''
         const q = (parsedUrl.searchParams.get('q') || '').toLowerCase().trim()
@@ -500,15 +579,17 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
           return
         }
         const relDir = path.relative(rootReal, resolved.abs)
-        const entries = q
-          ? await searchEntries(resolved.abs, rootReal, q)
+        const page = q
+          ? await searchEntries(resolved.abs, rootReal, q, { isAborted: () => clientGone })
           : await listDirectoryEntries(resolved.abs, rootReal)
+        if (clientGone) return
         res.writeHead(200)
         res.end(
           JSON.stringify({
             rootLabel: path.basename(rootReal),
             dir: relDir,
-            entries,
+            entries: page.entries,
+            truncated: page.truncated,
           })
         )
       } catch (err: unknown) {
@@ -520,6 +601,7 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
               rootLabel: path.basename(rootReal),
               dir: '',
               entries: [],
+              truncated: false,
               missingDir: true,
             })
           )
@@ -542,8 +624,9 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
         // Dotfiles (tracked .env, etc.) are excluded from status and diff
         // pathspecs so AI context never carries secret files (SEC-08).
         const excludeDotfiles = ['--', '.', ':(exclude).*', ':(exclude)*/.*']
+        // BUG-14 (M0): `-z` keeps non-ASCII paths unquoted (no C-escapes).
         const { stdout: statusOut } = await runGit(
-          ['status', '-s', ...excludeDotfiles],
+          ['status', '-z', ...excludeDotfiles],
           resolved.abs,
           5000
         )
@@ -552,25 +635,26 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
           const resHead = await runGit(['diff', 'HEAD', ...excludeDotfiles], resolved.abs, 8000)
           diffOut = resHead.stdout
         } catch {
+          // `git diff HEAD` also fails on repos without any commit; the plain
+          // worktree diff is the documented fallback.
           const resPlain = await runGit(['diff', ...excludeDotfiles], resolved.abs, 8000)
           diffOut = resPlain.stdout
         }
         const trimmedDiff = diffOut.slice(0, 120000)
-        const changedFiles = statusOut
-          .split('\n')
-          .map((l) => l.trim())
-          .filter(Boolean).length
+        const changedFiles = parseStatusZ(statusOut)
+        // BUG-13 (M0): the diff is fenced with core's collision-safe helper —
+        // the literal word `diff` was emitted where a fence opener belongs,
+        // and a fixed 4-backtick fence collided with diffs containing runs.
         const content = [
           '### Git Working Tree Diff' + (relDir ? ' (' + relDir + ')' : ''),
           '',
           '#### Status (' + changedFiles + ' changed file(s))',
           '',
-          statusOut.trim() || '(clean)',
+          statusOut.split('\0').filter(Boolean).join('\n').trim() || '(clean)',
           '',
           '',
           '#### Diff',
-          'diff',
-          trimmedDiff.trim() || '(no unstaged/staged diff)',
+          fence(trimmedDiff.trim() || '(no unstaged/staged diff)', 'diff'),
           '',
         ].join('\n')
         res.writeHead(200)
@@ -582,7 +666,10 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
             content,
           })
         )
-      } catch {
+      } catch (err: unknown) {
+        // SEC-17: the wire carries only the stable code; the detail stays in
+        // the operator's console.
+        console.error('[Vexel Bridge] /git-diff failed:', getErrorMessage(err))
         res.writeHead(200)
         res.end(JSON.stringify({ ok: false, error: 'E_GIT' }))
       }
@@ -604,13 +691,15 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
         let usedGit = false
         try {
           // SEC-07: ls-files runs through the hardened runner.
+          // BUG-14 (M0): `-z` output — without it, non-ASCII paths arrive
+          // C-quoted ("caf\303\251.ts") and are silently skipped.
           const { stdout } = await runGit(
-            ['ls-files', '--cached', '--others', '--exclude-standard'],
+            ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
             resolved.abs,
             6000
           )
           const gitFiles = stdout
-            .split('\n')
+            .split('\0')
             .map((l) => l.trim())
             .filter(Boolean)
           if (gitFiles.length > 0) {
@@ -640,11 +729,26 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
           }
           await walkFallback(resolved.abs, 0)
         }
+        // BUG-34 (M0): refuse symlinks — git tracks symlinks as entries, and
+        // stat/read would follow them straight out of the workspace.
+        const refusable = [...candidateRelPaths]
+        candidateRelPaths.length = 0
+        for (const rel of refusable) {
+          try {
+            const lst = await fs.lstat(path.join(resolved.abs, rel))
+            if (lst.isSymbolicLink()) continue
+          } catch {
+            continue
+          }
+          candidateRelPaths.push(rel)
+        }
         // The pack document itself comes from the shared planner (core/pack),
         // so the bridge and the extension produce identical output for the
-        // same fixture tree (M1 parity requirement).
+        // same fixture tree (M1 parity requirement). BUG-34 (M0): relevance
+        // ordering keeps source code inside the 60-file cap instead of the
+        // alphabetically-first docs.
         const packedResult = await planFolderPack(
-          candidateRelPaths,
+          orderPackCandidates(candidateRelPaths),
           {
             folderName: path.basename(resolved.abs),
             rootLabel: relDir || path.basename(resolved.abs),
@@ -707,11 +811,13 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
           sendError(res, 400, 'E_BAD_REQUEST')
           return
         }
-        res.writeHead(200)
+        // BUG-24 (M0): unexpected formatter errors carry a real error status.
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' })
         res.end(
           JSON.stringify({
             ok: false,
-            error: sanitizeErrorText(getErrorMessage(err), sanitizeRoots),
+            error: 'E_INTERNAL',
+            message: sanitizeErrorText(getErrorMessage(err), sanitizeRoots),
           })
         )
       }
@@ -817,6 +923,38 @@ export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server 
   return server
 }
 
+/**
+ * BUG-24 (M0): graceful shutdown — SIGINT/SIGTERM stop accepting new
+ * connections, close the server, and exit 0 (the historical bridge crashed
+ * with a raw stack on EADDRINUSE and left the terminal to deliver signals).
+ * Injectable so tests can drive it with a custom signal and exit hook.
+ */
+export function installSignalHandlers(
+  server: http.Server,
+  opts: {
+    signals?: readonly string[]
+    onExit?: () => void
+    log?: (message: string) => void
+  } = {}
+): void {
+  const signals = opts.signals ?? ['SIGINT', 'SIGTERM']
+  const onExit = opts.onExit ?? (() => process.exit(0))
+  const log = opts.log ?? ((message: string) => console.log(message))
+  let done = false
+  const finish = (): void => {
+    if (done) return
+    done = true
+    onExit()
+  }
+  const handler = (): void => {
+    log('[Vexel Bridge] Shutdown signal received, closing server…')
+    server.close(() => finish())
+    // Keep-alive sockets could hold the handle open; force the exit shortly.
+    setTimeout(finish, 3000).unref()
+  }
+  for (const sig of signals) process.on(sig, handler)
+}
+
 /** Detect `node src/server.ts` execution so importing the module never binds a port. */
 function isMainModule(): boolean {
   const argv1 = process.argv[1]
@@ -896,6 +1034,11 @@ export async function startBridge(
     server.once('error', reject)
     server.listen(port, '127.0.0.1', () => resolve())
   })
+  // BUG-24 (M0): central error handler + graceful shutdown.
+  server.on('error', (err: Error) => {
+    console.error('[Vexel Bridge] Server error:', err.message)
+  })
+  installSignalHandlers(server)
   const rootReal = fsSync.realpathSync(path.resolve(rootDir.trim()))
   // BUG-31 (M0.3): English default instead of the old unaccented French log.
   console.log('[Vexel Bridge] Ready on http://127.0.0.1:' + port + ' (Root: ' + rootReal + ')')
