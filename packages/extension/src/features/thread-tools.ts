@@ -4,6 +4,7 @@ import { t } from '@lingui/core/macro'
 import '../i18n'
 import { animate } from 'motion'
 import { withTurnsRestored } from './pruned-turns'
+import { getSharedObserverHub } from './observer-hub'
 import { maxBacktickRun } from '@vexel/core'
 
 interface ThreadTurn {
@@ -625,6 +626,15 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
     })
   }
   window.addEventListener('resize', handleTocResize, { passive: true })
+  // M10 (milestones/M10.md): the TOC refresh rides the observer hub's
+  // dirty-root deliveries (user-visible lane) instead of the blind
+  // 800/2200 ms refresh timers. The user-interaction bursts (Enter, send
+  // click) and the content-visibility accelerators stay — they are
+  // user-driven events, not polling.
+  const hub = getSharedObserverHub()
+  const unsubHub = hub?.subscribe({ priority: 'user-visible', label: 'thread-tools' }, () => {
+    refreshToc()
+  })
   let tocTimer: number | undefined
   const burstTimers = new Set<number>()
   const scheduleToc = (delay = 180) => {
@@ -674,10 +684,6 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
   window.addEventListener('popstate', handleTocPopstate)
   const handleTocLoad = (): void => scheduleToc(200)
   window.addEventListener('load', handleTocLoad, { once: true })
-  const refreshTimers = Array(
-    window.setTimeout(() => refreshToc(), 800),
-    window.setTimeout(() => refreshToc(), 2200)
-  )
   scheduleToc(100)
   // M2 dispose() contract: drop every global toc wiring and timer.
   return () => {
@@ -691,7 +697,7 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
     window.removeEventListener('load', handleTocLoad)
     if (tocTimer) window.clearTimeout(tocTimer)
     for (const id of burstTimers) window.clearTimeout(id)
-    for (const id of refreshTimers) window.clearTimeout(id)
+    unsubHub?.()
     rail.remove()
     // M6 (leak harness): the shadow host itself must leave the document —
     // removing only the inner rail left an empty `#vexel-toc-host` behind.
