@@ -279,7 +279,10 @@ function getSearchDirs(): string[] {
       for (const ver of fs.readdirSync(gemRoot)) {
         gemDirs.push(path.join(gemRoot, ver, 'bin'))
       }
-    } catch {}
+    } catch {
+      // PAT-04 (M5): a gem root that does not exist on this machine simply
+      // contributes no directories to the search path.
+    }
   }
   const fallbackDirs = [
     ...gemDirs,
@@ -306,7 +309,10 @@ async function resolveBinary(binName: string): Promise<string | null> {
       await fs.promises.access(candidate, fs.constants.X_OK)
       binaryPathCache.set(binName, candidate)
       return candidate
-    } catch {}
+    } catch {
+      // PAT-04 (M5): a miss in one search dir moves on to the next; the
+      // negative result is cached for this run (BUG-17's TTL cache owns it).
+    }
   }
   try {
     const lookupCmd = process.platform === 'win32' ? 'where' : 'which'
@@ -570,7 +576,10 @@ function runProcessWithStdin(
     const timer = setTimeout(() => {
       try {
         child.kill('SIGKILL')
-      } catch {}
+      } catch {
+        // PAT-04 (M5): an already-exited child makes the kill a no-op; the
+        // timeout finish() below still runs.
+      }
       finish({ kind: 'timeout', stdout: '', stderr: '' })
     }, timeoutMs)
 
@@ -606,7 +615,10 @@ function cleanupCwd(cwd: string | undefined): void {
   if (!cwd) return
   try {
     fs.rmSync(cwd, { recursive: true, force: true })
-  } catch {}
+  } catch {
+    // PAT-04 (M5): a leftover temp cwd is cleaned by the OS; removal is
+    // best-effort.
+  }
 }
 
 /**
