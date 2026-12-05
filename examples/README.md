@@ -33,3 +33,13 @@ node examples/protocol-rpc.mts
   feature guard that auto-disables a crashing feature after 3 faults in
   60 s, and the sanitized diagnostics bundle the popup reviews before
   copying (canaries prove nothing survives).
+- `feature-host.mts` — the M6 feature host on synthetic capabilities:
+  topological boot order with declared deps, cycle detection at
+  construction, the per-feature kill switch flipping live (dispose +
+  re-init), the `?vexel=off` page-level master switch, and reverse-order
+  disposal.
+- `adapter-google-ai-mode.mts` — the M7 adapter's pure half under plain
+  node: AI-Mode URL detection (`udm=50` / `atvm`), the provenance-carrying
+  selector table (primary vs fallback anchors), and the
+  primary/fallback/missing confidence contract features consume.
+  The DOM-querying half runs in the extension; see `docs/adapters.md`.
