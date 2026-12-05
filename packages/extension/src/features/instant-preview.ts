@@ -1,9 +1,11 @@
+import { t } from '@lingui/core/macro'
+import '../i18n'
 import { marked } from 'marked'
+import { getVexelStores } from '../storage/namespaces'
 import { createLightCodeCardElement, mirrorSemanticTokenStyles } from './code-highlight'
 import {
   pruneCacheEntries,
   THREAD_CACHE_ENABLED_KEY,
-  THREAD_CACHE_STORAGE_KEY,
   isCacheFlagEnabled,
   type CachedTurnSnapshot,
 } from './preview-cache'
@@ -37,9 +39,18 @@ const ALLOWED_TAGS = new Set([
   'A',
 ])
 
-const getConversationCacheKey = (): string | null => {
+/**
+ * BUG-21 (M0.3): the cache key is derived from the CURRENT conversation URL,
+ * never captured once at init — a SPA navigation to another thread must not
+ * save the new exchange under the old key. Exported so the derivation rules
+ * stay pinned by unit tests.
+ */
+export function getConversationCacheKey(href?: string): string | null {
   try {
-    const url = new URL(window.location.href)
+    // Guarded: window.location does not exist in non-browser test DOMs.
+    const raw = href ?? (typeof window !== 'undefined' ? (window.location?.href ?? '') : '')
+    if (!raw) return null
+    const url = new URL(raw)
     if (!url.pathname.startsWith('/search')) return null
     const elids = url.searchParams.get('elids')
     if (elids) return 'elids:' + elids
@@ -255,7 +266,9 @@ export const initInstantThreadCache = (): void => {
     const dot = document.createElement('span')
     dot.className = 'dot'
     const label = document.createElement('span')
-    label.textContent = 'Dernier échange en cache (' + snap.turnCount + ' tours)'
+    // BUG-31 (M0.3): hard-coded French strings go through Lingui like every
+    // other user-facing string.
+    label.textContent = t`Cached last exchange (${snap.turnCount} turns)`
     hdrLeft.append(dot, label)
 
     const hdrActions = document.createElement('div')
@@ -263,11 +276,11 @@ export const initInstantThreadCache = (): void => {
     const pinBtn = document.createElement('button')
     pinBtn.className = 'pill-btn'
     pinBtn.type = 'button'
-    pinBtn.textContent = 'Garder'
+    pinBtn.textContent = t`Keep`
     pinBtn.addEventListener('click', () => {
       previewPinned = !previewPinned
       pinBtn.classList.toggle('active', previewPinned)
-      pinBtn.textContent = previewPinned ? 'Épinglé' : 'Garder'
+      pinBtn.textContent = previewPinned ? t`Pinned` : t`Keep`
     })
 
     const closeBtn = document.createElement('button')
@@ -285,7 +298,7 @@ export const initInstantThreadCache = (): void => {
       'wheel',
       () => {
         userInteracted = true
-        label.textContent = 'Dernier échange en cache (' + snap.turnCount + ' tours) • Lecture'
+        label.textContent = t`Cached last exchange (${snap.turnCount} turns) • Reading`
       },
 
       { passive: true }
@@ -326,34 +339,42 @@ export const initInstantThreadCache = (): void => {
       }
     })
   const saveSnapshot = () => {
+    // BUG-21 (M0.3): recompute the key from the CURRENT url — the thread may
+    // have changed without a page load since init (cross-thread
+    // contamination).
+    const cacheKey = getConversationCacheKey()
+    if (!cacheKey) return
     const extracted = extractLastExchangeMarkdown()
     if (!extracted) return
     void readCacheFlag().then((enabled) => {
       if (!enabled) return
-      try {
-        chrome.storage?.local?.get([THREAD_CACHE_STORAGE_KEY], (res) => {
-          const map = (res?.[THREAD_CACHE_STORAGE_KEY] || {}) as Record<string, CachedTurnSnapshot>
-          map[cacheKey] = { ...extracted, updatedAt: Date.now() }
-          const next = pruneCacheEntries(map, Date.now())
-          chrome.storage?.local?.set({ [THREAD_CACHE_STORAGE_KEY]: next }, () => {
-            // BUG-21-adjacent hygiene (SEC-14): storage quota failures are
-            // surfaced, not swallowed.
-            if (chrome.runtime?.lastError) {
-              console.warn('[Vexel] Thread cache write failed:', chrome.runtime.lastError.message)
-            }
-          })
+      // M3 (milestones/M3.md): the cache map lives in the versioned cache
+      // namespace — locked RMW, byte budget with LRU eviction, and quota
+      // failures degrade to a warning, never throw (M3 acceptance).
+      void getVexelStores()
+        .cache.threadCache.update((map) =>
+          pruneCacheEntries(
+            { ...map, [cacheKey]: { ...extracted, updatedAt: Date.now() } },
+            Date.now()
+          )
+        )
+        .then((res) => {
+          if (!res.ok) {
+            console.warn('[Vexel] Thread cache write not persisted:', res.code)
+          }
         })
-      } catch {}
     })
   }
-  try {
-    chrome.storage?.local?.get([THREAD_CACHE_ENABLED_KEY, THREAD_CACHE_STORAGE_KEY], (res) => {
-      if (!isCacheFlagEnabled(res?.[THREAD_CACHE_ENABLED_KEY])) return
-      const store = (res?.[THREAD_CACHE_STORAGE_KEY] || {}) as Record<string, CachedTurnSnapshot>
-      const snap = store[cacheKey]
-      if (snap && (snap.prompt || snap.answerMarkdown)) mountPreview(snap)
-    })
-  } catch {}
+  void readCacheFlag().then((enabled) => {
+    if (!enabled) return
+    void getVexelStores()
+      .cache.threadCache.get()
+      .then((res) => {
+        if (!res.ok) return
+        const snap = res.value[cacheKey]
+        if (snap && (snap.prompt || snap.answerMarkdown)) mountPreview(snap)
+      })
+  })
   const waitRealTurns = () => {
     if (!document.body) return
     let settleTimer = 0
