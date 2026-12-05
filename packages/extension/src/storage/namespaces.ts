@@ -16,14 +16,14 @@
  * Key names are UNCHANGED — the PRIV-01 storage inventory test and
  * PRIVACY.md stay authoritative.
  */
-import { defaultLockRunner, defineStore, memoryAreaPort, promisifyChromeArea } from './store'
+import { defaultLockRunner, defineStore, memoryAreaPort, promisifyChromeArea } from './store.ts'
 import type {
   KeyLockRunner,
   StorageAreaLike,
   StorageAreaPort,
   StoreDef,
   VersionedStore,
-} from './store'
+} from './store.ts'
 
 export const STORAGE_KEYS = {
   locale: 'vexel:locale',
