@@ -1,10 +1,12 @@
+import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { animate } from 'motion'
+import { getVexelStores } from '../storage/namespaces'
+import { isAiModeConversationUrl } from './ai-mode-url'
+import { BUILTIN_SKILLS } from './builtin-skills'
 import { createLucideIcon } from './icons'
 import { loadConnectedFolderName, pickLocalFolder } from './local-fs'
-
-const ONBOARDED_KEY = 'vexel_onboarded_v1'
 
 const ONBOARDING_CSS = [
   ':host { all: initial; color-scheme: light; }',
@@ -43,7 +45,7 @@ const ONBOARDING_CSS = [
   '.btn-primary:hover { background: #1557b0; }',
 ].join('\n')
 
-export function openOnboardingModal(showToast: (msg: string) => void): void {
+export function openOnboardingModal(showToast: ToastFn): void {
   if (document.getElementById('vexel-onboarding-host')) return
 
   const host = document.createElement('div')
@@ -59,6 +61,11 @@ export function openOnboardingModal(showToast: (msg: string) => void): void {
 
   const card = document.createElement('div')
   card.className = 'card'
+  // BUG-30 (M0.3): the tour is a modal dialog — role, modal state and an
+  // accessible name, plus a focus trap (below) instead of a bare overlay.
+  card.setAttribute('role', 'dialog')
+  card.setAttribute('aria-modal', 'true')
+  card.setAttribute('aria-label', t`Welcome to Vexel`)
 
   const topBar = document.createElement('div')
   topBar.className = 'top-bar'
@@ -112,6 +119,8 @@ export function openOnboardingModal(showToast: (msg: string) => void): void {
   backdrop.appendChild(card)
   shadow.append(styleEl, backdrop)
   document.body.appendChild(host)
+  // BUG-30 (M0.3): the dialog owns focus while it is open.
+  skipBtn.focus()
 
   let step = 0
   let connectedFolderName = ''
@@ -126,7 +135,28 @@ export function openOnboardingModal(showToast: (msg: string) => void): void {
 
   let closing = false
   const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') finishOnboarding()
+    // BUG-30 (M0.3): Escape exits; Tab is trapped inside the dialog so
+    // keyboard users cannot scroll focus into the page behind the modal.
+    if (e.key === 'Escape') {
+      finishOnboarding()
+      return
+    }
+    if (e.key === 'Tab') {
+      const focusables = Array.from(card.querySelectorAll<HTMLElement>('button:not([disabled])'))
+      if (focusables.length === 0) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      const active = (shadow.activeElement ?? document.activeElement) as HTMLElement | null
+      if (e.shiftKey) {
+        if (active === first || !card.contains(active)) {
+          e.preventDefault()
+          last.focus()
+        }
+      } else if (active === last || !card.contains(active)) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
   }
   document.addEventListener('keydown', onKeyDown, true)
   const finishOnboarding = () => {
@@ -134,14 +164,19 @@ export function openOnboardingModal(showToast: (msg: string) => void): void {
     closing = true
     document.removeEventListener('keydown', onKeyDown, true)
     try {
-      chrome.storage?.local?.set({ [ONBOARDED_KEY]: true })
+      // M3: persisted through the versioned settings namespace.
+      void getVexelStores().settings.onboarded.set(true)
     } catch {}
     animate(backdrop, { opacity: 0 }, { duration: 0.16 })
-    animate(card, { opacity: 0, scale: 0.96, y: 8 }, { duration: 0.16 }).finished.then(() => {
+    animate(card, { opacity: 0, scale: 0.96, y: 8 }, { duration: 0.16 })
+    // BUG-30 (M0.3): the modal is torn down on a timer, not on the
+    // animation's `finished` promise — test DOMs and interrupted springs
+    // must never leave a hidden overlay stuck on the page.
+    window.setTimeout(() => {
       host.remove()
       const input = document.querySelector<HTMLElement>('textarea, [contenteditable="true"]')
       input?.focus()
-    })
+    }, 180)
   }
 
   const renderStep = () => {
@@ -170,13 +205,16 @@ export function openOnboardingModal(showToast: (msg: string) => void): void {
 
       const chips = document.createElement('div')
       chips.className = 'demo-chips'
-      const previews: Record<string, string> = {
-        'review-pr': t`Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches.`,
-        'explain-architecture': t`Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams.`,
-        'fix-bug': t`Isolates root cause, reproduces failure mode, and writes a surgical regression test.`,
+      // BUG-30 (M0.3): the demo advertises REAL built-in skills derived from
+      // BUILTIN_SKILLS — the old copy showcased `/explain-architecture` and
+      // `/fix-bug`, which do not exist.
+      const demos = BUILTIN_SKILLS.slice(0, 3)
+      const previews = new Map<string, string>()
+      for (const skill of demos) {
+        previews.set(skill.name, skill.description)
       }
 
-      Object.keys(previews).forEach((skillKey) => {
+      for (const skillKey of previews.keys()) {
         const chip = document.createElement('button')
         chip.type = 'button'
         chip.className = 'demo-chip' + (selectedDemoSkill === skillKey ? ' selected' : '')
@@ -187,15 +225,15 @@ export function openOnboardingModal(showToast: (msg: string) => void): void {
           chips.querySelectorAll('.demo-chip').forEach((c) => c.classList.remove('selected'))
           chip.classList.add('selected')
           animate(chip, { scale: Array(0.95, 1) }, { duration: 0.16 })
-          previewBox.textContent = previews[selectedDemoSkill] || ''
+          previewBox.textContent = previews.get(selectedDemoSkill) || ''
           animate(previewBox, { opacity: Array(0.45, 1) }, { duration: 0.16 })
         })
         chips.appendChild(chip)
-      })
+      }
 
       const previewBox = document.createElement('div')
       previewBox.className = 'demo-preview'
-      previewBox.textContent = previews[selectedDemoSkill] || ''
+      previewBox.textContent = previews.get(selectedDemoSkill) || ''
       sandbox.append(chips, previewBox)
     } else if (step === 1) {
       pill.textContent = t`Step 2 of 3 · Zero-Server Workspace`
@@ -218,7 +256,7 @@ export function openOnboardingModal(showToast: (msg: string) => void): void {
         if (handle) {
           connectedFolderName = handle.name
           const folderName = handle.name
-          showToast(t`Connected folder: ${folderName}`)
+          showToast(t`Connected folder: ${folderName}`, { kind: 'success' })
           renderStep()
         }
       })
@@ -279,19 +317,36 @@ export function openOnboardingModal(showToast: (msg: string) => void): void {
     { type: 'spring', stiffness: 460, damping: 32, mass: 0.75 }
   )
 }
-export function initOnboarding(showToast: (msg: string) => void): (() => void) | undefined {
+/**
+ * BUG-30 (M0.3): the first-run tour opens on AI Mode conversations ONLY —
+ * not on every Google search page. `opts.href` exists for tests; production
+ * reads the live document URL.
+ */
+export function initOnboarding(
+  showToast: ToastFn,
+  opts?: { href?: string }
+): (() => void) | undefined {
+  const href = opts?.href ?? (typeof window !== 'undefined' ? (window.location?.href ?? '') : '')
+  if (!isAiModeConversationUrl(href)) return undefined
   let openTimer: number | undefined
   try {
-    chrome.storage?.local?.get([ONBOARDED_KEY], (res) => {
-      if (!res || !res[ONBOARDED_KEY]) {
-        openTimer = window.setTimeout(() => openOnboardingModal(showToast), 650)
-      }
-    })
+    // M3 (milestones/M3.md): the onboarding flag lives in the versioned
+    // settings namespace (migrated from the v0.3.x raw boolean); quota or
+    // schema failures degrade to "show the tour again", never throw.
+    void getVexelStores()
+      .settings.onboarded.get()
+      .then((res) => {
+        if (res.ok && !res.value) {
+          openTimer = window.setTimeout(() => openOnboardingModal(showToast), 650)
+        }
+      })
   } catch {}
-  // M2 dispose() contract: the modal is element-scoped; cancel a pending open.
-  return openTimer !== undefined
-    ? () => {
-        window.clearTimeout(openTimer)
-      }
-    : undefined
+  // M2 dispose() contract: the modal is element-scoped; cancel a pending
+  // open. The storage read resolves asynchronously, so the canceller is
+  // unconditional and tolerates the timer not being scheduled yet.
+  return () => {
+    if (openTimer !== undefined) {
+      window.clearTimeout(openTimer)
+    }
+  }
 }
