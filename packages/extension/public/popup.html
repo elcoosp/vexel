@@ -128,6 +128,18 @@
       .pair-row.visible {
         display: flex;
       }
+      .pair-status {
+        flex: 1;
+        min-width: 0;
+        font-size: 10px;
+        color: #c5221f;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .pair-status.ok {
+        color: #188038;
+      }
       .pair-input {
         flex: 1;
         min-width: 0;
@@ -347,14 +359,20 @@
       </div>
       <div class="pair-row" id="pair-row">
         <input
-          type="password"
+          type="text"
           class="pair-input"
           id="pair-input"
           autocomplete="off"
           spellcheck="false"
-          aria-label="Bridge pairing token"
+          maxlength="12"
+          placeholder="XXXX-XXXX"
+          aria-label="Bridge pairing code"
         />
         <button type="button" class="pair-btn" id="pair-btn">Pair</button>
+      </div>
+      <div class="pair-row" id="pair-forget-row">
+        <button type="button" class="pair-btn" id="forget-btn">Forget bridge</button>
+        <span class="pair-status" id="pair-status" role="status"></span>
       </div>
       <div class="cache-row">
         <label class="cache-label" for="cache-toggle">
