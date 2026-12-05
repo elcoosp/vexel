@@ -5,6 +5,12 @@ import {
   type CatalogRequest,
   type RpcHandlerMap,
 } from '@vexel/protocol'
+import {
+  loadBridgeAuth,
+  loadLegacyBridgeToken,
+  signedBridgeHeaders,
+  type BridgeAuth,
+} from './bridge/auth'
 import { getSettingsController } from './settings/store'
 
 console.log('[Vexel Background] Service worker started')
@@ -13,31 +19,63 @@ const ALT_HOST = ['http://', 'localhost', ':49152'].join('')
 const BASES = [LOCAL_HOST, ALT_HOST]
 
 /**
- * M0.1 (milestones/M0.md, SEC-04): the bridge credential is real now. The
- * user pairs once by pasting the token printed by the bridge into the popup;
- * it is stored in `chrome.storage.local` (extension origin, not page
- * storage) and every bridge call sends `Authorization: Bearer <secret>`.
+ * M15 (milestones/M15.md): the bearer shim is replaced by HMAC-signed
+ * requests. The popup pairs once with the code the bridge prints; the
+ * signing key `{keyId, secret, createdAt}` lives in chrome.storage.local
+ * (extension origin) and EVERY /v1 call carries
+ * `X-Vexel-{Key-Id,Timestamp,Nonce,Signature}` over
+ * `method\nurl\nsha256(body)\nts\nnonce`. The M0.1 bearer token stays
+ * supported only against the legacy v1 paths for the one-minor window.
  */
-const BRIDGE_TOKEN_STORAGE_KEY = 'bridgeToken'
-let bridgeToken = ''
+let bridgeAuth: BridgeAuth | null = null
+let legacyBridgeToken = ''
 try {
-  chrome.storage?.local?.get([BRIDGE_TOKEN_STORAGE_KEY], (items) => {
-    const value = items?.[BRIDGE_TOKEN_STORAGE_KEY]
-    bridgeToken = typeof value === 'string' ? value : ''
+  void loadBridgeAuth().then((auth) => {
+    bridgeAuth = auth
+  })
+  void loadLegacyBridgeToken().then((token) => {
+    legacyBridgeToken = token
   })
   chrome.storage?.onChanged?.addListener((changes, areaName) => {
-    if (areaName === 'local' && BRIDGE_TOKEN_STORAGE_KEY in changes) {
-      const next = changes[BRIDGE_TOKEN_STORAGE_KEY]?.newValue
-      bridgeToken = typeof next === 'string' ? next : ''
+    if (areaName !== 'local') return
+    if ('bridgeAuth' in changes) {
+      const next = changes.bridgeAuth?.newValue as Partial<BridgeAuth> | undefined
+      bridgeAuth =
+        next && typeof next === 'object' && typeof next.keyId === 'string'
+          ? { keyId: next.keyId, secret: next.secret ?? '', createdAt: Number(next.createdAt) || 0 }
+          : null
+    }
+    if ('bridgeToken' in changes) {
+      const next = changes.bridgeToken?.newValue
+      legacyBridgeToken = typeof next === 'string' ? next : ''
     }
   })
 } catch {
-  // PAT-04 (M5): storage may be unavailable at SW cold start; the token is
+  // PAT-04 (M5): storage may be unavailable at SW cold start; the keys are
   // re-read by the onChanged listener once storage comes up.
 }
 
-function bridgeHeaders(): Record<string, string> {
-  return bridgeToken ? { Authorization: 'Bearer ' + bridgeToken } : {}
+/**
+ * M14: every bridge call goes to the versioned /v1 API. Legacy paths are
+ * kept for the bearer-shim fallback (one minor, M14/M15).
+ */
+const ENDPOINTS = {
+  'skills.list': { v1: '/v1/skills', legacy: '/skills' },
+  'skills.search': { v1: '/v1/skills/search', legacy: '/skills/search' },
+  'skills.install': { v1: '/v1/skills/install', legacy: '/skills/install' },
+  'skills.remove': { v1: '/v1/skills/remove', legacy: '/skills/remove' },
+  'fs.browse': { v1: '/v1/fs/browse', legacy: '/browse' },
+  'fs.read': { v1: '/v1/fs/file', legacy: '/file' },
+  'fs.write': { v1: '/v1/fs/write', legacy: '/write-file' },
+  'fs.pack': { v1: '/v1/fs/pack', legacy: '/pack-folder' },
+  'git.diff': { v1: '/v1/git/diff', legacy: '/git-diff' },
+  'format.code': { v1: '/v1/format', legacy: '/format' },
+} as const
+
+type BridgeEndpoint = keyof typeof ENDPOINTS
+
+function legacyHeaders(): Record<string, string> {
+  return legacyBridgeToken ? { Authorization: 'Bearer ' + legacyBridgeToken } : {}
 }
 
 /**
@@ -45,18 +83,31 @@ function bridgeHeaders(): Record<string, string> {
  * through the typed @vexel/protocol router, which verifies the sender id and
  * origin (SEC-13), validates payloads against the catalogue schemas (PAT-05)
  * and enforces per-method size caps before a handler ever runs.
+ *
+ * M15: GET-style calls are signed (or bearer-fallback on legacy paths);
+ * failures surface as BRIDGE_DOWN on the rpc wire.
  */
-async function fetchBridgeEndpoint(endpoint: string) {
+async function fetchBridgeEndpoint(endpoint: BridgeEndpoint, query = '') {
   let lastError = 'Unknown'
   for (const base of BASES) {
     try {
       const controller = new AbortController()
       const id = setTimeout(() => controller.abort(), 5000)
-      const res = await fetch(base + endpoint, {
-        signal: controller.signal,
-        cache: 'no-store',
-        headers: bridgeHeaders(),
-      })
+      let res: Response
+      if (bridgeAuth) {
+        const rawUrl = ENDPOINTS[endpoint].v1 + query
+        res = await fetch(base + rawUrl, {
+          signal: controller.signal,
+          cache: 'no-store',
+          headers: await signedBridgeHeaders(bridgeAuth, 'GET', rawUrl),
+        })
+      } else {
+        res = await fetch(base + ENDPOINTS[endpoint].legacy + query, {
+          signal: controller.signal,
+          cache: 'no-store',
+          headers: legacyHeaders(),
+        })
+      }
       clearTimeout(id)
       if (!res.ok) throw new Error('HTTP ' + res.status)
       const data = await res.json()
@@ -69,25 +120,42 @@ async function fetchBridgeEndpoint(endpoint: string) {
 }
 
 /** GET-style bridge proxy: failures surface as BRIDGE_DOWN on the rpc wire. */
-async function fetchBridgeData(endpoint: string): Promise<unknown> {
-  const res = await fetchBridgeEndpoint(endpoint)
+async function fetchBridgeData(endpoint: BridgeEndpoint, query = ''): Promise<unknown> {
+  const res = await fetchBridgeEndpoint(endpoint, query)
   if (!res.ok) throw new RpcHandlerError('BRIDGE_DOWN', res.error ?? 'Bridge unreachable')
   return (res as { data?: unknown }).data
 }
 
 /** POST-style bridge proxy: the bridge's JSON body is the rpc data payload. */
-async function postBridgeData(path: string, body: unknown, timeoutMs: number): Promise<unknown> {
-  try {
-    const res = await fetch(LOCAL_HOST + path, {
-      method: 'POST',
-      signal: AbortSignal.timeout(timeoutMs),
-      headers: { 'Content-Type': 'application/json', ...bridgeHeaders() },
-      body: JSON.stringify(body),
-    })
-    return await res.json()
-  } catch (err: unknown) {
-    throw new RpcHandlerError('BRIDGE_DOWN', String(err))
+async function postBridgeData(
+  endpoint: BridgeEndpoint,
+  body: unknown,
+  timeoutMs: number
+): Promise<unknown> {
+  const rawBody = JSON.stringify(body)
+  for (const base of BASES) {
+    try {
+      const rawUrl = (bridgeAuth ? ENDPOINTS[endpoint].v1 : ENDPOINTS[endpoint].legacy) + ''
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+      if (bridgeAuth) {
+        Object.assign(headers, await signedBridgeHeaders(bridgeAuth, 'POST', rawUrl, rawBody))
+      } else {
+        Object.assign(headers, legacyHeaders())
+      }
+      const res = await fetch(base + rawUrl, {
+        method: 'POST',
+        signal: AbortSignal.timeout(timeoutMs),
+        headers,
+        body: rawBody,
+      })
+      return await res.json()
+    } catch (err: unknown) {
+      if (base === BASES[BASES.length - 1]) {
+        throw new RpcHandlerError('BRIDGE_DOWN', String(err))
+      }
+    }
   }
+  throw new RpcHandlerError('BRIDGE_DOWN', 'Bridge unreachable')
 }
 
 const CAPABILITIES = [
@@ -108,27 +176,28 @@ const CAPABILITIES = [
 ]
 
 const handlers: RpcHandlerMap = {
-  'skills.list': () => fetchBridgeData('/skills'),
+  'skills.list': () => fetchBridgeData('skills.list'),
   'skills.search': ({ query }: CatalogRequest<'skills.search'>) =>
-    fetchBridgeData('/skills/search?q=' + encodeURIComponent(query)),
+    fetchBridgeData('skills.search', '?q=' + encodeURIComponent(query)),
   'skills.install': ({ repo, name }: CatalogRequest<'skills.install'>) =>
-    postBridgeData('/skills/install', { repo, name }, 65000),
+    postBridgeData('skills.install', { repo, name }, 65000),
   'skills.remove': ({ id, dir }: CatalogRequest<'skills.remove'>) =>
-    postBridgeData('/skills/remove', { id, dir }, 35000),
+    postBridgeData('skills.remove', { id, dir }, 35000),
   'fs.browse': ({ dir, query }: CatalogRequest<'fs.browse'>) =>
     fetchBridgeData(
-      '/browse?dir=' + encodeURIComponent(dir) + '&q=' + encodeURIComponent(query ?? '')
+      'fs.browse',
+      '?dir=' + encodeURIComponent(dir) + '&q=' + encodeURIComponent(query ?? '')
     ),
   'fs.read': ({ relPath }: CatalogRequest<'fs.read'>) =>
-    fetchBridgeData('/file?path=' + encodeURIComponent(relPath)),
+    fetchBridgeData('fs.read', '?path=' + encodeURIComponent(relPath)),
   'fs.write': ({ relPath, content }: CatalogRequest<'fs.write'>) =>
-    postBridgeData('/write-file', { relPath, content }, 8000),
+    postBridgeData('fs.write', { relPath, content }, 8000),
   'fs.pack': ({ relPath }: CatalogRequest<'fs.pack'>) =>
-    fetchBridgeData('/pack-folder?path=' + encodeURIComponent(relPath)),
+    fetchBridgeData('fs.pack', '?path=' + encodeURIComponent(relPath)),
   'git.diff': ({ dir }: CatalogRequest<'git.diff'>) =>
-    fetchBridgeData('/git-diff?dir=' + encodeURIComponent(dir)),
+    fetchBridgeData('git.diff', '?dir=' + encodeURIComponent(dir)),
   'format.code': ({ code, lang, filename }: CatalogRequest<'format.code'>) =>
-    postBridgeData('/format', { code, lang, filename }, 9000),
+    postBridgeData('format.code', { code, lang, filename }, 9000),
   'bridge.health': () => ({ ok: true, version: PROTOCOL_VERSION, capabilities: CAPABILITIES }),
   /**
    * M4 (milestones/M4.md): the `settings.get/set` handlers deferred by the
