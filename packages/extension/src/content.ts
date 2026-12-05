@@ -1,36 +1,26 @@
 import { t } from '@lingui/core/macro'
 import { initLocaleSync } from './i18n'
 import { animate } from 'motion'
-import { onContextInvalidated } from '@vexel/protocol'
-import { initOnboarding } from './features/onboarding'
-import { initCodeSave } from './features/code-save'
-import { initCodeRepair } from './features/code-repair'
-import { initDomBooster } from './features/dom-booster'
-import {
-  getProjectedInputLength,
-  interceptLargePaste,
-  resolvePromptInput,
-} from './features/file-upload'
-import { getSettingsSnapshot, initLiveSettings, subscribeToSettings } from './settings/store'
+import { onContextInvalidated, rpc } from '@vexel/protocol'
+import { getSettingsController, initLiveSettings } from './settings/store'
 import { getVexelStores } from './storage/namespaces'
 import { createLogger } from './logging/logger'
-import { createFeatureGuard } from './logging/guard'
 import { createHealthMirror } from './logging/health'
 import { showToast } from './features/toast'
-import { initCommandPalette } from './features/palette'
-import { initThreadTools } from './features/thread-tools'
+import { createFeatureHost, type FeatureContext } from './features/host'
+import { VEXEL_FEATURES } from './features/registry'
+import { createGoogleAiModeAdapter, setActiveAdapter } from './adapters/google-ai-mode/index'
 import { UI_COLORS, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './features/ui-tokens'
 
 /**
- * M2 (milestones/M2.md): features own a dispose() contract. Every init
- * returns a teardown (or undefined when it owns nothing global) and the
- * content runtime tears the page down exactly once when the rpc client
- * reports CONTEXT_INVALIDATED (BUG-23: an orphaned content script after an
- * extension update).
+ * M6 (milestones/M6.md): content.ts is the thin content shell — it builds
+ * the FeatureContext services, boots the feature host over the VEXEL_FEATURES
+ * registry and owns exactly two runtime concerns: the M5 health mirror and
+ * the M2 reload notice. Which features run, in which order, behind which
+ * kill switches, lives in features/registry.ts and features/host.ts (M6
+ * acceptance: "content.ts contains no feature-specific logic").
  */
-type FeatureDispose = (() => void) | undefined
 
-let contextInvalidated = false
 let reloadNoticeShown = false
 
 function showReloadNotice(): void {
@@ -68,43 +58,6 @@ function showReloadNotice(): void {
   )
 }
 
-function disposeAllFeatures(disposers: FeatureDispose[]): void {
-  if (contextInvalidated) return
-  contextInvalidated = true
-  for (const dispose of disposers) {
-    if (!dispose) continue
-    try {
-      dispose()
-    } catch {
-      // Teardown of one feature must never block the others.
-    }
-  }
-}
-
-function initAutoFilePaste(): FeatureDispose {
-  // BUG-05d (M0.3): the paste is prevented only AFTER an attachment surface
-  // verifiably accepted the file. Otherwise the paste flows through and the
-  // user's text is never lost.
-  const onPaste = (e: ClipboardEvent): void => {
-    const promptInput = resolvePromptInput(e.target as HTMLElement | null)
-    if (!promptInput) return
-    const pasted = e.clipboardData?.getData('text/plain') || ''
-    if (!pasted) return
-    // M4: the threshold is the `input.pasteThreshold` setting (default: the
-    // historical MAX_SAFE_LENGTH = 8000) — read live on every paste.
-    const threshold = getSettingsSnapshot().input.pasteThreshold
-    if (getProjectedInputLength(promptInput, pasted) > threshold) {
-      if (interceptLargePaste(promptInput, pasted, showToast) === 'attached') {
-        e.preventDefault()
-        e.stopPropagation()
-      }
-    }
-  }
-  document.addEventListener('paste', onPaste, true)
-  return () => {
-    document.removeEventListener('paste', onPaste, true)
-  }
-}
 const scheduleBackground = (fn: () => void): void => {
   const sched = (
     globalThis as unknown as {
@@ -120,46 +73,55 @@ const scheduleBackground = (fn: () => void): void => {
   }
 }
 
-let bootDisposers: FeatureDispose[] = []
-
 /**
- * M5 (milestones/M5.md): every feature boots behind an error boundary — a
- * throw in one init logs (once per signature, English developer logs) and
- * degrades that feature while the others keep working. The logger's level
- * comes from `advanced.debugLogging`; the health mirror publishes the
- * degraded state + redacted log tail for the popup indicator.
+ * M5 (milestones/M5.md): the structured logger + health mirror publish the
+ * degraded state for the popup indicator; the logger's level comes from
+ * `advanced.debugLogging`.
  */
 const logger = createLogger({
-  getLevel: () => (getSettingsSnapshot().advanced.debugLogging ? 'debug' : 'warn'),
+  getLevel: () => (getSettingsController().snapshot().advanced.debugLogging ? 'debug' : 'warn'),
 })
-const guard = createFeatureGuard({ logger })
 
 /**
- * M4 live propagation: the repair feature is the one whose lifecycle is
- * settings-driven — toggling `repair.enabled` disposes/re-inits it
- * mid-session; `repair.scanIntervalMs` and `repair.autoFormat` are read
- * inside the feature on every use.
+ * M6 (milestones/M6.md): the FeatureContext services — `settings`, `log`,
+ * `rpc`, `adapter`, `scheduler`, `ui`. The `adapter` slot is filled by the
+ * M7 site adapter (adapters/google-ai-mode); until one registers, features
+ * fall back to generic DOM behavior.
  */
-let repairDispose: FeatureDispose = undefined
+// M7 (milestones/M7.md): the google-ai-mode adapter is the ONLY code that
+// knows the site DOM. It backs the feature `when` predicates (AI-Mode-only
+// activation) and the health mirror reads its anchor report.
+const adapter = createGoogleAiModeAdapter()
+setActiveAdapter(adapter)
 
-function applyRepairEnabled(enabled: boolean): void {
-  if (!enabled && repairDispose) {
-    repairDispose()
-    repairDispose = undefined
-  } else if (enabled && !repairDispose && !contextInvalidated) {
-    repairDispose = guard.runInit('code-repair', () => initCodeRepair(showToast))
-  }
+const ctx: FeatureContext = {
+  settings: getSettingsController(),
+  log: logger,
+  rpc,
+  adapter,
+  scheduler: scheduleBackground,
+  ui: { showToast },
 }
 
+const host = createFeatureHost({
+  features: VEXEL_FEATURES,
+  ctx,
+  url: () => (typeof window !== 'undefined' ? (window.location?.href ?? '') : ''),
+})
+
+/**
+ * M2 (milestones/M2.md): on CONTEXT_INVALIDATED the host disposes every
+ * booted feature in reverse order (BUG-23: no orphaned content script) and
+ * the M5 health mirror stops mirroring.
+ */
+let activeHealthMirror: ReturnType<typeof createHealthMirror> | null = null
+
 onContextInvalidated(() => {
-  disposeAllFeatures(bootDisposers)
-  if (repairDispose) {
-    try {
-      repairDispose()
-    } catch {
-      // Teardown must never block the reload notice.
-    }
-    repairDispose = undefined
+  host.dispose()
+  adapter.dispose()
+  if (activeHealthMirror) {
+    activeHealthMirror.dispose()
+    activeHealthMirror = null
   }
   showReloadNotice()
 })
@@ -171,30 +133,14 @@ if (window === window.top) {
   initLiveSettings()
   // M5: publish degraded features + crash counters + the redacted log tail
   // so the popup can show "N features degraded" and copy diagnostics.
-  const healthMirror = createHealthMirror({
+  activeHealthMirror = createHealthMirror({
     logger,
-    guard,
+    guard: host.guard,
     area: getVexelStores().areas.local,
   })
-  bootDisposers.push(() => healthMirror.dispose())
-  bootDisposers.push(guard.runInit('dom-booster', () => initDomBooster()))
-  const bootUi = () => {
-    bootDisposers.push(guard.runInit('paste', () => initAutoFilePaste()))
-    bootDisposers.push(guard.runInit('palette', () => initCommandPalette(showToast)))
-    scheduleBackground(() => {
-      bootDisposers.push(guard.runInit('thread-tools', () => initThreadTools(showToast)))
-      // M4: repair starts only when enabled; the subscription flips it live.
-      subscribeToSettings((next, prev) => {
-        if (next.repair.enabled !== prev.repair.enabled) applyRepairEnabled(next.repair.enabled)
-      })
-      applyRepairEnabled(getSettingsSnapshot().repair.enabled)
-      bootDisposers.push(guard.runInit('code-save', () => initCodeSave(showToast)))
-      bootDisposers.push(guard.runInit('onboarding', () => initOnboarding(showToast)))
-    })
-  }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootUi, { once: true })
+    document.addEventListener('DOMContentLoaded', () => host.boot(), { once: true })
   } else {
-    bootUi()
+    host.boot()
   }
 }
