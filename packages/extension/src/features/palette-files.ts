@@ -80,12 +80,17 @@ export function saveRecentFiles(entries: RecentFileEntry[]): void {
           console.warn('[Vexel] Recent files not persisted:', res.code)
         }
       })
-  } catch {}
+  } catch {
+    // PAT-04 (M5): storage may be unavailable (tests, restricted profiles);
+    // the in-memory mirror stays authoritative for this session.
+  }
 }
 
 export function clearRecentFilesStorage(): void {
   recentCache = []
   try {
     void getVexelStores().recents.recentFiles.set([])
-  } catch {}
+  } catch {
+    // PAT-04 (M5): best-effort clear — the in-memory list is already empty.
+  }
 }
