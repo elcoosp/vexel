@@ -11,9 +11,6 @@ import {
 
 describe('i18n browser auto-detection & live sync', () => {
   afterEach(() => {
-    try {
-      localStorage.removeItem(LOCALE_STORAGE_KEY)
-    } catch {}
     delete (globalThis as Record<string, unknown>).chrome
     setLocale('en')
   })
@@ -61,5 +58,40 @@ describe('i18n browser auto-detection & live sync', () => {
     listener?.({ [LOCALE_STORAGE_KEY]: { newValue: undefined } }, 'local')
     expect(i18n.locale).toBe('en')
     expect(seen).toEqual(['fr', 'en'])
+  })
+
+  it('PRIV-02: hydrates the stored override from chrome.storage.local and never touches page storage', () => {
+    // detectLocale has no synchronous page-storage branch left: without a
+    // stored override it is exactly the browser locale (PRIV-02).
+    expect(detectLocale()).toBe(detectBrowserLocale())
+
+    let listener: ((changes: Record<string, { newValue?: unknown }>, area: string) => void) | null =
+      null
+    const store: Record<string, unknown> = { [LOCALE_STORAGE_KEY]: 'de' }
+    ;(globalThis as Record<string, unknown>).chrome = {
+      i18n: { getUILanguage: () => 'en-US' },
+      storage: {
+        local: {
+          get: (keys: string | string[], cb: (items: Record<string, unknown>) => void) => {
+            const want = Array.isArray(keys) ? keys : [keys]
+            const out: Record<string, unknown> = {}
+            for (const k of want) if (k in store) out[k] = store[k]
+            cb(out)
+          },
+        },
+        onChanged: {
+          addListener: (fn: typeof listener) => {
+            listener = fn
+          },
+        },
+      },
+    }
+    const seen: string[] = []
+    initLocaleSync((loc) => seen.push(loc))
+    // The stored override is applied asynchronously and wins over the
+    // browser locale.
+    expect(seen).toEqual(['de'])
+    expect(i18n.locale).toBe('de')
+    expect(listener).not.toBeNull()
   })
 })
