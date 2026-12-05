@@ -402,7 +402,7 @@ export function extractLastExchangeMarkdown(): LastExchangeSnapshot | null {
   }
 }
 
-export function initThreadTools(_showToast?: (msg: string) => void): void {
+export function initThreadTools(_showToast?: (msg: string) => void): (() => void) | undefined {
   if (document.getElementById('vexel-toc-host')) return
   const host = document.createElement('div')
   host.id = 'vexel-toc-host'
@@ -603,33 +603,27 @@ export function initThreadTools(_showToast?: (msg: string) => void): void {
     })
   }
   let scrollTicking = false
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (scrollTicking) return
-      scrollTicking = true
-      window.requestAnimationFrame(() => {
-        updateCurrentTurn(false)
-        scrollTicking = false
-      })
-    },
-    { passive: true }
-  )
+  const handleTocScroll = () => {
+    if (scrollTicking) return
+    scrollTicking = true
+    window.requestAnimationFrame(() => {
+      updateCurrentTurn(false)
+      scrollTicking = false
+    })
+  }
+  window.addEventListener('scroll', handleTocScroll, { passive: true })
   let railResizeRaf = 0
-  window.addEventListener(
-    'resize',
-    () => {
-      if (!rail.classList.contains('visible') || railResizeRaf) return
-      railResizeRaf = window.requestAnimationFrame(() => {
-        railResizeRaf = 0
-        const isOverflow = railScroll.scrollHeight > railScroll.clientHeight
-        rail.classList.toggle('overflowing', isOverflow)
-        railScroll.classList.toggle('overflowing', isOverflow)
-        syncThumb()
-      })
-    },
-    { passive: true }
-  )
+  const handleTocResize = () => {
+    if (!rail.classList.contains('visible') || railResizeRaf) return
+    railResizeRaf = window.requestAnimationFrame(() => {
+      railResizeRaf = 0
+      const isOverflow = railScroll.scrollHeight > railScroll.clientHeight
+      rail.classList.toggle('overflowing', isOverflow)
+      railScroll.classList.toggle('overflowing', isOverflow)
+      syncThumb()
+    })
+  }
+  window.addEventListener('resize', handleTocResize, { passive: true })
   let tocTimer: number | undefined
   const burstTimers = new Set<number>()
   const scheduleToc = (delay = 180) => {
@@ -650,44 +644,53 @@ export function initThreadTools(_showToast?: (msg: string) => void): void {
     }
   }
   // Instant sync right after sending a message (Enter or Send button click)
-  document.addEventListener(
-    'keydown',
-    (ev: KeyboardEvent) => {
-      if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) {
-        scheduleSyncBurst(Array(120, 500, 1300, 2600))
-      }
-    },
-    true
+  const handleTocKeydown = (ev: KeyboardEvent): void => {
+    if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) {
+      scheduleSyncBurst(Array(120, 500, 1300, 2600))
+    }
+  }
+  document.addEventListener('keydown', handleTocKeydown, true)
+  const handleTocClick = (ev: MouseEvent): void => {
+    const target = ev.target as HTMLElement | null
+    if (
+      target?.closest(
+        '[data-xid="aim-mars-input-plate"] button, form button, [aria-label*="Envoyer"], [aria-label*="Send"]'
+      )
+    ) {
+      scheduleSyncBurst(Array(150, 550, 1400, 2700))
+    }
+  }
+  document.addEventListener('click', handleTocClick, true)
+  const handleTocCvStateChange = (ev: Event): void => {
+    const target = ev.target as HTMLElement | null
+    if (target && target.getAttribute('data-scope-id') === 'turn') scheduleToc(120)
+  }
+  document.addEventListener('contentvisibilityautostatechange', handleTocCvStateChange, true)
+  const navTarget = (window as unknown as { navigation?: EventTarget }).navigation
+  const handleTocNavigateSuccess = (): void => scheduleToc(250)
+  navTarget?.addEventListener('navigatesuccess', handleTocNavigateSuccess)
+  const handleTocPopstate = (): void => scheduleToc(200)
+  window.addEventListener('popstate', handleTocPopstate)
+  const handleTocLoad = (): void => scheduleToc(200)
+  window.addEventListener('load', handleTocLoad, { once: true })
+  const refreshTimers = Array(
+    window.setTimeout(() => refreshToc(), 800),
+    window.setTimeout(() => refreshToc(), 2200)
   )
-  document.addEventListener(
-    'click',
-    (ev: MouseEvent) => {
-      const target = ev.target as HTMLElement | null
-      if (
-        target?.closest(
-          '[data-xid="aim-mars-input-plate"] button, form button, [aria-label*="Envoyer"], [aria-label*="Send"]'
-        )
-      ) {
-        scheduleSyncBurst(Array(150, 550, 1400, 2700))
-      }
-    },
-    true
-  )
-  document.addEventListener(
-    'contentvisibilityautostatechange',
-    (ev: Event) => {
-      const target = ev.target as HTMLElement | null
-      if (target && target.getAttribute('data-scope-id') === 'turn') scheduleToc(120)
-    },
-    true
-  )
-  ;(window as unknown as { navigation?: EventTarget }).navigation?.addEventListener(
-    'navigatesuccess',
-    () => scheduleToc(250)
-  )
-  window.addEventListener('popstate', () => scheduleToc(200))
-  window.addEventListener('load', () => scheduleToc(200), { once: true })
-  window.setTimeout(() => refreshToc(), 800)
-  window.setTimeout(() => refreshToc(), 2200)
   scheduleToc(100)
+  // M2 dispose() contract: drop every global toc wiring and timer.
+  return () => {
+    window.removeEventListener('scroll', handleTocScroll)
+    window.removeEventListener('resize', handleTocResize)
+    document.removeEventListener('keydown', handleTocKeydown, true)
+    document.removeEventListener('click', handleTocClick, true)
+    document.removeEventListener('contentvisibilityautostatechange', handleTocCvStateChange, true)
+    navTarget?.removeEventListener('navigatesuccess', handleTocNavigateSuccess)
+    window.removeEventListener('popstate', handleTocPopstate)
+    window.removeEventListener('load', handleTocLoad)
+    if (tocTimer) window.clearTimeout(tocTimer)
+    for (const id of burstTimers) window.clearTimeout(id)
+    for (const id of refreshTimers) window.clearTimeout(id)
+    rail.remove()
+  }
 }
