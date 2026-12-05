@@ -21,9 +21,12 @@ vexel/
 │   │   │   ├── i18n.ts             # Lingui runtime setup & live locale hot-swap
 │   │   │   ├── storage/            # M3 versioned storage facade (defineStore, namespaces, quotas, locks)
 │   │   │   ├── settings/           # M4 typed settings schema + live controller (defaults, patch/import validation, managed overlay)
+│   │   │   ├── adapters/           # M7 SiteAdapter layer: types.ts contract + google-ai-mode (selectors.ts provenance table, detect/composer/turns/health) — the ONLY site-DOM-aware code
 │   │   │   ├── logging/            # M5 structured logging (redacting ring buffer), feature guard, diagnostics bundle, health mirror
 │   │   │   ├── locales/            # Compiled & source .po message catalogs
 │   │   │   └── features/
+│   │   │       ├── host.ts             # M6 FeatureHost: topo boot, reverse dispose, kill switches (?vexel=off, features.* settings)
+│   │   │       ├── registry.ts         # M6 VEXEL_FEATURES: the registered capabilities (paste, palette, repair, save, virtualization, export, preview, onboarding, recents)
 │   │   │       ├── code-repair.ts      # Truncated code reassembly, heredoc/heading recovery, FollowUp renderer
 │   │   │       ├── code-highlight.ts   # Zero-dependency tokenizer & structural indentation reconstructor
 │   │   │       ├── code-save.ts        # One-click "Save to file" popover & filename inference
