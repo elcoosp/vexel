@@ -6,7 +6,7 @@ import {
   type RpcHandlerMap,
 } from '@vexel/protocol'
 
-console.log('[Vexel Background] Service Worker demarre')
+console.log('[Vexel Background] Service worker started')
 const LOCAL_HOST = ['http://', '127.0.0.1', ':49152'].join('')
 const ALT_HOST = ['http://', 'localhost', ':49152'].join('')
 const BASES = [LOCAL_HOST, ALT_HOST]
@@ -43,7 +43,7 @@ function bridgeHeaders(): Record<string, string> {
  * and enforces per-method size caps before a handler ever runs.
  */
 async function fetchBridgeEndpoint(endpoint: string) {
-  let lastError = 'Inconnu'
+  let lastError = 'Unknown'
   for (const base of BASES) {
     try {
       const controller = new AbortController()
