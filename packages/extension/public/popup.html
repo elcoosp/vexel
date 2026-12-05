@@ -363,6 +363,48 @@
         </label>
         <button type="button" class="cache-clear" id="cache-clear">Clear cached threads</button>
       </div>
+      <!-- M6 kill switches: the popup toggles write the features.* settings;
+           the feature host disposes the feature in open AI Mode tabs live. -->
+      <details class="diag-details" id="features-details">
+        <summary class="cache-label">Features</summary>
+        <div class="cache-row feature-toggle-row">
+          <label class="cache-label" for="feature-paste"
+            ><input type="checkbox" id="feature-paste" data-feature="paste" /><span
+              >Paste interception</span
+            ></label
+          >
+          <label class="cache-label" for="feature-palette"
+            ><input type="checkbox" id="feature-palette" data-feature="palette" /><span
+              >Command palette</span
+            ></label
+          >
+          <label class="cache-label" for="feature-codeSave"
+            ><input type="checkbox" id="feature-codeSave" data-feature="codeSave" /><span
+              >Save code to file</span
+            ></label
+          >
+          <label class="cache-label" for="feature-export"
+            ><input type="checkbox" id="feature-export" data-feature="export" /><span
+              >Thread export &amp; TOC</span
+            ></label
+          >
+          <label class="cache-label" for="feature-preview"
+            ><input type="checkbox" id="feature-preview" data-feature="preview" /><span
+              >Instant preview cache</span
+            ></label
+          >
+          <label class="cache-label" for="feature-onboarding"
+            ><input type="checkbox" id="feature-onboarding" data-feature="onboarding" /><span
+              >First-run onboarding</span
+            ></label
+          >
+          <label class="cache-label" for="feature-recents"
+            ><input type="checkbox" id="feature-recents" data-feature="recents" /><span
+              >Recent files cache</span
+            ></label
+          >
+        </div>
+      </details>
       <div class="cache-row" id="health-row">
         <span class="cache-label" id="health-line" role="status">All systems normal</span>
         <button type="button" class="cache-clear" id="diag-copy">Copy diagnostics</button>
