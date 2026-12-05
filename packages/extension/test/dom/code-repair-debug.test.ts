@@ -32,6 +32,7 @@ describe('debug feature — 1-click repair debug download', () => {
   it('renders a debug download button on the pill of a repaired card', async () => {
     ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
           cb({
             ok: true,
@@ -84,6 +85,7 @@ describe('debug feature — 1-click repair debug download', () => {
   it('clicking the debug button downloads a self-contained HTML report with metadata + pre/post HTML', async () => {
     ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
           cb({
             ok: true,
