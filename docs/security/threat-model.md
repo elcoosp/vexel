@@ -59,6 +59,7 @@ and continuously by `packages/bridge/test/security.unit.test.ts`.
 | T-010 | Denial of service | B1 | The payload itself: eager boot work on every matched Google page burns main-thread budget on attacker-shaped pages. The M11 loader gates everything behind AI-Mode URLs (0 nodes, 0 listeners, ≤ 3 kB elsewhere). | M11 | packages/extension/test/unit/content-bundle-diet.test.ts |
 | T-011 | Information disclosure | B6 | Extension code opens egress beyond the loopback allowlist. | M0 | packages/extension/test/unit/no-network-egress.test.ts |
 | T-012 | Elevation of privilege | B7 | Skill installation executes remote/unpinned code at install time. | M0 | packages/bridge/test/m0-4-skills.unit.test.ts |
+| T-013 | Spoofing | B4 | A loopback request that never paired — or was replayed, edited after signing, stamped outside the 30 s skew window, or signed with a foreign/expired key — reaches the /v1 bridge API. HMAC-signed requests (30 s skew, 10k-nonce replay cache, 30-day rotation, one-time pairing code) fail closed. | M15 | packages/bridge/test/pairing-auth.unit.test.ts |
 
 ## 5. AI output as untrusted input (the standing rule)
 
