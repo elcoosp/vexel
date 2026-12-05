@@ -2,13 +2,9 @@ import { t } from '@lingui/core/macro'
 import '../i18n'
 import { marked } from 'marked'
 import { getVexelStores } from '../storage/namespaces'
+import { getSettingsSnapshot } from '../settings/store'
 import { createLightCodeCardElement, mirrorSemanticTokenStyles } from './code-highlight'
-import {
-  pruneCacheEntries,
-  THREAD_CACHE_ENABLED_KEY,
-  isCacheFlagEnabled,
-  type CachedTurnSnapshot,
-} from './preview-cache'
+import { pruneCacheEntries, type CachedTurnSnapshot } from './preview-cache'
 import { extractLastExchangeMarkdown } from './thread-tools'
 import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 
@@ -325,19 +321,13 @@ export const initInstantThreadCache = (): void => {
     if (document.body) attach()
     else document.addEventListener('DOMContentLoaded', attach, { once: true })
   }
-  // SEC-14 (M0.2): the cache is opt-in with a 7-day TTL. Nothing is read or
-  // written unless the user enabled it in the popup; quota errors are
+  // SEC-14 (M0.2) + M4: the cache is opt-in with a settings-driven TTL.
+  // Nothing is read or written unless `privacy.threadCacheOptIn` is on (the
+  // v0.3.x popup flag seeds the setting during migration); quota errors are
   // surfaced instead of silently swallowed.
-  const readCacheFlag = (): Promise<boolean> =>
-    new Promise((resolve) => {
-      try {
-        chrome.storage?.local?.get([THREAD_CACHE_ENABLED_KEY], (res) => {
-          resolve(isCacheFlagEnabled(res?.[THREAD_CACHE_ENABLED_KEY]))
-        })
-      } catch {
-        resolve(false)
-      }
-    })
+  const readCacheFlag = (): boolean => getSettingsSnapshot().privacy.threadCacheOptIn
+  const cacheTtlMs = (): number =>
+    getSettingsSnapshot().privacy.threadCacheTtlDays * 24 * 60 * 60 * 1000
   const saveSnapshot = () => {
     // BUG-21 (M0.3): recompute the key from the CURRENT url — the thread may
     // have changed without a page load since init (cross-thread
@@ -346,27 +336,25 @@ export const initInstantThreadCache = (): void => {
     if (!cacheKey) return
     const extracted = extractLastExchangeMarkdown()
     if (!extracted) return
-    void readCacheFlag().then((enabled) => {
-      if (!enabled) return
-      // M3 (milestones/M3.md): the cache map lives in the versioned cache
-      // namespace — locked RMW, byte budget with LRU eviction, and quota
-      // failures degrade to a warning, never throw (M3 acceptance).
-      void getVexelStores()
-        .cache.threadCache.update((map) =>
-          pruneCacheEntries(
-            { ...map, [cacheKey]: { ...extracted, updatedAt: Date.now() } },
-            Date.now()
-          )
+    if (!readCacheFlag()) return
+    // M3 (milestones/M3.md): the cache map lives in the versioned cache
+    // namespace — locked RMW, byte budget with LRU eviction, and quota
+    // failures degrade to a warning, never throw (M3 acceptance).
+    void getVexelStores()
+      .cache.threadCache.update((map) =>
+        pruneCacheEntries(
+          { ...map, [cacheKey]: { ...extracted, updatedAt: Date.now() } },
+          Date.now(),
+          cacheTtlMs()
         )
-        .then((res) => {
-          if (!res.ok) {
-            console.warn('[Vexel] Thread cache write not persisted:', res.code)
-          }
-        })
-    })
+      )
+      .then((res) => {
+        if (!res.ok) {
+          console.warn('[Vexel] Thread cache write not persisted:', res.code)
+        }
+      })
   }
-  void readCacheFlag().then((enabled) => {
-    if (!enabled) return
+  if (readCacheFlag()) {
     void getVexelStores()
       .cache.threadCache.get()
       .then((res) => {
@@ -374,7 +362,7 @@ export const initInstantThreadCache = (): void => {
         const snap = res.value[cacheKey]
         if (snap && (snap.prompt || snap.answerMarkdown)) mountPreview(snap)
       })
-  })
+  }
   const waitRealTurns = () => {
     if (!document.body) return
     let settleTimer = 0
