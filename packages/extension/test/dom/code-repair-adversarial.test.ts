@@ -57,6 +57,7 @@ describe('C-1 — repair is transactional (no half-render on degraded formatter)
     // an empty catch swallowed the failure silently.
     ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: () => {
           throw new Error('Extension context invalidated')
         },
@@ -107,6 +108,7 @@ describe('C-1 — repair is transactional (no half-render on degraded formatter)
     // marked repaired unless the tail is actually rendered (or fully rolled back).
     ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb: (res: unknown) => void) => {
           // Return a payload that triggers the syntax_error pill path, then
           // simulate the pill mount throwing by injecting a bad diagnostic.
@@ -168,6 +170,7 @@ describe('C-3 — visible tail survives formatter line-count change', () => {
     // then starts too far and drops the real tail lines from the visible `<pre>`.
     ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
           // Simulate ruff-style collapse: head goes from 3 lines to 2.
           const formatted = [
@@ -218,6 +221,7 @@ describe('C-3 — visible tail survives formatter line-count change', () => {
     // then starts too early and duplicates the last head line in the tail.
     ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb: (res: unknown) => void) => {
           const formatted = [
             'export function f() {',
@@ -379,6 +383,7 @@ describe('M2b — absorption continues past prose-while-unclosed; no-finalize-wh
     // visible <pre> reflects the reassembled head+tail.
     ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
           cb({
             ok: true,
@@ -447,6 +452,7 @@ describe('M2b — absorption continues past prose-while-unclosed; no-finalize-wh
 
     ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
           cb({
             ok: true,
