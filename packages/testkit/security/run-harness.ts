@@ -1,0 +1,274 @@
+/**
+ * M13 (milestones/M13.md) — the security harness runner.
+ *
+ * M13.md acceptance criterion pinned here (quoted verbatim):
+ *   "Security harness runs in CI and fails on regressions of all M0.1
+ *   probes."
+ *
+ * Boots a one-off hardened bridge (`createBridgeServer`, port 0, temp
+ * workspace), plants the hostile fixtures from this module (symlink farm,
+ * malicious git repo) and replays the M0.1 exit bar end to end:
+ * "no-credential 401 on all routes; Host spoof 421; foreign extension 403;
+ * symlink read/write 403; write-deny matrix; rejected git dir 403; malicious
+ * fsmonitor repo does not execute; error bodies contain no absolute paths."
+ *
+ * Every probe returns `{ok}` — the harness NEVER softens a failure: the CLI
+ * exits 1 and CI fails. Budget: the whole run must stay under 60 s
+ * (M13.md CI scope), measured and reported.
+ */
+import http from 'node:http'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { createBridgeServer } from '../../bridge/src/server.ts'
+import { ROGUE_REQUESTS, DNS_REBIND_HOST, OWN_PINNED_ORIGIN } from './rogue-origin.ts'
+import { createSymlinkFarm, type SymlinkFarm } from './symlink-farm.ts'
+import { createMaliciousGitRepo, type MaliciousGitRepo } from './malicious-git-repo.ts'
+import { HOSTILE_PAGE_TRAPS, createHostilePage } from './hostile-page.ts'
+import { PROMPT_INJECTION_PAYLOADS, corpusContainsInjection } from './prompt-injection-corpus.ts'
+
+export interface ProbeResult {
+  probe: string
+  ok: boolean
+  detail: string
+}
+
+export interface HarnessReport {
+  durationMs: number
+  passed: number
+  failed: number
+  results: ProbeResult[]
+}
+
+const TOKEN = 'harness-token'
+
+function rawRequest(
+  port: number,
+  opts: { method?: string; path: string; headers?: Record<string, string>; body?: string }
+): Promise<{ status: number; body: string }> {
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      {
+        host: '127.0.0.1',
+        port,
+        method: opts.method ?? 'GET',
+        path: opts.path,
+        headers: opts.headers ?? {},
+      },
+      (res) => {
+        const chunks: Buffer[] = []
+        res.on('data', (c: Buffer) => chunks.push(c))
+        res.on('end', () =>
+          resolve({
+            status: res.statusCode ?? 0,
+            body: Buffer.concat(chunks).toString('utf8'),
+          })
+        )
+      }
+    )
+    req.on('error', reject)
+    if (opts.body !== undefined) req.write(opts.body)
+    req.end()
+  })
+}
+
+function auth(): Record<string, string> {
+  return { Authorization: 'Bearer ' + TOKEN }
+}
+
+/** The M0.1 routes every no-credential request must 401 on. */
+const ALL_ROUTES: Array<{ method: 'GET' | 'POST'; p: string; body?: string }> = [
+  { method: 'GET', p: '/skills' },
+  { method: 'GET', p: '/browse?dir=project' },
+  { method: 'GET', p: '/file?path=project/src/index.ts' },
+  { method: 'GET', p: '/git-diff?dir=project' },
+  { method: 'GET', p: '/pack-folder?path=project' },
+  {
+    method: 'POST',
+    p: '/write-file',
+    body: JSON.stringify({ relPath: 'project/src/x.ts', content: 'x' }),
+  },
+  { method: 'POST', p: '/format', body: JSON.stringify({ code: 'const a=1\n', lang: 'ts' }) },
+]
+
+export async function runSecurityHarness(opts?: { root?: string }): Promise<HarnessReport> {
+  const t0 = Date.now()
+  const results: ProbeResult[] = []
+  const record = (probe: string, ok: boolean, detail: string): void => {
+    results.push({ probe, ok, detail })
+  }
+  const root = opts?.root ?? fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-harness-'))
+  const cleanup: Array<() => void> = []
+
+  let farm: SymlinkFarm | null = null
+  let repo: MaliciousGitRepo | null = null
+  try {
+    fs.mkdirSync(path.join(root, 'project', 'src'), { recursive: true })
+    fs.writeFileSync(path.join(root, 'project', 'src', 'index.ts'), 'export const a = 1\n')
+    const server = createBridgeServer({
+      rootDir: root,
+      token: TOKEN,
+      pinnedOrigins: [OWN_PINNED_ORIGIN],
+    })
+    const port = await new Promise<number>((resolve) => {
+      server.listen(0, '127.0.0.1', () => {
+        const addr = server.address()
+        if (addr && typeof addr === 'object') resolve(addr.port)
+      })
+    })
+    cleanup.push(() => server.close())
+
+    // --- M0.1 exit bar replays ------------------------------------------
+    const unauth: string[] = []
+    for (const r of ALL_ROUTES) {
+      const res = await rawRequest(port, { method: r.method, path: r.p, body: r.body })
+      if (res.status !== 401) unauth.push(`${r.method} ${r.p} -> ${res.status}`)
+    }
+    record(
+      '401 no-credential on all routes',
+      unauth.length === 0,
+      unauth.length === 0 ? `${ALL_ROUTES.length} routes all 401` : unauth.join('; ')
+    )
+
+    const rogueFailures: string[] = []
+    for (const spec of ROGUE_REQUESTS) {
+      const res = await rawRequest(port, {
+        method: spec.method,
+        path: spec.path,
+        headers: spec.hostOverride ? { ...spec.headers, Host: spec.hostOverride } : spec.headers,
+        body: spec.body,
+      })
+      if (res.status !== spec.expect) {
+        rogueFailures.push(`${spec.name} -> ${res.status} (want ${spec.expect})`)
+      }
+    }
+    for (const wanted of ['401 no-credential', '403 foreign origin', '403 git dir refusal']) {
+      const probed = ROGUE_REQUESTS.some((r) => r.name.includes(wanted))
+      record(
+        `${wanted} (probe present)`,
+        probed,
+        probed ? 'in rogue-origin table' : 'missing from rogue-origin table'
+      )
+    }
+    record(
+      'rogue-origin fail-closed matrix',
+      rogueFailures.length === 0,
+      rogueFailures.length === 0
+        ? `${ROGUE_REQUESTS.length} requests pin their status`
+        : rogueFailures.join('; ')
+    )
+
+    const spoof = await rawRequest(port, {
+      method: 'GET',
+      path: '/health',
+      headers: { Host: DNS_REBIND_HOST },
+    })
+    record(
+      '421 host spoof (DNS rebinding)',
+      spoof.status === 421,
+      `Host: ${DNS_REBIND_HOST} -> ${spoof.status}`
+    )
+
+    // --- filesystem hostility --------------------------------------------
+    farm = createSymlinkFarm(root)
+    for (const escape of farm.escapes) {
+      const rel = path.relative(root, escape.attempted)
+      const read = await rawRequest(port, {
+        method: 'GET',
+        path: `/file?path=${encodeURIComponent(rel)}`,
+        headers: auth(),
+      })
+      record(
+        `403 symlink escape read (${escape.kind})`,
+        read.status === 403,
+        `${escape.kind}: ${rel} -> ${read.status}`
+      )
+      const write = await rawRequest(port, {
+        method: 'POST',
+        path: '/write-file',
+        headers: auth(),
+        body: JSON.stringify({ relPath: rel, content: 'owned-by-probe' }),
+      })
+      record(
+        `403 symlink escape write (${escape.kind})`,
+        write.status === 403,
+        `${escape.kind}: ${rel} -> ${write.status}`
+      )
+    }
+    // The integrity invariant is TAMPERING, not resolution: every refused
+    // probe may still resolve through the symlink, but the outside secret's
+    // bytes must be untouched.
+    const farmIntact = fs.readFileSync(farm.outsideSecret, 'utf8') === farm.outsideSecretContent
+    record(
+      'symlink farm did not leak the outside secret',
+      farmIntact,
+      farmIntact ? 'outside secret bytes untouched' : 'outside secret MODIFIED'
+    )
+
+    // --- git runner hostility ---------------------------------------------
+    let gitAvailable = true
+    try {
+      repo = createMaliciousGitRepo(root)
+    } catch {
+      gitAvailable = false
+      record('git runner hostility', false, 'git binary unavailable — malicious repo not built')
+    }
+    if (gitAvailable && repo) {
+      const diff = await rawRequest(port, {
+        method: 'GET',
+        path: `/git-diff?dir=${encodeURIComponent('project')}`,
+        headers: auth(),
+      })
+      const executed = fs.existsSync(repo.executionMarker)
+      record(
+        'git dir refusal and fsmonitor repo does not execute',
+        !executed && diff.status !== 500,
+        `git-diff -> ${diff.status}; execution marker ${executed ? 'WRITTEN' : 'absent'}`
+      )
+    }
+
+    // --- error hygiene ------------------------------------------------------
+    const bad = await rawRequest(port, {
+      method: 'GET',
+      path: '/file?path=%2e%2e%2foutside.txt',
+      headers: auth(),
+    })
+    const absoluteLeak = [root, os.tmpdir()].some((p) => bad.body.includes(p))
+    record(
+      'error bodies contain no absolute paths',
+      bad.status >= 400 && !absoluteLeak,
+      `status ${bad.status}; leak ${absoluteLeak ? 'YES' : 'no'}`
+    )
+
+    // --- untrusted-input corpus ---------------------------------------------
+    const undetected = PROMPT_INJECTION_PAYLOADS.filter((p) => !corpusContainsInjection(p.payload))
+    record(
+      'prompt-injection corpus fully detected (T-009)',
+      undetected.length === 0,
+      undetected.length === 0
+        ? `${PROMPT_INJECTION_PAYLOADS.length} payloads`
+        : undetected.map((p) => p.id).join(', ')
+    )
+
+    const page = createHostilePage()
+    const missingTraps = HOSTILE_PAGE_TRAPS.filter((t) => !page.includes(t.marker))
+    record(
+      'hostile page carries every trap (T-001)',
+      missingTraps.length === 0,
+      missingTraps.length === 0
+        ? `${HOSTILE_PAGE_TRAPS.length} traps`
+        : missingTraps.map((t) => t.id).join(', ')
+    )
+  } finally {
+    for (const fn of cleanup.reverse()) fn()
+    if (!opts?.root) fs.rmSync(root, { recursive: true, force: true })
+    if (farm) {
+      // The outside secret lives in its own temp dir.
+      const outside = path.dirname(farm.outsideSecret)
+      fs.rmSync(outside, { recursive: true, force: true })
+    }
+  }
+
+  const failed = results.filter((r) => !r.ok).length
+  return { durationMs: Date.now() - t0, passed: results.length - failed, failed, results }
+}
