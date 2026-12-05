@@ -1,13 +1,5 @@
 import { i18n } from '@lingui/core'
 import { messages as enMessages } from './locales/en/messages.po'
-import { messages as frMessages } from './locales/fr/messages.po'
-import { messages as esMessages } from './locales/es/messages.po'
-import { messages as deMessages } from './locales/de/messages.po'
-import { messages as ptBRMessages } from './locales/pt-BR/messages.po'
-import { messages as jaMessages } from './locales/ja/messages.po'
-import { messages as zhCNMessages } from './locales/zh-CN/messages.po'
-import { messages as zhTWMessages } from './locales/zh-TW/messages.po'
-import { messages as koMessages } from './locales/ko/messages.po'
 
 export const SUPPORTED_LOCALES = [
   'en',
@@ -23,17 +15,58 @@ export const SUPPORTED_LOCALES = [
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]
 export const LOCALE_STORAGE_KEY = 'vexel:locale'
 
-i18n.load({
-  en: enMessages,
-  fr: frMessages,
-  es: esMessages,
-  de: deMessages,
-  'pt-BR': ptBRMessages,
-  ja: jaMessages,
-  'zh-CN': zhCNMessages,
-  'zh-TW': zhTWMessages,
-  ko: koMessages,
-})
+/**
+ * M11 (milestones/M11.md): "Lazy-load only the active locale catalog; keep
+ * a tiny `en` fallback inline." Pre-M11 all nine compiled catalogs shipped
+ * inside the single content bundle. Now the `en` catalog — the fallback
+ * locale — is the ONLY statically loaded catalog, and the other eight load
+ * as on-demand chunks (the glob below).
+ *
+ * Why the fallback is the full en catalog and not a hand-picked string map:
+ * lingui 6 catalogs are hash-keyed and the `t` macros compile to hash ids at
+ * build time, so a source-keyed partial fallback can never be looked up. The
+ * en catalog is the smallest honest fallback that renders every boot- and
+ * popup-critical string correctly while (or instead of) any other catalog.
+ */
+i18n.load('en', enMessages)
+
+/**
+ * The lazy catalog chunks: every supported locale's compiled catalog, one
+ * dynamic `import()` per locale file (Vite emits one chunk per entry). A
+ * locale activated before its chunk resolves renders the inline `en`
+ * catalog's English until `ensureLocale` swaps the real strings in.
+ */
+const CATALOG_LOADERS = import.meta.glob('./locales/*/messages.po') as Record<
+  string,
+  () => Promise<{ messages: Record<string, string> }>
+>
+
+const loadedCatalogs = new Set<SupportedLocale>(['en'])
+
+/**
+ * Load the catalog chunk for `locale` (once) and re-activate so the strings
+ * render. Safe to call repeatedly; `en` is already inline, so it activates
+ * synchronously. A failed chunk load resolves too — the inline `en` catalog
+ * keeps rendering instead of wedgeing the boot path.
+ */
+export async function ensureLocale(locale: SupportedLocale): Promise<void> {
+  if (loadedCatalogs.has(locale)) {
+    i18n.activate(locale)
+    return
+  }
+  const loader = CATALOG_LOADERS[`./locales/${locale}/messages.po`]
+  if (loader) {
+    try {
+      const mod = await loader()
+      if (mod?.messages) i18n.load(locale, mod.messages)
+    } catch {
+      // Chunk load failure (offline tab, extension reload): keep the inline
+      // en fallback rendering rather than rejecting into feature boots.
+    }
+  }
+  loadedCatalogs.add(locale)
+  i18n.activate(locale)
+}
 
 /**
  * BUG-32 (M0.3): locale matching follows SCRIPT, not two-letter prefix
@@ -79,10 +112,17 @@ export function detectLocale(): SupportedLocale {
   return detectBrowserLocale()
 }
 
+/**
+ * Activate `locale` synchronously (tests and callers read `i18n.locale`
+ * immediately) and kick off the catalog chunk load in the background —
+ * until it resolves the inline `en` fallback catalog renders (for `en`
+ * itself the catalog is already inline, so the activation is final).
+ */
 export function setLocale(locale: SupportedLocale): void {
   if (i18n.locale !== locale) {
     i18n.activate(locale)
   }
+  void ensureLocale(locale)
 }
 
 export function initLocaleSync(onChange?: (locale: SupportedLocale) => void): void {
