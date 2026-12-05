@@ -1,3 +1,4 @@
+import type { ToastFn } from './toast'
 import { t, plural } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
@@ -12,6 +13,7 @@ import { openOnboardingModal } from './onboarding'
 import { animate } from 'motion'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
 import { MAX_SAFE_LENGTH, uploadAsTextFile } from './file-upload'
+import { matchPaletteTrigger } from './palette-trigger'
 import { copyCleanThread, exportConversationMarkdown } from './thread-tools'
 import { BUILTIN_SKILLS } from './builtin-skills'
 
@@ -28,11 +30,14 @@ import {
   POPOVER_CSS,
 } from './palette-ui'
 
-export function initCommandPalette(showToast: (msg: string) => void): () => void {
+export function initCommandPalette(showToast: ToastFn): () => void {
   let isOpen = false
   let mode: MenuMode = 'skills'
   let triggerTextLength = 0
   let hasInlineTrigger = false
+  // BUG-19 (M0.3): set by Escape, cleared on the next whitespace (see
+  // handleEditableInput) so a dismissed menu stays dismissed.
+  let escSuppressed = false
   let activeInput: HTMLElement | null = null
   let skills: SkillItem[] = [...BUILTIN_SKILLS]
   let filteredSkills: SkillItem[] = []
@@ -506,7 +511,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
           recentEntries = []
           clearRecentFilesStorage()
           const folderName = h.name
-          showToast(t`Connected folder: ${folderName}`)
+          showToast(t`Connected folder: ${folderName}`, { kind: 'success' })
           browseDir('', '')
         }
       })
@@ -606,7 +611,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
                 if (h) {
                   recentEntries = []
                   clearRecentFilesStorage()
-                  showToast('Connected folder: ' + h.name)
+                  showToast(t`Connected folder: ${h.name}`, { kind: 'success' })
                   browseDir('', '')
                 }
               })
@@ -954,11 +959,11 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
                     ? res.data?.error || t`remove error`
                     : res.error.message || t`remove error`
                   statusText.textContent = t`Remove failed: ${errMsg}`
-                  showToast(t`Remove failed: ${errMsg}`)
+                  showToast(t`Remove failed: ${errMsg}`, { kind: 'error' })
                   return
                 }
                 const removedName = s.name
-                showToast(t`✓ Skill "${removedName}" removed!`)
+                showToast(t`✓ Skill "${removedName}" removed!`, { kind: 'success' })
                 skills = skills.filter((x) => x.id !== s.id)
                 filteredSkills = filteredSkills.filter((x) => x.id !== s.id)
                 const remLocal = filteredSkills.length
@@ -1106,7 +1111,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
             recordRecentEntry(entry)
             closeMenu()
             const dirName = entry.name
-            showToast(t`Packing ${dirName}/...`)
+            showToast(t`Packing ${dirName}/...`, { kind: 'info' })
             void rpc('fs.pack', { relPath: entry.relPath }).then(async (rpcRes) => {
               const res = rpcRes.ok
                 ? ({ ok: true, data: rpcRes.value } as const)
@@ -1125,7 +1130,8 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
                   showToast(
                     localPack.error ||
                       (res.ok ? res.data?.error : undefined) ||
-                      t`Unable to pack folder`
+                      t`Unable to pack folder`,
+                    { kind: 'error' }
                   )
                   return
                 }
@@ -1253,7 +1259,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
     const charsToStrip = hasInlineTrigger ? triggerTextLength : 0
     if (!target) {
       navigator.clipboard.writeText(content)
-      showToast(t`${toastMsg} (copied)`)
+      showToast(t`${toastMsg} (copied)`, { kind: 'success' })
       return
     }
     if (charsToStrip > 0) removeTriggerChars(target, charsToStrip)
@@ -1275,7 +1281,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
     } else {
       document.execCommand('insertText', false, content)
     }
-    showToast(toastMsg)
+    showToast(toastMsg, { kind: 'info' })
   }
   function selectCurrentItem(idx = selectedIndex, fullBundle = false): void {
     const charsToStrip = hasInlineTrigger ? triggerTextLength : 0
@@ -1306,7 +1312,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
         const instName = remote.name
         const instRepo = remote.repo
         statusText.textContent = t`Installing ${instName} via npx...`
-        showToast(t`Installing ${instName} (${instRepo})...`)
+        showToast(t`Installing ${instName} (${instRepo})...`, { kind: 'info' })
         void rpc('skills.install', { repo: remote.repo, name: remote.name }).then((rpcRes) => {
           const res = rpcRes.ok
             ? ({ ok: true, data: rpcRes.value } as const)
@@ -1318,11 +1324,11 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
               ? res.data?.error || t`npx error`
               : res.error.message || t`npx error`
             statusText.textContent = t`Install failed: ${errMsg}`
-            showToast(t`Install failed: ${errMsg}`)
+            showToast(t`Install failed: ${errMsg}`, { kind: 'error' })
             return
           }
           const doneName = remote.name
-          showToast(t`✓ Skill "${doneName}" installed!`)
+          showToast(t`✓ Skill "${doneName}" installed!`, { kind: 'success' })
           statusText.textContent = t`✓ "${doneName}" installed!`
           remoteSkills = remoteSkills.filter((x) => x.name !== remote.name)
           fetchSkills()
@@ -1346,13 +1352,15 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
       if (!entry) return
       if (entry.relPath === '__git_diff__') {
         closeMenu()
-        showToast(t`Packing Git diff...`)
+        showToast(t`Packing Git diff...`, { kind: 'info' })
         void rpc('git.diff', { dir: currentDir }).then((rpcRes) => {
           const res = rpcRes.ok
             ? ({ ok: true, data: rpcRes.value } as const)
             : ({ ok: false } as const)
           if (!res.ok || !res.data?.ok) {
-            showToast((res.ok ? res.data?.error : undefined) || t`No git repository found here`)
+            showToast((res.ok ? res.data?.error : undefined) || t`No git repository found here`, {
+              kind: 'error',
+            })
             return
           }
           const target = activeInput || findVisibleInput()
@@ -1383,7 +1391,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
           const localFile = await readLocalFsFile(entry.relPath)
           if (!localFile.ok || typeof localFile.content !== 'string') {
             const failedPath = entry.relPath
-            showToast(t`Unable to read ${failedPath}`)
+            showToast(t`Unable to read ${failedPath}`, { kind: 'error' })
             return
           }
           fileText = localFile.content
@@ -1404,34 +1412,30 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
     activeInput = editable
     mountDockIntoInput()
     const textBeforeCursor = getTextBeforeCursor(editable)
-    const lastSlash = textBeforeCursor.lastIndexOf('/')
-    const lastAt = textBeforeCursor.lastIndexOf('@')
-    const triggerPos = Math.max(lastSlash, lastAt)
-    let match: { symbol: string; query: string; len: number } | null = null
-    if (triggerPos !== -1) {
-      const prevChar = triggerPos === 0 ? ' ' : textBeforeCursor.charAt(triggerPos - 1)
-      const afterTrigger = textBeforeCursor.slice(triggerPos + 1)
-      if (/\s/.test(prevChar) && !/\s/.test(afterTrigger)) {
-        match = {
-          symbol: textBeforeCursor.charAt(triggerPos),
-          query: afterTrigger,
-          len: afterTrigger.length + 1,
-        }
+    // BUG-19 (M0.3): the trigger rules live in the pure matcher — `/` only
+    // at input start or after a newline (typed paths never summon the
+    // palette), `@` unchanged. Escape suppresses until the next whitespace.
+    const match = matchPaletteTrigger(textBeforeCursor, { suppressEsc: escSuppressed })
+    if (!match) {
+      // BUG-19: Esc suppression lifts as soon as the query is cleared or a
+      // whitespace is typed.
+      if (escSuppressed && (textBeforeCursor === '' || /\s$/.test(textBeforeCursor))) {
+        escSuppressed = false
       }
+      if (isOpen && hasInlineTrigger) {
+        closeMenu()
+      }
+      return
     }
-    if (match) {
-      const targetMode: MenuMode = match.symbol === '/' ? 'skills' : 'files'
-      if (!isOpen || mode !== targetMode) {
-        openMenu(targetMode, match.query, match.len)
-      } else {
-        hasInlineTrigger = true
-        triggerTextLength = match.len
-        filterInput.value = match.query
-        applyFilter(match.query)
-        positionPopover()
-      }
-    } else if (isOpen && hasInlineTrigger) {
-      closeMenu()
+    const targetMode: MenuMode = match.symbol === '/' ? 'skills' : 'files'
+    if (!isOpen || mode !== targetMode) {
+      openMenu(targetMode, match.query, match.len)
+    } else {
+      hasInlineTrigger = true
+      triggerTextLength = match.len
+      filterInput.value = match.query
+      applyFilter(match.query)
+      positionPopover()
     }
   }
   // M2 dispose() contract: every global listener is a named handler so the
@@ -1455,7 +1459,13 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
       e.preventDefault()
       e.stopPropagation()
       if (mode === 'refs') switchMode('skills', filterInput.value)
-      else closeMenu()
+      else {
+        // BUG-19 (M0.3): Esc closes the palette and suppresses the inline
+        // trigger until the next whitespace so dismissing the menu does not
+        // fight the user's typing.
+        escSuppressed = true
+        closeMenu()
+      }
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
       e.stopPropagation()
