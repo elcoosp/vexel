@@ -52,6 +52,9 @@ if (!globalThis.requestAnimationFrame) {
   globalThis.requestAnimationFrame = (cb: FrameRequestCallback) =>
     setTimeout(() => cb(Date.now()), 0) as unknown as number
 }
+if (!globalThis.cancelAnimationFrame) {
+  globalThis.cancelAnimationFrame = (() => undefined) as unknown as typeof cancelAnimationFrame
+}
 
 if (typeof dom.HTMLInputElement?.prototype?.setSelectionRange !== 'function') {
   dom.HTMLInputElement.prototype.setSelectionRange = function () {}
