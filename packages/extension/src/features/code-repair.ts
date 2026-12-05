@@ -1,6 +1,5 @@
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import { getActiveAdapter } from '../adapters/google-ai-mode/index.ts'
-import { franc } from 'franc-min'
 import {
   clearErrorLineHighlight,
   highlightErrorLinesInCodeBlock,
@@ -794,6 +793,49 @@ function isGoogleLegalFooterNode(el: HTMLElement): boolean {
   return /^AI responses may include mistakes/i.test(txt)
 }
 
+/**
+ * M11 (milestones/M11.md): "Replace `franc-min` (language-ID for prose
+ * detection in repair) with a targeted heuristic or lazy-load it only when
+ * the ambiguity branch is reached." The walker calls this synchronously on
+ * the streaming hot path, so the targeted heuristic wins: the ambiguity
+ * branch only ever answers "does this candidate read as written language or
+ * as symbol soup", and two statistics decide that without a 40 kB trigram
+ * table:
+ * - any non-Latin script letter (Greek, Cyrillic, Hebrew, Arabic, Indic,
+ *   Thai, CJK, Hangul, Kana...) is written language — no script ships code
+ *   in that corpus;
+ * - Latin candidates are judged by their vowel share, which sits around
+ *   30–50% for EVERY Latin-script language and collapses for identifiers,
+ *   hashes and base64 blobs. The band is deliberately wide so accented
+ *   prose (FR/PT/DE...) and vowel-poor but real prose still pass.
+ * Locale-independent by construction — no EN/FR literal anywhere (the M0
+ * BUG class this replaces).
+ */
+const LATIN_VOWELS = /[aeiouyàâäãéèêëíìîïóòôõùúûüÿæœAEIOUYÀÂÄÃÉÈÊËÍÌÎÏÓÒÔÕÙÚÛÜŸÆŒ]/
+const LATIN_LETTER = /[a-zA-Z\u00C0-\u024F]/
+
+function looksLikeWrittenLanguage(candidate: string): boolean {
+  for (const ch of candidate) {
+    const cp = ch.codePointAt(0) ?? 0
+    if (cp < 0x0250) continue // Latin-1/Latin Extended/IPA/diacritics
+    if ((cp >= 0x2000 && cp <= 0x206f) || (cp >= 0x00a0 && cp <= 0x00bf)) continue
+    // general punctuation (dashes, quotes, ellipsis) and Latin punctuation
+    if (cp >= 0x0370) return true // Greek/Cyrillic/Hebrew/Arabic/Indic/Thai/CJK/Hangul/Kana and beyond
+    // 0x0250–0x036F (IPA extensions, combining marks): stays Latin-script
+  }
+  let letters = 0
+  let vowels = 0
+  for (const ch of candidate) {
+    if (LATIN_LETTER.test(ch)) {
+      letters++
+      if (LATIN_VOWELS.test(ch)) vowels++
+    }
+  }
+  if (letters < 6) return false
+  const share = vowels / letters
+  return share >= 0.15 && share <= 0.85
+}
+
 export function isNaturalLanguageProseBlock(text: string): boolean {
   const trimmed = text.trim()
   if (!trimmed) return false
@@ -817,9 +859,8 @@ export function isNaturalLanguageProseBlock(text: string): boolean {
     .replace(/(?:\.?\/)?[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_./-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-  const detectedLang =
-    proseCandidate.length >= 18 ? franc(proseCandidate, { minLength: 10 }) : 'und'
-  const isNaturalLang = detectedLang !== 'und'
+  const isNaturalLang =
+    proseCandidate.length >= 18 ? looksLikeWrittenLanguage(proseCandidate) : false
   const startsCapitalizedSentence = /^[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zàâäéèêëîïôöùûüç]+/.test(firstLine)
   const isLeadInColonSentence =
     startsCapitalizedSentence &&
