@@ -662,7 +662,11 @@ function measureLineOffsetInCode(
       const topPx = Math.max(0, Math.round((glyphCenterY - heightPx / 2) * 100) / 100)
       return { topPx, heightPx }
     }
-  } catch {}
+  } catch {
+    // PAT-04 (M5): measurement needs real layout (getBoundingClientRect);
+    // test DOMs and hidden <pre> elements fall through to the line-height
+    // estimate below.
+  }
   return {
     topPx: fallbackPaddingTop + (clampedLine - 1) * fallbackLineHeight,
     heightPx: fallbackLineHeight,
