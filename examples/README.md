@@ -20,3 +20,7 @@ node examples/protocol-rpc.mts
   walk its security gate: unauthenticated `/health`, credential-enforced
   routes (401), Host allowlist (421), origin pinning (403), symlink
   confinement and the shared write-deny matrix from `@vexel/core`.
+- `storage-facade.mts` — the M3 versioned storage facade on an in-memory
+  port: legacy v0.3.x migration, atomic read-modify-write under the per-key
+  lock, the byte budget refusing an oversized write with the typed
+  `quota-exceeded` error, and the export/import bundle.
