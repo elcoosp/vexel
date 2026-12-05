@@ -27,7 +27,8 @@
     "store:sync:edge": "pnpm zip:store && extship --target edge",
     "store:sync:firefox": "pnpm zip:store && extship --target firefox",
     "typecheck": "pnpm --filter @vexel/extension exec tsc -p ../../tsconfig.json --noEmit && pnpm --filter @vexel/extension exec tsc --noEmit",
-    "test:coverage": "LINGUI_CONFIG=packages/extension/lingui.config.ts vitest run --coverage"
+    "test:coverage": "LINGUI_CONFIG=packages/extension/lingui.config.ts vitest run --coverage",
+    "bench": "node packages/protocol/bench/validate.bench.ts && node packages/core/bench/pack.bench.ts"
   },
   "devDependencies": {
     "@lingui/vite-plugin": "^6.12.0",
