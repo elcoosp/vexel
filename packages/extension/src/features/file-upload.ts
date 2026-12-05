@@ -1,6 +1,8 @@
+import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { DEFAULT_SETTINGS } from '../settings/schema'
+import { getSettingsSnapshot } from '../settings/store'
 import type { ToastFn } from './toast'
 
 /**
@@ -17,8 +19,9 @@ export const MAX_SAFE_LENGTH: number = DEFAULT_SETTINGS.input.pasteThreshold
  * only knew `"true"`, so large pastes silently bypassed the feature on
  * composers using the other variants.
  */
-const EDITABLE_SELECTOR =
-  'textarea, input[type="text"], [contenteditable="true"], [contenteditable="plaintext-only"], [contenteditable=""]'
+// M7: the generic composer editable set is an adapter anchor (BUG-06
+// variants live in the selectors table).
+const EDITABLE_SELECTOR = A.genericEditable
 
 export function resolvePromptInput(target: HTMLElement | null): HTMLElement | null {
   if (!target) return null
@@ -70,7 +73,7 @@ function buildAttachmentFileName(): string {
 function findComposerFileInput(inputTarget: HTMLElement): HTMLInputElement | null {
   const form = inputTarget.closest('form')
   if (!form) return null
-  const inputs = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="file"]'))
+  const inputs = Array.from(form.querySelectorAll<HTMLInputElement>(A.composerFileInput))
   return inputs.find((input) => !input.disabled) ?? null
 }
 
@@ -162,4 +165,34 @@ export function interceptLargePaste(
   if (attached) return 'attached'
   showToast(t`Paste kept as text — attachment failed`, { kind: 'error' })
   return 'kept'
+}
+
+/**
+ * M6 (milestones/M6.md): the paste capability is a registered feature —
+ * the init moved here from content.ts (M6 acceptance: "content.ts contains
+ * no feature-specific logic") and returns a full Disposable.
+ */
+export function initPasteInterception(showToast: ToastFn): () => void {
+  // BUG-05d (M0.3): the paste is prevented only AFTER an attachment surface
+  // verifiably accepted the file. Otherwise the paste flows through and the
+  // user's text is never lost.
+  const onPaste = (e: ClipboardEvent): void => {
+    const promptInput = resolvePromptInput(e.target as HTMLElement | null)
+    if (!promptInput) return
+    const pasted = e.clipboardData?.getData('text/plain') || ''
+    if (!pasted) return
+    // M4: the threshold is the `input.pasteThreshold` setting (default: the
+    // historical MAX_SAFE_LENGTH = 8000) — read live on every paste.
+    const threshold = getSettingsSnapshot().input.pasteThreshold
+    if (getProjectedInputLength(promptInput, pasted) > threshold) {
+      if (interceptLargePaste(promptInput, pasted, showToast) === 'attached') {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+    }
+  }
+  document.addEventListener('paste', onPaste, true)
+  return () => {
+    document.removeEventListener('paste', onPaste, true)
+  }
 }
