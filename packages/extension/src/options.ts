@@ -31,6 +31,7 @@ const sectionLabels: Record<string, () => string> = {
   repair: () => t`Repair`,
   virtualization: () => t`Virtualization`,
   privacy: () => t`Privacy`,
+  features: () => t`Features`,
   bridge: () => t`Bridge`,
   advanced: () => t`Advanced`,
 }
@@ -50,6 +51,14 @@ const fieldLabels: Record<string, () => string> = {
   'virtualization.keepRecentTurns': () => t`Turns to keep rendered`,
   'privacy.threadCacheOptIn': () => t`Cache answers on this device`,
   'privacy.threadCacheTtlDays': () => t`Cached answers expire after (days)`,
+  // M6 kill switches — the host disposes the feature live on toggle.
+  'features.paste': () => t`Paste interception`,
+  'features.palette': () => t`Command palette`,
+  'features.codeSave': () => t`Save code to file`,
+  'features.export': () => t`Thread export & TOC`,
+  'features.preview': () => t`Instant preview cache`,
+  'features.onboarding': () => t`First-run onboarding`,
+  'features.recents': () => t`Recent files cache`,
   'bridge.pairingStatus': () => t`Bridge pairing`,
   'advanced.debugLogging': () => t`Debug logging`,
 }
