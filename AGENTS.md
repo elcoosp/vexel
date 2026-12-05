@@ -1,6 +1,6 @@
 # AGENTS.md — Vexel Engineering & Agent Guide
 
-This repository contains **Vexel** (`@vexel/extension` + `@vexel/bridge`), a browser extension (Chrome, Edge, Firefox) and local HTTP companion bridge that supercharges Google AI Mode with local workspace `@file` context, `/skill` commands, one-click code saving, DOM virtualization, and real-time broken code-block repair & syntax highlighting.
+This repository contains **Vexel** (`@vexel/extension` + `@vexel/bridge`, plus the shared `@vexel/core` and `@vexel/protocol` libraries), a browser extension (Chrome, Edge, Firefox) and local HTTP companion bridge that supercharges Google AI Mode with local workspace `@file` context, `/skill` commands, one-click code saving, DOM virtualization, and real-time broken code-block repair & syntax highlighting.
 
 ---
 
@@ -9,6 +9,8 @@ This repository contains **Vexel** (`@vexel/extension` + `@vexel/bridge`), a bro
 ```text
 vexel/
 ├── packages/
+│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens
+│   ├── protocol/                   # @vexel/protocol (M2): typed RPC schema DSL, catalogue v1, rpc() client, background router
 │   ├── extension/                  # @vexel/extension (MV3 WebExtension, Vite + TypeScript + Lingui)
 │   │   ├── public/                 # manifest.json, popup.html, icons/, _locales/
 │   │   ├── src/
@@ -43,6 +45,7 @@ vexel/
 │       │   ├── formatter.ts        # Native CLI formatter routing over stdin/stdout (Rust, Python, TS, C++, Go, etc.)
 │       │   └── skills-registry.ts  # Remote GitHub skill search & sandboxed local skill install/removal
 │       └── test/                   # Bridge unit & security sandbox tests
+├── examples/                       # Runnable, dependency-free examples for @vexel/core and @vexel/protocol
 ├── scripts/
 │   ├── build-store-zips.ts         # Builds Chrome/Edge zip, Firefox AMO zip, AMO source zip & 300x300 icon
 │   ├── capture-live-assets.ts      # Automated Playwright screenshot/video capture
@@ -69,7 +72,8 @@ pnpm test:dom
 - **`pnpm fmt`**: Formats all files with `oxfmt`.
 - **`pnpm typecheck`**: Runs `tsc --noEmit` against both root `tsconfig.json` and `packages/extension/tsconfig.json`.
 - **`pnpm lint`**: Runs `oxlint --deny-warnings -D typescript/no-explicit-any`. **Explicit `any` and warnings are strictly forbidden.**
-- **`pnpm test:unit`**: Fast pure-function and `@vexel/bridge` tests (`vitest --project unit`).
+- **`pnpm test:unit`**: Fast pure-function and `@vexel/bridge` tests (`vitest --project unit`), including `@vexel/core` and `@vexel/protocol` suites.
+- **`pnpm bench`**: M1/M2 performance gates — rpc validation path ≤ 0.3 ms p95 (M2) and the pack planner on a 60-file fixture.
 - **`pnpm test:dom`**: Real Google AI Mode HTML fixture tests in Happy-DOM (`vitest --project dom`).
 - **`pnpm test:e2e`**: Builds both packages (`pnpm build`) and executes Playwright against mocked Google Home/AI Mode pages with a live `@vexel/bridge` writing real files to disk. Always free port `49152` first.
 
