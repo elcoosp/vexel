@@ -1,0 +1,250 @@
+/**
+ * M7 (milestones/M7.md) — the google-ai-mode selector table.
+ *
+ *   "Implement `google-ai-mode` adapter using only: `data-scope-id`,
+ *   `data-subtree`, `data-complete`, `data-zzy`, WAI-ARIA roles/labels
+ *   (locale-neutral via structure, not label text), `pre code`, heading
+ *   roles, form roles; where unavoidable, isolate a fallback selector table
+ *   in `adapters/google-ai-mode/selectors.ts` with a comment per entry
+ *   stating *why* and *date verified*."
+ *
+ * This file is the ONLY module in the repository allowed to hold
+ * Google-specific selector literals (enforced by the hard-failing
+ * `no-obfuscated-selectors` guard test; marker: @vexel-adapter-selector).
+ * Every entry documents:
+ *   - what it anchors and why it exists,
+ *   - whether it is a PRIMARY anchor (structural/ARIA semantics, stable) or
+ *     a FALLBACK (obfuscated handle, expected to drift),
+ *   - the `date verified` stamp against the live corpus.
+ *
+ * Rule (AGENTS.md §3B + M7 locale-neutral): never match on visible text or
+ * `aria-label` TEXT — only roles, relationships and attribute presence.
+ */
+
+export const AI_MODE_ANCHORS = {
+  // ---- turn structure ----------------------------------------------------
+  /**
+   * PRIMARY. The per-turn container attribute Google stamps on every
+   * conversation turn; stable across locales and deployments.
+   * date verified: 2026-12-05 (live corpus + all DOM fixtures).
+   */
+  turnRoot: '[data-scope-id="turn"]',
+  /**
+   * FALLBACK. Obfuscated turn-container handles: the `.CKgc1d` wrapper class
+   * and the `CS7uPe` jsname both appear on turn blocks when the attribute is
+   * absent (early streaming frames). Union-matched with `turnRoot`.
+   * date verified: 2026-12-05 (thread-tools extraction paths).
+   */
+  turnRootFallback: '.CKgc1d[data-scope-id="turn"], [jsname="CS7uPe"]',
+  /**
+   * FALLBACK (full scan). Turn-container handles plus the `[data-turn-id]`
+   * variant seen on older deploys — the widest turn scan (thread-tools TOC).
+   * date verified: 2026-12-05.
+   */
+  turnRootScan: '.CKgc1d[data-scope-id="turn"], [jsname="CS7uPe"], [data-turn-id]',
+  /**
+   * FALLBACK. The turn wrapper class alone (closest() walks from an inner
+   * element out to the turn root). date verified: 2026-12-05.
+   */
+  turnRootClass: '.CKgc1d',
+  /**
+   * PRIMARY. Composite: the newest turn (attribute pair, not a class).
+   * date verified: 2026-12-05 (dom-booster scroll target).
+   */
+  turnLast: '[data-scope-id="turn"][data-last-turn="true"]',
+  /**
+   * PRIMARY. Marker stamped on the newest turn; dom-booster uses it to keep
+   * the last turn expanded. date verified: 2026-12-05.
+   */
+  turnLastFlag: '[data-last-turn="true"]',
+  /**
+   * FALLBACK. User-prompt handles inside a turn: `eFVkfb` (prompt wrapper),
+   * `.VndcI.veK2kb` / `.tbIZh.Odbbif` (prompt row variants). Tried in order;
+   * replaced by semantic markers when Google ships them.
+   * date verified: 2026-12-05 (thread-tools + dom-booster scroll target).
+   */
+  userPromptPrimary: '[jsname="eFVkfb"], .VndcI.veK2kb, .tbIZh.Odbbif',
+  /**
+   * FALLBACK (extended). Adds the semantic `[data-user-query]` marker and the
+   * `.ryAKYc` variant for prompt discovery when turn containers are missing.
+   * date verified: 2026-12-05 (thread-tools standalone scan).
+   */
+  userPromptExtended: '[jsname="eFVkfb"], .VndcI.veK2kb, .tbIZh.Odbbif, [data-user-query], .ryAKYc',
+  /**
+   * FALLBACK (standalone scan). Same handles without `.ryAKYc`, used when
+   * scanning the whole document for nested-dedup of user prompts.
+   * date verified: 2026-12-05.
+   */
+  userPromptStandalone: '[jsname="eFVkfb"], .VndcI.veK2kb, .tbIZh.Odbbif, [data-user-query]',
+  /**
+   * FALLBACK (single handle). The prompt wrapper itself — the scroll target
+   * inside a turn (dom-booster Option+ArrowDown / auto-scroll).
+   * date verified: 2026-12-05.
+   */
+  userPromptWrapper: '[jsname="eFVkfb"]',
+  /**
+   * FALLBACK. The prompt's inner text node wrapper (`y5v2y`); the prompt row
+   * also carries attachments, so text extraction prefers this inner element.
+   * date verified: 2026-12-05 (thread-tools markdown export).
+   */
+  userText: '[jsname="y5v2y"]',
+  /**
+   * FALLBACK (attribute form). Google-wide render container attribute name
+   * for `hasAttribute` checks (code-repair card topology).
+   * date verified: 2026-12-05.
+   */
+  codeCardContainerAttr: 'data-hveid',
+  /**
+   * FALLBACK (attribute form). The response container id attribute name
+   * (decides the outer host for cleaned follow-up cards).
+   * date verified: 2026-12-05 (code-repair).
+   */
+  containerIdAttr: 'data-container-id',
+  /**
+   * FALLBACK. Export paragraph sweep: paragraphs plus the hveid blocks that
+   * hold answer prose. date verified: 2026-12-05 (thread-tools export).
+   */
+  exportParagraph: 'p, div[data-hveid]',
+  /**
+   * PRIMARY. The AI answer body subtree (`aimc` = AI Mode conversation);
+   * locale-independent and present on every answer.
+   * date verified: 2026-12-05 (all DOM fixtures).
+   */
+  answerBody: '[data-subtree="aimc"]',
+  /**
+   * PRIMARY. Google's "another response exists" marker — its presence below
+   * a turn proves the turn finished even while `data-complete` is missing.
+   * date verified: 2026-12-05 (code-repair finalization rule).
+   */
+  followingResponse: '[data-zzy="1"]',
+  /** PRIMARY attribute names (attribute presence, not values). */
+  completeAttr: 'data-complete',
+  scopeIdAttr: 'data-scope-id',
+  scopeIdTurnValue: 'turn',
+
+  // ---- code cards --------------------------------------------------------
+  /**
+   * FALLBACK. Google-wide render container attribute; the nearest ancestor
+   * with it is the code-card wrapper (pre + language header + footer chrome).
+   * date verified: 2026-12-05 (code-repair, code-save, thread-tools).
+   */
+  codeCardContainer: '[data-hveid]',
+  /**
+   * FALLBACK. AI-Mode response-chunk block; bounds the tail-absorption walk
+   * so repair never crosses into a sibling chunk.
+   * date verified: 2026-12-05 (code-repair absorption boundaries).
+   */
+  responseChunk: '[data-sfc-cp]',
+  /** FALLBACK (attribute form). Attribute name for hasAttribute() checks. */
+  responseChunkAttr: 'data-sfc-cp',
+  /**
+   * FALLBACK. Inline answer-block marker stripped when extracting clean
+   * sibling code. date verified: 2026-12-05.
+   */
+  amicBlock: '[data-amic]',
+  /**
+   * FALLBACK. Embedded Wiz payload comment: Google serializes the full code
+   * (`lang|||code`) inside an HTML comment on the card; repair prefers it
+   * over the truncated visible text. The marker string starts the payload.
+   * date verified: 2026-12-05 (code-repair extractWizFullCodeFromCard).
+   */
+  wizCodeMarker: 'TgQPHd|||[[',
+  /**
+   * FALLBACK. The response container id pair: `main-col` wraps the answer
+   * body, `rhs-col` the side rail (stripped from exports).
+   * date verified: 2026-12-05 (thread-tools markdown export).
+   */
+  mainCol: '[data-container-id="main-col"]',
+  rhsCol: '[data-container-id="rhs-col"]',
+  /**
+   * FALLBACK. Google's "don't copy" marker on decorative chrome.
+   * date verified: 2026-12-05 (thread-tools export strip list).
+   */
+  exportIgnore: '[data-ignore-copy]',
+  /**
+   * FALLBACK. Export strip list additions: Google feedback bar handle.
+   * date verified: 2026-12-05.
+   */
+  exportFeedback: '[data-xid="Gd7Hsc"]',
+  /**
+   * FALLBACK. Attachment list container in user prompts (file chips).
+   * date verified: 2026-12-05 (thread-tools attachment extraction).
+   */
+  attachmentsList: '[data-sn-container] [role="listitem"]',
+
+  // ---- composer ----------------------------------------------------------
+  /**
+   * FALLBACK. The composer plate: Google's input area wrapper. Primary for
+   * the palette dock mount and paste/file-input scoping.
+   * date verified: 2026-12-05 (palette, code-repair follow-up card).
+   */
+  composerPlate: '[data-xid="aim-mars-input-plate"]',
+  /**
+   * FALLBACK (alternate). Older/variant plate class seen on some deploys.
+   * date verified: 2026-12-05 (palette findInputPlate).
+   */
+  composerPlateAlt: '.AgWCw',
+  /** Union of both plate handles. */
+  composerPlateSelector: '[data-xid="aim-mars-input-plate"], .AgWCw',
+  /**
+   * FALLBACK. The composer's toolbar row (hosts the Vexel dock button).
+   * date verified: 2026-12-05 (palette mountDockIntoInput).
+   */
+  toolbarRow: '.o8Wipc',
+  /**
+   * FALLBACK. The chips container inside the toolbar row; the dock inserts
+   * itself before it. date verified: 2026-12-05.
+   */
+  toolbarChips: '.rJkohe',
+  /**
+   * PRIMARY. ARIA form role — the semantic composer form anchor.
+   * date verified: 2026-12-05.
+   */
+  searchForm: 'form[role="search"]',
+
+  // ---- generic semantics (allowed everywhere, centralized here) ----------
+  /**
+   * PRIMARY (generic). The composer editable set: textarea and every
+   * contenteditable variant — `true`, `plaintext-only` and the empty value
+   * (BUG-06: the old selector only knew `"true"`, so large pastes silently
+   * bypassed the feature on the other variants).
+   * date verified: 2026-12-05 (file-upload resolvePromptInput matrix).
+   */
+  genericEditable:
+    'textarea, input[type="text"], [contenteditable="true"], [contenteditable="plaintext-only"], [contenteditable=""]',
+  /**
+   * PRIMARY (generic). Tighter editable set for answer-side scans where text
+   * inputs would be noise. date verified: 2026-12-05 (code-repair scoping).
+   */
+  composerEditable: 'textarea, [contenteditable="true"]',
+  /**
+   * PRIMARY (generic). The composer's attachment file input, found inside
+   * the prompt's form (BUG-05a: picking the first file input on the page
+   * used to target the Lens/image-search input).
+   * date verified: 2026-12-05 (file-upload findComposerFileInput).
+   */
+  composerFileInput: 'input[type="file"]',
+
+  // ---- footer / legal ----------------------------------------------------
+  /**
+   * FALLBACK. Google's legal footer terminal boundary: the disclaimer links
+   * block prose absorption in code repair. Matched by href host, not text.
+   * date verified: 2026-12-05 (code-repair isGoogleLegalFooterNode).
+   */
+  legalFooterLinks: 'a[href*="support.google.com"], a[href*="policies.google.com"]',
+
+  // ---- lifecycle ---------------------------------------------------------
+  /**
+   * FALLBACK. Site-fired render events the content script listens to for
+   * scan scheduling. date verified: 2026-12-05 (code-repair, dom-booster).
+   */
+  renderCompleteEvent: 'aimRenderComplete',
+  bodyCompleteEvent: 'aimBodyComplete',
+  /**
+   * FALLBACK. Navigation URL pattern that re-triggers the repair scan (the
+   * PerformanceObserver filter). date verified: 2026-12-05.
+   */
+  navUrlPattern: /\/(?:async\/|search\?|folwr|udm=50)/i,
+} as const
+
+export type AiModeAnchors = typeof AI_MODE_ANCHORS
