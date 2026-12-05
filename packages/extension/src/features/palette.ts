@@ -2,6 +2,12 @@ import { t, plural } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
 import { browseLocalFs, packLocalFsFolder, pickLocalFolder, readLocalFsFile } from './local-fs'
+import {
+  clearRecentFilesStorage,
+  initRecentFilesCache,
+  loadRecentFiles,
+  saveRecentFiles,
+} from './palette-files'
 import { openOnboardingModal } from './onboarding'
 import { animate } from 'motion'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
@@ -33,17 +39,13 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
   let remoteSkills: RemoteSkill[] = []
   let remoteTimer: number | undefined
   const installingSkills = new Set<string>()
-  const RECENT_FILES_KEY = 'vexel:recent-files'
   type RecentEntry = { name: string; relPath: string; isDir: boolean }
-  let recentEntries: RecentEntry[] = (() => {
-    try {
-      const raw = localStorage.getItem(RECENT_FILES_KEY)
-      const parsed = raw ? JSON.parse(raw) : []
-      return Array.isArray(parsed) ? parsed.slice(0, 5) : []
-    } catch {
-      return []
-    }
-  })()
+  // PRIV-02 (M0.2): recents come from the chrome.storage-backed cache in
+  // palette-files; the page-origin localStorage mirror is gone (SEC-10).
+  let recentEntries: RecentEntry[] = loadRecentFiles() as RecentEntry[]
+  void initRecentFilesCache().then(() => {
+    recentEntries = loadRecentFiles() as RecentEntry[]
+  })
   let visibleFileItems: RecentEntry[] = []
 
   function recordRecentEntry(entry: RecentEntry): void {
@@ -52,9 +54,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
       { name: entry.name, relPath: entry.relPath, isDir: entry.isDir },
       ...recentEntries.filter((x) => x.relPath !== entry.relPath),
     ].slice(0, 5)
-    try {
-      localStorage.setItem(RECENT_FILES_KEY, JSON.stringify(recentEntries))
-    } catch {}
+    saveRecentFiles(recentEntries)
   }
 
   function getActiveRecentEntries(qRaw: string): RecentEntry[] {
@@ -504,9 +504,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
         const h = await pickLocalFolder()
         if (h) {
           recentEntries = []
-          try {
-            localStorage.removeItem(RECENT_FILES_KEY)
-          } catch {}
+          clearRecentFilesStorage()
           const folderName = h.name
           showToast(t`Connected folder: ${folderName}`)
           browseDir('', '')
@@ -607,9 +605,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
                 const h = await pickLocalFolder()
                 if (h) {
                   recentEntries = []
-                  try {
-                    localStorage.removeItem(RECENT_FILES_KEY)
-                  } catch {}
+                  clearRecentFilesStorage()
                   showToast('Connected folder: ' + h.name)
                   browseDir('', '')
                 }
@@ -1173,9 +1169,7 @@ export function initCommandPalette(showToast: (msg: string) => void): () => void
           ev.preventDefault()
           ev.stopPropagation()
           recentEntries = []
-          try {
-            localStorage.removeItem(RECENT_FILES_KEY)
-          } catch {}
+          clearRecentFilesStorage()
           if (mode === 'files') renderList()
         })
         sec.append(lbl, clearBtn)
