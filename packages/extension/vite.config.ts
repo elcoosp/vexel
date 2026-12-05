@@ -11,7 +11,15 @@ export default defineConfig({
     emptyOutDir: !isContentOnly,
     rollupOptions: {
       input: isContentOnly
-        ? { content: resolve(import.meta.dirname, 'src/content.ts') }
+        ? {
+            // M11 (milestones/M11.md): content.js is the tiny classic-script
+            // loader; boot.js is the ESM chunk it dynamically imports from
+            // chrome.runtime.getURL (exposed via web_accessible_resources).
+            // Feature/locale/heavy-dep chunks derive from the dynamic
+            // import() edges in features/registry.ts and i18n.ts.
+            content: resolve(import.meta.dirname, 'src/content.ts'),
+            boot: resolve(import.meta.dirname, 'src/boot.ts'),
+          }
         : {
             background: resolve(import.meta.dirname, 'src/background.ts'),
             popup: resolve(import.meta.dirname, 'src/popup.ts'),
