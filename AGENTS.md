@@ -14,7 +14,8 @@ vexel/
 │   ├── extension/                  # @vexel/extension (MV3 WebExtension, Vite + TypeScript + Lingui)
 │   │   ├── public/                 # manifest.json, popup.html, icons/, _locales/
 │   │   ├── src/
-│   │   │   ├── content.ts          # Main AI Mode content script entrypoint
+│   │   │   ├── content.ts          # M11 AI-Mode-gated loader (classic script, zero static imports): URL gate → import() boot.js; dormant (0 nodes/0 listeners) elsewhere
+│   │   │   ├── boot.ts             # M11 AI-Mode boot module (dynamically imported by content.ts): FeatureContext, health mirror, reload notice, chunk preloads
 │   │   │   ├── background.ts       # Service worker / background messaging & bridge proxy
 │   │   │   ├── popup.ts            # Extension popup (language switcher, status, settings)
 │   │   │   ├── options.ts          # M4 extension options page (schema-driven settings UI)
@@ -26,7 +27,8 @@ vexel/
 │   │   │   ├── locales/            # Compiled & source .po message catalogs
 │   │   │   └── features/
 │   │   │       ├── host.ts             # M6 FeatureHost: topo boot, reverse dispose, kill switches (?vexel=off, features.* settings)
-│   │   │       ├── registry.ts         # M6 VEXEL_FEATURES: the registered capabilities (paste, palette, repair, save, virtualization, export, preview, onboarding, recents)
+│   │   │       ├── registry.ts         # M6 VEXEL_FEATURES + M11 lazyChunk seam: every feature module loads through import() (one chunk per feature); sync init/dispose contract preserved
+│   │   │       ├── waapi.ts            # M11 Web Animations helper replacing motion (tween/spring/bezier, `.finished`, cancel-on-replace)
 │   │   │       ├── observer-hub.ts     # M10 shared scheduler: ONE MutationObserver, per-frame dirty roots, lanes (user-visible/idle/lazy), hidden pause, perf counters
 │   │   │       ├── code-repair.ts      # Truncated code reassembly, heredoc/heading recovery, FollowUp renderer (M10: hub-driven dirty-root scans)
 │   │   │       ├── code-highlight.ts   # Zero-dependency tokenizer & structural indentation reconstructor
@@ -54,6 +56,9 @@ vexel/
 │       │   └── skills-registry.ts  # Remote GitHub skill search & sandboxed local skill install/removal
 │       └── test/                   # Bridge unit & security sandbox tests
 ├── examples/                       # Runnable, dependency-free examples for @vexel/core and @vexel/protocol
+├── SECURITY.md                     # M13 security policy (private reporting, 90-day disclosure, safe harbour)
+├── docs/security/threat-model.md   # M13 STRIDE threat model (T-001…T-012, registry-checked in CI)
+├── scripts/check-size-budgets.mjs  # M11 bundle budget gate (loader ≤ 3 kB gz, boot ≤ 60 kB gz, chunk ≤ 25 kB gz) + docs/bundle-budgets.md generator
 ├── scripts/
 │   ├── build-store-zips.ts         # Builds Chrome/Edge zip, Firefox AMO zip, AMO source zip & 300x300 icon
 │   ├── capture-live-assets.ts      # Automated Playwright screenshot/video capture
@@ -74,6 +79,8 @@ pnpm typecheck
 pnpm lint
 pnpm test:unit
 pnpm test:dom
+pnpm size
+pnpm security
 (lsof -ti :49152 | xargs -r kill -9 2>/dev/null || true) && pnpm test:e2e
 ```
 
@@ -81,7 +88,9 @@ pnpm test:dom
 - **`pnpm typecheck`**: Runs `tsc --noEmit` against both root `tsconfig.json` and `packages/extension/tsconfig.json`.
 - **`pnpm lint`**: Runs `oxlint --deny-warnings -D typescript/no-explicit-any`. **Explicit `any` and warnings are strictly forbidden.**
 - **`pnpm test:unit`**: Fast pure-function and `@vexel/bridge` tests (`vitest --project unit`), including `@vexel/core` and `@vexel/protocol` suites.
-- **`pnpm bench`**: M1/M2 performance gates — rpc validation path ≤ 0.3 ms p95 (M2) and the pack planner on a 60-file fixture.
+- **`pnpm size`**: M11 bundle budgets against the built dist (`content.js` loader ≤ 3 kB gz, `boot.js` initial payload ≤ 60 kB gz, on-demand chunks ≤ 25 kB gz); regenerates `docs/bundle-budgets.md` and the README build-output block.
+- **`pnpm security`**: M13 security harness — replays every M0.1 lockdown probe against a hardened bridge (symlink farm, malicious git repo, rogue origins), checks the threat registry against the repo; exits 1 on any regression (< 60 s).
+- **`pnpm bench`**: M1/M2 performance gates — rpc validation path ≤ 0.3 ms p95 (M2), the pack planner on a 60-file fixture, and the M11 loader gate (≤ 0.05 ms p95) + boot critical path (≤ 5 ms p95).
 - **`pnpm test:dom`**: Real Google AI Mode HTML fixture tests in Happy-DOM (`vitest --project dom`).
 - **`pnpm test:e2e`**: Builds both packages (`pnpm build`) and executes Playwright against mocked Google Home/AI Mode pages with a live `@vexel/bridge` writing real files to disk. Always free port `49152` first.
 
