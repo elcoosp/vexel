@@ -45,12 +45,15 @@ export function detectBrowserLocale(): SupportedLocale {
   return normalizeLocale(uiLang) ?? 'en'
 }
 
+/**
+ * PRIV-02 (M0.2): the locale override lives in `chrome.storage.local` ONLY.
+ * The page-origin `localStorage` is readable by the host page's own scripts
+ * (SEC-10) and existed in three divergent places; the popup writes the
+ * override to chrome.storage and every context picks it up through
+ * `initLocaleSync` — content scripts with a synchronous browser-locale
+ * default, corrected asynchronously when the stored override resolves.
+ */
 export function detectLocale(): SupportedLocale {
-  try {
-    const o = typeof localStorage !== 'undefined' ? localStorage.getItem(LOCALE_STORAGE_KEY) : null
-    const normOverride = normalizeLocale(o)
-    if (normOverride) return normOverride
-  } catch {}
   return detectBrowserLocale()
 }
 
@@ -63,12 +66,6 @@ export function setLocale(locale: SupportedLocale): void {
 export function initLocaleSync(onChange?: (locale: SupportedLocale) => void): void {
   const applyOverride = (raw: unknown) => {
     const norm = typeof raw === 'string' ? normalizeLocale(raw) : null
-    try {
-      if (typeof localStorage !== 'undefined') {
-        if (norm) localStorage.setItem(LOCALE_STORAGE_KEY, norm)
-        else localStorage.removeItem(LOCALE_STORAGE_KEY)
-      }
-    } catch {}
     const resolved = norm ?? detectBrowserLocale()
     setLocale(resolved)
     onChange?.(resolved)
