@@ -53,7 +53,7 @@
         -webkit-appearance: none;
         border: 1px solid #dadce0;
         background: #ffffff
-          url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
           no-repeat right 7px center;
         color: #3c4043;
         font-family: inherit;
@@ -119,6 +119,79 @@
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         font-size: 11px;
         color: #1f1f1f;
+      }
+      .pair-row {
+        margin-top: 9px;
+        display: none;
+        gap: 6px;
+      }
+      .pair-row.visible {
+        display: flex;
+      }
+      .pair-input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid #dadce0;
+        border-radius: 8px;
+        padding: 5px 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        color: #1f1f1f;
+      }
+      .pair-input:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2.5px rgba(26, 115, 232, 0.25);
+        border-color: #c6dafc;
+      }
+      .pair-btn {
+        border: none;
+        background: #e8f0fe;
+        color: #1967d2;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 10.5px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.14s ease;
+      }
+      .pair-btn:hover {
+        background: #d2e3fc;
+      }
+      .cache-row {
+        margin-top: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 8px;
+        border-top: 1px dashed #eceff1;
+      }
+      .cache-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: #3c4043;
+      }
+      .cache-label input {
+        accent-color: #1a73e8;
+      }
+      .cache-clear {
+        border: none;
+        background: #f1f3f4;
+        color: #5f6368;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.14s ease;
+      }
+      .cache-clear:hover {
+        background: #e8eaed;
+        color: #c5221f;
       }
       .copy-btn {
         border: none;
@@ -243,8 +316,26 @@
         Use @ in Google AI Mode to pick any local folder, or start the optional CLI bridge:
       </div>
       <div class="cmd-box" id="bridge-cmd-row">
-        <code>npx @vexel/bridge</code>
+        <code>pnpm dev:bridge</code>
         <button type="button" class="copy-btn" id="copy-cmd">Copy</button>
+      </div>
+      <div class="pair-row" id="pair-row">
+        <input
+          type="password"
+          class="pair-input"
+          id="pair-input"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Bridge pairing token"
+        />
+        <button type="button" class="pair-btn" id="pair-btn">Pair</button>
+      </div>
+      <div class="cache-row">
+        <label class="cache-label" for="cache-toggle">
+          <input type="checkbox" id="cache-toggle" />
+          <span>Cache answers on this device</span>
+        </label>
+        <button type="button" class="cache-clear" id="cache-clear">Clear cached threads</button>
       </div>
     </div>
 
