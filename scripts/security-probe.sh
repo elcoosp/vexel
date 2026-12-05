@@ -30,6 +30,8 @@ ln -s "$OUTSIDE" "$ROOT/escape"
 
 export VEXEL_BRIDGE_TOKEN="$TOKEN"
 export VEXEL_EXT_ORIGIN="chrome-extension://vexel-probe-owned"
+# M15 hygiene: isolated state dir (pidfile + paired-key store) per probe run.
+export VEXEL_STATE_DIR="$ROOT/state"
 node packages/bridge/src/server.ts --root "$ROOT" --port "$PORT" > "$LOG" 2>&1 &
 BRIDGE_PID=$!
 
