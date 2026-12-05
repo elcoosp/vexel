@@ -27,7 +27,8 @@ vexel/
 │   │   │   └── features/
 │   │   │       ├── host.ts             # M6 FeatureHost: topo boot, reverse dispose, kill switches (?vexel=off, features.* settings)
 │   │   │       ├── registry.ts         # M6 VEXEL_FEATURES: the registered capabilities (paste, palette, repair, save, virtualization, export, preview, onboarding, recents)
-│   │   │       ├── code-repair.ts      # Truncated code reassembly, heredoc/heading recovery, FollowUp renderer
+│   │   │       ├── observer-hub.ts     # M10 shared scheduler: ONE MutationObserver, per-frame dirty roots, lanes (user-visible/idle/lazy), hidden pause, perf counters
+│   │   │       ├── code-repair.ts      # Truncated code reassembly, heredoc/heading recovery, FollowUp renderer (M10: hub-driven dirty-root scans)
 │   │   │       ├── code-highlight.ts   # Zero-dependency tokenizer & structural indentation reconstructor
 │   │   │       ├── code-save.ts        # One-click "Save to file" popover & filename inference
 │   │   │       ├── dom-booster.ts      # Long-thread offscreen virtualization for smooth scrolling
