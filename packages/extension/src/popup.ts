@@ -218,6 +218,8 @@ function render(): void {
   if (cacheClear && cacheClear.textContent !== t`Cleared ✓`) {
     cacheClear.textContent = t`Clear cached threads`
   }
+  // M6: the kill-switch toggles localize like every other popup control.
+  renderFeatureToggles()
 }
 
 async function probeConnections(): Promise<void> {
@@ -250,6 +252,47 @@ function refreshCacheControls(): Promise<void> {
     toggle.checked = getSettingsSnapshot().privacy.threadCacheOptIn
     resolve()
   })
+}
+
+/**
+ * M6 (milestones/M6.md) kill switches: the popup quick-toggles write the
+ * `features.*` settings leaves; the feature host in open AI Mode tabs
+ * reconciles and disposes/boots the feature live ("Disabling a feature in
+ * settings removes its UI immediately").
+ */
+const FEATURE_TOGGLE_IDS = [
+  'paste',
+  'palette',
+  'codeSave',
+  'export',
+  'preview',
+  'onboarding',
+  'recents',
+] as const
+
+type FeatureToggleId = (typeof FEATURE_TOGGLE_IDS)[number]
+
+const featureToggleLabels: Record<FeatureToggleId, () => string> = {
+  paste: () => t`Paste interception`,
+  palette: () => t`Command palette`,
+  codeSave: () => t`Save code to file`,
+  export: () => t`Thread export & TOC`,
+  preview: () => t`Instant preview cache`,
+  onboarding: () => t`First-run onboarding`,
+  recents: () => t`Recent files cache`,
+}
+
+function renderFeatureToggles(): void {
+  const features = getSettingsSnapshot().features
+  const summary = document.querySelector<HTMLElement>('#features-details summary')
+  if (summary) summary.textContent = t`Features`
+  for (const id of FEATURE_TOGGLE_IDS) {
+    const toggle = document.querySelector<HTMLInputElement>(`#feature-${id}`)
+    if (!toggle) continue
+    toggle.checked = features[id] !== false
+    const label = toggle.closest('label')?.querySelector('span')
+    if (label) label.textContent = featureToggleLabels[id]()
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -285,6 +328,19 @@ document.addEventListener('DOMContentLoaded', () => {
   initLiveSettings()
   subscribeToSettings(() => {
     void refreshCacheControls()
+    renderFeatureToggles()
+  })
+
+  // M6 kill switches: one settings leaf per feature; a flip reconciles the
+  // feature host in every open AI Mode tab without a reload.
+  document.querySelectorAll<HTMLInputElement>('input[data-feature]').forEach((toggle) => {
+    toggle.addEventListener('change', () => {
+      const id = toggle.dataset.feature
+      if (!id || !FEATURE_TOGGLE_IDS.includes(id as FeatureToggleId)) return
+      void getSettingsController()
+        .applyPatch({ features: { [id]: toggle.checked } })
+        .catch(() => undefined)
+    })
   })
 
   void probeConnections()
