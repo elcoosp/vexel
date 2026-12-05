@@ -10,6 +10,8 @@ export default defineConfig({
           name: 'unit',
           environment: 'node',
           include: [
+            'packages/core/test/**/*.test.{js,mjs,ts}',
+            'packages/protocol/test/**/*.test.{js,mjs,ts}',
             'packages/bridge/test/**/*.test.{js,mjs,ts}',
             'packages/extension/test/unit/**/*.test.{js,mjs,ts}',
           ],
