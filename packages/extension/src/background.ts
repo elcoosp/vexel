@@ -12,6 +12,31 @@ const ALT_HOST = ['http://', 'localhost', ':49152'].join('')
 const BASES = [LOCAL_HOST, ALT_HOST]
 
 /**
+ * M0.1 (milestones/M0.md, SEC-04): the bridge credential is real now. The
+ * user pairs once by pasting the token printed by the bridge into the popup;
+ * it is stored in `chrome.storage.local` (extension origin, not page
+ * storage) and every bridge call sends `Authorization: Bearer <secret>`.
+ */
+const BRIDGE_TOKEN_STORAGE_KEY = 'bridgeToken'
+let bridgeToken = ''
+try {
+  chrome.storage?.local?.get([BRIDGE_TOKEN_STORAGE_KEY], (items) => {
+    const value = items?.[BRIDGE_TOKEN_STORAGE_KEY]
+    bridgeToken = typeof value === 'string' ? value : ''
+  })
+  chrome.storage?.onChanged?.addListener((changes, areaName) => {
+    if (areaName === 'local' && BRIDGE_TOKEN_STORAGE_KEY in changes) {
+      const next = changes[BRIDGE_TOKEN_STORAGE_KEY]?.newValue
+      bridgeToken = typeof next === 'string' ? next : ''
+    }
+  })
+} catch {}
+
+function bridgeHeaders(): Record<string, string> {
+  return bridgeToken ? { Authorization: 'Bearer ' + bridgeToken } : {}
+}
+
+/**
  * M2 (milestones/M2.md): the string-keyed switch is gone. Every message goes
  * through the typed @vexel/protocol router, which verifies the sender id and
  * origin (SEC-13), validates payloads against the catalogue schemas (PAT-05)
@@ -23,7 +48,11 @@ async function fetchBridgeEndpoint(endpoint: string) {
     try {
       const controller = new AbortController()
       const id = setTimeout(() => controller.abort(), 5000)
-      const res = await fetch(base + endpoint, { signal: controller.signal, cache: 'no-store' })
+      const res = await fetch(base + endpoint, {
+        signal: controller.signal,
+        cache: 'no-store',
+        headers: bridgeHeaders(),
+      })
       clearTimeout(id)
       if (!res.ok) throw new Error('HTTP ' + res.status)
       const data = await res.json()
@@ -48,7 +77,7 @@ async function postBridgeData(path: string, body: unknown, timeoutMs: number): P
     const res = await fetch(LOCAL_HOST + path, {
       method: 'POST',
       signal: AbortSignal.timeout(timeoutMs),
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...bridgeHeaders() },
       body: JSON.stringify(body),
     })
     return await res.json()
