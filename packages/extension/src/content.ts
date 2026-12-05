@@ -7,11 +7,15 @@ import { initCodeSave } from './features/code-save'
 import { initCodeRepair } from './features/code-repair'
 import { initDomBooster } from './features/dom-booster'
 import {
-  MAX_SAFE_LENGTH,
   getProjectedInputLength,
   interceptLargePaste,
   resolvePromptInput,
 } from './features/file-upload'
+import { getSettingsSnapshot, initLiveSettings, subscribeToSettings } from './settings/store'
+import { getVexelStores } from './storage/namespaces'
+import { createLogger } from './logging/logger'
+import { createFeatureGuard } from './logging/guard'
+import { createHealthMirror } from './logging/health'
 import { showToast } from './features/toast'
 import { initCommandPalette } from './features/palette'
 import { initThreadTools } from './features/thread-tools'
@@ -86,7 +90,10 @@ function initAutoFilePaste(): FeatureDispose {
     if (!promptInput) return
     const pasted = e.clipboardData?.getData('text/plain') || ''
     if (!pasted) return
-    if (getProjectedInputLength(promptInput, pasted) > MAX_SAFE_LENGTH) {
+    // M4: the threshold is the `input.pasteThreshold` setting (default: the
+    // historical MAX_SAFE_LENGTH = 8000) — read live on every paste.
+    const threshold = getSettingsSnapshot().input.pasteThreshold
+    if (getProjectedInputLength(promptInput, pasted) > threshold) {
       if (interceptLargePaste(promptInput, pasted, showToast) === 'attached') {
         e.preventDefault()
         e.stopPropagation()
@@ -115,22 +122,74 @@ const scheduleBackground = (fn: () => void): void => {
 
 let bootDisposers: FeatureDispose[] = []
 
+/**
+ * M5 (milestones/M5.md): every feature boots behind an error boundary — a
+ * throw in one init logs (once per signature, English developer logs) and
+ * degrades that feature while the others keep working. The logger's level
+ * comes from `advanced.debugLogging`; the health mirror publishes the
+ * degraded state + redacted log tail for the popup indicator.
+ */
+const logger = createLogger({
+  getLevel: () => (getSettingsSnapshot().advanced.debugLogging ? 'debug' : 'warn'),
+})
+const guard = createFeatureGuard({ logger })
+
+/**
+ * M4 live propagation: the repair feature is the one whose lifecycle is
+ * settings-driven — toggling `repair.enabled` disposes/re-inits it
+ * mid-session; `repair.scanIntervalMs` and `repair.autoFormat` are read
+ * inside the feature on every use.
+ */
+let repairDispose: FeatureDispose = undefined
+
+function applyRepairEnabled(enabled: boolean): void {
+  if (!enabled && repairDispose) {
+    repairDispose()
+    repairDispose = undefined
+  } else if (enabled && !repairDispose && !contextInvalidated) {
+    repairDispose = guard.runInit('code-repair', () => initCodeRepair(showToast))
+  }
+}
+
 onContextInvalidated(() => {
   disposeAllFeatures(bootDisposers)
+  if (repairDispose) {
+    try {
+      repairDispose()
+    } catch {
+      // Teardown must never block the reload notice.
+    }
+    repairDispose = undefined
+  }
   showReloadNotice()
 })
 
 if (window === window.top) {
   initLocaleSync()
-  bootDisposers.push(initDomBooster())
+  // M4: the settings snapshot must exist before features read it; the async
+  // load applies stored values to subscribers the moment it resolves.
+  initLiveSettings()
+  // M5: publish degraded features + crash counters + the redacted log tail
+  // so the popup can show "N features degraded" and copy diagnostics.
+  const healthMirror = createHealthMirror({
+    logger,
+    guard,
+    area: getVexelStores().areas.local,
+  })
+  bootDisposers.push(() => healthMirror.dispose())
+  bootDisposers.push(guard.runInit('dom-booster', () => initDomBooster()))
   const bootUi = () => {
-    bootDisposers.push(initAutoFilePaste())
-    bootDisposers.push(initCommandPalette(showToast))
+    bootDisposers.push(guard.runInit('paste', () => initAutoFilePaste()))
+    bootDisposers.push(guard.runInit('palette', () => initCommandPalette(showToast)))
     scheduleBackground(() => {
-      bootDisposers.push(initThreadTools(showToast))
-      bootDisposers.push(initCodeRepair(showToast))
-      bootDisposers.push(initCodeSave(showToast))
-      bootDisposers.push(initOnboarding(showToast))
+      bootDisposers.push(guard.runInit('thread-tools', () => initThreadTools(showToast)))
+      // M4: repair starts only when enabled; the subscription flips it live.
+      subscribeToSettings((next, prev) => {
+        if (next.repair.enabled !== prev.repair.enabled) applyRepairEnabled(next.repair.enabled)
+      })
+      applyRepairEnabled(getSettingsSnapshot().repair.enabled)
+      bootDisposers.push(guard.runInit('code-save', () => initCodeSave(showToast)))
+      bootDisposers.push(guard.runInit('onboarding', () => initOnboarding(showToast)))
     })
   }
   if (document.readyState === 'loading') {
