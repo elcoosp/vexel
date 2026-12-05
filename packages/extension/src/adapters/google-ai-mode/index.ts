@@ -12,8 +12,14 @@
  *   (defaults to the global one) so DOM tests drive it without chrome.
  * - Every query records its anchor resolution into a health ledger; the
  *   health mirror (M5) and the canary (M8) read `health()`.
- * - `isStreaming()` rides the shared mutation-quiescence tracker
- *   (features/stream-state.ts, BUG-08) — no locale-dependent signals.
+ * - `isStreaming()` is the derived page-level signal of the M9 state
+ *   machine (quiescence OR stop affordance) — no locale-dependent signals.
+ * - M9 (milestones/M9.md): `turnState(turn)` combines the completion
+ *   anchors (authoritative), the adaptive mutation-quiescence window
+ *   (250–600 ms) and the composer's stop/send affordance (role + position,
+ *   never label text); `onTurnComplete(cb)` delivers the `turn:complete`
+ *   event; every decision is logged debug-level (scope `adapter.turn-state`)
+ *   so false positives are diagnosable from the diagnostics bundle.
  * - A module-level active adapter (the same singleton pattern as the
  *   settings controller and the storage stores) lets features consume the
  *   adapter primitives without re-plumbing every init signature:
@@ -27,7 +33,10 @@ import type {
   AdapterHealth,
   AdapterResult,
   AdapterTurn,
+  ComposerAffordance,
   SiteAdapter,
+  TurnState,
+  TurnStateDecisionLog,
 } from '../types.ts'
 import { AI_MODE_ANCHORS as A } from './selectors.ts'
 
@@ -35,6 +44,8 @@ export interface GoogleAiModeAdapterOptions {
   doc?: Document
   now?: () => number
   quiesceMs?: number
+  /** M9 decision-log sink (the M5 logger in production; a spy in tests). */
+  logger?: TurnStateDecisionLog
 }
 
 /**
@@ -119,6 +130,119 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
     return Boolean(root.parentElement?.querySelector(A.followingResponse))
   }
 
+  function collectTurns(): AdapterTurn[] {
+    if (!doc) return []
+    const roots = Array.from(
+      doc.querySelectorAll<HTMLElement>(`${A.turnRoot}, ${A.turnRootFallback}`)
+    )
+    const seen = new Set<HTMLElement>()
+    const turns: AdapterTurn[] = []
+    for (const root of roots) {
+      if (seen.has(root)) continue
+      seen.add(root)
+      const user = root.querySelector<HTMLElement>(A.userPromptExtended)
+      record('turn.user', user ? 'primary' : 'missing')
+      const answer = root.querySelector<HTMLElement>(A.answerBody)
+      record('turn.answer', answer ? 'primary' : 'missing')
+      record('turn.root', 'primary')
+      turns.push({ root, user, answer, complete: turnComplete(root) })
+    }
+    return turns
+  }
+
+  /** One body-subtree observer (childList), resolved from the doc's view. */
+  function observeBody(cb: () => void): () => void {
+    if (!doc || !doc.body) return () => undefined
+    // Resolve the observer from the DOCUMENT'S view (browser: window ===
+    // doc.defaultView; linkedom: each parsed document carries its own
+    // observer class — the global may be a different instance).
+    const view = doc.defaultView
+    const ObserverCtor =
+      typeof MutationObserver !== 'undefined'
+        ? MutationObserver
+        : (view as unknown as { MutationObserver?: typeof MutationObserver } | null)
+            ?.MutationObserver
+    if (!ObserverCtor) return () => undefined
+    const observer = new ObserverCtor(() => cb())
+    observer.observe(doc.body, { childList: true, subtree: true })
+    return () => observer.disconnect()
+  }
+
+  // ---- M9: turn-state machine -------------------------------------------
+  // Priority order (milestones/M9.md): completion anchors are
+  // authoritative, the adaptive quiescence window is the temporal signal,
+  // the composer affordance is the structural corroboration. A false
+  // `streaming` only delays finalization — safe by construction — and the
+  // decision log records which signal fired so false positives are
+  // diagnosable from the diagnostics bundle.
+  function decideAffordance(): AdapterResult<ComposerAffordance> {
+    if (!doc) return { value: 'unknown', confidence: 'missing', via: 'composer.affordance' }
+    const plate =
+      doc.querySelector<HTMLElement>(A.composerPlate) ??
+      doc.querySelector<HTMLElement>(A.composerPlateAlt)
+    if (!plate) {
+      record('composer.affordance', 'missing')
+      return { value: 'unknown', confidence: 'missing', via: 'composer.affordance' }
+    }
+    // ROLE AND POSITION only: the count of the plate's action buttons. The
+    // idle shape is exactly one (send); the transient stop control makes
+    // two. Labels are never read (M7 locale-neutral rule).
+    const buttons = plate.querySelectorAll(A.composerActionButtons)
+    const value: ComposerAffordance =
+      buttons.length > 1 ? 'stop' : buttons.length === 1 ? 'send' : 'unknown'
+    record('composer.affordance', value === 'unknown' ? 'missing' : 'primary')
+    return {
+      value,
+      confidence: value === 'unknown' ? 'missing' : 'primary',
+      via: 'composer.affordance',
+    }
+  }
+
+  function logDecision(state: TurnState, reason: string, affordance: ComposerAffordance): void {
+    opts?.logger?.debug('adapter.turn-state', 'decision', {
+      state,
+      reason,
+      affordance,
+      windowMs: tracker?.windowMs() ?? null,
+    })
+  }
+
+  function computeTurnState(turn: AdapterTurn): TurnState {
+    const kind = (): ComposerAffordance => decideAffordance().value ?? 'unknown'
+    if (turnComplete(turn.root)) {
+      logDecision('complete', 'complete-anchor', kind())
+      return 'complete'
+    }
+    const affordance = decideAffordance()
+    if (tracker?.isStreaming() ?? false) {
+      logDecision('streaming', 'quiescence', affordance.value ?? 'unknown')
+      return 'streaming'
+    }
+    if (affordance.value === 'stop') {
+      logDecision('streaming', 'affordance-only', affordance.value ?? 'unknown')
+      return 'streaming'
+    }
+    logDecision('idle', 'quiesced+send', kind())
+    return 'idle'
+  }
+
+  // `turn:complete` delivery: per-root last state; a turn re-entering
+  // completion (re-streamed, re-stamped) fires again.
+  let lastComplete = new WeakMap<HTMLElement, boolean>()
+  let completeObserverUnsub: (() => void) | null = null
+  const completeSubscribers = new Set<(turn: AdapterTurn) => void>()
+
+  function evaluateCompletions(): void {
+    if (completeSubscribers.size === 0) return
+    for (const turn of collectTurns()) {
+      const previous = lastComplete.get(turn.root) ?? false
+      lastComplete.set(turn.root, turn.complete)
+      if (turn.complete && !previous) {
+        for (const cb of completeSubscribers) cb(turn)
+      }
+    }
+  }
+
   const adapter: SiteAdapter = {
     id: 'google-ai-mode',
 
@@ -186,23 +310,7 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
     },
 
     turns() {
-      if (!doc) return []
-      const roots = Array.from(
-        doc.querySelectorAll<HTMLElement>(`${A.turnRoot}, ${A.turnRootFallback}`)
-      )
-      const seen = new Set<HTMLElement>()
-      const turns: AdapterTurn[] = []
-      for (const root of roots) {
-        if (seen.has(root)) continue
-        seen.add(root)
-        const user = root.querySelector<HTMLElement>(A.userPromptExtended)
-        record('turn.user', user ? 'primary' : 'missing')
-        const answer = root.querySelector<HTMLElement>(A.answerBody)
-        record('turn.answer', answer ? 'primary' : 'missing')
-        record('turn.root', 'primary')
-        turns.push({ root, user, answer, complete: turnComplete(root) })
-      }
-      return turns
+      return collectTurns()
     },
 
     codeCards(rootScope?: ParentNode) {
@@ -232,11 +340,34 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
     },
 
     isStreaming() {
-      return tracker?.isStreaming() ?? false
+      // Derived page-level signal (M9): quiescence OR the stop affordance.
+      return (tracker?.isStreaming() ?? false) || decideAffordance().value === 'stop'
     },
 
     markActivity() {
       tracker?.markActivity()
+      // Activity frames are evaluation points for `turn:complete` delivery.
+      evaluateCompletions()
+    },
+
+    turnState(turn: AdapterTurn): TurnState {
+      return computeTurnState(turn)
+    },
+
+    composerAffordance(): AdapterResult<ComposerAffordance> {
+      return decideAffordance()
+    },
+
+    onTurnComplete(cb: (turn: AdapterTurn) => void): () => void {
+      completeSubscribers.add(cb)
+      if (!completeObserverUnsub) completeObserverUnsub = observeBody(evaluateCompletions)
+      return () => {
+        completeSubscribers.delete(cb)
+        if (completeSubscribers.size === 0 && completeObserverUnsub) {
+          completeObserverUnsub()
+          completeObserverUnsub = null
+        }
+      }
     },
 
     scrollRoot() {
@@ -250,20 +381,7 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
     },
 
     onTurnsChanged(cb: () => void): () => void {
-      if (!doc || !doc.body) return () => undefined
-      // Resolve the observer from the DOCUMENT'S view (browser: window ===
-      // doc.defaultView; linkedom: each parsed document carries its own
-      // observer class — the global may be a different instance).
-      const view = doc.defaultView
-      const ObserverCtor =
-        typeof MutationObserver !== 'undefined'
-          ? MutationObserver
-          : (view as unknown as { MutationObserver?: typeof MutationObserver } | null)
-              ?.MutationObserver
-      if (!ObserverCtor) return () => undefined
-      const observer = new ObserverCtor(() => cb())
-      observer.observe(doc.body, { childList: true, subtree: true })
-      return () => observer.disconnect()
+      return observeBody(cb)
     },
 
     health(): AdapterHealth {
@@ -281,6 +399,12 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
       tracker?.dispose()
       ledger.clear()
       detected = false
+      lastComplete = new WeakMap()
+      if (completeObserverUnsub) {
+        completeObserverUnsub()
+        completeObserverUnsub = null
+      }
+      completeSubscribers.clear()
     },
   }
 
@@ -320,5 +444,8 @@ export type {
   AdapterHealth,
   AdapterResult,
   AdapterTurn,
+  ComposerAffordance,
   SiteAdapter,
+  TurnState,
+  TurnStateDecisionLog,
 } from '../types.ts'
