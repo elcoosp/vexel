@@ -169,11 +169,13 @@ describe('code-repair DOM integration', () => {
   it('renders narrative FollowUp prose as text rather than clickable action chips, and awaits bridge formatter (>250ms)', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb?: (res: unknown) => void) => {
           setTimeout(() => {
             cb?.({
               ok: true,
               data: {
+                ok: true,
                 formatted: 'const x = 1;\nconst y = 2;\n',
                 engine: 'prettier',
               },
@@ -215,6 +217,7 @@ describe('code-repair DOM integration', () => {
   it('absorbs multi-div spilled JS/bash heredoc fragments with escaped template backticks', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb?: (res: unknown) => void) => {
           cb?.({ ok: false })
         },
@@ -271,6 +274,7 @@ describe('code-repair DOM integration', () => {
   it('never stops early when spilled code contains markdown list items (ul/li) or a secondary split code card before closing braces', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb?: (res: unknown) => void) => {
           cb?.({ ok: false })
         },
@@ -318,6 +322,7 @@ describe('code-repair DOM integration', () => {
   it('absorbs spilled TypeScript sections separated by banner comments (// ===) after class closing brace', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb?: (res: unknown) => void) => {
           cb?.({ ok: false })
         },
@@ -365,6 +370,7 @@ describe('code-repair DOM integration', () => {
   it('repairs code cards without data-hveid and absorbs comment-heavy TypeScript fragments with single open brace', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb?: (res: unknown) => void) => {
           cb?.({ ok: false })
         },
@@ -402,6 +408,7 @@ describe('code-repair DOM integration', () => {
   it('continues absorbing newly streamed spilled siblings across multiple streaming waves until legal footer', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb?: (res: unknown) => void) => {
           cb?.({ ok: false })
         },
@@ -464,6 +471,7 @@ describe('code-repair DOM integration', () => {
   it('repairs the exact real Google AI Mode TypeScript dump (LJ1nve_f6 + 34 n6owBd siblings + Gd7Hsc footer)', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb?: (res: unknown) => void) => {
           cb?.({ ok: false })
         },
@@ -542,6 +550,7 @@ describe('code-repair DOM integration', () => {
   it('absorbs spilled n6owBd siblings even when Google omits data-sfc-cp on streaming paragraphs (Da7Cvc_3z -> Da7Cvc_4a)', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb?: (res: unknown) => void) => {
           cb?.({ ok: false })
         },
@@ -591,6 +600,7 @@ describe('code-repair DOM integration', () => {
   it('never absorbs trailing Google internal <style> or <script> hydration nodes after code closes', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb?: (res: unknown) => void) => {
           cb?.({ ok: false })
         },
@@ -636,6 +646,7 @@ describe('code-repair DOM integration', () => {
   it('restores inline <code> backticks for template literals in spilled n6owBd chunks', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb?: (res: unknown) => void) => {
           cb?.({ ok: true, formatted: msg.code, engine: 'oxfmt' })
         },
@@ -677,6 +688,7 @@ describe('code-repair DOM integration', () => {
   it('mounts format badge with elapsed milliseconds in the bottom bar next to the copy button', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb?: (res: unknown) => void) => {
           cb?.({ ok: true, formatted: msg.code, engine: 'oxfmt' })
         },
@@ -724,6 +736,7 @@ describe('code-repair DOM integration', () => {
   it('repairs truncated Python and Bash heredoc blocks with native engines in footer', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb?: (res: unknown) => void) => {
           const engine = msg.code?.includes('def sync_records')
             ? 'ruff'
@@ -790,6 +803,7 @@ describe('code-repair DOM integration', () => {
   it('updates existing footer badge and tail span cleanly across incremental streaming waves', async () => {
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb?: (res: unknown) => void) => {
           cb?.({ ok: true, formatted: msg.code, engine: 'oxfmt' })
         },
@@ -983,6 +997,7 @@ Exécute \`./wr.sh\` avec ce script.
     const prevChrome = g.chrome
     g.chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
           cb({ ok: true, formatted: msg.code || '', engine: 'mock-shfmt' })
         },
@@ -1073,6 +1088,7 @@ Exécute \`./wr.sh\` avec ce script.
     const prevChrome = g.chrome
     g.chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
           cb({ ok: true, formatted: msg.code || '', engine: 'mock-rustfmt' })
         },
@@ -1170,6 +1186,7 @@ Exécute \`./wr.sh\` avec ce script.
     const prevChrome = g.chrome
     g.chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
           cb({ ok: true, formatted: msg.code || '', engine: 'mock-ruff' })
         },
@@ -1431,6 +1448,7 @@ Exécute \`./wr.sh\` avec ce script.
   it('renders 3-state syntax_error pill, diagnostic popover, pinpoint line marker, and Copy guardrail', async () => {
     const nl = String.fromCharCode(10)
     const runtimeMock = {
+      id: 'vexel-test',
       lastError: undefined as { message?: string } | undefined,
       sendMessage: (
         _msg: unknown,
@@ -1546,10 +1564,12 @@ Exécute \`./wr.sh\` avec ce script.
   it('reconstructs 420-line TypeScript block split across unclosed JSDoc /** and <ul><li> prose siblings and pinpoints syntax error at line 390', async () => {
     ;(globalThis as { chrome?: unknown }).chrome = {
       runtime: {
+        id: 'vexel-test',
         sendMessage: (_msg: unknown, cb?: (res: unknown) => void) => {
           cb?.({
             ok: true,
             data: {
+              ok: true,
               formatted: [
                 'export class DagValidator {',
                 '  validate(): boolean { return true }',
@@ -1568,6 +1588,7 @@ Exécute \`./wr.sh\` avec ce script.
               engine: 'oxfmt',
               status: 'syntax_error',
               diagnostic: {
+                tool: 'oxfmt',
                 line: 390,
                 column: 36,
                 message: "')' expected.",
