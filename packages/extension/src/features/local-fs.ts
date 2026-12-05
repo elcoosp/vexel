@@ -30,7 +30,10 @@ const CONNECTED_FOLDER_KEY = 'connectedFolderName'
 function mirrorConnectedFolderName(name: string): void {
   try {
     void chrome.storage?.local?.set({ [CONNECTED_FOLDER_KEY]: name })
-  } catch {}
+  } catch {
+    // PAT-04 (M5): the popup mirror is cosmetic (folder display name);
+    // losing it degrades the popup label only.
+  }
 }
 
 function openFsDb(): Promise<IDBDatabase> {
@@ -54,13 +57,17 @@ async function idbPut(key: string, val: unknown): Promise<void> {
     tx.oncomplete = () => {
       try {
         db.close()
-      } catch {}
+      } catch {
+        // PAT-04 (M5): closing an already-closed handle is a no-op.
+      }
       resolve()
     }
     tx.onerror = () => {
       try {
         db.close()
-      } catch {}
+      } catch {
+        // PAT-04 (M5): ditto — the reject below carries the real error.
+      }
       reject(tx.error)
     }
   })
@@ -75,13 +82,17 @@ async function idbGet<T>(key: string): Promise<T | null> {
       req.onsuccess = () => {
         try {
           db.close()
-        } catch {}
+        } catch {
+          // PAT-04 (M5): closing an already-closed handle is a no-op.
+        }
         resolve((req.result as T) || null)
       }
       req.onerror = () => {
         try {
           db.close()
-        } catch {}
+        } catch {
+          // PAT-04 (M5): ditto — the reject below carries the real error.
+        }
         reject(req.error)
       }
     })
@@ -158,7 +169,10 @@ function pickViaWebkitDirectory(): Promise<{ name: string } | null> {
             content: text,
             size: f.size,
           })
-        } catch {}
+        } catch {
+          // PAT-04 (M5): an unreadable picked file is skipped — the snapshot
+          // degrades to the readable subset, never aborts the picker.
+        }
       }
 
       // SEC-10 stop-gap: session memory only — nothing is persisted to any
