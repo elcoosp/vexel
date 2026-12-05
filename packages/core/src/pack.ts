@@ -11,7 +11,7 @@
  */
 
 import { maxBacktickRun } from './fence.ts'
-import { BINARY_EXT, DEFAULT_IGNORED_DIRS, LOCKFILES } from './ignore.ts'
+import { ALLOWED_CODE_EXT, BINARY_EXT, DEFAULT_IGNORED_DIRS, LOCKFILES } from './ignore.ts'
 import { estimateTokens } from './tokens-stub.ts'
 
 /** Injected I/O surface. `stat` is optional (the FS-Access adapter has no sizes up front). */
@@ -33,6 +33,12 @@ export interface PackPlannerOptions {
   maxTotalBytes?: number
   /** Maximum characters per inlined file (default 96 Ki). */
   maxFileChars?: number
+  /**
+   * Maximum file size (bytes) the planner will read when `io.stat` is
+   * available; larger files stay in the tree but are never inlined
+   * (default 1 MiB). BUG-34 (M0): `/pack-folder` must not read a 2 GB file.
+   */
+  maxReadBytes?: number
   /** The one dotted file name the packer keeps (default `.env.example`). */
   allowDotfileName?: string
 }
@@ -54,6 +60,59 @@ export interface PackResult {
 const DEFAULT_MAX_FILES = 60
 const DEFAULT_MAX_TOTAL_BYTES = 180 * 1024
 const DEFAULT_MAX_FILE_CHARS = 96 * 1024
+const DEFAULT_MAX_READ_BYTES = 1024 * 1024
+
+/**
+ * Generated artifact extensions the packer skips entirely (BUG-34, M0):
+ * sourcemaps, vector assets, wasm blobs and sqlite databases are never
+ * useful inline context. `*.min.js` is caught by suffix in the filter loop.
+ */
+export const GENERATED_PACK_EXTS: ReadonlySet<string> = new Set([
+  '.map',
+  '.svg',
+  '.wasm',
+  '.sqlite',
+  '.sqlite3',
+])
+
+/**
+ * Relevance classes for BUG-34 (M0): the packer historically took the first
+ * `maxFiles` candidates alphabetically, which inlined docs before source.
+ * Rank 0 = source code, rank 1 = config/data/unknown, rank 2 = docs.
+ */
+const DOC_PACK_EXTS: ReadonlySet<string> = new Set(['.md', '.mdx', '.txt', '.rst', '.adoc'])
+const CONFIG_PACK_EXTS: ReadonlySet<string> = new Set(['.json', '.toml', '.yaml', '.yml'])
+
+/** Documentation extensions the relevance ordering demotes below code. */
+export function isPackDocExt(ext: string): boolean {
+  return DOC_PACK_EXTS.has(ext)
+}
+
+/**
+ * Relevance rank of a candidate path: 0 (source code) < 1 (config, data,
+ * unknown) < 2 (docs). Extensions come from core/ignore's allowlist.
+ */
+export function packRelevanceRank(relPath: string): 0 | 1 | 2 {
+  const base = lastSegment(relPath)
+  const ext = extOf(base)
+  if (DOC_PACK_EXTS.has(ext)) return 2
+  if (ALLOWED_CODE_EXT.has(ext) && !CONFIG_PACK_EXTS.has(ext)) return 0
+  return 1
+}
+
+/**
+ * Order candidates by relevance (code first, docs last) with a stable
+ * alphabetical tie-break. Returns a new array; the input is not mutated.
+ * Consumers apply this before `planFolderPack` so the `maxFiles` cap keeps
+ * the most relevant files instead of the alphabetically first ones.
+ */
+export function orderPackCandidates(candidates: readonly string[]): string[] {
+  return [...candidates].sort((a, b) => {
+    const rank = packRelevanceRank(a) - packRelevanceRank(b)
+    if (rank !== 0) return rank
+    return a.localeCompare(b)
+  })
+}
 
 function utf8Bytes(text: string): number {
   return new TextEncoder().encode(text).length
@@ -96,6 +155,7 @@ export async function planFolderPack(
   const maxFiles = opts.maxFiles ?? DEFAULT_MAX_FILES
   const maxTotalBytes = opts.maxTotalBytes ?? DEFAULT_MAX_TOTAL_BYTES
   const maxFileChars = opts.maxFileChars ?? DEFAULT_MAX_FILE_CHARS
+  const maxReadBytes = opts.maxReadBytes ?? DEFAULT_MAX_READ_BYTES
   const dotAllow = opts.allowDotfileName === undefined ? '.env.example' : opts.allowDotfileName
 
   const tree: string[] = []
@@ -109,13 +169,23 @@ export async function planFolderPack(
     if (parts.some((seg) => DEFAULT_IGNORED_DIRS.has(seg))) continue
     const base = lastSegment(rel)
     const ext = extOf(base)
-    if (BINARY_EXT.has(ext) || LOCKFILES.has(base) || base.endsWith('-lock.yaml')) continue
+    if (
+      BINARY_EXT.has(ext) ||
+      GENERATED_PACK_EXTS.has(ext) ||
+      base.endsWith('.min.js') ||
+      LOCKFILES.has(base) ||
+      base.endsWith('-lock.yaml')
+    )
+      continue
     kept.push(rel)
     tree.push(rel)
     if (files.length >= maxFiles || totalBytes >= maxTotalBytes) continue
     if (io.stat) {
       const st = await io.stat(rel)
       if (!st || !st.isFile) continue
+      // BUG-34 (M0): never read a file whose stat size exceeds the read cap —
+      // the historical planner read a 2 GB file fully before any size check.
+      if (st.size > maxReadBytes) continue
     }
     const rawFull = await io.read(rel)
     if (rawFull === null || rawFull.includes('\u0000')) continue
