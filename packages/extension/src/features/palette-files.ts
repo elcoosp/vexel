@@ -1,13 +1,22 @@
 /**
  * Recent-files memory shared by the palette and the save drawer.
  *
- * PRIV-02 (M0.2): recents live in `chrome.storage.local` ONLY — the
- * previous page-origin `localStorage` writes were readable by the host
- * page (SEC-10) and duplicated the popup's storage in another origin.
+ * PRIV-02 (M0.2): recents live in extension storage ONLY — the previous
+ * page-origin `localStorage` writes were readable by the host page (SEC-10)
+ * and duplicated the popup's storage in another origin.
+ *
+ * M3 (milestones/M3.md): recents flow through the versioned storage facade —
+ * per-key locked writes, quota failures degrade to a no-op (never throw),
+ * and the legacy v0.3.x raw array is migrated to the versioned envelope on
+ * first read. The key name is unchanged (PRIV-01 inventory).
+ *
  * A small in-memory mirror keeps `loadRecentFiles()` synchronous for the
  * existing call sites; `initRecentFilesCache()` hydrates it once per
- * context and re-syncs on cross-context changes.
+ * context and re-syncs on cross-context changes through the facade's
+ * debounced `watch()`.
  */
+import { getVexelStores } from '../storage/namespaces'
+
 export interface RecentFileEntry {
   name: string
   relPath: string
@@ -35,20 +44,21 @@ function parseEntries(raw: unknown): RecentFileEntry[] {
 export function initRecentFilesCache(): Promise<void> {
   if (hydrating) return hydrating
   hydrating = new Promise((resolve) => {
-    try {
-      chrome.storage?.local?.get([RECENT_FILES_KEY], (items) => {
-        recentCache = parseEntries(items?.[RECENT_FILES_KEY])
+    const store = getVexelStores().recents.recentFiles
+    void store
+      .get()
+      .then((res) => {
+        if (res.ok) recentCache = parseEntries(res.value)
         resolve()
       })
-      chrome.storage?.onChanged?.addListener((changes, areaName) => {
-        if (areaName === 'local' && RECENT_FILES_KEY in changes) {
-          recentCache = parseEntries(changes[RECENT_FILES_KEY]?.newValue)
-        }
+      .catch(() => {
+        recentCache = recentCache ?? []
+        resolve()
       })
-    } catch {
-      recentCache = recentCache ?? []
-      resolve()
-    }
+    // Cross-context sync through the facade's debounced watch.
+    store.watch((value) => {
+      recentCache = parseEntries(value)
+    })
   })
   return hydrating
 }
@@ -61,13 +71,21 @@ export function saveRecentFiles(entries: RecentFileEntry[]): void {
   const next = entries.slice(0, RECENT_FILES_MAX)
   recentCache = next
   try {
-    void chrome.storage?.local?.set({ [RECENT_FILES_KEY]: next })
+    void getVexelStores()
+      .recents.recentFiles.set(next)
+      .then((res) => {
+        if (!res.ok) {
+          // Quota/schema failures degrade: the in-memory mirror stays
+          // authoritative for this session, nothing throws.
+          console.warn('[Vexel] Recent files not persisted:', res.code)
+        }
+      })
   } catch {}
 }
 
 export function clearRecentFilesStorage(): void {
   recentCache = []
   try {
-    void chrome.storage?.local?.remove(RECENT_FILES_KEY)
+    void getVexelStores().recents.recentFiles.set([])
   } catch {}
 }
