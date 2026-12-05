@@ -7,9 +7,21 @@ import {
   setLocale,
   type SupportedLocale,
 } from './i18n'
+import { THREAD_CACHE_ENABLED_KEY, THREAD_CACHE_STORAGE_KEY } from './features/preview-cache'
+
+/**
+ * SEC-10 stop-gap (M0.2): the picked folder's display name is mirrored into
+ * chrome.storage.local (extension origin) when a folder is connected, so
+ * the popup no longer keeps a second IndexedDB reader (which lived in a
+ * different origin and could never see the content script's data anyway).
+ */
+const CONNECTED_FOLDER_KEY = 'connectedFolderName'
 
 function makeSvgIcon(kind: 'star' | 'alert-circle'): SVGElement {
-  const ns = 'http://w3.org'
+  // BUG-02 (M0.3, fixed here because the PRIV-04 egress guard requires the
+  // correct namespace): 'http://w3.org' never rendered — the SVG namespace
+  // is 'http://www.w3.org/2000/svg'.
+  const ns = 'http://www.w3.org/2000/svg'
   const svg = document.createElementNS(ns, 'svg')
   svg.setAttribute('width', '12')
   svg.setAttribute('height', '12')
@@ -49,27 +61,10 @@ function makeSvgIcon(kind: 'star' | 'alert-circle'): SVGElement {
 function loadConnectedFolderName(): Promise<string | null> {
   return new Promise((resolve) => {
     try {
-      const req = indexedDB.open('vexel-local-fs', 1)
-      req.onupgradeneeded = () => req.result.createObjectStore('handles')
-      req.onerror = () => resolve(null)
-      req.onsuccess = () => {
-        const db = req.result
-        if (!db.objectStoreNames.contains('handles')) {
-          db.close()
-          return resolve(null)
-        }
-        const tx = db.transaction('handles', 'readonly')
-        const get = tx.objectStore('handles').get('root')
-        get.onsuccess = () => {
-          const h = get.result as { name?: string } | undefined
-          db.close()
-          resolve(h?.name || null)
-        }
-        get.onerror = () => {
-          db.close()
-          resolve(null)
-        }
-      }
+      chrome.storage?.local?.get([CONNECTED_FOLDER_KEY], (items) => {
+        const value = items?.[CONNECTED_FOLDER_KEY]
+        resolve(typeof value === 'string' && value ? value : null)
+      })
     } catch {
       resolve(null)
     }
@@ -81,9 +76,31 @@ const AI_MODE_URL = ['https://', 'www', '.', 'google', '.', 'com/search?udm=50']
 const REPO_URL = ['https://', 'github', '.', 'com/elcoosp/vexel'].join('')
 const ISSUES_URL = REPO_URL + '/issues/new'
 
+/**
+ * M0.1 (SEC-04): pairing the bridge means storing the token the bridge
+ * printed at first start. It lives in `chrome.storage.local` (extension
+ * origin) and the background worker attaches it as
+ * `Authorization: Bearer <secret>` to every bridge call.
+ */
+const BRIDGE_TOKEN_STORAGE_KEY = 'bridgeToken'
+
 let overrideLocale: SupportedLocale | null = null
 let bridgeRoot: string | null = null
 let localFolderRoot: string | null = null
+let pairedToken = ''
+
+function loadPairedToken(): Promise<string> {
+  return new Promise((resolve) => {
+    try {
+      chrome.storage?.local?.get([BRIDGE_TOKEN_STORAGE_KEY], (items) => {
+        const value = items?.[BRIDGE_TOKEN_STORAGE_KEY]
+        resolve(typeof value === 'string' ? value : '')
+      })
+    } catch {
+      resolve('')
+    }
+  })
+}
 
 function render(): void {
   const browserLang = detectBrowserLocale()
@@ -103,10 +120,15 @@ function render(): void {
   const title = document.querySelector('#bridge-title')
   const sub = document.querySelector('#bridge-sub')
   const cmdRow = document.querySelector<HTMLElement>('#bridge-cmd-row')
+  const pairRow = document.querySelector<HTMLElement>('#pair-row')
+  // M0.1: the pairing row is keyed on the STORED token, not on the health
+  // probe — /health is unauthenticated, so a running-but-unpaired bridge
+  // must still offer pairing. Once paired, data routes answer 200.
+  if (pairRow) pairRow.classList.toggle('visible', !pairedToken)
   if (bridgeRoot) {
     dot?.classList.add('online')
     if (title) title.textContent = t`Local Bridge Connected`
-    if (sub) sub.textContent = t`Workspace root: ${bridgeRoot}`
+    if (sub) sub.textContent = t`Bridge version: ${bridgeRoot}`
     if (cmdRow) cmdRow.style.display = 'none'
   } else if (localFolderRoot) {
     dot?.classList.add('online')
@@ -139,23 +161,52 @@ function render(): void {
   if (linkBug) {
     linkBug.replaceChildren(makeSvgIcon('alert-circle'), document.createTextNode(t`Report a bug`))
   }
+  // SEC-14 (M0.2): the cache controls are localized like the rest of the popup.
+  const cacheLabel = document.querySelector('.cache-label span')
+  if (cacheLabel) cacheLabel.textContent = t`Cache answers on this device`
+  const cacheClear = document.querySelector('#cache-clear')
+  if (cacheClear && cacheClear.textContent !== t`Cleared ✓`) {
+    cacheClear.textContent = t`Clear cached threads`
+  }
 }
 
 async function probeConnections(): Promise<void> {
   localFolderRoot = await loadConnectedFolderName().catch(() => null)
+  pairedToken = await loadPairedToken()
   render()
+  void refreshCacheControls()
   try {
     const res = await fetch(HEALTH_URL, {
       signal: AbortSignal.timeout(900),
+      headers: pairedToken ? { Authorization: 'Bearer ' + pairedToken } : {},
     })
     if (res.ok) {
-      const data = (await res.json()) as { rootLabel?: string }
-      bridgeRoot = data.rootLabel || '127.0.0.1:49152'
+      // M0.1 (BUG-01): /health answers {ok, version}; the root label is gone
+      // from the response on purpose (SEC-17: no filesystem paths).
+      const data = (await res.json()) as { ok?: boolean; version?: string }
+      bridgeRoot = data.version ? 'v' + data.version : '127.0.0.1:49152'
       render()
     }
   } catch {
     bridgeRoot = null
   }
+}
+
+/** SEC-14: reflect the opt-in cache flag (default OFF) into the popup. */
+function refreshCacheControls(): Promise<void> {
+  return new Promise((resolve) => {
+    const toggle = document.querySelector<HTMLInputElement>('#cache-toggle')
+    if (!toggle) return resolve()
+    try {
+      chrome.storage?.local?.get([THREAD_CACHE_ENABLED_KEY], (items) => {
+        toggle.checked = items?.[THREAD_CACHE_ENABLED_KEY] === true
+        resolve()
+      })
+    } catch {
+      toggle.checked = false
+      resolve()
+    }
+  })
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -166,14 +217,18 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch {}
 
   try {
-    overrideLocale = normalizeLocale(localStorage.getItem(LOCALE_STORAGE_KEY))
+    chrome.storage?.local?.get([LOCALE_STORAGE_KEY], (items) => {
+      overrideLocale = normalizeLocale(
+        typeof items?.[LOCALE_STORAGE_KEY] === 'string'
+          ? (items[LOCALE_STORAGE_KEY] as string)
+          : null
+      )
+      render()
+    })
   } catch {}
   render()
 
   initLocaleSync(() => {
-    try {
-      overrideLocale = normalizeLocale(localStorage.getItem(LOCALE_STORAGE_KEY))
-    } catch {}
     render()
   })
 
@@ -182,25 +237,62 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector<HTMLSelectElement>('#lang-select')?.addEventListener('change', (ev) => {
     const raw = (ev.currentTarget as HTMLSelectElement).value
     overrideLocale = raw === 'auto' ? null : normalizeLocale(raw)
+    // PRIV-02 (M0.2): chrome.storage.local is the single override store —
+    // the page-origin localStorage mirror is gone (SEC-10).
     try {
       if (overrideLocale) {
-        localStorage.setItem(LOCALE_STORAGE_KEY, overrideLocale)
         void chrome.storage?.local?.set({ [LOCALE_STORAGE_KEY]: overrideLocale })
       } else {
-        localStorage.removeItem(LOCALE_STORAGE_KEY)
         void chrome.storage?.local?.remove(LOCALE_STORAGE_KEY)
       }
     } catch {}
     render()
   })
 
+  // SEC-14 (M0.2): the answer cache is opt-in and clearable from the popup.
+  document.querySelector<HTMLInputElement>('#cache-toggle')?.addEventListener('change', (ev) => {
+    const enabled = (ev.currentTarget as HTMLInputElement).checked
+    try {
+      void chrome.storage?.local?.set({ [THREAD_CACHE_ENABLED_KEY]: enabled })
+    } catch {}
+  })
+  document.querySelector('#cache-clear')?.addEventListener('click', () => {
+    try {
+      void chrome.storage?.local?.remove(THREAD_CACHE_STORAGE_KEY)
+      const btn = document.querySelector('#cache-clear')
+      if (btn) btn.textContent = t`Cleared ✓`
+      globalThis.setTimeout(() => {
+        const b = document.querySelector('#cache-clear')
+        if (b) b.textContent = t`Clear cached threads`
+      }, 1600)
+    } catch {}
+  })
+
   document.querySelector('#copy-cmd')?.addEventListener('click', async (ev) => {
     const btn = ev.currentTarget as HTMLButtonElement
-    await navigator.clipboard.writeText('npx @vexel/bridge').catch(() => {})
+    // SEC-09: `@vexel/bridge` is a private workspace package and was never
+    // publishable — point users at the working dev command instead.
+    await navigator.clipboard.writeText('pnpm dev:bridge').catch(() => {})
     btn.textContent = t`Copied`
     globalThis.setTimeout(() => {
       btn.textContent = t`Copy`
     }, 1500)
+  })
+  document.querySelector('#pair-btn')?.addEventListener('click', async (ev) => {
+    const btn = ev.currentTarget as HTMLButtonElement
+    const input = document.querySelector<HTMLInputElement>('#pair-input')
+    const token = (input?.value || '').trim()
+    if (!token) return
+    try {
+      await chrome.storage?.local?.set({ [BRIDGE_TOKEN_STORAGE_KEY]: token })
+      pairedToken = token
+      if (input) input.value = ''
+      btn.textContent = t`Paired ✓`
+      void probeConnections()
+      globalThis.setTimeout(() => {
+        btn.textContent = t`Pair`
+      }, 1600)
+    } catch {}
   })
   document.querySelector('#open-aim')?.addEventListener('click', () => {
     void chrome.tabs.create({ url: AI_MODE_URL })
