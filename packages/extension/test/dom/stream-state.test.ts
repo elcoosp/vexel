@@ -80,3 +80,76 @@ describe('M0.3 BUG-08 — stream-state tracker', () => {
     expect(src).not.toMatch(/Interrompre/)
   })
 })
+
+describe('M9 — adaptive quiescence window (250–600 ms)', () => {
+  it('stays within the pinned quiesceMs when one is injected (M0.3 contract)', () => {
+    let now = 1_000
+    const tracker = createStreamStateTracker(document, { quiesceMs: 1_500, now: () => now })
+    tracker.markActivity()
+    expect(tracker.windowMs()).toBe(1_500)
+    now += 1_400
+    expect(tracker.isStreaming()).toBe(true)
+    now += 200
+    expect(tracker.isStreaming()).toBe(false)
+    tracker.dispose()
+  })
+
+  it('a tight chunk cadence keeps the window at the 250 ms floor', () => {
+    let now = 5_000
+    const tracker = createStreamStateTracker(document, { now: () => now })
+    for (const gap of [80, 90, 80, 100, 90]) {
+      now += gap
+      tracker.markActivity()
+    }
+    expect(tracker.windowMs()).toBe(250)
+    now += 240
+    expect(tracker.isStreaming()).toBe(true)
+    now += 20
+    expect(tracker.isStreaming()).toBe(false)
+    tracker.dispose()
+  })
+
+  it('a sparse cadence stretches the window toward the 600 ms ceiling', () => {
+    let now = 5_000
+    const tracker = createStreamStateTracker(document, { now: () => now })
+    for (const gap of [380, 420, 400, 360, 440]) {
+      now += gap
+      tracker.markActivity()
+    }
+    // median ≈ 400 ms → 2 × median clamped to the ceiling
+    expect(tracker.windowMs()).toBe(600)
+    now += 550
+    expect(tracker.isStreaming()).toBe(true)
+    now += 60
+    expect(tracker.isStreaming()).toBe(false)
+    tracker.dispose()
+  })
+
+  it('before any cadence is learned the window is the conservative ceiling', () => {
+    let now = 5_000
+    const tracker = createStreamStateTracker(document, { now: () => now })
+    tracker.markActivity()
+    expect(tracker.windowMs()).toBe(600)
+    now += 590
+    expect(tracker.isStreaming()).toBe(true)
+    now += 20
+    expect(tracker.isStreaming()).toBe(false)
+    tracker.dispose()
+  })
+
+  it('DOM mutations feed the cadence through the observer', async () => {
+    let now = 7_000
+    const tracker = createStreamStateTracker(document, { now: () => now })
+    await wait(20)
+    for (let i = 0; i < 5; i++) {
+      const p = document.createElement('p')
+      p.textContent = 'chunk ' + i
+      document.body.appendChild(p)
+      await wait(8)
+      now += 90
+      tracker.markActivity()
+    }
+    expect(tracker.isStreaming()).toBe(true)
+    tracker.dispose()
+  })
+})
