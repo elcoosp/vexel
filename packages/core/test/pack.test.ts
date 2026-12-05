@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import { planFolderPack, type PackIo } from '../src/pack'
+import { orderPackCandidates, planFolderPack, type PackIo } from '../src/pack'
 import { DEFAULT_IGNORED_DIRS } from '../src/ignore'
 
 /**
@@ -208,5 +208,122 @@ describe('core/pack — parity: Node-FS vs fake FS-Access adapter (M1 acceptance
     expect(viaFakeFsAccess.fileCount).toBe(viaNode.fileCount)
     expect(viaFakeFsAccess.tokensEst).toBe(viaNode.tokensEst)
     expect(viaFakeFsAccess.content.length).toBeGreaterThan(0)
+  })
+})
+
+/**
+ * M0 (milestones/M0.md §M0.4, BUG-34) acceptance criterion pinned here:
+ *   "`/pack-folder` reads each file fully (`readFile`) **before** any size
+ *    check (a 2 GB file → OOM), has no cap on candidate list size, follows
+ *    symlinks, takes the first 60 files alphabetically (docs before source),
+ *    and ignores `.min.js`, `.map`, `.svg`, `.wasm`, `.sqlite`.
+ *    | `stat` first, size/type caps, relevance ordering, symlink refusal."
+ * The stat-first + relevance-ordering half is pure (this file); the symlink
+ * refusal and the bridge wiring are pinned in packages/bridge/test.
+ */
+describe('core/pack — BUG-34 relevance ordering and stat-first size cap', () => {
+  const DOC_EXTS = ['.md', '.mdx', '.txt', '.rst', '.adoc']
+
+  it('ranks code files before config/data files, config before docs', () => {
+    const ordered = orderPackCandidates([
+      'docs/guide.md',
+      'src/main.rs',
+      'README.md',
+      'package.json',
+      'src/lib/mod.go',
+      'NOTES.txt',
+      'src/util.py',
+    ])
+    const idx = (rel: string): number => ordered.indexOf(rel)
+    expect(idx('src/main.rs')).toBeLessThan(idx('package.json'))
+    expect(idx('src/util.py')).toBeLessThan(idx('package.json'))
+    expect(idx('package.json')).toBeLessThan(idx('docs/guide.md'))
+    expect(idx('package.json')).toBeLessThan(idx('NOTES.txt'))
+    // Code beats docs regardless of insertion order.
+    expect(idx('src/lib/mod.go')).toBeLessThan(idx('README.md'))
+  })
+
+  it('is deterministic and stable within a relevance class (alphabetical tie-break)', () => {
+    const candidates = ['b/m.md', 'a/m.md', 'z/z.ts', 'a/a.ts']
+    const first = orderPackCandidates(candidates)
+    const second = orderPackCandidates(candidates)
+    expect(first).toEqual(['a/a.ts', 'z/z.ts', 'a/m.md', 'b/m.md'])
+    expect(second).toEqual(first)
+  })
+
+  it('does not mutate the caller-provided candidate list', () => {
+    const candidates = ['docs/readme.md', 'src/index.ts']
+    orderPackCandidates(candidates)
+    expect(candidates).toEqual(['docs/readme.md', 'src/index.ts'])
+  })
+
+  it('places unknown extensions with the code class (never before docs is assumed, never hidden)', () => {
+    const ordered = orderPackCandidates(['Makefile', 'data.bin', 'wiki.md'])
+    expect(ordered).toEqual(['data.bin', 'Makefile', 'wiki.md'])
+  })
+
+  it('keeps documentation extensions out of the code rank', () => {
+    for (const ext of DOC_EXTS) {
+      const ordered = orderPackCandidates(['f' + ext, 'f.ts'])
+      expect(ordered[0]).toBe('f.ts')
+    }
+  })
+
+  it('drops generated artifact extensions entirely (BUG-34: .min.js/.map/.svg/.wasm/.sqlite)', async () => {
+    const files = {
+      'bundle.map': '{}',
+      'logo.svg': '<svg/>',
+      'run.wasm': 'wasm',
+      'db.sqlite': 'db',
+      'db.sqlite3': 'db',
+      'app.min.js': 'm',
+      'src/index.ts': 'export const one = 1\n',
+    }
+    const res = await planFolderPack(Object.keys(files), BASE_OPTS, ioForMemory(files))
+    expect(res.candidates).toEqual(['src/index.ts'])
+    expect(res.content).toContain('#### File: src/index.ts')
+    expect(res.content).not.toContain('bundle.map')
+    expect(res.content).not.toContain('logo.svg')
+    expect(res.content).not.toContain('app.min.js')
+  })
+
+  it('skips the read (not the tree line) for files whose stat size exceeds maxReadBytes', async () => {
+    const big = 'z'.repeat(2 * 1024 * 1024)
+    const files: Record<string, string> = { 'huge.txt': big, 'small.txt': 'ok' }
+    let reads = 0
+    const io: PackIo = {
+      stat: async (rel) => {
+        const content = files[rel]
+        return content === undefined
+          ? null
+          : { size: new TextEncoder().encode(content).length, isFile: true }
+      },
+      read: async (rel) => {
+        reads += 1
+        return files[rel] ?? null
+      },
+    }
+    const res = await planFolderPack(['huge.txt', 'small.txt'], BASE_OPTS, io)
+    expect(res.content).toContain('huge.txt') // still listed in the tree
+    expect(res.content).not.toContain('#### File: huge.txt') // never inlined
+    expect(reads).toBe(1) // only small.txt was read — no OOM read of the 2 MB file
+    expect(res.content).toContain('#### File: small.txt')
+  })
+
+  it('honours a caller-provided maxReadBytes override', async () => {
+    const files = { 'mid.txt': 'x'.repeat(2048) }
+    let reads = 0
+    const io: PackIo = {
+      stat: async () => ({ size: 2048, isFile: true }),
+      read: async () => {
+        reads += 1
+        return files['mid.txt']
+      },
+    }
+    const below = await planFolderPack(['mid.txt'], { ...BASE_OPTS, maxReadBytes: 4096 }, io)
+    expect(reads).toBe(1)
+    expect(below.fileCount).toBe(1)
+    const above = await planFolderPack(['mid.txt'], { ...BASE_OPTS, maxReadBytes: 1024 }, io)
+    expect(above.fileCount).toBe(0)
   })
 })
