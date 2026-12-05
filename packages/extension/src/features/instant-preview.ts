@@ -1,7 +1,6 @@
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import { t } from '@lingui/core/macro'
 import '../i18n'
-import { marked } from 'marked'
 import { getVexelStores } from '../storage/namespaces'
 import { getSettingsSnapshot } from '../settings/store'
 import { createLightCodeCardElement, mirrorSemanticTokenStyles } from './code-highlight'
@@ -96,8 +95,29 @@ const sanitizeNodeTree = (node: Node, targetDoc: Document): Node | null => {
   return cleanEl
 }
 
-const renderMarkdown = (container: HTMLElement, md: string) => {
-  const rawHtml = marked.parse(md, { gfm: true, breaks: true, async: false }) as string
+/**
+ * M11 (milestones/M11.md): "evaluate `marked` → minimal Markdown renderer
+ * for the preview" — `marked` (~40 kB) now loads as its own on-demand chunk
+ * the first time the preview actually renders Markdown, instead of shipping
+ * inside the always-on payload. The module promise is memoized so every
+ * later render is an already-resolved import; a failed chunk load leaves
+ * the container untouched.
+ */
+let markedModule: Promise<(typeof import('marked'))['marked']> | null = null
+
+function loadMarked(): Promise<(typeof import('marked'))['marked']> {
+  markedModule ??= import('marked').then((mod) => mod.marked)
+  return markedModule
+}
+
+const renderMarkdown = async (container: HTMLElement, md: string) => {
+  let rawHtml: string
+  try {
+    const marked = await loadMarked()
+    rawHtml = marked.parse(md, { gfm: true, breaks: true, async: false }) as string
+  } catch {
+    return
+  }
   const parsed = new DOMParser().parseFromString(rawHtml, 'text/html')
   parsed.body.childNodes.forEach((node) => {
     const clean = sanitizeNodeTree(node, document)
