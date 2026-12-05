@@ -37,6 +37,16 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `privacy.threadCacheOptIn` | boolean | `false` | Cache the last prompt+answer per thread on this device (SEC-14: opt-in). | 0.4.0 | stable |
 | `privacy.threadCacheTtlDays` | number 1–30 | `7` | Days a cached thread stays on this device before expiry (SEC-14 TTL). | 0.4.0 | stable |
 
+## features
+
+| `features.paste` | boolean | `true` | Kill switch: intercept oversized pastes and offer them as .txt attachments. | 0.4.0 | stable |
+| `features.palette` | boolean | `true` | Kill switch: the / skills and @ files command palette and its dock button. | 0.4.0 | stable |
+| `features.codeSave` | boolean | `true` | Kill switch: the "Save to file" button and drawer on code blocks. | 0.4.0 | stable |
+| `features.export` | boolean | `true` | Kill switch: thread export/copy and the turns navigation rail. | 0.4.0 | stable |
+| `features.preview` | boolean | `true` | Kill switch: the instant preview card cached from the last exchange. | 0.4.0 | stable |
+| `features.onboarding` | boolean | `true` | Kill switch: the first-run tour overlay on AI Mode conversations. | 0.4.0 | stable |
+| `features.recents` | boolean | `true` | Kill switch: the recent-files cache the palette and save drawer share. | 0.4.0 | stable |
+
 ## bridge
 
 | `bridge.pairingStatus` | enum: unpaired \| paired | `"unpaired"` | Mirror of the local bridge pairing state; the token itself never lives here. | 0.4.0 | stable |
