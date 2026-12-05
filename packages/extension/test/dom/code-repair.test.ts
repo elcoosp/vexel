@@ -1554,8 +1554,14 @@ Exécute \`./wr.sh\` avec ce script.
     jumpBtn!.click()
     expect(popover.style.display).toBe('none')
 
-    // Non-blocking Copy button guardrail toast
-    copyBtn.click()
+    // Non-blocking Copy guardrail toast. M9: the override listens on the
+    // card's `copy` event (locale-neutral) — the button's label text is
+    // never read, so the dispatch carries a clipboard payload only.
+    const copyEvent = new Event('copy', { bubbles: true, cancelable: true })
+    Object.defineProperty(copyEvent, 'clipboardData', {
+      value: { setData: () => undefined },
+    })
+    copyBtn.dispatchEvent(copyEvent)
     expect(toasts.some((t) => t.includes('Line 4'))).toBe(true)
 
     delete (globalThis as { chrome?: unknown }).chrome
