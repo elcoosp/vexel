@@ -48,6 +48,7 @@ function makeTurn(cardHtml: string, ...siblingHtml: string[]): HTMLElement {
 function fallbackBridge(): void {
   ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
     runtime: {
+      id: 'vexel-test',
       sendMessage: (msg: { code?: string }, cb: (res: unknown) => void) => {
         // Bridge unavailable -> fallback returns the assembled code untouched,
         // exactly like every captured debug report (engine: fallback).
