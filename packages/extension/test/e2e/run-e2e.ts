@@ -24,16 +24,22 @@ fs.writeFileSync(
 
 let bridgeProc: ChildProcess | null = null
 let context: BrowserContext | undefined
+// M15 Stage 0: the one-time pairing code printed by the unpaired bridge.
+let bridgeStdout = ''
 
 try {
   {
     let stderrBuf = ''
+    // M15: the state dir (pidfile + paired-key store) is isolated per e2e
+    // run so a previously paired machine can never skip the pairing stage.
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-e2e-state-'))
     bridgeProc = spawn(process.execPath, ['packages/bridge/src/server.ts'], {
       env: {
         ...process.env,
         VEXEL_PORT: '49152',
         VEXEL_ROOT_DIR: workspaceDir,
         VEXEL_BRIDGE_TOKEN: BRIDGE_TOKEN,
+        VEXEL_STATE_DIR: stateDir,
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     })
@@ -48,9 +54,11 @@ try {
       let out = ''
       bridgeProc?.stdout?.on('data', (c: Buffer) => {
         out += c.toString()
-        if (out.includes('127.0.0.1:49152')) {
+        bridgeStdout += c.toString()
+        if (out.includes('Pairing code:')) {
+          // Ready line + M15 pairing code are both out.
           clearTimeout(t)
-          setTimeout(resolve, 150)
+          resolve()
         }
       })
     })
@@ -64,9 +72,13 @@ try {
   const logStep = (msg: string) => console.log(`[e2e +${Date.now() - t0}ms] ${msg}`)
 
   {
-    // Stage 0 (M0.1): pair the extension with the hardened bridge through
-    // the real popup UI — token storage, Authorization header and the
-    // unauthenticated /health probe are all exercised here.
+    // Stage 0 (M15): pair the extension with the bridge through the real
+    // popup UI — the one-time code from the bridge console, the
+    // /v1/pair/confirm exchange, signing-key storage and the unauthenticated
+    // /v1/health probe are all exercised here.
+    const codeMatch = bridgeStdout.match(/Pairing code: ([A-Z2-9]{4}-[A-Z2-9]{4})/)
+    assert.ok(codeMatch, 'Bridge must print a pairing code when unpaired')
+    const pairingCode = codeMatch[1]
     let sw = context.serviceWorkers().find((w) => w.url().startsWith('chrome-extension://'))
     if (!sw) sw = await context.waitForEvent('serviceworker', { timeout: 8000 })
     const extId = new URL(sw.url()).host
@@ -76,13 +88,13 @@ try {
       waitUntil: 'domcontentloaded',
     })
     await popupPage.locator('#pair-row.visible').waitFor({ timeout: 5000 })
-    await popupPage.locator('#pair-input').fill(BRIDGE_TOKEN)
+    await popupPage.locator('#pair-input').fill(pairingCode)
     await popupPage.locator('#pair-btn').click()
     await popupPage
       .locator('#bridge-title')
       .filter({ hasText: /Local Bridge Connected/ })
       .waitFor({ timeout: 5000 })
-    logStep('Bridge paired via popup (health probe green)')
+    logStep('Bridge paired via popup pairing code (health probe green)')
     await popupPage.close()
   }
 
