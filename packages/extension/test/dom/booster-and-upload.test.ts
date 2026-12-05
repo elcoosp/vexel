@@ -63,11 +63,15 @@ describe('dom-booster & native file-upload edge cases (linkedom)', () => {
     const prompt = document.getElementById('prompt') as HTMLTextAreaElement
     const toasts: string[] = []
     let dropped = 0
+    // BUG-05 (M0.3): a drop listener ACCEPTS the file by preventDefault —
+    // only then does uploadAsTextFile report success (and toast).
     prompt.addEventListener('drop', (e: Event) => {
       dropped =
         (e as unknown as { dataTransfer?: { files?: File[] } }).dataTransfer?.files?.length || 0
+      e.preventDefault()
     })
-    uploadAsTextFile('# Pack\n', prompt, (m) => toasts.push(m), 'pack.md')
+    const attached = uploadAsTextFile('# Pack\n', prompt, (m) => toasts.push(m), 'pack.md')
+    expect(attached).toBe(true)
     expect(dropped).toBe(1)
     expect(toasts.at(-1)).toContain('pack.md')
   })
