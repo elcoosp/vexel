@@ -1,4 +1,5 @@
 import { initInstantThreadCache } from './instant-preview'
+import { isPrunedTurn, registerPrunedTurn, setRepruneHook, takePrunedEntry } from './pruned-turns'
 const DEFAULT_ESTIMATED_HEIGHT = 480
 
 function injectInstantVirtualizationCSS(): void {
@@ -102,32 +103,63 @@ export function initDomBooster(): () => void {
   }
   document.addEventListener('contentvisibilityautostatechange', handleCvStateChange, true)
 
+  // BUG-07 (M0.3): Option+ArrowDown (macOS) moves to the end of a paragraph
+  // and IME composition relies on arrow keys — never hijack the shortcut
+  // while the user is typing or composing.
+  const isEditableElement = (el: Element | null): boolean =>
+    Boolean(
+      el &&
+      (el.matches(
+        'textarea, input[type="text"], input[type="search"], [contenteditable="true"], [contenteditable="plaintext-only"], [contenteditable=""]'
+      ) ||
+        (el as HTMLElement).isContentEditable === true)
+    )
   const handleBoosterKeydown = (e: KeyboardEvent): void => {
-    if (e.altKey && e.key === 'ArrowDown') {
-      e.preventDefault()
-      scrollToLastUserPrompt(true)
-    }
+    if (!e.altKey || e.key !== 'ArrowDown') return
+    if (e.isComposing) return
+    if (isEditableElement(e.target instanceof Element ? e.target : document.activeElement)) return
+    e.preventDefault()
+    scrollToLastUserPrompt(true)
   }
   window.addEventListener('keydown', handleBoosterKeydown)
 
-  const runInitialAutoScroll = () => {
-    let active = true
-    const cancel = () => {
-      active = false
-    }
-    window.addEventListener('wheel', cancel, { passive: true, once: true })
-    window.addEventListener('touchstart', cancel, { passive: true, once: true })
-    window.addEventListener('pointerdown', cancel, { passive: true, once: true })
+  // BUG-07 (M0.3): the initial auto-scroll runs exactly once and is
+  // cancelled by any user input — wheel/touch/pointer AND reading keys
+  // (Space, PageUp, Home, arrows), which used to fight the scroll.
+  let autoScrollTimer = 0
+  let autoScrollActive = false
+  const cancelAutoScroll = () => {
+    autoScrollActive = false
+  }
+  const CANCEL_KEYS = new Set([
+    ' ',
+    'PageUp',
+    'PageDown',
+    'Home',
+    'End',
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+  ])
+  const handleAutoScrollKeydown = (e: KeyboardEvent): void => {
+    if (CANCEL_KEYS.has(e.key)) cancelAutoScroll()
+  }
 
-    for (const delay of Array(250, 700, 1400, 2400)) {
-      window.setTimeout(() => {
-        if (!active) return
-        const turns = document.querySelectorAll('[data-scope-id="turn"]')
-        if (turns.length >= 2) {
-          scrollToLastUserPrompt(false)
-        }
-      }, delay)
-    }
+  const runInitialAutoScroll = () => {
+    autoScrollActive = true
+    window.addEventListener('wheel', cancelAutoScroll, { passive: true, once: true })
+    window.addEventListener('touchstart', cancelAutoScroll, { passive: true, once: true })
+    window.addEventListener('pointerdown', cancelAutoScroll, { passive: true, once: true })
+    window.addEventListener('keydown', handleAutoScrollKeydown, { once: true })
+
+    autoScrollTimer = window.setTimeout(() => {
+      if (!autoScrollActive) return
+      const turns = document.querySelectorAll('[data-scope-id="turn"]')
+      if (turns.length >= 2) {
+        scrollToLastUserPrompt(false)
+      }
+    }, 700)
   }
 
   if (document.readyState === 'loading') {
@@ -137,13 +169,15 @@ export function initDomBooster(): () => void {
   }
 
   // Reversible True DOM Pruning for long threads (>12 turns): detaches offscreen older turn children
-  // into a WeakMap<HTMLElement, DocumentFragment> while preserving exact height & Wiz node identities.
-  const prunedTurns = new WeakMap<HTMLElement, { fragment: DocumentFragment; height: number }>()
+  // into the shared registry (features/pruned-turns.ts) while preserving exact
+  // height & Wiz node identities.
+  // BUG-09 (M0.3): the registry is the single source of truth — restore via
+  // the observer AND restore for export both go through it, so the re-prune
+  // handshake always sees consistent state.
 
   const restoreTurn = (turn: HTMLElement) => {
-    const entry = prunedTurns.get(turn)
+    const entry = takePrunedEntry(turn)
     if (!entry) return
-    prunedTurns.delete(turn)
     turn.replaceChildren(entry.fragment)
     turn.style.minHeight = ''
     delete turn.dataset.vexelPruned
@@ -165,13 +199,15 @@ export function initDomBooster(): () => void {
         )
       : null
 
-  const pruneOldTurns = () => {
-    if (document.documentElement.classList.contains('vexel-booting')) return
+  const runPrunePass = (respectBooting: boolean): void => {
+    // The booting guard protects only the automatic passes during initial
+    // paint; explicit post-load passes (re-prune after export) skip it.
+    if (respectBooting && document.documentElement.classList.contains('vexel-booting')) return
     const turns = Array.from(document.querySelectorAll<HTMLElement>('[data-scope-id="turn"]'))
     if (turns.length <= 12) return
     const candidates = turns.slice(0, -8)
     for (const turn of candidates) {
-      if (prunedTurns.has(turn) || !turn.isConnected) continue
+      if (isPrunedTurn(turn) || !turn.isConnected) continue
       const rect = turn.getBoundingClientRect()
       // Only prune turns well above the current viewport
       if (rect.bottom > -900) continue
@@ -183,10 +219,17 @@ export function initDomBooster(): () => void {
       turn.appendChild(document.createComment('vexel-pruned'))
       turn.style.minHeight = `${height}px`
       turn.dataset.vexelPruned = '1'
-      prunedTurns.set(turn, { fragment, height })
+      registerPrunedTurn(turn, { fragment, height })
       pruneObserver?.observe(turn)
     }
   }
+
+  const pruneOldTurns = () => runPrunePass(true)
+
+  // BUG-09 (M0.3): extraction paths re-prune through this hook (and
+  // pruneOldTurnsNow) to reclaim restored turns after reading the thread.
+  setRepruneHook(() => runPrunePass(false))
+  activePrunePass = () => runPrunePass(false)
 
   const handlePruneRenderComplete = (): void => {
     window.setTimeout(pruneOldTurns, 400)
@@ -201,6 +244,9 @@ export function initDomBooster(): () => void {
     window.clearTimeout(bootingTimer)
     if (resizeClearTimer) window.clearTimeout(resizeClearTimer)
     window.clearTimeout(pruneTimer)
+    window.clearTimeout(autoScrollTimer)
+    cancelAutoScroll()
+    window.removeEventListener('keydown', handleAutoScrollKeydown)
     for (const evt of ['wheel', 'touchstart', 'scroll'] as const) {
       window.removeEventListener(evt, clearBooting, { capture: true })
     }
@@ -208,7 +254,19 @@ export function initDomBooster(): () => void {
     document.removeEventListener('contentvisibilityautostatechange', handleCvStateChange, true)
     window.removeEventListener('keydown', handleBoosterKeydown)
     document.removeEventListener('aimRenderComplete', handlePruneRenderComplete, true)
+    activePrunePass = null
     document.documentElement.classList.remove('vexel-booting')
     document.documentElement.classList.remove('vexel-resizing')
   }
+}
+
+/**
+ * BUG-09 (M0.3): run the prune pass on demand — the export/TOC path
+ * reclaims restored turns through this seam after reading the full thread.
+ * Like the re-prune hook it skips the booting guard because it runs after
+ * load by definition. No-op before initDomBooster().
+ */
+let activePrunePass: (() => void) | null = null
+export function pruneOldTurnsNow(): void {
+  activePrunePass?.()
 }
