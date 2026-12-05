@@ -34,11 +34,17 @@ export type ThreadCacheMap = Record<string, CachedTurnSnapshot>
 /**
  * SEC-14: an entry is fresh only when its `updatedAt` timestamp is inside
  * the TTL window; entries without a usable timestamp are stale.
+ * M4: the TTL is the `privacy.threadCacheTtlDays` setting (default 7 days,
+ * the SEC-14 value).
  */
-export function isCacheEntryFresh(entry: CachedTurnSnapshot, now: number): boolean {
+export function isCacheEntryFresh(
+  entry: CachedTurnSnapshot,
+  now: number,
+  ttlMs: number = THREAD_CACHE_TTL_MS
+): boolean {
   const updatedAt = Number(entry?.updatedAt ?? 0)
   if (!Number.isFinite(updatedAt) || updatedAt <= 0) return false
-  return now - updatedAt < THREAD_CACHE_TTL_MS
+  return now - updatedAt < ttlMs
 }
 
 /**
@@ -46,9 +52,13 @@ export function isCacheEntryFresh(entry: CachedTurnSnapshot, now: number): boole
  * first. Returns a fresh record so callers can write it back in one
  * chrome.storage.local.set.
  */
-export function pruneCacheEntries(map: ThreadCacheMap, now: number): ThreadCacheMap {
+export function pruneCacheEntries(
+  map: ThreadCacheMap,
+  now: number,
+  ttlMs: number = THREAD_CACHE_TTL_MS
+): ThreadCacheMap {
   const entries = Object.entries(map ?? {})
-    .filter(([, value]) => value && isCacheEntryFresh(value, now))
+    .filter(([, value]) => value && isCacheEntryFresh(value, now, ttlMs))
     .sort(([, a], [, b]) => b.updatedAt - a.updatedAt)
     .slice(0, MAX_CACHED_THREADS)
   return Object.fromEntries(entries)
