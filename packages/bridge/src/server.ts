@@ -1,29 +1,61 @@
+/**
+ * @vexel/bridge local HTTP server (127.0.0.1).
+ *
+ * M0.1 (milestones/M0.md, section "M0.1 — Bridge lockdown") rewires every
+ * request through a security gate before any route handler runs:
+ *
+ *   OPTIONS -> 204 (CORS headers only for allowed origins)
+ *   1. Host allowlist            -> 421 E_HOST   (SEC-02, DNS rebinding)
+ *   2. Origin pinning            -> 403 E_ORIGIN (SEC-03 / BUG-26)
+ *   3. Bearer credential         -> 401 E_AUTH   (SEC-01 / SEC-04)
+ *
+ * GET /health stays unauthenticated and returns only `{ok, version}`
+ * (M0.1 design step 4, fixes BUG-01: the popup status probe).
+ *
+ * Path handling upgrades (SEC-05 / SEC-06 / SEC-08): every workspace path is
+ * checked against the shared core policy, then confined with `fs.realpath`
+ * (deepest existing ancestor), with symlink leaves rejected on write. The
+ * workspace root must be explicitly registered — `$HOME` is no longer the
+ * default (SEC-06) — and all git invocations go through the hardened runner
+ * (SEC-07). Error bodies carry stable codes and no absolute paths (SEC-17).
+ */
 import { formatCodeWithNativeTool } from './formatter.ts'
-import { execFile } from 'node:child_process'
 import type { Dirent } from 'node:fs'
+import fsSync from 'node:fs'
 import fs from 'node:fs/promises'
 import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
-import { promisify } from 'node:util'
+import { createRequire } from 'node:module'
+import { pathToFileURL } from 'node:url'
 import {
   ALLOWED_CODE_EXT,
-  checkRelativePath,
   DEFAULT_IGNORED_DIRS,
+  checkRelativePath,
+  checkWritePath,
+  isInside,
+  normalizeRelPath,
   parseFrontmatter,
   planFolderPack,
 } from '@vexel/core'
+import {
+  bearerTokenFromHeader,
+  checkOriginAllowed,
+  isAllowedHost,
+  loadOrCreateCredential,
+  parsePinnedOrigins,
+  sanitizeErrorText,
+  verifyBearerSecret,
+  type BridgeErrorCode,
+} from './security.ts'
+import { runGit } from './git-runner.ts'
 import {
   enrichLocalSkill,
   installRemoteSkill,
   removeLocalSkill,
   searchRemoteSkills,
 } from './skills-registry.ts'
-const execFileAsync = promisify(execFile)
-const PORT = Number(process.env.VEXEL_PORT) || 49152
-const HOME_DIR = os.homedir()
-const ROOT_DIR = process.env.VEXEL_ROOT_DIR ? path.resolve(process.env.VEXEL_ROOT_DIR) : HOME_DIR
-const SKILLS_DIR = path.join(HOME_DIR, '.agents', 'skills')
+
 interface SkillReferenceFile {
   relPath: string
   content: string
@@ -56,6 +88,8 @@ const IGNORED_SKILL_FILES = new Set([
   'CLAUDE.md',
 ])
 const ALLOWED_SKILL_EXT = new Set(['.md', '.txt', '.yaml', '.yml', '.toml', '.json'])
+const HOME_DIR = os.homedir()
+
 function getErrorMessage(err: unknown): string {
   if (err instanceof Error) return err.message
   return String(err)
@@ -66,6 +100,33 @@ function getErrnoCode(err: unknown): string | undefined {
   }
   return undefined
 }
+
+/** Bridge package version, surfaced by the unauthenticated /health route. */
+function bridgeVersion(): string {
+  try {
+    const require = createRequire(import.meta.url)
+    const pkg = require('../package.json') as { version?: string }
+    return pkg.version || '0.0.0'
+  } catch {
+    return '0.0.0'
+  }
+}
+
+export interface BridgeServerOptions {
+  /** Registered workspace root (SEC-06: required, `$HOME` is never assumed). */
+  rootDir?: string
+  /** Explicit credential (tests). Falls back to env/state-file resolution. */
+  token?: string
+  /** Override the credential state directory (tests). */
+  stateDir?: string
+  /** Pinned extension origins (SEC-03). Defaults to the env var, else null. */
+  pinnedOrigins?: readonly string[]
+}
+
+type ResolveMode = 'read' | 'write' | 'dir'
+
+type ResolveResult = { ok: true; abs: string } | { ok: false; code: BridgeErrorCode }
+
 async function collectReferenceFiles(
   dirPath: string,
   baseSkillDir: string
@@ -89,28 +150,74 @@ async function collectReferenceFiles(
   }
   return results
 }
-function resolveSafePath(relDir = ''): string | null {
-  // Segment policy (traversal, hidden segments, deny globs) is shared with the
-  // extension via core/path-policy; the root confinement stays bridge-local.
-  const cleaned = String(relDir || '').replace(/^\/+/, '')
-  const check = checkRelativePath(cleaned)
-  if (!check.ok) {
-    return null
+
+/**
+ * Resolve a workspace-relative path to an absolute path that is guaranteed
+ * to stay inside the (already realpath'd) workspace root:
+ *
+ * 1. lexical policy (segments, traversal, deny globs) via core;
+ * 2. lexical containment via `isInside` (path.relative semantics, BUG-28);
+ * 3. `fs.realpath` of the deepest existing ancestor — a symlink that jumps
+ *    outside the root is rejected (SEC-05);
+ * 4. on write, a symlink leaf is rejected outright (SEC-05).
+ */
+async function resolveWorkspacePath(
+  rootReal: string,
+  rel: string,
+  mode: ResolveMode
+): Promise<ResolveResult> {
+  const cleaned = normalizeRelPath(String(rel || ''))
+  if (mode === 'write') {
+    const check = checkWritePath(cleaned)
+    if (!check.ok) {
+      return {
+        ok: false,
+        code: (check.reason ?? '').startsWith('write-deny') ? 'E_POLICY' : 'E_PATH',
+      }
+    }
+  } else {
+    const check = checkRelativePath(cleaned)
+    if (!check.ok) return { ok: false, code: 'E_PATH' }
   }
-  const resolved = path.resolve(ROOT_DIR, cleaned)
-  if (resolved !== ROOT_DIR && !resolved.startsWith(ROOT_DIR + path.sep)) {
-    return null
+  const joined = path.resolve(rootReal, cleaned)
+  if (!isInside(rootReal, joined)) return { ok: false, code: 'E_PATH' }
+  const tail: string[] = []
+  let probe = joined
+  for (;;) {
+    try {
+      probe = await fs.realpath(probe)
+      break
+    } catch (err: unknown) {
+      const code = getErrnoCode(err)
+      if (code !== 'ENOENT' && code !== 'ENOTDIR') return { ok: false, code: 'E_PATH' }
+      const last = path.basename(probe)
+      const parent = path.dirname(probe)
+      if (parent === probe) return { ok: false, code: 'E_PATH' }
+      tail.unshift(last)
+      probe = parent
+    }
   }
-  return resolved
+  if (!isInside(rootReal, probe)) return { ok: false, code: 'E_PATH' }
+  const abs = tail.length > 0 ? path.join(probe, ...tail) : probe
+  if (mode === 'write') {
+    try {
+      const st = await fs.lstat(abs)
+      if (st.isSymbolicLink()) return { ok: false, code: 'E_PATH' }
+    } catch {
+      // Leaf does not exist yet: mkdir/writable will create it.
+    }
+  }
+  return { ok: true, abs }
 }
-async function listDirectoryEntries(absDir: string): Promise<BrowseEntry[]> {
+
+async function listDirectoryEntries(absDir: string, rootReal: string): Promise<BrowseEntry[]> {
   const entries = await fs.readdir(absDir, { withFileTypes: true })
   const folders: BrowseEntry[] = []
   const files: BrowseEntry[] = []
   for (const entry of entries) {
     if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
     const fullPath = path.join(absDir, entry.name)
-    const relPath = path.relative(ROOT_DIR, fullPath)
+    const relPath = path.relative(rootReal, fullPath)
     if (entry.isDirectory()) {
       folders.push({ name: entry.name, relPath, isDir: true })
     } else if (entry.isFile()) {
@@ -123,8 +230,10 @@ async function listDirectoryEntries(absDir: string): Promise<BrowseEntry[]> {
   files.sort((a, b) => a.name.localeCompare(b.name))
   return [...folders, ...files].slice(0, 1000)
 }
+
 async function searchEntries(
   absDir: string,
+  rootReal: string,
   query: string,
   depth = 0,
   out: BrowseEntry[] = []
@@ -140,12 +249,12 @@ async function searchEntries(
     if (out.length >= 40) break
     if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
     const fullPath = path.join(absDir, entry.name)
-    const relPath = path.relative(ROOT_DIR, fullPath)
+    const relPath = path.relative(rootReal, fullPath)
     if (entry.isDirectory()) {
       if (entry.name.toLowerCase().includes(query)) {
         out.push({ name: entry.name, relPath, isDir: true })
       }
-      await searchEntries(fullPath, query, depth + 1, out)
+      await searchEntries(fullPath, rootReal, query, depth + 1, out)
     } else if (entry.isFile()) {
       const ext = path.extname(entry.name).toLowerCase()
       if (!ALLOWED_CODE_EXT.has(ext)) continue
@@ -156,6 +265,7 @@ async function searchEntries(
   }
   return out
 }
+
 async function readJsonBody(
   req: http.IncomingMessage,
   maxBytes = 600 * 1024
@@ -165,411 +275,635 @@ async function readJsonBody(
   for await (const chunk of req) {
     const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
     total += buf.length
-    if (total > maxBytes) throw new Error('Payload too large')
+    if (total > maxBytes) {
+      const err = new Error('Payload too large') as NodeJS.ErrnoException
+      err.code = 'E_PAYLOAD_TOO_LARGE'
+      throw err
+    }
     chunks.push(buf)
   }
-  const parsed: unknown = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')
+  } catch {
+    const err = new Error('Invalid JSON body') as NodeJS.ErrnoException
+    err.code = 'E_INVALID_JSON'
+    throw err
+  }
   if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
     return parsed as Record<string, unknown>
   }
   return {}
 }
-const server = http.createServer(async (req, res) => {
-  res.setHeader('Vary', 'Origin')
-  const reqOrigin = req.headers.origin || ''
-  const bridgeToken = process.env.VEXEL_BRIDGE_TOKEN || ''
-  const reqToken = req.headers['x-vexel-token'] || ''
-  const allowedPrefix = process.env.VEXEL_EXT_ORIGIN || 'chrome-extension://'
-  const isAllowedOrigin = !reqOrigin || reqOrigin.startsWith(allowedPrefix)
-  const isTokenValid = Boolean(bridgeToken && reqToken === bridgeToken)
-  if (isAllowedOrigin) {
-    res.setHeader('Access-Control-Allow-Origin', reqOrigin)
+
+/**
+ * Build the hardened bridge server without binding a port (PAT-09 interim
+ * seam: routes become unit-testable; M14 introduces the full versioned
+ * router). Throws when no workspace root is registered (SEC-06).
+ */
+export function createBridgeServer(opts: BridgeServerOptions = {}): http.Server {
+  const rootDirRaw = opts.rootDir ?? ''
+  if (!rootDirRaw || rootDirRaw.trim() === '') {
+    throw new Error(
+      'No workspace root registered (M0.1 SEC-06): start the bridge with --root <dir> or VEXEL_ROOT_DIR=<dir>. $HOME is no longer the default root.'
+    )
   }
-  if (req.method !== 'OPTIONS' && !isAllowedOrigin && !isTokenValid) {
-    res.writeHead(403)
-    res.end(JSON.stringify({ error: 'Forbidden origin' }))
-    return
+  const rootReal = fsSync.realpathSync(path.resolve(rootDirRaw.trim()))
+  const credential = loadOrCreateCredential({ token: opts.token, stateDir: opts.stateDir })
+  const pinnedOrigins = parsePinnedOrigins(
+    opts.pinnedOrigins !== undefined ? opts.pinnedOrigins : process.env.VEXEL_EXT_ORIGIN
+  )
+  const sanitizeRoots: string[] = [rootReal, HOME_DIR, os.tmpdir()]
+
+  function sendError(
+    res: http.ServerResponse,
+    status: number,
+    code: BridgeErrorCode,
+    detail?: string
+  ): void {
+    const body: Record<string, unknown> = { error: code }
+    if (detail) body.message = sanitizeErrorText(detail, sanitizeRoots)
+    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' })
+    res.end(JSON.stringify(body))
   }
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Vexel-Token')
-  res.setHeader('Content-Type', 'application/json; charset=utf-8')
-  if (req.method === 'OPTIONS') {
-    res.writeHead(204)
-    res.end()
-    return
-  }
-  const parsedUrl = new URL(req.url || '/', 'http://127.0.0.1')
-  if (parsedUrl.pathname === '/skills') {
-    try {
-      let topEntries: Dirent[] = []
-      try {
-        topEntries = await fs.readdir(SKILLS_DIR, { withFileTypes: true })
-      } catch (err: unknown) {
-        if ((err as NodeJS.ErrnoException)?.code !== 'ENOENT') throw err
+
+  const server = http.createServer(async (req, res) => {
+    res.setHeader('Vary', 'Origin')
+    const reqOrigin = req.headers.origin || ''
+    const localPort = req.socket.localPort ?? 49152
+
+    // 1. Host allowlist (SEC-02): DNS rebinding answers 421.
+    if (!isAllowedHost(req.headers.host, localPort)) {
+      sendError(res, 421, 'E_HOST')
+      return
+    }
+    // 2. Origin pinning (SEC-03/BUG-26): only pinned extension origins get
+    //    CORS headers; a foreign origin never receives any (design step 3).
+    let originAllowed = false
+    if (reqOrigin) {
+      originAllowed = checkOriginAllowed(reqOrigin, pinnedOrigins)
+      if (originAllowed) {
+        res.setHeader('Access-Control-Allow-Origin', reqOrigin)
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
       }
-      const skillFolders = topEntries.filter((e) => e.isDirectory() && !e.name.startsWith('.'))
-      const skills: LocalSkillRecord[] = []
-      for (const folder of skillFolders) {
-        const skillDir = path.join(SKILLS_DIR, folder.name)
-        const mainFile = path.join(skillDir, 'SKILL.md')
-        let rawMain = ''
+    }
+    // 3. Preflight answers 204 for every origin — foreign origins simply get
+    //    no CORS headers above, so the browser blocks the real request.
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204)
+      res.end()
+      return
+    }
+    const parsedUrl = new URL(req.url || '/', 'http://127.0.0.1')
+    // M0.1 design step 4 (BUG-01): unauthenticated health probe with no
+    // workspace data — the popup calls it BEFORE pairing, so it must be
+    // reachable without a credential. The Host gate still applies.
+    if (parsedUrl.pathname === '/health') {
+      res.writeHead(200)
+      res.end(JSON.stringify({ ok: true, version: bridgeVersion() }))
+      return
+    }
+    // 4. Origin pinning (SEC-03/BUG-26): only pinned extension origins may
+    //    proceed to the credential gate; web/blank origins with an Origin
+    //    header never pass.
+    if (reqOrigin && !originAllowed) {
+      sendError(res, 403, 'E_ORIGIN')
+      return
+    }
+    // 5. Credential on every non-OPTIONS request (SEC-01/SEC-04).
+    const presented = bearerTokenFromHeader(req.headers.authorization)
+    if (!verifyBearerSecret(presented ?? undefined, credential.secret)) {
+      res.setHeader('WWW-Authenticate', 'Bearer')
+      sendError(res, 401, 'E_AUTH')
+      return
+    }
+    res.setHeader('Content-Type', 'application/json; charset=utf-8')
+    if (parsedUrl.pathname === '/skills') {
+      try {
+        const skillsDir = path.join(HOME_DIR, '.agents', 'skills')
+        let topEntries: Dirent[] = []
         try {
-          rawMain = await fs.readFile(mainFile, 'utf8')
-        } catch {
-          continue
+          topEntries = await fs.readdir(skillsDir, { withFileTypes: true })
+        } catch (err: unknown) {
+          if ((err as NodeJS.ErrnoException)?.code !== 'ENOENT') throw err
         }
-        const parsed = parseFrontmatter(rawMain, folder.name)
-        const refs = await collectReferenceFiles(skillDir, skillDir)
-        refs.sort((a, b) => a.relPath.localeCompare(b.relPath))
-        let smartContent = parsed.body
-        let fullContent = parsed.body
-        if (refs.length > 0) {
-          const indexLines = refs.map(
-            (r) => '- ' + r.relPath + ' (' + Math.ceil(r.length / 1000) + 'k car.)'
-          )
-          smartContent =
-            parsed.body +
-            '\n\n---\n## References disponibles pour ce skill (' +
-            parsed.name +
-            ')\nLes fichiers de reference suivants existent localement mais ne sont pas encore charges pour economiser le contexte :\n' +
-            indexLines.join('\n') +
-            '\n\nInstruction : Si tu as besoin du contenu detaille de un ou plusieurs de ces fichiers pour repondre avec precision, demande-moi explicitement de te fournir le fichier exact avant de poursuivre.'
-          const refBlocks = refs.map(
-            (r) => '\n\n---\n## Reference: ' + r.relPath + '\n\n' + r.content
-          )
-          fullContent = parsed.body + refBlocks.join('')
-        }
-        skills.push({
-          id: folder.name,
-          name: parsed.name,
-          description: parsed.description,
-          smartContent,
-          smartLength: smartContent.length,
-          fullContent,
-          fullLength: fullContent.length,
-          refCount: refs.length,
-          refs,
-        })
-      }
-      const enriched = await Promise.all(skills.map(enrichLocalSkill))
-      enriched.sort((a, b) => a.name.localeCompare(b.name))
-      skills.splice(0, skills.length, ...enriched)
-      res.writeHead(200)
-      res.end(JSON.stringify({ skillsDir: SKILLS_DIR, count: skills.length, skills }))
-    } catch (err: unknown) {
-      res.writeHead(500)
-      res.end(JSON.stringify({ error: String(err), skillsDir: SKILLS_DIR }))
-    }
-    return
-  }
-  if (parsedUrl.pathname === '/skills/search') {
-    const q = parsedUrl.searchParams.get('q') || ''
-    const remote = await searchRemoteSkills(q).catch((e: unknown) => {
-      console.error('[Vexel Bridge] searchRemoteSkills ERR:', e)
-      return []
-    })
-    res.writeHead(200)
-    res.end(JSON.stringify({ skills: remote }))
-    return
-  }
-  if (parsedUrl.pathname === '/skills/install' && req.method === 'POST') {
-    try {
-      const body = await readJsonBody(req, 64 * 1024)
-      const repo = typeof body.repo === 'string' ? body.repo : ''
-      const name = typeof body.name === 'string' ? body.name : undefined
-      const result = await installRemoteSkill(repo, name)
-      res.writeHead(200)
-      res.end(JSON.stringify(result))
-    } catch (err: unknown) {
-      res.writeHead(200)
-      res.end(JSON.stringify({ ok: false, error: getErrorMessage(err) }))
-    }
-    return
-  }
-  if (parsedUrl.pathname === '/skills/remove' && req.method === 'POST') {
-    try {
-      const body = await readJsonBody(req, 64 * 1024)
-      const id = typeof body.id === 'string' ? body.id : ''
-      const dir = typeof body.dir === 'string' ? body.dir : undefined
-      const result = await removeLocalSkill(id, dir)
-      res.writeHead(200)
-      res.end(JSON.stringify(result))
-    } catch (err: unknown) {
-      res.writeHead(200)
-      res.end(JSON.stringify({ ok: false, error: getErrorMessage(err) }))
-    }
-    return
-  }
-  if (parsedUrl.pathname === '/browse') {
-    try {
-      const dirParam = parsedUrl.searchParams.get('dir') || ''
-      const q = (parsedUrl.searchParams.get('q') || '').toLowerCase().trim()
-      const targetDir = resolveSafePath(dirParam)
-      if (!targetDir) {
-        res.writeHead(403)
-        res.end(JSON.stringify({ error: 'Acces refuse hors de la racine' }))
-        return
-      }
-      const relDir = path.relative(ROOT_DIR, targetDir)
-      const entries = q ? await searchEntries(targetDir, q) : await listDirectoryEntries(targetDir)
-      res.writeHead(200)
-      res.end(
-        JSON.stringify({
-          rootLabel: path.basename(ROOT_DIR),
-          dir: relDir,
-          entries,
-        })
-      )
-    } catch (err: unknown) {
-      const code = getErrnoCode(err)
-      if (code === 'ENOENT' || code === 'ENOTDIR') {
-        res.writeHead(200)
-        res.end(
-          JSON.stringify({
-            rootLabel: path.basename(ROOT_DIR),
-            dir: '',
-            entries: [],
-            missingDir: true,
-          })
-        )
-        return
-      }
-      res.writeHead(500)
-      res.end(JSON.stringify({ error: String(err) }))
-    }
-    return
-  }
-  if (parsedUrl.pathname === '/git-diff') {
-    try {
-      const relDir = parsedUrl.searchParams.get('dir') || ''
-      const targetDir = resolveSafePath(relDir) || ROOT_DIR
-      const { stdout: statusOut } = await execFileAsync('git', ['status', '-s'], {
-        cwd: targetDir,
-        timeout: 5000,
-      })
-      let diffOut = ''
-      try {
-        const resHead = await execFileAsync('git', ['diff', 'HEAD'], {
-          cwd: targetDir,
-          timeout: 8000,
-          maxBuffer: 2 * 1024 * 1024,
-        })
-        diffOut = resHead.stdout || ''
-      } catch {
-        const resPlain = await execFileAsync('git', ['diff'], {
-          cwd: targetDir,
-          timeout: 8000,
-          maxBuffer: 2 * 1024 * 1024,
-        })
-        diffOut = resPlain.stdout || ''
-      }
-      const trimmedDiff = diffOut.slice(0, 120000)
-      const changedFiles = statusOut
-        .split('\n')
-        .map((l) => l.trim())
-        .filter(Boolean).length
-      const content = [
-        '### Git Working Tree Diff' + (relDir ? ' (' + relDir + ')' : ''),
-        '',
-        '#### Status (' + changedFiles + ' changed file(s))',
-        '',
-        statusOut.trim() || '(clean)',
-        '',
-        '',
-        '#### Diff',
-        'diff',
-        trimmedDiff.trim() || '(no unstaged/staged diff)',
-        '',
-      ].join('\n')
-      res.writeHead(200)
-      res.end(
-        JSON.stringify({
-          ok: true,
-          changedFiles,
-          tokensEst: Math.max(1, Math.round(content.length / 4)),
-          content,
-        })
-      )
-    } catch {
-      res.writeHead(200)
-      res.end(JSON.stringify({ ok: false, error: 'Not a git repository or git unavailable' }))
-    }
-    return
-  }
-  if (parsedUrl.pathname === '/pack-folder') {
-    try {
-      const relDir = parsedUrl.searchParams.get('path') || ''
-      const resolved = resolveSafePath(relDir)
-      if (!resolved || resolved === ROOT_DIR) {
-        res.writeHead(403)
-        res.end(JSON.stringify({ error: 'Cannot pack root directory directly' }))
-        return
-      }
-      const candidateRelPaths: string[] = []
-      let usedGit = false
-      try {
-        const { stdout } = await execFileAsync(
-          'git',
-          ['ls-files', '--cached', '--others', '--exclude-standard'],
-          { cwd: resolved, timeout: 6000, maxBuffer: 4 * 1024 * 1024 }
-        )
-        const gitFiles = stdout
-          .split('\n')
-          .map((l) => l.trim())
-          .filter(Boolean)
-        if (gitFiles.length > 0) {
-          usedGit = true
-          gitFiles.sort((a, b) => a.localeCompare(b))
-          for (const rel of gitFiles) candidateRelPaths.push(rel)
-        }
-      } catch {}
-      if (!usedGit) {
-        const walkFallback = async (dir: string, depth: number): Promise<void> => {
-          if (depth > 10 || candidateRelPaths.length >= 400) return
-          const entries = await fs.readdir(dir, { withFileTypes: true })
-          entries.sort(
-            (a, b) =>
-              Number(b.isDirectory()) - Number(a.isDirectory()) || a.name.localeCompare(b.name)
-          )
-          for (const ent of entries) {
-            if (ent.name.startsWith('.') && ent.name !== '.env.example') continue
-            if (DEFAULT_IGNORED_DIRS.has(ent.name)) continue
-            const full = path.join(dir, ent.name)
-            if (ent.isDirectory()) await walkFallback(full, depth + 1)
-            else if (ent.isFile()) candidateRelPaths.push(path.relative(resolved, full))
+        const skillFolders = topEntries.filter((e) => e.isDirectory() && !e.name.startsWith('.'))
+        const skills: LocalSkillRecord[] = []
+        for (const folder of skillFolders) {
+          const skillDir = path.join(skillsDir, folder.name)
+          const mainFile = path.join(skillDir, 'SKILL.md')
+          let rawMain = ''
+          try {
+            rawMain = await fs.readFile(mainFile, 'utf8')
+          } catch {
+            continue
           }
+          const parsed = parseFrontmatter(rawMain, folder.name)
+          const refs = await collectReferenceFiles(skillDir, skillDir)
+          refs.sort((a, b) => a.relPath.localeCompare(b.relPath))
+          let smartContent = parsed.body
+          let fullContent = parsed.body
+          if (refs.length > 0) {
+            const indexLines = refs.map(
+              (r) => '- ' + r.relPath + ' (' + Math.ceil(r.length / 1000) + 'k car.)'
+            )
+            smartContent =
+              parsed.body +
+              '\n\n---\n## References disponibles pour ce skill (' +
+              parsed.name +
+              ')\nLes fichiers de reference suivants existent localement mais ne sont pas encore charges pour economiser le contexte :\n' +
+              indexLines.join('\n') +
+              '\n\nInstruction : Si tu as besoin du contenu detaille de un ou plusieurs de ces fichiers pour repondre avec precision, demande-moi explicitement de te fournir le fichier exact avant de poursuivre.'
+            const refBlocks = refs.map(
+              (r) => '\n\n---\n## Reference: ' + r.relPath + '\n\n' + r.content
+            )
+            fullContent = parsed.body + refBlocks.join('')
+          }
+          skills.push({
+            id: folder.name,
+            name: parsed.name,
+            description: parsed.description,
+            smartContent,
+            smartLength: smartContent.length,
+            fullContent,
+            fullLength: fullContent.length,
+            refCount: refs.length,
+            refs,
+          })
         }
-        await walkFallback(resolved, 0)
-      }
-      // The pack document itself comes from the shared planner (core/pack),
-      // so the bridge and the extension produce identical output for the
-      // same fixture tree (M1 parity requirement).
-      const packedResult = await planFolderPack(
-        candidateRelPaths,
-        {
-          folderName: path.basename(resolved),
-          rootLabel: relDir || path.basename(resolved),
-          note: usedGit ? ', .gitignore respected' : '',
-        },
-        {
-          stat: async (rel) => {
-            try {
-              const st = await fs.stat(path.join(resolved, rel))
-              return { size: st.size, isFile: st.isFile() }
-            } catch {
-              return null
-            }
-          },
-          read: async (rel) => {
-            try {
-              return await fs.readFile(path.join(resolved, rel), 'utf8')
-            } catch {
-              return null
-            }
-          },
-        }
-      )
-      res.writeHead(200)
-      res.end(
-        JSON.stringify({
-          ok: true,
-          folderName: packedResult.folderName,
-          fileCount: packedResult.fileCount,
-          tokensEst: packedResult.tokensEst,
-          content: packedResult.content,
-        })
-      )
-    } catch (err: unknown) {
-      res.writeHead(500)
-      res.end(JSON.stringify({ ok: false, error: String(err) }))
-    }
-    return
-  }
-  if (parsedUrl.pathname === '/format' && req.method === 'POST') {
-    try {
-      const body = await readJsonBody(req, 512 * 1024)
-      const code = typeof body.code === 'string' ? body.code : ''
-      const lang = typeof body.lang === 'string' ? body.lang.trim() : 'txt'
-      const filename = typeof body.filename === 'string' ? body.filename.trim() : undefined
-      if (!code.trim()) {
+        const enriched = await Promise.all(skills.map(enrichLocalSkill))
+        enriched.sort((a, b) => a.name.localeCompare(b.name))
+        skills.splice(0, skills.length, ...enriched)
         res.writeHead(200)
-        res.end(JSON.stringify({ ok: true, status: 'empty', formatted: code, engine: 'empty' }))
-        return
+        res.end(JSON.stringify({ count: skills.length, skills }))
+      } catch (err: unknown) {
+        sendError(res, 500, 'E_INTERNAL', getErrorMessage(err))
       }
-      const result = await formatCodeWithNativeTool(code, lang, filename)
-      res.writeHead(200)
-      res.end(JSON.stringify(result))
-    } catch (err: unknown) {
-      res.writeHead(200)
-      res.end(JSON.stringify({ ok: false, error: getErrorMessage(err) }))
+      return
     }
-    return
-  }
-  if (parsedUrl.pathname === '/write-file' && req.method === 'POST') {
-    try {
-      const body = await readJsonBody(req, 600 * 1024)
-      const relPath = typeof body.relPath === 'string' ? body.relPath.trim() : ''
-      const content = typeof body.content === 'string' ? body.content : ''
-      if (!relPath || relPath.endsWith('/') || !path.extname(path.basename(relPath))) {
-        res.writeHead(400)
+    if (parsedUrl.pathname === '/skills/search') {
+      const q = parsedUrl.searchParams.get('q') || ''
+      const remote = await searchRemoteSkills(q).catch(() => [])
+      res.writeHead(200)
+      res.end(JSON.stringify({ skills: remote }))
+      return
+    }
+    if (parsedUrl.pathname === '/skills/install' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req, 64 * 1024)
+        const repo = typeof body.repo === 'string' ? body.repo : ''
+        const name = typeof body.name === 'string' ? body.name : undefined
+        const result = await installRemoteSkill(repo, name)
+        res.writeHead(200)
+        res.end(JSON.stringify(result))
+      } catch (err: unknown) {
+        res.writeHead(200)
         res.end(
           JSON.stringify({
             ok: false,
-            error: 'File path must include a file extension (e.g. .ts, .py)',
+            error: sanitizeErrorText(getErrorMessage(err), sanitizeRoots),
           })
         )
-        return
       }
-      if (Buffer.byteLength(content, 'utf8') > 512 * 1024) {
-        res.writeHead(413)
-        res.end(JSON.stringify({ ok: false, error: 'Content exceeds 512 KB limit' }))
-        return
-      }
-      const resolved = resolveSafePath(relPath)
-      if (!resolved || resolved === ROOT_DIR) {
-        res.writeHead(403)
-        res.end(JSON.stringify({ ok: false, error: 'Forbidden or hidden path' }))
-        return
-      }
-      await fs.mkdir(path.dirname(resolved), { recursive: true })
-      await fs.writeFile(resolved, content, 'utf8')
-      res.writeHead(200)
-      res.end(JSON.stringify({ ok: true, relPath, bytes: Buffer.byteLength(content, 'utf8') }))
-    } catch (err: unknown) {
-      res.writeHead(500)
-      res.end(JSON.stringify({ ok: false, error: String(err) }))
+      return
     }
-    return
-  }
-  if (parsedUrl.pathname === '/file') {
-    try {
-      const relPath = parsedUrl.searchParams.get('path') || ''
-      const resolved = resolveSafePath(relPath)
-      if (!resolved || resolved === ROOT_DIR) {
-        res.writeHead(403)
-        res.end(JSON.stringify({ error: 'Path traversal forbidden' }))
-        return
+    if (parsedUrl.pathname === '/skills/remove' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req, 64 * 1024)
+        const id = typeof body.id === 'string' ? body.id : ''
+        const dir = typeof body.dir === 'string' ? body.dir : undefined
+        const result = await removeLocalSkill(id, dir)
+        res.writeHead(200)
+        res.end(JSON.stringify(result))
+      } catch (err: unknown) {
+        res.writeHead(200)
+        res.end(
+          JSON.stringify({
+            ok: false,
+            error: sanitizeErrorText(getErrorMessage(err), sanitizeRoots),
+          })
+        )
       }
-      const stat = await fs.stat(resolved)
-      if (stat.size > 512 * 1024) {
-        res.writeHead(413)
-        res.end(JSON.stringify({ error: 'Fichier trop volumineux (> 512 Ko)' }))
-        return
-      }
-      const content = await fs.readFile(resolved, 'utf8')
-      res.writeHead(200)
-      res.end(
-        JSON.stringify({ relPath, name: path.basename(resolved), content, length: content.length })
-      )
-    } catch (err: unknown) {
-      res.writeHead(404)
-      res.end(JSON.stringify({ error: String(err) }))
+      return
     }
-    return
+    if (parsedUrl.pathname === '/browse') {
+      try {
+        const dirParam = parsedUrl.searchParams.get('dir') || ''
+        const q = (parsedUrl.searchParams.get('q') || '').toLowerCase().trim()
+        const resolved = await resolveWorkspacePath(rootReal, dirParam, 'dir')
+        if (!resolved.ok) {
+          sendError(res, 403, resolved.code)
+          return
+        }
+        const relDir = path.relative(rootReal, resolved.abs)
+        const entries = q
+          ? await searchEntries(resolved.abs, rootReal, q)
+          : await listDirectoryEntries(resolved.abs, rootReal)
+        res.writeHead(200)
+        res.end(
+          JSON.stringify({
+            rootLabel: path.basename(rootReal),
+            dir: relDir,
+            entries,
+          })
+        )
+      } catch (err: unknown) {
+        const code = getErrnoCode(err)
+        if (code === 'ENOENT' || code === 'ENOTDIR') {
+          res.writeHead(200)
+          res.end(
+            JSON.stringify({
+              rootLabel: path.basename(rootReal),
+              dir: '',
+              entries: [],
+              missingDir: true,
+            })
+          )
+          return
+        }
+        sendError(res, 500, 'E_INTERNAL', getErrorMessage(err))
+      }
+      return
+    }
+    if (parsedUrl.pathname === '/git-diff') {
+      try {
+        const relDir = parsedUrl.searchParams.get('dir') || ''
+        // SEC-08: a rejected directory is a 403, never a silent fallback to
+        // the workspace root.
+        const resolved = await resolveWorkspacePath(rootReal, relDir, 'dir')
+        if (!resolved.ok) {
+          sendError(res, 403, resolved.code)
+          return
+        }
+        // Dotfiles (tracked .env, etc.) are excluded from status and diff
+        // pathspecs so AI context never carries secret files (SEC-08).
+        const excludeDotfiles = ['--', '.', ':(exclude).*', ':(exclude)*/.*']
+        const { stdout: statusOut } = await runGit(
+          ['status', '-s', ...excludeDotfiles],
+          resolved.abs,
+          5000
+        )
+        let diffOut = ''
+        try {
+          const resHead = await runGit(['diff', 'HEAD', ...excludeDotfiles], resolved.abs, 8000)
+          diffOut = resHead.stdout
+        } catch {
+          const resPlain = await runGit(['diff', ...excludeDotfiles], resolved.abs, 8000)
+          diffOut = resPlain.stdout
+        }
+        const trimmedDiff = diffOut.slice(0, 120000)
+        const changedFiles = statusOut
+          .split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean).length
+        const content = [
+          '### Git Working Tree Diff' + (relDir ? ' (' + relDir + ')' : ''),
+          '',
+          '#### Status (' + changedFiles + ' changed file(s))',
+          '',
+          statusOut.trim() || '(clean)',
+          '',
+          '',
+          '#### Diff',
+          'diff',
+          trimmedDiff.trim() || '(no unstaged/staged diff)',
+          '',
+        ].join('\n')
+        res.writeHead(200)
+        res.end(
+          JSON.stringify({
+            ok: true,
+            changedFiles,
+            tokensEst: Math.max(1, Math.round(content.length / 4)),
+            content,
+          })
+        )
+      } catch {
+        res.writeHead(200)
+        res.end(JSON.stringify({ ok: false, error: 'E_GIT' }))
+      }
+      return
+    }
+    if (parsedUrl.pathname === '/pack-folder') {
+      try {
+        const relDir = parsedUrl.searchParams.get('path') || ''
+        const resolved = await resolveWorkspacePath(rootReal, relDir, 'dir')
+        if (!resolved.ok) {
+          sendError(res, 403, resolved.code)
+          return
+        }
+        if (resolved.abs === rootReal) {
+          sendError(res, 403, 'E_PATH', 'Cannot pack the workspace root directly')
+          return
+        }
+        const candidateRelPaths: string[] = []
+        let usedGit = false
+        try {
+          // SEC-07: ls-files runs through the hardened runner.
+          const { stdout } = await runGit(
+            ['ls-files', '--cached', '--others', '--exclude-standard'],
+            resolved.abs,
+            6000
+          )
+          const gitFiles = stdout
+            .split('\n')
+            .map((l) => l.trim())
+            .filter(Boolean)
+          if (gitFiles.length > 0) {
+            usedGit = true
+            gitFiles.sort((a, b) => a.localeCompare(b))
+            for (const rel of gitFiles) candidateRelPaths.push(rel)
+          }
+        } catch {}
+        if (!usedGit) {
+          const walkFallback = async (dir: string, depth: number): Promise<void> => {
+            if (depth > 10 || candidateRelPaths.length >= 400) return
+            const entries = await fs.readdir(dir, { withFileTypes: true })
+            entries.sort(
+              (a, b) =>
+                Number(b.isDirectory()) - Number(a.isDirectory()) || a.name.localeCompare(b.name)
+            )
+            for (const ent of entries) {
+              if (ent.name.startsWith('.') && ent.name !== '.env.example') continue
+              if (DEFAULT_IGNORED_DIRS.has(ent.name)) continue
+              const full = path.join(dir, ent.name)
+              if (ent.isDirectory()) await walkFallback(full, depth + 1)
+              else if (ent.isFile()) candidateRelPaths.push(path.relative(resolved.abs, full))
+            }
+          }
+          await walkFallback(resolved.abs, 0)
+        }
+        // The pack document itself comes from the shared planner (core/pack),
+        // so the bridge and the extension produce identical output for the
+        // same fixture tree (M1 parity requirement).
+        const packedResult = await planFolderPack(
+          candidateRelPaths,
+          {
+            folderName: path.basename(resolved.abs),
+            rootLabel: relDir || path.basename(resolved.abs),
+            note: usedGit ? ', .gitignore respected' : '',
+          },
+          {
+            stat: async (rel) => {
+              try {
+                const st = await fs.stat(path.join(resolved.abs, rel))
+                return { size: st.size, isFile: st.isFile() }
+              } catch {
+                return null
+              }
+            },
+            read: async (rel) => {
+              try {
+                return await fs.readFile(path.join(resolved.abs, rel), 'utf8')
+              } catch {
+                return null
+              }
+            },
+          }
+        )
+        res.writeHead(200)
+        res.end(
+          JSON.stringify({
+            ok: true,
+            folderName: packedResult.folderName,
+            fileCount: packedResult.fileCount,
+            tokensEst: packedResult.tokensEst,
+            content: packedResult.content,
+          })
+        )
+      } catch (err: unknown) {
+        sendError(res, 500, 'E_INTERNAL', getErrorMessage(err))
+      }
+      return
+    }
+    if (parsedUrl.pathname === '/format' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req, 512 * 1024)
+        const code = typeof body.code === 'string' ? body.code : ''
+        const lang = typeof body.lang === 'string' ? body.lang.trim() : 'txt'
+        const filename = typeof body.filename === 'string' ? body.filename.trim() : undefined
+        if (!code.trim()) {
+          res.writeHead(200)
+          res.end(JSON.stringify({ ok: true, status: 'empty', formatted: code, engine: 'empty' }))
+          return
+        }
+        const result = await formatCodeWithNativeTool(code, lang, filename)
+        res.writeHead(200)
+        res.end(JSON.stringify(result))
+      } catch (err: unknown) {
+        const code = getErrnoCode(err)
+        if (code === 'E_PAYLOAD_TOO_LARGE') {
+          sendError(res, 413, 'E_TOO_LARGE')
+          return
+        }
+        if (code === 'E_INVALID_JSON') {
+          sendError(res, 400, 'E_BAD_REQUEST')
+          return
+        }
+        res.writeHead(200)
+        res.end(
+          JSON.stringify({
+            ok: false,
+            error: sanitizeErrorText(getErrorMessage(err), sanitizeRoots),
+          })
+        )
+      }
+      return
+    }
+    if (parsedUrl.pathname === '/write-file' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req, 600 * 1024)
+        const relPath = typeof body.relPath === 'string' ? body.relPath.trim() : ''
+        const content = typeof body.content === 'string' ? body.content : ''
+        if (Buffer.byteLength(content, 'utf8') > 512 * 1024) {
+          sendError(res, 413, 'E_TOO_LARGE', 'Content exceeds 512 KB limit')
+          return
+        }
+        // SEC-06/SEC-11: the shared write-deny policy from @vexel/core runs
+        // BEFORE the shape checks so denied locations answer E_POLICY even
+        // when their name lacks an extension (e.g. .git/hooks/pre-commit).
+        const resolved = await resolveWorkspacePath(rootReal, relPath, 'write')
+        if (!resolved.ok) {
+          sendError(res, 403, resolved.code)
+          return
+        }
+        if (resolved.abs === rootReal) {
+          sendError(res, 403, 'E_PATH', 'Forbidden or hidden path')
+          return
+        }
+        if (!relPath || relPath.endsWith('/') || !path.extname(path.basename(relPath))) {
+          sendError(
+            res,
+            400,
+            'E_BAD_REQUEST',
+            'File path must include a file extension (e.g. .ts, .py)'
+          )
+          return
+        }
+        await fs.mkdir(path.dirname(resolved.abs), { recursive: true })
+        await fs.writeFile(resolved.abs, content, 'utf8')
+        res.writeHead(200)
+        res.end(JSON.stringify({ ok: true, relPath, bytes: Buffer.byteLength(content, 'utf8') }))
+      } catch (err: unknown) {
+        const code = getErrnoCode(err)
+        if (code === 'E_PAYLOAD_TOO_LARGE') {
+          sendError(res, 413, 'E_TOO_LARGE')
+          return
+        }
+        if (code === 'E_INVALID_JSON') {
+          sendError(res, 400, 'E_BAD_REQUEST')
+          return
+        }
+        sendError(res, 500, 'E_INTERNAL', getErrorMessage(err))
+      }
+      return
+    }
+    if (parsedUrl.pathname === '/file') {
+      try {
+        const relPath = parsedUrl.searchParams.get('path') || ''
+        const resolved = await resolveWorkspacePath(rootReal, relPath, 'read')
+        if (!resolved.ok) {
+          sendError(res, 403, resolved.code)
+          return
+        }
+        if (resolved.abs === rootReal) {
+          sendError(res, 403, 'E_PATH', 'Path traversal forbidden')
+          return
+        }
+        // SEC-06: read allowlist by extension (shared with browse).
+        const ext = path.extname(resolved.abs).toLowerCase()
+        if (!ALLOWED_CODE_EXT.has(ext)) {
+          sendError(res, 403, 'E_PATH', 'File extension is not readable by the bridge')
+          return
+        }
+        const stat = await fs.stat(resolved.abs)
+        if (stat.size > 512 * 1024) {
+          sendError(res, 413, 'E_TOO_LARGE', 'File too large (> 512 KB)')
+          return
+        }
+        const content = await fs.readFile(resolved.abs, 'utf8')
+        res.writeHead(200)
+        res.end(
+          JSON.stringify({
+            relPath,
+            name: path.basename(resolved.abs),
+            content,
+            length: content.length,
+          })
+        )
+      } catch (err: unknown) {
+        const code = getErrnoCode(err)
+        if (code === 'ENOENT' || code === 'ENOTDIR') {
+          sendError(res, 404, 'E_NOT_FOUND')
+          return
+        }
+        if (code === 'E_PAYLOAD_TOO_LARGE') {
+          sendError(res, 413, 'E_TOO_LARGE')
+          return
+        }
+        sendError(res, 404, 'E_NOT_FOUND')
+      }
+      return
+    }
+    sendError(res, 404, 'E_NOT_FOUND')
+  })
+  return server
+}
+
+/** Detect `node src/server.ts` execution so importing the module never binds a port. */
+function isMainModule(): boolean {
+  const argv1 = process.argv[1]
+  if (!argv1) return false
+  try {
+    return import.meta.url === pathToFileURL(path.resolve(argv1)).href
+  } catch {
+    return false
   }
-  res.writeHead(404)
-  res.end(JSON.stringify({ error: 'Not found' }))
-})
-server.listen(PORT, '127.0.0.1', () => {
-  console.log('[Vexel Bridge] Pret sur http://127.0.0.1:' + PORT + ' (Racine: ' + ROOT_DIR + ')')
-})
+}
+
+export interface StartBridgeResult {
+  server: http.Server
+  port: number
+  root: string
+}
+
+export interface BridgeCliArgs {
+  root?: string
+  legacyRoot?: string
+  port?: number
+}
+
+export function parseBridgeArgs(argv: readonly string[]): BridgeCliArgs {
+  const args: BridgeCliArgs = {}
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i]
+    const next = argv[i + 1]
+    if (arg === '--root' || arg.startsWith('--root=')) {
+      args.root = arg.includes('=') ? arg.slice('--root='.length) : next
+      if (!arg.includes('=')) i++
+    } else if (arg === '--legacy-root' || arg.startsWith('--legacy-root=')) {
+      args.legacyRoot = arg.includes('=') ? arg.slice('--legacy-root='.length) : next
+      if (!arg.includes('=')) i++
+    } else if (arg === '--port' || arg.startsWith('--port=')) {
+      const raw = arg.includes('=') ? arg.slice('--port='.length) : next
+      if (!arg.includes('=')) i++
+      const port = Number(raw)
+      if (Number.isFinite(port) && port > 0) args.port = port
+    }
+  }
+  return args
+}
+
+/**
+ * Production entry (SEC-06): the workspace root must be explicitly
+ * registered with `--root <dir>` / `VEXEL_ROOT_DIR`; `--legacy-root <dir>`
+ * is the scary one-release escape hatch. Prints the pairing token on first
+ * start (M0.1 design steps 1-2).
+ */
+export async function startBridge(
+  argv: readonly string[] = process.argv.slice(2)
+): Promise<StartBridgeResult> {
+  const cli = parseBridgeArgs(argv)
+  let rootDir = cli.root ?? process.env.VEXEL_ROOT_DIR ?? ''
+  if (cli.legacyRoot) {
+    console.error(
+      '[Vexel Bridge] WARNING: --legacy-root disables workspace registration (M0.1 SEC-06). This flag exists for one release and will be removed; pass --root instead.'
+    )
+    rootDir = cli.legacyRoot
+  }
+  if (!rootDir) {
+    console.error(
+      '[Vexel Bridge] Refusing to start: no workspace root registered (M0.1 SEC-06). Run with --root <dir> (or VEXEL_ROOT_DIR=<dir>). The old $HOME default allowed writing ~/Library/LaunchAgents/*.plist and is gone; --legacy-root <dir> restores it for one release.'
+    )
+    throw new Error('bridge start refused: no registered workspace root')
+  }
+  const credential = loadOrCreateCredential()
+  const pinned = parsePinnedOrigins(process.env.VEXEL_EXT_ORIGIN)
+  const server = createBridgeServer({
+    rootDir,
+    token: credential.secret,
+    pinnedOrigins: pinned ?? undefined,
+  })
+  const port = cli.port ?? (Number(process.env.VEXEL_PORT) || 49152)
+  await new Promise<void>((resolve, reject) => {
+    server.once('error', reject)
+    server.listen(port, '127.0.0.1', () => resolve())
+  })
+  const rootReal = fsSync.realpathSync(path.resolve(rootDir.trim()))
+  console.log('[Vexel Bridge] Pret sur http://127.0.0.1:' + port + ' (Racine: ' + rootReal + ')')
+  if (credential.source === 'state') {
+    console.log(
+      '[Vexel Bridge] Pairing: paste this token into the Vexel popup ("Pair bridge") once, it is stored in chrome.storage.local: ' +
+        credential.secret
+    )
+  }
+  return { server, port, root: rootReal }
+}
+
+if (isMainModule()) {
+  startBridge().catch((err: unknown) => {
+    console.error('[Vexel Bridge] Startup failed:', err instanceof Error ? err.message : err)
+    process.exit(1)
+  })
+}
