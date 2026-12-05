@@ -1,0 +1,132 @@
+/**
+ * M8 (milestones/M8.md) — the fixture sidecar contract format.
+ *
+ *   "Fixture contract tests: for every fixture, assert turns/code-cards
+ *    counts equal an expected sidecar JSON."
+ *
+ * The sidecar is a small JSON file next to each fixture
+ * (`<name>.html` + `<name>.sidecar.json`). Serialization is deterministic
+ * (fixed key order, 2-space indent, trailing newline) so re-running the
+ * corpus generator never produces a diff, and the ADR (docs/adr/0005)
+ * records the format decision.
+ */
+import fs from 'node:fs'
+
+export interface SidecarExpectations {
+  turnCount: number
+  codeCardCount: number
+  completeTurnCount: number
+  streamingTurnCount: number
+  /** Sorted `language-*` values found on code cards (may repeat). */
+  codeLangs: string[]
+  /** The adapter's structural detect() verdict over the fixture. */
+  detectAiMode: boolean
+  /** Adapter health() score must always be >= this floor. */
+  minHealthScore: number
+}
+
+export interface FixtureSidecar {
+  /** Fixture file name (with extension). */
+  fixture: string
+  /** Stable scenario id (the generator's key). */
+  scenario: string
+  /** Matrix bucket: basic | long | streaming | code | composer | theme | viewport | locale | edge. */
+  kind: string
+  lang: string
+  viewport: 'desktop' | 'mobile'
+  theme: 'light' | 'dark'
+  source: 'generated' | 'captured'
+  expected: SidecarExpectations
+}
+
+export class SidecarValidationError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'SidecarValidationError'
+  }
+}
+
+/** Validate a parsed sidecar object; throws with a precise message. */
+export function validateSidecar(value: unknown): FixtureSidecar {
+  const sidecar = value as FixtureSidecar
+  if (!sidecar || typeof sidecar !== 'object') {
+    throw new SidecarValidationError('sidecar is not an object')
+  }
+  for (const key of ['fixture', 'scenario', 'kind', 'lang'] as const) {
+    if (typeof sidecar[key] !== 'string' || (sidecar[key] as string).length === 0) {
+      throw new SidecarValidationError('sidecar.' + key + ' must be a non-empty string')
+    }
+  }
+  if (sidecar.viewport !== 'desktop' && sidecar.viewport !== 'mobile') {
+    throw new SidecarValidationError('sidecar.viewport must be desktop|mobile')
+  }
+  if (sidecar.theme !== 'light' && sidecar.theme !== 'dark') {
+    throw new SidecarValidationError('sidecar.theme must be light|dark')
+  }
+  if (sidecar.source !== 'generated' && sidecar.source !== 'captured') {
+    throw new SidecarValidationError('sidecar.source must be generated|captured')
+  }
+  const exp = sidecar.expected
+  if (!exp || typeof exp !== 'object') {
+    throw new SidecarValidationError('sidecar.expected is missing')
+  }
+  for (const key of [
+    'turnCount',
+    'codeCardCount',
+    'completeTurnCount',
+    'streamingTurnCount',
+  ] as const) {
+    if (typeof exp[key] !== 'number' || !Number.isInteger(exp[key]) || exp[key] < 0) {
+      throw new SidecarValidationError(
+        'sidecar.expected.' + key + ' must be a non-negative integer'
+      )
+    }
+  }
+  if (!Array.isArray(exp.codeLangs) || exp.codeLangs.some((l) => typeof l !== 'string')) {
+    throw new SidecarValidationError('sidecar.expected.codeLangs must be string[]')
+  }
+  if (typeof exp.detectAiMode !== 'boolean') {
+    throw new SidecarValidationError('sidecar.expected.detectAiMode must be boolean')
+  }
+  if (typeof exp.minHealthScore !== 'number' || exp.minHealthScore < 0 || exp.minHealthScore > 1) {
+    throw new SidecarValidationError('sidecar.expected.minHealthScore must be within [0, 1]')
+  }
+  return sidecar
+}
+
+/** Deterministic bytes: fixed key order, 2-space indent, trailing newline. */
+export function serializeSidecar(sidecar: FixtureSidecar): string {
+  const ordered: FixtureSidecar = {
+    fixture: sidecar.fixture,
+    scenario: sidecar.scenario,
+    kind: sidecar.kind,
+    lang: sidecar.lang,
+    viewport: sidecar.viewport,
+    theme: sidecar.theme,
+    source: sidecar.source,
+    expected: {
+      turnCount: sidecar.expected.turnCount,
+      codeCardCount: sidecar.expected.codeCardCount,
+      completeTurnCount: sidecar.expected.completeTurnCount,
+      streamingTurnCount: sidecar.expected.streamingTurnCount,
+      codeLangs: [...sidecar.expected.codeLangs].sort(),
+      detectAiMode: sidecar.expected.detectAiMode,
+      minHealthScore: sidecar.expected.minHealthScore,
+    },
+  }
+  return JSON.stringify(ordered, null, 2) + '\n'
+}
+
+export function writeSidecar(path: string, sidecar: FixtureSidecar): void {
+  fs.writeFileSync(path, serializeSidecar(sidecar), 'utf8')
+}
+
+export function readSidecar(path: string): FixtureSidecar {
+  const raw = fs.readFileSync(path, 'utf8')
+  return validateSidecar(JSON.parse(raw))
+}
+
+/** `<name>.html` → `<name>.sidecar.json` convention. */
+export function sidecarPathFor(fixturePath: string): string {
+  return fixturePath.replace(/\.html$/, '.sidecar.json')
+}
