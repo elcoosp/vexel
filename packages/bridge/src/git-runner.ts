@@ -43,20 +43,23 @@ export async function runGit(
   maxBuffer = 4 * 1024 * 1024
 ): Promise<GitRunResult> {
   const isDiff = args.length > 0 && args[0] === 'diff'
-  const { stdout } = await execFileAsync(
-    'git',
-    [...SAFE_GIT_FLAGS, ...(isDiff ? SAFE_GIT_DIFF_FLAGS : []), ...args],
-    {
-      cwd,
-      timeout: timeoutMs,
-      maxBuffer,
-      env: {
-        ...process.env,
-        GIT_CONFIG_NOSYSTEM: '1',
-        GIT_TERMINAL_PROMPT: '0',
-        GIT_OPTIONAL_LOCKS: '0',
-      },
-    }
-  )
+  // `--no-ext-diff`/`--no-textconv` are subcommand-level options: they must
+  // follow `diff`, not sit in the global-option slot (git exits 129 with
+  // "unknown option" otherwise — which silently turned every /git-diff into
+  // `{ok:false, E_GIT}` because the route had no coverage).
+  const argv = isDiff
+    ? [...SAFE_GIT_FLAGS, args[0], ...SAFE_GIT_DIFF_FLAGS, ...args.slice(1)]
+    : [...SAFE_GIT_FLAGS, ...args]
+  const { stdout } = await execFileAsync('git', argv, {
+    cwd,
+    timeout: timeoutMs,
+    maxBuffer,
+    env: {
+      ...process.env,
+      GIT_CONFIG_NOSYSTEM: '1',
+      GIT_TERMINAL_PROMPT: '0',
+      GIT_OPTIONAL_LOCKS: '0',
+    },
+  })
   return { stdout: stdout || '' }
 }
