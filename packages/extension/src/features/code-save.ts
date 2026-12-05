@@ -1,3 +1,4 @@
+import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
 import '../i18n'
@@ -815,8 +816,49 @@ export function initCodeSave(showToast: ToastFn): () => void {
       triggerAutocomplete()
     })
     header.appendChild(triggerHost)
+    // M6 (leak harness + acceptance "disabling a feature removes its UI
+    // immediately"): every mounted surface is tracked so dispose removes the
+    // button, its container listeners and any open drawer.
+    mountedEntries.push({
+      container,
+      host: triggerHost,
+      bound: true,
+      close: () => closeDrawer(),
+      onEnter: () => {
+        triggerHost.style.opacity = '1'
+        triggerHost.style.pointerEvents = 'auto'
+      },
+      onLeave: () => {
+        if (triggerBtn.style.backgroundColor === 'rgb(232, 240, 254)') return
+        triggerHost.style.opacity = '0'
+        triggerHost.style.pointerEvents = 'none'
+      },
+    })
+    const entry = mountedEntries[mountedEntries.length - 1]
+    // Hover-reveal only when the host actually lives inside the hovered
+    // container. When the header (and its button) sits OUTSIDE the card
+    // container — e.g. the mock's <p> header — the pre-baseline behavior
+    // kept the button visible (the old container.querySelector lookup
+    // missed it and never bound these listeners); binding unconditionally
+    // would hide the button the moment the pointer leaves the container.
+    if (container.contains(triggerHost)) {
+      container.addEventListener('pointerenter', entry.onEnter)
+      container.addEventListener('pointerleave', entry.onLeave)
+    } else {
+      entry.bound = false
+    }
   }
 
+  // M6: mounted save surfaces + the pending mount rAF, torn down on dispose.
+  const mountedEntries: Array<{
+    container: HTMLElement
+    host: HTMLElement
+    close: () => void
+    onEnter: EventListener
+    onLeave: EventListener
+    bound: boolean
+  }> = []
+  let mountRaf = 0
   let lastCheckedPre: HTMLPreElement | null = null
   const handleCodeHoverOrFocus = (ev: Event) => {
     const target = ev.target as HTMLElement | null
@@ -827,37 +869,41 @@ export function initCodeSave(showToast: ToastFn): () => void {
     if (!pre) return
     lastCheckedPre = pre
     if (pre.dataset.vexelSaveBound === '1') return
-    const container = pre.closest<HTMLElement>('[data-hveid]') || pre.parentElement
+    const container = pre.closest<HTMLElement>(A.codeCardContainer) || pre.parentElement
     if (!container || container.hasAttribute('data-vexel-save')) {
       pre.dataset.vexelSaveBound = '1'
       return
     }
-    window.requestAnimationFrame(() => {
+    if (mountRaf) window.cancelAnimationFrame(mountRaf)
+    mountRaf = window.requestAnimationFrame(() => {
+      mountRaf = 0
       mountSaveButton(container)
       if (container.hasAttribute('data-vexel-save')) {
         pre.dataset.vexelSaveBound = '1'
-        const host = container.querySelector<HTMLElement>('span[data-vexel-ui="true"]')
-        const btn = host?.shadowRoot?.querySelector<HTMLButtonElement>('button')
-        if (host && btn) {
-          container.addEventListener('pointerenter', () => {
-            host.style.opacity = '1'
-            host.style.pointerEvents = 'auto'
-          })
-          container.addEventListener('pointerleave', () => {
-            if (btn.style.backgroundColor === 'rgb(232, 240, 254)') return
-            host.style.opacity = '0'
-            host.style.pointerEvents = 'none'
-          })
-        }
       }
     })
   }
 
   document.addEventListener('pointerover', handleCodeHoverOrFocus, { capture: true, passive: true })
   document.addEventListener('focusin', handleCodeHoverOrFocus, { capture: true, passive: true })
-  // M2 dispose() contract: drop the global hover/focus wiring.
+  // M2 dispose() contract: drop the global hover/focus wiring AND remove the
+  // mounted UI (M6 acceptance: disabling the feature removes it immediately).
   return () => {
     document.removeEventListener('pointerover', handleCodeHoverOrFocus, true)
     document.removeEventListener('focusin', handleCodeHoverOrFocus, true)
+    if (mountRaf) {
+      window.cancelAnimationFrame(mountRaf)
+      mountRaf = 0
+    }
+    for (const entry of mountedEntries) {
+      entry.close()
+      if (entry.bound) {
+        entry.container.removeEventListener('pointerenter', entry.onEnter)
+        entry.container.removeEventListener('pointerleave', entry.onLeave)
+      }
+      entry.container.removeAttribute('data-vexel-save')
+      entry.host.remove()
+    }
+    mountedEntries.length = 0
   }
 }
