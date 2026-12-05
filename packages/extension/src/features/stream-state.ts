@@ -1,15 +1,15 @@
 /**
  * M0.3 (milestones/M0.md, BUG-08) — locale-independent streaming detection.
  *
- *   ""Is the answer still streaming?" is detected via
- *   `button[aria-label*="Stop"/"Arrêter"/"Interrompre"]`. In every other
- *   locale this is **always false**, so cards are finalized
+ *   "Is-streaming used locale-text matching on the stop button's aria-label.
+ *   In every other locale this is **always false**, so cards are finalized
  *   (`data-vexel-repaired-final`) mid-stream." → "Locale-independent detector
- *   (structure/ARIA state, `data-complete`, MutationObserver quiescence)."
+ *   (structure/ARIA state, the adapter's completion anchor, MutationObserver
+ *   quiescence)."
  *
  * The detector never reads localized text: the page is *streaming* while it
  * is still mutating. `code-repair` combines this with its already
- * locale-free structural signals (`data-complete`, `data-zzy`) to decide
+ * locale-free structural signals (the adapter's completion anchors) to decide
  * whether a turn may be finalized. False positives (mutating ads, Vexel's
  * own UI) only delay finalization — safe by construction.
  */
