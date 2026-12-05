@@ -7,7 +7,16 @@ import {
   setLocale,
   type SupportedLocale,
 } from './i18n'
+import {
+  getSettingsController,
+  getSettingsSnapshot,
+  initLiveSettings,
+  subscribeToSettings,
+} from './settings/store'
+import { getVexelStores } from './storage/namespaces'
 import { THREAD_CACHE_ENABLED_KEY, THREAD_CACHE_STORAGE_KEY } from './features/preview-cache'
+import { readHealthReport } from './logging/health'
+import { buildDiagnosticsBundle, serializeDiagnostics } from './logging/diagnostics'
 
 /**
  * SEC-10 stop-gap (M0.2): the picked folder's display name is mirrored into
@@ -75,6 +84,47 @@ const HEALTH_URL = ['http://', '127', '.', '0', '.', '0', '.', '1:49152/health']
 const AI_MODE_URL = ['https://', 'www', '.', 'google', '.', 'com/search?udm=50'].join('')
 const REPO_URL = ['https://', 'github', '.', 'com/elcoosp/vexel'].join('')
 const ISSUES_URL = REPO_URL + '/issues/new'
+
+/**
+ * M5: the popup health indicator + the diagnostics bundle it copies. The
+ * bundle is built HERE from data the popup can see (manifest version, user
+ * agent, sanitized settings snapshot, the throttled health mirror) and is
+ * shown for review before the copy — never auto-sent.
+ */
+function renderHealthLine(): void {
+  const line = document.querySelector('#health-line')
+  if (!line) return
+  const stores = getVexelStores()
+  void readHealthReport(stores.areas.local).then((report) => {
+    const degraded = report?.degraded ?? []
+    if (degraded.length === 0) {
+      line.classList.remove('degraded')
+      line.textContent = t`All systems normal`
+      return
+    }
+    line.classList.add('degraded')
+    line.textContent = t`${degraded.length} features degraded`
+  })
+}
+
+async function buildDiagnostics(): Promise<string> {
+  const report = await readHealthReport(getVexelStores().areas.local)
+  let version = 'unknown'
+  try {
+    version = chrome.runtime.getManifest().version
+  } catch {
+    // Non-extension context (tests): keep the placeholder.
+  }
+  const bundle = buildDiagnosticsBundle({
+    version,
+    userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : 'unknown',
+    settings: getSettingsSnapshot(),
+    degraded: report?.degraded ?? [],
+    crashCounts: report?.crashCounts ?? {},
+    logs: report?.logs ?? [],
+  })
+  return serializeDiagnostics(bundle)
+}
 
 /**
  * M0.1 (SEC-04): pairing the bridge means storing the token the bridge
@@ -192,20 +242,13 @@ async function probeConnections(): Promise<void> {
   }
 }
 
-/** SEC-14: reflect the opt-in cache flag (default OFF) into the popup. */
+/** SEC-14 + M4: reflect the opt-in cache flag (default OFF) from the settings snapshot. */
 function refreshCacheControls(): Promise<void> {
   return new Promise((resolve) => {
     const toggle = document.querySelector<HTMLInputElement>('#cache-toggle')
     if (!toggle) return resolve()
-    try {
-      chrome.storage?.local?.get([THREAD_CACHE_ENABLED_KEY], (items) => {
-        toggle.checked = items?.[THREAD_CACHE_ENABLED_KEY] === true
-        resolve()
-      })
-    } catch {
-      toggle.checked = false
-      resolve()
-    }
+    toggle.checked = getSettingsSnapshot().privacy.threadCacheOptIn
+    resolve()
   })
 }
 
@@ -214,7 +257,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const v = chrome.runtime.getManifest().version
     const vEl = document.querySelector('#ext-version')
     if (vEl && v) vEl.textContent = 'v' + v
-  } catch {}
+  } catch {
+    // PAT-04 (M5): non-extension contexts (tests) have no manifest; the
+    // version badge simply stays empty.
+  }
 
   try {
     chrome.storage?.local?.get([LOCALE_STORAGE_KEY], (items) => {
@@ -225,11 +271,20 @@ document.addEventListener('DOMContentLoaded', () => {
       )
       render()
     })
-  } catch {}
+  } catch {
+    // PAT-04 (M5): no storage → the browser-locale default is used.
+  }
   render()
 
   initLocaleSync(() => {
     render()
+  })
+
+  // M4: the popup reads settings through the same live controller (the
+  // stored values land in the snapshot as soon as ready() resolves).
+  initLiveSettings()
+  subscribeToSettings(() => {
+    void refreshCacheControls()
   })
 
   void probeConnections()
@@ -245,16 +300,61 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         void chrome.storage?.local?.remove(LOCALE_STORAGE_KEY)
       }
-    } catch {}
+    } catch {
+      // Storage may be unavailable; the in-context override still applies.
+    }
+    // M4: the language is also a settings field — write-through so the
+    // options page and the schema stay the single source of truth.
+    void getSettingsController()
+      .applyPatch({ general: { language: overrideLocale ?? 'auto' } })
+      .catch(() => undefined)
     render()
   })
 
-  // SEC-14 (M0.2): the answer cache is opt-in and clearable from the popup.
+  // SEC-14 (M0.2) + M4: the answer cache is opt-in via the settings store
+  // (the legacy key is written through for v0.3.x downgrade compat).
   document.querySelector<HTMLInputElement>('#cache-toggle')?.addEventListener('change', (ev) => {
     const enabled = (ev.currentTarget as HTMLInputElement).checked
-    try {
-      void chrome.storage?.local?.set({ [THREAD_CACHE_ENABLED_KEY]: enabled })
-    } catch {}
+    void getSettingsController()
+      .applyPatch({ privacy: { threadCacheOptIn: enabled } })
+      .then((res) => {
+        if (!res.ok) return
+        try {
+          void chrome.storage?.local?.set({ [THREAD_CACHE_ENABLED_KEY]: enabled })
+        } catch {
+          // Downgrade-compat mirror is best-effort.
+        }
+      })
+  })
+
+  // M5: the quiet health indicator ("All systems normal" / "N features
+  // degraded") reads the throttled mirror the content runtime publishes.
+  renderHealthLine()
+  // M5: diagnostics are reviewed in the preview and copied only on a second,
+  // explicit action — never auto-sent.
+  document.querySelector('#diag-copy')?.addEventListener('click', () => {
+    const details = document.querySelector<HTMLElement>('#diag-details')
+    if (details && details.hidden) {
+      void buildDiagnostics().then((json) => {
+        const preview = document.querySelector('#diag-preview')
+        if (preview) preview.textContent = json
+        details.hidden = false
+      })
+      return
+    }
+    void buildDiagnostics().then((json) =>
+      navigator.clipboard
+        .writeText(json)
+        .then(() => {
+          const btn = document.querySelector('#diag-copy')
+          if (btn) btn.textContent = t`Copied ✓`
+          globalThis.setTimeout(() => {
+            const b = document.querySelector('#diag-copy')
+            if (b) b.textContent = t`Copy diagnostics`
+          }, 1600)
+        })
+        .catch(() => {})
+    )
   })
   document.querySelector('#cache-clear')?.addEventListener('click', () => {
     try {
@@ -265,7 +365,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const b = document.querySelector('#cache-clear')
         if (b) b.textContent = t`Clear cached threads`
       }, 1600)
-    } catch {}
+    } catch {
+      // PAT-04 (M5): the cache map may already be gone; the UI confirmation
+      // still shows, nothing is lost.
+    }
   })
 
   document.querySelector('#copy-cmd')?.addEventListener('click', async (ev) => {
@@ -292,7 +395,10 @@ document.addEventListener('DOMContentLoaded', () => {
       globalThis.setTimeout(() => {
         btn.textContent = t`Pair`
       }, 1600)
-    } catch {}
+    } catch {
+      // PAT-04 (M5): a rejected token write leaves the pair row open so the
+      // user can retry; nothing was half-applied.
+    }
   })
   document.querySelector('#open-aim')?.addEventListener('click', () => {
     void chrome.tabs.create({ url: AI_MODE_URL })
