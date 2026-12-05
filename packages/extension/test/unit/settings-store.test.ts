@@ -196,11 +196,11 @@ describe('M4 — settings controller: defaults, patch, import, watch', () => {
     const seen: VexelSettings[] = []
     controller.subscribe((next) => seen.push(next))
     const t0 = Date.now()
-    await controller.applyPatch({ repair: { scanIntervalMs: 250 } })
+    await controller.applyPatch({ repair: { autoFormat: false } })
     // The local write notifies synchronously with the apply — well under the
     // 200 ms acceptance budget (the bench pins the p95 number).
     expect(seen.length).toBeGreaterThan(0)
-    expect(seen[0].repair.scanIntervalMs).toBe(250)
+    expect(seen[0].repair.autoFormat).toBe(false)
     expect(Date.now() - t0).toBeLessThan(200)
   })
 
