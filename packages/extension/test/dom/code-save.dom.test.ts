@@ -9,6 +9,7 @@ describe('code-save.ts DOM drawer, path inference & disk write (linkedom)', () =
     localStorage.clear()
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         lastError: null,
         sendMessage: vi.fn((msg: { type: string }, cb?: (res: unknown) => void) => {
           if (msg.type === 'BROWSE_DIR') cb?.({ ok: true, data: { entries: [] } })
@@ -96,6 +97,7 @@ export const retry = () => true;</code></pre>
     const writtenPayloads: Array<{ relPath?: string; content?: string }> = []
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
+        id: 'vexel-test',
         lastError: null,
         sendMessage: vi.fn(
           (
