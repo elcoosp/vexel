@@ -80,6 +80,25 @@ export function withTurnsRestored<T>(fn: () => T): T {
   }
 }
 
+/**
+ * M4 (milestones/M4.md): restore every pruned turn WITHOUT re-pruning —
+ * the live-propagation path when the user disables virtualization mid-session
+ * ("toggle virtualization mid-session must restore pruned turns"). Returns
+ * the number of turns whose children were re-attached.
+ */
+export function restoreAllPrunedTurns(): number {
+  let restored = 0
+  for (const [el, entry] of prunedTurns) {
+    prunedTurns.delete(el)
+    if (!el.isConnected) continue
+    el.replaceChildren(entry.fragment)
+    el.style.minHeight = ''
+    delete el.dataset.vexelPruned
+    restored++
+  }
+  return restored
+}
+
 let repruneHook: (() => void) | null = null
 
 /** dom-booster registers its prune pass so restored turns are reclaimed. */
