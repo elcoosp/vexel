@@ -1,0 +1,174 @@
+import { t } from '@lingui/core/macro'
+import { initLocaleSync } from './i18n'
+import { onContextInvalidated, rpc } from '@vexel/protocol'
+import { getSettingsController, initLiveSettings } from './settings/store'
+import { getVexelStores } from './storage/namespaces'
+import { createLogger } from './logging/logger'
+import { createHealthMirror } from './logging/health'
+import { showToast } from './features/toast'
+import { createFeatureHost, type FeatureContext } from './features/host'
+import { VEXEL_FEATURES } from './features/registry'
+import { createGoogleAiModeAdapter, setActiveAdapter } from './adapters/google-ai-mode/index'
+import { animate } from './features/waapi'
+import { UI_COLORS, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './features/ui-tokens'
+
+/**
+ * M11 (milestones/M11.md): boot.ts is the AI-Mode boot module — the chunk
+ * the M11 content loader (`content.ts`) dynamically imports from
+ * `chrome.runtime.getURL('boot.js')` once the page is an AI Mode
+ * conversation. Everything that used to run unconditionally at
+ * `document_start` on every Google search page lives here now; the loader
+ * runs nothing but the URL gate.
+ *
+ * The M6 contract still holds: this module builds the FeatureContext
+ * services, boots the feature host over the VEXEL_FEATURES registry and
+ * owns exactly two runtime concerns — the M5 health mirror and the M2
+ * reload notice. Which features run, in which order, behind which kill
+ * switches, lives in features/registry.ts and features/host.ts (M6
+ * acceptance: "content.ts contains no feature-specific logic" — now
+ * enforced against both the loader and this module by
+ * test/unit/content-bundle-diet.test.ts).
+ */
+
+let reloadNoticeShown = false
+
+function showReloadNotice(): void {
+  if (reloadNoticeShown) return
+  reloadNoticeShown = true
+  const target = document.body || document.documentElement
+  if (!target) return
+  const notice = document.createElement('div')
+  notice.dataset.vexelUi = 'true'
+  notice.setAttribute('role', 'status')
+  notice.textContent = t`Vexel was updated — reload the page to re-enable it.`
+  Object.assign(notice.style, {
+    position: 'fixed',
+    bottom: '22px',
+    right: '22px',
+    maxWidth: 'min(420px, calc(100vw - 44px))',
+    backgroundColor: UI_COLORS.surface,
+    color: UI_COLORS.text,
+    border: '1px solid ' + UI_COLORS.border,
+    padding: '10px 14px',
+    borderRadius: UI_RADII.pill,
+    fontSize: '12.5px',
+    fontWeight: '500',
+    fontFamily: UI_FONT_SANS,
+    boxShadow: UI_SHADOWS.floating,
+    zIndex: '2147483647',
+    opacity: '0',
+    transform: 'translateY(8px) scale(0.97)',
+  })
+  target.append(notice)
+  animate(
+    notice,
+    { opacity: 1, y: 0, scale: 1 },
+    { type: 'spring', stiffness: 520, damping: 34, mass: 0.7 }
+  )
+}
+
+const scheduleBackground = (fn: () => void): void => {
+  const sched = (
+    globalThis as unknown as {
+      scheduler?: { postTask?: (cb: () => void, opts?: { priority?: string }) => void }
+    }
+  ).scheduler
+  if (typeof sched?.postTask === 'function') {
+    sched.postTask(fn, { priority: 'background' })
+  } else if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(fn, { timeout: 300 })
+  } else {
+    window.setTimeout(fn, 120)
+  }
+}
+
+/**
+ * M5 (milestones/M5.md): the structured logger + health mirror publish the
+ * degraded state for the popup indicator; the logger's level comes from
+ * `advanced.debugLogging`.
+ */
+const logger = createLogger({
+  getLevel: () => (getSettingsController().snapshot().advanced.debugLogging ? 'debug' : 'warn'),
+})
+
+/**
+ * M6 (milestones/M6.md): the FeatureContext services — `settings`, `log`,
+ * `rpc`, `adapter`, `scheduler`, `ui`. The `adapter` slot is filled by the
+ * M7 site adapter (adapters/google-ai-mode); until one registers, features
+ * fall back to generic DOM behavior.
+ */
+// M7 (milestones/M7.md): the google-ai-mode adapter is the ONLY code that
+// knows the site DOM. It backs the feature `when` predicates (AI-Mode-only
+// activation) and the health mirror reads its anchor report.
+// M9 (milestones/M9.md): the adapter's turn-state decision log rides the M5
+// logger (debug-level) so false streaming positives are diagnosable from the
+// diagnostics bundle.
+const adapter = createGoogleAiModeAdapter({ logger })
+setActiveAdapter(adapter)
+
+const ctx: FeatureContext = {
+  settings: getSettingsController(),
+  log: logger,
+  rpc,
+  adapter,
+  scheduler: scheduleBackground,
+  ui: { showToast },
+}
+
+const host = createFeatureHost({
+  features: VEXEL_FEATURES,
+  ctx,
+  url: () => (typeof window !== 'undefined' ? (window.location?.href ?? '') : ''),
+})
+
+/**
+ * M11: preload hints for the likely-next chunks (M11.md: "Split chunks per
+ * feature ... with preload hints for the likely next one"). The composer-
+ * critical chunks — the palette dock mounts on the first `/` / `@` press and
+ * the repair scanner runs on the first streamed turn — start fetching here,
+ * overlapping the fetch with the settings/locale boot work below. The
+ * FeatureHost imports the same chunks through features/registry.ts a tick
+ * later; the module cache makes the second import free.
+ */
+void import('./features/palette.ts').catch(() => {
+  logger.warn('boot', 'palette chunk preload failed; the registry will retry on boot')
+})
+void import('./features/code-repair.ts').catch(() => {
+  logger.warn('boot', 'repair chunk preload failed; the registry will retry on boot')
+})
+
+/**
+ * M2 (milestones/M2.md): on CONTEXT_INVALIDATED the host disposes every
+ * booted feature in reverse order (BUG-23: no orphaned content script) and
+ * the M5 health mirror stops mirroring.
+ */
+let activeHealthMirror: ReturnType<typeof createHealthMirror> | null = null
+
+onContextInvalidated(() => {
+  host.dispose()
+  adapter.dispose()
+  if (activeHealthMirror) {
+    activeHealthMirror.dispose()
+    activeHealthMirror = null
+  }
+  showReloadNotice()
+})
+
+if (window === window.top) {
+  initLocaleSync()
+  // M4: the settings snapshot must exist before features read it; the async
+  // load applies stored values to subscribers the moment it resolves.
+  initLiveSettings()
+  // M5: publish degraded features + crash counters + the redacted log tail
+  // so the popup can show "N features degraded" and copy diagnostics.
+  activeHealthMirror = createHealthMirror({
+    logger,
+    guard: host.guard,
+    area: getVexelStores().areas.local,
+  })
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => host.boot(), { once: true })
+  } else {
+    host.boot()
+  }
+}
