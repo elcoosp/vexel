@@ -5,6 +5,7 @@ import {
   type CatalogRequest,
   type RpcHandlerMap,
 } from '@vexel/protocol'
+import { getSettingsController } from './settings/store'
 
 console.log('[Vexel Background] Service worker started')
 const LOCAL_HOST = ['http://', '127.0.0.1', ':49152'].join('')
@@ -30,7 +31,10 @@ try {
       bridgeToken = typeof next === 'string' ? next : ''
     }
   })
-} catch {}
+} catch {
+  // PAT-04 (M5): storage may be unavailable at SW cold start; the token is
+  // re-read by the onChanged listener once storage comes up.
+}
 
 function bridgeHeaders(): Record<string, string> {
   return bridgeToken ? { Authorization: 'Bearer ' + bridgeToken } : {}
@@ -98,6 +102,9 @@ const CAPABILITIES = [
   'git.diff',
   'format.code',
   'bridge.health',
+  // M4: the deferred catalogue methods now have storage-backed handlers.
+  'settings.get',
+  'settings.set',
 ]
 
 const handlers: RpcHandlerMap = {
@@ -123,6 +130,52 @@ const handlers: RpcHandlerMap = {
   'format.code': ({ code, lang, filename }: CatalogRequest<'format.code'>) =>
     postBridgeData('/format', { code, lang, filename }, 9000),
   'bridge.health': () => ({ ok: true, version: PROTOCOL_VERSION, capabilities: CAPABILITIES }),
+  /**
+   * M4 (milestones/M4.md): the `settings.get/set` handlers deferred by the
+   * M2 catalogue register here, backed by the settings store (the same
+   * chrome.storage.local area the options page and content runtime use).
+   * `settings.set` validates the whole merged document before writing, so an
+   * invalid patch is rejected with the precise issue list and nothing is
+   * partially applied.
+   */
+  'settings.get': async ({ keys }: CatalogRequest<'settings.get'>) => {
+    const controller = getSettingsController()
+    await controller.ready()
+    if (!keys || keys.length === 0) {
+      return { values: [await controller.getEffective()] }
+    }
+    const effective = await controller.getEffective()
+    const values: unknown[] = []
+    for (const key of keys) {
+      const node: unknown = effective
+      const parts = key.split('.')
+      let cursor: unknown = node
+      for (const part of parts) {
+        if (!cursor || typeof cursor !== 'object') {
+          cursor = undefined
+          break
+        }
+        cursor = (cursor as Record<string, unknown>)[part]
+      }
+      if (cursor === undefined) {
+        throw new RpcHandlerError('INVALID', 'Unknown settings path: ' + key)
+      }
+      values.push(cursor)
+    }
+    return { values }
+  },
+  'settings.set': async ({ patch }: CatalogRequest<'settings.set'>) => {
+    const controller = getSettingsController()
+    await controller.ready()
+    const res = await controller.applyPatch(patch)
+    if (!res.ok) {
+      throw new RpcHandlerError(
+        'INVALID',
+        'Invalid settings patch: ' + res.issues.map((i) => i.path + ' ' + i.message).join('; ')
+      )
+    }
+    return { ok: true }
+  },
 }
 
 const route = createMessageRouter(handlers, { extensionId: () => chrome.runtime.id })
