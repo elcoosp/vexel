@@ -55,6 +55,21 @@ export interface VexelSettings {
     threadCacheOptIn: boolean
     threadCacheTtlDays: number
   }
+  /**
+   * M6 (milestones/M6.md): per-feature kill switches — the popup and options
+   * toggles write through here and the feature host disposes the feature
+   * live. Features that pre-date this section keep their dedicated switch as
+   * the single source of truth (`repair.enabled`, `virtualization.enabled`).
+   */
+  features: {
+    paste: boolean
+    palette: boolean
+    codeSave: boolean
+    export: boolean
+    preview: boolean
+    onboarding: boolean
+    recents: boolean
+  }
   bridge: {
     pairingStatus: PairingStatus
   }
@@ -112,6 +127,15 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   repair: { enabled: true, autoFormat: true, scanIntervalMs: 900 },
   virtualization: { enabled: true, keepRecentTurns: 8 },
   privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
+  features: {
+    paste: true,
+    palette: true,
+    codeSave: true,
+    export: true,
+    preview: true,
+    onboarding: true,
+    recents: true,
+  },
   bridge: { pairingStatus: 'unpaired' },
   advanced: { debugLogging: false },
 }
@@ -123,6 +147,7 @@ const SECTION_ORDER: SettingsSection[] = [
   'repair',
   'virtualization',
   'privacy',
+  'features',
   'bridge',
   'advanced',
 ]
@@ -268,6 +293,69 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     min: 1,
     max: 30,
     description: 'Days a cached thread stays on this device before expiry (SEC-14 TTL).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.paste',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description: 'Kill switch: intercept oversized pastes and offer them as .txt attachments.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.palette',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description: 'Kill switch: the / skills and @ files command palette and its dock button.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.codeSave',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description: 'Kill switch: the "Save to file" button and drawer on code blocks.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.export',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description: 'Kill switch: thread export/copy and the turns navigation rail.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.preview',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description: 'Kill switch: the instant preview card cached from the last exchange.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.onboarding',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description: 'Kill switch: the first-run tour overlay on AI Mode conversations.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.recents',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description: 'Kill switch: the recent-files cache the palette and save drawer share.',
     since: '0.4.0',
     stability: 'stable',
   },
