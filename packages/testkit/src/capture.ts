@@ -19,6 +19,8 @@ export interface FixtureMeta {
   lang: string
   viewport: 'desktop' | 'mobile'
   theme: 'light' | 'dark'
+  /** M9 — declared per-turn turnState expectations (canary-verified). */
+  turnStates?: Array<'idle' | 'streaming' | 'complete'>
 }
 
 export interface BuiltFixture {
@@ -80,7 +82,10 @@ export function buildFixtureFromHtml(html: string, meta: FixtureMeta): BuiltFixt
     viewport: meta.viewport,
     theme: meta.theme,
     source: 'generated',
-    expected: computeExpected(document),
+    expected: {
+      ...computeExpected(document),
+      ...(meta.turnStates ? { turnStates: [...meta.turnStates] } : {}),
+    },
   }
   return {
     fixtureName,
