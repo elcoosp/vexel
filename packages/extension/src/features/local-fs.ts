@@ -2,16 +2,35 @@ import type { BrowseEntry } from './palette-ui'
 // M1 (milestones/M1.md): the ignore tables and the pack document come from
 // the shared zero-dependency planner, so the zero-server FS-Access path and
 // the bridge produce byte-identical packs for the same fixture tree.
-import { BINARY_EXT, DEFAULT_IGNORED_DIRS, planFolderPack } from '@vexel/core'
+// M0.2 (SEC-06/SEC-11): the ONE write policy from @vexel/core gates both
+// the bridge /write-file endpoint and this browser-side save path.
+import { BINARY_EXT, DEFAULT_IGNORED_DIRS, checkWritePath, planFolderPack } from '@vexel/core'
 
 const DB_NAME = 'vexel-fs-db'
 const STORE_NAME = 'handles'
 const ROOT_KEY = 'project-root'
-const SNAPSHOT_KEY = 'project-snapshot'
 
-export interface StoredFileSnapshot {
+/**
+ * SEC-10 stop-gap (M0.2): the 250-file snapshot used to be PERSISTED in the
+ * page-origin IndexedDB (readable by Google's own scripts). The stop-gap
+ * keeps zero-server mode usable for the session with an in-memory cache —
+ * never written to any storage API, gone on reload — while the directory
+ * handle itself stays in IndexedDB behind the explicit user gesture (full
+ * fix: M21 extension-origin document).
+ */
+interface SessionSnapshot {
   rootName: string
   files: Array<{ relPath: string; name: string; content: string; size: number }>
+}
+let sessionSnapshot: SessionSnapshot | null = null
+
+/** Display name mirrored to chrome.storage.local for the popup (SEC-10). */
+const CONNECTED_FOLDER_KEY = 'connectedFolderName'
+
+function mirrorConnectedFolderName(name: string): void {
+  try {
+    void chrome.storage?.local?.set({ [CONNECTED_FOLDER_KEY]: name })
+  } catch {}
 }
 
 function openFsDb(): Promise<IDBDatabase> {
@@ -78,8 +97,7 @@ export async function loadDirectoryHandle(): Promise<FileSystemDirectoryHandle |
 export async function loadConnectedFolderName(): Promise<string | null> {
   const h = await loadDirectoryHandle()
   if (h) return h.name
-  const snap = await idbGet<StoredFileSnapshot>(SNAPSHOT_KEY)
-  return snap ? snap.rootName : null
+  return sessionSnapshot ? sessionSnapshot.rootName : null
 }
 
 function pickViaWebkitDirectory(): Promise<{ name: string } | null> {
@@ -116,10 +134,10 @@ function pickViaWebkitDirectory(): Promise<{ name: string } | null> {
           .split('/')
           .filter(Boolean)
           .find(() => true) || 'Project'
-      const stored: StoredFileSnapshot['files'] = []
+      const files: SessionSnapshot['files'] = []
 
       for (const f of fileList) {
-        if (stored.length >= 250) break
+        if (files.length >= 250) break
         const rawRel = (f as File & { webkitRelativePath?: string }).webkitRelativePath || f.name
         const segments = rawRel.split('/').filter(Boolean)
         // Strip top root folder prefix
@@ -134,7 +152,7 @@ function pickViaWebkitDirectory(): Promise<{ name: string } | null> {
         try {
           const text = await f.text()
           if (text.includes('\u0000')) continue
-          stored.push({
+          files.push({
             relPath: relSegments.join('/'),
             name: f.name,
             content: text,
@@ -143,7 +161,9 @@ function pickViaWebkitDirectory(): Promise<{ name: string } | null> {
         } catch {}
       }
 
-      await idbPut(SNAPSHOT_KEY, { rootName, files: stored } satisfies StoredFileSnapshot)
+      // SEC-10 stop-gap: session memory only — nothing is persisted to any
+      // storage API the host page could read.
+      sessionSnapshot = { rootName, files }
       finish({ name: rootName })
     })
 
@@ -166,6 +186,7 @@ export async function pickLocalFolder(): Promise<{ name: string } | null> {
     try {
       const handle = await picker({ mode: 'readwrite' })
       await idbPut(ROOT_KEY, handle)
+      mirrorConnectedFolderName(handle.name)
       return { name: handle.name }
     } catch (err) {
       // If user explicitly cancelled the dialog, abort
@@ -176,7 +197,9 @@ export async function pickLocalFolder(): Promise<{ name: string } | null> {
     }
   }
 
-  return pickViaWebkitDirectory()
+  const picked = await pickViaWebkitDirectory()
+  if (picked) mirrorConnectedFolderName(picked.name)
+  return picked
 }
 
 export async function ensureFolderPermission(
@@ -210,7 +233,7 @@ async function resolveSubdir(
 }
 
 function browseSnapshot(
-  snap: StoredFileSnapshot,
+  snap: SessionSnapshot,
   cleanDir: string,
   q: string
 ): { ok: boolean; rootLabel: string; dir: string; entries: BrowseEntry[] } {
@@ -324,9 +347,8 @@ export async function browseLocalFs(
       return { ok: true, rootLabel: root.name, dir: cleanDir, entries: matches }
     }
   }
-  const snap = await idbGet<StoredFileSnapshot>(SNAPSHOT_KEY)
-  if (snap) {
-    return browseSnapshot(snap, cleanDir, q)
+  if (sessionSnapshot) {
+    return browseSnapshot(sessionSnapshot, cleanDir, q)
   }
   return { ok: false, needsPicker: true }
 }
@@ -346,8 +368,7 @@ export async function readLocalFsFile(relPath: string): Promise<{ ok: boolean; c
       return { ok: true, content }
     }
   }
-  const snap = await idbGet<StoredFileSnapshot>(SNAPSHOT_KEY)
-  const found = snap?.files.find((f) => f.relPath === relPath)
+  const found = sessionSnapshot?.files.find((f) => f.relPath === relPath)
   if (found) return { ok: true, content: found.content }
   return { ok: false }
 }
@@ -423,7 +444,7 @@ export async function packLocalFsFolder(relDir: string): Promise<{
       })
     }
   }
-  const snap = await idbGet<StoredFileSnapshot>(SNAPSHOT_KEY)
+  const snap = sessionSnapshot
   if (snap) {
     const prefix = cleanDir ? cleanDir + '/' : ''
     const matching = snap.files.filter((f) => !prefix || f.relPath.startsWith(prefix))
@@ -440,6 +461,13 @@ export async function writeLocalFsFile(
   relPath: string,
   content: string
 ): Promise<{ ok: boolean; bytes?: number; error?: string }> {
+  // SEC-11 (M0.1/M0.2): the shared @vexel/core write policy gates THIS path
+  // too, and a policy denial never falls back to the browser-download
+  // escape hatch (which has no denylist).
+  const policy = checkWritePath(relPath)
+  if (!policy.ok) {
+    return { ok: false, error: 'Path refused by write policy (SEC-06 deny list)' }
+  }
   const parts = relPath.split('/').filter(Boolean)
   const fileName = parts.pop()
   if (!fileName) return { ok: false, error: 'Invalid file name' }
