@@ -243,6 +243,27 @@ export async function enrichLocalSkill<T extends EnrichableSkill>(skill: T): Pro
   return skill
 }
 
+/**
+ * M0.1 (SEC-09): the skills CLI is pinned to an exact published version —
+ * `npx -y` of an unpinned package would execute whatever the registry
+ * currently serves. Bump only through a reviewed PR (full preview flow is
+ * M23).
+ */
+const SKILLS_CLI_SPEC = 'skills@1.10.1'
+
+const MANAGED_SKILLS_ROOTS = [
+  path.join(os.homedir(), '.agents', 'skills'),
+  path.join(os.homedir(), '.claude', 'skills'),
+]
+
+const RECEIPT_FILE = '.vexel-receipt.json'
+
+interface InstallReceipt {
+  installedBy: 'vexel-bridge'
+  repo: string
+  installedAt: string
+}
+
 export async function installRemoteSkill(
   repo: string,
   skillName?: string
@@ -250,26 +271,46 @@ export async function installRemoteSkill(
   if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repo)) {
     throw new Error('Invalid repository')
   }
+  const managedRoots = MANAGED_SKILLS_ROOTS.filter((root) => fs.existsSync(root))
+  const before = new Map(managedRoots.map((root) => [root, snapshotManagedDirs(root)]))
+
   const runAdd = async (targetSkill?: string) => {
-    const args = ['-y', 'skills', 'add', repo]
+    // Pinned spec (SEC-09); `-y` on npx itself only avoids the interactive
+    // "Ok to proceed?" prompt for the pinned package.
+    const args = ['-y', SKILLS_CLI_SPEC, 'add', repo]
     if (targetSkill && /^[a-zA-Z0-9_.-]+$/.test(targetSkill)) {
       args.push('--skill', targetSkill)
     }
-    args.push('-g', '-y')
+    args.push('-g')
     return execFileAsync('npx', args, { timeout: 60000 })
   }
 
   try {
     const { stdout, stderr } = await runAdd(skillName)
+    writeInstallReceipts(managedRoots, before, repo)
     return { ok: true, output: (stdout || stderr || '').trim() }
   } catch (err: unknown) {
     const execErr = (err && typeof err === 'object' ? err : {}) as ExecErrorLike
     const combined = String(execErr.stdout || '') + '\n' + String(execErr.stderr || '')
+    // BUG-16 (M0.1): when the CLI reports no matching skill, fail with the
+    // available list — never silently install the first skill the repo
+    // happens to list.
     if (combined.includes('SKILLS_NO_MATCHING_SKILLS')) {
-      const availMatch = combined.match(/Available skills:\s*(?:│\s*)?-\s*([a-zA-Z0-9_.-]+)/)
-      const fallbackSkill = availMatch ? availMatch[1] : ''
-      const { stdout, stderr } = await runAdd(fallbackSkill || undefined)
-      return { ok: true, output: (stdout || stderr || '').trim() }
+      const availMatch = combined.match(
+        /Available skills:\s*(?:│\s*)?-\s*([a-zA-Z0-9_.-]+(?:[\s\S]{0,200})?)/
+      )
+      const available = availMatch
+        ? availMatch[1]
+            .split(/\n|│/)
+            .map((s) => s.replace(/^[-\s│]+/, '').trim())
+            .filter(Boolean)
+            .slice(0, 10)
+        : []
+      throw new Error(
+        available.length > 0
+          ? 'Requested skill not found in repo. Available skills: ' + available.join(', ')
+          : 'Requested skill not found in repo.'
+      )
     }
     const cleanMsg = combined
       .replaceAll(new RegExp(String.fromCodePoint(27) + '\\[[0-9;?]*[a-zA-Z]', 'g'), '')
@@ -284,38 +325,126 @@ export async function installRemoteSkill(
   }
 }
 
-export async function removeLocalSkill(skillId: string, skillDir?: string): Promise<{ ok: true }> {
+function snapshotManagedDirs(root: string): Map<string, number> {
+  const snap = new Map<string, number>()
+  try {
+    for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+      if (!entry.isDirectory() || entry.name.startsWith('.')) continue
+      try {
+        snap.set(entry.name, fs.statSync(path.join(root, entry.name)).mtimeMs)
+      } catch {}
+    }
+  } catch {}
+  return snap
+}
+
+/** SEC-09 companion: receipt Vexel-installed skills so removal stays auditable. */
+function writeInstallReceipts(
+  managedRoots: readonly string[],
+  before: ReadonlyMap<string, Map<string, number>>,
+  repo: string
+): void {
+  const receipt: InstallReceipt = {
+    installedBy: 'vexel-bridge',
+    repo,
+    installedAt: new Date().toISOString(),
+  }
+  for (const root of managedRoots) {
+    const beforeSnap = before.get(root) ?? new Map<string, number>()
+    let entries: fs.Dirent[] = []
+    try {
+      entries = fs.readdirSync(root, { withFileTypes: true })
+    } catch {
+      continue
+    }
+    for (const entry of entries) {
+      if (!entry.isDirectory() || entry.name.startsWith('.')) continue
+      const dir = path.join(root, entry.name)
+      const existed = beforeSnap.has(entry.name)
+      let mtimeMs = 0
+      try {
+        mtimeMs = fs.statSync(dir).mtimeMs
+      } catch {
+        continue
+      }
+      const beforeMtime = beforeSnap.get(entry.name) ?? -1
+      if (existed && mtimeMs <= beforeMtime) continue
+      try {
+        if (!fs.existsSync(path.join(dir, 'SKILL.md'))) continue
+        fs.writeFileSync(path.join(dir, RECEIPT_FILE), JSON.stringify(receipt, null, 2) + '\n', {
+          mode: 0o600,
+        })
+      } catch {}
+    }
+  }
+}
+
+/**
+ * M0.1 (SEC-15): removal is guarded, not `rmSync -rf` on a client-supplied
+ * path. A directory is removed only when its realpath is a DIRECT child of
+ * a Vexel-managed skills dir AND it carries an install receipt; the
+ * directory is moved to a trash folder inside the same managed root
+ * instead of being deleted outright (undoable until the trash is pruned).
+ */
+export async function removeLocalSkill(
+  skillId: string,
+  skillDir?: string
+): Promise<{ ok: true; removed: string[]; skipped: string[] }> {
   const safeId = String(skillId || '').trim()
   if (!safeId || !/^[a-zA-Z0-9_.-]+$/.test(safeId)) {
     throw new Error('Invalid skill identifier')
   }
   try {
-    await execFileAsync('npx', ['-y', 'skills', 'remove', safeId, '-g', '-y'], { timeout: 30000 })
+    await execFileAsync('npx', ['-y', SKILLS_CLI_SPEC, 'remove', safeId, '-g'], {
+      timeout: 30000,
+    })
   } catch {}
 
+  const removed: string[] = []
+  const skipped: string[] = []
   const candidates = [
     skillDir,
-    path.join(os.homedir(), '.agents', 'skills', safeId),
-    path.join(os.homedir(), '.claude', 'skills', safeId),
+    ...MANAGED_SKILLS_ROOTS.map((root) => path.join(root, safeId)),
   ].filter((v): v is string => Boolean(v))
 
   for (const dir of candidates) {
+    let resolvedReal: string
     try {
-      const resolved = path.resolve(dir)
-      const inAgents = resolved.startsWith(
-        path.resolve(os.homedir(), '.agents', 'skills') + path.sep
-      )
-      const inClaude = resolved.startsWith(
-        path.resolve(os.homedir(), '.claude', 'skills') + path.sep
-      )
-      if ((inAgents || inClaude) && fs.existsSync(resolved)) {
-        fs.rmSync(resolved, { recursive: true, force: true })
-      }
+      resolvedReal = fs.realpathSync(dir)
+    } catch {
+      continue
+    }
+    const managedRoot = MANAGED_SKILLS_ROOTS.find((root) => isDirectChildOfRoot(resolvedReal, root))
+    if (!managedRoot) {
+      skipped.push(dir)
+      continue
+    }
+    if (!fs.existsSync(path.join(resolvedReal, RECEIPT_FILE))) {
+      skipped.push(dir)
+      continue
+    }
+    try {
+      const trashDir = path.join(managedRoot, '.vexel-trash')
+      fs.mkdirSync(trashDir, { recursive: true })
+      const target = path.join(trashDir, safeId + '-' + Date.now())
+      fs.renameSync(resolvedReal, target)
+      removed.push(dir)
     } catch {}
   }
   if (diskMeta[safeId.toLowerCase()]) {
     delete diskMeta[safeId.toLowerCase()]
     void saveMetaCache(diskMeta)
   }
-  return { ok: true }
+  return { ok: true, removed, skipped }
+}
+
+/** realpath containment: the skill dir must sit directly inside the managed root. */
+function isDirectChildOfRoot(realChild: string, managedRoot: string): boolean {
+  let rootReal: string
+  try {
+    rootReal = fs.realpathSync(managedRoot)
+  } catch {
+    return false
+  }
+  return path.dirname(realChild) === rootReal
 }
