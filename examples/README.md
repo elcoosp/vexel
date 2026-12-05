@@ -15,3 +15,8 @@ node examples/protocol-rpc.mts
 - `protocol-rpc.mts` — define a message with the schema DSL, validate a
   payload, and dispatch it through the typed background router with sender
   verification, exactly as `background.ts` does in the extension.
+
+- `bridge-security.mts` — boot the M0.1-hardened bridge on a random port and
+  walk its security gate: unauthenticated `/health`, credential-enforced
+  routes (401), Host allowlist (421), origin pinning (403), symlink
+  confinement and the shared write-deny matrix from `@vexel/core`.
