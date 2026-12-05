@@ -197,13 +197,25 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
 
-  packages/bridge: {}
+  packages/bridge:
+    dependencies:
+      '@vexel/core':
+        specifier: workspace:*
+        version: link:../core
+
+  packages/core: {}
 
   packages/extension:
     dependencies:
       '@lingui/core':
         specifier: ^6.12.0
         version: 6.12.0(@babel/core@7.29.13(supports-color@7.2.0))
+      '@vexel/core':
+        specifier: workspace:*
+        version: link:../core
+      '@vexel/protocol':
+        specifier: workspace:*
+        version: link:../protocol
       franc-min:
         specifier: ^6.2.0
         version: 6.2.0
@@ -229,6 +241,8 @@ importers:
       vite:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.1)
+
+  packages/protocol: {}
 
 packages:
 
