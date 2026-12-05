@@ -1,3 +1,6 @@
+import { t } from '@lingui/core/macro'
+import '../i18n'
+
 const STYLE_TAG_ID = 'vexel-code-tok-styles'
 
 const PYTHON_KEYWORDS = new Set([
@@ -577,12 +580,13 @@ export function createLightCodeCardElement(
   const copyBtn = doc.createElement('button')
   copyBtn.type = 'button'
   copyBtn.className = 'copy-btn'
-  copyBtn.textContent = 'Copier'
+  // BUG-31 (M0.3): button labels go through the catalogs (were French).
+  copyBtn.textContent = t`Copy`
   copyBtn.addEventListener('click', () => {
     navigator.clipboard?.writeText(codeText).catch(() => {})
-    copyBtn.textContent = 'Copié'
+    copyBtn.textContent = t`Copied`
     window.setTimeout(() => {
-      copyBtn.textContent = 'Copier'
+      copyBtn.textContent = t`Copy`
     }, 1400)
   })
   bar.append(langSpan, copyBtn)
