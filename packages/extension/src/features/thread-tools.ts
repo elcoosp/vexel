@@ -1,6 +1,8 @@
+import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { animate } from 'motion'
+import { withTurnsRestored } from './pruned-turns'
 
 interface ThreadTurn {
   index: number
@@ -291,43 +293,47 @@ function elementToMarkdown(root: HTMLElement, role: 'user' | 'assistant'): strin
 }
 
 function buildCleanThreadMarkdown(): string | null {
-  const turns = extractTurns()
-  if (turns.length === 0) return null
-  const lines: string[] = [
-    '# Google AI Mode Export (' + new Date().toLocaleDateString('en-US') + ')',
-    '',
-    '> ' + turns.length + ' blocks exported via Vexel',
-    '',
-  ]
-  for (const turn of turns) {
-    const mdBody = elementToMarkdown(turn.element, turn.role)
-    if (mdBody)
-      lines.push('---', '', turn.role === 'user' ? '## User' : '## Assistant', '', mdBody, '')
-  }
-  return lines.join('\n')
+  // BUG-09 (M0.3): True DOM Pruning detaches old turns' children; extraction
+  // must read the full thread, then let the pruner reclaim what it had.
+  return withTurnsRestored(() => {
+    const turns = extractTurns()
+    if (turns.length === 0) return null
+    const lines: string[] = [
+      '# Google AI Mode Export (' + new Date().toLocaleDateString('en-US') + ')',
+      '',
+      '> ' + turns.length + ' blocks exported via Vexel',
+      '',
+    ]
+    for (const turn of turns) {
+      const mdBody = elementToMarkdown(turn.element, turn.role)
+      if (mdBody)
+        lines.push('---', '', turn.role === 'user' ? '## User' : '## Assistant', '', mdBody, '')
+    }
+    return lines.join('\n')
+  })
 }
 
-export async function copyCleanThread(showToast: (msg: string) => void): Promise<boolean> {
+export async function copyCleanThread(showToast: ToastFn): Promise<boolean> {
   const md = buildCleanThreadMarkdown()
   if (!md) {
-    showToast(t`No conversation turns found`)
+    showToast(t`No conversation turns found`, { kind: 'info' })
     return false
   }
   try {
     await navigator.clipboard.writeText(md)
     const kb = Math.round(md.length / 100) / 10
-    showToast(t`Clean thread copied to clipboard (${kb} KB)`)
+    showToast(t`Clean thread copied to clipboard (${kb} KB)`, { kind: 'success' })
     return true
   } catch {
-    showToast(t`Clipboard write blocked`)
+    showToast(t`Clipboard write blocked`, { kind: 'error' })
     return false
   }
 }
 
-export function exportConversationMarkdown(showToast: (msg: string) => void): void {
+export function exportConversationMarkdown(showToast: ToastFn): void {
   const md = buildCleanThreadMarkdown()
   if (!md) {
-    showToast(t`No conversation turns found`)
+    showToast(t`No conversation turns found`, { kind: 'info' })
     return
   }
   const timestamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')
@@ -342,7 +348,7 @@ export function exportConversationMarkdown(showToast: (msg: string) => void): vo
   a.remove()
   URL.revokeObjectURL(url)
   const kb = Math.round(md.length / 100) / 10
-  showToast(t`Conversation exported (${kb} KB)`)
+  showToast(t`Conversation exported (${kb} KB)`, { kind: 'success' })
 }
 
 const TOC_CSS = [
@@ -380,26 +386,30 @@ export interface LastExchangeSnapshot {
 }
 
 export function extractLastExchangeMarkdown(): LastExchangeSnapshot | null {
-  const turns = extractTurns()
-  if (turns.length === 0) return null
-  const lastAssistantIdx = turns.map((t) => t.role).lastIndexOf('assistant')
-  if (lastAssistantIdx === -1) return null
-  const answerMarkdown = elementToMarkdown(turns[lastAssistantIdx].element, 'assistant')
-    .trim()
-    .slice(0, 14000)
-  if (!answerMarkdown) return null
-  let prompt = ''
-  for (let i = lastAssistantIdx - 1; i >= 0; i -= 1) {
-    if (turns[i].role === 'user') {
-      prompt = elementToMarkdown(turns[i].element, 'user').trim().slice(0, 1200)
-      break
+  // BUG-09 (M0.3): same restore/re-prune handshake as the export path so the
+  // preview cache never snapshots a pruned (empty) last exchange.
+  return withTurnsRestored(() => {
+    const turns = extractTurns()
+    if (turns.length === 0) return null
+    const lastAssistantIdx = turns.map((t) => t.role).lastIndexOf('assistant')
+    if (lastAssistantIdx === -1) return null
+    const answerMarkdown = elementToMarkdown(turns[lastAssistantIdx].element, 'assistant')
+      .trim()
+      .slice(0, 14000)
+    if (!answerMarkdown) return null
+    let prompt = ''
+    for (let i = lastAssistantIdx - 1; i >= 0; i -= 1) {
+      if (turns[i].role === 'user') {
+        prompt = elementToMarkdown(turns[i].element, 'user').trim().slice(0, 1200)
+        break
+      }
     }
-  }
-  return {
-    prompt,
-    answerMarkdown,
-    turnCount: turns.length,
-  }
+    return {
+      prompt,
+      answerMarkdown,
+      turnCount: turns.length,
+    }
+  })
 }
 
 export function initThreadTools(_showToast?: (msg: string) => void): (() => void) | undefined {
