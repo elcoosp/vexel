@@ -8,6 +8,14 @@ import {
   type SupportedLocale,
 } from './i18n'
 import {
+  clearBridgeAuth,
+  isBridgeAuthExpired,
+  loadBridgeAuth,
+  loadLegacyBridgeToken,
+  pairWithBridgeCode,
+  saveBridgeAuth,
+} from './bridge/auth'
+import {
   getSettingsController,
   getSettingsSnapshot,
   initLiveSettings,
@@ -80,7 +88,8 @@ function loadConnectedFolderName(): Promise<string | null> {
   })
 }
 
-const HEALTH_URL = ['http://', '127', '.', '0', '.', '0', '.', '1:49152/health'].join('')
+const HEALTH_PATHS = ['/v1/health', '/health']
+const HEALTH_BASE = ['http://', '127', '.', '0', '.', '0', '.', '1:49152'].join('')
 const AI_MODE_URL = ['https://', 'www', '.', 'google', '.', 'com/search?udm=50'].join('')
 const REPO_URL = ['https://', 'github', '.', 'com/elcoosp/vexel'].join('')
 const ISSUES_URL = REPO_URL + '/issues/new'
@@ -127,29 +136,27 @@ async function buildDiagnostics(): Promise<string> {
 }
 
 /**
- * M0.1 (SEC-04): pairing the bridge means storing the token the bridge
- * printed at first start. It lives in `chrome.storage.local` (extension
- * origin) and the background worker attaches it as
- * `Authorization: Bearer <secret>` to every bridge call.
+ * M0.1 (SEC-04) paired the bridge by pasting the token the bridge printed.
+ * M15 (milestones/M15.md) replaces it: the popup exchanges the one-time
+ * 8-char pairing code for a signing key `{keyId, secret, createdAt}` (only
+ * ever in chrome.storage.local); every bridge call is then HMAC-signed by
+ * the background worker. The M0.1 bearer token stays as a legacy fallback
+ * for the one-minor deprecation window.
  */
-const BRIDGE_TOKEN_STORAGE_KEY = 'bridgeToken'
-
 let overrideLocale: SupportedLocale | null = null
 let bridgeRoot: string | null = null
 let localFolderRoot: string | null = null
-let pairedToken = ''
+let bridgePaired = false
+let pairingExpired = false
+let legacyTokenPresent = false
 
-function loadPairedToken(): Promise<string> {
-  return new Promise((resolve) => {
-    try {
-      chrome.storage?.local?.get([BRIDGE_TOKEN_STORAGE_KEY], (items) => {
-        const value = items?.[BRIDGE_TOKEN_STORAGE_KEY]
-        resolve(typeof value === 'string' ? value : '')
-      })
-    } catch {
-      resolve('')
-    }
-  })
+function loadPairedState(): Promise<void> {
+  return (async () => {
+    const auth = await loadBridgeAuth()
+    bridgePaired = auth !== null || (await loadLegacyBridgeToken()) !== ''
+    legacyTokenPresent = bridgePaired && auth === null
+    pairingExpired = auth !== null && isBridgeAuthExpired(auth)
+  })()
 }
 
 function render(): void {
@@ -171,10 +178,29 @@ function render(): void {
   const sub = document.querySelector('#bridge-sub')
   const cmdRow = document.querySelector<HTMLElement>('#bridge-cmd-row')
   const pairRow = document.querySelector<HTMLElement>('#pair-row')
-  // M0.1: the pairing row is keyed on the STORED token, not on the health
-  // probe — /health is unauthenticated, so a running-but-unpaired bridge
-  // must still offer pairing. Once paired, data routes answer 200.
-  if (pairRow) pairRow.classList.toggle('visible', !pairedToken)
+  const forgetRow = document.querySelector<HTMLElement>('#pair-forget-row')
+  // M0.1: the pairing row is keyed on the STORED credential, not on the
+  // health probe — /health is unauthenticated, so a running-but-unpaired
+  // bridge must still offer pairing. M15: the forget row mirrors it for a
+  // paired bridge ("Forget this bridge" = wipe the stored signing key).
+  if (pairRow) pairRow.classList.toggle('visible', !bridgePaired)
+  if (forgetRow) forgetRow.classList.toggle('visible', bridgePaired)
+  const forgetBtn = document.querySelector('#forget-btn')
+  if (forgetBtn) forgetBtn.textContent = t`Forget bridge`
+  const pairStatus = document.querySelector('#pair-status')
+  if (pairStatus) {
+    if (pairingExpired) {
+      pairStatus.textContent = t`Bridge pairing expired — pair again`
+      pairStatus.classList.remove('ok')
+    } else if (bridgePaired) {
+      pairStatus.textContent = legacyTokenPresent
+        ? t`Legacy token paired — pair again to upgrade`
+        : t`Bridge paired`
+      pairStatus.classList.add('ok')
+    } else {
+      pairStatus.textContent = ''
+    }
+  }
   if (bridgeRoot) {
     dot?.classList.add('online')
     if (title) title.textContent = t`Local Bridge Connected`
@@ -224,24 +250,27 @@ function render(): void {
 
 async function probeConnections(): Promise<void> {
   localFolderRoot = await loadConnectedFolderName().catch(() => null)
-  pairedToken = await loadPairedToken()
+  await loadPairedState()
   render()
   void refreshCacheControls()
-  try {
-    const res = await fetch(HEALTH_URL, {
-      signal: AbortSignal.timeout(900),
-      headers: pairedToken ? { Authorization: 'Bearer ' + pairedToken } : {},
-    })
-    if (res.ok) {
-      // M0.1 (BUG-01): /health answers {ok, version}; the root label is gone
-      // from the response on purpose (SEC-17: no filesystem paths).
+  // M0.1 (BUG-01): the health probe answers {ok, version} unauthenticated
+  // (SEC-17: no filesystem paths). M14: /v1/health is the primary target;
+  // the legacy /health is the one-minor fallback for an old bridge.
+  for (const healthPath of HEALTH_PATHS) {
+    try {
+      const res = await fetch(HEALTH_BASE + healthPath, {
+        signal: AbortSignal.timeout(900),
+      })
+      if (!res.ok) continue
       const data = (await res.json()) as { ok?: boolean; version?: string }
       bridgeRoot = data.version ? 'v' + data.version : '127.0.0.1:49152'
       render()
+      return
+    } catch {
+      bridgeRoot = null
     }
-  } catch {
-    bridgeRoot = null
   }
+  render()
 }
 
 /** SEC-14 + M4: reflect the opt-in cache flag (default OFF) from the settings snapshot. */
@@ -437,24 +466,49 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = t`Copy`
     }, 1500)
   })
+  // M15 pairing: the popup exchanges the printed 8-char code for the
+  // signing key (single POST to the public, code-gated /v1/pair/confirm).
+  // Clear, localized errors for wrong codes and an unreachable bridge.
+  const showPairStatus = (message: string, ok: boolean): void => {
+    const status = document.querySelector('#pair-status')
+    if (!status) return
+    status.textContent = message
+    status.classList.toggle('ok', ok)
+  }
   document.querySelector('#pair-btn')?.addEventListener('click', async (ev) => {
     const btn = ev.currentTarget as HTMLButtonElement
     const input = document.querySelector<HTMLInputElement>('#pair-input')
-    const token = (input?.value || '').trim()
-    if (!token) return
-    try {
-      await chrome.storage?.local?.set({ [BRIDGE_TOKEN_STORAGE_KEY]: token })
-      pairedToken = token
+    const code = (input?.value || '').trim()
+    if (!code) return
+    btn.disabled = true
+    const outcome = await pairWithBridgeCode(code, HEALTH_BASE)
+    btn.disabled = false
+    if (outcome.ok && outcome.auth) {
+      await saveBridgeAuth(outcome.auth)
       if (input) input.value = ''
       btn.textContent = t`Paired ✓`
+      showPairStatus(t`Bridge paired`, true)
       void probeConnections()
       globalThis.setTimeout(() => {
         btn.textContent = t`Pair`
       }, 1600)
-    } catch {
-      // PAT-04 (M5): a rejected token write leaves the pair row open so the
-      // user can retry; nothing was half-applied.
+      return
     }
+    if (outcome.error === 'unreachable') {
+      showPairStatus(t`Bridge unreachable — start it and try again`, false)
+    } else if (outcome.error === 'rate-limited') {
+      showPairStatus(t`Too many attempts — generate a new code on the bridge`, false)
+    } else {
+      showPairStatus(t`Wrong pairing code — check the bridge window`, false)
+    }
+  })
+  // M15: "Forget this bridge" — wipe the stored signing key (and the M0.1
+  // bearer shim) locally; the bridge keeps running until its keys are
+  // revoked with `vexel-bridge revoke`.
+  document.querySelector('#forget-btn')?.addEventListener('click', async () => {
+    await clearBridgeAuth()
+    showPairStatus(t`Forgotten ✓`, true)
+    void probeConnections()
   })
   document.querySelector('#open-aim')?.addEventListener('click', () => {
     void chrome.tabs.create({ url: AI_MODE_URL })
