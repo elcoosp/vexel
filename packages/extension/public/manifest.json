@@ -46,5 +46,16 @@
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["boot.js", "assets/*.js"],
+      "matches": [
+        "https://www.google.com/*",
+        "https://www.google.fr/*",
+        "https://google.com/*",
+        "https://google.fr/*"
+      ]
+    }
+  ]
 }
