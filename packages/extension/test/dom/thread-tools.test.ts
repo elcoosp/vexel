@@ -71,4 +71,31 @@ describe('thread-tools Clean Markdown & floating TOC rail (linkedom)', () => {
     const tocHost = document.getElementById('vexel-toc-host')
     expect(tocHost?.shadowRoot?.querySelectorAll('.tick-wrap').length).toBe(1)
   })
+
+  it('grows the export fence past any backtick run inside the code (BUG-13, M0)', async () => {
+    // M0 (milestones/M0.md §M0.4, BUG-13) acceptance:
+    //   "`palette.ts` uses a fixed 3-backtick fence → **any Markdown file
+    //    containing a code block corrupts the attachment** … `fence(content)`
+    //    helper choosing a fence longer than any run inside; tests with
+    //    nested fences."
+    const BT1 = String.fromCharCode(96)
+    const BT3 = BT1 + BT1 + BT1
+    const BT5 = BT3 + BT1 + BT1
+    document.body.innerHTML = `
+      <main>
+        <div class="CKgc1d" data-scope-id="turn">
+          <div jsname="eFVkfb">Export this nested-fence block</div>
+          <div data-subtree="aimc">
+            <div data-hveid="c2"><pre><code class="language-md">outer\n${BT5}\ninner block\n${BT5}\nplain</code></pre></div>
+          </div>
+        </div>
+      </main>
+    `
+    const toasts: string[] = []
+    expect(await copyCleanThread((m) => toasts.push(m))).toBe(true)
+    // A 5-backtick run inside the code forces a 6-backtick fence — the old
+    // fixed 4-backtick fence (BT3 + one) terminated the block mid-code.
+    expect(copiedText).toContain('``````md')
+    expect(copiedText).toContain('inner block')
+  })
 })
