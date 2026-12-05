@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { scanAndRepairCodeBlocks } from '../../src/features/code-repair'
 import { initCodeSave } from '../../src/features/code-save'
-import { RECENT_FILES_KEY } from '../../src/features/palette-files'
+import { clearRecentFilesStorage, saveRecentFiles } from '../../src/features/palette-files'
 
 describe('code-save.ts DOM drawer, path inference & disk write (linkedom)', () => {
   beforeEach(() => {
     document.body.innerHTML = ''
-    localStorage.clear()
+    clearRecentFilesStorage()
     ;(globalThis as Record<string, unknown>).chrome = {
       runtime: {
         id: 'vexel-test',
@@ -15,6 +15,13 @@ describe('code-save.ts DOM drawer, path inference & disk write (linkedom)', () =
           if (msg.type === 'BROWSE_DIR') cb?.({ ok: true, data: { entries: [] } })
           else if (msg.type === 'WRITE_FILE') cb?.({ ok: true, data: { ok: true, bytes: 42 } })
         }),
+      },
+      storage: {
+        local: {
+          get: (keys: string | string[], cb: (items: Record<string, unknown>) => void) => cb({}),
+          set: (obj: Record<string, unknown>, cb?: () => void) => cb?.(),
+          remove: (keys: string | string[], cb?: () => void) => cb?.(),
+        },
       },
     }
   })
@@ -56,10 +63,9 @@ export const retry = () => true;</code></pre>
   })
 
   it('infers path from preceding File: label or falls back to recent folder + language ext', async () => {
-    localStorage.setItem(
-      RECENT_FILES_KEY,
-      JSON.stringify([{ name: 'handlers', relPath: 'pkg/handlers', isDir: true }])
-    )
+    // PRIV-02 (M0.2): recents are seeded through the chrome.storage-backed
+    // cache, not page-origin localStorage.
+    saveRecentFiles([{ name: 'handlers', relPath: 'pkg/handlers', isDir: true }])
     document.body.innerHTML = `
       <p>File: <code>cmd/worker/main.go</code></p>
       <div data-hveid="card-go">
