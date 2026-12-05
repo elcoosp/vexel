@@ -174,6 +174,19 @@ export const AI_MODE_ANCHORS = {
 
   // ---- composer ----------------------------------------------------------
   /**
+   * PRIMARY (generic semantics). The composer plate's action buttons —
+   * M9's stop/send affordance signal, read strictly by ROLE AND POSITION:
+   * the idle shape hosts exactly one action button (send); while an answer
+   * streams the plate additionally hosts the transient stop control, so
+   * MORE THAN ONE action button means `stop`. Never resolved by label
+   * text (M7 locale-neutral rule). Modeled from the M9 corpus states
+   * (streaming / stopped-by-user); the M8 canary verifies the shape every
+   * six hours and the decision log reports which branch fired, so a drift
+   * degrades to the quiescence-only classification instead of mis-detecting.
+   * date verified: 2026-12-05 (generated corpus, adapter + repair suites).
+   */
+  composerActionButtons: 'button, [role="button"]',
+  /**
    * FALLBACK. The composer plate: Google's input area wrapper. Primary for
    * the palette dock mount and paste/file-input scoping.
    * date verified: 2026-12-05 (palette, code-repair follow-up card).
@@ -235,16 +248,12 @@ export const AI_MODE_ANCHORS = {
 
   // ---- lifecycle ---------------------------------------------------------
   /**
-   * FALLBACK. Site-fired render events the content script listens to for
-   * scan scheduling. date verified: 2026-12-05 (code-repair, dom-booster).
+   * FALLBACK. Site-fired render events the content script listens to as
+   * hub accelerators (M10: "optional hints only, never as the sole
+   * trigger"). date verified: 2026-12-05 (code-repair, dom-booster).
    */
   renderCompleteEvent: 'aimRenderComplete',
   bodyCompleteEvent: 'aimBodyComplete',
-  /**
-   * FALLBACK. Navigation URL pattern that re-triggers the repair scan (the
-   * PerformanceObserver filter). date verified: 2026-12-05.
-   */
-  navUrlPattern: /\/(?:async\/|search\?|folwr|udm=50)/i,
 } as const
 
 export type AiModeAnchors = typeof AI_MODE_ANCHORS
