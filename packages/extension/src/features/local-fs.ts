@@ -211,13 +211,20 @@ export async function ensureFolderPermission(
     requestPermission?: (desc: { mode: 'read' | 'readwrite' }) => Promise<PermissionState>
   }
   if (!h.queryPermission) return true
-  const state = await h.queryPermission({ mode: 'readwrite' })
-  if (state === 'granted') return true
-  if (interactive && h.requestPermission) {
-    const req = await h.requestPermission({ mode: 'readwrite' })
-    return req === 'granted'
+  try {
+    const state = await h.queryPermission({ mode: 'readwrite' })
+    if (state === 'granted') return true
+    if (interactive && h.requestPermission) {
+      // BUG-20 (M0.3): requestPermission outside a user gesture throws
+      // NotAllowedError — callers of the read path run after an async rpc
+      // roundtrip where the gesture is long gone. Map it, never throw.
+      const req = await h.requestPermission({ mode: 'readwrite' })
+      return req === 'granted'
+    }
+    return false
+  } catch {
+    return false
   }
-  return false
 }
 
 async function resolveSubdir(
@@ -281,6 +288,7 @@ export async function browseLocalFs(
   rootLabel?: string
   dir?: string
   entries?: BrowseEntry[]
+  code?: LocalFsFailureCode
 }> {
   const cleanDir = relDir.split('/').filter(Boolean).join('/')
   const q = query.trim().toLowerCase()
@@ -289,88 +297,116 @@ export async function browseLocalFs(
   if (root) {
     const permitted = await ensureFolderPermission(root, interactive)
     if (permitted) {
-      if (!q) {
-        const target = await resolveSubdir(root, cleanDir)
-        const folders: BrowseEntry[] = []
-        const files: BrowseEntry[] = []
-        const iter = (
-          target as unknown as {
-            values: () => AsyncIterable<FileSystemHandle>
-          }
-        ).values()
+      try {
+        if (!q) {
+          const target = await resolveSubdir(root, cleanDir)
+          const folders: BrowseEntry[] = []
+          const files: BrowseEntry[] = []
+          const iter = (
+            target as unknown as {
+              values: () => AsyncIterable<FileSystemHandle>
+            }
+          ).values()
 
-        for await (const entry of iter) {
-          if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
-          const entryRel = cleanDir ? cleanDir + '/' + entry.name : entry.name
-          if (entry.kind === 'directory') {
-            folders.push({ name: entry.name, relPath: entryRel, isDir: true })
-          } else {
-            files.push({ name: entry.name, relPath: entryRel, isDir: false })
+          for await (const entry of iter) {
+            if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
+            const entryRel = cleanDir ? cleanDir + '/' + entry.name : entry.name
+            if (entry.kind === 'directory') {
+              folders.push({ name: entry.name, relPath: entryRel, isDir: true })
+            } else {
+              files.push({ name: entry.name, relPath: entryRel, isDir: false })
+            }
+          }
+          folders.sort((a, b) => a.name.localeCompare(b.name))
+          files.sort((a, b) => a.name.localeCompare(b.name))
+          return {
+            ok: true,
+            rootLabel: root.name,
+            dir: cleanDir,
+            entries: [...folders, ...files].slice(0, 500),
           }
         }
-        folders.sort((a, b) => a.name.localeCompare(b.name))
-        files.sort((a, b) => a.name.localeCompare(b.name))
-        return {
-          ok: true,
-          rootLabel: root.name,
-          dir: cleanDir,
-          entries: [...folders, ...files].slice(0, 500),
-        }
-      }
 
-      const matches: BrowseEntry[] = []
-      const startDir = await resolveSubdir(root, cleanDir)
-      const walk = async (dirHandle: FileSystemDirectoryHandle, prefix: string, depth: number) => {
-        if (depth > 5 || matches.length >= 120) return
-        const iter = (
-          dirHandle as unknown as {
-            values: () => AsyncIterable<FileSystemHandle>
-          }
-        ).values()
-        for await (const entry of iter) {
-          if (matches.length >= 120) break
-          if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
-          const entryRel = prefix ? prefix + '/' + entry.name : entry.name
-          if (entryRel.toLowerCase().includes(q)) {
-            matches.push({
-              name: entry.name,
-              relPath: entryRel,
-              isDir: entry.kind === 'directory',
-            })
-          }
-          if (entry.kind === 'directory') {
-            await walk(entry as FileSystemDirectoryHandle, entryRel, depth + 1)
+        const matches: BrowseEntry[] = []
+        const startDir = await resolveSubdir(root, cleanDir)
+        const walk = async (
+          dirHandle: FileSystemDirectoryHandle,
+          prefix: string,
+          depth: number
+        ) => {
+          if (depth > 5 || matches.length >= 120) return
+          const iter = (
+            dirHandle as unknown as {
+              values: () => AsyncIterable<FileSystemHandle>
+            }
+          ).values()
+          for await (const entry of iter) {
+            if (matches.length >= 120) break
+            if (entry.name.startsWith('.') || DEFAULT_IGNORED_DIRS.has(entry.name)) continue
+            const entryRel = prefix ? prefix + '/' + entry.name : entry.name
+            if (entryRel.toLowerCase().includes(q)) {
+              matches.push({
+                name: entry.name,
+                relPath: entryRel,
+                isDir: entry.kind === 'directory',
+              })
+            }
+            if (entry.kind === 'directory') {
+              await walk(entry as FileSystemDirectoryHandle, entryRel, depth + 1)
+            }
           }
         }
+        await walk(startDir, cleanDir, 0)
+        return { ok: true, rootLabel: root.name, dir: cleanDir, entries: matches }
+      } catch {
+        // BUG-20 (M0.3): the folder was renamed/moved or permission was
+        // revoked mid-walk — surface the re-pick flow instead of throwing.
+        return { ok: false, needsPicker: true, code: 'gone' }
       }
-      await walk(startDir, cleanDir, 0)
-      return { ok: true, rootLabel: root.name, dir: cleanDir, entries: matches }
     }
+    return { ok: false, needsPicker: true, code: 'permission' }
   }
   if (sessionSnapshot) {
     return browseSnapshot(sessionSnapshot, cleanDir, q)
   }
-  return { ok: false, needsPicker: true }
+  return { ok: false, needsPicker: true, code: 'no-folder' }
 }
-export async function readLocalFsFile(relPath: string): Promise<{ ok: boolean; content?: string }> {
+/**
+ * BUG-20 (M0.3): every failure is mapped to `{ok:false, code}` — a renamed
+ * folder is `gone`, a denied one `permission`, nothing connected is
+ * `no-folder` — instead of throwing NotFoundError/NotAllowedError into the
+ * palette's unhandled rejections. The permission path never *requests*
+ * (the gesture is gone after the async rpc roundtrip); the UI offers the
+ * re-pick flow instead.
+ */
+export type LocalFsFailureCode = 'no-folder' | 'permission' | 'gone' | 'too-large'
+
+export async function readLocalFsFile(relPath: string): Promise<{
+  ok: boolean
+  content?: string
+  code?: LocalFsFailureCode
+}> {
   const root = await loadDirectoryHandle()
   if (root) {
-    const permitted = await ensureFolderPermission(root, true)
-    if (permitted) {
+    const permitted = await ensureFolderPermission(root, false)
+    if (!permitted) return { ok: false, code: 'permission' }
+    try {
       const parts = relPath.split('/').filter(Boolean)
       const fileName = parts.pop()
-      if (!fileName) return { ok: false }
+      if (!fileName) return { ok: false, code: 'gone' }
       const dirHandle = await resolveSubdir(root, parts.join('/'))
       const fileHandle = await dirHandle.getFileHandle(fileName)
       const file = await fileHandle.getFile()
-      if (file.size > 512 * 1024) return { ok: false }
+      if (file.size > 512 * 1024) return { ok: false, code: 'too-large' }
       const content = await file.text()
       return { ok: true, content }
+    } catch {
+      return { ok: false, code: 'gone' }
     }
   }
   const found = sessionSnapshot?.files.find((f) => f.relPath === relPath)
   if (found) return { ok: true, content: found.content }
-  return { ok: false }
+  return { ok: false, code: 'no-folder' }
 }
 export async function packLocalFsFolder(relDir: string): Promise<{
   ok: boolean
@@ -473,8 +509,9 @@ export async function writeLocalFsFile(
   if (!fileName) return { ok: false, error: 'Invalid file name' }
   const root = await loadDirectoryHandle()
   if (root) {
-    const permitted = await ensureFolderPermission(root, true)
-    if (permitted) {
+    const permitted = await ensureFolderPermission(root, false)
+    if (!permitted) return { ok: false, error: 'Permission denied for the connected folder' }
+    try {
       let curr = root
       for (const seg of parts) {
         curr = await curr.getDirectoryHandle(seg, { create: true })
@@ -484,6 +521,11 @@ export async function writeLocalFsFile(
       await writable.write(content)
       await writable.close()
       return { ok: true, bytes: new TextEncoder().encode(content).length }
+    } catch {
+      // BUG-20 (M0.3): a vanished parent or revoked permission maps to a
+      // typed failure; the download fallback below is NOT used after a
+      // direct-write failure (SEC-11: no unlisted escape hatch).
+      return { ok: false, error: 'The folder or file no longer exists' }
     }
   }
   // Fallback: trigger clean browser file download when direct FS write isn't available
