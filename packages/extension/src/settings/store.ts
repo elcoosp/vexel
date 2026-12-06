@@ -127,7 +127,7 @@ function buildController(ports: {
   let managedOverlay: Record<string, unknown> | null = null
   const subscribers = new Set<(settings: VexelSettings, previous: VexelSettings) => void>()
 
-  function notify(next: VexelSettings): void {
+  function emitSettings(next: VexelSettings): void {
     if (JSON.stringify(next) === JSON.stringify(current)) return
     const previous = current
     current = next
@@ -171,11 +171,11 @@ function buildController(ports: {
     managedOverlay = overlay
     if (next) {
       const effective = applyOverlay(next, overlay)
-      notify(effective)
+      emitSettings(effective)
       return current
     }
     const res = await store.get()
-    if (res.ok) notify(applyOverlay(res.value, overlay))
+    if (res.ok) emitSettings(applyOverlay(res.value, overlay))
     return current
   }
 
@@ -237,7 +237,7 @@ function buildController(ports: {
       }
       const overlay = await readManagedOverlay()
       managedOverlay = overlay
-      notify(applyOverlay(validated.value, overlay))
+      emitSettings(applyOverlay(validated.value, overlay))
       return { ok: true, value: validated.value }
     },
 
@@ -251,7 +251,7 @@ function buildController(ports: {
       }
       const overlay = await readManagedOverlay()
       managedOverlay = overlay
-      notify(applyOverlay(validated.value, overlay))
+      emitSettings(applyOverlay(validated.value, overlay))
       return { ok: true, value: validated.value, diff: validated.diff }
     },
 
@@ -267,7 +267,7 @@ function buildController(ports: {
       }
       const overlay = await readManagedOverlay()
       managedOverlay = overlay
-      notify(applyOverlay(DEFAULT_SETTINGS, overlay))
+      emitSettings(applyOverlay(DEFAULT_SETTINGS, overlay))
       return current
     },
 
