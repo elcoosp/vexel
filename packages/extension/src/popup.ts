@@ -74,6 +74,40 @@ function makeSvgIcon(kind: 'star' | 'alert-circle'): SVGElement {
  * extension-origin fs-host document over the typed rpc wire — no mirrored
  * storage key, no handle access from any page-adjacent context.
  */
+/**
+ * M33 (milestones/M33.md): the popup lists the notification history the
+ * content surface mirrors into the background ring over the typed wire
+ * (`notify.history`) — last 50 with timestamps, session-scoped memory.
+ */
+async function renderNotifyHistory(): Promise<void> {
+  const list = document.querySelector('#notify-list')
+  if (!list) return
+  const res = await rpc('notify.history', {})
+  list.replaceChildren()
+  if (!res.ok) {
+    const err = document.createElement('div')
+    err.textContent = t`No notifications yet`
+    list.append(err)
+    return
+  }
+  if (res.value.entries.length === 0) {
+    const empty = document.createElement('div')
+    empty.textContent = t`No notifications yet`
+    list.append(empty)
+    return
+  }
+  const pad = (n: number) => String(n).padStart(2, '0')
+  for (const entry of res.value.entries) {
+    const row = document.createElement('div')
+    row.className = 'cache-row'
+    const stamp = new Date(entry.at)
+    const when =
+      pad(stamp.getHours()) + ':' + pad(stamp.getMinutes()) + ':' + pad(stamp.getSeconds())
+    row.textContent = '[' + entry.kind + '] ' + when + ' — ' + entry.title
+    list.append(row)
+  }
+}
+
 async function loadConnectedFolderName(): Promise<string | null> {
   const res = await rpc('fs.status', {})
   if (!res.ok) return null
@@ -345,6 +379,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initLocaleSync(() => {
     render()
   })
+
+  // M33: the popup notification history (session-scoped background ring).
+  void renderNotifyHistory()
 
   // M4: the popup reads settings through the same live controller (the
   // stored values land in the snapshot as soon as ready() resolves).
