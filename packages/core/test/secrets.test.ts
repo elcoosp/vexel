@@ -269,33 +269,42 @@ describe('core/secrets — per-workspace allowlist (M18 scope)', () => {
 })
 
 describe('core/secrets — performance smoke (M18 acceptance: < 5 ms / 100 kB)', () => {
-  it('scans 100 kB in well under the budget (p95 pinned in the bench)', () => {
-    const chunk = [
-      'import { createClient } from "./client"',
-      'export function handler(req: Request): Response {',
-      '  const params = new URL(req.url).searchParams',
-      '  return new Response(params.get("q") ?? "ok")',
-      '}',
-      '',
-    ].join('\n')
-    const filler = chunk.repeat(Math.ceil(100_000 / chunk.length))
-    const content =
-      filler.slice(0, 100_000) + '\naws=' + ['AKIA', 'QZXD4PLNK7ZJBOC2'].join('') + '\n'
-    // Warm-up (module compile, regex tables).
-    scanSecrets(content)
-    const samples: number[] = []
-    for (let i = 0; i < 7; i++) {
-      const t0 = performance.now()
+  // M26: skipped while Stryker mutates — mutation instrumentation slows the
+  // scanner ~45×, so no timing assertion is meaningful or needed there; the
+  // mutation score is about survived logic mutants, and the uninstrumented
+  // bench (packages/core/bench/secrets.bench.ts) pins the 5 ms budget.
+  // The sandbox cwd (`.stryker-tmp/sandbox-*/packages/core`) is the reliable
+  // mutator-active signal across Stryker versions.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'scans 100 kB in well under the budget (p95 pinned in the bench)',
+    () => {
+      const chunk = [
+        'import { createClient } from "./client"',
+        'export function handler(req: Request): Response {',
+        '  const params = new URL(req.url).searchParams',
+        '  return new Response(params.get("q") ?? "ok")',
+        '}',
+        '',
+      ].join('\n')
+      const filler = chunk.repeat(Math.ceil(100_000 / chunk.length))
+      const content =
+        filler.slice(0, 100_000) + '\naws=' + ['AKIA', 'QZXD4PLNK7ZJBOC2'].join('') + '\n'
+      // Warm-up (module compile, regex tables).
       scanSecrets(content)
-      samples.push(performance.now() - t0)
+      const samples: number[] = []
+      for (let i = 0; i < 7; i++) {
+        const t0 = performance.now()
+        scanSecrets(content)
+        samples.push(performance.now() - t0)
+      }
+      samples.sort((a, b) => a - b)
+      const p95 = samples[Math.min(samples.length - 1, Math.floor(samples.length * 0.95))]
+      expect(
+        p95,
+        'scan of 100 kB must stay under 15 ms in unit (bench pins the 5 ms budget)'
+        // M25: the coverage gate instruments every branch — the unit tolerance scales
+        // with that overhead; the uninstrumented bench still pins the 5 ms budget.
+      ).toBeLessThan(process.env['VITEST_COVERAGE'] ? 60 : 15)
     }
-    samples.sort((a, b) => a - b)
-    const p95 = samples[Math.min(samples.length - 1, Math.floor(samples.length * 0.95))]
-    expect(
-      p95,
-      'scan of 100 kB must stay under 15 ms in unit (bench pins the 5 ms budget)'
-      // M25: the coverage gate instruments every branch — the unit tolerance scales
-      // with that overhead; the uninstrumented bench still pins the 5 ms budget.
-    ).toBeLessThan(process.env['VITEST_COVERAGE'] ? 60 : 15)
-  })
+  )
 })
