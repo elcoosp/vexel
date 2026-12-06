@@ -22,6 +22,58 @@ import type { Schema } from './schema.ts'
 
 export const PROTOCOL_VERSION = 1
 
+const SkillWarningSchema = s.object({
+  rule: s.string(),
+  severity: s.union(s.literal('info'), s.literal('warn'), s.literal('critical')),
+  path: s.string(),
+  line: s.number(),
+  excerpt: s.string(),
+  message: s.string(),
+})
+
+const SkillReceiptSchema = s.object({
+  repo: s.string(),
+  commit: s.string(),
+  treeHash: s.string(),
+  reviewedAt: s.optional(s.union(s.string(), s.literal(null))),
+})
+
+/**
+ * M24 (milestones/M24.md): the list payload is metadata + lengths only —
+ * "List endpoint returns metadata + lengths; content and references
+ * fetched on demand". Reference files ride as {relPath, length} pairs
+ * with no content (PERF-06: the old payload tripled).
+ */
+const SkillMetaSchema = s.object({
+  id: s.string(),
+  name: s.string(),
+  description: s.optional(s.string()),
+  smartLength: s.optional(s.number()),
+  fullLength: s.optional(s.number()),
+  refCount: s.optional(s.number()),
+  refMeta: s.optional(
+    s.array(
+      s.object({
+        relPath: s.string(),
+        length: s.number(),
+      })
+    )
+  ),
+  sourceRepo: s.optional(s.string()),
+  installs: s.optional(s.union(s.string(), s.number())),
+  // M23 (milestones/M23.md): quarantine state — an unreviewed skill is
+  // searchable (id/name/description/warnings) but carries NO content fields
+  // (withheld server-side until the explicit review verdict).
+  quarantined: s.optional(s.boolean()),
+  warnings: s.optional(s.array(SkillWarningSchema)),
+  receipt: s.optional(SkillReceiptSchema),
+})
+
+/**
+ * The on-demand record (`skills.get`, M24): the full skill with the
+ * smart/full split, reference contents and the verbatim review main file.
+ * Quarantine semantics are enforced server-side (M23).
+ */
 const SkillSummarySchema = s.object({
   id: s.string(),
   name: s.string(),
@@ -47,26 +99,8 @@ const SkillSummarySchema = s.object({
   // (withheld server-side until the explicit review verdict).
   quarantined: s.optional(s.boolean()),
   reviewMainContent: s.optional(s.string()),
-  warnings: s.optional(
-    s.array(
-      s.object({
-        rule: s.string(),
-        severity: s.union(s.literal('info'), s.literal('warn'), s.literal('critical')),
-        path: s.string(),
-        line: s.number(),
-        excerpt: s.string(),
-        message: s.string(),
-      })
-    )
-  ),
-  receipt: s.optional(
-    s.object({
-      repo: s.string(),
-      commit: s.string(),
-      treeHash: s.string(),
-      reviewedAt: s.optional(s.union(s.string(), s.literal(null))),
-    })
-  ),
+  warnings: s.optional(s.array(SkillWarningSchema)),
+  receipt: s.optional(SkillReceiptSchema),
 })
 
 const RemoteSkillSchema = s.object({
@@ -129,11 +163,37 @@ export const CATALOG = {
     type: 'FETCH_SKILLS',
     request: s.object({}),
     response: s.object({
-      skills: s.array(SkillSummarySchema),
+      skills: s.array(SkillMetaSchema),
       count: s.optional(s.number()),
       skillsDir: s.optional(s.string()),
     }),
     maxBytes: 4096,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  // M24 (milestones/M24.md): content fetched on demand, one skill at a time.
+  'skills.get': {
+    type: 'GET_SKILL',
+    request: s.object({ id: s.string().min(1).max(200) }),
+    response: s.object({ skill: s.optional(SkillSummarySchema) }),
+    maxBytes: 2048,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  // M24: one reference file of one skill, fetched on demand (lazy refs).
+  'skills.ref': {
+    type: 'GET_SKILL_REF',
+    request: s.object({ id: s.string().min(1).max(200), path: s.string().min(1).max(300) }),
+    response: s.object({
+      ref: s.optional(
+        s.object({
+          relPath: s.string(),
+          content: s.string(),
+          length: s.number(),
+        })
+      ),
+    }),
+    maxBytes: 2048,
     timeoutMs: 12000,
     idempotent: true,
   },
