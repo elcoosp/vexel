@@ -17,7 +17,6 @@ import os from 'node:os'
 import path from 'node:path'
 
 import {
-  createRng,
   getFuzzTarget,
   listFuzzTargets,
   minimizeCrasher,
@@ -66,7 +65,6 @@ console.log(
 )
 
 // 4. The crash class (if the seed found one) minimized to its smallest form.
-const rng = createRng(2027)
 const crafted = new Uint8Array([...new TextEncoder().encode('demo:v1:'), 0, 1, 2, 3])
 const crashes = crafted.includes(0)
 if (crashes) {
