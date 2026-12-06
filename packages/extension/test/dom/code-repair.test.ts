@@ -209,7 +209,10 @@ describe('code-repair DOM integration', () => {
     expect(followUpHost).not.toBeNull()
     const actionButtons = followUpHost.shadowRoot?.querySelectorAll('button') || []
     expect(actionButtons.length).toBe(0)
-    expect(followUpHost.shadowRoot?.firstElementChild?.textContent).toContain(
+    // M29: every Vexel shadow root also carries the shared theme sheet
+    // (constructable adoptedStyleSheets in Chromium, a <style> fallback
+    // here), so the card is addressed by its element, not by position.
+    expect(followUpHost.shadowRoot?.querySelector('div')?.textContent).toContain(
       'Exécute ce mini Script 514'
     )
   })
