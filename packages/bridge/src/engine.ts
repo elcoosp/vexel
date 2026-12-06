@@ -79,7 +79,7 @@ export interface BrowseEntry {
   isDir: boolean
 }
 
-const IGNORED_SKILL_FILES = new Set([
+export const IGNORED_SKILL_FILES = new Set([
   '.DS_Store',
   'package.json',
   'package-lock.json',
@@ -87,7 +87,7 @@ const IGNORED_SKILL_FILES = new Set([
   'README.md',
   'CLAUDE.md',
 ])
-const ALLOWED_SKILL_EXT = new Set(['.md', '.txt', '.yaml', '.yml', '.toml', '.json'])
+export const ALLOWED_SKILL_EXT = new Set(['.md', '.txt', '.yaml', '.yml', '.toml', '.json'])
 export const HOME_DIR = os.homedir()
 
 export function getErrorMessage(err: unknown): string {
@@ -117,7 +117,7 @@ export type ResolveMode = 'read' | 'write' | 'dir'
 
 export type ResolveResult = { ok: true; abs: string } | { ok: false; code: 'E_PATH' | 'E_POLICY' }
 
-async function collectReferenceFiles(
+export async function collectReferenceFiles(
   dirPath: string,
   baseSkillDir: string
 ): Promise<SkillReferenceFile[]> {
@@ -298,8 +298,14 @@ export async function searchEntries(
   return { entries: out, truncated }
 }
 
-/** M0.1: skills live under `$HOME/.agents/skills` (no workspace coupling). */
+/**
+ * M0.1: skills live under `$HOME/.agents/skills` (no workspace coupling).
+ * M24: `VEXEL_SKILLS_DIR` overrides the root for tests and sandboxed
+ * installs (the same convention as the bridge's `VEXEL_ROOT_DIR`).
+ */
 export function defaultSkillsDir(): string {
+  const override = process.env.VEXEL_SKILLS_DIR
+  if (override && override.trim() !== '') return path.resolve(override.trim())
   return path.join(HOME_DIR, '.agents', 'skills')
 }
 
