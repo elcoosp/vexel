@@ -27,7 +27,8 @@
 
 export type TriggerMode = 'newline-slash' | 'anywhere' | 'off'
 export type PairingStatus = 'unpaired' | 'paired'
-export type ThemePreference = 'system' | 'light' | 'dark'
+/** M29: the theme engine also answers high-contrast (forced-colors aware). */
+export type ThemePreference = 'system' | 'light' | 'dark' | 'high-contrast'
 /** M18: off / warn (default) / redact / block — the outbound scan modes. */
 export type SecretScanMode = 'off' | 'warn' | 'redact' | 'block'
 
@@ -182,10 +183,11 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     section: 'general',
     kind: 'enum',
     default: 'system',
-    options: ['system', 'light', 'dark'],
-    description: 'Theme preference; applied by the design system as themes ship (M29).',
+    options: ['system', 'light', 'dark', 'high-contrast'],
+    description:
+      'UI theme: system follows the host page and OS, or force light, dark or high-contrast (M29).',
     since: '0.4.0',
-    stability: 'experimental',
+    stability: 'stable',
   },
   {
     path: 'input.pasteThreshold',
