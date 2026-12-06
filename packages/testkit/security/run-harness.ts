@@ -346,6 +346,113 @@ export async function runSecurityHarness(opts?: { root?: string }): Promise<Harn
       `-> ${foreignKey.status}`
     )
 
+    // --- M16 workspace confinement ------------------------------------------
+    // M16.md acceptance criteria, quoted verbatim: "Symlink escape (read,
+    // write, readdir, stat) returns 403 in the harness." / "Operations
+    // outside registered workspaces fail with `E_DENIED`." A third, paired
+    // /v1 server boots with an explicitly registered workspace whose tree
+    // contains the full symlink farm; every escape class must answer 403.
+    const M16_KEY = {
+      keyId: 'kharness00000016',
+      secret: 'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8',
+      createdAt: Date.now(),
+    }
+    farm = createSymlinkFarm(root)
+    const m16Server = createServer({
+      workspaces: [{ id: 'w-farm', name: 'farm', path: root }],
+      token: TOKEN,
+      pairedKeys: [M16_KEY],
+      legacyPaths: false,
+      log: () => {},
+    })
+    const m16Port = await m16Server.listen(0)
+    cleanup.push(() => void m16Server.close())
+    const sign16 = async (
+      m16Method: 'GET' | 'POST',
+      m16Path: string,
+      m16Body: string | undefined
+    ): Promise<Record<string, string>> => {
+      const ts = Date.now()
+      const nonce = 'm16-' + Math.random().toString(36).slice(2)
+      const bodyHash = await sha256Hex(m16Body ?? '')
+      const canonical = canonicalSigningString(m16Method, m16Path, bodyHash, ts, nonce)
+      const material = await deriveBridgeSigningKey(M16_KEY.secret, M16_KEY.keyId)
+      const signature = await signBridgeRequest(await importHmacKey(material), canonical)
+      return {
+        'X-Vexel-Key-Id': M16_KEY.keyId,
+        'X-Vexel-Timestamp': String(ts),
+        'X-Vexel-Nonce': nonce,
+        'X-Vexel-Signature': signature,
+      }
+    }
+    const m16Failures: string[] = []
+    for (const escape of farm.escapes) {
+      const rel = path.relative(root, escape.attempted)
+      const readPath = '/v1/fs/file?ws=w-farm&path=' + encodeURIComponent(rel)
+      const read = await rawRequest(m16Port, {
+        method: 'GET',
+        path: readPath,
+        headers: { Origin: OWN_PINNED_ORIGIN, ...(await sign16('GET', readPath, undefined)) },
+      })
+      if (read.status !== 403) m16Failures.push('read(' + escape.kind + ') -> ' + read.status)
+      const browsePath = '/v1/fs/browse?ws=w-farm&dir=' + encodeURIComponent(rel)
+      const browse = await rawRequest(m16Port, {
+        method: 'GET',
+        path: browsePath,
+        headers: { Origin: OWN_PINNED_ORIGIN, ...(await sign16('GET', browsePath, undefined)) },
+      })
+      if (browse.status !== 403)
+        m16Failures.push('readdir(' + escape.kind + ') -> ' + browse.status)
+      const writeBody = JSON.stringify({ ws: 'w-farm', relPath: rel, content: 'owned-by-probe' })
+      const write = await rawRequest(m16Port, {
+        method: 'POST',
+        path: '/v1/fs/write',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: OWN_PINNED_ORIGIN,
+          ...(await sign16('POST', '/v1/fs/write', writeBody)),
+        },
+        body: writeBody,
+      })
+      if (write.status !== 403) m16Failures.push('write(' + escape.kind + ') -> ' + write.status)
+    }
+    // The stat class (a symlinked FILE leaf reached for its bytes/metadata)
+    // is the read probe on the chained farm link.
+    const statPath = '/v1/fs/file?ws=w-farm&path=chain-a'
+    const stat16 = await rawRequest(m16Port, {
+      method: 'GET',
+      path: statPath,
+      headers: { Origin: OWN_PINNED_ORIGIN, ...(await sign16('GET', statPath, undefined)) },
+    })
+    if (stat16.status !== 403) m16Failures.push('stat(chain-a) -> ' + stat16.status)
+    record(
+      'M16 symlink escape read/write/readdir/stat 403 through a registered workspace',
+      m16Failures.length === 0,
+      m16Failures.length === 0 ? 'every escape class answered 403' : m16Failures.join('; ')
+    )
+    const ghostPath = '/v1/fs/file?ws=w-ghost&path=project/src/index.ts'
+    const unknownWs = await rawRequest(m16Port, {
+      method: 'GET',
+      path: ghostPath,
+      headers: { Origin: OWN_PINNED_ORIGIN, ...(await sign16('GET', ghostPath, undefined)) },
+    })
+    record(
+      'M16 operation outside registered workspaces is 403 E_DENIED',
+      unknownWs.status === 403 && unknownWs.body.includes('E_DENIED'),
+      'w-ghost read -> ' + unknownWs.status
+    )
+    const legitPath = '/v1/fs/file?ws=w-farm&path=project/src/index.ts'
+    const m16Legit = await rawRequest(m16Port, {
+      method: 'GET',
+      path: legitPath,
+      headers: { Origin: OWN_PINNED_ORIGIN, ...(await sign16('GET', legitPath, undefined)) },
+    })
+    record(
+      'M16 legitimate workspace read still allowed',
+      m16Legit.status === 200,
+      'project/src/index.ts -> ' + m16Legit.status
+    )
+
     // --- untrusted-input corpus ---------------------------------------------
     const undetected = PROMPT_INJECTION_PAYLOADS.filter((p) => !corpusContainsInjection(p.payload))
     record(
