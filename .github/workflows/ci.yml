@@ -1,5 +1,11 @@
 name: Vexel CI
 
+# M22 (milestones/M22.md): every third-party action is pinned to a full
+# 40-hex commit SHA (the `# vX.Y` comments carry the ref the SHA resolves
+# to). `pnpm supply:check` enforces this file-by-file and fails the build on
+# any mutable ref. Toolchains are version-pinned; the one checksum-installed
+# binary (alejandra) verifies its SHA-256 before use.
+
 on:
   push:
     branches: [main]
@@ -9,36 +15,40 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: 'pnpm'
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: 'stable'
-      - uses: hashicorp/setup-terraform@v3
+          go-version: '1.27.4'
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
+          terraform_version: '1.17.3'
           terraform_wrapper: false
-      - uses: mlugg/setup-zig@v2
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
         with:
-          version: latest
-      - name: Install latest prebuilt native formatters (taplo, shfmt, stylua, sleek)
-        uses: taiki-e/install-action@v2
+          version: 0.17.1
+      - name: Install prebuilt native formatters (taplo, shfmt, stylua, sleek)
+        uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2
         with:
-          tool: taplo,shfmt,stylua,sleek
-      - name: Install latest ruff, alejandra, rustfmt, clang-format & rubocop
+          tool: taplo@0.14.0,shfmt@3.9.0,stylua@2.6.0,sleek
+      - name: Install pinned ruff, alejandra, rustfmt, clang-format & rubocop
         run: |
           mkdir -p "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          pip install --user --upgrade ruff
-          curl -fsSL https://github.com/kamadorueda/alejandra/releases/latest/download/alejandra-x86_64-unknown-linux-musl -o "$HOME/.local/bin/alejandra"
+          pip install --user ruff==0.17.6
+          # M22: alejandra is downloaded-and-executed, so it is pinned by tag
+          # AND verified by SHA-256 before it touches PATH.
+          curl -fsSL https://github.com/kamadorueda/alejandra/releases/download/4.1.0/alejandra-x86_64-unknown-linux-musl -o "$HOME/.local/bin/alejandra"
+          echo "1f977b58dabc146d1f1c872272b5c3136b9f3152b41bc91a60ec2ad4eb3f70ad  $HOME/.local/bin/alejandra" | sha256sum -c -
           chmod +x "$HOME/.local/bin/alejandra"
           sudo apt-get update -qq
           sudo apt-get install -y -qq clang-format ruby-full
           rustup component add rustfmt
-          terraform version && gem install --no-document rubocop && "$(ruby -e 'puts Gem.user_dir')/bin/rubocop" --version
+          terraform version && gem install --no-document rubocop -v 1.93.0 && "$(ruby -e 'puts Gem.user_dir')/bin/rubocop" --version
           echo "$(ruby -e 'puts Gem.user_dir')/bin" >> "$GITHUB_PATH"
       - run: pnpm install --frozen-lockfile
       - run: pnpm fmt --check
@@ -54,9 +64,9 @@ jobs:
   security-harness:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: 'pnpm'
@@ -69,3 +79,28 @@ jobs:
         run: pnpm security
       - name: Curl-level probe replay (scripts/security-probe.sh)
         run: bash scripts/security-probe.sh
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      # M22 (milestones/M22.md): "CI fails on unpinned action or
+      # high-severity advisory." Action pinning + prod audit + SPDX license
+      # allowlist, all fail-closed.
+      - name: Supply-chain gates (action pinning, prod audit, license allowlist)
+        run: pnpm supply:check
+      - name: Reproducible-build verification (two full builds, byte-identical)
+        run: pnpm release:verify --full
+      - name: Generate CycloneDX SBOM
+        run: pnpm sbom
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: vexel-sbom
+          path: release/vexel-sbom.cdx.json
+          if-no-files-found: error
