@@ -76,16 +76,21 @@ describe('M0.3 BUG-30 — dialog semantics and real skill demos', () => {
     openOnboardingModal(() => {})
     const host = document.getElementById('vexel-onboarding-host')
     expect(host).not.toBeNull()
-    const card = host!.shadowRoot!.querySelector('.card')
-    expect(card?.getAttribute('role')).toBe('dialog')
-    expect(card?.getAttribute('aria-modal')).toBe('true')
-    expect(card?.getAttribute('aria-label')?.length ?? 0).toBeGreaterThan(0)
+    // M30 migration: the modal shell is the shared vx-dialog primitive —
+    // the BUG-30 semantics (role, modal state, name) ride the primitive's
+    // box; the tour renders its content as slotted light DOM.
+    const dialog = host!.shadowRoot!.querySelector('vx-dialog')
+    expect(dialog).not.toBeNull()
+    const box = dialog!.shadowRoot!.querySelector('[part="dialog"]')
+    expect(box?.getAttribute('role')).toBe('dialog')
+    expect(box?.getAttribute('aria-modal')).toBe('true')
+    expect(box?.getAttribute('aria-label')?.length ?? 0).toBeGreaterThan(0)
   })
 
   it('demo chips are real built-in skills, never invented ones', () => {
     openOnboardingModal(() => {})
     const host = document.getElementById('vexel-onboarding-host')
-    const chips = Array.from(host!.shadowRoot!.querySelectorAll('.demo-chip')).map(
+    const chips = Array.from(host!.shadowRoot!.querySelectorAll('vx-chip')).map(
       (c) => c.textContent || ''
     )
     expect(chips.length).toBeGreaterThan(0)
@@ -103,6 +108,8 @@ describe('M0.3 BUG-30 — dialog semantics and real skill demos', () => {
       new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
     )
     expect(document.getElementById('vexel-onboarding-host')).not.toBeNull()
+    // Escape flows through the primitive: vx-cancel → vx-close(reason
+    // escape) → the tour finishes (persist + teardown).
     document.body.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
     )
