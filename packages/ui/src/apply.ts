@@ -79,8 +79,22 @@ function buildStyleSheet(doc: Document): StyleSheetHandle {
     sheet.replaceSync(css)
     return {
       adoptInto(root: Document | ShadowRoot): void {
-        const adopted = (root as { adoptedStyleSheets?: unknown[] }).adoptedStyleSheets
-        if (Array.isArray(adopted) && !adopted.includes(sheet)) adopted.push(sheet)
+        // Assignment (not push): the adoptedStyleSheets getter is a live
+        // array in browsers but a fresh copy (or unset) in some test
+        // realms, where a push would be silently lost.
+        const holder = root as { adoptedStyleSheets?: unknown[] }
+        if (Array.isArray(holder.adoptedStyleSheets)) {
+          if (holder.adoptedStyleSheets.includes(sheet)) return
+          holder.adoptedStyleSheets = [...holder.adoptedStyleSheets, sheet]
+          return
+        }
+        try {
+          holder.adoptedStyleSheets = [sheet]
+        } catch {
+          // Realm without settable adoptedStyleSheets: the theme then rides
+          // the tokens-scoped <style> fallback (the CSS var names are
+          // identical), so behavior is unchanged.
+        }
       },
     }
   }
