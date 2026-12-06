@@ -22,6 +22,9 @@ vexel/
 │   │   │   ├── i18n.ts             # Lingui runtime setup & live locale hot-swap
 │   │   │   ├── storage/            # M3 versioned storage facade (defineStore, namespaces, quotas, locks)
 │   │   │   ├── settings/           # M4 typed settings schema + live controller (defaults, patch/import validation, managed overlay; M18 secrets.scanMode)
+│   │   │   ├── privacy/            # M20 privacy inventory enforcement, AES-GCM vault core + background client, Forget-everything engine (docs/privacy/inventory.yml is the source of truth)
+│   │   │   ├── fs-host/            # M21 extension-origin filesystem host: core (policy-gated ops over ports), page/offscreen document, background client, one-time page-origin purge migration
+│   │   │   ├── vault/              # M20 offscreen vault document (vault.html): non-extractable AES-GCM cache key in extension-origin IndexedDB
 │   │   │   ├── adapters/           # M7 SiteAdapter layer: types.ts contract + google-ai-mode (selectors.ts provenance table, detect/composer/turns/health) — the ONLY site-DOM-aware code
 │   │   │   ├── logging/            # M5 structured logging (redacting ring buffer), feature guard, diagnostics bundle, health mirror
 │   │   │   ├── locales/            # Compiled & source .po message catalogs
@@ -35,7 +38,7 @@ vexel/
 │   │   │       ├── code-save.ts        # One-click "Save to file" popover & filename inference
 │   │   │       ├── dom-booster.ts      # Long-thread offscreen virtualization for smooth scrolling
 │   │   │       ├── instant-preview.ts  # Live attachment / snippet preview
-│   │   │       ├── local-fs.ts         # Browser File System Access API fallback (zero-server mode)
+│   │   │       ├── local-fs.ts         # M21 pure RPC client for the zero-server folder seam (no IDB/picker — the fs-host owns handles)
 │   │   │       ├── palette.ts          # `/` skills & `@` workspace files command palette logic
 │   │   │       ├── palette-ui.ts       # Shadow-DOM palette UI
 │   │   │       ├── palette-files.ts    # File tree indexing & fuzzy matching
