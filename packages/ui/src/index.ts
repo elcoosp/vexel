@@ -37,3 +37,43 @@ export {
   type ThemeEngineDeps,
   type ThemeMediaQuery,
 } from './apply.ts'
+export {
+  VxElement,
+  defineVxElement,
+  VxButtonElement,
+  VxIconButtonElement,
+  VxSwitchElement,
+  VxInputElement,
+  VxChipElement,
+  VxMenuElement,
+  VxMenuItemElement,
+  VxListboxElement,
+  VxOptionElement,
+  VxTabsElement,
+  VxTabElement,
+  VxTabPanelElement,
+  VxPopoverElement,
+  VxDialogElement,
+  VxTooltipElement,
+  VxToastElement,
+  VxToastHostElement,
+  computePosition,
+  positionFloating,
+  oppositePlacement,
+} from './components/index.ts'
+export type { VxPropSpec, VxProps, Placement, Rect, PositionResult } from './components/index.ts'
+export {
+  announce,
+  resetLiveRegionsForTests,
+  POLITE_REGION_ID,
+  ASSERTIVE_REGION_ID,
+} from './a11y/live-region.ts'
+export type { LivePriority, AnnounceOptions } from './a11y/live-region.ts'
+export {
+  focusablesIn,
+  trapTabKey,
+  saveFocus,
+  restoreFocus,
+  deepActiveElement,
+  containsDeep,
+} from './a11y/focus.ts'
