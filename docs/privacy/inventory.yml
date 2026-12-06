@@ -39,6 +39,16 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Until cleared or overwritten
       userControl: 'Palette "Clear" button on the recents section; "Clear all Vexel data"'
+    - key: vexel:skill-index:v1
+      purpose: >-
+        M24 palette cache: the last metadata index of your locally installed
+        skills (names, descriptions, sizes in characters, reference file names
+        and lengths, quarantine state) so the palette opens instantly and
+        reconciles with the bridge in the background. No skill content,
+        prompts, answers or file contents — content is fetched on demand
+      location: chrome.storage.local (extension origin)
+      retention: Overwritten on every successful skills list sync; removed with the extension
+      userControl: '"Clear all Vexel data" or removing the extension'
     - key: vexel_onboarded_v1
       purpose: 'Boolean: the first-run tour was shown'
       location: chrome.storage.local (extension origin)
