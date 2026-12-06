@@ -121,7 +121,8 @@ testing programme; the perf lab's pieces live in
   engine-parity half: the same fixtures parse and behave under a second
   engine (turn structure, code blocks, IntersectionObserver semantics).
   The extension page-level suite widens to Firefox when the ecosystem
-  supports it (tracked with the M28 CI work).
+  supports it; the M28 CI matrix runs this Firefox engine-parity leg on
+  every main push and release tag.
 
 ## Streaming replay
 
