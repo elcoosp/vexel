@@ -9,13 +9,13 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: visibleFileItems.length
-#: src/features/palette.ts:315
-#: src/features/palette.ts:1146
+#: src/features/palette.ts:317
+#: src/features/palette.ts:1161
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 件}}"
 
 #. placeholder {0}: s.refCount
-#: src/features/palette.ts:974
+#: src/features/palette.ts:976
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, other {# 件の参照}}"
 
@@ -28,43 +28,48 @@ msgstr "{0} 個の機能が縮退中"
 msgid "{count} errors"
 msgstr "{count} 件のエラー"
 
-#: src/features/palette.ts:1097
+#: src/features/palette.ts:1112
 msgid "{installsCount} installs"
 msgstr "{installsCount} インストール"
 
-#: src/features/palette.ts:950
+#: src/features/palette.ts:952
 msgid "{localCount} local"
 msgstr "ローカル {localCount} 件"
 
-#: src/features/palette.ts:949
+#: src/features/palette.ts:951
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "ローカル {localCount} 件 • skills.sh {remoteCount} 件"
 
-#: src/features/palette.ts:922
+#: src/features/palette.ts:924
 msgid "{refCount, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{refCount, plural, other {# 件の参照 — {skillTitle}}}"
 
-#: src/features/palette.ts:1047
+#: src/features/palette.ts:1062
 msgid "{remLocal} local"
 msgstr "ローカル {remLocal} 件"
 
-#: src/features/palette.ts:1046
+#: src/features/palette.ts:1061
 msgid "{remLocal} local • {remRemote} on skills.sh"
 msgstr "ローカル {remLocal} 件 • skills.sh {remRemote} 件"
 
-#: src/features/palette.ts:1335
+#: src/features/palette.ts:1350
 msgid "{toastMsg} (copied)"
 msgstr "{toastMsg}（コピー済み）"
 
 #: src/features/palette.ts:1407
-msgid "✓ \"{doneName}\" installed!"
-msgstr "✓ 「{doneName}」をインストールしました！"
+#~ msgid "✓ \"{doneName}\" installed!"
+#~ msgstr "✓ 「{doneName}」をインストールしました！"
+
+#. placeholder {0}: model.name
+#: src/features/palette.ts:1410
+msgid "✓ Skill \"{0}\" trusted and enabled"
+msgstr "✓ スキル「{0}」を信頼して有効化しました"
 
 #: src/features/palette.ts:1406
-msgid "✓ Skill \"{doneName}\" installed!"
-msgstr "✓ スキル「{doneName}」をインストールしました！"
+#~ msgid "✓ Skill \"{doneName}\" installed!"
+#~ msgstr "✓ スキル「{doneName}」をインストールしました！"
 
-#: src/features/palette.ts:1039
+#: src/features/palette.ts:1054
 msgid "✓ Skill \"{removedName}\" removed!"
 msgstr "✓ スキル「{removedName}」を削除しました！"
 
@@ -80,9 +85,17 @@ msgstr "詳細"
 msgid "All systems normal"
 msgstr "すべて正常"
 
+#: src/features/skill-review.ts:287
+msgid "Already up to date."
+msgstr "すでに最新です。"
+
 #: src/options.ts:472
 msgid "Apply import"
 msgstr "インポートを適用"
+
+#: src/features/skill-review.ts:266
+msgid "Apply update"
+msgstr "更新を適用"
 
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
@@ -117,7 +130,7 @@ msgstr "自動 ({code})"
 msgid "Auto-format repaired code"
 msgstr "修復したコードを自動整形"
 
-#: src/features/palette.ts:1090
+#: src/features/palette.ts:1105
 msgid "Available on skills.sh"
 msgstr "skills.sh で利用可能"
 
@@ -158,7 +171,7 @@ msgstr "ブリッジに接続できません — 起動してから再試行し�
 msgid "Bridge version: {bridgeRoot}"
 msgstr "ブリッジバージョン: {bridgeRoot}"
 
-#: src/features/palette.ts:1267
+#: src/features/palette.ts:1282
 msgid "Browse"
 msgstr "参照"
 
@@ -187,11 +200,15 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読�
 
 #: src/features/code-save.ts:406
 #: src/features/secrets-dialog.ts:160
-#: src/fs-host/main.ts:279
+#: src/fs-host/main.ts:281
 #: src/options.ts:471
 #: src/options.ts:498
 msgid "Cancel"
 msgstr "キャンセル"
+
+#: src/features/skill-review.ts:280
+msgid "Check for updates"
+msgstr "更新を確認"
 
 #: src/features/code-repair.ts:974
 #: src/features/code-repair.ts:976
@@ -202,7 +219,7 @@ msgstr "構文を確認"
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "整形済みスレッドをクリップボードにコピーしました（{kb} KB）"
 
-#: src/features/palette.ts:1246
+#: src/features/palette.ts:1261
 msgid "Clear"
 msgstr "クリア"
 
@@ -223,7 +240,7 @@ msgstr "キャッシュしたスレッドを削除"
 msgid "Clear everything"
 msgstr "すべて消去"
 
-#: src/features/palette.ts:290
+#: src/features/palette.ts:292
 msgid "Clear search"
 msgstr "検索をクリア"
 
@@ -237,13 +254,17 @@ msgstr "{0} 件のストレージエントリを消去しました"
 msgid "Cleared ✓"
 msgstr "削除しました ✓"
 
-#: src/features/palette.ts:993
+#: src/features/palette.ts:1008
 msgid "Click again to delete permanently"
 msgstr "もう一度クリックすると完全に削除します"
 
 #: src/features/thread-tools.ts:322
 msgid "Clipboard write blocked"
 msgstr "クリップボードへの書き込みがブロックされました"
+
+#: src/features/skill-review.ts:305
+msgid "Close"
+msgstr "閉じる"
 
 #: src/options.ts:50
 msgid "Code repair"
@@ -254,15 +275,15 @@ msgstr "コード修復"
 msgid "Command palette"
 msgstr "コマンドパレット"
 
-#: src/features/palette.ts:999
+#: src/features/palette.ts:1014
 msgid "Confirm?"
 msgstr "確認しますか？"
 
-#: src/features/palette.ts:660
+#: src/features/palette.ts:662
 msgid "Connect a local project folder to browse, pack & save files—zero server required."
 msgstr "ローカルフォルダを接続して閲覧・パック・保存（サーバー不要）。"
 
-#: src/fs-host/main.ts:270
+#: src/fs-host/main.ts:272
 msgid "Connect a project folder"
 msgstr "プロジェクトフォルダを接続"
 
@@ -275,12 +296,12 @@ msgid "Connect any local folder directly in Chrome—no terminal or background s
 msgstr "Chrome から直接ローカルフォルダを接続（ターミナルや常駐サーバー不要）。コードベースのパックや AI コードブロックの直接保存が可能です。"
 
 #. placeholder {0}: h.name
-#: src/features/palette.ts:687
+#: src/features/palette.ts:689
 msgid "Connected folder: {0}"
 msgstr "接続されたフォルダー: {0}"
 
 #: src/features/onboarding.ts:262
-#: src/features/palette.ts:587
+#: src/features/palette.ts:589
 msgid "Connected folder: {folderName}"
 msgstr "接続中のフォルダ: {folderName}"
 
@@ -289,7 +310,7 @@ msgid "Connected folder: {localFolderRoot}"
 msgstr "接続フォルダ: {localFolderRoot}"
 
 #. placeholder {0}: result.name ?? ''
-#: src/fs-host/main.ts:303
+#: src/fs-host/main.ts:305
 msgid "Connected: {0} — you can close this window."
 msgstr "接続済み: {0} — このウィンドウを閉じられます。"
 
@@ -314,7 +335,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "会話をエクスポートしました（{kb} KB）"
 
 #: src/features/code-highlight.ts:587
-#: src/features/palette.ts:255
+#: src/features/palette.ts:257
 #: src/popup.ts:458
 msgid "Copied"
 msgstr "コピー済み"
@@ -338,13 +359,13 @@ msgstr "未検証の構文のままコピーしました（{errLine}行目）"
 
 #: src/features/code-highlight.ts:584
 #: src/features/code-highlight.ts:589
-#: src/features/palette.ts:245
+#: src/features/palette.ts:247
 #: src/popup.ts:217
 #: src/popup.ts:460
 msgid "Copy"
 msgstr "コピー"
 
-#: src/features/palette.ts:242
+#: src/features/palette.ts:244
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "整形済み Markdown スレッドをコピー"
 
@@ -364,7 +385,7 @@ msgstr "明確なトレードオフとデータフローを備えた実用的で
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
 msgstr "修復デバッグバンドルをダウンロード（メタデータ + 前後のHTML）"
 
-#: src/features/palette.ts:1149
+#: src/features/palette.ts:1164
 msgid "Empty folder or no matching files."
 msgstr "空のフォルダか一致するファイルがありません。"
 
@@ -376,7 +397,7 @@ msgstr "必要なその瞬間まで作業の邪魔をしないよう設計され
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "調整できる Vexel のすべての動作と、ワンクリックで戻せる既定値。"
 
-#: src/features/palette.ts:161
+#: src/features/palette.ts:163
 msgid "Export .md"
 msgstr ".md 出力"
 
@@ -394,7 +415,7 @@ msgstr "マスクしてエクスポート: {0}"
 msgid "Export settings"
 msgstr "設定をエクスポート"
 
-#: src/features/palette.ts:1625
+#: src/features/palette.ts:1714
 msgid "Exported"
 msgstr "出力完了"
 
@@ -408,20 +429,33 @@ msgstr "ファイルの書き込みに失敗しました"
 msgid "Features"
 msgstr "機能"
 
+#: src/features/palette.ts:1448
+msgid "Fetching {instName} ({instRepo})..."
+msgstr "{instName}（{instRepo}）を取得中…"
+
+#: src/features/palette.ts:1447
+msgid "Fetching {instName} (pinned commit)..."
+msgstr "{instName}（ピン留めされたコミット）を取得中…"
+
 #: src/features/code-save.ts:693
 msgid "File exists — review the diff, then overwrite:"
 msgstr "ファイルが存在します — 差分を確認してから上書きしてください："
 
-#: src/features/palette.ts:152
+#: src/features/palette.ts:154
 #: src/popup.ts:223
 msgid "Files"
 msgstr "ファイル"
 
-#: src/features/palette.ts:749
+#. placeholder {0}: model.files.length
+#: src/features/skill-review.ts:217
+msgid "Files ({0})"
+msgstr "ファイル（{0}）"
+
+#: src/features/palette.ts:751
 msgid "Filter skills..."
 msgstr "スキルを絞り込み..."
 
-#: src/features/palette.ts:753
+#: src/features/palette.ts:755
 msgid "Filter this folder or search files..."
 msgstr "フォルダ内を絞り込み、またはファイルを検索..."
 
@@ -431,7 +465,7 @@ msgid "First-run onboarding"
 msgstr "初回オンボーディング"
 
 #: src/features/code-save.ts:509
-#: src/features/palette.ts:696
+#: src/features/palette.ts:698
 msgid "Folder"
 msgstr "フォルダ"
 
@@ -468,7 +502,7 @@ msgstr "コードブロックにホバーして保存"
 msgid "Import settings"
 msgstr "設定をインポート"
 
-#: src/features/palette.ts:1276
+#: src/features/palette.ts:1291
 msgid "Inject staged + unstaged repository changes"
 msgstr "ステージ済みおよび未ステージの Git 変更を挿入"
 
@@ -484,29 +518,34 @@ msgstr "入力"
 msgid "Insert prompt skill"
 msgstr "プロンプトスキルを挿入"
 
-#: src/features/palette.ts:1127
+#: src/features/palette.ts:1142
 msgid "Install"
 msgstr "インストール"
 
-#: src/features/palette.ts:1401
-#: src/features/palette.ts:1402
+#: src/features/palette.ts:1457
+#: src/features/palette.ts:1458
+msgid "install error"
+msgstr "インストールエラー"
+
+#: src/features/palette.ts:1459
+#: src/features/palette.ts:1460
 msgid "Install failed: {errMsg}"
 msgstr "インストール失敗: {errMsg}"
 
 #: src/features/palette.ts:1390
-msgid "Installing {instName} ({instRepo})..."
-msgstr "{instName}（{instRepo}）をインストール中..."
+#~ msgid "Installing {instName} ({instRepo})..."
+#~ msgstr "{instName}（{instRepo}）をインストール中..."
 
 #: src/features/palette.ts:1389
-msgid "Installing {instName} via npx..."
-msgstr "npx で {instName} をインストール中..."
+#~ msgid "Installing {instName} via npx..."
+#~ msgstr "npx で {instName} をインストール中..."
 
 #: src/options.ts:62
 #: src/popup.ts:303
 msgid "Instant preview cache"
 msgstr "インスタントプレビューのキャッシュ"
 
-#: src/features/palette.ts:170
+#: src/features/palette.ts:172
 msgid "Interactive welcome tour & local folder setup"
 msgstr "インタラクティブガイドとローカルフォルダ設定"
 
@@ -557,16 +596,16 @@ msgstr "旧トークンでペアリング済み — 更新するには再ペア�
 msgid "line {0}:{1}"
 msgstr "{0} 行 {1} 文字目"
 
-#: src/features/palette.ts:754
+#: src/features/palette.ts:756
 msgid "Loading files..."
 msgstr "ファイルを読み込み中..."
 
-#: src/features/palette.ts:626
-#: src/features/palette.ts:959
+#: src/features/palette.ts:628
+#: src/features/palette.ts:961
 msgid "Loading skills..."
 msgstr "スキルを読み込み中..."
 
-#: src/features/palette.ts:1122
+#: src/features/palette.ts:1137
 msgid "Loading..."
 msgstr "読み込み中..."
 
@@ -574,7 +613,7 @@ msgstr "読み込み中..."
 msgid "Local Bridge Connected"
 msgstr "ローカルブリッジ接続済み"
 
-#: src/features/palette.ts:630
+#: src/features/palette.ts:632
 msgid "Local bridge unreachable (127.0.0.1:49152)"
 msgstr "ローカルブリッジに接続できません (127.0.0.1:49152)"
 
@@ -586,7 +625,7 @@ msgstr "ローカルフォルダ接続済み"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "データフロー、状態境界、ボトルネックを分かりやすい構造図に整理します。"
 
-#: src/features/palette.ts:317
+#: src/features/palette.ts:319
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "移動: 矢印キー | 挿入: Enter | 上位フォルダ: 左矢印"
 
@@ -615,28 +654,28 @@ msgstr "変更なし"
 msgid "No conversation turns found"
 msgstr "会話ターンが見つかりません"
 
-#: src/features/palette.ts:1436
+#: src/features/palette.ts:1525
 msgid "No git repository found here"
 msgstr "Git リポジトリが見つかりません"
 
-#: src/features/palette.ts:927
+#: src/features/palette.ts:929
 msgid "No matching references."
 msgstr "一致する参照がありません。"
 
-#: src/features/palette.ts:965
+#: src/features/palette.ts:967
 msgid "No matching skills."
 msgstr "一致するスキルがありません。"
 
 #: src/features/palette.ts:1399
 #: src/features/palette.ts:1400
-msgid "npx error"
-msgstr "npx エラー"
+#~ msgid "npx error"
+#~ msgstr "npx エラー"
 
 #: src/popup.ts:219
 msgid "Open Google AI Mode"
 msgstr "Google AI モードを開く"
 
-#: src/features/palette.ts:669
+#: src/features/palette.ts:671
 msgid "Open Local Folder"
 msgstr "ローカルフォルダを開く"
 
@@ -651,15 +690,15 @@ msgstr "低速な SQL クエリ、複合インデックス、実行計画を最�
 msgid "Overwrite"
 msgstr "上書き"
 
-#: src/features/palette.ts:1178
+#: src/features/palette.ts:1193
 msgid "Pack"
 msgstr "パック"
 
-#: src/features/palette.ts:1187
+#: src/features/palette.ts:1202
 msgid "Packing {dirName}/..."
 msgstr "{dirName}/ をパック中..."
 
-#: src/features/palette.ts:1430
+#: src/features/palette.ts:1519
 msgid "Packing Git diff..."
 msgstr "Git diff をパック中..."
 
@@ -680,12 +719,12 @@ msgstr "ペーストの取り込み"
 msgid "Paste kept as text — attachment failed"
 msgstr "テキストとして貼り付けました — 添付に失敗"
 
-#: src/fs-host/main.ts:313
-#: src/fs-host/main.ts:320
+#: src/fs-host/main.ts:315
+#: src/fs-host/main.ts:322
 msgid "Pick failed — try again."
 msgstr "選択に失敗しました — もう一度お試しください。"
 
-#: src/fs-host/main.ts:276
+#: src/fs-host/main.ts:278
 msgid "Pick folder"
 msgstr "フォルダを選択"
 
@@ -703,7 +742,7 @@ msgstr "機密情報の可能性を検出"
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:184
-#: src/features/palette.ts:232
+#: src/features/palette.ts:234
 msgid "Possible secrets detected: {0}"
 msgstr "機密情報の可能性を検出: {0}"
 
@@ -714,6 +753,18 @@ msgstr "前のエラー"
 #: src/options.ts:36
 msgid "Privacy"
 msgstr "プライバシー"
+
+#: src/features/palette.ts:996
+msgid "quarantine"
+msgstr "隔離中"
+
+#: src/features/palette.ts:999
+msgid "Quarantined — select to review"
+msgstr "隔離中 — 選択してレビュー"
+
+#: src/features/skill-review.ts:178
+msgid "Quarantined — this skill cannot be injected into prompts until you review it."
+msgstr "隔離中 — レビューするまでこのスキルはプロンプトに注入されません。"
 
 #: src/features/code-repair.ts:996
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
@@ -732,34 +783,38 @@ msgstr "最近のファイルのキャッシュ"
 msgid "Recent:"
 msgstr "最近:"
 
-#: src/features/palette.ts:1242
+#: src/features/palette.ts:1257
 msgid "Recently Used"
 msgstr "最近使用した項目"
 
-#: src/features/palette.ts:1175
+#: src/features/palette.ts:1190
 msgid "Recursively pack non-gitignored files into context"
 msgstr "gitignore 対象外のファイルを再帰的にコンテキストへパック"
 
 #. placeholder {0}: ref.relPath
-#: src/features/palette.ts:1373
+#: src/features/palette.ts:1431
 msgid "Reference \"{0}\" added"
 msgstr "参照「{0}」を追加しました"
 
-#: src/features/palette.ts:1032
-#: src/features/palette.ts:1033
+#: src/features/skill-review.ts:304
+msgid "Reject & remove"
+msgstr "却下して削除"
+
+#: src/features/palette.ts:1047
+#: src/features/palette.ts:1048
 msgid "remove error"
 msgstr "削除エラー"
 
-#: src/features/palette.ts:1034
-#: src/features/palette.ts:1035
+#: src/features/palette.ts:1049
+#: src/features/palette.ts:1050
 msgid "Remove failed: {errMsg}"
 msgstr "削除に失敗しました: {errMsg}"
 
-#: src/features/palette.ts:1023
+#: src/features/palette.ts:1038
 msgid "Removing {removingName}..."
 msgstr "{removingName} を削除中..."
 
-#: src/features/palette.ts:997
+#: src/features/palette.ts:1012
 msgid "Removing..."
 msgstr "削除中..."
 
@@ -796,6 +851,15 @@ msgstr "すべてリセット"
 #: src/options.ts:48
 msgid "Respect ignore rules"
 msgstr "無視ルールを尊重"
+
+#: src/features/palette.ts:1406
+msgid "Review failed"
+msgstr "レビューに失敗しました"
+
+#. placeholder {0}: model.name
+#: src/features/skill-review.ts:162
+msgid "Review skill \"{0}\""
+msgstr "スキル「{0}」をレビュー"
 
 #: src/features/code-save.ts:382
 #: src/features/code-save.ts:826
@@ -858,7 +922,7 @@ msgstr "ローカルに保存しました: {relPath}（{localBytes} B）"
 msgid "Saving..."
 msgstr "保存中..."
 
-#: src/features/palette.ts:285
+#: src/features/palette.ts:287
 msgid "Search a skill or file..."
 msgstr "スキルまたはファイルを検索..."
 
@@ -866,13 +930,13 @@ msgstr "スキルまたはファイルを検索..."
 msgid "Search settings"
 msgstr "設定を検索"
 
-#: src/features/palette.ts:1087
+#: src/features/palette.ts:1102
 msgid "Searching skills.sh..."
 msgstr "skills.sh を検索中..."
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:173
-#: src/features/palette.ts:226
+#: src/features/palette.ts:228
 msgid "Send blocked — possible secrets: {0}"
 msgstr "送信をブロック — 機密情報の可能性: {0}"
 
@@ -892,12 +956,25 @@ msgstr "設定をインポートしました"
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "振る舞いを変えずに複雑な関数をクリーンでテストしやすいモジュールへリファクタリングします。"
 
-#: src/features/palette.ts:1420
+#. placeholder {0}: model.name
+#: src/features/palette.ts:1412
+msgid "Skill \"{0}\" rejected and moved to trash"
+msgstr "スキル「{0}」を却下してゴミ箱へ移動しました"
+
+#: src/features/palette.ts:1509
 msgid "Skill \"{addedSkill}\" added"
 msgstr "スキル「{addedSkill}」を追加しました"
 
-#: src/features/palette.ts:148
-#: src/features/palette.ts:276
+#: src/features/palette.ts:1469
+msgid "Skill \"{doneName}\" installed — review it to enable"
+msgstr "スキル「{doneName}」をインストールしました — レビューして有効化してください"
+
+#: src/features/palette.ts:1398
+msgid "Skill updated — quarantined until re-review"
+msgstr "スキルを更新しました — 再レビューまで隔離されます"
+
+#: src/features/palette.ts:150
+#: src/features/palette.ts:278
 #: src/popup.ts:221
 msgid "Skills"
 msgstr "スキル"
@@ -930,7 +1007,7 @@ msgstr "ステップ 3 / 3 · フロー＆スピード"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "ストレージを利用できません — 何も消去されていません"
 
-#: src/features/palette.ts:567
+#: src/features/palette.ts:569
 msgid "Switch folder"
 msgstr "フォルダを切り替え"
 
@@ -946,7 +1023,7 @@ msgstr "推測に頼らずスタックトレース・ログ・コードから根
 msgid "Theme"
 msgstr "テーマ"
 
-#: src/fs-host/main.ts:310
+#: src/fs-host/main.ts:312
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "このブラウザには File System Access API がありません — 代わりにペアリング済みのブリッジを使用してください。"
 
@@ -971,6 +1048,14 @@ msgstr "トリガー文字"
 msgid "Trigger mode"
 msgstr "トリガーモード"
 
+#: src/features/skill-review.ts:303
+msgid "Trust & enable"
+msgstr "信頼して有効化"
+
+#: src/features/skill-review.ts:179
+msgid "Trusted — reviewed by you on this device."
+msgstr "信頼済み — このデバイスであなたがレビューしました。"
+
 #: src/features/onboarding.ts:207
 msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 msgstr "繰り返しのエンジニアリングプロンプトをワンキーのスラッシュコマンドに変換（設定不要ですぐに利用可能）。"
@@ -987,27 +1072,32 @@ msgstr "Google AI モードで @ を入力してローカルフォルダを選�
 msgid "Type / anywhere to summon reusable skills"
 msgstr "どこでも / を入力して再利用可能なスキルを呼び出し"
 
-#: src/features/palette.ts:1206
+#: src/features/palette.ts:1221
 msgid "Unable to pack folder"
 msgstr "フォルダをパックできませんでした"
 
-#: src/features/palette.ts:1475
+#: src/features/palette.ts:1564
 msgid "Unable to read {failedPath}"
 msgstr "{failedPath} を読み込めませんでした"
 
-#: src/features/palette.ts:993
+#: src/features/palette.ts:1008
 msgid "Uninstall skill"
 msgstr "スキルをアンインストール"
 
-#: src/fs-host/main.ts:250
+#: src/features/skill-review.ts:244
+#: src/features/skill-review.ts:293
+msgid "Update diff (pinned → latest)"
+msgstr "更新差分（ピン留め → 最新）"
+
+#: src/fs-host/main.ts:252
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — フォルダを接続"
 
-#: src/features/palette.ts:103
+#: src/features/palette.ts:105
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — スキル (/) & ファイル (@)"
 
-#: src/fs-host/main.ts:272
+#: src/fs-host/main.ts:274
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel は添付したファイルを読み取り、保存したファイルを書き込みます — ここで選択したフォルダ内のみです。フォルダは拡張機能自身が記憶し、Web ページが記憶することはありません。"
 
@@ -1031,6 +1121,16 @@ msgstr "仮想化"
 msgid "Virtualize long threads"
 msgstr "長いスレッドを仮想化"
 
+#. placeholder {0}: model.warnings.length
+#: src/features/skill-review.ts:188
+msgid "Warnings ({0}, {criticals} critical)"
+msgstr "警告（{0}、うち {criticals} 件が重大）"
+
+#. placeholder {0}: model.warnings.length
+#: src/features/skill-review.ts:189
+msgid "Warnings ({0})"
+msgstr "警告（{0}）"
+
 #: src/features/onboarding.ts:68
 #: src/features/onboarding.ts:80
 msgid "Welcome to Vexel"
@@ -1044,7 +1144,7 @@ msgstr "Vexel へようこそ"
 msgid "Wrong pairing code — check the bridge window"
 msgstr "ペアリングコードが正しくありません — ブリッジの画面を確認してください"
 
-#: src/features/palette.ts:693
+#: src/features/palette.ts:695
 msgid "Zero-server mode"
 msgstr "ゼロサーバーモード"
 
