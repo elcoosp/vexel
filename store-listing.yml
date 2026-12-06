@@ -77,12 +77,16 @@ storeListing:
 
         ────────────────────────────────────────
 
-        ✓ Zero analytics, zero tracking, zero external servers.
+        # BEGIN GENERATED: privacy-inventory
+        PRIVACY BY DESIGN (generated from docs/privacy/inventory.yml)
 
-        ✓ All preferences and directory handles stay strictly on your machine.
-
-        ✓ Optional bridge communication is bound exclusively to 127.0.0.1 with
-        token authentication.
+        - Zero analytics, zero tracking, zero external servers, zero telemetry.
+        - 11 documented storage entries, every one inventoried and enforced by test.
+        - The opt-in answer cache is encrypted at rest (AES-GCM); its key is non-extractable and never leaves your device.
+        - Every stored key is erasable: granular popup controls and "Clear all Vexel data" (leaves zero keys).
+        - Optional bridge communication is bound exclusively to 127.0.0.1 with HMAC request signing.
+        - Full data-flow diagram and inventory: PRIVACY.md in the repository.
+        # END GENERATED: privacy-inventory
     fr:
       title: Vexel — Workspace local pour Google AI Mode
       summary: 'Transformez Google AI Mode en workspace local : commandes /, fichiers
