@@ -712,6 +712,35 @@ function secretsAllowHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandl
   }
 }
 
+/**
+ * M20 (milestones/M20.md): the Forget-everything flow's bridge half. The
+ * extension's "Clear all Vexel data" asks the paired bridge to purge ITS
+ * user data too — the per-workspace write journal rings (previous file
+ * contents kept for undo) and the runtime secret-scan allowlist. v2-only:
+ * the legacy window does not grow new surface.
+ */
+function privacyForgetHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      await ctx.jsonBody(4 * 1024)
+      const purged: string[] = []
+      for (const ws of deps.workspaces) {
+        try {
+          await deps.pipeline.purgeJournal(ws.path)
+          purged.push(ws.id)
+        } catch {
+          // A journal that cannot be removed (locked file, permissions) is
+          // reported, not fatal — the extension-side wipe still completes.
+        }
+      }
+      deps.secrets.resetAllowlist()
+      return ok({ ok: true, journalsPurged: purged, allowlistCleared: true })
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // The route table — the single source for dispatch and for docs generation.
 // ---------------------------------------------------------------------------
@@ -859,6 +888,18 @@ const ROUTE_DEFS: RouteDefSpec[] = [
       since: 'v0.5.0',
     },
     make: (deps, mode) => secretsAllowHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/privacy/forget',
+      summary:
+        'Purge bridge-side user data (M20: write journal rings + secret allowlist) for the Forget-everything flow',
+      auth: 'credentialed',
+      maxBodyBytes: 4 * 1024,
+      since: 'v0.5.0',
+    },
+    make: (deps, mode) => privacyForgetHandler(deps, mode),
   },
   {
     descriptor: {
