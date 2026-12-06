@@ -17,7 +17,7 @@
 import http from 'node:http'
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { ALLOWED_CODE_EXT } from '@vexel/core'
+import { ALLOWED_CODE_EXT, type WorkspaceRecord } from '@vexel/core'
 import { formatCodeWithNativeTool } from '../formatter.ts'
 import {
   bridgeVersion,
@@ -34,6 +34,8 @@ import { installRemoteSkill, removeLocalSkill, searchRemoteSkills } from '../ski
 import { sanitizeErrorText } from '../security.ts'
 import { BridgeError } from './errors.ts'
 import type { PairingManager } from './pairing.ts'
+import type { FsGuard, GuardResult } from './workspaces.ts'
+import { atomicWriteFile, WriteJournal, type WritePipeline } from './write-pipeline.ts'
 
 export interface RouteDescriptor {
   method: 'GET' | 'POST'
@@ -75,6 +77,30 @@ export interface RouteDeps {
   sanitizeRoots: readonly string[]
   /** M15: pairing state (keys, sessions, rotation). */
   pairing: PairingManager
+  /** M16: workspace confinement guard + registered workspace list. */
+  guard: FsGuard
+  workspaces: readonly WorkspaceRecord[]
+  /** M17: the safe write pipeline (plan → confirm → undo). */
+  pipeline: WritePipeline
+}
+
+/**
+ * M16: the workspace selector — `?ws=` on GET routes, a `ws` body field on
+ * POST routes. Empty selects the first registered workspace, so the
+ * single-root servers keep answering exactly like before.
+ */
+function wsFromQuery(url: URL): string {
+  return url.searchParams.get('ws') ?? ''
+}
+
+function wsFromBody(body: Record<string, unknown>): string {
+  return typeof body.ws === 'string' ? body.ws : ''
+}
+
+/** A guard denial (unknown workspace, symlink escape, platform or policy) → 403 E_DENIED. */
+function deniedGuard(res: GuardResult): BridgeError {
+  if (res.ok) throw new Error('deniedGuard called on an ok resolution')
+  return new BridgeError('E_DENIED', 403, res.detail)
 }
 
 function ok(json: unknown): RouteResult {
@@ -183,6 +209,25 @@ function browseHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
     try {
       const dirParam = ctx.url.searchParams.get('dir') || ''
       const q = (ctx.url.searchParams.get('q') || '').toLowerCase().trim()
+      if (mode === 'v2') {
+        // M16: workspace-scoped resolution (unknown ws → 403 E_DENIED).
+        const resolved = await deps.guard.resolve(wsFromQuery(ctx.url), dirParam, 'dir')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        const wsRoot = resolved.workspace.path
+        const relDir = path.relative(wsRoot, resolved.abs)
+        const page = q
+          ? await searchEntries(resolved.abs, wsRoot, q, {
+              isAborted: () => isClientGone() || ctx.signal.aborted,
+            })
+          : await listDirectoryEntries(resolved.abs, wsRoot)
+        if (isClientGone()) return { status: 200, json: {}, abandoned: true }
+        return ok({
+          rootLabel: resolved.workspace.name,
+          dir: relDir,
+          entries: page.entries,
+          truncated: page.truncated,
+        })
+      }
       const resolved = await resolveWorkspacePath(deps.rootReal, dirParam, 'dir')
       if (!resolved.ok) throw deniedPath(resolved.code)
       const relDir = path.relative(deps.rootReal, resolved.abs)
@@ -203,7 +248,8 @@ function browseHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
       const code = (err as NodeJS.ErrnoException)?.code
       if (code === 'ENOENT' || code === 'ENOTDIR') {
         return ok({
-          rootLabel: path.basename(deps.rootReal),
+          rootLabel:
+            mode === 'v2' ? (deps.workspaces[0]?.name ?? '') : path.basename(deps.rootReal),
           dir: '',
           entries: [],
           truncated: false,
@@ -219,6 +265,35 @@ function fileReadHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
   return async (ctx) => {
     try {
       const relPath = ctx.url.searchParams.get('path') || ''
+      if (mode === 'v2') {
+        // M16: workspace-scoped resolution (unknown ws → 403 E_DENIED).
+        const resolved = await deps.guard.resolve(wsFromQuery(ctx.url), relPath, 'read')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        if (resolved.abs === resolved.workspace.path) {
+          throw new BridgeError('E_DENIED', 403, 'Path traversal forbidden', 'E_PATH')
+        }
+        // SEC-06: read allowlist by extension (shared with browse).
+        const ext = path.extname(resolved.abs).toLowerCase()
+        if (!ALLOWED_CODE_EXT.has(ext)) {
+          throw new BridgeError(
+            'E_DENIED',
+            403,
+            'File extension is not readable by the bridge',
+            'E_PATH'
+          )
+        }
+        const stat = await fs.stat(resolved.abs)
+        if (stat.size > 512 * 1024) {
+          throw new BridgeError('E_TOO_LARGE', 413, 'File too large (> 512 KB)')
+        }
+        const content = await fs.readFile(resolved.abs, 'utf8')
+        return ok({
+          relPath,
+          name: path.basename(resolved.abs),
+          content,
+          length: content.length,
+        })
+      }
       const resolved = await resolveWorkspacePath(deps.rootReal, relPath, 'read')
       if (!resolved.ok) throw deniedPath(resolved.code)
       if (resolved.abs === deps.rootReal) {
@@ -271,6 +346,39 @@ function fileWriteHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler 
       // SEC-06/SEC-11: the shared write-deny policy from @vexel/core runs
       // BEFORE the shape checks so denied locations answer the deny code
       // even when their name lacks an extension (e.g. .git/hooks/pre-commit).
+      if (mode === 'v2') {
+        // M17: the safe write pipeline — deny / needs-confirm (diff +
+        // planId, file untouched) / allow (atomic write + journal).
+        const outcome = await deps.pipeline.plan(wsFromBody(body), relPath, content)
+        if (outcome.verdict === 'deny') {
+          throw new BridgeError('E_DENIED', 403, outcome.reasons.join('; '))
+        }
+        if (outcome.verdict === 'needs-confirm') {
+          const invalid = invalidWriteRelPath(relPath)
+          if (invalid) throw invalid
+          return ok({
+            status: 'needs-confirm',
+            planId: outcome.planId,
+            relPath: outcome.relPath,
+            mode: outcome.mode,
+            diff: outcome.diff,
+            bytes: outcome.bytes,
+          })
+        }
+        const invalid = invalidWriteRelPath(relPath)
+        if (invalid) {
+          // The create already landed; roll it back with its own journal
+          // entry so a 400 never leaves a half-accepted write behind.
+          await deps.pipeline.undo(wsFromBody(body), outcome.journalId)
+          throw invalid
+        }
+        return ok({
+          ok: true,
+          relPath: outcome.relPath,
+          bytes: outcome.bytes,
+          journalId: outcome.journalId,
+        })
+      }
       const resolved = await resolveWorkspacePath(deps.rootReal, relPath, 'write')
       if (!resolved.ok) throw deniedPath(resolved.code)
       if (resolved.abs === deps.rootReal) {
@@ -284,8 +392,26 @@ function fileWriteHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler 
           'E_BAD_REQUEST'
         )
       }
-      await fs.mkdir(path.dirname(resolved.abs), { recursive: true })
-      await fs.writeFile(resolved.abs, content, 'utf8')
+      // M17: the legacy alias writes through the SAME atomic machinery
+      // (temp + fsync + rename, journaled for undo) — the wire shape stays
+      // byte-identical to the pre-M17 server.
+      const beforeBuf: Buffer | null = await fs.readFile(resolved.abs).catch(() => null)
+      const journal = new WriteJournal({
+        dir: path.join(deps.rootReal, '.vexel', 'journal'),
+        root: deps.rootReal,
+      })
+      const rec = await journal.record({
+        relPath,
+        before:
+          beforeBuf === null ? null : { data: beforeBuf.toString('base64'), encoding: 'base64' },
+        after: content,
+      })
+      try {
+        await atomicWriteFile(resolved.abs, content)
+      } catch (err: unknown) {
+        await journal.undo(rec.id).catch(() => {})
+        throw err
+      }
       return ok({ ok: true, relPath, bytes: Buffer.byteLength(content, 'utf8') })
     } catch (err: unknown) {
       return failure(err, deps, mode)
@@ -293,10 +419,38 @@ function fileWriteHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler 
   }
 }
 
+/** The bridge wire rule: saved files carry an extension (400 E_INVALID otherwise). */
+function invalidWriteRelPath(relPath: string): BridgeError | null {
+  if (!relPath || relPath.endsWith('/') || !path.extname(path.basename(relPath))) {
+    return new BridgeError(
+      'E_INVALID',
+      400,
+      'File path must include a file extension (e.g. .ts, .py)',
+      'E_BAD_REQUEST'
+    )
+  }
+  return null
+}
+
 function packHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
   return async (ctx) => {
     try {
       const relDir = ctx.url.searchParams.get('path') || ''
+      if (mode === 'v2') {
+        // M16: workspace-scoped resolution (unknown ws → 403 E_DENIED).
+        const resolved = await deps.guard.resolve(wsFromQuery(ctx.url), relDir, 'dir')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        if (resolved.abs === resolved.workspace.path) {
+          throw new BridgeError(
+            'E_DENIED',
+            403,
+            'Cannot pack the workspace root directly',
+            'E_PATH'
+          )
+        }
+        const packed = await packFolderContents(resolved.abs, relDir)
+        return ok({ ok: true, ...packed })
+      }
       const resolved = await resolveWorkspacePath(deps.rootReal, relDir, 'dir')
       if (!resolved.ok) throw deniedPath(resolved.code)
       if (resolved.abs === deps.rootReal) {
@@ -314,6 +468,13 @@ function gitDiffHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
   return async (ctx) => {
     try {
       const relDir = ctx.url.searchParams.get('dir') || ''
+      if (mode === 'v2') {
+        // M16: workspace-scoped resolution (unknown ws → 403 E_DENIED).
+        const resolved = await deps.guard.resolve(wsFromQuery(ctx.url), relDir, 'dir')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        const doc = await buildGitDiffDoc(resolved.abs, relDir)
+        return ok({ ok: true, ...doc })
+      }
       // SEC-08: a rejected directory is a 403, never a silent fallback to
       // the workspace root.
       const resolved = await resolveWorkspacePath(deps.rootReal, relDir, 'dir')
@@ -378,6 +539,54 @@ function authRotateHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler
       }
       const key = deps.pairing.rotateKey(ctx.verifiedKeyId)
       return ok({ ok: true, keyId: key.keyId, secret: key.secret, createdAt: key.createdAt })
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+/**
+ * M17: apply a previously planned overwrite (the drawer's Confirm).
+ * Unknown/expired plans answer 404 — a stale drawer must never re-apply.
+ */
+function writeConfirmHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody(16 * 1024)
+      const planId = typeof body.planId === 'string' ? body.planId.trim() : ''
+      const confirmed = await deps.pipeline.confirm(planId)
+      if (!confirmed.ok) {
+        return { status: 404, json: { error: 'E_NOT_FOUND', message: confirmed.reason } }
+      }
+      return ok({
+        ok: true,
+        relPath: confirmed.relPath,
+        bytes: confirmed.bytes,
+        journalId: confirmed.journalId,
+      })
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+/** M17: undo a journaled write (restore previous bytes / remove created file). */
+function undoHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody(16 * 1024)
+      const journalId = typeof body.journalId === 'string' ? body.journalId.trim() : ''
+      const ws = typeof body.ws === 'string' ? body.ws : ''
+      const undone = await deps.pipeline.undo(ws, journalId)
+      if (!undone.ok) {
+        return { status: 404, json: { error: 'E_NOT_FOUND', message: undone.reason } }
+      }
+      return ok({
+        ok: true,
+        relPath: undone.relPath,
+        restored: undone.restored,
+        journalId,
+      })
     } catch (err: unknown) {
       return failure(err, deps, mode)
     }
@@ -497,6 +706,28 @@ const ROUTE_DEFS: RouteDefSpec[] = [
     },
     legacyPath: '/write-file',
     make: (deps, mode) => fileWriteHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/fs/write/confirm',
+      summary: 'Apply a previously planned workspace write (needs-confirm plan id)',
+      auth: 'credentialed',
+      maxBodyBytes: 16 * 1024,
+      since: 'v0.5.0',
+    },
+    make: (deps, mode) => writeConfirmHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/fs/undo',
+      summary: 'Undo a journaled workspace write (restore previous bytes or remove a created file)',
+      auth: 'credentialed',
+      maxBodyBytes: 16 * 1024,
+      since: 'v0.5.0',
+    },
+    make: (deps, mode) => undoHandler(deps, mode),
   },
   {
     descriptor: {
