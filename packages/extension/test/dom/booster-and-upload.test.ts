@@ -70,7 +70,12 @@ describe('dom-booster & native file-upload edge cases (linkedom)', () => {
         (e as unknown as { dataTransfer?: { files?: File[] } }).dataTransfer?.files?.length || 0
       e.preventDefault()
     })
-    const attached = uploadAsTextFile('# Pack\n', prompt, (m) => toasts.push(m), 'pack.md')
+    const attached = uploadAsTextFile(
+      '# Pack\n',
+      prompt,
+      (input) => toasts.push(input.title),
+      'pack.md'
+    )
     expect(attached).toBe(true)
     expect(dropped).toBe(1)
     expect(toasts.at(-1)).toContain('pack.md')
