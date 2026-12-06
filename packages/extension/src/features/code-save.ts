@@ -1,4 +1,5 @@
-import { adoptVexelTheme } from '@vexel/ui'
+import { adoptVexelTheme, announce } from '@vexel/ui'
+import type { VxButtonElement, VxChipElement, VxInputElement, VxPopoverElement } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
@@ -7,7 +8,6 @@ import { rpc } from '@vexel/protocol'
 import { browseLocalFs, writeLocalFsFile } from './local-fs'
 import { animate } from './waapi'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
-import { UI_COLORS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 import { loadRecentFiles, initRecentFilesCache } from './palette-files'
 import type { BrowseEntry } from './palette-ui'
 
@@ -158,6 +158,9 @@ export function initCodeSave(showToast: ToastFn): () => void {
 
     const lang = detectLanguage(container, codeEl, header)
 
+    // M30: the trigger is the shared vx-button primitive (token styling,
+    // focus ring, disabled choreography); the surface keeps only the
+    // hover-reveal placement wrapper.
     const triggerHost = document.createElement('span')
     triggerHost.setAttribute('data-vexel-ui', 'true')
     Object.assign(triggerHost.style, {
@@ -170,77 +173,27 @@ export function initCodeSave(showToast: ToastFn): () => void {
     const triggerShadow = triggerHost.attachShadow({ mode: 'open' })
     adoptVexelTheme(triggerShadow)
 
-    const triggerBtn = document.createElement('button')
-    triggerBtn.type = 'button'
-    triggerBtn.setAttribute('data-vexel-ui', 'true')
-    triggerBtn.title = t`Save code block to local file via Vexel Bridge`
-
+    const triggerBtn = document.createElement('vx-button') as HTMLElement & VxButtonElement
+    triggerBtn.setAttribute('size', 'sm')
+    triggerBtn.setAttribute('variant', 'soft')
+    triggerBtn.setAttribute('aria-label', t`Save code block to local file via Vexel Bridge`)
     const iconWrap = document.createElement('span')
     iconWrap.style.display = 'inline-flex'
     iconWrap.style.alignItems = 'center'
     iconWrap.appendChild(createLucideIcon('download', 12, 'currentColor'))
-
     const labelSpan = document.createElement('span')
     labelSpan.textContent = t`Save to file`
-
     triggerBtn.append(iconWrap, labelSpan)
-    Object.assign(triggerBtn.style, {
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: '6px',
-      height: '28px',
-      padding: '0 11px 0 9px',
-      borderRadius: '999px',
-      border: '1px solid #e1e3e6',
-      backgroundColor: '#f8f9fa',
-      color: '#3c4043',
-      fontFamily: '"Google Sans", -apple-system, BlinkMacSystemFont, "Inter", sans-serif',
-      fontSize: '12px',
-      fontWeight: '500',
-      letterSpacing: '-0.01em',
-      lineHeight: '1',
-      cursor: 'pointer',
-      userSelect: 'none',
-      boxShadow: UI_SHADOWS.subtle,
-      transition:
-        'background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease',
-    })
     triggerShadow.appendChild(triggerBtn)
 
-    let drawerEl: HTMLDivElement | null = null
+    let drawerEl: (HTMLElement & VxPopoverElement) | null = null
     let isOpen = false
     let cleanupListeners: (() => void) | null = null
-
-    const setTriggerActiveStyle = (active: boolean) => {
-      if (active) {
-        triggerBtn.style.backgroundColor = '#e8f0fe'
-        triggerBtn.style.borderColor = '#a8c7fa'
-        triggerBtn.style.color = '#1967d2'
-        triggerBtn.style.boxShadow = '0 2px 6px rgba(26, 115, 232, 0.14)'
-      } else {
-        triggerBtn.style.backgroundColor = '#f8f9fa'
-        triggerBtn.style.borderColor = '#e1e3e6'
-        triggerBtn.style.color = '#3c4043'
-        triggerBtn.style.boxShadow = '0 1px 2px rgba(60, 64, 67, 0.05)'
-      }
-    }
-
-    triggerBtn.addEventListener('mouseenter', () => {
-      if (isOpen) return
-      triggerBtn.style.backgroundColor = '#f1f3f4'
-      triggerBtn.style.borderColor = '#c6dafc'
-      triggerBtn.style.color = '#1a73e8'
-      triggerBtn.style.boxShadow = '0 2px 6px rgba(26, 115, 232, 0.12)'
-    })
-
-    triggerBtn.addEventListener('mouseleave', () => {
-      if (!isOpen) setTriggerActiveStyle(false)
-    })
 
     const closeDrawer = () => {
       if (!drawerEl || !isOpen) return
       isOpen = false
-      setTriggerActiveStyle(false)
+      drawerEl.removeAttribute('open')
       if (cleanupListeners) {
         cleanupListeners()
         cleanupListeners = null
@@ -265,7 +218,6 @@ export function initCodeSave(showToast: ToastFn): () => void {
       }
 
       isOpen = true
-      setTriggerActiveStyle(true)
 
       const recentFolders = getRecentFolderPaths()
       const currentCode = codeEl.textContent || ''
@@ -274,24 +226,15 @@ export function initCodeSave(showToast: ToastFn): () => void {
       const positionDrawer = () => {
         if (!drawerEl) return
         const boxRect = container.getBoundingClientRect()
-        const hdrRect = header.getBoundingClientRect()
         const availW = Math.max(280, Math.min(boxRect.width - 24, 560))
         const panelW = Math.min(availW, window.innerWidth - 24)
-        const rawLeft = boxRect.right - panelW - 12
-        const minLeft = Math.max(12, boxRect.left + 12)
-        const left = Math.max(minLeft, Math.min(rawLeft, window.innerWidth - panelW - 12))
-        const top = Math.max(12, Math.min(hdrRect.bottom + 10, window.innerHeight - 180))
-
+        // The engine handles flip/shift/size + viewport clamping (M30);
+        // the surface only pins its width to the code card.
         drawerEl.style.width = panelW + 'px'
-        drawerEl.style.left = left + 'px'
-        drawerEl.style.top = top + 'px'
-      }
-
-      const handleOutsideClick = (e: MouseEvent) => {
-        const t = e.target as Node | null
-        if (drawerEl && t && !drawerEl.contains(t) && !triggerBtn.contains(t)) {
-          closeDrawer()
-        }
+        drawerEl.anchorElement = header
+        drawerEl.setAttribute('placement', 'bottom-end')
+        drawerEl.setAttribute('offset', '10')
+        drawerEl.reposition()
       }
 
       let drawerPosRaf = 0
@@ -307,29 +250,19 @@ export function initCodeSave(showToast: ToastFn): () => void {
         if (drawerPosRaf) window.cancelAnimationFrame(drawerPosRaf)
         window.removeEventListener('scroll', schedulePositionDrawer, true)
         window.removeEventListener('resize', schedulePositionDrawer)
-        document.removeEventListener('mousedown', handleOutsideClick, true)
       }
 
-      drawerEl = document.createElement('div')
-      drawerEl.setAttribute('data-vexel-ui', 'true')
-      Object.assign(drawerEl.style, {
-        position: 'fixed',
-        zIndex: '2147483645',
-        margin: '0',
-        padding: '11px 12px',
-        borderRadius: UI_RADII.card,
-        backgroundColor: UI_COLORS.surface,
-        backdropFilter: 'blur(18px)',
-        border: `1px solid ${UI_COLORS.border}`,
-        boxShadow: UI_SHADOWS.floating,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '8px',
-        fontFamily: '"Google Sans", -apple-system, BlinkMacSystemFont, "Inter", sans-serif',
-        transformOrigin: 'top right',
-        opacity: '0',
-        boxSizing: 'border-box',
-      })
+      // M30: the drawer panel is the shared popover primitive — chrome,
+      // outside-click dismissal, Escape (via vx-close) and positioning ride
+      // the primitive and its engine.
+      const drawer = document.createElement('vx-popover') as HTMLElement & VxPopoverElement
+      drawerEl = drawer
+      drawer.setAttribute('placement', 'bottom-end')
+      drawer.setAttribute('offset', '10')
+      drawer.setAttribute('padding', '12')
+      drawer.anchorElement = header
+      drawer.style.position = 'fixed'
+      drawer.style.zIndex = '2147483645'
 
       const topRow = document.createElement('div')
       Object.assign(topRow.style, {
@@ -346,91 +279,31 @@ export function initCodeSave(showToast: ToastFn): () => void {
         display: 'flex',
         alignItems: 'center',
         gap: '7px',
-        padding: '6px 10px',
-        borderRadius: '10px',
-        backgroundColor: '#f8f9fa',
-        border: '1px solid #dadce0',
-        transition: 'border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease',
       })
       const folderGlyph = createLucideIcon('folder', 13, '#1a73e8')
-      const input = document.createElement('input')
-      input.type = 'text'
-      input.value = suggested
-      input.placeholder = t`folder/filename.ext`
-      Object.assign(input.style, {
-        flex: '1',
-        minWidth: '0',
-        border: 'none',
-        background: 'transparent',
-        color: '#1f1f1f',
-        fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-        fontSize: '12.5px',
-        fontWeight: '500',
-        outline: 'none',
-      })
-      input.addEventListener('focus', () => {
-        inputShell.style.backgroundColor = '#ffffff'
-        inputShell.style.borderColor = '#1a73e8'
-        inputShell.style.boxShadow = '0 0 0 3px rgba(26, 115, 232, 0.14)'
-      })
-      input.addEventListener('blur', () => {
-        inputShell.style.backgroundColor = '#f8f9fa'
-        inputShell.style.borderColor = '#dadce0'
-        inputShell.style.boxShadow = 'none'
-      })
-      inputShell.append(folderGlyph, input)
-      const saveBtn = document.createElement('button')
-      saveBtn.type = 'button'
+      // M30: the path field is the shared vx-input primitive (label wiring,
+      // focus ring, invalid state); the drawer drives the inner input for
+      // its rich keyboard flow (selection, Alt+N recents, slash semantics).
+      const vxInput = document.createElement('vx-input') as HTMLElement & VxInputElement
+      vxInput.setAttribute('value', suggested)
+      vxInput.setAttribute('placeholder', t`folder/filename.ext`)
+      vxInput.style.flex = '1'
+      vxInput.style.minWidth = '0'
+      // The inner input exists once the drawer connects (below) — the rich
+      // keyboard flow binds to it after the append.
+      let input: HTMLInputElement
+      inputShell.append(folderGlyph, vxInput)
+      const saveBtn = document.createElement('vx-button') as HTMLElement & VxButtonElement
+      saveBtn.setAttribute('variant', 'primary')
+      saveBtn.setAttribute('size', 'sm')
       saveBtn.textContent = t`Save`
-      Object.assign(saveBtn.style, {
-        height: '32px',
-        padding: '0 14px',
-        borderRadius: '999px',
-        border: 'none',
-        backgroundColor: '#1a73e8',
-        color: '#ffffff',
-        fontFamily: 'inherit',
-        fontSize: '12px',
-        fontWeight: '600',
-        cursor: 'pointer',
-        flexShrink: '0',
-        boxShadow: '0 1px 3px rgba(26, 115, 232, 0.28)',
-        transition: 'background-color 0.14s ease, transform 0.12s ease',
-      })
-      saveBtn.addEventListener('mouseenter', () => {
-        if (!saveBtn.disabled) saveBtn.style.backgroundColor = '#1557b0'
-      })
-      saveBtn.addEventListener('mouseleave', () => {
-        if (!saveBtn.disabled) saveBtn.style.backgroundColor = '#1a73e8'
-      })
-      const cancelBtn = document.createElement('button')
-      cancelBtn.type = 'button'
+      const cancelBtn = document.createElement('vx-button') as HTMLElement & VxButtonElement
+      cancelBtn.setAttribute('variant', 'secondary')
+      cancelBtn.setAttribute('size', 'sm')
       cancelBtn.textContent = t`Cancel`
-      Object.assign(cancelBtn.style, {
-        height: '32px',
-        padding: '0 11px',
-        borderRadius: '999px',
-        border: '1px solid #e0e0e0',
-        backgroundColor: '#ffffff',
-        color: '#5f6368',
-        fontFamily: 'inherit',
-        fontSize: '12px',
-        fontWeight: '500',
-        cursor: 'pointer',
-        flexShrink: '0',
-        transition: 'background-color 0.14s ease, color 0.14s ease',
-      })
-      cancelBtn.addEventListener('mouseenter', () => {
-        cancelBtn.style.backgroundColor = '#f1f3f4'
-        cancelBtn.style.color = '#1f1f1f'
-      })
-      cancelBtn.addEventListener('mouseleave', () => {
-        cancelBtn.style.backgroundColor = '#ffffff'
-        cancelBtn.style.color = '#5f6368'
-      })
       topRow.append(inputShell, saveBtn, cancelBtn)
-      drawerEl.appendChild(topRow)
-      // Path autocomplete suggestions list
+      drawer.appendChild(topRow)
+      // Path autocomplete suggestions list (content-level layout of the drawer)
       const acList = document.createElement('div')
       Object.assign(acList.style, {
         display: 'none',
@@ -611,7 +484,7 @@ export function initCodeSave(showToast: ToastFn): () => void {
           })
         }, 90)
       }
-      drawerEl.appendChild(acList)
+      drawer.appendChild(acList)
       if (recentFolders.length > 0) {
         const chipsRow = document.createElement('div')
         Object.assign(chipsRow.style, {
@@ -629,30 +502,11 @@ export function initCodeSave(showToast: ToastFn): () => void {
           color: '#80868b',
         })
         chipsRow.appendChild(chipsLabel)
+        // M30: recent folders are the shared chip primitive.
         for (const folder of recentFolders) {
-          const chip = document.createElement('button')
-          chip.type = 'button'
+          const chip = document.createElement('vx-chip') as HTMLElement & VxChipElement
+          chip.setAttribute('label', folder)
           chip.textContent = folder + '/'
-          Object.assign(chip.style, {
-            display: 'inline-flex',
-            alignItems: 'center',
-            padding: '2px 8px',
-            borderRadius: '999px',
-            border: '1px solid #d2e3fc',
-            backgroundColor: '#f0f6ff',
-            color: '#1967d2',
-            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-            fontSize: '11px',
-            fontWeight: '500',
-            cursor: 'pointer',
-            transition: 'background-color 0.14s ease, transform 0.12s ease',
-          })
-          chip.addEventListener('mouseenter', () => {
-            chip.style.backgroundColor = '#e8f0fe'
-          })
-          chip.addEventListener('mouseleave', () => {
-            chip.style.backgroundColor = '#f0f6ff'
-          })
           chip.addEventListener('click', (e) => {
             e.preventDefault()
             e.stopPropagation()
@@ -666,7 +520,7 @@ export function initCodeSave(showToast: ToastFn): () => void {
           })
           chipsRow.appendChild(chip)
         }
-        drawerEl.appendChild(chipsRow)
+        drawer.appendChild(chipsRow)
       }
       const hasValidFileExt = (p: string): boolean => {
         if (!p || p.endsWith('/')) return false
@@ -676,7 +530,7 @@ export function initCodeSave(showToast: ToastFn): () => void {
       }
 
       const markSaved = (): void => {
-        saveBtn.style.backgroundColor = '#137333'
+        saveBtn.setAttribute('variant', 'soft')
         saveBtn.textContent = t`Saved ✓`
       }
 
@@ -717,38 +571,20 @@ export function initCodeSave(showToast: ToastFn): () => void {
         })
         const btnRow = document.createElement('div')
         Object.assign(btnRow.style, { display: 'flex', gap: '8px', marginTop: '6px' })
-        const confirmBtn = document.createElement('button')
-        confirmBtn.type = 'button'
+        const confirmBtn = document.createElement('vx-button') as HTMLElement & VxButtonElement
+        confirmBtn.setAttribute('variant', 'danger')
+        confirmBtn.setAttribute('size', 'sm')
+        confirmBtn.style.flex = '1'
         confirmBtn.textContent = t`Overwrite`
-        Object.assign(confirmBtn.style, {
-          flex: '1',
-          padding: '8px',
-          borderRadius: '8px',
-          border: 'none',
-          backgroundColor: '#b3261e',
-          color: '#ffffff',
-          fontSize: '12px',
-          fontWeight: '600',
-          cursor: 'pointer',
-        })
-        const keepBtn = document.createElement('button')
-        keepBtn.type = 'button'
+        const keepBtn = document.createElement('vx-button') as HTMLElement & VxButtonElement
+        keepBtn.setAttribute('variant', 'secondary')
+        keepBtn.setAttribute('size', 'sm')
+        keepBtn.style.flex = '1'
         keepBtn.textContent = t`Keep current file`
-        Object.assign(keepBtn.style, {
-          flex: '1',
-          padding: '8px',
-          borderRadius: '8px',
-          border: '1px solid #dadce0',
-          background: '#ffffff',
-          color: '#3c4043',
-          fontSize: '12px',
-          fontWeight: '500',
-          cursor: 'pointer',
-        })
         confirmBtn.addEventListener('click', (e) => {
           e.preventDefault()
           e.stopPropagation()
-          confirmBtn.disabled = true
+          confirmBtn.setAttribute('disabled', '')
           confirmBtn.textContent = t`Saving...`
           void rpc('fs.writeConfirm', { planId }).then(async (confirmRes) => {
             const confirmData = confirmRes.ok ? confirmRes.value : undefined
@@ -760,7 +596,7 @@ export function initCodeSave(showToast: ToastFn): () => void {
               return
             }
             if (confirmRes.ok && confirmData && confirmData.error === 'E_DENIED') {
-              confirmBtn.disabled = false
+              confirmBtn.removeAttribute('disabled')
               confirmBtn.textContent = t`Overwrite`
               showToast(
                 t`Save denied by the workspace policy: ${confirmData.message ?? ''}`.trim(),
@@ -774,7 +610,7 @@ export function initCodeSave(showToast: ToastFn): () => void {
             // available (a policy denial never reaches this branch).
             const localRes = await writeLocalFsFile(relPath, fileBody)
             if (!localRes.ok) {
-              confirmBtn.disabled = false
+              confirmBtn.removeAttribute('disabled')
               confirmBtn.textContent = t`Overwrite`
               showToast(localRes.error || t`Failed to write file`, { kind: 'error' })
               return
@@ -797,22 +633,24 @@ export function initCodeSave(showToast: ToastFn): () => void {
           drawerEl.appendChild(diffPre)
           drawerEl.appendChild(btnRow)
         }
-        confirmBtn.focus()
+        confirmBtn.button.focus()
       }
 
       const commitSave = () => {
         const relPath = input.value.trim()
         if (!relPath) return
         if (!hasValidFileExt(relPath)) {
-          inputShell.style.borderColor = '#c5221f'
-          inputShell.style.boxShadow = '0 0 0 3px rgba(197, 34, 31, 0.14)'
-          animate(inputShell, { x: Array(-4, 4, -3, 3, 0) }, { duration: 0.24 })
+          vxInput.setAttribute('invalid', '')
+          animate(vxInput, { x: Array(-4, 4, -3, 3, 0) }, { duration: 0.24 })
           const suggestedExt = EXT_BY_LANG[lang] || 'txt'
           showToast(t`Add a file extension first (e.g. .${suggestedExt})`, { kind: 'error' })
           input.focus()
           return
         }
-        saveBtn.disabled = true
+        // M31: async status reaches assistive tech through the shared
+        // live-region service (the toast covers sighted users).
+        announce(t`Saving...`, { priority: 'polite' })
+        saveBtn.setAttribute('disabled', '')
         saveBtn.textContent = t`Saving...`
         const fileBody = codeEl.textContent || ''
         void rpc('fs.write', { relPath, content: fileBody }).then(async (rpcRes) => {
@@ -824,7 +662,7 @@ export function initCodeSave(showToast: ToastFn): () => void {
           // answered on purpose, so the explanation is shown and the save
           // NEVER falls back to another writer behind the policy's back.
           if (bridgeData && bridgeData.error === 'E_DENIED') {
-            saveBtn.disabled = false
+            saveBtn.removeAttribute('disabled')
             saveBtn.textContent = t`Save`
             showToast(t`Save denied by the workspace policy: ${bridgeData.message ?? ''}`.trim(), {
               kind: 'error',
@@ -840,7 +678,7 @@ export function initCodeSave(showToast: ToastFn): () => void {
           if (!res.ok || !res.data?.ok) {
             const localRes = await writeLocalFsFile(relPath, fileBody)
             if (!localRes.ok) {
-              saveBtn.disabled = false
+              saveBtn.removeAttribute('disabled')
               saveBtn.textContent = t`Save`
               showToast(
                 localRes.error || (res.ok ? res.data?.error : undefined) || t`Failed to write file`,
@@ -871,7 +709,15 @@ export function initCodeSave(showToast: ToastFn): () => void {
         e.stopPropagation()
         closeDrawer()
       })
+      // The popover's own Escape/outside handling reports through vx-close.
+      drawer.addEventListener('vx-close', () => {
+        closeDrawer()
+      })
+      document.body.appendChild(drawer)
+      input = vxInput.input
       input.addEventListener('input', () => {
+        vxInput.removeAttribute('invalid')
+        hasUserTyped = true
         triggerAutocomplete()
       })
       input.addEventListener('keydown', (e) => {
@@ -939,13 +785,12 @@ export function initCodeSave(showToast: ToastFn): () => void {
           closeDrawer()
         }
       })
-      document.body.appendChild(drawerEl)
       positionDrawer()
       window.addEventListener('scroll', schedulePositionDrawer, { capture: true, passive: true })
       window.addEventListener('resize', schedulePositionDrawer, { passive: true })
-      document.addEventListener('mousedown', handleOutsideClick, true)
+      drawer.setAttribute('open', '')
       animate(
-        drawerEl,
+        drawer,
         { opacity: Array(0, 1), y: Array(-6, 0), scale: Array(0.985, 1) },
         { type: 'spring', stiffness: 520, damping: 36, mass: 0.65 }
       )
@@ -972,7 +817,9 @@ export function initCodeSave(showToast: ToastFn): () => void {
         triggerHost.style.pointerEvents = 'auto'
       },
       onLeave: () => {
-        if (triggerBtn.style.backgroundColor === 'rgb(232, 240, 254)') return
+        // The drawer stays revealed while it is open (the primitive owns the
+        // hover chrome; the reveal is the surface's only remaining state).
+        if (isOpen) return
         triggerHost.style.opacity = '0'
         triggerHost.style.pointerEvents = 'none'
       },
