@@ -76,7 +76,7 @@ export const retry = () => true;</code></pre>
       </div>
     `
     const toasts: string[] = []
-    initSave((m) => toasts.push(m))
+    initSave((input) => toasts.push(input.title))
 
     const code = document.querySelector('code') as HTMLElement
     code.dispatchEvent(new Event('pointerover', { bubbles: true }))
@@ -314,7 +314,7 @@ const retry = 1;</code></pre>
 const retry = 1;</code></pre>
       </div>
     `
-    initSave((m) => toasts.push(m))
+    initSave((input) => toasts.push(input.title))
     const code = document.querySelector('code') as HTMLElement
     code.dispatchEvent(new Event('pointerover', { bubbles: true }))
     await new Promise((r) => setTimeout(r, 20))
