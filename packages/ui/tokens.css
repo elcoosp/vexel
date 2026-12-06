@@ -81,6 +81,19 @@
   --vx-danger-soft: #fbeae9;
 }
 
+/* M32: motion presets — durations/easings as tokens (source: src/motion.ts). */
+:root {
+  --vx-motion-press-duration: 160ms;
+  --vx-motion-press-ease: cubic-bezier(0, 0, 0.58, 1);
+  --vx-motion-release-duration: 433ms;
+  --vx-motion-enter-duration: 213ms;
+  --vx-motion-exit-duration: 150ms;
+  --vx-motion-exit-ease: cubic-bezier(0.4, 0, 1, 1);
+  --vx-motion-slide-duration: 271ms;
+  --vx-motion-shake-duration: 240ms;
+  --vx-motion-shake-ease: cubic-bezier(0, 0, 0.58, 1);
+}
+
 /* M29: forced-colors users get the user agent palette, not ours. */
 @media (forced-colors: active) {
   :root,
