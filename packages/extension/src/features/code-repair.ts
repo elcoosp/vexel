@@ -7,7 +7,7 @@ import {
   reconstructStructuralIndentation,
   renderHighlightedTail,
 } from './code-highlight'
-import type { ToastFn } from './toast'
+import type { NotifyFn } from './notify'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
@@ -1544,7 +1544,7 @@ function extractFollowUpBlocks(rawMarkdown: string): {
   return { cleaned: combinedMd, suggestions }
 }
 
-function renderCleanFollowUpCard(host: Element, rawMarkdown: string, showToast: ToastFn): void {
+function renderCleanFollowUpCard(host: Element, rawMarkdown: string, notify: NotifyFn): void {
   const { cleaned: cleanedMd, suggestions } = extractFollowUpBlocks(rawMarkdown)
   const cleanHost = document.createElement('div')
   cleanHost.setAttribute('data-vexel-repaired-followup', 'true')
@@ -1700,7 +1700,7 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, showToast: 
             target.textContent = suggestion
             target.dispatchEvent(new Event('input', { bubbles: true }))
           }
-          showToast(t`Follow-up inserted`, { kind: 'success' })
+          notify({ title: t`Follow-up inserted`, kind: 'success' })
         }
       })
       chipsWrap.appendChild(chip)
@@ -1713,7 +1713,7 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, showToast: 
   host.replaceWith(cleanHost)
 }
 
-function bindNativeCopyOverride(codeCard: Element, showToast: ToastFn): void {
+function bindNativeCopyOverride(codeCard: Element, notify: NotifyFn): void {
   if (codeCard.getAttribute('data-vexel-copy-bound') === '1') return
   codeCard.setAttribute('data-vexel-copy-bound', '1')
   // M9 (milestones/M9.md): the override used to match the clicked button's
@@ -1737,12 +1737,12 @@ function bindNativeCopyOverride(codeCard: Element, showToast: ToastFn): void {
     if (record.status === 'syntax_error') {
       if (record.diagnostic?.line) {
         const errLine = record.diagnostic.line
-        showToast(t`Copied with unverified syntax (Line ${errLine})`, { kind: 'error' })
+        notify({ title: t`Copied with unverified syntax (Line ${errLine})`, kind: 'error' })
       } else {
-        showToast(t`Copied with unverified syntax`, { kind: 'error' })
+        notify({ title: t`Copied with unverified syntax`, kind: 'error' })
       }
     } else {
-      showToast(t`Copied repaired & formatted code (${record.engine})`, { kind: 'success' })
+      notify({ title: t`Copied repaired & formatted code (${record.engine})`, kind: 'success' })
     }
   })
 }
@@ -1786,7 +1786,7 @@ function extractWizFullCodeFromCard(
 
 async function repairBrokenSequenceFromCodeCard(
   codeCard: Element,
-  showToast: ToastFn
+  notify: NotifyFn
 ): Promise<void> {
   if (inFlightCards.has(codeCard)) return
   let topo = cardTopologyCache.get(codeCard)
@@ -2185,10 +2185,10 @@ async function repairBrokenSequenceFromCodeCard(
       },
     }
     repairedCodeByContainer.set(codeCard as HTMLElement, record)
-    bindNativeCopyOverride(codeCard, showToast)
+    bindNativeCopyOverride(codeCard, notify)
     mountFormatStatusPill(codeCard, pre, headerEl, record, isFinalized)
     if (poisonedHost && poisonedHost.parentNode && poisonedRawMarkdown.trim()) {
-      renderCleanFollowUpCard(poisonedHost, poisonedRawMarkdown, showToast)
+      renderCleanFollowUpCard(poisonedHost, poisonedRawMarkdown, notify)
     }
   } catch (err) {
     // Non-destructive bailout (C-1): never silently swallow a repair failure. A
@@ -2215,7 +2215,7 @@ async function repairBrokenSequenceFromCodeCard(
       if (scannedCardSignatures.get(codeCard) !== postSig) {
         window.setTimeout(() => {
           if (codeCard.isConnected && !codeCard.hasAttribute('data-vexel-repaired-final')) {
-            void repairBrokenSequenceFromCodeCard(codeCard, showToast)
+            void repairBrokenSequenceFromCodeCard(codeCard, notify)
           }
         }, 80)
       }
@@ -2224,7 +2224,7 @@ async function repairBrokenSequenceFromCodeCard(
 }
 export function scanAndRepairCodeBlocks(
   root: ParentNode,
-  showToast: ToastFn,
+  notify: NotifyFn,
   scope?: Iterable<Element>
 ): void {
   const cardSet = new Set<Element>()
@@ -2256,7 +2256,7 @@ export function scanAndRepairCodeBlocks(
       continue
     if (isPoisonedMarkdownCodeBlock(card)) continue
     if (!card.querySelector('pre code')) continue
-    void repairBrokenSequenceFromCodeCard(card, showToast)
+    void repairBrokenSequenceFromCodeCard(card, notify)
   }
 
   // Pass 2: clean any standalone poisoned markdown/FollowUp blocks not attached to a preceding code card
@@ -2277,12 +2277,12 @@ export function scanAndRepairCodeBlocks(
     const rawMd = extractRawMarkdownFromPoisonedCard(card)
     if (rawMd.trim()) {
       card.setAttribute('data-vexel-repaired', '1')
-      renderCleanFollowUpCard(outerHost, rawMd, showToast)
+      renderCleanFollowUpCard(outerHost, rawMd, notify)
     }
   }
 }
 
-export function initCodeRepair(showToast: ToastFn): () => void {
+export function initCodeRepair(notify: NotifyFn): () => void {
   // M10 (milestones/M10.md): the scan is driven by the observer hub — ONE
   // MutationObserver on the page, dirty turn roots coalesced per frame,
   // scanned scoped to the dirty roots. The 900 ms setInterval (PERF-02),
@@ -2295,12 +2295,12 @@ export function initCodeRepair(showToast: ToastFn): () => void {
     if (scanTimer) window.clearTimeout(scanTimer)
     scanTimer = window.setTimeout(() => {
       scanTimer = undefined
-      scanAndRepairCodeBlocks(document, showToast)
+      scanAndRepairCodeBlocks(document, notify)
     }, delayMs)
   }
 
   const scanDirtyRoots = (dirty: Set<Element>): void => {
-    scanAndRepairCodeBlocks(document, showToast, dirty)
+    scanAndRepairCodeBlocks(document, notify, dirty)
   }
   const unsubHub = hub?.subscribe(
     { priority: 'user-visible', label: 'code-repair' },
@@ -2344,7 +2344,7 @@ export function initCodeRepair(showToast: ToastFn): () => void {
     safetyTimer = window.setTimeout(() => {
       safetyTimer = undefined
       if (document.visibilityState === 'visible' && hasUnfinalizedCard()) {
-        scanAndRepairCodeBlocks(document, showToast)
+        scanAndRepairCodeBlocks(document, notify)
       }
       if (hasUnfinalizedCard()) scheduleSafetyNet()
     }, SAFETY_SCAN_MS)
