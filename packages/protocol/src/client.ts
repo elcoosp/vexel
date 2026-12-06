@@ -199,3 +199,89 @@ export async function rpc<M extends CatalogName>(
   }
   return errorResult('INTERNAL', method + ' exhausted retries')
 }
+
+// ---------------------------------------------------------------------------
+// Internal extension channels (M20 vault, M21 fs-host)
+// ---------------------------------------------------------------------------
+
+/**
+ * M20/M21: extension-internal service pages (the offscreen vault document,
+ * the fs-host document) answer background requests over the SAME transport
+ * seam — this module stays the only `chrome.runtime.sendMessage` call site
+ * (the M2 wire-discipline lint test). Internal messages carry a marker so
+ * the background router skips them (the router's catalogue would otherwise
+ * race-reply INVALID before the service page answers).
+ */
+export const INTERNAL_MARKER = '__vexelInternal'
+export const INTERNAL_REPLY_MARKER = '__vexelInternalReply'
+
+export type InternalChannel = 'vault' | 'fs-host'
+
+export interface InternalRequest {
+  __vexelInternal: 1
+  channel: InternalChannel
+  id: number
+  op: string
+  payload?: unknown
+}
+
+export interface InternalReply {
+  __vexelInternalReply: 1
+  channel: InternalChannel
+  id: number
+  ok: boolean
+  value?: unknown
+  error?: string
+}
+
+/** True when a message is an internal service-channel request (router skip). */
+export function isInternalRequest(message: unknown): boolean {
+  return (
+    !!message &&
+    typeof message === 'object' &&
+    (message as Record<string, unknown>)[INTERNAL_MARKER] === 1
+  )
+}
+
+let internalSeq = 0
+
+/**
+ * One request/response round-trip with an internal service page. The service
+ * page answers asynchronously through `sendResponse`, so no other context
+ * may race it (the background router skips internal markers; service pages
+ * only ever ANSWER — they never initiate). Never throws.
+ */
+export async function sendInternal(
+  channel: InternalChannel,
+  op: string,
+  payload?: unknown,
+  timeoutMs = 8000
+): Promise<InternalReply> {
+  const rt = runtime()
+  if (!rt || typeof rt.sendMessage !== 'function') {
+    return {
+      __vexelInternalReply: 1,
+      channel,
+      id: 0,
+      ok: false,
+      error: 'Extension runtime unavailable',
+    }
+  }
+  const id = ++internalSeq
+  const request: InternalRequest = { __vexelInternal: 1, channel, id, op, payload }
+  const raw = await sendOnce(request, timeoutMs)
+  if (
+    raw === null ||
+    typeof raw !== 'object' ||
+    (raw as Record<string, unknown>)[INTERNAL_REPLY_MARKER] !== 1
+  ) {
+    return {
+      __vexelInternalReply: 1,
+      channel,
+      id,
+      ok: false,
+      error: channel + ' service did not answer op ' + op,
+    }
+  }
+  return raw as InternalReply
+}
