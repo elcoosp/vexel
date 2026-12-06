@@ -1,0 +1,171 @@
+# Design tokens (M29)
+
+Generated from `packages/ui/src/palette.ts` by `packages/ui/src/tokens-gen.ts` — regenerate with `node scripts/generate-tokens.ts`; the committed bytes are pinned by tests. Every pair below is asserted ≥ 4.5:1 (text) / ≥ 3:1 (UI) in `packages/ui/test/contrast.test.ts`.
+
+## light
+
+| Token | Value |
+|---|---|
+| `--vx-accent` | `#1a73e8` |
+| `--vx-accent-hover` | `#1557b0` |
+| `--vx-accent-text` | `#1967d2` |
+| `--vx-accent-soft` | `#e8f0fe` |
+| `--vx-accent-border` | `#c6dafc` |
+| `--vx-accent-border-strong` | `#4285f4` |
+| `--vx-surface` | `#ffffff` |
+| `--vx-surface-solid` | `#ffffff` |
+| `--vx-surface-subtle` | `#f8f9fa` |
+| `--vx-surface-header` | `#fafbfc` |
+| `--vx-surface-hover` | `#f1f3f4` |
+| `--vx-border` | `#dadce0` |
+| `--vx-border-subtle` | `#eceff1` |
+| `--vx-on-surface` | `#1f1f1f` |
+| `--vx-on-surface-secondary` | `#3c4043` |
+| `--vx-on-surface-muted` | `#5f6368` |
+| `--vx-on-surface-subtle` | `#80868b` |
+| `--vx-success` | `#137333` |
+| `--vx-success-soft` | `#e6f4ea` |
+| `--vx-success-border` | `#ceead6` |
+| `--vx-danger` | `#c5221f` |
+| `--vx-danger-soft` | `#fce8e6` |
+
+Contrast pairs (WCAG 2.2):
+
+| Foreground on background | Kind | Minimum |
+|---|---|---|
+| `--vx-on-surface` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-surface-subtle` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-surface-hover` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-surface-header` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-accent-soft` | text | ≥ 4.5 |
+| `--vx-on-surface-secondary` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-on-surface-secondary` on `--vx-surface-subtle` | text | ≥ 4.5 |
+| `--vx-on-surface-secondary` on `--vx-surface-hover` | text | ≥ 4.5 |
+| `--vx-on-surface-muted` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-on-surface-muted` on `--vx-surface-subtle` | text | ≥ 4.5 |
+| `--vx-on-surface-muted` on `--vx-surface-hover` | text | ≥ 4.5 |
+| `--vx-accent-text` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-accent-text` on `--vx-accent-soft` | text | ≥ 4.5 |
+| `--vx-accent` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-success` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-success` on `--vx-success-soft` | text | ≥ 4.5 |
+| `--vx-danger` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-danger` on `--vx-danger-soft` | text | ≥ 4.5 |
+| `--vx-accent` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-accent` on `--vx-surface-subtle` | ui | ≥ 3 |
+| `--vx-accent-border-strong` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-success` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-danger` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-on-surface-subtle` on `--vx-surface` | ui | ≥ 3 |
+
+## dark
+
+| Token | Value |
+|---|---|
+| `--vx-accent` | `#8ab4f8` |
+| `--vx-accent-hover` | `#aecbfa` |
+| `--vx-accent-text` | `#a8c7fa` |
+| `--vx-accent-soft` | `#1e2f47` |
+| `--vx-accent-border` | `#3c5a80` |
+| `--vx-accent-border-strong` | `#a8c7fa` |
+| `--vx-surface` | `#202124` |
+| `--vx-surface-solid` | `#202124` |
+| `--vx-surface-subtle` | `#292a2d` |
+| `--vx-surface-header` | `#202124` |
+| `--vx-surface-hover` | `#303134` |
+| `--vx-border` | `#3c4043` |
+| `--vx-border-subtle` | `#292a2d` |
+| `--vx-on-surface` | `#e8eaed` |
+| `--vx-on-surface-secondary` | `#bdc1c6` |
+| `--vx-on-surface-muted` | `#9aa0a6` |
+| `--vx-on-surface-subtle` | `#80868b` |
+| `--vx-success` | `#81c995` |
+| `--vx-success-soft` | `#1e3328` |
+| `--vx-success-border` | `#2d4a3a` |
+| `--vx-danger` | `#f28b82` |
+| `--vx-danger-soft` | `#3c2622` |
+
+Contrast pairs (WCAG 2.2):
+
+| Foreground on background | Kind | Minimum |
+|---|---|---|
+| `--vx-on-surface` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-surface-subtle` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-surface-hover` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-surface-header` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-accent-soft` | text | ≥ 4.5 |
+| `--vx-on-surface-secondary` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-on-surface-secondary` on `--vx-surface-subtle` | text | ≥ 4.5 |
+| `--vx-on-surface-secondary` on `--vx-surface-hover` | text | ≥ 4.5 |
+| `--vx-on-surface-muted` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-on-surface-muted` on `--vx-surface-subtle` | text | ≥ 4.5 |
+| `--vx-on-surface-muted` on `--vx-surface-hover` | text | ≥ 4.5 |
+| `--vx-accent-text` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-accent-text` on `--vx-accent-soft` | text | ≥ 4.5 |
+| `--vx-accent` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-success` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-success` on `--vx-success-soft` | text | ≥ 4.5 |
+| `--vx-danger` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-danger` on `--vx-danger-soft` | text | ≥ 4.5 |
+| `--vx-accent` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-accent` on `--vx-surface-subtle` | ui | ≥ 3 |
+| `--vx-accent-border-strong` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-success` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-danger` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-on-surface-subtle` on `--vx-surface` | ui | ≥ 3 |
+
+## high-contrast
+
+| Token | Value |
+|---|---|
+| `--vx-accent` | `#0b57d0` |
+| `--vx-accent-hover` | `#0842a0` |
+| `--vx-accent-text` | `#0842a0` |
+| `--vx-accent-soft` | `#dce7fb` |
+| `--vx-accent-border` | `#444746` |
+| `--vx-accent-border-strong` | `#444746` |
+| `--vx-surface` | `#ffffff` |
+| `--vx-surface-solid` | `#ffffff` |
+| `--vx-surface-subtle` | `#f2f2f2` |
+| `--vx-surface-header` | `#ffffff` |
+| `--vx-surface-hover` | `#f2f2f2` |
+| `--vx-border` | `#444746` |
+| `--vx-border-subtle` | `#444746` |
+| `--vx-on-surface` | `#000000` |
+| `--vx-on-surface-secondary` | `#1f1f1f` |
+| `--vx-on-surface-muted` | `#3c4043` |
+| `--vx-on-surface-subtle` | `#3c4043` |
+| `--vx-success` | `#005b33` |
+| `--vx-success-soft` | `#e8f0ea` |
+| `--vx-success-border` | `#005b33` |
+| `--vx-danger` | `#a50e0e` |
+| `--vx-danger-soft` | `#fbeae9` |
+
+Contrast pairs (WCAG 2.2):
+
+| Foreground on background | Kind | Minimum |
+|---|---|---|
+| `--vx-on-surface` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-surface-subtle` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-surface-hover` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-surface-header` | text | ≥ 4.5 |
+| `--vx-on-surface` on `--vx-accent-soft` | text | ≥ 4.5 |
+| `--vx-on-surface-secondary` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-on-surface-secondary` on `--vx-surface-subtle` | text | ≥ 4.5 |
+| `--vx-on-surface-secondary` on `--vx-surface-hover` | text | ≥ 4.5 |
+| `--vx-on-surface-muted` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-on-surface-muted` on `--vx-surface-subtle` | text | ≥ 4.5 |
+| `--vx-on-surface-muted` on `--vx-surface-hover` | text | ≥ 4.5 |
+| `--vx-accent-text` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-accent-text` on `--vx-accent-soft` | text | ≥ 4.5 |
+| `--vx-accent` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-success` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-success` on `--vx-success-soft` | text | ≥ 4.5 |
+| `--vx-danger` on `--vx-surface` | text | ≥ 4.5 |
+| `--vx-danger` on `--vx-danger-soft` | text | ≥ 4.5 |
+| `--vx-accent` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-accent` on `--vx-surface-subtle` | ui | ≥ 3 |
+| `--vx-accent-border-strong` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-success` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-danger` on `--vx-surface` | ui | ≥ 3 |
+| `--vx-on-surface-subtle` on `--vx-surface` | ui | ≥ 3 |
