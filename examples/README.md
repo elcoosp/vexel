@@ -84,3 +84,13 @@ node examples/protocol-rpc.mts
 - `fs-host.mts` — the M21 extension-origin filesystem host: pick → status →
   list → read → policy-gated write → pack → forget on fake handles, with
   the handle never leaving the host context.
+- `supply-chain.mts` — the M22 reproducible supply-chain surface: two builds
+  of the same dist tree zip to byte-identical archives (shuffled input
+  order included — sorted entries, fixed epoch), the workflow pin gate
+  flagging an intentionally unpinned action, and a CycloneDX 1.5 SBOM with
+  a stable uuidv5 serialNumber rendered from a synthetic pnpm-lock v9 graph.
+- `skill-trust.mts` — the M23 skills trust model: the born-quarantined v2
+  receipt (legacy receipts fail closed), the path/extension allowlist
+  rejecting tarball nasties, the warning rule list flagging exfiltration,
+  pipe-to-shell and URLs, and the explicit trust verdict as the only path
+  out of quarantine.
