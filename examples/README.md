@@ -77,3 +77,10 @@ node examples/protocol-rpc.mts
 - `git-diff-doc.mts` — the M19 context-safe diff builder: `-z` parsing with
   CJK renames verbatim, deny-path filtering, per-file caps and the total
   cap with its truncation marker.
+- `privacy-vault.mts` — the M20 privacy stack: the non-extractable AES-GCM
+  vault key (exportKey throws), a seal → store → unseal round-trip on
+  in-memory ports, metadata-only TTL pruning and Forget-everything leaving
+  zero keys.
+- `fs-host.mts` — the M21 extension-origin filesystem host: pick → status →
+  list → read → policy-gated write → pack → forget on fake handles, with
+  the handle never leaving the host context.
