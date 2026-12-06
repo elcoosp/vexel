@@ -1,6 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { scanAndRepairCodeBlocks } from '../../src/features/code-repair'
 import { initCodeSave } from '../../src/features/code-save'
+
+/**
+ * Each initCodeSave() stacks document-level hover listeners; a later test's
+ * card would otherwise be mounted by an EARLIER init's closure (its toast
+ * callback, its chrome-era fixtures). Disposing the previous init before
+ * mounting keeps every test inside its own closure.
+ */
+let disposeCodeSave: (() => void) | null = null
+function initSave(toastFn: (message: string) => void): void {
+  disposeCodeSave?.()
+  disposeCodeSave = initCodeSave(toastFn)
+}
 import { clearRecentFilesStorage, saveRecentFiles } from '../../src/features/palette-files'
 
 describe('code-save.ts DOM drawer, path inference & disk write (linkedom)', () => {
@@ -35,7 +47,7 @@ export const retry = () => true;</code></pre>
       </div>
     `
     const toasts: string[] = []
-    initCodeSave((m) => toasts.push(m))
+    initSave((m) => toasts.push(m))
 
     const code = document.querySelector('code') as HTMLElement
     code.dispatchEvent(new Event('pointerover', { bubbles: true }))
@@ -77,7 +89,7 @@ export const retry = () => true;</code></pre>
         <pre><code class="language-python">print("ok")</code></pre>
       </div>
     `
-    initCodeSave(() => {})
+    initSave(() => {})
 
     const codes = document.querySelectorAll('code')
     codes.item(1)?.dispatchEvent(new Event('pointerover', { bubbles: true }))
@@ -143,7 +155,7 @@ export const retry = () => true;</code></pre>
       '  </div>',
       '</div>',
     ].join('')
-    initCodeSave(() => {})
+    initSave(() => {})
     scanAndRepairCodeBlocks(document, () => {})
     await new Promise((r) => setTimeout(r, 80))
     const code = document.querySelector('code') as HTMLElement
@@ -162,5 +174,138 @@ export const retry = () => true;</code></pre>
     expect(writtenPayloads[0]?.relPath).toBe('src/services/repaired.ts')
     expect(writtenPayloads[0]?.content).toContain('return 42;')
     expect(writtenPayloads[0]?.content).toContain('// formatted-by-bridge')
+  })
+
+  it('M17: an overwrite answers needs-confirm — diff shown, explicit Overwrite confirm applies it', async () => {
+    const sent: Array<{ type: string; planId?: string }> = []
+    ;(globalThis as Record<string, unknown>).chrome = {
+      runtime: {
+        id: 'vexel-test',
+        lastError: null,
+        sendMessage: vi.fn(
+          (msg: { type: string; planId?: string }, cb?: (res: unknown) => void) => {
+            sent.push({ type: msg.type, planId: msg.planId })
+            if (msg.type === 'BROWSE_DIR') cb?.({ ok: true, data: { entries: [] } })
+            else if (msg.type === 'WRITE_FILE')
+              cb?.({
+                ok: true,
+                data: {
+                  status: 'needs-confirm',
+                  planId: 'plan-m17-1',
+                  relPath: 'src/billing/retry.ts',
+                  mode: 'overwrite',
+                  diff:
+                    '--- a/src/billing/retry.ts' +
+                    '\n+++ b/src/billing/retry.ts' +
+                    '\n@@ -1 +1 @@' +
+                    '\n-const retry = 1' +
+                    '\n+const retry = 2',
+                },
+              })
+            else if (msg.type === 'CONFIRM_WRITE')
+              cb?.({ ok: true, data: { ok: true, bytes: 14, journalId: 'j-1' } })
+          }
+        ),
+      },
+      storage: {
+        local: {
+          get: (keys: string | string[], cb: (items: Record<string, unknown>) => void) => cb({}),
+          set: (obj: Record<string, unknown>, cb?: () => void) => cb?.(),
+          remove: (keys: string | string[], cb?: () => void) => cb?.(),
+        },
+      },
+    }
+    document.body.innerHTML = `
+      <div data-hveid="card-m17">
+        <div class="a2TNg">typescript</div>
+        <pre><code class="language-ts">// src/billing/retry.ts
+const retry = 1;</code></pre>
+      </div>
+    `
+    initSave(() => {})
+
+    const code = document.querySelector('code') as HTMLElement
+    code.dispatchEvent(new Event('pointerover', { bubbles: true }))
+    await new Promise((r) => setTimeout(r, 20))
+    const host = document.querySelector<HTMLElement>('span[data-vexel-ui="true"]')
+    host?.shadowRoot?.querySelector('button')?.click()
+    const input = document.querySelector('input[type="text"]') as HTMLInputElement
+    expect(input.value).toBe('src/billing/retry.ts')
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    await new Promise((r) => setTimeout(r, 30))
+    // The plan arrived; the drawer shows the diff and NO confirm yet.
+    expect(sent.some((m) => m.type === 'WRITE_FILE')).toBe(true)
+    expect(sent.some((m) => m.type === 'CONFIRM_WRITE')).toBe(false)
+    const text = document.body.textContent || ''
+    expect(text).toContain('-const retry = 1')
+    expect(text).toContain('+const retry = 2')
+    const overwrite = Array.from(document.querySelectorAll('button')).find(
+      (b) => b.textContent === 'Overwrite'
+    )
+    expect(overwrite).toBeTruthy()
+    overwrite?.click()
+    await new Promise((r) => setTimeout(r, 30))
+    const confirmMsg = sent.find((m) => m.type === 'CONFIRM_WRITE')
+    expect(confirmMsg?.planId).toBe('plan-m17-1')
+    // The drawer's save button flips to the saved state once the plan applied.
+    const savedBtn = Array.from(document.querySelectorAll('button')).find(
+      (b) => b.textContent === 'Saved ✓'
+    )
+    expect(savedBtn).toBeTruthy()
+  })
+
+  it('M17: a workspace-policy denial shows the reason and never falls back to a local write', async () => {
+    const toasts: string[] = []
+    const anchors: HTMLElement[] = []
+    const origCreate = document.createElement.bind(document)
+    ;(document as unknown as { createElement: typeof document.createElement }).createElement = ((
+      tag: string
+    ) => {
+      const el = origCreate(tag)
+      if (tag === 'a') anchors.push(el as HTMLElement)
+      return el
+    }) as typeof document.createElement
+    ;(globalThis as Record<string, unknown>).chrome = {
+      runtime: {
+        id: 'vexel-test',
+        lastError: null,
+        sendMessage: vi.fn((msg: { type: string }, cb?: (res: unknown) => void) => {
+          if (msg.type === 'BROWSE_DIR') cb?.({ ok: true, data: { entries: [] } })
+          else if (msg.type === 'WRITE_FILE')
+            cb?.({ ok: true, data: { error: 'E_DENIED', message: 'denied by policy glob' } })
+        }),
+      },
+      storage: {
+        local: {
+          get: (keys: string | string[], cb: (items: Record<string, unknown>) => void) => cb({}),
+          set: (obj: Record<string, unknown>, cb?: () => void) => cb?.(),
+          remove: (keys: string | string[], cb?: () => void) => cb?.(),
+        },
+      },
+    }
+    document.body.innerHTML = `
+      <div data-hveid="card-m17-deny">
+        <div class="a2TNg">typescript</div>
+        <pre><code class="language-ts">// src/billing/retry.ts
+const retry = 1;</code></pre>
+      </div>
+    `
+    initSave((m) => toasts.push(m))
+    const code = document.querySelector('code') as HTMLElement
+    code.dispatchEvent(new Event('pointerover', { bubbles: true }))
+    await new Promise((r) => setTimeout(r, 20))
+    const host = document.querySelector<HTMLElement>('span[data-vexel-ui="true"]')
+    host?.shadowRoot?.querySelector('button')?.click()
+    const input = document.querySelector('input[type="text"]') as HTMLInputElement
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    await new Promise((r) => setTimeout(r, 30))
+    // The denial is surfaced with the bridge's reason (never silent).
+    expect(toasts.some((t) => t.toLowerCase().includes('denied by the workspace policy'))).toBe(
+      true
+    )
+    // SEC-11: no download-anchor fallback and no CONFIRM follow-up.
+    expect(anchors.length).toBe(0)
+    ;(document as unknown as { createElement: typeof document.createElement }).createElement =
+      origCreate
   })
 })
