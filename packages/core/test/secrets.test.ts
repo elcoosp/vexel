@@ -294,6 +294,8 @@ describe('core/secrets — performance smoke (M18 acceptance: < 5 ms / 100 kB)',
     expect(
       p95,
       'scan of 100 kB must stay under 15 ms in unit (bench pins the 5 ms budget)'
-    ).toBeLessThan(15)
+      // M25: the coverage gate instruments every branch — the unit tolerance scales
+      // with that overhead; the uninstrumented bench still pins the 5 ms budget.
+    ).toBeLessThan(process.env['VITEST_COVERAGE'] ? 60 : 15)
   })
 })
