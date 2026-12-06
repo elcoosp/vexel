@@ -1,4 +1,5 @@
 import { adoptVexelTheme } from '@vexel/ui'
+import type { VxIconButtonElement, VxTooltipElement } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
@@ -375,18 +376,20 @@ const TOC_CSS = [
   '.active-pill { position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 999px; background: #e8f0fe; pointer-events: none; will-change: transform; }',
   '.custom-thumb { position: absolute; right: 3px; top: 8px; width: 3px; height: 24px; border-radius: 999px; background: rgba(60, 64, 67, 0.28); opacity: 0; pointer-events: none; transition: opacity 0.18s ease, background-color 0.18s ease; }',
   '.rail.overflowing:hover .custom-thumb { opacity: 1; }',
-  '.tick-wrap { position: relative; z-index: 1; width: 18px; height: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 999px; }',
-  '.tick { width: 5px; height: 5px; border-radius: 50%; background: #c4c7c5; transition: background-color 0.18s ease, transform 0.18s ease; }',
-  '.tick-wrap:hover .tick { background: #5f6368; transform: scale(1.25); }',
+  // M30: each tick is a real vx-icon-button (focusable, named) wrapped in a
+  // vx-tooltip; the surface styles the primitives through their parts.
+  '.tick-wrap { position: relative; z-index: 1; width: 18px; height: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }',
+  // M31: the skip link is visually hidden until focused (keyboard bypass).
+  '.vx-skip-link { position: absolute; left: 50%; top: 0; transform: translate(-50%, -200%); width: 120px; margin: 0; border: none; background: #1a73e8; color: #ffffff; font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 999px; cursor: pointer; opacity: 0; pointer-events: none; }',
+  '.vx-skip-link:focus-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); outline: none; box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.4); }',
+  'vx-icon-button.rail-tick::part(button) { width: 18px; height: 18px; }',
+  'vx-icon-button.rail-tick:hover::part(button) { background: transparent; }',
+  '.tick { width: 5px; height: 5px; border-radius: 50%; background: #c4c7c5; transition: background-color 0.18s ease, transform 0.18s ease; display: inline-block; }',
+  'vx-icon-button.rail-tick:hover .tick { background: #5f6368; transform: scale(1.25); }',
   '.tick-wrap.current .tick { background: #1a73e8; transform: scale(1.2); }',
-  '.shared-tip, .shared-tip * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif; }',
-  '.shared-tip { position: fixed; right: 50px; top: 0; display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(18px); color: #1f1f1f; border: 1px solid rgba(0, 0, 0, 0.08); padding: 6px 12px 6px 8px; border-radius: 10px; font-size: 12px; font-weight: 500; line-height: 1.3; white-space: nowrap; max-width: 280px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05); opacity: 0; pointer-events: none; will-change: transform, opacity; z-index: 2147483641; }',
-  '.tip-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; color: #1a73e8; background: #e8f0fe; padding: 1px 6px; border-radius: 6px; flex-shrink: 0; }',
-  '.tip-text { overflow: hidden; text-overflow: ellipsis; color: #3c4043; }',
   '@media (max-width: 900px) {',
   '  .rail { right: 4px; width: 24px; }',
   '  .rail.overflowing:hover { width: 26px; }',
-  '  .shared-tip { right: 34px; max-width: calc(100vw - 46px); }',
   '}',
 ].join('\n')
 
@@ -434,6 +437,16 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
 
   const rail = document.createElement('div')
   rail.className = 'rail'
+  // M31: a skip link lets keyboard users bypass the whole tick rail and
+  // return to the composer (visually hidden until focused).
+  const skipLink = document.createElement('button')
+  skipLink.type = 'button'
+  skipLink.className = 'vx-skip-link'
+  skipLink.textContent = t`Skip turn navigation`
+  skipLink.addEventListener('click', () => {
+    const composer = document.querySelector<HTMLElement>('textarea, [contenteditable="true"]')
+    composer?.focus()
+  })
   const railScroll = document.createElement('div')
   railScroll.className = 'rail-scroll'
   const railInner = document.createElement('div')
@@ -443,50 +456,14 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
   const customThumb = document.createElement('div')
   customThumb.className = 'custom-thumb'
   railScroll.appendChild(railInner)
-  rail.append(railScroll, customThumb)
+  rail.append(skipLink, railScroll, customThumb)
 
-  const sharedTip = document.createElement('div')
-  sharedTip.className = 'shared-tip'
-  const tipBadge = document.createElement('span')
-  tipBadge.className = 'tip-badge'
-  const tipText = document.createElement('span')
-  tipText.className = 'tip-text'
-  sharedTip.append(tipBadge, tipText)
-
-  shadow.append(styleEl, rail, sharedTip)
+  shadow.append(styleEl, rail)
   document.body.appendChild(host)
 
   let renderedPreviews: string[] = []
-  let tipVisible = false
-  let hideTimer: number | undefined
   let currentIdx = -1
   let turnEntries: Array<{ wrap: HTMLDivElement; target: HTMLElement }> = []
-  const hideTooltip = () => {
-    if (!tipVisible) return
-    tipVisible = false
-    animate(sharedTip, { opacity: 0, x: 4 }, { duration: 0.14 })
-  }
-  const showTooltipAt = (wrap: HTMLElement, indexLabel: string, preview: string) => {
-    if (hideTimer) window.clearTimeout(hideTimer)
-    tipBadge.textContent = indexLabel
-    tipText.textContent = preview
-    const rect = wrap.getBoundingClientRect()
-    const centerY = Math.round(rect.top + rect.height / 2 - 15)
-    if (!tipVisible) {
-      tipVisible = true
-      sharedTip.style.transform = 'translateY(' + centerY + 'px) translateX(4px)'
-      animate(sharedTip, { opacity: 1, y: centerY, x: 0 }, { duration: 0.16, ease: [0.2, 0, 0, 1] })
-    } else {
-      animate(
-        sharedTip,
-        { opacity: 1, y: centerY, x: 0 },
-        { type: 'spring', stiffness: 520, damping: 38, mass: 0.6 }
-      )
-    }
-  }
-  rail.addEventListener('pointerleave', () => {
-    hideTimer = window.setTimeout(hideTooltip, 80)
-  })
   const syncThumb = () => {
     const sh = railScroll.scrollHeight
     const ch = railScroll.clientHeight
@@ -502,7 +479,6 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
   railScroll.addEventListener(
     'scroll',
     () => {
-      hideTooltip()
       syncThumb()
     },
     { passive: true }
@@ -549,17 +525,27 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
     }
   }
   const createTickNode = (el: HTMLElement, preview: string, idx: number) => {
+    // M30: the tick is a real, named vx-icon-button (keyboard operable) and
+    // its hint is a vx-tooltip — the hand-rolled shared-tip flyout, its
+    // hover timers and its manual positioning are the primitive's job now.
     const wrap = document.createElement('div')
     wrap.className = 'tick-wrap'
-    const dot = document.createElement('div')
+    const tooltip = document.createElement('vx-tooltip') as HTMLElement & VxTooltipElement
+    tooltip.setAttribute('label', '#' + String(idx + 1) + ' · ' + preview)
+    tooltip.setAttribute('show-delay', '80')
+    tooltip.setAttribute('placement', 'left')
+    const btn = document.createElement('vx-icon-button') as HTMLElement & VxIconButtonElement
+    btn.className = 'rail-tick'
+    btn.setAttribute('size', 'sm')
+    btn.setAttribute('label', '#' + String(idx + 1) + ' · ' + preview)
+    const dot = document.createElement('span')
     dot.className = 'tick'
-    wrap.appendChild(dot)
+    dot.setAttribute('aria-hidden', 'true')
+    btn.appendChild(dot)
+    tooltip.appendChild(btn)
+    wrap.appendChild(tooltip)
     const turnRoot = (el.closest(A.turnRootClass) || el) as HTMLElement
     turnEntries.push({ wrap, target: turnRoot })
-    const badgeLabel = '#' + (idx + 1)
-    wrap.addEventListener('pointerenter', () => {
-      showTooltipAt(wrap, badgeLabel, preview)
-    })
     wrap.addEventListener('click', () => {
       turnRoot.classList.remove('vexel-virtualized')
       turnRoot.style.contentVisibility = ''
@@ -606,7 +592,6 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
     renderedPreviews = nextItems.map((x) => x.preview)
     turnEntries = []
     currentIdx = -1
-    hideTooltip()
     railInner.replaceChildren(activePill)
     if (nextItems.length < 1) {
       rail.classList.remove('visible')
