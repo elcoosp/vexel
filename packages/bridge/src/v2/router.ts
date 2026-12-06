@@ -23,12 +23,19 @@ import {
   sanitizeErrorText,
   verifyBearerSecret,
 } from '../security.ts'
-import { HOME_DIR, getErrorMessage } from '../engine.ts'
+import { HOME_DIR, defaultSkillsDir, getErrorMessage } from '../engine.ts'
+import { refreshSkillIndex, watchSkillIndex } from '../skill-index.ts'
 import { LruNonceCache, verifySignedRequest } from './auth-middleware.ts'
 import { BridgeError } from './errors.ts'
 import { eaddrInUseMessage } from './lifecycle.ts'
 import { PairingManager, type PairedKey } from './pairing.ts'
-import { buildRouteTable, type BuiltRoute, type RouteContext, type RouteResult } from './routes.ts'
+import {
+  buildRouteTable,
+  matchPatternRoute,
+  type BuiltRoute,
+  type RouteContext,
+  type RouteResult,
+} from './routes.ts'
 import { SecretsPolicy, type SecretsPolicyOptions } from './secrets.ts'
 import { FsGuard } from './workspaces.ts'
 import { WritePipeline } from './write-pipeline.ts'
@@ -157,6 +164,19 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
     void handle(req, res)
   })
 
+  // M24 (milestones/M24.md): "File watcher invalidation where available."
+  // External processes (the skills CLI, a manual edit) mutate the managed
+  // root behind the server's back; where the platform provides fs.watch the
+  // server reconciles the persistent index so the next list is warm. The
+  // wire list still revalidates by stat on every call — the watcher is an
+  // optimization, never a correctness gate.
+  const indexWatcher = watchSkillIndex(defaultSkillsDir(), () => {
+    void refreshSkillIndex(defaultSkillsDir()).catch(() => {
+      // A vanished root (or a transient EACCES) just means the next list
+      // rebuilds from scratch; nothing to log at watcher level.
+    })
+  })
+
   async function handle(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
     const started = performance.now()
     const requestId = randomBytes(8).toString('hex')
@@ -186,6 +206,17 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
       const key = (req.method ?? 'GET') + ' ' + parsedUrl.pathname
       let route: BuiltRoute | null = table.v2.get(key) ?? null
       let isLegacy = false
+      // M24: pattern routes (`/v1/skills/:id`) answer after every exact
+      // path — `/v1/skills/search` and friends are never shadowed — and
+      // before the legacy aliases (which have no param equivalents).
+      let routeParams: Record<string, string> = {}
+      if (!route) {
+        const matched = matchPatternRoute(table.v2Patterns, parsedUrl.pathname)
+        if (matched) {
+          route = matched.route
+          routeParams = matched.params
+        }
+      }
       if (!route && legacyPaths) {
         route = table.legacy.get(key) ?? null
         isLegacy = route !== null
@@ -251,6 +282,7 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
         requestId,
         signal: controller.signal,
         verifiedKeyId,
+        params: routeParams,
         jsonBody: async (maxBytes?: number) => {
           if (bufferedBody !== undefined) {
             // Signed requests: the body was already buffered (and capped)
@@ -339,6 +371,7 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
       })
     },
     close(): Promise<void> {
+      indexWatcher?.close()
       return new Promise((resolve, reject) => {
         server.close((err) => {
           if (err) reject(err)
