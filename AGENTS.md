@@ -11,7 +11,7 @@ vexel/
 ├── packages/
 │   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens, bridge-auth (M15 signing primitives), workspace (M16 registry/policy/platform rules), write-plan (M17 WritePlan verdicts + unified diff), secrets (M18 147-rule scanner/redaction engine), git-diff (M19 -z parsers + context-safe diff builder), skill-trust (M23 v2 receipt/quarantine verdict + warning rule list)
 │   ├── protocol/                   # @vexel/protocol (M2): typed RPC schema DSL, catalogue v1, rpc() client, background router
-│   ├── ui/                         # @vexel/ui (M29): semantic design tokens (palette → generated tokens.css + docs/design-tokens.md), WCAG contrast math, theme engine (data-vexel-theme + shared adoptedStyleSheets)
+│   ├── ui/                         # @vexel/ui (M29+M30): semantic design tokens (palette → generated tokens.css + docs/design-tokens.md), WCAG contrast math, theme engine (data-vexel-theme + shared adoptedStyleSheets); M30 Shadow-DOM primitives (VxElement base + Button/IconButton/Menu/Listbox/Popover/Dialog/Tooltip/Toast/Tabs/Input/Switch/Chip, flip/shift/size position engine, ADR 0018); M31 a11y seam (focus trap/restore manager, live-region service, reduced-motion switch)
 │   ├── extension/                  # @vexel/extension (MV3 WebExtension, Vite + TypeScript + Lingui)
 │   │   ├── public/                 # manifest.json, popup.html, icons/, _locales/
 │   │   ├── src/
@@ -51,7 +51,7 @@ vexel/
 │   │   │       ├── thread-tools.ts     # Thread export (.md) & prompt utilities
 │   │   │       ├── onboarding.ts       # First-run onboarding overlay
 │   │   │       ├── icons.ts            # Inline SVG Lucide icon builders
-│   │   │       └── ui-tokens.ts        # Legacy TS design-token constants (M30 migrates components to @vexel/ui tokens.css; deleted with the migration)
+│   │   │       └── ui-tokens.ts        # Legacy TS design-token constants still feeding the surfaces’ own row/panel CSS (controls migrated to @vexel/ui primitives in M30; deleted when the last surface CSS role leaves)
 │   │   └── test/
 │   │       ├── unit/               # Pure logic unit tests (Vitest project: unit)
 │   │       ├── dom/                # Happy-DOM / LinkeDOM integration tests (Vitest project: dom)
