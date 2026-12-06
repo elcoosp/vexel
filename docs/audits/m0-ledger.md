@@ -35,7 +35,7 @@ milestone (allowed by M0 exit criterion 1 for S2/S3).
 | PRIV-02 | S2 | fixed | `packages/extension/test/unit/i18n.test.ts` (chrome.storage-only locale) |
 | PRIV-03 | S3 | fixed | README/PRIVACY link fix (docs) |
 | PRIV-04 | S2 | fixed | `packages/extension/test/unit/no-network-egress.test.ts` |
-| SEC-10 | S1 | fixed (stop-gap; handle still in IDB → M21) | `storage-inventory.test.ts` + `no-network-egress.test.ts` |
+| SEC-10 | S1 | fixed (stop-gap → M21 moved the handle to the extension-origin fs-host; page-origin DB purged by migration) | `storage-inventory.test.ts` + `no-network-egress.test.ts` + `fs-host-guard.test.ts` |
 | SEC-12 | S2 | deferred → M18 (pre-send redaction engine) | — |
 | SEC-13 | S2 | fixed by M2 typed rpc router (sender id + schema checks) | `packages/protocol/test/client.test.ts`, `router.test.ts` |
 | SEC-14 | S2 | fixed | `packages/extension/test/unit/preview-cache.test.ts` |
