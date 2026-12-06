@@ -1,4 +1,12 @@
 import { adoptVexelTheme } from '@vexel/ui'
+import type {
+  VxButtonElement,
+  VxIconButtonElement,
+  VxListboxElement,
+  VxOptionElement,
+  VxTabElement,
+  VxTabsElement,
+} from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { ToastFn } from './toast'
 import { t, plural } from '@lingui/core/macro'
@@ -102,9 +110,11 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   let browseEntries: BrowseEntry[] = []
   let selectedIndex = 0
   let fileFetchTimer: number | undefined
-  let rowElements: HTMLDivElement[] = []
+  let rowElements: HTMLElement[] = []
 
   // 1. Dock integre directement dans la barre d'outils de l'input (ancre A.toolbarRow)
+  // M30: the dock is the shared vx-button primitive (token chrome, focus
+  // ring); the surface keeps the kbd-keys content and the fixed anchoring.
   const dockHost = document.createElement('span')
   dockHost.id = 'vexel-input-dock-host'
   const dockShadow = dockHost.attachShadow({ mode: 'open' })
@@ -112,10 +122,11 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   const dockStyle = document.createElement('style')
   dockStyle.textContent = DOCK_CSS
 
-  const dockBtn = document.createElement('button')
-  dockBtn.type = 'button'
+  const dockBtn = document.createElement('vx-button') as HTMLElement & VxButtonElement
   dockBtn.className = 'dock-btn'
-  dockBtn.title = t`Vexel — Skills (/) & Files (@)`
+  dockBtn.setAttribute('variant', 'soft')
+  dockBtn.setAttribute('size', 'sm')
+  dockBtn.setAttribute('aria-label', t`Vexel — Skills (/) & Files (@)`)
   const zapIcon = createLucideIcon('zap', 13, '#1a73e8')
   dockBtn.append(zapIcon, document.createTextNode('Vexel'))
 
@@ -154,22 +165,22 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   popover.className = 'popover'
   const header = document.createElement('div')
   header.className = 'header'
-  const tabs = document.createElement('div')
+  // M30: the segmented control is the shared tabs primitive — WAI-ARIA
+  // tablist/tab roles, roving tabindex and arrow-key activation replace the
+  // hand-rolled sliding pill (the primitive owns the indicator).
+  const tabs = document.createElement('vx-tabs') as HTMLElement & VxTabsElement
   tabs.className = 'tabs'
-  const tabPill = document.createElement('div')
-  tabPill.className = 'tab-pill'
-  const tabSkills = document.createElement('button')
-  tabSkills.type = 'button'
-  tabSkills.className = 'tab active'
+  const tabSkills = document.createElement('vx-tab') as HTMLElement & VxTabElement
+  tabSkills.setAttribute('name', 'skills')
   tabSkills.append(createLucideIcon('sparkles', 12), document.createTextNode(t`Skills`))
-  const tabFiles = document.createElement('button')
-  tabFiles.type = 'button'
-  tabFiles.className = 'tab'
+  const tabFiles = document.createElement('vx-tab') as HTMLElement & VxTabElement
+  tabFiles.setAttribute('name', 'files')
   tabFiles.append(createLucideIcon('folder', 12), document.createTextNode(t`Files`))
-  tabs.append(tabPill, tabSkills, tabFiles)
-  const btnExport = document.createElement('button')
-  btnExport.type = 'button'
+  tabs.append(tabSkills, tabFiles)
+  const btnExport = document.createElement('vx-button') as HTMLElement & VxButtonElement
   btnExport.className = 'action-pill'
+  btnExport.setAttribute('variant', 'ghost')
+  btnExport.setAttribute('size', 'sm')
   const setExportIdle = () => {
     btnExport.classList.remove('done')
     btnExport.replaceChildren(
@@ -180,10 +191,10 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   setExportIdle()
   const headerRight = document.createElement('div')
   headerRight.className = 'header-actions'
-  const btnTour = document.createElement('button')
-  btnTour.type = 'button'
+  const btnTour = document.createElement('vx-icon-button') as HTMLElement & VxIconButtonElement
   btnTour.className = 'action-pill icon-only'
-  btnTour.title = t`Interactive welcome tour & local folder setup`
+  btnTour.setAttribute('size', 'sm')
+  btnTour.setAttribute('label', t`Interactive welcome tour & local folder setup`)
   btnTour.textContent = '?'
 
   btnTour.addEventListener('click', () => {
@@ -252,10 +263,11 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     return decision.content
   }
 
-  const btnCopy = document.createElement('button')
-  btnCopy.type = 'button'
+  const btnCopy = document.createElement('vx-button') as HTMLElement & VxButtonElement
   btnCopy.className = 'action-pill'
-  btnCopy.title = t`Copy clean Markdown thread to clipboard`
+  btnCopy.setAttribute('variant', 'ghost')
+  btnCopy.setAttribute('size', 'sm')
+  btnCopy.setAttribute('aria-label', t`Copy clean Markdown thread to clipboard`)
   const setCopyIdle = () => {
     btnCopy.classList.remove('done')
     btnCopy.replaceChildren(createLucideIcon('copy', 12), document.createTextNode(t`Copy`))
@@ -284,9 +296,11 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   const searchIconWrap = document.createElement('span')
   searchIconWrap.className = 'search-icon'
   searchIconWrap.append(createLucideIcon('search', 14, 'currentColor'))
-  const backRefsBtn = document.createElement('button')
-  backRefsBtn.type = 'button'
+  const backRefsBtn = document.createElement('vx-button') as HTMLElement & VxButtonElement
   backRefsBtn.className = 'back-pill'
+  backRefsBtn.setAttribute('variant', 'ghost')
+  backRefsBtn.setAttribute('size', 'sm')
+  backRefsBtn.setAttribute('aria-label', t`Back to skills`)
   backRefsBtn.append(
     createLucideIcon('arrow-left', 11, 'currentColor'),
     document.createTextNode(t`Skills`)
@@ -300,14 +314,16 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   filterInput.type = 'text'
   filterInput.placeholder = t`Search a skill or file...`
   filterInput.autocomplete = 'off'
-  const clearInputBtn = document.createElement('button')
-  clearInputBtn.type = 'button'
+  const clearInputBtn = document.createElement('vx-icon-button') as HTMLElement &
+    VxIconButtonElement
   clearInputBtn.className = 'clear-input-btn'
-  clearInputBtn.title = t`Clear search`
+  clearInputBtn.setAttribute('size', 'sm')
+  clearInputBtn.setAttribute('label', t`Clear search`)
   clearInputBtn.append(createLucideIcon('x', 11, 'currentColor'))
   const syncSearchControls = () => {
-    backRefsBtn.classList.toggle('visible', mode === 'refs')
-    clearInputBtn.classList.toggle('visible', filterInput.value.length > 0)
+    // M30: visibility rides the primitives' [hidden] styling.
+    backRefsBtn.hidden = mode !== 'refs'
+    clearInputBtn.hidden = filterInput.value.length === 0
   }
   clearInputBtn.addEventListener('mousedown', (ev) => {
     ev.preventDefault()
@@ -319,7 +335,10 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   })
   searchRow.append(searchIconWrap, backRefsBtn, filterInput, clearInputBtn)
   popover.appendChild(searchRow)
-  const listEl = document.createElement('div')
+  // M30: the list is the shared listbox primitive (role=listbox, roving
+  // tabindex over rows, aria-selected); the palette drives its state and
+  // keeps the spring row-highlight as slotted content.
+  const listEl = document.createElement('vx-listbox') as HTMLElement & VxListboxElement
   listEl.className = 'list'
   const rowHighlight = document.createElement('div')
   rowHighlight.className = 'row-highlight'
@@ -336,24 +355,22 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   shadow.appendChild(popover)
   document.body.appendChild(popHost)
   // Segmented Control coulissant ("The selection travels. Nothing jumps.")
-  function syncSegmentedPill(instant = false): void {
-    const activeTab = mode === 'files' ? tabFiles : tabSkills
-    const x = activeTab.offsetLeft - 3
-    const w = activeTab.offsetWidth
-    if (w === 0) return
+  // M30: the slide is the vx-tabs indicator; the surface only drives state.
+  function syncSegmentedPill(_instant = false): void {
+    const target = mode === 'files' ? 1 : 0
+    if ((tabs as unknown as { selectedTab: number }).selectedTab !== target) {
+      ;(tabs as unknown as { selectedTab: number }).selectedTab = target
+    }
     kSlash.classList.toggle('lit', isOpen && mode !== 'files')
     kAt.classList.toggle('lit', isOpen && mode === 'files')
-    if (instant) {
-      tabPill.style.width = w + 'px'
-      tabPill.style.transform = 'translateX(' + x + 'px)'
-      return
-    }
-    animate(tabPill, { x, width: w }, { type: 'spring', stiffness: 520, damping: 36, mass: 0.8 })
   }
   // Curseur glissant sur la ligne active de la liste
   function syncActiveRowHighlight(instant = false): void {
     for (let i = 0; i < rowElements.length; i++) {
       rowElements[i].classList.toggle('active', i === selectedIndex)
+      // M30: the rows are vx-options — the palette drives the pattern's
+      // selected state alongside its own visual highlight.
+      rowElements[i].setAttribute('aria-selected', i === selectedIndex ? 'true' : 'false')
     }
     const targetRow = rowElements[selectedIndex]
     if (!targetRow) {
@@ -374,6 +391,8 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       )
     }
     targetRow.scrollIntoView({ block: 'nearest' })
+    // Roving tabindex follows the palette's selection model.
+    ;(listEl as unknown as { activeIndex: number }).activeIndex = selectedIndex
   }
   function isEditableElement(el: HTMLElement | null): boolean {
     if (!el) return false
@@ -791,8 +810,9 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   function switchMode(newMode: MenuMode, initialQuery = '', instantPill = false): void {
     mode = newMode
     activeSkill = null
-    tabSkills.classList.toggle('active', mode === 'skills' || mode === 'refs')
-    tabFiles.classList.toggle('active', mode === 'files')
+    // M30: tab state lives in the primitive (aria-selected + tabindex);
+    // the surface only drives which tab is active.
+    ;(tabs as unknown as { selectedTab: number }).selectedTab = mode === 'files' ? 1 : 0
     syncSegmentedPill(instantPill)
     filterInput.value = initialQuery
     renderBreadcrumbs()
@@ -929,8 +949,11 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     badgeText: string,
     isDirBadge: boolean,
     subText?: string
-  ): HTMLDivElement {
-    const item = document.createElement('div')
+  ): HTMLElement {
+    // M30: rows are vx-options (role=option, roving tabindex); the palette
+    // keeps its rich row content as slotted light DOM.
+    const item = document.createElement('vx-option') as HTMLElement & VxOptionElement
+    item.setAttribute('value', title)
     item.className = index === selectedIndex ? 'item active' : 'item'
     const row = document.createElement('div')
     row.className = 'item-row'
