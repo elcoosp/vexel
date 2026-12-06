@@ -14,11 +14,40 @@ import fs from 'node:fs'
 import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
+import { createRequire } from 'node:module'
 import { chromium, firefox, type BrowserContext, type Page } from 'playwright'
+import { buildGallery } from '../../../testkit/src/gallery/build.ts'
+import { serveGallery } from '../../../testkit/src/gallery/server.ts'
 
-const ROOT = path.resolve(import.meta.dirname, '../../..')
+const require = createRequire(import.meta.url)
+const AXE_SOURCE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
+
+// test/browser → extension → packages → repo root (four levels).
+const ROOT = path.resolve(import.meta.dirname, '../../../..')
 const DIST = path.join(ROOT, 'packages/extension/dist')
 const FIXTURES = path.join(ROOT, 'packages/testkit/fixtures')
+
+/**
+ * M31 (milestones/M31.md): "axe: 0 serious/critical on all surfaces" — run
+ * axe-core (dev-only, MPL-2.0) against a loaded page. Serious and critical
+ * violations fail the suite; moderate/minor are reported, not gating.
+ */
+async function expectNoSeriousViolations(page: Page, surface: string): Promise<void> {
+  await page.addScriptTag({ content: AXE_SOURCE })
+  const axeResult = (await page.evaluate(
+    `axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })`
+  )) as { violations: Array<{ impact?: string; id: string; nodes: unknown[] }> }
+  const serious = axeResult.violations.filter(
+    (v) => v.impact === 'serious' || v.impact === 'critical'
+  )
+  if (serious.length > 0) {
+    throw new Error(
+      surface +
+        ' axe serious/critical: ' +
+        serious.map((v) => v.id + ' (' + v.nodes.length + ')').join(', ')
+    )
+  }
+}
 
 const results: { name: string; engine: string; ok: boolean; detail?: string }[] = []
 function record(name: string, engine: string, err?: unknown): void {
@@ -82,7 +111,11 @@ async function loadAiModeFixture(page: Page, origin: string, fixture: string): P
   })
 }
 
-const repeat = Number(process.argv[process.argv.indexOf('--repeat') + 1] ?? 1)
+// `--repeat N` = flake detector (default 1). The indexOf probe must be
+// guarded: without the flag, `indexOf()+1` lands on argv[0] and Number()
+// yields NaN — the loop silently ran zero iterations.
+const repeatFlag = process.argv.indexOf('--repeat')
+const repeat = repeatFlag === -1 ? 1 : Number(process.argv[repeatFlag + 1] ?? 1)
 let anyFail = false
 
 for (let iteration = 0; iteration < repeat; iteration++) {
@@ -97,6 +130,9 @@ for (let iteration = 0; iteration < repeat; iteration++) {
       const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-m25-chrome-'))
       chrome = await chromium.launchPersistentContext(userDataDir, {
         headless: true,
+        // MV3 extension loading requires the full Chromium (new headless) —
+        // the headless-shell build silently ignores --load-extension.
+        channel: 'chromium',
         args: ['--disable-extensions-except=' + DIST, '--load-extension=' + DIST, '--no-sandbox'],
       })
       const tag = repeat > 1 ? 'chromium#' + (iteration + 1) : 'chromium'
@@ -136,6 +172,43 @@ for (let iteration = 0; iteration < repeat; iteration++) {
       } catch (err) {
         record('popup: renders the status surface', tag, err)
       }
+
+      // M31 axe gate, surface 1: the extension popup.
+      try {
+        const swUrl = chrome.serviceWorkers()[0]?.url() ?? ''
+        const extId = swUrl.match(/chrome-extension:\/\/([^/]+)/)?.[1]
+        if (!extId) throw new Error('no extension id for popup axe')
+        const popup = await chrome.newPage()
+        // MV3 pages run script-src 'self': bypass CSP via CDP BEFORE the
+        // navigation so the test instrumentation (axe only) can inject —
+        // the shipped page itself is unchanged.
+        const cdp = await chrome.newCDPSession(popup)
+        await cdp.send('Page.setBypassCSP', { enabled: true })
+        await popup.goto('chrome-extension://' + extId + '/popup.html')
+        await popup.waitForSelector('body', { timeout: 5000 })
+        await expectNoSeriousViolations(popup, 'popup')
+        record('axe: 0 serious/critical on the popup surface', tag)
+      } catch (err) {
+        record('axe: 0 serious/critical on the popup surface', tag, err)
+      }
+
+      // M31 axe gate, surface 2: the M30 component gallery (every primitive
+      // in its interactive states), served by the testkit gallery server.
+      let galleryServer: { close(): void } | null = null
+      try {
+        await buildGallery()
+        const gallery = await serveGallery()
+        galleryServer = gallery
+        const page = await chrome.newPage()
+        await page.goto(gallery.origin + '/gallery.html', { waitUntil: 'load' })
+        await page.waitForSelector('vx-button', { timeout: 10000 })
+        await expectNoSeriousViolations(page, 'gallery')
+        record('axe: 0 serious/critical on the M30 gallery', tag)
+      } catch (err) {
+        record('axe: 0 serious/critical on the M30 gallery', tag, err)
+      } finally {
+        galleryServer?.close()
+      }
     } catch (err) {
       record('chromium harness', 'chromium', err)
     } finally {
@@ -148,7 +221,10 @@ for (let iteration = 0; iteration < repeat; iteration++) {
       fx = await firefox.launch({ headless: true })
       const tag = repeat > 1 ? 'firefox#' + (iteration + 1) : 'firefox'
       const page = await fx.newPage()
-      await page.goto(origin + '/basic-2-turn.html', { waitUntil: 'domcontentloaded' })
+      // Fixture parity over the primary corpus file (basic-2-turn.html lost
+      // its code block in a corpus refresh — basic-1-turn.html is the
+      // structure-parity source of truth with a fenced code block).
+      await page.goto(origin + '/basic-1-turn.html', { waitUntil: 'domcontentloaded' })
       try {
         const codeBlocks = await page.locator('pre code').count()
         if (codeBlocks < 1) throw new Error('fixture has no code blocks under Firefox')
