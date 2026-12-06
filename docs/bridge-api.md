@@ -20,6 +20,9 @@ served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
 | GET | `/v1/skills/search` | credentialed | — | v0.5.0 | Search remote skill registries by query (degrades to an empty list) |
 | POST | `/v1/skills/install` | credentialed | 64 KB | v0.5.0 | Install a remote skill (repo, optional name) into the managed skills root |
 | POST | `/v1/skills/remove` | credentialed | 64 KB | v0.5.0 | Remove an installed skill by id (optional explicit directory) |
+| POST | `/v1/skills/review` | credentialed | 8 KB | v0.6.0 | Record the explicit review verdict for a quarantined skill (trust or reject) |
+| POST | `/v1/skills/update-check` | credentialed | 8 KB | v0.6.0 | Diff an installed skill against the latest upstream commit (no mutation) |
+| POST | `/v1/skills/update` | credentialed | 8 KB | v0.6.0 | Apply a reviewed skill update (re-quarantines until re-review) |
 | GET | `/v1/fs/browse` | credentialed | — | v0.5.0 | List or search workspace files and folders (abort-aware, capped at 1000 entries) |
 | GET | `/v1/fs/file` | credentialed | — | v0.5.0 | Read one workspace file inside the read-allowlist extensions and size cap |
 | POST | `/v1/fs/write` | credentialed | 600 KB | v0.5.0 | Write one workspace file under the shared write-deny policy |
