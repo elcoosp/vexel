@@ -1,0 +1,24 @@
+{
+  "$schema": "../node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "M26 (milestones/M26.md): 'Stryker mutation testing on core ... with score threshold >= 75% and survivors reviewed.' `break: 75` fails the run below the plan's bar; the annotated allowlist lives in the source (Stryker disable directives, e.g. the secrets rule DATA table) and in `ignorePatterns` for generated/mutant noise.",
+  "packageManager": "pnpm",
+  "testRunner": "vitest",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "vitest": {
+    "configFile": "vitest.config.ts"
+  },
+  "coverageAnalysis": "perTest",
+  "mutate": ["src/**/*.ts", "!src/tokens-stub.ts"],
+  "reporters": ["clear-text", "json", "html"],
+  "thresholds": {
+    "high": 85,
+    "low": 75,
+    "break": 75
+  },
+  "tempDirName": ".stryker-tmp",
+  "clearTextReporter": {
+    "allowColor": false,
+    "logTests": false,
+    "skipFullFailedMutantsList": true
+  }
+}
