@@ -1,0 +1,60 @@
+name: Fuzz nightly
+
+# M26 (milestones/M26.md): "Nightly fuzz job with 30 min budget and crash
+# artifact upload." + acceptance "Nightly fuzz runs and files issues on
+# crash." The 30-minute budget is split across the target registry by
+# `pnpm fuzz:nightly` (15 minutes per target); the CLI exits 1 on any crash
+# class or hang, and this workflow then uploads the artifacts and files an
+# issue with the crash report. All third-party actions are pinned to full
+# 40-hex commit SHAs (M22 supply gate; `pnpm supply:check` enforces it).
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Fuzz (30-minute budget, coverage-guided)
+        id: fuzz
+        run: pnpm fuzz:nightly
+        continue-on-error: true
+      - name: Upload crash artifacts
+        if: steps.fuzz.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: fuzz-crash-artifacts
+          path: .fuzz/artifacts
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: File an issue on crash
+        if: steps.fuzz.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "fuzz: crash artifacts from the nightly run ($(date -u +%F))" \
+            --body-file - <<'EOF'
+          The M26 nightly fuzz job found a crash class (or a hung target).
+
+          - Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          - Reproduce locally: `pnpm fuzz:nightly` (artifacts under `.fuzz/artifacts/<target>/`, each with `input.bin`, `meta.json` and a runnable `repro.mjs`)
+          - Next step: minimize with the corpus minimizer if needed, add the failing case to `packages/testkit/corpus/` as a typed regression entry, fix at the right layer, and reference the artifact hash in the fix PR.
+          EOF
+      - name: Fail the run on crash
+        if: steps.fuzz.outcome == 'failure'
+        run: exit 1
