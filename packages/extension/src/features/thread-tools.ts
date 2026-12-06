@@ -1,3 +1,4 @@
+import { adoptVexelTheme } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
@@ -427,6 +428,7 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
   const host = document.createElement('div')
   host.id = 'vexel-toc-host'
   const shadow = host.attachShadow({ mode: 'open' })
+  adoptVexelTheme(shadow)
   const styleEl = document.createElement('style')
   styleEl.textContent = TOC_CSS
 
