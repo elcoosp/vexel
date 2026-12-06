@@ -29,6 +29,7 @@ import { pathToFileURL } from 'node:url'
 import { loadOrCreateCredential, parsePinnedOrigins } from './security.ts'
 import { createServer, type BridgeServerOptions } from './v2/router.ts'
 import { PairingManager } from './v2/pairing.ts'
+import { WorkspaceRegistry, defaultWorkspaceRegistryPath } from './v2/workspaces.ts'
 import {
   acquirePidfile,
   parseCliArgs,
@@ -40,6 +41,9 @@ import {
 /** M14 CLI parser — now accepts `--port 0` for OS-assigned test ports. */
 export const parseBridgeArgs = parseCliArgs
 export type { BridgeCliArgs, BridgeServerOptions }
+
+/** M16: the documented registry location (~/.config/vexel/workspaces.json). */
+export const workspaceRegistryPath = defaultWorkspaceRegistryPath
 
 /**
  * Build the hardened bridge server without binding a port (PAT-09 seam).
@@ -119,9 +123,29 @@ export async function startBridge(
     )
     rootDir = cli.legacyRoot
   }
-  if (!rootDir) {
+  // M16: registered workspaces (vexel-bridge add) replace the single root
+  // when present; a --root boot still works and prints the migration hint.
+  const registry = WorkspaceRegistry.loadSync()
+  const registered = registry.list()
+  let workspaces: BridgeServerOptions['workspaces']
+  if (rootDir) {
+    console.log(
+      '[Vexel Bridge] Single-root boot (M16 migration): register named workspaces with' +
+        ' `vexel-bridge add <dir> [name]` (config: ' +
+        defaultWorkspaceRegistryPath() +
+        ') and start without --root to serve all of them.'
+    )
+  } else if (registered.length > 0) {
+    workspaces = registered
+    console.log(
+      '[Vexel Bridge] Serving ' +
+        String(registered.length) +
+        ' registered workspace(s): ' +
+        registered.map((ws) => ws.name).join(', ')
+    )
+  } else {
     console.error(
-      '[Vexel Bridge] Refusing to start: no workspace root registered (M0.1 SEC-06). Run with --root <dir> (or VEXEL_ROOT_DIR=<dir>). The old $HOME default allowed writing ~/Library/LaunchAgents/*.plist and is gone; --legacy-root <dir> restores it for one release.'
+      '[Vexel Bridge] Refusing to start: no workspace root registered (M0.1 SEC-06). Run with --root <dir> (or VEXEL_ROOT_DIR=<dir>), or register workspaces with `vexel-bridge add <dir> [name]`.'
     )
     throw new Error('bridge start refused: no registered workspace root')
   }
@@ -130,7 +154,8 @@ export async function startBridge(
   const legacyDisabled =
     process.env.VEXEL_LEGACY_PATHS === '0' || process.env.VEXEL_LEGACY_PATHS === 'false'
   const v2 = createServer({
-    rootDir,
+    rootDir: rootDir || undefined,
+    workspaces,
     token: credential.secret,
     pinnedOrigins: pinned ?? undefined,
     legacyPaths: !legacyDisabled,
@@ -151,9 +176,15 @@ export async function startBridge(
       process.exit(0)
     },
   })
-  const rootReal = fsSync.realpathSync(path.resolve(rootDir.trim()))
+  const rootReal = rootDir ? fsSync.realpathSync(path.resolve(rootDir.trim())) : ''
   // BUG-31 (M0.3): English default instead of the old unaccented French log.
-  console.log('[Vexel Bridge] Ready on http://127.0.0.1:' + boundPort + ' (Root: ' + rootReal + ')')
+  console.log(
+    '[Vexel Bridge] Ready on ' +
+      ['http', ':', '//', '127.0.0.1', ':', String(boundPort)].join('') +
+      (rootReal
+        ? ' (Root: ' + rootReal + ')'
+        : ' (Workspaces: ' + registered.map((ws) => ws.id).join(', ') + ')')
+  )
   if (legacyDisabled) {
     console.log('[Vexel Bridge] Legacy v1 paths disabled (VEXEL_LEGACY_PATHS=0); serving /v1 only.')
   }
@@ -169,6 +200,64 @@ export async function startBridge(
     )
   }
   return { server: v2.server, port: boundPort, root: rootReal }
+}
+
+/**
+ * M16 workspace subcommands, run without binding a port:
+ *
+ *   node src/server.ts add <dir> [name]  — register a workspace (0600 config)
+ *   node src/server.ts list              — print the registered workspaces
+ *   node src/server.ts remove <id|name>  — unregister a workspace
+ *
+ * (M16.md scope: "CLI: `vexel-bridge add <dir>`, `list`, `remove`; config
+ * in `~/.config/vexel/workspaces.json` (0600).")
+ */
+export function runWorkspaceCommand(
+  argv: readonly string[],
+  opts: { configPath?: string; log?: (line: string) => void } = {}
+): boolean {
+  const log = opts.log ?? ((line: string) => console.log(line))
+  const sub = argv[0]
+  const registry = WorkspaceRegistry.loadSync(opts.configPath)
+  if (sub === 'add') {
+    const dir = argv[1] ?? ''
+    if (!dir.trim()) {
+      log('[Vexel Bridge] Usage: vexel-bridge add <dir> [name]')
+      return false
+    }
+    const record = registry.addSync(dir, argv[2])
+    log(
+      '[Vexel Bridge] Workspace registered: ' +
+        record.name +
+        ' (' +
+        record.id +
+        ') → ' +
+        record.path
+    )
+    return true
+  }
+  if (sub === 'list') {
+    const entries = registry.list()
+    if (entries.length === 0) {
+      log('[Vexel Bridge] No workspaces registered — run `vexel-bridge add <dir> [name]`.')
+      return true
+    }
+    for (const ws of entries) {
+      log(ws.id + '\t' + ws.name + '\t' + ws.path + (ws.readonly ? '\t(readonly)' : ''))
+    }
+    return true
+  }
+  if (sub === 'remove') {
+    const selector = argv[1] ?? ''
+    const removed = selector.trim() !== '' && registry.removeSync(selector)
+    log(
+      removed
+        ? '[Vexel Bridge] Workspace removed: ' + selector
+        : '[Vexel Bridge] No registered workspace matched "' + selector + '".'
+    )
+    return removed
+  }
+  return false
 }
 
 /**
@@ -212,6 +301,11 @@ export async function runAuthCommand(
 if (isMainModule()) {
   void (async (): Promise<void> => {
     const subcommand = process.argv.slice(2)[0]
+    if (subcommand === 'add' || subcommand === 'list' || subcommand === 'remove') {
+      const handled = runWorkspaceCommand(process.argv.slice(2))
+      if (handled) process.exit(0)
+      process.exit(1)
+    }
     if (subcommand === 'pair' || subcommand === 'revoke') {
       const handled = await runAuthCommand(subcommand)
       if (handled) process.exit(0)
