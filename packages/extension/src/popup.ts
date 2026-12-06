@@ -21,18 +21,11 @@ import {
   initLiveSettings,
   subscribeToSettings,
 } from './settings/store'
+import { rpc } from '@vexel/protocol'
 import { getVexelStores } from './storage/namespaces'
 import { THREAD_CACHE_ENABLED_KEY, THREAD_CACHE_STORAGE_KEY } from './features/preview-cache'
 import { readHealthReport } from './logging/health'
 import { buildDiagnosticsBundle, serializeDiagnostics } from './logging/diagnostics'
-
-/**
- * SEC-10 stop-gap (M0.2): the picked folder's display name is mirrored into
- * chrome.storage.local (extension origin) when a folder is connected, so
- * the popup no longer keeps a second IndexedDB reader (which lived in a
- * different origin and could never see the content script's data anyway).
- */
-const CONNECTED_FOLDER_KEY = 'connectedFolderName'
 
 function makeSvgIcon(kind: 'star' | 'alert-circle'): SVGElement {
   // BUG-02 (M0.3, fixed here because the PRIV-04 egress guard requires the
@@ -75,17 +68,18 @@ function makeSvgIcon(kind: 'star' | 'alert-circle'): SVGElement {
   return svg as SVGElement
 }
 
-function loadConnectedFolderName(): Promise<string | null> {
-  return new Promise((resolve) => {
-    try {
-      chrome.storage?.local?.get([CONNECTED_FOLDER_KEY], (items) => {
-        const value = items?.[CONNECTED_FOLDER_KEY]
-        resolve(typeof value === 'string' && value ? value : null)
-      })
-    } catch {
-      resolve(null)
-    }
-  })
+/**
+ * M21 (milestones/M21.md): "Remove all IDB code from content scripts and
+ * popup; popup queries `fs.status`." The folder state comes from the
+ * extension-origin fs-host document over the typed rpc wire — no mirrored
+ * storage key, no handle access from any page-adjacent context.
+ */
+async function loadConnectedFolderName(): Promise<string | null> {
+  const res = await rpc('fs.status', {})
+  if (!res.ok) return null
+  const data = res.value
+  if (data.connected && data.name) return data.name
+  return null
 }
 
 const HEALTH_PATHS = ['/v1/health', '/health']
