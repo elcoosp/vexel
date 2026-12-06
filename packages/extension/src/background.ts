@@ -1,5 +1,6 @@
 import {
   createMessageRouter,
+  isInternalRequest,
   PROTOCOL_VERSION,
   RpcHandlerError,
   type CatalogRequest,
@@ -12,6 +13,23 @@ import {
   type BridgeAuth,
 } from './bridge/auth'
 import { getSettingsController } from './settings/store'
+import { vaultDecrypt, vaultEncrypt } from './privacy/vault-client'
+import {
+  fsHostForget,
+  fsHostList,
+  fsHostPack,
+  fsHostPickViaWindow,
+  fsHostRead,
+  fsHostStatus,
+  fsHostWrite,
+} from './fs-host/client'
+import {
+  isEncryptedEntryFresh,
+  pruneEncryptedCacheEntries,
+  THREAD_CACHE_TTL_MS,
+  type EncryptedCacheEntry,
+} from './features/preview-cache'
+import { getVexelStores } from './storage/namespaces'
 
 console.log('[Vexel Background] Service worker started')
 const LOCAL_HOST = ['http://', '127.0.0.1', ':49152'].join('')
@@ -188,6 +206,17 @@ const CAPABILITIES = [
   // M4: the deferred catalogue methods now have storage-backed handlers.
   'settings.get',
   'settings.set',
+  // M20: the encrypted answer cache (vault-backed put/get).
+  'cache.put',
+  'cache.get',
+  // M21: the extension-origin fs-host (zero-server folder ops).
+  'fs.pick',
+  'fs.status',
+  'fs.list',
+  'fs.readLocal',
+  'fs.writeLocal',
+  'fs.packLocal',
+  'fs.forget',
 ]
 
 const handlers: RpcHandlerMap = {
@@ -275,11 +304,112 @@ const handlers: RpcHandlerMap = {
     }
     return { ok: true }
   },
+  /**
+   * M20 (milestones/M20.md): the answer cache is encrypted at rest. The
+   * content script hands over the plaintext snapshot on the rpc wire; the
+   * background seals it through the offscreen vault document (AES-GCM,
+   * non-extractable key) and only the envelope reaches chrome.storage.
+   * A vault failure degrades to ok:false — no plaintext fallback, ever.
+   */
+  'cache.put': async ({ key, snapshot }: CatalogRequest<'cache.put'>) => {
+    const enc = await vaultEncrypt(JSON.stringify(snapshot))
+    if (!enc) throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    const ttlMs = await cacheTtlMs()
+    const res = await getVexelStores().cache.threadCache.update((map) =>
+      pruneEncryptedCacheEntries(
+        { ...map, [key]: { enc, turnCount: snapshot.turnCount, updatedAt: Date.now() } },
+        Date.now(),
+        ttlMs
+      )
+    )
+    return { ok: res.ok }
+  },
+  'cache.get': async ({ key }: CatalogRequest<'cache.get'>) => {
+    const res = await getVexelStores().cache.threadCache.get()
+    if (!res.ok) return { snapshot: null }
+    const ttlMs = await cacheTtlMs()
+    const entry: EncryptedCacheEntry | undefined = res.value[key]
+    if (!entry || !isEncryptedEntryFresh(entry, Date.now(), ttlMs)) return { snapshot: null }
+    const plain = await vaultDecrypt(entry.enc)
+    if (plain === null) return { snapshot: null }
+    try {
+      const snapshot = JSON.parse(plain) as {
+        prompt: string
+        answerMarkdown: string
+        turnCount: number
+      }
+      if (typeof snapshot.prompt !== 'string' || typeof snapshot.answerMarkdown !== 'string') {
+        return { snapshot: null }
+      }
+      return { snapshot }
+    } catch {
+      return { snapshot: null }
+    }
+  },
+  /**
+   * M21 (milestones/M21.md): the zero-server folder ops route to the
+   * extension-origin fs-host document — the handle NEVER crosses into a
+   * content-script context (SEC-10 closes for good). A null client answer
+   * means the host service cannot run (documented Firefox limitation) and
+   * surfaces as BRIDGE_DOWN, which the local-fs client maps to the
+   * BUG-20 'no-folder' re-pick vocabulary.
+   */
+  'fs.pick': async () => {
+    const picked = await fsHostPickViaWindow()
+    if (!picked) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host window is unavailable')
+    return picked
+  },
+  'fs.status': async () => {
+    const status = await fsHostStatus()
+    return status ?? { supported: false, connected: false }
+  },
+  'fs.list': async ({ dir, query }: CatalogRequest<'fs.list'>) => {
+    const result = await fsHostList(dir, query ?? '')
+    if (!result) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host is unavailable')
+    return result
+  },
+  'fs.readLocal': async ({ relPath }: CatalogRequest<'fs.readLocal'>) => {
+    const result = await fsHostRead(relPath)
+    if (!result) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host is unavailable')
+    return result
+  },
+  'fs.writeLocal': async ({ relPath, content }: CatalogRequest<'fs.writeLocal'>) => {
+    const result = await fsHostWrite(relPath, content)
+    if (!result) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host is unavailable')
+    return result
+  },
+  'fs.packLocal': async ({ relPath }: CatalogRequest<'fs.packLocal'>) => {
+    const result = await fsHostPack(relPath)
+    if (!result) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host is unavailable')
+    return result
+  },
+  'fs.forget': async () => {
+    const result = await fsHostForget()
+    if (!result) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host is unavailable')
+    return result
+  },
+}
+
+/** Effective TTL from the settings controller (M4), SEC-14 default fallback. */
+async function cacheTtlMs(): Promise<number> {
+  try {
+    const controller = getSettingsController()
+    await controller.ready()
+    const effective = await controller.getEffective()
+    const days = effective.privacy.threadCacheTtlDays
+    if (Number.isFinite(days) && days > 0) return days * 24 * 60 * 60 * 1000
+  } catch {
+    // Settings unavailable (cold start) — the SEC-14 default applies.
+  }
+  return THREAD_CACHE_TTL_MS
 }
 
 const route = createMessageRouter(handlers, { extensionId: () => chrome.runtime.id })
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  // M20/M21: internal service pages (vault, fs-host) answer their own
+  // channel; the catalogue router must not race them with INVALID.
+  if (isInternalRequest(message)) return false
   return route(message, sender, sendResponse)
 })
 
