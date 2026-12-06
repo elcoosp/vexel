@@ -46,15 +46,25 @@ describe('M1 consumer migration — one home for the ignore/pack tables', () => 
       path.join(REPO, 'packages', 'bridge', 'src', 'engine.ts'),
       'utf8'
     )
+    // M21 (milestones/M21.md) moved the folder packing into the
+    // extension-origin fs-host core; the M1 invariant is unchanged — the
+    // tables have one home in @vexel/core and the browser consumer (now
+    // fs-host/core.ts) imports them. local-fs.ts keeps the write-policy
+    // import (the shared verdict engine) as a client-side fast fail.
+    const fsHostCore = fs.readFileSync(
+      path.join(REPO, 'packages', 'extension', 'src', 'fs-host', 'core.ts'),
+      'utf8'
+    )
     const localFs = fs.readFileSync(
       path.join(REPO, 'packages', 'extension', 'src', 'features', 'local-fs.ts'),
       'utf8'
     )
     expect(bridgeEngine).toContain("from '@vexel/core'")
-    expect(localFs).toContain("from '@vexel/core'")
+    expect(fsHostCore).toContain("from '@vexel/core'")
     expect(bridgeEngine).toContain('planFolderPack')
-    expect(localFs).toContain('planFolderPack')
+    expect(fsHostCore).toContain('planFolderPack')
     expect(bridgeEngine).toContain('parseFrontmatter')
+    expect(localFs).toContain('makeWritePlan')
   })
 
   it('both consumers declare the workspace dependency', () => {
