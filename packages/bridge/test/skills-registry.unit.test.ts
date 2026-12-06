@@ -2,12 +2,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import {
-  enrichLocalSkill,
-  installRemoteSkill,
-  removeLocalSkill,
-  searchRemoteSkills,
-} from '../src/skills-registry.ts'
+import { installRemoteSkill } from '../src/skill-installer.ts'
+import { enrichLocalSkill, removeLocalSkill, searchRemoteSkills } from '../src/skills-registry.ts'
 
 describe('skills-registry.ts enrichment, remote search & security sandbox', () => {
   let tmpSkillsDir = ''
