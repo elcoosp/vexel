@@ -163,7 +163,7 @@ describe('M18 — paste path keeps the never-lose-a-paste contract', () => {
     const result = interceptLargePaste(
       target,
       ['AWS_ACCE', ['SS_KEY_I', 'D=AKIAQZXD4PLNK7ZJBOC2\\\\nplain note'].join('')].join(''),
-      (message, opts) => toasts.push({ message, kind: opts?.kind })
+      (input) => toasts.push({ message: input.title, kind: input.kind })
     )
     expect(result).toBe('attached')
     expect(toasts.some((t) => t.message.includes('aws-access-key-id'))).toBe(true)
