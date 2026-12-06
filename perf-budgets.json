@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "bumpPolicy": "Budgets are enforced by scripts/perf-lab.mjs gate and CI (pnpm perf:gate). Every entry carries its origin: either a plan-pinned number (milestones/M2.md, M11.md, M14.md, M23.md budgets echoed in AGENTS.md) or a measured value from a recorded lab run with ~3x headroom on this runner class. A bump MUST reference the measured run that justifies it (AGENTS.md rule 6: record measured numbers) and land in the same PR as the regression it accepts. Baselines live in docs/perf-lab/baselines.json and are re-recorded only with --record.",
+  "scenarios": {
+    "protocol-validate-request": {
+      "medianMs": 0.3,
+      "origin": "plan-pinned: M2 acceptance 'rpc validation path <= 0.3 ms p95' (AGENTS.md bench gate)"
+    },
+    "bridge-router-gate-steps": {
+      "medianMs": 0.3,
+      "origin": "plan-pinned: M14 router gate steps sum <= 0.3 ms p95 (AGENTS.md bench gate)"
+    },
+    "loader-url-gate": {
+      "medianMs": 0.05,
+      "origin": "plan-pinned: M11 loader gate <= 0.05 ms p95 (AGENTS.md bench gate)"
+    },
+    "skill-trust-warning-scan": {
+      "medianMs": 0.25,
+      "origin": "plan-pinned: M23 warning scan <= 0.25 ms p95 (AGENTS.md bench gate)"
+    },
+    "core-secrets-scan-4kb": {
+      "medianMs": 0.25,
+      "origin": "measured 0.075 ms median (M27 lab run, this runner class) with headroom; consistent with the M18 bench scale of 5 ms per 100 kB"
+    },
+    "core-pack-plan-60-files": {
+      "medianMs": 2,
+      "origin": "measured 0.57 ms median (M27 lab run, this runner class) with headroom"
+    },
+    "git-diff-parse-200-entries": {
+      "medianMs": 0.05,
+      "origin": "measured 0.010 ms median (M27 lab run, this runner class) with headroom"
+    }
+  },
+  "pageScenarios": {
+    "stream-5k-tokens": {
+      "inpP95Ms": 100,
+      "cls": 0.01,
+      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms while streaming' + 'CLS = 0 from Vexel' (0.01 = float-sum tolerance); ROADMAP §9 streaming row pins 0 long tasks — enforced from M180; M27 records counts"
+    },
+    "load-100-turns": {
+      "heapMb": 40,
+      "cls": 0.01,
+      "origin": "plan-pinned: ROADMAP §2 outcome 2 '500-turn thread < 40 MB' (100-turn scenario inherits the same ceiling) + 'CLS = 0 from Vexel'"
+    },
+    "scroll-60s": {
+      "inpP95Ms": 100,
+      "cls": 0.01,
+      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms' + 'CLS = 0 from Vexel' during interaction"
+    },
+    "palette-open-filter": {
+      "inpP95Ms": 100,
+      "cls": 0.01,
+      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms' + 'CLS = 0 from Vexel'"
+    },
+    "export-200-turns": {
+      "inpP95Ms": 100,
+      "heapMb": 40,
+      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms' + '500-turn thread < 40 MB' ceiling"
+    }
+  },
+  "pageScenarioNote": "Budgets are the ROADMAP-pinned interaction/memory numbers; device-stress profiles (cpu4x/cpu6x/lowmem) run advisory and are not gating. Long-task counts are recorded per run (ROADMAP §9 pins 0 during streaming from M180) and ratchet into budgets as nightly data lands. First recorded run: GitHub CI nightly (extension loading needs a real Chrome — the local sandbox cannot load extensions)."
+}
