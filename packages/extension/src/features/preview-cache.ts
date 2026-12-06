@@ -1,35 +1,44 @@
 /**
  * preview-cache — the SEC-14 (M0.2) answer-preview cache rules in one pure
- * module.
+ * module, upgraded by M20 to encrypted-at-rest entries.
  *
- * PRIVACY.md claimed storage is used "solely" for preferences while
- * instant-preview persisted the last prompt+answer of up to 25 threads with
- * no TTL and no opt-out. The fix (SEC-14):
+ * M20 (milestones/M20.md): "Thread cache: default off, TTL 7 d, AES-GCM
+ * with a non-extractable key held in extension IndexedDB." The store now
+ * holds ciphertext envelopes ({iv, ct}, base64); the plaintext snapshot
+ * exists only in memory and on the rpc wire (background ⇄ content), never
+ * at rest. The prune rules therefore work on envelope METADATA only —
+ * decrypting a payload just to decide whether to drop it would defeat the
+ * point.
  *
- * - the cache is OPT-IN: nothing is written unless the user enabled it
- *   (`vexel:thread-cache-enabled` in chrome.storage.local, default off);
- * - entries are TTL-bounded to 7 days (`updatedAt`);
- * - the store is capped and newest-first;
- * - the popup offers "Clear cached threads".
- *
- * Pure logic only (no chrome.* here) so the popup and the content feature
- * share one seam and the privacy inventory test can pin the key names.
+ * Pure logic only (no chrome.*, no crypto here) so the popup, the vault
+ * client and the privacy inventory share one seam and the tests can pin the
+ * key names.
  */
 
-export const THREAD_CACHE_STORAGE_KEY = 'vexel:thread-cache:v7'
-export const THREAD_CACHE_ENABLED_KEY = 'vexel:thread-cache-enabled'
-export const THREAD_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000
-export const MAX_CACHED_THREADS = 25
-
+/** Plaintext domain shape — lives on the rpc wire and in memory only. */
 export interface CachedTurnSnapshot {
   prompt: string
   answerMarkdown: string
   /** Number of turns in the thread at capture time (from thread-tools). */
   turnCount: number
+}
+
+/** M20: what is actually written to chrome.storage.local — ciphertext. */
+export interface EncryptedCacheEntry {
+  /** AES-GCM envelope, base64: fresh IV per write, ciphertext of the JSON snapshot. */
+  enc: { iv: string; ct: string }
+  /** Number of turns in the thread at capture time (pruning metadata). */
+  turnCount: number
+  /** Write timestamp (ms epoch) — the TTL and LRU keys. */
   updatedAt: number
 }
 
-export type ThreadCacheMap = Record<string, CachedTurnSnapshot>
+export type EncryptedCacheMap = Record<string, EncryptedCacheEntry>
+
+export const THREAD_CACHE_STORAGE_KEY = 'vexel:thread-cache:v7'
+export const THREAD_CACHE_ENABLED_KEY = 'vexel:thread-cache-enabled'
+export const THREAD_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000
+export const MAX_CACHED_THREADS = 25
 
 /**
  * SEC-14: an entry is fresh only when its `updatedAt` timestamp is inside
@@ -37,29 +46,31 @@ export type ThreadCacheMap = Record<string, CachedTurnSnapshot>
  * M4: the TTL is the `privacy.threadCacheTtlDays` setting (default 7 days,
  * the SEC-14 value).
  */
-export function isCacheEntryFresh(
-  entry: CachedTurnSnapshot,
+export function isEncryptedEntryFresh(
+  entry: EncryptedCacheEntry | undefined,
   now: number,
   ttlMs: number = THREAD_CACHE_TTL_MS
 ): boolean {
   const updatedAt = Number(entry?.updatedAt ?? 0)
   if (!Number.isFinite(updatedAt) || updatedAt <= 0) return false
+  const enc = (entry as EncryptedCacheEntry | undefined)?.enc
+  if (!enc || typeof enc.iv !== 'string' || typeof enc.ct !== 'string') return false
   return now - updatedAt < ttlMs
 }
 
 /**
  * Drop stale entries (TTL) and cap the store at MAX_CACHED_THREADS, newest
- * first. Returns a fresh record so callers can write it back in one
- * chrome.storage.local.set.
+ * first. Metadata-only: no payload is decrypted here. Returns a fresh
+ * record so callers can write it back in one chrome.storage.local.set.
  */
-export function pruneCacheEntries(
-  map: ThreadCacheMap,
+export function pruneEncryptedCacheEntries(
+  map: EncryptedCacheMap,
   now: number,
   ttlMs: number = THREAD_CACHE_TTL_MS
-): ThreadCacheMap {
+): EncryptedCacheMap {
   const entries = Object.entries(map ?? {})
-    .filter(([, value]) => value && isCacheEntryFresh(value, now, ttlMs))
-    .sort(([, a], [, b]) => b.updatedAt - a.updatedAt)
+    .filter(([, value]) => isEncryptedEntryFresh(value, now, ttlMs))
+    .sort(([, a], [, b]) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
     .slice(0, MAX_CACHED_THREADS)
   return Object.fromEntries(entries)
 }
