@@ -50,6 +50,15 @@ export class SecretsPolicy {
   }
 
   /**
+   * M20: the Forget-everything flow clears the whole runtime allowlist —
+   * "justified" exceptions are user data and must not survive "Clear all
+   * Vexel data".
+   */
+  resetAllowlist(): void {
+    this.allowlist = []
+  }
+
+  /**
    * Add an allowlist entry. `ttlDays` is the M18 "justification and
    * expiry" contract: the entry stops allowing when the TTL lapses.
    * Returns the stored entry (with the computed absolute expiry).
