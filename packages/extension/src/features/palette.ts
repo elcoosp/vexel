@@ -8,7 +8,7 @@ import type {
   VxTabsElement,
 } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
-import type { ToastFn } from './toast'
+import type { NotifyFn } from './notify'
 import { t, plural } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
@@ -52,7 +52,7 @@ import {
   POPOVER_CSS,
 } from './palette-ui'
 
-export function initCommandPalette(showToast: ToastFn): () => void {
+export function initCommandPalette(notify: NotifyFn): () => void {
   let isOpen = false
   let mode: MenuMode = 'skills'
   let triggerTextLength = 0
@@ -143,13 +143,13 @@ export function initCommandPalette(showToast: ToastFn): () => void {
 
   // Micro-interaction tactile sur le bouton Dock (spring detent style interior.dev)
   dockBtn.addEventListener('pointerdown', () => {
-    animate(dockBtn, { scale: 0.95 }, { duration: 0.1 })
+    animate(dockBtn, { scale: 0.95 }, { preset: 'press' })
   })
   dockBtn.addEventListener('pointerup', () => {
-    animate(dockBtn, { scale: 1 }, { type: 'spring', stiffness: 600, damping: 28 })
+    animate(dockBtn, { scale: 1 }, { preset: 'release' })
   })
   dockBtn.addEventListener('pointerleave', () => {
-    animate(dockBtn, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 30 })
+    animate(dockBtn, { scale: 1 }, { preset: 'release' })
   })
 
   // 2. Popover flottant ancre au-dessus du conteneur de saisie Google
@@ -199,7 +199,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
 
   btnTour.addEventListener('click', () => {
     closeMenu()
-    openOnboardingModal(showToast)
+    openOnboardingModal(notify)
   })
 
   /**
@@ -250,13 +250,15 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     }
     const decision = decideOutboundScan(content, getSettingsSnapshot().secrets.scanMode)
     if (!decision.proceed) {
-      showToast(t`Send blocked — possible secrets: ${findingsSummary(decision.findings)}`, {
+      notify({
+        title: t`Send blocked — possible secrets: ${findingsSummary(decision.findings)}`,
         kind: 'error',
       })
       return null
     }
     if (decision.findings.length > 0) {
-      showToast(t`Possible secrets detected: ${findingsSummary(decision.findings)}`, {
+      notify({
+        title: t`Possible secrets detected: ${findingsSummary(decision.findings)}`,
         kind: 'info',
       })
     }
@@ -274,8 +276,8 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   }
   setCopyIdle()
   btnCopy.addEventListener('click', async () => {
-    animate(btnCopy, { scale: Array(0.95, 1) }, { type: 'spring', stiffness: 550, damping: 28 })
-    const ok = await copyCleanThread(showToast)
+    animate(btnCopy, { scale: Array(0.95, 1) }, { preset: 'release' })
+    const ok = await copyCleanThread(notify)
     if (ok) {
       btnCopy.classList.add('done')
       btnCopy.replaceChildren(
@@ -384,6 +386,8 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       rowHighlight.style.height = h + 'px'
       rowHighlight.style.transform = 'translateY(' + y + 'px)'
     } else {
+      // M32: `height` is a layout property, so the highlight stays on the
+      // raw options form — the preset seam is compositor-only by design.
       animate(
         rowHighlight,
         { y, height: h },
@@ -459,7 +463,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
         } else {
           toolbarRow.appendChild(dockHost)
         }
-        animate(dockBtn, { opacity: 1, scale: 1 }, { type: 'spring', stiffness: 460, damping: 32 })
+        animate(dockBtn, { opacity: 1, scale: 1 }, { preset: 'enter' })
       }
       return
     }
@@ -489,11 +493,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
               dockHost.style.marginLeft = '4px'
               dockHost.style.marginRight = '6px'
               row.insertBefore(dockHost, rightBranch)
-              animate(
-                dockBtn,
-                { opacity: 1, scale: 1 },
-                { type: 'spring', stiffness: 460, damping: 32 }
-              )
+              animate(dockBtn, { opacity: 1, scale: 1 }, { preset: 'enter' })
             }
             return
           }
@@ -562,6 +562,8 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       return
     }
     popover.style.height = prevHeight + 'px'
+    // M32: content-driven height is a layout property — the raw spring form
+    // stays here (the preset seam is compositor-only by design).
     heightAnim = animate(
       popover,
       { height: [prevHeight + 'px', nextHeight + 'px'] },
@@ -619,7 +621,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
           recentEntries = []
           clearRecentFilesStorage()
           const folderName = h.name
-          showToast(t`Connected folder: ${folderName}`, { kind: 'success' })
+          notify({ title: t`Connected folder: ${folderName}`, kind: 'success' })
           browseDir('', '')
         }
       })
@@ -754,7 +756,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
                 if (h) {
                   recentEntries = []
                   clearRecentFilesStorage()
-                  showToast(t`Connected folder: ${h.name}`, { kind: 'success' })
+                  notify({ title: t`Connected folder: ${h.name}`, kind: 'success' })
                   browseDir('', '')
                 }
               })
@@ -1120,11 +1122,11 @@ export function initCommandPalette(showToast: ToastFn): () => void {
                     ? res.data?.error || t`remove error`
                     : res.error.message || t`remove error`
                   statusText.textContent = t`Remove failed: ${errMsg}`
-                  showToast(t`Remove failed: ${errMsg}`, { kind: 'error' })
+                  notify({ title: t`Remove failed: ${errMsg}`, kind: 'error' })
                   return
                 }
                 const removedName = s.name
-                showToast(t`✓ Skill "${removedName}" removed!`, { kind: 'success' })
+                notify({ title: t`✓ Skill "${removedName}" removed!`, kind: 'success' })
                 skills = skills.filter((x) => x.id !== s.id)
                 filteredSkills = filteredSkills.filter((x) => x.id !== s.id)
                 const remLocal = filteredSkills.length
@@ -1272,7 +1274,13 @@ export function initCommandPalette(showToast: ToastFn): () => void {
             recordRecentEntry(entry)
             closeMenu()
             const dirName = entry.name
-            showToast(t`Packing ${dirName}/...`, { kind: 'info' })
+            // M33: the pack is a long operation — a sticky progress
+            // notification resolves to success/error when it settles.
+            const packing = notify({
+              title: t`Packing ${dirName}/...`,
+              kind: 'progress',
+              key: 'pack',
+            })
             void rpc('fs.pack', { relPath: entry.relPath }).then(async (rpcRes) => {
               const res = rpcRes.ok
                 ? ({ ok: true, data: rpcRes.value } as const)
@@ -1288,24 +1296,34 @@ export function initCommandPalette(showToast: ToastFn): () => void {
               if (!packData) {
                 const localPack = await packLocalFsFolder(entry.relPath)
                 if (!localPack.ok) {
-                  showToast(
+                  packing.fail(
                     localPack.error ||
                       (res.ok ? res.data?.error : undefined) ||
-                      t`Unable to pack folder`,
-                    { kind: 'error' }
+                      t`Unable to pack folder`
                   )
                   return
                 }
                 packData = localPack
               }
               if (packData) {
+                packing.complete({
+                  title:
+                    t`Packed` +
+                    ' ' +
+                    (packData.folderName ?? dirName) +
+                    ' (' +
+                    String(packData.fileCount ?? 0) +
+                    ' files, ~' +
+                    String(packData.tokensEst ?? 0) +
+                    ' tok)',
+                })
                 const target = activeInput || findVisibleInput()
                 if (target) {
                   if (stripNow > 0) removeTriggerChars(target, stripNow)
                   uploadAsTextFile(
                     packData.content ?? '',
                     target,
-                    showToast,
+                    notify,
                     (packData.folderName ?? dirName) +
                       '-pack.md (' +
                       String(packData.fileCount ?? 0) +
@@ -1420,7 +1438,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     const charsToStrip = hasInlineTrigger ? triggerTextLength : 0
     if (!target) {
       navigator.clipboard.writeText(content)
-      showToast(t`${toastMsg} (copied)`, { kind: 'success' })
+      notify({ title: t`${toastMsg} (copied)`, kind: 'success' })
       return
     }
     if (charsToStrip > 0) removeTriggerChars(target, charsToStrip)
@@ -1433,7 +1451,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       fileName.endsWith('.rs') ||
       fileName.endsWith('.mjs')
     ) {
-      uploadAsTextFile(content, target, showToast, fileName)
+      uploadAsTextFile(content, target, notify, fileName)
       return
     }
     if (target.tagName === 'TEXTAREA') {
@@ -1444,7 +1462,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     } else {
       document.execCommand('insertText', false, content)
     }
-    showToast(toastMsg, { kind: 'info' })
+    notify({ title: toastMsg, kind: 'info' })
   }
   /**
    * M23 (milestones/M23.md): the explicit review surface. Installing a skill
@@ -1468,7 +1486,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       onApplyUpdate: async () => {
         const rpcRes = await rpc('skills.update', { id: model.id, dir: undefined })
         if (!rpcRes.ok) throw new Error(rpcRes.error.message || 'update failed')
-        showToast(t`Skill updated — quarantined until re-review`, { kind: 'info' })
+        notify({ title: t`Skill updated — quarantined until re-review`, kind: 'info' })
         fetchSkills()
         return true
       },
@@ -1477,13 +1495,13 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       void rpc('skills.review', { id: model.id, dir: undefined, decision: choice }).then(
         (rpcRes) => {
           if (!rpcRes.ok) {
-            showToast(rpcRes.error.message || t`Review failed`, { kind: 'error' })
+            notify({ title: rpcRes.error.message || t`Review failed`, kind: 'error' })
             return
           }
           if (choice === 'trust') {
-            showToast(t`✓ Skill "${model.name}" trusted and enabled`, { kind: 'success' })
+            notify({ title: t`✓ Skill "${model.name}" trusted and enabled`, kind: 'success' })
           } else {
-            showToast(t`Skill "${model.name}" rejected and moved to trash`, { kind: 'info' })
+            notify({ title: t`Skill "${model.name}" rejected and moved to trash`, kind: 'info' })
           }
           fetchSkills()
         }
@@ -1525,7 +1543,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
         if (!res.ok || !res.data?.ref) {
           hasInlineTrigger = false
           triggerTextLength = 0
-          showToast(t`Could not load skill content`, { kind: 'error' })
+          notify({ title: t`Could not load skill content`, kind: 'error' })
           return
         }
         injectRefContent(res.data.ref.relPath, res.data.ref.content, skillName)
@@ -1545,7 +1563,13 @@ export function initCommandPalette(showToast: ToastFn): () => void {
         const instName = remote.name
         const instRepo = remote.repo
         statusText.textContent = t`Fetching ${instName} (pinned commit)...`
-        showToast(t`Fetching ${instName} (${instRepo})...`, { kind: 'info' })
+        // M33: an install is a long operation (pinned tarball fetch) — the
+        // sticky progress notification resolves on the verdict.
+        const installing = notify({
+          title: t`Fetching ${instName} (${instRepo})...`,
+          kind: 'progress',
+          key: 'skill-install',
+        })
         void rpc('skills.install', { repo: remote.repo, name: remote.name }).then((rpcRes) => {
           const res = rpcRes.ok
             ? ({ ok: true, data: rpcRes.value } as const)
@@ -1557,16 +1581,17 @@ export function initCommandPalette(showToast: ToastFn): () => void {
               ? res.data?.error || t`install error`
               : res.error.message || t`install error`
             statusText.textContent = t`Install failed: ${errMsg}`
-            showToast(t`Install failed: ${errMsg}`, { kind: 'error' })
+            installing.fail(t`Install failed: ${errMsg}`)
             return
           }
+          installing.complete({ title: t`Skill "${remote.name}" installed` })
           const doneName = remote.name
           remoteSkills = remoteSkills.filter((x) => x.name !== remote.name)
           fetchSkills()
           // M23: installs are born quarantined — the review dialog (content,
           // warnings, files) opens immediately; trust is an explicit click.
           const review = res.data?.review
-          showToast(t`Skill "${doneName}" installed — review it to enable`, { kind: 'info' })
+          notify({ title: t`Skill "${doneName}" installed — review it to enable`, kind: 'info' })
           openSkillReview(
             buildReviewModel({
               id: review?.id ?? doneName,
@@ -1595,7 +1620,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
             : ({ ok: false } as const)
           const full = res.ok ? res.data?.skill : undefined
           if (res.ok && !full) {
-            showToast(t`Could not load skill content`, { kind: 'error' })
+            notify({ title: t`Could not load skill content`, kind: 'error' })
             return
           }
           openSkillReview(
@@ -1634,7 +1659,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
         if (!res.ok || !res.data?.skill) {
           hasInlineTrigger = false
           triggerTextLength = 0
-          showToast(t`Could not load skill content`, { kind: 'error' })
+          notify({ title: t`Could not load skill content`, kind: 'error' })
           return
         }
         const full = res.data.skill
@@ -1642,7 +1667,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
         if (!payload) {
           hasInlineTrigger = false
           triggerTextLength = 0
-          showToast(t`Could not load skill content`, { kind: 'error' })
+          notify({ title: t`Could not load skill content`, kind: 'error' })
           return
         }
         hasInlineTrigger = charsToStrip > 0
@@ -1658,17 +1683,19 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       if (!entry) return
       if (entry.relPath === '__git_diff__') {
         closeMenu()
-        showToast(t`Packing Git diff...`, { kind: 'info' })
+        // M33: sticky progress while the diff builds; resolved below.
+        const packing = notify({ title: t`Packing Git diff...`, kind: 'progress', key: 'git-diff' })
         void rpc('git.diff', { dir: currentDir }).then(async (rpcRes) => {
           const res = rpcRes.ok
             ? ({ ok: true, data: rpcRes.value } as const)
             : ({ ok: false } as const)
           if (!res.ok || !res.data?.ok) {
-            showToast((res.ok ? res.data?.error : undefined) || t`No git repository found here`, {
-              kind: 'error',
-            })
+            packing.fail((res.ok ? res.data?.error : undefined) || t`No git repository found here`)
             return
           }
+          packing.complete({
+            title: t`Packed Git diff (~` + String(res.data.tokensEst ?? 0) + ' tok)',
+          })
           const guarded = await guardOutboundDocument(
             'git diff' + (currentDir ? ' (' + currentDir + ')' : ''),
             res.data.content ?? '',
@@ -1681,7 +1708,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
             uploadAsTextFile(
               guarded,
               target,
-              showToast,
+              notify,
               'git-diff.md (~' + String(res.data.tokensEst ?? 0) + ' tok)'
             )
           }
@@ -1703,7 +1730,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
           const localFile = await readLocalFsFile(entry.relPath)
           if (!localFile.ok || typeof localFile.content !== 'string') {
             const failedPath = entry.relPath
-            showToast(t`Unable to read ${failedPath}`, { kind: 'error' })
+            notify({ title: t`Unable to read ${failedPath}`, kind: 'error' })
             return
           }
           fileText = localFile.content
@@ -1718,7 +1745,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
         const target = activeInput || findVisibleInput()
         if (target) {
           if (charsToStrip > 0) removeTriggerChars(target, charsToStrip)
-          uploadAsTextFile(wrapped, target, showToast, entry.name + '.txt')
+          uploadAsTextFile(wrapped, target, notify, entry.name + '.txt')
         }
       })
     }
@@ -1849,7 +1876,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   // Micro-interaction bouton Export style interior.dev ("The label changes. The button stays put.")
   btnExport.addEventListener('click', () => {
     animate(btnExport, { scale: [0.95, 1] }, { type: 'spring', stiffness: 550, damping: 28 })
-    exportConversationMarkdown(showToast)
+    exportConversationMarkdown(notify)
     btnExport.classList.add('done')
     btnExport.replaceChildren(
       createLucideIcon('check', 12, '#137333'),
