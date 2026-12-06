@@ -205,8 +205,7 @@ describe('M24 — the skill index on the v2 wire', () => {
     const json = (await res.json()) as { skills: Record<string, unknown>[] }
     const alpha = json.skills.find((s) => s['id'] === 'alpha')
     expect(typeof alpha?.['smartContent']).toBe('string')
-    expect((alpha?.['refs'] as Record<string, unknown>[])[0]['content']).toContain(
-      'reference content of alpha'
-    )
+    const refs = alpha?.['refs'] as Record<string, unknown>[] | undefined
+    expect(refs?.[0]?.['content']).toContain('reference content of alpha')
   })
 })
