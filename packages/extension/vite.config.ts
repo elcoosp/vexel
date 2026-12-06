@@ -25,6 +25,12 @@ export default defineConfig({
             popup: resolve(import.meta.dirname, 'src/popup.ts'),
             // M4 (milestones/M4.md): the extension options page.
             options: resolve(import.meta.dirname, 'src/options.ts'),
+            // M20 (milestones/M20.md): the offscreen privacy vault document
+            // that owns the non-extractable AES-GCM answer-cache key.
+            vault: resolve(import.meta.dirname, 'src/vault/main.ts'),
+            // M21 (milestones/M21.md): the extension-origin filesystem host
+            // (offscreen ops + visible pick window owning the handle).
+            'fs-host': resolve(import.meta.dirname, 'src/fs-host/main.ts'),
           },
       output: {
         entryFileNames: '[name].js',
