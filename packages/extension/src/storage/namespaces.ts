@@ -33,6 +33,9 @@ export const STORAGE_KEYS = {
   onboarded: 'vexel_onboarded_v1',
   recentFiles: 'vexel:recent-files',
   threadCache: 'vexel:thread-cache:v7',
+  // M24: the palette's stale-while-revalidate mirror of the bridge's
+  // skill metadata index (no skill content — metadata only).
+  skillIndex: 'vexel:skill-index:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -155,6 +158,31 @@ export const SESSION_STORE_DEF: StoreDef<Record<string, unknown>> = {
   maxBytes: NAMESPACE_BUDGETS.session,
 }
 
+/**
+ * M24: the palette's cached last skill index (stale-while-revalidate).
+ * Metadata only — names, descriptions, lengths, quarantine state; never
+ * skill content (fetched on demand over the signed bridge wire).
+ */
+export interface SkillIndexCacheV1 {
+  fetchedAt: number
+  skills: Record<string, unknown>[]
+}
+
+const isSkillIndexCache = (raw: unknown): raw is SkillIndexCacheV1 =>
+  isRecord(raw) &&
+  typeof raw.fetchedAt === 'number' &&
+  Array.isArray(raw.skills) &&
+  raw.skills.every((s) => isRecord(s) && typeof s.id === 'string' && typeof s.name === 'string')
+
+export const SKILL_INDEX_STORE_DEF: StoreDef<SkillIndexCacheV1> = {
+  key: STORAGE_KEYS.skillIndex,
+  version: 1,
+  validate: isSkillIndexCache,
+  migrations: { 0: () => ({ fetchedAt: 0, skills: [] }) },
+  fallback: { fetchedAt: 0, skills: [] },
+  maxBytes: NAMESPACE_BUDGETS.cache,
+}
+
 export interface VexelStores {
   /** Port handles per area (for exportBundle and M4's settings UI). */
   areas: { local: StorageAreaPort; sync: StorageAreaPort; session: StorageAreaPort }
@@ -170,6 +198,8 @@ export interface VexelStores {
   /** `local` area — TTL/LRU-bounded caches (M20: encrypted at rest). */
   cache: {
     threadCache: VersionedStore<Record<string, ThreadCacheEntryV2>>
+    /** M24: the palette's stale-while-revalidate skill metadata mirror. */
+    skillIndex: VersionedStore<SkillIndexCacheV1>
   }
   /** `local` area — references only, never secret material itself. */
   secretsRef: {
@@ -221,6 +251,7 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     },
     cache: {
       threadCache: defineStore(THREAD_CACHE_STORE_DEF, { area: local, ...ports }),
+      skillIndex: defineStore(SKILL_INDEX_STORE_DEF, { area: local, ...ports }),
     },
     secretsRef: {
       bridgeToken: defineStore(BRIDGE_TOKEN_STORE_DEF, { area: local, ...ports }),
