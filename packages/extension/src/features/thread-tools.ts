@@ -1,7 +1,7 @@
 import { adoptVexelTheme } from '@vexel/ui'
 import type { VxIconButtonElement, VxTooltipElement } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
-import type { ToastFn } from './toast'
+import type { NotifyFn } from './notify'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { animate } from './waapi'
@@ -309,27 +309,27 @@ function buildCleanThreadMarkdown(): string | null {
   })
 }
 
-export async function copyCleanThread(showToast: ToastFn): Promise<boolean> {
+export async function copyCleanThread(notify: NotifyFn): Promise<boolean> {
   const md = buildCleanThreadMarkdown()
   if (!md) {
-    showToast(t`No conversation turns found`, { kind: 'info' })
+    notify({ title: t`No conversation turns found`, kind: 'info' })
     return false
   }
   try {
     await navigator.clipboard.writeText(md)
     const kb = Math.round(md.length / 100) / 10
-    showToast(t`Clean thread copied to clipboard (${kb} KB)`, { kind: 'success' })
+    notify({ title: t`Clean thread copied to clipboard (${kb} KB)`, kind: 'success' })
     return true
   } catch {
-    showToast(t`Clipboard write blocked`, { kind: 'error' })
+    notify({ title: t`Clipboard write blocked`, kind: 'error' })
     return false
   }
 }
 
-export function exportConversationMarkdown(showToast: ToastFn): void {
+export function exportConversationMarkdown(notify: NotifyFn): void {
   const md = buildCleanThreadMarkdown()
   if (!md) {
-    showToast(t`No conversation turns found`, { kind: 'info' })
+    notify({ title: t`No conversation turns found`, kind: 'info' })
     return
   }
   // M18 (milestones/M18.md): "Scan also paste-to-file and thread export."
@@ -338,7 +338,8 @@ export function exportConversationMarkdown(showToast: ToastFn): void {
   // redact exports the redacted document, block refuses the download.
   const decision = decideOutboundScan(md, getSettingsSnapshot().secrets.scanMode)
   if (!decision.proceed) {
-    showToast(t`Export blocked — possible secrets: ${findingsSummary(decision.findings)}`, {
+    notify({
+      title: t`Export blocked — possible secrets: ${findingsSummary(decision.findings)}`,
       kind: 'error',
     })
     return
@@ -357,10 +358,10 @@ export function exportConversationMarkdown(showToast: ToastFn): void {
   URL.revokeObjectURL(url)
   const kb = Math.round(exported.length / 100) / 10
   if (decision.findings.length > 0) {
-    showToast(t`Export redacted: ${findingsSummary(decision.findings)}`, { kind: 'info' })
+    notify({ title: t`Export redacted: ${findingsSummary(decision.findings)}`, kind: 'info' })
     return
   }
-  showToast(t`Conversation exported (${kb} KB)`, { kind: 'success' })
+  notify({ title: t`Conversation exported (${kb} KB)`, kind: 'success' })
 }
 
 const TOC_CSS = [
@@ -426,7 +427,7 @@ export function extractLastExchangeMarkdown(): LastExchangeSnapshot | null {
   })
 }
 
-export function initThreadTools(_showToast?: (msg: string) => void): (() => void) | undefined {
+export function initThreadTools(): (() => void) | undefined {
   if (document.getElementById('vexel-toc-host')) return
   const host = document.createElement('div')
   host.id = 'vexel-toc-host'
@@ -489,11 +490,7 @@ export function initThreadTools(_showToast?: (msg: string) => void): (() => void
     if (instant) {
       activePill.style.transform = 'translateY(' + targetY + 'px)'
     } else {
-      animate(
-        activePill,
-        { y: targetY },
-        { type: 'spring', stiffness: 480, damping: 36, mass: 0.7 }
-      )
+      animate(activePill, { y: targetY }, { preset: 'slide' })
     }
     if (railScroll.scrollHeight > railScroll.clientHeight) {
       const desiredTop = Math.max(0, targetY - railScroll.clientHeight / 2 + 9)
