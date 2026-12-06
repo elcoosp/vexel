@@ -68,7 +68,7 @@ msgstr "✓ Skill \"{doneName}\" installiert!"
 msgid "✓ Skill \"{removedName}\" removed!"
 msgstr "✓ Skill \"{removedName}\" entfernt!"
 
-#: src/features/code-save.ts:684
+#: src/features/code-save.ts:804
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Füge zuerst eine Dateiendung hinzu (z. B. .{suggestedExt})"
 
@@ -343,7 +343,8 @@ msgstr "Einstellungen exportieren"
 msgid "Exported"
 msgstr "Exportiert"
 
-#: src/features/code-save.ts:701
+#: src/features/code-save.ts:774
+#: src/features/code-save.ts:839
 msgid "Failed to write file"
 msgstr "Datei konnte nicht geschrieben werden"
 
@@ -351,6 +352,10 @@ msgstr "Datei konnte nicht geschrieben werden"
 #: src/popup.ts:317
 msgid "Features"
 msgstr "Funktionen"
+
+#: src/features/code-save.ts:693
+msgid "File exists — review the diff, then overwrite:"
+msgstr "Datei existiert — Diff prüfen, dann überschreiben:"
 
 #: src/features/palette.ts:149
 #: src/popup.ts:229
@@ -471,6 +476,10 @@ msgstr "Zur Zeile springen"
 msgid "Keep"
 msgstr "Behalten"
 
+#: src/features/code-save.ts:734
+msgid "Keep current file"
+msgstr "Aktuelle Datei behalten"
+
 #: src/options.ts:40
 msgid "Language"
 msgstr "Sprache"
@@ -571,6 +580,9 @@ msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Langsame SQL-Abfragen, zusammengesetzte Indizes und Ausführungspläne optimieren."
 
 #: src/features/code-save.ts:509
+#: src/features/code-save.ts:720
+#: src/features/code-save.ts:762
+#: src/features/code-save.ts:773
 msgid "Overwrite"
 msgstr "Überschreiben"
 
@@ -702,7 +714,8 @@ msgid "Respect ignore rules"
 msgstr "Ignore-Regeln beachten"
 
 #: src/features/code-save.ts:382
-#: src/features/code-save.ts:699
+#: src/features/code-save.ts:821
+#: src/features/code-save.ts:837
 msgid "Save"
 msgstr "Speichern"
 
@@ -715,6 +728,13 @@ msgstr "Codeblock über Vexel Bridge in lokale Datei speichern"
 msgid "Save code to file"
 msgstr "Code in Datei speichern"
 
+#. placeholder {0}: bridgeData.message ?? ''
+#. placeholder {0}: confirmData.message ?? ''
+#: src/features/code-save.ts:763
+#: src/features/code-save.ts:822
+msgid "Save denied by the workspace policy: {0}"
+msgstr "Speichern durch die Workspace-Richtlinie verweigert: {0}"
+
 #: src/features/code-save.ts:182
 #: src/features/onboarding.ts:276
 msgid "Save to file"
@@ -725,20 +745,32 @@ msgstr "In Datei speichern"
 msgid "Saved"
 msgstr "Gespeichert"
 
-#: src/features/code-save.ts:716
+#. placeholder {0}: confirmData.bytes ?? 0
+#: src/features/code-save.ts:755
+#~ msgid "Saved {pathLabel} ({0} B)"
+#~ msgstr ""
+
+#: src/features/code-save.ts:756
+#: src/features/code-save.ts:852
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Gespeichert: {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:707
-#: src/features/code-save.ts:714
+#: src/features/code-save.ts:678
 msgid "Saved ✓"
 msgstr "Gespeichert ✓"
 
-#: src/features/code-save.ts:709
+#. placeholder {0}: localRes.bytes ?? 0
+#: src/features/code-save.ts:777
+#~ msgid "Saved locally: {pathLabel} ({0} B)"
+#~ msgstr ""
+
+#: src/features/code-save.ts:779
+#: src/features/code-save.ts:846
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Lokal gespeichert: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:750
+#: src/features/code-save.ts:809
 msgid "Saving..."
 msgstr "Wird gespeichert..."
 
