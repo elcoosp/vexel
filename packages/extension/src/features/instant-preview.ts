@@ -1,3 +1,4 @@
+import { adoptVexelTheme } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import { t } from '@lingui/core/macro'
 import '../i18n'
@@ -197,6 +198,7 @@ export const initInstantThreadCache = (opts?: { href?: string }): (() => void) =
     })
 
     const sr = host.attachShadow({ mode: 'open' })
+    adoptVexelTheme(sr)
     mirrorSemanticTokenStyles(document, sr)
 
     const style = document.createElement('style')
