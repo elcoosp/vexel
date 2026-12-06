@@ -151,6 +151,17 @@ export class WriteJournal {
     return this.dir
   }
 
+  /**
+   * M20 (milestones/M20.md): the Forget-everything flow purges the journal
+   * ring — the previous file contents undo history is user data and must
+   * not survive "Clear all Vexel data". Removes the whole journal directory
+   * (force: an absent journal counts as purged).
+   */
+  async purge(): Promise<void> {
+    await fs.rm(this.dir, { recursive: true, force: true })
+    this.trackedBytes = null
+  }
+
   private entryPath(id: string): string {
     // Journal ids are plain file-name stems — anything else is an injection.
     if (!/^[0-9a-zA-Z-]+$/.test(id) || id === '.' || id === '..') {
@@ -336,6 +347,14 @@ export class WritePipeline {
       dir: path.join(workspacePath, '.vexel', 'journal'),
       root: workspacePath,
     })
+  }
+
+  /**
+   * M20: purge one workspace's journal ring (Forget-everything). The
+   * workspace root must be the resolved realpath the registry holds.
+   */
+  async purgeJournal(workspaceRoot: string): Promise<void> {
+    await this.journalFor(workspaceRoot).purge()
   }
 
   /**
