@@ -12,6 +12,9 @@
  * (exactly what v0.3.x profiles stored); the chains below upgrade it to the
  * versioned envelope, preserving locale, onboarding state, recents and the
  * thread cache across the upgrade (pinned by the facade fixtures test).
+ * M21: the `connectedFolderName` mirror key was retired — the popup and the
+ * onboarding flow query fs.status over the rpc wire (the extension-origin
+ * fs-host document owns the folder state now).
  *
  * Key names are UNCHANGED — the PRIV-01 storage inventory test and
  * PRIVACY.md stay authoritative.
@@ -29,7 +32,6 @@ export const STORAGE_KEYS = {
   locale: 'vexel:locale',
   onboarded: 'vexel_onboarded_v1',
   recentFiles: 'vexel:recent-files',
-  connectedFolder: 'connectedFolderName',
   threadCache: 'vexel:thread-cache:v7',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
@@ -50,9 +52,13 @@ export interface RecentFileEntryV1 {
   isDir: boolean
 }
 
-export interface ThreadCacheEntryV1 {
-  prompt: string
-  answerMarkdown: string
+/**
+ * M20: the thread cache holds ENCRYPTED envelopes (AES-GCM via the vault,
+ * see privacy/vault.ts) — the plaintext snapshot exists only on the rpc
+ * wire and in memory, never at rest in chrome.storage.
+ */
+export interface ThreadCacheEntryV2 {
+  enc: { iv: string; ct: string }
   turnCount: number
   updatedAt: number
 }
@@ -63,12 +69,13 @@ const isRecord = (raw: unknown): raw is Record<string, unknown> =>
 const isRecentFileEntry = (raw: unknown): raw is RecentFileEntryV1 =>
   isRecord(raw) && typeof raw.name === 'string' && typeof raw.relPath === 'string'
 
-const isThreadCacheEntry = (raw: unknown): raw is ThreadCacheEntryV1 =>
+const isThreadCacheEntry = (raw: unknown): raw is ThreadCacheEntryV2 =>
   isRecord(raw) &&
   typeof raw.updatedAt === 'number' &&
   typeof raw.turnCount === 'number' &&
-  typeof raw.prompt === 'string' &&
-  typeof raw.answerMarkdown === 'string'
+  isRecord(raw.enc) &&
+  typeof (raw.enc as Record<string, unknown>).iv === 'string' &&
+  typeof (raw.enc as Record<string, unknown>).ct === 'string'
 
 function dropOldestUntilUnderBudget<T extends { updatedAt: number }>(
   value: Record<string, T>,
@@ -116,21 +123,15 @@ export const RECENT_FILES_STORE_DEF: StoreDef<RecentFileEntryV1[]> = {
   maxBytes: NAMESPACE_BUDGETS.recents,
 }
 
-export const CONNECTED_FOLDER_STORE_DEF: StoreDef<string> = {
-  key: STORAGE_KEYS.connectedFolder,
-  version: 1,
-  validate: (raw): raw is string => typeof raw === 'string',
-  migrations: { 0: (raw) => raw },
-  fallback: '',
-  maxBytes: NAMESPACE_BUDGETS.recents,
-}
-
-export const THREAD_CACHE_STORE_DEF: StoreDef<Record<string, ThreadCacheEntryV1>> = {
+export const THREAD_CACHE_STORE_DEF: StoreDef<Record<string, ThreadCacheEntryV2>> = {
   key: STORAGE_KEYS.threadCache,
-  version: 1,
-  validate: (raw): raw is Record<string, ThreadCacheEntryV1> =>
+  version: 2,
+  validate: (raw): raw is Record<string, ThreadCacheEntryV2> =>
     isRecord(raw) && Object.values(raw).every(isThreadCacheEntry),
-  migrations: { 0: (raw) => (isRecord(raw) ? raw : {}) },
+  // M20: versions 0/1 stored PLAINTEXT prompt/answer payloads. The upgrade
+  // deliberately DISCARDS them (opt-in cache, never user data — privacy at
+  // rest beats cache continuity); the next write re-encrypts fresh bytes.
+  migrations: { 0: () => ({}), 1: () => ({}) },
   fallback: {},
   maxBytes: NAMESPACE_BUDGETS.cache,
   evict: dropOldestUntilUnderBudget,
@@ -165,11 +166,10 @@ export interface VexelStores {
   /** `local` area — device-local user state. */
   recents: {
     recentFiles: VersionedStore<RecentFileEntryV1[]>
-    connectedFolder: VersionedStore<string>
   }
-  /** `local` area — TTL/LRU-bounded caches. */
+  /** `local` area — TTL/LRU-bounded caches (M20: encrypted at rest). */
   cache: {
-    threadCache: VersionedStore<Record<string, ThreadCacheEntryV1>>
+    threadCache: VersionedStore<Record<string, ThreadCacheEntryV2>>
   }
   /** `local` area — references only, never secret material itself. */
   secretsRef: {
@@ -218,7 +218,6 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     },
     recents: {
       recentFiles: defineStore(RECENT_FILES_STORE_DEF, { area: local, ...ports }),
-      connectedFolder: defineStore(CONNECTED_FOLDER_STORE_DEF, { area: local, ...ports }),
     },
     cache: {
       threadCache: defineStore(THREAD_CACHE_STORE_DEF, { area: local, ...ports }),
