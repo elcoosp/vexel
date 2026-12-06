@@ -86,7 +86,7 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
   {
     id: 'paste',
     init: (ctx) =>
-      lazyChunk(ctx, import('./file-upload.ts'), (m) => m.initPasteInterception(ctx.ui.showToast)),
+      lazyChunk(ctx, import('./file-upload.ts'), (m) => m.initPasteInterception(ctx.ui.notify)),
   },
   {
     id: 'virtualization',
@@ -98,7 +98,7 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     id: 'palette',
     deps: ['recents'],
     init: (ctx) =>
-      lazyChunk(ctx, import('./palette.ts'), (m) => m.initCommandPalette(ctx.ui.showToast)),
+      lazyChunk(ctx, import('./palette.ts'), (m) => m.initCommandPalette(ctx.ui.notify)),
   },
   {
     when: aiModeOnly,
@@ -110,14 +110,13 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     id: 'repair',
     killSwitchPath: 'repair.enabled',
     init: (ctx) =>
-      lazyChunk(ctx, import('./code-repair.ts'), (m) => m.initCodeRepair(ctx.ui.showToast)),
+      lazyChunk(ctx, import('./code-repair.ts'), (m) => m.initCodeRepair(ctx.ui.notify)),
   },
   {
     when: aiModeOnly,
     id: 'code-save',
     deps: ['recents'],
-    init: (ctx) =>
-      lazyChunk(ctx, import('./code-save.ts'), (m) => m.initCodeSave(ctx.ui.showToast)),
+    init: (ctx) => lazyChunk(ctx, import('./code-save.ts'), (m) => m.initCodeSave(ctx.ui.notify)),
   },
   {
     when: aiModeOnly,
@@ -129,6 +128,6 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     when: aiModeOnly,
     id: 'onboarding',
     init: (ctx) =>
-      lazyChunk(ctx, import('./onboarding.ts'), (m) => m.initOnboarding(ctx.ui.showToast)),
+      lazyChunk(ctx, import('./onboarding.ts'), (m) => m.initOnboarding(ctx.ui.notify)),
   },
 ]
