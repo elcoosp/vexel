@@ -123,7 +123,9 @@ describe('M0.3 BUG-09 budget — 30-turn export stays fast with pruning active',
     }
     samples.sort((a, b) => a - b)
     const p95 = samples[Math.min(samples.length - 1, Math.floor(samples.length * 0.95))]
-    expect(p95).toBeLessThan(25)
+    // M25: the coverage gate instruments every branch — the tolerance scales
+    // with that overhead; the uninstrumented budget stays 25 ms p95.
+    expect(p95).toBeLessThan(process.env['VITEST_COVERAGE'] ? 80 : 25)
     expect(captured).toContain('> 60 blocks exported via Vexel')
     dispose()
   })
