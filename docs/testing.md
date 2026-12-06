@@ -16,6 +16,9 @@
 | E2E | `pnpm test:e2e` | Real Chromium + real bridge | Full-stack flows: pairing, paste, save, repair against the daemon on :49152 | suite-local |
 | Perf | `pnpm bench` | Node | p95 budgets for every hot seam (router, pack, secrets, index...) | gate |
 | Size | `pnpm size` | Node | Bundle budgets (loader ≤ 3 kB gz, boot ≤ 60 kB gz, chunks ≤ 25 kB gz) | gate |
+| Property | `packages/*/test/*.test.ts` (fast-check) | Node | Invariants of pure seams (fence round-trip, gitignore subset, frontmatter, path policy, diff/patch, secret redaction) — M26 | in-suite |
+| Fuzz | `pnpm fuzz` / `pnpm fuzz:nightly` | Node (custom, seeded, coverage-guided) | Crash classes in adversarial parsers: protocol validators, tarball extraction — M26 | nightly gate |
+| Mutation | `pnpm mutation` | Stryker (vitest runner) | Survived logic mutants in `@vexel/core`; score ≥ 75 enforced — M26 | gate |
 
 ## Which layer owns which bug class
 
@@ -25,6 +28,9 @@
 - **Wire-shape drift** between extension and bridge → contracts (catalogue-pinned).
 - **Integration with the real daemon / filesystem** → e2e (free port 49152 first).
 - **Regressions of measured performance** → bench budgets; a regression fails the build (ROADMAP principle 5).
+- **Invariants of pure seams** (round-trips, fail-closed verdicts, redaction idempotence) → property tests (fast-check models, M26).
+- **Crash classes in adversarial parsers** (malformed wire bytes, hostile archives) → the fuzz harness; a found crash is minimized into the corpus and replayed by `test:unit` (M26).
+- **Untested logic branches in core** → mutation gate; survivors are triaged through the annotated allowlist (Stryker directives) or killed with a test (M26).
 
 ## Coverage gates
 
@@ -36,6 +42,70 @@ documented deviation per AGENTS.md rule 8, raised in the M25 PR.
 The two timing-sensitive unit assertions scale their tolerance under
 instrumentation via `VITEST_COVERAGE=1` (the uninstrumented bench still pins
 the real budget).
+
+## Property, fuzz and mutation (M26)
+
+Decision record: `docs/adr/0017-property-fuzz-mutation-programme.md`.
+
+- **Property models** (fast-check) live next to the suites they model:
+  `core/test/property-models.test.ts` covers the M26 scope's ignore matcher,
+  frontmatter, path policy, diff/patch parsers and secret scanner contracts;
+  `fence` keeps its round-trip property in `core/test/fence.test.ts`. The
+  meta guarantee ("an injected bug in `fence` is caught") is demonstrated by
+  `testkit/test/fuzz-harness.test.ts`, which runs the property against a
+  deliberately broken fence and asserts it fails.
+- **Fuzz harness** (`packages/testkit/src/fuzz/`): deterministic (same seed →
+  same inputs), V8-coverage-guided when `NODE_V8_COVERAGE` is set, with a
+  hash-bucket novelty fallback otherwise. Targets declare a typed fail-closed
+  contract (`typedErrorPrefix`); anything outside it is a crash class,
+  minimized by the delta-debugging minimizer and written to
+  `.fuzz/artifacts/<target>/<class>/` (`input.bin`, `meta.json`, `repro.mjs`).
+- **Corpus** (`packages/testkit/corpus/`): seeds grown by nightly sessions
+  plus pinned minimized failing cases (every M23 tarball rejection class,
+  protocol parse/shape rejections). `testkit/test/fuzz-corpus.test.ts`
+  replays the corpus inside `pnpm test:unit`.
+- **Nightly job**: `.github/workflows/fuzz-nightly.yml` — 30-minute budget
+  split across the target registry, stall watchdog (hangs become artifacts),
+  artifact upload and an issue on any crash class.
+- **Mutation gate**: `pnpm mutation` runs Stryker on `@vexel/core`
+  (`packages/core/stryker.config.json`, vitest runner, per-test coverage
+  analysis). Threshold: score ≥ 75 or the run fails. The 147-rule data table
+  in `secrets.ts` is excluded through an annotated `// Stryker disable all`
+  block (equivalent-mutant noise); the perf-smoke unit test skips under the
+  mutator (instrumentation, not logic, changes its timing). Survivors are
+  triaged in the mutation report (`packages/core/reports/mutation/`).
+
+## Performance lab (M27)
+
+Decision record: `docs/adr/0017-property-fuzz-mutation-programme.md` covers the
+testing programme; the perf lab's pieces live in
+`packages/testkit/src/perf-lab/`, `scripts/perf-lab.mjs` and
+`packages/extension/test/perf/run-scenarios.ts`.
+
+- **Micro lab** (`pnpm perf` / `pnpm perf:gate`): tinybench runs each hot
+  seam five times (the plan's median-of-5) and reduces the per-run p50s into
+  a sample; the gate compares against (a) the absolute budgets in
+  `perf-budgets.json` (plan-pinned numbers carry their origin) and (b) the
+  stored baselines in `docs/perf-lab/baselines.json` with a noise-aware
+  tolerance — the plan's 10% floor widened by half the observed p95/median
+  jitter, capped at 25%. A breach writes a readable per-scenario report to
+  `docs/perf-lab/report.md` and exits 1. Runs on every PR in CI.
+- **Page scenarios** (`pnpm perf:scenarios`): the built extension in real
+  Chromium over generated AI-Mode-shaped pages (the M8 captured-fixture
+  anchors). Scenarios: 100-turn load, streaming 5k tokens with code, scroll
+  60 s, palette open/filter, export 200 turns — collecting long tasks, INP,
+  CLS, JS heap and DOM node counts through in-page PerformanceObservers, plus
+  CDP `devtools.timeline` traces under `docs/perf-lab/traces/`. Profiles:
+  `default`, `cpu4x`, `cpu6x` (CDP `Emulation.setCPUThrottlingRate`) and
+  `lowmem` (renderer V8 heap capped at 256 MB). Budgets are the
+  ROADMAP-pinned numbers (INP p95 < 100 ms, CLS = 0 from Vexel, thread heap
+  < 40 MB); stress profiles are advisory.
+- **Nightly** (`.github/workflows/perf-nightly.yml`): full-duration
+  scenarios, baseline re-record (`node scripts/perf-lab.mjs lab --record
+  --history`), trace/report artifacts, flamegraph summary on the run
+  summary, and the trend dashboard (`node scripts/perf-lab.mjs dashboard` →
+  `docs/perf-lab/index.html`). Baseline bumps require the measured run in
+  the same PR (`perf-budgets.json` bumpPolicy).
 
 ## Real-browser layer (`pnpm test:browser`)
 
