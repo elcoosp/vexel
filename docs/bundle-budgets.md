@@ -6,11 +6,13 @@ per-feature chunk ≤ 25 kB gz. Sizes below are measured from the last `pnpm bui
 
 | File | Raw | Gzip | Budget | Role | Status |
 |---|---|---|---|---|---|
-| `background.js` | 13.05 kB | 4.09 kB | — | extension page (not page payload) | tracked |
-| `boot.js` | 69.39 kB | 24.56 kB | 60.00 kB | initial AI-Mode payload | ok |
+| `background.js` | 9.05 kB | 3.46 kB | — | extension page (not page payload) | tracked |
+| `boot.js` | 74.66 kB | 25.86 kB | 60.00 kB | initial AI-Mode payload | ok |
 | `content.js` | 0.45 kB | 0.29 kB | 3.00 kB | loader (classic, dormant off-AI-Mode) | ok |
-| `options.js` | 7.62 kB | 2.50 kB | — | extension page (not page payload) | tracked |
-| `popup.js` | 10.05 kB | 3.63 kB | — | extension page (not page payload) | tracked |
+| `fs-host.js` | 13.90 kB | 5.42 kB | 25.00 kB | on-demand chunk | ok |
+| `options.js` | 10.38 kB | 3.39 kB | — | extension page (not page payload) | tracked |
+| `popup.js` | 9.98 kB | 3.63 kB | — | extension page (not page payload) | tracked |
+| `vault.js` | 2.40 kB | 1.11 kB | 25.00 kB | on-demand chunk | ok |
 
 The loader (`content.js`) is a classic script that stays dormant (0 nodes, 0
 listeners) on non-AI-Mode Google pages and `import()`s `boot.js` from
