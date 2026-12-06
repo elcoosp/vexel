@@ -51,7 +51,15 @@ function fakeCtx(settings?: SettingsService): FeatureContext {
       })) as FeatureContext['rpc'],
     adapter: undefined,
     scheduler: (fn) => fn(),
-    ui: { showToast: () => undefined },
+    ui: {
+      notify: () => ({
+        id: 0,
+        update: () => undefined,
+        complete: () => undefined,
+        fail: () => undefined,
+        dismiss: () => undefined,
+      }),
+    },
   }
 }
 
