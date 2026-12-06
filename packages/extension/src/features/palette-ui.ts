@@ -1,3 +1,4 @@
+import type { SkillWarning } from '@vexel/core'
 import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 
 export interface RefFile {
@@ -20,6 +21,13 @@ export interface SkillItem {
   installs?: string | number
   isBuiltin?: boolean
   dir?: string
+  // M23 (milestones/M23.md): quarantine state from the bridge. A quarantined
+  // skill carries NO injectable content (smart/fullContent empty) — only the
+  // review surface below, which the review dialog renders.
+  quarantined?: boolean
+  warnings?: SkillWarning[]
+  receipt?: { repo: string; commit: string; treeHash: string; reviewedAt?: string | null }
+  reviewMainContent?: string
 }
 
 export interface RemoteSkill {
