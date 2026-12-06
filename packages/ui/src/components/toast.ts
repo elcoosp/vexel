@@ -2,15 +2,21 @@
  * M30 (milestones/M30.md) — Toast primitive (+ host queue).
  *
  * BUG-04's contract becomes the primitive's own: severity is a structural
- * `kind` (success / error / info, never guessed from localized text) and
- * every toast is a `role=status aria-live=polite` region so assistive tech
- * announces it. `vx-toast-host` queues toasts bottom-right and dismisses
- * them after `duration` ms (0 = sticky); the icon set is inline so the
- * package stays dependency-free.
+ * `kind` (never guessed from localized text) and every toast is a
+ * `role=status aria-live=polite` region so assistive tech announces it.
+ * `vx-toast-host` queues toasts bottom-right and dismisses them after
+ * `duration` ms (0 = sticky); the icon set is inline so the package stays
+ * dependency-free.
+ *
+ * M33 (milestones/M33.md) grows the kind vocabulary from the M0.3 trio to
+ * the notification centre's five kinds — info / success / warning / error /
+ * progress — so the queued notification surface can express warnings and
+ * long-running operations without leaving the shared primitive. `progress`
+ * is sticky by contract (the caller resolves it via the queue lifecycle).
  */
 import { VxElement, defineVxElement, type VxProps } from './base.ts'
 
-export type VxToastKind = 'success' | 'error' | 'info'
+export type VxToastKind = 'success' | 'error' | 'info' | 'warning' | 'progress'
 
 const ICONS: Record<VxToastKind, string> = {
   success:
@@ -18,6 +24,10 @@ const ICONS: Record<VxToastKind, string> = {
   error:
     '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>',
   info: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>',
+  warning:
+    '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4m0 4h.01"/></svg>',
+  progress:
+    '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>',
 }
 
 const TOAST_CSS = `
@@ -53,6 +63,8 @@ const TOAST_CSS = `
 :host([kind='success']) .badge { background: var(--vx-success-soft, #e6f4ea); color: var(--vx-success, #137333); }
 :host([kind='error']) .badge { background: var(--vx-danger-soft, #fce8e6); color: var(--vx-danger, #c5221f); }
 :host([kind='info']) .badge { background: var(--vx-surface-hover, #f1f3f4); color: var(--vx-on-surface-secondary, #3c4043); }
+:host([kind='warning']) .badge { background: var(--vx-warning-soft, #fef7e0); color: var(--vx-warning, #b45309); }
+:host([kind='progress']) .badge { background: var(--vx-accent-soft, #e8f0fe); color: var(--vx-accent, #1a73e8); }
 :host([kind='error']) .toast { border-color: rgba(197, 34, 31, 0.24); }
 .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 `
