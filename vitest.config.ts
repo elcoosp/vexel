@@ -17,6 +17,7 @@ export default defineConfig({
             'packages/testkit/test/**/*.test.{js,mjs,ts}',
             'packages/ui/test/**/*.test.{js,mjs,ts}',
           ],
+          exclude: ['packages/ui/test/components/**/*.test.{js,mjs,ts}'],
         },
       },
       {
@@ -25,6 +26,13 @@ export default defineConfig({
           environment: 'node',
           setupFiles: ['packages/extension/test/setup-linkedom.ts'],
           include: ['packages/extension/test/dom/**/*.test.{js,mjs,ts}'],
+        },
+      },
+      {
+        test: {
+          name: 'ui-dom',
+          environment: 'happy-dom',
+          include: ['packages/ui/test/components/**/*.test.{js,mjs,ts}'],
         },
       },
       {
