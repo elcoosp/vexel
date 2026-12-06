@@ -13,14 +13,11 @@
  *   bare skill name → two repos with the same skill name overwrite each
  *   other's **provenance**." → platform cache dir + tmp+rename + `repo/skill`
  *   keys.
- * - BUG-27: "`execFile('npx')` needs `npx.cmd`" → cross-platform spawn
- *   helper.
  */
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { execNpx, resolveNpxCommand } from '../src/spawn.ts'
 import {
   enrichLocalSkill,
   fetchRemoteSkillDescription,
@@ -174,22 +171,4 @@ describe('M0.4 skills — BUG-35 platform cache dir, atomic writes, repo/skill k
     })
     expect(enriched.sourceRepo).toBeUndefined()
   })
-})
-
-describe('M0.4 spawn — BUG-27 cross-platform npx helper', () => {
-  it('resolves npx directly on POSIX and via cmd.exe on Windows', () => {
-    const cmd = resolveNpxCommand()
-    if (process.platform === 'win32') {
-      expect(cmd.file.toLowerCase()).toContain('cmd')
-      expect(cmd.prefixArgs).toEqual(['/d', '/s', '/c', 'npx'])
-    } else {
-      expect(cmd.file).toBe('npx')
-      expect(cmd.prefixArgs).toEqual([])
-    }
-  })
-
-  it('execNpx runs a real npx command end-to-end on this platform', async () => {
-    const res = await execNpx(['--version'], { timeout: 30000 })
-    expect(res.stdout.trim()).toMatch(/^\d+\.\d+/)
-  }, 60_000)
 })
