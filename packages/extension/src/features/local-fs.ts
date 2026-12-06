@@ -4,7 +4,14 @@ import type { BrowseEntry } from './palette-ui'
 // the bridge produce byte-identical packs for the same fixture tree.
 // M0.2 (SEC-06/SEC-11): the ONE write policy from @vexel/core gates both
 // the bridge /write-file endpoint and this browser-side save path.
-import { BINARY_EXT, DEFAULT_IGNORED_DIRS, checkWritePath, planFolderPack } from '@vexel/core'
+import {
+  BINARY_EXT,
+  DEFAULT_IGNORED_DIRS,
+  makeWritePlan,
+  planFolderPack,
+  validateWritePlan,
+  type WritePlanPolicy,
+} from '@vexel/core'
 
 const DB_NAME = 'vexel-fs-db'
 const STORE_NAME = 'handles'
@@ -507,15 +514,24 @@ export async function packLocalFsFolder(relDir: string): Promise<{
   }
   return { ok: false, error: 'No local folder connected' }
 }
+export interface LocalFsWriteOptions {
+  /** Effective policy (M17): the same verdict engine the bridge uses. */
+  policy?: WritePlanPolicy
+}
+
 export async function writeLocalFsFile(
   relPath: string,
-  content: string
+  content: string,
+  opts: LocalFsWriteOptions = {}
 ): Promise<{ ok: boolean; bytes?: number; error?: string }> {
-  // SEC-11 (M0.1/M0.2): the shared @vexel/core write policy gates THIS path
-  // too, and a policy denial never falls back to the browser-download
-  // escape hatch (which has no denylist).
-  const policy = checkWritePath(relPath)
-  if (!policy.ok) {
+  // SEC-11 (M0.1/M0.2) + M17: the ONE @vexel/core write verdict (the same
+  // `validateWritePlan` the bridge pipeline runs) gates THIS path too, and
+  // a policy denial never falls back to the browser-download escape hatch
+  // (which has no denylist). `before` is null here: the FS-Access writer
+  // is a create-or-replace stream, so the plan is always a create plan.
+  const plan = makeWritePlan(relPath, content, null)
+  const verdict = validateWritePlan(plan, opts.policy ?? {})
+  if (verdict.verdict !== 'allow') {
     return { ok: false, error: 'Path refused by write policy (SEC-06 deny list)' }
   }
   const parts = relPath.split('/').filter(Boolean)
