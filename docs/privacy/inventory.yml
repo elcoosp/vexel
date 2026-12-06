@@ -1,0 +1,159 @@
+# Vexel data inventory — the authoritative, machine-readable privacy inventory (M20).
+#
+#   milestones/M20.md: "docs/privacy/inventory.yml: every key, purpose,
+#   location, retention, user control." / "Inventory equals runtime reality
+#   (test)." / "Privacy docs generated from inventory."
+#
+# This file is the SINGLE SOURCE OF TRUTH. PRIVACY.md's inventory section and
+# the store listing's privacy section are GENERATED from it by
+# scripts/generate-privacy-docs.mjs, and
+# packages/extension/test/unit/privacy-inventory.test.ts fails CI when a
+# storage key or IndexedDB database exists in code without an entry here —
+# or when an entry here no longer matches the code.
+format: vexel-privacy-inventory@1
+
+chromeStorage:
+  local:
+    - key: vexel:locale
+      purpose: Language override you pick in the popup (i18n.ts)
+      location: chrome.storage.local (extension origin)
+      retention: Until changed or removed
+      userControl: 'Popup language selector → "Auto"; options page reset'
+    - key: vexel:runtime-health
+      purpose: >-
+        Feature health for the popup indicator (M5): which features degraded,
+        crash counters, and the last ~200 developer log entries — already
+        redacted at capture (no prompts, answers, file contents or absolute paths)
+      location: chrome.storage.local (extension origin)
+      retention: Overwritten continuously; ~2 min of history
+      userControl: Removing the extension clears it
+    - key: vexel:settings
+      purpose: >-
+        Your Vexel settings (M4): thresholds, triggers, repair, virtualization,
+        privacy toggles — no prompts, answers, tokens or file contents
+      location: chrome.storage.local (extension origin)
+      retention: Until changed or reset
+      userControl: 'Options page "Reset all", or remove the extension'
+    - key: vexel:recent-files
+      purpose: Names + relative paths of the last 5 files/folders you attached
+      location: chrome.storage.local (extension origin)
+      retention: Until cleared or overwritten
+      userControl: 'Palette "Clear" button on the recents section; "Clear all Vexel data"'
+    - key: vexel_onboarded_v1
+      purpose: 'Boolean: the first-run tour was shown'
+      location: chrome.storage.local (extension origin)
+      retention: Until removed
+      userControl: '"Clear all Vexel data" or removing the extension'
+    - key: bridgeAuth
+      purpose: >-
+        The paired bridge signing key (M15): {keyId, secret, createdAt} — the
+        secret is the per-install credential received once during pairing;
+        requests sign with an HKDF-derived HMAC key. No prompts, answers or
+        file contents
+      location: chrome.storage.local (extension origin)
+      retention: '30 days (rotation window), until re-paired, or until "Forget bridge"'
+      userControl: 'Popup "Forget bridge", options "Clear all Vexel data", or removing the extension'
+    - key: bridgeToken
+      purpose: >-
+        Legacy M0.1 bearer shim, kept only for the one-minor deprecation window
+        of the v1 bridge paths
+      location: chrome.storage.local (extension origin)
+      retention: Until re-paired or removed
+      userControl: 'Popup "Forget bridge", options "Clear all Vexel data", or removing the extension'
+    - key: vexel:thread-cache-enabled
+      purpose: 'Boolean: opt-in answer cache flag (default OFF)'
+      location: chrome.storage.local (extension origin)
+      retention: Until changed
+      userControl: Options page privacy toggle; popup checkbox
+    - key: vexel:thread-cache:v7
+      purpose: >-
+        Only if you opted in: the last prompt + answer of up to 25 threads,
+        ENCRYPTED AT REST since M20 — AES-GCM ciphertext (base64 IV + ct
+        envelope per entry); the plaintext snapshot never touches storage.
+        The decryption key is a non-extractable CryptoKey held in extension
+        IndexedDB (vexel-vault-db), never in exportable storage JSON
+      location: chrome.storage.local (extension origin)
+      retention: 7 days (TTL), capped at 25 threads, byte-budgeted with LRU eviction (M3)
+      userControl: 'Popup "Clear cached threads"; options "Clear all Vexel data"'
+    - key: 'vexel:page-fs-purge-done'
+      purpose: >-
+        M21: boolean flag recording that the one-time migration purged the
+        legacy page-origin handle databases (vexel-fs-db, vexel-local-fs)
+        from the content-script origin
+      location: chrome.storage.local (extension origin)
+      retention: Until the extension is removed
+      userControl: Removing the extension clears it; "Clear all Vexel data"
+  session:
+    - key: vexel:session
+      purpose: Generic session-scoped scratch state (M3 namespace; empty unless a feature writes it)
+      location: chrome.storage.session (extension origin, memory-only, never synced)
+      retention: Cleared when the browser session ends
+      userControl: 'Closing the browser clears it automatically; "Clear all Vexel data"'
+
+indexedDb:
+  - database: vexel-vault-db
+    origin: extension
+    store: keys
+    purpose: >-
+      M20: the non-extractable AES-GCM CryptoKey for the encrypted answer
+      cache (vexel:thread-cache:v7). Key material is structurally cloned into
+      IndexedDB but can never be exported out of WebCrypto
+    retention: 'Until "Clear all Vexel data" or the extension is removed'
+    userControl: 'Options page "Clear all Vexel data"'
+  - database: vexel-fs-host-db
+    origin: extension
+    store: handles
+    purpose: >-
+      M21: the FileSystemDirectoryHandle you explicitly picked, stored in the
+      EXTENSION origin (moved out of the page origin by M21) so page scripts
+      can never reach it
+    retention: 'Until you disconnect the folder or "Clear all Vexel data"'
+    userControl: 'Popup folder disconnect; options "Clear all Vexel data"'
+  - database: vexel-fs-db
+    origin: page (content-script host origin) — LEGACY
+    store: handles
+    purpose: >-
+      LEGACY (pre-M21): the M0.2 stop-gap handle store in the page origin;
+      M21's first-run migration (fs-host/page-purge.ts, deleteDatabase only)
+      deletes it from the page origin
+    retention: 'Purged on first run after M21 (flag: vexel:page-fs-purge-done)'
+    userControl: Automatic purge migration
+  - database: vexel-local-fs
+    origin: page (content-script host origin) — LEGACY
+    store: files
+    purpose: >-
+      LEGACY (pre-0.3.1): the old page-origin file store; deleted by the
+      same M21 first-run purge migration
+    retention: 'Purged on first run after M21 (flag: vexel:page-fs-purge-done)'
+    userControl: Automatic purge migration
+
+inMemoryOnly:
+  - name: zero-server folder snapshot
+    purpose: >-
+      While a zero-server folder session is active, a small in-RAM cache of
+      files you attached keeps @-attaching fast; never written to any storage
+      API, gone when the tab closes
+    retention: Tab lifetime
+
+egress:
+  - target: 127.0.0.1:49152
+    when: >-
+      Optional local bridge, started by you (pnpm dev:bridge); every /v1 call
+      is HMAC-signed (M15); nothing leaves the machine
+  - target: https://www.google.com (AI Mode)
+    when: >-
+      Only the content of files YOU explicitly attach, delivered as part of
+      your prompt to the assistant you are already using — Vexel performs no
+      network requests of its own from content scripts (PRIV-04, enforced by
+      tests including the M20 built-chunk scan)
+
+forgetEverything:
+  control: 'Options page "Clear all Vexel data" (confirmation dialog)'
+  wipes: >-
+    every chrome.storage.local + session key, the extension IndexedDB
+    databases above, CacheStorage entries, and — when a bridge is paired —
+    the bridge journal ring + secret allowlist via POST /v1/privacy/forget,
+    then the bridge credential itself
+  guarantee: >-
+    Forget-everything leaves zero keys (enforced by
+    packages/extension/test/unit/forget.test.ts)
