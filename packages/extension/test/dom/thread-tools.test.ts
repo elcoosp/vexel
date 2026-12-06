@@ -23,7 +23,7 @@ describe('thread-tools Clean Markdown & floating TOC rail (linkedom)', () => {
 
   it('handles empty thread gracefully with toast notification', async () => {
     const toasts: string[] = []
-    expect(await copyCleanThread((m) => toasts.push(m))).toBe(false)
+    expect(await copyCleanThread((input) => toasts.push(input.title))).toBe(false)
     expect(toasts.at(-1)).toContain('No conversation turns')
   })
 
@@ -43,7 +43,7 @@ describe('thread-tools Clean Markdown & floating TOC rail (linkedom)', () => {
       </main>
     `
     const toasts: string[] = []
-    expect(await copyCleanThread((m) => toasts.push(m))).toBe(true)
+    expect(await copyCleanThread((input) => toasts.push(input.title))).toBe(true)
     expect(copiedText).toContain('> Attachments: `ci-failure.log`')
     expect(copiedText).toContain('### Nested Fence & Lists')
     expect(copiedText).toContain('- Outer')
@@ -63,7 +63,7 @@ describe('thread-tools Clean Markdown & floating TOC rail (linkedom)', () => {
     globalThis.URL.createObjectURL = () => 'blob:md'
     globalThis.URL.revokeObjectURL = () => {}
 
-    exportConversationMarkdown((m) => toasts.push(m))
+    exportConversationMarkdown((input) => toasts.push(input.title))
     expect(downloaded).toMatch(/^google-ai-mode-.*\.md$/)
 
     initThreadTools()
@@ -101,7 +101,7 @@ describe('thread-tools Clean Markdown & floating TOC rail (linkedom)', () => {
       </main>
     `
     const toasts: string[] = []
-    expect(await copyCleanThread((m) => toasts.push(m))).toBe(true)
+    expect(await copyCleanThread((input) => toasts.push(input.title))).toBe(true)
     // A 5-backtick run inside the code forces a 6-backtick fence — the old
     // fixed 4-backtick fence (BT3 + one) terminated the block mid-code.
     expect(copiedText).toContain('``````md')
