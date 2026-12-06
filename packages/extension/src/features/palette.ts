@@ -1,3 +1,4 @@
+import { adoptVexelTheme } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { ToastFn } from './toast'
 import { t, plural } from '@lingui/core/macro'
@@ -107,6 +108,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   const dockHost = document.createElement('span')
   dockHost.id = 'vexel-input-dock-host'
   const dockShadow = dockHost.attachShadow({ mode: 'open' })
+  adoptVexelTheme(dockShadow)
   const dockStyle = document.createElement('style')
   dockStyle.textContent = DOCK_CSS
 
@@ -143,6 +145,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   const popHost = document.createElement('div')
   popHost.id = 'vexel-inline-menu-host'
   const shadow = popHost.attachShadow({ mode: 'open' })
+  adoptVexelTheme(shadow)
 
   const styleEl = document.createElement('style')
   styleEl.textContent = POPOVER_CSS
