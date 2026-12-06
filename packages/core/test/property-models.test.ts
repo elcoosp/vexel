@@ -178,9 +178,7 @@ describe('core/path-policy — normalizeRelPath', () => {
     fc.assert(
       fc.property(
         fc.array(
-          fc
-            .constantFrom(...['a', 'b', '..', '.', '', '/', '\\\\', 'c/d'])
-            .filter((s) => s !== 'zz'),
+          fc.constantFrom('a', 'b', '..', '.', '', '/', '\\\\', 'c/d').filter((s) => s !== 'zz'),
           { maxLength: 6, minLength: 0 }
         ),
         (parts) => {
