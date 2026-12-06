@@ -37,7 +37,14 @@
     "bench": "node packages/protocol/bench/validate.bench.ts && node packages/core/bench/pack.bench.ts && node packages/core/bench/secrets.bench.ts && node packages/core/bench/git-diff.bench.ts && node packages/core/bench/write-plan.bench.ts && node packages/core/bench/skill-trust.bench.ts && node packages/bridge/bench/router.bench.ts && node packages/bridge/bench/gate.bench.ts && node packages/bridge/bench/parse.bench.ts && node packages/bridge/bench/fs-guard.bench.ts && node packages/bridge/bench/skill-index.bench.ts && node packages/extension/bench/palette-trigger.bench.ts && node packages/extension/bench/storage.bench.ts && node packages/extension/bench/settings.bench.ts && node packages/extension/bench/cache-vault.bench.ts && node packages/extension/bench/fs-host.bench.ts && node packages/extension/bench/logging.bench.ts && node packages/extension/bench/feature-host.bench.ts && node packages/extension/bench/adapter.bench.ts && node packages/extension/bench/loader.bench.ts && node packages/extension/bench/turn-state.bench.ts && node packages/extension/bench/observer-hub.bench.ts && node packages/testkit/bench/sanitize.bench.ts && node packages/testkit/bench/supply-chain.bench.ts",
     "size": "pnpm build && node scripts/check-size-budgets.mjs",
     "security": "node packages/testkit/security/security-harness-cli.ts",
-    "test:browser": "pnpm build && node packages/extension/test/browser/run-browser.ts"
+    "test:browser": "pnpm build && node packages/extension/test/browser/run-browser.ts",
+    "fuzz": "node packages/testkit/src/fuzz/fuzz-cli.ts --target all --minutes 1",
+    "fuzz:nightly": "node packages/testkit/src/fuzz/fuzz-cli.ts --target all --minutes 15",
+    "mutation": "pnpm --filter @vexel/core exec stryker run",
+    "perf": "node scripts/perf-lab.mjs lab && node scripts/perf-lab.mjs gate",
+    "perf:gate": "node scripts/perf-lab.mjs gate",
+    "perf:scenarios": "pnpm build && node packages/extension/test/perf/run-scenarios.ts",
+    "perf:dashboard": "node scripts/perf-lab.mjs dashboard"
   },
   "devDependencies": {
     "@lingui/vite-plugin": "^6.12.0",
@@ -49,6 +56,7 @@
     "oxfmt": "^0.78.0",
     "oxlint": "^1.93.0",
     "playwright": "^1.65.1",
+    "tinybench": "^6.2.5",
     "vitest": "^5.1.0",
     "yaml": "^2.9.1"
   },
