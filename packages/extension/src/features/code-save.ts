@@ -1,3 +1,4 @@
+import { adoptVexelTheme } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
@@ -167,6 +168,7 @@ export function initCodeSave(showToast: ToastFn): () => void {
       transition: 'opacity 0.16s ease',
     })
     const triggerShadow = triggerHost.attachShadow({ mode: 'open' })
+    adoptVexelTheme(triggerShadow)
 
     const triggerBtn = document.createElement('button')
     triggerBtn.type = 'button'
