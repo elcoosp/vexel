@@ -297,7 +297,15 @@ describe('M6 — leak test harness: 50 boot/dispose cycles over the real registr
         })) as FeatureContext['rpc'],
       adapter: undefined,
       scheduler: (fn) => fn(),
-      ui: { showToast: () => undefined },
+      ui: {
+        notify: () => ({
+          id: 0,
+          update: () => undefined,
+          complete: () => undefined,
+          fail: () => undefined,
+          dismiss: () => undefined,
+        }),
+      },
     }
     const host = createFeatureHost({
       features: VEXEL_FEATURES,
@@ -390,7 +398,15 @@ describe('M6 — leak test harness: 50 boot/dispose cycles over the real registr
           })) as FeatureContext['rpc'],
         adapter: undefined,
         scheduler: (fn) => fn(),
-        ui: { showToast: () => undefined },
+        ui: {
+          notify: () => ({
+            id: 0,
+            update: () => undefined,
+            complete: () => undefined,
+            fail: () => undefined,
+            dismiss: () => undefined,
+          }),
+        },
       },
     })
     host.bootSync()
