@@ -4,15 +4,12 @@
  * M0.7 guard: "test/unit/no-page-storage.test.ts — forbids
  * `localStorage|sessionStorage|indexedDB` in content-script modules."
  *
- * Response to plan drift: the M3 task list says "Delete `localStorage` call
- * sites in i18n.ts, palette.ts, palette-files.ts, popup.ts" — those were
- * already deleted by M0.2's SEC-10/PRIV-02 stop-gap (the inventory guard
- * below was extended to the whole src/). This guard keeps it that way with
- * ZERO allowlist entries: `localStorage`/`sessionStorage` are banned
- * everywhere; `indexedDB` is banned outside the single documented interim
- * seam (`local-fs.ts` persists the user-picked `FileSystemDirectoryHandle`
- * there until M21's extension-origin document lands — a handle cannot be
- * stored in chrome.storage).
+ * M21 state: the interim handle seam is GONE — `local-fs.ts` is a pure RPC
+ * client and content scripts have ZERO IndexedDB usage (M21 acceptance).
+ * The remaining callers are extension-origin service contexts only:
+ * `vault/main.ts` (M20 key store), `fs-host/main.ts` (handle store),
+ * `fs-host/page-purge.ts` (deleteDatabase-only migration) and `options.ts`
+ * (Forget-everything deletes those databases).
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -38,6 +35,14 @@ function stripComments(text: string): string {
     .join('\n')
 }
 
+/** Extension-origin IndexedDB seams: plan-owned modules only (M20/M21). */
+const IDB_SEAMS = new Set([
+  path.join('vault', 'main.ts'),
+  path.join('fs-host', 'main.ts'),
+  path.join('fs-host', 'page-purge.ts'),
+  path.join('options.ts'),
+])
+
 describe('M3 — no page-origin storage in extension code', () => {
   it('forbids localStorage and sessionStorage everywhere (zero allowlist)', () => {
     const offenders: string[] = []
@@ -50,20 +55,21 @@ describe('M3 — no page-origin storage in extension code', () => {
     expect(offenders).toEqual([])
   })
 
-  it('confines indexedDB to the documented M21 interim handle seam', () => {
+  it('confines indexedDB to the extension-origin service seams (M21: none in content scripts)', () => {
     const offenders: string[] = []
     for (const file of listSourceFiles(SRC_ROOT)) {
       const rel = path.relative(SRC_ROOT, file)
       const text = stripComments(fs.readFileSync(file, 'utf8'))
-      if (/indexedDB/.test(text) && rel !== path.join('features', 'local-fs.ts')) {
+      if (/indexedDB/.test(text) && !IDB_SEAMS.has(rel)) {
         offenders.push(rel)
       }
     }
     expect(offenders).toEqual([])
   })
 
-  it('local-fs documents why it still needs IndexedDB until M21', () => {
-    const text = fs.readFileSync(path.resolve(SRC_ROOT, 'features/local-fs.ts'), 'utf8')
-    expect(text).toMatch(/M21/)
+  it('options.ts only deletes databases (no open/transaction in the forget path)', () => {
+    const text = stripComments(fs.readFileSync(path.resolve(SRC_ROOT, 'options.ts'), 'utf8'))
+    expect(text).not.toMatch(/indexedDB\.(open|transaction)/)
+    expect(text).toMatch(/indexedDB\.deleteDatabase/)
   })
 })
