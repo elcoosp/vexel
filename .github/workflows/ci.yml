@@ -55,6 +55,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test:unit && pnpm test:dom
+      - name: Performance lab gate (M27 budgets + baselines)
+        run: pnpm perf:gate
       - run: npx playwright install chromium
       - name: Run full-pyramid Playwright E2E with strict native formatters
         env:
