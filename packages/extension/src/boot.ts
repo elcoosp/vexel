@@ -6,7 +6,7 @@ import { getSettingsController, getSettingsSnapshot, initLiveSettings } from './
 import { getVexelStores } from './storage/namespaces'
 import { createLogger } from './logging/logger'
 import { createHealthMirror } from './logging/health'
-import { showToast } from './features/toast'
+import { notify } from './features/notify'
 import { createFeatureHost, type FeatureContext } from './features/host'
 import { VEXEL_FEATURES } from './features/registry'
 import { createGoogleAiModeAdapter, setActiveAdapter } from './adapters/google-ai-mode/index'
@@ -62,11 +62,7 @@ function showReloadNotice(): void {
     transform: 'translateY(8px) scale(0.97)',
   })
   target.append(notice)
-  animate(
-    notice,
-    { opacity: 1, y: 0, scale: 1 },
-    { type: 'spring', stiffness: 520, damping: 34, mass: 0.7 }
-  )
+  animate(notice, { opacity: 1, y: 0, scale: 1 }, { preset: 'enter' })
 }
 
 const scheduleBackground = (fn: () => void): void => {
@@ -114,7 +110,7 @@ const ctx: FeatureContext = {
   rpc,
   adapter,
   scheduler: scheduleBackground,
-  ui: { showToast },
+  ui: { notify },
 }
 
 const host = createFeatureHost({
