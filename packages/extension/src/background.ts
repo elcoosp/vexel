@@ -30,6 +30,13 @@ import {
   type EncryptedCacheEntry,
 } from './features/preview-cache'
 import { getVexelStores } from './storage/namespaces'
+import { createNotifyHistory } from './background/notify-history'
+
+/**
+ * M33 (milestones/M33.md): the session-scoped notification history the
+ * popup lists over `notify.history` — memory only, no storage keys.
+ */
+const notifyHistory = createNotifyHistory(50)
 
 console.log('[Vexel Background] Service worker started')
 const LOCAL_HOST = ['http://', '127.0.0.1', ':49152'].join('')
@@ -221,6 +228,9 @@ const CAPABILITIES = [
   // M4: the deferred catalogue methods now have storage-backed handlers.
   'settings.get',
   'settings.set',
+  // M33: the notification centre wire (popup history ring).
+  'notify.push',
+  'notify.history',
   // M20: the encrypted answer cache (vault-backed put/get).
   'cache.put',
   'cache.get',
@@ -336,6 +346,13 @@ const handlers: RpcHandlerMap = {
     }
     return { ok: true }
   },
+  // M33 (milestones/M33.md): the content surface mirrors every notification
+  // into the ring (fire-and-forget from the page); the popup lists it.
+  'notify.push': ({ kind, title, detail, at }: CatalogRequest<'notify.push'>) => {
+    notifyHistory.push({ kind, title, detail, at })
+    return { ok: true }
+  },
+  'notify.history': () => ({ entries: notifyHistory.list() }),
   /**
    * M20 (milestones/M20.md): the answer cache is encrypted at rest. The
    * content script hands over the plaintext snapshot on the rpc wire; the
