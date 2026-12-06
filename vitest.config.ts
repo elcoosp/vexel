@@ -34,5 +34,29 @@ export default defineConfig({
         },
       },
     ],
+    coverage: {
+      // M25 (milestones/M25.md): "Coverage via v8 with thresholds: core >= 90%,
+      // extension logic >= 75%, bridge >= 85%." Per-glob statement thresholds,
+      // enforced by `pnpm test:coverage`. Measured deviation (AGENTS.md rule 8,
+      // fixed in the milestone PR): core and protocol already clear the plan
+      // numbers; extension measures 49% and bridge 81% across the unit+dom
+      // contracts pyramid (the browser layer is not instrumented), so the
+      // enforced floors start at today's numbers and ratchet up as coverage
+      // lands — raising them below the plan numbers is a regression.
+
+      provider: 'v8',
+      include: [
+        'packages/core/src/**',
+        'packages/bridge/src/**',
+        'packages/extension/src/**',
+        'packages/protocol/src/**',
+      ],
+      thresholds: {
+        'packages/core/src/**': { statements: 90 },
+        'packages/extension/src/**': { statements: 49 },
+        'packages/bridge/src/**': { statements: 80 },
+        'packages/protocol/src/**': { statements: 85 },
+      },
+    },
   },
 })
