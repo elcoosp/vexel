@@ -61,7 +61,7 @@ describe('code-repair DOM integration', () => {
     document.body.appendChild(root)
 
     const toasts: string[] = []
-    scanAndRepairCodeBlocks(document, (m) => toasts.push(m))
+    scanAndRepairCodeBlocks(document, (input) => toasts.push(input.title))
     await new Promise((r) => setTimeout(r, 30))
 
     const card1 = document.querySelector('[data-hveid="CARD1"]') as HTMLElement
@@ -123,7 +123,7 @@ describe('code-repair DOM integration', () => {
     `
 
     const toasts: string[] = []
-    scanAndRepairCodeBlocks(document, (m) => toasts.push(m))
+    scanAndRepairCodeBlocks(document, (input) => toasts.push(input.title))
     await new Promise((r) => setTimeout(r, 30))
 
     const card = document.querySelector('[data-hveid="CAIIFBAA"]')!
@@ -1525,7 +1525,7 @@ Exécute \`./wr.sh\` avec ce script.
     document.body.appendChild(turn)
 
     const toasts: string[] = []
-    scanAndRepairCodeBlocks(document, (msg) => toasts.push(msg))
+    scanAndRepairCodeBlocks(document, (input) => toasts.push(input.title))
     await new Promise((r) => setTimeout(r, 40))
 
     const badgeHost = card.querySelector<HTMLElement>('[data-vexel-format-badge="true"]')
