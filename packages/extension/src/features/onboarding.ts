@@ -1,3 +1,4 @@
+import { adoptVexelTheme } from '@vexel/ui'
 import type { ToastFn } from './toast'
 import { t } from '@lingui/core/macro'
 import '../i18n'
@@ -52,6 +53,7 @@ export function openOnboardingModal(showToast: ToastFn): void {
   host.id = 'vexel-onboarding-host'
   host.setAttribute('data-vexel-ui', 'true')
   const shadow = host.attachShadow({ mode: 'open' })
+  adoptVexelTheme(shadow)
 
   const styleEl = document.createElement('style')
   styleEl.textContent = ONBOARDING_CSS
