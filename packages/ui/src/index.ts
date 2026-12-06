@@ -1,11 +1,13 @@
 /**
- * @vexel/ui — M29 design tokens and theme engine.
+ * @vexel/ui — M29 design tokens and theme engine, M32 motion presets.
  *
  * `palette.ts` is the single source of the semantic color roles;
  * `tokens-gen.ts` generates `tokens.css` and the docs swatch page from it
  * (bytes pinned by tests); `theme.ts` is the pure WCAG math + resolution
  * policy; `apply.ts` is the DOM controller (adoptedStyleSheets, one parse,
- * `data-vexel-theme` on the document element, live refresh without reload).
+ * `data-vexel-theme` on the document element, live refresh without reload);
+ * `motion.ts` owns the six M32 motion presets (durations/easings emitted
+ * into tokens.css, springs solved analytically).
  */
 export {
   THEMES,
@@ -30,6 +32,19 @@ export {
   type ResolveThemeInput,
 } from './theme.ts'
 export { generateTokensCss, generateTokensDoc } from './tokens-gen.ts'
+export {
+  MOTION_PRESETS,
+  MOTION_PRESET_NAMES,
+  motionPresetCssVars,
+  presetDurationMs,
+  springProgress,
+  springSettleSeconds,
+  type MotionEase,
+  type MotionPreset,
+  type MotionPresetName,
+  type MotionSpringPreset,
+  type MotionTweenPreset,
+} from './motion.ts'
 export {
   initPageTheme,
   adoptVexelTheme,
