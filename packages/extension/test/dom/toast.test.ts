@@ -98,22 +98,34 @@ describe('M0.3 BUG-04 — showToast takes an explicit kind and is a live region'
     expect(kinds.length).toBe(3)
   })
 
+  /** M30: toasts queue inside the shared host's shadow region. */
+  function queryToasts(): NodeListOf<Element> {
+    const host = document.querySelector('vx-toast-host')
+    return host?.shadowRoot?.querySelectorAll('vx-toast') ?? ([] as unknown as NodeListOf<Element>)
+  }
+
   it('renders kind from the explicit option, never from a locale regex', () => {
     showToast('Impossible de lire /a/b.ts', { kind: 'error' })
-    const toast = document.querySelector('div[data-vexel-ui="true"]')
-    expect(toast).not.toBeNull()
-    expect(toast?.getAttribute('role')).toBe('status')
-    expect(toast?.getAttribute('aria-live')).toBe('polite')
+    // M30 migration: the toast surface renders through the shared vx-toast
+    // primitive (packages/ui); the BUG-04 live-region contract rides the
+    // primitive itself (role=status + aria-live=polite).
+    const toasts = queryToasts()
+    const toast = toasts.item(0)
+    expect(toast).toBeTruthy()
+    const bubble = toast?.shadowRoot?.querySelector('[role="status"]')
+    expect(bubble).toBeTruthy()
+    expect(bubble?.getAttribute('aria-live')).toBe('polite')
+    expect(toast?.getAttribute('kind')).toBe('error')
 
     showToast('Sauvegardé', { kind: 'success' })
-    const toasts = document.querySelectorAll('div[data-vexel-ui="true"]')
-    expect(toasts.length).toBe(1)
+    expect(queryToasts().length).toBe(1)
   })
 
   it('defaults to the neutral info kind (no green success for plain messages)', () => {
     showToast('Packing src/…')
-    const toast = document.querySelector('div[data-vexel-ui="true"]')
-    expect(toast?.getAttribute('role')).toBe('status')
+    const toast = queryToasts().item(0)
+    expect(toast?.shadowRoot?.querySelector('[role="status"]')).toBeTruthy()
+    expect(toast?.getAttribute('kind')).toBe('info')
   })
 
   it('every showToast call site in features passes an explicit kind option', () => {
