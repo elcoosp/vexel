@@ -79,6 +79,10 @@ try {
  */
 const ENDPOINTS = {
   'skills.list': { v1: '/v1/skills', legacy: '/skills' },
+  // M24: the GET handlers append the path parameter (id / refPath) to these
+  // prefixes — pattern routes on the v2 wire only (no legacy alias).
+  'skills.get': { v1: '/v1/skills/', legacy: null },
+  'skills.ref': { v1: '/v1/skills/', legacy: null },
   'skills.search': { v1: '/v1/skills/search', legacy: '/skills/search' },
   'skills.install': { v1: '/v1/skills/install', legacy: '/skills/install' },
   'skills.remove': { v1: '/v1/skills/remove', legacy: '/skills/remove' },
@@ -193,6 +197,9 @@ async function postBridgeData(
 
 const CAPABILITIES = [
   'skills.list',
+  // M24: lazy content + lazy references.
+  'skills.get',
+  'skills.ref',
   'skills.search',
   'skills.install',
   'skills.remove',
@@ -229,6 +236,16 @@ const CAPABILITIES = [
 
 const handlers: RpcHandlerMap = {
   'skills.list': () => fetchBridgeData('skills.list'),
+  // M24 (milestones/M24.md): content and references fetched on demand —
+  // `/v1/skills/:id` and `/v1/skills/:id/refs/:refPath`. The ref path keeps
+  // its `/` separators (pattern-route rest segment) and encodes the rest.
+  'skills.get': ({ id }: CatalogRequest<'skills.get'>) =>
+    fetchBridgeData('skills.get', '/' + encodeURIComponent(id)),
+  'skills.ref': ({ id, path }: CatalogRequest<'skills.ref'>) =>
+    fetchBridgeData(
+      'skills.ref',
+      '/' + encodeURIComponent(id) + '/refs/' + encodeURIComponent(path).replace(/%2F/g, '/')
+    ),
   'skills.search': ({ query }: CatalogRequest<'skills.search'>) =>
     fetchBridgeData('skills.search', '?q=' + encodeURIComponent(query)),
   'skills.install': ({ repo, name }: CatalogRequest<'skills.install'>) =>
