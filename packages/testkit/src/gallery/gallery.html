@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  M30 (milestones/M30.md) — the Storybook-less component gallery.
+  Served by packages/testkit/src/gallery/server.ts; the bundle is built by
+  build.ts (vite, IIFE) and the real-browser suite runs axe-core over this
+  page. Every interactive control is reachable by keyboard and named.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vexel UI gallery — M30 primitives</title>
+    <style>
+      body {
+        font-family:
+          'Google Sans', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+        color: #1f1f1f;
+        background: #f4f7fb;
+        margin: 0;
+        padding: 24px;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #5f6368;
+        margin: 28px 0 10px 0;
+      }
+      .vx-gallery-section {
+        background: #ffffff;
+        border: 1px solid #e1e3e6;
+        border-radius: 16px;
+        padding: 16px 18px 18px 18px;
+        margin-bottom: 14px;
+      }
+      .vx-gallery-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      vx-tab-panel {
+        margin-top: 10px;
+        font-size: 13px;
+        color: #3c4043;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Vexel UI gallery</h1>
+      <p id="gallery-note">Shadow-DOM primitives from @vexel/ui (M30), every state on one page.</p>
+      <div id="vx-gallery"></div>
+    </main>
+    <script src="./gallery-bundle.js"></script>
+  </body>
+</html>
