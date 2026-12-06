@@ -178,6 +178,34 @@ function transformString(pose: ComputedPose): string {
 const active = new WeakMap<object, { cancel?: () => void }>()
 
 /**
+ * M31 (milestones/M31.md) — the global reduced-motion switch: "Reduced-
+ * motion: global switch disables springs and large transforms." The OS
+ * media query is the source; an injectable override exists for tests and a
+ * future settings surface. With reduced motion on, `animate` never
+ * programs a WAAPI animation — it applies the final keyframe values as
+ * inline styles and resolves immediately (end-state semantics preserved).
+ */
+let reducedMotionOverride: boolean | null = null
+
+/** Force the reduced-motion decision (null = follow the OS media query). */
+export function setReducedMotionOverride(enabled: boolean | null): void {
+  reducedMotionOverride = enabled
+}
+
+/** Whether motion should be suppressed right now. */
+export function prefersReducedMotion(): boolean {
+  if (reducedMotionOverride !== null) return reducedMotionOverride
+  try {
+    if (typeof matchMedia === 'function') {
+      return matchMedia('(prefers-reduced-motion: reduce)').matches === true
+    }
+  } catch {
+    // Matched conservatively below: no media query = motion allowed.
+  }
+  return false
+}
+
+/**
  * The motion-compatible entry point used by every feature that previously
  * imported `animate` from `motion` (toast, onboarding, code-save,
  * thread-tools, palette, boot). Returns `{ finished }`.
@@ -191,6 +219,35 @@ export function animate(
   if (typeof play !== 'function') {
     // Test DOMs (linkedom/happy-dom) have no WAAPI: resolve immediately,
     // matching the end-state semantics the features assert on.
+    return { finished: Promise.resolve() }
+  }
+
+  if (prefersReducedMotion()) {
+    // Jump to the end state: final values applied as inline styles, no
+    // animation programmed, `finished` resolves immediately.
+    const pose = parsePose(el)
+    const opacity = unwrap(keyframes.opacity, pose.opacity)
+    const x = unwrap(keyframes.x, pose.x)
+    const y = unwrap(keyframes.y, pose.y)
+    const scale = unwrap(keyframes.scale, pose.scale)
+    const rotate = unwrap(keyframes.rotate, pose.rotate)
+    const width = unwrap(keyframes.width, pose.width ?? 0)
+    const height = unwrap(keyframes.height, pose.height ?? 0)
+    const style = (el as unknown as { style: Record<string, string> }).style
+    if (opacity) style.opacity = String(opacity.to)
+    if (width) style.width = `${width.to}px`
+    if (height) style.height = `${height.to}px`
+    if (x !== null || y !== null || scale !== null || rotate !== null) {
+      style.transform = transformString({
+        opacity: 0,
+        x: x ? x.to : pose.x,
+        y: y ? y.to : pose.y,
+        scale: scale ? scale.to : pose.scale,
+        rotate: rotate ? rotate.to : pose.rotate,
+        width: null,
+        height: null,
+      })
+    }
     return { finished: Promise.resolve() }
   }
 
