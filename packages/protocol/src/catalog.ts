@@ -302,6 +302,170 @@ export const CATALOG = {
     timeoutMs: 8000,
     idempotent: false,
   },
+  'cache.put': {
+    // M20 (milestones/M20.md): "Thread cache: default off, TTL 7 d, AES-GCM
+    // with a non-extractable key held in extension IndexedDB." The content
+    // script hands the plaintext snapshot to the background here; the
+    // background encrypts it through the offscreen vault document and only
+    // the ciphertext envelope reaches chrome.storage. Plaintext never sits
+    // in storage.
+    type: 'CACHE_PUT',
+    request: s.object({
+      key: s.string().min(1).max(200),
+      snapshot: s.object({
+        prompt: s.string().max(65536),
+        answerMarkdown: s.string().max(65536),
+        turnCount: s.number(),
+      }),
+    }),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 160 * 1024,
+    timeoutMs: 5000,
+    idempotent: true,
+  },
+  'cache.get': {
+    // M20: read path — the background decrypts the stored envelope through
+    // the vault and answers the plaintext snapshot over the rpc wire only.
+    // A missing, stale or undecryptable entry answers snapshot:null (the
+    // preview card degrades to absent, never to an error).
+    type: 'CACHE_GET',
+    request: s.object({ key: s.string().min(1).max(200) }),
+    response: s.object({
+      snapshot: s.optional(
+        s.object({
+          prompt: s.string(),
+          answerMarkdown: s.string(),
+          turnCount: s.number(),
+        })
+      ),
+    }),
+    maxBytes: 160 * 1024,
+    timeoutMs: 5000,
+    idempotent: true,
+  },
+  'fs.pick': {
+    // M21 (milestones/M21.md): "Expose fs.pick/list/read/write/pack over RPC
+    // with the shared FsGuard policy from core" — the fs-host document (the
+    // EXTENSION-origin owner of the folder handle, replacing the page-origin
+    // store the M0.2 stop-gap kept) exposes these as the `fs.*Local` family
+    // plus fs.pick/fs.status/fs.forget. fs.pick routes to a visible fs-host
+    // window: the user clicks Pick there (real user activation — pickers
+    // cannot run in an offscreen document), so the timeout is generous.
+    type: 'FS_HOST_PICK',
+    request: s.object({}),
+    response: s.object({
+      ok: s.boolean(),
+      name: s.optional(s.string()),
+      cancelled: s.optional(s.boolean()),
+      unsupported: s.optional(s.boolean()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 1024,
+    timeoutMs: 120000,
+    idempotent: false,
+  },
+  'fs.status': {
+    // M21: "popup queries fs.status" — one answer keeps the popup, palette
+    // and onboarding folder state consistent.
+    type: 'FS_HOST_STATUS',
+    request: s.object({}),
+    response: s.object({
+      supported: s.boolean(),
+      connected: s.boolean(),
+      name: s.optional(s.string()),
+      permission: s.optional(s.string()),
+    }),
+    maxBytes: 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'fs.list': {
+    // M21: list/browse the connected fs-host folder (bridge's fs.browse
+    // keeps its own method — the palette addresses the two modes
+    // deliberately).
+    type: 'FS_HOST_LIST',
+    request: s.object({
+      dir: s.string().max(1024),
+      query: s.optional(s.string().max(200)),
+    }),
+    response: s.object({
+      ok: s.optional(s.boolean()),
+      rootLabel: s.optional(s.string()),
+      dir: s.optional(s.string()),
+      entries: s.optional(s.array(BrowseEntrySchema)),
+      needsPicker: s.optional(s.boolean()),
+      code: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  'fs.readLocal': {
+    // M21: read one file through the fs-host handle (512 KiB cap like the
+    // zero-server reader).
+    type: 'FS_HOST_READ',
+    request: s.object({ relPath: s.string().min(1).max(1024) }),
+    response: s.object({
+      ok: s.optional(s.boolean()),
+      relPath: s.optional(s.string()),
+      name: s.optional(s.string()),
+      content: s.optional(s.string()),
+      length: s.optional(s.number()),
+      code: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 2048,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  'fs.writeLocal': {
+    // M21: write one file through the fs-host handle — the @vexel/core
+    // write verdict (the same engine the bridge pipeline runs) gates it
+    // inside the host, defense in depth behind the content-side check.
+    type: 'FS_HOST_WRITE',
+    request: s.object({
+      relPath: s.string().min(1).max(1024),
+      content: s.string().max(513 * 1024),
+    }),
+    response: s.object({
+      ok: s.optional(s.boolean()),
+      bytes: s.optional(s.number()),
+      code: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 640 * 1024,
+    timeoutMs: 15000,
+    idempotent: false,
+  },
+  'fs.packLocal': {
+    // M21: pack a folder of the connected fs-host folder into the shared
+    // core planner document.
+    type: 'FS_HOST_PACK',
+    request: s.object({ relPath: s.string().max(1024) }),
+    response: s.object({
+      ok: s.optional(s.boolean()),
+      folderName: s.optional(s.string()),
+      fileCount: s.optional(s.number()),
+      tokensEst: s.optional(s.number()),
+      content: s.optional(s.string()),
+      code: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 2048,
+    timeoutMs: 12000,
+    idempotent: true,
+  },
+  'fs.forget': {
+    // M21: disconnect the folder (host handle store cleared) — the popup's
+    // folder control and the re-pick flow.
+    type: 'FS_HOST_FORGET',
+    request: s.object({}),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
   'format.code': {
     type: 'FORMAT_CODE',
     request: s.object({
