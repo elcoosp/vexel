@@ -10,6 +10,12 @@ import { buildReviewModel, showSkillReviewDialog } from './skill-review'
 import type { SkillReviewModel } from './skill-review'
 import { decideOutboundScan, findingsSummary } from './secrets-scan'
 import {
+  cachedSkillIndex,
+  initSkillIndexCache,
+  saveSkillIndexCache,
+  type CachedSkillMeta,
+} from './skill-cache'
+import {
   clearRecentFilesStorage,
   initRecentFilesCache,
   loadRecentFiles,
@@ -25,7 +31,7 @@ import { copyCleanThread, exportConversationMarkdown } from './thread-tools'
 import { BUILTIN_SKILLS } from './builtin-skills'
 
 import {
-  type RefFile,
+  type RefRow,
   type SkillItem,
   type RemoteSkill,
   type BrowseEntry,
@@ -58,6 +64,9 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   void initRecentFilesCache().then(() => {
     recentEntries = loadRecentFiles() as RecentEntry[]
   })
+  // M24: hydrate the stale-while-revalidate mirror so the next open paints
+  // the last index before the bridge answers.
+  initSkillIndexCache()
   let visibleFileItems: RecentEntry[] = []
 
   function recordRecentEntry(entry: RecentEntry): void {
@@ -83,7 +92,9 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   let confirmDeleteId: string | null = null
   let confirmDeleteTimer: number | undefined
   let activeSkill: SkillItem | null = null
-  let filteredRefs: RefFile[] = []
+  // M24: refs rows may come from the length-only metadata (refMeta) before
+  // the content is fetched on demand — content stays optional on rows.
+  let filteredRefs: RefRow[] = []
   let currentDir = ''
   let isZeroServerFs = false
   let rootLabel = '~'
@@ -624,15 +635,50 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     const parent = idx === -1 ? '' : currentDir.slice(0, idx)
     navigateToDir(parent)
   }
+  /**
+   * M24 (milestones/M24.md): "Palette uses stale-while-revalidate with the
+   * last index." The stale render comes from the cached metadata list
+   * (skill-cache, extension storage) and lands BEFORE the wire answers;
+   * the revalidation always follows and replaces it (reconcile — the
+   * milestone's mitigation for a stale cache showing removed skills).
+   */
+  function mergeBridgeSkills(list: CachedSkillMeta[]): SkillItem[] {
+    return [
+      ...BUILTIN_SKILLS,
+      ...list.map((meta) => ({
+        id: meta.id,
+        name: meta.name,
+        description: meta.description,
+        smartLength: meta.smartLength,
+        fullLength: meta.fullLength,
+        refCount: meta.refCount,
+        refMeta: meta.refMeta,
+        quarantined: meta.quarantined,
+        warnings: meta.warnings,
+        receipt: meta.receipt,
+        sourceRepo: meta.sourceRepo,
+        installs: meta.installs,
+      })),
+    ]
+  }
+
   function fetchSkills(): void {
-    setEmptyMessage(t`Loading skills...`)
+    const cached = cachedSkillIndex()
+    if (cached && cached.skills.length > 0) {
+      skills = mergeBridgeSkills(cached.skills)
+      applyFilter(filterInput.value)
+    } else {
+      setEmptyMessage(t`Loading skills...`)
+    }
     void rpc('skills.list', {}).then((rpcRes) => {
       const res = rpcRes.ok ? ({ ok: true, data: rpcRes.value } as const) : ({ ok: false } as const)
       if (!res.ok) {
-        setEmptyMessage(t`Local bridge unreachable (127.0.0.1:49152)`)
+        if (!cached) setEmptyMessage(t`Local bridge unreachable (127.0.0.1:49152)`)
         return
       }
-      skills = (res.data?.skills as SkillItem[] | undefined) || []
+      const list = (res.data?.skills as CachedSkillMeta[] | undefined) || []
+      saveSkillIndexCache(list)
+      skills = mergeBridgeSkills(list)
       applyFilter(filterInput.value)
     })
   }
@@ -801,9 +847,10 @@ export function initCommandPalette(showToast: ToastFn): () => void {
   function applyFilter(qRaw: string): void {
     const q = qRaw.toLowerCase().trim()
     if (mode === 'refs' && activeSkill) {
-      filteredRefs = q
-        ? activeSkill.refs.filter((r) => r.relPath.toLowerCase().includes(q))
-        : activeSkill.refs
+      // M24: metadata-only skills carry length-only refMeta until a ref is
+      // fetched on demand; rows render fine from relPath + length.
+      const refList: RefRow[] = activeSkill.refs ?? activeSkill.refMeta ?? []
+      filteredRefs = q ? refList.filter((r) => r.relPath.toLowerCase().includes(q)) : refList
       selectedIndex = 0
       renderList()
       return
@@ -936,7 +983,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
             i,
             createFileOrFolderIcon(r.relPath, false, 14),
             r.relPath,
-            formatChars(r.length),
+            formatChars(r.length ?? 0),
             false
           )
           rowElements.push(row)
@@ -1418,22 +1465,47 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     })
   }
 
+  /** M24: the shared refs-inject shape (title header + file attachment name). */
+  function injectRefContent(relPath: string, content: string, skillName: string): void {
+    injectContent(
+      '## Reference (' + skillName + ') : ' + relPath + '\n\n' + content,
+      relPath.split('/').join('-'),
+      t`Reference "${relPath}" added`
+    )
+  }
+
   function selectCurrentItem(idx = selectedIndex, fullBundle = false): void {
     const charsToStrip = hasInlineTrigger ? triggerTextLength : 0
     if (mode === 'refs' && activeSkill) {
       const ref = filteredRefs.slice(idx, idx + 1).find(() => true)
       if (!ref) return
       const skillName = activeSkill.name
+      const skillId = activeSkill.id
       closeMenu()
       hasInlineTrigger = charsToStrip > 0
       triggerTextLength = charsToStrip
-      injectContent(
-        '## Reference (' + skillName + ') : ' + ref.relPath + '\n\n' + ref.content,
-        ref.relPath.split('/').join('-'),
-        t`Reference "${ref.relPath}" added`
-      )
-      hasInlineTrigger = false
-      triggerTextLength = 0
+      if (typeof ref.content === 'string') {
+        injectRefContent(ref.relPath, ref.content, skillName)
+        hasInlineTrigger = false
+        triggerTextLength = 0
+        return
+      }
+      // M24: lazy references — the metadata row carried no content, fetch
+      // the single file on demand (`/v1/skills/:id/refs/:refPath`).
+      void rpc('skills.ref', { id: skillId, path: ref.relPath }).then((rpcRes) => {
+        const res = rpcRes.ok
+          ? ({ ok: true, data: rpcRes.value } as const)
+          : ({ ok: false } as const)
+        if (!res.ok || !res.data?.ref) {
+          hasInlineTrigger = false
+          triggerTextLength = 0
+          showToast(t`Could not load skill content`, { kind: 'error' })
+          return
+        }
+        injectRefContent(res.data.ref.relPath, res.data.ref.content, skillName)
+        hasInlineTrigger = false
+        triggerTextLength = 0
+      })
       return
     }
     if (mode === 'skills') {
@@ -1487,30 +1559,72 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       const skill = filteredSkills.slice(idx, idx + 1).find(() => true)
       if (!skill) return
       // M23: an unreviewed skill cannot be injected — selecting it opens the
-      // review dialog instead (the bridge already withheld its content).
+      // review dialog instead. M24: the list wire carries metadata only, so
+      // the review payload (verbatim main file + warning hits) is fetched
+      // on demand; the bridge still withholds the injectable content.
       if (skill.quarantined) {
-        openSkillReview(
-          buildReviewModel({
-            id: skill.id,
-            name: skill.name,
-            repo: skill.receipt?.repo,
-            commit: skill.receipt?.commit,
-            quarantined: true,
-            files: skill.refs.map((r) => r.relPath),
-            mainContent: skill.reviewMainContent ?? '',
-            warnings: skill.warnings,
-          })
-        )
+        void rpc('skills.get', { id: skill.id }).then((rpcRes) => {
+          const res = rpcRes.ok
+            ? ({ ok: true, data: rpcRes.value } as const)
+            : ({ ok: false } as const)
+          const full = res.ok ? res.data?.skill : undefined
+          if (res.ok && !full) {
+            showToast(t`Could not load skill content`, { kind: 'error' })
+            return
+          }
+          openSkillReview(
+            buildReviewModel({
+              id: skill.id,
+              name: skill.name,
+              repo: full?.receipt?.repo ?? skill.receipt?.repo,
+              commit: full?.receipt?.commit ?? skill.receipt?.commit,
+              quarantined: true,
+              files:
+                full?.refs?.map((r) => r.relPath) ?? (skill.refMeta ?? []).map((r) => r.relPath),
+              mainContent: full?.reviewMainContent ?? '',
+              warnings: full?.warnings ?? skill.warnings ?? [],
+            })
+          )
+        })
         return
       }
       closeMenu()
-      hasInlineTrigger = charsToStrip > 0
-      triggerTextLength = charsToStrip
-      const payload = fullBundle ? skill.fullContent : skill.smartContent
       const addedSkill = skill.name
-      injectContent(payload, skill.id + '.md', t`Skill "${addedSkill}" added`)
-      hasInlineTrigger = false
-      triggerTextLength = 0
+      if (typeof skill.smartContent === 'string') {
+        // Builtins (and any list that still carries content) inject directly.
+        hasInlineTrigger = charsToStrip > 0
+        triggerTextLength = charsToStrip
+        const payload = fullBundle ? (skill.fullContent ?? skill.smartContent) : skill.smartContent
+        injectContent(payload, skill.id + '.md', t`Skill "${addedSkill}" added`)
+        hasInlineTrigger = false
+        triggerTextLength = 0
+        return
+      }
+      // M24: lazy content — one skill fetched on demand (`/v1/skills/:id`).
+      void rpc('skills.get', { id: skill.id }).then((rpcRes) => {
+        const res = rpcRes.ok
+          ? ({ ok: true, data: rpcRes.value } as const)
+          : ({ ok: false } as const)
+        if (!res.ok || !res.data?.skill) {
+          hasInlineTrigger = false
+          triggerTextLength = 0
+          showToast(t`Could not load skill content`, { kind: 'error' })
+          return
+        }
+        const full = res.data.skill
+        const payload = fullBundle ? full.fullContent : full.smartContent
+        if (!payload) {
+          hasInlineTrigger = false
+          triggerTextLength = 0
+          showToast(t`Could not load skill content`, { kind: 'error' })
+          return
+        }
+        hasInlineTrigger = charsToStrip > 0
+        triggerTextLength = charsToStrip
+        injectContent(payload, skill.id + '.md', t`Skill "${addedSkill}" added`)
+        hasInlineTrigger = false
+        triggerTextLength = 0
+      })
       return
     }
     if (mode === 'files') {
@@ -1683,7 +1797,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       document.activeElement !== activeInput
     ) {
       const s = filteredSkills.slice(selectedIndex, selectedIndex + 1).find(() => true)
-      if (s && s.refs.length > 0) {
+      if (s && s.refCount > 0) {
         e.preventDefault()
         activeSkill = s
         mode = 'refs'
