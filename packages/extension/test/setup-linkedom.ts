@@ -6,6 +6,9 @@ const storageMap = new Map<string, string>()
 Object.assign(globalThis, {
   window: dom.window,
   document: dom.document,
+  // M30: @vexel/ui primitives register into the realm registry (the
+  // happy-dom ui-dom project has this global natively).
+  customElements: dom.window.customElements,
   HTMLElement: dom.HTMLElement,
   HTMLTextAreaElement: dom.HTMLTextAreaElement,
   HTMLInputElement: dom.HTMLInputElement,
