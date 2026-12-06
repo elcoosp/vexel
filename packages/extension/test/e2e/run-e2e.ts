@@ -64,8 +64,13 @@ try {
     })
   }
 
+  // M28 (milestones/M28.md): the CI matrix drives the browser channel via
+  // VEXEL_E2E_CHANNEL ('msedge' for the Windows Edge leg); unset keeps the
+  // bundled Chromium.
+  const e2eChannel = process.env.VEXEL_E2E_CHANNEL
   context = await chromium.launchPersistentContext(userDataDir, {
     headless: false,
+    ...(e2eChannel ? { channel: e2eChannel } : {}),
     args: [`--disable-extensions-except=${extPath}`, `--load-extension=${extPath}`, '--no-sandbox'],
   })
   const t0 = Date.now()
