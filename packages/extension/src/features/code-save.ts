@@ -1,7 +1,7 @@
 import { adoptVexelTheme, announce } from '@vexel/ui'
 import type { VxButtonElement, VxChipElement, VxInputElement, VxPopoverElement } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
-import type { ToastFn } from './toast'
+import type { NotifyFn } from './notify'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
@@ -142,7 +142,7 @@ function inferSuggestedPath(
   return withFolder(baseName)
 }
 
-export function initCodeSave(showToast: ToastFn): () => void {
+export function initCodeSave(notify: NotifyFn): () => void {
   const mountSaveButton = (container: HTMLElement) => {
     if (container.getAttribute('data-vexel-save') === 'true') return
     if (container.closest('[data-vexel-repaired-followup]')) return
@@ -200,17 +200,15 @@ export function initCodeSave(showToast: ToastFn): () => void {
       }
       const closingEl = drawerEl
       drawerEl = null
-      animate(
-        closingEl,
-        { opacity: 0, y: -4, scale: 0.99 },
-        { duration: 0.14, ease: [0.4, 0, 1, 1] }
-      ).finished.then(() => closingEl.remove())
+      animate(closingEl, { opacity: 0, y: -4, scale: 0.99 }, { preset: 'exit' }).finished.then(() =>
+        closingEl.remove()
+      )
     }
 
     triggerBtn.addEventListener('click', (ev) => {
       ev.preventDefault()
       ev.stopPropagation()
-      animate(triggerBtn, { scale: Array(0.95, 1) }, { duration: 0.18 })
+      animate(triggerBtn, { scale: Array(0.95, 1) }, { preset: 'press' })
 
       if (isOpen) {
         closeDrawer()
@@ -510,7 +508,7 @@ export function initCodeSave(showToast: ToastFn): () => void {
           chip.addEventListener('click', (e) => {
             e.preventDefault()
             e.stopPropagation()
-            animate(chip, { scale: Array(0.94, 1) }, { duration: 0.16 })
+            animate(chip, { scale: Array(0.94, 1) }, { preset: 'press' })
             const baseFile = getCurrentFileName() || 'snippet.txt'
             input.value = folder + '/' + baseFile
             input.focus()
@@ -591,19 +589,17 @@ export function initCodeSave(showToast: ToastFn): () => void {
             if (confirmRes.ok && confirmData?.ok) {
               markSaved()
               const remoteBytes = confirmData.bytes ?? 0
-              showToast(t`Saved ${relPath} (${remoteBytes} B)`, { kind: 'success' })
+              notify({ title: t`Saved ${relPath} (${remoteBytes} B)`, kind: 'success' })
               window.setTimeout(() => closeDrawer(), 420)
               return
             }
             if (confirmRes.ok && confirmData && confirmData.error === 'E_DENIED') {
               confirmBtn.removeAttribute('disabled')
               confirmBtn.textContent = t`Overwrite`
-              showToast(
-                t`Save denied by the workspace policy: ${confirmData.message ?? ''}`.trim(),
-                {
-                  kind: 'error',
-                }
-              )
+              notify({
+                title: t`Save denied by the workspace policy: ${confirmData.message ?? ''}`.trim(),
+                kind: 'error',
+              })
               return
             }
             // Transport-level failure: the zero-server fallback stays
@@ -612,12 +608,12 @@ export function initCodeSave(showToast: ToastFn): () => void {
             if (!localRes.ok) {
               confirmBtn.removeAttribute('disabled')
               confirmBtn.textContent = t`Overwrite`
-              showToast(localRes.error || t`Failed to write file`, { kind: 'error' })
+              notify({ title: localRes.error || t`Failed to write file`, kind: 'error' })
               return
             }
             markSaved()
             const localBytes = localRes.bytes ?? 0
-            showToast(t`Saved locally: ${relPath} (${localBytes} B)`, { kind: 'success' })
+            notify({ title: t`Saved locally: ${relPath} (${localBytes} B)`, kind: 'success' })
             window.setTimeout(() => closeDrawer(), 420)
           })
         })
@@ -641,9 +637,9 @@ export function initCodeSave(showToast: ToastFn): () => void {
         if (!relPath) return
         if (!hasValidFileExt(relPath)) {
           vxInput.setAttribute('invalid', '')
-          animate(vxInput, { x: Array(-4, 4, -3, 3, 0) }, { duration: 0.24 })
+          animate(vxInput, { x: Array(-4, 4, -3, 3, 0) }, { preset: 'shake' })
           const suggestedExt = EXT_BY_LANG[lang] || 'txt'
-          showToast(t`Add a file extension first (e.g. .${suggestedExt})`, { kind: 'error' })
+          notify({ title: t`Add a file extension first (e.g. .${suggestedExt})`, kind: 'error' })
           input.focus()
           return
         }
@@ -664,7 +660,8 @@ export function initCodeSave(showToast: ToastFn): () => void {
           if (bridgeData && bridgeData.error === 'E_DENIED') {
             saveBtn.removeAttribute('disabled')
             saveBtn.textContent = t`Save`
-            showToast(t`Save denied by the workspace policy: ${bridgeData.message ?? ''}`.trim(), {
+            notify({
+              title: t`Save denied by the workspace policy: ${bridgeData.message ?? ''}`.trim(),
               kind: 'error',
             })
             return
@@ -680,28 +677,58 @@ export function initCodeSave(showToast: ToastFn): () => void {
             if (!localRes.ok) {
               saveBtn.removeAttribute('disabled')
               saveBtn.textContent = t`Save`
-              showToast(
-                localRes.error || (res.ok ? res.data?.error : undefined) || t`Failed to write file`,
-                { kind: 'error' }
-              )
+              notify({
+                title:
+                  localRes.error ||
+                  (res.ok ? res.data?.error : undefined) ||
+                  t`Failed to write file`,
+                kind: 'error',
+              })
               return
             }
             markSaved()
             const localBytes = localRes.bytes ?? 0
-            showToast(t`Saved locally: ${relPath} (${localBytes} B)`, { kind: 'success' })
+            notify({ title: t`Saved locally: ${relPath} (${localBytes} B)`, kind: 'success' })
             window.setTimeout(() => closeDrawer(), 420)
             return
           }
           markSaved()
           const remoteBytes = res.data.bytes ?? 0
-          showToast(t`Saved ${relPath} (${remoteBytes} B)`, { kind: 'success' })
+          // M33: the save surfaces an Undo action for the journaled write
+          // (M17 fs.undo) — it lives as long as the notification does.
+          const journalId = res.data.journalId
+          notify({
+            title: t`Saved ${relPath} (${remoteBytes} B)`,
+            kind: 'success',
+            actions: journalId
+              ? [
+                  {
+                    label: t`Undo`,
+                    run: () => {
+                      void rpc('fs.undo', { journalId, ws: undefined }).then((undoRes) => {
+                        if (undoRes.ok && undoRes.value.ok) {
+                          notify({ title: t`Reverted ${relPath}`, kind: 'info' })
+                        } else {
+                          notify({
+                            title: undoRes.ok
+                              ? (undoRes.value.error ?? t`Undo failed`)
+                              : undoRes.error.message,
+                            kind: 'error',
+                          })
+                        }
+                      })
+                    },
+                  },
+                ]
+              : undefined,
+          })
           window.setTimeout(() => closeDrawer(), 420)
         })
       }
       saveBtn.addEventListener('click', (e) => {
         e.preventDefault()
         e.stopPropagation()
-        animate(saveBtn, { scale: Array(0.95, 1) }, { duration: 0.16 })
+        animate(saveBtn, { scale: Array(0.95, 1) }, { preset: 'press' })
         commitSave()
       })
       cancelBtn.addEventListener('click', (e) => {
@@ -792,7 +819,7 @@ export function initCodeSave(showToast: ToastFn): () => void {
       animate(
         drawer,
         { opacity: Array(0, 1), y: Array(-6, 0), scale: Array(0.985, 1) },
-        { type: 'spring', stiffness: 520, damping: 36, mass: 0.65 }
+        { preset: 'enter' }
       )
       input.focus()
       const slashPos = input.value.lastIndexOf('/')
