@@ -4,7 +4,7 @@ import '../i18n'
 // with it the M30 primitive registrations) is always evaluated in this realm.
 import { adoptVexelTheme } from '@vexel/ui'
 import type { VxButtonElement, VxChipElement, VxDialogElement } from '@vexel/ui'
-import type { ToastFn } from './toast'
+import type { NotifyFn } from './notify'
 import { animate } from './waapi'
 import { getVexelStores } from '../storage/namespaces'
 import { isAiModeConversationUrl } from './ai-mode-url'
@@ -51,7 +51,7 @@ const ONBOARDING_CSS = [
   'vx-button.folder-cta.connected::part(button) { border-style: solid; border-color: #ceead6; background: #e6f4ea; color: #137333; }',
 ].join('\n')
 
-export function openOnboardingModal(showToast: ToastFn): void {
+export function openOnboardingModal(notify: NotifyFn): void {
   if (document.getElementById('vexel-onboarding-host')) return
 
   const host = document.createElement('div')
@@ -147,7 +147,7 @@ export function openOnboardingModal(showToast: ToastFn): void {
       // PAT-04 (M5): persistence is best-effort — the tour also respects the
       // in-context flag, so a storage failure only risks one repeat tour.
     }
-    animate(host, { opacity: 0 }, { duration: 0.16 })
+    animate(host, { opacity: 0 }, { preset: 'exit' })
     // BUG-30 (M0.3): the modal is torn down on a timer, not on the
     // animation's `finished` promise — test DOMs and interrupted springs
     // must never leave a hidden overlay stuck on the page.
@@ -209,9 +209,9 @@ export function openOnboardingModal(showToast: ToastFn): void {
           selectedDemoSkill = skillKey
           chips.querySelectorAll('vx-chip').forEach((c) => c.removeAttribute('selected'))
           chip.setAttribute('selected', '')
-          animate(chip, { scale: Array(0.95, 1) }, { duration: 0.16 })
+          animate(chip, { scale: Array(0.95, 1) }, { preset: 'press' })
           previewBox.textContent = previews.get(selectedDemoSkill) || ''
-          animate(previewBox, { opacity: Array(0.45, 1) }, { duration: 0.16 })
+          animate(previewBox, { opacity: Array(0.45, 1) }, { preset: 'press' })
         })
         chips.appendChild(chip)
       }
@@ -237,12 +237,12 @@ export function openOnboardingModal(showToast: ToastFn): void {
         )
       )
       folderBtn.addEventListener('click', async () => {
-        animate(folderBtn, { scale: Array(0.97, 1) }, { duration: 0.18 })
+        animate(folderBtn, { scale: Array(0.97, 1) }, { preset: 'press' })
         const handle = await pickLocalFolder()
         if (handle) {
           connectedFolderName = handle.name
           const folderName = handle.name
-          showToast(t`Connected folder: ${folderName}`, { kind: 'success' })
+          notify({ title: t`Connected folder: ${folderName}`, kind: 'success' })
           renderStep()
         }
       })
@@ -274,7 +274,7 @@ export function openOnboardingModal(showToast: ToastFn): void {
       sandbox.appendChild(grid)
     }
     body.append(pill, title, desc, sandbox)
-    animate(body, { opacity: Array(0, 1), y: Array(6, 0) }, { duration: 0.18 })
+    animate(body, { opacity: Array(0, 1), y: Array(6, 0) }, { preset: 'enter' })
   }
   backBtn.addEventListener('click', () => {
     if (step > 0) {
@@ -283,7 +283,7 @@ export function openOnboardingModal(showToast: ToastFn): void {
     }
   })
   nextBtn.addEventListener('click', () => {
-    animate(nextBtn, { scale: Array(0.95, 1) }, { duration: 0.15 })
+    animate(nextBtn, { scale: Array(0.95, 1) }, { preset: 'press' })
     if (step < 2) {
       step++
       renderStep()
@@ -309,7 +309,7 @@ export function openOnboardingModal(showToast: ToastFn): void {
  * reads the live document URL.
  */
 export function initOnboarding(
-  showToast: ToastFn,
+  notify: NotifyFn,
   opts?: { href?: string }
 ): (() => void) | undefined {
   const href = opts?.href ?? (typeof window !== 'undefined' ? (window.location?.href ?? '') : '')
@@ -323,7 +323,7 @@ export function initOnboarding(
       .settings.onboarded.get()
       .then((res) => {
         if (res.ok && !res.value) {
-          openTimer = window.setTimeout(() => openOnboardingModal(showToast), 650)
+          openTimer = window.setTimeout(() => openOnboardingModal(notify), 650)
         }
       })
   } catch {
