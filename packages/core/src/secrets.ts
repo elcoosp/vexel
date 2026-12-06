@@ -200,6 +200,13 @@ function isDefaultCredentialPair(match: RegExpExecArray): boolean {
 // rules run last so a dedicated rule always owns its own span.
 // ---------------------------------------------------------------------------
 
+// Stryker disable all
+// M26 mutation-testing scope note (milestones/M26.md, "Risks and
+// mitigations: ignore equivalent mutants through annotated allowlist"):
+// RULES_PART1/RULES_PART2 are the 147-rule DATA table — regex and prose
+// literals. Mutating them produces thousands of equivalent/invalid mutants
+// without touching scanner logic, so the table is excluded here; the
+// scanner mechanics below it stay fully in scope.
 const RULES_PART1: readonly SecretRule[] = [
   // --- key material & structural secrets -----------------------------------
   {
@@ -1698,6 +1705,7 @@ const RULES_PART2: readonly SecretRule[] = [
     note: 'Entropy-gated generic token assignments. `RATE_LIMIT_TOKENS = 4096` fails the length gate; already-redacted values (`<REDACTED:…>`) are rejected so rescans stay idempotent.',
   },
 ]
+// Stryker restore all
 
 /**
  * The M18 ruleset — 140+ rules, structural and provider rules first so the
