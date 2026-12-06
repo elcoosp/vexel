@@ -10,7 +10,6 @@
  * E_PATH / E_POLICY / E_BAD_REQUEST compat codes).
  */
 import type { Dirent } from 'node:fs'
-import fsSync from 'node:fs'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
@@ -22,16 +21,21 @@ import {
   checkRelativePath,
   checkWritePath,
   isInside,
+  isQuarantined,
   normalizeRelPath,
   orderPackCandidates,
   parseFrontmatter,
   parseGitStatusZ,
   parseNameStatusZ,
   planFolderPack,
+  scanSkillWarnings,
   type GitStatusEntry,
+  type SkillReceipt,
+  type SkillWarning,
 } from '@vexel/core'
 import { runGit } from './git-runner.ts'
-import { RECEIPT_FILE, enrichLocalSkill } from './skills-registry.ts'
+import { readReceipt } from './skill-installer.ts'
+import { enrichLocalSkill } from './skills-registry.ts'
 import { BridgeError } from './v2/errors.ts'
 
 export interface SkillReferenceFile {
@@ -51,6 +55,23 @@ export interface LocalSkillRecord {
   refs: SkillReferenceFile[]
   sourceRepo?: string
   installs?: string
+  /**
+   * M23 (milestones/M23.md): "Quarantine state: installed-but-unreviewed
+   * skills are searchable but cannot be injected." A quarantined record is
+   * searchable (id/name/description/warnings) but carries NO content —
+   * the smart/full bodies and reference files are withheld until an
+   * explicit review verdict stamps the receipt's reviewedAt.
+   */
+  quarantined: boolean
+  warnings: SkillWarning[]
+  receipt: Pick<SkillReceipt, 'repo' | 'commit' | 'reviewedAt' | 'treeHash'> | null
+  /**
+   * Verbatim SKILL.md for the extension's review dialog. The injectable
+   * payloads (smart/fullContent + refs) stay withheld while quarantined;
+   * the main file rides along so the reviewer can actually read what they
+   * are trusting — the page never sees it.
+   */
+  reviewMainContent?: string
 }
 export interface BrowseEntry {
   name: string
@@ -306,8 +327,19 @@ export async function listLocalSkills(skillsDir = defaultSkillsDir()): Promise<L
       continue
     }
     const parsed = parseFrontmatter(rawMain, folder.name)
-    const refs = await collectReferenceFiles(skillDir, skillDir)
+    let refs: SkillReferenceFile[] = await collectReferenceFiles(skillDir, skillDir)
     refs.sort((a, b) => a.relPath.localeCompare(b.relPath))
+    // M23: the receipt decides injectability — missing/legacy/unreviewed
+    // receipts are all quarantined (fail closed, core's verdict).
+    const receipt = readReceipt(skillDir)
+    const quarantined = isQuarantined(receipt)
+    // The warning scan runs on the full file list regardless of the verdict:
+    // warnings are the reviewer's evidence for the trust decision, and they
+    // stay visible afterwards as provenance.
+    const warnings = scanSkillWarnings([
+      { path: 'SKILL.md', content: rawMain },
+      ...refs.map((r) => ({ path: r.relPath, content: r.content })),
+    ])
     let smartContent = parsed.body
     let fullContent = parsed.body
     if (refs.length > 0) {
@@ -327,6 +359,14 @@ export async function listLocalSkills(skillsDir = defaultSkillsDir()): Promise<L
       const refBlocks = refs.map((r) => '\n\n---\n## Reference: ' + r.relPath + '\n\n' + r.content)
       fullContent = parsed.body + refBlocks.join('')
     }
+    if (quarantined) {
+      // "Installed-but-unreviewed skills are searchable but cannot be
+      // injected": no body, no references, no lengths — only the metadata,
+      // the warnings and the receipt summary ride the wire.
+      smartContent = ''
+      fullContent = ''
+      refs = []
+    }
     skills.push({
       id: folder.name,
       name: parsed.name,
@@ -337,6 +377,17 @@ export async function listLocalSkills(skillsDir = defaultSkillsDir()): Promise<L
       fullLength: fullContent.length,
       refCount: refs.length,
       refs,
+      quarantined,
+      reviewMainContent: rawMain,
+      warnings,
+      receipt: receipt
+        ? {
+            repo: receipt.repo,
+            commit: receipt.commit,
+            reviewedAt: receipt.reviewedAt,
+            treeHash: receipt.treeHash,
+          }
+        : null,
     })
   }
   const enriched = await Promise.all(
@@ -345,16 +396,7 @@ export async function listLocalSkills(skillsDir = defaultSkillsDir()): Promise<L
       // provenance resolves through the repo/skill composite key first
       // (two repos shipping the same skill name no longer overwrite
       // each other's provenance).
-      let repoHint: string | undefined
-      try {
-        const receipt = JSON.parse(
-          fsSync.readFileSync(path.join(skillsDir, skill.id, RECEIPT_FILE), 'utf8')
-        ) as { repo?: unknown }
-        if (typeof receipt.repo === 'string' && receipt.repo) repoHint = receipt.repo
-      } catch {
-        repoHint = undefined
-      }
-      return enrichLocalSkill(skill, repoHint)
+      return enrichLocalSkill(skill, skill.receipt?.repo)
     })
   )
   enriched.sort((a, b) => a.name.localeCompare(b.name))
