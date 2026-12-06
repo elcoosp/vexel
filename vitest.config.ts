@@ -15,6 +15,7 @@ export default defineConfig({
             'packages/bridge/test/**/*.test.{js,mjs,ts}',
             'packages/extension/test/unit/**/*.test.{js,mjs,ts}',
             'packages/testkit/test/**/*.test.{js,mjs,ts}',
+            'packages/ui/test/**/*.test.{js,mjs,ts}',
           ],
         },
       },
