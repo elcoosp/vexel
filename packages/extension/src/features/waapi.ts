@@ -27,7 +27,27 @@
  * - DOMs without WAAPI (linkedom/happy-dom test fixtures) degrade to an
  *   immediately-resolved animation — the same contract the features' tests
  *   relied on with motion's JS fallback engine.
+ *
+ * M32 (milestones/M32.md) adds the preset form on top: `animate(el,
+ * keyframes, { preset })` resolves durations/easings from the six
+ * `@vexel/ui` motion presets (the inventoried tap/release/enter/exit/
+ * slide/shake shapes) instead of hand-rolled per-call-site values. The
+ * preset form is compositor-only by construction — `width`/`height`
+ * keyframes (layout properties) throw under a preset; the raw options
+ * form keeps them for the one content-sized surface (palette popover
+ * height). The spring solver lives in `@vexel/ui/motion` now (single
+ * source with the token layer); this module re-exports the two functions
+ * its own tests and call sites reference.
  */
+import {
+  MOTION_PRESETS,
+  presetDurationMs,
+  springProgress,
+  springSettleSeconds,
+  type MotionPresetName,
+} from '@vexel/ui/motion'
+
+export { springProgress, springSettleSeconds }
 
 /** A keyframe value: an absolute target (number or px string), or an explicit [from, to] pair. */
 type WaapiKeyframeValue = number | string | readonly (number | string)[]
@@ -44,6 +64,8 @@ export interface WaapiKeyframes {
 }
 
 export interface WaapiOptions {
+  /** Named M32 motion preset (resolves duration/easing from @vexel/ui). */
+  preset?: MotionPresetName
   /** Tween duration in seconds (motion semantics). */
   duration?: number
   /** Cubic-bezier control points, motion array form. */
@@ -67,46 +89,6 @@ interface ComputedPose {
   rotate: number
   width: number | null
   height: number | null
-}
-
-/** Closed-form damped spring, normalized to settle at 1. `t` in seconds. */
-export function springProgress(
-  t: number,
-  stiffness: number,
-  damping: number,
-  mass: number
-): number {
-  const w0 = Math.sqrt(stiffness / mass)
-  const zeta = damping / (2 * Math.sqrt(stiffness * mass))
-  if (zeta < 1) {
-    const wd = w0 * Math.sqrt(1 - zeta * zeta)
-    return 1 - Math.exp(-zeta * w0 * t) * (Math.cos(wd * t) + ((zeta * w0) / wd) * Math.sin(wd * t))
-  }
-  if (zeta === 1) {
-    return 1 - (1 + w0 * t) * Math.exp(-w0 * t)
-  }
-  const r1 = -w0 * (zeta - Math.sqrt(zeta * zeta - 1))
-  const r2 = -w0 * (zeta + Math.sqrt(zeta * zeta - 1))
-  return 1 - (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1)
-}
-
-/** Settle time: first t where the curve stays within restDelta of 1. */
-export function springSettleSeconds(
-  stiffness: number,
-  damping: number,
-  mass: number,
-  restDelta = 0.001
-): number {
-  const step = 1 / 240
-  let t = 0
-  while (t < 4) {
-    t += step
-    const near = Math.abs(springProgress(t, stiffness, damping, mass) - 1) < restDelta
-    if (near && Math.abs(springProgress(t + step, stiffness, damping, mass) - 1) < restDelta) {
-      return t
-    }
-  }
-  return 4
 }
 
 /** `matrix(a, b, c, d, e, f)` → { x: e, y: f, scale: a } (uniform scale). */
@@ -261,20 +243,35 @@ export function animate(
   const height = unwrap(keyframes.height, pose.height ?? 0)
   const needsTransform = x !== null || y !== null || scale !== null || rotate !== null
 
-  const isSpring = options.type === 'spring'
-  const spring = {
-    stiffness: options.stiffness ?? 100,
-    damping: options.damping ?? 10,
-    mass: options.mass ?? 1,
+  // M32: the preset form resolves duration/easing from the @vexel/ui token
+  // layer and is compositor-only by construction — layout properties are a
+  // raw-form capability (one content-sized surface uses it deliberately).
+  const preset = options.preset ? MOTION_PRESETS[options.preset] : null
+  if (preset && (keyframes.width !== undefined || keyframes.height !== undefined)) {
+    throw new Error(
+      'waapi: preset form is compositor-only — width/height keyframes need the raw options form'
+    )
   }
-  const durationMs = isSpring
-    ? Math.round(
-        Math.min(
-          1000,
-          Math.max(150, springSettleSeconds(spring.stiffness, spring.damping, spring.mass) * 1000)
+  const isSpring = preset ? preset.kind === 'spring' : options.type === 'spring'
+  const spring =
+    preset && preset.kind === 'spring'
+      ? { ...preset.spring }
+      : {
+          stiffness: options.stiffness ?? 100,
+          damping: options.damping ?? 10,
+          mass: options.mass ?? 1,
+        }
+  const durationMs = preset
+    ? presetDurationMs(preset)
+    : isSpring
+      ? Math.round(
+          Math.min(
+            1000,
+            Math.max(150, springSettleSeconds(spring.stiffness, spring.damping, spring.mass) * 1000)
+          )
         )
-      )
-    : Math.round((options.duration ?? 0.3) * 1000)
+      : Math.round((options.duration ?? 0.3) * 1000)
+  const ease = preset && preset.kind === 'tween' ? preset.ease : options.ease
 
   // Sampled progress: linear easing over the solved curve = the spring.
   const progress = (p: number): number => {
@@ -307,11 +304,7 @@ export function animate(
     frames.push(frame)
   }
 
-  const easing = isSpring
-    ? 'linear'
-    : options.ease
-      ? `cubic-bezier(${options.ease.join(', ')})`
-      : 'ease-out'
+  const easing = isSpring ? 'linear' : ease ? `cubic-bezier(${ease.join(', ')})` : 'ease-out'
 
   const animation = (
     el as {
