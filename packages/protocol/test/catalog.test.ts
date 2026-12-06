@@ -9,7 +9,7 @@ import { CATALOG, PROTOCOL_VERSION, methodByWireType } from '../src/catalog'
  *    format.code, bridge.health, settings.get/set."
  */
 describe('protocol/catalog — message catalogue v1', () => {
-  it('defines exactly the twelve planned methods', () => {
+  it('defines exactly the planned methods (M17 adds the confirm/undo pair)', () => {
     expect(Object.keys(CATALOG).sort()).toEqual(
       [
         'bridge.health',
@@ -17,7 +17,9 @@ describe('protocol/catalog — message catalogue v1', () => {
         'fs.browse',
         'fs.pack',
         'fs.read',
+        'fs.undo',
         'fs.write',
+        'fs.writeConfirm',
         'git.diff',
         'settings.get',
         'settings.set',
