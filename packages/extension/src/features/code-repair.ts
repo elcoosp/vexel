@@ -1,3 +1,4 @@
+import { adoptVexelTheme } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import { getActiveAdapter } from '../adapters/google-ai-mode/index.ts'
 import {
@@ -1043,7 +1044,8 @@ function mountFormatStatusPill(
       marginRight: footerEl && copyWrapper ? '8px' : '0',
       verticalAlign: 'middle',
     })
-    host.attachShadow({ mode: 'open' })
+    const shadow = host.attachShadow({ mode: 'open' })
+    adoptVexelTheme(shadow)
 
     if (footerEl && copyWrapper) footerEl.insertBefore(host, copyWrapper)
     else if (footerEl) footerEl.appendChild(host)
@@ -1143,6 +1145,7 @@ function mountFormatStatusPill(
       pointerEvents: 'none',
     })
     const portalShadow = portalHost.attachShadow({ mode: 'open' })
+    adoptVexelTheme(portalShadow)
     ;(document.body || document.documentElement).appendChild(portalHost)
 
     const popover = document.createElement('div')
@@ -1547,6 +1550,7 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, showToast: 
   cleanHost.setAttribute('data-vexel-repaired-followup', 'true')
   cleanHost.setAttribute('data-vexel-ui', 'true')
   const shadow = cleanHost.attachShadow({ mode: 'open' })
+  adoptVexelTheme(shadow)
 
   const card = document.createElement('div')
   Object.assign(card.style, {
