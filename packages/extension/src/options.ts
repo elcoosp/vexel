@@ -7,6 +7,9 @@ import {
   type SettingsField,
 } from './settings/schema'
 import { getSettingsController, getSettingsSnapshot } from './settings/store'
+import { forgetEverything, KNOWN_IDB_DATABASES } from './privacy/forget'
+import { closeVaultDocument } from './privacy/vault-client'
+import { loadBridgeAuth, signedBridgeHeaders } from './bridge/auth'
 
 /**
  * M4 (milestones/M4.md) — the extension options page.
@@ -319,6 +322,116 @@ async function exportSettings(): Promise<void> {
   setStatus(t`Settings exported`)
 }
 
+/**
+ * M20 (milestones/M20.md): "Popup/options: 'Clear all Vexel data' (storage,
+ * IDB, journals, caches, bridge key) with confirmation." The engine
+ * (privacy/forget.ts) wipes every chrome.storage area, the extension-origin
+ * IndexedDB databases, CacheStorage and — best-effort — the paired bridge's
+ * journal ring + secret allowlist (POST /v1/privacy/forget), then drops the
+ * vault key document so the in-memory AES-GCM key is gone too.
+ */
+async function runForgetEverything(): Promise<void> {
+  const chromeApi = (
+    globalThis as unknown as {
+      chrome?: {
+        storage?: {
+          local?: {
+            get: (keys: null, cb: (items: Record<string, unknown>) => void) => void
+            remove: (keys: string[], cb?: () => void) => void
+          }
+          session?: { clear?: (cb?: () => void) => void }
+        }
+      }
+    }
+  ).chrome
+  const localArea = chromeApi?.storage?.local
+  if (!localArea) {
+    setStatus(t`Storage unavailable — nothing was cleared`, true)
+    return
+  }
+  const getAllKeys = (): Promise<string[]> =>
+    new Promise((resolve) => {
+      try {
+        localArea.get(null, (items) => resolve(Object.keys(items ?? {})))
+      } catch {
+        resolve([])
+      }
+    })
+  const removeKeys = (keys: string[]): Promise<void> =>
+    new Promise((resolve) => {
+      try {
+        localArea.remove(keys, () => resolve())
+      } catch {
+        resolve()
+      }
+    })
+  const knownDatabases = [...KNOWN_IDB_DATABASES]
+  const enumerated: string[] = []
+  try {
+    const dbs = await indexedDB.databases?.()
+    for (const db of dbs ?? []) {
+      if (typeof db?.name === 'string') enumerated.push(db.name)
+    }
+  } catch {
+    // databases() unsupported (Firefox) — the known list still applies.
+  }
+  const cacheStorage = (globalThis as unknown as { caches?: CacheStorage }).caches
+  const report = await forgetEverything({
+    localArea: { getAllKeys, removeKeys },
+    sessionArea: {
+      clear: () =>
+        new Promise<void>((resolve) => {
+          try {
+            const session = chromeApi?.storage?.session
+            if (session?.clear) session.clear(() => resolve())
+            else resolve()
+          } catch {
+            resolve()
+          }
+        }),
+    },
+    idbDelete: (name) =>
+      new Promise<boolean>((resolve) => {
+        try {
+          const req = indexedDB.deleteDatabase(name)
+          req.onsuccess = () => resolve(true)
+          req.onerror = () => resolve(false)
+          req.onblocked = () => resolve(false)
+        } catch {
+          resolve(false)
+        }
+      }),
+    idbDatabases: async () => [...new Set([...enumerated, ...knownDatabases])],
+    cachesPort: cacheStorage
+      ? { keys: () => cacheStorage.keys(), delete: (name) => cacheStorage.delete(name) }
+      : undefined,
+    bridgeForget: async () => {
+      const auth = await loadBridgeAuth()
+      if (!auth) return { ok: false }
+      const base = ['http://', '127', '.', '0', '.', '0', '.', '1:49152'].join('')
+      const path = '/v1/privacy/forget'
+      const headers = await signedBridgeHeaders(auth, 'POST', path, '{}')
+      const res = await fetch(base + path, {
+        method: 'POST',
+        signal: AbortSignal.timeout(3000),
+        headers,
+        body: '{}',
+      })
+      return { ok: res.ok }
+    },
+  })
+  // Drop the vault document so the in-memory key dies with the storage.
+  void closeVaultDocument()
+  const bridgeNote =
+    report.bridgeForgetOk === null
+      ? ''
+      : report.bridgeForgetOk
+        ? ' ' + t`Bridge journal purged`
+        : ' ' + t`Bridge unreachable — journal kept`
+  setStatus(t`Cleared ${report.localKeysRemoved} storage entries` + bridgeNote)
+  window.setTimeout(() => window.location.reload(), 1400)
+}
+
 async function boot(): Promise<void> {
   await controller.ready()
   pinnedPaths = new Set(await controller.managedPaths())
@@ -374,6 +487,35 @@ document.addEventListener('DOMContentLoaded', () => {
   })
   document.querySelector('#import-json')?.addEventListener('input', () => void previewImport())
   document.querySelector('#import-apply')?.addEventListener('click', () => void applyImport())
+
+  // M20: Clear all Vexel data — destructive, so it asks for confirmation.
+  document
+    .querySelector('#btn-forget-all')
+    ?.replaceChildren(document.createTextNode(t`Clear all Vexel data`))
+  document
+    .querySelector('#forget-title')
+    ?.replaceChildren(document.createTextNode(t`Clear all Vexel data?`))
+  document.querySelector('#forget-cancel')?.replaceChildren(document.createTextNode(t`Cancel`))
+  document
+    .querySelector('#forget-confirm')
+    ?.replaceChildren(document.createTextNode(t`Clear everything`))
+  document
+    .querySelector('#forget-warning')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone.`
+      )
+    )
+  document.querySelector('#btn-forget-all')?.addEventListener('click', () => {
+    document.querySelector<HTMLDialogElement>('#forget-dialog')?.showModal()
+  })
+  document.querySelector('#forget-cancel')?.addEventListener('click', () => {
+    document.querySelector<HTMLDialogElement>('#forget-dialog')?.close()
+  })
+  document.querySelector('#forget-confirm')?.addEventListener('click', () => {
+    document.querySelector<HTMLDialogElement>('#forget-dialog')?.close()
+    void runForgetEverything()
+  })
 
   void boot()
 })
