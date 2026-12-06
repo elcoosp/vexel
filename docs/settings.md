@@ -8,7 +8,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 ## general
 
 | `general.language` | enum: auto \| en \| fr \| es \| de \| pt-BR \| ja \| zh-CN \| zh-TW \| ko | `"auto"` | UI language: Auto follows the browser, or pin one of the Vexel locales. | 0.4.0 | stable |
-| `general.theme` | enum: system \| light \| dark | `"system"` | Theme preference; applied by the design system as themes ship (M29). | 0.4.0 | experimental |
+| `general.theme` | enum: system \| light \| dark \| high-contrast | `"system"` | UI theme: system follows the host page and OS, or force light, dark or high-contrast (M29). | 0.4.0 | stable |
 
 ## input
 
