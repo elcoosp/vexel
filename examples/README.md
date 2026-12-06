@@ -89,7 +89,8 @@ node examples/protocol-rpc.mts
   order included — sorted entries, fixed epoch), the workflow pin gate
   flagging an intentionally unpinned action, and a CycloneDX 1.5 SBOM with
   a stable uuidv5 serialNumber rendered from a synthetic pnpm-lock v9 graph.
-- `skill-trust.mts` — the M23 skills trust model: the born-quarantined v2
+- `skill-index.mts
+skill-trust.mts` — the M23 skills trust model: the born-quarantined v2
   receipt (legacy receipts fail closed), the path/extension allowlist
   rejecting tarball nasties, the warning rule list flagging exfiltration,
   pipe-to-shell and URLs, and the explicit trust verdict as the only path
