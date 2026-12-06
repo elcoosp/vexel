@@ -65,6 +65,25 @@ const FormatDiagnosticSchema = s.object({
   message: s.string(),
 })
 
+/**
+ * M18: the masked secret-scan report the bridge attaches to outbound
+ * context documents (fs.read / fs.pack / git.diff) in warn/redact modes.
+ * Previews are masked server-side — the wire never carries the secret.
+ */
+const SecretsReportSchema = s.object({
+  mode: s.string(),
+  redacted: s.optional(s.boolean()),
+  findings: s.array(
+    s.object({
+      ruleId: s.string(),
+      line: s.number(),
+      col: s.number(),
+      preview: s.string(),
+      length: s.number(),
+    })
+  ),
+})
+
 export interface MethodDef {
   /** Legacy wire key the message carries in its `type` field. */
   type: string
@@ -156,6 +175,10 @@ export const CATALOG = {
       name: s.string(),
       content: s.string(),
       length: s.optional(s.number()),
+      // M18: the masked secret-scan report (warn/redact; absent when clean
+      // or when the bridge runs off/block — block answers an error).
+      secrets: s.optional(SecretsReportSchema),
+      error: s.optional(s.string()),
     }),
     maxBytes: 2048,
     timeoutMs: 12000,
@@ -230,6 +253,7 @@ export const CATALOG = {
       fileCount: s.optional(s.number()),
       tokensEst: s.optional(s.number()),
       content: s.optional(s.string()),
+      secrets: s.optional(SecretsReportSchema),
       error: s.optional(s.string()),
     }),
     maxBytes: 2048,
@@ -244,11 +268,39 @@ export const CATALOG = {
       changedFiles: s.optional(s.number()),
       tokensEst: s.optional(s.number()),
       content: s.optional(s.string()),
+      secrets: s.optional(SecretsReportSchema),
       error: s.optional(s.string()),
     }),
     maxBytes: 4096,
     timeoutMs: 12000,
     idempotent: true,
+  },
+  'secrets.allow': {
+    // M18 (milestones/M18.md): add a justified, expiring allowlist entry
+    // from the attach dialog's "never for this file" action. v2-only —
+    // the legacy shim window does not grow new surface.
+    type: 'ALLOW_SECRET',
+    request: s.object({
+      path: s.string().min(1).max(1024),
+      rules: s.optional(s.array(s.string().max(80))),
+      justification: s.string().min(1).max(500),
+      ttlDays: s.optional(s.number()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      entry: s.optional(
+        s.object({
+          pathGlob: s.string(),
+          justification: s.string(),
+          expiresAt: s.number(),
+          rules: s.optional(s.array(s.string())),
+        })
+      ),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
+    timeoutMs: 8000,
+    idempotent: false,
   },
   'format.code': {
     type: 'FORMAT_CODE',

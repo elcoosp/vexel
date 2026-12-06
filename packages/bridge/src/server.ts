@@ -153,12 +153,27 @@ export async function startBridge(
   const pinned = parsePinnedOrigins(process.env.VEXEL_EXT_ORIGIN)
   const legacyDisabled =
     process.env.VEXEL_LEGACY_PATHS === '0' || process.env.VEXEL_LEGACY_PATHS === 'false'
+  // M18: the outbound secret-scan mode (off / warn (default) / redact /
+  // block) — set VEXEL_SECRETS_MODE=block to refuse any context document
+  // carrying a secret.
+  const secretsModeRaw = (process.env.VEXEL_SECRETS_MODE ?? '').trim().toLowerCase()
+  const secretsMode = (['off', 'warn', 'redact', 'block'] as const).find(
+    (m) => m === secretsModeRaw
+  )
+  if (secretsModeRaw && !secretsMode) {
+    console.error(
+      '[Vexel Bridge] Ignoring invalid VEXEL_SECRETS_MODE="' +
+        secretsModeRaw +
+        '" (expected off|warn|redact|block); using the warn default.'
+    )
+  }
   const v2 = createServer({
     rootDir: rootDir || undefined,
     workspaces,
     token: credential.secret,
     pinnedOrigins: pinned ?? undefined,
     legacyPaths: !legacyDisabled,
+    secrets: secretsMode ? { mode: secretsMode } : undefined,
   })
   const lockPath = pidfilePath()
   acquirePidfile(lockPath)

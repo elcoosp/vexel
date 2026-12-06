@@ -71,3 +71,9 @@ node examples/protocol-rpc.mts
   the bridge and FS-Access share, the unified diff the save drawer previews,
   the atomic temp+fsync+rename write, and one-step journal undo that
   restores the previous bytes exactly.
+- `secret-scan.mts` — the M18 secret scanner: scan a realistic `.env`, the
+  four modes (`off/warn/redact/block` — block returns EMPTY content) and the
+  justified, expiring per-workspace allowlist.
+- `git-diff-doc.mts` — the M19 context-safe diff builder: `-z` parsing with
+  CJK renames verbatim, deny-path filtering, per-file caps and the total
+  cap with its truncation marker.

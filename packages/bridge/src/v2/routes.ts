@@ -20,6 +20,7 @@ import path from 'node:path'
 import { ALLOWED_CODE_EXT, type WorkspaceRecord } from '@vexel/core'
 import { formatCodeWithNativeTool } from '../formatter.ts'
 import {
+  GitRepoError,
   bridgeVersion,
   buildGitDiffDoc,
   deniedPath,
@@ -34,6 +35,7 @@ import { installRemoteSkill, removeLocalSkill, searchRemoteSkills } from '../ski
 import { sanitizeErrorText } from '../security.ts'
 import { BridgeError } from './errors.ts'
 import type { PairingManager } from './pairing.ts'
+import type { SecretsPolicy, SecretsWireReport } from './secrets.ts'
 import type { FsGuard, GuardResult } from './workspaces.ts'
 import { atomicWriteFile, WriteJournal, type WritePipeline } from './write-pipeline.ts'
 
@@ -82,6 +84,8 @@ export interface RouteDeps {
   workspaces: readonly WorkspaceRecord[]
   /** M17: the safe write pipeline (plan → confirm → undo). */
   pipeline: WritePipeline
+  /** M18: the outbound secret-scan policy (mode + runtime allowlist). */
+  secrets: SecretsPolicy
 }
 
 /**
@@ -101,6 +105,32 @@ function wsFromBody(body: Record<string, unknown>): string {
 function deniedGuard(res: GuardResult): BridgeError {
   if (res.ok) throw new Error('deniedGuard called on an ok resolution')
   return new BridgeError('E_DENIED', 403, res.detail)
+}
+
+/**
+ * M18: the outbound document scan — every workspace context document
+ * (single file, folder pack, git diff) passes through the policy before it
+ * leaves the daemon. `warn` attaches masked findings next to the content,
+ * `redact` rewrites the content and reports, `block` throws 403 E_DENIED
+ * so the bytes never reach the page (the M18 canary criterion, structural).
+ * The detail message carries only the finding count, never a secret.
+ */
+function scanOutbound(
+  deps: RouteDeps,
+  content: string,
+  relPath: string
+): { content: string; secrets?: SecretsWireReport } {
+  const outcome = deps.secrets.outbound(content, { relPath })
+  if (outcome.action === 'blocked') {
+    const count = outcome.report?.findings.length ?? 0
+    throw new BridgeError(
+      'E_DENIED',
+      403,
+      'Secret scan blocked the outbound document (' + count + ' finding(s))'
+    )
+  }
+  if (outcome.action === 'pass') return { content }
+  return { content: outcome.content, secrets: outcome.report }
 }
 
 function ok(json: unknown): RouteResult {
@@ -287,11 +317,15 @@ function fileReadHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
           throw new BridgeError('E_TOO_LARGE', 413, 'File too large (> 512 KB)')
         }
         const content = await fs.readFile(resolved.abs, 'utf8')
+        // M18: the outbound scan (warn attaches findings, redact rewrites,
+        // block 403s before any byte leaves the daemon).
+        const scanned = scanOutbound(deps, content, relPath)
         return ok({
           relPath,
           name: path.basename(resolved.abs),
-          content,
-          length: content.length,
+          content: scanned.content,
+          length: scanned.content.length,
+          ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
         })
       }
       const resolved = await resolveWorkspacePath(deps.rootReal, relPath, 'read')
@@ -314,11 +348,15 @@ function fileReadHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
         throw new BridgeError('E_TOO_LARGE', 413, 'File too large (> 512 KB)')
       }
       const content = await fs.readFile(resolved.abs, 'utf8')
+      // M18: the legacy alias shares the same outbound scan; the wire shape
+      // only gains the optional `secrets` report field.
+      const scanned = scanOutbound(deps, content, relPath)
       return ok({
         relPath,
         name: path.basename(resolved.abs),
-        content,
-        length: content.length,
+        content: scanned.content,
+        length: scanned.content.length,
+        ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
       })
     } catch (err: unknown) {
       if (err instanceof BridgeError) return failure(err, deps, mode)
@@ -449,7 +487,15 @@ function packHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
           )
         }
         const packed = await packFolderContents(resolved.abs, relDir)
-        return ok({ ok: true, ...packed })
+        // M18: the pack document is the biggest outbound surface — scan it.
+        const scanned = scanOutbound(deps, packed.content, relDir)
+        return ok({
+          ok: true,
+          ...packed,
+          content: scanned.content,
+          tokensEst: Math.max(1, Math.round(scanned.content.length / 4)),
+          ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+        })
       }
       const resolved = await resolveWorkspacePath(deps.rootReal, relDir, 'dir')
       if (!resolved.ok) throw deniedPath(resolved.code)
@@ -457,7 +503,15 @@ function packHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
         throw new BridgeError('E_DENIED', 403, 'Cannot pack the workspace root directly', 'E_PATH')
       }
       const packed = await packFolderContents(resolved.abs, relDir)
-      return ok({ ok: true, ...packed })
+      // M18: legacy alias shares the outbound scan (additive wire field).
+      const scanned = scanOutbound(deps, packed.content, relDir)
+      return ok({
+        ok: true,
+        ...packed,
+        content: scanned.content,
+        tokensEst: Math.max(1, Math.round(scanned.content.length / 4)),
+        ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+      })
     } catch (err: unknown) {
       return failure(err, deps, mode)
     }
@@ -473,18 +527,40 @@ function gitDiffHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
         const resolved = await deps.guard.resolve(wsFromQuery(ctx.url), relDir, 'dir')
         if (!resolved.ok) throw deniedGuard(resolved)
         const doc = await buildGitDiffDoc(resolved.abs, relDir)
-        return ok({ ok: true, ...doc })
+        // M18: diffs carry file contents — same outbound scan.
+        const scanned = scanOutbound(deps, doc.content, relDir)
+        return ok({
+          ok: true,
+          ...doc,
+          content: scanned.content,
+          tokensEst: Math.max(1, Math.round(scanned.content.length / 4)),
+          ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+        })
       }
       // SEC-08: a rejected directory is a 403, never a silent fallback to
       // the workspace root.
       const resolved = await resolveWorkspacePath(deps.rootReal, relDir, 'dir')
       if (!resolved.ok) throw deniedPath(resolved.code)
       const doc = await buildGitDiffDoc(resolved.abs, relDir)
-      return ok({ ok: true, ...doc })
+      // M18: legacy alias shares the outbound scan (additive wire field).
+      const scanned = scanOutbound(deps, doc.content, relDir)
+      return ok({
+        ok: true,
+        ...doc,
+        content: scanned.content,
+        tokensEst: Math.max(1, Math.round(scanned.content.length / 4)),
+        ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+      })
     } catch (err: unknown) {
       // Denials (SEC-08 rejected dirs) keep their 403: only git runtime
       // failures map to the E_GIT / E_INTERNAL outcomes below.
       if (err instanceof BridgeError) return failure(err, deps, mode)
+      // M19: non-repos and bare repos are 404 E_NOT_FOUND on the v2 wire;
+      // the legacy shim keeps its `ok:false E_GIT` envelope.
+      if (err instanceof GitRepoError) {
+        if (mode === 'legacy') return ok({ ok: false, error: 'E_GIT' })
+        return { status: 404, json: { error: 'E_NOT_FOUND', message: getErrorMessage(err) } }
+      }
       // SEC-17: the wire carries only the stable code; the detail stays in
       // the operator's console.
       console.error('[Vexel Bridge] /git-diff failed:', getErrorMessage(err))
@@ -587,6 +663,49 @@ function undoHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
         restored: undone.restored,
         journalId,
       })
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+/**
+ * M18: add a secret-scan allowlist entry for one path glob. The
+ * justification is mandatory (the audit trail is the point) and the entry
+ * expires (TTL days, 1–365, default 30) — expired entries stop allowing
+ * without any cleanup pass. v2-only: the legacy window does not grow new
+ * surface.
+ */
+function secretsAllowHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody(4 * 1024)
+      const pathGlob = typeof body.path === 'string' ? body.path.trim() : ''
+      const justification = typeof body.justification === 'string' ? body.justification.trim() : ''
+      const rules = Array.isArray(body.rules)
+        ? body.rules.filter((r): r is string => typeof r === 'string')
+        : undefined
+      const ttlRaw = typeof body.ttlDays === 'number' ? Math.floor(body.ttlDays) : 30
+      if (!pathGlob || pathGlob.includes('..')) {
+        throw new BridgeError('E_INVALID', 400, 'path must be a non-empty relative glob')
+      }
+      if (!justification) {
+        throw new BridgeError(
+          'E_INVALID',
+          400,
+          'justification is required for a secret-scan allowlist entry'
+        )
+      }
+      if (!Number.isFinite(ttlRaw) || ttlRaw < 1 || ttlRaw > 365) {
+        throw new BridgeError('E_INVALID', 400, 'ttlDays must be between 1 and 365')
+      }
+      const entry = deps.secrets.addAllowlistEntry({
+        pathGlob,
+        rules: rules && rules.length > 0 ? rules : undefined,
+        justification,
+        ttlDays: ttlRaw,
+      })
+      return ok({ ok: true, entry })
     } catch (err: unknown) {
       return failure(err, deps, mode)
     }
@@ -728,6 +847,18 @@ const ROUTE_DEFS: RouteDefSpec[] = [
       since: 'v0.5.0',
     },
     make: (deps, mode) => undoHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/secrets/allow',
+      summary:
+        'Add a justified, expiring secret-scan allowlist entry (M18: path glob, optional rule ids, TTL)',
+      auth: 'credentialed',
+      maxBodyBytes: 4 * 1024,
+      since: 'v0.5.0',
+    },
+    make: (deps, mode) => secretsAllowHandler(deps, mode),
   },
   {
     descriptor: {

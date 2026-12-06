@@ -36,6 +36,10 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `privacy.threadCacheOptIn` | boolean | `false` | Cache the last prompt+answer per thread on this device (SEC-14: opt-in). | 0.4.0 | stable |
 | `privacy.threadCacheTtlDays` | number 1–30 | `7` | Days a cached thread stays on this device before expiry (SEC-14 TTL). | 0.4.0 | stable |
 
+## secrets
+
+| `secrets.scanMode` | enum: off \| warn \| redact \| block | `"warn"` | Secret scan for outbound pastes and exports: off, warn (flag findings), redact (replace with <REDACTED:id>), block (refuse to send). | 0.4.0 | stable |
+
 ## features
 
 | `features.paste` | boolean | `true` | Kill switch: intercept oversized pastes and offer them as .txt attachments. | 0.4.0 | stable |

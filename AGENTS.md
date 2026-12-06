@@ -9,7 +9,7 @@ This repository contains **Vexel** (`@vexel/extension` + `@vexel/bridge`, plus t
 ```text
 vexel/
 ├── packages/
-│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens, bridge-auth (M15 signing primitives), workspace (M16 registry/policy/platform rules), write-plan (M17 WritePlan verdicts + unified diff)
+│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens, bridge-auth (M15 signing primitives), workspace (M16 registry/policy/platform rules), write-plan (M17 WritePlan verdicts + unified diff), secrets (M18 147-rule scanner/redaction engine), git-diff (M19 -z parsers + context-safe diff builder)
 │   ├── protocol/                   # @vexel/protocol (M2): typed RPC schema DSL, catalogue v1, rpc() client, background router
 │   ├── extension/                  # @vexel/extension (MV3 WebExtension, Vite + TypeScript + Lingui)
 │   │   ├── public/                 # manifest.json, popup.html, icons/, _locales/
@@ -21,7 +21,7 @@ vexel/
 │   │   │   ├── options.ts          # M4 extension options page (schema-driven settings UI)
 │   │   │   ├── i18n.ts             # Lingui runtime setup & live locale hot-swap
 │   │   │   ├── storage/            # M3 versioned storage facade (defineStore, namespaces, quotas, locks)
-│   │   │   ├── settings/           # M4 typed settings schema + live controller (defaults, patch/import validation, managed overlay)
+│   │   │   ├── settings/           # M4 typed settings schema + live controller (defaults, patch/import validation, managed overlay; M18 secrets.scanMode)
 │   │   │   ├── adapters/           # M7 SiteAdapter layer: types.ts contract + google-ai-mode (selectors.ts provenance table, detect/composer/turns/health) — the ONLY site-DOM-aware code
 │   │   │   ├── logging/            # M5 structured logging (redacting ring buffer), feature guard, diagnostics bundle, health mirror
 │   │   │   ├── locales/            # Compiled & source .po message catalogs
@@ -39,7 +39,9 @@ vexel/
 │   │   │       ├── palette.ts          # `/` skills & `@` workspace files command palette logic
 │   │   │       ├── palette-ui.ts       # Shadow-DOM palette UI
 │   │   │       ├── palette-files.ts    # File tree indexing & fuzzy matching
-│   │   │       ├── builtin-skills.ts   # Built-in prompt skills
+│   │   │       ├── secrets-scan.ts      # M18 outbound scan decision (paste/export) over @vexel/core
+│   │       ├── secrets-dialog.ts    # M18 attach findings dialog (redact / never-for-this-file)
+│   │       ├── builtin-skills.ts   # Built-in prompt skills
 │   │   │       ├── file-upload.ts      # Large paste -> .txt file attachment interception
 │   │   │       ├── thread-tools.ts     # Thread export (.md) & prompt utilities
 │   │   │       ├── onboarding.ts       # First-run onboarding overlay
@@ -52,9 +54,10 @@ vexel/
 │   └── bridge/                     # @vexel/bridge (Node.js local HTTP server on 127.0.0.1:49152)
 │       ├── src/
 │       │   ├── server.ts           # M14 facade: createBridgeServer (legacy shim), installSignalHandlers, startBridge (pidfile, EADDRINUSE remedy, --port 0), pair/revoke subcommands (M15)
-│       │   ├── engine.ts           # M14: the route engine shared by both wire facades (workspace paths, browse/search, skills, git diff, pack)
+│       │   ├── engine.ts           # M14 route engine shared by both facades; M19: GitRepoError validation + core-builder diff docs (deny filter, caps, branch/HEAD)
 │       │   ├── security.ts         # M0.1 gate: credential state file, Host allowlist, origin pinning, bearer shim, error sanitization
-│       │   ├── v2/                 # M14 router: routes.ts (single route table + docs source), router.ts (createServer middleware chain), errors.ts (status taxonomy), lifecycle.ts (pidfile, CLI args), docs.ts (bridge-api.md generator), pairing.ts + auth-middleware.ts (M15 HMAC pairing), workspaces.ts (M16 WorkspaceRegistry + FsGuard confinement), write-pipeline.ts (M17 atomic writes, journal ring, plan → confirm → undo)
+│       │   ├── v2/                 # M14 router: routes.ts (single route table + docs source), router.ts (createServer middleware chain), errors.ts (status taxonomy), lifecycle.ts (pidfile, CLI args), docs.ts (bridge-api.md generator), pairing.ts + auth-middleware.ts (M15 HMAC pairing), workspaces.ts (M16 WorkspaceRegistry + FsGuard confinement), write-pipeline.ts (M17 atomic writes, journal ring, plan → confirm → undo), secrets.ts (M18 outbound scan policy + /v1/secrets/allow)
+│       │   ├── git-runner.ts       # M0.1/M19 hardened git runner (fsmonitor/hooksPath/protocol.allow, truncation flag)
 │       │   ├── formatter.ts        # Native CLI formatter routing over stdin/stdout (Rust, Python, TS, C++, Go, etc.)
 │       │   └── skills-registry.ts  # Remote GitHub skill search & sandboxed local skill install/removal
 │       └── test/                   # Bridge unit & security sandbox tests (v2 router/taxonomy/lifecycle, M15 pairing-auth)

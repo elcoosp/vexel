@@ -3,6 +3,7 @@ import { t } from '@lingui/core/macro'
 import '../i18n'
 import { DEFAULT_SETTINGS } from '../settings/schema'
 import { getSettingsSnapshot } from '../settings/store'
+import { decideOutboundScan, findingsSummary } from './secrets-scan'
 import type { ToastFn } from './toast'
 
 /**
@@ -155,16 +156,36 @@ export function uploadAsTextFile(
  * verifiably accepted the text file (paste is prevented by the caller);
  * `'kept'` means nothing accepted it — the caller lets the paste through so
  * the user's text is never lost.
+ *
+ * M18 (milestones/M18.md): the pasted text is scanned with the
+ * `secrets.scanMode` setting BEFORE it becomes a file. warn attaches with a
+ * warning toast, redact attaches the redacted document, block refuses the
+ * attach — the paste flows into the composer as text instead, so a secret
+ * never becomes an outbound file and the paste itself is never lost.
  */
 export function interceptLargePaste(
   inputTarget: HTMLElement,
   pastedText: string,
   showToast: ToastFn
 ): 'attached' | 'kept' {
-  const attached = uploadAsTextFile(pastedText, inputTarget, showToast)
-  if (attached) return 'attached'
-  showToast(t`Paste kept as text — attachment failed`, { kind: 'error' })
-  return 'kept'
+  const decision = decideOutboundScan(pastedText, getSettingsSnapshot().secrets.scanMode)
+  if (!decision.proceed) {
+    showToast(t`Send blocked — possible secrets: ${findingsSummary(decision.findings)}`, {
+      kind: 'error',
+    })
+    return 'kept'
+  }
+  const attached = uploadAsTextFile(decision.content, inputTarget, showToast)
+  if (!attached) {
+    showToast(t`Paste kept as text — attachment failed`, { kind: 'error' })
+    return 'kept'
+  }
+  if (decision.findings.length > 0) {
+    showToast(t`Possible secrets detected: ${findingsSummary(decision.findings)}`, {
+      kind: 'info',
+    })
+  }
+  return 'attached'
 }
 
 /**

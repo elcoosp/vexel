@@ -6,6 +6,8 @@ import { animate } from './waapi'
 import { withTurnsRestored } from './pruned-turns'
 import { getSharedObserverHub } from './observer-hub'
 import { maxBacktickRun } from '@vexel/core'
+import { getSettingsSnapshot } from '../settings/store'
+import { decideOutboundScan, findingsSummary } from './secrets-scan'
 
 interface ThreadTurn {
   index: number
@@ -328,8 +330,20 @@ export function exportConversationMarkdown(showToast: ToastFn): void {
     showToast(t`No conversation turns found`, { kind: 'info' })
     return
   }
+  // M18 (milestones/M18.md): "Scan also paste-to-file and thread export."
+  // The export leaves the device as a file, so it runs the same outbound
+  // scan with the `secrets.scanMode` setting: warn proceeds with a note,
+  // redact exports the redacted document, block refuses the download.
+  const decision = decideOutboundScan(md, getSettingsSnapshot().secrets.scanMode)
+  if (!decision.proceed) {
+    showToast(t`Export blocked — possible secrets: ${findingsSummary(decision.findings)}`, {
+      kind: 'error',
+    })
+    return
+  }
+  const exported = decision.content
   const timestamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')
-  const lines = md.split('\n')
+  const lines = exported.split('\n')
   const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
@@ -339,7 +353,11 @@ export function exportConversationMarkdown(showToast: ToastFn): void {
   a.click()
   a.remove()
   URL.revokeObjectURL(url)
-  const kb = Math.round(md.length / 100) / 10
+  const kb = Math.round(exported.length / 100) / 10
+  if (decision.findings.length > 0) {
+    showToast(t`Export redacted: ${findingsSummary(decision.findings)}`, { kind: 'info' })
+    return
+  }
   showToast(t`Conversation exported (${kb} KB)`, { kind: 'success' })
 }
 

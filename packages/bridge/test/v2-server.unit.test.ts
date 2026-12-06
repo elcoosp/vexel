@@ -285,12 +285,12 @@ describe('M14 bridge v2: status taxonomy (no 200-with-error)', () => {
     expect(deny.json.error).toBe('E_DENIED')
   })
 
-  it('answers 500 E_INTERNAL when git fails — the E_GIT 200-with-error is gone', async () => {
+  it('answers 404 E_NOT_FOUND when git runs on a non-repo (M19 clear codes)', async () => {
     // The workspace has no .git: `git status` fails. M14 criterion:
     // "All routes return the status taxonomy; no 200-with-error."
     const res = await call(fixture!.base, 'GET', '/v1/git/diff?dir=project', { sign: true })
-    expect(res.status).toBe(500)
-    expect(res.json.error).toBe('E_INTERNAL')
+    expect(res.status).toBe(404)
+    expect(res.json.error).toBe('E_NOT_FOUND')
   })
 
   it('keeps the legacy paths behind the deprecation flag with old shapes', async () => {

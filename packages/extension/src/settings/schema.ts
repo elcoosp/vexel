@@ -28,6 +28,8 @@
 export type TriggerMode = 'newline-slash' | 'anywhere' | 'off'
 export type PairingStatus = 'unpaired' | 'paired'
 export type ThemePreference = 'system' | 'light' | 'dark'
+/** M18: off / warn (default) / redact / block — the outbound scan modes. */
+export type SecretScanMode = 'off' | 'warn' | 'redact' | 'block'
 
 export interface VexelSettings {
   general: {
@@ -55,6 +57,15 @@ export interface VexelSettings {
   privacy: {
     threadCacheOptIn: boolean
     threadCacheTtlDays: number
+  }
+  /**
+   * M18 (milestones/M18.md): the secret-scan mode for the extension-side
+   * outbound paths (oversized pastes, thread export). The bridge runs the
+   * same engine server-side on file/pack/git-diff documents; this setting
+   * governs the documents that never cross the bridge.
+   */
+  secrets: {
+    scanMode: SecretScanMode
   }
   /**
    * M6 (milestones/M6.md): per-feature kill switches — the popup and options
@@ -128,6 +139,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   repair: { enabled: true, autoFormat: true },
   virtualization: { enabled: true, keepRecentTurns: 8 },
   privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
+  secrets: { scanMode: 'warn' },
   features: {
     paste: true,
     palette: true,
@@ -148,6 +160,7 @@ const SECTION_ORDER: SettingsSection[] = [
   'repair',
   'virtualization',
   'privacy',
+  'secrets',
   'features',
   'bridge',
   'advanced',
@@ -283,6 +296,17 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     min: 1,
     max: 30,
     description: 'Days a cached thread stays on this device before expiry (SEC-14 TTL).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'secrets.scanMode',
+    section: 'secrets',
+    kind: 'enum',
+    default: 'warn',
+    options: ['off', 'warn', 'redact', 'block'],
+    description:
+      'Secret scan for outbound pastes and exports: off, warn (flag findings), redact (replace with <REDACTED:id>), block (refuse to send).',
     since: '0.4.0',
     stability: 'stable',
   },

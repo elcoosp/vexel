@@ -3,7 +3,10 @@ import type { ToastFn } from './toast'
 import { t, plural } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
+import { redactSecrets } from '@vexel/core'
 import { browseLocalFs, packLocalFsFolder, pickLocalFolder, readLocalFsFile } from './local-fs'
+import { showSecretsDialog } from './secrets-dialog'
+import { decideOutboundScan, findingsSummary } from './secrets-scan'
 import {
   clearRecentFilesStorage,
   initRecentFilesCache,
@@ -171,6 +174,68 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     closeMenu()
     openOnboardingModal(showToast)
   })
+
+  /**
+   * M18 (milestones/M18.md): the pre-attach gate for workspace documents.
+   *
+   * Bridge-served documents already carry the bridge's masked findings
+   * report — the dialog ("findings list in a dialog before attach,
+   * one-click redact, never for this file") resolves to attach / redact /
+   * allowlist / cancel. Zero-server documents (FS-Access fallback) never
+   * crossed the bridge, so they take the local `secrets.scanMode` decision
+   * instead (same engine, toast-level surfacing). Returns the content to
+   * attach, or null when nothing may be attached.
+   */
+  async function guardOutboundDocument(
+    relPath: string,
+    content: string,
+    opts: {
+      fromBridge: boolean
+      report: {
+        findings?: ReadonlyArray<{
+          ruleId: string
+          line: number
+          col: number
+          preview: string
+          length: number
+        }>
+      } | null
+    }
+  ): Promise<string | null> {
+    if (opts.fromBridge) {
+      const findings = opts.report?.findings ?? []
+      if (findings.length === 0) return content
+      const choice = await showSecretsDialog({
+        relPath,
+        findings,
+        onAllowlist: (rules) =>
+          rpc('secrets.allow', {
+            path: relPath,
+            rules: [...rules],
+            justification:
+              'Attachment allowlist chosen in the Vexel attach dialog (' + relPath + ')',
+            ttlDays: 30,
+          }).then((r) => r.ok),
+      })
+      if (choice.action === 'cancel') return null
+      if (choice.action === 'redact') return redactSecrets(content).content
+      return content
+    }
+    const decision = decideOutboundScan(content, getSettingsSnapshot().secrets.scanMode)
+    if (!decision.proceed) {
+      showToast(t`Send blocked — possible secrets: ${findingsSummary(decision.findings)}`, {
+        kind: 'error',
+      })
+      return null
+    }
+    if (decision.findings.length > 0) {
+      showToast(t`Possible secrets detected: ${findingsSummary(decision.findings)}`, {
+        kind: 'info',
+      })
+    }
+    return decision.content
+  }
+
   const btnCopy = document.createElement('button')
   btnCopy.type = 'button'
   btnCopy.className = 'action-pill'
@@ -1363,7 +1428,7 @@ export function initCommandPalette(showToast: ToastFn): () => void {
       if (entry.relPath === '__git_diff__') {
         closeMenu()
         showToast(t`Packing Git diff...`, { kind: 'info' })
-        void rpc('git.diff', { dir: currentDir }).then((rpcRes) => {
+        void rpc('git.diff', { dir: currentDir }).then(async (rpcRes) => {
           const res = rpcRes.ok
             ? ({ ok: true, data: rpcRes.value } as const)
             : ({ ok: false } as const)
@@ -1373,11 +1438,17 @@ export function initCommandPalette(showToast: ToastFn): () => void {
             })
             return
           }
+          const guarded = await guardOutboundDocument(
+            'git diff' + (currentDir ? ' (' + currentDir + ')' : ''),
+            res.data.content ?? '',
+            { fromBridge: true, report: res.data.secrets ?? null }
+          )
+          if (guarded === null) return
           const target = activeInput || findVisibleInput()
           if (target) {
             if (charsToStrip > 0) removeTriggerChars(target, charsToStrip)
             uploadAsTextFile(
-              res.data.content ?? '',
+              guarded,
               target,
               showToast,
               'git-diff.md (~' + String(res.data.tokensEst ?? 0) + ' tok)'
@@ -1406,8 +1477,13 @@ export function initCommandPalette(showToast: ToastFn): () => void {
           }
           fileText = localFile.content
         }
+        const guarded = await guardOutboundDocument(entry.relPath, fileText, {
+          fromBridge: res.ok && res.data != null,
+          report: (res.ok && res.data ? res.data.secrets : null) ?? null,
+        })
+        if (guarded === null) return
         const wrapped =
-          '### File: ' + BT1 + entry.relPath + BT1 + '\n\n' + BT3 + '\n' + fileText + '\n' + BT3
+          '### File: ' + BT1 + entry.relPath + BT1 + '\n\n' + BT3 + '\n' + guarded + '\n' + BT3
         const target = activeInput || findVisibleInput()
         if (target) {
           if (charsToStrip > 0) removeTriggerChars(target, charsToStrip)

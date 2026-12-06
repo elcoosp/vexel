@@ -72,6 +72,8 @@ const ENDPOINTS = {
   'fs.undo': { v1: '/v1/fs/undo', legacy: null },
   'fs.pack': { v1: '/v1/fs/pack', legacy: '/pack-folder' },
   'git.diff': { v1: '/v1/git/diff', legacy: '/git-diff' },
+  // M18: the allowlist route is v2-only (the legacy window stays frozen).
+  'secrets.allow': { v1: '/v1/secrets/allow', legacy: null },
   'format.code': { v1: '/v1/format', legacy: '/format' },
 } as const
 
@@ -181,6 +183,8 @@ const CAPABILITIES = [
   'git.diff',
   'format.code',
   'bridge.health',
+  // M18: the outbound secret-scan allowlist (attach dialog "never for this file").
+  'secrets.allow',
   // M4: the deferred catalogue methods now have storage-backed handlers.
   'settings.get',
   'settings.set',
@@ -216,6 +220,12 @@ const handlers: RpcHandlerMap = {
     fetchBridgeData('fs.pack', '?path=' + encodeURIComponent(relPath)),
   'git.diff': ({ dir }: CatalogRequest<'git.diff'>) =>
     fetchBridgeData('git.diff', '?dir=' + encodeURIComponent(dir)),
+  /**
+   * M18 (milestones/M18.md): the attach dialog's "never for this file"
+   * writes a justified, expiring allowlist entry into the bridge policy.
+   */
+  'secrets.allow': ({ path, rules, justification, ttlDays }: CatalogRequest<'secrets.allow'>) =>
+    postBridgeData('secrets.allow', { path, rules, justification, ttlDays }, 8000),
   'format.code': ({ code, lang, filename }: CatalogRequest<'format.code'>) =>
     postBridgeData('format.code', { code, lang, filename }, 9000),
   'bridge.health': () => ({ ok: true, version: PROTOCOL_VERSION, capabilities: CAPABILITIES }),

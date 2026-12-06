@@ -9,7 +9,7 @@ import { CATALOG, PROTOCOL_VERSION, methodByWireType } from '../src/catalog'
  *    format.code, bridge.health, settings.get/set."
  */
 describe('protocol/catalog — message catalogue v1', () => {
-  it('defines exactly the planned methods (M17 adds the confirm/undo pair)', () => {
+  it('defines exactly the planned methods (M17 adds confirm/undo, M18 the allowlist)', () => {
     expect(Object.keys(CATALOG).sort()).toEqual(
       [
         'bridge.health',
@@ -21,6 +21,7 @@ describe('protocol/catalog — message catalogue v1', () => {
         'fs.write',
         'fs.writeConfirm',
         'git.diff',
+        'secrets.allow',
         'settings.get',
         'settings.set',
         'skills.install',
@@ -42,6 +43,7 @@ describe('protocol/catalog — message catalogue v1', () => {
       'fs.write': 'WRITE_FILE',
       'fs.pack': 'PACK_FOLDER',
       'git.diff': 'FETCH_GIT_DIFF',
+      'secrets.allow': 'ALLOW_SECRET',
       'format.code': 'FORMAT_CODE',
       'bridge.health': 'VEXEL_HEALTH',
       'settings.get': 'VEXEL_SETTINGS_GET',

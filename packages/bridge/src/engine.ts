@@ -17,15 +17,18 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import {
   ALLOWED_CODE_EXT,
+  buildGitDiffDocument,
   DEFAULT_IGNORED_DIRS,
   checkRelativePath,
   checkWritePath,
-  fence,
   isInside,
   normalizeRelPath,
   orderPackCandidates,
   parseFrontmatter,
+  parseGitStatusZ,
+  parseNameStatusZ,
   planFolderPack,
+  type GitStatusEntry,
 } from '@vexel/core'
 import { runGit } from './git-runner.ts'
 import { RECEIPT_FILE, enrichLocalSkill } from './skills-registry.ts'
@@ -365,41 +368,126 @@ export interface GitDiffDoc {
 }
 
 /**
- * Build the fenced git working-tree diff document (SEC-07 hardened runner,
- * BUG-14 `-z` records, SEC-08 dotfile pathspecs, BUG-13 collision-safe
- * fence). Throws when git fails; callers map the failure to their own
- * taxonomy (legacy 200 `ok:false E_GIT`, v2 500 E_INTERNAL).
+ * M19 (milestones/M19.md): the rejection with clear codes for directories
+ * that are not usable git worktrees ("Reject non-repos and bare repos with
+ * clear codes"). The v2 wire maps these to 404 E_NOT_FOUND; the legacy
+ * shim keeps its `ok:false E_GIT` envelope.
+ */
+export class GitRepoError extends Error {
+  readonly reason: 'not-a-repo' | 'bare-repo'
+  constructor(reason: 'not-a-repo' | 'bare-repo') {
+    super(reason === 'bare-repo' ? 'bare repository has no working tree' : 'not a git repository')
+    this.name = 'GitRepoError'
+    this.reason = reason
+  }
+}
+
+/** `--numstat -z` triples; a `-` marker marks the file as binary. */
+function parseBinaryPaths(out: string): string[] {
+  const fields = out.split('\0')
+  const binary: string[] = []
+  for (let i = 0; i + 2 < fields.length; i += 3) {
+    if (fields[i] === '-' || fields[i + 1] === '-') binary.push(fields[i + 2] ?? '')
+  }
+  return binary.filter(Boolean)
+}
+
+/**
+ * Build the fenced git working-tree diff document (M19 rebuild on the pure
+ * core builder): the SEC-07 hardened runner executes every probe, `-z`
+ * parsing keeps CJK/accented names verbatim (M19 acceptance), rename
+ * detection and the binary summary ride `--find-renames`/`--numstat`, and
+ * the deny filter (dotfile pathspecs) keeps denied files out of status,
+ * changed-list and body alike. Branch, HEAD and the dirty summary come
+ * from `rev-parse` + `status -z` (M19: "includes branch, HEAD, dirty
+ * summary").
  */
 export async function buildGitDiffDoc(absDir: string, relDir: string): Promise<GitDiffDoc> {
+  // M19 acceptance: "Reject non-repos and bare repos with clear codes."
+  let probe: string
+  try {
+    probe = (
+      await runGit(['rev-parse', '--is-inside-work-tree', '--is-bare-repository'], absDir, 5000)
+    ).stdout
+  } catch {
+    throw new GitRepoError('not-a-repo')
+  }
+  const verdicts = probe.trim().split(/\r?\n/)
+  if (verdicts.length > 1 && verdicts[1] === 'true') throw new GitRepoError('bare-repo')
+  if (verdicts[0] !== 'true') throw new GitRepoError('not-a-repo')
+
   // Dotfiles (tracked .env, etc.) are excluded from status and diff
   // pathspecs so AI context never carries secret files (SEC-08).
   const excludeDotfiles = ['--', '.', ':(exclude).*', ':(exclude)*/.*']
-  const { stdout: statusOut } = await runGit(['status', '-z', ...excludeDotfiles], absDir, 5000)
-  let diffOut = ''
+  let statusEntries: GitStatusEntry[] = []
   try {
-    const resHead = await runGit(['diff', 'HEAD', ...excludeDotfiles], absDir, 8000)
-    diffOut = resHead.stdout
+    statusEntries = parseGitStatusZ(
+      (await runGit(['status', '-z', ...excludeDotfiles], absDir, 5000)).stdout
+    )
   } catch {
-    // `git diff HEAD` also fails on repos without any commit; the plain
-    // worktree diff is the documented fallback.
-    const resPlain = await runGit(['diff', ...excludeDotfiles], absDir, 8000)
-    diffOut = resPlain.stdout
+    // A status failure leaves the summary empty; the diff below still runs.
+    statusEntries = []
   }
-  const trimmedDiff = diffOut.slice(0, 120000)
-  const changedFiles = parseStatusZ(statusOut)
-  const content = [
-    '### Git Working Tree Diff' + (relDir ? ' (' + relDir + ')' : ''),
-    '',
-    '#### Status (' + changedFiles + ' changed file(s))',
-    '',
-    statusOut.split('\0').filter(Boolean).join('\n').trim() || '(clean)',
-    '',
-    '',
-    '#### Diff',
-    fence(trimmedDiff.trim() || '(no unstaged/staged diff)', 'diff'),
-    '',
-  ].join('\n')
-  return { changedFiles, tokensEst: Math.max(1, Math.round(content.length / 4)), content }
+  let branch: string | null = null
+  let head: string | null = null
+  try {
+    branch =
+      (await runGit(['rev-parse', '--abbrev-ref', 'HEAD'], absDir, 3000)).stdout.trim() || null
+  } catch {
+    branch = null
+  }
+  try {
+    head = (await runGit(['rev-parse', '--short', 'HEAD'], absDir, 3000)).stdout.trim() || null
+  } catch {
+    head = null
+  }
+
+  // `-z` for `diff --name-status`/`--numstat` (M19) plus the diff body.
+  // `git diff HEAD` fails on repos without any commit; the plain worktree
+  // diff is the documented fallback.
+  let changed: GitStatusEntry[] = []
+  let binaryPaths: string[] = []
+  let diffOut = ''
+  for (const base of [['diff', 'HEAD'], ['diff']] as const) {
+    try {
+      changed = parseNameStatusZ(
+        (
+          await runGit(
+            [...base, '--name-status', '-z', '--find-renames', ...excludeDotfiles],
+            absDir,
+            8000
+          )
+        ).stdout
+      )
+      binaryPaths = parseBinaryPaths(
+        (
+          await runGit(
+            [...base, '--numstat', '-z', '--find-renames', ...excludeDotfiles],
+            absDir,
+            8000
+          )
+        ).stdout
+      )
+      diffOut = (await runGit([...base, '--find-renames', ...excludeDotfiles], absDir, 8000)).stdout
+      break
+    } catch {
+      // Retry without HEAD; a double failure leaves an empty body below.
+    }
+  }
+  const doc = buildGitDiffDocument({
+    relDir,
+    branch,
+    head,
+    status: statusEntries,
+    changed,
+    binaryPaths,
+    diffText: diffOut,
+  })
+  return {
+    changedFiles: doc.changedFiles,
+    tokensEst: Math.max(1, Math.round(doc.content.length / 4)),
+    content: doc.content,
+  }
 }
 
 export interface FolderPack {

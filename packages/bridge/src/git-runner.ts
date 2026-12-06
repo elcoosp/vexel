@@ -26,6 +26,10 @@ export const SAFE_GIT_FLAGS: readonly string[] = [
   'core.fsmonitor=false',
   '-c',
   'core.hooksPath=/dev/null',
+  // M19 (milestones/M19.md): repo-local config can never enable remote
+  // helpers (`protocol.allow` gates every fetch/receive helper protocol).
+  '-c',
+  'protocol.allow=never',
   '--no-optional-locks',
 ]
 
@@ -34,6 +38,8 @@ export const SAFE_GIT_DIFF_FLAGS: readonly string[] = ['--no-ext-diff', '--no-te
 
 export interface GitRunResult {
   stdout: string
+  /** True when the output exceeded maxBuffer and was cut (M19 truncation flag). */
+  truncated?: boolean
 }
 
 export async function runGit(
@@ -50,16 +56,28 @@ export async function runGit(
   const argv = isDiff
     ? [...SAFE_GIT_FLAGS, args[0], ...SAFE_GIT_DIFF_FLAGS, ...args.slice(1)]
     : [...SAFE_GIT_FLAGS, ...args]
-  const { stdout } = await execFileAsync('git', argv, {
-    cwd,
-    timeout: timeoutMs,
-    maxBuffer,
-    env: {
-      ...process.env,
-      GIT_CONFIG_NOSYSTEM: '1',
-      GIT_TERMINAL_PROMPT: '0',
-      GIT_OPTIONAL_LOCKS: '0',
-    },
-  })
-  return { stdout: stdout || '' }
+  try {
+    const { stdout } = await execFileAsync('git', argv, {
+      cwd,
+      timeout: timeoutMs,
+      maxBuffer,
+      env: {
+        ...process.env,
+        GIT_CONFIG_NOSYSTEM: '1',
+        GIT_TERMINAL_PROMPT: '0',
+        GIT_OPTIONAL_LOCKS: '0',
+      },
+    })
+    return { stdout: stdout || '' }
+  } catch (err: unknown) {
+    // M19: "timeouts and maxBuffer with truncation flag" — an oversized
+    // document is truncated (with the partial stdout Node captured) and
+    // FLAGGED instead of failing the route.
+    const e = err as { message?: string; stdout?: string; code?: string }
+    const overflowed =
+      e?.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER' ||
+      (typeof e?.message === 'string' && e.message.includes('maxBuffer'))
+    if (!overflowed) throw err
+    return { stdout: (typeof e.stdout === 'string' ? e.stdout : '') || '', truncated: true }
+  }
 }

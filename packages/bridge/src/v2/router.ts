@@ -29,6 +29,7 @@ import { BridgeError } from './errors.ts'
 import { eaddrInUseMessage } from './lifecycle.ts'
 import { PairingManager, type PairedKey } from './pairing.ts'
 import { buildRouteTable, type BuiltRoute, type RouteContext, type RouteResult } from './routes.ts'
+import { SecretsPolicy, type SecretsPolicyOptions } from './secrets.ts'
 import { FsGuard } from './workspaces.ts'
 import { WritePipeline } from './write-pipeline.ts'
 
@@ -58,6 +59,12 @@ export interface BridgeServerOptions {
    * 0600 `bridge-auth.json` state file (fresh installs start unpaired).
    */
   pairedKeys?: readonly PairedKey[]
+  /**
+   * M18: the outbound secret-scan policy. Defaults to `warn` (findings
+   * attached, content untouched); `block` 403s every outbound context
+   * document that contains a secret.
+   */
+  secrets?: SecretsPolicyOptions
   /** Structured request log sink; defaults to one JSON line on stdout. */
   log?: (line: string) => void
 }
@@ -111,6 +118,8 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
   const guard = new FsGuard({ workspaces })
   // M17: the safe write pipeline is built once per server, on the guard.
   const pipeline = new WritePipeline({ guard })
+  // M18: the outbound secret-scan policy (mode + runtime allowlist).
+  const secrets = new SecretsPolicy(opts.secrets)
   // M17: the legacy aliases keep single-root semantics — with a
   // workspaces-only boot they resolve against the DEFAULT workspace so a
   // legacy write can never fall out of confinement to the CWD.
@@ -141,6 +150,7 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
     guard,
     workspaces,
     pipeline,
+    secrets,
   })
 
   const server = http.createServer((req, res) => {
