@@ -188,6 +188,20 @@
         border-color: #1a73e8;
         color: #fff;
       }
+      footer button.danger,
+      dialog .actions button.danger {
+        color: #b3261e;
+        border-color: #f2c4c0;
+      }
+      footer button.danger:hover,
+      dialog .actions button.danger:hover {
+        background: #fce8e6;
+      }
+      .forget-warning {
+        color: #5f6368;
+        font-size: 12.5px;
+        margin-bottom: 16px;
+      }
       #import-json {
         width: 100%;
         height: 180px;
@@ -211,6 +225,7 @@
       <button id="btn-import" type="button">Import settings</button>
       <button id="btn-export" type="button">Export settings</button>
       <button id="btn-reset-all" type="button">Reset all</button>
+      <button id="btn-forget-all" type="button" class="danger">Clear all Vexel data</button>
       <span id="status" role="status" aria-live="polite"></span>
     </footer>
 
@@ -221,6 +236,19 @@
       <div class="actions">
         <button id="import-cancel" type="button">Cancel</button>
         <button id="import-apply" type="button" class="primary">Apply import</button>
+      </div>
+    </dialog>
+
+    <dialog id="forget-dialog">
+      <h3 id="forget-title">Clear all Vexel data?</h3>
+      <p id="forget-warning" class="forget-warning">
+        This permanently removes every Vexel storage entry, the encrypted answer cache and its key,
+        the connected-folder credential, cached files, and the bridge pairing key on this device.
+        Settings return to defaults. This cannot be undone.
+      </p>
+      <div class="actions">
+        <button id="forget-cancel" type="button">Cancel</button>
+        <button id="forget-confirm" type="button" class="danger">Clear everything</button>
       </div>
     </dialog>
     <script type="module" src="./options.js"></script>
