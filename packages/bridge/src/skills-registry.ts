@@ -2,8 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { parseFrontmatter } from '@vexel/core'
-import { execNpx } from './spawn.ts'
+import { parseFrontmatter, SKILL_RECEIPT_FILE } from '@vexel/core'
 
 const MAX_SEARCH_CACHE = 100
 
@@ -66,12 +65,6 @@ interface RegistryApiResponse {
   skills?: unknown
 }
 
-interface ExecErrorLike {
-  stdout?: unknown
-  stderr?: unknown
-  message?: unknown
-}
-
 const searchCache = new Map<string, SearchCacheEntry>()
 const inflightSearch = new Map<string, Promise<RemoteSkillItem[]>>()
 let rateLimitedUntil = 0
@@ -112,6 +105,25 @@ export async function persistMetaCache(cache: Record<string, DiskMetaEntry>): Pr
 }
 
 const diskMeta: Record<string, DiskMetaEntry> = loadMetaCache()
+
+/**
+ * M23 (milestones/M23.md): installs go through `skill-installer.ts` (pinned
+ * GitHub tarball, no shell); what stays here is the registry/search surface.
+ * The receipt file name and the managed roots are shared constants with the
+ * installer — removal stays receipt-guarded and trash-based (undoable).
+ */
+export const RECEIPT_FILE = SKILL_RECEIPT_FILE
+
+interface InstallReceipt {
+  installedBy: 'vexel-bridge'
+  repo: string
+  installedAt: string
+}
+
+const MANAGED_SKILLS_ROOTS = [
+  path.join(os.homedir(), '.agents', 'skills'),
+  path.join(os.homedir(), '.claude', 'skills'),
+]
 
 /**
  * BUG-17 (M0): a failed description fetch used to store `description: ''`
@@ -307,158 +319,24 @@ export async function enrichLocalSkill<T extends EnrichableSkill>(
   return skill
 }
 
-/**
- * M0.1 (SEC-09): the skills CLI is pinned to an exact published version —
- * `npx -y` of an unpinned package would execute whatever the registry
- * currently serves. Bump only through a reviewed PR (full preview flow is
- * M23).
- */
-const SKILLS_CLI_SPEC = 'skills@1.10.1'
-
-const MANAGED_SKILLS_ROOTS = [
-  path.join(os.homedir(), '.agents', 'skills'),
-  path.join(os.homedir(), '.claude', 'skills'),
-]
-
-export const RECEIPT_FILE = '.vexel-receipt.json'
-
-interface InstallReceipt {
-  installedBy: 'vexel-bridge'
-  repo: string
-  installedAt: string
-}
-
-export async function installRemoteSkill(
-  repo: string,
-  skillName?: string
-): Promise<{ ok: true; output: string }> {
-  if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repo)) {
-    throw new Error('Invalid repository')
-  }
-  const managedRoots = MANAGED_SKILLS_ROOTS.filter((root) => fs.existsSync(root))
-  const before = new Map(managedRoots.map((root) => [root, snapshotManagedDirs(root)]))
-
-  const runAdd = async (targetSkill?: string) => {
-    // Pinned spec (SEC-09); `-y` on npx itself only avoids the interactive
-    // "Ok to proceed?" prompt for the pinned package.
-    const args = ['-y', SKILLS_CLI_SPEC, 'add', repo]
-    if (targetSkill && /^[a-zA-Z0-9_.-]+$/.test(targetSkill)) {
-      args.push('--skill', targetSkill)
-    }
-    args.push('-g')
-    // BUG-27 (M0): platform-correct launcher — `npx` is a batch shim on
-    // Windows and cannot be execFile'd directly.
-    return execNpx(args, { timeout: 60000 })
-  }
-
+/** realpath containment: the skill dir must sit directly inside the managed root. */
+function isDirectChildOfRoot(realChild: string, managedRoot: string): boolean {
+  let rootReal: string
   try {
-    const { stdout, stderr } = await runAdd(skillName)
-    writeInstallReceipts(managedRoots, before, repo)
-    return { ok: true, output: (stdout || stderr || '').trim() }
-  } catch (err: unknown) {
-    const execErr = (err && typeof err === 'object' ? err : {}) as ExecErrorLike
-    const combined = String(execErr.stdout || '') + '\n' + String(execErr.stderr || '')
-    // BUG-16 (M0.1): when the CLI reports no matching skill, fail with the
-    // available list — never silently install the first skill the repo
-    // happens to list.
-    if (combined.includes('SKILLS_NO_MATCHING_SKILLS')) {
-      const availMatch = combined.match(
-        /Available skills:\s*(?:│\s*)?-\s*([a-zA-Z0-9_.-]+(?:[\s\S]{0,200})?)/
-      )
-      const available = availMatch
-        ? availMatch[1]
-            .split(/\n|│/)
-            .map((s) => s.replace(/^[-\s│]+/, '').trim())
-            .filter(Boolean)
-            .slice(0, 10)
-        : []
-      throw new Error(
-        available.length > 0
-          ? 'Requested skill not found in repo. Available skills: ' + available.join(', ')
-          : 'Requested skill not found in repo.'
-      )
-    }
-    const cleanMsg = combined
-      .replaceAll(new RegExp(String.fromCodePoint(27) + '\\[[0-9;?]*[a-zA-Z]', 'g'), '')
-      .split('\n')
-      .map((l) => l.replace(/^[│◇■╰▶\s]+/, '').trim())
-      .filter(Boolean)
-      .slice(-2)
-      .join(' — ')
-    throw new Error(
-      cleanMsg || (typeof execErr.message === 'string' ? execErr.message : 'npx install failed')
-    )
-  }
-}
-
-function snapshotManagedDirs(root: string): Map<string, number> {
-  const snap = new Map<string, number>()
-  try {
-    for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
-      if (!entry.isDirectory() || entry.name.startsWith('.')) continue
-      try {
-        snap.set(entry.name, fs.statSync(path.join(root, entry.name)).mtimeMs)
-      } catch {
-        // PAT-04 (M5): an entry that vanished between readdir and stat is
-        // simply absent from the snapshot.
-      }
-    }
+    rootReal = fs.realpathSync(managedRoot)
   } catch {
-    // PAT-04 (M5): an unreadable skills root yields an empty mtime snapshot.
+    return false
   }
-  return snap
-}
-
-/** SEC-09 companion: receipt Vexel-installed skills so removal stays auditable. */
-function writeInstallReceipts(
-  managedRoots: readonly string[],
-  before: ReadonlyMap<string, Map<string, number>>,
-  repo: string
-): void {
-  const receipt: InstallReceipt = {
-    installedBy: 'vexel-bridge',
-    repo,
-    installedAt: new Date().toISOString(),
-  }
-  for (const root of managedRoots) {
-    const beforeSnap = before.get(root) ?? new Map<string, number>()
-    let entries: fs.Dirent[] = []
-    try {
-      entries = fs.readdirSync(root, { withFileTypes: true })
-    } catch {
-      continue
-    }
-    for (const entry of entries) {
-      if (!entry.isDirectory() || entry.name.startsWith('.')) continue
-      const dir = path.join(root, entry.name)
-      const existed = beforeSnap.has(entry.name)
-      let mtimeMs = 0
-      try {
-        mtimeMs = fs.statSync(dir).mtimeMs
-      } catch {
-        continue
-      }
-      const beforeMtime = beforeSnap.get(entry.name) ?? -1
-      if (existed && mtimeMs <= beforeMtime) continue
-      try {
-        if (!fs.existsSync(path.join(dir, 'SKILL.md'))) continue
-        fs.writeFileSync(path.join(dir, RECEIPT_FILE), JSON.stringify(receipt, null, 2) + '\n', {
-          mode: 0o600,
-        })
-      } catch {
-        // PAT-04 (M5): a failed receipt write must not abort the install of
-        // the remaining managed skills.
-      }
-    }
-  }
+  return path.dirname(realChild) === rootReal
 }
 
 /**
- * M0.1 (SEC-15): removal is guarded, not `rmSync -rf` on a client-supplied
- * path. A directory is removed only when its realpath is a DIRECT child of
- * a Vexel-managed skills dir AND it carries an install receipt; the
- * directory is moved to a trash folder inside the same managed root
- * instead of being deleted outright (undoable until the trash is pruned).
+ * M23 (milestones/M23.md): removal no longer shells out to `npx skills
+ * remove` — the receipt-guarded trash sweep below is the whole flow. A
+ * directory is removed only when its realpath is a DIRECT child of a
+ * Vexel-managed skills dir AND it carries an install receipt (legacy
+ * receipts included); it moves to a trash folder inside the same managed
+ * root instead of being deleted outright (undoable until pruned).
  */
 export async function removeLocalSkill(
   skillId: string,
@@ -467,13 +345,6 @@ export async function removeLocalSkill(
   const safeId = String(skillId || '').trim()
   if (!safeId || !/^[a-zA-Z0-9_.-]+$/.test(safeId)) {
     throw new Error('Invalid skill identifier')
-  }
-  try {
-    // BUG-27 (M0): platform-correct launcher (npx is a batch shim on Windows).
-    await execNpx(['-y', SKILLS_CLI_SPEC, 'remove', safeId, '-g'], { timeout: 30000 })
-  } catch {
-    // PAT-04 (M5): the npx removal may not be installed; the receipt-guarded
-    // trash sweep below is the actual removal path.
   }
 
   const removed: string[] = []
@@ -534,15 +405,4 @@ export async function removeLocalSkill(
   }
   if (metaDirty) void persistMetaCache(diskMeta)
   return { ok: true, removed, skipped }
-}
-
-/** realpath containment: the skill dir must sit directly inside the managed root. */
-function isDirectChildOfRoot(realChild: string, managedRoot: string): boolean {
-  let rootReal: string
-  try {
-    rootReal = fs.realpathSync(managedRoot)
-  } catch {
-    return false
-  }
-  return path.dirname(realChild) === rootReal
 }
