@@ -27,10 +27,28 @@ jobs:
       - name: Install dependencies & verify checks
         run: |
           pnpm install --frozen-lockfile
+          pnpm fmt --check
           pnpm typecheck
           pnpm lint
+          pnpm check:links
+          pnpm i18n:check
           pnpm test:unit
           pnpm test:dom
+
+      # M28 (milestones/M28.md): "Release workflow requires all checks" —
+      # the tag build re-runs the full pyramid (perf gate, security harness,
+      # E2E) before anything is published; a failing gate aborts the release.
+      - name: Performance lab gate (M27 budgets + baselines)
+        run: pnpm perf:gate
+
+      - name: Security harness (M0.1 probe replay + threat registry check)
+        run: pnpm security
+
+      - run: npx playwright install chromium
+      - name: Full-pyramid Playwright E2E (strict native formatters)
+        env:
+          VEXEL_E2E_STRICT_FORMATTERS: '1'
+        run: xvfb-run -a pnpm test:e2e
 
       # M22 (milestones/M22.md): "Releases carry SBOM + provenance". The SBOM
       # is generated from the locked prod graph and the byte-identity of the
@@ -60,3 +78,40 @@ jobs:
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           files: dist/*
+
+  # M28 (milestones/M28.md): "Store sync dry-run on every release candidate."
+  # extship's published dry-run ("Read the item's status and stop: proves the
+  # token and the IDs") needs store credentials, so this job proves the
+  # credential set + archive validity when secrets are configured and
+  # degrades to a loud notice when they are not (the byte-identity and full
+  # gate above remain the fail-closed path). The `store:*` npm-script shapes
+  # predate the published extship CLI (0.1.2 exposes subcommands, not
+  # --target/--validate-only) — that drift is reported, not silently papered
+  # over; the job uses the extship 0.1.2 interface directly, pinned like the
+  # other toolchain installs.
+  store-dry-run:
+    runs-on: ubuntu-latest
+    needs: [build-release]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Install pinned extship
+        run: npm i -g extship@0.1.2
+      - name: Build store archives
+        run: pnpm zip:store
+      - name: Store dry-run (proves token + IDs; skips with a notice without credentials)
+        env:
+          CHROME_WEB_STORE_ACCESS_TOKEN: ${{ secrets.CHROME_WEB_STORE_ACCESS_TOKEN }}
+          EXTSHIP_CHROME_PUBLISHER_ID: ${{ secrets.EXTSHIP_CHROME_PUBLISHER_ID }}
+          EXTSHIP_CHROME_ITEM_ID: ${{ secrets.EXTSHIP_CHROME_ITEM_ID }}
+        run: |
+          if [ -z "$CHROME_WEB_STORE_ACCESS_TOKEN" ] || [ -z "$EXTSHIP_CHROME_PUBLISHER_ID" ] || [ -z "$EXTSHIP_CHROME_ITEM_ID" ]; then
+            echo "::notice::store dry-run skipped — extship credentials not configured on this repository (set CHROME_WEB_STORE_ACCESS_TOKEN, EXTSHIP_CHROME_PUBLISHER_ID, EXTSHIP_CHROME_ITEM_ID)"
+            exit 0
+          fi
+          extship chrome publish --dry-run --publisher-id "$EXTSHIP_CHROME_PUBLISHER_ID" --item-id "$EXTSHIP_CHROME_ITEM_ID" --zip release/vexel-extension-store.zip
