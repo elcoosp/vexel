@@ -82,6 +82,10 @@ const ENDPOINTS = {
   'skills.search': { v1: '/v1/skills/search', legacy: '/skills/search' },
   'skills.install': { v1: '/v1/skills/install', legacy: '/skills/install' },
   'skills.remove': { v1: '/v1/skills/remove', legacy: '/skills/remove' },
+  // M23: the skills trust wire — review verdict, diff-first update flow.
+  'skills.review': { v1: '/v1/skills/review', legacy: null },
+  'skills.updateCheck': { v1: '/v1/skills/update-check', legacy: null },
+  'skills.update': { v1: '/v1/skills/update', legacy: null },
   'fs.browse': { v1: '/v1/fs/browse', legacy: '/browse' },
   'fs.read': { v1: '/v1/fs/file', legacy: '/file' },
   'fs.write': { v1: '/v1/fs/write', legacy: '/write-file' },
@@ -192,6 +196,10 @@ const CAPABILITIES = [
   'skills.search',
   'skills.install',
   'skills.remove',
+  // M23: the skills trust wire (quarantine review + diff-first updates).
+  'skills.review',
+  'skills.updateCheck',
+  'skills.update',
   'fs.browse',
   'fs.read',
   'fs.write',
@@ -227,6 +235,13 @@ const handlers: RpcHandlerMap = {
     postBridgeData('skills.install', { repo, name }, 65000),
   'skills.remove': ({ id, dir }: CatalogRequest<'skills.remove'>) =>
     postBridgeData('skills.remove', { id, dir }, 35000),
+  // M23: explicit review verdict (trust|reject) and the diff-first update.
+  'skills.review': ({ id, dir, decision }: CatalogRequest<'skills.review'>) =>
+    postBridgeData('skills.review', { id, dir, decision }, 35000),
+  'skills.updateCheck': ({ id, dir }: CatalogRequest<'skills.updateCheck'>) =>
+    postBridgeData('skills.updateCheck', { id, dir }, 65000),
+  'skills.update': ({ id, dir }: CatalogRequest<'skills.update'>) =>
+    postBridgeData('skills.update', { id, dir }, 65000),
   'fs.browse': ({ dir, query }: CatalogRequest<'fs.browse'>) =>
     fetchBridgeData(
       'fs.browse',
