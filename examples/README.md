@@ -62,3 +62,12 @@ node examples/protocol-rpc.mts
   method|path|sha256(body)|ts|nonce), nonce replay rejection (401),
   on-demand key rotation (old key dies, new key works) and revoke-all
   ("unpaired bridge serves only /v1/health").
+- `workspace-guard.mts` — the M16 workspace model: register a directory as
+  a named workspace (0600 registry), set a `.vexel/policy.toml` policy
+  (deny globs, max file size), plant the harness symlink escape, and walk
+  the FsGuard decisions — legit reads resolve, escapes answer E_SYMLINK,
+  policy violations E_POLICY, unknown workspaces E_UNKNOWN_WORKSPACE.
+- `safe-write.mts` — the M17 safe write pipeline: the pure WritePlan verdict
+  the bridge and FS-Access share, the unified diff the save drawer previews,
+  the atomic temp+fsync+rename write, and one-step journal undo that
+  restores the previous bytes exactly.
