@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite build --watch",
-    "build": "lingui compile && tsc && vite build && VITE_ENTRY=content vite build"
+    "build": "lingui compile && tsc && vite build && cross-env VITE_ENTRY=content vite build"
   },
   "dependencies": {
     "@lingui/core": "^6.12.0",
     "@vexel/core": "workspace:*",
     "@vexel/protocol": "workspace:*",
+    "@vexel/ui": "workspace:*",
     "marked": "^18.2.1"
   },
   "devDependencies": {
