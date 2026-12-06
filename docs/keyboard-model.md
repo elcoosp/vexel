@@ -51,6 +51,18 @@ The tour is a `vx-dialog` modal: focus enters at the first control (Skip),
 focus to the composer). Demo chips are toggle buttons; the tour's actions
 are real buttons.
 
+## Notification centre (M33)
+
+Notifications stack bottom-right on the M30 toast primitives; hovering or
+focusing the region pauses every pending timer, leaving resumes them.
+`Alt+N` toggles the last-50 history drawer (`role=dialog`, "Notifications"
+accessible name); `Esc` closes it. Inside Vexel-owned editable surfaces
+(the code-save path input) `Alt+N` keeps its host meaning (recent folders)
+and does not toggle the drawer — the capture handler defers to the
+`[data-vexel-ui]` editable target. Action buttons on a pill (Undo, Retry)
+activate with `Enter`/`Space` like any button and dismiss the notification
+when they run. `notify.test.ts › the history drawer` pins the shortcut path.
+
 ## Thread rail (turn navigation)
 
 The rail is a list of named `vx-icon-button` ticks, each with a
