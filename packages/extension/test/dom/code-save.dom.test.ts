@@ -15,6 +15,35 @@ function initSave(toastFn: (message: string) => void): void {
 }
 import { clearRecentFilesStorage, saveRecentFiles } from '../../src/features/palette-files'
 
+/**
+ * M30: the drawer's controls are the shared primitives — reach the native
+ * button/input inside them (the pinned M17 semantics ride the same flows).
+ * Clicks are dispatched HOST-side: linkedom does not propagate composed
+ * clicks from a shadow-internal button to host listeners (real browsers
+ * do), so host-side dispatch keeps the surface handlers realm-proof.
+ */
+function triggerVx(host: Element | null | undefined): HTMLElement | null {
+  return (host?.shadowRoot?.querySelector('vx-button') as HTMLElement) ?? null
+}
+function clickVx(el: HTMLElement | null | undefined): void {
+  // Plain Event: linkedom has no MouseEvent constructor, and the listener
+  // sits on the dispatch target itself (no bubbling required).
+  el?.dispatchEvent(new Event('click', { bubbles: true, composed: true, cancelable: true }))
+}
+function drawerInput(): HTMLInputElement | null {
+  const drawers = document.querySelectorAll('vx-popover')
+  const drawer = drawers.item(drawers.length - 1)
+  const vx = drawer?.querySelector('vx-input') as unknown as
+    | { input?: HTMLInputElement }
+    | undefined
+  return vx?.input ?? null
+}
+function vxButtonByText(text: string): HTMLElement | null {
+  return (
+    Array.from(document.querySelectorAll('vx-button')).find((b) => b.textContent === text) ?? null
+  )
+}
+
 describe('code-save.ts DOM drawer, path inference & disk write (linkedom)', () => {
   beforeEach(() => {
     document.body.innerHTML = ''
@@ -56,20 +85,20 @@ export const retry = () => true;</code></pre>
     const card = document.querySelector('[data-hveid="card-1"]') as HTMLElement
     expect(card.textContent).not.toContain('Save to file')
     const host = card.querySelector('span[data-vexel-ui="true"]') as HTMLElement
-    const btn = host?.shadowRoot?.querySelector('button') as HTMLButtonElement
-    expect(btn).toBeTruthy()
-    btn.click()
+    const vx = triggerVx(host)
+    expect(vx).toBeTruthy()
+    clickVx(vx)
 
-    const input = document.querySelector('input[type="text"]') as HTMLInputElement
+    const input = drawerInput()
     expect(input).toBeTruthy()
-    expect(input.value).toBe('src/billing/retry.ts')
+    expect(input!.value).toBe('src/billing/retry.ts')
 
-    input.value = 'src/billing/Makefile'
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    input!.value = 'src/billing/Makefile'
+    input!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
     expect(toasts.some((t) => t.includes('.ts'))).toBe(true)
 
-    input.value = 'src/billing/retry.ts'
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    input!.value = 'src/billing/retry.ts'
+    input!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
     await new Promise((r) => setTimeout(r, 20))
     expect(toasts.some((t) => t.includes('src/billing/retry.ts'))).toBe(true)
   })
@@ -99,15 +128,14 @@ export const retry = () => true;</code></pre>
     const hosts = document.querySelectorAll<HTMLElement>('span[data-vexel-ui="true"]')
     expect(hosts.length).toBe(2)
 
-    hosts.item(0)?.shadowRoot?.querySelector('button')?.click()
-    const goInput = document.querySelector('input[type="text"]') as HTMLInputElement
-    expect(goInput.value).toBe('cmd/worker/main.go')
-    goInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    clickVx(triggerVx(hosts.item(0)))
+    const goInput = drawerInput()
+    expect(goInput?.value).toBe('cmd/worker/main.go')
+    goInput?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await new Promise((r) => setTimeout(r, 220))
 
-    hosts.item(1)?.shadowRoot?.querySelector('button')?.click()
-    const allInputs = document.querySelectorAll<HTMLInputElement>('input[type="text"]')
-    const pyInput = allInputs.item(allInputs.length - 1)
+    clickVx(triggerVx(hosts.item(1)))
+    const pyInput = drawerInput()
     expect(pyInput?.value).toBe('pkg/handlers/script.py')
   })
 
@@ -165,10 +193,10 @@ export const retry = () => true;</code></pre>
       document.querySelectorAll<HTMLElement>('span[data-vexel-ui="true"]')
     ).find((el) => !el.hasAttribute('data-vexel-format-badge'))
     expect(saveHost).toBeTruthy()
-    saveHost?.shadowRoot?.querySelector('button')?.click()
-    const input = document.querySelector('input[type="text"]') as HTMLInputElement
-    expect(input.value).toBe('src/services/repaired.ts')
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    clickVx(triggerVx(saveHost))
+    const input = drawerInput()
+    expect(input?.value).toBe('src/services/repaired.ts')
+    input?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
     await new Promise((r) => setTimeout(r, 30))
     expect(writtenPayloads.length).toBe(1)
     expect(writtenPayloads[0]?.relPath).toBe('src/services/repaired.ts')
@@ -228,10 +256,10 @@ const retry = 1;</code></pre>
     code.dispatchEvent(new Event('pointerover', { bubbles: true }))
     await new Promise((r) => setTimeout(r, 20))
     const host = document.querySelector<HTMLElement>('span[data-vexel-ui="true"]')
-    host?.shadowRoot?.querySelector('button')?.click()
-    const input = document.querySelector('input[type="text"]') as HTMLInputElement
-    expect(input.value).toBe('src/billing/retry.ts')
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    clickVx(triggerVx(host))
+    const input = drawerInput()
+    expect(input?.value).toBe('src/billing/retry.ts')
+    input?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
     await new Promise((r) => setTimeout(r, 30))
     // The plan arrived; the drawer shows the diff and NO confirm yet.
     expect(sent.some((m) => m.type === 'WRITE_FILE')).toBe(true)
@@ -239,18 +267,14 @@ const retry = 1;</code></pre>
     const text = document.body.textContent || ''
     expect(text).toContain('-const retry = 1')
     expect(text).toContain('+const retry = 2')
-    const overwrite = Array.from(document.querySelectorAll('button')).find(
-      (b) => b.textContent === 'Overwrite'
-    )
+    const overwrite = vxButtonByText('Overwrite')
     expect(overwrite).toBeTruthy()
-    overwrite?.click()
+    clickVx(overwrite)
     await new Promise((r) => setTimeout(r, 30))
     const confirmMsg = sent.find((m) => m.type === 'CONFIRM_WRITE')
     expect(confirmMsg?.planId).toBe('plan-m17-1')
     // The drawer's save button flips to the saved state once the plan applied.
-    const savedBtn = Array.from(document.querySelectorAll('button')).find(
-      (b) => b.textContent === 'Saved ✓'
-    )
+    const savedBtn = vxButtonByText('Saved ✓')
     expect(savedBtn).toBeTruthy()
   })
 
@@ -295,9 +319,9 @@ const retry = 1;</code></pre>
     code.dispatchEvent(new Event('pointerover', { bubbles: true }))
     await new Promise((r) => setTimeout(r, 20))
     const host = document.querySelector<HTMLElement>('span[data-vexel-ui="true"]')
-    host?.shadowRoot?.querySelector('button')?.click()
-    const input = document.querySelector('input[type="text"]') as HTMLInputElement
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    clickVx(triggerVx(host))
+    const input = drawerInput()
+    input?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
     await new Promise((r) => setTimeout(r, 30))
     // The denial is surfaced with the bridge's reason (never silent).
     expect(toasts.some((t) => t.toLowerCase().includes('denied by the workspace policy'))).toBe(
