@@ -89,9 +89,20 @@ node examples/protocol-rpc.mts
   order included — sorted entries, fixed epoch), the workflow pin gate
   flagging an intentionally unpinned action, and a CycloneDX 1.5 SBOM with
   a stable uuidv5 serialNumber rendered from a synthetic pnpm-lock v9 graph.
-- `skill-index.mts
-skill-trust.mts` — the M23 skills trust model: the born-quarantined v2
+- `skill-index.mts` — the M24 skill index and cache: a synthetic library
+  indexed into a persistent mtime/size/hash file, warm list revalidation by
+  stat only with metadata + lengths (never content), edit-aware re-reads and
+  on-demand content/reference fetches.
+- `skill-trust.mts` — the M23 skills trust model: the born-quarantined v2
   receipt (legacy receipts fail closed), the path/extension allowlist
   rejecting tarball nasties, the warning rule list flagging exfiltration,
   pipe-to-shell and URLs, and the explicit trust verdict as the only path
   out of quarantine.
+- `fuzz-harness.mts` — the M26 fuzz programme: the target registry with its
+  typed fail-closed contracts, a deterministic seeded fuzz session against
+  an in-memory target, the delta-debugging crash minimizer and the corpus
+  artifacts the harness writes.
+- `perf-lab.mts` — the M27 performance lab: the tinybench micro-lab over a
+  hot seam, the absolute budget check against `perf-budgets.json`, and the
+  noise-aware baseline verdict that fails the gate on a simulated 60%
+  regression.
