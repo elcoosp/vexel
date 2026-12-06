@@ -7,16 +7,27 @@ export interface RefFile {
   length: number
 }
 
+export interface RefRow {
+  relPath: string
+  length?: number
+  content?: string
+}
+
 export interface SkillItem {
   id: string
   name: string
   description: string
-  smartContent: string
+  // M24 (milestones/M24.md): the list wire carries metadata + lengths only;
+  // content is fetched on demand via skills.get. Builtins keep their local
+  // content (smartContent set) and inject without a round-trip.
+  smartContent?: string
   smartLength: number
-  fullContent: string
+  fullContent?: string
   fullLength: number
   refCount: number
-  refs: RefFile[]
+  refs?: RefFile[]
+  /** Length-only reference rows from the metadata list (lazy contents). */
+  refMeta?: { relPath: string; length: number }[]
   sourceRepo?: string
   installs?: string | number
   isBuiltin?: boolean
