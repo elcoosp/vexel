@@ -9,7 +9,7 @@ This repository contains **Vexel** (`@vexel/extension` + `@vexel/bridge`, plus t
 ```text
 vexel/
 ├── packages/
-│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens, bridge-auth (M15 signing primitives), workspace (M16 registry/policy/platform rules), write-plan (M17 WritePlan verdicts + unified diff), secrets (M18 147-rule scanner/redaction engine), git-diff (M19 -z parsers + context-safe diff builder)
+│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens, bridge-auth (M15 signing primitives), workspace (M16 registry/policy/platform rules), write-plan (M17 WritePlan verdicts + unified diff), secrets (M18 147-rule scanner/redaction engine), git-diff (M19 -z parsers + context-safe diff builder), skill-trust (M23 v2 receipt/quarantine verdict + warning rule list)
 │   ├── protocol/                   # @vexel/protocol (M2): typed RPC schema DSL, catalogue v1, rpc() client, background router
 │   ├── extension/                  # @vexel/extension (MV3 WebExtension, Vite + TypeScript + Lingui)
 │   │   ├── public/                 # manifest.json, popup.html, icons/, _locales/
@@ -43,6 +43,7 @@ vexel/
 │   │   │       ├── palette-ui.ts       # Shadow-DOM palette UI
 │   │   │       ├── palette-files.ts    # File tree indexing & fuzzy matching
 │   │   │       ├── secrets-scan.ts      # M18 outbound scan decision (paste/export) over @vexel/core
+│   │   │       ├── skill-review.ts      # M23 skills trust review dialog (rendered SKILL.md, file list, warning hits, diff-on-update; explicit trust/reject)
 │   │       ├── secrets-dialog.ts    # M18 attach findings dialog (redact / never-for-this-file)
 │   │       ├── builtin-skills.ts   # Built-in prompt skills
 │   │   │       ├── file-upload.ts      # Large paste -> .txt file attachment interception
@@ -62,12 +63,18 @@ vexel/
 │       │   ├── v2/                 # M14 router: routes.ts (single route table + docs source), router.ts (createServer middleware chain), errors.ts (status taxonomy), lifecycle.ts (pidfile, CLI args), docs.ts (bridge-api.md generator), pairing.ts + auth-middleware.ts (M15 HMAC pairing), workspaces.ts (M16 WorkspaceRegistry + FsGuard confinement), write-pipeline.ts (M17 atomic writes, journal ring, plan → confirm → undo), secrets.ts (M18 outbound scan policy + /v1/secrets/allow)
 │       │   ├── git-runner.ts       # M0.1/M19 hardened git runner (fsmonitor/hooksPath/protocol.allow, truncation flag)
 │       │   ├── formatter.ts        # Native CLI formatter routing over stdin/stdout (Rust, Python, TS, C++, Go, etc.)
-│       │   └── skills-registry.ts  # Remote GitHub skill search & sandboxed local skill install/removal
+│       │   ├── skill-installer.ts  # M23 native skill installer: pinned GitHub tarball (no shell), born-quarantined v2 receipts, review verdict + diff-first update flow
+│       │   ├── tarball.ts          # M23 fail-closed ustar parser (size/file caps, no symlinks/executables, text-extension allowlist)
+│       │   └── skills-registry.ts  # Remote GitHub skill search + receipt-guarded trash removal (install moved to skill-installer.ts)
 │       └── test/                   # Bridge unit & security sandbox tests (v2 router/taxonomy/lifecycle, M15 pairing-auth)
-├── examples/                       # Runnable, dependency-free examples for @vexel/core and @vexel/protocol
+├── examples/                       # Runnable, dependency-free examples for @vexel/core, @vexel/protocol and the supply-chain/trust surfaces (supply-chain.mts, skill-trust.mts)
 ├── SECURITY.md                     # M13 security policy (private reporting, 90-day disclosure, safe harbour)
 ├── docs/security/threat-model.md   # M13 STRIDE threat model (T-001…T-012, registry-checked in CI)
 ├── scripts/check-size-budgets.mjs  # M11 bundle budget gate (loader ≤ 3 kB gz, boot ≤ 60 kB gz, chunk ≤ 25 kB gz) + docs/bundle-budgets.md generator
+├── scripts/check-supply-chain.ts   # M22 supply-chain gate: workflow action pinning + `pnpm audit --prod` (high/critical) + SPDX license allowlist, fail-closed
+├── scripts/generate-sbom.ts        # M22 CycloneDX 1.5 SBOM from the pnpm lock (prod-reachable graph), byte-deterministic output
+├── scripts/verify-reproducible.ts  # M22 byte-identity gate for the store archives (--full: two pnpm builds)
+├── scripts/build-store-zips.ts     # M22 deterministic store zips (sorted entries, fixed epoch) over the testkit builders
 ├── scripts/
 │   ├── build-store-zips.ts         # Builds Chrome/Edge zip, Firefox AMO zip, AMO source zip & 300x300 icon
 │   ├── capture-live-assets.ts      # Automated Playwright screenshot/video capture
@@ -93,13 +100,18 @@ pnpm security
 (lsof -ti :49152 | xargs -r kill -9 2>/dev/null || true) && pnpm test:e2e
 ```
 
+M22 adds the CI-side supply gates (run by the `supply-chain` CI job; locally
+available with network): `pnpm supply:check` (workflow action pinning + prod
+audit + license allowlist), `pnpm sbom` (CycloneDX SBOM) and
+`pnpm release:verify [--full]` (byte-identity of the store archives).
+
 - **`pnpm fmt`**: Formats all files with `oxfmt`.
 - **`pnpm typecheck`**: Runs `tsc --noEmit` against both root `tsconfig.json` and `packages/extension/tsconfig.json`.
 - **`pnpm lint`**: Runs `oxlint --deny-warnings -D typescript/no-explicit-any`. **Explicit `any` and warnings are strictly forbidden.**
 - **`pnpm test:unit`**: Fast pure-function and `@vexel/bridge` tests (`vitest --project unit`), including `@vexel/core` and `@vexel/protocol` suites.
 - **`pnpm size`**: M11 bundle budgets against the built dist (`content.js` loader ≤ 3 kB gz, `boot.js` initial payload ≤ 60 kB gz, on-demand chunks ≤ 25 kB gz); regenerates `docs/bundle-budgets.md` and the README build-output block.
 - **`pnpm security`**: M13 security harness — replays every M0.1 lockdown probe against a hardened bridge (symlink farm, malicious git repo, rogue origins), checks the threat registry against the repo; exits 1 on any regression (< 60 s).
-- **`pnpm bench`**: M1/M2/M14 performance gates — rpc validation path ≤ 0.3 ms p95 (M2), the pack planner on a 60-file fixture, the M14 router gate steps (≤ 0.3 ms p95), and the M11 loader gate (≤ 0.05 ms p95) + boot critical path (≤ 5 ms p95).
+- **`pnpm bench`**: M1/M2/M14 performance gates — rpc validation path ≤ 0.3 ms p95 (M2), the pack planner on a 60-file fixture, the M14 router gate steps (≤ 0.3 ms p95), the M11 loader gate (≤ 0.05 ms p95) + boot critical path (≤ 5 ms p95), the M22 supply-chain builders (zip ≤ 5 ms p95 for 61 entries, SBOM ≤ 10 ms p95) and the M23 skill-trust verdict path (warning scan ≤ 0.25 ms p95).
 - **`pnpm test:dom`**: Real Google AI Mode HTML fixture tests in Happy-DOM (`vitest --project dom`).
 - **`pnpm test:e2e`**: Builds both packages (`pnpm build`) and executes Playwright against mocked Google Home/AI Mode pages with a live `@vexel/bridge` writing real files to disk. Always free port `49152` first.
 
