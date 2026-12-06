@@ -5,17 +5,21 @@ on:
     tags:
       - 'v*'
 
+# M22: the release job needs id-token + attestations to publish SLSA
+# provenance (actions/attest-build-provenance) for every artifact.
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   build-release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
-      - uses: pnpm/action-setup@v5
-      - uses: actions/setup-node@v6
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
           cache: 'pnpm'
@@ -28,14 +32,31 @@ jobs:
           pnpm test:unit
           pnpm test:dom
 
+      # M22 (milestones/M22.md): "Releases carry SBOM + provenance". The SBOM
+      # is generated from the locked prod graph and the byte-identity of the
+      # archives is re-verified from two full builds before anything ships.
       - name: Build Store Archives & Checksums
         run: |
           pnpm zip:store
+          pnpm sbom
           mkdir -p dist
-          cp release/*.zip dist/
-          (cd dist && shasum -a 256 *.zip > SHA256SUMS.txt)
+          cp release/*.zip release/vexel-sbom.cdx.json dist/
+          (cd dist && shasum -a 256 * > SHA256SUMS.txt)
+
+      - name: Reproducible-build verification (two full builds, byte-identical)
+        run: pnpm release:verify --full
+
+      - name: Attest build provenance (SLSA)
+        id: attest
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: |
+            dist/vexel-extension-store.zip
+            dist/vexel-extension-firefox.zip
+            dist/vexel-source-firefox.zip
+            dist/vexel-sbom.cdx.json
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           files: dist/*
