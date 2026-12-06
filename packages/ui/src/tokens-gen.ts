@@ -20,6 +20,13 @@ import {
   type ColorPalette,
   type VexelTheme,
 } from './palette.ts'
+import {
+  MOTION_PRESETS,
+  MOTION_PRESET_NAMES,
+  motionPresetCssVars,
+  presetDurationMs,
+  type MotionPresetName,
+} from './motion.ts'
 
 const ROLE_TO_CSS_VAR: Record<keyof ColorPalette, string> = {
   accent: '--vx-accent',
@@ -78,6 +85,14 @@ export function generateTokensCss(): string {
     lines.push('}')
     blocks.push(lines.join('\n'))
   }
+  blocks.push(
+    [
+      '/* M32: motion presets — durations/easings as tokens (source: src/motion.ts). */',
+      ':root {',
+      motionPresetCssVars(),
+      '}',
+    ].join('\n')
+  )
   blocks.push(
     [
       '/* M29: forced-colors users get the user agent palette, not ours. */',
@@ -140,6 +155,49 @@ export function generateTokensDoc(): string {
       )
     }
     out.push('')
+  }
+  out.push('## Motion presets (M32)')
+  out.push('')
+  out.push(
+    "The six inventoried animation presets (`packages/ui/src/motion.ts`); tween durations and easings are emitted as `--vx-motion-*` custom properties in `tokens.css`, spring durations are derived from the closed-form settle time. The extension's `waapi` helper drives `animate(el, keyframes, { preset })` from this table."
+  )
+  out.push('')
+  out.push('| Preset | Kind | Duration | Ease / spring | Used by |')
+  out.push('|---|---|---|---|---|')
+  const presetUsage: Record<MotionPresetName, string> = {
+    press: 'buttons, chips, dock icon tap',
+    release: 'spring-back after a tap',
+    enter: 'surface entrance (drawer, notice, dock reveal)',
+    exit: 'surface dismissal (overlay, drawer close)',
+    slide: 'positional moves (rail pill, row highlight)',
+    shake: 'invalid-input horizontal shake',
+  }
+  for (const name of MOTION_PRESET_NAMES) {
+    const preset = MOTION_PRESETS[name]
+    const duration = presetDurationMs(preset) + ' ms'
+    const easing =
+      preset.kind === 'tween'
+        ? '`cubic-bezier(' + preset.ease.join(', ') + ')`'
+        : '`stiffness ' +
+          String(preset.spring.stiffness) +
+          ', damping ' +
+          String(preset.spring.damping) +
+          ', mass ' +
+          String(preset.spring.mass) +
+          '`'
+    out.push(
+      '| `' +
+        name +
+        '` | ' +
+        preset.kind +
+        ' | ' +
+        duration +
+        ' | ' +
+        easing +
+        ' | ' +
+        presetUsage[name] +
+        ' |'
+    )
   }
   return out.join('\n')
 }
