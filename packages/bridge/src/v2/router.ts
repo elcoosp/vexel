@@ -13,7 +13,7 @@ import fsSync from 'node:fs'
 import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
-import { sha256Hex } from '@vexel/core'
+import { sha256Hex, type WorkspaceRecord } from '@vexel/core'
 import {
   bearerTokenFromHeader,
   checkOriginAllowed,
@@ -29,10 +29,22 @@ import { BridgeError } from './errors.ts'
 import { eaddrInUseMessage } from './lifecycle.ts'
 import { PairingManager, type PairedKey } from './pairing.ts'
 import { buildRouteTable, type BuiltRoute, type RouteContext, type RouteResult } from './routes.ts'
+import { FsGuard } from './workspaces.ts'
+import { WritePipeline } from './write-pipeline.ts'
 
 export interface BridgeServerOptions {
-  /** Registered workspace root (SEC-06: required, `$HOME` is never assumed). */
+  /**
+   * Registered workspace root (SEC-06: required, `$HOME` is never assumed).
+   * With `workspaces` set this is ignored; otherwise it becomes the single
+   * implicit `default` workspace.
+   */
   rootDir?: string
+  /**
+   * M16: explicitly registered workspaces (tests / programmatic boot).
+   * Production starts register them through the
+   * `~/.config/vexel/workspaces.json` registry (`vexel-bridge add`).
+   */
+  workspaces?: readonly WorkspaceRecord[]
   /** Explicit credential (tests). Falls back to env/state-file resolution. */
   token?: string
   /** Override the credential state directory (tests). */
@@ -80,18 +92,39 @@ async function readRawBody(req: http.IncomingMessage, cap: number): Promise<Buff
 }
 
 export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
-  const rootDirRaw = opts.rootDir ?? ''
-  if (!rootDirRaw || rootDirRaw.trim() === '') {
+  // M16: workspaces come from the explicit option or (single-root boot)
+  // from the required `--root` dir, which becomes the implicit `default`
+  // workspace so single-root servers answer exactly as before.
+  const explicitWorkspaces = opts.workspaces
+  if ((!explicitWorkspaces || explicitWorkspaces.length === 0) && !(opts.rootDir ?? '').trim()) {
     throw new Error(
       'No workspace root registered (M0.1 SEC-06): start the bridge with --root <dir> or VEXEL_ROOT_DIR=<dir>. $HOME is no longer the default root.'
     )
   }
-  const rootReal = fsSync.realpathSync(path.resolve(rootDirRaw.trim()))
+  const rootDirRaw = opts.rootDir ?? ''
+  const rootReal =
+    rootDirRaw.trim() === '' ? '' : fsSync.realpathSync(path.resolve(rootDirRaw.trim()))
+  const workspaces: readonly WorkspaceRecord[] =
+    explicitWorkspaces && explicitWorkspaces.length > 0
+      ? explicitWorkspaces
+      : [{ id: 'default', name: path.basename(rootReal), path: rootReal }]
+  const guard = new FsGuard({ workspaces })
+  // M17: the safe write pipeline is built once per server, on the guard.
+  const pipeline = new WritePipeline({ guard })
+  // M17: the legacy aliases keep single-root semantics — with a
+  // workspaces-only boot they resolve against the DEFAULT workspace so a
+  // legacy write can never fall out of confinement to the CWD.
+  const legacyRootReal = rootReal || (workspaces[0]?.path ?? '')
   const credential = loadOrCreateCredential({ token: opts.token, stateDir: opts.stateDir })
   const pinnedOrigins = parsePinnedOrigins(
     opts.pinnedOrigins !== undefined ? opts.pinnedOrigins : process.env.VEXEL_EXT_ORIGIN
   )
-  const sanitizeRoots: string[] = [rootReal, HOME_DIR, os.tmpdir()]
+  const sanitizeRoots: string[] = [
+    ...workspaces.map((ws) => ws.path),
+    ...(rootReal ? [rootReal] : []),
+    HOME_DIR,
+    os.tmpdir(),
+  ]
   const legacyPaths = opts.legacyPaths ?? true
   const log = opts.log ?? ((line: string) => console.log(line))
   // M15: paired signing keys — injected fixtures stay in memory; real
@@ -101,7 +134,14 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
       ? new PairingManager({ keys: opts.pairedKeys, stateDir: opts.stateDir })
       : new PairingManager({ stateDir: opts.stateDir })
   const nonceCache = new LruNonceCache()
-  const table = buildRouteTable({ rootReal, sanitizeRoots, pairing })
+  const table = buildRouteTable({
+    rootReal: legacyRootReal,
+    sanitizeRoots,
+    pairing,
+    guard,
+    workspaces,
+    pipeline,
+  })
 
   const server = http.createServer((req, res) => {
     void handle(req, res)
