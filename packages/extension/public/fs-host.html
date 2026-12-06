@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- M21: the extension-origin filesystem host. Visible mode (?mode=pick)
+     owns showDirectoryPicker + permission prompts (user activation);
+     offscreen mode (?offscreen=1) answers read/list/write/pack/status ops.
+     The folder handle lives in extension-origin IndexedDB — page scripts
+     can never reach it (milestones/M21.md). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vexel folder host</title>
+  </head>
+  <body>
+    <script type="module" src="./src/fs-host/main.ts"></script>
+  </body>
+</html>
