@@ -26,6 +26,7 @@ served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
 | POST | `/v1/fs/write/confirm` | credentialed | 16 KB | v0.5.0 | Apply a previously planned workspace write (needs-confirm plan id) |
 | POST | `/v1/fs/undo` | credentialed | 16 KB | v0.5.0 | Undo a journaled workspace write (restore previous bytes or remove a created file) |
 | POST | `/v1/secrets/allow` | credentialed | 4 KB | v0.5.0 | Add a justified, expiring secret-scan allowlist entry (M18: path glob, optional rule ids, TTL) |
+| POST | `/v1/privacy/forget` | credentialed | 4 KB | v0.5.0 | Purge bridge-side user data (M20: write journal rings + secret allowlist) for the Forget-everything flow |
 | GET | `/v1/fs/pack` | credentialed | — | v0.5.0 | Pack a workspace folder into a fenced context document via the core planner |
 | GET | `/v1/git/diff` | credentialed | — | v0.5.0 | Fenced working-tree status and diff for a workspace subdirectory |
 | POST | `/v1/format` | credentialed | 512 KB | v0.5.0 | Format code through the native formatter chain with fallback engines |
