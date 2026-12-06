@@ -23,6 +23,7 @@ import {
   GitRepoError,
   bridgeVersion,
   buildGitDiffDoc,
+  defaultSkillsDir,
   deniedPath,
   getErrorMessage,
   listDirectoryEntries,
@@ -31,6 +32,7 @@ import {
   resolveWorkspacePath,
   searchEntries,
 } from '../engine.ts'
+import { getSkillContent, getSkillRef, listSkillSummaries } from '../skill-index.ts'
 import {
   installRemoteSkill,
   reviewRemoteSkill,
@@ -66,6 +68,11 @@ export interface RouteContext {
   signal: AbortSignal
   /** M15: key id of the verified signature (v2 credentialed routes only). */
   verifiedKeyId?: string
+  /**
+   * M24: decoded path parameters for pattern routes (`/v1/skills/:id`).
+   * Empty for exact-match routes.
+   */
+  params: Record<string, string>
   /** Parse the JSON body; throws BridgeError E_TOO_LARGE / E_INVALID. */
   jsonBody(maxBytes?: number): Promise<Record<string, unknown>>
 }
@@ -188,10 +195,55 @@ function clientGoneSignal(ctx: RouteContext): () => boolean {
 // call inside is single-source (PAT-09).
 // ---------------------------------------------------------------------------
 
-function skillsListHandler(): RouteHandler {
-  return async () => {
-    const skills = await listLocalSkills()
+/**
+ * M24 (milestones/M24.md): the v2 list answers metadata + lengths only
+ * (the persistent mtime-keyed index; PERF-06) — content and references
+ * ride `/v1/skills/:id` and `/v1/skills/:id/refs/:refPath` on demand.
+ * The legacy alias keeps the pre-M24 full-content wire for the v0.3.x
+ * extension during the one-minor deprecation window.
+ */
+function skillsListHandler(mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    if (mode === 'legacy') {
+      const skills = await listLocalSkills()
+      return ok({ count: skills.length, skills })
+    }
+    const skills = await listSkillSummaries(defaultSkillsDir(), { signal: ctx.signal })
     return ok({ count: skills.length, skills })
+  }
+}
+
+/** M24: one skill's full record (smart/full split + refs) fetched on demand. */
+function skillsGetHandler(): RouteHandler {
+  return async (ctx) => {
+    const id = ctx.params['id'] ?? ''
+    const res = await getSkillContent(defaultSkillsDir(), id)
+    if (!res.ok) {
+      throw new BridgeError(
+        'E_NOT_FOUND',
+        404,
+        res.code === 'E_PATH' ? 'Malformed skill id' : 'No such skill'
+      )
+    }
+    return ok({ skill: res.skill })
+  }
+}
+
+/** M24: one reference file of one skill, fetched on demand (lazy refs). */
+function skillRefHandler(): RouteHandler {
+  return async (ctx) => {
+    const id = ctx.params['id'] ?? ''
+    const refPath = ctx.params['refPath'] ?? ''
+    const res = await getSkillRef(defaultSkillsDir(), id, refPath)
+    if (!res.ok) {
+      throw new BridgeError(
+        res.code === 'E_PATH' ? 'E_DENIED' : 'E_NOT_FOUND',
+        res.code === 'E_PATH' ? 403 : 404,
+        res.code === 'E_PATH' ? 'Path traversal forbidden' : 'No such skill reference',
+        res.code
+      )
+    }
+    return ok({ ref: res.ref })
   }
 }
 
@@ -834,13 +886,13 @@ const ROUTE_DEFS: RouteDefSpec[] = [
     descriptor: {
       method: 'GET',
       path: '/v1/skills',
-      summary: 'List locally installed skills with smart/full content split and provenance',
+      summary: 'List locally installed skills (M24: metadata + lengths; content on demand)',
       auth: 'credentialed',
       maxBodyBytes: 0,
       since: 'v0.5.0',
     },
     legacyPath: '/skills',
-    make: () => skillsListHandler(),
+    make: (_deps, mode) => skillsListHandler(mode),
   },
   {
     descriptor: {
@@ -913,6 +965,31 @@ const ROUTE_DEFS: RouteDefSpec[] = [
     },
     legacyPath: '/skills/update',
     make: (deps, mode) => skillsUpdateHandler(deps, mode),
+  },
+  {
+    // M24 (milestones/M24.md): "content and references fetched on demand
+    // (`/v1/skills/:id`, `/refs/:path`)". Pattern route — matched after
+    // every exact path, so `/v1/skills/search` keeps answering first.
+    descriptor: {
+      method: 'GET',
+      path: '/v1/skills/:id',
+      summary: 'Fetch one skill on demand: metadata, review file and (if trusted) content',
+      auth: 'credentialed',
+      maxBodyBytes: 0,
+      since: 'v0.6.0',
+    },
+    make: () => skillsGetHandler(),
+  },
+  {
+    descriptor: {
+      method: 'GET',
+      path: '/v1/skills/:id/refs/:refPath',
+      summary: 'Fetch one reference file of one skill on demand (lazy references)',
+      auth: 'credentialed',
+      maxBodyBytes: 0,
+      since: 'v0.6.0',
+    },
+    make: () => skillRefHandler(),
   },
   {
     descriptor: {
@@ -1062,20 +1139,111 @@ export interface BuiltRoute {
   handler: RouteHandler
 }
 
+/**
+ * M24: a pattern route — one `:name` segment per path parameter; the final
+ * parameter also consumes the remaining segments (so
+ * `/v1/skills/:id/refs/:refPath` matches multi-segment reference paths
+ * like `references/api.md`).
+ */
+export interface PatternRoute {
+  /** Path segments; entries starting with `:` are parameters. */
+  segments: readonly string[]
+  /** Name of the final parameter when it consumes multiple segments. */
+  restParam: string | null
+  route: BuiltRoute
+}
+
 export interface BuiltRouteTable {
   v2: Map<string, BuiltRoute>
   legacy: Map<string, BuiltRoute>
+  /** M24 pattern routes, in declaration order; matched only after the exact maps miss. */
+  v2Patterns: PatternRoute[]
+}
+
+/** Split a descriptor path into match segments (`:name` = parameter). */
+function compilePattern(pathname: string): { segments: string[]; restParam: string | null } | null {
+  const parts = pathname.split('/').filter((s) => s.length > 0)
+  if (!parts.some((p) => p.startsWith(':'))) return null
+  const segments = parts.map((p) => (p.startsWith(':') ? ':' + p.slice(1) : p))
+  const last = segments[segments.length - 1] ?? ''
+  return { segments, restParam: last.startsWith(':') ? last.slice(1) : null }
+}
+
+/**
+ * Match a request pathname against the pattern routes. Longer patterns are
+ * tried first (stable order otherwise), so `/v1/skills/:id/refs/:refPath`
+ * always wins over the shorter `/v1/skills/:id` rest — and the exact map
+ * is consulted before any pattern by the router.
+ */
+export function matchPatternRoute(
+  patterns: readonly PatternRoute[],
+  pathname: string
+): { route: BuiltRoute; params: Record<string, string> } | null {
+  const parts = pathname.split('/').filter((s) => s.length > 0)
+  const ordered = [...patterns].sort((a, b) => b.segments.length - a.segments.length)
+  for (const pattern of ordered) {
+    if (pattern.restParam === null) {
+      if (parts.length !== pattern.segments.length) continue
+    } else if (parts.length < pattern.segments.length) {
+      continue
+    }
+    const params: Record<string, string> = {}
+    let matched = true
+    for (let i = 0; i < pattern.segments.length; i++) {
+      const seg = pattern.segments[i] as string
+      const raw = parts[i]
+      if (raw === undefined) {
+        matched = false
+        break
+      }
+      if (seg.startsWith(':')) {
+        let decoded: string
+        try {
+          decoded = decodeURIComponent(raw)
+        } catch {
+          matched = false
+          break
+        }
+        if (decoded.length === 0) {
+          matched = false
+          break
+        }
+        params[seg.slice(1)] = decoded
+      } else if (seg !== raw) {
+        matched = false
+        break
+      }
+    }
+    if (!matched) continue
+    if (pattern.restParam !== null) {
+      const restRaw = parts.slice(pattern.segments.length - 1)
+      try {
+        params[pattern.restParam] = restRaw.map((s) => decodeURIComponent(s)).join('/')
+      } catch {
+        continue
+      }
+    }
+    return { route: pattern.route, params }
+  }
+  return null
 }
 
 /** Instantiate the handlers for one server instance. */
 export function buildRouteTable(deps: RouteDeps): BuiltRouteTable {
   const v2 = new Map<string, BuiltRoute>()
   const legacy = new Map<string, BuiltRoute>()
+  const v2Patterns: PatternRoute[] = []
   for (const def of ROUTE_DEFS) {
-    v2.set(def.descriptor.method + ' ' + def.descriptor.path, {
+    const built: BuiltRoute = {
       descriptor: def.descriptor,
       handler: def.make(deps, 'v2'),
-    })
+    }
+    const pattern = compilePattern(def.descriptor.path)
+    if (pattern) {
+      v2Patterns.push({ ...pattern, route: built })
+    } else {
+      v2.set(def.descriptor.method + ' ' + def.descriptor.path, built)
+    }
     if (def.legacyPath) {
       legacy.set(def.descriptor.method + ' ' + def.legacyPath, {
         descriptor: def.descriptor,
@@ -1083,7 +1251,7 @@ export function buildRouteTable(deps: RouteDeps): BuiltRouteTable {
       })
     }
   }
-  return { v2, legacy }
+  return { v2, legacy, v2Patterns }
 }
 
 /** The static descriptor list backing the docs generator. */
