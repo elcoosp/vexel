@@ -6,6 +6,8 @@ import { rpc } from '@vexel/protocol'
 import { redactSecrets } from '@vexel/core'
 import { browseLocalFs, packLocalFsFolder, pickLocalFolder, readLocalFsFile } from './local-fs'
 import { showSecretsDialog } from './secrets-dialog'
+import { buildReviewModel, showSkillReviewDialog } from './skill-review'
+import type { SkillReviewModel } from './skill-review'
 import { decideOutboundScan, findingsSummary } from './secrets-scan'
 import {
   clearRecentFilesStorage,
@@ -983,6 +985,19 @@ export function initCommandPalette(showToast: ToastFn): () => void {
             false,
             cleanDesc
           )
+          if (s.quarantined) {
+            // M23: the row itself is the review entry point — the badge is
+            // appended to the header row like the uninstall button, never a
+            // raw literal in the title string (BUG-31 guard).
+            const headerRow = row.querySelector('.item-row')
+            if (headerRow) {
+              const badge = document.createElement('span')
+              badge.className = 'badge dir'
+              badge.textContent = t`quarantine`
+              headerRow.appendChild(badge)
+            }
+            row.title = t`Quarantined — select to review`
+          }
           const isRemoving = removingSkills.has(s.id)
           const isConfirming = confirmDeleteId === s.id
           if (!s.isBuiltin) {
@@ -1358,6 +1373,51 @@ export function initCommandPalette(showToast: ToastFn): () => void {
     }
     showToast(toastMsg, { kind: 'info' })
   }
+  /**
+   * M23 (milestones/M23.md): the explicit review surface. Installing a skill
+   * or selecting a quarantined one opens this dialog — the ONLY path that
+   * stamps the receipt's reviewedAt (trust) or trashes it (reject). The
+   * update flow shows the pinned→latest diff first; applying is a separate
+   * click and re-quarantines.
+   */
+  function openSkillReview(model: SkillReviewModel): void {
+    closeMenu()
+    void showSkillReviewDialog({
+      model,
+      onUpdateCheck: async () => {
+        const rpcRes = await rpc('skills.updateCheck', { id: model.id, dir: undefined })
+        if (!rpcRes.ok) throw new Error(rpcRes.error.message || 'update check failed')
+        return {
+          diff: rpcRes.value.diff ?? '',
+          upToDate: rpcRes.value.upToDate === true,
+        }
+      },
+      onApplyUpdate: async () => {
+        const rpcRes = await rpc('skills.update', { id: model.id, dir: undefined })
+        if (!rpcRes.ok) throw new Error(rpcRes.error.message || 'update failed')
+        showToast(t`Skill updated — quarantined until re-review`, { kind: 'info' })
+        fetchSkills()
+        return true
+      },
+    }).then((choice) => {
+      if (choice === 'cancel') return
+      void rpc('skills.review', { id: model.id, dir: undefined, decision: choice }).then(
+        (rpcRes) => {
+          if (!rpcRes.ok) {
+            showToast(rpcRes.error.message || t`Review failed`, { kind: 'error' })
+            return
+          }
+          if (choice === 'trust') {
+            showToast(t`✓ Skill "${model.name}" trusted and enabled`, { kind: 'success' })
+          } else {
+            showToast(t`Skill "${model.name}" rejected and moved to trash`, { kind: 'info' })
+          }
+          fetchSkills()
+        }
+      )
+    })
+  }
+
   function selectCurrentItem(idx = selectedIndex, fullBundle = false): void {
     const charsToStrip = hasInlineTrigger ? triggerTextLength : 0
     if (mode === 'refs' && activeSkill) {
@@ -1386,8 +1446,8 @@ export function initCommandPalette(showToast: ToastFn): () => void {
         renderList()
         const instName = remote.name
         const instRepo = remote.repo
-        statusText.textContent = t`Installing ${instName} via npx...`
-        showToast(t`Installing ${instName} (${instRepo})...`, { kind: 'info' })
+        statusText.textContent = t`Fetching ${instName} (pinned commit)...`
+        showToast(t`Fetching ${instName} (${instRepo})...`, { kind: 'info' })
         void rpc('skills.install', { repo: remote.repo, name: remote.name }).then((rpcRes) => {
           const res = rpcRes.ok
             ? ({ ok: true, data: rpcRes.value } as const)
@@ -1396,22 +1456,53 @@ export function initCommandPalette(showToast: ToastFn): () => void {
           if (!res.ok || res.data?.ok === false) {
             renderList()
             const errMsg = res.ok
-              ? res.data?.error || t`npx error`
-              : res.error.message || t`npx error`
+              ? res.data?.error || t`install error`
+              : res.error.message || t`install error`
             statusText.textContent = t`Install failed: ${errMsg}`
             showToast(t`Install failed: ${errMsg}`, { kind: 'error' })
             return
           }
           const doneName = remote.name
-          showToast(t`✓ Skill "${doneName}" installed!`, { kind: 'success' })
-          statusText.textContent = t`✓ "${doneName}" installed!`
           remoteSkills = remoteSkills.filter((x) => x.name !== remote.name)
           fetchSkills()
+          // M23: installs are born quarantined — the review dialog (content,
+          // warnings, files) opens immediately; trust is an explicit click.
+          const review = res.data?.review
+          showToast(t`Skill "${doneName}" installed — review it to enable`, { kind: 'info' })
+          openSkillReview(
+            buildReviewModel({
+              id: review?.id ?? doneName,
+              name: doneName,
+              repo: review?.repo ?? instRepo,
+              commit: review?.commit,
+              quarantined: review?.quarantined ?? true,
+              files: review?.files ?? [],
+              mainContent: review?.mainContent ?? '',
+              warnings: review?.warnings ?? [],
+            })
+          )
         })
         return
       }
       const skill = filteredSkills.slice(idx, idx + 1).find(() => true)
       if (!skill) return
+      // M23: an unreviewed skill cannot be injected — selecting it opens the
+      // review dialog instead (the bridge already withheld its content).
+      if (skill.quarantined) {
+        openSkillReview(
+          buildReviewModel({
+            id: skill.id,
+            name: skill.name,
+            repo: skill.receipt?.repo,
+            commit: skill.receipt?.commit,
+            quarantined: true,
+            files: skill.refs.map((r) => r.relPath),
+            mainContent: skill.reviewMainContent ?? '',
+            warnings: skill.warnings,
+          })
+        )
+        return
+      }
       closeMenu()
       hasInlineTrigger = charsToStrip > 0
       triggerTextLength = charsToStrip
