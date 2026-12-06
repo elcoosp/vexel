@@ -673,6 +673,131 @@ export function initCodeSave(showToast: ToastFn): () => void {
         return dotIdx > 0 && dotIdx < base.length - 1
       }
 
+      const markSaved = (): void => {
+        saveBtn.style.backgroundColor = '#137333'
+        saveBtn.textContent = t`Saved ✓`
+      }
+
+      /**
+       * M17: an overwrite is never silent — the bridge returns a
+       * needs-confirm plan with the unified diff; this renders the preview
+       * and the explicit Overwrite / Keep choice inside the drawer.
+       */
+      const showOverwriteConfirmation = (
+        relPath: string,
+        planId: string,
+        diff: string,
+        fileBody: string
+      ): void => {
+        const warn = document.createElement('div')
+        warn.textContent = t`File exists — review the diff, then overwrite:`
+        Object.assign(warn.style, {
+          fontSize: '11px',
+          fontWeight: '600',
+          color: '#b3261e',
+          marginTop: '8px',
+        })
+        const diffPre = document.createElement('pre')
+        diffPre.textContent = diff
+        Object.assign(diffPre.style, {
+          margin: '6px 0',
+          padding: '8px',
+          maxHeight: '180px',
+          overflow: 'auto',
+          background: '#f8f9fa',
+          border: '1px solid #dadce0',
+          borderRadius: '8px',
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+          fontSize: '11px',
+          lineHeight: '1.45',
+          whiteSpace: 'pre',
+          color: '#202124',
+        })
+        const btnRow = document.createElement('div')
+        Object.assign(btnRow.style, { display: 'flex', gap: '8px', marginTop: '6px' })
+        const confirmBtn = document.createElement('button')
+        confirmBtn.type = 'button'
+        confirmBtn.textContent = t`Overwrite`
+        Object.assign(confirmBtn.style, {
+          flex: '1',
+          padding: '8px',
+          borderRadius: '8px',
+          border: 'none',
+          backgroundColor: '#b3261e',
+          color: '#ffffff',
+          fontSize: '12px',
+          fontWeight: '600',
+          cursor: 'pointer',
+        })
+        const keepBtn = document.createElement('button')
+        keepBtn.type = 'button'
+        keepBtn.textContent = t`Keep current file`
+        Object.assign(keepBtn.style, {
+          flex: '1',
+          padding: '8px',
+          borderRadius: '8px',
+          border: '1px solid #dadce0',
+          background: '#ffffff',
+          color: '#3c4043',
+          fontSize: '12px',
+          fontWeight: '500',
+          cursor: 'pointer',
+        })
+        confirmBtn.addEventListener('click', (e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          confirmBtn.disabled = true
+          confirmBtn.textContent = t`Saving...`
+          void rpc('fs.writeConfirm', { planId }).then(async (confirmRes) => {
+            const confirmData = confirmRes.ok ? confirmRes.value : undefined
+            if (confirmRes.ok && confirmData?.ok) {
+              markSaved()
+              const remoteBytes = confirmData.bytes ?? 0
+              showToast(t`Saved ${relPath} (${remoteBytes} B)`, { kind: 'success' })
+              window.setTimeout(() => closeDrawer(), 420)
+              return
+            }
+            if (confirmRes.ok && confirmData && confirmData.error === 'E_DENIED') {
+              confirmBtn.disabled = false
+              confirmBtn.textContent = t`Overwrite`
+              showToast(
+                t`Save denied by the workspace policy: ${confirmData.message ?? ''}`.trim(),
+                {
+                  kind: 'error',
+                }
+              )
+              return
+            }
+            // Transport-level failure: the zero-server fallback stays
+            // available (a policy denial never reaches this branch).
+            const localRes = await writeLocalFsFile(relPath, fileBody)
+            if (!localRes.ok) {
+              confirmBtn.disabled = false
+              confirmBtn.textContent = t`Overwrite`
+              showToast(localRes.error || t`Failed to write file`, { kind: 'error' })
+              return
+            }
+            markSaved()
+            const localBytes = localRes.bytes ?? 0
+            showToast(t`Saved locally: ${relPath} (${localBytes} B)`, { kind: 'success' })
+            window.setTimeout(() => closeDrawer(), 420)
+          })
+        })
+        keepBtn.addEventListener('click', (e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          closeDrawer()
+        })
+        btnRow.appendChild(confirmBtn)
+        btnRow.appendChild(keepBtn)
+        if (drawerEl) {
+          drawerEl.appendChild(warn)
+          drawerEl.appendChild(diffPre)
+          drawerEl.appendChild(btnRow)
+        }
+        confirmBtn.focus()
+      }
+
       const commitSave = () => {
         const relPath = input.value.trim()
         if (!relPath) return
@@ -692,6 +817,24 @@ export function initCodeSave(showToast: ToastFn): () => void {
           const res = rpcRes.ok
             ? ({ ok: true, data: rpcRes.value } as const)
             : ({ ok: false } as const)
+          const bridgeData = res.ok ? res.data : undefined
+          // M17 (SEC-11): a workspace-policy denial is FINAL — the bridge
+          // answered on purpose, so the explanation is shown and the save
+          // NEVER falls back to another writer behind the policy's back.
+          if (bridgeData && bridgeData.error === 'E_DENIED') {
+            saveBtn.disabled = false
+            saveBtn.textContent = t`Save`
+            showToast(t`Save denied by the workspace policy: ${bridgeData.message ?? ''}`.trim(), {
+              kind: 'error',
+            })
+            return
+          }
+          // M17: an overwrite answers needs-confirm — show the unified diff
+          // and require an explicit confirmation before bytes change.
+          if (bridgeData && bridgeData.status === 'needs-confirm' && bridgeData.planId) {
+            showOverwriteConfirmation(relPath, bridgeData.planId, bridgeData.diff ?? '', fileBody)
+            return
+          }
           if (!res.ok || !res.data?.ok) {
             const localRes = await writeLocalFsFile(relPath, fileBody)
             if (!localRes.ok) {
@@ -703,15 +846,13 @@ export function initCodeSave(showToast: ToastFn): () => void {
               )
               return
             }
-            saveBtn.style.backgroundColor = '#137333'
-            saveBtn.textContent = t`Saved ✓`
+            markSaved()
             const localBytes = localRes.bytes ?? 0
             showToast(t`Saved locally: ${relPath} (${localBytes} B)`, { kind: 'success' })
             window.setTimeout(() => closeDrawer(), 420)
             return
           }
-          saveBtn.style.backgroundColor = '#137333'
-          saveBtn.textContent = t`Saved ✓`
+          markSaved()
           const remoteBytes = res.data.bytes ?? 0
           showToast(t`Saved ${relPath} (${remoteBytes} B)`, { kind: 'success' })
           window.setTimeout(() => closeDrawer(), 420)
