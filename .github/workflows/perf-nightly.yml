@@ -1,0 +1,75 @@
+name: Perf lab nightly
+
+# M27 (milestones/M27.md): "Scenario runner: 100-turn load, streaming 5k
+# tokens with code, scroll 60 s, palette open/filter, export 200 turns;
+# collect long tasks, INP, CLS, JS heap, DOM node counts." + "Trace
+# artifacts uploaded; flamegraph summary comment on PRs" + "Dashboard
+# (static page) of trends from main runs."
+#
+# The nightly run records the page-scenario metrics (with CPU-throttled and
+# low-memory device profiles), uploads the Chromium traces and the readable
+# report as artifacts, writes the flamegraph summary to the run summary, and
+# appends to the trend history that docs/perf-lab/index.html renders. The
+# gating micro lab (`pnpm perf:gate`) already runs per-PR in ci.yml; this
+# job records baselines and trends. All third-party actions are pinned to
+# full 40-hex commit SHAs (M22 supply gate).
+
+on:
+  schedule:
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  perf-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Build extension + bridge
+        run: pnpm build
+      - name: Page scenarios (full durations, all device profiles)
+        run: xvfb-run -a node packages/extension/test/perf/run-scenarios.ts
+        continue-on-error: true
+      - name: Record micro-lab baselines + trend history
+        run: node scripts/perf-lab.mjs lab --record --history
+      - name: Dashboard (static trend page)
+        run: node scripts/perf-lab.mjs dashboard
+      - name: Upload scenario report + traces
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: perf-lab-report-and-traces
+          path: |
+            docs/perf-lab/scenarios-report.json
+            docs/perf-lab/scenarios-report.md
+            docs/perf-lab/report.json
+            docs/perf-lab/baselines.json
+            docs/perf-lab/traces
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Flamegraph summary (top long tasks) on the run summary
+        if: always()
+        run: |
+          if [ -f docs/perf-lab/scenarios-report.md ]; then
+            cat docs/perf-lab/scenarios-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Commit baselines + trend history (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'schedule'
+        run: |
+          git config user.name "vexel-perf-lab"
+          git config user.email "perf-lab@vexel.invalid"
+          git add docs/perf-lab/baselines.json docs/perf-lab/history docs/perf-lab/index.html || true
+          if git diff --cached --quiet; then
+            echo "No baseline drift to record."
+          else
+            git commit -m "perf(lab): nightly baseline and trend update (M27)"
+            git push
+          fi
