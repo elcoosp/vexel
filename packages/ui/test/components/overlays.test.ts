@@ -235,3 +235,34 @@ describe('M30 — vx-toast / vx-toast-host (BUG-04 live-region contract)', () =>
     expect(dismissed).toBe(1)
   })
 })
+
+describe('M33 — vx-toast kinds grow to the notification vocabulary', () => {
+  it('warning and progress are structural kinds with their own badges', () => {
+    for (const kind of ['warning', 'progress']) {
+      const t = document.createElement('vx-toast') as unknown as HTMLElement
+      t.setAttribute('kind', kind)
+      t.textContent = 'Long operation…'
+      document.body.appendChild(t)
+      const bubble = inner<HTMLElement>(t, '[role="status"]')
+      expect(bubble.getAttribute('aria-live')).toBe('polite')
+      expect(t.getAttribute('kind')).toBe(kind)
+      const badge = inner<HTMLElement>(t, '.badge')
+      expect(badge.querySelector('svg')).toBeTruthy()
+      t.remove()
+    }
+  })
+
+  it('the five-kind vocabulary covers info/success/warning/error/progress', () => {
+    const kinds = ['info', 'success', 'warning', 'error', 'progress']
+    const host = document.createElement('vx-toast-host') as unknown as HTMLElement & {
+      push(message: string, opts?: { kind?: string; duration?: number }): HTMLElement
+      shadowRoot: ShadowRoot
+    }
+    document.body.appendChild(host)
+    for (const kind of kinds) {
+      const t = host.push('k: ' + kind, { kind, duration: 0 })
+      expect(t.getAttribute('kind')).toBe(kind)
+    }
+    expect(host.shadowRoot!.querySelectorAll('vx-toast').length).toBe(5)
+  })
+})
