@@ -68,7 +68,7 @@ msgstr "✓ 스킬 \"{doneName}\" 설치 완료!"
 msgid "✓ Skill \"{removedName}\" removed!"
 msgstr "✓ 스킬 \"{removedName}\" 제거 완료!"
 
-#: src/features/code-save.ts:684
+#: src/features/code-save.ts:804
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "먼저 파일 확장자를 입력하세요 (예: .{suggestedExt})"
 
@@ -343,7 +343,8 @@ msgstr "설정 내보내기"
 msgid "Exported"
 msgstr "내보내기 완료"
 
-#: src/features/code-save.ts:701
+#: src/features/code-save.ts:774
+#: src/features/code-save.ts:839
 msgid "Failed to write file"
 msgstr "파일 쓰기 실패"
 
@@ -351,6 +352,10 @@ msgstr "파일 쓰기 실패"
 #: src/popup.ts:317
 msgid "Features"
 msgstr "기능"
+
+#: src/features/code-save.ts:693
+msgid "File exists — review the diff, then overwrite:"
+msgstr "파일이 존재합니다 — diff를 확인한 뒤 덮어쓰세요:"
 
 #: src/features/palette.ts:149
 #: src/popup.ts:229
@@ -471,6 +476,10 @@ msgstr "줄로 이동"
 msgid "Keep"
 msgstr "유지"
 
+#: src/features/code-save.ts:734
+msgid "Keep current file"
+msgstr "현재 파일 유지"
+
 #: src/options.ts:40
 msgid "Language"
 msgstr "언어"
@@ -571,6 +580,9 @@ msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "느린 SQL 쿼리, 복합 인덱스 및 실행 계획을 최적화합니다."
 
 #: src/features/code-save.ts:509
+#: src/features/code-save.ts:720
+#: src/features/code-save.ts:762
+#: src/features/code-save.ts:773
 msgid "Overwrite"
 msgstr "덮어쓰기"
 
@@ -702,7 +714,8 @@ msgid "Respect ignore rules"
 msgstr "무시 규칙 준수"
 
 #: src/features/code-save.ts:382
-#: src/features/code-save.ts:699
+#: src/features/code-save.ts:821
+#: src/features/code-save.ts:837
 msgid "Save"
 msgstr "저장"
 
@@ -715,6 +728,13 @@ msgstr "Vexel Bridge를 통해 코드 블록을 로컬 파일로 저장"
 msgid "Save code to file"
 msgstr "코드를 파일로 저장"
 
+#. placeholder {0}: bridgeData.message ?? ''
+#. placeholder {0}: confirmData.message ?? ''
+#: src/features/code-save.ts:763
+#: src/features/code-save.ts:822
+msgid "Save denied by the workspace policy: {0}"
+msgstr "워크스페이스 정책이 저장을 거부했습니다: {0}"
+
 #: src/features/code-save.ts:182
 #: src/features/onboarding.ts:276
 msgid "Save to file"
@@ -725,20 +745,32 @@ msgstr "파일로 저장"
 msgid "Saved"
 msgstr "저장됨"
 
-#: src/features/code-save.ts:716
+#. placeholder {0}: confirmData.bytes ?? 0
+#: src/features/code-save.ts:755
+#~ msgid "Saved {pathLabel} ({0} B)"
+#~ msgstr ""
+
+#: src/features/code-save.ts:756
+#: src/features/code-save.ts:852
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} 저장됨 ({remoteBytes} B)"
 
-#: src/features/code-save.ts:707
-#: src/features/code-save.ts:714
+#: src/features/code-save.ts:678
 msgid "Saved ✓"
 msgstr "저장됨 ✓"
 
-#: src/features/code-save.ts:709
+#. placeholder {0}: localRes.bytes ?? 0
+#: src/features/code-save.ts:777
+#~ msgid "Saved locally: {pathLabel} ({0} B)"
+#~ msgstr ""
+
+#: src/features/code-save.ts:779
+#: src/features/code-save.ts:846
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "로컬에 저장됨: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:750
+#: src/features/code-save.ts:809
 msgid "Saving..."
 msgstr "저장 중..."
 
