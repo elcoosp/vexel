@@ -31,7 +31,13 @@ import {
   resolveWorkspacePath,
   searchEntries,
 } from '../engine.ts'
-import { installRemoteSkill, removeLocalSkill, searchRemoteSkills } from '../skills-registry.ts'
+import {
+  installRemoteSkill,
+  reviewRemoteSkill,
+  checkSkillUpdate,
+  updateRemoteSkill,
+} from '../skill-installer.ts'
+import { removeLocalSkill, searchRemoteSkills } from '../skills-registry.ts'
 import { sanitizeErrorText } from '../security.ts'
 import { BridgeError } from './errors.ts'
 import type { PairingManager } from './pairing.ts'
@@ -203,7 +209,60 @@ function skillsInstallHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHand
       const body = await ctx.jsonBody(64 * 1024)
       const repo = typeof body.repo === 'string' ? body.repo : ''
       const name = typeof body.name === 'string' ? body.name : undefined
+      // M23 (milestones/M23.md): the install is born quarantined — the
+      // response carries the review payload (content, warnings, files) the
+      // review dialog renders before an explicit trust verdict.
       const result = await installRemoteSkill(repo, name)
+      return ok(result)
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+/** M23: the explicit review verdict — trust un-quarantines, reject trashes. */
+function skillsReviewHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody(8 * 1024)
+      const id = typeof body.id === 'string' ? body.id : ''
+      const dir = typeof body.dir === 'string' ? body.dir : undefined
+      const decision =
+        body.decision === 'reject' ? 'reject' : body.decision === 'trust' ? 'trust' : ''
+      if (!decision) {
+        throw new BridgeError('E_INVALID', 400, "decision must be 'trust' or 'reject'")
+      }
+      const result = await reviewRemoteSkill(id, { dir, decision })
+      return ok(result)
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+/** M23: "show diff between pinned and latest; never auto-update." */
+function skillsUpdateCheckHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody(8 * 1024)
+      const id = typeof body.id === 'string' ? body.id : ''
+      const dir = typeof body.dir === 'string' ? body.dir : undefined
+      const result = await checkSkillUpdate(id, { dir })
+      return ok(result)
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+/** M23: the explicit apply step AFTER the diff was shown; re-quarantines. */
+function skillsUpdateHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody(8 * 1024)
+      const id = typeof body.id === 'string' ? body.id : ''
+      const dir = typeof body.dir === 'string' ? body.dir : undefined
+      const result = await updateRemoteSkill(id, { dir })
       return ok(result)
     } catch (err: unknown) {
       return failure(err, deps, mode)
@@ -818,6 +877,42 @@ const ROUTE_DEFS: RouteDefSpec[] = [
     },
     legacyPath: '/skills/remove',
     make: (deps, mode) => skillsRemoveHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/skills/review',
+      summary: 'Record the explicit review verdict for a quarantined skill (trust or reject)',
+      auth: 'credentialed',
+      maxBodyBytes: 8 * 1024,
+      since: 'v0.6.0',
+    },
+    legacyPath: '/skills/review',
+    make: (deps, mode) => skillsReviewHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/skills/update-check',
+      summary: 'Diff an installed skill against the latest upstream commit (no mutation)',
+      auth: 'credentialed',
+      maxBodyBytes: 8 * 1024,
+      since: 'v0.6.0',
+    },
+    legacyPath: '/skills/update-check',
+    make: (deps, mode) => skillsUpdateCheckHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/skills/update',
+      summary: 'Apply a reviewed skill update (re-quarantines until re-review)',
+      auth: 'credentialed',
+      maxBodyBytes: 8 * 1024,
+      since: 'v0.6.0',
+    },
+    legacyPath: '/skills/update',
+    make: (deps, mode) => skillsUpdateHandler(deps, mode),
   },
   {
     descriptor: {
