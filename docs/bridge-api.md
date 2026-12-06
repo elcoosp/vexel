@@ -23,6 +23,8 @@ served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
 | GET | `/v1/fs/browse` | credentialed | — | v0.5.0 | List or search workspace files and folders (abort-aware, capped at 1000 entries) |
 | GET | `/v1/fs/file` | credentialed | — | v0.5.0 | Read one workspace file inside the read-allowlist extensions and size cap |
 | POST | `/v1/fs/write` | credentialed | 600 KB | v0.5.0 | Write one workspace file under the shared write-deny policy |
+| POST | `/v1/fs/write/confirm` | credentialed | 16 KB | v0.5.0 | Apply a previously planned workspace write (needs-confirm plan id) |
+| POST | `/v1/fs/undo` | credentialed | 16 KB | v0.5.0 | Undo a journaled workspace write (restore previous bytes or remove a created file) |
 | GET | `/v1/fs/pack` | credentialed | — | v0.5.0 | Pack a workspace folder into a fenced context document via the core planner |
 | GET | `/v1/git/diff` | credentialed | — | v0.5.0 | Fenced working-tree status and diff for a workspace subdirectory |
 | POST | `/v1/format` | credentialed | 512 KB | v0.5.0 | Format code through the native formatter chain with fallback engines |
