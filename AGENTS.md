@@ -9,7 +9,7 @@ This repository contains **Vexel** (`@vexel/extension` + `@vexel/bridge`, plus t
 ```text
 vexel/
 ├── packages/
-│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens, bridge-auth (M15 signing primitives)
+│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens, bridge-auth (M15 signing primitives), workspace (M16 registry/policy/platform rules), write-plan (M17 WritePlan verdicts + unified diff)
 │   ├── protocol/                   # @vexel/protocol (M2): typed RPC schema DSL, catalogue v1, rpc() client, background router
 │   ├── extension/                  # @vexel/extension (MV3 WebExtension, Vite + TypeScript + Lingui)
 │   │   ├── public/                 # manifest.json, popup.html, icons/, _locales/
@@ -54,7 +54,7 @@ vexel/
 │       │   ├── server.ts           # M14 facade: createBridgeServer (legacy shim), installSignalHandlers, startBridge (pidfile, EADDRINUSE remedy, --port 0), pair/revoke subcommands (M15)
 │       │   ├── engine.ts           # M14: the route engine shared by both wire facades (workspace paths, browse/search, skills, git diff, pack)
 │       │   ├── security.ts         # M0.1 gate: credential state file, Host allowlist, origin pinning, bearer shim, error sanitization
-│       │   ├── v2/                 # M14 router: routes.ts (single route table + docs source), router.ts (createServer middleware chain), errors.ts (status taxonomy), lifecycle.ts (pidfile, CLI args), docs.ts (bridge-api.md generator), pairing.ts + auth-middleware.ts (M15 HMAC pairing)
+│       │   ├── v2/                 # M14 router: routes.ts (single route table + docs source), router.ts (createServer middleware chain), errors.ts (status taxonomy), lifecycle.ts (pidfile, CLI args), docs.ts (bridge-api.md generator), pairing.ts + auth-middleware.ts (M15 HMAC pairing), workspaces.ts (M16 WorkspaceRegistry + FsGuard confinement), write-pipeline.ts (M17 atomic writes, journal ring, plan → confirm → undo)
 │       │   ├── formatter.ts        # Native CLI formatter routing over stdin/stdout (Rust, Python, TS, C++, Go, etc.)
 │       │   └── skills-registry.ts  # Remote GitHub skill search & sandboxed local skill install/removal
 │       └── test/                   # Bridge unit & security sandbox tests (v2 router/taxonomy/lifecycle, M15 pairing-auth)
