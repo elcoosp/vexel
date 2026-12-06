@@ -67,6 +67,9 @@ const ENDPOINTS = {
   'fs.browse': { v1: '/v1/fs/browse', legacy: '/browse' },
   'fs.read': { v1: '/v1/fs/file', legacy: '/file' },
   'fs.write': { v1: '/v1/fs/write', legacy: '/write-file' },
+  // M17: the confirm/undo pipeline exists only on the signed /v1 wire.
+  'fs.writeConfirm': { v1: '/v1/fs/write/confirm', legacy: null },
+  'fs.undo': { v1: '/v1/fs/undo', legacy: null },
   'fs.pack': { v1: '/v1/fs/pack', legacy: '/pack-folder' },
   'git.diff': { v1: '/v1/git/diff', legacy: '/git-diff' },
   'format.code': { v1: '/v1/format', legacy: '/format' },
@@ -102,7 +105,8 @@ async function fetchBridgeEndpoint(endpoint: BridgeEndpoint, query = '') {
           headers: await signedBridgeHeaders(bridgeAuth, 'GET', rawUrl),
         })
       } else {
-        res = await fetch(base + ENDPOINTS[endpoint].legacy + query, {
+        const legacyPath = ENDPOINTS[endpoint].legacy ?? ENDPOINTS[endpoint].v1
+        res = await fetch(base + legacyPath + query, {
           signal: controller.signal,
           cache: 'no-store',
           headers: legacyHeaders(),
@@ -133,6 +137,11 @@ async function postBridgeData(
   timeoutMs: number
 ): Promise<unknown> {
   const rawBody = JSON.stringify(body)
+  // M17: confirm/undo are signed-/v1-only methods; unpaired callers get a
+  // typed BRIDGE_DOWN instead of a bearer shim against a nonexistent path.
+  if (!bridgeAuth && ENDPOINTS[endpoint].legacy === null) {
+    throw new RpcHandlerError('BRIDGE_DOWN', 'This method requires a paired bridge')
+  }
   for (const base of BASES) {
     try {
       const rawUrl = (bridgeAuth ? ENDPOINTS[endpoint].v1 : ENDPOINTS[endpoint].legacy) + ''
@@ -166,6 +175,8 @@ const CAPABILITIES = [
   'fs.browse',
   'fs.read',
   'fs.write',
+  'fs.writeConfirm',
+  'fs.undo',
   'fs.pack',
   'git.diff',
   'format.code',
@@ -192,6 +203,15 @@ const handlers: RpcHandlerMap = {
     fetchBridgeData('fs.read', '?path=' + encodeURIComponent(relPath)),
   'fs.write': ({ relPath, content }: CatalogRequest<'fs.write'>) =>
     postBridgeData('fs.write', { relPath, content }, 8000),
+  /**
+   * M17 (milestones/M17.md): an overwrite answer is a needs-confirm plan —
+   * the drawer shows the diff and posts the plan id here to apply it.
+   */
+  'fs.writeConfirm': ({ planId }: CatalogRequest<'fs.writeConfirm'>) =>
+    postBridgeData('fs.writeConfirm', { planId }, 15000),
+  /** M17: one-step undo of a journaled write (restores bytes exactly). */
+  'fs.undo': ({ journalId, ws }: CatalogRequest<'fs.undo'>) =>
+    postBridgeData('fs.undo', { journalId, ws }, 15000),
   'fs.pack': ({ relPath }: CatalogRequest<'fs.pack'>) =>
     fetchBridgeData('fs.pack', '?path=' + encodeURIComponent(relPath)),
   'git.diff': ({ dir }: CatalogRequest<'git.diff'>) =>
