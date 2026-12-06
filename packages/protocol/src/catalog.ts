@@ -42,6 +42,31 @@ const SkillSummarySchema = s.object({
   ),
   sourceRepo: s.optional(s.string()),
   installs: s.optional(s.union(s.string(), s.number())),
+  // M23 (milestones/M23.md): quarantine state — an unreviewed skill is
+  // searchable (id/name/description/warnings) but carries NO content fields
+  // (withheld server-side until the explicit review verdict).
+  quarantined: s.optional(s.boolean()),
+  reviewMainContent: s.optional(s.string()),
+  warnings: s.optional(
+    s.array(
+      s.object({
+        rule: s.string(),
+        severity: s.union(s.literal('info'), s.literal('warn'), s.literal('critical')),
+        path: s.string(),
+        line: s.number(),
+        excerpt: s.string(),
+        message: s.string(),
+      })
+    )
+  ),
+  receipt: s.optional(
+    s.object({
+      repo: s.string(),
+      commit: s.string(),
+      treeHash: s.string(),
+      reviewedAt: s.optional(s.union(s.string(), s.literal(null))),
+    })
+  ),
 })
 
 const RemoteSkillSchema = s.object({
@@ -130,6 +155,29 @@ export const CATALOG = {
       ok: s.boolean(),
       output: s.optional(s.string()),
       error: s.optional(s.string()),
+      // M23: installs are born quarantined — the review payload feeds the
+      // review dialog (content + warning rule list + file list).
+      review: s.optional(
+        s.object({
+          id: s.string(),
+          repo: s.string(),
+          commit: s.string(),
+          treeHash: s.string(),
+          quarantined: s.boolean(),
+          files: s.array(s.string()),
+          mainContent: s.string(),
+          warnings: s.array(
+            s.object({
+              rule: s.string(),
+              severity: s.union(s.literal('info'), s.literal('warn'), s.literal('critical')),
+              path: s.string(),
+              line: s.number(),
+              excerpt: s.string(),
+              message: s.string(),
+            })
+          ),
+        })
+      ),
     }),
     maxBytes: 4096,
     timeoutMs: 70000,
@@ -147,6 +195,77 @@ export const CATALOG = {
     }),
     maxBytes: 2048,
     timeoutMs: 40000,
+    idempotent: false,
+  },
+  // M23 (milestones/M23.md): the explicit review verdict and the
+  // show-diff-first update flow ("never auto-update").
+  'skills.review': {
+    type: 'REVIEW_LOCAL_SKILL',
+    request: s.object({
+      id: s.string().min(1).max(120),
+      dir: s.optional(s.string().max(500)),
+      decision: s.union(s.literal('trust'), s.literal('reject')),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 2048,
+    timeoutMs: 40000,
+    idempotent: false,
+  },
+  'skills.updateCheck': {
+    type: 'CHECK_SKILL_UPDATE',
+    request: s.object({
+      id: s.string().min(1).max(120),
+      dir: s.optional(s.string().max(500)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      upToDate: s.optional(s.boolean()),
+      installedCommit: s.optional(s.string()),
+      latestCommit: s.optional(s.string()),
+      diff: s.optional(s.string()),
+      changedFiles: s.optional(s.array(s.string())),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 2048,
+    timeoutMs: 70000,
+    idempotent: true,
+  },
+  'skills.update': {
+    type: 'UPDATE_LOCAL_SKILL',
+    request: s.object({
+      id: s.string().min(1).max(120),
+      dir: s.optional(s.string().max(500)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+      review: s.optional(
+        s.object({
+          id: s.string(),
+          repo: s.string(),
+          commit: s.string(),
+          treeHash: s.string(),
+          quarantined: s.boolean(),
+          files: s.array(s.string()),
+          mainContent: s.string(),
+          warnings: s.array(
+            s.object({
+              rule: s.string(),
+              severity: s.union(s.literal('info'), s.literal('warn'), s.literal('critical')),
+              path: s.string(),
+              line: s.number(),
+              excerpt: s.string(),
+              message: s.string(),
+            })
+          ),
+        })
+      ),
+    }),
+    maxBytes: 2048,
+    timeoutMs: 70000,
     idempotent: false,
   },
   'fs.browse': {
