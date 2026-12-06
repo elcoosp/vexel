@@ -2,7 +2,8 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["node"]
+    "types": ["node", "chrome"],
+    "typeRoots": ["./node_modules/@types", "./packages/extension/node_modules/@types"]
   },
   "include": [
     "vitest.config.ts",
@@ -19,6 +20,7 @@
     "packages/testkit/bench/**/*.ts",
     "packages/extension/test/e2e/**/*.ts",
     "packages/extension/test/contracts/**/*.ts",
+    "packages/extension/test/perf/**/*.ts",
     "scripts/**/*.ts"
   ]
 }
