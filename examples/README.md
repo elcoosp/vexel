@@ -106,3 +106,14 @@ node examples/protocol-rpc.mts
   hot seam, the absolute budget check against `perf-budgets.json`, and the
   noise-aware baseline verdict that fails the gate on a simulated 60%
   regression.
+- `theme-tokens.mts` — the M29 token seam: palette resolution for the three
+  themes, WCAG contrast math over a sampled page luminance, and the
+  settings/theme-policy resolution order (explicit override wins).
+- `ui-components.mts` — the M30 primitive library on linkedom globals:
+  reactive `vxProps` attribute⇄property coercion, roving-tabindex keyboard
+  patterns driven headlessly, and the position engine's flip/shift math.
+- `motion-presets.mts` — the M32 motion token layer: the six inventoried
+  presets with durations/easings, the closed-form spring solver behind the
+  spring presets, the `--vx-motion-*` block emitted into `tokens.css`, the
+  compositor-only guard (layout properties need the raw form), and the
+  reduced-motion end-state contract.
