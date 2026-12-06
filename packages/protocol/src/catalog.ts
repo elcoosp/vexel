@@ -163,17 +163,61 @@ export const CATALOG = {
   },
   'fs.write': {
     type: 'WRITE_FILE',
+    // The workspace selector rides the BRIDGE wire (`ws` body field, M16);
+    // it reaches the catalogue once the extension grows a workspace picker.
     request: s.object({
       relPath: s.string().min(1).max(1024),
       content: s.string().max(513 * 1024),
     }),
     response: s.object({
-      ok: s.boolean(),
+      ok: s.optional(s.boolean()),
       relPath: s.optional(s.string()),
       bytes: s.optional(s.number()),
+      // M17 verdict wire: an overwrite answers needs-confirm with a plan id
+      // and the unified diff preview; the confirm route applies it.
+      status: s.optional(s.string()),
+      planId: s.optional(s.string()),
+      diff: s.optional(s.string()),
+      mode: s.optional(s.string()),
+      journalId: s.optional(s.string()),
+      message: s.optional(s.string()),
       error: s.optional(s.string()),
     }),
     maxBytes: 640 * 1024,
+    timeoutMs: 15000,
+    idempotent: false,
+  },
+  'fs.writeConfirm': {
+    type: 'CONFIRM_WRITE',
+    // M17 (milestones/M17.md): "Overwriting an existing file always shows
+    // a diff and requires confirmation." Applies the planned write.
+    request: s.object({ planId: s.string().min(1).max(120) }),
+    response: s.object({
+      ok: s.boolean(),
+      relPath: s.optional(s.string()),
+      bytes: s.optional(s.number()),
+      journalId: s.optional(s.string()),
+      message: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
+    timeoutMs: 15000,
+    idempotent: false,
+  },
+  'fs.undo': {
+    type: 'UNDO_WRITE',
+    // M17 (milestones/M17.md): "Undo restores bytes exactly."
+    request: s.object({
+      journalId: s.string().min(1).max(200),
+      ws: s.optional(s.string().max(120)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      relPath: s.optional(s.string()),
+      restored: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
     timeoutMs: 15000,
     idempotent: false,
   },
