@@ -70,6 +70,15 @@ describe('thread-tools Clean Markdown & floating TOC rail (linkedom)', () => {
     await new Promise((r) => setTimeout(r, 150))
     const tocHost = document.getElementById('vexel-toc-host')
     expect(tocHost?.shadowRoot?.querySelectorAll('.tick-wrap').length).toBe(1)
+    // M30: the rail tick is a real, named, keyboard-operable control with a
+    // tooltip primitive (was a bare hover-only div).
+    const tick = tocHost?.shadowRoot?.querySelector('vx-icon-button')
+    expect(tick?.getAttribute('label')?.length ?? 0).toBeGreaterThan(0)
+    expect(tick?.shadowRoot?.querySelector('button[aria-label]')).toBeTruthy()
+    expect(tocHost?.shadowRoot?.querySelector('vx-tooltip')).toBeTruthy()
+    // M31: a skip link bypasses the whole rail for keyboard users.
+    const skip = tocHost?.shadowRoot?.querySelector('.vx-skip-link')
+    expect(skip?.textContent?.length ?? 0).toBeGreaterThan(0)
   })
 
   it('grows the export fence past any backtick run inside the code (BUG-13, M0)', async () => {
