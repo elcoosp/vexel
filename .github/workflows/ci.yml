@@ -54,6 +54,14 @@ jobs:
       - run: pnpm fmt --check
       - run: pnpm typecheck
       - run: pnpm lint
+      # M28 (milestones/M28.md): "Add `i18n:check`, link checker, size-limit,
+      # perf gate, security harness, docs-match-code to required checks."
+      # The perf gate and security harness already run here and below;
+      # docs-match-code is enforced inside test:unit (M4/M20/M23 doc tests).
+      - name: Link check (offline, relative links in docs/milestones/examples)
+        run: pnpm check:links
+      - name: i18n catalog completeness
+        run: pnpm i18n:check
       - run: pnpm test:unit && pnpm test:dom
       - name: Performance lab gate (M27 budgets + baselines)
         run: pnpm perf:gate
@@ -62,6 +70,8 @@ jobs:
         env:
           VEXEL_E2E_STRICT_FORMATTERS: '1'
         run: xvfb-run -a pnpm test:e2e
+      - name: Bundle budgets (M11 gate over the build the E2E just produced)
+        run: node scripts/check-size-budgets.mjs
 
   security-harness:
     runs-on: ubuntu-latest
@@ -106,3 +116,51 @@ jobs:
           name: vexel-sbom
           path: release/vexel-sbom.cdx.json
           if-no-files-found: error
+
+  # M28 (milestones/M28.md): "Matrix: ubuntu/macos/windows × Chromium/Firefox
+  # (+ Edge channel on Windows)" with the milestone's own risk mitigation
+  # ("full matrix on main/release only") — PRs stay on the linux job above.
+  # The Firefox legs run the platform-portable suites (build, unit, dom,
+  # budgets): Playwright cannot load MV3 extensions into Firefox, so the
+  # extension E2E stays Chromium-based until M151 (Firefox parity) revisits
+  # the extension-loading path. The Windows Edge leg proves the acceptance
+  # criterion "Windows CI green including bridge tests" against a real
+  # channel; scripts are cross-env portable and the FsGuard Windows rules
+  # are pinned by unit tests on every OS.
+  ci-matrix:
+    if: github.event_name == 'push'
+    needs: [test]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        browser: [chromium, firefox]
+        include:
+          - os: windows-latest
+            browser: msedge
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm fmt --check
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test:unit
+      - run: pnpm test:dom
+      - name: Build extension (portable — cross-env, no POSIX-only shell syntax)
+        run: pnpm build
+      - name: Bundle budgets
+        run: node scripts/check-size-budgets.mjs
+      - name: Browser E2E (Chromium leg)
+        if: matrix.browser == 'chromium'
+        run: pnpm test:e2e
+      - name: Browser E2E (Edge channel, Windows)
+        if: matrix.browser == 'msedge'
+        env:
+          VEXEL_E2E_CHANNEL: msedge
+        run: pnpm test:e2e
