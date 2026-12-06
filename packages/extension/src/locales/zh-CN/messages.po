@@ -68,7 +68,7 @@ msgstr "✓ 技能 “{doneName}” 已安装！"
 msgid "✓ Skill \"{removedName}\" removed!"
 msgstr "✓ 技能 “{removedName}” 已移除！"
 
-#: src/features/code-save.ts:684
+#: src/features/code-save.ts:804
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "请先添加文件扩展名（例如 .{suggestedExt}）"
 
@@ -343,7 +343,8 @@ msgstr "导出设置"
 msgid "Exported"
 msgstr "已导出"
 
-#: src/features/code-save.ts:701
+#: src/features/code-save.ts:774
+#: src/features/code-save.ts:839
 msgid "Failed to write file"
 msgstr "写入文件失败"
 
@@ -351,6 +352,10 @@ msgstr "写入文件失败"
 #: src/popup.ts:317
 msgid "Features"
 msgstr "功能"
+
+#: src/features/code-save.ts:693
+msgid "File exists — review the diff, then overwrite:"
+msgstr "文件已存在 — 请核对差异后再覆盖："
 
 #: src/features/palette.ts:149
 #: src/popup.ts:229
@@ -471,6 +476,10 @@ msgstr "跳转到行"
 msgid "Keep"
 msgstr "保持"
 
+#: src/features/code-save.ts:734
+msgid "Keep current file"
+msgstr "保留当前文件"
+
 #: src/options.ts:40
 msgid "Language"
 msgstr "语言"
@@ -571,6 +580,9 @@ msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "优化慢 SQL 查询、复合索引与执行计划。"
 
 #: src/features/code-save.ts:509
+#: src/features/code-save.ts:720
+#: src/features/code-save.ts:762
+#: src/features/code-save.ts:773
 msgid "Overwrite"
 msgstr "覆盖"
 
@@ -702,7 +714,8 @@ msgid "Respect ignore rules"
 msgstr "遵循忽略规则"
 
 #: src/features/code-save.ts:382
-#: src/features/code-save.ts:699
+#: src/features/code-save.ts:821
+#: src/features/code-save.ts:837
 msgid "Save"
 msgstr "保存"
 
@@ -715,6 +728,13 @@ msgstr "通过 Vexel Bridge 将代码块保存到本地文件"
 msgid "Save code to file"
 msgstr "代码保存为文件"
 
+#. placeholder {0}: bridgeData.message ?? ''
+#. placeholder {0}: confirmData.message ?? ''
+#: src/features/code-save.ts:763
+#: src/features/code-save.ts:822
+msgid "Save denied by the workspace policy: {0}"
+msgstr "保存被工作区策略拒绝：{0}"
+
 #: src/features/code-save.ts:182
 #: src/features/onboarding.ts:276
 msgid "Save to file"
@@ -725,20 +745,32 @@ msgstr "保存到文件"
 msgid "Saved"
 msgstr "已保存"
 
-#: src/features/code-save.ts:716
+#. placeholder {0}: confirmData.bytes ?? 0
+#: src/features/code-save.ts:755
+#~ msgid "Saved {pathLabel} ({0} B)"
+#~ msgstr ""
+
+#: src/features/code-save.ts:756
+#: src/features/code-save.ts:852
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "已保存 {relPath}（{remoteBytes} B）"
 
-#: src/features/code-save.ts:707
-#: src/features/code-save.ts:714
+#: src/features/code-save.ts:678
 msgid "Saved ✓"
 msgstr "已保存 ✓"
 
-#: src/features/code-save.ts:709
+#. placeholder {0}: localRes.bytes ?? 0
+#: src/features/code-save.ts:777
+#~ msgid "Saved locally: {pathLabel} ({0} B)"
+#~ msgstr ""
+
+#: src/features/code-save.ts:779
+#: src/features/code-save.ts:846
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "已保存到本地：{relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:750
+#: src/features/code-save.ts:809
 msgid "Saving..."
 msgstr "正在保存..."
 
