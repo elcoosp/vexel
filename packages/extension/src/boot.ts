@@ -1,7 +1,8 @@
 import { t } from '@lingui/core/macro'
 import { initLocaleSync } from './i18n'
 import { onContextInvalidated, rpc } from '@vexel/protocol'
-import { getSettingsController, initLiveSettings } from './settings/store'
+import { initPageTheme } from '@vexel/ui'
+import { getSettingsController, getSettingsSnapshot, initLiveSettings } from './settings/store'
 import { getVexelStores } from './storage/namespaces'
 import { createLogger } from './logging/logger'
 import { createHealthMirror } from './logging/health'
@@ -173,6 +174,17 @@ if (window === window.top) {
   // M4: the settings snapshot must exist before features read it; the async
   // load applies stored values to subscribers the moment it resolves.
   initLiveSettings()
+  // M29 (milestones/M29.md): theme engine — preference source is the
+  // settings controller (`general.theme`: system/light/dark/high-contrast),
+  // detection is page luminance + prefers-color-scheme (forced-colors
+  // always answers high-contrast), and every change re-themes live (the
+  // tokens scope off `data-vexel-theme` on <html> — no reload). Page
+  // lifetime: the engine lives as long as the page, no teardown hook.
+  initPageTheme({
+    doc: document,
+    preference: () => getSettingsSnapshot().general.theme,
+    onPreferenceChange: (cb) => getSettingsController().subscribe(() => cb()),
+  })
   // M5: publish degraded features + crash counters + the redacted log tail
   // so the popup can show "N features degraded" and copy diagnostics.
   activeHealthMirror = createHealthMirror({
