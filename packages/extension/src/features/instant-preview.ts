@@ -1,10 +1,10 @@
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import { t } from '@lingui/core/macro'
 import '../i18n'
-import { getVexelStores } from '../storage/namespaces'
+import { rpc } from '@vexel/protocol'
 import { getSettingsSnapshot } from '../settings/store'
 import { createLightCodeCardElement, mirrorSemanticTokenStyles } from './code-highlight'
-import { pruneCacheEntries, type CachedTurnSnapshot } from './preview-cache'
+import type { CachedTurnSnapshot } from './preview-cache'
 import { getSharedObserverHub } from './observer-hub'
 import { extractLastExchangeMarkdown } from './thread-tools'
 import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
@@ -359,13 +359,14 @@ export const initInstantThreadCache = (opts?: { href?: string }): (() => void) =
       teardowns.push(() => document.removeEventListener('DOMContentLoaded', attach))
     }
   }
-  // SEC-14 (M0.2) + M4: the cache is opt-in with a settings-driven TTL.
+  // SEC-14 (M0.2) + M4 + M20: the cache is opt-in with a settings-driven TTL.
   // Nothing is read or written unless `privacy.threadCacheOptIn` is on (the
-  // v0.3.x popup flag seeds the setting during migration); quota errors are
-  // surfaced instead of silently swallowed.
+  // v0.3.x popup flag seeds the setting during migration). M20: the snapshot
+  // rides the rpc wire to the background, which seals it through the offscreen
+  // vault document (AES-GCM, non-extractable key) before anything touches
+  // chrome.storage — the content script never writes prompt/answer bytes
+  // itself, and an unavailable vault degrades to no cache, never plaintext.
   const readCacheFlag = (): boolean => getSettingsSnapshot().privacy.threadCacheOptIn
-  const cacheTtlMs = (): number =>
-    getSettingsSnapshot().privacy.threadCacheTtlDays * 24 * 60 * 60 * 1000
   const saveSnapshot = () => {
     // BUG-21 (M0.3): recompute the key from the CURRENT url — the thread may
     // have changed without a page load since init (cross-thread
@@ -375,31 +376,21 @@ export const initInstantThreadCache = (opts?: { href?: string }): (() => void) =
     const extracted = extractLastExchangeMarkdown()
     if (!extracted) return
     if (!readCacheFlag()) return
-    // M3 (milestones/M3.md): the cache map lives in the versioned cache
-    // namespace — locked RMW, byte budget with LRU eviction, and quota
-    // failures degrade to a warning, never throw (M3 acceptance).
-    void getVexelStores()
-      .cache.threadCache.update((map) =>
-        pruneCacheEntries(
-          { ...map, [cacheKey]: { ...extracted, updatedAt: Date.now() } },
-          Date.now(),
-          cacheTtlMs()
-        )
-      )
-      .then((res) => {
-        if (!res.ok) {
-          console.warn('[Vexel] Thread cache write not persisted:', res.code)
-        }
-      })
+    void rpc('cache.put', { key: cacheKey, snapshot: extracted }).then((res) => {
+      if (!res.ok) {
+        console.warn('[Vexel] Thread cache write not persisted:', res.error.code)
+      }
+    })
   }
   if (readCacheFlag()) {
-    void getVexelStores()
-      .cache.threadCache.get()
-      .then((res) => {
+    const cacheKey = getConversationCacheKey()
+    if (cacheKey) {
+      void rpc('cache.get', { key: cacheKey }).then((res) => {
         if (!res.ok) return
-        const snap = res.value[cacheKey]
+        const snap = res.value.snapshot
         if (snap && (snap.prompt || snap.answerMarkdown)) mountPreview(snap)
       })
+    }
   }
   const waitRealTurns = () => {
     if (!document.body) return
