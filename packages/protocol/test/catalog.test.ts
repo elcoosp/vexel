@@ -9,7 +9,7 @@ import { CATALOG, PROTOCOL_VERSION, methodByWireType } from '../src/catalog'
  *    format.code, bridge.health, settings.get/set."
  */
 describe('protocol/catalog — message catalogue v1', () => {
-  it('defines exactly the planned methods (M17 confirm/undo, M18 allowlist, M20 encrypted cache, M21 the fs-host seam, M23 the skills trust wire)', () => {
+  it('defines exactly the planned methods (M17 confirm/undo, M18 allowlist, M20 encrypted cache, M21 the fs-host seam, M23 the skills trust wire, M33 the notification centre wire)', () => {
     expect(Object.keys(CATALOG).sort()).toEqual(
       [
         'bridge.health',
@@ -30,6 +30,8 @@ describe('protocol/catalog — message catalogue v1', () => {
         'fs.writeConfirm',
         'fs.writeLocal',
         'git.diff',
+        'notify.history',
+        'notify.push',
         'secrets.allow',
         'settings.get',
         'settings.set',
