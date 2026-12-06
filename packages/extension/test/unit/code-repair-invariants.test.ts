@@ -143,12 +143,17 @@ describe('Invariant 3 — hasUnclosedCodeDelimiter never flags clean valid code'
           fc.constant(']'),
           fc.constant('('),
           fc.constant(')'),
-          fc.string({ minLength: 0, maxLength: 8 }).filter((s) => !/[{[(})\]'"`]/.test(s))
+          fc.string({ minLength: 0, maxLength: 8 }).filter((s) => !/[{[(})\]'"`]|[#/]/.test(s))
         ),
         { minLength: 0, maxLength: 40 }
       )
       .filter((tokens) => {
-        // require balanced braces/brackets/parens, no quotes
+        // require balanced braces/brackets/parens, no quotes, and no comment
+        // starters in the free strings: a word-boundary `#` or a `//`, `/*`
+        // token is intentionally comment territory for the heuristic (a
+        // Python/shell `{ # }` dict genuinely never closes), so such
+        // fragments are excluded like the trailing-comma patterns below —
+        // the invariant only covers syntactically complete fragments.
         let b = 0
         let p = 0
         let q = 0
