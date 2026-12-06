@@ -4,7 +4,7 @@ import '../i18n'
 import { DEFAULT_SETTINGS } from '../settings/schema'
 import { getSettingsSnapshot } from '../settings/store'
 import { decideOutboundScan, findingsSummary } from './secrets-scan'
-import type { ToastFn } from './toast'
+import type { NotifyFn } from './notify'
 
 /**
  * M4 (milestones/M4.md): the threshold is the `input.pasteThreshold` setting;
@@ -97,7 +97,7 @@ function dispatchAttachmentChange(input: HTMLInputElement): void {
 export function uploadAsTextFile(
   content: string,
   inputTarget: HTMLElement,
-  showToast: ToastFn,
+  notify: NotifyFn,
   customFileName?: string
 ): boolean {
   const fileName = customFileName || buildAttachmentFileName()
@@ -122,7 +122,7 @@ export function uploadAsTextFile(
     }
     dispatchAttachmentChange(composerInput)
     if ((composerInput.files?.length ?? 0) > previous) {
-      showToast(t`Attached file: ${fileName} (${formattedLen} chars)`, { kind: 'success' })
+      notify({ title: t`Attached file: ${fileName} (${formattedLen} chars)`, kind: 'success' })
       return true
     }
     return false
@@ -144,7 +144,7 @@ export function uploadAsTextFile(
   }
   inputTarget.dispatchEvent(dropEvent)
   if (dropEvent.defaultPrevented) {
-    showToast(t`Attached file: ${fileName} (${formattedLen} chars)`, { kind: 'success' })
+    notify({ title: t`Attached file: ${fileName} (${formattedLen} chars)`, kind: 'success' })
     return true
   }
   return false
@@ -166,22 +166,42 @@ export function uploadAsTextFile(
 export function interceptLargePaste(
   inputTarget: HTMLElement,
   pastedText: string,
-  showToast: ToastFn
+  notify: NotifyFn
 ): 'attached' | 'kept' {
   const decision = decideOutboundScan(pastedText, getSettingsSnapshot().secrets.scanMode)
   if (!decision.proceed) {
-    showToast(t`Send blocked — possible secrets: ${findingsSummary(decision.findings)}`, {
+    notify({
+      title: t`Send blocked — possible secrets: ${findingsSummary(decision.findings)}`,
       kind: 'error',
     })
     return 'kept'
   }
-  const attached = uploadAsTextFile(decision.content, inputTarget, showToast)
+  const attached = uploadAsTextFile(decision.content, inputTarget, notify)
   if (!attached) {
-    showToast(t`Paste kept as text — attachment failed`, { kind: 'error' })
+    // M33: the paste itself is never lost — the toast carries a Retry
+    // action that re-attempts the attachment (the composer still holds the
+    // text; the composer paste flows through).
+    notify({
+      title: t`Paste kept as text — attachment failed`,
+      kind: 'error',
+      actions: [
+        {
+          label: t`Retry`,
+          run: () => {
+            // uploadAsTextFile announces its own success; a second failure
+            // re-raises the kept-as-text error.
+            if (!uploadAsTextFile(decision.content, inputTarget, notify)) {
+              notify({ title: t`Paste kept as text — attachment failed`, kind: 'error' })
+            }
+          },
+        },
+      ],
+    })
     return 'kept'
   }
   if (decision.findings.length > 0) {
-    showToast(t`Possible secrets detected: ${findingsSummary(decision.findings)}`, {
+    notify({
+      title: t`Possible secrets detected: ${findingsSummary(decision.findings)}`,
       kind: 'info',
     })
   }
@@ -193,7 +213,7 @@ export function interceptLargePaste(
  * the init moved here from content.ts (M6 acceptance: "content.ts contains
  * no feature-specific logic") and returns a full Disposable.
  */
-export function initPasteInterception(showToast: ToastFn): () => void {
+export function initPasteInterception(notify: NotifyFn): () => void {
   // BUG-05d (M0.3): the paste is prevented only AFTER an attachment surface
   // verifiably accepted the file. Otherwise the paste flows through and the
   // user's text is never lost.
@@ -206,7 +226,7 @@ export function initPasteInterception(showToast: ToastFn): () => void {
     // historical MAX_SAFE_LENGTH = 8000) — read live on every paste.
     const threshold = getSettingsSnapshot().input.pasteThreshold
     if (getProjectedInputLength(promptInput, pasted) > threshold) {
-      if (interceptLargePaste(promptInput, pasted, showToast) === 'attached') {
+      if (interceptLargePaste(promptInput, pasted, notify) === 'attached') {
         e.preventDefault()
         e.stopPropagation()
       }
