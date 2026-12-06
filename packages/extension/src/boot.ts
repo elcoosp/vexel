@@ -11,6 +11,7 @@ import { VEXEL_FEATURES } from './features/registry'
 import { createGoogleAiModeAdapter, setActiveAdapter } from './adapters/google-ai-mode/index'
 import { animate } from './features/waapi'
 import { UI_COLORS, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './features/ui-tokens'
+import { purgePageFsDatabases } from './fs-host/page-purge'
 
 /**
  * M11 (milestones/M11.md): boot.ts is the AI-Mode boot module — the chunk
@@ -156,6 +157,19 @@ onContextInvalidated(() => {
 
 if (window === window.top) {
   initLocaleSync()
+  // M21: one-time purge of the LEGACY page-origin handle databases (the
+  // SEC-10 stop-gap store); the live handle now lives in the extension
+  // origin (fs-host document). Delete-only, best-effort, never wedges boot.
+  void purgePageFsDatabases({
+    getFlag: async () => {
+      const area = getVexelStores().areas.local
+      const raw = (await area.get('vexel:page-fs-purge-done')) as unknown
+      return raw === true
+    },
+    setFlag: async () => {
+      await getVexelStores().areas.local.set('vexel:page-fs-purge-done', true)
+    },
+  })
   // M4: the settings snapshot must exist before features read it; the async
   // load applies stored values to subscribers the moment it resolves.
   initLiveSettings()
