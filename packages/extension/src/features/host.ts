@@ -41,7 +41,7 @@ import type { SettingsController } from '../settings/store.ts'
 import type { SiteAdapter } from '../adapters/types.ts'
 import type { CatalogData, CatalogName, CatalogRequest } from '@vexel/protocol'
 import type { Result, RpcOptions } from '@vexel/protocol'
-import type { ToastFn } from './toast'
+import type { NotifyFn } from './notify'
 
 /** The exact rpc() entry shape from @vexel/protocol (M2), as a ctx service. */
 export type RpcFn = <M extends CatalogName>(
@@ -65,7 +65,7 @@ export interface FeatureContext {
   /** Idle-time scheduler (scheduler.postTask / requestIdleCallback / timeout). */
   scheduler(fn: () => void): void
   /** Shared UI services. */
-  ui: { showToast: ToastFn }
+  ui: { notify: NotifyFn }
 }
 
 export interface FeatureDefinition {
