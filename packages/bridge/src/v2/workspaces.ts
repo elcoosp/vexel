@@ -194,6 +194,7 @@ interface PolicyCacheEntry {
 export class FsGuard {
   private readonly workspaces: readonly WorkspaceRecord[]
   private readonly platform: NodeJS.Platform
+  private readonly corePlatform: 'windows' | 'macos' | 'linux'
   private readonly caseFold: boolean
   private readonly policyReader: (workspacePath: string) => Promise<string | null>
   private readonly policyCache = new Map<string, PolicyCacheEntry>()
@@ -201,6 +202,13 @@ export class FsGuard {
   constructor(opts: FsGuardOptions) {
     this.workspaces = [...opts.workspaces]
     this.platform = opts.platform ?? process.platform
+    // M28 (milestones/M28.md): @vexel/core keys its platform rules on the
+    // spelled-out names ('windows'/'macos'/'linux') while Node reports
+    // 'win32'/'darwin'. Pass the value through the mapping — before this
+    // the Windows reserved-name / ADS rules never fired (cross-OS path
+    // tests pin the seam).
+    this.corePlatform =
+      this.platform === 'win32' ? 'windows' : this.platform === 'darwin' ? 'macos' : 'linux'
     this.caseFold = (opts.caseFoldPlatforms ?? ['darwin', 'win32']).includes(this.platform)
     this.policyReader = opts.policyReader ?? defaultPolicyReader
   }
@@ -266,7 +274,7 @@ export class FsGuard {
     const cleaned = normalizeRelPath(String(rel || ''))
     const segments = splitSegments(cleaned)
     // M16: Windows reserved names / alternate data streams fail closed.
-    const platformRule = checkPlatformSegments(segments, this.platform)
+    const platformRule = checkPlatformSegments(segments, this.corePlatform)
     if (!platformRule.ok) {
       return { ok: false, code: 'E_PLATFORM', detail: platformRule.reason ?? 'platform rule' }
     }
