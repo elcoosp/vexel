@@ -39,6 +39,17 @@ const SkillReceiptSchema = s.object({
 })
 
 /**
+ * M33 (milestones/M33.md): the notification kind vocabulary. Nested unions
+ * (the DSL's variadic cap is four branches) still widen to the same
+ * five-literal set for both the validator and the inferred wire type.
+ */
+const NotifyKindSchema = s.union(
+  s.union(s.literal('info'), s.literal('success'), s.literal('warning')),
+  s.literal('error'),
+  s.literal('progress')
+)
+
+/**
  * M24 (milestones/M24.md): the list payload is metadata + lengths only —
  * "List endpoint returns metadata + lengths; content and references
  * fetched on demand". Reference files ride as {relPath, length} pairs
@@ -694,6 +705,39 @@ export const CATALOG = {
     timeoutMs: 3000,
     idempotent: false,
     deferHandler: true,
+  },
+  // M33 (milestones/M33.md): the notification centre wire. The content
+  // surface mirrors every notification into the background ring; the popup
+  // lists the last 50. Session-scoped memory only — no storage keys.
+  'notify.push': {
+    type: 'VEXEL_NOTIFY_PUSH',
+    request: s.object({
+      kind: NotifyKindSchema,
+      title: s.string().min(1).max(300),
+      detail: s.optional(s.string().max(500)),
+      at: s.number(),
+    }),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 4096,
+    timeoutMs: 3000,
+    idempotent: false,
+  },
+  'notify.history': {
+    type: 'VEXEL_NOTIFY_HISTORY',
+    request: s.object({}),
+    response: s.object({
+      entries: s.array(
+        s.object({
+          kind: NotifyKindSchema,
+          title: s.string(),
+          detail: s.optional(s.string()),
+          at: s.number(),
+        })
+      ),
+    }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 3000,
+    idempotent: true,
   },
 } satisfies Record<string, MethodDef>
 
