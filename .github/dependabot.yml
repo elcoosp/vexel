@@ -1,0 +1,26 @@
+version: 2
+
+# M22 (milestones/M22.md): "Renovate config with grouped updates and 3-day
+# soak" + "Dependabot-style alerts routed to security issue label".
+# Dependabot covers the two ecosystems present in the repo (npm workspace,
+# GitHub Actions); renovate.json additionally pins the update strategy with
+# a 3-day minimum release age so fresh publishes soak before landing.
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - security
+    groups:
+      dev-dependencies:
+        dependency-type: development
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - security
