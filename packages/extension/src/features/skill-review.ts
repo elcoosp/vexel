@@ -1,3 +1,4 @@
+import { adoptVexelTheme } from '@vexel/ui'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import type { SkillWarning } from '@vexel/core'
@@ -155,6 +156,7 @@ export function showSkillReviewDialog(opts: SkillReviewOptions): Promise<SkillRe
     const host = document.createElement('div')
     host.setAttribute('data-vexel-ui', 'true')
     const shadow = host.attachShadow({ mode: 'open' })
+    adoptVexelTheme(shadow)
     const style = document.createElement('style')
     style.textContent = DIALOG_CSS
     const overlay = document.createElement('div')
