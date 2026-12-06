@@ -9,7 +9,7 @@ import { CATALOG, PROTOCOL_VERSION, methodByWireType } from '../src/catalog'
  *    format.code, bridge.health, settings.get/set."
  */
 describe('protocol/catalog — message catalogue v1', () => {
-  it('defines exactly the planned methods (M17 confirm/undo, M18 allowlist, M20 encrypted cache, M21 the fs-host seam)', () => {
+  it('defines exactly the planned methods (M17 confirm/undo, M18 allowlist, M20 encrypted cache, M21 the fs-host seam, M23 the skills trust wire)', () => {
     expect(Object.keys(CATALOG).sort()).toEqual(
       [
         'bridge.health',
@@ -36,7 +36,10 @@ describe('protocol/catalog — message catalogue v1', () => {
         'skills.install',
         'skills.list',
         'skills.remove',
+        'skills.review',
         'skills.search',
+        'skills.update',
+        'skills.updateCheck',
       ].sort()
     )
   })
@@ -47,6 +50,9 @@ describe('protocol/catalog — message catalogue v1', () => {
       'skills.search': 'SEARCH_REMOTE_SKILLS',
       'skills.install': 'INSTALL_REMOTE_SKILL',
       'skills.remove': 'REMOVE_LOCAL_SKILL',
+      'skills.review': 'REVIEW_LOCAL_SKILL',
+      'skills.updateCheck': 'CHECK_SKILL_UPDATE',
+      'skills.update': 'UPDATE_LOCAL_SKILL',
       'fs.browse': 'BROWSE_DIR',
       'fs.read': 'FETCH_FILE_CONTENT',
       'fs.write': 'WRITE_FILE',
