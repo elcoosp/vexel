@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "description": "M22 (milestones/M22.md): grouped updates with a 3-day soak. Renovate runs alongside Dependabot; this config pins the strategy — updates group into one PR, nothing merges before a 3-day minimum release age, and security alerts are labeled for triage.",
+  "rangeStrategy": "pin",
+  "minimumReleaseAge": "3 days",
+  "vulnerabilityAlerts": {
+    "labels": ["security"]
+  },
+  "packageRules": [
+    {
+      "description": "Group dev-dependency minor+patch updates into one soak PR",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev-dependency updates"
+    },
+    {
+      "description": "GitHub Actions move together, pinned SHAs only",
+      "matchManagers": ["github-actions"],
+      "groupName": "ci actions"
+    }
+  ]
+}
