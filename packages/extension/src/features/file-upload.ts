@@ -4,33 +4,96 @@ import '../i18n'
 import { DEFAULT_SETTINGS } from '../settings/schema'
 import { getSettingsSnapshot } from '../settings/store'
 import { decideOutboundScan, findingsSummary } from './secrets-scan'
+import type { OutboundScanDecision } from './secrets-scan'
+import {
+  MAX_VERIFY_WAIT_MS,
+  buildPasteFileName,
+  planChunkInsert,
+  planPasteChain,
+  type PasteRoute,
+} from './paste-plan'
 import type { NotifyFn } from './notify'
+import type { SiteAdapter } from '../adapters/types'
+import type { FeatureContext } from './host'
+
+/**
+ * M39 (milestones/M39.md) — paste pipeline v2: never lose a paste.
+ *
+ * M39.md scope lines pinned here (quoted verbatim):
+ *   "Composer and its upload input resolved through the adapter; verify the
+ *    input belongs to the composer form."
+ *   "Merge with existing `files` via `DataTransfer` to preserve attachments."
+ *   "Attachment verification: observe an attachment chip/count change within
+ *    1.5 s; otherwise restore the pasted text at the caret and notify."
+ *   "Fallback chain: file input → synthetic drop → chunked text insert (with
+ *    warning) → copy to clipboard and notify."
+ *   "Unique naming with content hash short id; extension inference hook for
+ *    M40."
+ *   "Use `isContentEditable` and shadow-aware `composedPath()` targeting."
+ *
+ * What changed against the M0.3 pipeline (every BUG-05/06 regression class
+ * stays covered by tests — see test/dom/file-upload.test.ts):
+ * - the pipeline OWNS the text once it starts: the caller preventDefaults
+ *   the paste and every route ends in a verified attachment, a caret
+ *   restore or a clipboard copy — "no test scenario loses user text" is
+ *   the acceptance contract (the M0.3 "let the paste through" hole let the
+ *   host app still mangle an 8000-char paste);
+ * - the composer and its upload input resolve THROUGH the M7 adapter when
+ *   one is registered, and the input must belong to the composer's form —
+ *   a page-level Lens input is unreachable by construction;
+ * - a "successful" drop is verified: an attachment chip must appear within
+ *   1.5 s (injectable window), otherwise the text is restored at the caret;
+ * - names are `paste-<sha256 short id><ext>` — deterministic, no
+ *   same-second collisions (BUG-05e class), with the M40 inference hook;
+ * - targeting is shadow-aware: `composedPath()` finds the editable inside
+ *   a shadow root, and the editable check is `isContentEditable`-based.
+ */
 
 /**
  * M4 (milestones/M4.md): the threshold is the `input.pasteThreshold` setting;
  * this constant keeps its identity as the DEFAULT (schema-driven, runtime
- * reads go through `getSettingsSnapshot()` in content.ts).
+ * reads go through `getSettingsSnapshot()` in the paste handler).
  */
 export const MAX_SAFE_LENGTH: number = DEFAULT_SETTINGS.input.pasteThreshold
 
 /**
- * M0.3 (milestones/M0.md, BUG-06): the composer is any editable element —
- * `contenteditable="true"`, `contenteditable="plaintext-only"`,
- * `contenteditable=""` (empty), a textarea or a text input. The old selector
- * only knew `"true"`, so large pastes silently bypassed the feature on
- * composers using the other variants.
+ * M0.3 (BUG-06): the composer is any editable element. The generic matcher
+ * stays the adapter-free fallback; M39 adds the composedPath-aware
+ * `resolvePasteTarget` for shadow roots and the adapter plate check.
  */
-// M7: the generic composer editable set is an adapter anchor (BUG-06
-// variants live in the selectors table).
 const EDITABLE_SELECTOR = A.genericEditable
 
 export function resolvePromptInput(target: HTMLElement | null): HTMLElement | null {
   if (!target) return null
   if (target.closest('[data-vexel-ui]') || target.id?.startsWith('vexel-')) return null
-  if (target.matches(EDITABLE_SELECTOR)) {
+  if (target.matches(EDITABLE_SELECTOR) || target.isContentEditable) {
     return target
   }
   return target.closest<HTMLElement>(EDITABLE_SELECTOR)
+}
+
+/**
+ * M39: shadow-aware paste targeting — the real editable may sit inside a
+ * shadow root, where `e.target` retargets to the host. `composedPath()`
+ * (when the platform provides it) yields the inner nodes; the first
+ * editable on the path wins.
+ */
+export function resolvePasteTarget(
+  ev: Event,
+  adapter?: SiteAdapter | undefined
+): HTMLElement | null {
+  const withPath = ev as { composedPath?: () => EventTarget[] }
+  let path: EventTarget[] =
+    typeof withPath.composedPath === 'function' ? (withPath.composedPath() ?? []) : []
+  // An event that never dispatched has an empty path — fall back to target.
+  if (path.length === 0 && ev.target) path = [ev.target]
+  for (const node of path) {
+    if (node instanceof HTMLElement) {
+      const resolved = resolvePromptInput(node)
+      if (resolved && isWithinComposer(resolved, adapter)) return resolved
+    }
+  }
+  return null
 }
 
 export function getProjectedInputLength(inputEl: HTMLElement, incomingText: string): number {
@@ -57,25 +120,49 @@ export function getProjectedInputLength(inputEl: HTMLElement, incomingText: stri
   return Math.max(0, currentLen - selectedLen) + incomingText.length
 }
 
-/** Monotonic suffix so same-second pastes never collide (BUG-05e). */
-let pasteSequence = 0
+/** Monotonic suffix no longer needed — the hash id is collision-free. */
 
-function buildAttachmentFileName(): string {
-  pasteSequence += 1
-  const stamp = new Date().toISOString().slice(0, 23).replace(/[:T]/g, '-')
-  return 'prompt-' + stamp + '-' + (pasteSequence % 1000).toString().padStart(3, '0') + '.txt'
+/**
+ * M39: the composer's upload input, resolved THROUGH the adapter when one
+ * is registered. Scope rules, in order:
+ * 1. the adapter plate resolves → its FORM is the scope (the input must
+ *    belong to the composer form — a page-level Lens input is unreachable);
+ *    a plate without a form scopes to the plate itself;
+ * 2. no adapter → the composer editable's own `closest('form')` (the M0.3
+ *    BUG-05a fix, unchanged for generic pages).
+ */
+export function findComposerFileInput(
+  composer: HTMLElement,
+  adapter?: SiteAdapter | undefined
+): HTMLInputElement | null {
+  let scope: ParentNode | null = null
+  if (adapter) {
+    const plate = adapter.composer().value
+    if (plate) {
+      const form = plate.closest('form')
+      scope = form ?? plate
+    }
+  }
+  if (!scope) scope = composer.closest('form')
+  if (!scope) return null
+  const inputs = Array.from(scope.querySelectorAll<HTMLInputElement>(A.composerFileInput))
+  return inputs.find((input) => !input.disabled) ?? null
 }
 
 /**
- * The composer's own attachment input (BUG-05a): the file input inside the
- * prompt's form. Picking the first `input[type=file]` on the page used to
- * target Google's Lens/image-search input.
+ * M39: adapter-composer containment — when the M7 adapter resolves a
+ * composer plate, the paste target must sit inside the plate or its form
+ * for the pipeline to own it; pastes elsewhere on the page are not the
+ * composer's business. Without an adapter every editable is eligible
+ * (generic pages, the M0.3 behavior).
  */
-function findComposerFileInput(inputTarget: HTMLElement): HTMLInputElement | null {
-  const form = inputTarget.closest('form')
-  if (!form) return null
-  const inputs = Array.from(form.querySelectorAll<HTMLInputElement>(A.composerFileInput))
-  return inputs.find((input) => !input.disabled) ?? null
+function isWithinComposer(target: HTMLElement, adapter: SiteAdapter | undefined): boolean {
+  if (!adapter) return true
+  const plate = adapter.composer().value
+  if (!plate) return true
+  if (plate.contains(target)) return true
+  const form = plate.closest('form')
+  return form !== null && form.contains(target)
 }
 
 function dispatchAttachmentChange(input: HTMLInputElement): void {
@@ -83,58 +170,70 @@ function dispatchAttachmentChange(input: HTMLInputElement): void {
   input.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
+/** Stage 1: assign `content` onto the composer's own file input (merged). */
+async function attachViaFileInput(
+  content: string,
+  composer: HTMLElement,
+  adapter: SiteAdapter | undefined,
+  notify: NotifyFn,
+  customFileName?: string
+): Promise<boolean> {
+  const input = findComposerFileInput(composer, adapter)
+  if (!input) return false
+  const fileName = customFileName ?? (await buildPasteFileName(content))
+  const file = new File([content], fileName, { type: 'text/plain' })
+  const dataTransfer = new DataTransfer()
+  dataTransfer.items.add(file)
+  // M39 (BUG-05b preserved): merge — keep attachments the user already added.
+  for (const existing of Array.from(input.files ?? [])) {
+    dataTransfer.items.add(existing)
+  }
+  try {
+    input.files = dataTransfer.files
+  } catch {
+    // The input refused the assignment (host hardening) — next route.
+    return false
+  }
+  dispatchAttachmentChange(input)
+  const attached = (input.files?.length ?? 0) > 0
+  if (attached) {
+    notify({ title: t`Attached file: ${fileName}`, kind: 'success' })
+  }
+  return attached
+}
+
 /**
- * Attach `content` as a text file (BUG-05). Returns whether an attachment
- * surface verifiably accepted the file:
- * - the composer's file input grew by one (existing files are MERGED, never
- *   replaced — BUG-05b), or
- * - the drag fallback was accepted (the drop listener `preventDefault`ed —
- *   BUG-05c: an unverified drop no longer reports success).
- * Callers must only `preventDefault` the paste when this returns true
- * (BUG-05d) — otherwise the paste flows into the composer as text and is
- * never lost.
+ * The M0.3 attach seam (file input → verified-prevented drop), now with
+ * M39 hash naming and adapter scoping. The palette's attach flow and the
+ * code-save surfaces call this; the never-lose-a-paste pipeline around
+ * them is `runPastePipeline`/`interceptLargePaste`.
  */
-export function uploadAsTextFile(
+export async function uploadAsTextFile(
   content: string,
   inputTarget: HTMLElement,
   notify: NotifyFn,
-  customFileName?: string
-): boolean {
-  const fileName = customFileName || buildAttachmentFileName()
-  const file = new File([content], fileName, { type: 'text/plain' })
+  customFileName?: string,
+  opts?: { adapter?: SiteAdapter | undefined }
+): Promise<boolean> {
+  const fileName = customFileName ?? (await buildPasteFileName(content))
+  if (await attachViaFileInput(content, inputTarget, opts?.adapter, notify, fileName)) {
+    return true
+  }
+  // M0.3 (BUG-05c preserved): a drop is a success only when it is accepted.
+  const dropped = dispatchSyntheticDrop(inputTarget, content, fileName)
+  if (dropped) {
+    notify({ title: t`Attached file: ${fileName}`, kind: 'success' })
+  }
+  return dropped
+}
 
+/** Stage 2: the synthetic drop — verified by chip evidence, not by hope. */
+function dispatchSyntheticDrop(composer: HTMLElement, content: string, fileName: string): boolean {
+  const file = new File([content], fileName, { type: 'text/plain' })
   const dataTransfer = new DataTransfer()
   dataTransfer.items.add(file)
-
-  const formattedLen = content.length.toLocaleString()
-  const composerInput = findComposerFileInput(inputTarget)
-
-  if (composerInput) {
-    const previous = composerInput.files?.length ?? 0
-    // Merge: keep attachments the user already added (BUG-05b).
-    for (const existing of Array.from(composerInput.files ?? [])) {
-      dataTransfer.items.add(existing)
-    }
-    try {
-      composerInput.files = dataTransfer.files
-    } catch {
-      return false
-    }
-    dispatchAttachmentChange(composerInput)
-    if ((composerInput.files?.length ?? 0) > previous) {
-      notify({ title: t`Attached file: ${fileName} (${formattedLen} chars)`, kind: 'success' })
-      return true
-    }
-    return false
-  }
-
-  const dropEvent = new DragEvent('drop', {
-    bubbles: true,
-    cancelable: true,
-    dataTransfer,
-  })
   for (const eventName of ['dragenter', 'dragover'] as const) {
-    inputTarget.dispatchEvent(
+    composer.dispatchEvent(
       new DragEvent(eventName, {
         bubbles: true,
         cancelable: true,
@@ -142,33 +241,246 @@ export function uploadAsTextFile(
       })
     )
   }
-  inputTarget.dispatchEvent(dropEvent)
-  if (dropEvent.defaultPrevented) {
-    notify({ title: t`Attached file: ${fileName} (${formattedLen} chars)`, kind: 'success' })
+  const dropEvent = new DragEvent('drop', {
+    bubbles: true,
+    cancelable: true,
+    dataTransfer,
+  })
+  composer.dispatchEvent(dropEvent)
+  return dropEvent.defaultPrevented
+}
+
+/**
+ * M39: "observe an attachment chip/count change within 1.5 s". A live
+ * MutationObserver watches the attachment chips; growth past the baseline
+ * verifies the drop. Self-disconnecting — never a poller. The ctor
+ * resolves from the global or the realm's window (the observer-hub port
+ * pattern); without either, the drop simply stays unverified and the
+ * insert restore keeps the text alive.
+ */
+function waitForChipEvidence(baseline: number, windowMs: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const realm = globalThis as unknown as { MutationObserver?: typeof MutationObserver }
+    const Ctor =
+      realm.MutationObserver ??
+      (globalThis.window as unknown as { MutationObserver?: typeof MutationObserver } | undefined)
+        ?.MutationObserver
+    if (!Ctor) {
+      resolve(false)
+      return
+    }
+    let settled = false
+    const finish = (verified: boolean): void => {
+      if (settled) return
+      settled = true
+      observer.disconnect()
+      window.clearTimeout(timer)
+      resolve(verified)
+    }
+    const chipCount = (): number => document.querySelectorAll(A.attachmentsList).length
+    const observer = new Ctor((() => {
+      if (chipCount() > baseline) finish(true)
+    }) as MutationCallback)
+    observer.observe(document.documentElement, { childList: true, subtree: true })
+    const timer = window.setTimeout(() => finish(false), windowMs)
+  })
+}
+
+/**
+ * Stage 3: insert the text at the composer's caret, chunk by chunk. The
+ * injected port overrides this for fault-injection tests.
+ */
+function defaultInsertAtCaret(composer: HTMLElement, text: string): boolean {
+  if (composer instanceof HTMLTextAreaElement || composer instanceof HTMLInputElement) {
+    const start = composer.selectionStart ?? composer.value.length
+    const end = composer.selectionEnd ?? start
+    composer.value = composer.value.slice(0, start) + text + composer.value.slice(end)
+    try {
+      composer.setSelectionRange(start + text.length, start + text.length)
+    } catch {
+      // Selection not settable on this control type — the text is in.
+    }
+    composer.dispatchEvent(new Event('input', { bubbles: true }))
+    return true
+  }
+  const doc = composer.ownerDocument
+  composer.focus()
+  const selection = window.getSelection()
+  if (typeof doc.execCommand === 'function') {
+    const ok = doc.execCommand('insertText', false, text)
+    if (ok) {
+      composer.dispatchEvent(new Event('input', { bubbles: true }))
+      return true
+    }
+  }
+  // Range fallback: park the caret at the end and drop a text node.
+  const range = doc.createRange?.()
+  if (range && selection) {
+    range.selectNodeContents(composer)
+    range.collapse(false)
+    selection.removeAllRanges()
+    selection.addRange(range)
+    const node = doc.createTextNode(text)
+    range.insertNode(node)
+    composer.dispatchEvent(new Event('input', { bubbles: true }))
     return true
   }
   return false
 }
 
+export interface PastePipelinePorts {
+  /** The chip-evidence window (tests shrink it; production: 1.5 s). */
+  verifyWindowMs?: number
+  /** Clipboard port override (tests); default: navigator.clipboard. */
+  writeClipboard?: (text: string) => Promise<boolean>
+  /** Insert port override (tests); default: the caret insertion above. */
+  insertAtCaret?: (composer: HTMLElement, text: string) => boolean
+}
+
+export interface PastePipelineOptions extends PastePipelinePorts {
+  adapter?: SiteAdapter | undefined
+}
+
+export type PasteVerdict = 'attached' | 'restored' | 'failed'
+
+export interface PastePipelineResult {
+  /** The route that produced the verdict (diagnostics-facing). */
+  route: PasteRoute
+  verdict: PasteVerdict
+}
+
 /**
- * The paste-interception decision (BUG-05d): called by content.ts BEFORE it
- * decides to `preventDefault`. `'attached'` means an attachment surface
- * verifiably accepted the text file (paste is prevented by the caller);
- * `'kept'` means nothing accepted it — the caller lets the paste through so
- * the user's text is never lost.
- *
- * M18 (milestones/M18.md): the pasted text is scanned with the
- * `secrets.scanMode` setting BEFORE it becomes a file. warn attaches with a
- * warning toast, redact attaches the redacted document, block refuses the
- * attach — the paste flows into the composer as text instead, so a secret
- * never becomes an outbound file and the paste itself is never lost.
+ * The M39 pipeline: try the canonical chain until one route VERIFIES.
+ * Every non-verified outcome keeps the text alive for the next route; the
+ * clipboard stage is the last resort and the caret insert is retried once
+ * after a clipboard refusal — "no test scenario loses user text".
  */
-export function interceptLargePaste(
+export async function runPastePipeline(
+  content: string,
+  composer: HTMLElement,
+  notify: NotifyFn,
+  opts?: PastePipelineOptions
+): Promise<PastePipelineResult> {
+  const insertAtCaret = opts?.insertAtCaret ?? defaultInsertAtCaret
+  const writeClipboard = opts?.writeClipboard ?? defaultWriteClipboard
+  const verifyWindowMs = opts?.verifyWindowMs ?? MAX_VERIFY_WAIT_MS
+
+  const chain = planPasteChain({
+    fileInputAvailable: findComposerFileInput(composer, opts?.adapter) !== null,
+    insertPossible: true,
+  })
+
+  for (const route of chain) {
+    if (route === 'file-input') {
+      if (await attachViaFileInput(content, composer, opts?.adapter, notify)) {
+        return { route, verdict: 'attached' }
+      }
+      continue
+    }
+    if (route === 'drop') {
+      const fileName = await buildPasteFileName(content)
+      const prevented = dispatchSyntheticDrop(composer, content, fileName)
+      if (!prevented) continue
+      // M39: the drop is only attached when attachment evidence appears
+      // within the window; otherwise the text is restored below.
+      const verified = await waitForChipEvidence(
+        document.querySelectorAll(A.attachmentsList).length,
+        verifyWindowMs
+      )
+      if (verified) {
+        notify({ title: t`Attached file: ${fileName}`, kind: 'success' })
+        return { route, verdict: 'attached' }
+      }
+      notify({ title: t`Attachment not confirmed — keeping the text`, kind: 'warning' })
+      continue
+    }
+    if (route === 'insert') {
+      if (insertChunked(composer, content, notify, insertAtCaret)) {
+        return { route, verdict: 'restored' }
+      }
+      continue
+    }
+    // clipboard — the last resort.
+    const copied = await writeClipboard(content)
+    if (copied) {
+      notify({
+        title: t`Paste copied to clipboard — the composer did not accept it`,
+        kind: 'warning',
+      })
+      return { route, verdict: 'restored' }
+    }
+    // Clipboard refused: one forced insert attempt (the caps were a
+    // preflight; the composer may have re-attached meanwhile).
+    if (insertChunked(composer, content, notify, insertAtCaret)) {
+      return { route: 'insert', verdict: 'restored' }
+    }
+    notify({
+      title: t`Paste could not be delivered — copy it again from the source`,
+      kind: 'error',
+    })
+    return { route, verdict: 'failed' }
+  }
+  return { route: 'clipboard', verdict: 'failed' }
+}
+
+async function defaultWriteClipboard(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    // Clipboard denied/unavailable — the forced insert retry follows.
+    return false
+  }
+}
+
+function insertChunked(
+  composer: HTMLElement,
+  content: string,
+  notify: NotifyFn,
+  insertAtCaret: (composer: HTMLElement, text: string) => boolean
+): boolean {
+  const plan = planChunkInsert(content)
+  let inserted = 0
+  for (const chunk of plan.chunks) {
+    if (!insertAtCaret(composer, chunk)) break
+    inserted += chunk.length
+  }
+  if (inserted === 0) return false
+  // M39: the chunked insert carries a warning — it is a degradation, not a
+  // silent one. Partial inserts restore what landed.
+  if (inserted < content.length) {
+    notify({ title: t`Large paste restored partially as text`, kind: 'warning' })
+  } else {
+    notify({ title: t`Large paste kept as text in the composer`, kind: 'warning' })
+  }
+  return true
+}
+
+/**
+ * The paste-interception decision (BUG-05d, M0.3 — refined by M39):
+ * `'attached'` means an attachment surface verifiably accepted the file;
+ * `'restored'` means the text was restored at the caret or copied to the
+ * clipboard; `'kept'` means the outbound scan refused the attach — the
+ * caller lets the paste flow through as text (a secret never becomes an
+ * outbound file).
+ */
+export async function interceptLargePaste(
   inputTarget: HTMLElement,
   pastedText: string,
-  notify: NotifyFn
-): 'attached' | 'kept' {
-  const decision = decideOutboundScan(pastedText, getSettingsSnapshot().secrets.scanMode)
+  notify: NotifyFn,
+  opts?: PastePipelineOptions
+): Promise<PasteVerdict | 'kept'> {
+  return interceptWithDecision(inputTarget, pastedText, notify, opts)
+}
+
+async function interceptWithDecision(
+  inputTarget: HTMLElement,
+  pastedText: string,
+  notify: NotifyFn,
+  opts?: PastePipelineOptions & { decision?: OutboundScanDecision }
+): Promise<PasteVerdict | 'kept'> {
+  const decision =
+    opts?.decision ?? decideOutboundScan(pastedText, getSettingsSnapshot().secrets.scanMode)
   if (!decision.proceed) {
     notify({
       title: t`Send blocked — possible secrets: ${findingsSummary(decision.findings)}`,
@@ -176,61 +488,50 @@ export function interceptLargePaste(
     })
     return 'kept'
   }
-  const attached = uploadAsTextFile(decision.content, inputTarget, notify)
-  if (!attached) {
-    // M33: the paste itself is never lost — the toast carries a Retry
-    // action that re-attempts the attachment (the composer still holds the
-    // text; the composer paste flows through).
-    notify({
-      title: t`Paste kept as text — attachment failed`,
-      kind: 'error',
-      actions: [
-        {
-          label: t`Retry`,
-          run: () => {
-            // uploadAsTextFile announces its own success; a second failure
-            // re-raises the kept-as-text error.
-            if (!uploadAsTextFile(decision.content, inputTarget, notify)) {
-              notify({ title: t`Paste kept as text — attachment failed`, kind: 'error' })
-            }
-          },
-        },
-      ],
-    })
-    return 'kept'
-  }
-  if (decision.findings.length > 0) {
+  const result = await runPastePipeline(decision.content, inputTarget, notify, opts)
+  if (result.verdict === 'attached' && decision.findings.length > 0) {
     notify({
       title: t`Possible secrets detected: ${findingsSummary(decision.findings)}`,
       kind: 'info',
     })
   }
-  return 'attached'
+  return result.verdict
 }
 
 /**
- * M6 (milestones/M6.md): the paste capability is a registered feature —
- * the init moved here from content.ts (M6 acceptance: "content.ts contains
- * no feature-specific logic") and returns a full Disposable.
+ * M6 (milestones/M6.md): the paste capability is a registered feature.
+ * M39: the init receives the whole FeatureContext — the adapter feeds the
+ * composer targeting, and the M18 scan decision runs synchronously BEFORE
+ * the paste is prevented (a blocked paste is never intercepted; an
+ * intercepted paste is always restored by the pipeline).
  */
-export function initPasteInterception(notify: NotifyFn): () => void {
-  // BUG-05d (M0.3): the paste is prevented only AFTER an attachment surface
-  // verifiably accepted the file. Otherwise the paste flows through and the
-  // user's text is never lost.
+export function initPasteInterception(ctx: FeatureContext): () => void {
+  const notify = ctx.ui.notify
   const onPaste = (e: ClipboardEvent): void => {
-    const promptInput = resolvePromptInput(e.target as HTMLElement | null)
+    const promptInput =
+      resolvePasteTarget(e, ctx.adapter) ?? resolvePromptInput(e.target as HTMLElement | null)
     if (!promptInput) return
     const pasted = e.clipboardData?.getData('text/plain') || ''
     if (!pasted) return
     // M4: the threshold is the `input.pasteThreshold` setting (default: the
     // historical MAX_SAFE_LENGTH = 8000) — read live on every paste.
     const threshold = getSettingsSnapshot().input.pasteThreshold
-    if (getProjectedInputLength(promptInput, pasted) > threshold) {
-      if (interceptLargePaste(promptInput, pasted, notify) === 'attached') {
-        e.preventDefault()
-        e.stopPropagation()
-      }
+    if (getProjectedInputLength(promptInput, pasted) <= threshold) return
+    // M18: the scan decision is sync — 'block' lets the paste flow through
+    // untouched, so a secret never becomes an outbound file.
+    const decision = decideOutboundScan(pasted, getSettingsSnapshot().secrets.scanMode)
+    if (!decision.proceed) {
+      notify({
+        title: t`Send blocked — possible secrets: ${findingsSummary(decision.findings)}`,
+        kind: 'error',
+      })
+      return
     }
+    // M39: preventDefault is safe from here — every pipeline route ends in
+    // a verified attachment, a caret restore or a clipboard copy.
+    e.preventDefault()
+    e.stopPropagation()
+    void interceptWithDecision(promptInput, pasted, notify, { adapter: ctx.adapter, decision })
   }
   document.addEventListener('paste', onPaste, true)
   return () => {
