@@ -108,6 +108,8 @@ const ENDPOINTS = {
   // M18: the allowlist route is v2-only (the legacy window stays frozen).
   'secrets.allow': { v1: '/v1/secrets/allow', legacy: null },
   'format.code': { v1: '/v1/format', legacy: '/format' },
+  // M51: the repair verification route is v2-only (new capability).
+  'repair.verify': { v1: '/v1/repair/verify', legacy: null },
 } as const
 
 type BridgeEndpoint = keyof typeof ENDPOINTS
@@ -222,6 +224,8 @@ const CAPABILITIES = [
   'fs.pack',
   'git.diff',
   'format.code',
+  // M51: parser-backed repair verification (the pill's verified-syntax badge).
+  'repair.verify',
   'bridge.health',
   // M18: the outbound secret-scan allowlist (attach dialog "never for this file").
   'secrets.allow',
@@ -301,6 +305,9 @@ const handlers: RpcHandlerMap = {
     postBridgeData('secrets.allow', { path, rules, justification, ttlDays }, 8000),
   'format.code': ({ code, lang, filename }: CatalogRequest<'format.code'>) =>
     postBridgeData('format.code', { code, lang, filename }, 9000),
+  // M51 (milestones/M51.md): the validity oracle's parser-backed verdict.
+  'repair.verify': ({ code, lang, check }: CatalogRequest<'repair.verify'>) =>
+    postBridgeData('repair.verify', { code, lang, check }, 4000),
   'bridge.health': () => ({ ok: true, version: PROTOCOL_VERSION, capabilities: CAPABILITIES }),
   /**
    * M4 (milestones/M4.md): the `settings.get/set` handlers deferred by the
