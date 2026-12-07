@@ -24,6 +24,7 @@
  *   left the schema in M10: the observer hub replaced repair polling, so
  *   the interval no longer exists to configure.)
  */
+import { comboToString, isReservedCombo, parseCombo } from '@vexel/core'
 
 export type TriggerMode = 'newline-slash' | 'anywhere' | 'off'
 export type PairingStatus = 'unpaired' | 'paired'
@@ -86,6 +87,15 @@ export interface VexelSettings {
   bridge: {
     pairingStatus: PairingStatus
   }
+  /** M37: the remappable global shortcuts (canonical combo strings). */
+  shortcuts: {
+    /** Scroll to the last user prompt (BUG-07 seam: guarded out of editables). */
+    scrollLastPrompt: string
+    /** Toggle the notification history drawer. */
+    notifyHistory: string
+    /** Toggle the keyboard shortcut cheat sheet. */
+    cheatSheet: string
+  }
   advanced: {
     debugLogging: boolean
   }
@@ -97,7 +107,7 @@ export interface SettingsField {
   /** Dotted leaf path, e.g. `input.pasteThreshold`. */
   path: string
   section: SettingsSection
-  kind: 'boolean' | 'number' | 'enum' | 'string'
+  kind: 'boolean' | 'number' | 'enum' | 'string' | 'shortcut'
   default: boolean | number | string
   min?: number
   max?: number
@@ -151,12 +161,25 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     recents: true,
   },
   bridge: { pairingStatus: 'unpaired' },
+  /**
+   * M37 (milestones/M37.md): the remappable global shortcuts. Values are
+   * canonical combo strings validated by @vexel/core's keymap (parse +
+   * text-editing reservation matrix + cross-binding conflicts). The
+   * palette-open navigation set is fixed UI semantics and intentionally not
+   * listed here (cheat-sheet only).
+   */
+  shortcuts: {
+    scrollLastPrompt: 'Alt+ArrowDown',
+    notifyHistory: 'Alt+N',
+    cheatSheet: 'Alt+/',
+  },
   advanced: { debugLogging: false },
 }
 
 const SECTION_ORDER: SettingsSection[] = [
   'general',
   'input',
+  'shortcuts',
   'context',
   'repair',
   'virtualization',
@@ -219,6 +242,33 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     options: ['newline-slash', 'anywhere', 'off'],
     description:
       'When triggers fire: newline-slash (BUG-19), anywhere (pre-0.3.1 rule), or off to disable.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'shortcuts.scrollLastPrompt',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Alt+ArrowDown',
+    description: 'Shortcut that scrolls to your last prompt (BUG-07: never fires while typing).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'shortcuts.notifyHistory',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Alt+N',
+    description: 'Shortcut that opens the notification history drawer.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'shortcuts.cheatSheet',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Alt+/',
+    description: 'Shortcut that opens the keyboard shortcut cheat sheet.',
     since: '0.4.0',
     stability: 'stable',
   },
@@ -445,6 +495,22 @@ export function validateSettings(raw: unknown): SettingsValidation<VexelSettings
     const value = getPath(raw, field.path)
     const issue = checkField(field, value)
     if (issue) issues.push(issue)
+  }
+  // M37: two remappable shortcuts may not share one combo (same context).
+  const combos = new Map<string, string>()
+  for (const field of SETTINGS_FIELDS.filter((f) => f.kind === 'shortcut')) {
+    const value = getPath(raw, field.path)
+    if (typeof value !== 'string' || parseCombo(value) === null) continue
+    const combo = comboToString(parseCombo(value, 'other')!)
+    const holder = combos.get(combo)
+    if (holder) {
+      issues.push({
+        path: field.path,
+        message: `${field.path} conflicts with ${holder} (${combo})`,
+      })
+    } else {
+      combos.set(combo, field.path)
+    }
   }
   if (issues.length > 0) return { ok: false, issues }
   return { ok: true, value: raw as unknown as VexelSettings }
@@ -705,6 +771,20 @@ function checkField(field: SettingsField, value: unknown): SettingsIssue | null 
         }
       }
       return null
+    case 'shortcut': {
+      // M37: canonical combo strings validated by the core keymap — parse
+      // failure and the text-editing reservation matrix both reject.
+      if (typeof value !== 'string' || parseCombo(value) === null) {
+        return { path, message: `${path} must be a shortcut like "Alt+ArrowDown"` }
+      }
+      if (isReservedCombo(parseCombo(value, 'other')!)) {
+        return {
+          path,
+          message: `${path} must not use plain keys or the Ctrl/Cmd browser layer`,
+        }
+      }
+      return null
+    }
     case 'string':
       // triggerCharacters: 1-2 punctuation characters, no whitespace/word
       // chars (BUG-19: typing ordinary text must never summon the palette).
