@@ -27,7 +27,7 @@ describe('dom-booster & native file-upload edge cases (linkedom)', () => {
     expect(getProjectedInputLength(prompt, 'x'.repeat(8000))).toBe(8006)
   })
 
-  it('injects virtualization CSS idempotently and attaches files via DragEvent or input[type="file"]', () => {
+  it('injects virtualization CSS idempotently and attaches files via DragEvent or input[type="file"]', async () => {
     initDomBooster()
     initDomBooster()
     expect(document.querySelectorAll('#vexel-fast-load-css').length).toBe(1)
@@ -70,7 +70,7 @@ describe('dom-booster & native file-upload edge cases (linkedom)', () => {
         (e as unknown as { dataTransfer?: { files?: File[] } }).dataTransfer?.files?.length || 0
       e.preventDefault()
     })
-    const attached = uploadAsTextFile(
+    const attached = await uploadAsTextFile(
       '# Pack\n',
       prompt,
       (input) => toasts.push(input.title),
