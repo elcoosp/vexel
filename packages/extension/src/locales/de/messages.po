@@ -8,17 +8,17 @@ msgstr ""
 "Language: de\n"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:312
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# Element} other {# Elemente}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:285
+#: src/features/palette/view.ts:297
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# Referenz — {skillTitle}} other {# Referenzen — {skillTitle}}}"
 
 #. placeholder {0}: parts.refCount
-#: src/features/palette/view-rows.ts:48
+#: src/features/palette/view-rows.ts:55
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, one {# Ref.} other {# Refs.}}"
 
@@ -28,12 +28,12 @@ msgid "{0} features degraded"
 msgstr "{0} Funktionen beeinträchtigt"
 
 #. placeholder {0}: parts.installs
-#: src/features/palette/view-rows.ts:50
+#: src/features/palette/view-rows.ts:57
 msgid "{0} installs"
 msgstr "{0} Installationen"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:272
+#: src/features/palette/view.ts:284
 msgid "{0} possible secrets"
 msgstr "{0} mögliche Geheimnisse"
 
@@ -45,11 +45,11 @@ msgstr "{count} Fehler"
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} Installationen"
 
-#: src/features/palette/view.ts:297
+#: src/features/palette/view.ts:309
 msgid "{localCount} local"
 msgstr "{localCount} lokal"
 
-#: src/features/palette/view.ts:296
+#: src/features/palette/view.ts:308
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} lokal • {remoteCount} auf skills.sh"
 
@@ -70,7 +70,7 @@ msgstr "{localCount} lokal • {remoteCount} auf skills.sh"
 #~ msgstr "{toastMsg} (kopiert)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:274
+#: src/features/palette/view.ts:286
 msgid "~{0} tok · {scan}"
 msgstr "~{0} Tok · {scan}"
 
@@ -79,12 +79,12 @@ msgstr "~{0} Tok · {scan}"
 #~ msgstr "✓ \"{doneName}\" installiert!"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:103
+#: src/features/palette/effects.ts:101
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" removed!"
 
 #. placeholder {0}: model.name
-#: src/features/palette/review.ts:52
+#: src/features/palette/review.ts:53
 msgid "✓ Skill \"{0}\" trusted and enabled"
 msgstr "✓ Skill \"{0}\" vertraut und aktiviert"
 
@@ -100,7 +100,7 @@ msgstr "✓ Skill \"{0}\" vertraut und aktiviert"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Füge zuerst eine Dateiendung hinzu (z. B. .{suggestedExt})"
 
-#: src/options.ts:39
+#: src/options.ts:41
 msgid "Advanced"
 msgstr "Erweitert"
 
@@ -112,7 +112,7 @@ msgstr "Alle Systeme normal"
 msgid "Already up to date."
 msgstr "Bereits auf dem neuesten Stand."
 
-#: src/options.ts:472
+#: src/options.ts:530
 msgid "Apply import"
 msgstr "Import anwenden"
 
@@ -136,6 +136,10 @@ msgstr "Dateien anhängen & ganze Ordner mit @ packen"
 msgid "Attach redacted"
 msgstr "Redigiert anhängen"
 
+#: src/features/cheat-sheet.ts:35
+msgid "Attach the selected entry"
+msgstr "Ausgewählten Eintrag anhängen"
+
 #: src/features/palette/chips-view.ts:59
 msgid "Attached context"
 msgstr "Angehängter Kontext"
@@ -145,7 +149,7 @@ msgstr "Angehängter Kontext"
 msgid "Attached file: {fileName} ({formattedLen} chars)"
 msgstr "Angehängte Datei: {fileName} ({formattedLen} Zeichen)"
 
-#: src/options.ts:120
+#: src/options.ts:178
 msgid "Auto"
 msgstr "Auto"
 
@@ -153,11 +157,11 @@ msgstr "Auto"
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
 
-#: src/options.ts:51
+#: src/options.ts:57
 msgid "Auto-format repaired code"
 msgstr "Reparierten Code automatisch formatieren"
 
-#: src/features/palette/view-rows.ts:184
+#: src/features/palette/view-rows.ts:219
 msgid "Available on skills.sh"
 msgstr "Verfügbar auf skills.sh"
 
@@ -169,11 +173,11 @@ msgstr "Zurück"
 msgid "Back to skills"
 msgstr "Zurück zu Skills"
 
-#: src/options.ts:38
+#: src/options.ts:40
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:429
+#: src/options.ts:487
 msgid "Bridge journal purged"
 msgstr "Bridge-Journal geleert"
 
@@ -182,7 +186,7 @@ msgstr "Bridge-Journal geleert"
 msgid "Bridge paired"
 msgstr "Bridge gekoppelt"
 
-#: src/options.ts:65
+#: src/options.ts:71
 msgid "Bridge pairing"
 msgstr "Bridge-Kopplung"
 
@@ -190,7 +194,7 @@ msgstr "Bridge-Kopplung"
 msgid "Bridge pairing expired — pair again"
 msgstr "Bridge-Kopplung abgelaufen — neu koppeln"
 
-#: src/options.ts:430
+#: src/options.ts:488
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge nicht erreichbar — Journal beibehalten"
 
@@ -202,7 +206,7 @@ msgstr "Bridge nicht erreichbar — starte ihn und versuche es erneut"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Bridge-Version: {bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:184
+#: src/features/palette/view-rows.ts:219
 msgid "Browse"
 msgstr "Durchsuchen"
 
@@ -210,12 +214,12 @@ msgstr "Durchsuchen"
 msgid "Built for effortless keyboard flow"
 msgstr "Entwickelt für mühelosen Tastatur-Workflow"
 
-#: src/options.ts:55
+#: src/options.ts:61
 #: src/popup.ts:270
 msgid "Cache answers on this device"
 msgstr "Antworten auf diesem Gerät speichern"
 
-#: src/options.ts:56
+#: src/options.ts:62
 msgid "Cached answers expire after (days)"
 msgstr "Cache-Antworten laufen ab nach (Tagen)"
 
@@ -232,10 +236,15 @@ msgstr "Letzter Austausch aus dem Cache ({0} Runden) • Lesen"
 #: src/features/code-save.ts:301
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:281
-#: src/options.ts:471
-#: src/options.ts:498
+#: src/options.ts:529
+#: src/options.ts:556
 msgid "Cancel"
 msgstr "Abbrechen"
+
+#: src/options.ts:109
+#: src/options.ts:140
+msgid "Change"
+msgstr "Ändern"
 
 #: src/features/skill-review.ts:299
 msgid "Check for updates"
@@ -250,15 +259,15 @@ msgstr "Syntax prüfen"
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "Bereinigter Thread in die Zwischenablage kopiert ({kb} KB)"
 
-#: src/features/palette/view-rows.ts:190
+#: src/features/palette/view-rows.ts:225
 msgid "Clear"
 msgstr "Leeren"
 
-#: src/options.ts:494
+#: src/options.ts:552
 msgid "Clear all Vexel data"
 msgstr "Alle Vexel-Daten löschen"
 
-#: src/options.ts:497
+#: src/options.ts:555
 msgid "Clear all Vexel data?"
 msgstr "Alle Vexel-Daten löschen?"
 
@@ -267,16 +276,16 @@ msgstr "Alle Vexel-Daten löschen?"
 msgid "Clear cached threads"
 msgstr "Zwischengespeicherte Verläufe löschen"
 
-#: src/options.ts:501
+#: src/options.ts:559
 msgid "Clear everything"
 msgstr "Alles löschen"
 
-#: src/features/palette/view.ts:132
+#: src/features/palette/view.ts:133
 msgid "Clear search"
 msgstr "Suche löschen"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:431
+#: src/options.ts:489
 msgid "Cleared {0} storage entries"
 msgstr "{0} Storage-Einträge gelöscht"
 
@@ -285,7 +294,7 @@ msgstr "{0} Storage-Einträge gelöscht"
 msgid "Cleared ✓"
 msgstr "Gelöscht ✓"
 
-#: src/features/palette/view-rows.ts:71
+#: src/features/palette/view-rows.ts:82
 msgid "Click again to delete permanently"
 msgstr "Erneut klicken zum endgültigen Löschen"
 
@@ -293,21 +302,26 @@ msgstr "Erneut klicken zum endgültigen Löschen"
 msgid "Clipboard write blocked"
 msgstr "Schreiben in Zwischenablage blockiert"
 
-#: src/features/notify.ts:287
+#: src/features/cheat-sheet.ts:122
+#: src/features/notify.ts:284
 #: src/features/skill-review.ts:324
 msgid "Close"
 msgstr "Schließen"
 
-#: src/options.ts:50
+#: src/features/cheat-sheet.ts:30
+msgid "Close the palette"
+msgstr "Palette schließen"
+
+#: src/options.ts:56
 msgid "Code repair"
 msgstr "Code-Reparatur"
 
-#: src/options.ts:59
+#: src/options.ts:65
 #: src/popup.ts:334
 msgid "Command palette"
 msgstr "Befehlspalette"
 
-#: src/features/palette/view-rows.ts:78
+#: src/features/palette/view-rows.ts:89
 msgid "Confirm?"
 msgstr "Bestätigen?"
 
@@ -328,7 +342,7 @@ msgid "Connect any local folder directly in Chrome—no terminal or background s
 msgstr "Verbinde jeden lokalen Ordner direkt in Chrome — ohne Terminal oder Hintergrundserver. Packe Codebasen oder speichere KI-Codeblöcke direkt auf der Festplatte."
 
 #. placeholder {0}: h.name
-#: src/features/palette/effects.ts:376
+#: src/features/palette/effects.ts:393
 msgid "Connected folder: {0}"
 msgstr "Verbundener Ordner: {0}"
 
@@ -349,11 +363,11 @@ msgstr "Verbunden: {0} — du kannst dieses Fenster schließen."
 msgid "Connected: {connectedFolderName} (click to switch)"
 msgstr "Verbunden: {connectedFolderName} (klicken zum Wechseln)"
 
-#: src/options.ts:33
+#: src/options.ts:35
 msgid "Context"
 msgstr "Kontext"
 
-#: src/options.ts:49
+#: src/options.ts:55
 msgid "Context token budget"
 msgstr "Token-Budget für Kontext"
 
@@ -403,14 +417,14 @@ msgstr "Bereinigten Markdown-Thread in Zwischenablage kopieren"
 msgid "Copy diagnostics"
 msgstr "Diagnose kopieren"
 
-#: src/features/palette/effects.ts:197
-#: src/features/palette/effects.ts:202
-#: src/features/palette/effects.ts:214
-#: src/features/palette/effects.ts:238
+#: src/features/palette/effects.ts:196
+#: src/features/palette/effects.ts:201
+#: src/features/palette/effects.ts:213
+#: src/features/palette/effects.ts:237
 msgid "Could not load skill content"
 msgstr "Skill-Inhalt konnte nicht geladen werden"
 
-#: src/options.ts:66
+#: src/options.ts:72
 msgid "Debug logging"
 msgstr "Debug-Protokollierung"
 
@@ -422,7 +436,7 @@ msgstr "Pragmatische, skalierbare Systemarchitektur mit klaren Kompromissen und 
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
 msgstr "Reparatur-Debug-Paket herunterladen (Metadaten + Vorher/Nachher-HTML)"
 
-#: src/features/palette/view-rows.ts:308
+#: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
 msgstr "Leerer Ordner oder keine passenden Dateien."
 
@@ -430,7 +444,7 @@ msgstr "Leerer Ordner oder keine passenden Dateien."
 msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 msgstr "Jede Aktion bleibt im Hintergrund, bis zu der exakten Millisekunde, in der du sie brauchst."
 
-#: src/options.ts:455
+#: src/options.ts:513
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Jede anpassbare Vexel-Funktion, mit Standard nur einen Klick entfernt."
 
@@ -448,7 +462,7 @@ msgstr "Export blockiert — mögliche Geheimnisse: {0}"
 msgid "Export redacted: {0}"
 msgstr "Export redigiert: {0}"
 
-#: src/options.ts:466
+#: src/options.ts:524
 msgid "Export settings"
 msgstr "Einstellungen exportieren"
 
@@ -461,7 +475,7 @@ msgstr "Einstellungen exportieren"
 msgid "Failed to write file"
 msgstr "Datei konnte nicht geschrieben werden"
 
-#: src/options.ts:37
+#: src/options.ts:39
 #: src/popup.ts:345
 msgid "Features"
 msgstr "Funktionen"
@@ -474,7 +488,7 @@ msgstr "Funktionen"
 #~ msgid "Fetching {instName} (pinned commit)..."
 #~ msgstr "{instName} (fester Commit) wird geladen…"
 
-#: src/features/palette/effects.ts:112
+#: src/features/palette/effects.ts:110
 msgid "Fetching {name} ({repo})..."
 msgstr "Rufe {name} ({repo}) ab…"
 
@@ -492,19 +506,19 @@ msgstr "Dateien"
 msgid "Files ({0})"
 msgstr "Dateien ({0})"
 
-#: src/features/palette/view.ts:189
+#: src/features/palette/view.ts:194
 msgid "Filter references..."
 msgstr "Referenzen filtern…"
 
-#: src/features/palette/view.ts:192
+#: src/features/palette/view.ts:197
 msgid "Filter skills..."
 msgstr "Skills filtern..."
 
-#: src/features/palette/view.ts:191
+#: src/features/palette/view.ts:196
 msgid "Filter this folder or search files..."
 msgstr "Diesen Ordner filtern oder Dateien suchen..."
 
-#: src/options.ts:63
+#: src/options.ts:69
 #: src/popup.ts:338
 msgid "First-run onboarding"
 msgstr "Erstes-Onboarding"
@@ -529,7 +543,7 @@ msgstr "Bridge vergessen"
 msgid "Forgotten ✓"
 msgstr "Vergessen ✓"
 
-#: src/options.ts:31
+#: src/options.ts:32
 msgid "General"
 msgstr "Allgemein"
 
@@ -537,16 +551,20 @@ msgstr "Allgemein"
 msgid "Generate high-signal unit and integration tests covering happy paths, boundaries, and failures."
 msgstr "Aussagekräftige Unit- und Integrationstests für Normalfälle, Grenzfälle und Fehler generieren."
 
+#: src/features/cheat-sheet.ts:34
+msgid "Go to the parent folder"
+msgstr "Zum übergeordneten Ordner wechseln"
+
 #: src/features/onboarding.ts:259
 msgid "Hover any code block to write"
 msgstr "Über einen Codeblock fahren zum Speichern"
 
-#: src/options.ts:463
-#: src/options.ts:470
+#: src/options.ts:521
+#: src/options.ts:528
 msgid "Import settings"
 msgstr "Einstellungen importieren"
 
-#: src/features/palette/view-rows.ts:55
+#: src/features/palette/view-rows.ts:62
 msgid "Inject staged + unstaged repository changes"
 msgstr "Bereitgestellte & unbereitgestellte Repository-Änderungen einfügen"
 
@@ -554,7 +572,7 @@ msgstr "Bereitgestellte & unbereitgestellte Repository-Änderungen einfügen"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "Fügt eine Senior-Code-Review-Checkliste ein: Grenzfälle, asynchrone Race Conditions, Sicherheit & minimale Patches."
 
-#: src/options.ts:32
+#: src/options.ts:33
 msgid "Input"
 msgstr "Eingabe"
 
@@ -562,16 +580,16 @@ msgstr "Eingabe"
 msgid "Insert prompt skill"
 msgstr "Prompt-Skill einfügen"
 
-#: src/features/palette/view-rows.ts:100
+#: src/features/palette/view-rows.ts:113
 msgid "Install"
 msgstr "Installieren"
 
-#: src/features/palette/effects.ts:121
-#: src/features/palette/effects.ts:122
+#: src/features/palette/effects.ts:119
+#: src/features/palette/effects.ts:120
 msgid "install error"
 msgstr "Installationsfehler"
 
-#: src/features/palette/effects.ts:123
+#: src/features/palette/effects.ts:121
 msgid "Install failed: {errMsg}"
 msgstr "Installation fehlgeschlagen: {errMsg}"
 
@@ -583,7 +601,7 @@ msgstr "Installation fehlgeschlagen: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "Installiere {instName} über npx..."
 
-#: src/options.ts:62
+#: src/options.ts:68
 #: src/popup.ts:337
 msgid "Instant preview cache"
 msgstr "Sofortige Vorschau (Cache)"
@@ -592,7 +610,7 @@ msgstr "Sofortige Vorschau (Cache)"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Interaktive Einführungstour & Einrichtung des lokalen Ordners"
 
-#: src/options.ts:258
+#: src/options.ts:316
 msgid "Invalid JSON — nothing applied"
 msgstr "Ungültiges JSON — nichts angewendet"
 
@@ -617,11 +635,16 @@ msgstr "Behalten"
 msgid "Keep current file"
 msgstr "Aktuelle Datei behalten"
 
-#: src/options.ts:43
+#: src/features/cheat-sheet.ts:87
+#: src/features/cheat-sheet.ts:89
+msgid "Keyboard shortcuts"
+msgstr "Tastenkürzel"
+
+#: src/options.ts:45
 msgid "Language"
 msgstr "Sprache"
 
-#: src/options.ts:45
+#: src/options.ts:47
 msgid "Large paste threshold"
 msgstr "Schwellenwert für große Einfügungen"
 
@@ -639,15 +662,15 @@ msgstr "Altes Token gekoppelt — zum Aktualisieren neu koppeln"
 msgid "line {0}:{1}"
 msgstr "Zeile {0}:{1}"
 
-#: src/features/palette/view-rows.ts:304
+#: src/features/palette/view-rows.ts:343
 msgid "Loading files..."
 msgstr "Dateien werden geladen..."
 
-#: src/features/palette/view-rows.ts:304
+#: src/features/palette/view-rows.ts:343
 msgid "Loading skills..."
 msgstr "Skills werden geladen..."
 
-#: src/features/palette/view-rows.ts:97
+#: src/features/palette/view-rows.ts:108
 msgid "Loading..."
 msgstr "Wird geladen..."
 
@@ -667,11 +690,19 @@ msgstr "Lokaler Ordner verbunden"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "Stellt Datenfluss, Zustandsgrenzen und Engpässe in klaren, strukturierten Diagrammen dar."
 
-#: src/features/palette/view.ts:162
+#: src/features/cheat-sheet.ts:31
+msgid "Move the selection down"
+msgstr "Auswahl nach unten bewegen"
+
+#: src/features/cheat-sheet.ts:32
+msgid "Move the selection up"
+msgstr "Auswahl nach oben bewegen"
+
+#: src/features/palette/view.ts:163
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Navigieren: Pfeile | Einfügen: Enter | Übergeordnet: links"
 
-#: src/features/palette/view.ts:161
+#: src/features/palette/view.ts:162
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Navigation: Pfeile | Auswählen: Leertaste | Anfügen: Enter | Packen: Umschalt+Enter"
 
@@ -691,7 +722,7 @@ msgstr "Neuer Ordner beim Speichern"
 msgid "Next error"
 msgstr "Nächster Fehler"
 
-#: src/options.ts:276
+#: src/options.ts:334
 msgid "No changes"
 msgstr "Keine Änderungen"
 
@@ -700,30 +731,34 @@ msgstr "Keine Änderungen"
 msgid "No conversation turns found"
 msgstr "Keine Gesprächsrunden gefunden"
 
-#: src/features/palette/effects.ts:322
+#: src/features/palette/effects.ts:336
 msgid "No git repository found here"
 msgstr "Hier wurde kein Git-Repository gefunden"
 
-#: src/features/palette/view-rows.ts:316
+#: src/features/palette/view-rows.ts:361
 msgid "No matching references."
 msgstr "Keine passenden Referenzen."
 
-#: src/features/palette/view-rows.ts:312
+#: src/features/palette/view-rows.ts:357
 msgid "No matching skills."
 msgstr "Keine passenden Skills."
 
-#: src/features/notify.ts:298
+#: src/features/notify.ts:295
 #: src/popup.ts:89
 #: src/popup.ts:95
 msgid "No notifications yet"
 msgstr "Noch keine Benachrichtigungen"
 
-#: src/features/palette/view.ts:273
+#: src/features/palette/view.ts:285
 msgid "No secrets detected"
 msgstr "Keine Geheimnisse erkannt"
 
-#: src/features/notify.ts:277
-#: src/features/notify.ts:283
+#: src/options.ts:52
+msgid "Notification history"
+msgstr "Benachrichtigungsverlauf"
+
+#: src/features/notify.ts:274
+#: src/features/notify.ts:280
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
@@ -732,13 +767,21 @@ msgstr "Benachrichtigungen"
 #~ msgid "npx error"
 #~ msgstr "npx-Fehler"
 
+#: src/features/cheat-sheet.ts:40
+msgid "On the page (never while typing)"
+msgstr "Auf der Seite (nie während der Eingabe)"
+
 #: src/popup.ts:253
 msgid "Open Google AI Mode"
 msgstr "Google AI Mode öffnen"
 
-#: src/features/palette/view-rows.ts:298
+#: src/features/palette/view-rows.ts:334
 msgid "Open Local Folder"
 msgstr "Lokalen Ordner öffnen"
+
+#: src/features/cheat-sheet.ts:28
+msgid "Open the notification history drawer"
+msgstr "Benachrichtigungsverlauf öffnen"
 
 #: src/features/builtin-skills.ts:89
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
@@ -751,23 +794,23 @@ msgstr "Langsame SQL-Abfragen, zusammengesetzte Indizes und Ausführungspläne o
 msgid "Overwrite"
 msgstr "Überschreiben"
 
-#: src/features/palette/view-rows.ts:114
+#: src/features/palette/view-rows.ts:128
 msgid "Pack"
 msgstr "Packen"
 
-#: src/features/palette/effects.ts:295
+#: src/features/palette/effects.ts:304
 msgid "Packed"
 msgstr "Gepackt"
 
-#: src/features/palette/effects.ts:326
+#: src/features/palette/effects.ts:340
 msgid "Packed Git diff (~"
 msgstr "Git-Diff gepackt (~"
 
-#: src/features/palette/effects.ts:281
+#: src/features/palette/effects.ts:290
 msgid "Packing {dirName}/..."
 msgstr "Packe {dirName}/..."
 
-#: src/features/palette/effects.ts:314
+#: src/features/palette/effects.ts:328
 msgid "Packing Git diff..."
 msgstr "Packe Git-Diff..."
 
@@ -775,7 +818,7 @@ msgstr "Packe Git-Diff..."
 msgid "Pair"
 msgstr "Koppeln"
 
-#: src/features/palette/view-rows.ts:295
+#: src/features/palette/view-rows.ts:331
 msgid "Pair bridge"
 msgstr "Bridge koppeln"
 
@@ -783,7 +826,7 @@ msgstr "Bridge koppeln"
 msgid "Paired ✓"
 msgstr "Gekoppelt ✓"
 
-#: src/options.ts:58
+#: src/options.ts:64
 #: src/popup.ts:333
 msgid "Paste interception"
 msgstr "Einfügen abfangen"
@@ -806,7 +849,7 @@ msgstr "Ordner auswählen"
 msgid "Pinned"
 msgstr "Angeheftet"
 
-#: src/options.ts:183
+#: src/options.ts:241
 msgid "Pinned by policy"
 msgstr "Durch Richtlinie festgelegt"
 
@@ -816,15 +859,23 @@ msgstr "Mögliche Geheimnisse erkannt"
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:204
-#: src/features/palette/outbound-guard.ts:62
+#: src/features/palette/outbound-guard.ts:61
 msgid "Possible secrets detected: {0}"
 msgstr "Mögliche Geheimnisse erkannt: {0}"
+
+#: src/options.ts:117
+msgid "Press keys…"
+msgstr "Tasten drücken…"
+
+#: src/features/cheat-sheet.ts:33
+msgid "Preview the selected file"
+msgstr "Ausgewählte Datei ansehen"
 
 #: src/features/code-repair.ts:1297
 msgid "Previous error"
 msgstr "Vorheriger Fehler"
 
-#: src/options.ts:36
+#: src/options.ts:38
 msgid "Privacy"
 msgstr "Privatsphäre"
 
@@ -832,7 +883,7 @@ msgstr "Privatsphäre"
 #~ msgid "quarantine"
 #~ msgstr "Quarantäne"
 
-#: src/features/palette/view-rows.ts:156
+#: src/features/palette/view-rows.ts:195
 msgid "Quarantined — select to review"
 msgstr "In Quarantäne — zur Prüfung auswählen"
 
@@ -848,7 +899,7 @@ msgstr "Zusammengesetzt und mit {engineLabel} ({durationMs} ms) geprüft"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Aus geteilten Blöcken zusammengesetzt (keine native Syntaxprüfung verfügbar)"
 
-#: src/options.ts:64
+#: src/options.ts:70
 #: src/popup.ts:339
 msgid "Recent files cache"
 msgstr "Cache der zuletzt verwendeten Dateien"
@@ -857,18 +908,18 @@ msgstr "Cache der zuletzt verwendeten Dateien"
 msgid "Recent:"
 msgstr "Zuletzt:"
 
-#: src/features/palette/view-rows.ts:184
+#: src/features/palette/view-rows.ts:219
 msgid "Recently Used"
 msgstr "Zuletzt verwendet"
 
-#: src/features/palette/view-rows.ts:113
+#: src/features/palette/view-rows.ts:127
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Nicht von Git ignorierte Dateien rekursiv in den Kontext packen"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:84
-#: src/features/palette/effects.ts:242
+#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:241
 msgid "Reference \"{0}\" added"
 msgstr "Referenz \"{0}\" hinzugefügt"
 
@@ -880,17 +931,21 @@ msgstr "Referenz \"{0}\" hinzugefügt"
 msgid "Reject & remove"
 msgstr "Ablehnen & entfernen"
 
+#: src/features/cheat-sheet.ts:92
+msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
+msgstr "Seitenkürzel auf der Einstellungsseite ändern; das Tastenkürzel des Browsers verwalten Sie auf der Erweiterungsseite."
+
 #. placeholder {0}: chip.label
 #: src/features/palette/chips-view.ts:70
 msgid "Remove {0} from attached context"
 msgstr "{0} aus dem angehängten Kontext entfernen"
 
-#: src/features/palette/effects.ts:98
-#: src/features/palette/effects.ts:99
+#: src/features/palette/effects.ts:96
+#: src/features/palette/effects.ts:97
 msgid "remove error"
 msgstr "Entfernungsfehler"
 
-#: src/features/palette/effects.ts:100
+#: src/features/palette/effects.ts:98
 msgid "Remove failed: {errMsg}"
 msgstr "Entfernen fehlgeschlagen: {errMsg}"
 
@@ -898,15 +953,15 @@ msgstr "Entfernen fehlgeschlagen: {errMsg}"
 #~ msgid "Removing {removingName}..."
 #~ msgstr "Entferne {removingName}..."
 
-#: src/features/palette/view-rows.ts:76
+#: src/features/palette/view-rows.ts:87
 msgid "Removing..."
 msgstr "Wird entfernt..."
 
-#: src/options.ts:34
+#: src/options.ts:36
 msgid "Repair"
 msgstr "Reparatur"
 
-#: src/options.ts:52
+#: src/options.ts:58
 msgid "Repair scan interval (ms)"
 msgstr "Reparatur-Scan-Intervall (ms)"
 
@@ -919,25 +974,25 @@ msgstr "Repariert"
 msgid "Report a bug"
 msgstr "Fehler melden"
 
-#: src/options.ts:191
+#: src/options.ts:249
 msgid "Reset"
 msgstr "Zurücksetzen"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:192
+#: src/options.ts:250
 msgid "Reset {0} to its default"
 msgstr "{0} auf den Standard zurücksetzen"
 
-#: src/options.ts:467
+#: src/options.ts:525
 msgid "Reset all"
 msgstr "Alle zurücksetzen"
 
-#: src/options.ts:48
+#: src/options.ts:54
 msgid "Respect ignore rules"
 msgstr "Ignore-Regeln beachten"
 
 #: src/features/file-upload.ts:189
-#: src/features/palette/view-rows.ts:294
+#: src/features/palette/view-rows.ts:330
 msgid "Retry"
 msgstr "Wiederholen"
 
@@ -945,7 +1000,7 @@ msgstr "Wiederholen"
 msgid "Reverted {relPath}"
 msgstr "{relPath} zurückgesetzt"
 
-#: src/features/palette/review.ts:46
+#: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "Prüfung fehlgeschlagen"
 
@@ -964,7 +1019,7 @@ msgstr "Speichern"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Codeblock über Vexel Bridge in lokale Datei speichern"
 
-#: src/options.ts:60
+#: src/options.ts:66
 #: src/popup.ts:335
 msgid "Save code to file"
 msgstr "Code in Datei speichern"
@@ -981,8 +1036,8 @@ msgstr "Speichern durch die Workspace-Richtlinie verweigert: {0}"
 msgid "Save to file"
 msgstr "In Datei speichern"
 
-#: src/options.ts:156
-#: src/options.ts:481
+#: src/options.ts:214
+#: src/options.ts:539
 msgid "Saved"
 msgstr "Gespeichert"
 
@@ -1016,21 +1071,29 @@ msgstr "Lokal gespeichert: {relPath} ({localBytes} B)"
 msgid "Saving..."
 msgstr "Wird gespeichert..."
 
+#: src/options.ts:51
+msgid "Scroll to last prompt"
+msgstr "Zum letzten Prompt springen"
+
+#: src/features/cheat-sheet.ts:27
+msgid "Scroll to your last prompt"
+msgstr "Zu deinem letzten Prompt springen"
+
 #: src/features/palette/view.ts:126
 msgid "Search a skill or file..."
 msgstr "Skill oder Datei suchen..."
 
-#: src/options.ts:460
+#: src/options.ts:518
 msgid "Search settings"
 msgstr "Einstellungen durchsuchen"
 
-#: src/features/palette/view-rows.ts:178
+#: src/features/palette/view-rows.ts:213
 msgid "Searching skills.sh..."
 msgstr "Suche auf skills.sh..."
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:174
-#: src/features/palette/outbound-guard.ts:55
+#: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "Senden blockiert — mögliche Geheimnisse: {0}"
 
@@ -1038,13 +1101,25 @@ msgstr "Senden blockiert — mögliche Geheimnisse: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Senior-Code-Review mit Fokus auf Bugs, Sicherheits-Grenzfälle, Race Conditions und Wartbarkeit."
 
-#: src/options.ts:322
+#: src/options.ts:380
 msgid "Settings exported"
 msgstr "Einstellungen exportiert"
 
-#: src/options.ts:309
+#: src/options.ts:367
 msgid "Settings imported"
 msgstr "Einstellungen importiert"
+
+#: src/options.ts:53
+msgid "Shortcut cheat sheet"
+msgstr "Tastenkürzel-Übersicht"
+
+#: src/options.ts:34
+msgid "Shortcuts"
+msgstr "Tastenkürzel"
+
+#: src/features/cheat-sheet.ts:29
+msgid "Show this cheat sheet"
+msgstr "Diese Übersicht anzeigen"
 
 #: src/features/builtin-skills.ts:63
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
@@ -1052,8 +1127,8 @@ msgstr "Komplexe Funktionen vereinfachen, toten Code entfernen und Typsicherheit
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:83
-#: src/features/palette/effects.ts:205
+#: src/features/palette/effects.ts:81
+#: src/features/palette/effects.ts:204
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" added"
 
@@ -1063,7 +1138,7 @@ msgstr "Skill \"{0}\" added"
 #~ msgstr "Skill \"{0}\" installiert"
 
 #. placeholder {0}: model.name
-#: src/features/palette/review.ts:53
+#: src/features/palette/review.ts:54
 msgid "Skill \"{0}\" rejected and moved to trash"
 msgstr "Skill \"{0}\" abgelehnt und in den Papierkorb verschoben"
 
@@ -1076,11 +1151,11 @@ msgstr "Skill \"{0}\" abgelehnt und in den Papierkorb verschoben"
 #~ msgid "Skill \"{doneName}\" installed — review it to enable"
 #~ msgstr "Skill \"{doneName}\" installiert — zum Aktivieren prüfen"
 
-#: src/features/palette/effects.ts:126
+#: src/features/palette/effects.ts:124
 msgid "Skill \"{name}\" installed"
 msgstr "Skill \"{name}\" installed"
 
-#: src/features/palette/effects.ts:127
+#: src/features/palette/effects.ts:125
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
@@ -1102,7 +1177,7 @@ msgstr "Überspringen"
 msgid "Skip turn navigation"
 msgstr "Turnenavigation überspringen"
 
-#: src/features/palette/view-rows.ts:290
+#: src/features/palette/view-rows.ts:325
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
@@ -1126,11 +1201,11 @@ msgstr "Schritt 2 von 3 · Serverloser Workspace"
 msgid "Step 3 of 3 · Flow & Speed"
 msgstr "Schritt 3 von 3 · Flow & Geschwindigkeit"
 
-#: src/options.ts:349
+#: src/options.ts:407
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Storage nicht verfügbar — nichts gelöscht"
 
-#: src/features/palette/view-rows.ts:229
+#: src/features/palette/view-rows.ts:264
 msgid "Switch folder"
 msgstr "Ordner wechseln"
 
@@ -1142,7 +1217,7 @@ msgstr "Syntaxproblem vom nativen Formatierer erkannt"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "Systematische Ursachenanalyse aus Stack-Traces, Logs und Code ohne Raten."
 
-#: src/options.ts:44
+#: src/options.ts:46
 msgid "Theme"
 msgstr "Design"
 
@@ -1150,24 +1225,28 @@ msgstr "Design"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Dieser Browser hat keine File-System-Access-API — nutze stattdessen die gekoppelte Bridge."
 
-#: src/options.ts:506
+#: src/options.ts:564
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Dies entfernt dauerhaft jeden Vexel-Storage-Eintrag, den verschlüsselten Antwort-Cache samt Schlüssel, die Anmeldeinformation des verbundenen Ordners, zwischengespeicherte Dateien und den Bridge-Pairing-Schlüssel auf diesem Gerät. Einstellungen kehren zu den Standards zurück. Dies kann nicht rückgängig gemacht werden."
 
-#: src/options.ts:61
+#: src/options.ts:67
 #: src/popup.ts:336
 msgid "Thread export & TOC"
 msgstr "Thread-Export & Inhaltsverzeichnis"
+
+#: src/features/cheat-sheet.ts:36
+msgid "Toggle multi-select on the selected rows"
+msgstr "Mehrauswahl der gewählten Zeilen umschalten"
 
 #: src/popup.ts:531
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Zu viele Versuche — erzeuge einen neuen Code auf dem Bridge"
 
-#: src/options.ts:46
+#: src/options.ts:48
 msgid "Trigger characters"
 msgstr "Auslösezeichen"
 
-#: src/options.ts:47
+#: src/options.ts:49
 msgid "Trigger mode"
 msgstr "Auslösemodus"
 
@@ -1183,7 +1262,7 @@ msgstr "Vertraut — von dir auf diesem Gerät geprüft."
 msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 msgstr "Verwandle wiederkehrende Entwickler-Prompts in Slash-Befehle mit einem Tastendruck — sofort einsatzbereit ohne Einrichtung."
 
-#: src/options.ts:54
+#: src/options.ts:60
 msgid "Turns to keep rendered"
 msgstr "Gerendert behaltene Antworten"
 
@@ -1195,7 +1274,7 @@ msgstr "Tippe @ in Google AI Mode für einen lokalen Ordner oder starte die opti
 msgid "Type / anywhere to summon reusable skills"
 msgstr "Tippe überall /, um wiederverwendbare Skills aufzurufen"
 
-#: src/features/palette/effects.ts:289
+#: src/features/palette/effects.ts:298
 msgid "Unable to pack folder"
 msgstr "Ordner konnte nicht gepackt werden"
 
@@ -1216,7 +1295,7 @@ msgstr "Rückgängig"
 msgid "Undo failed"
 msgstr "Rückgängig machen fehlgeschlagen"
 
-#: src/features/palette/view-rows.ts:72
+#: src/features/palette/view-rows.ts:83
 msgid "Uninstall skill"
 msgstr "Skill deinstallieren"
 
@@ -1229,7 +1308,7 @@ msgstr "Update-Diff (festgelegt → aktuell)"
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — Ordner verbinden"
 
-#: src/features/palette/dock.ts:43
+#: src/features/palette/dock.ts:46
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — Skills (/) & Dateien (@)"
 
@@ -1237,7 +1316,7 @@ msgstr "Vexel — Skills (/) & Dateien (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel liest Dateien, die du anhängst, und schreibt Dateien, die du speicherst — nur innerhalb des Ordners, den du hier auswählst. Der Ordner wird von der Erweiterung selbst gemerkt, niemals von der Webseite."
 
-#: src/options.ts:450
+#: src/options.ts:508
 msgid "Vexel settings"
 msgstr "Vexel-Einstellungen"
 
@@ -1249,11 +1328,11 @@ msgstr "Vexel wurde aktualisiert – lade die Seite neu, um es wieder zu aktivie
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel: {message}"
 
-#: src/options.ts:35
+#: src/options.ts:37
 msgid "Virtualization"
 msgstr "Virtualisierung"
 
-#: src/options.ts:53
+#: src/options.ts:59
 msgid "Virtualize long threads"
 msgstr "Lange Unterhaltungen virtualisieren"
 
@@ -1271,6 +1350,10 @@ msgstr "Warnungen ({0})"
 #: src/features/onboarding.ts:82
 msgid "Welcome to Vexel"
 msgstr "Willkommen bei Vexel"
+
+#: src/features/cheat-sheet.ts:41
+msgid "While the palette is open"
+msgstr "Bei geöffneter Palette"
 
 #: src/popup.ts:109
 #~ msgid "Workspace root: {bridgeRoot}"
