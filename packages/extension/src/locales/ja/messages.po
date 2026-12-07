@@ -66,6 +66,26 @@ msgstr "機密情報の可能性 {0} 件"
 msgid "{count} errors"
 msgstr "{count} 件のエラー"
 
+#: src/features/intake-drop.ts:497
+msgid "{first} and {extra} more did not fit the token budget"
+msgstr "{first} と {extra} 件はトークン予算に収まりません"
+
+#: src/features/intake-drop.ts:499
+msgid "{first} and {extra} more: archives are not attached by default"
+msgstr "{first} と {extra} 件: アーカイブは既定では添付されません"
+
+#: src/features/intake-drop.ts:501
+msgid "{first} and {extra} more: executables are not attached by default"
+msgstr "{first} と {extra} 件: 実行ファイルは既定では添付されません"
+
+#: src/features/intake-drop.ts:503
+msgid "{first} and {extra} more: over the per-file size limit"
+msgstr "{first} と {extra} 件: 1 ファイルあたりの上限を超えています"
+
+#: src/features/intake-drop.ts:504
+msgid "{first} and {extra} more: unknown file type"
+msgstr "{first} と {extra} 件: 不明なファイル形式"
+
 #: src/features/palette.ts:1187
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} インストール"
@@ -77,6 +97,26 @@ msgstr "ローカル {localCount} 件"
 #: src/features/palette/view.ts:308
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "ローカル {localCount} 件 • skills.sh {remoteCount} 件"
+
+#: src/features/intake-drop.ts:255
+msgid "{name}: archives are not attached by default"
+msgstr "{name}: アーカイブは既定では添付されません"
+
+#: src/features/intake-drop.ts:257
+msgid "{name}: executables are not attached by default"
+msgstr "{name}: 実行ファイルは既定では添付されません"
+
+#: src/features/intake-drop.ts:261
+msgid "{name}: over the per-file size limit"
+msgstr "{name}: 1 ファイルあたりの上限を超えています"
+
+#: src/features/intake-drop.ts:263
+msgid "{name}: skipped"
+msgstr "{name}: スキップしました"
+
+#: src/features/intake-drop.ts:259
+msgid "{name}: unknown file type — attach text, code or images"
+msgstr "{name}: 不明なファイル形式 — テキスト・コード・画像を添付してください"
 
 #: src/features/paste-chip.ts:198
 msgid "{pct}% match"
@@ -175,9 +215,17 @@ msgstr "インポートを適用"
 msgid "Apply update"
 msgstr "更新を適用"
 
+#: src/features/intake-drop.ts:734
+msgid "Arrow"
+msgstr "矢印"
+
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "それでも添付"
+
+#: src/features/intake-drop.ts:739
+msgid "Attach crop"
+msgstr "切り抜きを添付"
 
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
@@ -269,6 +317,14 @@ msgstr "戻る"
 #: src/features/palette/view.ts:114
 msgid "Back to skills"
 msgstr "スキルに戻る"
+
+#: src/features/intake-drop.ts:736
+msgid "Blur"
+msgstr "ぼかし"
+
+#: src/features/intake-drop.ts:735
+msgid "Box"
+msgstr "枠"
 
 #: src/options.ts:41
 msgid "Bridge"
@@ -368,12 +424,17 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読書中"
 
 #: src/features/code-save.ts:301
+#: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
-#: src/fs-host/main.ts:281
+#: src/fs-host/main.ts:288
 #: src/options.ts:535
 #: src/options.ts:562
 msgid "Cancel"
 msgstr "キャンセル"
+
+#: src/features/intake-drop.ts:701
+msgid "Captured screenshot"
+msgstr "キャプチャしたスクリーンショット"
 
 #: src/options.ts:115
 #: src/options.ts:146
@@ -436,6 +497,10 @@ msgstr "削除しました ✓"
 msgid "Click again to delete permanently"
 msgstr "もう一度クリックすると完全に削除します"
 
+#: src/features/intake-drop.ts:652
+msgid "Clipboard image could not be normalized"
+msgstr "クリップボードの画像を正規化できませんでした"
+
 #: src/features/thread-tools.ts:324
 msgid "Clipboard write blocked"
 msgstr "クリップボードへの書き込みがブロックされました"
@@ -475,7 +540,7 @@ msgstr "フォルダを接続するか、ブリッジをペアリング — ど�
 #~ msgid "Connect a local project folder to browse, pack & save files—zero server required."
 #~ msgstr "ローカルフォルダを接続して閲覧・パック・保存（サーバー不要）。"
 
-#: src/fs-host/main.ts:272
+#: src/fs-host/main.ts:279
 msgid "Connect a project folder"
 msgstr "プロジェクトフォルダを接続"
 
@@ -505,7 +570,7 @@ msgid "Connected folder: {localFolderRoot}"
 msgstr "接続フォルダ: {localFolderRoot}"
 
 #. placeholder {0}: result.name ?? ''
-#: src/fs-host/main.ts:305
+#: src/fs-host/main.ts:312
 msgid "Connected: {0} — you can close this window."
 msgstr "接続済み: {0} — このウィンドウを閉じられます。"
 
@@ -601,6 +666,27 @@ msgstr "Doctor"
 #: src/features/code-repair.ts:1099
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
 msgstr "修復デバッグバンドルをダウンロード（メタデータ + 前後のHTML）"
+
+#: src/features/intake-drop.ts:833
+msgid "Drag a selection on the screenshot first"
+msgstr "まずスクリーンショットで範囲をドラッグしてください"
+
+#: src/features/intake-drop.ts:709
+msgid "Drag to select a region, annotate, then attach"
+msgstr "ドラッグで範囲を選び、注釈を付けてから添付します"
+
+#: src/features/intake-drop.ts:606
+msgid "Drop could not be attached — try the paperclip"
+msgstr "ドロップを添付できませんでした — クリップの利用をお試しください"
+
+#: src/features/intake-drop.ts:341
+msgid "Drop files, folders or images to attach"
+msgstr "ファイル・フォルダ・画像をドロップして添付"
+
+#. placeholder {0}: rejected.length
+#: src/features/intake-drop.ts:483
+msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
+msgstr "ドロップ計画: {acceptedCount} 件を添付、{0} 件をスキップ · {tokens} / {budget} トークン"
 
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
@@ -706,6 +792,13 @@ msgstr "修正"
 msgid "Folder"
 msgstr "フォルダ"
 
+#. placeholder {0}: bundle.included.length
+#. placeholder {1}: plan.skipped.length
+#. placeholder {2}: bundle.totalTokens
+#: src/features/intake-drop.ts:582
+msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
+msgstr "{folderName} のフォルダコンテキスト: {0} ファイル、{1} 件スキップ · {2} トークン"
+
 #: src/doctor/surface.ts:211
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "フォルダ未接続 — ポップアップまたはパレットから選択してください"
@@ -745,6 +838,24 @@ msgstr "親フォルダへ移動"
 #: src/features/onboarding.ts:393
 msgid "Hover any code block to write"
 msgstr "コードブロックにホバーして保存"
+
+#: src/features/intake-drop.ts:443
+#: src/features/intake-drop.ts:850
+msgid "Image attach failed — the composer refused the file"
+msgstr "画像の添付に失敗しました — 入力欄がファイルを拒否しました"
+
+#: src/features/intake-drop.ts:422
+msgid "Image attach failed — the composer refused the files"
+msgstr "画像の添付に失敗しました — 入力欄がファイルを拒否しました"
+
+#: src/features/intake-drop.ts:664
+msgid "Image attached from clipboard"
+msgstr "クリップボードから画像を添付しました"
+
+#. placeholder {0}: file.name
+#: src/features/intake-drop.ts:440
+msgid "Image attached: {0}"
+msgstr "画像を添付しました: {0}"
 
 #: src/options.ts:527
 #: src/options.ts:534
@@ -1103,12 +1214,12 @@ msgstr "テキストをコンポーザーに復元しました"
 msgid "Pasted inline — attachment removed"
 msgstr "インラインで貼り付けました — 添付は削除されました"
 
-#: src/fs-host/main.ts:315
 #: src/fs-host/main.ts:322
+#: src/fs-host/main.ts:329
 msgid "Pick failed — try again."
 msgstr "選択に失敗しました — もう一度お試しください。"
 
-#: src/fs-host/main.ts:278
+#: src/fs-host/main.ts:285
 msgid "Pick folder"
 msgstr "フォルダを選択"
 
@@ -1369,6 +1480,28 @@ msgstr "ローカルに保存しました: {relPath}（{localBytes} B）"
 msgid "Saving..."
 msgstr "保存中..."
 
+#: src/features/intake-drop.ts:354
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+#. placeholder {0}: String(elapsed)
+#: src/features/intake-drop.ts:865
+msgid "Screenshot attached ({0} ms)"
+msgstr "スクリーンショットを添付しました ({0} ms)"
+
+#: src/features/intake-drop.ts:897
+msgid "Screenshot capture was denied — retry after interacting with the page"
+msgstr "スクリーンショットの取得が拒否されました — ページを操作してから再試行してください"
+
+#: src/features/intake-drop.ts:693
+msgid "Screenshot crop"
+msgstr "スクリーンショットの切り抜き"
+
+#: src/features/intake-drop.ts:842
+#: src/features/intake-drop.ts:871
+msgid "Screenshot crop failed on this device"
+msgstr "この端末ではスクリーンショットの切り抜きに失敗しました"
+
 #: src/options.ts:54
 msgid "Scroll to last prompt"
 msgstr "最後のプロンプトへスクロール"
@@ -1544,7 +1677,7 @@ msgstr "推測に頼らずスタックトレース・ログ・コードから根
 msgid "Theme"
 msgstr "テーマ"
 
-#: src/fs-host/main.ts:312
+#: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "このブラウザには File System Access API がありません — 代わりにペアリング済みのブリッジを使用してください。"
 
@@ -1656,7 +1789,7 @@ msgstr "更新差分（ピン留め → 最新）"
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "ブラウザを最新版に更新してから、チェックを再実行してください"
 
-#: src/fs-host/main.ts:252
+#: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — フォルダを接続"
 
@@ -1664,7 +1797,7 @@ msgstr "Vexel — フォルダを接続"
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — スキル (/) & ファイル (@)"
 
-#: src/fs-host/main.ts:274
+#: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel は添付したファイルを読み取り、保存したファイルを書き込みます — ここで選択したフォルダ内のみです。フォルダは拡張機能自身が記憶し、Web ページが記憶することはありません。"
 
