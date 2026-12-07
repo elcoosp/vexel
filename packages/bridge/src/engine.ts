@@ -16,6 +16,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import {
   ALLOWED_CODE_EXT,
+  buildGitContextDocument,
   buildGitDiffDocument,
   DEFAULT_IGNORED_DIRS,
   checkRelativePath,
@@ -24,11 +25,15 @@ import {
   isQuarantined,
   normalizeRelPath,
   orderPackCandidates,
+  parseCommitLogZ,
   parseFrontmatter,
   parseGitStatusZ,
   parseNameStatusZ,
   planFolderPack,
   scanSkillWarnings,
+  validateGitContextRequest,
+  type GitContextRequest,
+  type GitContextResult,
   type GitStatusEntry,
   type SkillReceipt,
   type SkillWarning,
@@ -430,14 +435,57 @@ export class GitRepoError extends Error {
   }
 }
 
-/** `--numstat -z` triples; a `-` marker marks the file as binary. */
+/**
+ * `--numstat -z` records: `added\tdeleted\tpath\0` — the columns are
+ * tab-separated INSIDE each NUL-terminated record (M46 fix: the old
+ * triple-step over NUL fields never matched a binary `-` column, so the
+ * binary summary silently never populated from real git output). The
+ * path is everything after the second tab, verbatim (tabs inside a path
+ * survive).
+ */
 function parseBinaryPaths(out: string): string[] {
-  const fields = out.split('\0')
   const binary: string[] = []
-  for (let i = 0; i + 2 < fields.length; i += 3) {
-    if (fields[i] === '-' || fields[i + 1] === '-') binary.push(fields[i + 2] ?? '')
+  for (const record of out.split('\0')) {
+    if (record === '') continue
+    const first = record.indexOf('\t')
+    const second = first === -1 ? -1 : record.indexOf('\t', first + 1)
+    if (first === -1 || second === -1) continue
+    if (record.slice(0, first) === '-' || record.slice(first + 1, second) === '-') {
+      binary.push(record.slice(second + 1))
+    }
   }
-  return binary.filter(Boolean)
+  return binary.filter((p) => p !== '')
+}
+
+/**
+ * Dotfiles (tracked .env, etc.) are excluded from status and diff
+ * pathspecs so AI context never carries secret files (SEC-08). Shared by
+ * the M19 diff builder and the M46 mode-aware context builder.
+ */
+const EXCLUDE_DOTFILES_PATHSPECS = ['--', '.', ':(exclude).*', ':(exclude)*/.*'] as const
+
+/**
+ * Branch + HEAD identity probes shared by the git document builders
+ * (M19/M46). A probe failure leaves the field null — the summary below
+ * still renders.
+ */
+async function repoIdentity(
+  absDir: string
+): Promise<{ branch: string | null; head: string | null }> {
+  let branch: string | null = null
+  let head: string | null = null
+  try {
+    branch =
+      (await runGit(['rev-parse', '--abbrev-ref', 'HEAD'], absDir, 3000)).stdout.trim() || null
+  } catch {
+    branch = null
+  }
+  try {
+    head = (await runGit(['rev-parse', '--short', 'HEAD'], absDir, 3000)).stdout.trim() || null
+  } catch {
+    head = null
+  }
+  return { branch, head }
 }
 
 /**
@@ -466,29 +514,16 @@ export async function buildGitDiffDoc(absDir: string, relDir: string): Promise<G
 
   // Dotfiles (tracked .env, etc.) are excluded from status and diff
   // pathspecs so AI context never carries secret files (SEC-08).
-  const excludeDotfiles = ['--', '.', ':(exclude).*', ':(exclude)*/.*']
   let statusEntries: GitStatusEntry[] = []
   try {
     statusEntries = parseGitStatusZ(
-      (await runGit(['status', '-z', ...excludeDotfiles], absDir, 5000)).stdout
+      (await runGit(['status', '-z', ...EXCLUDE_DOTFILES_PATHSPECS], absDir, 5000)).stdout
     )
   } catch {
     // A status failure leaves the summary empty; the diff below still runs.
     statusEntries = []
   }
-  let branch: string | null = null
-  let head: string | null = null
-  try {
-    branch =
-      (await runGit(['rev-parse', '--abbrev-ref', 'HEAD'], absDir, 3000)).stdout.trim() || null
-  } catch {
-    branch = null
-  }
-  try {
-    head = (await runGit(['rev-parse', '--short', 'HEAD'], absDir, 3000)).stdout.trim() || null
-  } catch {
-    head = null
-  }
+  const { branch, head } = await repoIdentity(absDir)
 
   // `-z` for `diff --name-status`/`--numstat` (M19) plus the diff body.
   // `git diff HEAD` fails on repos without any commit; the plain worktree
@@ -501,7 +536,7 @@ export async function buildGitDiffDoc(absDir: string, relDir: string): Promise<G
       changed = parseNameStatusZ(
         (
           await runGit(
-            [...base, '--name-status', '-z', '--find-renames', ...excludeDotfiles],
+            [...base, '--name-status', '-z', '--find-renames', ...EXCLUDE_DOTFILES_PATHSPECS],
             absDir,
             8000
           )
@@ -510,13 +545,15 @@ export async function buildGitDiffDoc(absDir: string, relDir: string): Promise<G
       binaryPaths = parseBinaryPaths(
         (
           await runGit(
-            [...base, '--numstat', '-z', '--find-renames', ...excludeDotfiles],
+            [...base, '--numstat', '-z', '--find-renames', ...EXCLUDE_DOTFILES_PATHSPECS],
             absDir,
             8000
           )
         ).stdout
       )
-      diffOut = (await runGit([...base, '--find-renames', ...excludeDotfiles], absDir, 8000)).stdout
+      diffOut = (
+        await runGit([...base, '--find-renames', ...EXCLUDE_DOTFILES_PATHSPECS], absDir, 8000)
+      ).stdout
       break
     } catch {
       // Retry without HEAD; a double failure leaves an empty body below.
@@ -536,6 +573,155 @@ export async function buildGitDiffDoc(absDir: string, relDir: string): Promise<G
     tokensEst: Math.max(1, Math.round(doc.content.length / 4)),
     content: doc.content,
   }
+}
+
+/**
+ * M46 (milestones/M46.md): the mode-aware git context builder — the
+ * rejection with clear codes for directories that are not usable git
+ * worktrees carries over from M19. The request itself is validated by
+ * core first (mode/ref/pathspec contract → GitContextRequestError, the
+ * route answers 400 E_INVALID).
+ */
+export async function buildGitContextDoc(
+  absDir: string,
+  relDir: string,
+  request: GitContextRequest
+): Promise<GitContextResult> {
+  // M46 contract: the mode/ref/pathspec validation is total and runs
+  // BEFORE any git invocation (fail closed, the M19 GitRepoError pattern).
+  validateGitContextRequest(request)
+
+  // M19 acceptance carried over: "Reject non-repos and bare repos with
+  // clear codes."
+  let probe: string
+  try {
+    probe = (
+      await runGit(['rev-parse', '--is-inside-work-tree', '--is-bare-repository'], absDir, 5000)
+    ).stdout
+  } catch {
+    throw new GitRepoError('not-a-repo')
+  }
+  const verdicts = probe.trim().split(/\r?\n/)
+  if (verdicts.length > 1 && verdicts[1] === 'true') throw new GitRepoError('bare-repo')
+  if (verdicts[0] !== 'true') throw new GitRepoError('not-a-repo')
+
+  // Positive pathspecs: the caller's file filter when given, otherwise the
+  // whole tree; the SEC-08 dotfile excludes always ride along so a filter
+  // can never re-admit a denied dotfile.
+  const positive =
+    request.paths !== undefined && request.paths.length > 0 ? [...request.paths] : ['.']
+  const pathspecs = ['--', ...positive, ...EXCLUDE_DOTFILES_PATHSPECS.slice(2)]
+
+  let statusEntries: GitStatusEntry[] = []
+  try {
+    statusEntries = parseGitStatusZ(
+      (await runGit(['status', '-z', ...pathspecs], absDir, 5000)).stdout
+    )
+  } catch {
+    // A status failure leaves the untracked/conflict notes empty; the
+    // diff below still runs.
+    statusEntries = []
+  }
+  const { branch, head } = await repoIdentity(absDir)
+
+  // Mode → the diff-family argv (the runner adds the global + diff-level
+  // hardening flags for `diff`; `show` carries its own explicit ones).
+  const diffBase: string[][] =
+    request.mode === 'staged'
+      ? [['diff', '--cached']]
+      : request.mode === 'branch'
+        ? [['diff', (request.base ?? '') + '...HEAD']]
+        : request.mode === 'range'
+          ? [['diff', (request.from ?? '') + '..' + (request.to ?? '')]]
+          : request.mode === 'commit'
+            ? [['show', '--no-ext-diff', '--no-textconv']]
+            : [['diff', 'HEAD'], ['diff']]
+
+  let changed: GitStatusEntry[] = []
+  let binaryPaths: string[] = []
+  let diffOut = ''
+  for (const base of diffBase) {
+    try {
+      const target = request.mode === 'commit' ? [request.sha ?? ''] : []
+      // `show` prefixes name-status/numstat with the commit message
+      // unless the pretty format is suppressed; plain `diff` has no
+      // pretty prefix and does not take `--format=`.
+      const suppressFormat = request.mode === 'commit' ? ['--format='] : []
+      changed = parseNameStatusZ(
+        (
+          await runGit(
+            [
+              ...base,
+              ...target,
+              ...suppressFormat,
+              '--name-status',
+              '-z',
+              '--find-renames',
+              ...pathspecs,
+            ],
+            absDir,
+            8000
+          )
+        ).stdout
+      )
+      binaryPaths = parseBinaryPaths(
+        (
+          await runGit(
+            [
+              ...base,
+              ...target,
+              ...suppressFormat,
+              '--numstat',
+              '-z',
+              '--find-renames',
+              ...pathspecs,
+            ],
+            absDir,
+            8000
+          )
+        ).stdout
+      )
+      // The body's `show` preamble (the commit message) is dropped by the
+      // section splitter; the commit list rides the opt-in log parse.
+      diffOut = (await runGit([...base, ...target, '--find-renames', ...pathspecs], absDir, 8000))
+        .stdout
+      break
+    } catch {
+      // Retry the next base (worktree: diff HEAD → diff); a final failure
+      // leaves an empty body below.
+    }
+  }
+
+  // Commit messages are opt-in (M46 scope: "Include commit messages ...
+  // optionally"): one log invocation per mode shape.
+  let commits: ReturnType<typeof parseCommitLogZ> = []
+  if (request.includeCommitMessages === true) {
+    try {
+      const logArgs =
+        request.mode === 'commit'
+          ? ['log', '-1', '-z', '--format=%H%x1f%s', request.sha ?? '']
+          : request.mode === 'branch'
+            ? ['log', '-z', '--format=%H%x1f%s', (request.base ?? '') + '..HEAD']
+            : request.mode === 'range'
+              ? ['log', '-z', '--format=%H%x1f%s', (request.from ?? '') + '..' + (request.to ?? '')]
+              : null
+      if (logArgs) commits = parseCommitLogZ((await runGit(logArgs, absDir, 5000)).stdout)
+    } catch {
+      // A log failure leaves the Commits section out; the diff stands.
+      commits = []
+    }
+  }
+
+  return buildGitContextDocument(request, {
+    relDir,
+    branch,
+    head,
+    status: statusEntries,
+    changed,
+    binaryPaths,
+    ...(commits.length > 0 ? { commits } : {}),
+    diffText: diffOut,
+  })
 }
 
 export interface FolderPack {
