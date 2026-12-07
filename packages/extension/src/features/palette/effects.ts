@@ -20,20 +20,15 @@ import { bumpRecentEntry, orderRecentsByFrecency } from '../palette-files.ts'
 import type { CachedSkillMeta } from '../skill-cache.ts'
 import { guardOutboundDocument, type OutboundReport } from './outbound-guard.ts'
 import { BT1, BT3 } from '../palette-ui.ts'
+import type { FuzzySearchService } from '../fuzzy-search.ts'
 import type { PaletteEffect, PaletteMachine } from './machine.ts'
-import {
-  createContentSource,
-  createFilesSource,
-  createGitDiffSource,
-  createPackSource,
-  createRemoteSkillsSource,
-  createSkillsSource,
-  type ContentSource,
-  type FilesSource,
-  type GitDiffSource,
-  type PackSource,
-  type RemoteSkillsSource,
-  type SkillsSource,
+import type {
+  ContentSource,
+  FilesSource,
+  GitDiffSource,
+  PackSource,
+  RemoteSkillsSource,
+  SkillsSource,
 } from './providers.ts'
 import type { Inserter } from './inserter.ts'
 import { mergeBridgeSkills } from './providers.ts'
@@ -52,20 +47,11 @@ export interface PaletteEffectsDeps {
   }
   inserter: Inserter
   notify: NotifyFn
+  /** M36: the fuzzy search service — selections feed the frecency ledger. */
+  fuzzy?: FuzzySearchService
 }
 
 export type PaletteEffects = ReturnType<typeof createPaletteEffects>
-
-export function createSources(): PaletteEffectsDeps['sources'] {
-  return {
-    skills: createSkillsSource(),
-    remote: createRemoteSkillsSource(),
-    files: createFilesSource(),
-    content: createContentSource(),
-    gitDiff: createGitDiffSource(),
-    pack: createPackSource(),
-  }
-}
 
 export function createPaletteEffects(deps: PaletteEffectsDeps) {
   const { machine, sources, inserter, notify } = deps
@@ -356,6 +342,9 @@ export function createPaletteEffects(deps: PaletteEffectsDeps) {
         const now = Date.now()
         const { entries } = bumpRecentEntry(loadRecentFiles(), effect.entry.relPath, now)
         saveRecentFiles(orderRecentsByFrecency(entries, now))
+        // M36: the same selection feeds the fuzzy engine's ledger, so the
+        // next query ranks this path up (exponential decay, worker-side).
+        deps.fuzzy?.recordUse(effect.entry.relPath)
         break
       }
       case 'clearRecents':
