@@ -6,12 +6,12 @@ per-feature chunk ≤ 25 kB gz. Sizes below are measured from the last `pnpm bui
 
 | File | Raw | Gzip | Budget | Role | Status |
 |---|---|---|---|---|---|
-| `background.js` | 10.15 kB | 3.79 kB | — | extension page (not page payload) | tracked |
-| `boot.js` | 92.88 kB | 31.33 kB | 60.00 kB | initial AI-Mode payload | ok |
+| `background.js` | 10.39 kB | 3.88 kB | — | extension page (not page payload) | tracked |
+| `boot.js` | 99.44 kB | 33.50 kB | 60.00 kB | initial AI-Mode payload | ok |
 | `content.js` | 0.45 kB | 0.29 kB | 3.00 kB | loader (classic, dormant off-AI-Mode) | ok |
 | `fs-host.js` | 13.90 kB | 5.42 kB | 25.00 kB | on-demand chunk | ok |
-| `options.js` | 10.38 kB | 3.39 kB | — | extension page (not page payload) | tracked |
-| `popup.js` | 10.59 kB | 3.83 kB | — | extension page (not page payload) | tracked |
+| `options.js` | 11.32 kB | 3.71 kB | — | extension page (not page payload) | tracked |
+| `popup.js` | 10.58 kB | 3.83 kB | — | extension page (not page payload) | tracked |
 | `vault.js` | 2.40 kB | 1.11 kB | 25.00 kB | on-demand chunk | ok |
 
 The loader (`content.js`) is a classic script that stays dormant (0 nodes, 0
