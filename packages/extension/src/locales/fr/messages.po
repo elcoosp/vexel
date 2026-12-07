@@ -62,7 +62,7 @@ msgstr "{0} sur {1} jetons · {2}"
 msgid "{0} possible secrets"
 msgstr "{0} secrets possibles"
 
-#: src/features/code-repair.ts:975
+#: src/features/code-repair.ts:583
 msgid "{count} errors"
 msgstr "{count} erreurs"
 
@@ -445,8 +445,8 @@ msgstr "Modifier"
 msgid "Check for updates"
 msgstr "Rechercher des mises à jour"
 
-#: src/features/code-repair.ts:975
-#: src/features/code-repair.ts:977
+#: src/features/code-repair.ts:583
+#: src/features/code-repair.ts:585
 msgid "Check syntax"
 msgstr "Vérifier la syntaxe"
 
@@ -612,15 +612,15 @@ msgid "Copied ✓"
 msgstr "Copié ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1745
+#: src/features/code-repair.ts:1357
 msgid "Copied repaired & formatted code ({0})"
 msgstr "Code réparé et formaté copié ({0})"
 
-#: src/features/code-repair.ts:1742
+#: src/features/code-repair.ts:1354
 msgid "Copied with unverified syntax"
 msgstr "Copié avec une syntaxe non vérifiée"
 
-#: src/features/code-repair.ts:1740
+#: src/features/code-repair.ts:1352
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "Copié avec une syntaxe non vérifiée (Ligne {errLine})"
 
@@ -663,9 +663,13 @@ msgstr "Concevoir une architecture système pragmatique et évolutive avec des c
 msgid "Doctor"
 msgstr "Doctor"
 
+#: src/features/code-repair.ts:707
+msgid "Download repair debug bundle (metadata + code)"
+msgstr "Télécharger le paquet de débogage de réparation (métadonnées + code)"
+
 #: src/features/code-repair.ts:1099
-msgid "Download repair debug bundle (metadata + pre/post HTML)"
-msgstr "Télécharger le rapport de débogage (métadonnées + HTML avant/après)"
+#~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
+#~ msgstr "Télécharger le rapport de débogage (métadonnées + HTML avant/après)"
 
 #: src/features/intake-drop.ts:833
 msgid "Drag a selection on the screenshot first"
@@ -811,7 +815,7 @@ msgstr "Permission du dossier perdue"
 msgid "folder/filename.ext"
 msgstr "dossier/nom-fichier.ext"
 
-#: src/features/code-repair.ts:1703
+#: src/features/code-repair.ts:1311
 msgid "Follow-up inserted"
 msgstr "Follow-up inséré"
 
@@ -920,7 +924,7 @@ msgstr "JSON invalide — rien d'appliqué"
 msgid "Jump to last user prompt"
 msgstr "Aller au dernier prompt utilisateur"
 
-#: src/features/code-repair.ts:1306
+#: src/features/code-repair.ts:914
 msgid "Jump to line"
 msgstr "Aller à la ligne"
 
@@ -1038,7 +1042,7 @@ msgstr "nouveau dossier"
 msgid "New folder on save"
 msgstr "Nouveau dossier lors de l'enregistrement"
 
-#: src/features/code-repair.ts:1298
+#: src/features/code-repair.ts:906
 msgid "Next error"
 msgstr "Erreur suivante"
 
@@ -1254,7 +1258,7 @@ msgstr "Appuyez sur les touches…"
 msgid "Preview the selected file"
 msgstr "Aperçu du fichier sélectionné"
 
-#: src/features/code-repair.ts:1297
+#: src/features/code-repair.ts:905
 msgid "Previous error"
 msgstr "Erreur précédente"
 
@@ -1274,11 +1278,11 @@ msgstr "En quarantaine — sélectionner pour examiner"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "En quarantaine — ce skill ne peut pas être injecté dans les prompts tant que vous ne l’avez pas examiné."
 
-#: src/features/code-repair.ts:997
+#: src/features/code-repair.ts:605
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "Réassemblé et vérifié avec {engineLabel} ({durationMs} ms)"
 
-#: src/features/code-repair.ts:1004
+#: src/features/code-repair.ts:612
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Réassemblé depuis des blocs fragmentés (aucune vérification syntaxique native disponible)"
 
@@ -1363,8 +1367,8 @@ msgstr "Réparation"
 msgid "Repair scan interval (ms)"
 msgstr "Intervalle de scan de réparation (ms)"
 
-#: src/features/code-repair.ts:968
-#: src/features/code-repair.ts:969
+#: src/features/code-repair.ts:576
+#: src/features/code-repair.ts:577
 msgid "Repaired"
 msgstr "Réparé"
 
@@ -1665,9 +1669,13 @@ msgstr "Utilisation du stockage saine"
 msgid "Switch folder"
 msgstr "Changer de dossier"
 
-#: src/features/code-repair.ts:989
+#: src/features/code-repair.ts:597
 msgid "Syntax issue detected by native formatter"
 msgstr "Problème de syntaxe détecté par le formateur natif"
+
+#: src/features/code-repair.ts:173
+msgid "Syntax verified by parser"
+msgstr "Syntaxe vérifiée par l\'analyseur"
 
 #: src/features/builtin-skills.ts:37
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
