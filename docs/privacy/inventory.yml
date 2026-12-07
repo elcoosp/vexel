@@ -39,6 +39,15 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Until cleared or overwritten
       userControl: 'Palette "Clear" button on the recents section; "Clear all Vexel data"'
+    - key: vexel:search-frecency:v1
+      purpose: >-
+        M36 fuzzy search ranking: per-path hit counters and last-used
+        timestamps for the files you attach through the palette, so search
+        results you actually use rank higher. No file content, prompts,
+        answers or absolute paths
+      location: chrome.storage.local (extension origin)
+      retention: Overwritten on each use; entries decay (7-day half-life) and the ledger caps at 256 paths
+      userControl: '"Clear all Vexel data" or removing the extension'
     - key: vexel:skill-index:v1
       purpose: >-
         M24 palette cache: the last metadata index of your locally installed
