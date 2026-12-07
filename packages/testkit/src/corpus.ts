@@ -159,6 +159,30 @@ function codeCard(lang: string, code: string): string {
   )
 }
 
+/**
+ * M49 (milestones/M49.md) — a code card carrying the observed data-layer
+ * payload comment (`TgQPHd|||[[[lang, fullCode]]]`): the Wiz serialization
+ * Google renders inside an HTML comment on the card, holding the FULL code
+ * while the visible <pre> shows the truncated stream fragment. The
+ * response model reads this carrier as the authoritative source
+ * (provenance `authoritative`) and the canary now reports payload
+ * coverage per fixture from these cards.
+ */
+function payloadCodeCard(lang: string, fullCode: string, visible: string): string {
+  const payload = 'TgQPHd|||' + JSON.stringify([[lang, fullCode]])
+  return (
+    '<div ' +
+    attr(ANCHORS.codeCardContainerAttr, 'card') +
+    '><!--' +
+    payload +
+    '--><pre><code class="language-' +
+    lang +
+    '">' +
+    visible +
+    '</code></pre></div>'
+  )
+}
+
 const LANG_TEXTS: Record<string, { user: string; answer: string }> = {
   en: { user: 'How do I pack a repo?', answer: 'Run the pack command.' },
   fr: { user: 'Comment empaqueter un dépôt ?', answer: 'Utilise la commande pack.' },
@@ -360,6 +384,55 @@ const BASE: CorpusScenario[] = [
             'json',
             '{\n  &quot;name&quot;: &quot;demo&quot;,\n  &quot;pack&quot;: true\n}'
           ),
+        },
+      ],
+    },
+  },
+  {
+    // M49 — the data-layer payload carrier: the visible fragment is
+    // truncated, the comment payload holds the full code.
+    scenario: 'code-payload',
+    kind: 'code',
+    lang: 'en',
+    viewport: 'desktop',
+    theme: 'light',
+    spec: {
+      composer: 'textarea',
+      turns: [
+        {
+          user: 'Give me the full build script',
+          answerHtml:
+            p('Here is the complete script.') +
+            payloadCodeCard(
+              'python',
+              'import os\n\ndef run(path):\n    for entry in sorted(os.listdir(path)):\n        print(entry)\n\nif __name__ == "__main__":\n    run(".")',
+              'import os\n\ndef run(path):'
+            ),
+        },
+      ],
+    },
+  },
+  {
+    // M49 — a mixed turn: one payload-backed card plus one plain card, so
+    // the coverage math counts both provenances in one fixture.
+    scenario: 'code-payload-mixed',
+    kind: 'code',
+    lang: 'en',
+    viewport: 'desktop',
+    theme: 'light',
+    spec: {
+      composer: 'textarea',
+      turns: [
+        {
+          user: 'Show both variants',
+          answerHtml:
+            p('Two blocks follow.') +
+            payloadCodeCard(
+              'rust',
+              'fn main() {\n    let paths = vec!["a", "b"];\n    for p in paths {\n        println!("{p}");\n    }\n}',
+              'fn main() {'
+            ) +
+            codeCard('json', '{\n  &quot;ok&quot;: true\n}'),
         },
       ],
     },
