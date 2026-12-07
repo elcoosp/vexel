@@ -53,6 +53,10 @@ msgstr "{localCount} 个本地"
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} 个本地 • skills.sh 上 {remoteCount} 个"
 
+#: src/doctor/surface.ts:274
+msgid "{problems} issues found — every one has a fix"
+msgstr "发现 {problems} 个问题 — 每个都有修复方法"
+
 #: src/features/palette.ts:999
 #~ msgid "{refCount, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 #~ msgstr "{refCount, plural, other {# 个引用 — {skillTitle}}}"
@@ -78,8 +82,13 @@ msgstr "约 {0} token · {scan}"
 #~ msgid "✓ \"{doneName}\" installed!"
 #~ msgstr "✓ “{doneName}” 已安装！"
 
+#: src/features/onboarding.ts:251
+#: src/features/onboarding.ts:269
+msgid "✓ Done"
+msgstr "✓ 完成"
+
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:101
+#: src/features/palette/effects.ts:84
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" removed!"
 
@@ -100,9 +109,17 @@ msgstr "✓ 技能\"{0}\"已信任并启用"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "请先添加文件扩展名（例如 .{suggestedExt}）"
 
-#: src/options.ts:41
+#: src/options.ts:42
 msgid "Advanced"
 msgstr "高级"
+
+#: src/doctor/surface.ts:274
+msgid "All checks passed"
+msgstr "全部检查通过"
+
+#: src/doctor/surface.ts:138
+msgid "All features healthy"
+msgstr "所有功能正常"
 
 #: src/popup.ts:139
 msgid "All systems normal"
@@ -112,7 +129,7 @@ msgstr "一切正常"
 msgid "Already up to date."
 msgstr "已是最新版本。"
 
-#: src/options.ts:530
+#: src/options.ts:531
 msgid "Apply import"
 msgstr "应用导入"
 
@@ -124,11 +141,11 @@ msgstr "应用更新"
 msgid "Attach anyway"
 msgstr "仍然附加"
 
-#: src/features/onboarding.ts:258
+#: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "附加文件或打包文件夹"
 
-#: src/features/onboarding.ts:225
+#: src/features/onboarding.ts:444
 msgid "Attach files & pack entire folders with @"
 msgstr "使用 @ 附加文件并打包整个文件夹"
 
@@ -144,12 +161,22 @@ msgstr "附加所选条目"
 msgid "Attached context"
 msgstr "已附加的上下文"
 
+#: src/features/file-upload.ts:200
+#: src/features/file-upload.ts:225
+#: src/features/file-upload.ts:392
+msgid "Attached file: {fileName}"
+msgstr "已附加文件：{fileName}"
+
 #: src/features/file-upload.ts:125
 #: src/features/file-upload.ts:147
-msgid "Attached file: {fileName} ({formattedLen} chars)"
-msgstr "已附加文件：{fileName}（{formattedLen} 字符）"
+#~ msgid "Attached file: {fileName} ({formattedLen} chars)"
+#~ msgstr "已附加文件：{fileName}（{formattedLen} 字符）"
 
-#: src/options.ts:178
+#: src/features/file-upload.ts:395
+msgid "Attachment not confirmed — keeping the text"
+msgstr "附件未确认 — 保留文本"
+
+#: src/options.ts:179
 msgid "Auto"
 msgstr "自动"
 
@@ -157,7 +184,7 @@ msgstr "自动"
 msgid "Auto ({code})"
 msgstr "自动 ({code})"
 
-#: src/options.ts:57
+#: src/options.ts:58
 msgid "Auto-format repaired code"
 msgstr "自动格式化修复的代码"
 
@@ -165,7 +192,7 @@ msgstr "自动格式化修复的代码"
 msgid "Available on skills.sh"
 msgstr "可在 skills.sh 获取"
 
-#: src/features/onboarding.ts:112
+#: src/features/onboarding.ts:194
 msgid "Back"
 msgstr "返回"
 
@@ -173,20 +200,41 @@ msgstr "返回"
 msgid "Back to skills"
 msgstr "返回技能"
 
-#: src/options.ts:40
+#: src/options.ts:41
 msgid "Bridge"
 msgstr "桥接"
 
-#: src/options.ts:487
+#: src/options.ts:488
 msgid "Bridge journal purged"
 msgstr "桥接日志已清除"
 
+#: src/doctor/surface.ts:126
+msgid "Bridge not paired"
+msgstr "桥接未配对"
+
+#: src/doctor/surface.ts:122
+msgid "Bridge not reachable"
+msgstr "无法连接桥接"
+
+#: src/features/onboarding.ts:382
+msgid "Bridge optional — pair it later from the popup"
+msgstr "桥接为可选项 — 稍后可在弹窗中配对"
+
+#: src/doctor/surface.ts:124
+msgid "Bridge outdated"
+msgstr "桥接版本过旧"
+
+#: src/doctor/surface.ts:126
 #: src/popup.ts:226
-#: src/popup.ts:521
+#: src/popup.ts:543
 msgid "Bridge paired"
 msgstr "已与桥接配对"
 
-#: src/options.ts:71
+#: src/features/onboarding.ts:381
+msgid "Bridge paired — signed requests enabled"
+msgstr "桥接已配对 — 已启用签名请求"
+
+#: src/options.ts:72
 msgid "Bridge pairing"
 msgstr "桥接配对"
 
@@ -194,11 +242,15 @@ msgstr "桥接配对"
 msgid "Bridge pairing expired — pair again"
 msgstr "桥接配对已过期 — 请重新配对"
 
-#: src/options.ts:488
+#: src/doctor/surface.ts:122
+msgid "Bridge running"
+msgstr "桥接运行中"
+
+#: src/options.ts:489
 msgid "Bridge unreachable — journal kept"
 msgstr "无法连接桥接 — 已保留日志"
 
-#: src/popup.ts:529
+#: src/popup.ts:551
 msgid "Bridge unreachable — start it and try again"
 msgstr "无法连接桥接 — 请先启动再试"
 
@@ -210,16 +262,24 @@ msgstr "桥接版本：{bridgeRoot}"
 msgid "Browse"
 msgstr "浏览"
 
-#: src/features/onboarding.ts:252
+#: src/doctor/surface.ts:136
+msgid "Browser supported"
+msgstr "浏览器受支持"
+
+#: src/doctor/surface.ts:136
+msgid "Browser unsupported"
+msgstr "浏览器不受支持"
+
+#: src/features/onboarding.ts:450
 msgid "Built for effortless keyboard flow"
 msgstr "专为流畅的键盘操作流而打造"
 
-#: src/options.ts:61
+#: src/options.ts:62
 #: src/popup.ts:270
 msgid "Cache answers on this device"
 msgstr "在本机缓存回答"
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Cached answers expire after (days)"
 msgstr "缓存答案的有效期（天）"
 
@@ -236,13 +296,13 @@ msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 #: src/features/code-save.ts:301
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:281
-#: src/options.ts:529
-#: src/options.ts:556
+#: src/options.ts:530
+#: src/options.ts:557
 msgid "Cancel"
 msgstr "取消"
 
-#: src/options.ts:109
-#: src/options.ts:140
+#: src/options.ts:110
+#: src/options.ts:141
 msgid "Change"
 msgstr "更改"
 
@@ -263,20 +323,20 @@ msgstr "已将整洁对话复制到剪贴板（{kb} KB）"
 msgid "Clear"
 msgstr "清除"
 
-#: src/options.ts:552
+#: src/options.ts:553
 msgid "Clear all Vexel data"
 msgstr "清除所有 Vexel 数据"
 
-#: src/options.ts:555
+#: src/options.ts:556
 msgid "Clear all Vexel data?"
 msgstr "清除所有 Vexel 数据？"
 
 #: src/popup.ts:273
-#: src/popup.ts:482
+#: src/popup.ts:504
 msgid "Clear cached threads"
 msgstr "清除已缓存的对话"
 
-#: src/options.ts:559
+#: src/options.ts:560
 msgid "Clear everything"
 msgstr "全部清除"
 
@@ -285,12 +345,12 @@ msgid "Clear search"
 msgstr "清除搜索"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:489
+#: src/options.ts:490
 msgid "Cleared {0} storage entries"
 msgstr "已清除 {0} 个存储条目"
 
 #: src/popup.ts:272
-#: src/popup.ts:479
+#: src/popup.ts:501
 msgid "Cleared ✓"
 msgstr "已清除 ✓"
 
@@ -302,8 +362,8 @@ msgstr "再次点击以永久删除"
 msgid "Clipboard write blocked"
 msgstr "剪贴板写入被阻止"
 
-#: src/features/cheat-sheet.ts:122
-#: src/features/notify.ts:284
+#: src/features/cheat-sheet.ts:124
+#: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 msgid "Close"
 msgstr "关闭"
@@ -312,11 +372,11 @@ msgstr "关闭"
 msgid "Close the palette"
 msgstr "关闭面板"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Code repair"
 msgstr "代码修复"
 
-#: src/options.ts:65
+#: src/options.ts:66
 #: src/popup.ts:334
 msgid "Command palette"
 msgstr "命令面板"
@@ -324,6 +384,10 @@ msgstr "命令面板"
 #: src/features/palette/view-rows.ts:89
 msgid "Confirm?"
 msgstr "确认？"
+
+#: src/features/onboarding.ts:445
+msgid "Connect a folder, or pair the bridge — either one completes the step."
+msgstr "连接文件夹或配对桥接 — 任一完成即通过本步骤。"
 
 #: src/features/palette.ts:732
 #~ msgid "Connect a local project folder to browse, pack & save files—zero server required."
@@ -333,22 +397,26 @@ msgstr "确认？"
 msgid "Connect a project folder"
 msgstr "连接项目文件夹"
 
-#: src/features/onboarding.ts:236
+#: src/features/onboarding.ts:333
 msgid "Connect a Project Folder"
 msgstr "连接项目文件夹"
 
 #: src/features/onboarding.ts:226
-msgid "Connect any local folder directly in Chrome—no terminal or background server needed. Pack codebases or write AI code blocks straight to disk."
-msgstr "直接在 Chrome 中连接任意本地文件夹——无需终端或后台服务。打包代码库或将 AI 代码块直接写入磁盘。"
+#~ msgid "Connect any local folder directly in Chrome—no terminal or background server needed. Pack codebases or write AI code blocks straight to disk."
+#~ msgstr "直接在 Chrome 中连接任意本地文件夹——无需终端或后台服务。打包代码库或将 AI 代码块直接写入磁盘。"
 
 #. placeholder {0}: h.name
-#: src/features/palette/effects.ts:393
+#. placeholder {0}: handle.name
+#. placeholder {0}: res.value.name
+#: src/doctor/surface.ts:208
+#: src/features/onboarding.ts:342
+#: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
 msgstr "已连接文件夹：{0}"
 
 #: src/features/onboarding.ts:245
-msgid "Connected folder: {folderName}"
-msgstr "已连接文件夹：{folderName}"
+#~ msgid "Connected folder: {folderName}"
+#~ msgstr "已连接文件夹：{folderName}"
 
 #: src/popup.ts:240
 msgid "Connected folder: {localFolderRoot}"
@@ -360,18 +428,22 @@ msgid "Connected: {0} — you can close this window."
 msgstr "已连接：{0} — 你可以关闭此窗口。"
 
 #: src/features/onboarding.ts:235
-msgid "Connected: {connectedFolderName} (click to switch)"
-msgstr "已连接：{connectedFolderName}（点击切换）"
+#~ msgid "Connected: {connectedFolderName} (click to switch)"
+#~ msgstr "已连接：{connectedFolderName}（点击切换）"
 
-#: src/options.ts:35
+#: src/features/onboarding.ts:333
+msgid "Connected: {name} (click to switch)"
+msgstr "已连接：{name}（点击切换）"
+
+#: src/options.ts:36
 msgid "Context"
 msgstr "上下文"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Context token budget"
 msgstr "上下文 token 预算"
 
-#: src/features/onboarding.ts:169
+#: src/features/onboarding.ts:461
 msgid "Continue"
 msgstr "继续"
 
@@ -380,11 +452,15 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "对话已导出（{kb} KB）"
 
 #: src/features/code-highlight.ts:587
-#: src/popup.ts:495
+#: src/popup.ts:517
 msgid "Copied"
 msgstr "已复制"
 
-#: src/popup.ts:466
+#: src/doctor/surface.ts:182
+msgid "Copied — run it in a terminal and re-run the checks"
+msgstr "已复制 — 在终端中运行后再重新检查"
+
+#: src/popup.ts:488
 msgid "Copied ✓"
 msgstr "已复制 ✓"
 
@@ -405,7 +481,7 @@ msgstr "已复制（语法未验证，第 {errLine} 行）"
 #: src/features/code-highlight.ts:589
 #: src/features/palette/view.ts:84
 #: src/popup.ts:251
-#: src/popup.ts:497
+#: src/popup.ts:519
 msgid "Copy"
 msgstr "复制"
 
@@ -413,24 +489,32 @@ msgstr "复制"
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "复制整洁的 Markdown 对话到剪贴板"
 
-#: src/popup.ts:469
+#: src/popup.ts:491
 msgid "Copy diagnostics"
 msgstr "复制诊断信息"
 
+#: src/doctor/surface.ts:183
+msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
+msgstr "复制失败 — 命令为：{BRIDGE_START_COMMAND}"
+
+#: src/features/palette/effects.ts:179
+#: src/features/palette/effects.ts:184
 #: src/features/palette/effects.ts:196
-#: src/features/palette/effects.ts:201
-#: src/features/palette/effects.ts:213
-#: src/features/palette/effects.ts:237
+#: src/features/palette/effects.ts:220
 msgid "Could not load skill content"
 msgstr "无法加载技能内容"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Debug logging"
 msgstr "调试日志"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "设计务实、可扩展的系统架构，明确技术权衡与数据流向。"
+
+#: src/options.ts:580
+msgid "Doctor"
+msgstr "Doctor"
 
 #: src/features/code-repair.ts:1099
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
@@ -441,10 +525,10 @@ msgid "Empty folder or no matching files."
 msgstr "空文件夹或无匹配文件。"
 
 #: src/features/onboarding.ts:253
-msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
-msgstr "每个操作都在你需要的那一毫秒之前保持隐身，绝不打扰。"
+#~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
+#~ msgstr "每个操作都在你需要的那一毫秒之前保持隐身，绝不打扰。"
 
-#: src/options.ts:513
+#: src/options.ts:514
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一项可调行为，一键即可恢复默认。"
 
@@ -462,7 +546,7 @@ msgstr "导出已阻止 — 疑似机密信息：{0}"
 msgid "Export redacted: {0}"
 msgstr "脱敏后导出：{0}"
 
-#: src/options.ts:524
+#: src/options.ts:525
 msgid "Export settings"
 msgstr "导出设置"
 
@@ -475,10 +559,14 @@ msgstr "导出设置"
 msgid "Failed to write file"
 msgstr "写入文件失败"
 
-#: src/options.ts:39
+#: src/options.ts:40
 #: src/popup.ts:345
 msgid "Features"
 msgstr "功能"
+
+#: src/doctor/surface.ts:138
+msgid "Features degraded"
+msgstr "功能已降级"
 
 #: src/features/palette.ts:1569
 #~ msgid "Fetching {instName} ({instRepo})..."
@@ -488,7 +576,7 @@ msgstr "功能"
 #~ msgid "Fetching {instName} (pinned commit)..."
 #~ msgstr "正在获取 {instName}（已固定提交）…"
 
-#: src/features/palette/effects.ts:110
+#: src/features/palette/effects.ts:93
 msgid "Fetching {name} ({repo})..."
 msgstr "正在获取 {name}（{repo}）…"
 
@@ -518,14 +606,26 @@ msgstr "筛选技能..."
 msgid "Filter this folder or search files..."
 msgstr "筛选此文件夹或搜索文件..."
 
-#: src/options.ts:69
+#: src/options.ts:70
 #: src/popup.ts:338
 msgid "First-run onboarding"
 msgstr "首次使用引导"
 
+#: src/doctor/surface.ts:248
+msgid "Fix"
+msgstr "修复"
+
 #: src/features/code-save.ts:382
 msgid "Folder"
 msgstr "文件夹"
+
+#: src/doctor/surface.ts:211
+msgid "Folder not connected — pick one from the popup or the palette"
+msgstr "未连接文件夹 — 请从弹窗或面板中选择"
+
+#: src/doctor/surface.ts:132
+msgid "Folder permission lost"
+msgstr "文件夹权限已丢失"
 
 #: src/features/code-save.ts:287
 msgid "folder/filename.ext"
@@ -539,11 +639,11 @@ msgstr "已插入跟进提示"
 msgid "Forget bridge"
 msgstr "取消配对"
 
-#: src/popup.ts:541
+#: src/popup.ts:563
 msgid "Forgotten ✓"
 msgstr "已取消配对 ✓"
 
-#: src/options.ts:32
+#: src/options.ts:33
 msgid "General"
 msgstr "通用"
 
@@ -555,12 +655,12 @@ msgstr "生成高价值的单元测试和集成测试，覆盖正常路径、边
 msgid "Go to the parent folder"
 msgstr "转到上级文件夹"
 
-#: src/features/onboarding.ts:259
+#: src/features/onboarding.ts:393
 msgid "Hover any code block to write"
 msgstr "悬停任意代码块即可写入本地"
 
-#: src/options.ts:521
-#: src/options.ts:528
+#: src/options.ts:522
+#: src/options.ts:529
 msgid "Import settings"
 msgstr "导入设置"
 
@@ -572,11 +672,11 @@ msgstr "注入暂存区与未暂存的仓库变更"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "注入资深代码审查清单：边界情况、异步竞态条件、安全性与最小化补丁。"
 
-#: src/options.ts:33
+#: src/options.ts:34
 msgid "Input"
 msgstr "输入"
 
-#: src/features/onboarding.ts:257
+#: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "插入提示词技能"
 
@@ -584,12 +684,12 @@ msgstr "插入提示词技能"
 msgid "Install"
 msgstr "安装"
 
-#: src/features/palette/effects.ts:119
-#: src/features/palette/effects.ts:120
+#: src/features/palette/effects.ts:102
+#: src/features/palette/effects.ts:103
 msgid "install error"
 msgstr "安装错误"
 
-#: src/features/palette/effects.ts:121
+#: src/features/palette/effects.ts:104
 msgid "Install failed: {errMsg}"
 msgstr "安装失败：{errMsg}"
 
@@ -601,7 +701,7 @@ msgstr "安装失败：{errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "正在通过 npx 安装 {instName}..."
 
-#: src/options.ts:68
+#: src/options.ts:69
 #: src/popup.ts:337
 msgid "Instant preview cache"
 msgstr "即时预览缓存"
@@ -610,7 +710,7 @@ msgstr "即时预览缓存"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "交互式欢迎导览与本地文件夹设置"
 
-#: src/options.ts:316
+#: src/options.ts:317
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON 无效 — 未应用任何更改"
 
@@ -618,7 +718,7 @@ msgstr "JSON 无效 — 未应用任何更改"
 #~ msgid "Isolates root cause, reproduces failure mode, and writes a surgical regression test."
 #~ msgstr "定位根本原因、复现故障模式并编写精准的回归测试。"
 
-#: src/features/onboarding.ts:260
+#: src/features/onboarding.ts:394
 msgid "Jump to last user prompt"
 msgstr "跳转到最后一条用户提问"
 
@@ -640,11 +740,19 @@ msgstr "保留当前文件"
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "Language"
 msgstr "语言"
 
-#: src/options.ts:47
+#: src/features/file-upload.ts:455
+msgid "Large paste kept as text in the composer"
+msgstr "大段粘贴已以文本形式保留在输入框中"
+
+#: src/features/file-upload.ts:453
+msgid "Large paste restored partially as text"
+msgstr "大段粘贴已部分恢复为文本"
+
+#: src/options.ts:48
 msgid "Large paste threshold"
 msgstr "大粘贴阈值"
 
@@ -681,6 +789,10 @@ msgstr "已连接本地桥接器"
 #: src/features/palette.ts:700
 #~ msgid "Local bridge unreachable (127.0.0.1:49152)"
 #~ msgstr "无法连接本地桥接服务 (127.0.0.1:49152)"
+
+#: src/doctor/surface.ts:130
+msgid "Local folder connected"
+msgstr "本地文件夹已连接"
 
 #: src/popup.ts:239
 msgid "Local Folder Connected"
@@ -722,7 +834,7 @@ msgstr "保存时新建文件夹"
 msgid "Next error"
 msgstr "下一个错误"
 
-#: src/options.ts:334
+#: src/options.ts:335
 msgid "No changes"
 msgstr "无更改"
 
@@ -731,9 +843,13 @@ msgstr "无更改"
 msgid "No conversation turns found"
 msgstr "未找到对话轮次"
 
-#: src/features/palette/effects.ts:336
+#: src/features/palette/effects.ts:319
 msgid "No git repository found here"
 msgstr "此处未找到 Git 仓库"
+
+#: src/doctor/surface.ts:130
+msgid "No local folder connected"
+msgstr "未连接本地文件夹"
 
 #: src/features/palette/view-rows.ts:361
 msgid "No matching references."
@@ -743,7 +859,7 @@ msgstr "没有匹配的引用。"
 msgid "No matching skills."
 msgstr "没有匹配的技能。"
 
-#: src/features/notify.ts:295
+#: src/features/notify.ts:293
 #: src/popup.ts:89
 #: src/popup.ts:95
 msgid "No notifications yet"
@@ -753,12 +869,21 @@ msgstr "暂无通知"
 msgid "No secrets detected"
 msgstr "未检测到密钥"
 
-#: src/options.ts:52
+#: src/features/onboarding.ts:200
+msgid "Not now"
+msgstr "暂不"
+
+#: src/features/onboarding.ts:251
+#: src/features/onboarding.ts:269
+msgid "Not verified yet"
+msgstr "尚未验证"
+
+#: src/options.ts:53
 msgid "Notification history"
 msgstr "通知历史"
 
-#: src/features/notify.ts:274
-#: src/features/notify.ts:280
+#: src/features/notify.ts:272
+#: src/features/notify.ts:278
 msgid "Notifications"
 msgstr "通知"
 
@@ -771,6 +896,10 @@ msgstr "通知"
 msgid "On the page (never while typing)"
 msgstr "在页面上（输入时永不触发）"
 
+#: src/popup.ts:421
+msgid "Open a Google AI Mode tab to re-run the tour"
+msgstr "打开一个 Google AI Mode 标签页即可重新运行引导"
+
 #: src/popup.ts:253
 msgid "Open Google AI Mode"
 msgstr "打开 Google AI 模式"
@@ -779,9 +908,22 @@ msgstr "打开 Google AI 模式"
 msgid "Open Local Folder"
 msgstr "打开本地文件夹"
 
+#: src/features/onboarding.ts:451
+msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
+msgstr "打开一次快捷键速查表即可完成本步骤 — 每个功能都会在你需要时才出现。"
+
 #: src/features/cheat-sheet.ts:28
 msgid "Open the notification history drawer"
 msgstr "打开通知历史抽屉"
+
+#: src/features/onboarding.ts:415
+msgid "Open the shortcut cheat sheet"
+msgstr "打开快捷键速查表"
+
+#: src/doctor/surface.ts:197
+#: src/doctor/surface.ts:200
+msgid "Open the Vexel popup to pair the bridge"
+msgstr "打开 Vexel 弹窗以配对桥接"
 
 #: src/features/builtin-skills.ts:89
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
@@ -798,23 +940,23 @@ msgstr "覆盖"
 msgid "Pack"
 msgstr "打包"
 
-#: src/features/palette/effects.ts:304
+#: src/features/palette/effects.ts:287
 msgid "Packed"
 msgstr "已打包"
 
-#: src/features/palette/effects.ts:340
+#: src/features/palette/effects.ts:323
 msgid "Packed Git diff (~"
 msgstr "已打包 Git diff（~"
 
-#: src/features/palette/effects.ts:290
+#: src/features/palette/effects.ts:273
 msgid "Packing {dirName}/..."
 msgstr "正在打包 {dirName}/..."
 
-#: src/features/palette/effects.ts:328
+#: src/features/palette/effects.ts:311
 msgid "Packing Git diff..."
 msgstr "正在打包 Git diff..."
 
-#: src/popup.ts:524
+#: src/popup.ts:546
 msgid "Pair"
 msgstr "配对"
 
@@ -822,19 +964,31 @@ msgstr "配对"
 msgid "Pair bridge"
 msgstr "配对桥接"
 
-#: src/popup.ts:520
+#: src/popup.ts:542
 msgid "Paired ✓"
 msgstr "已配对 ✓"
 
-#: src/options.ts:64
+#: src/doctor/surface.ts:128
+msgid "Pairing key expired"
+msgstr "配对密钥已过期"
+
+#: src/features/file-upload.ts:408
+msgid "Paste copied to clipboard — the composer did not accept it"
+msgstr "粘贴内容已复制到剪贴板 — 输入框未接受"
+
+#: src/features/file-upload.ts:419
+msgid "Paste could not be delivered — copy it again from the source"
+msgstr "粘贴内容无法送达 — 请从源处重新复制"
+
+#: src/options.ts:65
 #: src/popup.ts:333
 msgid "Paste interception"
 msgstr "粘贴拦截"
 
 #: src/features/file-upload.ts:185
 #: src/features/file-upload.ts:194
-msgid "Paste kept as text — attachment failed"
-msgstr "已按纯文本粘贴——附件添加失败"
+#~ msgid "Paste kept as text — attachment failed"
+#~ msgstr "已按纯文本粘贴——附件添加失败"
 
 #: src/fs-host/main.ts:315
 #: src/fs-host/main.ts:322
@@ -849,7 +1003,7 @@ msgstr "选择文件夹"
 msgid "Pinned"
 msgstr "已固定"
 
-#: src/options.ts:241
+#: src/options.ts:242
 msgid "Pinned by policy"
 msgstr "由策略锁定"
 
@@ -858,12 +1012,12 @@ msgid "Possible secrets detected"
 msgstr "检测到疑似机密信息"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/file-upload.ts:204
+#: src/features/file-upload.ts:495
 #: src/features/palette/outbound-guard.ts:61
 msgid "Possible secrets detected: {0}"
 msgstr "检测到疑似机密信息：{0}"
 
-#: src/options.ts:117
+#: src/options.ts:118
 msgid "Press keys…"
 msgstr "请按键…"
 
@@ -875,7 +1029,7 @@ msgstr "预览所选文件"
 msgid "Previous error"
 msgstr "上一个错误"
 
-#: src/options.ts:38
+#: src/options.ts:39
 msgid "Privacy"
 msgstr "隐私"
 
@@ -899,7 +1053,7 @@ msgstr "已重组并通过 {engineLabel} 验证（{durationMs} ms）"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "已从拆分代码块重组（无可用原生语法检查）"
 
-#: src/options.ts:70
+#: src/options.ts:71
 #: src/popup.ts:339
 msgid "Recent files cache"
 msgstr "最近文件缓存"
@@ -918,8 +1072,8 @@ msgstr "递归打包未被 gitignore 忽略的文件到上下文"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:82
-#: src/features/palette/effects.ts:241
+#: src/features/palette/effects.ts:65
+#: src/features/palette/effects.ts:224
 msgid "Reference \"{0}\" added"
 msgstr "已添加引用 “{0}”"
 
@@ -940,12 +1094,12 @@ msgstr "在选项页中重新映射页面快捷键；浏览器级快捷键在扩
 msgid "Remove {0} from attached context"
 msgstr "从已附加的上下文中移除 {0}"
 
-#: src/features/palette/effects.ts:96
-#: src/features/palette/effects.ts:97
+#: src/features/palette/effects.ts:79
+#: src/features/palette/effects.ts:80
 msgid "remove error"
 msgstr "移除错误"
 
-#: src/features/palette/effects.ts:98
+#: src/features/palette/effects.ts:81
 msgid "Remove failed: {errMsg}"
 msgstr "移除失败：{errMsg}"
 
@@ -957,11 +1111,11 @@ msgstr "移除失败：{errMsg}"
 msgid "Removing..."
 msgstr "正在移除..."
 
-#: src/options.ts:36
+#: src/options.ts:37
 msgid "Repair"
 msgstr "修复"
 
-#: src/options.ts:58
+#: src/options.ts:59
 msgid "Repair scan interval (ms)"
 msgstr "修复扫描间隔（毫秒）"
 
@@ -974,24 +1128,23 @@ msgstr "已修复"
 msgid "Report a bug"
 msgstr "报告问题"
 
-#: src/options.ts:249
+#: src/options.ts:250
 msgid "Reset"
 msgstr "重置"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:250
+#: src/options.ts:251
 msgid "Reset {0} to its default"
 msgstr "将 {0} 重置为默认值"
 
-#: src/options.ts:525
+#: src/options.ts:526
 msgid "Reset all"
 msgstr "全部重置"
 
-#: src/options.ts:54
+#: src/options.ts:55
 msgid "Respect ignore rules"
 msgstr "遵循忽略规则"
 
-#: src/features/file-upload.ts:189
 #: src/features/palette/view-rows.ts:330
 msgid "Retry"
 msgstr "重试"
@@ -1009,6 +1162,18 @@ msgstr "审查失败"
 msgid "Review skill \"{0}\""
 msgstr "审查技能\"{0}\""
 
+#: src/options.ts:588
+msgid "Run checks"
+msgstr "运行检查"
+
+#: src/options.ts:585
+msgid "Run the connection and storage checks — every problem it finds comes with a fix."
+msgstr "运行连接与存储检查 — 发现的每个问题都附带修复方法。"
+
+#: src/features/onboarding.ts:310
+msgid "Sandbox composer — try a slash skill here"
+msgstr "沙盒输入框 — 在此尝试斜杠技能"
+
 #: src/features/code-save.ts:297
 #: src/features/code-save.ts:662
 #: src/features/code-save.ts:679
@@ -1019,7 +1184,7 @@ msgstr "保存"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "通过 Vexel Bridge 将代码块保存到本地文件"
 
-#: src/options.ts:66
+#: src/options.ts:67
 #: src/popup.ts:335
 msgid "Save code to file"
 msgstr "代码保存为文件"
@@ -1032,12 +1197,12 @@ msgid "Save denied by the workspace policy: {0}"
 msgstr "保存被工作区策略拒绝：{0}"
 
 #: src/features/code-save.ts:185
-#: src/features/onboarding.ts:259
+#: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "保存到文件"
 
-#: src/options.ts:214
-#: src/options.ts:539
+#: src/options.ts:215
+#: src/options.ts:540
 msgid "Saved"
 msgstr "已保存"
 
@@ -1071,7 +1236,7 @@ msgstr "已保存到本地：{relPath}（{localBytes} B）"
 msgid "Saving..."
 msgstr "正在保存..."
 
-#: src/options.ts:51
+#: src/options.ts:52
 msgid "Scroll to last prompt"
 msgstr "滚动到最后一条提问"
 
@@ -1083,7 +1248,7 @@ msgstr "滚动到你最后一条提问"
 msgid "Search a skill or file..."
 msgstr "搜索技能或文件..."
 
-#: src/options.ts:518
+#: src/options.ts:519
 msgid "Search settings"
 msgstr "搜索设置"
 
@@ -1092,7 +1257,8 @@ msgid "Searching skills.sh..."
 msgstr "正在搜索 skills.sh..."
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/file-upload.ts:174
+#: src/features/file-upload.ts:487
+#: src/features/file-upload.ts:526
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "发送已阻止 — 疑似机密信息：{0}"
@@ -1101,19 +1267,19 @@ msgstr "发送已阻止 — 疑似机密信息：{0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "资深代码审查，聚焦 Bug、安全边界、竞态条件与可维护性。"
 
-#: src/options.ts:380
+#: src/options.ts:381
 msgid "Settings exported"
 msgstr "设置已导出"
 
-#: src/options.ts:367
+#: src/options.ts:368
 msgid "Settings imported"
 msgstr "设置已导入"
 
-#: src/options.ts:53
+#: src/options.ts:54
 msgid "Shortcut cheat sheet"
 msgstr "快捷键速查表"
 
-#: src/options.ts:34
+#: src/options.ts:35
 msgid "Shortcuts"
 msgstr "快捷键"
 
@@ -1127,8 +1293,8 @@ msgstr "在不改变行为的前提下，将复杂函数重构为整洁、地道
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:81
-#: src/features/palette/effects.ts:204
+#: src/features/palette/effects.ts:64
+#: src/features/palette/effects.ts:187
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" added"
 
@@ -1151,11 +1317,11 @@ msgstr "技能\"{0}\"已拒绝并移入回收站"
 #~ msgid "Skill \"{doneName}\" installed — review it to enable"
 #~ msgstr "技能\"{doneName}\"已安装 — 审查后启用"
 
-#: src/features/palette/effects.ts:124
+#: src/features/palette/effects.ts:107
 msgid "Skill \"{name}\" installed"
 msgstr "Skill \"{name}\" installed"
 
-#: src/features/palette/effects.ts:125
+#: src/features/palette/effects.ts:108
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
@@ -1169,7 +1335,7 @@ msgstr "技能已更新 — 重新审查前保持隔离"
 msgid "Skills"
 msgstr "技能"
 
-#: src/features/onboarding.ts:88
+#: src/features/onboarding.ts:170
 msgid "Skip"
 msgstr "跳过"
 
@@ -1185,25 +1351,33 @@ msgstr "Something went wrong"
 msgid "Star on GitHub"
 msgstr "在 GitHub 点星"
 
-#: src/features/onboarding.ts:169
+#: src/features/onboarding.ts:461
 msgid "Start using Vexel"
 msgstr "开始使用 Vexel"
 
-#: src/features/onboarding.ts:186
+#: src/features/onboarding.ts:436
 msgid "Step 1 of 3 · Instant Prompts"
 msgstr "第 1 步，共 3 步 · 即时提示词"
 
-#: src/features/onboarding.ts:224
+#: src/features/onboarding.ts:443
 msgid "Step 2 of 3 · Zero-Server Workspace"
 msgstr "第 2 步，共 3 步 · 无服务器工作区"
 
-#: src/features/onboarding.ts:251
+#: src/features/onboarding.ts:449
 msgid "Step 3 of 3 · Flow & Speed"
 msgstr "第 3 步，共 3 步 · 流畅与速度"
 
-#: src/options.ts:407
+#: src/doctor/surface.ts:134
+msgid "Storage quota tight"
+msgstr "存储配额紧张"
+
+#: src/options.ts:408
 msgid "Storage unavailable — nothing was cleared"
 msgstr "存储不可用 — 未清除任何内容"
+
+#: src/doctor/surface.ts:134
+msgid "Storage usage healthy"
+msgstr "存储使用正常"
 
 #: src/features/palette/view-rows.ts:264
 msgid "Switch folder"
@@ -1217,7 +1391,7 @@ msgstr "原生格式化工具检测到语法问题"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "基于堆栈跟踪、日志和代码进行系统性根因诊断，拒绝盲目猜测。"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Theme"
 msgstr "主题"
 
@@ -1225,28 +1399,40 @@ msgstr "主题"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "此浏览器没有 File System Access API — 请改用已配对的桥接。"
 
-#: src/options.ts:564
+#: src/options.ts:565
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "此操作将永久删除此设备上的所有 Vexel 存储条目、加密的回答缓存及其密钥、已连接文件夹的凭据、缓存的文件以及桥接配对密钥。设置将恢复为默认值。此操作无法撤销。"
 
-#: src/options.ts:67
+#: src/options.ts:68
 #: src/popup.ts:336
 msgid "Thread export & TOC"
 msgstr "会话导出与目录"
+
+#: src/features/onboarding.ts:98
+msgid "Tip: export the whole thread as Markdown from the thread toolbar"
+msgstr "提示：在会话工具栏将整个会话导出为 Markdown"
+
+#: src/features/onboarding.ts:96
+msgid "Tip: hover any code block to save it to a file"
+msgstr "提示：悬停任意代码块即可保存为文件"
+
+#: src/features/onboarding.ts:97
+msgid "Tip: type / for instant prompt skills"
+msgstr "提示：输入 / 即可调用即时提示技能"
 
 #: src/features/cheat-sheet.ts:36
 msgid "Toggle multi-select on the selected rows"
 msgstr "切换所选行的多选"
 
-#: src/popup.ts:531
+#: src/popup.ts:553
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "尝试次数过多 — 请在桥接端生成新配对码"
 
-#: src/options.ts:48
+#: src/options.ts:49
 msgid "Trigger characters"
 msgstr "触发字符"
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Trigger mode"
 msgstr "触发模式"
 
@@ -1258,11 +1444,15 @@ msgstr "信任并启用"
 msgid "Trusted — reviewed by you on this device."
 msgstr "已信任 — 已由你在此设备上审查。"
 
-#: src/features/onboarding.ts:188
-msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
-msgstr "将重复的工程提示词转化为一键斜杠命令——开箱即用，无需配置。"
+#: src/features/onboarding.ts:438
+msgid "Try it in the sandbox below — the step completes when you invoke a real built-in skill."
+msgstr "在下方沙盒中试一试 — 调用真实的内置技能即可完成本步骤。"
 
-#: src/options.ts:60
+#: src/features/onboarding.ts:188
+#~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
+#~ msgstr "将重复的工程提示词转化为一键斜杠命令——开箱即用，无需配置。"
+
+#: src/options.ts:61
 msgid "Turns to keep rendered"
 msgstr "保持渲染的轮数"
 
@@ -1270,16 +1460,20 @@ msgstr "保持渲染的轮数"
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "在 Google AI 模式中输入 @ 选择本地文件夹，或启动可选的 CLI 桥接器："
 
-#: src/features/onboarding.ts:187
+#: src/features/onboarding.ts:437
 msgid "Type / anywhere to summon reusable skills"
 msgstr "在任意位置输入 / 即可调用可复用技能"
 
-#: src/features/palette/effects.ts:298
+#: src/features/onboarding.ts:311
+msgid "Type / here to try a skill…"
+msgstr "在此输入 / 试用技能…"
+
+#: src/features/palette/effects.ts:281
 msgid "Unable to pack folder"
 msgstr "无法打包文件夹"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:264
+#: src/features/palette/effects.ts:247
 msgid "Unable to read {0}"
 msgstr "Unable to read {0}"
 
@@ -1304,6 +1498,10 @@ msgstr "卸载技能"
 msgid "Update diff (pinned → latest)"
 msgstr "更新差异（固定 → 最新）"
 
+#: src/doctor/surface.ts:222
+msgid "Update your browser to the latest version and re-run the checks"
+msgstr "请将浏览器更新到最新版本后重新运行检查"
+
 #: src/fs-host/main.ts:252
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — 连接文件夹"
@@ -1316,7 +1514,7 @@ msgstr "Vexel — 技能 (/) 与文件 (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel 读取你附加的文件，并写入你保存的文件 — 仅限你在此选择的文件夹内。文件夹由扩展程序自身记住，网页绝不会记住。"
 
-#: src/options.ts:508
+#: src/options.ts:509
 msgid "Vexel settings"
 msgstr "Vexel 设置"
 
@@ -1328,11 +1526,11 @@ msgstr "Vexel 已更新——请刷新页面以重新启用。"
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel：{message}"
 
-#: src/options.ts:37
+#: src/options.ts:38
 msgid "Virtualization"
 msgstr "虚拟化"
 
-#: src/options.ts:59
+#: src/options.ts:60
 msgid "Virtualize long threads"
 msgstr "虚拟化长会话"
 
@@ -1346,8 +1544,8 @@ msgstr "警告（{0} 条，其中 {criticals} 条严重）"
 msgid "Warnings ({0})"
 msgstr "警告（{0}）"
 
-#: src/features/onboarding.ts:70
-#: src/features/onboarding.ts:82
+#: src/features/onboarding.ts:152
+#: src/features/onboarding.ts:164
 msgid "Welcome to Vexel"
 msgstr "欢迎使用 Vexel"
 
@@ -1359,7 +1557,7 @@ msgstr "面板打开时"
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "工作区根目录：{bridgeRoot}"
 
-#: src/popup.ts:533
+#: src/popup.ts:555
 msgid "Wrong pairing code — check the bridge window"
 msgstr "配对码错误 — 请检查桥接窗口"
 
