@@ -53,6 +53,11 @@ export interface BrowseEntry {
   name: string
   relPath: string
   isDir: boolean
+  /**
+   * M36: fuzzy-match highlight ranges on `name` (half-open, ordered) for
+   * rendering; absent when the row came from the plain bridge walk.
+   */
+  ranges?: Array<{ start: number; end: number }>
 }
 
 export type MenuMode = 'skills' | 'refs' | 'files'
@@ -108,6 +113,8 @@ export const POPOVER_CSS = [
   '.item-row { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }',
   `.item-title { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: ${UI_COLORS.text}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 0; }`,
   `.item.active .item-title { color: ${UI_COLORS.primaryText}; }`,
+  // M36: fuzzy match highlight spans inside the row title.
+  `.item-title .fuzzy-hl { color: ${UI_COLORS.primaryText}; background: ${UI_COLORS.primarySoft}; border-radius: 2px; }`,
   `.item-sub { font-size: 12px; color: ${UI_COLORS.textMuted}; line-height: 1.4; padding-left: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }`,
   `.badge { display: inline-flex; align-items: center; font-family: ${UI_FONT_MONO}; font-size: 10.5px; font-weight: 500; color: ${UI_COLORS.textMuted}; background: rgba(60, 64, 67, 0.055); border: 1px solid rgba(60, 64, 67, 0.08); padding: 1px 7px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }`,
   `.item.active .badge { background: ${UI_COLORS.primarySoft}; color: ${UI_COLORS.primaryText}; }`,
