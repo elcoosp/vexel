@@ -28,6 +28,7 @@
 import { createStreamStateTracker, type StreamStateTracker } from '../../features/stream-state.ts'
 import type {
   AdapterAnchorReport,
+  AdapterAttachment,
   AdapterCodeCard,
   AdapterConfidence,
   AdapterHealth,
@@ -168,8 +169,49 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
     return () => observer.disconnect()
   }
 
-  // ---- M9: turn-state machine -------------------------------------------
-  // Priority order (milestones/M9.md): completion anchors are
+  // ---- M41: composer attachments -----------------------------------------
+  // "Adapter API to list composer attachments and remove them." The tray
+  // scope follows the M39 paste rules: the plate's FORM is the scope (a
+  // page-level Lens input is unreachable by construction); chips are
+  // role=listitem rows inside it, names are READ as data only.
+  function composerAttachmentScope(): ParentNode | null {
+    if (!doc) return null
+    const plate = doc.querySelector<HTMLElement>(A.composerPlateSelector)
+    if (plate) return plate.closest('form') ?? plate
+    return doc.querySelector(A.searchForm)
+  }
+
+  function collectAttachments(): AdapterAttachment[] {
+    const scope = composerAttachmentScope()
+    if (!scope) return []
+    const items: AdapterAttachment[] = []
+    const chips = Array.from(scope.querySelectorAll<HTMLElement>(A.composerAttachmentChips))
+    for (const root of chips) {
+      // The LAST control in the chip row is the remove affordance (the
+      // composer corpus shape; verified by the bounded removal window).
+      const controls = Array.from(root.querySelectorAll<HTMLElement>(A.attachmentRemoveControl))
+      const removeControl = controls[controls.length - 1] ?? null
+      const name =
+        root.getAttribute('title') ??
+        root.getAttribute('aria-label') ??
+        ((root.textContent ?? '').trim() || null)
+      items.push({ root, name, file: null, removeControl })
+    }
+    record('composer.attachments', chips.length > 0 ? 'fallback' : 'missing')
+    for (const input of Array.from(scope.querySelectorAll<HTMLInputElement>(A.composerFileInput))) {
+      if (input.disabled) continue
+      for (const file of Array.from(input.files ?? [])) {
+        items.push({ root: input, name: file.name, file, removeControl: null })
+      }
+    }
+    return items
+  }
+
+  function sleep(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms))
+  }
+
+  // ---- M9: turn-state machine -------------------------------------------  // Priority order (milestones/M9.md): completion anchors are
   // authoritative, the adaptive quiescence window is the temporal signal,
   // the composer affordance is the structural corroboration. A false
   // `streaming` only delays finalization — safe by construction — and the
@@ -395,6 +437,30 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
       return { adapter: 'google-ai-mode', detected, score, anchors }
     },
 
+    attachments(): AdapterAttachment[] {
+      return collectAttachments()
+    },
+
+    async removeAttachment(attachment: AdapterAttachment): Promise<boolean> {
+      const control = attachment.removeControl
+      if (!control) return false
+      // The risk mitigation (M41.md): "simulate user click on host remove
+      // control via adapter, verify." A click that does not remove the
+      // chip resolves false — never a hopeful true. The native click()
+      // dispatches a bubbling click event in every realm (browser +
+      // linkedom), where a hand-built MouseEvent is realm-bound.
+      ;(control as HTMLElement).click()
+      for (let waited = 0; waited < 500; waited += 50) {
+        if (!attachment.root.isConnected) {
+          record('composer.attachment-remove', 'primary')
+          return true
+        }
+        await sleep(50)
+      }
+      record('composer.attachment-remove', 'missing')
+      return false
+    },
+
     dispose() {
       tracker?.dispose()
       ledger.clear()
@@ -439,6 +505,7 @@ export function resetActiveAdapter(): void {
 export { AI_MODE_ANCHORS } from './selectors.ts'
 export type { AiModeAnchors } from './selectors.ts'
 export type {
+  AdapterAttachment,
   AdapterCodeCard,
   AdapterConfidence,
   AdapterHealth,
