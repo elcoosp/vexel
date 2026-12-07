@@ -676,6 +676,39 @@ export const CATALOG = {
     timeoutMs: 10000,
     idempotent: false,
   },
+  // M51 (milestones/M51.md): parser-backed repair verification over the
+  // companion — the bridge runs a real tree-sitter parse (the M44 grammar
+  // loader) and reports syntax errors with positions; languages without a
+  // bundled grammar answer engine 'abstained' and the caller falls back to
+  // the heuristic oracle.
+  'repair.verify': {
+    type: 'REPAIR_VERIFY',
+    request: s.object({
+      code: s.string().max(513 * 1024),
+      lang: s.string().max(40),
+      check: s.optional(s.array(s.string().max(20))),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      parseOk: s.boolean(),
+      balanced: s.boolean(),
+      idempotent: s.optional(s.boolean()),
+      engine: s.string().max(20),
+      errors: s.optional(
+        s.array(
+          s.object({
+            line: s.optional(s.number()),
+            column: s.optional(s.number()),
+            message: s.string().max(500),
+          })
+        )
+      ),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 520 * 1024,
+    timeoutMs: 5000,
+    idempotent: true,
+  },
   'bridge.health': {
     type: 'VEXEL_HEALTH',
     request: s.object({}),
