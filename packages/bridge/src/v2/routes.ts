@@ -35,7 +35,7 @@ import {
   type RepoMapFileInput,
   type WorkspaceRecord,
 } from '@vexel/core'
-import { PackPathError, PackSchemaError } from '@vexel/core'
+import { PackPathError, PackSchemaError, GitContextRequestError } from '@vexel/core'
 import {
   getSharedTreeSitterExtractor,
   REPO_MAP_LANGUAGES,
@@ -45,6 +45,7 @@ import { formatCodeWithNativeTool } from '../formatter.ts'
 import {
   GitRepoError,
   bridgeVersion,
+  buildGitContextDoc,
   buildGitDiffDoc,
   defaultSkillsDir,
   deniedPath,
@@ -682,6 +683,20 @@ function contextPlanHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandle
           ? Math.max(1024, Math.min(8 * 1024 * 1024, Math.floor(body.maxFileBytes)))
           : 1024 * 1024
       const honorIgnore = body.honorIgnore !== false
+      // M47: the per-request format override (the persisted extension
+      // setting lands with the attachment-surface milestone); unknown
+      // formats refuse with E_INVALID.
+      const format =
+        body.format === undefined
+          ? undefined
+          : typeof body.format === 'string' &&
+              (body.format === 'markdown' || body.format === 'xml' || body.format === 'plain')
+            ? body.format
+            : null
+      if (format === null) {
+        throw new BridgeError('E_INVALID', 400, 'format must be markdown|xml|plain')
+      }
+      const lineNumbers = body.lineNumbers === true
 
       if (mode === 'legacy') {
         throw new BridgeError('E_INVALID', 400, 'context plan is v2-only (no legacy alias)')
@@ -745,6 +760,8 @@ function contextPlanHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandle
           policyDenyGlobs: policy.denyGlobs,
           secretScan: deps.secrets.mode === 'block' ? 'block' : 'warn',
           label: dir || resolved.workspace.name,
+          ...(format !== undefined ? { format } : {}),
+          ...(lineNumbers ? { lineNumbers: true } : {}),
         },
         io
       )
@@ -1154,6 +1171,91 @@ function gitDiffHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
       console.error('[Vexel Bridge] /git-diff failed:', getErrorMessage(err))
       if (mode === 'legacy') return ok({ ok: false, error: 'E_GIT' })
       return { status: 500, json: { error: 'E_INTERNAL' } }
+    }
+  }
+}
+
+/**
+ * M46 (milestones/M46.md) — the mode-aware git context route: staged,
+ * working tree, branch vs base, commit range and single commit (the five
+ * selector modes), with the optional file filter, commit messages, branch
+ * name, per-file/total caps and the stat-only degradation for huge files.
+ * The M19 /git-diff route stays untouched for the deprecation window;
+ * this route is v2-only like the other M43/M44/M45 context routes.
+ */
+function gitContextHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody()
+      const dir = typeof body.dir === 'string' ? body.dir : ''
+      const contextMode = body.mode
+      if (typeof contextMode !== 'string') {
+        throw new BridgeError(
+          'E_INVALID',
+          400,
+          'mode is required (staged|worktree|branch|range|commit)'
+        )
+      }
+      const paths = Array.isArray(body.paths)
+        ? body.paths.filter((p): p is string => typeof p === 'string')
+        : undefined
+      const clamp = (value: unknown, min: number, max: number, fallback: number): number =>
+        typeof value === 'number' && Number.isFinite(value)
+          ? Math.max(min, Math.min(max, Math.floor(value)))
+          : fallback
+      const request = {
+        mode: contextMode as 'staged' | 'worktree' | 'branch' | 'range' | 'commit',
+        ...(typeof body.base === 'string' && body.base !== '' ? { base: body.base } : {}),
+        ...(typeof body.from === 'string' && body.from !== '' ? { from: body.from } : {}),
+        ...(typeof body.to === 'string' && body.to !== '' ? { to: body.to } : {}),
+        ...(typeof body.sha === 'string' && body.sha !== '' ? { sha: body.sha } : {}),
+        ...(paths !== undefined && paths.length > 0 ? { paths } : {}),
+        includeCommitMessages: body.includeCommitMessages === true,
+        includeBranch: body.includeBranch === true,
+        perFileCap: clamp(body.perFileCap, 200, 64 * 1024, 16_000),
+        totalCap: clamp(body.totalCap, 2000, 480_000, 120_000),
+        statOnlyOverChars: clamp(body.statOnlyOverChars, 500, 200_000, 48_000),
+      } as const
+
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'git context is v2-only (no legacy alias)')
+      }
+      // M16: workspace-scoped resolution (unknown ws → 403 E_DENIED).
+      const resolved = await deps.guard.resolve(wsFromBody(body), dir, 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+
+      const doc = await buildGitContextDoc(resolved.abs, dir, request)
+      // M18: diffs carry file contents — same outbound scan (the M46 task
+      // "Integrate with secret scan"); the tokensEst feeds the budget meter.
+      const scanned = scanOutbound(deps, doc.content, dir || '.')
+      return ok({
+        ok: true,
+        mode: doc.mode,
+        changedFiles: doc.changedFiles,
+        dirtySummary: doc.dirtySummary,
+        truncated: doc.truncated,
+        untracked: doc.untrackedPaths,
+        conflicts: doc.conflictPaths,
+        submodules: doc.submodulePaths,
+        statOnly: doc.statOnlyPaths,
+        tokensEst: Math.max(1, Math.round(scanned.content.length / 4)),
+        ...(doc.commits !== undefined ? { commits: doc.commits } : {}),
+        content: scanned.content,
+        ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+      })
+    } catch (err: unknown) {
+      // M46 contract: a bad mode/ref/pathspec is the caller's mistake
+      // (400 E_INVALID); non-repos/bare repos keep the M19 404 mapping.
+      if (err instanceof GitContextRequestError) {
+        return {
+          status: 400,
+          json: { error: 'E_INVALID', message: getErrorMessage(err) },
+        }
+      }
+      if (err instanceof GitRepoError) {
+        return { status: 404, json: { error: 'E_NOT_FOUND', message: getErrorMessage(err) } }
+      }
+      return failure(err, deps, mode)
     }
   }
 }
@@ -1666,6 +1768,18 @@ const ROUTE_DEFS: RouteDefSpec[] = [
     },
     legacyPath: '/git-diff',
     make: (deps, mode) => gitDiffHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/git/context',
+      summary:
+        'Mode-aware git context document (M46: staged, worktree, branch, range, commit; file filter, caps, stat-only degradation)',
+      auth: 'credentialed',
+      maxBodyBytes: 16 * 1024,
+      since: 'v0.8.0',
+    },
+    make: (deps, mode) => gitContextHandler(deps, mode),
   },
   {
     descriptor: {
