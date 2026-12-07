@@ -9,6 +9,12 @@
 | [0014](0014-extension-origin-fs-host.md) | Extension-origin filesystem host (fs-host) over typed RPC | Accepted |
 | [0015](0015-supply-chain-reproducibility.md) | Supply-chain reproducibility: deterministic archives, SBOM and fail-closed gates | Accepted |
 | [0016](0016-skills-trust-model.md) | Skills trust model: pinned, receipted, quarantined installs | Accepted |
+| [0017](0017-property-fuzz-mutation-programme.md) | Property, fuzz and mutation testing programme (M26) | Accepted |
+| [0018](0018-shadow-dom-primitives-and-position-engine.md) | Framework-free Shadow-DOM primitives and a self-owned position engine (M30) | Accepted |
+| [0019](0019-palette-headless-machine.md) | Palette as a headless state machine (M34) | Accepted |
+| [0020](0020-fuzzy-search-engine.md) | Fuzzy search engine with frecency (M36) | Accepted |
+| [0021](0021-keymap-registry.md) | Central keymap registry (M37) | Accepted |
+| [0022](0022-paste-pipeline-v2.md) | Paste pipeline v2: adapter-targeted, verified, never-lose (M39) | Accepted |
 
 ## How to add an ADR
 
