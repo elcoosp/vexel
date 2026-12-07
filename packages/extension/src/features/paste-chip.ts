@@ -193,7 +193,7 @@ export function mountPasteChip(data: PasteChipData, actions: PasteChipActions): 
 
   const meta = document.createElement('div')
   meta.className = 'meta'
-  const tokens = estimateTokens(data.content)
+  const tokens = estimateTokens(data.content, data.fileName)
   meta.textContent =
     formatBytes(utf8Bytes(data.content)) + ' · ' + t`~${tokens} tokens` + ' · ' + t`${pct}% match`
 
