@@ -13,6 +13,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 ## input
 
 | `input.pasteThreshold` | number 500–200000 | `8000` | Pastes longer than this become .txt attachments instead of text (replaces MAX_SAFE_LENGTH). | 0.4.0 | stable |
+| `input.smartPasteConfidence` | number 0–100 | `65` | Smart paste (M40): name attachments paste-<kind>-<id>.<ext> only when detection confidence reaches this percent; 0 keeps every attachment .txt. | 0.4.0 | stable |
 | `input.triggerCharacters` | string | `"/@"` | Characters that open the palette: first = command trigger, optional second = file trigger. | 0.4.0 | stable |
 | `input.triggerMode` | enum: newline-slash \| anywhere \| off | `"newline-slash"` | When triggers fire: newline-slash (BUG-19), anywhere (pre-0.3.1 rule), or off to disable. | 0.4.0 | stable |
 
@@ -49,6 +50,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 ## features
 
 | `features.paste` | boolean | `true` | Kill switch: intercept oversized pastes and offer them as .txt attachments. | 0.4.0 | stable |
+| `features.attachments` | boolean | `true` | Kill switch: the attachment manager panel (M41) — list, rename, reorder and remove what is attached to the composer. | 0.4.0 | stable |
 | `features.palette` | boolean | `true` | Kill switch: the / skills and @ files command palette and its dock button. | 0.4.0 | stable |
 | `features.codeSave` | boolean | `true` | Kill switch: the "Save to file" button and drawer on code blocks. | 0.4.0 | stable |
 | `features.export` | boolean | `true` | Kill switch: thread export/copy and the turns navigation rail. | 0.4.0 | stable |
