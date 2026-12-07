@@ -66,6 +66,26 @@ msgstr "가능한 비밀 {0}건"
 msgid "{count} errors"
 msgstr "오류 {count}개"
 
+#: src/features/intake-drop.ts:497
+msgid "{first} and {extra} more did not fit the token budget"
+msgstr "{first}와(과) {extra}개가 토큰 예산에 맞지 않습니다"
+
+#: src/features/intake-drop.ts:499
+msgid "{first} and {extra} more: archives are not attached by default"
+msgstr "{first}와(과) {extra}개: 아카이브는 기본으로 첨부되지 않습니다"
+
+#: src/features/intake-drop.ts:501
+msgid "{first} and {extra} more: executables are not attached by default"
+msgstr "{first}와(과) {extra}개: 실행 파일은 기본으로 첨부되지 않습니다"
+
+#: src/features/intake-drop.ts:503
+msgid "{first} and {extra} more: over the per-file size limit"
+msgstr "{first}와(과) {extra}개: 파일당 한도를 초과했습니다"
+
+#: src/features/intake-drop.ts:504
+msgid "{first} and {extra} more: unknown file type"
+msgstr "{first}와(과) {extra}개: 알 수 없는 파일 형식"
+
 #: src/features/palette.ts:1187
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount}회 설치"
@@ -77,6 +97,26 @@ msgstr "로컬 {localCount}개"
 #: src/features/palette/view.ts:308
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "로컬 {localCount}개 • skills.sh {remoteCount}개"
+
+#: src/features/intake-drop.ts:255
+msgid "{name}: archives are not attached by default"
+msgstr "{name}: 아카이브는 기본으로 첨부되지 않습니다"
+
+#: src/features/intake-drop.ts:257
+msgid "{name}: executables are not attached by default"
+msgstr "{name}: 실행 파일은 기본으로 첨부되지 않습니다"
+
+#: src/features/intake-drop.ts:261
+msgid "{name}: over the per-file size limit"
+msgstr "{name}: 파일당 한도를 초과했습니다"
+
+#: src/features/intake-drop.ts:263
+msgid "{name}: skipped"
+msgstr "{name}: 건너뛰었습니다"
+
+#: src/features/intake-drop.ts:259
+msgid "{name}: unknown file type — attach text, code or images"
+msgstr "{name}: 알 수 없는 파일 형식 — 텍스트, 코드 또는 이미지를 첨부하세요"
 
 #: src/features/paste-chip.ts:198
 msgid "{pct}% match"
@@ -175,9 +215,17 @@ msgstr "가져오기 적용"
 msgid "Apply update"
 msgstr "업데이트 적용"
 
+#: src/features/intake-drop.ts:734
+msgid "Arrow"
+msgstr "화살표"
+
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "그래도 첨부"
+
+#: src/features/intake-drop.ts:739
+msgid "Attach crop"
+msgstr "크롭 첨부"
 
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
@@ -269,6 +317,14 @@ msgstr "뒤로"
 #: src/features/palette/view.ts:114
 msgid "Back to skills"
 msgstr "스킬로 돌아가기"
+
+#: src/features/intake-drop.ts:736
+msgid "Blur"
+msgstr "흐림"
+
+#: src/features/intake-drop.ts:735
+msgid "Box"
+msgstr "상자"
 
 #: src/options.ts:41
 msgid "Bridge"
@@ -368,12 +424,17 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "캐시된 마지막 대화 ({0}턴) • 읽는 중"
 
 #: src/features/code-save.ts:301
+#: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
-#: src/fs-host/main.ts:281
+#: src/fs-host/main.ts:288
 #: src/options.ts:535
 #: src/options.ts:562
 msgid "Cancel"
 msgstr "취소"
+
+#: src/features/intake-drop.ts:701
+msgid "Captured screenshot"
+msgstr "캡처한 스크린샷"
 
 #: src/options.ts:115
 #: src/options.ts:146
@@ -436,6 +497,10 @@ msgstr "지웠습니다 ✓"
 msgid "Click again to delete permanently"
 msgstr "영구 삭제하려면 다시 클릭하세요"
 
+#: src/features/intake-drop.ts:652
+msgid "Clipboard image could not be normalized"
+msgstr "클립보드 이미지를 정규화하지 못했습니다"
+
 #: src/features/thread-tools.ts:324
 msgid "Clipboard write blocked"
 msgstr "클립보드 쓰기가 차단되었습니다"
@@ -475,7 +540,7 @@ msgstr "폴더를 연결하거나 브리지를 페어링하세요 — 둘 중 �
 #~ msgid "Connect a local project folder to browse, pack & save files—zero server required."
 #~ msgstr "서버 없이 로컬 프로젝트 폴더를 연결하여 탐색, 패키징 및 저장하세요."
 
-#: src/fs-host/main.ts:272
+#: src/fs-host/main.ts:279
 msgid "Connect a project folder"
 msgstr "프로젝트 폴더 연결"
 
@@ -505,7 +570,7 @@ msgid "Connected folder: {localFolderRoot}"
 msgstr "연결된 폴더: {localFolderRoot}"
 
 #. placeholder {0}: result.name ?? ''
-#: src/fs-host/main.ts:305
+#: src/fs-host/main.ts:312
 msgid "Connected: {0} — you can close this window."
 msgstr "연결됨: {0} — 이 창을 닫아도 됩니다."
 
@@ -601,6 +666,27 @@ msgstr "Doctor"
 #: src/features/code-repair.ts:1099
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
 msgstr "복구 디버그 번들 다운로드(메타데이터 + 전/후 HTML)"
+
+#: src/features/intake-drop.ts:833
+msgid "Drag a selection on the screenshot first"
+msgstr "먼저 스크린샷에서 영역을 드래그하세요"
+
+#: src/features/intake-drop.ts:709
+msgid "Drag to select a region, annotate, then attach"
+msgstr "드래그로 영역을 선택하고 주석을 달아 첨부하세요"
+
+#: src/features/intake-drop.ts:606
+msgid "Drop could not be attached — try the paperclip"
+msgstr "드롭을 첨부하지 못했습니다 — 클립을 이용해 보세요"
+
+#: src/features/intake-drop.ts:341
+msgid "Drop files, folders or images to attach"
+msgstr "파일, 폴더 또는 이미지를 드롭하여 첨부하세요"
+
+#. placeholder {0}: rejected.length
+#: src/features/intake-drop.ts:483
+msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
+msgstr "드롭 계획: {acceptedCount}개 첨부, {0}개 건너뜀 · {tokens} / {budget} 토큰"
 
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
@@ -706,6 +792,13 @@ msgstr "수정"
 msgid "Folder"
 msgstr "폴더"
 
+#. placeholder {0}: bundle.included.length
+#. placeholder {1}: plan.skipped.length
+#. placeholder {2}: bundle.totalTokens
+#: src/features/intake-drop.ts:582
+msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
+msgstr "{folderName} 폴더 컨텍스트: {0}개 파일, {1}개 건너뜀 · {2} 토큰"
+
 #: src/doctor/surface.ts:211
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "연결된 폴더 없음 — 팝업 또는 팔레트에서 선택하세요"
@@ -745,6 +838,24 @@ msgstr "상위 폴더로 이동"
 #: src/features/onboarding.ts:393
 msgid "Hover any code block to write"
 msgstr "코드 블록에 마우스를 올려 파일로 저장"
+
+#: src/features/intake-drop.ts:443
+#: src/features/intake-drop.ts:850
+msgid "Image attach failed — the composer refused the file"
+msgstr "이미지 첨부 실패 — 입력란이 파일을 거부했습니다"
+
+#: src/features/intake-drop.ts:422
+msgid "Image attach failed — the composer refused the files"
+msgstr "이미지 첨부 실패 — 입력란이 파일들을 거부했습니다"
+
+#: src/features/intake-drop.ts:664
+msgid "Image attached from clipboard"
+msgstr "클립보드에서 이미지를 첨부했습니다"
+
+#. placeholder {0}: file.name
+#: src/features/intake-drop.ts:440
+msgid "Image attached: {0}"
+msgstr "이미지 첨부됨: {0}"
 
 #: src/options.ts:527
 #: src/options.ts:534
@@ -1103,12 +1214,12 @@ msgstr "텍스트를 작성창으로 복원했습니다"
 msgid "Pasted inline — attachment removed"
 msgstr "인라인으로 붙여넣었습니다 — 첨부는 제거되었습니다"
 
-#: src/fs-host/main.ts:315
 #: src/fs-host/main.ts:322
+#: src/fs-host/main.ts:329
 msgid "Pick failed — try again."
 msgstr "선택에 실패했습니다 — 다시 시도하세요."
 
-#: src/fs-host/main.ts:278
+#: src/fs-host/main.ts:285
 msgid "Pick folder"
 msgstr "폴더 선택"
 
@@ -1369,6 +1480,28 @@ msgstr "로컬에 저장됨: {relPath} ({localBytes} B)"
 msgid "Saving..."
 msgstr "저장 중..."
 
+#: src/features/intake-drop.ts:354
+msgid "Screenshot"
+msgstr "스크린샷"
+
+#. placeholder {0}: String(elapsed)
+#: src/features/intake-drop.ts:865
+msgid "Screenshot attached ({0} ms)"
+msgstr "스크린샷 첨부됨 ({0} ms)"
+
+#: src/features/intake-drop.ts:897
+msgid "Screenshot capture was denied — retry after interacting with the page"
+msgstr "스크린샷 캡처가 거부되었습니다 — 페이지와 상호작용한 뒤 다시 시도하세요"
+
+#: src/features/intake-drop.ts:693
+msgid "Screenshot crop"
+msgstr "스크린샷 크롭"
+
+#: src/features/intake-drop.ts:842
+#: src/features/intake-drop.ts:871
+msgid "Screenshot crop failed on this device"
+msgstr "이 기기에서 스크린샷 크롭에 실패했습니다"
+
 #: src/options.ts:54
 msgid "Scroll to last prompt"
 msgstr "마지막 프롬프트로 이동"
@@ -1544,7 +1677,7 @@ msgstr "추측 없이 스택 트레이스, 로그 및 코드를 바탕으로 체
 msgid "Theme"
 msgstr "테마"
 
-#: src/fs-host/main.ts:312
+#: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "이 브라우저에는 File System Access API가 없습니다 — 대신 페어링된 브리지를 사용하세요."
 
@@ -1656,7 +1789,7 @@ msgstr "업데이트 diff(고정 → 최신)"
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "브라우저를 최신 버전으로 업데이트한 후 검사를 다시 실행하세요"
 
-#: src/fs-host/main.ts:252
+#: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — 폴더 연결"
 
@@ -1664,7 +1797,7 @@ msgstr "Vexel — 폴더 연결"
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — 스킬 (/) 및 파일 (@)"
 
-#: src/fs-host/main.ts:274
+#: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel은 첨부한 파일을 읽고 저장한 파일을 기록합니다 — 여기서 선택한 폴더 내부에서만 가능합니다. 폴더는 확장 프로그램 자체가 기억하며 웹 페이지는 절대 기억하지 않습니다."
 
