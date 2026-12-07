@@ -24,7 +24,7 @@ msgstr "{0, plural, one {# réf.} other {# réfs.}}"
 
 #. placeholder {0}: ledger.totals.count
 #. placeholder {1}: ledger.totals.tokens
-#: src/features/attachment-panel.ts:315
+#: src/features/attachment-panel.ts:357
 msgid "{0} attachments, {1} tokens"
 msgstr "{0} pièces jointes, {1} jetons"
 
@@ -40,20 +40,20 @@ msgstr "{0} installations"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:254
+#: src/features/attachment-panel.ts:276
 msgid "{0} of {1} tokens — near budget"
 msgstr "{0} sur {1} jetons — proche de la limite"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:252
+#: src/features/attachment-panel.ts:274
 msgid "{0} of {1} tokens — over budget"
 msgstr "{0} sur {1} jetons — budget dépassé"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #. placeholder {2}: formatBytes(ledger.totals.bytes)
-#: src/features/attachment-panel.ts:255
+#: src/features/attachment-panel.ts:277
 msgid "{0} of {1} tokens · {2}"
 msgstr "{0} sur {1} jetons · {2}"
 
@@ -112,7 +112,7 @@ msgid "~{tokens} tokens"
 msgstr "≈{tokens} jetons"
 
 #. placeholder {0}: item.findingsCount
-#: src/features/attachment-panel.ts:279
+#: src/features/attachment-panel.ts:321
 msgid "⚠ secrets: {0}"
 msgstr "⚠ secrets : {0}"
 
@@ -167,7 +167,7 @@ msgstr "Tous les systèmes sont normaux"
 msgid "Already up to date."
 msgstr "Déjà à jour."
 
-#: src/options.ts:534
+#: src/options.ts:536
 msgid "Apply import"
 msgstr "Appliquer l'import"
 
@@ -210,15 +210,15 @@ msgstr "Fichier joint : {fileName}"
 #~ msgid "Attached file: {fileName} ({formattedLen} chars)"
 #~ msgstr "Fichier joint : {fileName} ({formattedLen} caractères)"
 
-#: src/features/attachment-panel.ts:346
+#: src/features/attachment-panel.ts:388
 msgid "Attachment could not be removed"
 msgstr "Impossible de supprimer la pièce jointe"
 
-#: src/options.ts:68
+#: src/options.ts:70
 msgid "Attachment manager panel"
 msgstr "Panneau de gestion des pièces jointes"
 
-#: src/features/attachment-panel.ts:378
+#: src/features/attachment-panel.ts:420
 #: src/features/paste-chip.ts:259
 msgid "Attachment name"
 msgstr "Nom de la pièce jointe"
@@ -231,22 +231,22 @@ msgstr "Pièce jointe non confirmée — le texte est conservé"
 msgid "Attachment not removed — the host owns this chip"
 msgstr "Pièce jointe non supprimée — le site gère ce bloc"
 
-#: src/features/attachment-panel.ts:333
+#: src/features/attachment-panel.ts:375
 #: src/features/file-upload.ts:616
 msgid "Attachment removed"
 msgstr "Pièce jointe supprimée"
 
-#: src/features/attachment-panel.ts:396
+#: src/features/attachment-panel.ts:438
 msgid "Attachment renamed to {next}"
 msgstr "Pièce jointe renommée en {next}"
 
-#: src/features/attachment-panel.ts:200
-#: src/features/attachment-panel.ts:205
-#: src/features/attachment-panel.ts:542
+#: src/features/attachment-panel.ts:211
+#: src/features/attachment-panel.ts:216
+#: src/features/attachment-panel.ts:587
 msgid "Attachments"
 msgstr "Pièces jointes"
 
-#: src/options.ts:182
+#: src/options.ts:184
 msgid "Auto"
 msgstr "Auto"
 
@@ -254,7 +254,7 @@ msgstr "Auto"
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
 
-#: src/options.ts:60
+#: src/options.ts:62
 msgid "Auto-format repaired code"
 msgstr "Formater automatiquement le code réparé"
 
@@ -274,7 +274,7 @@ msgstr "Retour aux skills"
 msgid "Bridge"
 msgstr "Pont"
 
-#: src/options.ts:491
+#: src/options.ts:493
 msgid "Bridge journal purged"
 msgstr "Journal du bridge purgé"
 
@@ -304,7 +304,7 @@ msgstr "Bridge appairé"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Pont appairé — requêtes signées activées"
 
-#: src/options.ts:75
+#: src/options.ts:77
 msgid "Bridge pairing"
 msgstr "Appariement du pont"
 
@@ -316,7 +316,7 @@ msgstr "Appairage du bridge expiré — appairez à nouveau"
 msgid "Bridge running"
 msgstr "Pont en cours d'exécution"
 
-#: src/options.ts:492
+#: src/options.ts:494
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge injoignable — journal conservé"
 
@@ -340,16 +340,20 @@ msgstr "Navigateur pris en charge"
 msgid "Browser unsupported"
 msgstr "Navigateur non pris en charge"
 
+#: src/options.ts:59
+msgid "Budget warn threshold (%)"
+msgstr "Seuil d'alerte du budget (%)"
+
 #: src/features/onboarding.ts:450
 msgid "Built for effortless keyboard flow"
 msgstr "Conçu pour un flux clavier sans effort"
 
-#: src/options.ts:64
+#: src/options.ts:66
 #: src/popup.ts:270
 msgid "Cache answers on this device"
 msgstr "Mettre les réponses en cache sur cet appareil"
 
-#: src/options.ts:65
+#: src/options.ts:67
 msgid "Cached answers expire after (days)"
 msgstr "Expiration des réponses en cache (jours)"
 
@@ -366,13 +370,13 @@ msgstr "Dernier échange en cache ({0} tours) • Lecture"
 #: src/features/code-save.ts:301
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:281
-#: src/options.ts:533
-#: src/options.ts:560
+#: src/options.ts:535
+#: src/options.ts:562
 msgid "Cancel"
 msgstr "Annuler"
 
-#: src/options.ts:113
-#: src/options.ts:144
+#: src/options.ts:115
+#: src/options.ts:146
 msgid "Change"
 msgstr "Modifier"
 
@@ -385,7 +389,7 @@ msgstr "Rechercher des mises à jour"
 msgid "Check syntax"
 msgstr "Vérifier la syntaxe"
 
-#: src/features/attachment-panel.ts:288
+#: src/features/attachment-panel.ts:330
 msgid "chip"
 msgstr "site"
 
@@ -397,11 +401,11 @@ msgstr "Fil copié proprement dans le presse-papiers ({kb} Ko)"
 msgid "Clear"
 msgstr "Effacer"
 
-#: src/options.ts:556
+#: src/options.ts:558
 msgid "Clear all Vexel data"
 msgstr "Effacer toutes les données Vexel"
 
-#: src/options.ts:559
+#: src/options.ts:561
 msgid "Clear all Vexel data?"
 msgstr "Effacer toutes les données Vexel ?"
 
@@ -410,7 +414,7 @@ msgstr "Effacer toutes les données Vexel ?"
 msgid "Clear cached threads"
 msgstr "Effacer les fils mis en cache"
 
-#: src/options.ts:563
+#: src/options.ts:565
 msgid "Clear everything"
 msgstr "Tout effacer"
 
@@ -419,7 +423,7 @@ msgid "Clear search"
 msgstr "Effacer la recherche"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:493
+#: src/options.ts:495
 msgid "Cleared {0} storage entries"
 msgstr "{0} entrées de stockage effacées"
 
@@ -442,7 +446,7 @@ msgstr "Impossible d'écrire dans le presse-papiers"
 msgid "Close"
 msgstr "Fermer"
 
-#: src/features/attachment-panel.ts:209
+#: src/features/attachment-panel.ts:220
 msgid "Close attachments panel"
 msgstr "Fermer le panneau des pièces jointes"
 
@@ -450,11 +454,11 @@ msgstr "Fermer le panneau des pièces jointes"
 msgid "Close the palette"
 msgstr "Fermer la palette"
 
-#: src/options.ts:59
+#: src/options.ts:61
 msgid "Code repair"
 msgstr "Réparation de code"
 
-#: src/options.ts:69
+#: src/options.ts:71
 #: src/popup.ts:334
 msgid "Command palette"
 msgstr "Palette de commandes"
@@ -582,7 +586,7 @@ msgstr "Échec de la copie — la commande est : {BRIDGE_START_COMMAND}"
 msgid "Could not load skill content"
 msgstr "Impossible de charger le contenu du skill"
 
-#: src/options.ts:76
+#: src/options.ts:78
 msgid "Debug logging"
 msgstr "Journalisation de débogage"
 
@@ -590,7 +594,7 @@ msgstr "Journalisation de débogage"
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "Concevoir une architecture système pragmatique et évolutive avec des compromis clairs et le flux de données."
 
-#: src/options.ts:583
+#: src/options.ts:585
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -606,7 +610,7 @@ msgstr "Dossier vide ou aucun fichier correspondant."
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "Chaque action reste discrète jusqu'au moment précis où vous en avez besoin."
 
-#: src/options.ts:517
+#: src/options.ts:519
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Chaque comportement réglable de Vexel, avec sa valeur par défaut à un clic."
 
@@ -624,7 +628,7 @@ msgstr "Export bloqué — secrets potentiels : {0}"
 msgid "Export redacted: {0}"
 msgstr "Export expurgé : {0}"
 
-#: src/options.ts:528
+#: src/options.ts:530
 msgid "Export settings"
 msgstr "Exporter les réglages"
 
@@ -658,7 +662,7 @@ msgstr "Fonctionnalités dégradées"
 msgid "Fetching {name} ({repo})..."
 msgstr "Récupération de {name} ({repo})…"
 
-#: src/features/attachment-panel.ts:288
+#: src/features/attachment-panel.ts:330
 #: src/features/paste-chip.ts:182
 msgid "file"
 msgstr "fichier"
@@ -689,7 +693,7 @@ msgstr "Filtrer les skills..."
 msgid "Filter this folder or search files..."
 msgstr "Filtrer ce dossier ou rechercher des fichiers..."
 
-#: src/options.ts:73
+#: src/options.ts:75
 #: src/popup.ts:338
 msgid "First-run onboarding"
 msgstr "Tutoriel de première utilisation"
@@ -742,8 +746,8 @@ msgstr "Aller au dossier parent"
 msgid "Hover any code block to write"
 msgstr "Survolez un bloc de code pour l'enregistrer"
 
-#: src/options.ts:525
-#: src/options.ts:532
+#: src/options.ts:527
+#: src/options.ts:534
 msgid "Import settings"
 msgstr "Importer des réglages"
 
@@ -784,7 +788,7 @@ msgstr "Échec de l'installation : {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "Installation de {instName} via npx..."
 
-#: src/options.ts:72
+#: src/options.ts:74
 #: src/popup.ts:337
 msgid "Instant preview cache"
 msgstr "Cache de l’aperçu instantané"
@@ -793,7 +797,7 @@ msgstr "Cache de l’aperçu instantané"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Visite guidée interactive et configuration du dossier local"
 
-#: src/options.ts:320
+#: src/options.ts:322
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON invalide — rien d'appliqué"
 
@@ -886,12 +890,12 @@ msgstr "Dossier local connecté"
 #~ msgstr "Cartographie le flux de données, les limites d'état et les goulots d'étranglement en diagrammes clairs."
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:305
+#: src/features/attachment-panel.ts:347
 msgid "Move {0} down"
 msgstr "Descendre {0}"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:303
+#: src/features/attachment-panel.ts:345
 msgid "Move {0} up"
 msgstr "Monter {0}"
 
@@ -927,7 +931,7 @@ msgstr "Nouveau dossier lors de l'enregistrement"
 msgid "Next error"
 msgstr "Erreur suivante"
 
-#: src/options.ts:338
+#: src/options.ts:340
 msgid "No changes"
 msgstr "Aucune modification"
 
@@ -971,7 +975,7 @@ msgstr "Pas maintenant"
 msgid "Not verified yet"
 msgstr "Pas encore vérifié"
 
-#: src/features/attachment-panel.ts:261
+#: src/features/attachment-panel.ts:303
 msgid "Nothing attached yet."
 msgstr "Rien n'est attaché pour l'instant."
 
@@ -1081,7 +1085,7 @@ msgstr "Le collage n'a pas pu être délivré — recopiez-le depuis la source"
 msgid "Paste inline"
 msgstr "Coller en ligne"
 
-#: src/options.ts:67
+#: src/options.ts:69
 #: src/popup.ts:333
 msgid "Paste interception"
 msgstr "Interception des collages"
@@ -1112,7 +1116,7 @@ msgstr "Choisir un dossier"
 msgid "Pinned"
 msgstr "Épinglé"
 
-#: src/options.ts:245
+#: src/options.ts:247
 msgid "Pinned by policy"
 msgstr "Verrouillé par une stratégie"
 
@@ -1131,7 +1135,7 @@ msgstr "Secrets potentiels détectés : {0}"
 msgid "Possible secrets: {0}"
 msgstr "Secrets possibles : {0}"
 
-#: src/options.ts:121
+#: src/options.ts:123
 msgid "Press keys…"
 msgstr "Appuyez sur les touches…"
 
@@ -1167,7 +1171,7 @@ msgstr "Réassemblé et vérifié avec {engineLabel} ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Réassemblé depuis des blocs fragmentés (aucune vérification syntaxique native disponible)"
 
-#: src/options.ts:74
+#: src/options.ts:76
 #: src/popup.ts:339
 msgid "Recent files cache"
 msgstr "Cache des fichiers récents"
@@ -1203,13 +1207,13 @@ msgstr "Rejeter et supprimer"
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "Modifiez les raccourcis de la page dans la page d'options ; le raccourci du navigateur se gère sur la page des extensions."
 
-#: src/features/attachment-panel.ts:306
+#: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
 msgid "Remove"
 msgstr "Supprimer"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:307
+#: src/features/attachment-panel.ts:349
 msgid "Remove {0}"
 msgstr "Supprimer {0}"
 
@@ -1235,7 +1239,7 @@ msgstr "Échec de la suppression : {errMsg}"
 msgid "Removing..."
 msgstr "Suppression..."
 
-#: src/features/attachment-panel.ts:301
+#: src/features/attachment-panel.ts:343
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "Renommer"
@@ -1244,7 +1248,7 @@ msgstr "Renommer"
 msgid "Repair"
 msgstr "Réparation"
 
-#: src/options.ts:61
+#: src/options.ts:63
 msgid "Repair scan interval (ms)"
 msgstr "Intervalle de scan de réparation (ms)"
 
@@ -1257,16 +1261,16 @@ msgstr "Réparé"
 msgid "Report a bug"
 msgstr "Signaler un bug"
 
-#: src/options.ts:253
+#: src/options.ts:255
 msgid "Reset"
 msgstr "Réinitialiser"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:254
+#: src/options.ts:256
 msgid "Reset {0} to its default"
 msgstr "Réinitialiser {0} à sa valeur par défaut"
 
-#: src/options.ts:529
+#: src/options.ts:531
 msgid "Reset all"
 msgstr "Tout réinitialiser"
 
@@ -1291,11 +1295,11 @@ msgstr "Échec de l’examen"
 msgid "Review skill \"{0}\""
 msgstr "Examiner le skill « {0} »"
 
-#: src/options.ts:591
+#: src/options.ts:593
 msgid "Run checks"
 msgstr "Lancer les contrôles"
 
-#: src/options.ts:588
+#: src/options.ts:590
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Lancez les contrôles de connexion et de stockage — chaque problème détecté propose une correction."
 
@@ -1313,7 +1317,7 @@ msgstr "Enregistrer"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Enregistrer le bloc de code dans un fichier local via Vexel Bridge"
 
-#: src/options.ts:70
+#: src/options.ts:72
 #: src/popup.ts:335
 msgid "Save code to file"
 msgstr "Enregistrer le code dans un fichier"
@@ -1330,8 +1334,8 @@ msgstr "Enregistrement refusé par la règle du workspace : {0}"
 msgid "Save to file"
 msgstr "Enregistrer dans un fichier"
 
-#: src/options.ts:218
-#: src/options.ts:543
+#: src/options.ts:220
+#: src/options.ts:545
 msgid "Saved"
 msgstr "Enregistré"
 
@@ -1377,7 +1381,7 @@ msgstr "Aller à votre dernier prompt"
 msgid "Search a skill or file..."
 msgstr "Rechercher un skill ou un fichier..."
 
-#: src/options.ts:522
+#: src/options.ts:524
 msgid "Search settings"
 msgstr "Rechercher dans les réglages"
 
@@ -1385,11 +1389,11 @@ msgstr "Rechercher dans les réglages"
 msgid "Searching skills.sh..."
 msgstr "Recherche sur skills.sh..."
 
-#: src/features/attachment-panel.ts:281
+#: src/features/attachment-panel.ts:323
 msgid "secrets: none"
 msgstr "secrets : aucun"
 
-#: src/features/attachment-panel.ts:282
+#: src/features/attachment-panel.ts:324
 msgid "secrets: unknown"
 msgstr "secrets : inconnu"
 
@@ -1404,11 +1408,11 @@ msgstr "Envoi bloqué — secrets potentiels : {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Revue de code senior ciblant les bugs, les cas limites de sécurité, les race conditions et la maintenabilité."
 
-#: src/options.ts:384
+#: src/options.ts:386
 msgid "Settings exported"
 msgstr "Réglages exportés"
 
-#: src/options.ts:371
+#: src/options.ts:373
 msgid "Settings imported"
 msgstr "Réglages importés"
 
@@ -1516,7 +1520,7 @@ msgstr "Étape 3 sur 3 · Flux et vitesse"
 msgid "Storage quota tight"
 msgstr "Quota de stockage serré"
 
-#: src/options.ts:411
+#: src/options.ts:413
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Stockage indisponible — rien n'a été effacé"
 
@@ -1544,11 +1548,11 @@ msgstr "Thème"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Ce navigateur n'a pas l'API File System Access — utilisez le bridge appairé à la place."
 
-#: src/options.ts:568
+#: src/options.ts:570
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Ceci supprime définitivement chaque entrée de stockage Vexel, le cache de réponses chiffré et sa clé, l'identifiant du dossier connecté, les fichiers en cache et la clé d'appairage du bridge sur cet appareil. Les paramètres reviennent aux valeurs par défaut. Cette action est irréversible."
 
-#: src/options.ts:71
+#: src/options.ts:73
 #: src/popup.ts:336
 msgid "Thread export & TOC"
 msgstr "Export de fil et sommaire"
@@ -1568,6 +1572,10 @@ msgstr "Astuce : tapez / pour des compétences instantanées"
 #: src/features/cheat-sheet.ts:36
 msgid "Toggle multi-select on the selected rows"
 msgstr "Basculer la multi-sélection des lignes choisies"
+
+#: src/options.ts:60
+msgid "Token calibration (%)"
+msgstr "Calibration des tokens (%)"
 
 #: src/popup.ts:553
 msgid "Too many attempts — generate a new code on the bridge"
@@ -1597,7 +1605,7 @@ msgstr "Essayez dans le bac à sable ci-dessous — l'étape se complète quand 
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "Transformez vos prompts répétitifs en commandes slash en une touche — prêtes à l'emploi sans configuration."
 
-#: src/options.ts:63
+#: src/options.ts:65
 msgid "Turns to keep rendered"
 msgstr "Réponses conservées affichées"
 
@@ -1660,7 +1668,7 @@ msgstr "Vexel — Skills (/) et Fichiers (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel lit les fichiers que vous joignez et écrit les fichiers que vous enregistrez — uniquement dans le dossier choisi ici. Le dossier est mémorisé par l'extension elle-même, jamais par la page web."
 
-#: src/options.ts:512
+#: src/options.ts:514
 msgid "Vexel settings"
 msgstr "Réglages de Vexel"
 
@@ -1676,7 +1684,7 @@ msgstr "Vexel a été mis à jour — rechargez la page pour le réactiver."
 msgid "Virtualization"
 msgstr "Virtualisation"
 
-#: src/options.ts:62
+#: src/options.ts:64
 msgid "Virtualize long threads"
 msgstr "Virtualiser les longs fils"
 
