@@ -33,6 +33,7 @@ served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
 | POST | `/v1/secrets/allow` | credentialed | 4 KB | v0.5.0 | Add a justified, expiring secret-scan allowlist entry (M18: path glob, optional rule ids, TTL) |
 | POST | `/v1/privacy/forget` | credentialed | 4 KB | v0.5.0 | Purge bridge-side user data (M20: write journal rings + secret allowlist) for the Forget-everything flow |
 | GET | `/v1/fs/pack` | credentialed | — | v0.5.0 | Pack a workspace folder into a fenced context document via the core planner |
+| POST | `/v1/context/plan` | credentialed | 64 KB | v0.8.0 | Plan a token-budgeted context bundle for a workspace dir (M43 engine: ignores, ordering, truncation, reasons) |
 | GET | `/v1/git/diff` | credentialed | — | v0.5.0 | Fenced working-tree status and diff for a workspace subdirectory |
 | POST | `/v1/format` | credentialed | 512 KB | v0.5.0 | Format code through the native formatter chain with fallback engines |
 | POST | `/v1/pair/confirm` | public | 4 KB | v0.5.0 | Exchange the printed 8-char pairing code for a signing key (single use, 120 s validity) |
