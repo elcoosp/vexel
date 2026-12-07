@@ -23,6 +23,7 @@
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { createFsHostCore, type FsHostDirHandle, type FsHostPorts } from './core'
+import { getSettingsSnapshot } from '../settings/store'
 import type { InternalRequest } from '@vexel/protocol'
 
 const DB_NAME = 'vexel-fs-host-db'
@@ -153,6 +154,12 @@ const ports: FsHostPorts = {
       const state = (await handle.requestPermission?.({ mode: 'readwrite' })) ?? 'granted'
       return state === 'granted' ? 'granted' : 'denied'
     },
+  },
+  // M43: the context engine reads the ignore/budget knobs live from
+  // settings on every pack (context.honorIgnore, context.tokenBudget).
+  planConfig: () => {
+    const snapshot = getSettingsSnapshot()
+    return { honorIgnore: snapshot.context.honorIgnore, tokenBudget: snapshot.context.tokenBudget }
   },
 }
 
