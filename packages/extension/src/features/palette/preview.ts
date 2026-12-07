@@ -36,7 +36,7 @@ export function buildPreview(
     firstLines,
     truncatedLines: lines.length > PREVIEW_LINE_COUNT,
     chars: content.length,
-    tokensEst: estimateTokens(content),
+    tokensEst: estimateTokens(content, relPath),
     findings,
     scanVerdict: findings.length > 0 ? 'findings' : 'clean',
     scanCount: findings.length,
