@@ -242,6 +242,8 @@ const CAPABILITIES = [
   'fs.writeLocal',
   'fs.packLocal',
   'fs.forget',
+  // M48: the region-screenshot capture (activeTab, user-gesture driven).
+  'intake.capture',
 ]
 
 const handlers: RpcHandlerMap = {
@@ -353,6 +355,23 @@ const handlers: RpcHandlerMap = {
     return { ok: true }
   },
   'notify.history': () => ({ entries: notifyHistory.list() }),
+  // M48 (milestones/M48.md): "Region screenshot via captureVisibleTab".
+  // `activeTab` is granted by the user gesture that opened the crop UI in
+  // the tab; the capture returns the PNG data URL for that tab's overlay —
+  // nothing is cached, nothing leaves the extension wire. A tab without
+  // an id (prerendered/discarded) or a denied capture fails closed.
+  'intake.capture': async ({ format }: CatalogRequest<'intake.capture'>) => {
+    const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0]
+    if (tab?.id === undefined) {
+      throw new RpcHandlerError('DENIED', 'No active tab to capture')
+    }
+    try {
+      const dataUrl = await chrome.tabs.captureVisibleTab(tab.id, { format })
+      return { dataUrl }
+    } catch (err: unknown) {
+      throw new RpcHandlerError('DENIED', 'captureVisibleTab refused: ' + String(err))
+    }
+  },
   /**
    * M20 (milestones/M20.md): the answer cache is encrypted at rest. The
    * content script hands over the plaintext snapshot on the rpc wire; the
