@@ -7,6 +7,7 @@
  * estimate, the scan verdict) that the view localizes.
  */
 import { describe, expect, it } from 'vitest'
+import { estimateTokens } from '@vexel/core'
 import { buildPreview } from '../../src/features/palette/preview'
 import type { SecretFinding } from '@vexel/core'
 
@@ -28,7 +29,7 @@ describe('M35 — buildPreview', () => {
     expect(model.firstLines[4]).toBe('line 5')
     expect(model.truncatedLines).toBe(true)
     expect(model.chars).toBe(content.length)
-    expect(model.tokensEst).toBe(Math.max(1, Math.round(content.length / 4)))
+    expect(model.tokensEst).toBe(estimateTokens(content, 'src/config.ts'))
     expect(model.findings).toEqual([])
     expect(model.scanVerdict).toBe('clean')
   })
