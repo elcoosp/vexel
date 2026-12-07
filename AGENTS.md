@@ -28,6 +28,7 @@ vexel/
 │   │   │   ├── vault/              # M20 offscreen vault document (vault.html): non-extractable AES-GCM cache key in extension-origin IndexedDB
 │   │   │   ├── adapters/           # M7 SiteAdapter layer: types.ts contract + google-ai-mode (selectors.ts provenance table, detect/composer/turns/health) — the ONLY site-DOM-aware code
 │   │   │   ├── logging/            # M5 structured logging (redacting ring buffer), feature guard, diagnostics bundle, health mirror
+│   │   │   ├── doctor/             # M38 doctor: pure check engine (10 failure modes with fix actions, unit-tested over ports) + options-page surface binding the real ports (health probe, pairing, fs.status, storage estimate, MV3, health mirror)
 │   │   │   ├── locales/            # Compiled & source .po message catalogs
 │   │   │   └── features/
 │   │   │       ├── host.ts             # M6 FeatureHost: topo boot, reverse dispose, kill switches (?vexel=off, features.* settings)
@@ -48,15 +49,19 @@ vexel/
 │   │   │       ├── fuzzy-search.ts     # M36 worker manager: lazy start + 30 s keep-warm, cancellable queries (epochs), frecency persistence
 │   │   │       ├── shortcut-center.ts  # M37 central keymap dispatcher: resolveShortcut decision table, live settings remaps, editable/IME guards (BUG-07)
 │   │   │       ├── cheat-sheet.ts      # M37 cheat-sheet overlay from the live registry (M31 focus seam) + chrome.commands bridge
+│   │   │       ├── onboarding.ts       # M38 onboarding v2: machine-driven tour (vx-dialog shell), popup re-open bridge (`onboarding-open` tab message), contextual-tips mount
+│   │   │       ├── onboarding-steps.ts # M38 pure tour-step machine: per-step verifiable completion checks, skip escape, verifiedCount (binds sandbox-skill to BUILTIN_SKILLS)
+│   │   │       ├── sandbox-skill.ts    # M38 pure sandbox-composer verifier factory (BUG-30 honesty rule is a property of this function; headless-runnable)
+│   │   │       ├── tips.ts             # M38 pure contextual-tips controller: max 1 per session, dismissible, never in streaming (pill rides the M33 notify surface)
+│   │   │       ├── paste-plan.ts       # M39 pure paste plan: canonical fallback chain, `paste-<sha256 short id><ext>` naming + M40 inference hook, chunk planning
+│   │   │       ├── file-upload.ts      # M39 paste pipeline v2: adapter-scoped composer/upload-input targeting (form membership verified), DataTransfer merge, 1.5 s chip-evidence verification with caret restore, composedPath targeting; uploadAsTextFile stays the palette attach seam
 │   │   │       ├── secrets-scan.ts      # M18 outbound scan decision (paste/export) over @vexel/core
 │   │   │       ├── notify-queue.ts      # M33 pure notification queue (injectable clock, dedupe by key, error TTL ≥ 8 s clamp, last-50 history ring)
 │   │   │       ├── notify.ts            # M33 notification centre surface: stacked vx-toast pills over the M30 primitives, hover/focus pause, Undo/Retry actions, progress lifecycle, Alt+N history drawer (M37: via the central keymap), background mirror via notify.push
 │   │   │       ├── skill-review.ts      # M23 skills trust review dialog (rendered SKILL.md, file list, warning hits, diff-on-update; explicit trust/reject)
 │   │       ├── secrets-dialog.ts    # M18 attach findings dialog (redact / never-for-this-file)
 │   │       ├── builtin-skills.ts   # Built-in prompt skills
-│   │   │       ├── file-upload.ts      # Large paste -> .txt file attachment interception
 │   │   │       ├── thread-tools.ts     # Thread export (.md) & prompt utilities
-│   │   │       ├── onboarding.ts       # First-run onboarding overlay
 │   │   │       ├── icons.ts            # Inline SVG Lucide icon builders
 │   │   │       └── ui-tokens.ts        # Legacy TS design-token constants still feeding the surfaces’ own row/panel CSS (controls migrated to @vexel/ui primitives in M30; deleted when the last surface CSS role leaves)
 │   │   └── test/
@@ -119,7 +124,7 @@ audit + license allowlist), `pnpm sbom` (CycloneDX SBOM) and
 - **`pnpm test:unit`**: Fast pure-function and `@vexel/bridge` tests (`vitest --project unit`), including `@vexel/core` and `@vexel/protocol` suites.
 - **`pnpm size`**: M11 bundle budgets against the built dist (`content.js` loader ≤ 3 kB gz, `boot.js` initial payload ≤ 60 kB gz, on-demand chunks ≤ 25 kB gz); regenerates `docs/bundle-budgets.md` and the README build-output block.
 - **`pnpm security`**: M13 security harness — replays every M0.1 lockdown probe against a hardened bridge (symlink farm, malicious git repo, rogue origins), checks the threat registry against the repo; exits 1 on any regression (< 60 s).
-- **`pnpm bench`**: M1/M2/M14 performance gates — rpc validation path ≤ 0.3 ms p95 (M2), the pack planner on a 60-file fixture, the M14 router gate steps (≤ 0.3 ms p95), the M11 loader gate (≤ 0.05 ms p95) + boot critical path (≤ 5 ms p95), the M22 supply-chain builders (zip ≤ 5 ms p95 for 61 entries, SBOM ≤ 10 ms p95), the M23 skill-trust verdict path (warning scan ≤ 0.25 ms p95) and the M32 motion token path (preset resolve ≤ 0.05 ms p95).
+- **`pnpm bench`**: M1/M2/M14 performance gates — rpc validation path ≤ 0.3 ms p95 (M2), the pack planner on a 60-file fixture, the M14 router gate steps (≤ 0.3 ms p95), the M11 loader gate (≤ 0.05 ms p95) + boot critical path (≤ 5 ms p95), the M22 supply-chain builders (zip ≤ 5 ms p95 for 61 entries, SBOM ≤ 10 ms p95), the M23 skill-trust verdict path (warning scan ≤ 0.25 ms p95), the M32 motion token path (preset resolve ≤ 0.05 ms p95), the M38 onboarding seams (sandbox verify ≤ 0.02 ms p95, tips decision ≤ 0.02 ms p95, doctor engine ≤ 0.5 ms p95) and the M39 paste plan (12 kB hash naming ≤ 0.5 ms p95, chunk/chain planning ≤ 1 ms p95).
 - **`pnpm test:dom`**: Real Google AI Mode HTML fixture tests in Happy-DOM (`vitest --project dom`).
 - **`pnpm test:e2e`**: Builds both packages (`pnpm build`) and executes Playwright against mocked Google Home/AI Mode pages with a live `@vexel/bridge` writing real files to disk. Always free port `49152` first.
 
