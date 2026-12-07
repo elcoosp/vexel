@@ -86,7 +86,11 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
   {
     id: 'paste',
     init: (ctx) =>
-      lazyChunk(ctx, import('./file-upload.ts'), (m) => m.initPasteInterception(ctx.ui.notify)),
+      lazyChunk(ctx, import('./file-upload.ts'), (m) =>
+        // M39: the whole ctx feeds the pipeline — the adapter drives composer
+        // targeting and the upload-input scope.
+        m.initPasteInterception(ctx)
+      ),
   },
   {
     id: 'virtualization',
@@ -128,7 +132,11 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     when: aiModeOnly,
     id: 'onboarding',
     init: (ctx) =>
-      lazyChunk(ctx, import('./onboarding.ts'), (m) => m.initOnboarding(ctx.ui.notify)),
+      lazyChunk(ctx, import('./onboarding.ts'), (m) =>
+        // M38: the adapter rides along for the contextual-tips streaming
+        // probe and the turn-completion trigger (mountTips).
+        m.initOnboarding(ctx.ui.notify, { adapter: ctx.adapter })
+      ),
   },
   {
     when: aiModeOnly,
