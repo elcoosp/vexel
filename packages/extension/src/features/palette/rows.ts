@@ -50,6 +50,8 @@ export interface PaletteRowItem {
   selected: boolean
   /** M35 multi-select ledger state (Space toggle). */
   checked?: boolean
+  /** M36: fuzzy highlight ranges on `title` (half-open, ordered). */
+  ranges?: Array<{ start: number; end: number }>
   section: PaletteRowSection
 }
 
@@ -198,6 +200,8 @@ function fileRow(
     action: isGitDiff ? 'pack-git-diff' : entry.isDir && !isParent ? 'pack' : undefined,
     selected: index === s.selectedIndex,
     checked: s.selectedPaths.includes(entry.relPath),
+    // M36: highlight ranges from the fuzzy engine (name-relative).
+    ranges: entry.ranges,
     section,
   }
 }
