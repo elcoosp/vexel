@@ -82,7 +82,7 @@ describe('debug feature — 1-click repair debug download', () => {
     delete (globalThis as { chrome?: unknown }).chrome
   })
 
-  it('clicking the debug button downloads a self-contained HTML report with metadata + pre/post HTML', async () => {
+  it('clicking the debug button downloads a self-contained HTML report built on demand (M50 v2: no retained outerHTML)', async () => {
     ;(globalThis as { chrome?: { runtime?: { sendMessage?: unknown } } }).chrome = {
       runtime: {
         id: 'vexel-test',
@@ -121,11 +121,17 @@ describe('debug feature — 1-click repair debug download', () => {
     const card = document.querySelector<HTMLElement>('[data-hveid="CARD_DBG2"]')!
     const record = getRepairedCodeForContainer(card)!
     expect(record).toBeDefined()
-    // The record carries the debug capture:
+    // M50 debug bundle v2 (scope task 5: "on demand only, no retained
+    // outerHTML"): the record carries metadata + code text — the HTML
+    // snapshots are read from the live DOM at click time.
     expect(record.debug).toBeDefined()
-    expect(record.debug!.preRepairHtml).toContain('CARD_DBG2')
-    expect(record.debug!.postRepairHtml).toContain('data-vexel-repaired')
     expect(record.debug!.headCode).toContain('export function f()')
+    expect(record.debug!.combinedTailRaw).toContain('return 1;')
+    expect(record.debug!.path).toBe('reconstructed')
+    expect(record.debug!.finalized).toBe(false)
+    expect('preRepairHtml' in (record.debug ?? {})).toBe(false)
+    expect('postRepairHtml' in (record.debug ?? {})).toBe(false)
+    expect(record.provenance).toBe('reconstructed')
 
     // Mock the download path (linkedom anchor click + URL.createObjectURL).
     const origCreate = document.createElement.bind(document)
@@ -154,6 +160,7 @@ describe('debug feature — 1-click repair debug download', () => {
     dbgBtn.click()
 
     expect(downloadedName).toMatch(/^vexel-repair-debug-typescript-.*\.html$/)
+    expect(blobUrl).toBe('blob:debug-mock')
 
     document.createElement = origCreate
     delete (globalThis as { chrome?: unknown }).chrome
