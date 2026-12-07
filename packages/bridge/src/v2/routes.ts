@@ -1279,6 +1279,77 @@ function formatHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
 }
 
 /**
+ * M51 (milestones/M51.md) — "Validity oracle: parse success, balanced
+ * delimiters, formatter idempotence." Parser-backed verification: a real
+ * tree-sitter parse over the M44 grammar loader (16 bundled grammars;
+ * other languages abstain so the caller falls back to its heuristic
+ * verdict) plus the same brace-balance invariant the repair pipeline uses.
+ * The opt-in `idempotence` check runs the native formatter chain twice and
+ * flags disagreement (the corpus report's third column).
+ */
+function repairVerifyHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody(512 * 1024)
+      const code = typeof body.code === 'string' ? body.code : ''
+      const lang = typeof body.lang === 'string' ? body.lang.trim().toLowerCase() : ''
+      const checks = Array.isArray(body.check)
+        ? body.check.filter((c: unknown): c is string => typeof c === 'string')
+        : []
+      if (!code.trim()) {
+        return ok({
+          ok: true,
+          parseOk: false,
+          balanced: false,
+          engine: 'empty',
+          errors: [{ message: 'empty code' }],
+        })
+      }
+      const parsed = await getSharedTreeSitterExtractor().parseForErrors(lang, code)
+      if (parsed === null) {
+        // No bundled grammar for this dialect: abstain — the caller's
+        // heuristic oracle owns the verdict (zero false positives).
+        return ok({ ok: true, parseOk: true, balanced: true, engine: 'abstained', errors: [] })
+      }
+      let idempotent: boolean | undefined
+      if (checks.includes('idempotence')) {
+        const first = await formatCodeWithNativeTool(code, lang)
+        const second =
+          first.formatted === code ? first : await formatCodeWithNativeTool(first.formatted, lang)
+        idempotent = second.formatted === first.formatted
+      }
+      const { open, close } = (() => {
+        let o = 0
+        let c = 0
+        let quote: string | null = null
+        for (let i = 0; i < code.length; i++) {
+          const ch = code[i]
+          if (quote) {
+            if (ch === '\\') i++
+            else if (ch === quote) quote = null
+            continue
+          }
+          if (ch === '"' || ch === "'" || ch === '`') quote = ch
+          else if (ch === '{') o++
+          else if (ch === '}') c++
+        }
+        return { open: o, close: c }
+      })()
+      return ok({
+        ok: true,
+        parseOk: parsed.parseOk,
+        balanced: open === close,
+        ...(idempotent !== undefined ? { idempotent } : {}),
+        engine: 'tree-sitter',
+        errors: parsed.errors,
+      })
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+/**
  * M15 pairing exchange (public, code-gated): the popup posts the code the
  * bridge printed; success delivers the 256-bit secret exactly once over
  * loopback. Wrong/expired codes answer 400 with a clear message.
@@ -1792,6 +1863,18 @@ const ROUTE_DEFS: RouteDefSpec[] = [
     },
     legacyPath: '/format',
     make: (deps, mode) => formatHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/repair/verify',
+      summary:
+        'Parser-backed repair verification (tree-sitter parse + balance, optional formatter idempotence)',
+      auth: 'credentialed',
+      maxBodyBytes: 512 * 1024,
+      since: 'v0.8.0',
+    },
+    make: (deps, mode) => repairVerifyHandler(deps, mode),
   },
   {
     descriptor: {
