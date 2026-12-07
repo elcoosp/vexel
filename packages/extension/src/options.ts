@@ -56,6 +56,8 @@ const fieldLabels: Record<string, () => string> = {
   'shortcuts.cheatSheet': () => t`Shortcut cheat sheet`,
   'context.honorIgnore': () => t`Respect ignore rules`,
   'context.tokenBudget': () => t`Context token budget`,
+  'context.warnPercent': () => t`Budget warn threshold (%)`,
+  'context.calibrationPercent': () => t`Token calibration (%)`,
   'repair.enabled': () => t`Code repair`,
   'repair.autoFormat': () => t`Auto-format repaired code`,
   'repair.scanIntervalMs': () => t`Repair scan interval (ms)`,
