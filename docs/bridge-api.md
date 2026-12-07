@@ -44,6 +44,7 @@ served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
 | GET | `/v1/git/diff` | credentialed | — | v0.5.0 | Fenced working-tree status and diff for a workspace subdirectory |
 | POST | `/v1/git/context` | credentialed | 16 KB | v0.8.0 | Mode-aware git context document (M46: staged, worktree, branch, range, commit; file filter, caps, stat-only degradation) |
 | POST | `/v1/format` | credentialed | 512 KB | v0.5.0 | Format code through the native formatter chain with fallback engines |
+| POST | `/v1/repair/verify` | credentialed | 512 KB | v0.8.0 | Parser-backed repair verification (tree-sitter parse + balance, optional formatter idempotence) |
 | POST | `/v1/pair/confirm` | public | 4 KB | v0.5.0 | Exchange the printed 8-char pairing code for a signing key (single use, 120 s validity) |
 | POST | `/v1/auth/rotate` | credentialed | — | v0.5.0 | Rotate the calling signing key on demand (new key delivered, old key revoked) |
 
