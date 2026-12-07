@@ -130,4 +130,10 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) =>
       lazyChunk(ctx, import('./onboarding.ts'), (m) => m.initOnboarding(ctx.ui.notify)),
   },
+  {
+    when: aiModeOnly,
+    id: 'cheatSheet',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./cheat-sheet.ts'), (m) => m.initCheatSheet(ctx.ui.notify)),
+  },
 ]
