@@ -34,6 +34,13 @@ served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
 | POST | `/v1/privacy/forget` | credentialed | 4 KB | v0.5.0 | Purge bridge-side user data (M20: write journal rings + secret allowlist) for the Forget-everything flow |
 | GET | `/v1/fs/pack` | credentialed | — | v0.5.0 | Pack a workspace folder into a fenced context document via the core planner |
 | POST | `/v1/context/plan` | credentialed | 64 KB | v0.8.0 | Plan a token-budgeted context bundle for a workspace dir (M43 engine: ignores, ordering, truncation, reasons) |
+| POST | `/v1/repo/map` | credentialed | 16 KB | v0.8.0 | Render a token-budgeted repo map for a workspace dir (M44: tree-sitter outlines, reference-graph ranking, budgeted signatures) |
+| POST | `/v1/packs` | credentialed | 2 MB | v0.8.0 | Save or update a named context pack (M45: validated v1 schema, workspace-local .vexel/packs storage) |
+| GET | `/v1/packs` | credentialed | — | v0.8.0 | List the workspace context packs (M45) with selection counts and attach state |
+| GET | `/v1/packs/:id` | credentialed | — | v0.8.0 | Read one validated context pack (M45 v1 schema) for re-attach |
+| POST | `/v1/packs/:id/attach` | credentialed | 4 KB | v0.8.0 | Attach a context pack: stamp the current content-hash snapshot (M45 quick re-pack baseline) |
+| POST | `/v1/packs/:id/freshness` | credentialed | 4 KB | v0.8.0 | Compute context-pack freshness vs the working tree (M45: changed/missing, confirm above 20% changed) |
+| POST | `/v1/packs/:id/delete` | credentialed | 4 KB | v0.8.0 | Delete a stored context pack (M45; slug-validated id, workspace-local file) |
 | GET | `/v1/git/diff` | credentialed | — | v0.5.0 | Fenced working-tree status and diff for a workspace subdirectory |
 | POST | `/v1/format` | credentialed | 512 KB | v0.5.0 | Format code through the native formatter chain with fallback engines |
 | POST | `/v1/pair/confirm` | public | 4 KB | v0.5.0 | Exchange the printed 8-char pairing code for a signing key (single use, 120 s validity) |
