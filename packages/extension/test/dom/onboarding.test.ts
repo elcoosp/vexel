@@ -12,7 +12,13 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { isAiModeConversationUrl } from '../../src/features/ai-mode-url'
 import { BUILTIN_SKILLS } from '../../src/features/builtin-skills'
-import { initOnboarding, openOnboardingModal } from '../../src/features/onboarding'
+import {
+  initOnboarding,
+  mountTips,
+  openOnboardingModal,
+  type TipsPorts,
+} from '../../src/features/onboarding'
+import type { SiteAdapter } from '../../src/adapters/types'
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -115,5 +121,153 @@ describe('M0.3 BUG-30 — dialog semantics and real skill demos', () => {
     )
     await wait(250)
     expect(document.getElementById('vexel-onboarding-host')).toBeNull()
+  })
+})
+
+// ---------------------------------------------------------------------------
+// M38 (milestones/M38.md) — onboarding v2: verifiable steps, re-open from
+// the popup, contextual tips.
+//
+// M38.md scope lines pinned here (quoted verbatim):
+//   "Gate by adapter detection; run once per profile with re-open from the
+//    popup."
+//   "Steps: try `/` on a built-in skill in a sandbox composer, connect a
+//    folder or pair the bridge, learn shortcuts; each step verifies success."
+//   "Contextual tips (max 1 per session, dismissible, never in streaming)."
+// ---------------------------------------------------------------------------
+
+/** Whether the tour's Next control is disabled (null when absent). */
+function nextDisabled(): boolean | null {
+  const host = document.getElementById('vexel-onboarding-host')
+  const btn = host?.shadowRoot?.querySelector('vx-button.next')
+  if (!btn) return null
+  const inner = (btn as unknown as { button?: HTMLButtonElement }).button
+  return inner ? inner.disabled : btn.hasAttribute('disabled')
+}
+
+function sandboxComposer(): HTMLTextAreaElement | null {
+  const host = document.getElementById('vexel-onboarding-host')
+  return host?.shadowRoot?.querySelector<HTMLTextAreaElement>('textarea.sandbox-composer') ?? null
+}
+
+describe('M38 — the sandbox composer verifies step 1', () => {
+  beforeEach(() => {
+    document.body.innerHTML = ''
+    installChrome(false)
+  })
+
+  it('typing a real built-in skill verifies the step and unlocks Next', () => {
+    openOnboardingModal(() => {})
+    const box = sandboxComposer()
+    expect(box).not.toBeNull()
+    expect(nextDisabled()).toBe(true)
+    box!.value = '/review-pr the retry loop breaks on 429'
+    box!.dispatchEvent(new Event('input', { bubbles: true }))
+    expect(nextDisabled()).toBe(false)
+    const badge = document
+      .getElementById('vexel-onboarding-host')!
+      .shadowRoot!.querySelector('[data-verified="true"]')
+    expect(badge).not.toBeNull()
+  })
+
+  it('typing a non-existent skill never verifies (BUG-30 stays impossible)', () => {
+    openOnboardingModal(() => {})
+    const box = sandboxComposer()!
+    box.value = '/fix-bug'
+    box.dispatchEvent(new Event('input', { bubbles: true }))
+    expect(nextDisabled()).toBe(true)
+  })
+
+  it('the per-step skip escape ("Not now") unblocks Next without verifying', () => {
+    openOnboardingModal(() => {})
+    expect(nextDisabled()).toBe(true)
+    const skipStep = document
+      .getElementById('vexel-onboarding-host')!
+      .shadowRoot!.querySelector('vx-button.not-now')
+    expect(skipStep).not.toBeNull()
+    skipStep!.click()
+    expect(nextDisabled()).toBe(false)
+  })
+})
+
+describe('M38 — re-open from the popup', () => {
+  beforeEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('the onboarding-open message opens the tour even for an onboarded profile', () => {
+    const listeners: Array<(message: unknown) => void> = []
+    ;(globalThis as unknown as { chrome: unknown }).chrome = {
+      runtime: {
+        id: 'test-ext',
+        onMessage: {
+          addListener: (fn: (message: unknown) => void) => listeners.push(fn),
+          removeListener: () => undefined,
+        },
+      },
+      storage: {
+        local: {
+          get: (keys: string[] | string, cb: (res: Record<string, unknown>) => void) => {
+            queueMicrotask(() => cb({ vexel_onboarded_v1: true }))
+            void keys
+          },
+          set: () => undefined,
+        },
+      },
+    }
+    const dispose = initOnboarding(() => {}, {
+      href: 'https://www.google.com/search?q=x&udm=50',
+    })
+    expect(dispose).toBeDefined()
+    expect(document.getElementById('vexel-onboarding-host')).toBeNull()
+    expect(listeners.length).toBe(1)
+    listeners[0]({ type: 'onboarding-open' })
+    expect(document.getElementById('vexel-onboarding-host')).not.toBeNull()
+  })
+})
+
+describe('M38 — contextual tips (max 1 per session, never in streaming)', () => {
+  it('the first completed turn shows one tip and the session cap stops the rest', () => {
+    document.body.innerHTML = ''
+    const shown: string[] = []
+    const notify = (input: { title: string }): void => {
+      shown.push(input.title)
+    }
+    let streaming = false
+    const completions: Array<() => void> = []
+    const adapter = {
+      isStreaming: (): boolean => streaming,
+      onTurnComplete: (cb: () => void): (() => void) => {
+        completions.push(cb)
+        return () => undefined
+      },
+    } as unknown as SiteAdapter
+    const dispose = mountTips(notify, { adapter } as TipsPorts)
+    try {
+      expect(completions.length).toBe(1)
+      streaming = true
+      completions[0]()
+      expect(shown.length).toBe(0)
+      streaming = false
+      completions[0]()
+      expect(shown.length).toBe(1)
+      completions[0]()
+      expect(shown.length).toBe(1)
+    } finally {
+      dispose()
+    }
+  })
+
+  it('without an adapter the mount still works (tips stay silent)', () => {
+    document.body.innerHTML = ''
+    let calls = 0
+    const dispose = mountTips(() => {
+      calls += 1
+    })
+    try {
+      expect(calls).toBe(0)
+    } finally {
+      dispose()
+    }
   })
 })
