@@ -66,6 +66,26 @@ msgstr "{0} secrets possibles"
 msgid "{count} errors"
 msgstr "{count} erreurs"
 
+#: src/features/intake-drop.ts:497
+msgid "{first} and {extra} more did not fit the token budget"
+msgstr "{first} et {extra} autres ne tiennent pas dans le budget de tokens"
+
+#: src/features/intake-drop.ts:499
+msgid "{first} and {extra} more: archives are not attached by default"
+msgstr "{first} et {extra} autres : les archives ne sont pas jointes par défaut"
+
+#: src/features/intake-drop.ts:501
+msgid "{first} and {extra} more: executables are not attached by default"
+msgstr "{first} et {extra} autres : les exécutables ne sont pas joints par défaut"
+
+#: src/features/intake-drop.ts:503
+msgid "{first} and {extra} more: over the per-file size limit"
+msgstr "{first} et {extra} autres : au-delà de la limite par fichier"
+
+#: src/features/intake-drop.ts:504
+msgid "{first} and {extra} more: unknown file type"
+msgstr "{first} et {extra} autres : type de fichier inconnu"
+
 #: src/features/palette.ts:1187
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} installations"
@@ -77,6 +97,26 @@ msgstr "{localCount} locaux"
 #: src/features/palette/view.ts:308
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} locaux • {remoteCount} sur skills.sh"
+
+#: src/features/intake-drop.ts:255
+msgid "{name}: archives are not attached by default"
+msgstr "{name} : les archives ne sont pas jointes par défaut"
+
+#: src/features/intake-drop.ts:257
+msgid "{name}: executables are not attached by default"
+msgstr "{name} : les exécutables ne sont pas joints par défaut"
+
+#: src/features/intake-drop.ts:261
+msgid "{name}: over the per-file size limit"
+msgstr "{name} : au-delà de la limite par fichier"
+
+#: src/features/intake-drop.ts:263
+msgid "{name}: skipped"
+msgstr "{name} : ignoré"
+
+#: src/features/intake-drop.ts:259
+msgid "{name}: unknown file type — attach text, code or images"
+msgstr "{name} : type de fichier inconnu — joignez du texte, du code ou des images"
 
 #: src/features/paste-chip.ts:198
 msgid "{pct}% match"
@@ -175,9 +215,17 @@ msgstr "Appliquer l'import"
 msgid "Apply update"
 msgstr "Appliquer la mise à jour"
 
+#: src/features/intake-drop.ts:734
+msgid "Arrow"
+msgstr "Flèche"
+
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "Joindre quand même"
+
+#: src/features/intake-drop.ts:739
+msgid "Attach crop"
+msgstr "Joindre le recadrage"
 
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
@@ -269,6 +317,14 @@ msgstr "Retour"
 #: src/features/palette/view.ts:114
 msgid "Back to skills"
 msgstr "Retour aux skills"
+
+#: src/features/intake-drop.ts:736
+msgid "Blur"
+msgstr "Flou"
+
+#: src/features/intake-drop.ts:735
+msgid "Box"
+msgstr "Cadre"
 
 #: src/options.ts:41
 msgid "Bridge"
@@ -368,12 +424,17 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Dernier échange en cache ({0} tours) • Lecture"
 
 #: src/features/code-save.ts:301
+#: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
-#: src/fs-host/main.ts:281
+#: src/fs-host/main.ts:288
 #: src/options.ts:535
 #: src/options.ts:562
 msgid "Cancel"
 msgstr "Annuler"
+
+#: src/features/intake-drop.ts:701
+msgid "Captured screenshot"
+msgstr "Capture d'écran prise"
 
 #: src/options.ts:115
 #: src/options.ts:146
@@ -436,6 +497,10 @@ msgstr "Effacé ✓"
 msgid "Click again to delete permanently"
 msgstr "Cliquez à nouveau pour supprimer définitivement"
 
+#: src/features/intake-drop.ts:652
+msgid "Clipboard image could not be normalized"
+msgstr "Impossible de normaliser l’image du presse-papiers"
+
 #: src/features/thread-tools.ts:324
 msgid "Clipboard write blocked"
 msgstr "Impossible d'écrire dans le presse-papiers"
@@ -475,7 +540,7 @@ msgstr "Connectez un dossier ou appariez le pont — l'un des deux complète l'�
 #~ msgid "Connect a local project folder to browse, pack & save files—zero server required."
 #~ msgstr "Connectez un dossier local pour parcourir, empaqueter et enregistrer vos fichiers — sans aucun serveur."
 
-#: src/fs-host/main.ts:272
+#: src/fs-host/main.ts:279
 msgid "Connect a project folder"
 msgstr "Connecter un dossier de projet"
 
@@ -505,7 +570,7 @@ msgid "Connected folder: {localFolderRoot}"
 msgstr "Dossier actif : {localFolderRoot}"
 
 #. placeholder {0}: result.name ?? ''
-#: src/fs-host/main.ts:305
+#: src/fs-host/main.ts:312
 msgid "Connected: {0} — you can close this window."
 msgstr "Connecté : {0} — vous pouvez fermer cette fenêtre."
 
@@ -601,6 +666,27 @@ msgstr "Doctor"
 #: src/features/code-repair.ts:1099
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
 msgstr "Télécharger le rapport de débogage (métadonnées + HTML avant/après)"
+
+#: src/features/intake-drop.ts:833
+msgid "Drag a selection on the screenshot first"
+msgstr "Tracez d'abord une sélection sur la capture"
+
+#: src/features/intake-drop.ts:709
+msgid "Drag to select a region, annotate, then attach"
+msgstr "Tracez une sélection, annotez, puis joignez"
+
+#: src/features/intake-drop.ts:606
+msgid "Drop could not be attached — try the paperclip"
+msgstr "Le dépôt n’a pas pu être joint — essayez le trombone"
+
+#: src/features/intake-drop.ts:341
+msgid "Drop files, folders or images to attach"
+msgstr "Déposez des fichiers, des dossiers ou des images pour les joindre"
+
+#. placeholder {0}: rejected.length
+#: src/features/intake-drop.ts:483
+msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
+msgstr "Plan du dépôt : {acceptedCount} joints, {0} ignorés · {tokens} sur {budget} tokens"
 
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
@@ -706,6 +792,13 @@ msgstr "Corriger"
 msgid "Folder"
 msgstr "Dossier"
 
+#. placeholder {0}: bundle.included.length
+#. placeholder {1}: plan.skipped.length
+#. placeholder {2}: bundle.totalTokens
+#: src/features/intake-drop.ts:582
+msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
+msgstr "Contexte du dossier {folderName} : {0} fichiers, {1} ignorés · {2} tokens"
+
 #: src/doctor/surface.ts:211
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Aucun dossier connecté — choisissez-en un depuis la popup ou la palette"
@@ -745,6 +838,24 @@ msgstr "Aller au dossier parent"
 #: src/features/onboarding.ts:393
 msgid "Hover any code block to write"
 msgstr "Survolez un bloc de code pour l'enregistrer"
+
+#: src/features/intake-drop.ts:443
+#: src/features/intake-drop.ts:850
+msgid "Image attach failed — the composer refused the file"
+msgstr "Impossible de joindre l’image — le composeur a refusé le fichier"
+
+#: src/features/intake-drop.ts:422
+msgid "Image attach failed — the composer refused the files"
+msgstr "Impossible de joindre les images — le composeur a refusé les fichiers"
+
+#: src/features/intake-drop.ts:664
+msgid "Image attached from clipboard"
+msgstr "Image jointe depuis le presse-papiers"
+
+#. placeholder {0}: file.name
+#: src/features/intake-drop.ts:440
+msgid "Image attached: {0}"
+msgstr "Image jointe : {0}"
 
 #: src/options.ts:527
 #: src/options.ts:534
@@ -1103,12 +1214,12 @@ msgstr "Texte restauré dans le composeur"
 msgid "Pasted inline — attachment removed"
 msgstr "Collé en ligne — pièce jointe supprimée"
 
-#: src/fs-host/main.ts:315
 #: src/fs-host/main.ts:322
+#: src/fs-host/main.ts:329
 msgid "Pick failed — try again."
 msgstr "La sélection a échoué — réessayez."
 
-#: src/fs-host/main.ts:278
+#: src/fs-host/main.ts:285
 msgid "Pick folder"
 msgstr "Choisir un dossier"
 
@@ -1369,6 +1480,28 @@ msgstr "Enregistré localement : {relPath} ({localBytes} O)"
 msgid "Saving..."
 msgstr "Enregistrement..."
 
+#: src/features/intake-drop.ts:354
+msgid "Screenshot"
+msgstr "Capture"
+
+#. placeholder {0}: String(elapsed)
+#: src/features/intake-drop.ts:865
+msgid "Screenshot attached ({0} ms)"
+msgstr "Capture jointe ({0} ms)"
+
+#: src/features/intake-drop.ts:897
+msgid "Screenshot capture was denied — retry after interacting with the page"
+msgstr "La capture a été refusée — réessayez après avoir interagi avec la page"
+
+#: src/features/intake-drop.ts:693
+msgid "Screenshot crop"
+msgstr "Recadrage de la capture"
+
+#: src/features/intake-drop.ts:842
+#: src/features/intake-drop.ts:871
+msgid "Screenshot crop failed on this device"
+msgstr "Le recadrage de la capture a échoué sur cet appareil"
+
 #: src/options.ts:54
 msgid "Scroll to last prompt"
 msgstr "Aller au dernier prompt"
@@ -1544,7 +1677,7 @@ msgstr "Diagnostic systématique de la cause racine à partir des stack traces, 
 msgid "Theme"
 msgstr "Thème"
 
-#: src/fs-host/main.ts:312
+#: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Ce navigateur n'a pas l'API File System Access — utilisez le bridge appairé à la place."
 
@@ -1656,7 +1789,7 @@ msgstr "Diff de mise à jour (épinglé → dernier)"
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Mettez à jour votre navigateur vers la dernière version puis relancez les contrôles"
 
-#: src/fs-host/main.ts:252
+#: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — Connecter un dossier"
 
@@ -1664,7 +1797,7 @@ msgstr "Vexel — Connecter un dossier"
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — Skills (/) et Fichiers (@)"
 
-#: src/fs-host/main.ts:274
+#: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel lit les fichiers que vous joignez et écrit les fichiers que vous enregistrez — uniquement dans le dossier choisi ici. Le dossier est mémorisé par l'extension elle-même, jamais par la page web."
 
