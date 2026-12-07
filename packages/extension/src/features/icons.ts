@@ -11,6 +11,7 @@ export type LucideIconName =
   | 'x'
   | 'star'
   | 'alert-circle'
+  | 'badge-check'
   | 'info'
   | 'link'
   | 'keyboard'
@@ -106,6 +107,15 @@ const LUCIDE_SHAPES: Record<LucideIconName, [string, Record<string, string>][]> 
           '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2',
       },
     ],
+  ],
+  'badge-check': [
+    [
+      'path',
+      {
+        d: 'M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z',
+      },
+    ],
+    ['path', { d: 'm9 12 2 2 4-4' }],
   ],
   'alert-circle': [
     ['circle', { cx: '12', cy: '12', r: '10' }],
