@@ -12,7 +12,7 @@
 
 import { maxBacktickRun } from './fence.ts'
 import { ALLOWED_CODE_EXT, BINARY_EXT, DEFAULT_IGNORED_DIRS, LOCKFILES } from './ignore.ts'
-import { estimateTokens } from './tokens-stub.ts'
+import { estimateTokens } from './tokens.ts'
 
 /** Injected I/O surface. `stat` is optional (the FS-Access adapter has no sizes up front). */
 export interface PackIo {
