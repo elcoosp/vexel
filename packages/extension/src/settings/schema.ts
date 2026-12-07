@@ -41,6 +41,14 @@ export interface VexelSettings {
   }
   input: {
     pasteThreshold: number
+    /**
+     * M40 (milestones/M40.md): the smart-paste detection threshold, as a
+     * percent (0..100). A paste is named `paste-<kind>[-<lang>]-<id>.<ext>`
+     * only when the detector's confidence is at or above this value;
+     * below it (and at 0 = off) the M39 `paste-<id>.txt` scheme keeps the
+     * honest "unknown type" label.
+     */
+    smartPasteConfidence: number
     triggerCharacters: string
     triggerMode: TriggerMode
   }
@@ -77,6 +85,7 @@ export interface VexelSettings {
    */
   features: {
     paste: boolean
+    attachments: boolean
     palette: boolean
     codeSave: boolean
     export: boolean
@@ -145,7 +154,12 @@ export const LANGUAGE_OPTIONS = [
  */
 export const DEFAULT_SETTINGS: VexelSettings = {
   general: { language: 'auto', theme: 'system' },
-  input: { pasteThreshold: 8000, triggerCharacters: '/@', triggerMode: 'newline-slash' },
+  input: {
+    pasteThreshold: 8000,
+    smartPasteConfidence: 65,
+    triggerCharacters: '/@',
+    triggerMode: 'newline-slash',
+  },
   context: { honorIgnore: true, tokenBudget: 60000 },
   repair: { enabled: true, autoFormat: true },
   virtualization: { enabled: true, keepRecentTurns: 8 },
@@ -153,6 +167,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   secrets: { scanMode: 'warn' },
   features: {
     paste: true,
+    attachments: true,
     palette: true,
     codeSave: true,
     export: true,
@@ -221,6 +236,18 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     max: 200000,
     description:
       'Pastes longer than this become .txt attachments instead of text (replaces MAX_SAFE_LENGTH).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'input.smartPasteConfidence',
+    section: 'input',
+    kind: 'number',
+    default: 65,
+    min: 0,
+    max: 100,
+    description:
+      'Smart paste (M40): name attachments paste-<kind>-<id>.<ext> only when detection confidence reaches this percent; 0 keeps every attachment .txt.',
     since: '0.4.0',
     stability: 'stable',
   },
@@ -368,6 +395,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     kind: 'boolean',
     default: true,
     description: 'Kill switch: intercept oversized pastes and offer them as .txt attachments.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.attachments',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the attachment manager panel (M41) — list, rename, reorder and remove what is attached to the composer.',
     since: '0.4.0',
     stability: 'stable',
   },
