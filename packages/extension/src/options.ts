@@ -1,4 +1,5 @@
 import { t } from '@lingui/core/macro'
+import { comboFromEvent } from '@vexel/core'
 import { initLocaleSync } from './i18n'
 import {
   DEFAULT_SETTINGS,
@@ -30,6 +31,7 @@ import { loadBridgeAuth, signedBridgeHeaders } from './bridge/auth'
 const sectionLabels: Record<string, () => string> = {
   general: () => t`General`,
   input: () => t`Input`,
+  shortcuts: () => t`Shortcuts`,
   context: () => t`Context`,
   repair: () => t`Repair`,
   virtualization: () => t`Virtualization`,
@@ -45,6 +47,10 @@ const fieldLabels: Record<string, () => string> = {
   'input.pasteThreshold': () => t`Large paste threshold`,
   'input.triggerCharacters': () => t`Trigger characters`,
   'input.triggerMode': () => t`Trigger mode`,
+  // M37: the remappable global shortcuts (capture control).
+  'shortcuts.scrollLastPrompt': () => t`Scroll to last prompt`,
+  'shortcuts.notifyHistory': () => t`Notification history`,
+  'shortcuts.cheatSheet': () => t`Shortcut cheat sheet`,
   'context.honorIgnore': () => t`Respect ignore rules`,
   'context.tokenBudget': () => t`Context token budget`,
   'repair.enabled': () => t`Code repair`,
@@ -87,6 +93,58 @@ function setStatus(message: string, isError = false): void {
 }
 
 function buildControl(field: SettingsField, value: unknown): HTMLElement {
+  // M37: shortcut fields capture the next keydown as a canonical combo —
+  // invalid or conflicting combos are rejected by the schema validator and
+  // surface as the page's error status (the conflict warning).
+  if (field.kind === 'shortcut') {
+    const wrap = document.createElement('span')
+    wrap.className = 'shortcut-control'
+    const kbd = document.createElement('kbd')
+    kbd.textContent = String(value ?? '')
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'capture-btn'
+    let capturing = false
+    let stop: (() => void) | null = null
+    btn.textContent = t`Change`
+    btn.addEventListener('click', () => {
+      if (capturing) {
+        stop?.()
+        return
+      }
+      capturing = true
+      btn.classList.add('capturing')
+      btn.textContent = t`Press keys…`
+      const onKey = (ev: Event): void => {
+        const kev = ev as KeyboardEvent
+        ev.preventDefault()
+        ev.stopPropagation()
+        // Bare modifier presses keep the capture alive until a real combo.
+        if (
+          kev.key === 'Shift' ||
+          kev.key === 'Control' ||
+          kev.key === 'Meta' ||
+          kev.key === 'Alt'
+        ) {
+          return
+        }
+        stop?.()
+        if (kev.key === 'Escape') return // Escape cancels the capture
+        const combo = comboFromEvent(kev)
+        if (!combo) return
+        void writeField(field, combo)
+      }
+      stop = () => {
+        capturing = false
+        btn.classList.remove('capturing')
+        btn.textContent = t`Change`
+        window.removeEventListener('keydown', onKey, true)
+      }
+      window.addEventListener('keydown', onKey, true)
+    })
+    wrap.append(kbd, btn)
+    return wrap
+  }
   if (field.kind === 'boolean') {
     const input = document.createElement('input')
     input.type = 'checkbox'
