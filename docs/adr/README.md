@@ -25,3 +25,4 @@
 3. Link it from this index.
 4. Reference the audit table in `docs/audits/repair-audit.md` for the bug classes
    the ADR addresses.
+- [ADR 0025 — Context engine v1 contract (M42/M43)](0025-context-engine-contract.md)
