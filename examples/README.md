@@ -93,6 +93,13 @@ node examples/protocol-rpc.mts
   indexed into a persistent mtime/size/hash file, warm list revalidation by
   stat only with metadata + lengths (never content), edit-aware re-reads and
   on-demand content/reference fetches.
+- `fuzzy-search.mts` — the M36 fuzzy search engine: fzf-style scoring with
+  boundary/camelCase/basename weighting, highlight ranges, the typed-array
+  index with incremental updates, and the exponential-decay frecency ledger
+  that promotes the paths you actually use.
+- `keymap.mts` — the M37 keyboard shortcut registry: canonical combo
+  parsing with platform-correct Mod, the text-editing reservation matrix,
+  conflict-aware remaps and the cheat-sheet listing the overlay renders.
 - `skill-trust.mts` — the M23 skills trust model: the born-quarantined v2
   receipt (legacy receipts fail closed), the path/extension allowlist
   rejecting tarball nasties, the warning rule list flagging exfiltration,
