@@ -20,7 +20,8 @@ import { initSkillIndexCache } from './skill-cache.ts'
 import { uploadAsTextFile } from './file-upload.ts'
 import { createPaletteMachine, type PaletteEvent, type PaletteMachine } from './palette/machine.ts'
 import { createInserter, type Inserter } from './palette/inserter.ts'
-import { createPaletteEffects, createSources } from './palette/effects.ts'
+import { createPaletteEffects } from './palette/effects.ts'
+import { createFuzzySources, syncPaletteOpen } from './palette/sources.ts'
 import { createPaletteView, type PaletteView } from './palette/view.ts'
 import { createPaletteDock, type PaletteDock } from './palette/dock.ts'
 import { createChipLedger } from './palette/chips.ts'
@@ -58,7 +59,7 @@ export function initCommandPalette(notify: NotifyFn): () => void {
     notify,
     clipboard: navigator.clipboard,
   })
-  const sources = createSources()
+  const { sources, fuzzy } = createFuzzySources()
   // M35: attached context chips (ledger keyed by composer, bar outside the
   // editable region — composer-safe).
   const chipLedger = createChipLedger()
@@ -68,6 +69,7 @@ export function initCommandPalette(notify: NotifyFn): () => void {
     sources,
     inserter,
     notify,
+    fuzzy,
     onAttach: (chip) => {
       if (!activeInput) return
       chipLedger.add(activeInput, chip)
@@ -146,6 +148,7 @@ export function initCommandPalette(notify: NotifyFn): () => void {
 
   function render(): void {
     const state = machine.getState()
+    syncPaletteOpen(state.open) // M37: palette-open context for the keymap
     view.render(state)
     dock.setOpenUi(state.open)
     dock.setKeyLights(state.mode, state.open)
@@ -390,5 +393,6 @@ export function initCommandPalette(notify: NotifyFn): () => void {
     dock.disconnect()
     view.destroy()
     chipsBar.destroy()
+    fuzzy.dispose()
   }
 }
