@@ -62,7 +62,7 @@ msgstr "토큰 {1} 중 {0} · {2}"
 msgid "{0} possible secrets"
 msgstr "가능한 비밀 {0}건"
 
-#: src/features/code-repair.ts:975
+#: src/features/code-repair.ts:583
 msgid "{count} errors"
 msgstr "오류 {count}개"
 
@@ -445,8 +445,8 @@ msgstr "변경"
 msgid "Check for updates"
 msgstr "업데이트 확인"
 
-#: src/features/code-repair.ts:975
-#: src/features/code-repair.ts:977
+#: src/features/code-repair.ts:583
+#: src/features/code-repair.ts:585
 msgid "Check syntax"
 msgstr "구문 확인"
 
@@ -612,15 +612,15 @@ msgid "Copied ✓"
 msgstr "복사됨 ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1745
+#: src/features/code-repair.ts:1357
 msgid "Copied repaired & formatted code ({0})"
 msgstr "복구 및 포맷된 코드가 복사되었습니다 ({0})"
 
-#: src/features/code-repair.ts:1742
+#: src/features/code-repair.ts:1354
 msgid "Copied with unverified syntax"
 msgstr "검증되지 않은 구문으로 복사됨"
 
-#: src/features/code-repair.ts:1740
+#: src/features/code-repair.ts:1352
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "검증되지 않은 구문으로 복사됨 ({errLine}행)"
 
@@ -663,9 +663,13 @@ msgstr "명확한 트레이드오프와 데이터 흐름을 갖춘 실용적이�
 msgid "Doctor"
 msgstr "Doctor"
 
+#: src/features/code-repair.ts:707
+msgid "Download repair debug bundle (metadata + code)"
+msgstr "복구 디버그 번들 다운로드 (메타데이터 + 코드)"
+
 #: src/features/code-repair.ts:1099
-msgid "Download repair debug bundle (metadata + pre/post HTML)"
-msgstr "복구 디버그 번들 다운로드(메타데이터 + 전/후 HTML)"
+#~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
+#~ msgstr "복구 디버그 번들 다운로드(메타데이터 + 전/후 HTML)"
 
 #: src/features/intake-drop.ts:833
 msgid "Drag a selection on the screenshot first"
@@ -811,7 +815,7 @@ msgstr "폴더 권한이 상실되었습니다"
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
-#: src/features/code-repair.ts:1703
+#: src/features/code-repair.ts:1311
 msgid "Follow-up inserted"
 msgstr "후속 프롬프트가 삽입되었습니다"
 
@@ -920,7 +924,7 @@ msgstr "잘못된 JSON — 적용된 내용 없음"
 msgid "Jump to last user prompt"
 msgstr "마지막 사용자 프롬프트로 이동"
 
-#: src/features/code-repair.ts:1306
+#: src/features/code-repair.ts:914
 msgid "Jump to line"
 msgstr "줄로 이동"
 
@@ -1038,7 +1042,7 @@ msgstr "새 폴더"
 msgid "New folder on save"
 msgstr "저장 시 새 폴더 생성"
 
-#: src/features/code-repair.ts:1298
+#: src/features/code-repair.ts:906
 msgid "Next error"
 msgstr "다음 오류"
 
@@ -1254,7 +1258,7 @@ msgstr "키를 누르세요…"
 msgid "Preview the selected file"
 msgstr "선택한 파일 미리 보기"
 
-#: src/features/code-repair.ts:1297
+#: src/features/code-repair.ts:905
 msgid "Previous error"
 msgstr "이전 오류"
 
@@ -1274,11 +1278,11 @@ msgstr "검역 중 — 선택하여 검토"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "검역 중 — 검토할 때까지 이 스킬은 프롬프트에 삽입되지 않습니다."
 
-#: src/features/code-repair.ts:997
+#: src/features/code-repair.ts:605
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "{engineLabel}로 재조립 및 검증 완료 ({durationMs} ms)"
 
-#: src/features/code-repair.ts:1004
+#: src/features/code-repair.ts:612
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "분할된 블록에서 재조립됨 (네이티브 구문 검사 불가)"
 
@@ -1363,8 +1367,8 @@ msgstr "복구"
 msgid "Repair scan interval (ms)"
 msgstr "복구 검사 간격 (ms)"
 
-#: src/features/code-repair.ts:968
-#: src/features/code-repair.ts:969
+#: src/features/code-repair.ts:576
+#: src/features/code-repair.ts:577
 msgid "Repaired"
 msgstr "복구됨"
 
@@ -1665,9 +1669,13 @@ msgstr "저장소 사용량 정상"
 msgid "Switch folder"
 msgstr "폴더 전환"
 
-#: src/features/code-repair.ts:989
+#: src/features/code-repair.ts:597
 msgid "Syntax issue detected by native formatter"
 msgstr "네이티브 포매터가 구문 오류를 감지했습니다"
+
+#: src/features/code-repair.ts:173
+msgid "Syntax verified by parser"
+msgstr "파서가 구문을 검증함"
 
 #: src/features/builtin-skills.ts:37
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
