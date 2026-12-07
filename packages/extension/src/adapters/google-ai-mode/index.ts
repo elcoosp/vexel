@@ -26,6 +26,7 @@
  *   `setActiveAdapter()` in content.ts, `getActiveAdapter()` in features.
  */
 import { createStreamStateTracker, type StreamStateTracker } from '../../features/stream-state.ts'
+import { buildFullResponseModel } from '../response-model.ts'
 import type {
   AdapterAnchorReport,
   AdapterAttachment,
@@ -439,6 +440,15 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
 
     attachments(): AdapterAttachment[] {
       return collectAttachments()
+    },
+
+    // M49 (milestones/M49.md): the ResponseModel seam — features consume
+    // ordered blocks (heading/text/list/table/citation/code) with
+    // provenance flags instead of walking the DOM themselves. Built fresh
+    // over the current turns (lightweight handles, no caching — the M7
+    // design note); the payload coverage rides in the model.
+    responseModel() {
+      return buildFullResponseModel(collectTurns())
     },
 
     async removeAttachment(attachment: AdapterAttachment): Promise<boolean> {
