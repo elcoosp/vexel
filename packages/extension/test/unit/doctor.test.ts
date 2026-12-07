@@ -1,0 +1,187 @@
+/**
+ * M38 (milestones/M38.md) — the Doctor page check engine.
+ *
+ * M38.md scope line pinned here (quoted verbatim):
+ *   "Doctor page (options): checks for adapter health, bridge reachability
+ *    and version, pairing, folder permission, storage quota, browser
+ *    version; each failure has a fix action."
+ *
+ * M38.md acceptance criterion pinned here (quoted verbatim):
+ *   - "Doctor detects and explains the 10 common failure modes in tests."
+ *
+ * The engine is PURE over injected ports (no chrome.*, no fetch): the
+ * options page binds the real ports (popup-grade /v1/health probe, M15
+ * pairing record, fs.status, storage.estimate, the M5 health mirror) and
+ * localizes the findings. Every failure mode below is one test, each
+ * finding carries a stable `reason` so the report explains itself.
+ */
+import { describe, expect, it } from 'vitest'
+import {
+  runDoctorChecks,
+  doctorSummary,
+  type DoctorPorts,
+  type DoctorFinding,
+} from '../../src/doctor/doctor'
+
+/** All-green ports: every test below mutates one knob. */
+function okPorts(): DoctorPorts {
+  return {
+    probeBridge: async () => ({ reachable: true, endpoint: 'v1' }),
+    loadPairing: async () => ({ paired: true, expired: false }),
+    folderStatus: async () => ({ connected: true, permission: 'ok' }),
+    storageUsage: async () => ({ ok: true, ratio: 0.2 }),
+    browserSupport: () => ({ supported: true }),
+    degradedFeatures: () => [],
+  }
+}
+
+async function run(mutate: (ports: DoctorPorts) => void): Promise<DoctorFinding[]> {
+  const ports = okPorts()
+  mutate(ports)
+  return runDoctorChecks(ports)
+}
+
+function finding(findings: DoctorFinding[], id: string): DoctorFinding {
+  const hit = findings.find((f) => f.id === id)
+  if (!hit) throw new Error('missing finding: ' + id)
+  return hit
+}
+
+describe('M38 — doctor: the 10 common failure modes', () => {
+  it('1. bridge unreachable → fail with a start-bridge fix', async () => {
+    const findings = await run((p) => {
+      p.probeBridge = async () => ({ reachable: false, endpoint: null })
+    })
+    const f = finding(findings, 'bridge.reachable')
+    expect(f.status).toBe('fail')
+    expect(f.fix).toBe('start-bridge')
+    expect(f.reason.length).toBeGreaterThan(0)
+  })
+
+  it('2. bridge answers only on the legacy endpoint → warn with an update-bridge fix', async () => {
+    const findings = await run((p) => {
+      p.probeBridge = async () => ({ reachable: true, endpoint: 'legacy' })
+    })
+    const f = finding(findings, 'bridge.current')
+    expect(f.status).toBe('warn')
+    expect(f.fix).toBe('update-bridge')
+  })
+
+  it('3. bridge reachable but unpaired → warn with a pair fix', async () => {
+    const findings = await run((p) => {
+      p.loadPairing = async () => ({ paired: false, expired: false })
+    })
+    const f = finding(findings, 'bridge.paired')
+    expect(f.status).toBe('warn')
+    expect(f.fix).toBe('pair')
+  })
+
+  it('4. pairing key past the 30-day window → warn with a re-pair fix', async () => {
+    const findings = await run((p) => {
+      p.loadPairing = async () => ({ paired: true, expired: true })
+    })
+    const f = finding(findings, 'bridge.pairingFresh')
+    expect(f.status).toBe('warn')
+    expect(f.fix).toBe('re-pair')
+  })
+
+  it('5. no folder connected → warn with a connect-folder fix', async () => {
+    const findings = await run((p) => {
+      p.folderStatus = async () => ({ connected: false, permission: 'ok' })
+    })
+    const f = finding(findings, 'folder.connected')
+    expect(f.status).toBe('warn')
+    expect(f.fix).toBe('connect-folder')
+  })
+
+  it('6. folder connected but its permission was lost → fail with a reconnect fix', async () => {
+    const findings = await run((p) => {
+      p.folderStatus = async () => ({ connected: true, permission: 'lost' })
+    })
+    const f = finding(findings, 'folder.permission')
+    expect(f.status).toBe('fail')
+    expect(f.fix).toBe('reconnect-folder')
+  })
+
+  it('7. storage usage above 90% → warn with a forget-data fix', async () => {
+    const findings = await run((p) => {
+      p.storageUsage = async () => ({ ok: true, ratio: 0.95 })
+    })
+    const f = finding(findings, 'storage.quota')
+    expect(f.status).toBe('warn')
+    expect(f.fix).toBe('forget-data')
+  })
+
+  it('8. storage estimate unavailable → warn and explain (no silent pass)', async () => {
+    const findings = await run((p) => {
+      p.storageUsage = async () => ({ ok: false, ratio: 0 })
+    })
+    const f = finding(findings, 'storage.quota')
+    expect(f.status).toBe('warn')
+    expect(f.reason).toContain('estimate')
+  })
+
+  it('9. browser without MV3 support → fail with an update-browser fix', async () => {
+    const findings = await run((p) => {
+      p.browserSupport = () => ({ supported: false })
+    })
+    const f = finding(findings, 'browser.support')
+    expect(f.status).toBe('fail')
+    expect(f.fix).toBe('update-browser')
+  })
+
+  it('10. degraded features (M5 mirror) → warn with a reload fix', async () => {
+    const findings = await run((p) => {
+      p.degradedFeatures = () => ['palette', 'paste']
+    })
+    const f = finding(findings, 'features.healthy')
+    expect(f.status).toBe('warn')
+    expect(f.fix).toBe('reload')
+    expect(f.reason).toContain('palette')
+  })
+})
+
+describe('M38 — doctor: the healthy profile is all ok with no fixes', () => {
+  it('every check reports ok and no fix action', async () => {
+    const findings = await runDoctorChecks(okPorts())
+    expect(findings.length).toBeGreaterThan(0)
+    for (const f of findings) {
+      expect(f.status).toBe('ok')
+      expect(f.fix).toBe('none')
+    }
+    expect(doctorSummary(findings)).toEqual({ ok: findings.length, warn: 0, fail: 0 })
+  })
+
+  it('the summary counts the mixed severities', async () => {
+    const findings = await run((p) => {
+      p.probeBridge = async () => ({ reachable: false, endpoint: null })
+      p.folderStatus = async () => ({ connected: false, permission: 'ok' })
+    })
+    const s = doctorSummary(findings)
+    expect(s.fail).toBe(1)
+    expect(s.warn).toBe(1)
+    expect(s.ok).toBe(findings.length - 2)
+  })
+
+  it('every finding carries a stable id, a reason and a known fix kind', async () => {
+    const findings = await run((p) => {
+      p.storageUsage = async () => ({ ok: false, ratio: 0 })
+    })
+    for (const f of findings) {
+      expect(f.id.length).toBeGreaterThan(0)
+      expect(f.reason.length).toBeGreaterThan(0)
+      expect([
+        'none',
+        'start-bridge',
+        'pair',
+        're-pair',
+        'update-bridge',
+        'connect-folder',
+        'reconnect-folder',
+        'forget-data',
+        'update-browser',
+        'reload',
+      ]).toContain(f.fix)
+    }
+  })
+})
