@@ -88,7 +88,7 @@ for (const [label, ev] of script) {
   print(label, machine.getState(), out)
 }
 nowMs += 380
-for (const [, item] of [...pending]) item.fn()
+for (const [, item] of Array.from(pending)) item.fn()
 pending.clear()
 print('380 ms debounce fires', machine.getState(), [effects.at(-1)!])
 
