@@ -5,6 +5,8 @@ import { DEFAULT_SETTINGS } from '../settings/schema'
 import { getSettingsSnapshot } from '../settings/store'
 import { decideOutboundScan, findingsSummary } from './secrets-scan'
 import type { OutboundScanDecision } from './secrets-scan'
+import { planPasteNaming } from './paste-detect'
+import { mountPasteChip } from './paste-chip'
 import {
   MAX_VERIFY_WAIT_MS,
   buildPasteFileName,
@@ -64,7 +66,8 @@ export const MAX_SAFE_LENGTH: number = DEFAULT_SETTINGS.input.pasteThreshold
 const EDITABLE_SELECTOR = A.genericEditable
 
 export function resolvePromptInput(target: HTMLElement | null): HTMLElement | null {
-  if (!target) return null
+  // Document/dispatch targets are not elements — no closest() to walk.
+  if (!target || typeof target.closest !== 'function') return null
   if (target.closest('[data-vexel-ui]') || target.id?.startsWith('vexel-')) return null
   if (target.matches(EDITABLE_SELECTOR) || target.isContentEditable) {
     return target
@@ -168,6 +171,65 @@ function isWithinComposer(target: HTMLElement, adapter: SiteAdapter | undefined)
 function dispatchAttachmentChange(input: HTMLInputElement): void {
   input.dispatchEvent(new Event('input', { bubbles: true }))
   input.dispatchEvent(new Event('change', { bubbles: true }))
+}
+
+/**
+ * M40: remove a file-input-backed attachment by name (rebuild the
+ * `DataTransfer` without it, merge semantics preserved). False when the
+ * composer has no input or the name is not attached — the M41 attachment
+ * manager reuses this seam for its Remove action.
+ */
+export function removeAttachedFile(
+  composer: HTMLElement,
+  fileName: string,
+  adapter?: SiteAdapter | undefined
+): boolean {
+  const input = findComposerFileInput(composer, adapter)
+  if (!input) return false
+  const files = Array.from(input.files ?? [])
+  if (!files.some((file) => file.name === fileName)) return false
+  const dataTransfer = new DataTransfer()
+  for (const file of files) {
+    if (file.name !== fileName) dataTransfer.items.add(file)
+  }
+  try {
+    input.files = dataTransfer.files
+  } catch {
+    return false
+  }
+  dispatchAttachmentChange(input)
+  return true
+}
+
+/**
+ * M40: rename a file-input-backed attachment in place — same bytes, new
+ * name (`content` is the pipeline's original paste; the attached file was
+ * created from it). False when the composer has no input or the name is
+ * not attached (host-owned chips are not renameable from here).
+ */
+export function renameAttachedFile(
+  composer: HTMLElement,
+  oldName: string,
+  newName: string,
+  content: string,
+  adapter?: SiteAdapter | undefined
+): boolean {
+  const input = findComposerFileInput(composer, adapter)
+  if (!input) return false
+  const files = Array.from(input.files ?? [])
+  const index = files.findIndex((file) => file.name === oldName)
+  if (index === -1) return false
+  const dataTransfer = new DataTransfer()
+  files.forEach((file, at) => {
+    dataTransfer.items.add(at === index ? new File([content], newName, { type: file.type }) : file)
+  })
+  try {
+    input.files = dataTransfer.files
+  } catch {
+    return false
+  }
+  dispatchAttachmentChange(input)
+  return true
 }
 
 /** Stage 1: assign `content` onto the composer's own file input (merged). */
@@ -339,6 +401,11 @@ export interface PastePipelinePorts {
 
 export interface PastePipelineOptions extends PastePipelinePorts {
   adapter?: SiteAdapter | undefined
+  /**
+   * M40: the pre-planned name (`planPasteNaming`) — when absent the
+   * pipeline falls back to the M39 `paste-<8hex>.txt` scheme.
+   */
+  fileName?: string
 }
 
 export type PasteVerdict = 'attached' | 'restored' | 'failed'
@@ -372,13 +439,13 @@ export async function runPastePipeline(
 
   for (const route of chain) {
     if (route === 'file-input') {
-      if (await attachViaFileInput(content, composer, opts?.adapter, notify)) {
+      if (await attachViaFileInput(content, composer, opts?.adapter, notify, opts?.fileName)) {
         return { route, verdict: 'attached' }
       }
       continue
     }
     if (route === 'drop') {
-      const fileName = await buildPasteFileName(content)
+      const fileName = opts?.fileName ?? (await buildPasteFileName(content))
       const prevented = dispatchSyntheticDrop(composer, content, fileName)
       if (!prevented) continue
       // M39: the drop is only attached when attachment evidence appears
@@ -479,6 +546,7 @@ async function interceptWithDecision(
   notify: NotifyFn,
   opts?: PastePipelineOptions & { decision?: OutboundScanDecision }
 ): Promise<PasteVerdict | 'kept'> {
+  const insertAtCaret = opts?.insertAtCaret ?? defaultInsertAtCaret
   const decision =
     opts?.decision ?? decideOutboundScan(pastedText, getSettingsSnapshot().secrets.scanMode)
   if (!decision.proceed) {
@@ -488,12 +556,69 @@ async function interceptWithDecision(
     })
     return 'kept'
   }
-  const result = await runPastePipeline(decision.content, inputTarget, notify, opts)
-  if (result.verdict === 'attached' && decision.findings.length > 0) {
-    notify({
-      title: t`Possible secrets detected: ${findingsSummary(decision.findings)}`,
-      kind: 'info',
-    })
+  // M40 ("Threshold per setting"): the smart-paste naming decision runs
+  // before the pipeline so every route attaches under the SAME planned
+  // name. Below the confidence threshold (or at 0 = off) the M39 .txt
+  // scheme wins; detection still drives the chip's type badge either way.
+  const naming = await planPasteNaming(
+    decision.content,
+    getSettingsSnapshot().input.smartPasteConfidence
+  )
+  const result = await runPastePipeline(decision.content, inputTarget, notify, {
+    ...opts,
+    fileName: naming.name,
+  })
+  if (result.verdict === 'attached') {
+    if (decision.findings.length > 0) {
+      notify({
+        title: t`Possible secrets detected: ${findingsSummary(decision.findings)}`,
+        kind: 'info',
+      })
+    }
+    // M40: "Preview chip with first lines, size, tokens, rename and
+    // remove" — the chip holds the undo window ("offer 'paste inline
+    // anyway' within the undo window"). Undo restores the EXACT original
+    // text (the acceptance criterion); removal falls back to a warning
+    // when the host owns the chip (drop route), but the text is restored
+    // regardless — a paste is never lost (BUG-05d invariant).
+    const undo = (): boolean => {
+      const removed = removeAttachedFile(inputTarget, naming.name, opts?.adapter)
+      if (!removed) {
+        notify({
+          title: t`Attachment not removed — the host owns this chip`,
+          kind: 'warning',
+        })
+      }
+      const restored = insertAtCaret(inputTarget, decision.content)
+      if (restored) notify({ title: t`Paste restored to the composer`, kind: 'info' })
+      return restored
+    }
+    const pasteInline = (): boolean => {
+      removeAttachedFile(inputTarget, naming.name, opts?.adapter)
+      const inserted = insertAtCaret(inputTarget, decision.content)
+      if (inserted) notify({ title: t`Pasted inline — attachment removed`, kind: 'info' })
+      return inserted
+    }
+    const chip = mountPasteChip(
+      {
+        fileName: naming.name,
+        detection: naming.detection,
+        content: decision.content,
+        findings: decision.findings,
+      },
+      {
+        undo,
+        pasteInline,
+        rename: (next) =>
+          renameAttachedFile(inputTarget, naming.name, next, decision.content, opts?.adapter),
+        remove: () => {
+          const removed = removeAttachedFile(inputTarget, naming.name, opts?.adapter)
+          if (removed) notify({ title: t`Attachment removed`, kind: 'info' })
+          return removed
+        },
+      }
+    )
+    void chip
   }
   return result.verdict
 }
@@ -513,6 +638,11 @@ export function initPasteInterception(ctx: FeatureContext): () => void {
     if (!promptInput) return
     const pasted = e.clipboardData?.getData('text/plain') || ''
     if (!pasted) return
+    // M40: "Large-binary and image paste routed to M48" — a clipboard
+    // carrying files/images is rich intake; the host handles it and this
+    // pipeline never intercepts it (no preventDefault on this path).
+    const clipboardFiles = e.clipboardData?.files
+    if (clipboardFiles && clipboardFiles.length > 0) return
     // M4: the threshold is the `input.pasteThreshold` setting (default: the
     // historical MAX_SAFE_LENGTH = 8000) — read live on every paste.
     const threshold = getSettingsSnapshot().input.pasteThreshold
