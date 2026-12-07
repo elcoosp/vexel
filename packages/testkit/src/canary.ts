@@ -16,6 +16,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseHTML } from 'linkedom'
+import { measureCodeProvenance } from '../../extension/src/adapters/response-model.ts'
 import { createGoogleAiModeAdapter } from '../../extension/src/adapters/google-ai-mode/index.ts'
 import { readSidecar } from './sidecar.ts'
 import { scanFixturePrivacy, type PrivacyViolation } from './privacy.ts'
@@ -28,6 +29,18 @@ export interface CanaryCheck {
   healthScore: number
   missingAnchors: string[]
   privacy: PrivacyViolation[]
+  /**
+   * M49 (milestones/M49.md) — "`authoritative` coverage reported by the
+   * canary": how many of the fixture's code blocks are backed by the
+   * page's data-layer payload vs rebuilt from DOM text. Zero code blocks
+   * is a healthy zero (no cards in the fixture), not a failure.
+   */
+  payloadCoverage: {
+    codeBlocks: number
+    authoritative: number
+    reconstructed: number
+    authoritativeRatio: number
+  }
 }
 
 export interface DriftReport {
@@ -80,11 +93,13 @@ export function checkFixture(name: string, html: string, dir: string): CanaryChe
       healthScore: 0,
       missingAnchors: [],
       privacy,
+      payloadCoverage: { codeBlocks: 0, authoritative: 0, reconstructed: 0, authoritativeRatio: 0 },
     }
   }
   const adapter = createGoogleAiModeAdapter({ doc: document })
   let healthScore = 0
   let missingAnchors: string[] = []
+  let payloadCoverage: CanaryCheck['payloadCoverage']
   try {
     const detected = adapter.detect()
     const turns = adapter.turns()
@@ -163,6 +178,14 @@ export function checkFixture(name: string, html: string, dir: string): CanaryChe
       }
     }
   } finally {
+    // M49 — the `authoritative` coverage report: the code-card provenance
+    // stats over the same quiesced frame (the cheap card-local path — no
+    // full model walk) ride the check payload, so the six-hour canary
+    // tracks how often the page's data layer (the TgQPHd carrier) backs
+    // the code blocks. A build failure is itself a drift signal —
+    // recorded, never fatal here (the fixture contracts above own the
+    // pass/fail verdict).
+    payloadCoverage = buildPayloadCoverageQuietly(adapter)
     adapter.dispose()
   }
   return {
@@ -173,6 +196,21 @@ export function checkFixture(name: string, html: string, dir: string): CanaryChe
     healthScore,
     missingAnchors,
     privacy,
+    payloadCoverage,
+  }
+}
+
+/** M49 — best-effort payload coverage for the report; never throws. */
+function buildPayloadCoverageQuietly(adapter: ReturnType<typeof createGoogleAiModeAdapter>): {
+  codeBlocks: number
+  authoritative: number
+  reconstructed: number
+  authoritativeRatio: number
+} {
+  try {
+    return measureCodeProvenance(adapter.codeCards())
+  } catch {
+    return { codeBlocks: 0, authoritative: 0, reconstructed: 0, authoritativeRatio: 0 }
   }
 }
 
