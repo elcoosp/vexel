@@ -4,6 +4,7 @@ import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { orderPackCandidates, planFolderPack, type PackIo } from '../src/pack'
+import { estimateTokens } from '../src/tokens'
 import { DEFAULT_IGNORED_DIRS } from '../src/ignore'
 
 /**
@@ -146,9 +147,11 @@ describe('core/pack — planner determinism and filters', () => {
     expect(res.content).toContain('````ts\nexport const one = 1\n````')
   })
 
-  it('computes tokensEst as body-length/4 (min 1), header excluded', async () => {
+  it('computes tokensEst with the shared M42 estimator over the body (header excluded)', async () => {
+    // M42 replaced the len/4 stub (milestones/M42.md) at the same seam; the
+    // property pinned here is that the estimate covers the BODY only.
     const res = await planFolderPack(['src/index.ts'], BASE_OPTS, ioForRoot(tmpDir))
-    expect(res.tokensEst).toBe(Math.max(1, Math.round(res.body.length / 4)))
+    expect(res.tokensEst).toBe(estimateTokens(res.body))
     expect(res.body.length).toBeLessThan(res.content.length)
   })
 
