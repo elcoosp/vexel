@@ -14,6 +14,7 @@ import { rpc } from '@vexel/protocol'
 import { BUILTIN_SKILLS } from '../builtin-skills.ts'
 import { saveSkillIndexCache, type CachedSkillMeta } from '../skill-cache.ts'
 import { browseLocalFs, packLocalFsFolder, readLocalFsFile } from '../local-fs.ts'
+import { hitToBrowseEntry, type FuzzySearchService } from '../fuzzy-search.ts'
 import type { BrowseEntry, RemoteSkill, SkillItem } from '../palette-ui.ts'
 
 /** Merge bridge metadata over the builtins — parity with the closure's M24 merge. */
@@ -155,6 +156,66 @@ export function createFilesSource(): FilesSource {
               entries: res.value?.entries || [],
             } as BrowseResult,
           }
+        }),
+      }
+    },
+    isCurrent: (e) => e === epoch,
+  }
+}
+
+/**
+ * M36 (milestones/M36.md): rank file queries through the fuzzy worker when
+ * the index is warm, falling back to the authoritative walk when the index
+ * is cold or too thin. Index-backed answers carry highlight ranges; every
+ * authoritative answer feeds the index (incremental updates) and records
+ * the workspace label so index-backed answers keep a coherent header.
+ */
+export function createFuzzyFilesSource(
+  inner: FilesSource,
+  service: FuzzySearchService,
+  opts: { minResults?: number } = {}
+): FilesSource {
+  const minResults = opts.minResults ?? 8
+  let epoch = 0
+  return {
+    browse(dir: string, query: string): PendingResult<BrowseResult> {
+      const mine = ++epoch
+      if (query && service.ready()) {
+        const req = service.search(query)
+        return {
+          epoch: mine,
+          result: req.result.then(async (hits) => {
+            if (hits.length >= minResults) {
+              return {
+                epoch: mine,
+                result: {
+                  ok: true,
+                  dir,
+                  rootLabel: service.rootLabel(),
+                  zeroServer: false,
+                  entries: hits.map(hitToBrowseEntry),
+                } as BrowseResult,
+              }
+            }
+            // Cold/thin index: the authoritative walk answers and feeds us.
+            const upstream = await inner.browse(dir, query).result
+            if (upstream.result.ok) {
+              service.seed(upstream.result.entries)
+              service.noteRootLabel(upstream.result.rootLabel)
+            }
+            return { epoch: mine, result: upstream.result }
+          }),
+        }
+      }
+      const upstream = inner.browse(dir, query)
+      return {
+        epoch: mine,
+        result: upstream.result.then((res) => {
+          if (res.result.ok) {
+            service.seed(res.result.entries)
+            service.noteRootLabel(res.result.rootLabel)
+          }
+          return { epoch: mine, result: res.result }
         }),
       }
     },
