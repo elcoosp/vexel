@@ -35,7 +35,8 @@ vexel/
 │   │   │       ├── registry.ts         # M6 VEXEL_FEATURES + M11 lazyChunk seam: every feature module loads through import() (one chunk per feature); sync init/dispose contract preserved
 │   │   │       ├── waapi.ts             # M11 Web Animations helper (tween/spring/bezier, `.finished`, cancel-on-replace); M32 preset form `animate(el, keyframes, { preset })` resolves durations/easings from @vexel/ui motion tokens (compositor-only; width/height stay on the raw form for content-sized surfaces)
 │   │   │       ├── observer-hub.ts     # M10 shared scheduler: ONE MutationObserver, per-frame dirty roots, lanes (user-visible/idle/lazy), hidden pause, perf counters
-│   │   │       ├── code-repair.ts      # Truncated code reassembly, heredoc/heading recovery, FollowUp renderer (M10: hub-driven dirty-root scans)
+│   │   │       ├── code-repair.ts      # Truncated code reassembly, heredoc/heading recovery, FollowUp renderer (M10: hub-driven dirty-root scans); M50 rewires it over the pure stage pipeline (payload path via the M49 readPayloadCarrier seam, content-hash signatures, max-3 re-scan loop guard, debug bundle v2 on demand)
+│   │   │       ├── repair/             # M50 pure stage pipeline: pure.ts (detect → assemble → validate, the RepairAssembler seam with the verbatim reconstructed decision table + the authoritative payload assembler, validateAssembled, fnv1a content-hash signatures, RescanBudget max-3 loop guard; the M0-era pure classifiers live here and code-repair.ts re-exports them) and transaction.ts (capture anchors → render → commit/rollback, reused by the tail render and the follow-up card replacement); M51 adds verify.ts (the ValidityOracle seam: bridge engine over POST /v1/repair/verify — real tree-sitter parse — with the heuristic fallback whose `reasons` names the refusing check; the pill's verified-syntax badge reads the verdict, zero false positives)
 │   │   │       ├── code-highlight.ts   # Zero-dependency tokenizer & structural indentation reconstructor
 │   │   │       ├── code-save.ts        # One-click "Save to file" popover & filename inference
 │   │   │       ├── dom-booster.ts      # Long-thread offscreen virtualization for smooth scrolling
@@ -86,9 +87,12 @@ vexel/
 │       │   ├── tarball.ts          # M23 fail-closed ustar parser (size/file caps, no symlinks/executables, text-extension allowlist)
 │       │   └── skills-registry.ts  # Remote GitHub skill search + receipt-guarded trash removal (install moved to skill-installer.ts)
 │       └── test/                   # Bridge unit & security sandbox tests (v2 router/taxonomy/lifecycle, M15 pairing-auth)
+├── packages/testkit/src/repair-corpus.ts  # M51 repair accuracy corpus: 729 entries across 22 languages (capture-fixture / authored / mechanically derived), the input contract head + spill chunks + payload → expected with per-case provenance, and the input-side divergence rules
+├── packages/testkit/src/repair-accuracy.ts # M51 accuracy metric: runAccuracyCorpus over the pure pipeline — HIT / false-positive (mutated-but-not-a-prefix) / divergence definitions, per-language rows
 ├── examples/                       # Runnable, dependency-free examples for @vexel/core, @vexel/protocol and the supply-chain/trust surfaces (supply-chain.mts, skill-trust.mts)
 ├── SECURITY.md                     # M13 security policy (private reporting, 90-day disclosure, safe harbour)
 ├── docs/security/threat-model.md   # M13 STRIDE threat model (T-001…T-012, registry-checked in CI)
+├── scripts/repair-accuracy-report.ts # M51 accuracy gate: replays the corpus through planRepair, regenerates docs/repair-accuracy.md, fails CI below 99% accuracy or on any false positive (pnpm repair:report)
 ├── scripts/check-size-budgets.mjs  # M11 bundle budget gate (loader ≤ 3 kB gz, boot ≤ 60 kB gz, chunk ≤ 25 kB gz) + docs/bundle-budgets.md generator
 ├── scripts/check-supply-chain.ts   # M22 supply-chain gate: workflow action pinning + `pnpm audit --prod` (high/critical) + SPDX license allowlist, fail-closed
 ├── scripts/generate-sbom.ts        # M22 CycloneDX 1.5 SBOM from the pnpm lock (prod-reachable graph), byte-deterministic output
