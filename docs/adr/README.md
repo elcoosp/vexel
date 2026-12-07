@@ -22,6 +22,7 @@
 | [0027](0027-context-pack-schema.md) | Context pack schema v1: rules only, snapshot for freshness (M45) | Accepted |
 | [0028](0028-git-context-modes.md) | Git context modes: one pure builder behind the five selectors (M46) | Accepted |
 | [0029](0029-context-attachment-formats.md) | Context attachment formats: collision-safe markdown default, three formats, one marker spec (M47) | Accepted |
+| [0030](0030-response-model.md) | Response model: payload-first with heuristic fallback (M49) | Accepted |
 
 ## How to add an ADR
 
