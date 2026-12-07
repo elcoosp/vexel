@@ -739,6 +739,21 @@ export const CATALOG = {
     timeoutMs: 3000,
     idempotent: true,
   },
+  // M48 (milestones/M48.md): the region-screenshot wire. The content
+  // feature asks the background worker to capture the visible tab
+  // (`chrome.tabs.captureVisibleTab`, `activeTab` granted on the user
+  // gesture that opened the crop UI — the M48 risk mitigation) and hands
+  // back the PNG data URL for the crop/annotate overlay. Nothing is
+  // stored, nothing leaves the device: the capture rides the extension
+  // wire straight back to the tab that asked for it.
+  'intake.capture': {
+    type: 'VEXEL_INTAKE_CAPTURE',
+    request: s.object({ format: s.union(s.literal('png'), s.literal('jpeg')) }),
+    response: s.object({ dataUrl: s.string().max(16 * 1024 * 1024) }),
+    maxBytes: 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
 } satisfies Record<string, MethodDef>
 
 export type CatalogName = keyof typeof CATALOG
