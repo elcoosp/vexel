@@ -101,6 +101,14 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       lazyChunk(ctx, import('./attachment-panel.ts'), (m) => m.initAttachmentManager(ctx)),
   },
   {
+    // M48: rich intake — drop zone with type routing, folder drops through
+    // the M43 planner, clipboard image normalization and the region
+    // screenshot. The composer must exist, so AI-Mode only.
+    when: aiModeOnly,
+    id: 'intake',
+    init: (ctx) => lazyChunk(ctx, import('./intake-drop.ts'), (m) => m.initIntakeDrop(ctx)),
+  },
+  {
     id: 'virtualization',
     killSwitchPath: 'virtualization.enabled',
     init: (ctx) => lazyChunk(ctx, import('./dom-booster.ts'), (m) => m.initDomBooster()),
