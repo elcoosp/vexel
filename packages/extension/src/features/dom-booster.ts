@@ -8,6 +8,7 @@ import {
   takePrunedEntry,
 } from './pruned-turns'
 import { getSettingsSnapshot, subscribeToSettings } from '../settings/store'
+import { getShortcutCenter } from './shortcut-center'
 const DEFAULT_ESTIMATED_HEIGHT = 480
 
 function injectInstantVirtualizationCSS(): HTMLElement {
@@ -117,24 +118,13 @@ export function initDomBooster(): () => void {
   document.addEventListener('contentvisibilityautostatechange', handleCvStateChange, true)
 
   // BUG-07 (M0.3): Option+ArrowDown (macOS) moves to the end of a paragraph
-  // and IME composition relies on arrow keys — never hijack the shortcut
-  // while the user is typing or composing.
-  const isEditableElement = (el: Element | null): boolean =>
-    Boolean(
-      el &&
-      (el.matches(
-        'textarea, input[type="text"], input[type="search"], [contenteditable="true"], [contenteditable="plaintext-only"], [contenteditable=""]'
-      ) ||
-        (el as HTMLElement).isContentEditable === true)
-    )
-  const handleBoosterKeydown = (e: KeyboardEvent): void => {
-    if (!e.altKey || e.key !== 'ArrowDown') return
-    if (e.isComposing) return
-    if (isEditableElement(e.target instanceof Element ? e.target : document.activeElement)) return
-    e.preventDefault()
+  // and IME composition relies on arrow keys. M37: the shortcut itself
+  // moved into the central keymap (registry id thread.scrollLastPrompt) —
+  // the editable and IME guards now live in the shortcut center, which is
+  // exactly the invariant the local guard used to enforce by hand.
+  const offScrollShortcut = getShortcutCenter().register('thread.scrollLastPrompt', () => {
     scrollToLastUserPrompt(true)
-  }
-  window.addEventListener('keydown', handleBoosterKeydown)
+  })
 
   // BUG-07 (M0.3): the initial auto-scroll runs exactly once and is
   // cancelled by any user input — wheel/touch/pointer AND reading keys
@@ -309,7 +299,7 @@ export function initDomBooster(): () => void {
     window.removeEventListener('resize', handleBoosterResize)
     unsubscribeSettings()
     document.removeEventListener('contentvisibilityautostatechange', handleCvStateChange, true)
-    window.removeEventListener('keydown', handleBoosterKeydown)
+    offScrollShortcut()
     document.removeEventListener(A.renderCompleteEvent, handlePruneRenderComplete, true)
     clearRepruneHook()
     activePrunePass = null
