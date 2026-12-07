@@ -17,6 +17,9 @@
 | [0022](0022-paste-pipeline-v2.md) | Paste pipeline v2: adapter-targeted, verified, never-lose (M39) | Accepted |
 | [0023](0023-smart-paste-detection-naming.md) | Smart paste: detection-first naming with an honest .txt fallback (M40) | Accepted |
 | [0024](0024-attachment-manager-ledger.md) | Attachment manager: adapter-backed ledger, one truth for the composer (M41) | Accepted |
+| [0025](0025-context-engine-contract.md) | Context engine v1 contract (M42/M43) | Accepted |
+| [0026](0026-repo-map-outlines.md) | Repo map: tree-sitter outlines behind a pure extraction seam (M44) | Accepted |
+| [0027](0027-context-pack-schema.md) | Context pack schema v1: rules only, snapshot for freshness (M45) | Accepted |
 
 ## How to add an ADR
 
@@ -25,4 +28,3 @@
 3. Link it from this index.
 4. Reference the audit table in `docs/audits/repair-audit.md` for the bug classes
    the ADR addresses.
-- [ADR 0025 — Context engine v1 contract (M42/M43)](0025-context-engine-contract.md)
