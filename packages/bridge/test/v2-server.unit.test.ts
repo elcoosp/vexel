@@ -432,3 +432,52 @@ describe('M43 bridge v2: POST /v1/context/plan (the shared context engine)', () 
     expect(res.status).toBe(403)
   })
 })
+
+describe('M47 bridge v2: the /v1/context/plan format override', () => {
+  it('renders xml and lineNumbers blocks on the wire (BUG-13-safe default)', async () => {
+    const fixture = await startV2()
+    // A file containing its own fences — the BUG-13 corruption shape.
+    fs.writeFileSync(
+      path.join(fixture.root, 'project', 'src', 'fenced.ts'),
+      'const a = `\n```\nnested\n```\n`\n'
+    )
+    const xml = await call(fixture.base, 'POST', '/v1/context/plan', {
+      body: JSON.stringify({ dir: 'project', format: 'xml', lineNumbers: true }),
+      origin: OWN_ORIGIN,
+      sign: true,
+    })
+    expect(xml.status).toBe(200)
+    const doc = xml.json.document as string
+    expect(doc).toContain('<file path="src/fenced.ts">')
+    expect(doc).toContain(' | const a = `')
+    const plain = await call(fixture.base, 'POST', '/v1/context/plan', {
+      body: JSON.stringify({ dir: 'project', format: 'plain' }),
+      origin: OWN_ORIGIN,
+      sign: true,
+    })
+    expect(plain.status).toBe(200)
+    expect(plain.json.document as string).toContain('==== src/fenced.ts ====')
+    // Default (markdown) stays collision-safe: the nested ``` runs inside
+    // the file can never terminate the wrapper fence.
+    const md = await call(fixture.base, 'POST', '/v1/context/plan', {
+      body: JSON.stringify({ dir: 'project' }),
+      origin: OWN_ORIGIN,
+      sign: true,
+    })
+    expect(md.status).toBe(200)
+    const mdDoc = md.json.document as string
+    const open = /^(`{3,})/m.exec(mdDoc.slice(mdDoc.indexOf('#### File: src/fenced.ts')))
+    expect(open?.[1]?.length ?? 0).toBeGreaterThan(3)
+  })
+
+  it('refuses unknown formats with 400 E_INVALID', async () => {
+    const fixture = await startV2()
+    const res = await call(fixture.base, 'POST', '/v1/context/plan', {
+      body: JSON.stringify({ dir: 'project', format: 'rst' }),
+      origin: OWN_ORIGIN,
+      sign: true,
+    })
+    expect(res.status).toBe(400)
+    expect(res.json.error).toBe('E_INVALID')
+  })
+})
