@@ -1,12 +1,43 @@
 import { adoptVexelTheme } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import { getActiveAdapter } from '../adapters/google-ai-mode/index.ts'
+import { readPayloadCarrier } from '../adapters/response-model.ts'
+// M51 (milestones/M51.md): the validity oracle — parser-backed (bridge)
+// with the heuristic fallback; the verified-syntax badge reads its verdict.
+import { createBridgeRepairOracle, type RepairVerification } from './repair/verify'
 import {
   clearErrorLineHighlight,
   highlightErrorLinesInCodeBlock,
   reconstructStructuralIndentation,
   renderHighlightedTail,
 } from './code-highlight'
+// M50 (milestones/M50.md): the repair pipeline split into pure stages —
+// detect → assemble → validate live in ./repair/pure (no DOM), the
+// transactional renderer in ./repair/transaction. This module keeps the
+// DOM walker and the commit/rollback wiring. The classifiers the unit
+// invariants suite pins are re-exported below for API compatibility.
+import {
+  buildLocalRepairDiagnostics,
+  countBraces,
+  createRescanBudget,
+  detectTruncation,
+  escapeHtml,
+  hasUnclosedCodeDelimiter,
+  looksLikeCodeFragment,
+  planRepair,
+  repairSignature,
+  type BridgeFormatDiagnostic,
+  type BridgeFormatStatus,
+  type RepairCandidate,
+  type RepairPlan,
+  type RepairProvenance,
+} from './repair/pure'
+import {
+  captureRemovals,
+  commitRemovals,
+  replaceElementTransactionally,
+  rollbackRemovals,
+} from './repair/transaction'
 import type { NotifyFn } from './notify'
 import { t } from '@lingui/core/macro'
 import '../i18n'
@@ -16,6 +47,18 @@ import { createLucideIcon } from './icons'
 import { getSharedObserverHub } from './observer-hub'
 import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 
+// Public classifier surface (the unit invariants suite imports these from
+// this module; the implementations now live in ./repair/pure).
+export {
+  buildLocalRepairDiagnostics,
+  countBraces,
+  hasUnclosedBlockComment,
+  hasUnclosedCodeDelimiter,
+  hasOpenStringOrCommentDelimiter,
+  isNaturalLanguageProseBlock,
+  looksLikeCodeFragment,
+} from './repair/pure'
+
 /**
  * M9 (milestones/M9.md): the per-turn streaming decision lives in
  * `adapter.turnState(turn)` (completion anchors → adaptive quiescence →
@@ -24,17 +67,12 @@ import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './u
  * instead of polling.
  */
 
-const TRUNCATION_MIN_CHARS = 3500
 const BT1 = String.fromCharCode(96)
 
-export type BridgeFormatStatus = 'formatted' | 'syntax_error' | 'unavailable' | 'timeout' | 'empty'
-
-export interface BridgeFormatDiagnostic {
-  tool: string
-  line?: number
-  column?: number
-  message: string
-}
+// M50: the bridge format status/diagnostic types live in ./repair/pure
+// (the validate stage and the local-diagnostic builder use them); this
+// module re-exports the surface its callers already import.
+export type { BridgeFormatStatus, BridgeFormatDiagnostic } from './repair/pure'
 
 export interface BridgeFormatPayload {
   formatted: string
@@ -52,17 +90,29 @@ export interface RepairedCodeRecord {
   status: BridgeFormatStatus
   diagnostic?: BridgeFormatDiagnostic
   diagnostics?: BridgeFormatDiagnostic[]
-  // Debug capture (1-click download): snapshot of the card's outerHTML before
-  // and after the repair, plus the head code and assembled tail. Captured for
-  // every repaired card so any unhandled case can be inspected and reproduced
-  // without re-running the conversation. See downloadRepairDebugBundle().
+  /**
+   * M50: which pipeline produced the code — `authoritative` (the page's
+   * own payload carrier supplied the full source) or `reconstructed` (the
+   * sibling absorption heuristics rebuilt it). Observability for the
+   * differential corpus and the canary.
+   */
+  provenance: RepairProvenance
+  /**
+   * M51: the validity oracle's verdict over `code` (set asynchronously
+   * after the repair; the pill's verified-syntax badge reads it).
+   */
+  verification?: RepairVerification
+  /**
+   * M50 debug bundle v2: metadata + code text ONLY, captured per repair.
+   * The outerHTML snapshots are gone — `downloadRepairDebugBundle` reads
+   * the live DOM at click time (on demand, no retained HTML strings).
+   */
   debug?: {
-    preRepairHtml: string
-    postRepairHtml: string
     headCode: string
     combinedTailRaw: string
     finalized: boolean
     capturedAt: number
+    path: RepairProvenance
   }
 }
 
@@ -77,6 +127,91 @@ interface CardTopology {
 const scannedCardSignatures = new WeakMap<Element, string>()
 const cardTopologyCache = new WeakMap<Element, CardTopology>()
 
+/**
+ * M50 loop guard (scope task 4): "max 3 re-scans per card per stream."
+ * Keyed by the card element itself; reset whenever a repair made real
+ * progress (content absorbed / payload path ran) or the card's code grew
+ * (the stream advanced). No-progress passes count against the budget.
+ */
+const rescanBudget = createRescanBudget<Element>()
+const lastSeenCodeLen = new WeakMap<Element, number>()
+
+/**
+ * M51: the shared validity oracle (bridge route, heuristic fallback). The
+ * verification is async and non-blocking: the pill mounts immediately, the
+ * `verified-syntax` badge appears when the verdict comes back positive.
+ */
+const repairOracle = createBridgeRepairOracle()
+
+/**
+ * M51 scope task 5: "Badge on pill (`verified-syntax`) when parse passes."
+ * Verify the repaired code through the oracle and, on a positive verdict,
+ * stamp the badge chip onto the pill's shadow root (idempotent — the pill
+ * re-mounts during streaming) and record it on the repair record. A failed
+ * or abstained verification leaves the pill untouched: zero false
+ * positives.
+ */
+async function verifyAndStampVerifiedBadge(
+  codeCard: Element,
+  record: RepairedCodeRecord
+): Promise<void> {
+  let verdict: RepairVerification
+  try {
+    verdict = await repairOracle.verify(record.code, record.lang)
+  } catch {
+    return
+  }
+  record.verification = verdict
+  if (!verdict.verified) return
+  const host = codeCard.querySelector<HTMLElement>('[data-vexel-format-badge="true"]')
+  const shadow = host?.shadowRoot
+  if (!shadow || !host?.isConnected) return
+  if (shadow.querySelector('[data-vexel-verified-badge="true"]')) return
+  const badge = document.createElement('span')
+  badge.setAttribute('data-vexel-ui', 'true')
+  badge.setAttribute('data-vexel-verified-badge', 'true')
+  badge.title = t({ message: 'Syntax verified by parser' })
+  Object.assign(badge.style, {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '22px',
+    width: '20px',
+    marginLeft: '4px',
+    borderRadius: UI_RADII.pill,
+    backgroundColor: UI_COLORS.successSoft,
+    border: '1px solid ' + UI_COLORS.successBorder,
+    color: UI_COLORS.success,
+    flexShrink: '0',
+    userSelect: 'none',
+  })
+  badge.append(createLucideIcon('badge-check', 12, 'currentColor'))
+  shadow.appendChild(badge)
+}
+
+/**
+ * M50 loop guard gate for scan-driven repairs: a card whose budget is
+ * exhausted AND whose code has not grown since the last pass is skipped
+ * (a churn loop — signature changes without new content). Growth always
+ * re-arms the guard: real streaming waves are never blocked.
+ */
+function repairLoopGuardBlocks(card: Element, codeText: string): boolean {
+  if (codeText.length > (lastSeenCodeLen.get(card) ?? -1)) return false
+  return !rescanBudget.shouldRescan(card)
+}
+
+/**
+ * M50 diagnostics seam: read one card's re-scan counter (the doctor and
+ * the debug report surface it; tests pin the budget). `blocked` is true
+ * once MAX_RESCANS_PER_CARD no-progress re-scans have been scheduled.
+ */
+export function peekRepairLoopGuard(codeCard: Element): { rescans: number; blocked: boolean } {
+  return {
+    rescans: rescanBudget.used(codeCard),
+    blocked: !rescanBudget.shouldRescan(codeCard),
+  }
+}
+
 function markCardFinal(codeCard: Element, pre?: Element | null): void {
   codeCard.setAttribute('data-vexel-repaired-final', '1')
   const preEl = pre || codeCard.querySelector('pre')
@@ -86,25 +221,29 @@ function markCardFinal(codeCard: Element, pre?: Element | null): void {
 /**
  * Count non-Vexel sibling text following `anchorBlock` up to (but not including)
  * `turnRoot`. Walks each ancestor's `nextElementSibling` chain, skipping elements
- * stamped with `data-vexel-ui`. Returns the count of such siblings and their total
- * text length — used to build a stable card signature for incremental re-scan.
+ * stamped with `data-vexel-ui`. Returns the count of such siblings, their total
+ * text length and the concatenated text — the M50 loop guard hashes the text
+ * (content signature), not just the lengths.
  */
 function countFollowingSiblingText(
   anchorBlock: Element,
   turnRoot: Element
-): { count: number; chars: number } {
+): { count: number; chars: number; text: string } {
   let count = 0
   let chars = 0
+  let text = ''
   let walk: Element | null = anchorBlock
   while (walk && walk !== turnRoot) {
     for (let s = walk.nextElementSibling; s; s = s.nextElementSibling) {
       if (s.hasAttribute('data-vexel-ui')) continue
       count += 1
-      chars += (s.textContent || '').length
+      const sibText = s.textContent || ''
+      chars += sibText.length
+      text += sibText
     }
     walk = walk.parentElement
   }
-  return { count, chars }
+  return { count, chars, text }
 }
 
 export function getRepairedCodeForContainer(
@@ -113,71 +252,18 @@ export function getRepairedCodeForContainer(
   return repairedCodeByContainer.get(container)
 }
 
-function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-}
-
-function countBraces(code: string): { open: number; close: number } {
-  let open = 0
-  let close = 0
-  let quote: string | null = null
-  for (let i = 0; i < code.length; i++) {
-    const ch = code[i]
-    if (quote) {
-      if (ch === '\\') i++
-      else if (ch === quote) quote = null
-      continue
-    }
-    if (ch === '"' || ch === "'" || ch === '`') quote = ch
-    else if (ch === '{') open++
-    else if (ch === '}') close++
-  }
-  return { open, close }
-}
-
-/**
- * Build local `vexel-repair` diagnostics for a repaired code block when the
- * bridge did not provide any (the fallback path). Currently detects a structural
- * brace imbalance — the exact `delta != 0` symptom every captured debug report
- * carried as `Diagnostics: []`. Returns an empty array for balanced code so the
- * debug report stays clean for valid output (zero false positives).
- */
-function buildLocalRepairDiagnostics(code: string): BridgeFormatDiagnostic[] {
-  const diags: BridgeFormatDiagnostic[] = []
-  const { open, close } = countBraces(code)
-  const delta = open - close
-  if (delta !== 0) {
-    diags.push({
-      tool: 'vexel-repair',
-      message:
-        'Repaired code has unbalanced braces ({=' +
-        String(open) +
-        ', }=' +
-        String(close) +
-        ', delta=' +
-        String(delta) +
-        '); the card was likely truncated mid-expression',
-    })
-  }
-  return diags
-}
-
 /**
  * Build a self-contained HTML debug report for a repaired card and trigger a
- * 1-click download. The report bundles: repair metadata (engine, status,
- * duration, lang, diagnostics, finalized flag, brace balance of the repaired
- * code), the pre-repair card outerHTML, the post-repair card outerHTML, the
- * extracted head code, and the assembled tail. This lets any unhandled repair
- * case be reproduced and inspected offline without re-running the conversation.
+ * 1-click download. M50 debug bundle v2: the report is assembled ON DEMAND
+ * from the record's metadata + code text and the LIVE DOM (the current card
+ * outerHTML is read at click time) — no pre/post outerHTML is retained in
+ * memory per repaired card any more. This lets any unhandled repair case be
+ * reproduced and inspected offline without re-running the conversation.
  *
  * Wired to the debug button on the format-status pill (see mountFormatStatusPill).
  */
 export function downloadRepairDebugBundle(
-  _container: HTMLElement,
+  container: HTMLElement,
   record: RepairedCodeRecord
 ): void {
   const dbg = record.debug
@@ -191,12 +277,17 @@ export function downloadRepairDebugBundle(
     null,
     2
   )
+  // M50 v2: the post-repair DOM is captured at click time (on demand); the
+  // pre-repair outerHTML is no longer retained — the head/tail CODE text in
+  // the record reproduces the assembled input instead.
+  const liveCardHtml = container.isConnected ? container.outerHTML : ''
   const meta = {
     capturedAt: dbg ? new Date(dbg.capturedAt).toISOString() : null,
     engine: record.engine,
     status: record.status,
     durationMs: record.durationMs,
     lang: record.lang,
+    path: record.provenance,
     finalized: dbg ? dbg.finalized : null,
     repairedCodeLineCount: record.code.split('\n').length,
     repairedCodeBraceBalance: brace,
@@ -218,6 +309,7 @@ export function downloadRepairDebugBundle(
     '<table><tbody>',
     '<tr><th>capturedAt</th><td>' + escapeHtml(String(meta.capturedAt)) + '</td></tr>',
     '<tr><th>engine</th><td>' + escapeHtml(meta.engine || '') + '</td></tr>',
+    '<tr><th>path</th><td>' + escapeHtml(meta.path || '') + '</td></tr>',
     '<tr><th>status</th><td><span class="badge' +
       (meta.status === 'syntax_error' ? ' warn' : '') +
       '">' +
@@ -247,10 +339,9 @@ export function downloadRepairDebugBundle(
         escapeHtml(dbg.combinedTailRaw) +
         '</pre>'
       : '',
-    dbg ? '<h2>Pre-repair card outerHTML</h2><pre>' + escapeHtml(dbg.preRepairHtml) + '</pre>' : '',
-    dbg
-      ? '<h2>Post-repair card outerHTML</h2><pre>' + escapeHtml(dbg.postRepairHtml) + '</pre>'
-      : '',
+    '<h2>Live card outerHTML (captured at click time — M50 v2 does not retain HTML)</h2><pre>' +
+      escapeHtml(liveCardHtml) +
+      '</pre>',
     '</body></html>',
   ].join('\n')
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' })
@@ -334,428 +425,6 @@ function extractCleanSiblingCode(el: HTMLElement, lang = ''): string {
   return finalCode
 }
 
-export function hasUnclosedBlockComment(code: string): boolean {
-  let inBlock = false
-  let inLine = false
-  let quote: string | null = null
-  for (let i = 0; i < code.length; i++) {
-    const ch = code[i]
-    const next = code[i + 1]
-    if (inLine) {
-      if (ch === '\n') inLine = false
-      continue
-    }
-    if (inBlock) {
-      if (ch === '*' && next === '/') {
-        inBlock = false
-        i += 1
-      }
-      continue
-    }
-    if (quote) {
-      if (ch === '\\') {
-        i += 1
-        continue
-      }
-      if (ch === quote) quote = null
-      continue
-    }
-    if (ch === '/' && next === '/') {
-      inLine = true
-      i += 1
-    } else if (ch === '/' && next === '*') {
-      inBlock = true
-      i += 1
-    } else if (ch === '"' || ch === "'" || ch === String.fromCharCode(96)) {
-      quote = ch
-    }
-  }
-  return inBlock
-}
-
-export function hasUnclosedCodeDelimiter(code: string): boolean {
-  // Find every heredoc opener (`<< 'EOF'`, `<<-EOF`, `<<"X"` …). For each, decide
-  // whether its body is closed by a later line equal to the marker. A body that
-  // never closes makes the whole block open (return true). A body that DOES close
-  // is string-literal content: braces/brackets/quotes inside it must NOT be
-  // counted as code structure by the scan below. We record the [start, end) index
-  // range of every closed heredoc body and skip those ranges while scanning.
-  //
-  // This is the root fix for the false-positive where a closed bash heredoc whose
-  // body contained unbalanced braces (an HTML/SVG/CSS/JSON sheet) was mis-flagged
-  // "still open" — which then cascaded into prose absorption, separate-card
-  // merging and runaway indentation (see repair-debug reports 18-35 / 18-37).
-  const heredocOpenRe = /<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/g
-  const closedHeredocRanges: Array<[number, number]> = []
-  for (const m of code.matchAll(heredocOpenRe)) {
-    const marker = m[2]
-    if (!marker) continue
-    const bodyStart = (m.index ?? 0) + m[0].length
-    // The closer is a line whose entire content is the marker (optionally indented
-    // for `<<-`), mirroring the original closedRe semantics.
-    const closerRe = new RegExp('(?:^|\\n)(\\s*)(' + marker + ')(\\s*)(?:\\n|$)')
-    const closerMatch = closerRe.exec(code.slice(bodyStart))
-    if (!closerMatch) return true // marker never closes -> genuinely open
-    const bodyEnd = bodyStart + closerMatch.index + closerMatch[0].length
-    closedHeredocRanges.push([bodyStart, bodyEnd])
-  }
-
-  const inClosedHeredoc = (i: number): boolean => {
-    for (const [s, e] of closedHeredocRanges) {
-      if (i >= s && i < e) return true
-    }
-    return false
-  }
-
-  let braceBalance = 0
-  let quote: '"' | "'" | '`' | '"""' | "'''" | null = null
-  let rawRustHashes = -1
-  let inLineComment = false
-  let inBlockComment = false
-
-  for (let i = 0; i < code.length; i++) {
-    const ch = code[i]
-    const next = code[i + 1]
-
-    // A closed heredoc body is opaque string content: skip every structural
-    // character (quotes, comments, braces) inside it. Only the closing-marker
-    // line itself is meaningful, and it has already been accounted for above.
-    if (inClosedHeredoc(i)) continue
-
-    if (inLineComment) {
-      if (ch === '\n') inLineComment = false
-      continue
-    }
-    if (inBlockComment) {
-      if (ch === '*' && next === '/') {
-        inBlockComment = false
-        i += 1
-      }
-      continue
-    }
-    if (rawRustHashes >= 0) {
-      if (ch === '"') {
-        let hashes = 0
-        while (code[i + 1 + hashes] === '#') hashes += 1
-        if (hashes >= rawRustHashes) {
-          i += rawRustHashes
-          rawRustHashes = -1
-        }
-      }
-      continue
-    }
-    if (quote) {
-      if (quote === '"""' || quote === "'''") {
-        if (code.slice(i, i + 3) === quote) {
-          quote = null
-          i += 2
-        }
-        continue
-      }
-      if (ch === '\\' && quote !== '`') {
-        i += 1
-        continue
-      }
-      if (ch === quote) quote = null
-      continue
-    }
-
-    if (ch === '/' && next === '/') {
-      inLineComment = true
-      i += 1
-      continue
-    }
-    if (ch === '/' && next === '*') {
-      inBlockComment = true
-      i += 1
-      continue
-    }
-    if (ch === '#' && (i === 0 || /\s/.test(code[i - 1]))) {
-      inLineComment = true
-      continue
-    }
-    if (
-      (ch === 'r' || (ch === 'b' && next === 'r')) &&
-      (i === 0 || !/[a-zA-Z0-9_]/.test(code[i - 1]))
-    ) {
-      let scan = ch === 'b' ? i + 2 : i + 1
-      let hashes = 0
-      while (code[scan] === '#') {
-        hashes += 1
-        scan += 1
-      }
-      if (code[scan] === '"') {
-        rawRustHashes = hashes
-        i = scan
-        continue
-      }
-    }
-    if (code.slice(i, i + 3) === '"""') {
-      quote = '"""'
-      i += 2
-      continue
-    }
-    if (code.slice(i, i + 3) === "'''") {
-      quote = "'''"
-      i += 2
-      continue
-    }
-    if (ch === '`') {
-      quote = '`'
-      continue
-    }
-    if (ch === '"') {
-      quote = '"'
-      continue
-    }
-    if (ch === "'") {
-      const nextNl = code.indexOf('\n', i + 1)
-      const restOfLine = code.slice(i + 1, nextNl === -1 ? code.length : nextNl)
-      if (/^[a-zA-Z_][a-zA-Z0-9_]*\b/.test(restOfLine) && !restOfLine.includes("'")) {
-        continue
-      }
-      quote = "'"
-      continue
-    }
-    if (ch === '{' || ch === '[') braceBalance += 1
-    else if (ch === '}' || ch === ']') braceBalance -= 1
-  }
-
-  if (inBlockComment || rawRustHashes >= 0 || quote === '"""' || quote === "'''" || quote === '`')
-    return true
-  if (braceBalance >= 1) return true
-
-  const nonEmptyLines = code
-    .split('\n')
-    .map((l) => l.replace(/#.*$/, '').trimEnd())
-    .filter((l) => l.trim().length > 0)
-  const lastCodeLine = nonEmptyLines[nonEmptyLines.length - 1] || ''
-  if (
-    /[,]\s*$/.test(lastCodeLine) ||
-    /^\s*(?:async\s+def|def|class|if|elif|else|for|while|try|except|finally|with|match|case)\b.*:\s*$/.test(
-      lastCodeLine
-    )
-  ) {
-    return true
-  }
-
-  return false
-}
-
-/**
- * Reports whether `code` ends inside a genuinely-open STRING-LIKE delimiter: an
- * unclosed single/double/triple quote, a template-literal backtick, a Rust raw
- * string, an open block comment, or an unclosed heredoc body.
- *
- * Unlike {@link hasUnclosedCodeDelimiter} this deliberately does NOT treat a bare
- * unbalanced `{`/`[`/`(` (or a trailing comma / `def:` line) as "open". A truncated
- * brace-delimited expression such as `{paretoPoints.length > 0 ? (` leaves braces
- * unbalanced, but no string literal is open — so prose appearing after it is a
- * sibling boundary, NOT the content of an open string. Using the coarse
- * `hasUnclosedCodeDelimiter` for the prose-absorption guard force-absorbed such
- * prose as code (repair-debug ts 12-56 / 13-57 / tsx 12-53 / 12-58, all delta=1).
- *
- * The absorption loop uses this to decide whether prose may be the content of an
- * open span (only true when a string-like delimiter is actually open) versus a
- * real sibling boundary.
- */
-export function hasOpenStringOrCommentDelimiter(code: string): boolean {
-  const heredocOpenRe = /<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/g
-  for (const m of code.matchAll(heredocOpenRe)) {
-    const marker = m[2]
-    if (!marker) continue
-    const bodyStart = (m.index ?? 0) + m[0].length
-    const closerRe = new RegExp('(?:^|\\n)\\s*' + marker + '\\s*(?:\\n|$)')
-    if (!closerRe.test(code.slice(bodyStart))) return true
-  }
-
-  let quote: '"' | "'" | '`' | '"""' | "'''" | null = null
-  let rawRustHashes = -1
-  let inLineComment = false
-  let inBlockComment = false
-
-  // Closed heredoc bodies are opaque string content: skip them so a `{` inside an
-  // HTML/JSON heredoc body is not mistaken for code structure.
-  const closedHeredocRanges: Array<[number, number]> = []
-  for (const m of code.matchAll(heredocOpenRe)) {
-    const marker = m[2]
-    if (!marker) continue
-    const bodyStart = (m.index ?? 0) + m[0].length
-    const closerRe = new RegExp('(?:^|\\n)(\\s*)(' + marker + ')(\\s*)(?:\\n|$)')
-    const closerMatch = closerRe.exec(code.slice(bodyStart))
-    if (!closerMatch) continue
-    closedHeredocRanges.push([bodyStart, bodyStart + closerMatch.index + closerMatch[0].length])
-  }
-  const inClosedHeredoc = (i: number): boolean => {
-    for (const [s, e] of closedHeredocRanges) {
-      if (i >= s && i < e) return true
-    }
-    return false
-  }
-
-  for (let i = 0; i < code.length; i++) {
-    if (inClosedHeredoc(i)) continue
-    const ch = code[i]
-    const next = code[i + 1]
-    if (inLineComment) {
-      if (ch === '\n') inLineComment = false
-      continue
-    }
-    if (inBlockComment) {
-      if (ch === '*' && next === '/') {
-        inBlockComment = false
-        i += 1
-      }
-      continue
-    }
-    if (rawRustHashes >= 0) {
-      if (ch === '"') {
-        let hashes = 0
-        while (code[i + 1 + hashes] === '#') hashes += 1
-        if (hashes >= rawRustHashes) {
-          i += rawRustHashes
-          rawRustHashes = -1
-        }
-      }
-      continue
-    }
-    if (quote) {
-      if (quote === '"""' || quote === "'''") {
-        if (code.slice(i, i + 3) === quote) {
-          quote = null
-          i += 2
-        }
-        continue
-      }
-      if (ch === '\\' && quote !== '`') {
-        i += 1
-        continue
-      }
-      if (ch === quote) quote = null
-      continue
-    }
-    if (ch === '/' && next === '/') {
-      inLineComment = true
-      i += 1
-      continue
-    }
-    if (ch === '/' && next === '*') {
-      inBlockComment = true
-      i += 1
-      continue
-    }
-    if (ch === '#' && (i === 0 || /\s/.test(code[i - 1]))) {
-      inLineComment = true
-      continue
-    }
-    if (
-      (ch === 'r' || (ch === 'b' && next === 'r')) &&
-      (i === 0 || !/[a-zA-Z0-9_]/.test(code[i - 1]))
-    ) {
-      let scan = ch === 'b' ? i + 2 : i + 1
-      let hashes = 0
-      while (code[scan] === '#') {
-        hashes += 1
-        scan += 1
-      }
-      if (code[scan] === '"') {
-        rawRustHashes = hashes
-        i = scan
-        continue
-      }
-    }
-    if (code.slice(i, i + 3) === '"""') {
-      quote = '"""'
-      i += 2
-      continue
-    }
-    if (code.slice(i, i + 3) === "'''") {
-      quote = "'''"
-      i += 2
-      continue
-    }
-    if (ch === '`') {
-      quote = '`'
-      continue
-    }
-    if (ch === '"') {
-      quote = '"'
-      continue
-    }
-    if (ch === "'") {
-      const nextNl = code.indexOf('\n', i + 1)
-      const restOfLine = code.slice(i + 1, nextNl === -1 ? code.length : nextNl)
-      if (/^[a-zA-Z_][a-zA-Z0-9_]*\b/.test(restOfLine) && !restOfLine.includes("'")) {
-        continue
-      }
-      quote = "'"
-      continue
-    }
-  }
-
-  return inBlockComment || rawRustHashes >= 0 || quote !== null
-}
-
-export function looksLikeCodeFragment(text: string): boolean {
-  const lines = text
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean)
-  if (lines.length === 0) return false
-  if (
-    /^(?:@[a-zA-Z_][a-zA-Z0-9_.]*|#\[(?:cfg|derive|allow|test|tokio|async_trait)|#(?:include|define|ifdef|ifndef|pragma)\b|(?:pub(?:\s*\([^)]*\))?\s+|public\s+|private\s+|protected\s+|internal\s+|final\s+|sealed\s+|abstract\s+|open\s+|override\s+|static\s+|async\s+|unsafe\s+|extern\s+(?:"[^"]*"\s+)?)*(?:fn|struct|enum|trait|impl|mod|type|const|static|macro_rules!|function|class|data\s+class|interface|protocol|extension|actor|object|namespace|template\s*<|typedef|export|import|from\s+\S+\s+import|def|func|package|CREATE\s+(?:OR\s+REPLACE\s+)?(?:TABLE|VIEW|FUNCTION|PROCEDURE|INDEX|TRIGGER)|SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM|ALTER\s+TABLE)\b)/.test(
-      lines[0]
-    ) ||
-    /^(?:"""|'''|r#*["']|`|EOF)\s*(?:;|\)|\]|\})?\s*$/.test(lines[lines.length - 1])
-  ) {
-    return true
-  }
-  let hits = 0
-  let codeLines = 0
-  let commentLines = 0
-  for (const line of lines) {
-    if (/^(?:\/\/|#|\/\*|\*(?:\/|$|\s)|--(?:\s|$))/.test(line)) {
-      commentLines += 1
-      continue
-    }
-    codeLines += 1
-    if (
-      /^(?:if|elif|else|fi|then|for|while|do|done|case|esac|switch|return|const|let|var|function|async|await|class|interface|type|enum|export|import|from|try|catch|finally|throw|new|readonly|public|private|protected|static|abstract|override|declare|namespace|module|this\.|self\.|def|assert|print|raise|yield|del|pass|break|continue|global|nonlocal|fn|pub|struct|impl|match|func|package|WITH|SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|BEGIN|COMMIT|ROLLBACK|DECLARE|RETURN|RETURNS|FROM|WHERE|JOIN|LEFT|RIGHT|INNER|OUTER|GROUP|ORDER|HAVING|LIMIT|VALUES|RETURNING|PARTITION|ROWS|RANGE|UNION|EXCEPT|INTERSECT|CASE|WHEN|THEN|END|set|unset|source|sudo|cd|mkdir|cp|mv|rm|chmod|chown|touch|ln|echo|printf|cat|grep|rg|sed|awk|find|xargs|curl|wget|git|cargo|rustc|rustup|pnpm|npm|yarn|npx|node|deno|bun|python3?|pip|uv|go|make|cmake|docker|kubectl|codesign|launchctl)\b/.test(
-        line
-      ) ||
-      /^(?:--|\/\*)/.test(line) ||
-      /^!\s*[a-zA-Z0-9_./-]+/.test(line) ||
-      /^\(\s*\d+\s*,/.test(line) ||
-      /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?\s+(?:TRACE|DEBUG|INFO|WARN|WARNING|ERROR|FATAL)\b/.test(
-        line
-      ) ||
-      /[{};=]$/.test(line) ||
-      line.endsWith(';') ||
-      /^[\])}][;,]?$/.test(line) ||
-      /^['"][^'"\n]*['"]\s*[,)\]]*$/.test(line) ||
-      /^[a-zA-Z_$][a-zA-Z0-9_$.]*\s*\(/.test(line) ||
-      /^[a-zA-Z_$][a-zA-Z0-9_$?]*\s*:\s*\S+/.test(line) ||
-      /^@[a-zA-Z_][a-zA-Z0-9_.]*/.test(line) ||
-      /^[a-zA-Z_][a-zA-Z0-9_.,[\]]*\s*(?:\+=|-=|\*=|\/=|=)\s*[^=]/.test(line)
-    ) {
-      hits += 1
-    }
-  }
-  if (codeLines === 0) return commentLines > 0
-  if (lines.length === 1 && /:\s*$/.test(lines[0])) {
-    // A single-line "label:" is ambiguous. Accept it as code when it carries any
-    // code signal already detected by the hits metric (an ISO-8601 log line, a
-    // keyword, a function call, an assignment, etc.) or when it is a real Python
-    // compound-statement header (else:/except:/finally:/elif x:/case x:). Only
-    // reject the pure "YAML key" / capitalized prose lead-in with no code signal.
-    const isCompoundHeader = /^\s*(?:elif\b|else\b|except\b|finally\b|case\b)[^:]*:\s*$/.test(
-      lines[0]
-    )
-    return isCompoundHeader || hits > 0
-  }
-  return hits / codeLines >= 0.45
-}
-
 function isPoisonedMarkdownCodeBlock(card: Element): boolean {
   const pre = card.querySelector('pre')
   const code = pre?.querySelector('code')
@@ -812,67 +481,6 @@ function isGoogleLegalFooterNode(el: HTMLElement): boolean {
  * Locale-independent by construction — no EN/FR literal anywhere (the M0
  * BUG class this replaces).
  */
-const LATIN_VOWELS = /[aeiouyàâäãéèêëíìîïóòôõùúûüÿæœAEIOUYÀÂÄÃÉÈÊËÍÌÎÏÓÒÔÕÙÚÛÜŸÆŒ]/
-const LATIN_LETTER = /[a-zA-Z\u00C0-\u024F]/
-
-function looksLikeWrittenLanguage(candidate: string): boolean {
-  for (const ch of candidate) {
-    const cp = ch.codePointAt(0) ?? 0
-    if (cp < 0x0250) continue // Latin-1/Latin Extended/IPA/diacritics
-    if ((cp >= 0x2000 && cp <= 0x206f) || (cp >= 0x00a0 && cp <= 0x00bf)) continue
-    // general punctuation (dashes, quotes, ellipsis) and Latin punctuation
-    if (cp >= 0x0370) return true // Greek/Cyrillic/Hebrew/Arabic/Indic/Thai/CJK/Hangul/Kana and beyond
-    // 0x0250–0x036F (IPA extensions, combining marks): stays Latin-script
-  }
-  let letters = 0
-  let vowels = 0
-  for (const ch of candidate) {
-    if (LATIN_LETTER.test(ch)) {
-      letters++
-      if (LATIN_VOWELS.test(ch)) vowels++
-    }
-  }
-  if (letters < 6) return false
-  const share = vowels / letters
-  return share >= 0.15 && share <= 0.85
-}
-
-export function isNaturalLanguageProseBlock(text: string): boolean {
-  const trimmed = text.trim()
-  if (!trimmed) return false
-  const openFollowUp = String.fromCharCode(60) + 'FollowUp>'
-  if (trimmed.includes(openFollowUp)) return true
-  if (/^(?:--|–|—|\/\/|\/\*|#)/.test(trimmed)) return false
-  const firstLine = (trimmed.split(/\r?\n/).find((l) => l.trim().length > 0) || '').trim()
-  if (!firstLine) return false
-  if (
-    /^(?:[{}()[\];#<>/\\$@]|import\b|from\b|export\b|const\b|let\b|var\b|function\b|def\b|class\b|for\b|while\b|if\b|elif\b|else\b|return\b|cat\b|pnpm\b|npm\b|yarn\b|node\b|python3?\b|git\b|cd\b|rm\b|mkdir\b|EOF\b|["'`])/.test(
-      firstLine
-    )
-  ) {
-    return false
-  }
-  const words = firstLine.split(/\s+/).filter(Boolean)
-  if (words.length < 4) return false
-  // Strip inline code spans / paths before trigram natural-language detection
-  const proseCandidate = firstLine
-    .replace(/`[^`]+`/g, ' ')
-    .replace(/(?:\.?\/)?[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_./-]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-  const isNaturalLang =
-    proseCandidate.length >= 18 ? looksLikeWrittenLanguage(proseCandidate) : false
-  const startsCapitalizedSentence = /^[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zàâäéèêëîïôöùûüç]+/.test(firstLine)
-  const isLeadInColonSentence =
-    startsCapitalizedSentence &&
-    words.length >= 3 &&
-    firstLine.endsWith(':') &&
-    !/[={};()]/.test(firstLine)
-  return (
-    isLeadInColonSentence || (startsCapitalizedSentence && (isNaturalLang || words.length >= 6))
-  )
-}
-
 function formatWithBridge(
   code: string,
   lang: string,
@@ -1092,11 +700,11 @@ function mountFormatStatusPill(
   shadow.appendChild(pill)
 
   // 1-click debug download button: downloads a self-contained HTML report with
-  // the repair metadata + pre/post-repair card HTML so unhandled cases can be
+  // the repair metadata + code text + the live card HTML so unhandled cases can be
   // reproduced offline. Always shown on repaired cards (cheap, client-side Blob).
   const dbgBtn = document.createElement('button')
   dbgBtn.type = 'button'
-  dbgBtn.title = t({ message: 'Download repair debug bundle (metadata + pre/post HTML)' })
+  dbgBtn.title = t({ message: 'Download repair debug bundle (metadata + code)' })
   Object.assign(dbgBtn.style, {
     display: 'inline-flex',
     alignItems: 'center',
@@ -1710,7 +1318,11 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, notify: Not
 
   cleanHost.dataset.vexelCleanMarkdown = rawMarkdown
   shadow.appendChild(card)
-  host.replaceWith(cleanHost)
+  // M50 (scope task 3): the follow-up replacement rides the same
+  // transactional renderer as the tail render — if building or inserting
+  // the clean card throws, the poisoned host is restored and the error
+  // propagates to the repair's non-destructive bailout.
+  replaceElementTransactionally(host, () => cleanHost)
 }
 
 function bindNativeCopyOverride(codeCard: Element, notify: NotifyFn): void {
@@ -1745,43 +1357,6 @@ function bindNativeCopyOverride(codeCard: Element, notify: NotifyFn): void {
       notify({ title: t`Copied repaired & formatted code (${record.engine})`, kind: 'success' })
     }
   })
-}
-
-function extractWizFullCodeFromCard(
-  codeCard: Element,
-  anchorBlock: Element
-): { lang: string; fullCode: string } | null {
-  const roots: Element[] = [codeCard]
-  if (anchorBlock !== codeCard) roots.push(anchorBlock)
-  if (anchorBlock.parentElement) roots.push(anchorBlock.parentElement)
-  const visit = (node: Node): { lang: string; fullCode: string } | null => {
-    if (node.nodeType === 8) {
-      const val = node.nodeValue || ''
-      if (val.startsWith(A.wizCodeMarker)) {
-        try {
-          const parsed = JSON.parse(val.slice(A.wizCodeMarker.slice(0, -2).length))
-          const first = Array.isArray(parsed) ? parsed.find(Array.isArray) : null
-          const lang = typeof first?.[0] === 'string' ? first[0].toLowerCase() : ''
-          const fullCode = typeof first?.[1] === 'string' ? first[1] : ''
-          if (fullCode.length > 0) return { lang, fullCode }
-        } catch {
-          // PAT-04 (M5): a malformed embedded payload comment is not code —
-          // the walker treats it as absent and scans the tree normally.
-        }
-      }
-      return null
-    }
-    for (let child = node.firstChild; child; child = child.nextSibling) {
-      const found = visit(child)
-      if (found) return found
-    }
-    return null
-  }
-  for (const root of roots) {
-    const found = visit(root)
-    if (found) return found
-  }
-  return null
 }
 
 async function repairBrokenSequenceFromCodeCard(
@@ -1832,28 +1407,21 @@ async function repairBrokenSequenceFromCodeCard(
   const isTurnFinished =
     !isActivelyStreaming && (turnRoot.getAttribute(A.completeAttr) === 'true' || hasFollowingZzy)
 
-  const rawCodeLen = (codeEl.textContent || '').length
-  const { count: followingSibCount, chars: followingSibChars } = countFollowingSiblingText(
-    anchorBlock,
-    turnRoot
-  )
-  const cardSig =
-    rawCodeLen +
-    '|' +
-    followingSibCount +
-    ':' +
-    followingSibChars +
-    '|' +
-    (isTurnFinished ? '1' : '0')
+  // M50 loop guard (scope task 4): the card signature now includes CONTENT
+  // HASHES (fnv1a) of the code text and of the following siblings, so a
+  // same-length mutation still invalidates the card — not just lengths.
+  const preSiblings = countFollowingSiblingText(anchorBlock, turnRoot)
+  const cardSig = repairSignature({
+    codeText: codeEl.textContent || '',
+    siblingText: preSiblings.text,
+    finished: isTurnFinished,
+  })
   if (scannedCardSignatures.get(codeCard) === cardSig) return
   scannedCardSignatures.set(codeCard, cardSig)
 
   inFlightCards.add(codeCard)
   const repairStartMs = performance.now()
-  // Debug capture (1-click download): snapshot the card's outerHTML before any
-  // repair mutation so unhandled cases can be reproduced. Cloning outerHTML of a
-  // single card is O(card size) and only happens once per repair.
-  const preRepairHtml = codeCard.outerHTML
+  let plan: RepairPlan | null = null
   try {
     const existingTailEl = codeEl.querySelector<HTMLElement>('[data-vexel-repaired-tail="true"]')
     const previousTail = existingTailEl ? (existingTailEl.textContent || '').replace(/^\n/, '') : ''
@@ -1871,55 +1439,83 @@ async function repairBrokenSequenceFromCodeCard(
         ? (pre.parentElement.previousElementSibling as HTMLElement | null)
         : null)
     const detectedLang = detectSemanticLang(codeEl, headerEl)
-    const wizPayload = extractWizFullCodeFromCard(codeCard, anchorBlock)
-    const lang = detectedLang || wizPayload?.lang || ''
-    const wizFullCode =
-      wizPayload && wizPayload.fullCode.length > headCode.length + 12
-        ? wizPayload.fullCode.replace(/\n$/, '')
-        : ''
-    const expectedSpillChars = wizFullCode ? Math.max(0, wizFullCode.length - headCode.length) : 0
+    // M50 authoritative path (scope task 2): the payload carrier is read
+    // through the M49 response-model seam (`readPayloadCarrier`), card-local
+    // scopes exactly like the legacy wiz-comment extractor it replaces —
+    // the payload never leaks across cards.
+    const carrier =
+      readPayloadCarrier(codeCard) ??
+      (anchorBlock !== codeCard ? readPayloadCarrier(anchorBlock) : null) ??
+      (anchorBlock.parentElement ? readPayloadCarrier(anchorBlock.parentElement) : null)
+    const lang = detectedLang || carrier?.lang || ''
 
-    if (
-      !wizFullCode &&
-      headCode.length < TRUNCATION_MIN_CHARS &&
-      !hasUnclosedCodeDelimiter(headCode)
-    ) {
-      if (isTurnFinished) markCardFinal(codeCard, pre)
+    // M50 stage 1 — detect (pure): the verbatim early-bail rule.
+    const detect = detectTruncation({
+      headCode,
+      payloadFullCode: carrier?.code ?? '',
+      turnFinished: isTurnFinished,
+    })
+    if (detect.action === 'none') {
+      if (detect.finalize) markCardFinal(codeCard, pre)
       return
     }
 
-    const spilledSiblings: ChildNode[] = []
-    const spilledChunks: string[] = []
-    let reachedTerminalBoundary = false
-    let poisonedHost: HTMLElement | null = null
-    let poisonedRawMarkdown = ''
-
-    const candidateNodes: ChildNode[] = []
+    // DOM walk: collect the same candidate node set as before, but classify
+    // each node ONCE (the decision table below consumes clean data — no DOM).
+    const candidates: Array<{ node: ChildNode; candidate: RepairCandidate }> = []
     const collectSubtreeNode = (node: ChildNode): void => {
       if (node.nodeType === Node.TEXT_NODE) {
         const parentEl = node.parentElement
         if (parentEl && !parentEl.closest(`${A.responseChunk}, [data-vexel-ui], pre, code`)) {
           const txt = (node.textContent || '').replace(/\u00a0/g, ' ').trim()
-          if (txt) candidateNodes.push(node)
+          if (txt) candidates.push({ node, candidate: { kind: 'text', text: txt } })
         }
         return
       }
       if (!(node instanceof HTMLElement)) return
       if (NON_CODE_ELEMENT_TAGS.has(node.tagName.toUpperCase())) return
-      if (node.hasAttribute('data-vexel-ui') || isGoogleLegalFooterNode(node)) return
+      if (node.hasAttribute('data-vexel-ui') || node.closest('[data-vexel-ui]')) return
+      if (isGoogleLegalFooterNode(node)) return
       const isResponseChunkBlock =
         node.hasAttribute(A.responseChunkAttr) || node.parentElement === anchorBlock.parentElement
-      if (
-        isResponseChunkBlock ||
-        (node.querySelector('pre code') !== null &&
-          (node.matches(A.codeCardContainer) || isPoisonedMarkdownCodeBlock(node)))
-      ) {
-        candidateNodes.push(node)
+      const isContainer =
+        node.querySelector('pre code') !== null &&
+        (node.matches(A.codeCardContainer) || isPoisonedMarkdownCodeBlock(node))
+      if (!isResponseChunkBlock && !isContainer) {
+        for (let child = node.firstChild; child; child = child.nextSibling) {
+          collectSubtreeNode(child)
+        }
         return
       }
-      for (let child = node.firstChild; child; child = child.nextSibling) {
-        collectSubtreeNode(child)
+      // Loop-priority classification (verbatim): poisoned → code-sibling → chunk.
+      if (!node.contains(anchorBlock) && node.querySelectorAll('pre code').length === 1) {
+        if (isPoisonedMarkdownCodeBlock(node)) {
+          candidates.push({
+            node,
+            candidate: {
+              kind: 'poisoned',
+              text: '',
+              poisonedMarkdown: extractRawMarkdownFromPoisonedCard(node),
+            },
+          })
+          return
+        }
+        const secText = (node.querySelector('pre code')?.textContent || '').replace(/\n$/, '')
+        candidates.push({ node, candidate: { kind: 'code-sibling', text: '', secText } })
+        return
       }
+      if (isResponseChunkBlock) {
+        candidates.push({
+          node,
+          candidate: {
+            kind: 'chunk',
+            text: extractCleanSiblingCode(node, lang),
+            isSemanticHeading: isSemanticHeadingElement(node),
+          },
+        })
+      }
+      // Neither branch matches (a multi-code container that is not a chunk):
+      // the original loop fell through without acting — emit nothing.
     }
 
     let walkEl: Element | null = anchorBlock
@@ -1930,122 +1526,27 @@ async function repairBrokenSequenceFromCodeCard(
       walkEl = walkEl.parentElement
     }
 
-    let absorbedChars = previousTail.length
+    // M50 stages 2+3 — assemble + validate (pure, no DOM): the sibling
+    // absorption decision table runs in ./repair/pure over the candidates.
+    plan = planRepair({
+      headCode,
+      previousTail,
+      candidates: candidates.map((c) => c.candidate),
+      payload: carrier,
+      lang,
+      reindent: reconstructIndentation,
+    })
+    const spilledChunks = plan.outcome.chunks
+    const poisonedHost =
+      plan.poisonedIndex !== null
+        ? ((candidates[plan.poisonedIndex]?.node as HTMLElement | undefined) ?? null)
+        : null
+    const poisonedRawMarkdown =
+      plan.poisonedIndex !== null
+        ? (candidates[plan.poisonedIndex]?.candidate.poisonedMarkdown ?? '')
+        : ''
 
-    for (const node of candidateNodes) {
-      const withinWizBudget = expectedSpillChars > 0 && absorbedChars < expectedSpillChars + 64
-      if (node.nodeType === Node.TEXT_NODE) {
-        const rawTextNode = (node.textContent || '').replace(/\u00a0/g, ' ').trim()
-        if (!rawTextNode) continue
-        const assembledSoFar = [headCode, previousTail, ...spilledChunks].filter(Boolean).join('\n')
-        // A prose break must not fire while a STRING-LIKE delimiter is open: the
-        // prose is then the content of the open string/template literal/heredoc
-        // (e.g. French email greetings inside `return html\`…Bonjour ${…}`), not a
-        // sibling boundary. But a bare unbalanced brace (a truncated expression
-        // like `{paretoPoints.length > 0 ? (`) is NOT an open string — prose after
-        // it is a sibling boundary and must break, otherwise it is force-absorbed
-        // as code and leaves the repaired code structurally unbalanced
-        // (repair-debug ts 12-56 / 13-57 / tsx 12-53 / 12-58, all delta=1).
-        const stringLikeOpen = hasOpenStringOrCommentDelimiter(assembledSoFar)
-        if (isNaturalLanguageProseBlock(rawTextNode) && !stringLikeOpen) {
-          break
-        }
-        if (withinWizBudget || stringLikeOpen || looksLikeCodeFragment(rawTextNode)) {
-          spilledSiblings.push(node)
-          spilledChunks.push(rawTextNode)
-          absorbedChars += rawTextNode.length + 1
-        } else {
-          break
-        }
-        continue
-      }
-
-      if (!(node instanceof HTMLElement)) continue
-      if (node.closest('[data-vexel-ui]')) continue
-
-      if (!node.contains(anchorBlock) && node.querySelectorAll('pre code').length === 1) {
-        if (isPoisonedMarkdownCodeBlock(node)) {
-          poisonedHost = node
-          poisonedRawMarkdown = extractRawMarkdownFromPoisonedCard(node)
-          reachedTerminalBoundary = true
-          break
-        }
-        const assembledSoFar = [headCode, previousTail, ...spilledChunks].filter(Boolean).join('\n')
-        const secPre = node.querySelector('pre code')
-        const secText = (secPre?.textContent || '').replace(/\n$/, '')
-        if (
-          (spilledChunks.length > 0 || hasUnclosedCodeDelimiter(assembledSoFar)) &&
-          secText.trim().length > 0
-        ) {
-          spilledSiblings.push(node)
-          spilledChunks.push(secText)
-          continue
-        }
-        break
-      }
-
-      if (
-        node.hasAttribute(A.responseChunkAttr) ||
-        node.parentElement === anchorBlock.parentElement
-      ) {
-        if (isGoogleLegalFooterNode(node)) {
-          reachedTerminalBoundary = true
-          break
-        }
-        const cleaned = extractCleanSiblingCode(node, lang)
-        if (!cleaned) continue
-        const assembledSoFar = [headCode, previousTail, ...spilledChunks].filter(Boolean).join('\n')
-        const stillOpen = hasUnclosedCodeDelimiter(assembledSoFar)
-        const stringLikeOpen = hasOpenStringOrCommentDelimiter(assembledSoFar)
-        if ((stillOpen || withinWizBudget) && isSemanticHeadingElement(node)) {
-          spilledSiblings.push(node)
-          spilledChunks.push(`# ${cleaned}`)
-          absorbedChars += cleaned.length + 3
-          continue
-        }
-        const isNaturalIntroColon =
-          /^[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zàâäéèêëîïôöùûüç]+(?:\s+[a-zàâäéèêëîïôöùûüçA-Z0-9_-]+){2,}:$/.test(
-            cleaned
-          )
-        const inOpenBlockComment = hasUnclosedBlockComment(assembledSoFar)
-        const hasFollowUpTag = cleaned.includes(String.fromCharCode(60) + 'FollowUp>')
-        const isProse =
-          !hasFollowUpTag && inOpenBlockComment ? false : isNaturalLanguageProseBlock(cleaned)
-
-        // Same invariant as the text branch: a prose break is only a terminal
-        // boundary when NO string-like delimiter is open. A bare unbalanced brace
-        // (truncated expression) is not an open string, so prose after it is a
-        // real sibling boundary and must terminate the spill rather than be
-        // force-absorbed as code (B2: ts/tsx delta=1 reports).
-        if (
-          (isProse || (!withinWizBudget && !inOpenBlockComment && isNaturalIntroColon)) &&
-          !stringLikeOpen
-        ) {
-          reachedTerminalBoundary = true
-          break
-        }
-        if (
-          !withinWizBudget &&
-          !stringLikeOpen &&
-          spilledChunks.length === 0 &&
-          /^[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zàâäéèêëîïôöùûüç]+(?:\s+[a-zàâäéèêëîïôöùûüçA-Z0-9_-]+){2,}:$/.test(
-            cleaned
-          )
-        ) {
-          break
-        }
-        const looksLike = looksLikeCodeFragment(cleaned)
-
-        if (withinWizBudget || stringLikeOpen || looksLike) {
-          spilledSiblings.push(node)
-          spilledChunks.push(cleaned)
-          absorbedChars += cleaned.length + 1
-        } else {
-          break
-        }
-      }
-    }
-    if (spilledChunks.length === 0 && !wizFullCode && !poisonedHost) {
+    if (spilledChunks.length === 0 && !carrier && plan.poisonedIndex === null) {
       // Same finalize invariant as below: only finalize when the assembled
       // code is actually closed. On a re-scan of an already-repaired card whose
       // code is still open (a genuinely truncated file with no closer yet),
@@ -2061,44 +1562,27 @@ async function repairBrokenSequenceFromCodeCard(
     const filenameHint = /^[a-zA-Z0-9_./-]+\.[a-zA-Z0-9]+$/.test(candidateToken)
       ? candidateToken
       : undefined
-    const combinedTailRaw = [previousTail, ...spilledChunks].filter(Boolean).join('\n')
-    const domAssembled =
-      combinedTailRaw.length > 0
-        ? reconstructIndentation(headCode, combinedTailRaw, lang)
-        : headCode
-    const reindented =
-      wizFullCode && wizFullCode.length >= domAssembled.length ? wizFullCode : domAssembled
+    const combinedTailRaw = plan.combinedTailRaw
     // M4 (milestones/M4.md): `repair.autoFormat` gates the formatter
     // round-trip; off means the structural reindentation renders as-is
     // (engine "local", no formatter diagnostics).
     const autoFormat = getSettingsSnapshot().repair.autoFormat
     const { formatted, engine, status, diagnostic, diagnostics } = autoFormat
-      ? await formatWithBridge(reindented, lang, filenameHint)
+      ? await formatWithBridge(plan.assembled, lang, filenameHint)
       : {
-          formatted: reindented,
+          formatted: plan.assembled,
           engine: 'local',
           status: 'unavailable' as BridgeFormatStatus,
           diagnostic: undefined,
           diagnostics: undefined,
         }
+    const spilledSiblings = plan.outcome.absorbed.map((i) => candidates[i]?.node) as ChildNode[]
     if (spilledSiblings.length > 0) {
-      // Transactional DOM mutation (C-1): capture each sibling's original parent and
-      // next-sibling anchor BEFORE removing it, so a failure between removal and
-      // tail render can restore the page to its pre-repair state instead of leaving
-      // deleted siblings and no rendered tail. Removal is deferred until the tail
-      // has actually been rendered into the DOM.
-      const removalAnchors: { node: ChildNode; parent: Node | null; next: ChildNode | null }[] =
-        spilledSiblings.map((sib) => ({
-          node: sib,
-          parent: sib.parentNode,
-          next: sib.nextSibling,
-        }))
-
-      const restoreSpilledSiblings = () => {
-        for (const { node, parent, next } of removalAnchors) {
-          if (parent && !node.isConnected) parent.insertBefore(node, next)
-        }
-      }
+      // Transactional DOM mutation (C-1 via ./repair/transaction): capture each
+      // sibling's original parent and next-sibling anchor BEFORE removing it, so
+      // a failure between removal and tail render can restore the page to its
+      // pre-repair state. Removal is deferred until the tail has rendered.
+      const removalAnchors = captureRemovals(spilledSiblings)
 
       // Line-count-safe tail (C-3): the head displayed in <pre> is the ORIGINAL head
       // (spans preserved). Slicing the formatter output at headCode's line count is
@@ -2130,19 +1614,22 @@ async function repairBrokenSequenceFromCodeCard(
           renderHighlightedTail(codeEl, formatted, lang, true)
         }
         // Tail rendered successfully — now commit the sibling removals.
-        for (const sib of spilledSiblings) sib.remove()
-      } catch {
-        restoreSpilledSiblings()
-        throw new Error('vexel code-repair tail render failed')
+        commitRemovals(removalAnchors)
+      } catch (renderErr) {
+        rollbackRemovals(removalAnchors)
+        throw renderErr
       }
     }
-    const postNextSib = anchorBlock.nextElementSibling
-    const postNextSig = postNextSib
-      ? `${postNextSib.tagName}:${postNextSib.className}:${(postNextSib.textContent || '').length}`
-      : 'none'
+    // M50 loop guard: the post-repair signature uses the same content-hash
+    // shape, so the next scan of the settled card cheaply no-ops.
+    const postSiblings = countFollowingSiblingText(anchorBlock, turnRoot)
     scannedCardSignatures.set(
       codeCard,
-      `${(codeEl.textContent || '').length}|${postNextSig}|${isTurnFinished ? '1' : '0'}`
+      repairSignature({
+        codeText: codeEl.textContent || '',
+        siblingText: postSiblings.text,
+        finished: isTurnFinished,
+      })
     )
     const stillUnclosed = hasUnclosedCodeDelimiter(formatted)
     // Finality requires the assembled+formatted code to be closed. A terminal
@@ -2151,7 +1638,7 @@ async function repairBrokenSequenceFromCodeCard(
     // is incomplete — keep the card unfinalized so a later streaming wave (or a
     // manual re-scan) can extend it, rather than stamping a structurally-broken
     // card as final.
-    const isFinalized = reachedTerminalBoundary ? !stillUnclosed : isTurnFinished && !stillUnclosed
+    const isFinalized = plan.outcome.terminal ? !stillUnclosed : isTurnFinished && !stillUnclosed
     if (isFinalized) {
       codeCard.setAttribute('data-vexel-repaired-final', '1')
       pre.setAttribute('data-vexel-final-pre', '1')
@@ -2173,20 +1660,24 @@ async function repairBrokenSequenceFromCodeCard(
       lang,
       durationMs,
       status,
+      provenance: plan.path,
       diagnostic: bridgeDiags.length > 0 ? diagnostic : localDiagnostics[0],
       diagnostics: localDiagnostics,
+      // M50 debug v2: metadata + code text only — NO retained outerHTML.
       debug: {
-        preRepairHtml,
-        postRepairHtml: codeCard.outerHTML,
         headCode,
         combinedTailRaw,
         finalized: isFinalized,
         capturedAt: Date.now(),
+        path: plan.path,
       },
     }
     repairedCodeByContainer.set(codeCard as HTMLElement, record)
     bindNativeCopyOverride(codeCard, notify)
     mountFormatStatusPill(codeCard, pre, headerEl, record, isFinalized)
+    // M51: parser-backed verification rides after the pill mounts (async,
+    // non-blocking; the badge appears only on a positive verdict).
+    void verifyAndStampVerifiedBadge(codeCard, record)
     if (poisonedHost && poisonedHost.parentNode && poisonedRawMarkdown.trim()) {
       renderCleanFollowUpCard(poisonedHost, poisonedRawMarkdown, notify)
     }
@@ -2199,20 +1690,28 @@ async function repairBrokenSequenceFromCodeCard(
     console.error('[vexel] code-repair failed, bailing out cleanly:', err)
   } finally {
     inFlightCards.delete(codeCard)
+    // M50 loop guard bookkeeping (scope task 4): progress — content
+    // absorbed, payload path run, or the code grew since the last pass —
+    // resets the budget; a no-progress pass consumes one of the
+    // MAX_RESCANS_PER_CARD re-scans ("max 3 re-scans per card per stream").
+    const postCodeText = codeEl.textContent || ''
+    const codeGrew = postCodeText.length > (lastSeenCodeLen.get(codeCard) ?? -1)
+    lastSeenCodeLen.set(codeCard, postCodeText.length)
+    if (plan && (plan.outcome.chunks.length > 0 || plan.path === 'authoritative')) {
+      rescanBudget.reset(codeCard)
+    } else if (codeGrew) {
+      rescanBudget.reset(codeCard)
+    } else {
+      rescanBudget.record(codeCard)
+    }
     if (codeCard.isConnected && !codeCard.hasAttribute('data-vexel-repaired-final')) {
-      const { count: postSibCount, chars: postSibChars } = countFollowingSiblingText(
-        anchorBlock,
-        turnRoot
-      )
-      const postSig =
-        (codeEl.textContent || '').length +
-        '|' +
-        postSibCount +
-        ':' +
-        postSibChars +
-        '|' +
-        (isTurnFinished ? '1' : '0')
-      if (scannedCardSignatures.get(codeCard) !== postSig) {
+      const post = countFollowingSiblingText(anchorBlock, turnRoot)
+      const postSig = repairSignature({
+        codeText: postCodeText,
+        siblingText: post.text,
+        finished: isTurnFinished,
+      })
+      if (scannedCardSignatures.get(codeCard) !== postSig && rescanBudget.shouldRescan(codeCard)) {
         window.setTimeout(() => {
           if (codeCard.isConnected && !codeCard.hasAttribute('data-vexel-repaired-final')) {
             void repairBrokenSequenceFromCodeCard(codeCard, notify)
@@ -2255,7 +1754,11 @@ export function scanAndRepairCodeBlocks(
     )
       continue
     if (isPoisonedMarkdownCodeBlock(card)) continue
-    if (!card.querySelector('pre code')) continue
+    const cardCodeEl = card.querySelector('pre code')
+    if (!cardCodeEl) continue
+    // M50 loop guard: a churn-blocked card (budget exhausted, no growth)
+    // is skipped until real content arrives.
+    if (repairLoopGuardBlocks(card, cardCodeEl.textContent || '')) continue
     void repairBrokenSequenceFromCodeCard(card, notify)
   }
 
