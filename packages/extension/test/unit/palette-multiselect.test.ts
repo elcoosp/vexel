@@ -15,6 +15,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { createPaletteMachine } from '../../src/features/palette/machine.ts'
+import { selectableCount } from '../../src/features/palette/selection.ts'
 import type { PaletteState } from '../../src/features/palette/state.ts'
 import type { BrowseEntry } from '../../src/features/palette-ui.ts'
 
