@@ -81,27 +81,93 @@ describe('M41 — the ledger aggregates both attachment sources', () => {
 })
 
 describe('M41 — "Totals accurate within ±5%"', () => {
-  it('totals.tokens matches the shared token model exactly (stub parity)', () => {
+  it('totals.tokens matches the shared token model exactly (hint parity)', () => {
     const many: LedgerInputFile[] = [
       { name: 'a.py', bytes: 4000, content: 'x'.repeat(4000) },
       { name: 'b.txt', bytes: 800, content: null },
     ]
     const ledger = buildAttachmentLedger(many, [], { tokenBudget: 60_000, scanMode: 'warn' })
-    const expected = estimateTokens('x'.repeat(4000)) + Math.max(1, Math.round(800 / 4))
+    // M42: the shared model is the calibrated estimator with the file-name
+    // hint; the ledger must not run a second opinion.
+    const expected = estimateTokens('x'.repeat(4000), 'a.py') + Math.max(1, Math.round(800 / 4))
     expect(ledger.totals.tokens).toBe(expected)
     expect(ledger.totals.bytes).toBe(4800)
     expect(ledger.totals.count).toBe(2)
   })
 
-  it('a mixed ledger stays within ±5% of the content-true token count', () => {
-    const known = 'word '.repeat(1000) // 5000 chars → 1250 tokens
+  it('a mixed ledger matches the shared calibrated model (one formula, no second opinion)', () => {
+    // The M41 ±5% bar pinned ledger-vs-stub parity; M42 keeps the property
+    // as ledger-vs-calibrated-model — the accuracy bar against the gpt2
+    // references lives in packages/core/test/tokens.test.ts.
+    const known = 'word '.repeat(1000)
     const ledger = buildAttachmentLedger([{ name: 'known.md', bytes: 5000, content: known }], [], {
       tokenBudget: 60_000,
       scanMode: 'warn',
     })
-    const trueTokens = known.length / 4
-    const drift = Math.abs(ledger.totals.tokens - trueTokens) / trueTokens
-    expect(drift).toBeLessThanOrEqual(0.05)
+    expect(ledger.totals.tokens).toBe(estimateTokens(known, 'known.md'))
+  })
+})
+
+describe('M42 — "thresholds configurable per model assumption" + Worker deferral', () => {
+  const file = (name: string, content: string): LedgerInputFile[] => [
+    { name, bytes: content.length, content },
+  ]
+
+  it('warnRatio moves the warning line (default stays 0.8)', () => {
+    const budget = 1000
+    // 500 x-chars ≈ 1 + ceil(491/4) = 124 tokens = 12.4% of the budget.
+    const content = 'x'.repeat(500)
+    const strict = buildAttachmentLedger(file('a.txt', content), [], {
+      tokenBudget: budget,
+      scanMode: 'warn',
+      warnRatio: 0.1,
+    })
+    expect(strict.totals.warn).toBe(true)
+    const lenient = buildAttachmentLedger(file('a.txt', content), [], {
+      tokenBudget: budget,
+      scanMode: 'warn',
+      warnRatio: 0.5,
+    })
+    expect(lenient.totals.warn).toBe(false)
+    // The stored threshold rides the totals so refinements keep it.
+    expect(strict.totals.warnRatio).toBe(0.1)
+    expect(lenient.totals.warnRatio).toBe(0.5)
+    expect(BUDGET_WARN_RATIO).toBe(0.8)
+  })
+
+  it('calibrationFactor scales the counted tokens', () => {
+    const content = 'export const value = "literal"\n'.repeat(20)
+    const base = buildAttachmentLedger(file('mod.ts', content), [], {
+      tokenBudget: 60_000,
+      scanMode: 'warn',
+    })
+    const biased = buildAttachmentLedger(file('mod.ts', content), [], {
+      tokenBudget: 60_000,
+      scanMode: 'warn',
+      calibrationFactor: 1.5,
+    })
+    expect(biased.totals.tokens).toBe(Math.round(base.totals.tokens * 1.5))
+  })
+
+  it('deferTokensOverBytes defers big items and tokenOverrides land the exact count', () => {
+    const content = 'x'.repeat(250_000) // over the 200 kB threshold
+    const deferred = buildAttachmentLedger(file('big.ts', content), [], {
+      tokenBudget: 60_000,
+      scanMode: 'warn',
+      deferTokensOverBytes: 200_000,
+    })
+    expect(deferred.items[0]?.tokensPending).toBe(true)
+    // The placeholder is the byte-ratio formula, NOT a silent second opinion.
+    expect(deferred.items[0]?.tokens).toBe(Math.max(1, Math.round(250_000 / 4)))
+    const refined = buildAttachmentLedger(file('big.ts', content), [], {
+      tokenBudget: 60_000,
+      scanMode: 'warn',
+      deferTokensOverBytes: 200_000,
+      tokenOverrides: new Map([['input:big.ts', estimateTokens(content, 'big.ts')]]),
+    })
+    expect(refined.items[0]?.tokensPending).toBe(false)
+    expect(refined.items[0]?.tokens).toBe(estimateTokens(content, 'big.ts'))
+    expect(refined.totals.tokens).toBe(refined.items[0]?.tokens)
   })
 })
 
