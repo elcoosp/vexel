@@ -147,3 +147,5 @@ node examples/protocol-rpc.mts
 - `context-engine.mts` — M43: the shared context planner (ignores, ordering, budgets, reasons).
 - `repo-map.mts` — M44: the repo map engine (outline seam, regex fallback, reference-graph ranking, budget elision) plus the content-hash cache making the incremental rebuild free for unchanged files.
 - `context-pack.mts` — M45: create → share-format round-trip → attach → freshness (changed/missing classification and the >20% confirm flag) with an in-memory hash io.
+- `git-context.mts` — M46: the five git context modes (staged, worktree, branch, range, commit) over a throwaway fixture repo — opt-in commit messages/branch name, the untracked note and the stat-only degradation for a huge file.
+- `context-formats.mts` — M47: the three attachment formats over one fence-heavy file — collision-safe markdown (BUG-13), CDATA-safe xml, the plain banner, line numbers and the `[… N lines omitted …]` marker.
