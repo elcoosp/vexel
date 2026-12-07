@@ -36,6 +36,9 @@ export const STORAGE_KEYS = {
   // M24: the palette's stale-while-revalidate mirror of the bridge's
   // skill metadata index (no skill content — metadata only).
   skillIndex: 'vexel:skill-index:v1',
+  // M36: the fuzzy search engine's frecency ledger — per-path hit counts
+  // and last-used timestamps (no file content, names/paths only).
+  searchFrecency: 'vexel:search-frecency:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -56,6 +59,21 @@ export interface RecentFileEntryV1 {
 }
 
 /**
+ * M36 (milestones/M36.md): the fuzzy engine's persisted frecency ledger —
+ * "Frecency model (exponential decay) persisted in storage." Keys are
+ * relative paths; values are hit counters and timestamps only, exactly the
+ * shape `@vexel/core`'s `FrecencyEntry` persists (kept structurally local so
+ * the storage facade stays off @vexel/core's import graph).
+ */
+export interface SearchFrecencyEntryV1 {
+  hits: number
+  lastUsed: number
+}
+
+/** Entry cap: the M36 ledger promotes the paths you actually revisit. */
+export const SEARCH_FRECENCY_MAX = 256
+
+/**
  * M20: the thread cache holds ENCRYPTED envelopes (AES-GCM via the vault,
  * see privacy/vault.ts) — the plaintext snapshot exists only on the rpc
  * wire and in memory, never at rest in chrome.storage.
@@ -71,6 +89,34 @@ const isRecord = (raw: unknown): raw is Record<string, unknown> =>
 
 const isRecentFileEntry = (raw: unknown): raw is RecentFileEntryV1 =>
   isRecord(raw) && typeof raw.name === 'string' && typeof raw.relPath === 'string'
+
+const isSearchFrecencyEntry = (raw: unknown): raw is SearchFrecencyEntryV1 =>
+  isRecord(raw) && typeof raw.hits === 'number' && typeof raw.lastUsed === 'number'
+
+const isSearchFrecencyLedger = (raw: unknown): raw is Record<string, SearchFrecencyEntryV1> =>
+  isRecord(raw) && Object.values(raw).every(isSearchFrecencyEntry)
+
+/**
+ * Count-then-byte eviction for the M36 ledger: keep the newest
+ * SEARCH_FRECENCY_MAX entries by lastUsed, then drop the oldest until the
+ * serialized envelope fits the recents byte budget.
+ */
+function dropSearchFrecencyOverflow(
+  value: Record<string, SearchFrecencyEntryV1>,
+  budgetBytes: number
+): Record<string, SearchFrecencyEntryV1> {
+  const entries = Object.entries(value).sort((a, b) => b[1].lastUsed - a[1].lastUsed)
+  const kept = entries.slice(0, SEARCH_FRECENCY_MAX)
+  const next: Record<string, SearchFrecencyEntryV1> = {}
+  let size = 80
+  for (const [key, entry] of kept) {
+    const encoded = new TextEncoder().encode(JSON.stringify({ [key]: entry })).length
+    if (size + encoded > budgetBytes) break
+    next[key] = entry
+    size += encoded
+  }
+  return next
+}
 
 const isThreadCacheEntry = (raw: unknown): raw is ThreadCacheEntryV2 =>
   isRecord(raw) &&
@@ -124,6 +170,16 @@ export const RECENT_FILES_STORE_DEF: StoreDef<RecentFileEntryV1[]> = {
   migrations: { 0: (raw) => (Array.isArray(raw) ? raw.filter(isRecentFileEntry) : []) },
   fallback: [],
   maxBytes: NAMESPACE_BUDGETS.recents,
+}
+
+export const SEARCH_FRECENCY_STORE_DEF: StoreDef<Record<string, SearchFrecencyEntryV1>> = {
+  key: STORAGE_KEYS.searchFrecency,
+  version: 1,
+  validate: isSearchFrecencyLedger,
+  migrations: { 0: () => ({}) },
+  fallback: {},
+  maxBytes: NAMESPACE_BUDGETS.recents,
+  evict: dropSearchFrecencyOverflow,
 }
 
 export const THREAD_CACHE_STORE_DEF: StoreDef<Record<string, ThreadCacheEntryV2>> = {
@@ -194,6 +250,8 @@ export interface VexelStores {
   /** `local` area — device-local user state. */
   recents: {
     recentFiles: VersionedStore<RecentFileEntryV1[]>
+    /** M36: the fuzzy search engine's per-path frecency ledger. */
+    searchFrecency: VersionedStore<Record<string, SearchFrecencyEntryV1>>
   }
   /** `local` area — TTL/LRU-bounded caches (M20: encrypted at rest). */
   cache: {
@@ -248,6 +306,8 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     },
     recents: {
       recentFiles: defineStore(RECENT_FILES_STORE_DEF, { area: local, ...ports }),
+      /** M36: the fuzzy engine's per-path frecency ledger. */
+      searchFrecency: defineStore(SEARCH_FRECENCY_STORE_DEF, { area: local, ...ports }),
     },
     cache: {
       threadCache: defineStore(THREAD_CACHE_STORE_DEF, { area: local, ...ports }),
