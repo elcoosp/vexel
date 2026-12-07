@@ -546,12 +546,17 @@ export interface FolderPack {
 }
 
 /**
- * Pack a workspace folder into a context document: git ls-files candidates
- * (SEC-07 hardened runner, BUG-14 `-z`), directory-walk fallback (PAT-04),
- * symlink refusal (BUG-34) and the shared core planner with relevance
- * ordering (M1 parity requirement).
+ * List the text-file candidates of a workspace folder for the context
+ * surfaces (M43 shares it with the M43 context engine): git ls-files
+ * candidates (SEC-07 hardened runner, BUG-14 `-z`, ignore-clean by
+ * construction) with the directory-walk fallback (PAT-04) and the BUG-34
+ * symlink refusal. Extracted from packFolderContents so /v1/context/plan
+ * walks the exact same candidate set as /pack-folder.
  */
-export async function packFolderContents(absDir: string, relDir: string): Promise<FolderPack> {
+export async function listWorkspaceFiles(absDir: string): Promise<{
+  files: string[]
+  usedGit: boolean
+}> {
   const candidateRelPaths: string[] = []
   let usedGit = false
   try {
@@ -593,7 +598,7 @@ export async function packFolderContents(absDir: string, relDir: string): Promis
   // BUG-34 (M0): refuse symlinks — git tracks symlinks as entries, and
   // stat/read would follow them straight out of the workspace.
   const refusable = [...candidateRelPaths]
-  candidateRelPaths.length = 0
+  const safe: string[] = []
   for (const rel of refusable) {
     try {
       const lst = await fs.lstat(path.join(absDir, rel))
@@ -601,8 +606,19 @@ export async function packFolderContents(absDir: string, relDir: string): Promis
     } catch {
       continue
     }
-    candidateRelPaths.push(rel)
+    safe.push(rel)
   }
+  return { files: safe, usedGit }
+}
+
+/**
+ * Pack a workspace folder into a context document: git ls-files candidates
+ * (SEC-07 hardened runner, BUG-14 `-z`), directory-walk fallback (PAT-04),
+ * symlink refusal (BUG-34) and the shared core planner with relevance
+ * ordering (M1 parity requirement).
+ */
+export async function packFolderContents(absDir: string, relDir: string): Promise<FolderPack> {
+  const { files: candidateRelPaths, usedGit } = await listWorkspaceFiles(absDir)
   // The pack document itself comes from the shared planner (core/pack),
   // so the bridge and the extension produce identical output for the
   // same fixture tree (M1 parity requirement). BUG-34 (M0): relevance
