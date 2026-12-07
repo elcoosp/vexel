@@ -6,6 +6,11 @@ import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { SiteAdapter } from '../adapters/types'
 import { createLucideIcon } from './icons.ts'
 import {
+  TOKEN_WORKER_THRESHOLD,
+  createTokenCounterService,
+  type TokenCounterService,
+} from './token-counter'
+import {
   buildAttachmentLedger,
   reorderNames,
   type AttachmentLedger,
@@ -57,6 +62,12 @@ export interface AttachmentPanelDeps {
   /** The context token budget the meter draws against. */
   tokenBudget: number
   scanMode: SecretMode
+  /** M42: warning threshold share (settings context.warnRatio). */
+  warnRatio?: number
+  /** M42: user calibration factor (settings context.calibrationFactor). */
+  calibrationFactor?: number
+  /** M42: the token Worker service; defaults to a lazily created instance. */
+  tokenCounter?: TokenCounterService
 }
 
 export interface AttachmentPanelHandle {
@@ -227,6 +238,10 @@ export function openAttachmentPanel(deps: AttachmentPanelDeps): AttachmentPanelH
 
   let closed = false
   let renderHandle = 0
+  /** M42: Worker-refined counts by item id (stable across re-renders). */
+  const refinedCounts = new Map<string, number>()
+  const ownsCounter = deps.tokenCounter === undefined
+  const tokenCounter = deps.tokenCounter ?? createTokenCounterService()
   const inputs = collectSources(deps.composer, deps.adapter).fileInputs
   const scheduleRender = (): void => {
     if (closed) return
@@ -245,6 +260,13 @@ export function openAttachmentPanel(deps: AttachmentPanelDeps): AttachmentPanelH
     const ledger: AttachmentLedger = buildAttachmentLedger(collected.files, collected.chips, {
       tokenBudget: deps.tokenBudget,
       scanMode: deps.scanMode,
+      warnRatio: deps.warnRatio,
+      calibrationFactor: deps.calibrationFactor,
+      // M42: big content items skip the synchronous count (main-thread
+      // budget) and carry the byte-ratio placeholder until their Worker
+      // answer lands below and the next render passes it as an override.
+      deferTokensOverBytes: TOKEN_WORKER_THRESHOLD,
+      tokenOverrides: refinedCounts,
     })
 
     meter.className = 'meter' + (ledger.totals.over ? ' over' : ledger.totals.warn ? ' warn' : '')
@@ -253,6 +275,26 @@ export function openAttachmentPanel(deps: AttachmentPanelDeps): AttachmentPanelH
       : ledger.totals.warn
         ? t`${ledger.totals.tokens} of ${ledger.totals.tokenBudget} tokens — near budget`
         : t`${ledger.totals.tokens} of ${ledger.totals.tokenBudget} tokens · ${formatBytes(ledger.totals.bytes)}`
+
+    // M42 worker refinement: items still waiting (over threshold, no
+    // override yet) are counted off-thread; each answer goes into the map
+    // and ONE re-render applies the exact counts (the Worker runs the same
+    // calibrated engine, so overrides equal a synchronous count).
+    const awaiting = collected.files.filter(
+      (file) =>
+        file.content !== null &&
+        file.content.length > TOKEN_WORKER_THRESHOLD &&
+        !refinedCounts.has('input:' + file.name)
+    )
+    for (const file of awaiting) {
+      const id = 'input:' + file.name
+      const counted = tokenCounter.count(file.content as string, file.name)
+      void Promise.resolve(counted).then((tokens) => {
+        if (closed) return
+        refinedCounts.set(id, Math.max(1, tokens))
+        scheduleRender()
+      })
+    }
 
     rows.textContent = ''
     if (ledger.items.length === 0) {
@@ -473,6 +515,7 @@ export function openAttachmentPanel(deps: AttachmentPanelDeps): AttachmentPanelH
     if (renderHandle) window.clearTimeout(renderHandle)
     observer?.disconnect()
     scope.removeEventListener('change', onChange)
+    if (ownsCounter) tokenCounter.dispose()
     host.remove()
     if (openHandle === handle) openHandle = null
     restoreFocus(restore)
@@ -520,6 +563,8 @@ export function initAttachmentManager(ctx: FeatureContext): () => void {
       notify: ctx.ui.notify,
       tokenBudget: snapshot.context.tokenBudget,
       scanMode: snapshot.secrets.scanMode,
+      warnRatio: snapshot.context.warnPercent / 100,
+      calibrationFactor: snapshot.context.calibrationPercent / 100,
     })
   }
 
