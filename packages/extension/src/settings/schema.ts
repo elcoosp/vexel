@@ -55,6 +55,23 @@ export interface VexelSettings {
   context: {
     honorIgnore: boolean
     tokenBudget: number
+    /**
+     * M42 (milestones/M42.md): "Budget meter UI with thresholds configurable
+     * per model assumption." The meter warns above this percent of the
+     * budget (1..100, default 80) and flags over-budget at 100 — the
+     * threshold rides the settings schema instead of the M41 constant so
+     * different model budgets can set their own warning line. (Percent so
+     * the settings validator's integer rule covers it, like
+     * `input.smartPasteConfidence`.)
+     */
+    warnPercent: number
+    /**
+     * M42 risk mitigation: "label as estimate; allow user calibration
+     * factor." Scales the calibrated estimator's output for the meter
+     * (50..200 percent of the raw estimate, default 100) so users can bias
+     * toward their actual tokenizer. (Percent keeps the integer rule.)
+     */
+    calibrationPercent: number
   }
   repair: {
     enabled: boolean
@@ -160,7 +177,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     triggerCharacters: '/@',
     triggerMode: 'newline-slash',
   },
-  context: { honorIgnore: true, tokenBudget: 60000 },
+  context: { honorIgnore: true, tokenBudget: 60000, warnPercent: 80, calibrationPercent: 100 },
   repair: { enabled: true, autoFormat: true },
   virtualization: { enabled: true, keepRecentTurns: 8 },
   privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
@@ -316,6 +333,28 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     min: 1000,
     max: 500000,
     description: 'Token budget the context packer aims for when assembling @file context (M43).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'context.warnPercent',
+    section: 'context',
+    kind: 'number',
+    default: 80,
+    min: 1,
+    max: 100,
+    description: 'Percent of the token budget where the attachment meter starts warning (M42).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'context.calibrationPercent',
+    section: 'context',
+    kind: 'number',
+    default: 100,
+    min: 50,
+    max: 200,
+    description: 'User calibration percent applied to token estimates for the meter (M42).',
     since: '0.4.0',
     stability: 'experimental',
   },
