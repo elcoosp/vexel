@@ -145,3 +145,5 @@ node examples/protocol-rpc.mts
   bounded reorder algebra that can never drop a file.
 - `token-estimate.mts` — M42: the calibrated token estimator (families, hints, incremental streaming).
 - `context-engine.mts` — M43: the shared context planner (ignores, ordering, budgets, reasons).
+- `repo-map.mts` — M44: the repo map engine (outline seam, regex fallback, reference-graph ranking, budget elision) plus the content-hash cache making the incremental rebuild free for unchanged files.
+- `context-pack.mts` — M45: create → share-format round-trip → attach → freshness (changed/missing classification and the >20% confirm flag) with an in-memory hash io.
