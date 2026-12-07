@@ -24,7 +24,7 @@ msgstr "{0, plural, other {# 個引用}}"
 
 #. placeholder {0}: ledger.totals.count
 #. placeholder {1}: ledger.totals.tokens
-#: src/features/attachment-panel.ts:315
+#: src/features/attachment-panel.ts:357
 msgid "{0} attachments, {1} tokens"
 msgstr "{0} 個附件，{1} 個 token"
 
@@ -40,20 +40,20 @@ msgstr "{0} 次安裝"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:254
+#: src/features/attachment-panel.ts:276
 msgid "{0} of {1} tokens — near budget"
 msgstr "{1} 個 token 中已用 {0} — 接近預算"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:252
+#: src/features/attachment-panel.ts:274
 msgid "{0} of {1} tokens — over budget"
 msgstr "{1} 個 token 中已用 {0} — 超出預算"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #. placeholder {2}: formatBytes(ledger.totals.bytes)
-#: src/features/attachment-panel.ts:255
+#: src/features/attachment-panel.ts:277
 msgid "{0} of {1} tokens · {2}"
 msgstr "{1} 個 token 中已用 {0} · {2}"
 
@@ -112,7 +112,7 @@ msgid "~{tokens} tokens"
 msgstr "約 {tokens} 個 token"
 
 #. placeholder {0}: item.findingsCount
-#: src/features/attachment-panel.ts:279
+#: src/features/attachment-panel.ts:321
 msgid "⚠ secrets: {0}"
 msgstr "⚠ 疑似金鑰：{0}"
 
@@ -167,7 +167,7 @@ msgstr "一切正常"
 msgid "Already up to date."
 msgstr "已是最新版本。"
 
-#: src/options.ts:534
+#: src/options.ts:536
 msgid "Apply import"
 msgstr "套用匯入"
 
@@ -210,15 +210,15 @@ msgstr "已附加檔案：{fileName}"
 #~ msgid "Attached file: {fileName} ({formattedLen} chars)"
 #~ msgstr "已附加檔案：{fileName}（{formattedLen} 字元）"
 
-#: src/features/attachment-panel.ts:346
+#: src/features/attachment-panel.ts:388
 msgid "Attachment could not be removed"
 msgstr "無法移除附件"
 
-#: src/options.ts:68
+#: src/options.ts:70
 msgid "Attachment manager panel"
 msgstr "附件管理面板"
 
-#: src/features/attachment-panel.ts:378
+#: src/features/attachment-panel.ts:420
 #: src/features/paste-chip.ts:259
 msgid "Attachment name"
 msgstr "附件名稱"
@@ -231,22 +231,22 @@ msgstr "附件未確認 — 保留文字"
 msgid "Attachment not removed — the host owns this chip"
 msgstr "附件未移除 — 該卡片由頁面管理"
 
-#: src/features/attachment-panel.ts:333
+#: src/features/attachment-panel.ts:375
 #: src/features/file-upload.ts:616
 msgid "Attachment removed"
 msgstr "附件已移除"
 
-#: src/features/attachment-panel.ts:396
+#: src/features/attachment-panel.ts:438
 msgid "Attachment renamed to {next}"
 msgstr "附件已重新命名為 {next}"
 
-#: src/features/attachment-panel.ts:200
-#: src/features/attachment-panel.ts:205
-#: src/features/attachment-panel.ts:542
+#: src/features/attachment-panel.ts:211
+#: src/features/attachment-panel.ts:216
+#: src/features/attachment-panel.ts:587
 msgid "Attachments"
 msgstr "附件"
 
-#: src/options.ts:182
+#: src/options.ts:184
 msgid "Auto"
 msgstr "自動"
 
@@ -254,7 +254,7 @@ msgstr "自動"
 msgid "Auto ({code})"
 msgstr "自動 ({code})"
 
-#: src/options.ts:60
+#: src/options.ts:62
 msgid "Auto-format repaired code"
 msgstr "自動格式化修復的程式碼"
 
@@ -274,7 +274,7 @@ msgstr "返回技能"
 msgid "Bridge"
 msgstr "橋接"
 
-#: src/options.ts:491
+#: src/options.ts:493
 msgid "Bridge journal purged"
 msgstr "橋接日誌已清除"
 
@@ -304,7 +304,7 @@ msgstr "已與橋接配對"
 msgid "Bridge paired — signed requests enabled"
 msgstr "橋接已配對 — 已啟用簽章請求"
 
-#: src/options.ts:75
+#: src/options.ts:77
 msgid "Bridge pairing"
 msgstr "橋接配對"
 
@@ -316,7 +316,7 @@ msgstr "橋接配對已過期 — 請重新配對"
 msgid "Bridge running"
 msgstr "橋接執行中"
 
-#: src/options.ts:492
+#: src/options.ts:494
 msgid "Bridge unreachable — journal kept"
 msgstr "無法連線橋接 — 已保留日誌"
 
@@ -340,16 +340,20 @@ msgstr "瀏覽器受支援"
 msgid "Browser unsupported"
 msgstr "瀏覽器不受支援"
 
+#: src/options.ts:59
+msgid "Budget warn threshold (%)"
+msgstr "預算警告閾值（%）"
+
 #: src/features/onboarding.ts:450
 msgid "Built for effortless keyboard flow"
 msgstr "專為流暢的鍵盤操作流而打造"
 
-#: src/options.ts:64
+#: src/options.ts:66
 #: src/popup.ts:270
 msgid "Cache answers on this device"
 msgstr "在本機快取回答"
 
-#: src/options.ts:65
+#: src/options.ts:67
 msgid "Cached answers expire after (days)"
 msgstr "快取答案的有效期（天）"
 
@@ -366,13 +370,13 @@ msgstr "已快取的最近一次對話（{0} 輪）• 閱讀中"
 #: src/features/code-save.ts:301
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:281
-#: src/options.ts:533
-#: src/options.ts:560
+#: src/options.ts:535
+#: src/options.ts:562
 msgid "Cancel"
 msgstr "取消"
 
-#: src/options.ts:113
-#: src/options.ts:144
+#: src/options.ts:115
+#: src/options.ts:146
 msgid "Change"
 msgstr "變更"
 
@@ -385,7 +389,7 @@ msgstr "檢查更新"
 msgid "Check syntax"
 msgstr "檢查語法"
 
-#: src/features/attachment-panel.ts:288
+#: src/features/attachment-panel.ts:330
 msgid "chip"
 msgstr "頁面"
 
@@ -397,11 +401,11 @@ msgstr "已將整潔對話複製到剪貼簿（{kb} KB）"
 msgid "Clear"
 msgstr "清除"
 
-#: src/options.ts:556
+#: src/options.ts:558
 msgid "Clear all Vexel data"
 msgstr "清除所有 Vexel 資料"
 
-#: src/options.ts:559
+#: src/options.ts:561
 msgid "Clear all Vexel data?"
 msgstr "清除所有 Vexel 資料？"
 
@@ -410,7 +414,7 @@ msgstr "清除所有 Vexel 資料？"
 msgid "Clear cached threads"
 msgstr "清除已快取的對話"
 
-#: src/options.ts:563
+#: src/options.ts:565
 msgid "Clear everything"
 msgstr "全部清除"
 
@@ -419,7 +423,7 @@ msgid "Clear search"
 msgstr "清除搜尋"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:493
+#: src/options.ts:495
 msgid "Cleared {0} storage entries"
 msgstr "已清除 {0} 個儲存條目"
 
@@ -442,7 +446,7 @@ msgstr "剪貼簿寫入被阻止"
 msgid "Close"
 msgstr "關閉"
 
-#: src/features/attachment-panel.ts:209
+#: src/features/attachment-panel.ts:220
 msgid "Close attachments panel"
 msgstr "關閉附件面板"
 
@@ -450,11 +454,11 @@ msgstr "關閉附件面板"
 msgid "Close the palette"
 msgstr "關閉面板"
 
-#: src/options.ts:59
+#: src/options.ts:61
 msgid "Code repair"
 msgstr "程式碼修復"
 
-#: src/options.ts:69
+#: src/options.ts:71
 #: src/popup.ts:334
 msgid "Command palette"
 msgstr "命令面板"
@@ -582,7 +586,7 @@ msgstr "複製失敗 — 指令為：{BRIDGE_START_COMMAND}"
 msgid "Could not load skill content"
 msgstr "無法載入技能內容"
 
-#: src/options.ts:76
+#: src/options.ts:78
 msgid "Debug logging"
 msgstr "偵錯日誌"
 
@@ -590,7 +594,7 @@ msgstr "偵錯日誌"
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "設計務實、可擴展的系統架構，明確技術權衡與資料流向。"
 
-#: src/options.ts:583
+#: src/options.ts:585
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -606,7 +610,7 @@ msgstr "空資料夾或無匹配檔案。"
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "每個操作都在你需要的那一毫秒之前保持隱形，絕不打擾。"
 
-#: src/options.ts:517
+#: src/options.ts:519
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一項可調行為，一鍵即可還原預設。"
 
@@ -624,7 +628,7 @@ msgstr "匯出已封鎖 — 疑似機密資訊：{0}"
 msgid "Export redacted: {0}"
 msgstr "遮蔽後匯出：{0}"
 
-#: src/options.ts:528
+#: src/options.ts:530
 msgid "Export settings"
 msgstr "匯出設定"
 
@@ -658,7 +662,7 @@ msgstr "功能已降級"
 msgid "Fetching {name} ({repo})..."
 msgstr "正在擷取 {name}（{repo}）…"
 
-#: src/features/attachment-panel.ts:288
+#: src/features/attachment-panel.ts:330
 #: src/features/paste-chip.ts:182
 msgid "file"
 msgstr "檔案"
@@ -689,7 +693,7 @@ msgstr "篩選技能..."
 msgid "Filter this folder or search files..."
 msgstr "篩選此資料夾或搜尋檔案..."
 
-#: src/options.ts:73
+#: src/options.ts:75
 #: src/popup.ts:338
 msgid "First-run onboarding"
 msgstr "首次使用引導"
@@ -742,8 +746,8 @@ msgstr "返回上層資料夾"
 msgid "Hover any code block to write"
 msgstr "懸停任意程式碼區塊即可寫入本機"
 
-#: src/options.ts:525
-#: src/options.ts:532
+#: src/options.ts:527
+#: src/options.ts:534
 msgid "Import settings"
 msgstr "匯入設定"
 
@@ -780,7 +784,7 @@ msgstr "安裝失敗：{errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "正在透過 npx 安裝 {instName}..."
 
-#: src/options.ts:72
+#: src/options.ts:74
 #: src/popup.ts:337
 msgid "Instant preview cache"
 msgstr "即時預覽快取"
@@ -789,7 +793,7 @@ msgstr "即時預覽快取"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "互動式歡迎導覽與本機資料夾設定"
 
-#: src/options.ts:320
+#: src/options.ts:322
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON 無效 — 未套用任何變更"
 
@@ -874,12 +878,12 @@ msgid "Local Folder Connected"
 msgstr "已連接本機資料夾"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:305
+#: src/features/attachment-panel.ts:347
 msgid "Move {0} down"
 msgstr "下移 {0}"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:303
+#: src/features/attachment-panel.ts:345
 msgid "Move {0} up"
 msgstr "上移 {0}"
 
@@ -915,7 +919,7 @@ msgstr "儲存時新增資料夾"
 msgid "Next error"
 msgstr "下一個錯誤"
 
-#: src/options.ts:338
+#: src/options.ts:340
 msgid "No changes"
 msgstr "無變更"
 
@@ -959,7 +963,7 @@ msgstr "暫不"
 msgid "Not verified yet"
 msgstr "尚未驗證"
 
-#: src/features/attachment-panel.ts:261
+#: src/features/attachment-panel.ts:303
 msgid "Nothing attached yet."
 msgstr "還沒有附加任何內容。"
 
@@ -1069,7 +1073,7 @@ msgstr "貼上內容無法送達 — 請從來源重新複製"
 msgid "Paste inline"
 msgstr "改為內聯貼上"
 
-#: src/options.ts:67
+#: src/options.ts:69
 #: src/popup.ts:333
 msgid "Paste interception"
 msgstr "貼上攔截"
@@ -1100,7 +1104,7 @@ msgstr "選擇資料夾"
 msgid "Pinned"
 msgstr "已釘選"
 
-#: src/options.ts:245
+#: src/options.ts:247
 msgid "Pinned by policy"
 msgstr "由原則鎖定"
 
@@ -1119,7 +1123,7 @@ msgstr "偵測到疑似機密資訊：{0}"
 msgid "Possible secrets: {0}"
 msgstr "疑似金鑰：{0}"
 
-#: src/options.ts:121
+#: src/options.ts:123
 msgid "Press keys…"
 msgstr "請按鍵…"
 
@@ -1155,7 +1159,7 @@ msgstr "已重組並通過 {engineLabel} 驗證（{durationMs} ms）"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "已從拆分程式碼區塊重組（無可用原生語法檢查）"
 
-#: src/options.ts:74
+#: src/options.ts:76
 #: src/popup.ts:339
 msgid "Recent files cache"
 msgstr "最近檔案快取"
@@ -1191,13 +1195,13 @@ msgstr "拒絕並移除"
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "在選項頁中重新映射頁面快捷鍵；瀏覽器層級快捷鍵在擴充功能頁管理。"
 
-#: src/features/attachment-panel.ts:306
+#: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
 msgid "Remove"
 msgstr "移除"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:307
+#: src/features/attachment-panel.ts:349
 msgid "Remove {0}"
 msgstr "移除 {0}"
 
@@ -1223,7 +1227,7 @@ msgstr "移除失敗：{errMsg}"
 msgid "Removing..."
 msgstr "正在移除..."
 
-#: src/features/attachment-panel.ts:301
+#: src/features/attachment-panel.ts:343
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "重新命名"
@@ -1232,7 +1236,7 @@ msgstr "重新命名"
 msgid "Repair"
 msgstr "修復"
 
-#: src/options.ts:61
+#: src/options.ts:63
 msgid "Repair scan interval (ms)"
 msgstr "修復掃描間隔（毫秒）"
 
@@ -1245,16 +1249,16 @@ msgstr "已修復"
 msgid "Report a bug"
 msgstr "回報問題"
 
-#: src/options.ts:253
+#: src/options.ts:255
 msgid "Reset"
 msgstr "重設"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:254
+#: src/options.ts:256
 msgid "Reset {0} to its default"
 msgstr "將 {0} 重設為預設值"
 
-#: src/options.ts:529
+#: src/options.ts:531
 msgid "Reset all"
 msgstr "全部重設"
 
@@ -1279,11 +1283,11 @@ msgstr "審查失敗"
 msgid "Review skill \"{0}\""
 msgstr "審查技能「{0}」"
 
-#: src/options.ts:591
+#: src/options.ts:593
 msgid "Run checks"
 msgstr "執行檢查"
 
-#: src/options.ts:588
+#: src/options.ts:590
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "執行連線與儲存檢查 — 發現的每個問題都附帶修復方法。"
 
@@ -1301,7 +1305,7 @@ msgstr "儲存"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "透過 Vexel Bridge 將程式碼區塊儲存到本機檔案"
 
-#: src/options.ts:70
+#: src/options.ts:72
 #: src/popup.ts:335
 msgid "Save code to file"
 msgstr "程式碼儲存為檔案"
@@ -1318,8 +1322,8 @@ msgstr "儲存被工作區原則拒絕：{0}"
 msgid "Save to file"
 msgstr "儲存到檔案"
 
-#: src/options.ts:218
-#: src/options.ts:543
+#: src/options.ts:220
+#: src/options.ts:545
 msgid "Saved"
 msgstr "已儲存"
 
@@ -1365,7 +1369,7 @@ msgstr "捲動到你最後一條提問"
 msgid "Search a skill or file..."
 msgstr "搜尋技能或檔案..."
 
-#: src/options.ts:522
+#: src/options.ts:524
 msgid "Search settings"
 msgstr "搜尋設定"
 
@@ -1373,11 +1377,11 @@ msgstr "搜尋設定"
 msgid "Searching skills.sh..."
 msgstr "正在搜尋 skills.sh..."
 
-#: src/features/attachment-panel.ts:281
+#: src/features/attachment-panel.ts:323
 msgid "secrets: none"
 msgstr "金鑰：無"
 
-#: src/features/attachment-panel.ts:282
+#: src/features/attachment-panel.ts:324
 msgid "secrets: unknown"
 msgstr "金鑰：未知"
 
@@ -1392,11 +1396,11 @@ msgstr "傳送已封鎖 — 疑似機密資訊：{0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "資深程式碼審查，聚焦 Bug、安全邊界、競態條件與可維護性。"
 
-#: src/options.ts:384
+#: src/options.ts:386
 msgid "Settings exported"
 msgstr "設定已匯出"
 
-#: src/options.ts:371
+#: src/options.ts:373
 msgid "Settings imported"
 msgstr "設定已匯入"
 
@@ -1504,7 +1508,7 @@ msgstr "第 3 步，共 3 步 · 流暢與速度"
 msgid "Storage quota tight"
 msgstr "儲存空間配額吃緊"
 
-#: src/options.ts:411
+#: src/options.ts:413
 msgid "Storage unavailable — nothing was cleared"
 msgstr "儲存不可用 — 未清除任何內容"
 
@@ -1532,11 +1536,11 @@ msgstr "主題"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "此瀏覽器沒有 File System Access API — 請改用已配對的橋接。"
 
-#: src/options.ts:568
+#: src/options.ts:570
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "此操作將永久刪除此裝置上的所有 Vexel 儲存條目、加密的回答快取及其金鑰、已連線資料夾的憑證、快取的檔案以及橋接配對金鑰。設定將恢復為預設值。此操作無法復原。"
 
-#: src/options.ts:71
+#: src/options.ts:73
 #: src/popup.ts:336
 msgid "Thread export & TOC"
 msgstr "會話匯出與目錄"
@@ -1556,6 +1560,10 @@ msgstr "提示：輸入 / 即可呼叫即時提示技能"
 #: src/features/cheat-sheet.ts:36
 msgid "Toggle multi-select on the selected rows"
 msgstr "切換所選行的多選"
+
+#: src/options.ts:60
+msgid "Token calibration (%)"
+msgstr "權杖校準（%）"
 
 #: src/popup.ts:553
 msgid "Too many attempts — generate a new code on the bridge"
@@ -1585,7 +1593,7 @@ msgstr "在下方沙盒試試看 — 呼叫真實的內建技能即可完成此�
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "將重複的工程提示詞轉化為一鍵斜線指令——開箱即用，無需設定。"
 
-#: src/options.ts:63
+#: src/options.ts:65
 msgid "Turns to keep rendered"
 msgstr "保持渲染的輪數"
 
@@ -1648,7 +1656,7 @@ msgstr "Vexel — 技能 (/) 與檔案 (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel 讀取你附加的檔案，並寫入你儲存的檔案 — 僅限你在此選擇的資料夾內。資料夾由擴充功能自身記住，網頁絕不會記住。"
 
-#: src/options.ts:512
+#: src/options.ts:514
 msgid "Vexel settings"
 msgstr "Vexel 設定"
 
@@ -1664,7 +1672,7 @@ msgstr "Vexel 已更新——請重新整理頁面以重新啟用。"
 msgid "Virtualization"
 msgstr "虛擬化"
 
-#: src/options.ts:62
+#: src/options.ts:64
 msgid "Virtualize long threads"
 msgstr "虛擬化長會話"
 
