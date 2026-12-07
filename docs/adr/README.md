@@ -20,6 +20,8 @@
 | [0025](0025-context-engine-contract.md) | Context engine v1 contract (M42/M43) | Accepted |
 | [0026](0026-repo-map-outlines.md) | Repo map: tree-sitter outlines behind a pure extraction seam (M44) | Accepted |
 | [0027](0027-context-pack-schema.md) | Context pack schema v1: rules only, snapshot for freshness (M45) | Accepted |
+| [0028](0028-git-context-modes.md) | Git context modes: one pure builder behind the five selectors (M46) | Accepted |
+| [0029](0029-context-attachment-formats.md) | Context attachment formats: collision-safe markdown default, three formats, one marker spec (M47) | Accepted |
 
 ## How to add an ADR
 
