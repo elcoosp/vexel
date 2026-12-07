@@ -22,6 +22,7 @@
  * detection, naming, preview, undo" extends this map).
  */
 import { sha256Hex } from '@vexel/core'
+import type { PasteDetection } from './paste-detect.ts'
 
 /** M39: "observe an attachment chip/count change within 1.5 s". */
 export const MAX_VERIFY_WAIT_MS = 1500
@@ -104,6 +105,35 @@ export async function buildPasteFileName(
   const digest = await sha256Hex(content)
   const ext = opts?.extension ?? inferPasteExtension(content)
   return 'paste-' + digest.slice(0, 8) + ext
+}
+
+export interface SmartPasteFileNameOptions {
+  /** The M40 detection driving the kind slug (required — the caller plans it). */
+  detection: PasteDetection
+  /** Overrides the sha256 short id (deterministic tests). */
+  shortId?: string
+}
+
+/**
+ * M40: `paste-<kind>[-<language>]-<shortid>.<ext>` — the kind-tagged
+ * sibling of `buildPasteFileName`. The language slug rides only on `code`
+ * (where the extension preserves the language for downstream rendering);
+ * `stack-trace` names stay `paste-stack-trace-<id>.log` because the
+ * runtime is evident from the content. The short id is the same sha256
+ * short id as the M39 scheme, so a re-paste is idempotent and
+ * same-second pastes never collide.
+ */
+export async function buildSmartPasteFileName(
+  content: string,
+  opts: SmartPasteFileNameOptions
+): Promise<string> {
+  const digest = await sha256Hex(content)
+  const shortId = opts.shortId ?? digest.slice(0, 8)
+  const slug =
+    opts.detection.kind === 'code' && opts.detection.language
+      ? 'code-' + opts.detection.language
+      : opts.detection.kind
+  return 'paste-' + slug + '-' + shortId + opts.detection.extension
 }
 
 export interface ChunkPlan {
