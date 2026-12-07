@@ -28,6 +28,7 @@ import { t } from '@lingui/core/macro'
 import '../i18n'
 import '@vexel/ui'
 import { rpc } from '@vexel/protocol'
+import { getShortcutCenter } from './shortcut-center'
 import type { VxToastHostElement, VxToastElement } from '@vexel/ui'
 import {
   NotificationQueue,
@@ -126,6 +127,9 @@ let surface: {
   disposed: boolean
 } | null = null
 
+/** M37: the Alt+N history binding's central-keymap registration. */
+let offHistoryShortcut: (() => void) | null = null
+
 /** Initialize the shared surface (idempotent; boot calls this once). */
 export function initNotificationSurface(doc: Document = document): void {
   if (surface && !surface.disposed) return
@@ -145,24 +149,13 @@ export function initNotificationSurface(doc: Document = document): void {
 
   surface.offPush = queue.onPush((item) => renderNotification(item))
   surface.offExpire = queue.onExpire((item) => removeElement(item.id))
+  // M37: the Alt+N history shortcut lives in the central keymap now — the
+  // center's editable guard is STRICTER than the old data-vexel-ui-only
+  // check (it also covers the host composer, the BUG-07-class hazard the
+  // plan calls out) and the remap applies live from the settings schema.
+  offHistoryShortcut = getShortcutCenter().register('notify.history', () => toggleHistoryDrawer())
   surface.onKeyDown = (ev) => {
     const key = (ev as KeyboardEvent).key
-    if ((ev as KeyboardEvent).altKey && (key === 'n' || key === 'N')) {
-      // The code-save input owns Alt+N for recent folders — stay out of it.
-      const target = (ev as KeyboardEvent).target
-      if (
-        target instanceof Element &&
-        target.closest('[data-vexel-ui]') &&
-        ((target as HTMLElement).tagName === 'INPUT' ||
-          (target as HTMLElement).tagName === 'TEXTAREA' ||
-          (target as HTMLElement).isContentEditable === true)
-      ) {
-        return
-      }
-      ev.preventDefault()
-      toggleHistoryDrawer()
-      return
-    }
     if (key === 'Escape' && surface?.drawer) {
       ev.preventDefault()
       hideHistoryDrawer()
@@ -177,6 +170,8 @@ export function disposeNotificationSurface(): void {
   surface.offPush()
   surface.offExpire()
   surface.document.removeEventListener('keydown', surface.onKeyDown, true)
+  offHistoryShortcut?.()
+  offHistoryShortcut = null
   surface.host?.remove()
   surface.drawer?.remove()
   surface.disposed = true
