@@ -479,6 +479,24 @@ chrome.runtime.onInstalled.addListener((details) => {
   }
 })
 
+// M37 (milestones/M37.md): "chrome.commands for global ones." The
+// browser-level cheat-sheet command reaches the active AI-Mode tab as a
+// plain message; the page's cheat-sheet feature toggles the overlay. No
+// telemetry, no egress — the sendMessage stays on the extension wire.
+chrome.commands?.onCommand?.addListener((command: string) => {
+  if (command !== 'toggle-cheat-sheet') return
+  void chrome.tabs
+    .query({ active: true, currentWindow: true })
+    .then((tabs) => {
+      const tab = tabs[0]
+      if (tab?.id === undefined) return
+      return chrome.tabs.sendMessage(tab.id, { type: 'cheat-sheet-toggle' }).catch(() => {
+        // No content script on that tab (new tab page, other sites) — fine.
+      })
+    })
+    .catch(() => {})
+})
+
 try {
   chrome.runtime.setUninstallURL(UNINSTALL_FEEDBACK_URL)
 } catch {
