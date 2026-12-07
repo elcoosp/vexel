@@ -12,6 +12,8 @@ export type LucideIconName =
   | 'star'
   | 'alert-circle'
   | 'info'
+  | 'link'
+  | 'keyboard'
 
 const SVG_NS = ['http', '://www.w3.org/2000/svg'].join('')
 
@@ -59,6 +61,31 @@ const LUCIDE_SHAPES: Record<LucideIconName, [string, Record<string, string>][]> 
     ['line', { x1: '12', x2: '12', y1: '15', y2: '3' }],
   ],
   check: [['polyline', { points: '20 6 9 17 4 12' }]],
+  link: [
+    [
+      'path',
+      {
+        d: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71',
+      },
+    ],
+    [
+      'path',
+      {
+        d: 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+      },
+    ],
+  ],
+  keyboard: [
+    ['rect', { width: '20', height: '16', x: '2', y: '4', rx: '2', ry: '2' }],
+    ['path', { d: 'M6 8h.01' }],
+    ['path', { d: 'M10 8h.01' }],
+    ['path', { d: 'M14 8h.01' }],
+    ['path', { d: 'M18 8h.01' }],
+    ['path', { d: 'M8 12h.01' }],
+    ['path', { d: 'M12 12h.01' }],
+    ['path', { d: 'M16 12h.01' }],
+    ['path', { d: 'M7 16h10' }],
+  ],
   search: [
     ['circle', { cx: '11', cy: '11', r: '8' }],
     ['path', { d: 'm21 21-4.3-4.3' }],
