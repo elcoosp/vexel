@@ -365,3 +365,70 @@ describe('M14 bridge v2: abort handling', () => {
     expect(full.entries.length).toBe(16)
   })
 })
+
+describe('M43 bridge v2: POST /v1/context/plan (the shared context engine)', () => {
+  it('declares the route in the table (docs source)', () => {
+    const paths = routeDescriptors().map((r) => r.method + ' ' + r.path)
+    expect(paths).toContain('POST /v1/context/plan')
+  })
+
+  it('plans a token-budgeted bundle over a workspace dir with reasons', async () => {
+    const fixture = await startV2()
+    fs.mkdirSync(path.join(fixture.root, 'project', 'docs'), { recursive: true })
+    fs.writeFileSync(
+      path.join(fixture.root, 'project', 'src', 'util.ts'),
+      'export function helper(x: number): number {\n  return x * 2\n}\n'
+    )
+    fs.writeFileSync(path.join(fixture.root, 'project', 'docs', 'readme.md'), '# Project\n')
+    fs.writeFileSync(path.join(fixture.root, 'project', '.gitignore'), 'generated/\n')
+    fs.mkdirSync(path.join(fixture.root, 'project', 'generated'), { recursive: true })
+    fs.writeFileSync(
+      path.join(fixture.root, 'project', 'generated', 'schema.ts'),
+      'export const gen = 1\n'
+    )
+    const body = JSON.stringify({
+      dir: 'project',
+      budgetTokens: 5000,
+      maxFileBytes: 65536,
+      honorIgnore: true,
+    })
+    const res = await call(fixture.base, 'POST', '/v1/context/plan', {
+      body,
+      origin: OWN_ORIGIN,
+      sign: true,
+    })
+    expect(res.status).toBe(200)
+    expect(res.json.ok).toBe(true)
+    const included = res.json.included as Array<{ relPath: string; reason: string }>
+    const relPaths = included.map((f) => f.relPath).sort()
+    expect(relPaths).toContain('src/index.ts')
+    expect(relPaths).toContain('src/util.ts')
+    expect(relPaths).toContain('docs/readme.md')
+    // The gitignore-committed generated dir never reaches the bundle.
+    expect(relPaths.some((p) => p.startsWith('generated/'))).toBe(false)
+    expect(res.json.withinBudget).toBe(true)
+    expect(typeof res.json.document).toBe('string')
+    expect(res.json.document as string).toContain('#### Included Files')
+    expect(typeof res.json.totalTokens).toBe('number')
+  })
+
+  it('rejects an unpaired request with the taxonomy (credentialed route)', async () => {
+    const fixture = await startV2()
+    const res = await call(fixture.base, 'POST', '/v1/context/plan', {
+      body: JSON.stringify({ dir: 'project' }),
+      origin: OWN_ORIGIN,
+      token: TOKEN,
+    })
+    expect(res.status).toBe(401)
+  })
+
+  it('maps an unknown workspace to 403 E_DENIED (M16 seam)', async () => {
+    const fixture = await startV2()
+    const res = await call(fixture.base, 'POST', '/v1/context/plan', {
+      body: JSON.stringify({ ws: 'w-nope', dir: 'project' }),
+      origin: OWN_ORIGIN,
+      sign: true,
+    })
+    expect(res.status).toBe(403)
+  })
+})
