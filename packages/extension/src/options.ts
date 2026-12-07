@@ -46,6 +46,8 @@ const fieldLabels: Record<string, () => string> = {
   'general.language': () => t`Language`,
   'general.theme': () => t`Theme`,
   'input.pasteThreshold': () => t`Large paste threshold`,
+  // M40: the smart-paste detection threshold ("threshold per setting").
+  'input.smartPasteConfidence': () => t`Smart paste confidence (%)`,
   'input.triggerCharacters': () => t`Trigger characters`,
   'input.triggerMode': () => t`Trigger mode`,
   // M37: the remappable global shortcuts (capture control).
@@ -63,6 +65,7 @@ const fieldLabels: Record<string, () => string> = {
   'privacy.threadCacheTtlDays': () => t`Cached answers expire after (days)`,
   // M6 kill switches — the host disposes the feature live on toggle.
   'features.paste': () => t`Paste interception`,
+  'features.attachments': () => t`Attachment manager panel`,
   'features.palette': () => t`Command palette`,
   'features.codeSave': () => t`Save code to file`,
   'features.export': () => t`Thread export & TOC`,
