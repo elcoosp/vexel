@@ -1,0 +1,258 @@
+/**
+ * M38 (milestones/M38.md) — the Doctor check engine.
+ *
+ * M38.md scope lines pinned here (quoted verbatim):
+ *   "Doctor page (options): checks for adapter health, bridge reachability
+ *    and version, pairing, folder permission, storage quota, browser
+ *    version; each failure has a fix action."
+ *
+ * M38.md acceptance criterion pinned here (quoted verbatim):
+ *   - "Doctor detects and explains the 10 common failure modes in tests."
+ *
+ * Design:
+ * - PURE engine over injected ports (no chrome.*, no fetch, no DOM): the
+ *   options page binds the real ports — the popup-grade /v1/health probe
+ *   (with the legacy /health fallback), the M15 pairing record, fs.status
+ *   (M21), navigator.storage.estimate, the MV3 runtime support probe and
+ *   the M5 health-mirror degraded list — and localizes the findings for
+ *   display. Keeping the decisions here makes all 10 failure modes
+ *   unit-testable with fakes, exactly as the acceptance criterion pins.
+ * - Every finding carries a stable machine `id` (the localized title key
+ *   on the surface), a diagnostic `reason` (plain technical English, for
+ *   the report/log, never injected UI copy) and ONE canonical fix action
+ *   per failure — the surface renders the matching affordance.
+ * - Checks are independent: the doctor reports the whole profile, not the
+ *   first failure (a user with an unreachable bridge AND a stale pairing
+ *   sees both, each with its own fix).
+ */
+
+export type DoctorStatus = 'ok' | 'warn' | 'fail'
+
+export type DoctorFix =
+  | 'none'
+  | 'start-bridge'
+  | 'pair'
+  | 're-pair'
+  | 'update-bridge'
+  | 'connect-folder'
+  | 'reconnect-folder'
+  | 'forget-data'
+  | 'update-browser'
+  | 'reload'
+
+export interface DoctorFinding {
+  /** Stable check id — also the surface's localization key. */
+  id: string
+  status: DoctorStatus
+  /** Plain technical English explanation (log/report; UI copy is localized). */
+  reason: string
+  /** The canonical fix affordance for a non-ok finding. */
+  fix: DoctorFix
+}
+
+export interface BridgeProbeResult {
+  reachable: boolean
+  /** Which health endpoint answered: v1, the legacy fallback, or none. */
+  endpoint: 'v1' | 'legacy' | null
+}
+
+export interface PairingState {
+  paired: boolean
+  /** True when the stored key is past the M15 30-day window. */
+  expired: boolean
+}
+
+export interface FolderState {
+  connected: boolean
+  /** 'ok' while the fs-host can operate, 'lost' after a permission revocation. */
+  permission: 'ok' | 'lost'
+}
+
+export interface StorageUsage {
+  /** False when the estimate is unavailable (quota probe failed). */
+  ok: boolean
+  /** usage/quota in 0..1 when ok. */
+  ratio: number
+}
+
+export interface DoctorPorts {
+  probeBridge(): Promise<BridgeProbeResult>
+  loadPairing(): Promise<PairingState>
+  folderStatus(): Promise<FolderState>
+  storageUsage(): Promise<StorageUsage>
+  browserSupport(): { supported: boolean }
+  /** The M5 health mirror's degraded-feature list (empty = healthy). */
+  degradedFeatures(): string[]
+}
+
+/** Storage is treated as tight from this ratio on (M38: quota check). */
+export const STORAGE_WARN_RATIO = 0.9
+
+export async function runDoctorChecks(ports: DoctorPorts): Promise<DoctorFinding[]> {
+  const [bridge, pairing, folder, storage] = await Promise.all([
+    ports.probeBridge(),
+    ports.loadPairing(),
+    ports.folderStatus(),
+    ports.storageUsage(),
+  ])
+  const browser = ports.browserSupport()
+  const degraded = ports.degradedFeatures()
+
+  const findings: DoctorFinding[] = []
+
+  // 1 — bridge reachability (and 2 — which endpoint answered).
+  if (bridge.reachable && bridge.endpoint === 'v1') {
+    findings.push({
+      id: 'bridge.reachable',
+      status: 'ok',
+      reason: 'v1 health answered',
+      fix: 'none',
+    })
+  } else if (bridge.reachable && bridge.endpoint === 'legacy') {
+    findings.push({
+      id: 'bridge.current',
+      status: 'warn',
+      reason: 'only the legacy /health endpoint answered — the companion is outdated',
+      fix: 'update-bridge',
+    })
+  } else {
+    findings.push({
+      id: 'bridge.reachable',
+      status: 'fail',
+      reason: 'no health endpoint answered on 127.0.0.1:49152 — the bridge is not running',
+      fix: 'start-bridge',
+    })
+  }
+
+  // 3 — pairing, and 4 — pairing freshness (M15 30-day window).
+  if (pairing.paired) {
+    findings.push({
+      id: 'bridge.paired',
+      status: 'ok',
+      reason: 'a signing key is stored for this bridge',
+      fix: 'none',
+    })
+    if (pairing.expired) {
+      findings.push({
+        id: 'bridge.pairingFresh',
+        status: 'warn',
+        reason: 'the pairing key is past the 30-day window — requests will be rejected',
+        fix: 're-pair',
+      })
+    } else {
+      findings.push({
+        id: 'bridge.pairingFresh',
+        status: 'ok',
+        reason: 'the pairing key is within its window',
+        fix: 'none',
+      })
+    }
+  } else {
+    findings.push({
+      id: 'bridge.paired',
+      status: 'warn',
+      reason: 'the bridge is reachable but no signing key is stored — pair to sign requests',
+      fix: 'pair',
+    })
+  }
+
+  // 5 — folder connection, 6 — folder permission (fs-host, M21).
+  if (folder.connected && folder.permission === 'ok') {
+    findings.push({
+      id: 'folder.connected',
+      status: 'ok',
+      reason: 'a local folder is connected and readable',
+      fix: 'none',
+    })
+  } else if (folder.connected && folder.permission === 'lost') {
+    findings.push({
+      id: 'folder.permission',
+      status: 'fail',
+      reason: 'the connected folder lost its grant — reads and writes fail until re-picked',
+      fix: 'reconnect-folder',
+    })
+  } else {
+    findings.push({
+      id: 'folder.connected',
+      status: 'warn',
+      reason:
+        'no local folder is connected — @-attach and pack work without one, but file saving does not',
+      fix: 'connect-folder',
+    })
+  }
+
+  // 7/8 — storage quota (one check id, two explained outcomes).
+  if (storage.ok && storage.ratio <= STORAGE_WARN_RATIO) {
+    findings.push({
+      id: 'storage.quota',
+      status: 'ok',
+      reason: 'storage usage is within the budget (' + Math.round(storage.ratio * 100) + '%)',
+      fix: 'none',
+    })
+  } else if (storage.ok) {
+    findings.push({
+      id: 'storage.quota',
+      status: 'warn',
+      reason:
+        'storage usage is at ' +
+        Math.round(storage.ratio * 100) +
+        '% of the quota — writes may start failing',
+      fix: 'forget-data',
+    })
+  } else {
+    findings.push({
+      id: 'storage.quota',
+      status: 'warn',
+      reason: 'the storage estimate is unavailable — quota pressure cannot be ruled out',
+      fix: 'none',
+    })
+  }
+
+  // 9 — browser support (MV3 runtime).
+  if (browser.supported) {
+    findings.push({
+      id: 'browser.support',
+      status: 'ok',
+      reason: 'the browser exposes the MV3 extension runtime',
+      fix: 'none',
+    })
+  } else {
+    findings.push({
+      id: 'browser.support',
+      status: 'fail',
+      reason: 'the browser does not expose the MV3 runtime this extension requires',
+      fix: 'update-browser',
+    })
+  }
+
+  // 10 — feature health (M5 guard mirror).
+  if (degraded.length === 0) {
+    findings.push({
+      id: 'features.healthy',
+      status: 'ok',
+      reason: 'no feature is degraded',
+      fix: 'none',
+    })
+  } else {
+    findings.push({
+      id: 'features.healthy',
+      status: 'warn',
+      reason: 'features degraded after crashes: ' + degraded.join(', '),
+      fix: 'reload',
+    })
+  }
+
+  return findings
+}
+
+export interface DoctorSummary {
+  ok: number
+  warn: number
+  fail: number
+}
+
+export function doctorSummary(findings: readonly DoctorFinding[]): DoctorSummary {
+  const summary: DoctorSummary = { ok: 0, warn: 0, fail: 0 }
+  for (const f of findings) summary[f.status] += 1
+  return summary
+}
