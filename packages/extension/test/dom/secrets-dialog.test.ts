@@ -155,12 +155,12 @@ describe('M18 — paste path keeps the never-lose-a-paste contract', () => {
     ;(globalThis as Record<string, unknown>).DragEvent = MockDE
   })
 
-  it('warn mode (default) attaches a secret-bearing paste and surfaces findings', () => {
+  it('warn mode (default) attaches a secret-bearing paste and surfaces findings', async () => {
     const toasts: Array<{ message: string; kind?: string }> = []
     document.body.innerHTML =
       '<form id="composer"><textarea id="prompt"></textarea><input type="file" id="form-input" /></form>'
     const target = document.getElementById('prompt') as HTMLTextAreaElement
-    const result = interceptLargePaste(
+    const result = await interceptLargePaste(
       target,
       ['AWS_ACCE', ['SS_KEY_I', 'D=AKIAQZXD4PLNK7ZJBOC2\\\\nplain note'].join('')].join(''),
       (input) => toasts.push({ message: input.title, kind: input.kind })
