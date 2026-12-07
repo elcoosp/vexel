@@ -94,6 +94,24 @@ export interface AdapterHealth {
   anchors: AdapterAnchorReport[]
 }
 
+/**
+ * M41 (milestones/M41.md) — one composer attachment, as the adapter sees
+ * it. `file` is present only for file-input-backed attachments (the paste
+ * pipeline's own); host chips carry their DOM handle and (when the host
+ * renders one) the remove control. The name is READ as data (title /
+ * aria-label / text) — matching on it is still forbidden (M7 rule).
+ */
+export interface AdapterAttachment {
+  /** The chip element (role=listitem in the tray) or the file input. */
+  root: HTMLElement
+  /** Best-effort display name; null when the host exposes none. */
+  name: string | null
+  /** The backing File when the attachment lives in the composer input. */
+  file: File | null
+  /** The host's remove affordance inside the chip, when present. */
+  removeControl: HTMLElement | null
+}
+
 export interface SiteAdapter {
   readonly id: 'google-ai-mode'
   /** AI Mode? URL params (`udm=50`, `atvm`) first, then a structural probe. */
@@ -136,6 +154,22 @@ export interface SiteAdapter {
   onTurnsChanged(cb: () => void): () => void
   /** Anchor-resolution report (diagnostics + canary payload). */
   health(): AdapterHealth
+  /**
+   * M41 (milestones/M41.md) — "Adapter API to list composer attachments
+   * and remove them." Optional so pre-M41 adapters (and every test double
+   * built against the M7 shape) keep satisfying the contract; features
+   * degrade when absent. Returns the composer's chips plus the composer
+   * file input's files (one truth for the attachment manager).
+   */
+  attachments?(): AdapterAttachment[]
+  /**
+   * M41 — remove a host-chip attachment by clicking the host's own remove
+   * control (the risk mitigation: "simulate user click on host remove
+   * control via adapter, verify"). Resolves false when the chip survives
+   * (fail-closed — the caller keeps the row); input-backed attachments
+   * have no host control and resolve false (the file seam removes them).
+   */
+  removeAttachment?(attachment: AdapterAttachment): Promise<boolean>
   /** Disconnect the tracker + observer and reset the health ledger. */
   dispose(): void
 }
