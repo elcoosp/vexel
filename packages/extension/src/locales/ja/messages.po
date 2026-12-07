@@ -24,7 +24,7 @@ msgstr "{0, plural, other {# 件の参照}}"
 
 #. placeholder {0}: ledger.totals.count
 #. placeholder {1}: ledger.totals.tokens
-#: src/features/attachment-panel.ts:315
+#: src/features/attachment-panel.ts:357
 msgid "{0} attachments, {1} tokens"
 msgstr "添付 {0} 件、{1} トークン"
 
@@ -40,20 +40,20 @@ msgstr "{0} 件のインストール"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:254
+#: src/features/attachment-panel.ts:276
 msgid "{0} of {1} tokens — near budget"
 msgstr "{1} トークンのうち {0} — まもなく上限"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:252
+#: src/features/attachment-panel.ts:274
 msgid "{0} of {1} tokens — over budget"
 msgstr "{1} トークンのうち {0} — 上限超過"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #. placeholder {2}: formatBytes(ledger.totals.bytes)
-#: src/features/attachment-panel.ts:255
+#: src/features/attachment-panel.ts:277
 msgid "{0} of {1} tokens · {2}"
 msgstr "{1} トークンのうち {0} · {2}"
 
@@ -112,7 +112,7 @@ msgid "~{tokens} tokens"
 msgstr "約 {tokens} トークン"
 
 #. placeholder {0}: item.findingsCount
-#: src/features/attachment-panel.ts:279
+#: src/features/attachment-panel.ts:321
 msgid "⚠ secrets: {0}"
 msgstr "⚠ 秘密情報: {0}"
 
@@ -167,7 +167,7 @@ msgstr "すべて正常"
 msgid "Already up to date."
 msgstr "すでに最新です。"
 
-#: src/options.ts:534
+#: src/options.ts:536
 msgid "Apply import"
 msgstr "インポートを適用"
 
@@ -210,15 +210,15 @@ msgstr "ファイルを添付しました: {fileName}"
 #~ msgid "Attached file: {fileName} ({formattedLen} chars)"
 #~ msgstr "添付ファイル: {fileName}（{formattedLen} 文字）"
 
-#: src/features/attachment-panel.ts:346
+#: src/features/attachment-panel.ts:388
 msgid "Attachment could not be removed"
 msgstr "添付を削除できませんでした"
 
-#: src/options.ts:68
+#: src/options.ts:70
 msgid "Attachment manager panel"
 msgstr "添付マネージャーパネル"
 
-#: src/features/attachment-panel.ts:378
+#: src/features/attachment-panel.ts:420
 #: src/features/paste-chip.ts:259
 msgid "Attachment name"
 msgstr "添付名"
@@ -231,22 +231,22 @@ msgstr "添付を確認できませんでした — テキストを保持しま�
 msgid "Attachment not removed — the host owns this chip"
 msgstr "添付を削除できませんでした — このチップはサイト管理です"
 
-#: src/features/attachment-panel.ts:333
+#: src/features/attachment-panel.ts:375
 #: src/features/file-upload.ts:616
 msgid "Attachment removed"
 msgstr "添付を削除しました"
 
-#: src/features/attachment-panel.ts:396
+#: src/features/attachment-panel.ts:438
 msgid "Attachment renamed to {next}"
 msgstr "添付を {next} に変更しました"
 
-#: src/features/attachment-panel.ts:200
-#: src/features/attachment-panel.ts:205
-#: src/features/attachment-panel.ts:542
+#: src/features/attachment-panel.ts:211
+#: src/features/attachment-panel.ts:216
+#: src/features/attachment-panel.ts:587
 msgid "Attachments"
 msgstr "添付ファイル"
 
-#: src/options.ts:182
+#: src/options.ts:184
 msgid "Auto"
 msgstr "自動"
 
@@ -254,7 +254,7 @@ msgstr "自動"
 msgid "Auto ({code})"
 msgstr "自動 ({code})"
 
-#: src/options.ts:60
+#: src/options.ts:62
 msgid "Auto-format repaired code"
 msgstr "修復したコードを自動整形"
 
@@ -274,7 +274,7 @@ msgstr "スキルに戻る"
 msgid "Bridge"
 msgstr "ブリッジ"
 
-#: src/options.ts:491
+#: src/options.ts:493
 msgid "Bridge journal purged"
 msgstr "ブリッジのジャーナルを消去しました"
 
@@ -304,7 +304,7 @@ msgstr "ブリッジとペアリング済み"
 msgid "Bridge paired — signed requests enabled"
 msgstr "ブリッジ ペアリング済み — 署名付きリクエストが有効"
 
-#: src/options.ts:75
+#: src/options.ts:77
 msgid "Bridge pairing"
 msgstr "ブリッジのペアリング"
 
@@ -316,7 +316,7 @@ msgstr "ブリッジのペアリングが期限切れです — 再ペアリン�
 msgid "Bridge running"
 msgstr "ブリッジ実行中"
 
-#: src/options.ts:492
+#: src/options.ts:494
 msgid "Bridge unreachable — journal kept"
 msgstr "ブリッジに接続できません — ジャーナルは保持されました"
 
@@ -340,16 +340,20 @@ msgstr "ブラウザ対応済み"
 msgid "Browser unsupported"
 msgstr "ブラウザ非対応"
 
+#: src/options.ts:59
+msgid "Budget warn threshold (%)"
+msgstr "予算警告しきい値（%）"
+
 #: src/features/onboarding.ts:450
 msgid "Built for effortless keyboard flow"
 msgstr "スムーズなキーボード操作のために設計"
 
-#: src/options.ts:64
+#: src/options.ts:66
 #: src/popup.ts:270
 msgid "Cache answers on this device"
 msgstr "この端末に回答をキャッシュする"
 
-#: src/options.ts:65
+#: src/options.ts:67
 msgid "Cached answers expire after (days)"
 msgstr "キャッシュした回答の有効期限（日）"
 
@@ -366,13 +370,13 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読�
 #: src/features/code-save.ts:301
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:281
-#: src/options.ts:533
-#: src/options.ts:560
+#: src/options.ts:535
+#: src/options.ts:562
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/options.ts:113
-#: src/options.ts:144
+#: src/options.ts:115
+#: src/options.ts:146
 msgid "Change"
 msgstr "変更"
 
@@ -385,7 +389,7 @@ msgstr "更新を確認"
 msgid "Check syntax"
 msgstr "構文を確認"
 
-#: src/features/attachment-panel.ts:288
+#: src/features/attachment-panel.ts:330
 msgid "chip"
 msgstr "サイト"
 
@@ -397,11 +401,11 @@ msgstr "整形済みスレッドをクリップボードにコピーしました
 msgid "Clear"
 msgstr "クリア"
 
-#: src/options.ts:556
+#: src/options.ts:558
 msgid "Clear all Vexel data"
 msgstr "Vexel のデータをすべて消去"
 
-#: src/options.ts:559
+#: src/options.ts:561
 msgid "Clear all Vexel data?"
 msgstr "Vexel のデータをすべて消去しますか？"
 
@@ -410,7 +414,7 @@ msgstr "Vexel のデータをすべて消去しますか？"
 msgid "Clear cached threads"
 msgstr "キャッシュしたスレッドを削除"
 
-#: src/options.ts:563
+#: src/options.ts:565
 msgid "Clear everything"
 msgstr "すべて消去"
 
@@ -419,7 +423,7 @@ msgid "Clear search"
 msgstr "検索をクリア"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:493
+#: src/options.ts:495
 msgid "Cleared {0} storage entries"
 msgstr "{0} 件のストレージエントリを消去しました"
 
@@ -442,7 +446,7 @@ msgstr "クリップボードへの書き込みがブロックされました"
 msgid "Close"
 msgstr "閉じる"
 
-#: src/features/attachment-panel.ts:209
+#: src/features/attachment-panel.ts:220
 msgid "Close attachments panel"
 msgstr "添付パネルを閉じる"
 
@@ -450,11 +454,11 @@ msgstr "添付パネルを閉じる"
 msgid "Close the palette"
 msgstr "パレットを閉じる"
 
-#: src/options.ts:59
+#: src/options.ts:61
 msgid "Code repair"
 msgstr "コード修復"
 
-#: src/options.ts:69
+#: src/options.ts:71
 #: src/popup.ts:334
 msgid "Command palette"
 msgstr "コマンドパレット"
@@ -582,7 +586,7 @@ msgstr "コピーに失敗しました — コマンド: {BRIDGE_START_COMMAND}"
 msgid "Could not load skill content"
 msgstr "スキルの内容を読み込めませんでした"
 
-#: src/options.ts:76
+#: src/options.ts:78
 msgid "Debug logging"
 msgstr "デバッグログ"
 
@@ -590,7 +594,7 @@ msgstr "デバッグログ"
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "明確なトレードオフとデータフローを備えた実用的でスケーラブルなシステム設計を行います。"
 
-#: src/options.ts:583
+#: src/options.ts:585
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -606,7 +610,7 @@ msgstr "空のフォルダか一致するファイルがありません。"
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "必要なその瞬間まで作業の邪魔をしないよう設計されています。"
 
-#: src/options.ts:517
+#: src/options.ts:519
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "調整できる Vexel のすべての動作と、ワンクリックで戻せる既定値。"
 
@@ -624,7 +628,7 @@ msgstr "エクスポートをブロック — 機密情報の可能性: {0}"
 msgid "Export redacted: {0}"
 msgstr "マスクしてエクスポート: {0}"
 
-#: src/options.ts:528
+#: src/options.ts:530
 msgid "Export settings"
 msgstr "設定をエクスポート"
 
@@ -658,7 +662,7 @@ msgstr "機能が劣化しています"
 msgid "Fetching {name} ({repo})..."
 msgstr "{name}（{repo}）を取得中…"
 
-#: src/features/attachment-panel.ts:288
+#: src/features/attachment-panel.ts:330
 #: src/features/paste-chip.ts:182
 msgid "file"
 msgstr "ファイル"
@@ -689,7 +693,7 @@ msgstr "スキルを絞り込み..."
 msgid "Filter this folder or search files..."
 msgstr "フォルダ内を絞り込み、またはファイルを検索..."
 
-#: src/options.ts:73
+#: src/options.ts:75
 #: src/popup.ts:338
 msgid "First-run onboarding"
 msgstr "初回オンボーディング"
@@ -742,8 +746,8 @@ msgstr "親フォルダへ移動"
 msgid "Hover any code block to write"
 msgstr "コードブロックにホバーして保存"
 
-#: src/options.ts:525
-#: src/options.ts:532
+#: src/options.ts:527
+#: src/options.ts:534
 msgid "Import settings"
 msgstr "設定をインポート"
 
@@ -784,7 +788,7 @@ msgstr "インストール失敗: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "npx で {instName} をインストール中..."
 
-#: src/options.ts:72
+#: src/options.ts:74
 #: src/popup.ts:337
 msgid "Instant preview cache"
 msgstr "インスタントプレビューのキャッシュ"
@@ -793,7 +797,7 @@ msgstr "インスタントプレビューのキャッシュ"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "インタラクティブガイドとローカルフォルダ設定"
 
-#: src/options.ts:320
+#: src/options.ts:322
 msgid "Invalid JSON — nothing applied"
 msgstr "無効な JSON — 何も適用されません"
 
@@ -886,12 +890,12 @@ msgstr "ローカルフォルダ接続済み"
 #~ msgstr "データフロー、状態境界、ボトルネックを分かりやすい構造図に整理します。"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:305
+#: src/features/attachment-panel.ts:347
 msgid "Move {0} down"
 msgstr "{0} を下へ"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:303
+#: src/features/attachment-panel.ts:345
 msgid "Move {0} up"
 msgstr "{0} を上へ"
 
@@ -927,7 +931,7 @@ msgstr "保存時に新規フォルダ作成"
 msgid "Next error"
 msgstr "次のエラー"
 
-#: src/options.ts:338
+#: src/options.ts:340
 msgid "No changes"
 msgstr "変更なし"
 
@@ -971,7 +975,7 @@ msgstr "後で"
 msgid "Not verified yet"
 msgstr "未検証"
 
-#: src/features/attachment-panel.ts:261
+#: src/features/attachment-panel.ts:303
 msgid "Nothing attached yet."
 msgstr "添付はまだありません。"
 
@@ -1081,7 +1085,7 @@ msgstr "ペーストを配信できませんでした — 元から再コピー�
 msgid "Paste inline"
 msgstr "インラインで貼り付け"
 
-#: src/options.ts:67
+#: src/options.ts:69
 #: src/popup.ts:333
 msgid "Paste interception"
 msgstr "ペーストの取り込み"
@@ -1112,7 +1116,7 @@ msgstr "フォルダを選択"
 msgid "Pinned"
 msgstr "ピン留め"
 
-#: src/options.ts:245
+#: src/options.ts:247
 msgid "Pinned by policy"
 msgstr "ポリシーにより固定"
 
@@ -1131,7 +1135,7 @@ msgstr "機密情報の可能性を検出: {0}"
 msgid "Possible secrets: {0}"
 msgstr "秘密情報の可能性: {0}"
 
-#: src/options.ts:121
+#: src/options.ts:123
 msgid "Press keys…"
 msgstr "キーを押してください…"
 
@@ -1167,7 +1171,7 @@ msgstr "{engineLabel} で再結合・検証済み（{durationMs} ms）"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "分割ブロックから再結合済み（ネイティブ構文チェック不可）"
 
-#: src/options.ts:74
+#: src/options.ts:76
 #: src/popup.ts:339
 msgid "Recent files cache"
 msgstr "最近のファイルのキャッシュ"
@@ -1203,13 +1207,13 @@ msgstr "却下して削除"
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "ページのショートカットはオプションページで変更し、ブラウザー側のショートカットは拡張機能のページで管理します。"
 
-#: src/features/attachment-panel.ts:306
+#: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
 msgid "Remove"
 msgstr "削除"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:307
+#: src/features/attachment-panel.ts:349
 msgid "Remove {0}"
 msgstr "{0} を削除"
 
@@ -1235,7 +1239,7 @@ msgstr "削除に失敗しました: {errMsg}"
 msgid "Removing..."
 msgstr "削除中..."
 
-#: src/features/attachment-panel.ts:301
+#: src/features/attachment-panel.ts:343
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "名前を変更"
@@ -1244,7 +1248,7 @@ msgstr "名前を変更"
 msgid "Repair"
 msgstr "修復"
 
-#: src/options.ts:61
+#: src/options.ts:63
 msgid "Repair scan interval (ms)"
 msgstr "修復スキャン間隔（ミリ秒）"
 
@@ -1257,16 +1261,16 @@ msgstr "修復済み"
 msgid "Report a bug"
 msgstr "バグを報告"
 
-#: src/options.ts:253
+#: src/options.ts:255
 msgid "Reset"
 msgstr "リセット"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:254
+#: src/options.ts:256
 msgid "Reset {0} to its default"
 msgstr "{0} を既定値にリセット"
 
-#: src/options.ts:529
+#: src/options.ts:531
 msgid "Reset all"
 msgstr "すべてリセット"
 
@@ -1291,11 +1295,11 @@ msgstr "レビューに失敗しました"
 msgid "Review skill \"{0}\""
 msgstr "スキル「{0}」をレビュー"
 
-#: src/options.ts:591
+#: src/options.ts:593
 msgid "Run checks"
 msgstr "チェックを実行"
 
-#: src/options.ts:588
+#: src/options.ts:590
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "接続とストレージのチェックを実行 — 見つかった問題にはすべて修正手段が付きます。"
 
@@ -1313,7 +1317,7 @@ msgstr "保存"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge 経由でコードブロックをローカルに保存"
 
-#: src/options.ts:70
+#: src/options.ts:72
 #: src/popup.ts:335
 msgid "Save code to file"
 msgstr "コードをファイルに保存"
@@ -1330,8 +1334,8 @@ msgstr "ワークスペースのポリシーにより保存が拒否されまし
 msgid "Save to file"
 msgstr "ファイルに保存"
 
-#: src/options.ts:218
-#: src/options.ts:543
+#: src/options.ts:220
+#: src/options.ts:545
 msgid "Saved"
 msgstr "保存しました"
 
@@ -1377,7 +1381,7 @@ msgstr "直近のプロンプトへスクロール"
 msgid "Search a skill or file..."
 msgstr "スキルまたはファイルを検索..."
 
-#: src/options.ts:522
+#: src/options.ts:524
 msgid "Search settings"
 msgstr "設定を検索"
 
@@ -1385,11 +1389,11 @@ msgstr "設定を検索"
 msgid "Searching skills.sh..."
 msgstr "skills.sh を検索中..."
 
-#: src/features/attachment-panel.ts:281
+#: src/features/attachment-panel.ts:323
 msgid "secrets: none"
 msgstr "秘密情報: なし"
 
-#: src/features/attachment-panel.ts:282
+#: src/features/attachment-panel.ts:324
 msgid "secrets: unknown"
 msgstr "秘密情報: 不明"
 
@@ -1404,11 +1408,11 @@ msgstr "送信をブロック — 機密情報の可能性: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "バグ、セキュリティのエッジケース、競合状態、保守性に焦点を当てたシニアコードレビュー。"
 
-#: src/options.ts:384
+#: src/options.ts:386
 msgid "Settings exported"
 msgstr "設定をエクスポートしました"
 
-#: src/options.ts:371
+#: src/options.ts:373
 msgid "Settings imported"
 msgstr "設定をインポートしました"
 
@@ -1516,7 +1520,7 @@ msgstr "ステップ 3 / 3 · フロー＆スピード"
 msgid "Storage quota tight"
 msgstr "ストレージの空きが少なくなっています"
 
-#: src/options.ts:411
+#: src/options.ts:413
 msgid "Storage unavailable — nothing was cleared"
 msgstr "ストレージを利用できません — 何も消去されていません"
 
@@ -1544,11 +1548,11 @@ msgstr "テーマ"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "このブラウザには File System Access API がありません — 代わりにペアリング済みのブリッジを使用してください。"
 
-#: src/options.ts:568
+#: src/options.ts:570
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "この操作により、この端末上のすべての Vexel ストレージエントリ、暗号化された回答キャッシュとその鍵、接続フォルダの資格情報、キャッシュされたファイル、ブリッジのペアリング鍵が完全に削除されます。設定は既定値に戻ります。この操作は元に戻せません。"
 
-#: src/options.ts:71
+#: src/options.ts:73
 #: src/popup.ts:336
 msgid "Thread export & TOC"
 msgstr "スレッド書き出しと目次"
@@ -1568,6 +1572,10 @@ msgstr "ヒント: 「/」でプロンプトスキルを即呼び出し"
 #: src/features/cheat-sheet.ts:36
 msgid "Toggle multi-select on the selected rows"
 msgstr "選択行の複数選択を切り替え"
+
+#: src/options.ts:60
+msgid "Token calibration (%)"
+msgstr "トークン較正（%）"
 
 #: src/popup.ts:553
 msgid "Too many attempts — generate a new code on the bridge"
@@ -1597,7 +1605,7 @@ msgstr "下のサンドボックスで試してみてください — 実際の�
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "繰り返しのエンジニアリングプロンプトをワンキーのスラッシュコマンドに変換（設定不要ですぐに利用可能）。"
 
-#: src/options.ts:63
+#: src/options.ts:65
 msgid "Turns to keep rendered"
 msgstr "描画を維持するターン数"
 
@@ -1660,7 +1668,7 @@ msgstr "Vexel — スキル (/) & ファイル (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel は添付したファイルを読み取り、保存したファイルを書き込みます — ここで選択したフォルダ内のみです。フォルダは拡張機能自身が記憶し、Web ページが記憶することはありません。"
 
-#: src/options.ts:512
+#: src/options.ts:514
 msgid "Vexel settings"
 msgstr "Vexel 設定"
 
@@ -1676,7 +1684,7 @@ msgstr "Vexel が更新されました。再度有効にするにはページを
 msgid "Virtualization"
 msgstr "仮想化"
 
-#: src/options.ts:62
+#: src/options.ts:64
 msgid "Virtualize long threads"
 msgstr "長いスレッドを仮想化"
 
