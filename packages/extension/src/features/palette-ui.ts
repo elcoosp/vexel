@@ -1,5 +1,5 @@
 import type { SkillWarning } from '@vexel/core'
-import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
+import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens.ts'
 
 export interface RefFile {
   relPath: string
@@ -135,4 +135,13 @@ export const POPOVER_CSS = [
   `.section-clear:hover { color: ${UI_COLORS.primary}; background: rgba(26, 115, 232, 0.08); }`,
   `.footer { display: flex; justify-content: space-between; align-items: center; padding: 7px 14px; border-top: 1px solid ${UI_COLORS.surfaceHover}; background: ${UI_COLORS.surfaceHeader}; font-size: 11px; color: ${UI_COLORS.textMuted}; }`,
   `.empty { padding: 24px 16px; text-align: center; color: ${UI_COLORS.textMuted}; font-size: 12.5px; }`,
+  `.recovery-btn { margin-top: 10px; padding: 6px 14px; border-radius: 999px; border: 1px solid ${UI_COLORS.primaryBorder}; background: ${UI_COLORS.primarySoft}; color: ${UI_COLORS.primaryText}; font-size: 12px; font-weight: 600; cursor: pointer; }`,
+  `.recovery-btn:hover { background: #d2e3fc; }`,
+  `.preview { display: none; flex-direction: column; gap: 4px; padding: 8px 14px; border-top: 1px solid ${UI_COLORS.surfaceHover}; background: ${UI_COLORS.surfaceSolid}; }`,
+  `.preview.visible { display: flex; }`,
+  `.preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }`,
+  `.preview-title { font-family: ${UI_FONT_MONO}; font-size: 11px; font-weight: 600; color: ${UI_COLORS.textMuted}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }`,
+  `.preview-meta { font-size: 10.5px; color: ${UI_COLORS.textSubtle}; flex-shrink: 0; }`,
+  `.preview-lines { margin: 0; font-family: ${UI_FONT_MONO}; font-size: 10.5px; line-height: 1.5; color: ${UI_COLORS.textMuted}; white-space: pre; overflow: hidden; max-height: 72px; }`,
+  `.check-badge { margin-left: 0; }`,
 ].join('\n')
