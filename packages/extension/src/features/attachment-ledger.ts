@@ -9,9 +9,18 @@
  *
  * M41.md acceptance criterion pinned here (quoted verbatim):
  *   - "Totals accurate within ±5%." — the token column is the shared
- *     len/4 stub (`estimateTokens` for content-known items, the same
- *     ratio over bytes for host chips), so the panel total IS the
- *     composer-visible math, not a second opinion.
+ *     estimator (`estimateTokens` over content with the file-name hint for
+ *     content-known items, the len/4 ratio over bytes for host chips), so
+ *     the panel total IS the composer-visible math, not a second opinion.
+ *
+ * M42 (milestones/M42.md) upgrades the meter's knobs without changing the
+ * contract: "Budget meter UI with thresholds configurable per model
+ * assumption" lands as `warnRatio`/`calibrationFactor` options fed from
+ * settings (`context.warnRatio`, `context.calibrationFactor`), and "Worker
+ * execution for > 200 kB inputs" lands as `deferTokensOverBytes` + the
+ * pure `refineAttachmentTokens` merge the panel drives from its token
+ * Worker — deferred items render with the cheap byte estimate, then get
+ * the exact calibrated count patched in when the Worker answers.
  *
  * PURE module: no DOM calls (the chip `root` rides through untouched for
  * the panel), no chrome.*, no i18n. Sources are merged with de-dup by
@@ -48,6 +57,12 @@ export interface AttachmentItem {
   source: AttachmentSource
   bytes: number
   tokens: number
+  /**
+   * True when the count is the byte-ratio placeholder waiting for the
+   * Worker's calibrated count (M42 deferred counting); false means the
+   * number is final.
+   */
+  tokensPending: boolean
   /** True when the content is known (rename/reorder/scan-capable). */
   contentKnown: boolean
   secretStatus: AttachmentSecretStatus
@@ -63,9 +78,11 @@ export interface AttachmentTotals {
   tokens: number
   /** The context token budget the meter is drawn against. */
   tokenBudget: number
+  /** The warning threshold the meter was built with (share of budget). */
+  warnRatio: number
   /** tokens / tokenBudget (0 when the budget is 0). */
   budgetRatio: number
-  /** > BUDGET_WARN_RATIO of the budget. */
+  /** > warnRatio of the budget. */
   warn: boolean
   /** Over the budget. */
   over: boolean
@@ -76,12 +93,35 @@ export interface AttachmentLedger {
   totals: AttachmentTotals
 }
 
-/** The meter's warning threshold (>80% of the budget shows the warning). */
+/** The meter's default warning threshold (>80% of the budget shows the warning). */
 export const BUDGET_WARN_RATIO = 0.8
 
 export interface AttachmentLedgerOptions {
   tokenBudget: number
   scanMode: SecretMode
+  /**
+   * M42: warning threshold as a share of the budget (settings
+   * `context.warnRatio`); defaults to the historical 80%.
+   */
+  warnRatio?: number
+  /**
+   * M42: user calibration factor multiplied into every counted token
+   * (settings `context.calibrationFactor`, 0.5–2).
+   */
+  calibrationFactor?: number
+  /**
+   * M42: content items above this many characters skip the synchronous
+   * calibrated count (main-thread budget) and carry the byte-ratio
+   * placeholder with `tokensPending: true` until the panel's Worker answer
+   * arrives and the next render passes it via `tokenOverrides`.
+   */
+  deferTokensOverBytes?: number
+  /**
+   * M42: Worker-refined counts by item id. An override replaces the
+   * placeholder (and clears `tokensPending`); the counts are exact — the
+   * Worker runs the same calibrated engine the main thread would.
+   */
+  tokenOverrides?: ReadonlyMap<string, number>
 }
 
 /**
@@ -95,21 +135,32 @@ export function buildAttachmentLedger(
 ): AttachmentLedger {
   const chipNames = new Set(chips.map((chip) => chip.name).filter((n): n is string => !!n))
   const items: AttachmentItem[] = []
+  const factor = opts.calibrationFactor ?? 1
+  const deferOver = opts.deferTokensOverBytes ?? Number.POSITIVE_INFINITY
+  const overrides = opts.tokenOverrides ?? new Map<string, number>()
 
   for (const file of files) {
     const findings = scanContent(file.content, opts.scanMode)
+    const id = 'input:' + file.name
+    const override = overrides.get(id)
+    const deferred =
+      file.content !== null && file.content.length > deferOver && override === undefined
     items.push({
-      id: 'input:' + file.name,
+      id,
       name: file.name,
       source: 'file-input',
       bytes: file.bytes,
-      // Content-known items use the shared stub directly; byte-only items
-      // run the SAME len/4 ratio over bytes — the ±5% totals bar rides on
-      // one formula, never a second opinion.
+      // Content-known items use the calibrated estimator with the file-name
+      // hint (per-language tables); deferred big items and byte-only items
+      // run the SAME len/4 ratio over bytes as the M41 placeholder — the
+      // ±5% totals bar rides on one formula, never a second opinion.
       tokens:
-        file.content !== null
-          ? estimateTokens(file.content)
-          : Math.max(1, Math.round(file.bytes / 4)),
+        override !== undefined
+          ? override
+          : file.content !== null && !deferred
+            ? Math.max(1, Math.round(estimateTokens(file.content, file.name) * factor))
+            : Math.max(1, Math.round((file.bytes / 4) * factor)),
+      tokensPending: deferred,
       contentKnown: file.content !== null,
       secretStatus: findings === null ? 'unknown' : findings.length > 0 ? 'findings' : 'clean',
       findingsCount: findings?.length ?? 0,
@@ -135,6 +186,7 @@ export function buildAttachmentLedger(
       // The shared heuristic over the only signal a host chip exposes —
       // the name length is not content; 0 keeps the total honest.
       tokens: 0,
+      tokensPending: false,
       contentKnown: false,
       secretStatus: 'unknown',
       findingsCount: 0,
@@ -145,7 +197,7 @@ export function buildAttachmentLedger(
     chipIndex++
   }
 
-  return { items, totals: totalsFor(items, opts.tokenBudget) }
+  return { items, totals: totalsFor(items, opts.tokenBudget, opts.warnRatio ?? BUDGET_WARN_RATIO) }
 }
 
 /**
@@ -158,7 +210,11 @@ function scanContent(content: string | null, mode: SecretMode): readonly SecretF
   return decideOutboundScan(content, mode).findings
 }
 
-function totalsFor(items: readonly AttachmentItem[], tokenBudget: number): AttachmentTotals {
+function totalsFor(
+  items: readonly AttachmentItem[],
+  tokenBudget: number,
+  warnRatio: number
+): AttachmentTotals {
   let bytes = 0
   let tokens = 0
   for (const item of items) {
@@ -171,8 +227,9 @@ function totalsFor(items: readonly AttachmentItem[], tokenBudget: number): Attac
     bytes,
     tokens,
     tokenBudget,
+    warnRatio,
     budgetRatio: ratio,
-    warn: tokenBudget > 0 && ratio > BUDGET_WARN_RATIO && ratio <= 1,
+    warn: tokenBudget > 0 && ratio > warnRatio && ratio <= 1,
     over: tokenBudget > 0 && ratio > 1,
   }
 }
