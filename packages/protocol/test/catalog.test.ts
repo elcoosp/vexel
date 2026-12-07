@@ -16,6 +16,7 @@ describe('protocol/catalog — message catalogue v1', () => {
         'cache.get',
         'cache.put',
         'format.code',
+        'intake.capture',
         'fs.browse',
         'fs.forget',
         'fs.list',
