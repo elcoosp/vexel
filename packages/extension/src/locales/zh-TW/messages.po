@@ -7,15 +7,18 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-TW\n"
 
-#. placeholder {0}: 0
-#. placeholder {0}: visibleFileItems.length
-#: src/features/palette.ts:352
-#: src/features/palette.ts:1236
+#. placeholder {0}: fileItems(state).length
+#: src/features/palette/view.ts:300
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 項}}"
 
-#. placeholder {0}: s.refCount
-#: src/features/palette.ts:1051
+#. placeholder {0}: state.refs.length
+#: src/features/palette/view.ts:285
+msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
+msgstr "{0, plural, one {# 個引用 — {skillTitle}} other {# 個引用 — {skillTitle}}}"
+
+#. placeholder {0}: parts.refCount
+#: src/features/palette/view-rows.ts:48
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, other {# 個引用}}"
 
@@ -24,44 +27,64 @@ msgstr "{0, plural, other {# 個引用}}"
 msgid "{0} features degraded"
 msgstr "{0} 個功能已降級"
 
+#. placeholder {0}: parts.installs
+#: src/features/palette/view-rows.ts:50
+msgid "{0} installs"
+msgstr "{0} 次安裝"
+
+#. placeholder {0}: preview.scanCount
+#: src/features/palette/view.ts:272
+msgid "{0} possible secrets"
+msgstr "{0} 個疑似密鑰"
+
 #: src/features/code-repair.ts:975
 msgid "{count} errors"
 msgstr "{count} 個錯誤"
 
 #: src/features/palette.ts:1187
-msgid "{installsCount} installs"
-msgstr "{installsCount} 次安裝"
+#~ msgid "{installsCount} installs"
+#~ msgstr "{installsCount} 次安裝"
 
-#: src/features/palette.ts:1027
+#: src/features/palette/view.ts:297
 msgid "{localCount} local"
 msgstr "{localCount} 個本機"
 
-#: src/features/palette.ts:1026
+#: src/features/palette/view.ts:296
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} 個本機 • skills.sh 上 {remoteCount} 個"
 
 #: src/features/palette.ts:999
-msgid "{refCount, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
-msgstr "{refCount, plural, other {# 個引用 — {skillTitle}}}"
+#~ msgid "{refCount, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
+#~ msgstr "{refCount, plural, other {# 個引用 — {skillTitle}}}"
 
 #: src/features/palette.ts:1137
-msgid "{remLocal} local"
-msgstr "{remLocal} 個本機"
+#~ msgid "{remLocal} local"
+#~ msgstr "{remLocal} 個本機"
 
 #: src/features/palette.ts:1136
-msgid "{remLocal} local • {remRemote} on skills.sh"
-msgstr "{remLocal} 個本機 • skills.sh 上 {remRemote} 個"
+#~ msgid "{remLocal} local • {remRemote} on skills.sh"
+#~ msgstr "{remLocal} 個本機 • skills.sh 上 {remRemote} 個"
 
 #: src/features/palette.ts:1441
-msgid "{toastMsg} (copied)"
-msgstr "{toastMsg}（已複製）"
+#~ msgid "{toastMsg} (copied)"
+#~ msgstr "{toastMsg}（已複製）"
+
+#. placeholder {0}: preview.tokensEst
+#: src/features/palette/view.ts:274
+msgid "~{0} tok · {scan}"
+msgstr "約 {0} token · {scan}"
 
 #: src/features/palette.ts:1407
 #~ msgid "✓ \"{doneName}\" installed!"
 #~ msgstr "✓ “{doneName}” 已安裝！"
 
+#. placeholder {0}: skillNameById(skillId)
+#: src/features/palette/effects.ts:103
+msgid "✓ Skill \"{0}\" removed!"
+msgstr "✓ Skill \"{0}\" removed!"
+
 #. placeholder {0}: model.name
-#: src/features/palette.ts:1502
+#: src/features/palette/review.ts:52
 msgid "✓ Skill \"{0}\" trusted and enabled"
 msgstr "✓ 技能「{0}」已信任並啟用"
 
@@ -70,8 +93,8 @@ msgstr "✓ 技能「{0}」已信任並啟用"
 #~ msgstr "✓ 技能 “{doneName}” 已安裝！"
 
 #: src/features/palette.ts:1129
-msgid "✓ Skill \"{removedName}\" removed!"
-msgstr "✓ 技能 “{removedName}” 已移除！"
+#~ msgid "✓ Skill \"{removedName}\" removed!"
+#~ msgstr "✓ 技能 “{removedName}” 已移除！"
 
 #: src/features/code-save.ts:642
 msgid "Add a file extension first (e.g. .{suggestedExt})"
@@ -113,6 +136,10 @@ msgstr "使用 @ 附加檔案並打包整個資料夾"
 msgid "Attach redacted"
 msgstr "遮蔽後附加"
 
+#: src/features/palette/chips-view.ts:59
+msgid "Attached context"
+msgstr "已附加的上下文"
+
 #: src/features/file-upload.ts:125
 #: src/features/file-upload.ts:147
 msgid "Attached file: {fileName} ({formattedLen} chars)"
@@ -130,7 +157,7 @@ msgstr "自動 ({code})"
 msgid "Auto-format repaired code"
 msgstr "自動格式化修復的程式碼"
 
-#: src/features/palette.ts:1180
+#: src/features/palette/view-rows.ts:184
 msgid "Available on skills.sh"
 msgstr "可在 skills.sh 取得"
 
@@ -138,7 +165,7 @@ msgstr "可在 skills.sh 取得"
 msgid "Back"
 msgstr "返回"
 
-#: src/features/palette.ts:305
+#: src/features/palette/view.ts:114
 msgid "Back to skills"
 msgstr "返回技能"
 
@@ -175,7 +202,7 @@ msgstr "無法連接橋接 — 請先啟動再試"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "橋接版本：{bridgeRoot}"
 
-#: src/features/palette.ts:1373
+#: src/features/palette/view-rows.ts:184
 msgid "Browse"
 msgstr "瀏覽"
 
@@ -223,7 +250,7 @@ msgstr "檢查語法"
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "已將整潔對話複製到剪貼簿（{kb} KB）"
 
-#: src/features/palette.ts:1352
+#: src/features/palette/view-rows.ts:190
 msgid "Clear"
 msgstr "清除"
 
@@ -244,7 +271,7 @@ msgstr "清除已快取的對話"
 msgid "Clear everything"
 msgstr "全部清除"
 
-#: src/features/palette.ts:323
+#: src/features/palette/view.ts:132
 msgid "Clear search"
 msgstr "清除搜尋"
 
@@ -258,7 +285,7 @@ msgstr "已清除 {0} 個儲存條目"
 msgid "Cleared ✓"
 msgstr "已清除 ✓"
 
-#: src/features/palette.ts:1083
+#: src/features/palette/view-rows.ts:71
 msgid "Click again to delete permanently"
 msgstr "再次點擊以永久刪除"
 
@@ -280,13 +307,13 @@ msgstr "程式碼修復"
 msgid "Command palette"
 msgstr "命令面板"
 
-#: src/features/palette.ts:1089
+#: src/features/palette/view-rows.ts:78
 msgid "Confirm?"
 msgstr "確認？"
 
 #: src/features/palette.ts:732
-msgid "Connect a local project folder to browse, pack & save files—zero server required."
-msgstr "連接本機專案資料夾以瀏覽、打包和儲存檔案——無需啟動伺服器。"
+#~ msgid "Connect a local project folder to browse, pack & save files—zero server required."
+#~ msgstr "連接本機專案資料夾以瀏覽、打包和儲存檔案——無需啟動伺服器。"
 
 #: src/fs-host/main.ts:272
 msgid "Connect a project folder"
@@ -301,12 +328,11 @@ msgid "Connect any local folder directly in Chrome—no terminal or background s
 msgstr "直接在 Chrome 中連接任意本機資料夾——無需終端機或後台服務。打包程式碼庫或將 AI 程式碼區塊直接寫入磁碟。"
 
 #. placeholder {0}: h.name
-#: src/features/palette.ts:759
+#: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
 msgstr "已連接資料夾：{0}"
 
 #: src/features/onboarding.ts:245
-#: src/features/palette.ts:624
 msgid "Connected folder: {folderName}"
 msgstr "已連接資料夾：{folderName}"
 
@@ -340,7 +366,6 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "對話已匯出（{kb} KB）"
 
 #: src/features/code-highlight.ts:587
-#: src/features/palette.ts:285
 #: src/popup.ts:495
 msgid "Copied"
 msgstr "已複製"
@@ -364,13 +389,13 @@ msgstr "已複製（語法未驗證，第 {errLine} 行）"
 
 #: src/features/code-highlight.ts:584
 #: src/features/code-highlight.ts:589
-#: src/features/palette.ts:275
+#: src/features/palette/view.ts:84
 #: src/popup.ts:251
 #: src/popup.ts:497
 msgid "Copy"
 msgstr "複製"
 
-#: src/features/palette.ts:272
+#: src/features/palette/view.ts:84
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "複製整潔的 Markdown 對話到剪貼簿"
 
@@ -378,10 +403,10 @@ msgstr "複製整潔的 Markdown 對話到剪貼簿"
 msgid "Copy diagnostics"
 msgstr "複製診斷資訊"
 
-#: src/features/palette.ts:1546
-#: src/features/palette.ts:1623
-#: src/features/palette.ts:1662
-#: src/features/palette.ts:1670
+#: src/features/palette/effects.ts:197
+#: src/features/palette/effects.ts:202
+#: src/features/palette/effects.ts:214
+#: src/features/palette/effects.ts:238
 msgid "Could not load skill content"
 msgstr "無法載入技能內容"
 
@@ -397,7 +422,7 @@ msgstr "設計務實、可擴展的系統架構，明確技術權衡與資料流
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
 msgstr "下載修復除錯包（中繼資料 + 修復前後 HTML）"
 
-#: src/features/palette.ts:1239
+#: src/features/palette/view-rows.ts:308
 msgid "Empty folder or no matching files."
 msgstr "空資料夾或無匹配檔案。"
 
@@ -409,7 +434,7 @@ msgstr "每個操作都在你需要的那一毫秒之前保持隱形，絕不打
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一項可調行為，一鍵即可還原預設。"
 
-#: src/features/palette.ts:188
+#: src/features/palette/view.ts:85
 msgid "Export .md"
 msgstr "匯出 .md"
 
@@ -428,8 +453,8 @@ msgid "Export settings"
 msgstr "匯出設定"
 
 #: src/features/palette.ts:1883
-msgid "Exported"
-msgstr "已匯出"
+#~ msgid "Exported"
+#~ msgstr "已匯出"
 
 #: src/features/code-save.ts:611
 #: src/features/code-save.ts:684
@@ -442,18 +467,22 @@ msgid "Features"
 msgstr "功能"
 
 #: src/features/palette.ts:1569
-msgid "Fetching {instName} ({instRepo})..."
-msgstr "正在取得 {instName}（{instRepo}）…"
+#~ msgid "Fetching {instName} ({instRepo})..."
+#~ msgstr "正在取得 {instName}（{instRepo}）…"
 
 #: src/features/palette.ts:1565
-msgid "Fetching {instName} (pinned commit)..."
-msgstr "正在取得 {instName}（已固定提交）…"
+#~ msgid "Fetching {instName} (pinned commit)..."
+#~ msgstr "正在取得 {instName}（已固定提交）…"
+
+#: src/features/palette/effects.ts:112
+msgid "Fetching {name} ({repo})..."
+msgstr "正在擷取 {name}（{repo}）…"
 
 #: src/features/code-save.ts:547
 msgid "File exists — review the diff, then overwrite:"
 msgstr "檔案已存在 — 請核對差異後再覆蓋："
 
-#: src/features/palette.ts:178
+#: src/features/palette/view.ts:80
 #: src/popup.ts:257
 msgid "Files"
 msgstr "檔案"
@@ -463,11 +492,15 @@ msgstr "檔案"
 msgid "Files ({0})"
 msgstr "檔案（{0}）"
 
-#: src/features/palette.ts:822
+#: src/features/palette/view.ts:189
+msgid "Filter references..."
+msgstr "篩選引用…"
+
+#: src/features/palette/view.ts:192
 msgid "Filter skills..."
 msgstr "篩選技能..."
 
-#: src/features/palette.ts:826
+#: src/features/palette/view.ts:191
 msgid "Filter this folder or search files..."
 msgstr "篩選此資料夾或搜尋檔案..."
 
@@ -477,7 +510,6 @@ msgid "First-run onboarding"
 msgstr "首次使用引導"
 
 #: src/features/code-save.ts:382
-#: src/features/palette.ts:768
 msgid "Folder"
 msgstr "資料夾"
 
@@ -514,7 +546,7 @@ msgstr "懸停任意程式碼區塊即可寫入本機"
 msgid "Import settings"
 msgstr "匯入設定"
 
-#: src/features/palette.ts:1382
+#: src/features/palette/view-rows.ts:55
 msgid "Inject staged + unstaged repository changes"
 msgstr "注入暫存區與未暫存的儲存庫變更"
 
@@ -526,17 +558,16 @@ msgstr "輸入"
 msgid "Insert prompt skill"
 msgstr "插入提示詞技能"
 
-#: src/features/palette.ts:1217
+#: src/features/palette/view-rows.ts:100
 msgid "Install"
 msgstr "安裝"
 
-#: src/features/palette.ts:1581
-#: src/features/palette.ts:1582
+#: src/features/palette/effects.ts:121
+#: src/features/palette/effects.ts:122
 msgid "install error"
 msgstr "安裝錯誤"
 
-#: src/features/palette.ts:1583
-#: src/features/palette.ts:1584
+#: src/features/palette/effects.ts:123
 msgid "Install failed: {errMsg}"
 msgstr "安裝失敗：{errMsg}"
 
@@ -553,7 +584,7 @@ msgstr "安裝失敗：{errMsg}"
 msgid "Instant preview cache"
 msgstr "即時預覽快取"
 
-#: src/features/palette.ts:197
+#: src/features/palette/view.ts:89
 msgid "Interactive welcome tour & local folder setup"
 msgstr "互動式歡迎導覽與本機資料夾設定"
 
@@ -600,16 +631,15 @@ msgstr "舊權杖已配對 — 請重新配對以升級"
 msgid "line {0}:{1}"
 msgstr "第 {0} 行第 {1} 列"
 
-#: src/features/palette.ts:827
+#: src/features/palette/view-rows.ts:304
 msgid "Loading files..."
 msgstr "正在載入檔案..."
 
-#: src/features/palette.ts:695
-#: src/features/palette.ts:1036
+#: src/features/palette/view-rows.ts:304
 msgid "Loading skills..."
 msgstr "正在載入技能..."
 
-#: src/features/palette.ts:1212
+#: src/features/palette/view-rows.ts:97
 msgid "Loading..."
 msgstr "載入中..."
 
@@ -618,16 +648,20 @@ msgid "Local Bridge Connected"
 msgstr "已連接本機橋接器"
 
 #: src/features/palette.ts:700
-msgid "Local bridge unreachable (127.0.0.1:49152)"
-msgstr "無法連接本機橋接服務 (127.0.0.1:49152)"
+#~ msgid "Local bridge unreachable (127.0.0.1:49152)"
+#~ msgstr "無法連接本機橋接服務 (127.0.0.1:49152)"
 
 #: src/popup.ts:239
 msgid "Local Folder Connected"
 msgstr "已連接本機資料夾"
 
-#: src/features/palette.ts:354
+#: src/features/palette/view.ts:162
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "導航：方向鍵 | 插入：Enter | 上層目錄：左方向鍵"
+
+#: src/features/palette/view.ts:161
+msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
+msgstr "導覽：方向鍵 | 選取：空格 | 附加：Enter | 打包：Shift+Enter"
 
 #: src/features/secrets-dialog.ts:147
 msgid "Never for this file"
@@ -654,15 +688,15 @@ msgstr "無變更"
 msgid "No conversation turns found"
 msgstr "未找到對話輪次"
 
-#: src/features/palette.ts:1693
+#: src/features/palette/effects.ts:322
 msgid "No git repository found here"
 msgstr "此處未找到 Git 儲存庫"
 
-#: src/features/palette.ts:1004
+#: src/features/palette/view-rows.ts:316
 msgid "No matching references."
 msgstr "沒有匹配的引用。"
 
-#: src/features/palette.ts:1042
+#: src/features/palette/view-rows.ts:312
 msgid "No matching skills."
 msgstr "沒有匹配的技能。"
 
@@ -671,6 +705,10 @@ msgstr "沒有匹配的技能。"
 #: src/popup.ts:95
 msgid "No notifications yet"
 msgstr "尚無通知"
+
+#: src/features/palette/view.ts:273
+msgid "No secrets detected"
+msgstr "未偵測到密鑰"
 
 #: src/features/notify.ts:277
 #: src/features/notify.ts:283
@@ -686,7 +724,7 @@ msgstr "通知"
 msgid "Open Google AI Mode"
 msgstr "開啟 Google AI 模式"
 
-#: src/features/palette.ts:741
+#: src/features/palette/view-rows.ts:298
 msgid "Open Local Folder"
 msgstr "開啟本機資料夾"
 
@@ -701,29 +739,33 @@ msgstr "最佳化慢 SQL 查詢、複合索引與執行計畫。"
 msgid "Overwrite"
 msgstr "覆蓋"
 
-#: src/features/palette.ts:1268
+#: src/features/palette/view-rows.ts:114
 msgid "Pack"
 msgstr "打包"
 
-#: src/features/palette.ts:1311
+#: src/features/palette/effects.ts:295
 msgid "Packed"
 msgstr "已打包"
 
-#: src/features/palette.ts:1697
+#: src/features/palette/effects.ts:326
 msgid "Packed Git diff (~"
 msgstr "已打包 Git diff（~"
 
-#: src/features/palette.ts:1280
+#: src/features/palette/effects.ts:281
 msgid "Packing {dirName}/..."
 msgstr "正在打包 {dirName}/..."
 
-#: src/features/palette.ts:1687
+#: src/features/palette/effects.ts:314
 msgid "Packing Git diff..."
 msgstr "正在打包 Git diff..."
 
 #: src/popup.ts:524
 msgid "Pair"
 msgstr "配對"
+
+#: src/features/palette/view-rows.ts:295
+msgid "Pair bridge"
+msgstr "配對橋接"
 
 #: src/popup.ts:520
 msgid "Paired ✓"
@@ -762,7 +804,7 @@ msgstr "偵測到疑似機密資訊"
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:204
-#: src/features/palette.ts:261
+#: src/features/palette/outbound-guard.ts:62
 msgid "Possible secrets detected: {0}"
 msgstr "偵測到疑似機密資訊：{0}"
 
@@ -775,10 +817,10 @@ msgid "Privacy"
 msgstr "隱私"
 
 #: src/features/palette.ts:1071
-msgid "quarantine"
-msgstr "隔離"
+#~ msgid "quarantine"
+#~ msgstr "隔離"
 
-#: src/features/palette.ts:1074
+#: src/features/palette/view-rows.ts:156
 msgid "Quarantined — select to review"
 msgstr "已隔離 — 選取以審查"
 
@@ -803,42 +845,48 @@ msgstr "最近檔案快取"
 msgid "Recent:"
 msgstr "最近："
 
-#: src/features/palette.ts:1348
+#: src/features/palette/view-rows.ts:184
 msgid "Recently Used"
 msgstr "最近使用"
 
-#: src/features/palette.ts:1265
+#: src/features/palette/view-rows.ts:113
 msgid "Recursively pack non-gitignored files into context"
 msgstr "遞迴打包未被 gitignore 忽略的檔案到上下文"
 
+#. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette.ts:1431
-#~ msgid "Reference \"{0}\" added"
-#~ msgstr "已新增引用 “{0}”"
+#: src/features/palette/effects.ts:84
+#: src/features/palette/effects.ts:242
+msgid "Reference \"{0}\" added"
+msgstr "已新增引用 “{0}”"
 
 #: src/features/palette.ts:1517
-msgid "Reference \"{relPath}\" added"
-msgstr "已新增引用 “{relPath}”"
+#~ msgid "Reference \"{relPath}\" added"
+#~ msgstr "已新增引用 “{relPath}”"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "拒絕並移除"
 
-#: src/features/palette.ts:1122
-#: src/features/palette.ts:1123
+#. placeholder {0}: chip.label
+#: src/features/palette/chips-view.ts:70
+msgid "Remove {0} from attached context"
+msgstr "從已附加的上下文中移除 {0}"
+
+#: src/features/palette/effects.ts:98
+#: src/features/palette/effects.ts:99
 msgid "remove error"
 msgstr "移除錯誤"
 
-#: src/features/palette.ts:1124
-#: src/features/palette.ts:1125
+#: src/features/palette/effects.ts:100
 msgid "Remove failed: {errMsg}"
 msgstr "移除失敗：{errMsg}"
 
 #: src/features/palette.ts:1113
-msgid "Removing {removingName}..."
-msgstr "正在移除 {removingName}..."
+#~ msgid "Removing {removingName}..."
+#~ msgstr "正在移除 {removingName}..."
 
-#: src/features/palette.ts:1087
+#: src/features/palette/view-rows.ts:76
 msgid "Removing..."
 msgstr "正在移除..."
 
@@ -877,6 +925,7 @@ msgid "Respect ignore rules"
 msgstr "遵循忽略規則"
 
 #: src/features/file-upload.ts:189
+#: src/features/palette/view-rows.ts:294
 msgid "Retry"
 msgstr "重試"
 
@@ -884,7 +933,7 @@ msgstr "重試"
 msgid "Reverted {relPath}"
 msgstr "已還原 {relPath}"
 
-#: src/features/palette.ts:1498
+#: src/features/palette/review.ts:46
 msgid "Review failed"
 msgstr "審查失敗"
 
@@ -955,7 +1004,7 @@ msgstr "已儲存到本機：{relPath}（{localBytes} B）"
 msgid "Saving..."
 msgstr "正在儲存..."
 
-#: src/features/palette.ts:317
+#: src/features/palette/view.ts:126
 msgid "Search a skill or file..."
 msgstr "搜尋技能或檔案..."
 
@@ -963,13 +1012,13 @@ msgstr "搜尋技能或檔案..."
 msgid "Search settings"
 msgstr "搜尋設定"
 
-#: src/features/palette.ts:1177
+#: src/features/palette/view-rows.ts:178
 msgid "Searching skills.sh..."
 msgstr "正在搜尋 skills.sh..."
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:174
-#: src/features/palette.ts:254
+#: src/features/palette/outbound-guard.ts:55
 msgid "Send blocked — possible secrets: {0}"
 msgstr "傳送已封鎖 — 疑似機密資訊：{0}"
 
@@ -989,31 +1038,46 @@ msgstr "設定已匯入"
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "在不改變行為的前提下，將複雜函式重構為整潔、道地且易於測試的模組。"
 
+#. placeholder {0}: label.name
+#. placeholder {0}: skillNameById(effect.skillId)
+#: src/features/palette/effects.ts:83
+#: src/features/palette/effects.ts:205
+msgid "Skill \"{0}\" added"
+msgstr "Skill \"{0}\" added"
+
 #. placeholder {0}: remote.name
 #: src/features/palette.ts:1587
-msgid "Skill \"{0}\" installed"
-msgstr "技能 "{0}" 已安裝"
+#~ msgid "Skill \"{0}\" installed"
+#~ msgstr "技能 \"{0}\" 已安裝"
 
 #. placeholder {0}: model.name
-#: src/features/palette.ts:1504
+#: src/features/palette/review.ts:53
 msgid "Skill \"{0}\" rejected and moved to trash"
 msgstr "技能「{0}」已拒絕並移入回收桶"
 
 #: src/features/palette.ts:1649
 #: src/features/palette.ts:1675
-msgid "Skill \"{addedSkill}\" added"
-msgstr "已插入技能 “{addedSkill}”"
+#~ msgid "Skill \"{addedSkill}\" added"
+#~ msgstr "已插入技能 “{addedSkill}”"
 
 #: src/features/palette.ts:1594
-msgid "Skill \"{doneName}\" installed — review it to enable"
-msgstr "技能「{doneName}」已安裝 — 審查後啟用"
+#~ msgid "Skill \"{doneName}\" installed — review it to enable"
+#~ msgstr "技能「{doneName}」已安裝 — 審查後啟用"
 
-#: src/features/palette.ts:1489
+#: src/features/palette/effects.ts:126
+msgid "Skill \"{name}\" installed"
+msgstr "Skill \"{name}\" installed"
+
+#: src/features/palette/effects.ts:127
+msgid "Skill \"{name}\" installed — review it to enable"
+msgstr "Skill \"{name}\" installed — review it to enable"
+
+#: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
 msgstr "技能已更新 — 重新審查前保持隔離"
 
-#: src/features/palette.ts:175
-#: src/features/palette.ts:308
+#: src/features/palette/view.ts:77
+#: src/features/palette/view.ts:117
 #: src/popup.ts:255
 msgid "Skills"
 msgstr "技能"
@@ -1025,6 +1089,10 @@ msgstr "跳過"
 #: src/features/thread-tools.ts:446
 msgid "Skip turn navigation"
 msgstr "跳過回合導航"
+
+#: src/features/palette/view-rows.ts:290
+msgid "Something went wrong"
+msgstr "Something went wrong"
 
 #: src/popup.ts:262
 msgid "Star on GitHub"
@@ -1050,7 +1118,7 @@ msgstr "第 3 步，共 3 步 · 流暢與速度"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "儲存不可用 — 未清除任何內容"
 
-#: src/features/palette.ts:604
+#: src/features/palette/view-rows.ts:229
 msgid "Switch folder"
 msgstr "切換資料夾"
 
@@ -1115,13 +1183,18 @@ msgstr "在 Google AI 模式中輸入 @ 選擇本機資料夾，或啟動可選�
 msgid "Type / anywhere to summon reusable skills"
 msgstr "在任意位置輸入 / 即可呼叫可複用技能"
 
-#: src/features/palette.ts:1302
+#: src/features/palette/effects.ts:289
 msgid "Unable to pack folder"
 msgstr "無法打包資料夾"
 
+#. placeholder {0}: effect.entry.relPath
+#: src/features/palette/effects.ts:264
+msgid "Unable to read {0}"
+msgstr "Unable to read {0}"
+
 #: src/features/palette.ts:1733
-msgid "Unable to read {failedPath}"
-msgstr "無法讀取 {failedPath}"
+#~ msgid "Unable to read {failedPath}"
+#~ msgstr "無法讀取 {failedPath}"
 
 #: src/features/code-save.ts:706
 msgid "Undo"
@@ -1131,7 +1204,7 @@ msgstr "復原"
 msgid "Undo failed"
 msgstr "還原失敗"
 
-#: src/features/palette.ts:1083
+#: src/features/palette/view-rows.ts:72
 msgid "Uninstall skill"
 msgstr "解除安裝技能"
 
@@ -1144,7 +1217,7 @@ msgstr "更新差異（固定 → 最新）"
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — 連接資料夾"
 
-#: src/features/palette.ts:129
+#: src/features/palette/dock.ts:43
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — 技能 (/) 與檔案 (@)"
 
@@ -1192,8 +1265,8 @@ msgid "Wrong pairing code — check the bridge window"
 msgstr "配對碼錯誤 — 請檢查橋接視窗"
 
 #: src/features/palette.ts:765
-msgid "Zero-server mode"
-msgstr "無伺服器模式"
+#~ msgid "Zero-server mode"
+#~ msgstr "無伺服器模式"
 
 #: src/popup.ts:244
 msgid "Zero-Server Mode Ready"
