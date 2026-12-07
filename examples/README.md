@@ -143,3 +143,5 @@ node examples/protocol-rpc.mts
   host-chip sources merged with de-dup, per-item size/tokens/secret status
   (the M18 engine), the budget meter (warn >80%, over >100%), and the
   bounded reorder algebra that can never drop a file.
+- `token-estimate.mts` — M42: the calibrated token estimator (families, hints, incremental streaming).
+- `context-engine.mts` — M43: the shared context planner (ignores, ordering, budgets, reasons).
