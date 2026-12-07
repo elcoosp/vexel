@@ -28,6 +28,8 @@
 
 import { compileGitignore, type GitignoreMatcher } from './ignore.ts'
 import { ALLOWED_CODE_EXT, BINARY_EXT, DEFAULT_IGNORED_DIRS, LOCKFILES } from './ignore.ts'
+import { formatFileAttachment, type ContextFormat } from './context-format.ts'
+import { fence } from './fence.ts'
 import { redactSecrets, scanSecrets, type SecretMode } from './secrets.ts'
 import { estimateTokens } from './tokens.ts'
 
@@ -59,6 +61,10 @@ export interface ContextPlanInput {
   defaultTruncation?: 'head' | 'tail' | 'signatures'
   /** Display label for the document header. */
   label?: string
+  /** M47 attachment format for the file blocks (default `markdown`). */
+  format?: ContextFormat
+  /** M47 gutter option rendered through the format module (default false). */
+  lineNumbers?: boolean
 }
 
 export interface ContextIo {
@@ -227,9 +233,10 @@ function isJunkPath(rel: string): boolean {
   )
 }
 
-function fenceBlock(content: string, lang: string): string {
-  const run = '`'.repeat(4)
-  return run + lang + '\n' + content + '\n' + run
+function fenceTextBlock(content: string): string {
+  // M47: the collision-safe core fence() replaced the fixed 4-backtick
+  // block (BUG-13); the file blocks below ride the format module.
+  return fence(content, 'text')
 }
 
 function signatureSlice(content: string, keepChars: number): string {
@@ -471,7 +478,7 @@ export async function planContext(
     '> ' + kept + ' file(s) packed (~' + totalTokens + ' tokens, budget ' + plan.budgetTokens + ')',
     '',
     '#### Included Files (' + String(order.length) + ' ranked, ' + String(kept) + ' inlined)',
-    fenceBlock(
+    fenceTextBlock(
       included
         .map(
           (f) =>
@@ -480,13 +487,20 @@ export async function planContext(
             f.reason +
             (f.truncation !== 'none' ? ' (' + f.truncation + ')' : '')
         )
-        .join('\n') || '(empty)',
-      'text'
+        .join('\n') || '(empty)'
     ),
     '',
   ]
+  // M47: file blocks render through the format module — collision-safe
+  // markdown fences (BUG-13) plus the xml/plain/lineNumbers overrides.
+  const format: ContextFormat = plan.format ?? 'markdown'
+  const lineNumbers = plan.lineNumbers === true
   for (const f of included) {
-    sections.push('#### File: ' + f.relPath, fenceBlock(f.content.trim(), langOf(f.relPath)), '')
+    const attachment = formatFileAttachment(
+      { relPath: f.relPath, lang: langOf(f.relPath), content: f.content.trim() },
+      { format, lineNumbers }
+    )
+    sections.push(attachment.content, '')
   }
   if (truncated.length > 0) {
     sections.push(
