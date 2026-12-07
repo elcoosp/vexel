@@ -7,15 +7,18 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-CN\n"
 
-#. placeholder {0}: 0
-#. placeholder {0}: visibleFileItems.length
-#: src/features/palette.ts:352
-#: src/features/palette.ts:1236
+#. placeholder {0}: fileItems(state).length
+#: src/features/palette/view.ts:300
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 项}}"
 
-#. placeholder {0}: s.refCount
-#: src/features/palette.ts:1051
+#. placeholder {0}: state.refs.length
+#: src/features/palette/view.ts:285
+msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
+msgstr "{0, plural, one {# 个引用 — {skillTitle}} other {# 个引用 — {skillTitle}}}"
+
+#. placeholder {0}: parts.refCount
+#: src/features/palette/view-rows.ts:48
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, other {# 个引用}}"
 
@@ -24,44 +27,64 @@ msgstr "{0, plural, other {# 个引用}}"
 msgid "{0} features degraded"
 msgstr "{0} 个功能已降级"
 
+#. placeholder {0}: parts.installs
+#: src/features/palette/view-rows.ts:50
+msgid "{0} installs"
+msgstr "{0} 次安装"
+
+#. placeholder {0}: preview.scanCount
+#: src/features/palette/view.ts:272
+msgid "{0} possible secrets"
+msgstr "{0} 个疑似密钥"
+
 #: src/features/code-repair.ts:975
 msgid "{count} errors"
 msgstr "{count} 个错误"
 
 #: src/features/palette.ts:1187
-msgid "{installsCount} installs"
-msgstr "{installsCount} 次安装"
+#~ msgid "{installsCount} installs"
+#~ msgstr "{installsCount} 次安装"
 
-#: src/features/palette.ts:1027
+#: src/features/palette/view.ts:297
 msgid "{localCount} local"
 msgstr "{localCount} 个本地"
 
-#: src/features/palette.ts:1026
+#: src/features/palette/view.ts:296
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} 个本地 • skills.sh 上 {remoteCount} 个"
 
 #: src/features/palette.ts:999
-msgid "{refCount, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
-msgstr "{refCount, plural, other {# 个引用 — {skillTitle}}}"
+#~ msgid "{refCount, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
+#~ msgstr "{refCount, plural, other {# 个引用 — {skillTitle}}}"
 
 #: src/features/palette.ts:1137
-msgid "{remLocal} local"
-msgstr "{remLocal} 个本地"
+#~ msgid "{remLocal} local"
+#~ msgstr "{remLocal} 个本地"
 
 #: src/features/palette.ts:1136
-msgid "{remLocal} local • {remRemote} on skills.sh"
-msgstr "{remLocal} 个本地 • skills.sh 上 {remRemote} 个"
+#~ msgid "{remLocal} local • {remRemote} on skills.sh"
+#~ msgstr "{remLocal} 个本地 • skills.sh 上 {remRemote} 个"
 
 #: src/features/palette.ts:1441
-msgid "{toastMsg} (copied)"
-msgstr "{toastMsg}（已复制）"
+#~ msgid "{toastMsg} (copied)"
+#~ msgstr "{toastMsg}（已复制）"
+
+#. placeholder {0}: preview.tokensEst
+#: src/features/palette/view.ts:274
+msgid "~{0} tok · {scan}"
+msgstr "约 {0} token · {scan}"
 
 #: src/features/palette.ts:1407
 #~ msgid "✓ \"{doneName}\" installed!"
 #~ msgstr "✓ “{doneName}” 已安装！"
 
+#. placeholder {0}: skillNameById(skillId)
+#: src/features/palette/effects.ts:103
+msgid "✓ Skill \"{0}\" removed!"
+msgstr "✓ Skill \"{0}\" removed!"
+
 #. placeholder {0}: model.name
-#: src/features/palette.ts:1502
+#: src/features/palette/review.ts:52
 msgid "✓ Skill \"{0}\" trusted and enabled"
 msgstr "✓ 技能\"{0}\"已信任并启用"
 
@@ -70,8 +93,8 @@ msgstr "✓ 技能\"{0}\"已信任并启用"
 #~ msgstr "✓ 技能 “{doneName}” 已安装！"
 
 #: src/features/palette.ts:1129
-msgid "✓ Skill \"{removedName}\" removed!"
-msgstr "✓ 技能 “{removedName}” 已移除！"
+#~ msgid "✓ Skill \"{removedName}\" removed!"
+#~ msgstr "✓ 技能 “{removedName}” 已移除！"
 
 #: src/features/code-save.ts:642
 msgid "Add a file extension first (e.g. .{suggestedExt})"
@@ -113,6 +136,10 @@ msgstr "使用 @ 附加文件并打包整个文件夹"
 msgid "Attach redacted"
 msgstr "脱敏后附加"
 
+#: src/features/palette/chips-view.ts:59
+msgid "Attached context"
+msgstr "已附加的上下文"
+
 #: src/features/file-upload.ts:125
 #: src/features/file-upload.ts:147
 msgid "Attached file: {fileName} ({formattedLen} chars)"
@@ -130,7 +157,7 @@ msgstr "自动 ({code})"
 msgid "Auto-format repaired code"
 msgstr "自动格式化修复的代码"
 
-#: src/features/palette.ts:1180
+#: src/features/palette/view-rows.ts:184
 msgid "Available on skills.sh"
 msgstr "可在 skills.sh 获取"
 
@@ -138,7 +165,7 @@ msgstr "可在 skills.sh 获取"
 msgid "Back"
 msgstr "返回"
 
-#: src/features/palette.ts:305
+#: src/features/palette/view.ts:114
 msgid "Back to skills"
 msgstr "返回技能"
 
@@ -175,7 +202,7 @@ msgstr "无法连接桥接 — 请先启动再试"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "桥接版本：{bridgeRoot}"
 
-#: src/features/palette.ts:1373
+#: src/features/palette/view-rows.ts:184
 msgid "Browse"
 msgstr "浏览"
 
@@ -223,7 +250,7 @@ msgstr "检查语法"
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "已将整洁对话复制到剪贴板（{kb} KB）"
 
-#: src/features/palette.ts:1352
+#: src/features/palette/view-rows.ts:190
 msgid "Clear"
 msgstr "清除"
 
@@ -244,7 +271,7 @@ msgstr "清除已缓存的对话"
 msgid "Clear everything"
 msgstr "全部清除"
 
-#: src/features/palette.ts:323
+#: src/features/palette/view.ts:132
 msgid "Clear search"
 msgstr "清除搜索"
 
@@ -258,7 +285,7 @@ msgstr "已清除 {0} 个存储条目"
 msgid "Cleared ✓"
 msgstr "已清除 ✓"
 
-#: src/features/palette.ts:1083
+#: src/features/palette/view-rows.ts:71
 msgid "Click again to delete permanently"
 msgstr "再次点击以永久删除"
 
@@ -280,13 +307,13 @@ msgstr "代码修复"
 msgid "Command palette"
 msgstr "命令面板"
 
-#: src/features/palette.ts:1089
+#: src/features/palette/view-rows.ts:78
 msgid "Confirm?"
 msgstr "确认？"
 
 #: src/features/palette.ts:732
-msgid "Connect a local project folder to browse, pack & save files—zero server required."
-msgstr "连接本地项目文件夹以浏览、打包和保存文件——无需启动服务器。"
+#~ msgid "Connect a local project folder to browse, pack & save files—zero server required."
+#~ msgstr "连接本地项目文件夹以浏览、打包和保存文件——无需启动服务器。"
 
 #: src/fs-host/main.ts:272
 msgid "Connect a project folder"
@@ -301,12 +328,11 @@ msgid "Connect any local folder directly in Chrome—no terminal or background s
 msgstr "直接在 Chrome 中连接任意本地文件夹——无需终端或后台服务。打包代码库或将 AI 代码块直接写入磁盘。"
 
 #. placeholder {0}: h.name
-#: src/features/palette.ts:759
+#: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
 msgstr "已连接文件夹：{0}"
 
 #: src/features/onboarding.ts:245
-#: src/features/palette.ts:624
 msgid "Connected folder: {folderName}"
 msgstr "已连接文件夹：{folderName}"
 
@@ -340,7 +366,6 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "对话已导出（{kb} KB）"
 
 #: src/features/code-highlight.ts:587
-#: src/features/palette.ts:285
 #: src/popup.ts:495
 msgid "Copied"
 msgstr "已复制"
@@ -364,13 +389,13 @@ msgstr "已复制（语法未验证，第 {errLine} 行）"
 
 #: src/features/code-highlight.ts:584
 #: src/features/code-highlight.ts:589
-#: src/features/palette.ts:275
+#: src/features/palette/view.ts:84
 #: src/popup.ts:251
 #: src/popup.ts:497
 msgid "Copy"
 msgstr "复制"
 
-#: src/features/palette.ts:272
+#: src/features/palette/view.ts:84
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "复制整洁的 Markdown 对话到剪贴板"
 
@@ -378,10 +403,10 @@ msgstr "复制整洁的 Markdown 对话到剪贴板"
 msgid "Copy diagnostics"
 msgstr "复制诊断信息"
 
-#: src/features/palette.ts:1546
-#: src/features/palette.ts:1623
-#: src/features/palette.ts:1662
-#: src/features/palette.ts:1670
+#: src/features/palette/effects.ts:197
+#: src/features/palette/effects.ts:202
+#: src/features/palette/effects.ts:214
+#: src/features/palette/effects.ts:238
 msgid "Could not load skill content"
 msgstr "无法加载技能内容"
 
@@ -397,7 +422,7 @@ msgstr "设计务实、可扩展的系统架构，明确技术权衡与数据流
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
 msgstr "下载修复调试包（元数据 + 修复前后 HTML）"
 
-#: src/features/palette.ts:1239
+#: src/features/palette/view-rows.ts:308
 msgid "Empty folder or no matching files."
 msgstr "空文件夹或无匹配文件。"
 
@@ -409,7 +434,7 @@ msgstr "每个操作都在你需要的那一毫秒之前保持隐身，绝不打
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一项可调行为，一键即可恢复默认。"
 
-#: src/features/palette.ts:188
+#: src/features/palette/view.ts:85
 msgid "Export .md"
 msgstr "导出 .md"
 
@@ -428,8 +453,8 @@ msgid "Export settings"
 msgstr "导出设置"
 
 #: src/features/palette.ts:1883
-msgid "Exported"
-msgstr "已导出"
+#~ msgid "Exported"
+#~ msgstr "已导出"
 
 #: src/features/code-save.ts:611
 #: src/features/code-save.ts:684
@@ -442,18 +467,22 @@ msgid "Features"
 msgstr "功能"
 
 #: src/features/palette.ts:1569
-msgid "Fetching {instName} ({instRepo})..."
-msgstr "正在获取 {instName}（{instRepo}）…"
+#~ msgid "Fetching {instName} ({instRepo})..."
+#~ msgstr "正在获取 {instName}（{instRepo}）…"
 
 #: src/features/palette.ts:1565
-msgid "Fetching {instName} (pinned commit)..."
-msgstr "正在获取 {instName}（已固定提交）…"
+#~ msgid "Fetching {instName} (pinned commit)..."
+#~ msgstr "正在获取 {instName}（已固定提交）…"
+
+#: src/features/palette/effects.ts:112
+msgid "Fetching {name} ({repo})..."
+msgstr "正在获取 {name}（{repo}）…"
 
 #: src/features/code-save.ts:547
 msgid "File exists — review the diff, then overwrite:"
 msgstr "文件已存在 — 请核对差异后再覆盖："
 
-#: src/features/palette.ts:178
+#: src/features/palette/view.ts:80
 #: src/popup.ts:257
 msgid "Files"
 msgstr "文件"
@@ -463,11 +492,15 @@ msgstr "文件"
 msgid "Files ({0})"
 msgstr "文件（{0}）"
 
-#: src/features/palette.ts:822
+#: src/features/palette/view.ts:189
+msgid "Filter references..."
+msgstr "筛选引用…"
+
+#: src/features/palette/view.ts:192
 msgid "Filter skills..."
 msgstr "筛选技能..."
 
-#: src/features/palette.ts:826
+#: src/features/palette/view.ts:191
 msgid "Filter this folder or search files..."
 msgstr "筛选此文件夹或搜索文件..."
 
@@ -477,7 +510,6 @@ msgid "First-run onboarding"
 msgstr "首次使用引导"
 
 #: src/features/code-save.ts:382
-#: src/features/palette.ts:768
 msgid "Folder"
 msgstr "文件夹"
 
@@ -514,7 +546,7 @@ msgstr "悬停任意代码块即可写入本地"
 msgid "Import settings"
 msgstr "导入设置"
 
-#: src/features/palette.ts:1382
+#: src/features/palette/view-rows.ts:55
 msgid "Inject staged + unstaged repository changes"
 msgstr "注入暂存区与未暂存的仓库变更"
 
@@ -530,17 +562,16 @@ msgstr "输入"
 msgid "Insert prompt skill"
 msgstr "插入提示词技能"
 
-#: src/features/palette.ts:1217
+#: src/features/palette/view-rows.ts:100
 msgid "Install"
 msgstr "安装"
 
-#: src/features/palette.ts:1581
-#: src/features/palette.ts:1582
+#: src/features/palette/effects.ts:121
+#: src/features/palette/effects.ts:122
 msgid "install error"
 msgstr "安装错误"
 
-#: src/features/palette.ts:1583
-#: src/features/palette.ts:1584
+#: src/features/palette/effects.ts:123
 msgid "Install failed: {errMsg}"
 msgstr "安装失败：{errMsg}"
 
@@ -557,7 +588,7 @@ msgstr "安装失败：{errMsg}"
 msgid "Instant preview cache"
 msgstr "即时预览缓存"
 
-#: src/features/palette.ts:197
+#: src/features/palette/view.ts:89
 msgid "Interactive welcome tour & local folder setup"
 msgstr "交互式欢迎导览与本地文件夹设置"
 
@@ -608,16 +639,15 @@ msgstr "旧令牌已配对 — 请重新配对以升级"
 msgid "line {0}:{1}"
 msgstr "第 {0} 行第 {1} 列"
 
-#: src/features/palette.ts:827
+#: src/features/palette/view-rows.ts:304
 msgid "Loading files..."
 msgstr "正在加载文件..."
 
-#: src/features/palette.ts:695
-#: src/features/palette.ts:1036
+#: src/features/palette/view-rows.ts:304
 msgid "Loading skills..."
 msgstr "正在加载技能..."
 
-#: src/features/palette.ts:1212
+#: src/features/palette/view-rows.ts:97
 msgid "Loading..."
 msgstr "加载中..."
 
@@ -626,8 +656,8 @@ msgid "Local Bridge Connected"
 msgstr "已连接本地桥接器"
 
 #: src/features/palette.ts:700
-msgid "Local bridge unreachable (127.0.0.1:49152)"
-msgstr "无法连接本地桥接服务 (127.0.0.1:49152)"
+#~ msgid "Local bridge unreachable (127.0.0.1:49152)"
+#~ msgstr "无法连接本地桥接服务 (127.0.0.1:49152)"
 
 #: src/popup.ts:239
 msgid "Local Folder Connected"
@@ -637,9 +667,13 @@ msgstr "已连接本地文件夹"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "以清晰的结构化图表梳理数据流、状态边界与性能瓶颈。"
 
-#: src/features/palette.ts:354
+#: src/features/palette/view.ts:162
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "导航：方向键 | 插入：Enter | 上级目录：左方向键"
+
+#: src/features/palette/view.ts:161
+msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
+msgstr "导航：方向键 | 选择：空格 | 附加：回车 | 打包：Shift+回车"
 
 #: src/features/secrets-dialog.ts:147
 msgid "Never for this file"
@@ -666,15 +700,15 @@ msgstr "无更改"
 msgid "No conversation turns found"
 msgstr "未找到对话轮次"
 
-#: src/features/palette.ts:1693
+#: src/features/palette/effects.ts:322
 msgid "No git repository found here"
 msgstr "此处未找到 Git 仓库"
 
-#: src/features/palette.ts:1004
+#: src/features/palette/view-rows.ts:316
 msgid "No matching references."
 msgstr "没有匹配的引用。"
 
-#: src/features/palette.ts:1042
+#: src/features/palette/view-rows.ts:312
 msgid "No matching skills."
 msgstr "没有匹配的技能。"
 
@@ -683,6 +717,10 @@ msgstr "没有匹配的技能。"
 #: src/popup.ts:95
 msgid "No notifications yet"
 msgstr "暂无通知"
+
+#: src/features/palette/view.ts:273
+msgid "No secrets detected"
+msgstr "未检测到密钥"
 
 #: src/features/notify.ts:277
 #: src/features/notify.ts:283
@@ -698,7 +736,7 @@ msgstr "通知"
 msgid "Open Google AI Mode"
 msgstr "打开 Google AI 模式"
 
-#: src/features/palette.ts:741
+#: src/features/palette/view-rows.ts:298
 msgid "Open Local Folder"
 msgstr "打开本地文件夹"
 
@@ -713,29 +751,33 @@ msgstr "优化慢 SQL 查询、复合索引与执行计划。"
 msgid "Overwrite"
 msgstr "覆盖"
 
-#: src/features/palette.ts:1268
+#: src/features/palette/view-rows.ts:114
 msgid "Pack"
 msgstr "打包"
 
-#: src/features/palette.ts:1311
+#: src/features/palette/effects.ts:295
 msgid "Packed"
 msgstr "已打包"
 
-#: src/features/palette.ts:1697
+#: src/features/palette/effects.ts:326
 msgid "Packed Git diff (~"
 msgstr "已打包 Git diff（~"
 
-#: src/features/palette.ts:1280
+#: src/features/palette/effects.ts:281
 msgid "Packing {dirName}/..."
 msgstr "正在打包 {dirName}/..."
 
-#: src/features/palette.ts:1687
+#: src/features/palette/effects.ts:314
 msgid "Packing Git diff..."
 msgstr "正在打包 Git diff..."
 
 #: src/popup.ts:524
 msgid "Pair"
 msgstr "配对"
+
+#: src/features/palette/view-rows.ts:295
+msgid "Pair bridge"
+msgstr "配对桥接"
 
 #: src/popup.ts:520
 msgid "Paired ✓"
@@ -774,7 +816,7 @@ msgstr "检测到疑似机密信息"
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:204
-#: src/features/palette.ts:261
+#: src/features/palette/outbound-guard.ts:62
 msgid "Possible secrets detected: {0}"
 msgstr "检测到疑似机密信息：{0}"
 
@@ -787,10 +829,10 @@ msgid "Privacy"
 msgstr "隐私"
 
 #: src/features/palette.ts:1071
-msgid "quarantine"
-msgstr "隔离"
+#~ msgid "quarantine"
+#~ msgstr "隔离"
 
-#: src/features/palette.ts:1074
+#: src/features/palette/view-rows.ts:156
 msgid "Quarantined — select to review"
 msgstr "已隔离 — 选中以审查"
 
@@ -815,42 +857,48 @@ msgstr "最近文件缓存"
 msgid "Recent:"
 msgstr "最近："
 
-#: src/features/palette.ts:1348
+#: src/features/palette/view-rows.ts:184
 msgid "Recently Used"
 msgstr "最近使用"
 
-#: src/features/palette.ts:1265
+#: src/features/palette/view-rows.ts:113
 msgid "Recursively pack non-gitignored files into context"
 msgstr "递归打包未被 gitignore 忽略的文件到上下文"
 
+#. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette.ts:1431
-#~ msgid "Reference \"{0}\" added"
-#~ msgstr "已添加引用 “{0}”"
+#: src/features/palette/effects.ts:84
+#: src/features/palette/effects.ts:242
+msgid "Reference \"{0}\" added"
+msgstr "已添加引用 “{0}”"
 
 #: src/features/palette.ts:1517
-msgid "Reference \"{relPath}\" added"
-msgstr "已添加引用 “{relPath}”"
+#~ msgid "Reference \"{relPath}\" added"
+#~ msgstr "已添加引用 “{relPath}”"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "拒绝并移除"
 
-#: src/features/palette.ts:1122
-#: src/features/palette.ts:1123
+#. placeholder {0}: chip.label
+#: src/features/palette/chips-view.ts:70
+msgid "Remove {0} from attached context"
+msgstr "从已附加的上下文中移除 {0}"
+
+#: src/features/palette/effects.ts:98
+#: src/features/palette/effects.ts:99
 msgid "remove error"
 msgstr "移除错误"
 
-#: src/features/palette.ts:1124
-#: src/features/palette.ts:1125
+#: src/features/palette/effects.ts:100
 msgid "Remove failed: {errMsg}"
 msgstr "移除失败：{errMsg}"
 
 #: src/features/palette.ts:1113
-msgid "Removing {removingName}..."
-msgstr "正在移除 {removingName}..."
+#~ msgid "Removing {removingName}..."
+#~ msgstr "正在移除 {removingName}..."
 
-#: src/features/palette.ts:1087
+#: src/features/palette/view-rows.ts:76
 msgid "Removing..."
 msgstr "正在移除..."
 
@@ -889,6 +937,7 @@ msgid "Respect ignore rules"
 msgstr "遵循忽略规则"
 
 #: src/features/file-upload.ts:189
+#: src/features/palette/view-rows.ts:294
 msgid "Retry"
 msgstr "重试"
 
@@ -896,7 +945,7 @@ msgstr "重试"
 msgid "Reverted {relPath}"
 msgstr "已回退 {relPath}"
 
-#: src/features/palette.ts:1498
+#: src/features/palette/review.ts:46
 msgid "Review failed"
 msgstr "审查失败"
 
@@ -967,7 +1016,7 @@ msgstr "已保存到本地：{relPath}（{localBytes} B）"
 msgid "Saving..."
 msgstr "正在保存..."
 
-#: src/features/palette.ts:317
+#: src/features/palette/view.ts:126
 msgid "Search a skill or file..."
 msgstr "搜索技能或文件..."
 
@@ -975,13 +1024,13 @@ msgstr "搜索技能或文件..."
 msgid "Search settings"
 msgstr "搜索设置"
 
-#: src/features/palette.ts:1177
+#: src/features/palette/view-rows.ts:178
 msgid "Searching skills.sh..."
 msgstr "正在搜索 skills.sh..."
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:174
-#: src/features/palette.ts:254
+#: src/features/palette/outbound-guard.ts:55
 msgid "Send blocked — possible secrets: {0}"
 msgstr "发送已阻止 — 疑似机密信息：{0}"
 
@@ -1001,31 +1050,46 @@ msgstr "设置已导入"
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "在不改变行为的前提下，将复杂函数重构为整洁、地道且易于测试的模块。"
 
+#. placeholder {0}: label.name
+#. placeholder {0}: skillNameById(effect.skillId)
+#: src/features/palette/effects.ts:83
+#: src/features/palette/effects.ts:205
+msgid "Skill \"{0}\" added"
+msgstr "Skill \"{0}\" added"
+
 #. placeholder {0}: remote.name
 #: src/features/palette.ts:1587
-msgid "Skill \"{0}\" installed"
-msgstr "技能 "{0}" 已安装"
+#~ msgid "Skill \"{0}\" installed"
+#~ msgstr "技能 \"{0}\" 已安装"
 
 #. placeholder {0}: model.name
-#: src/features/palette.ts:1504
+#: src/features/palette/review.ts:53
 msgid "Skill \"{0}\" rejected and moved to trash"
 msgstr "技能\"{0}\"已拒绝并移入回收站"
 
 #: src/features/palette.ts:1649
 #: src/features/palette.ts:1675
-msgid "Skill \"{addedSkill}\" added"
-msgstr "已插入技能 “{addedSkill}”"
+#~ msgid "Skill \"{addedSkill}\" added"
+#~ msgstr "已插入技能 “{addedSkill}”"
 
 #: src/features/palette.ts:1594
-msgid "Skill \"{doneName}\" installed — review it to enable"
-msgstr "技能\"{doneName}\"已安装 — 审查后启用"
+#~ msgid "Skill \"{doneName}\" installed — review it to enable"
+#~ msgstr "技能\"{doneName}\"已安装 — 审查后启用"
 
-#: src/features/palette.ts:1489
+#: src/features/palette/effects.ts:126
+msgid "Skill \"{name}\" installed"
+msgstr "Skill \"{name}\" installed"
+
+#: src/features/palette/effects.ts:127
+msgid "Skill \"{name}\" installed — review it to enable"
+msgstr "Skill \"{name}\" installed — review it to enable"
+
+#: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
 msgstr "技能已更新 — 重新审查前保持隔离"
 
-#: src/features/palette.ts:175
-#: src/features/palette.ts:308
+#: src/features/palette/view.ts:77
+#: src/features/palette/view.ts:117
 #: src/popup.ts:255
 msgid "Skills"
 msgstr "技能"
@@ -1037,6 +1101,10 @@ msgstr "跳过"
 #: src/features/thread-tools.ts:446
 msgid "Skip turn navigation"
 msgstr "跳过回合导航"
+
+#: src/features/palette/view-rows.ts:290
+msgid "Something went wrong"
+msgstr "Something went wrong"
 
 #: src/popup.ts:262
 msgid "Star on GitHub"
@@ -1062,7 +1130,7 @@ msgstr "第 3 步，共 3 步 · 流畅与速度"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "存储不可用 — 未清除任何内容"
 
-#: src/features/palette.ts:604
+#: src/features/palette/view-rows.ts:229
 msgid "Switch folder"
 msgstr "切换文件夹"
 
@@ -1127,13 +1195,18 @@ msgstr "在 Google AI 模式中输入 @ 选择本地文件夹，或启动可选�
 msgid "Type / anywhere to summon reusable skills"
 msgstr "在任意位置输入 / 即可调用可复用技能"
 
-#: src/features/palette.ts:1302
+#: src/features/palette/effects.ts:289
 msgid "Unable to pack folder"
 msgstr "无法打包文件夹"
 
+#. placeholder {0}: effect.entry.relPath
+#: src/features/palette/effects.ts:264
+msgid "Unable to read {0}"
+msgstr "Unable to read {0}"
+
 #: src/features/palette.ts:1733
-msgid "Unable to read {failedPath}"
-msgstr "无法读取 {failedPath}"
+#~ msgid "Unable to read {failedPath}"
+#~ msgstr "无法读取 {failedPath}"
 
 #: src/features/code-save.ts:706
 msgid "Undo"
@@ -1143,7 +1216,7 @@ msgstr "撤销"
 msgid "Undo failed"
 msgstr "撤销失败"
 
-#: src/features/palette.ts:1083
+#: src/features/palette/view-rows.ts:72
 msgid "Uninstall skill"
 msgstr "卸载技能"
 
@@ -1156,7 +1229,7 @@ msgstr "更新差异（固定 → 最新）"
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — 连接文件夹"
 
-#: src/features/palette.ts:129
+#: src/features/palette/dock.ts:43
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — 技能 (/) 与文件 (@)"
 
@@ -1208,8 +1281,8 @@ msgid "Wrong pairing code — check the bridge window"
 msgstr "配对码错误 — 请检查桥接窗口"
 
 #: src/features/palette.ts:765
-msgid "Zero-server mode"
-msgstr "无服务器模式"
+#~ msgid "Zero-server mode"
+#~ msgstr "无服务器模式"
 
 #: src/popup.ts:244
 msgid "Zero-Server Mode Ready"
