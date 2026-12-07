@@ -62,7 +62,7 @@ describe('M1 consumer migration — one home for the ignore/pack tables', () => 
     expect(bridgeEngine).toContain("from '@vexel/core'")
     expect(fsHostCore).toContain("from '@vexel/core'")
     expect(bridgeEngine).toContain('planFolderPack')
-    expect(fsHostCore).toContain('planFolderPack')
+    expect(fsHostCore).toContain('planContext')
     expect(bridgeEngine).toContain('parseFrontmatter')
     expect(localFs).toContain('makeWritePlan')
   })
