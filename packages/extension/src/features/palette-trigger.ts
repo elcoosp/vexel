@@ -44,6 +44,73 @@ export interface PaletteTriggerOptions {
   triggerCharacters?: string
 }
 
+/**
+ * M35 (milestones/M35.md): "`@` after whitespace and not followed by an
+ * email-like pattern." A file-role query that looks like the domain half of
+ * an email (`gmail.com`, `example.org`) suppresses the trigger; a slash in
+ * the query (`src/index.ts`) or a non-TLD dot segment (`package.json`,
+ * `README.md`) keeps it. Typing `/` re-opens immediately (the matcher
+ * re-runs per keystroke).
+ */
+const EMAIL_TLDS = new Set([
+  'com',
+  'org',
+  'net',
+  'io',
+  'dev',
+  'edu',
+  'gov',
+  'ai',
+  'app',
+  'co',
+  'me',
+  'info',
+  'xyz',
+  'tv',
+  'biz',
+  'cloud',
+  'online',
+  'site',
+  'email',
+  'ca',
+  'au',
+  'uk',
+  'fr',
+  'de',
+  'jp',
+  'kr',
+  'cn',
+  'tw',
+  'hk',
+  'ru',
+  'br',
+  'in',
+  'us',
+  'es',
+  'it',
+  'pt',
+  'nl',
+  'se',
+  'no',
+  'ch',
+  'pl',
+  'mx',
+  'za',
+  'nz',
+  'sg',
+  'web',
+])
+
+function looksLikeEmailDomain(query: string): boolean {
+  if (query.includes('/')) return false
+  const match = /^[\w.+-]+$/.exec(query)
+  if (!match) return false
+  const parts = query.split('.')
+  if (parts.length < 2) return false
+  const tld = parts[parts.length - 1].toLowerCase()
+  return EMAIL_TLDS.has(tld)
+}
+
 const DEFAULT_TRIGGER_CHARACTERS = '/@'
 
 export function matchPaletteTrigger(
@@ -91,6 +158,7 @@ function findTrigger(
     return null
   }
   const query = text.slice(start + 1)
+  if (role === 'file' && looksLikeEmailDomain(query)) return null
   return {
     symbol: char,
     query,
