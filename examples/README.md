@@ -133,3 +133,13 @@ node examples/protocol-rpc.mts
   naming with the M40 extension-inference hook, the canonical fallback chain
   (file input → drop → insert → clipboard) pruned by target capability, and
   the lossless chunked-insert plan.
+- `paste-detect.mts` — the M40 smart paste: the detector pipeline over every
+  signal (fence tags, JSON validity, stack traces for JS/Python/Java/Rust/Go,
+  unified diffs, logs, url lists, tables, bare-code tokens), the
+  `paste-<kind>[-<language>]-<shortid>.<ext>` naming strategy, the
+  `input.smartPasteConfidence` threshold decision (0 = honest `.txt`
+  fallback), and the preview payload the chip renders.
+- `attachment-panel.mts` — the M41 attachment manager ledger: file-input and
+  host-chip sources merged with de-dup, per-item size/tokens/secret status
+  (the M18 engine), the budget meter (warn >80%, over >100%), and the
+  bounded reorder algebra that can never drop a file.
