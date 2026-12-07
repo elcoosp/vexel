@@ -17,8 +17,11 @@
  * - `health()` reports which anchors resolved — the payload the M5
  *   diagnostics and the M8 canary read.
  *
- * This module is pure typing: no DOM access, no imports.
+ * This module is pure typing: no DOM access, no runtime imports (the M49
+ * ResponseModel rides in as a type-only import).
  */
+
+import type { ResponseModel } from './response-model.ts'
 
 export type AdapterConfidence = 'primary' | 'fallback' | 'missing'
 
@@ -170,6 +173,16 @@ export interface SiteAdapter {
    * have no host control and resolve false (the file seam removes them).
    */
   removeAttachment?(attachment: AdapterAttachment): Promise<boolean>
+  /**
+   * M49 (milestones/M49.md) — "API for features to consume blocks without
+   * touching DOM." Builds the structured ResponseModel (turns → ordered
+   * heading/text/list/table/citation/code blocks) over the current turns,
+   * with per-block provenance (`authoritative` = backed by the page's own
+   * data-layer payload, `reconstructed` = built from DOM text) and the
+   * quantified payload coverage. Optional like the M41 seam so pre-M49
+   * adapters and M7-shape test doubles keep satisfying the contract.
+   */
+  responseModel?(): ResponseModel
   /** Disconnect the tracker + observer and reset the health ledger. */
   dispose(): void
 }
