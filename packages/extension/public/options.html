@@ -247,6 +247,78 @@
         border-color: #1a73e8;
         font-weight: 600;
       }
+      /* M38 — the Doctor section (checks + fixes). */
+      #doctor-section {
+        max-width: 860px;
+        margin: 18px auto 0 auto;
+        padding: 16px 20px;
+        border: 1px solid #e8eaed;
+        border-radius: 12px;
+        background: #fff;
+      }
+      #doctor-title {
+        margin: 0 0 4px 0;
+        font-size: 16px;
+        color: #1f1f1f;
+      }
+      .doctor-sub {
+        margin: 0 0 12px 0;
+        font-size: 12.5px;
+        color: #5f6368;
+      }
+      #doctor-findings {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .doctor-finding {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 12px;
+        border: 1px solid #e8eaed;
+        border-radius: 10px;
+        background: #f8f9fa;
+      }
+      .doctor-finding.fail {
+        border-color: #f6c7c3;
+        background: #fdf2f1;
+      }
+      .doctor-finding.warn {
+        border-color: #fbe2b2;
+        background: #fef7e6;
+      }
+      .doctor-label {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 13px;
+        color: #1f1f1f;
+      }
+      .doctor-reason {
+        font-size: 11.5px;
+        color: #5f6368;
+      }
+      .doctor-fix {
+        font: inherit;
+        font-size: 12.5px;
+        padding: 4px 12px;
+        border-radius: 6px;
+        border: 1px solid #dadce0;
+        background: #fff;
+        color: #1a73e8;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      #doctor-status {
+        font-size: 12.5px;
+        color: #137333;
+      }
+      #doctor-status.error {
+        color: #c5221f;
+      }
     </style>
   </head>
   <body>
@@ -256,6 +328,15 @@
     </p>
     <input id="search" type="search" placeholder="Search settings" />
     <main id="sections"></main>
+    <section id="doctor-section">
+      <h2 id="doctor-title">Doctor</h2>
+      <p class="doctor-sub" id="doctor-sub">
+        Run the connection and storage checks — every problem it finds comes with a fix.
+      </p>
+      <div id="doctor-findings" role="list"></div>
+      <button id="doctor-run" type="button">Run checks</button>
+      <span id="doctor-status" role="status" aria-live="polite"></span>
+    </section>
     <footer>
       <button id="btn-import" type="button">Import settings</button>
       <button id="btn-export" type="button">Export settings</button>
