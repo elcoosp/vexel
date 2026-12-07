@@ -63,6 +63,11 @@ jobs:
       - name: i18n catalog completeness
         run: pnpm i18n:check
       - run: pnpm test:unit && pnpm test:dom
+      # M51 (milestones/M51.md): "CI report: accuracy, false-positive rate,
+      # per-language breakdown." Fails closed below 99% accuracy or on any
+      # false positive; regenerates docs/repair-accuracy.md.
+      - name: Repair accuracy gate (M51 corpus over the pure pipeline)
+        run: pnpm repair:report
       - name: Performance lab gate (M27 budgets + baselines)
         run: pnpm perf:gate
       - run: npx playwright install chromium
