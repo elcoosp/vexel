@@ -124,3 +124,12 @@ node examples/protocol-rpc.mts
   spring presets, the `--vx-motion-*` block emitted into `tokens.css`, the
   compositor-only guard (layout properties need the raw form), and the
   reduced-motion end-state contract.
+- `onboarding-doctor.mts` — the M38 onboarding v2 seams: the sandbox-composer
+  skill verifier bound the way the tour binds it (BUG-30 honesty rule), the
+  contextual-tips controller (max 1 per session, dismissible, never in
+  streaming), and the doctor check engine over fake ports with each failure
+  mode's fix action.
+- `paste-pipeline.mts` — the M39 paste plan: `paste-<sha256 short id><ext>`
+  naming with the M40 extension-inference hook, the canonical fallback chain
+  (file input → drop → insert → clipboard) pruned by target capability, and
+  the lossless chunked-insert plan.
