@@ -62,7 +62,7 @@ msgstr "{1} 個 token 中已用 {0} · {2}"
 msgid "{0} possible secrets"
 msgstr "{0} 個疑似密鑰"
 
-#: src/features/code-repair.ts:975
+#: src/features/code-repair.ts:583
 msgid "{count} errors"
 msgstr "{count} 個錯誤"
 
@@ -445,8 +445,8 @@ msgstr "變更"
 msgid "Check for updates"
 msgstr "檢查更新"
 
-#: src/features/code-repair.ts:975
-#: src/features/code-repair.ts:977
+#: src/features/code-repair.ts:583
+#: src/features/code-repair.ts:585
 msgid "Check syntax"
 msgstr "檢查語法"
 
@@ -612,15 +612,15 @@ msgid "Copied ✓"
 msgstr "已複製 ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1745
+#: src/features/code-repair.ts:1357
 msgid "Copied repaired & formatted code ({0})"
 msgstr "已複製修復並格式化的程式碼 ({0})"
 
-#: src/features/code-repair.ts:1742
+#: src/features/code-repair.ts:1354
 msgid "Copied with unverified syntax"
 msgstr "已複製（語法未驗證）"
 
-#: src/features/code-repair.ts:1740
+#: src/features/code-repair.ts:1352
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "已複製（語法未驗證，第 {errLine} 行）"
 
@@ -663,9 +663,13 @@ msgstr "設計務實、可擴展的系統架構，明確技術權衡與資料流
 msgid "Doctor"
 msgstr "Doctor"
 
+#: src/features/code-repair.ts:707
+msgid "Download repair debug bundle (metadata + code)"
+msgstr "下載修復除錯包（中繼資料 + 程式碼）"
+
 #: src/features/code-repair.ts:1099
-msgid "Download repair debug bundle (metadata + pre/post HTML)"
-msgstr "下載修復除錯包（中繼資料 + 修復前後 HTML）"
+#~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
+#~ msgstr "下載修復除錯包（中繼資料 + 修復前後 HTML）"
 
 #: src/features/intake-drop.ts:833
 msgid "Drag a selection on the screenshot first"
@@ -811,7 +815,7 @@ msgstr "資料夾權限已遺失"
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
-#: src/features/code-repair.ts:1703
+#: src/features/code-repair.ts:1311
 msgid "Follow-up inserted"
 msgstr "已插入跟進提示"
 
@@ -912,7 +916,7 @@ msgstr "JSON 無效 — 未套用任何變更"
 msgid "Jump to last user prompt"
 msgstr "跳轉到最後一條使用者提問"
 
-#: src/features/code-repair.ts:1306
+#: src/features/code-repair.ts:914
 msgid "Jump to line"
 msgstr "跳轉到行"
 
@@ -1026,7 +1030,7 @@ msgstr "新增資料夾"
 msgid "New folder on save"
 msgstr "儲存時新增資料夾"
 
-#: src/features/code-repair.ts:1298
+#: src/features/code-repair.ts:906
 msgid "Next error"
 msgstr "下一個錯誤"
 
@@ -1242,7 +1246,7 @@ msgstr "請按鍵…"
 msgid "Preview the selected file"
 msgstr "預覽所選檔案"
 
-#: src/features/code-repair.ts:1297
+#: src/features/code-repair.ts:905
 msgid "Previous error"
 msgstr "上一個錯誤"
 
@@ -1262,11 +1266,11 @@ msgstr "已隔離 — 選取以審查"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "已隔離 — 在你審查之前，此技能不會注入到提示詞中。"
 
-#: src/features/code-repair.ts:997
+#: src/features/code-repair.ts:605
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "已重組並通過 {engineLabel} 驗證（{durationMs} ms）"
 
-#: src/features/code-repair.ts:1004
+#: src/features/code-repair.ts:612
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "已從拆分程式碼區塊重組（無可用原生語法檢查）"
 
@@ -1351,8 +1355,8 @@ msgstr "修復"
 msgid "Repair scan interval (ms)"
 msgstr "修復掃描間隔（毫秒）"
 
-#: src/features/code-repair.ts:968
-#: src/features/code-repair.ts:969
+#: src/features/code-repair.ts:576
+#: src/features/code-repair.ts:577
 msgid "Repaired"
 msgstr "已修復"
 
@@ -1653,9 +1657,13 @@ msgstr "儲存使用量正常"
 msgid "Switch folder"
 msgstr "切換資料夾"
 
-#: src/features/code-repair.ts:989
+#: src/features/code-repair.ts:597
 msgid "Syntax issue detected by native formatter"
 msgstr "原生格式化工具偵測到語法問題"
+
+#: src/features/code-repair.ts:173
+msgid "Syntax verified by parser"
+msgstr "解析器已驗證語法"
 
 #: src/features/builtin-skills.ts:37
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
