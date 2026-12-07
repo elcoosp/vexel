@@ -62,7 +62,7 @@ msgstr "{1} トークンのうち {0} · {2}"
 msgid "{0} possible secrets"
 msgstr "機密情報の可能性 {0} 件"
 
-#: src/features/code-repair.ts:975
+#: src/features/code-repair.ts:583
 msgid "{count} errors"
 msgstr "{count} 件のエラー"
 
@@ -445,8 +445,8 @@ msgstr "変更"
 msgid "Check for updates"
 msgstr "更新を確認"
 
-#: src/features/code-repair.ts:975
-#: src/features/code-repair.ts:977
+#: src/features/code-repair.ts:583
+#: src/features/code-repair.ts:585
 msgid "Check syntax"
 msgstr "構文を確認"
 
@@ -612,15 +612,15 @@ msgid "Copied ✓"
 msgstr "コピーしました ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1745
+#: src/features/code-repair.ts:1357
 msgid "Copied repaired & formatted code ({0})"
 msgstr "修復・整形済みコードをコピーしました ({0})"
 
-#: src/features/code-repair.ts:1742
+#: src/features/code-repair.ts:1354
 msgid "Copied with unverified syntax"
 msgstr "未検証の構文のままコピーしました"
 
-#: src/features/code-repair.ts:1740
+#: src/features/code-repair.ts:1352
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "未検証の構文のままコピーしました（{errLine}行目）"
 
@@ -663,9 +663,13 @@ msgstr "明確なトレードオフとデータフローを備えた実用的で
 msgid "Doctor"
 msgstr "Doctor"
 
+#: src/features/code-repair.ts:707
+msgid "Download repair debug bundle (metadata + code)"
+msgstr "リペアデバッグバンドルをダウンロード（メタデータ + コード）"
+
 #: src/features/code-repair.ts:1099
-msgid "Download repair debug bundle (metadata + pre/post HTML)"
-msgstr "修復デバッグバンドルをダウンロード（メタデータ + 前後のHTML）"
+#~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
+#~ msgstr "修復デバッグバンドルをダウンロード（メタデータ + 前後のHTML）"
 
 #: src/features/intake-drop.ts:833
 msgid "Drag a selection on the screenshot first"
@@ -811,7 +815,7 @@ msgstr "フォルダの権限が失われました"
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
-#: src/features/code-repair.ts:1703
+#: src/features/code-repair.ts:1311
 msgid "Follow-up inserted"
 msgstr "フォローアップを挿入しました"
 
@@ -920,7 +924,7 @@ msgstr "無効な JSON — 何も適用されません"
 msgid "Jump to last user prompt"
 msgstr "最後のユーザープロンプトへ移動"
 
-#: src/features/code-repair.ts:1306
+#: src/features/code-repair.ts:914
 msgid "Jump to line"
 msgstr "行へ移動"
 
@@ -1038,7 +1042,7 @@ msgstr "新規フォルダ"
 msgid "New folder on save"
 msgstr "保存時に新規フォルダ作成"
 
-#: src/features/code-repair.ts:1298
+#: src/features/code-repair.ts:906
 msgid "Next error"
 msgstr "次のエラー"
 
@@ -1254,7 +1258,7 @@ msgstr "キーを押してください…"
 msgid "Preview the selected file"
 msgstr "選択したファイルをプレビュー"
 
-#: src/features/code-repair.ts:1297
+#: src/features/code-repair.ts:905
 msgid "Previous error"
 msgstr "前のエラー"
 
@@ -1274,11 +1278,11 @@ msgstr "隔離中 — 選択してレビュー"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "隔離中 — レビューするまでこのスキルはプロンプトに注入されません。"
 
-#: src/features/code-repair.ts:997
+#: src/features/code-repair.ts:605
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "{engineLabel} で再結合・検証済み（{durationMs} ms）"
 
-#: src/features/code-repair.ts:1004
+#: src/features/code-repair.ts:612
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "分割ブロックから再結合済み（ネイティブ構文チェック不可）"
 
@@ -1363,8 +1367,8 @@ msgstr "修復"
 msgid "Repair scan interval (ms)"
 msgstr "修復スキャン間隔（ミリ秒）"
 
-#: src/features/code-repair.ts:968
-#: src/features/code-repair.ts:969
+#: src/features/code-repair.ts:576
+#: src/features/code-repair.ts:577
 msgid "Repaired"
 msgstr "修復済み"
 
@@ -1665,9 +1669,13 @@ msgstr "ストレージ使用量は正常"
 msgid "Switch folder"
 msgstr "フォルダを切り替え"
 
-#: src/features/code-repair.ts:989
+#: src/features/code-repair.ts:597
 msgid "Syntax issue detected by native formatter"
 msgstr "ネイティブフォーマッタが構文エラーを検出しました"
+
+#: src/features/code-repair.ts:173
+msgid "Syntax verified by parser"
+msgstr "パーサーが構文を検証済み"
 
 #: src/features/builtin-skills.ts:37
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
