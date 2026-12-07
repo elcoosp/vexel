@@ -27,6 +27,8 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 
 | `context.honorIgnore` | boolean | `true` | Respect .gitignore and ignore rules when packing workspace context (M43). | 0.4.0 | experimental |
 | `context.tokenBudget` | number 1000–500000 | `60000` | Token budget the context packer aims for when assembling @file context (M43). | 0.4.0 | experimental |
+| `context.warnPercent` | number 1–100 | `80` | Percent of the token budget where the attachment meter starts warning (M42). | 0.4.0 | experimental |
+| `context.calibrationPercent` | number 50–200 | `100` | User calibration percent applied to token estimates for the meter (M42). | 0.4.0 | experimental |
 
 ## repair
 
