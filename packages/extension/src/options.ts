@@ -11,6 +11,7 @@ import { getSettingsController, getSettingsSnapshot } from './settings/store'
 import { forgetEverything, KNOWN_IDB_DATABASES } from './privacy/forget'
 import { closeVaultDocument } from './privacy/vault-client'
 import { loadBridgeAuth, signedBridgeHeaders } from './bridge/auth'
+import { mountDoctor } from './doctor/surface'
 
 /**
  * M4 (milestones/M4.md) — the extension options page.
@@ -574,6 +575,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector<HTMLDialogElement>('#forget-dialog')?.close()
     void runForgetEverything()
   })
+
+  // M38 (milestones/M38.md): the Doctor section — checks + fix actions.
+  document.querySelector('#doctor-title')?.replaceChildren(document.createTextNode(t`Doctor`))
+  document
+    .querySelector('#doctor-sub')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`Run the connection and storage checks — every problem it finds comes with a fix.`
+      )
+    )
+  document.querySelector('#doctor-run')?.replaceChildren(document.createTextNode(t`Run checks`))
+  mountDoctor()
 
   void boot()
 })
