@@ -138,6 +138,31 @@ export function createRowRenderer(cb: PaletteViewCallbacks) {
     }
   }
 
+  function titleText(item: PaletteRowItem): Node[] {
+    // M36: fuzzy highlight ranges render as spans inside the title; rows
+    // without ranges (bridge walk, recents) keep the plain text node.
+    const ranges = item.ranges
+    if (!ranges || ranges.length === 0) return [document.createTextNode(item.title)]
+    const nodes: Node[] = []
+    let cursor = 0
+    for (const r of ranges) {
+      const start = Math.max(cursor, Math.min(r.start, item.title.length))
+      const end = Math.max(start, Math.min(r.end, item.title.length))
+      if (start > cursor) nodes.push(document.createTextNode(item.title.slice(cursor, start)))
+      if (end > start) {
+        const mark = document.createElement('span')
+        mark.className = 'fuzzy-hl'
+        mark.textContent = item.title.slice(start, end)
+        nodes.push(mark)
+      }
+      cursor = Math.max(cursor, end)
+    }
+    if (cursor < item.title.length) {
+      nodes.push(document.createTextNode(item.title.slice(cursor)))
+    }
+    return nodes
+  }
+
   function createRow(item: PaletteRowItem): HTMLElement {
     const row = document.createElement('vx-option') as HTMLElement & VxOptionElement
     row.setAttribute('value', item.title)
@@ -147,7 +172,7 @@ export function createRowRenderer(cb: PaletteViewCallbacks) {
     rowBox.className = 'item-row'
     const titleEl = document.createElement('span')
     titleEl.className = 'item-title'
-    titleEl.append(itemIcon(item), document.createTextNode(item.title))
+    titleEl.append(itemIcon(item), ...titleText(item))
     rowBox.append(titleEl)
     const badgeText = rowBadge(item)
     if (badgeText) {
