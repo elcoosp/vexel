@@ -53,6 +53,10 @@ msgstr "{localCount} lokal"
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} lokal • {remoteCount} auf skills.sh"
 
+#: src/doctor/surface.ts:274
+msgid "{problems} issues found — every one has a fix"
+msgstr "{problems} Probleme gefunden — jedes hat eine Lösung"
+
 #: src/features/palette.ts:999
 #~ msgid "{refCount, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 #~ msgstr "{refCount, plural, one {# Ref. — {skillTitle}} other {# Refs. — {skillTitle}}}"
@@ -78,8 +82,13 @@ msgstr "~{0} Tok · {scan}"
 #~ msgid "✓ \"{doneName}\" installed!"
 #~ msgstr "✓ \"{doneName}\" installiert!"
 
+#: src/features/onboarding.ts:251
+#: src/features/onboarding.ts:269
+msgid "✓ Done"
+msgstr "✓ Erledigt"
+
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:101
+#: src/features/palette/effects.ts:84
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" removed!"
 
@@ -100,9 +109,17 @@ msgstr "✓ Skill \"{0}\" vertraut und aktiviert"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Füge zuerst eine Dateiendung hinzu (z. B. .{suggestedExt})"
 
-#: src/options.ts:41
+#: src/options.ts:42
 msgid "Advanced"
 msgstr "Erweitert"
+
+#: src/doctor/surface.ts:274
+msgid "All checks passed"
+msgstr "Alle Prüfungen bestanden"
+
+#: src/doctor/surface.ts:138
+msgid "All features healthy"
+msgstr "Alle Funktionen sind gesund"
 
 #: src/popup.ts:139
 msgid "All systems normal"
@@ -112,7 +129,7 @@ msgstr "Alle Systeme normal"
 msgid "Already up to date."
 msgstr "Bereits auf dem neuesten Stand."
 
-#: src/options.ts:530
+#: src/options.ts:531
 msgid "Apply import"
 msgstr "Import anwenden"
 
@@ -124,11 +141,11 @@ msgstr "Update anwenden"
 msgid "Attach anyway"
 msgstr "Trotzdem anhängen"
 
-#: src/features/onboarding.ts:258
+#: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "Datei anhängen oder Ordner packen"
 
-#: src/features/onboarding.ts:225
+#: src/features/onboarding.ts:444
 msgid "Attach files & pack entire folders with @"
 msgstr "Dateien anhängen & ganze Ordner mit @ packen"
 
@@ -144,12 +161,22 @@ msgstr "Ausgewählten Eintrag anhängen"
 msgid "Attached context"
 msgstr "Angehängter Kontext"
 
+#: src/features/file-upload.ts:200
+#: src/features/file-upload.ts:225
+#: src/features/file-upload.ts:392
+msgid "Attached file: {fileName}"
+msgstr "Datei angehängt: {fileName}"
+
 #: src/features/file-upload.ts:125
 #: src/features/file-upload.ts:147
-msgid "Attached file: {fileName} ({formattedLen} chars)"
-msgstr "Angehängte Datei: {fileName} ({formattedLen} Zeichen)"
+#~ msgid "Attached file: {fileName} ({formattedLen} chars)"
+#~ msgstr "Angehängte Datei: {fileName} ({formattedLen} Zeichen)"
 
-#: src/options.ts:178
+#: src/features/file-upload.ts:395
+msgid "Attachment not confirmed — keeping the text"
+msgstr "Anhang nicht bestätigt — der Text bleibt erhalten"
+
+#: src/options.ts:179
 msgid "Auto"
 msgstr "Auto"
 
@@ -157,7 +184,7 @@ msgstr "Auto"
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
 
-#: src/options.ts:57
+#: src/options.ts:58
 msgid "Auto-format repaired code"
 msgstr "Reparierten Code automatisch formatieren"
 
@@ -165,7 +192,7 @@ msgstr "Reparierten Code automatisch formatieren"
 msgid "Available on skills.sh"
 msgstr "Verfügbar auf skills.sh"
 
-#: src/features/onboarding.ts:112
+#: src/features/onboarding.ts:194
 msgid "Back"
 msgstr "Zurück"
 
@@ -173,20 +200,41 @@ msgstr "Zurück"
 msgid "Back to skills"
 msgstr "Zurück zu Skills"
 
-#: src/options.ts:40
+#: src/options.ts:41
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:487
+#: src/options.ts:488
 msgid "Bridge journal purged"
 msgstr "Bridge-Journal geleert"
 
+#: src/doctor/surface.ts:126
+msgid "Bridge not paired"
+msgstr "Bridge nicht gekoppelt"
+
+#: src/doctor/surface.ts:122
+msgid "Bridge not reachable"
+msgstr "Bridge nicht erreichbar"
+
+#: src/features/onboarding.ts:382
+msgid "Bridge optional — pair it later from the popup"
+msgstr "Bridge optional — später über das Popup koppeln"
+
+#: src/doctor/surface.ts:124
+msgid "Bridge outdated"
+msgstr "Bridge veraltet"
+
+#: src/doctor/surface.ts:126
 #: src/popup.ts:226
-#: src/popup.ts:521
+#: src/popup.ts:543
 msgid "Bridge paired"
 msgstr "Bridge gekoppelt"
 
-#: src/options.ts:71
+#: src/features/onboarding.ts:381
+msgid "Bridge paired — signed requests enabled"
+msgstr "Bridge gekoppelt — signierte Anfragen aktiv"
+
+#: src/options.ts:72
 msgid "Bridge pairing"
 msgstr "Bridge-Kopplung"
 
@@ -194,11 +242,15 @@ msgstr "Bridge-Kopplung"
 msgid "Bridge pairing expired — pair again"
 msgstr "Bridge-Kopplung abgelaufen — neu koppeln"
 
-#: src/options.ts:488
+#: src/doctor/surface.ts:122
+msgid "Bridge running"
+msgstr "Bridge läuft"
+
+#: src/options.ts:489
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge nicht erreichbar — Journal beibehalten"
 
-#: src/popup.ts:529
+#: src/popup.ts:551
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge nicht erreichbar — starte ihn und versuche es erneut"
 
@@ -210,16 +262,24 @@ msgstr "Bridge-Version: {bridgeRoot}"
 msgid "Browse"
 msgstr "Durchsuchen"
 
-#: src/features/onboarding.ts:252
+#: src/doctor/surface.ts:136
+msgid "Browser supported"
+msgstr "Browser unterstützt"
+
+#: src/doctor/surface.ts:136
+msgid "Browser unsupported"
+msgstr "Browser nicht unterstützt"
+
+#: src/features/onboarding.ts:450
 msgid "Built for effortless keyboard flow"
 msgstr "Entwickelt für mühelosen Tastatur-Workflow"
 
-#: src/options.ts:61
+#: src/options.ts:62
 #: src/popup.ts:270
 msgid "Cache answers on this device"
 msgstr "Antworten auf diesem Gerät speichern"
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Cached answers expire after (days)"
 msgstr "Cache-Antworten laufen ab nach (Tagen)"
 
@@ -236,13 +296,13 @@ msgstr "Letzter Austausch aus dem Cache ({0} Runden) • Lesen"
 #: src/features/code-save.ts:301
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:281
-#: src/options.ts:529
-#: src/options.ts:556
+#: src/options.ts:530
+#: src/options.ts:557
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: src/options.ts:109
-#: src/options.ts:140
+#: src/options.ts:110
+#: src/options.ts:141
 msgid "Change"
 msgstr "Ändern"
 
@@ -263,20 +323,20 @@ msgstr "Bereinigter Thread in die Zwischenablage kopiert ({kb} KB)"
 msgid "Clear"
 msgstr "Leeren"
 
-#: src/options.ts:552
+#: src/options.ts:553
 msgid "Clear all Vexel data"
 msgstr "Alle Vexel-Daten löschen"
 
-#: src/options.ts:555
+#: src/options.ts:556
 msgid "Clear all Vexel data?"
 msgstr "Alle Vexel-Daten löschen?"
 
 #: src/popup.ts:273
-#: src/popup.ts:482
+#: src/popup.ts:504
 msgid "Clear cached threads"
 msgstr "Zwischengespeicherte Verläufe löschen"
 
-#: src/options.ts:559
+#: src/options.ts:560
 msgid "Clear everything"
 msgstr "Alles löschen"
 
@@ -285,12 +345,12 @@ msgid "Clear search"
 msgstr "Suche löschen"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:489
+#: src/options.ts:490
 msgid "Cleared {0} storage entries"
 msgstr "{0} Storage-Einträge gelöscht"
 
 #: src/popup.ts:272
-#: src/popup.ts:479
+#: src/popup.ts:501
 msgid "Cleared ✓"
 msgstr "Gelöscht ✓"
 
@@ -302,8 +362,8 @@ msgstr "Erneut klicken zum endgültigen Löschen"
 msgid "Clipboard write blocked"
 msgstr "Schreiben in Zwischenablage blockiert"
 
-#: src/features/cheat-sheet.ts:122
-#: src/features/notify.ts:284
+#: src/features/cheat-sheet.ts:124
+#: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 msgid "Close"
 msgstr "Schließen"
@@ -312,11 +372,11 @@ msgstr "Schließen"
 msgid "Close the palette"
 msgstr "Palette schließen"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Code repair"
 msgstr "Code-Reparatur"
 
-#: src/options.ts:65
+#: src/options.ts:66
 #: src/popup.ts:334
 msgid "Command palette"
 msgstr "Befehlspalette"
@@ -324,6 +384,10 @@ msgstr "Befehlspalette"
 #: src/features/palette/view-rows.ts:89
 msgid "Confirm?"
 msgstr "Bestätigen?"
+
+#: src/features/onboarding.ts:445
+msgid "Connect a folder, or pair the bridge — either one completes the step."
+msgstr "Verbinde einen Ordner oder koppel die Bridge — beides schließt den Schritt ab."
 
 #: src/features/palette.ts:732
 #~ msgid "Connect a local project folder to browse, pack & save files—zero server required."
@@ -333,22 +397,26 @@ msgstr "Bestätigen?"
 msgid "Connect a project folder"
 msgstr "Projektordner verbinden"
 
-#: src/features/onboarding.ts:236
+#: src/features/onboarding.ts:333
 msgid "Connect a Project Folder"
 msgstr "Projektordner verbinden"
 
 #: src/features/onboarding.ts:226
-msgid "Connect any local folder directly in Chrome—no terminal or background server needed. Pack codebases or write AI code blocks straight to disk."
-msgstr "Verbinde jeden lokalen Ordner direkt in Chrome — ohne Terminal oder Hintergrundserver. Packe Codebasen oder speichere KI-Codeblöcke direkt auf der Festplatte."
+#~ msgid "Connect any local folder directly in Chrome—no terminal or background server needed. Pack codebases or write AI code blocks straight to disk."
+#~ msgstr "Verbinde jeden lokalen Ordner direkt in Chrome — ohne Terminal oder Hintergrundserver. Packe Codebasen oder speichere KI-Codeblöcke direkt auf der Festplatte."
 
 #. placeholder {0}: h.name
-#: src/features/palette/effects.ts:393
+#. placeholder {0}: handle.name
+#. placeholder {0}: res.value.name
+#: src/doctor/surface.ts:208
+#: src/features/onboarding.ts:342
+#: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
 msgstr "Verbundener Ordner: {0}"
 
 #: src/features/onboarding.ts:245
-msgid "Connected folder: {folderName}"
-msgstr "Verbundener Ordner: {folderName}"
+#~ msgid "Connected folder: {folderName}"
+#~ msgstr "Verbundener Ordner: {folderName}"
 
 #: src/popup.ts:240
 msgid "Connected folder: {localFolderRoot}"
@@ -360,18 +428,22 @@ msgid "Connected: {0} — you can close this window."
 msgstr "Verbunden: {0} — du kannst dieses Fenster schließen."
 
 #: src/features/onboarding.ts:235
-msgid "Connected: {connectedFolderName} (click to switch)"
-msgstr "Verbunden: {connectedFolderName} (klicken zum Wechseln)"
+#~ msgid "Connected: {connectedFolderName} (click to switch)"
+#~ msgstr "Verbunden: {connectedFolderName} (klicken zum Wechseln)"
 
-#: src/options.ts:35
+#: src/features/onboarding.ts:333
+msgid "Connected: {name} (click to switch)"
+msgstr "Verbunden: {name} (Klicken zum Wechseln)"
+
+#: src/options.ts:36
 msgid "Context"
 msgstr "Kontext"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Context token budget"
 msgstr "Token-Budget für Kontext"
 
-#: src/features/onboarding.ts:169
+#: src/features/onboarding.ts:461
 msgid "Continue"
 msgstr "Weiter"
 
@@ -380,11 +452,15 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Unterhaltung exportiert ({kb} KB)"
 
 #: src/features/code-highlight.ts:587
-#: src/popup.ts:495
+#: src/popup.ts:517
 msgid "Copied"
 msgstr "Kopiert"
 
-#: src/popup.ts:466
+#: src/doctor/surface.ts:182
+msgid "Copied — run it in a terminal and re-run the checks"
+msgstr "Kopiert — im Terminal ausführen und die Prüfungen wiederholen"
+
+#: src/popup.ts:488
 msgid "Copied ✓"
 msgstr "Kopiert ✓"
 
@@ -405,7 +481,7 @@ msgstr "Mit ungeprüfter Syntax kopiert (Zeile {errLine})"
 #: src/features/code-highlight.ts:589
 #: src/features/palette/view.ts:84
 #: src/popup.ts:251
-#: src/popup.ts:497
+#: src/popup.ts:519
 msgid "Copy"
 msgstr "Kopieren"
 
@@ -413,24 +489,32 @@ msgstr "Kopieren"
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Bereinigten Markdown-Thread in Zwischenablage kopieren"
 
-#: src/popup.ts:469
+#: src/popup.ts:491
 msgid "Copy diagnostics"
 msgstr "Diagnose kopieren"
 
+#: src/doctor/surface.ts:183
+msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
+msgstr "Kopieren fehlgeschlagen — der Befehl lautet: {BRIDGE_START_COMMAND}"
+
+#: src/features/palette/effects.ts:179
+#: src/features/palette/effects.ts:184
 #: src/features/palette/effects.ts:196
-#: src/features/palette/effects.ts:201
-#: src/features/palette/effects.ts:213
-#: src/features/palette/effects.ts:237
+#: src/features/palette/effects.ts:220
 msgid "Could not load skill content"
 msgstr "Skill-Inhalt konnte nicht geladen werden"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Debug logging"
 msgstr "Debug-Protokollierung"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "Pragmatische, skalierbare Systemarchitektur mit klaren Kompromissen und Datenfluss entwerfen."
+
+#: src/options.ts:580
+msgid "Doctor"
+msgstr "Doctor"
 
 #: src/features/code-repair.ts:1099
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
@@ -441,10 +525,10 @@ msgid "Empty folder or no matching files."
 msgstr "Leerer Ordner oder keine passenden Dateien."
 
 #: src/features/onboarding.ts:253
-msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
-msgstr "Jede Aktion bleibt im Hintergrund, bis zu der exakten Millisekunde, in der du sie brauchst."
+#~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
+#~ msgstr "Jede Aktion bleibt im Hintergrund, bis zu der exakten Millisekunde, in der du sie brauchst."
 
-#: src/options.ts:513
+#: src/options.ts:514
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Jede anpassbare Vexel-Funktion, mit Standard nur einen Klick entfernt."
 
@@ -462,7 +546,7 @@ msgstr "Export blockiert — mögliche Geheimnisse: {0}"
 msgid "Export redacted: {0}"
 msgstr "Export redigiert: {0}"
 
-#: src/options.ts:524
+#: src/options.ts:525
 msgid "Export settings"
 msgstr "Einstellungen exportieren"
 
@@ -475,10 +559,14 @@ msgstr "Einstellungen exportieren"
 msgid "Failed to write file"
 msgstr "Datei konnte nicht geschrieben werden"
 
-#: src/options.ts:39
+#: src/options.ts:40
 #: src/popup.ts:345
 msgid "Features"
 msgstr "Funktionen"
+
+#: src/doctor/surface.ts:138
+msgid "Features degraded"
+msgstr "Funktionen degradiert"
 
 #: src/features/palette.ts:1569
 #~ msgid "Fetching {instName} ({instRepo})..."
@@ -488,7 +576,7 @@ msgstr "Funktionen"
 #~ msgid "Fetching {instName} (pinned commit)..."
 #~ msgstr "{instName} (fester Commit) wird geladen…"
 
-#: src/features/palette/effects.ts:110
+#: src/features/palette/effects.ts:93
 msgid "Fetching {name} ({repo})..."
 msgstr "Rufe {name} ({repo}) ab…"
 
@@ -518,14 +606,26 @@ msgstr "Skills filtern..."
 msgid "Filter this folder or search files..."
 msgstr "Diesen Ordner filtern oder Dateien suchen..."
 
-#: src/options.ts:69
+#: src/options.ts:70
 #: src/popup.ts:338
 msgid "First-run onboarding"
 msgstr "Erstes-Onboarding"
 
+#: src/doctor/surface.ts:248
+msgid "Fix"
+msgstr "Beheben"
+
 #: src/features/code-save.ts:382
 msgid "Folder"
 msgstr "Ordner"
+
+#: src/doctor/surface.ts:211
+msgid "Folder not connected — pick one from the popup or the palette"
+msgstr "Kein Ordner verbunden — im Popup oder in der Palette wählen"
+
+#: src/doctor/surface.ts:132
+msgid "Folder permission lost"
+msgstr "Ordnerberechtigung verloren"
 
 #: src/features/code-save.ts:287
 msgid "folder/filename.ext"
@@ -539,11 +639,11 @@ msgstr "Follow-up eingefügt"
 msgid "Forget bridge"
 msgstr "Bridge vergessen"
 
-#: src/popup.ts:541
+#: src/popup.ts:563
 msgid "Forgotten ✓"
 msgstr "Vergessen ✓"
 
-#: src/options.ts:32
+#: src/options.ts:33
 msgid "General"
 msgstr "Allgemein"
 
@@ -555,12 +655,12 @@ msgstr "Aussagekräftige Unit- und Integrationstests für Normalfälle, Grenzfä
 msgid "Go to the parent folder"
 msgstr "Zum übergeordneten Ordner wechseln"
 
-#: src/features/onboarding.ts:259
+#: src/features/onboarding.ts:393
 msgid "Hover any code block to write"
 msgstr "Über einen Codeblock fahren zum Speichern"
 
-#: src/options.ts:521
-#: src/options.ts:528
+#: src/options.ts:522
+#: src/options.ts:529
 msgid "Import settings"
 msgstr "Einstellungen importieren"
 
@@ -572,11 +672,11 @@ msgstr "Bereitgestellte & unbereitgestellte Repository-Änderungen einfügen"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "Fügt eine Senior-Code-Review-Checkliste ein: Grenzfälle, asynchrone Race Conditions, Sicherheit & minimale Patches."
 
-#: src/options.ts:33
+#: src/options.ts:34
 msgid "Input"
 msgstr "Eingabe"
 
-#: src/features/onboarding.ts:257
+#: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "Prompt-Skill einfügen"
 
@@ -584,12 +684,12 @@ msgstr "Prompt-Skill einfügen"
 msgid "Install"
 msgstr "Installieren"
 
-#: src/features/palette/effects.ts:119
-#: src/features/palette/effects.ts:120
+#: src/features/palette/effects.ts:102
+#: src/features/palette/effects.ts:103
 msgid "install error"
 msgstr "Installationsfehler"
 
-#: src/features/palette/effects.ts:121
+#: src/features/palette/effects.ts:104
 msgid "Install failed: {errMsg}"
 msgstr "Installation fehlgeschlagen: {errMsg}"
 
@@ -601,7 +701,7 @@ msgstr "Installation fehlgeschlagen: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "Installiere {instName} über npx..."
 
-#: src/options.ts:68
+#: src/options.ts:69
 #: src/popup.ts:337
 msgid "Instant preview cache"
 msgstr "Sofortige Vorschau (Cache)"
@@ -610,7 +710,7 @@ msgstr "Sofortige Vorschau (Cache)"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Interaktive Einführungstour & Einrichtung des lokalen Ordners"
 
-#: src/options.ts:316
+#: src/options.ts:317
 msgid "Invalid JSON — nothing applied"
 msgstr "Ungültiges JSON — nichts angewendet"
 
@@ -618,7 +718,7 @@ msgstr "Ungültiges JSON — nichts angewendet"
 #~ msgid "Isolates root cause, reproduces failure mode, and writes a surgical regression test."
 #~ msgstr "Isoliert die Grundursache, reproduziert den Fehler und schreibt einen gezielten Regressionstest."
 
-#: src/features/onboarding.ts:260
+#: src/features/onboarding.ts:394
 msgid "Jump to last user prompt"
 msgstr "Zum letzten Benutzer-Prompt springen"
 
@@ -640,11 +740,19 @@ msgstr "Aktuelle Datei behalten"
 msgid "Keyboard shortcuts"
 msgstr "Tastenkürzel"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "Language"
 msgstr "Sprache"
 
-#: src/options.ts:47
+#: src/features/file-upload.ts:455
+msgid "Large paste kept as text in the composer"
+msgstr "Großer Paste als Text im Composer behalten"
+
+#: src/features/file-upload.ts:453
+msgid "Large paste restored partially as text"
+msgstr "Großer Paste teilweise als Text wiederhergestellt"
+
+#: src/options.ts:48
 msgid "Large paste threshold"
 msgstr "Schwellenwert für große Einfügungen"
 
@@ -681,6 +789,10 @@ msgstr "Lokale Bridge verbunden"
 #: src/features/palette.ts:700
 #~ msgid "Local bridge unreachable (127.0.0.1:49152)"
 #~ msgstr "Lokale Bridge nicht erreichbar (127.0.0.1:49152)"
+
+#: src/doctor/surface.ts:130
+msgid "Local folder connected"
+msgstr "Lokaler Ordner verbunden"
 
 #: src/popup.ts:239
 msgid "Local Folder Connected"
@@ -722,7 +834,7 @@ msgstr "Neuer Ordner beim Speichern"
 msgid "Next error"
 msgstr "Nächster Fehler"
 
-#: src/options.ts:334
+#: src/options.ts:335
 msgid "No changes"
 msgstr "Keine Änderungen"
 
@@ -731,9 +843,13 @@ msgstr "Keine Änderungen"
 msgid "No conversation turns found"
 msgstr "Keine Gesprächsrunden gefunden"
 
-#: src/features/palette/effects.ts:336
+#: src/features/palette/effects.ts:319
 msgid "No git repository found here"
 msgstr "Hier wurde kein Git-Repository gefunden"
+
+#: src/doctor/surface.ts:130
+msgid "No local folder connected"
+msgstr "Kein lokaler Ordner verbunden"
 
 #: src/features/palette/view-rows.ts:361
 msgid "No matching references."
@@ -743,7 +859,7 @@ msgstr "Keine passenden Referenzen."
 msgid "No matching skills."
 msgstr "Keine passenden Skills."
 
-#: src/features/notify.ts:295
+#: src/features/notify.ts:293
 #: src/popup.ts:89
 #: src/popup.ts:95
 msgid "No notifications yet"
@@ -753,12 +869,21 @@ msgstr "Noch keine Benachrichtigungen"
 msgid "No secrets detected"
 msgstr "Keine Geheimnisse erkannt"
 
-#: src/options.ts:52
+#: src/features/onboarding.ts:200
+msgid "Not now"
+msgstr "Jetzt nicht"
+
+#: src/features/onboarding.ts:251
+#: src/features/onboarding.ts:269
+msgid "Not verified yet"
+msgstr "Noch nicht verifiziert"
+
+#: src/options.ts:53
 msgid "Notification history"
 msgstr "Benachrichtigungsverlauf"
 
-#: src/features/notify.ts:274
-#: src/features/notify.ts:280
+#: src/features/notify.ts:272
+#: src/features/notify.ts:278
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
@@ -771,6 +896,10 @@ msgstr "Benachrichtigungen"
 msgid "On the page (never while typing)"
 msgstr "Auf der Seite (nie während der Eingabe)"
 
+#: src/popup.ts:421
+msgid "Open a Google AI Mode tab to re-run the tour"
+msgstr "Öffne einen Google-AI-Mode-Tab, um die Tour zu wiederholen"
+
 #: src/popup.ts:253
 msgid "Open Google AI Mode"
 msgstr "Google AI Mode öffnen"
@@ -779,9 +908,22 @@ msgstr "Google AI Mode öffnen"
 msgid "Open Local Folder"
 msgstr "Lokalen Ordner öffnen"
 
+#: src/features/onboarding.ts:451
+msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
+msgstr "Öffne einmal die Spickzettel-Übersicht, um den Schritt abzuschließen — jede Aktion bleibt außerhalb deines Weges, bis du sie brauchst."
+
 #: src/features/cheat-sheet.ts:28
 msgid "Open the notification history drawer"
 msgstr "Benachrichtigungsverlauf öffnen"
+
+#: src/features/onboarding.ts:415
+msgid "Open the shortcut cheat sheet"
+msgstr "Tastenkürzel-Übersicht öffnen"
+
+#: src/doctor/surface.ts:197
+#: src/doctor/surface.ts:200
+msgid "Open the Vexel popup to pair the bridge"
+msgstr "Öffne das Vexel-Popup, um die Bridge zu koppeln"
 
 #: src/features/builtin-skills.ts:89
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
@@ -798,23 +940,23 @@ msgstr "Überschreiben"
 msgid "Pack"
 msgstr "Packen"
 
-#: src/features/palette/effects.ts:304
+#: src/features/palette/effects.ts:287
 msgid "Packed"
 msgstr "Gepackt"
 
-#: src/features/palette/effects.ts:340
+#: src/features/palette/effects.ts:323
 msgid "Packed Git diff (~"
 msgstr "Git-Diff gepackt (~"
 
-#: src/features/palette/effects.ts:290
+#: src/features/palette/effects.ts:273
 msgid "Packing {dirName}/..."
 msgstr "Packe {dirName}/..."
 
-#: src/features/palette/effects.ts:328
+#: src/features/palette/effects.ts:311
 msgid "Packing Git diff..."
 msgstr "Packe Git-Diff..."
 
-#: src/popup.ts:524
+#: src/popup.ts:546
 msgid "Pair"
 msgstr "Koppeln"
 
@@ -822,19 +964,31 @@ msgstr "Koppeln"
 msgid "Pair bridge"
 msgstr "Bridge koppeln"
 
-#: src/popup.ts:520
+#: src/popup.ts:542
 msgid "Paired ✓"
 msgstr "Gekoppelt ✓"
 
-#: src/options.ts:64
+#: src/doctor/surface.ts:128
+msgid "Pairing key expired"
+msgstr "Kopplungsschlüssel abgelaufen"
+
+#: src/features/file-upload.ts:408
+msgid "Paste copied to clipboard — the composer did not accept it"
+msgstr "Paste in die Zwischenablage kopiert — der Composer hat ihn nicht angenommen"
+
+#: src/features/file-upload.ts:419
+msgid "Paste could not be delivered — copy it again from the source"
+msgstr "Der Paste konnte nicht zugestellt werden — kopiere ihn erneut aus der Quelle"
+
+#: src/options.ts:65
 #: src/popup.ts:333
 msgid "Paste interception"
 msgstr "Einfügen abfangen"
 
 #: src/features/file-upload.ts:185
 #: src/features/file-upload.ts:194
-msgid "Paste kept as text — attachment failed"
-msgstr "Einfügen als Text beibehalten – Anhang fehlgeschlagen"
+#~ msgid "Paste kept as text — attachment failed"
+#~ msgstr "Einfügen als Text beibehalten – Anhang fehlgeschlagen"
 
 #: src/fs-host/main.ts:315
 #: src/fs-host/main.ts:322
@@ -849,7 +1003,7 @@ msgstr "Ordner auswählen"
 msgid "Pinned"
 msgstr "Angeheftet"
 
-#: src/options.ts:241
+#: src/options.ts:242
 msgid "Pinned by policy"
 msgstr "Durch Richtlinie festgelegt"
 
@@ -858,12 +1012,12 @@ msgid "Possible secrets detected"
 msgstr "Mögliche Geheimnisse erkannt"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/file-upload.ts:204
+#: src/features/file-upload.ts:495
 #: src/features/palette/outbound-guard.ts:61
 msgid "Possible secrets detected: {0}"
 msgstr "Mögliche Geheimnisse erkannt: {0}"
 
-#: src/options.ts:117
+#: src/options.ts:118
 msgid "Press keys…"
 msgstr "Tasten drücken…"
 
@@ -875,7 +1029,7 @@ msgstr "Ausgewählte Datei ansehen"
 msgid "Previous error"
 msgstr "Vorheriger Fehler"
 
-#: src/options.ts:38
+#: src/options.ts:39
 msgid "Privacy"
 msgstr "Privatsphäre"
 
@@ -899,7 +1053,7 @@ msgstr "Zusammengesetzt und mit {engineLabel} ({durationMs} ms) geprüft"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Aus geteilten Blöcken zusammengesetzt (keine native Syntaxprüfung verfügbar)"
 
-#: src/options.ts:70
+#: src/options.ts:71
 #: src/popup.ts:339
 msgid "Recent files cache"
 msgstr "Cache der zuletzt verwendeten Dateien"
@@ -918,8 +1072,8 @@ msgstr "Nicht von Git ignorierte Dateien rekursiv in den Kontext packen"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:82
-#: src/features/palette/effects.ts:241
+#: src/features/palette/effects.ts:65
+#: src/features/palette/effects.ts:224
 msgid "Reference \"{0}\" added"
 msgstr "Referenz \"{0}\" hinzugefügt"
 
@@ -940,12 +1094,12 @@ msgstr "Seitenkürzel auf der Einstellungsseite ändern; das Tastenkürzel des B
 msgid "Remove {0} from attached context"
 msgstr "{0} aus dem angehängten Kontext entfernen"
 
-#: src/features/palette/effects.ts:96
-#: src/features/palette/effects.ts:97
+#: src/features/palette/effects.ts:79
+#: src/features/palette/effects.ts:80
 msgid "remove error"
 msgstr "Entfernungsfehler"
 
-#: src/features/palette/effects.ts:98
+#: src/features/palette/effects.ts:81
 msgid "Remove failed: {errMsg}"
 msgstr "Entfernen fehlgeschlagen: {errMsg}"
 
@@ -957,11 +1111,11 @@ msgstr "Entfernen fehlgeschlagen: {errMsg}"
 msgid "Removing..."
 msgstr "Wird entfernt..."
 
-#: src/options.ts:36
+#: src/options.ts:37
 msgid "Repair"
 msgstr "Reparatur"
 
-#: src/options.ts:58
+#: src/options.ts:59
 msgid "Repair scan interval (ms)"
 msgstr "Reparatur-Scan-Intervall (ms)"
 
@@ -974,24 +1128,23 @@ msgstr "Repariert"
 msgid "Report a bug"
 msgstr "Fehler melden"
 
-#: src/options.ts:249
+#: src/options.ts:250
 msgid "Reset"
 msgstr "Zurücksetzen"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:250
+#: src/options.ts:251
 msgid "Reset {0} to its default"
 msgstr "{0} auf den Standard zurücksetzen"
 
-#: src/options.ts:525
+#: src/options.ts:526
 msgid "Reset all"
 msgstr "Alle zurücksetzen"
 
-#: src/options.ts:54
+#: src/options.ts:55
 msgid "Respect ignore rules"
 msgstr "Ignore-Regeln beachten"
 
-#: src/features/file-upload.ts:189
 #: src/features/palette/view-rows.ts:330
 msgid "Retry"
 msgstr "Wiederholen"
@@ -1009,6 +1162,18 @@ msgstr "Prüfung fehlgeschlagen"
 msgid "Review skill \"{0}\""
 msgstr "Skill \"{0}\" prüfen"
 
+#: src/options.ts:588
+msgid "Run checks"
+msgstr "Prüfungen starten"
+
+#: src/options.ts:585
+msgid "Run the connection and storage checks — every problem it finds comes with a fix."
+msgstr "Führe die Verbindungs- und Speicherprüfungen aus — jedes gefundene Problem kommt mit einer Lösung."
+
+#: src/features/onboarding.ts:310
+msgid "Sandbox composer — try a slash skill here"
+msgstr "Sandbox-Composer — hier einen Slash-Skill ausprobieren"
+
 #: src/features/code-save.ts:297
 #: src/features/code-save.ts:662
 #: src/features/code-save.ts:679
@@ -1019,7 +1184,7 @@ msgstr "Speichern"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Codeblock über Vexel Bridge in lokale Datei speichern"
 
-#: src/options.ts:66
+#: src/options.ts:67
 #: src/popup.ts:335
 msgid "Save code to file"
 msgstr "Code in Datei speichern"
@@ -1032,12 +1197,12 @@ msgid "Save denied by the workspace policy: {0}"
 msgstr "Speichern durch die Workspace-Richtlinie verweigert: {0}"
 
 #: src/features/code-save.ts:185
-#: src/features/onboarding.ts:259
+#: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "In Datei speichern"
 
-#: src/options.ts:214
-#: src/options.ts:539
+#: src/options.ts:215
+#: src/options.ts:540
 msgid "Saved"
 msgstr "Gespeichert"
 
@@ -1071,7 +1236,7 @@ msgstr "Lokal gespeichert: {relPath} ({localBytes} B)"
 msgid "Saving..."
 msgstr "Wird gespeichert..."
 
-#: src/options.ts:51
+#: src/options.ts:52
 msgid "Scroll to last prompt"
 msgstr "Zum letzten Prompt springen"
 
@@ -1083,7 +1248,7 @@ msgstr "Zu deinem letzten Prompt springen"
 msgid "Search a skill or file..."
 msgstr "Skill oder Datei suchen..."
 
-#: src/options.ts:518
+#: src/options.ts:519
 msgid "Search settings"
 msgstr "Einstellungen durchsuchen"
 
@@ -1092,7 +1257,8 @@ msgid "Searching skills.sh..."
 msgstr "Suche auf skills.sh..."
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/file-upload.ts:174
+#: src/features/file-upload.ts:487
+#: src/features/file-upload.ts:526
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "Senden blockiert — mögliche Geheimnisse: {0}"
@@ -1101,19 +1267,19 @@ msgstr "Senden blockiert — mögliche Geheimnisse: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Senior-Code-Review mit Fokus auf Bugs, Sicherheits-Grenzfälle, Race Conditions und Wartbarkeit."
 
-#: src/options.ts:380
+#: src/options.ts:381
 msgid "Settings exported"
 msgstr "Einstellungen exportiert"
 
-#: src/options.ts:367
+#: src/options.ts:368
 msgid "Settings imported"
 msgstr "Einstellungen importiert"
 
-#: src/options.ts:53
+#: src/options.ts:54
 msgid "Shortcut cheat sheet"
 msgstr "Tastenkürzel-Übersicht"
 
-#: src/options.ts:34
+#: src/options.ts:35
 msgid "Shortcuts"
 msgstr "Tastenkürzel"
 
@@ -1127,8 +1293,8 @@ msgstr "Komplexe Funktionen vereinfachen, toten Code entfernen und Typsicherheit
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:81
-#: src/features/palette/effects.ts:204
+#: src/features/palette/effects.ts:64
+#: src/features/palette/effects.ts:187
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" added"
 
@@ -1151,11 +1317,11 @@ msgstr "Skill \"{0}\" abgelehnt und in den Papierkorb verschoben"
 #~ msgid "Skill \"{doneName}\" installed — review it to enable"
 #~ msgstr "Skill \"{doneName}\" installiert — zum Aktivieren prüfen"
 
-#: src/features/palette/effects.ts:124
+#: src/features/palette/effects.ts:107
 msgid "Skill \"{name}\" installed"
 msgstr "Skill \"{name}\" installed"
 
-#: src/features/palette/effects.ts:125
+#: src/features/palette/effects.ts:108
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
@@ -1169,7 +1335,7 @@ msgstr "Skill aktualisiert — bis zur erneuten Prüfung in Quarantäne"
 msgid "Skills"
 msgstr "Skills"
 
-#: src/features/onboarding.ts:88
+#: src/features/onboarding.ts:170
 msgid "Skip"
 msgstr "Überspringen"
 
@@ -1185,25 +1351,33 @@ msgstr "Something went wrong"
 msgid "Star on GitHub"
 msgstr "Stern auf GitHub"
 
-#: src/features/onboarding.ts:169
+#: src/features/onboarding.ts:461
 msgid "Start using Vexel"
 msgstr "Vexel starten"
 
-#: src/features/onboarding.ts:186
+#: src/features/onboarding.ts:436
 msgid "Step 1 of 3 · Instant Prompts"
 msgstr "Schritt 1 von 3 · Sofort-Prompts"
 
-#: src/features/onboarding.ts:224
+#: src/features/onboarding.ts:443
 msgid "Step 2 of 3 · Zero-Server Workspace"
 msgstr "Schritt 2 von 3 · Serverloser Workspace"
 
-#: src/features/onboarding.ts:251
+#: src/features/onboarding.ts:449
 msgid "Step 3 of 3 · Flow & Speed"
 msgstr "Schritt 3 von 3 · Flow & Geschwindigkeit"
 
-#: src/options.ts:407
+#: src/doctor/surface.ts:134
+msgid "Storage quota tight"
+msgstr "Speicherquota knapp"
+
+#: src/options.ts:408
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Storage nicht verfügbar — nichts gelöscht"
+
+#: src/doctor/surface.ts:134
+msgid "Storage usage healthy"
+msgstr "Speichernutzung gesund"
 
 #: src/features/palette/view-rows.ts:264
 msgid "Switch folder"
@@ -1217,7 +1391,7 @@ msgstr "Syntaxproblem vom nativen Formatierer erkannt"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "Systematische Ursachenanalyse aus Stack-Traces, Logs und Code ohne Raten."
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Theme"
 msgstr "Design"
 
@@ -1225,28 +1399,40 @@ msgstr "Design"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Dieser Browser hat keine File-System-Access-API — nutze stattdessen die gekoppelte Bridge."
 
-#: src/options.ts:564
+#: src/options.ts:565
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Dies entfernt dauerhaft jeden Vexel-Storage-Eintrag, den verschlüsselten Antwort-Cache samt Schlüssel, die Anmeldeinformation des verbundenen Ordners, zwischengespeicherte Dateien und den Bridge-Pairing-Schlüssel auf diesem Gerät. Einstellungen kehren zu den Standards zurück. Dies kann nicht rückgängig gemacht werden."
 
-#: src/options.ts:67
+#: src/options.ts:68
 #: src/popup.ts:336
 msgid "Thread export & TOC"
 msgstr "Thread-Export & Inhaltsverzeichnis"
+
+#: src/features/onboarding.ts:98
+msgid "Tip: export the whole thread as Markdown from the thread toolbar"
+msgstr "Tipp: Exportiere den ganzen Thread als Markdown über die Thread-Symbolleiste"
+
+#: src/features/onboarding.ts:96
+msgid "Tip: hover any code block to save it to a file"
+msgstr "Tipp: Fahre über einen Codeblock, um ihn in einer Datei zu speichern"
+
+#: src/features/onboarding.ts:97
+msgid "Tip: type / for instant prompt skills"
+msgstr "Tipp: Tippe / für sofortige Prompt-Skills"
 
 #: src/features/cheat-sheet.ts:36
 msgid "Toggle multi-select on the selected rows"
 msgstr "Mehrauswahl der gewählten Zeilen umschalten"
 
-#: src/popup.ts:531
+#: src/popup.ts:553
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Zu viele Versuche — erzeuge einen neuen Code auf dem Bridge"
 
-#: src/options.ts:48
+#: src/options.ts:49
 msgid "Trigger characters"
 msgstr "Auslösezeichen"
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Trigger mode"
 msgstr "Auslösemodus"
 
@@ -1258,11 +1444,15 @@ msgstr "Vertrauen & aktivieren"
 msgid "Trusted — reviewed by you on this device."
 msgstr "Vertraut — von dir auf diesem Gerät geprüft."
 
-#: src/features/onboarding.ts:188
-msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
-msgstr "Verwandle wiederkehrende Entwickler-Prompts in Slash-Befehle mit einem Tastendruck — sofort einsatzbereit ohne Einrichtung."
+#: src/features/onboarding.ts:438
+msgid "Try it in the sandbox below — the step completes when you invoke a real built-in skill."
+msgstr "Probiere es unten in der Sandbox — der Schritt ist abgeschlossen, sobald du einen echten eingebauten Skill aufrufst."
 
-#: src/options.ts:60
+#: src/features/onboarding.ts:188
+#~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
+#~ msgstr "Verwandle wiederkehrende Entwickler-Prompts in Slash-Befehle mit einem Tastendruck — sofort einsatzbereit ohne Einrichtung."
+
+#: src/options.ts:61
 msgid "Turns to keep rendered"
 msgstr "Gerendert behaltene Antworten"
 
@@ -1270,16 +1460,20 @@ msgstr "Gerendert behaltene Antworten"
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Tippe @ in Google AI Mode für einen lokalen Ordner oder starte die optionale CLI-Bridge:"
 
-#: src/features/onboarding.ts:187
+#: src/features/onboarding.ts:437
 msgid "Type / anywhere to summon reusable skills"
 msgstr "Tippe überall /, um wiederverwendbare Skills aufzurufen"
 
-#: src/features/palette/effects.ts:298
+#: src/features/onboarding.ts:311
+msgid "Type / here to try a skill…"
+msgstr "Tippe hier /, um einen Skill auszuprobieren…"
+
+#: src/features/palette/effects.ts:281
 msgid "Unable to pack folder"
 msgstr "Ordner konnte nicht gepackt werden"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:264
+#: src/features/palette/effects.ts:247
 msgid "Unable to read {0}"
 msgstr "Unable to read {0}"
 
@@ -1304,6 +1498,10 @@ msgstr "Skill deinstallieren"
 msgid "Update diff (pinned → latest)"
 msgstr "Update-Diff (festgelegt → aktuell)"
 
+#: src/doctor/surface.ts:222
+msgid "Update your browser to the latest version and re-run the checks"
+msgstr "Aktualisiere deinen Browser auf die neueste Version und wiederhole die Prüfungen"
+
 #: src/fs-host/main.ts:252
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — Ordner verbinden"
@@ -1316,7 +1514,7 @@ msgstr "Vexel — Skills (/) & Dateien (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel liest Dateien, die du anhängst, und schreibt Dateien, die du speicherst — nur innerhalb des Ordners, den du hier auswählst. Der Ordner wird von der Erweiterung selbst gemerkt, niemals von der Webseite."
 
-#: src/options.ts:508
+#: src/options.ts:509
 msgid "Vexel settings"
 msgstr "Vexel-Einstellungen"
 
@@ -1328,11 +1526,11 @@ msgstr "Vexel wurde aktualisiert – lade die Seite neu, um es wieder zu aktivie
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel: {message}"
 
-#: src/options.ts:37
+#: src/options.ts:38
 msgid "Virtualization"
 msgstr "Virtualisierung"
 
-#: src/options.ts:59
+#: src/options.ts:60
 msgid "Virtualize long threads"
 msgstr "Lange Unterhaltungen virtualisieren"
 
@@ -1346,8 +1544,8 @@ msgstr "Warnungen ({0}, {criticals} kritisch)"
 msgid "Warnings ({0})"
 msgstr "Warnungen ({0})"
 
-#: src/features/onboarding.ts:70
-#: src/features/onboarding.ts:82
+#: src/features/onboarding.ts:152
+#: src/features/onboarding.ts:164
 msgid "Welcome to Vexel"
 msgstr "Willkommen bei Vexel"
 
@@ -1359,7 +1557,7 @@ msgstr "Bei geöffneter Palette"
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "Arbeitsverzeichnis: {bridgeRoot}"
 
-#: src/popup.ts:533
+#: src/popup.ts:555
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Falscher Kopplungscode — prüfe das Bridge-Fenster"
 
