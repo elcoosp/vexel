@@ -403,6 +403,28 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   })
 
+  // M38 (milestones/M38.md): re-open the guided tour on the active tab —
+  // the same tab-message bridge the M37 cheat-sheet command uses; the
+  // content-side tour self-gates on AI Mode and dedupes the overlay.
+  document.querySelector('#tour-reopen')?.addEventListener('click', () => {
+    void chrome.tabs
+      .query({ active: true, currentWindow: true })
+      .then((tabs) => {
+        const tab = tabs[0]
+        if (tab?.id === undefined) return undefined
+        const message = { type: 'onboarding-open' }
+        // One-line call shape: the M2 wire-discipline guard strips the
+        // documented chrome.tabs.sendMessage carve-out on a single line.
+        return chrome.tabs.sendMessage(tab.id, message).catch(() => {
+          // No content script on that tab (new tab page, other sites).
+          const status = document.querySelector('#pair-status')
+          if (status) status.textContent = t`Open a Google AI Mode tab to re-run the tour`
+          return undefined
+        })
+      })
+      .catch(() => undefined)
+  })
+
   void probeConnections()
 
   document.querySelector<HTMLSelectElement>('#lang-select')?.addEventListener('change', (ev) => {
