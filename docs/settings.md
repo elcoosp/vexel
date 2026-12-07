@@ -16,6 +16,12 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `input.triggerCharacters` | string | `"/@"` | Characters that open the palette: first = command trigger, optional second = file trigger. | 0.4.0 | stable |
 | `input.triggerMode` | enum: newline-slash \| anywhere \| off | `"newline-slash"` | When triggers fire: newline-slash (BUG-19), anywhere (pre-0.3.1 rule), or off to disable. | 0.4.0 | stable |
 
+## shortcuts
+
+| `shortcuts.scrollLastPrompt` | shortcut | `"Alt+ArrowDown"` | Shortcut that scrolls to your last prompt (BUG-07: never fires while typing). | 0.4.0 | stable |
+| `shortcuts.notifyHistory` | shortcut | `"Alt+N"` | Shortcut that opens the notification history drawer. | 0.4.0 | stable |
+| `shortcuts.cheatSheet` | shortcut | `"Alt+/"` | Shortcut that opens the keyboard shortcut cheat sheet. | 0.4.0 | stable |
+
 ## context
 
 | `context.honorIgnore` | boolean | `true` | Respect .gitignore and ignore rules when packing workspace context (M43). | 0.4.0 | experimental |
