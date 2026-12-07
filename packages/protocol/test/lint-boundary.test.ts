@@ -28,10 +28,14 @@ describe('M2 wire discipline — single transport entry point', () => {
     const violations: string[] = []
     for (const file of [...listSourceFiles(EXT_SRC), ...listSourceFiles(PROTOCOL_SRC)]) {
       const src = fs.readFileSync(file, 'utf8')
-      if (
-        src.includes('chrome.runtime.sendMessage') ||
-        /sendMessage\s*\(/.test(src.replace(/^\s*\/\/.*$/gm, ''))
-      ) {
+      // M37 carve-out, documented: `chrome.tabs.sendMessage` is the
+      // background→tab PUSH wire (chrome.commands → active tab), a distinct
+      // transport from the content→background rpc entry point this guard
+      // protects — it is stripped before the generic call-shape scan.
+      const scanned = src
+        .replace(/^\s*\/\/.*$/gm, '')
+        .replace(/chrome\.tabs\.sendMessage\s*\(/g, 'tabsDelivered(')
+      if (src.includes('chrome.runtime.sendMessage') || /sendMessage\s*\(/.test(scanned)) {
         const rel = path.relative(REPO, file)
         if (!rel.endsWith(path.join('protocol', 'src', 'client.ts'))) {
           violations.push(rel)
