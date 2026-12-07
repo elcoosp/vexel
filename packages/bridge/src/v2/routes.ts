@@ -17,7 +17,30 @@
 import http from 'node:http'
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { ALLOWED_CODE_EXT, planContext, type ContextIo, type WorkspaceRecord } from '@vexel/core'
+import {
+  ALLOWED_CODE_EXT,
+  planContext,
+  compileGitignore,
+  languageIdFromPath,
+  buildRepoMap,
+  attachPackSnapshot,
+  computePackFreshness,
+  exportContextPack,
+  parseContextPack,
+  validateContextPack,
+  packContentHash,
+  type ContextIo,
+  type ContextPackV1,
+  type OutlineExtractor,
+  type RepoMapFileInput,
+  type WorkspaceRecord,
+} from '@vexel/core'
+import { PackPathError, PackSchemaError } from '@vexel/core'
+import {
+  getSharedTreeSitterExtractor,
+  REPO_MAP_LANGUAGES,
+  type GrammarFailure,
+} from '../repo-map/tree-sitter-outline.ts'
 import { formatCodeWithNativeTool } from '../formatter.ts'
 import {
   GitRepoError,
@@ -750,6 +773,339 @@ function contextPlanHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandle
   }
 }
 
+/**
+ * M44 (milestones/M44.md) — the repo map route: render a token-budgeted
+ * outline map of a workspace directory through the shared @vexel/core
+ * engine. Outlines come from the lazy tree-sitter grammar loader (M44:
+ * "Bundle tree-sitter WASM + grammars for the top 15 languages lazily",
+ * "Grammar load is lazy and cached" — only the languages present in the
+ * candidates load, once per bridge process) with the core regex fallback
+ * for unsupported or failed grammars. Files rank by the reference graph
+ * (PageRank-like) and the document carries signatures only, under the
+ * requested token budget.
+ */
+function repoMapHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody()
+      const dir = typeof body.dir === 'string' ? body.dir : ''
+      const budgetTokens =
+        typeof body.budgetTokens === 'number' && Number.isFinite(body.budgetTokens)
+          ? Math.max(200, Math.min(2_000_000, Math.floor(body.budgetTokens)))
+          : 8000
+      const maxFileBytes =
+        typeof body.maxFileBytes === 'number' && Number.isFinite(body.maxFileBytes)
+          ? Math.max(1024, Math.min(8 * 1024 * 1024, Math.floor(body.maxFileBytes)))
+          : 1024 * 1024
+      const maxFiles =
+        typeof body.maxFiles === 'number' && Number.isFinite(body.maxFiles)
+          ? Math.max(1, Math.min(4096, Math.floor(body.maxFiles)))
+          : 1024
+      const useTreeSitter = body.useTreeSitter !== false
+
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'repo map is v2-only (no legacy alias)')
+      }
+      // M16: workspace-scoped resolution (unknown ws → 403 E_DENIED).
+      const resolved = await deps.guard.resolve(wsFromBody(body), dir, 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+
+      const { files: candidates } = await listWorkspaceFiles(resolved.abs)
+      const policy = await deps.guard.policyFor(resolved.workspace)
+      const policyMatcher: ReturnType<typeof compileGitignore> | null =
+        policy.denyGlobs && policy.denyGlobs.length > 0 ? compileGitignore(policy.denyGlobs) : null
+
+      // Read the code-language candidates (BUG-34: stat-first, capped).
+      const files: RepoMapFileInput[] = []
+      for (const rel of candidates) {
+        if (languageIdFromPath(rel) === null) continue
+        if (policyMatcher?.matches(rel)) continue
+        const abs = path.join(resolved.abs, rel)
+        try {
+          const st = await fs.stat(abs)
+          if (!st.isFile() || st.size > maxFileBytes) continue
+          const raw = await fs.readFile(abs, 'utf8')
+          if (raw.includes('\u0000')) continue
+          files.push({ relPath: rel, content: raw.slice(0, maxFileBytes) })
+        } catch {
+          // Vanished between listing and read — the map skips it.
+        }
+      }
+
+      // The M44 loader seam: ensure exactly the languages present (lazy,
+      // cached per process); failures degrade those languages to regex.
+      let extractor: OutlineExtractor | undefined
+      let grammarFailures: readonly GrammarFailure[] = []
+      if (useTreeSitter) {
+        const treeExtractor = getSharedTreeSitterExtractor()
+        const needed = new Set<string>()
+        for (const file of files) {
+          const lang = languageIdFromPath(file.relPath)
+          if (lang !== null && REPO_MAP_LANGUAGES.has(lang)) needed.add(lang)
+        }
+        await treeExtractor.ensureLanguages(needed)
+        grammarFailures = treeExtractor.failures()
+        extractor = treeExtractor
+      }
+
+      const map = buildRepoMap(files, {
+        budgetTokens,
+        maxFiles,
+        ...(extractor !== undefined ? { extractor } : {}),
+        label: dir || resolved.workspace.name,
+      })
+      // M18: the assembled map is an outbound surface — same policy.
+      const scanned = scanOutbound(deps, map.doc, dir || '.')
+      return ok({
+        ok: true,
+        map: scanned.content,
+        tokens: map.tokens,
+        budgetTokens: map.budgetTokens,
+        withinBudget: map.withinBudget,
+        candidates: map.candidates,
+        skippedFiles: map.skippedFiles,
+        shownFiles: map.shownFiles,
+        elidedFiles: map.elidedFiles,
+        extracted: map.extracted,
+        reused: map.reused,
+        extractorUsed: map.extractorUsed,
+        ranks: map.ranks.slice(0, 100).map((r) => ({
+          relPath: r.relPath,
+          score: Number(r.score.toFixed(6)),
+          outReferences: r.outReferences,
+        })),
+        ...(grammarFailures.length > 0 ? { grammarFailures } : {}),
+        ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+      })
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// M45 context packs — `<workspace>/.vexel/packs/<id>.json`
+// ---------------------------------------------------------------------------
+
+const PACK_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/
+
+/**
+ * The pack storage directory inside a workspace (M45 task: "Pack schema
+ * (v1) stored per workspace in `.vexel/packs/*.json`"). The id is
+ * schema-validated before it ever touches the path, so no client input
+ * can traverse out of this fixed directory.
+ */
+function packsDirFor(wsRoot: string): string {
+  return path.join(wsRoot, '.vexel', 'packs')
+}
+
+function packFileFor(wsRoot: string, id: string): string {
+  if (!PACK_ID_PATTERN.test(id)) {
+    throw new BridgeError('E_INVALID', 400, 'pack id must be a slug ([a-z0-9-], max 64 chars)')
+  }
+  return path.join(packsDirFor(wsRoot), id + '.json')
+}
+
+/** Schema/path errors are client errors, never 500s. */
+function packError(err: unknown): BridgeError {
+  if (err instanceof PackSchemaError) {
+    return new BridgeError('E_INVALID', 400, sanitizeErrorText(err.message, []))
+  }
+  if (err instanceof PackPathError) {
+    return new BridgeError('E_INVALID', 400, sanitizeErrorText(err.message, []))
+  }
+  return err instanceof BridgeError ? err : new BridgeError('E_INTERNAL', 500, String(err))
+}
+
+/**
+ * Content hash of one workspace-relative file for pack freshness —
+ * symlink-refusing (BUG-34 family), capped, `null` when absent.
+ */
+async function hashWorkspaceFile(wsRoot: string, rel: string, cap: number): Promise<string | null> {
+  try {
+    const abs = path.join(wsRoot, rel)
+    const st = await fs.lstat(abs)
+    if (!st.isFile()) return null
+    const raw = await fs.readFile(abs, 'utf8')
+    return packContentHash(raw.slice(0, cap))
+  } catch {
+    return null
+  }
+}
+
+/** Read + validate one stored pack, or `null` when absent/invalid. */
+async function readStoredPack(wsRoot: string, id: string): Promise<ContextPackV1 | null> {
+  try {
+    const raw = await fs.readFile(packFileFor(wsRoot, id), 'utf8')
+    return parseContextPack(raw)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * M45 (milestones/M45.md) — context pack routes: "Let users save a
+ * selection (files, globs, diff, skills, notes) as a named pack,
+ * re-attach in one action, and see freshness vs working tree." Packs are
+ * validated by the @vexel/core v1 schema (paths refuse to reference
+ * outside the workspace), stored atomically under `.vexel/packs/`, and
+ * attach stamps a content-hash snapshot the freshness route compares
+ * against ("force confirm if > 20% changed" rides the core ratio).
+ */
+function packsSaveHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'context packs are v2-only (no legacy alias)')
+      }
+      const body = await ctx.jsonBody()
+      const ws = wsFromBody(body)
+      const resolved = await deps.guard.resolve(ws, '', 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+      const pack = validateContextPack(body.pack)
+      await atomicWriteFile(packFileFor(resolved.abs, pack.id), exportPackJson(pack))
+      return ok({ ok: true, id: pack.id, name: pack.name, updatedAt: pack.updatedAt })
+    } catch (err: unknown) {
+      return failure(packError(err), deps, mode)
+    }
+  }
+}
+
+/** Serialize with the stable share order (byte-deterministic storage). */
+function exportPackJson(pack: ContextPackV1): string {
+  // exportContextPack strips the snapshot — storage keeps attach state,
+  // so it re-adds it here around the share-ordered rule fields.
+  const shared = JSON.parse(exportContextPack(pack)) as Record<string, unknown>
+  if (pack.snapshot !== undefined) {
+    shared.snapshot = { at: pack.snapshot.at, hashes: pack.snapshot.hashes }
+  }
+  return JSON.stringify(shared, null, 2) + '\n'
+}
+
+function packsListHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'context packs are v2-only (no legacy alias)')
+      }
+      const resolved = await deps.guard.resolve(wsFromQuery(ctx.url), '', 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+      const dir = packsDirFor(resolved.abs)
+      let entries: string[] = []
+      try {
+        entries = (await fs.readdir(dir)).filter((name) => name.endsWith('.json')).sort()
+      } catch {
+        // No packs yet is the normal first-run state.
+      }
+      const packs: Array<Record<string, unknown>> = []
+      const invalid: Array<Record<string, unknown>> = []
+      for (const name of entries) {
+        const raw = await fs.readFile(path.join(dir, name), 'utf8').catch(() => null)
+        if (raw === null) continue
+        try {
+          const pack = parseContextPack(raw)
+          packs.push({
+            id: pack.id,
+            name: pack.name,
+            updatedAt: pack.updatedAt,
+            selections: pack.selections.length,
+            attached: pack.snapshot !== undefined,
+          })
+        } catch (err: unknown) {
+          invalid.push({
+            file: name,
+            error: err instanceof Error ? sanitizeErrorText(err.message, []) : 'invalid pack',
+          })
+        }
+      }
+      return ok({ ok: true, packs, ...(invalid.length > 0 ? { invalid } : {}) })
+    } catch (err: unknown) {
+      return failure(packError(err), deps, mode)
+    }
+  }
+}
+
+function packGetHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'context packs are v2-only (no legacy alias)')
+      }
+      const resolved = await deps.guard.resolve(wsFromQuery(ctx.url), '', 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+      const pack = await readStoredPack(resolved.abs, ctx.params.id ?? '')
+      if (pack === null) throw new BridgeError('E_NOT_FOUND', 404, 'no such pack')
+      return ok({ ok: true, pack })
+    } catch (err: unknown) {
+      return failure(packError(err), deps, mode)
+    }
+  }
+}
+
+function packDeleteHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'context packs are v2-only (no legacy alias)')
+      }
+      const resolved = await deps.guard.resolve(wsFromQuery(ctx.url), '', 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+      const file = packFileFor(resolved.abs, ctx.params.id ?? '')
+      await fs.rm(file, { force: true })
+      return ok({ ok: true, deleted: ctx.params.id ?? '' })
+    } catch (err: unknown) {
+      return failure(packError(err), deps, mode)
+    }
+  }
+}
+
+function packAttachHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'context packs are v2-only (no legacy alias)')
+      }
+      const body = await ctx.jsonBody(4 * 1024)
+      const resolved = await deps.guard.resolve(wsFromBody(body), '', 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+      const pack = await readStoredPack(resolved.abs, ctx.params.id ?? '')
+      if (pack === null) throw new BridgeError('E_NOT_FOUND', 404, 'no such pack')
+      // "quick re-pack": stamp the current content hashes as the snapshot.
+      const hashes: Record<string, string> = {}
+      for (const rel of pack.selections) {
+        const hash = await hashWorkspaceFile(resolved.abs, rel, 1024 * 1024)
+        if (hash !== null) hashes[rel] = hash
+      }
+      const attached = attachPackSnapshot(pack, hashes, new Date().toISOString())
+      await atomicWriteFile(packFileFor(resolved.abs, attached.id), exportPackJson(attached))
+      return ok({ ok: true, id: attached.id, attached: Object.keys(hashes).length })
+    } catch (err: unknown) {
+      return failure(packError(err), deps, mode)
+    }
+  }
+}
+
+function packFreshnessHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'context packs are v2-only (no legacy alias)')
+      }
+      const body = await ctx.jsonBody(4 * 1024)
+      const resolved = await deps.guard.resolve(wsFromBody(body), '', 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+      const pack = await readStoredPack(resolved.abs, ctx.params.id ?? '')
+      if (pack === null) throw new BridgeError('E_NOT_FOUND', 404, 'no such pack')
+      const freshness = await computePackFreshness(pack, {
+        hash: (rel) => hashWorkspaceFile(resolved.abs, rel, 1024 * 1024),
+      })
+      return ok({ ok: true, id: pack.id, freshness })
+    } catch (err: unknown) {
+      return failure(packError(err), deps, mode)
+    }
+  }
+}
+
 function gitDiffHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
   return async (ctx) => {
     try {
@@ -1217,6 +1573,87 @@ const ROUTE_DEFS: RouteDefSpec[] = [
       since: 'v0.8.0',
     },
     make: (deps, mode) => contextPlanHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/repo/map',
+      summary:
+        'Render a token-budgeted repo map for a workspace dir (M44: tree-sitter outlines, reference-graph ranking, budgeted signatures)',
+      auth: 'credentialed',
+      maxBodyBytes: 16 * 1024,
+      since: 'v0.8.0',
+    },
+    make: (deps, mode) => repoMapHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/packs',
+      summary:
+        'Save or update a named context pack (M45: validated v1 schema, workspace-local .vexel/packs storage)',
+      auth: 'credentialed',
+      maxBodyBytes: 2 * 1024 * 1024,
+      since: 'v0.8.0',
+    },
+    make: (deps, mode) => packsSaveHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'GET',
+      path: '/v1/packs',
+      summary: 'List the workspace context packs (M45) with selection counts and attach state',
+      auth: 'credentialed',
+      maxBodyBytes: 0,
+      since: 'v0.8.0',
+    },
+    make: (deps, mode) => packsListHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'GET',
+      path: '/v1/packs/:id',
+      summary: 'Read one validated context pack (M45 v1 schema) for re-attach',
+      auth: 'credentialed',
+      maxBodyBytes: 0,
+      since: 'v0.8.0',
+    },
+    make: (deps, mode) => packGetHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/packs/:id/attach',
+      summary:
+        'Attach a context pack: stamp the current content-hash snapshot (M45 quick re-pack baseline)',
+      auth: 'credentialed',
+      maxBodyBytes: 4 * 1024,
+      since: 'v0.8.0',
+    },
+    make: (deps, mode) => packAttachHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/packs/:id/freshness',
+      summary:
+        'Compute context-pack freshness vs the working tree (M45: changed/missing, confirm above 20% changed)',
+      auth: 'credentialed',
+      maxBodyBytes: 4 * 1024,
+      since: 'v0.8.0',
+    },
+    make: (deps, mode) => packFreshnessHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/packs/:id/delete',
+      summary: 'Delete a stored context pack (M45; slug-validated id, workspace-local file)',
+      auth: 'credentialed',
+      maxBodyBytes: 4 * 1024,
+      since: 'v0.8.0',
+    },
+    make: (deps, mode) => packDeleteHandler(deps, mode),
   },
   {
     descriptor: {
