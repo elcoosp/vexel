@@ -9,7 +9,7 @@ This repository contains **Vexel** (`@vexel/extension` + `@vexel/bridge`, plus t
 ```text
 vexel/
 ├── packages/
-│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens, bridge-auth (M15 signing primitives), workspace (M16 registry/policy/platform rules), write-plan (M17 WritePlan verdicts + unified diff), secrets (M18 147-rule scanner/redaction engine), git-diff (M19 -z parsers + context-safe diff builder), skill-trust (M23 v2 receipt/quarantine verdict + warning rule list)
+│   ├── core/                       # @vexel/core (M1): zero-dep pure TS — ignore, fence, frontmatter, path-policy, pack, tokens, bridge-auth (M15 signing primitives), workspace (M16 registry/policy/platform rules), write-plan (M17 WritePlan verdicts + unified diff), secrets (M18 147-rule scanner/redaction engine), git-diff (M19 -z parsers + context-safe diff builder), skill-trust (M23 v2 receipt/quarantine verdict + warning rule list), fuzzy (M36 fzf-v2 scorer + typed-array index + exponential-decay frecency), keymap (M37 combo parse/match, reservation matrix, conflicts, cheat-sheet listing)
 │   ├── protocol/                   # @vexel/protocol (M2): typed RPC schema DSL, catalogue v1, rpc() client, background router
 │   ├── ui/                         # @vexel/ui (M29+M30+M32): semantic design tokens (palette → generated tokens.css + docs/design-tokens.md), WCAG contrast math, theme engine (data-vexel-theme + shared adoptedStyleSheets); M30 Shadow-DOM primitives (VxElement base + Button/IconButton/Menu/Listbox/Popover/Dialog/Tooltip/Toast/Tabs/Input/Switch/Chip, flip/shift/size position engine, ADR 0018); M31 a11y seam (focus trap/restore manager, live-region service, reduced-motion switch); M32 motion token layer (src/motion.ts: six presets — press/release/enter/exit/slide/shake — durations/easings emitted as --vx-motion-* vars into tokens.css, spring solver, compositor-only preset seam)
 │   ├── extension/                  # @vexel/extension (MV3 WebExtension, Vite + TypeScript + Lingui)
@@ -44,9 +44,13 @@ vexel/
 │   │   │       ├── palette/            # M34 headless palette: state.ts (state/event/effect contract), machine.ts (reducer + debounces), activate.ts (activation semantics), selection.ts (selectable-order math), rows.ts (row model + >200-item windowing), view.ts + view-rows.ts (M30-primitive view), providers.ts (epoch-cancelled sources), effects.ts (bridge runner), outbound-guard.ts (M18 attach gate), inserter.ts (attach-vs-inline decision table), composer.ts (trigger strip)
 │   │   │       ├── palette-ui.ts       # Shadow-DOM palette CSS + shared types (+.recovery-btn from M34 error states)
 │   │   │       ├── palette-files.ts    # File tree indexing & fuzzy matching
+│   │   │       ├── fuzzy-worker.ts     # M36 fuzzy engine Worker body (typed index + frecency ledger, message protocol)
+│   │   │       ├── fuzzy-search.ts     # M36 worker manager: lazy start + 30 s keep-warm, cancellable queries (epochs), frecency persistence
+│   │   │       ├── shortcut-center.ts  # M37 central keymap dispatcher: resolveShortcut decision table, live settings remaps, editable/IME guards (BUG-07)
+│   │   │       ├── cheat-sheet.ts      # M37 cheat-sheet overlay from the live registry (M31 focus seam) + chrome.commands bridge
 │   │   │       ├── secrets-scan.ts      # M18 outbound scan decision (paste/export) over @vexel/core
 │   │   │       ├── notify-queue.ts      # M33 pure notification queue (injectable clock, dedupe by key, error TTL ≥ 8 s clamp, last-50 history ring)
-│   │   │       ├── notify.ts            # M33 notification centre surface: stacked vx-toast pills over the M30 primitives, hover/focus pause, Undo/Retry actions, progress lifecycle, Alt+N history drawer, background mirror via notify.push
+│   │   │       ├── notify.ts            # M33 notification centre surface: stacked vx-toast pills over the M30 primitives, hover/focus pause, Undo/Retry actions, progress lifecycle, Alt+N history drawer (M37: via the central keymap), background mirror via notify.push
 │   │   │       ├── skill-review.ts      # M23 skills trust review dialog (rendered SKILL.md, file list, warning hits, diff-on-update; explicit trust/reject)
 │   │       ├── secrets-dialog.ts    # M18 attach findings dialog (redact / never-for-this-file)
 │   │       ├── builtin-skills.ts   # Built-in prompt skills
