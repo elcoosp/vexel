@@ -22,6 +22,12 @@ msgstr "{0, plural, one {# referência — {skillTitle}} other {# referências �
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, one {# ref} other {# refs}}"
 
+#. placeholder {0}: ledger.totals.count
+#. placeholder {1}: ledger.totals.tokens
+#: src/features/attachment-panel.ts:315
+msgid "{0} attachments, {1} tokens"
+msgstr "{0} anexos, {1} tokens"
+
 #. placeholder {0}: degraded.length
 #: src/popup.ts:143
 msgid "{0} features degraded"
@@ -31,6 +37,25 @@ msgstr "{0} recursos degradados"
 #: src/features/palette/view-rows.ts:57
 msgid "{0} installs"
 msgstr "{0} instalações"
+
+#. placeholder {0}: ledger.totals.tokens
+#. placeholder {1}: ledger.totals.tokenBudget
+#: src/features/attachment-panel.ts:254
+msgid "{0} of {1} tokens — near budget"
+msgstr "{0} de {1} tokens — perto do limite"
+
+#. placeholder {0}: ledger.totals.tokens
+#. placeholder {1}: ledger.totals.tokenBudget
+#: src/features/attachment-panel.ts:252
+msgid "{0} of {1} tokens — over budget"
+msgstr "{0} de {1} tokens — acima do limite"
+
+#. placeholder {0}: ledger.totals.tokens
+#. placeholder {1}: ledger.totals.tokenBudget
+#. placeholder {2}: formatBytes(ledger.totals.bytes)
+#: src/features/attachment-panel.ts:255
+msgid "{0} of {1} tokens · {2}"
+msgstr "{0} de {1} tokens · {2}"
 
 #. placeholder {0}: preview.scanCount
 #: src/features/palette/view.ts:284
@@ -52,6 +77,10 @@ msgstr "{localCount} locais"
 #: src/features/palette/view.ts:308
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} locais • {remoteCount} no skills.sh"
+
+#: src/features/paste-chip.ts:198
+msgid "{pct}% match"
+msgstr "{pct}% de correspondência"
 
 #: src/doctor/surface.ts:274
 msgid "{problems} issues found — every one has a fix"
@@ -77,6 +106,15 @@ msgstr "{problems} problemas encontrados — cada um tem uma correção"
 #: src/features/palette/view.ts:286
 msgid "~{0} tok · {scan}"
 msgstr "~{0} tokens · {scan}"
+
+#: src/features/paste-chip.ts:198
+msgid "~{tokens} tokens"
+msgstr "≈{tokens} tokens"
+
+#. placeholder {0}: item.findingsCount
+#: src/features/attachment-panel.ts:279
+msgid "⚠ secrets: {0}"
+msgstr "⚠ segredos: {0}"
 
 #: src/features/palette.ts:1407
 #~ msgid "✓ \"{doneName}\" installed!"
@@ -129,7 +167,7 @@ msgstr "Tudo funcionando normalmente"
 msgid "Already up to date."
 msgstr "Já está atualizado."
 
-#: src/options.ts:531
+#: src/options.ts:534
 msgid "Apply import"
 msgstr "Aplicar importação"
 
@@ -161,9 +199,9 @@ msgstr "Anexar a entrada selecionada"
 msgid "Attached context"
 msgstr "Contexto anexado"
 
-#: src/features/file-upload.ts:200
-#: src/features/file-upload.ts:225
-#: src/features/file-upload.ts:392
+#: src/features/file-upload.ts:262
+#: src/features/file-upload.ts:287
+#: src/features/file-upload.ts:458
 msgid "Attached file: {fileName}"
 msgstr "Arquivo anexado: {fileName}"
 
@@ -172,11 +210,43 @@ msgstr "Arquivo anexado: {fileName}"
 #~ msgid "Attached file: {fileName} ({formattedLen} chars)"
 #~ msgstr "Arquivo anexado: {fileName} ({formattedLen} caracteres)"
 
-#: src/features/file-upload.ts:395
+#: src/features/attachment-panel.ts:346
+msgid "Attachment could not be removed"
+msgstr "Não foi possível remover o anexo"
+
+#: src/options.ts:68
+msgid "Attachment manager panel"
+msgstr "Painel de gerenciamento de anexos"
+
+#: src/features/attachment-panel.ts:378
+#: src/features/paste-chip.ts:259
+msgid "Attachment name"
+msgstr "Nome do anexo"
+
+#: src/features/file-upload.ts:461
 msgid "Attachment not confirmed — keeping the text"
 msgstr "Anexo não confirmado — mantendo o texto"
 
-#: src/options.ts:179
+#: src/features/file-upload.ts:588
+msgid "Attachment not removed — the host owns this chip"
+msgstr "Anexo não removido — o site controla este cartão"
+
+#: src/features/attachment-panel.ts:333
+#: src/features/file-upload.ts:616
+msgid "Attachment removed"
+msgstr "Anexo removido"
+
+#: src/features/attachment-panel.ts:396
+msgid "Attachment renamed to {next}"
+msgstr "Anexo renomeado para {next}"
+
+#: src/features/attachment-panel.ts:200
+#: src/features/attachment-panel.ts:205
+#: src/features/attachment-panel.ts:542
+msgid "Attachments"
+msgstr "Anexos"
+
+#: src/options.ts:182
 msgid "Auto"
 msgstr "Automático"
 
@@ -184,7 +254,7 @@ msgstr "Automático"
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
 
-#: src/options.ts:58
+#: src/options.ts:60
 msgid "Auto-format repaired code"
 msgstr "Formatar código reparado automaticamente"
 
@@ -204,7 +274,7 @@ msgstr "Voltar para as skills"
 msgid "Bridge"
 msgstr "Ponte"
 
-#: src/options.ts:488
+#: src/options.ts:491
 msgid "Bridge journal purged"
 msgstr "Diário do bridge limpo"
 
@@ -234,7 +304,7 @@ msgstr "Bridge pareado"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Ponte pareada — requisições assinadas ativadas"
 
-#: src/options.ts:72
+#: src/options.ts:75
 msgid "Bridge pairing"
 msgstr "Pareamento da ponte"
 
@@ -246,7 +316,7 @@ msgstr "Pareamento do bridge expirou — pareie novamente"
 msgid "Bridge running"
 msgstr "Ponte em execução"
 
-#: src/options.ts:489
+#: src/options.ts:492
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge inacessível — diário mantido"
 
@@ -274,12 +344,12 @@ msgstr "Navegador incompatível"
 msgid "Built for effortless keyboard flow"
 msgstr "Feito para um fluxo rápido pelo teclado"
 
-#: src/options.ts:62
+#: src/options.ts:64
 #: src/popup.ts:270
 msgid "Cache answers on this device"
 msgstr "Manter respostas em cache neste dispositivo"
 
-#: src/options.ts:63
+#: src/options.ts:65
 msgid "Cached answers expire after (days)"
 msgstr "Respostas em cache expiram em (dias)"
 
@@ -296,13 +366,13 @@ msgstr "Última troca em cache ({0} turnos) • Lendo"
 #: src/features/code-save.ts:301
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:281
-#: src/options.ts:530
-#: src/options.ts:557
+#: src/options.ts:533
+#: src/options.ts:560
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/options.ts:110
-#: src/options.ts:141
+#: src/options.ts:113
+#: src/options.ts:144
 msgid "Change"
 msgstr "Alterar"
 
@@ -315,6 +385,10 @@ msgstr "Verificar atualizações"
 msgid "Check syntax"
 msgstr "Verificar sintaxe"
 
+#: src/features/attachment-panel.ts:288
+msgid "chip"
+msgstr "site"
+
 #: src/features/thread-tools.ts:321
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "Conversa limpa copiada para a área de transferência ({kb} KB)"
@@ -323,11 +397,11 @@ msgstr "Conversa limpa copiada para a área de transferência ({kb} KB)"
 msgid "Clear"
 msgstr "Limpar"
 
-#: src/options.ts:553
+#: src/options.ts:556
 msgid "Clear all Vexel data"
 msgstr "Apagar todos os dados do Vexel"
 
-#: src/options.ts:556
+#: src/options.ts:559
 msgid "Clear all Vexel data?"
 msgstr "Apagar todos os dados do Vexel?"
 
@@ -336,7 +410,7 @@ msgstr "Apagar todos os dados do Vexel?"
 msgid "Clear cached threads"
 msgstr "Limpar conversas em cache"
 
-#: src/options.ts:560
+#: src/options.ts:563
 msgid "Clear everything"
 msgstr "Apagar tudo"
 
@@ -345,7 +419,7 @@ msgid "Clear search"
 msgstr "Limpar pesquisa"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:490
+#: src/options.ts:493
 msgid "Cleared {0} storage entries"
 msgstr "{0} entradas de armazenamento apagadas"
 
@@ -368,15 +442,19 @@ msgstr "Gravação na área de transferência bloqueada"
 msgid "Close"
 msgstr "Fechar"
 
+#: src/features/attachment-panel.ts:209
+msgid "Close attachments panel"
+msgstr "Fechar o painel de anexos"
+
 #: src/features/cheat-sheet.ts:30
 msgid "Close the palette"
 msgstr "Fechar a paleta"
 
-#: src/options.ts:57
+#: src/options.ts:59
 msgid "Code repair"
 msgstr "Reparação de código"
 
-#: src/options.ts:66
+#: src/options.ts:69
 #: src/popup.ts:334
 msgid "Command palette"
 msgstr "Paleta de comandos"
@@ -439,7 +517,7 @@ msgstr "Conectado: {name} (clique para trocar)"
 msgid "Context"
 msgstr "Contexto"
 
-#: src/options.ts:56
+#: src/options.ts:58
 msgid "Context token budget"
 msgstr "Orçamento de tokens do contexto"
 
@@ -504,7 +582,7 @@ msgstr "Falha ao copiar — o comando é: {BRIDGE_START_COMMAND}"
 msgid "Could not load skill content"
 msgstr "Não foi possível carregar o conteúdo do skill"
 
-#: src/options.ts:73
+#: src/options.ts:76
 msgid "Debug logging"
 msgstr "Registro de depuração"
 
@@ -512,7 +590,7 @@ msgstr "Registro de depuração"
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "Projetar arquitetura de sistema pragmática e escalável com trade-offs claros e fluxo de dados."
 
-#: src/options.ts:580
+#: src/options.ts:583
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -528,7 +606,7 @@ msgstr "Pasta vazia ou nenhum arquivo correspondente."
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "Cada ação fica fora do caminho até o exato milissegundo em que você precisa dela."
 
-#: src/options.ts:514
+#: src/options.ts:517
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Cada comportamento ajustável do Vexel, com o padrão a um clique."
 
@@ -546,7 +624,7 @@ msgstr "Exportação bloqueada — possíveis segredos: {0}"
 msgid "Export redacted: {0}"
 msgstr "Exportação com censura: {0}"
 
-#: src/options.ts:525
+#: src/options.ts:528
 msgid "Export settings"
 msgstr "Exportar configurações"
 
@@ -580,6 +658,11 @@ msgstr "Recursos degradados"
 msgid "Fetching {name} ({repo})..."
 msgstr "Buscando {name} ({repo})…"
 
+#: src/features/attachment-panel.ts:288
+#: src/features/paste-chip.ts:182
+msgid "file"
+msgstr "arquivo"
+
 #: src/features/code-save.ts:547
 msgid "File exists — review the diff, then overwrite:"
 msgstr "O arquivo existe — revise o diff e sobrescreva:"
@@ -606,7 +689,7 @@ msgstr "Filtrar skills..."
 msgid "Filter this folder or search files..."
 msgstr "Filtrar esta pasta ou buscar arquivos..."
 
-#: src/options.ts:70
+#: src/options.ts:73
 #: src/popup.ts:338
 msgid "First-run onboarding"
 msgstr "Onboarding da primeira execução"
@@ -659,8 +742,8 @@ msgstr "Ir para a pasta superior"
 msgid "Hover any code block to write"
 msgstr "Passe o cursor sobre qualquer bloco de código para salvar"
 
-#: src/options.ts:522
-#: src/options.ts:529
+#: src/options.ts:525
+#: src/options.ts:532
 msgid "Import settings"
 msgstr "Importar configurações"
 
@@ -701,7 +784,7 @@ msgstr "Falha na instalação: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "Instalando {instName} via npx..."
 
-#: src/options.ts:69
+#: src/options.ts:72
 #: src/popup.ts:337
 msgid "Instant preview cache"
 msgstr "Cache de pré-visualização instantânea"
@@ -710,7 +793,7 @@ msgstr "Cache de pré-visualização instantânea"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Tour interativo de boas-vindas e configuração de pasta local"
 
-#: src/options.ts:317
+#: src/options.ts:320
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON inválido — nada aplicado"
 
@@ -744,11 +827,11 @@ msgstr "Atalhos de teclado"
 msgid "Language"
 msgstr "Idioma"
 
-#: src/features/file-upload.ts:455
+#: src/features/file-upload.ts:521
 msgid "Large paste kept as text in the composer"
 msgstr "Colagem grande mantida como texto no composer"
 
-#: src/features/file-upload.ts:453
+#: src/features/file-upload.ts:519
 msgid "Large paste restored partially as text"
 msgstr "Colagem grande restaurada parcialmente como texto"
 
@@ -802,6 +885,16 @@ msgstr "Pasta local conectada"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "Mapeia fluxo de dados, limites de estado e gargalos em diagramas claros e estruturados."
 
+#. placeholder {0}: item.name
+#: src/features/attachment-panel.ts:305
+msgid "Move {0} down"
+msgstr "Mover {0} para baixo"
+
+#. placeholder {0}: item.name
+#: src/features/attachment-panel.ts:303
+msgid "Move {0} up"
+msgstr "Mover {0} para cima"
+
 #: src/features/cheat-sheet.ts:31
 msgid "Move the selection down"
 msgstr "Mover a seleção para baixo"
@@ -834,7 +927,7 @@ msgstr "Nova pasta ao salvar"
 msgid "Next error"
 msgstr "Próximo erro"
 
-#: src/options.ts:335
+#: src/options.ts:338
 msgid "No changes"
 msgstr "Nenhuma alteração"
 
@@ -878,7 +971,11 @@ msgstr "Agora não"
 msgid "Not verified yet"
 msgstr "Ainda não verificado"
 
-#: src/options.ts:53
+#: src/features/attachment-panel.ts:261
+msgid "Nothing attached yet."
+msgstr "Nada anexado ainda."
+
+#: src/options.ts:55
 msgid "Notification history"
 msgstr "Histórico de notificações"
 
@@ -972,15 +1069,19 @@ msgstr "Pareado ✓"
 msgid "Pairing key expired"
 msgstr "Chave de pareamento expirada"
 
-#: src/features/file-upload.ts:408
+#: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Colagem copiada para a área de transferência — o composer não a aceitou"
 
-#: src/features/file-upload.ts:419
+#: src/features/file-upload.ts:485
 msgid "Paste could not be delivered — copy it again from the source"
 msgstr "A colagem não pôde ser entregue — copie-a novamente da origem"
 
-#: src/options.ts:65
+#: src/features/paste-chip.ts:210
+msgid "Paste inline"
+msgstr "Colar inline"
+
+#: src/options.ts:67
 #: src/popup.ts:333
 msgid "Paste interception"
 msgstr "Interceptação de colagem"
@@ -989,6 +1090,14 @@ msgstr "Interceptação de colagem"
 #: src/features/file-upload.ts:194
 #~ msgid "Paste kept as text — attachment failed"
 #~ msgstr "Colado como texto — falha ao anexar"
+
+#: src/features/file-upload.ts:593
+msgid "Paste restored to the composer"
+msgstr "Texto restaurado no composer"
+
+#: src/features/file-upload.ts:599
+msgid "Pasted inline — attachment removed"
+msgstr "Colado inline — anexo removido"
 
 #: src/fs-host/main.ts:315
 #: src/fs-host/main.ts:322
@@ -1003,7 +1112,7 @@ msgstr "Escolher pasta"
 msgid "Pinned"
 msgstr "Fixado"
 
-#: src/options.ts:242
+#: src/options.ts:245
 msgid "Pinned by policy"
 msgstr "Fixado por política"
 
@@ -1012,12 +1121,17 @@ msgid "Possible secrets detected"
 msgstr "Possíveis segredos detectados"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/file-upload.ts:495
+#: src/features/file-upload.ts:574
 #: src/features/palette/outbound-guard.ts:61
 msgid "Possible secrets detected: {0}"
 msgstr "Possíveis segredos detectados: {0}"
 
-#: src/options.ts:118
+#. placeholder {0}: findingsSummary(findings)
+#: src/features/paste-chip.ts:222
+msgid "Possible secrets: {0}"
+msgstr "Possíveis segredos: {0}"
+
+#: src/options.ts:121
 msgid "Press keys…"
 msgstr "Pressione as teclas…"
 
@@ -1053,7 +1167,7 @@ msgstr "Remontado e verificado com {engineLabel} ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Remontado a partir de blocos divididos (sem verificação nativa de sintaxe)"
 
-#: src/options.ts:71
+#: src/options.ts:74
 #: src/popup.ts:339
 msgid "Recent files cache"
 msgstr "Cache de arquivos recentes"
@@ -1089,6 +1203,16 @@ msgstr "Rejeitar e remover"
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "Remapeie os atalhos da página na página de opções; o atalho do navegador é gerenciado na página de extensões."
 
+#: src/features/attachment-panel.ts:306
+#: src/features/paste-chip.ts:212
+msgid "Remove"
+msgstr "Remover"
+
+#. placeholder {0}: item.name
+#: src/features/attachment-panel.ts:307
+msgid "Remove {0}"
+msgstr "Remover {0}"
+
 #. placeholder {0}: chip.label
 #: src/features/palette/chips-view.ts:70
 msgid "Remove {0} from attached context"
@@ -1111,11 +1235,16 @@ msgstr "Falha ao remover: {errMsg}"
 msgid "Removing..."
 msgstr "Removendo..."
 
+#: src/features/attachment-panel.ts:301
+#: src/features/paste-chip.ts:211
+msgid "Rename"
+msgstr "Renomear"
+
 #: src/options.ts:37
 msgid "Repair"
 msgstr "Reparação"
 
-#: src/options.ts:59
+#: src/options.ts:61
 msgid "Repair scan interval (ms)"
 msgstr "Intervalo de varredura de reparação (ms)"
 
@@ -1128,20 +1257,20 @@ msgstr "Reparado"
 msgid "Report a bug"
 msgstr "Relatar um bug"
 
-#: src/options.ts:250
+#: src/options.ts:253
 msgid "Reset"
 msgstr "Redefinir"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:251
+#: src/options.ts:254
 msgid "Reset {0} to its default"
 msgstr "Redefinir {0} para o padrão"
 
-#: src/options.ts:526
+#: src/options.ts:529
 msgid "Reset all"
 msgstr "Redefinir tudo"
 
-#: src/options.ts:55
+#: src/options.ts:57
 msgid "Respect ignore rules"
 msgstr "Respeitar regras de ignore"
 
@@ -1162,11 +1291,11 @@ msgstr "Falha na revisão"
 msgid "Review skill \"{0}\""
 msgstr "Revisar a skill \"{0}\""
 
-#: src/options.ts:588
+#: src/options.ts:591
 msgid "Run checks"
 msgstr "Executar verificações"
 
-#: src/options.ts:585
+#: src/options.ts:588
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Execute as verificações de conexão e armazenamento — cada problema encontrado vem com uma correção."
 
@@ -1184,7 +1313,7 @@ msgstr "Salvar"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Salvar bloco de código em arquivo local via Vexel Bridge"
 
-#: src/options.ts:67
+#: src/options.ts:70
 #: src/popup.ts:335
 msgid "Save code to file"
 msgstr "Salvar código em arquivo"
@@ -1201,8 +1330,8 @@ msgstr "Salvamento negado pela política do workspace: {0}"
 msgid "Save to file"
 msgstr "Salvar em arquivo"
 
-#: src/options.ts:215
-#: src/options.ts:540
+#: src/options.ts:218
+#: src/options.ts:543
 msgid "Saved"
 msgstr "Salvo"
 
@@ -1236,7 +1365,7 @@ msgstr "Salvo localmente: {relPath} ({localBytes} B)"
 msgid "Saving..."
 msgstr "Salvando..."
 
-#: src/options.ts:52
+#: src/options.ts:54
 msgid "Scroll to last prompt"
 msgstr "Rolar até o último prompt"
 
@@ -1248,7 +1377,7 @@ msgstr "Rolar até o seu último prompt"
 msgid "Search a skill or file..."
 msgstr "Buscar um skill ou arquivo..."
 
-#: src/options.ts:519
+#: src/options.ts:522
 msgid "Search settings"
 msgstr "Pesquisar configurações"
 
@@ -1256,9 +1385,17 @@ msgstr "Pesquisar configurações"
 msgid "Searching skills.sh..."
 msgstr "Buscando no skills.sh..."
 
+#: src/features/attachment-panel.ts:281
+msgid "secrets: none"
+msgstr "segredos: nenhum"
+
+#: src/features/attachment-panel.ts:282
+msgid "secrets: unknown"
+msgstr "segredos: desconhecido"
+
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/file-upload.ts:487
-#: src/features/file-upload.ts:526
+#: src/features/file-upload.ts:554
+#: src/features/file-upload.ts:655
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "Envio bloqueado — possíveis segredos: {0}"
@@ -1267,15 +1404,15 @@ msgstr "Envio bloqueado — possíveis segredos: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Revisão sênior de código focada em bugs, casos extremos de segurança, race conditions e manutenibilidade."
 
-#: src/options.ts:381
+#: src/options.ts:384
 msgid "Settings exported"
 msgstr "Configurações exportadas"
 
-#: src/options.ts:368
+#: src/options.ts:371
 msgid "Settings imported"
 msgstr "Configurações importadas"
 
-#: src/options.ts:54
+#: src/options.ts:56
 msgid "Shortcut cheat sheet"
 msgstr "Guia de atalhos"
 
@@ -1343,6 +1480,14 @@ msgstr "Pular"
 msgid "Skip turn navigation"
 msgstr "Pular navegação de turnos"
 
+#: src/features/paste-chip.ts:173
+msgid "Smart paste attachment"
+msgstr "Anexo do colar inteligente"
+
+#: src/options.ts:50
+msgid "Smart paste confidence (%)"
+msgstr "Confiança do colar inteligente (%)"
+
 #: src/features/palette/view-rows.ts:325
 msgid "Something went wrong"
 msgstr "Something went wrong"
@@ -1371,7 +1516,7 @@ msgstr "Passo 3 de 3 · Fluxo e velocidade"
 msgid "Storage quota tight"
 msgstr "Cota de armazenamento apertada"
 
-#: src/options.ts:408
+#: src/options.ts:411
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Armazenamento indisponível — nada foi apagado"
 
@@ -1399,11 +1544,11 @@ msgstr "Tema"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Este navegador não tem a API File System Access — use o bridge pareado em vez disso."
 
-#: src/options.ts:565
+#: src/options.ts:568
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Isso remove permanentemente todas as entradas de armazenamento do Vexel, o cache de respostas criptografado e sua chave, a credencial da pasta conectada, os arquivos em cache e a chave de pareamento do bridge neste dispositivo. As configurações voltam ao padrão. Isso não pode ser desfeito."
 
-#: src/options.ts:68
+#: src/options.ts:71
 #: src/popup.ts:336
 msgid "Thread export & TOC"
 msgstr "Exportação de conversas e sumário"
@@ -1428,11 +1573,11 @@ msgstr "Alternar a multisseleção das linhas selecionadas"
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Muitas tentativas — gere um novo código no bridge"
 
-#: src/options.ts:49
+#: src/options.ts:51
 msgid "Trigger characters"
 msgstr "Caracteres de gatilho"
 
-#: src/options.ts:50
+#: src/options.ts:52
 msgid "Trigger mode"
 msgstr "Modo de gatilho"
 
@@ -1452,7 +1597,7 @@ msgstr "Experimente no sandbox abaixo — a etapa se conclui quando você invoca
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "Transforme prompts repetitivos em comandos slash com uma tecla — prontos para usar sem configuração."
 
-#: src/options.ts:61
+#: src/options.ts:63
 msgid "Turns to keep rendered"
 msgstr "Turnos mantidos renderizados"
 
@@ -1482,6 +1627,7 @@ msgstr "Unable to read {0}"
 #~ msgstr "Não foi possível ler {failedPath}"
 
 #: src/features/code-save.ts:706
+#: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Desfazer"
 
@@ -1514,7 +1660,7 @@ msgstr "Vexel — Skills (/) e Arquivos (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "O Vexel lê os arquivos que você anexa e grava os arquivos que você salva — somente dentro da pasta escolhida aqui. A pasta é lembrada pela própria extensão, nunca pela página web."
 
-#: src/options.ts:509
+#: src/options.ts:512
 msgid "Vexel settings"
 msgstr "Configurações do Vexel"
 
@@ -1530,7 +1676,7 @@ msgstr "O Vexel foi atualizado — recarregue a página para reativá-lo."
 msgid "Virtualization"
 msgstr "Virtualização"
 
-#: src/options.ts:60
+#: src/options.ts:62
 msgid "Virtualize long threads"
 msgstr "Virtualizar conversas longas"
 
