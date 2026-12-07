@@ -33,6 +33,8 @@ describe('protocol/catalog — message catalogue v1', () => {
         'git.diff',
         'notify.history',
         'notify.push',
+        // M51: parser-backed repair verification (the verified-syntax badge).
+        'repair.verify',
         'secrets.allow',
         'settings.get',
         'settings.set',
