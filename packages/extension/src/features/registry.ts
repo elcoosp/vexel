@@ -93,6 +93,14 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       ),
   },
   {
+    // M41: the attachment manager panel over the M7 adapter's attachment
+    // seam; the composer must exist, so AI-Mode only (like the palette).
+    when: aiModeOnly,
+    id: 'attachments',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./attachment-panel.ts'), (m) => m.initAttachmentManager(ctx)),
+  },
+  {
     id: 'virtualization',
     killSwitchPath: 'virtualization.enabled',
     init: (ctx) => lazyChunk(ctx, import('./dom-booster.ts'), (m) => m.initDomBooster()),
