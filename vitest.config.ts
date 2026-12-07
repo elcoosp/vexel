@@ -65,6 +65,17 @@ export default defineConfig({
         'packages/extension/src/**': { statements: 49 },
         'packages/bridge/src/**': { statements: 80 },
         'packages/protocol/src/**': { statements: 85 },
+        // M34 (milestones/M34.md): "Palette logic has ≥ 90% unit coverage."
+        // Enforced per logic module — the pure reducer, activation,
+        // selection math, row model, decision table and the trigger
+        // matcher; the DOM/rpc shells are covered by the dom project.
+        'packages/extension/src/features/palette/state.ts': { statements: 90 },
+        'packages/extension/src/features/palette/machine.ts': { statements: 90 },
+        'packages/extension/src/features/palette/activate.ts': { statements: 90 },
+        'packages/extension/src/features/palette/selection.ts': { statements: 90 },
+        'packages/extension/src/features/palette/rows.ts': { statements: 90 },
+        'packages/extension/src/features/palette/inserter.ts': { statements: 90 },
+        'packages/extension/src/features/palette-trigger.ts': { statements: 90 },
       },
     },
   },
