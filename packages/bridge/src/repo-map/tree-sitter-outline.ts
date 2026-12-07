@@ -58,6 +58,10 @@ interface TreeSitterNode {
   readonly previousNamedSibling: TreeSitterNode | null
   readonly startPosition: TreeSitterPoint
   readonly tree: TreeSitterTree
+  /** web-tree-sitter: true when this node or a descendant is an ERROR/missing node. */
+  readonly hasError: boolean
+  /** web-tree-sitter: true when the parser inserted this node to recover. */
+  isMissing(): boolean
   childForFieldName(fieldName: string): TreeSitterNode | null
 }
 interface TreeSitterCapture {
@@ -360,6 +364,60 @@ export class TreeSitterOutlineExtractor implements OutlineExtractor {
       return { symbols, references: collectNodeReferences(tree, symbols) }
     } finally {
       tree.delete()
+    }
+  }
+
+  /**
+   * M51 (milestones/M51.md) — "Validity oracle: parse success …": run a
+   * real tree-sitter parse over `code` and report the syntax errors with
+   * positions. Returns null when the language has no bundled grammar (the
+   * route answers `abstained` and the caller falls back to the heuristic
+   * oracle — a dialect the bridge must not judge). The grammar loads
+   * lazily through the same cache the outline extractor uses; parse
+   * failures (grammar/runtime) also abstain, never throw.
+   */
+  async parseForErrors(
+    lang: string,
+    code: string
+  ): Promise<{
+    parseOk: boolean
+    errors: Array<{ line?: number; column?: number; message: string }>
+  } | null> {
+    try {
+      const loaded = await this.ensureLanguages([lang])
+      const language = this.languagesLoaded.get(lang)
+      if (!loaded.includes(lang) || language === undefined) return null
+      const parser = this.parserFor(lang, language)
+      const tree = parser.parse(code)
+      try {
+        const errors: Array<{ line?: number; column?: number; message: string }> = []
+        const maxErrors = 20
+        // Bounded stack walk: ERROR nodes + parser-inserted missing nodes,
+        // positions 1-based (line/column) to match the formatter diagnostics.
+        const stack: TreeSitterNode[] = [tree.rootNode]
+        let visited = 0
+        while (stack.length > 0 && errors.length < maxErrors && visited < 200_000) {
+          const node = stack.pop()
+          if (node === undefined) break
+          visited += 1
+          if (node.type === 'ERROR' || node.isMissing()) {
+            errors.push({
+              line: node.startPosition.row + 1,
+              column: node.startPosition.column + 1,
+              message: node.isMissing() ? 'missing ' + node.type : 'syntax error at ' + node.type,
+            })
+          }
+          for (let i = node.namedChildren.length - 1; i >= 0; i--) {
+            const child = node.namedChildren[i]
+            if (child.hasError) stack.push(child)
+          }
+        }
+        return { parseOk: !tree.rootNode.hasError, errors }
+      } finally {
+        tree.delete()
+      }
+    } catch {
+      return null
     }
   }
 
