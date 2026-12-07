@@ -171,6 +171,22 @@ export const AI_MODE_ANCHORS = {
    * date verified: 2026-12-05 (thread-tools attachment extraction).
    */
   attachmentsList: '[data-sn-container] [role="listitem"]',
+  /**
+   * FALLBACK. The composer's own attachment chip tray — role=listitem rows
+   * inside the composer plate (M41: the attachment manager lists these).
+   * Scoped THROUGH the plate/form by the adapter, never page-wide, and
+   * never matched by chip label text (M7 locale-neutral rule).
+   * date verified: 2026-12-07 (generated corpus, adapter + attachment-panel suites).
+   */
+  composerAttachmentChips: '[role="listitem"]',
+  /**
+   * FALLBACK. The remove affordance inside a composer attachment chip —
+   * the LAST button/role=button in the row (the X sits last in the tray's
+   * chip shape; modeled from the composer corpus like the M9 affordance).
+   * The adapter verifies the removal instead of trusting the click.
+   * date verified: 2026-12-07 (generated corpus, attachment-panel suite).
+   */
+  attachmentRemoveControl: 'button, [role="button"]',
 
   // ---- composer ----------------------------------------------------------
   /**
