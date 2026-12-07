@@ -66,6 +66,26 @@ msgstr "{0} 個疑似密鑰"
 msgid "{count} errors"
 msgstr "{count} 個錯誤"
 
+#: src/features/intake-drop.ts:497
+msgid "{first} and {extra} more did not fit the token budget"
+msgstr "{first} 等 {extra} 項不符合 token 預算"
+
+#: src/features/intake-drop.ts:499
+msgid "{first} and {extra} more: archives are not attached by default"
+msgstr "{first} 等 {extra} 項：壓縮檔預設不予附加"
+
+#: src/features/intake-drop.ts:501
+msgid "{first} and {extra} more: executables are not attached by default"
+msgstr "{first} 等 {extra} 項：執行檔預設不予附加"
+
+#: src/features/intake-drop.ts:503
+msgid "{first} and {extra} more: over the per-file size limit"
+msgstr "{first} 等 {extra} 項：超過單檔大小上限"
+
+#: src/features/intake-drop.ts:504
+msgid "{first} and {extra} more: unknown file type"
+msgstr "{first} 等 {extra} 項：未知檔案類型"
+
 #: src/features/palette.ts:1187
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} 次安裝"
@@ -77,6 +97,26 @@ msgstr "{localCount} 個本機"
 #: src/features/palette/view.ts:308
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} 個本機 • skills.sh 上 {remoteCount} 個"
+
+#: src/features/intake-drop.ts:255
+msgid "{name}: archives are not attached by default"
+msgstr "{name}：壓縮檔預設不予附加"
+
+#: src/features/intake-drop.ts:257
+msgid "{name}: executables are not attached by default"
+msgstr "{name}：執行檔預設不予附加"
+
+#: src/features/intake-drop.ts:261
+msgid "{name}: over the per-file size limit"
+msgstr "{name}：超過單檔大小上限"
+
+#: src/features/intake-drop.ts:263
+msgid "{name}: skipped"
+msgstr "{name}：已跳過"
+
+#: src/features/intake-drop.ts:259
+msgid "{name}: unknown file type — attach text, code or images"
+msgstr "{name}：未知檔案類型——請附加文字、程式碼或圖片"
 
 #: src/features/paste-chip.ts:198
 msgid "{pct}% match"
@@ -175,9 +215,17 @@ msgstr "套用匯入"
 msgid "Apply update"
 msgstr "套用更新"
 
+#: src/features/intake-drop.ts:734
+msgid "Arrow"
+msgstr "箭頭"
+
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "仍然附加"
+
+#: src/features/intake-drop.ts:739
+msgid "Attach crop"
+msgstr "附加裁切"
 
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
@@ -269,6 +317,14 @@ msgstr "返回"
 #: src/features/palette/view.ts:114
 msgid "Back to skills"
 msgstr "返回技能"
+
+#: src/features/intake-drop.ts:736
+msgid "Blur"
+msgstr "模糊"
+
+#: src/features/intake-drop.ts:735
+msgid "Box"
+msgstr "方框"
 
 #: src/options.ts:41
 msgid "Bridge"
@@ -368,12 +424,17 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "已快取的最近一次對話（{0} 輪）• 閱讀中"
 
 #: src/features/code-save.ts:301
+#: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
-#: src/fs-host/main.ts:281
+#: src/fs-host/main.ts:288
 #: src/options.ts:535
 #: src/options.ts:562
 msgid "Cancel"
 msgstr "取消"
+
+#: src/features/intake-drop.ts:701
+msgid "Captured screenshot"
+msgstr "已擷取的螢幕截圖"
 
 #: src/options.ts:115
 #: src/options.ts:146
@@ -436,6 +497,10 @@ msgstr "已清除 ✓"
 msgid "Click again to delete permanently"
 msgstr "再次點擊以永久刪除"
 
+#: src/features/intake-drop.ts:652
+msgid "Clipboard image could not be normalized"
+msgstr "無法正規化剪貼簿圖片"
+
 #: src/features/thread-tools.ts:324
 msgid "Clipboard write blocked"
 msgstr "剪貼簿寫入被阻止"
@@ -475,7 +540,7 @@ msgstr "連接資料夾或配對橋接 — 任一完成即通過此步驟。"
 #~ msgid "Connect a local project folder to browse, pack & save files—zero server required."
 #~ msgstr "連接本機專案資料夾以瀏覽、打包和儲存檔案——無需啟動伺服器。"
 
-#: src/fs-host/main.ts:272
+#: src/fs-host/main.ts:279
 msgid "Connect a project folder"
 msgstr "連接專案資料夾"
 
@@ -505,7 +570,7 @@ msgid "Connected folder: {localFolderRoot}"
 msgstr "目前資料夾：{localFolderRoot}"
 
 #. placeholder {0}: result.name ?? ''
-#: src/fs-host/main.ts:305
+#: src/fs-host/main.ts:312
 msgid "Connected: {0} — you can close this window."
 msgstr "已連接：{0} — 你可以關閉此視窗。"
 
@@ -601,6 +666,27 @@ msgstr "Doctor"
 #: src/features/code-repair.ts:1099
 msgid "Download repair debug bundle (metadata + pre/post HTML)"
 msgstr "下載修復除錯包（中繼資料 + 修復前後 HTML）"
+
+#: src/features/intake-drop.ts:833
+msgid "Drag a selection on the screenshot first"
+msgstr "請先在螢幕截圖上拖出選區"
+
+#: src/features/intake-drop.ts:709
+msgid "Drag to select a region, annotate, then attach"
+msgstr "拖曳選取區域、加上標註，然後附加"
+
+#: src/features/intake-drop.ts:606
+msgid "Drop could not be attached — try the paperclip"
+msgstr "拖放內容無法附加——請改用迴紋針"
+
+#: src/features/intake-drop.ts:341
+msgid "Drop files, folders or images to attach"
+msgstr "拖放檔案、資料夾或圖片即可附加"
+
+#. placeholder {0}: rejected.length
+#: src/features/intake-drop.ts:483
+msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
+msgstr "拖放計畫：附加 {acceptedCount} 項，跳過 {0} 項 · {tokens} / {budget} token"
 
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
@@ -706,6 +792,13 @@ msgstr "修復"
 msgid "Folder"
 msgstr "資料夾"
 
+#. placeholder {0}: bundle.included.length
+#. placeholder {1}: plan.skipped.length
+#. placeholder {2}: bundle.totalTokens
+#: src/features/intake-drop.ts:582
+msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
+msgstr "來自 {folderName} 的資料夾上下文：{0} 個檔案，跳過 {1} 個 · {2} token"
+
 #: src/doctor/surface.ts:211
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "未連接資料夾 — 請從彈出視窗或面板選擇"
@@ -745,6 +838,24 @@ msgstr "返回上層資料夾"
 #: src/features/onboarding.ts:393
 msgid "Hover any code block to write"
 msgstr "懸停任意程式碼區塊即可寫入本機"
+
+#: src/features/intake-drop.ts:443
+#: src/features/intake-drop.ts:850
+msgid "Image attach failed — the composer refused the file"
+msgstr "附加圖片失敗——輸入框拒絕了該檔案"
+
+#: src/features/intake-drop.ts:422
+msgid "Image attach failed — the composer refused the files"
+msgstr "附加圖片失敗——輸入框拒絕了這些檔案"
+
+#: src/features/intake-drop.ts:664
+msgid "Image attached from clipboard"
+msgstr "已從剪貼簿附加圖片"
+
+#. placeholder {0}: file.name
+#: src/features/intake-drop.ts:440
+msgid "Image attached: {0}"
+msgstr "已附加圖片：{0}"
 
 #: src/options.ts:527
 #: src/options.ts:534
@@ -1091,12 +1202,12 @@ msgstr "文字已恢復到輸入框"
 msgid "Pasted inline — attachment removed"
 msgstr "已內聯貼上 — 附件已移除"
 
-#: src/fs-host/main.ts:315
 #: src/fs-host/main.ts:322
+#: src/fs-host/main.ts:329
 msgid "Pick failed — try again."
 msgstr "選擇失敗 — 請重試。"
 
-#: src/fs-host/main.ts:278
+#: src/fs-host/main.ts:285
 msgid "Pick folder"
 msgstr "選擇資料夾"
 
@@ -1357,6 +1468,28 @@ msgstr "已儲存到本機：{relPath}（{localBytes} B）"
 msgid "Saving..."
 msgstr "正在儲存..."
 
+#: src/features/intake-drop.ts:354
+msgid "Screenshot"
+msgstr "螢幕截圖"
+
+#. placeholder {0}: String(elapsed)
+#: src/features/intake-drop.ts:865
+msgid "Screenshot attached ({0} ms)"
+msgstr "螢幕截圖已附加（{0} 毫秒）"
+
+#: src/features/intake-drop.ts:897
+msgid "Screenshot capture was denied — retry after interacting with the page"
+msgstr "螢幕截圖擷取被拒絕——與頁面互動後重試"
+
+#: src/features/intake-drop.ts:693
+msgid "Screenshot crop"
+msgstr "螢幕截圖裁切"
+
+#: src/features/intake-drop.ts:842
+#: src/features/intake-drop.ts:871
+msgid "Screenshot crop failed on this device"
+msgstr "此裝置上螢幕截圖裁切失敗"
+
 #: src/options.ts:54
 msgid "Scroll to last prompt"
 msgstr "捲動到最後一條提問"
@@ -1532,7 +1665,7 @@ msgstr "基於堆疊追蹤、日誌和程式碼進行系統性根因診斷，拒
 msgid "Theme"
 msgstr "主題"
 
-#: src/fs-host/main.ts:312
+#: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "此瀏覽器沒有 File System Access API — 請改用已配對的橋接。"
 
@@ -1644,7 +1777,7 @@ msgstr "更新差異（固定 → 最新）"
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "請將瀏覽器更新至最新版本後重新執行檢查"
 
-#: src/fs-host/main.ts:252
+#: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — 連接資料夾"
 
@@ -1652,7 +1785,7 @@ msgstr "Vexel — 連接資料夾"
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — 技能 (/) 與檔案 (@)"
 
-#: src/fs-host/main.ts:274
+#: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel 讀取你附加的檔案，並寫入你儲存的檔案 — 僅限你在此選擇的資料夾內。資料夾由擴充功能自身記住，網頁絕不會記住。"
 
