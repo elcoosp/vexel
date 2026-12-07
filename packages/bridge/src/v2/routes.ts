@@ -17,7 +17,7 @@
 import http from 'node:http'
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { ALLOWED_CODE_EXT, type WorkspaceRecord } from '@vexel/core'
+import { ALLOWED_CODE_EXT, planContext, type ContextIo, type WorkspaceRecord } from '@vexel/core'
 import { formatCodeWithNativeTool } from '../formatter.ts'
 import {
   GitRepoError,
@@ -28,6 +28,7 @@ import {
   getErrorMessage,
   listDirectoryEntries,
   listLocalSkills,
+  listWorkspaceFiles,
   packFolderContents,
   resolveWorkspacePath,
   searchEntries,
@@ -629,6 +630,126 @@ function packHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
   }
 }
 
+/**
+ * M43 (milestones/M43.md) — the context engine route: plan a
+ * token-budgeted context bundle over a workspace directory through the
+ * shared @vexel/core planner (the SAME engine the extension runs, so the
+ * plan the bridge returns and a local plan agree byte-for-byte). Body
+ * fields: `ws`, `dir`, `selections[]`, `include[]`, `exclude[]`,
+ * `budgetTokens`, `maxFileBytes`, `honorIgnore`. The M16 workspace policy
+ * denies and the M18 outbound scan policy apply on top of the plan.
+ */
+function contextPlanHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody()
+      const dir = typeof body.dir === 'string' ? body.dir : ''
+      const asStrings = (value: unknown): string[] =>
+        Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []
+      const selections = asStrings(body.selections)
+      const includeGlobs = asStrings(body.include)
+      const excludeGlobs = asStrings(body.exclude)
+      const recentPaths = asStrings(body.recent)
+      const budgetTokens =
+        typeof body.budgetTokens === 'number' && Number.isFinite(body.budgetTokens)
+          ? Math.max(200, Math.min(2_000_000, Math.floor(body.budgetTokens)))
+          : 60_000
+      const maxFileBytes =
+        typeof body.maxFileBytes === 'number' && Number.isFinite(body.maxFileBytes)
+          ? Math.max(1024, Math.min(8 * 1024 * 1024, Math.floor(body.maxFileBytes)))
+          : 1024 * 1024
+      const honorIgnore = body.honorIgnore !== false
+
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'context plan is v2-only (no legacy alias)')
+      }
+      // M16: workspace-scoped resolution (unknown ws → 403 E_DENIED).
+      const resolved = await deps.guard.resolve(wsFromBody(body), dir, 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+
+      const { files: candidates } = await listWorkspaceFiles(resolved.abs)
+      const policy = await deps.guard.policyFor(resolved.workspace)
+      // Ignore files compose git-style: the workspace root's committed
+      // ignores plus any .gitignore/.vexelignore in the planned directory.
+      const ignoreLines: string[] = []
+      for (const base of [resolved.workspace.path, resolved.abs]) {
+        for (const name of ['.gitignore', '.vexelignore']) {
+          try {
+            const raw = await fs.readFile(path.join(base, name), 'utf8')
+            ignoreLines.push(...raw.split('\n'))
+          } catch {
+            // Absent ignore files are the normal case — nothing to merge.
+          }
+        }
+      }
+
+      const io: ContextIo = {
+        stat: async (rel) => {
+          try {
+            const st = await fs.stat(path.join(resolved.abs, rel))
+            return { size: st.size, isFile: st.isFile(), isSymlink: false }
+          } catch {
+            return null
+          }
+        },
+        read: async (rel, cap) => {
+          try {
+            const handle = await fs.open(path.join(resolved.abs, rel), 'r')
+            try {
+              const buffer = Buffer.alloc(Math.min(cap, 4 * 1024 * 1024))
+              const { bytesRead } = await handle.read(buffer, 0, buffer.length, 0)
+              return buffer.subarray(0, bytesRead).toString('utf8')
+            } finally {
+              await handle.close()
+            }
+          } catch {
+            return null
+          }
+        },
+        ignorePatterns: () => ignoreLines,
+      }
+
+      const bundle = await planContext(
+        candidates,
+        {
+          selections,
+          includeGlobs,
+          excludeGlobs,
+          recentPaths,
+          budgetTokens,
+          maxFileBytes,
+          honorIgnore,
+          policyDenyGlobs: policy.denyGlobs,
+          secretScan: deps.secrets.mode === 'block' ? 'block' : 'warn',
+          label: dir || resolved.workspace.name,
+        },
+        io
+      )
+      // M18: the assembled document is an outbound surface — same policy.
+      const scanned = scanOutbound(deps, bundle.doc, dir || '.')
+      return ok({
+        ok: true,
+        document: scanned.content,
+        totalTokens: bundle.totalTokens,
+        budgetTokens: bundle.budgetTokens,
+        withinBudget: bundle.withinBudget,
+        included: bundle.included.map((f) => ({
+          relPath: f.relPath,
+          reason: f.reason,
+          tokens: f.tokens,
+          truncation: f.truncation,
+          secretFindings: f.secretFindings,
+        })),
+        truncated: bundle.truncated.map((f) => f.relPath),
+        skipped: bundle.skipped,
+        ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+      })
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
 function gitDiffHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
   return async (ctx) => {
     try {
@@ -1084,6 +1205,18 @@ const ROUTE_DEFS: RouteDefSpec[] = [
     },
     legacyPath: '/pack-folder',
     make: (deps, mode) => packHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/context/plan',
+      summary:
+        'Plan a token-budgeted context bundle for a workspace dir (M43 engine: ignores, ordering, truncation, reasons)',
+      auth: 'credentialed',
+      maxBodyBytes: 64 * 1024,
+      since: 'v0.8.0',
+    },
+    make: (deps, mode) => contextPlanHandler(deps, mode),
   },
   {
     descriptor: {
