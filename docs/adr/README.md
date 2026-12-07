@@ -15,6 +15,8 @@
 | [0020](0020-fuzzy-search-engine.md) | Fuzzy search engine with frecency (M36) | Accepted |
 | [0021](0021-keymap-registry.md) | Central keymap registry (M37) | Accepted |
 | [0022](0022-paste-pipeline-v2.md) | Paste pipeline v2: adapter-targeted, verified, never-lose (M39) | Accepted |
+| [0023](0023-smart-paste-detection-naming.md) | Smart paste: detection-first naming with an honest .txt fallback (M40) | Accepted |
+| [0024](0024-attachment-manager-ledger.md) | Attachment manager: adapter-backed ledger, one truth for the composer (M41) | Accepted |
 
 ## How to add an ADR
 
