@@ -23,8 +23,10 @@
 import {
   DEFAULT_IGNORED_DIRS,
   makeWritePlan,
-  planFolderPack,
+  planContext,
   validateWritePlan,
+  type ContextIo,
+  type ContextPlanInput,
   type WritePlanPolicy,
 } from '@vexel/core'
 
@@ -42,7 +44,12 @@ export interface FsHostDirHandle {
 export interface FsHostFileHandle {
   kind: 'file'
   name: string
-  getFile(): Promise<{ size: number; text(): Promise<string> }>
+  getFile(): Promise<{
+    size: number
+    text(): Promise<string>
+    /** Real File.slice — the capped context reads; fakes may omit it. */
+    slice?(start: number, end?: number): { text(): Promise<string> }
+  }>
   createWritable(): Promise<{
     write(data: string): Promise<void>
     close(): Promise<void>
@@ -78,6 +85,12 @@ export interface FsHostPorts {
     query(handle: FsHostDirHandle): Promise<'granted' | 'prompt' | 'denied'>
     request(handle: FsHostDirHandle): Promise<'granted' | 'denied'>
   }
+  /**
+   * M43: the context-engine plan config from settings (honorIgnore +
+   * tokenBudget). Absent ports get the M4 defaults, so fake-handle tests
+   * and older hosts keep planning without wiring settings in.
+   */
+  planConfig?: () => { honorIgnore: boolean; tokenBudget: number }
 }
 
 export type FsHostStatus = {
@@ -340,22 +353,69 @@ export function createFsHostCore(ports: FsHostPorts) {
           }
         }
         await walk(target, '', 0)
-        const result = await planFolderPack(
-          candidates,
-          { folderName, rootLabel: cleanDir || folderName },
-          {
-            read: async (rel) => {
-              const handle = handles.get(rel)
-              if (!handle) return null
-              try {
-                return await (await handle.getFile()).text()
-              } catch {
-                return null
-              }
-            },
+        // M43: the folder pack rides the SHARED context engine (the same
+        // planner the bridge's /v1/context/plan runs), honoring the
+        // settings' ignore/budget knobs; the RPC result shape stays the
+        // pack shape local-fs clients already render.
+        const config = ports.planConfig?.() ?? { honorIgnore: true, tokenBudget: 60_000 }
+        const ignoreLines: string[] = []
+        if (config.honorIgnore) {
+          for (const name of ['.gitignore', '.vexelignore']) {
+            try {
+              const raw = await (await target.getFileHandle(name)).getFile().then((f) => f.text())
+              ignoreLines.push(...raw.split('\n'))
+            } catch {
+              // No committed ignore file — nothing to merge.
+            }
           }
-        )
-        return { ok: true, ...result }
+        }
+        const io: ContextIo = {
+          // FS-Access exposes sizes on the File — real stat-before-read.
+          stat: async (rel) => {
+            const handle = handles.get(rel)
+            if (!handle) return null
+            try {
+              const file = await handle.getFile()
+              return { size: file.size, isFile: true, isSymlink: false }
+            } catch {
+              return null
+            }
+          },
+          // Partial read: the slice keeps the read under the byte cap.
+          read: async (rel, cap) => {
+            const handle = handles.get(rel)
+            if (!handle) return null
+            try {
+              const file = await handle.getFile()
+              if (typeof file.slice === 'function') {
+                return await file.slice(0, cap).text()
+              }
+              // Fake handles without slice: read whole then cut (tests only).
+              return (await file.text()).slice(0, cap)
+            } catch {
+              return null
+            }
+          },
+          ignorePatterns: config.honorIgnore ? () => ignoreLines : undefined,
+        }
+        const plan: ContextPlanInput = {
+          selections: [],
+          includeGlobs: [],
+          excludeGlobs: [],
+          budgetTokens: config.tokenBudget,
+          maxFileBytes: 1024 * 1024,
+          honorIgnore: config.honorIgnore,
+          secretScan: 'warn',
+          label: cleanDir || folderName,
+        }
+        const bundle = await planContext(candidates, plan, io)
+        return {
+          ok: true,
+          folderName,
+          fileCount: bundle.included.length,
+          tokensEst: bundle.totalTokens,
+          content: bundle.doc,
+        }
       } catch {
         return { ok: false, code: 'gone' }
       }
