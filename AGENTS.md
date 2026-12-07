@@ -40,8 +40,9 @@ vexel/
 │   │   │       ├── dom-booster.ts      # Long-thread offscreen virtualization for smooth scrolling
 │   │   │       ├── instant-preview.ts  # Live attachment / snippet preview
 │   │   │       ├── local-fs.ts         # M21 pure RPC client for the zero-server folder seam (no IDB/picker — the fs-host owns handles)
-│   │   │       ├── palette.ts          # `/` skills & `@` workspace files command palette logic
-│   │   │       ├── palette-ui.ts       # Shadow-DOM palette UI
+│   │   │       ├── palette.ts          # M34 palette feature wrapper: DOM events → machine events (357-line composition shell)
+│   │   │       ├── palette/            # M34 headless palette: state.ts (state/event/effect contract), machine.ts (reducer + debounces), activate.ts (activation semantics), selection.ts (selectable-order math), rows.ts (row model + >200-item windowing), view.ts + view-rows.ts (M30-primitive view), providers.ts (epoch-cancelled sources), effects.ts (bridge runner), outbound-guard.ts (M18 attach gate), inserter.ts (attach-vs-inline decision table), composer.ts (trigger strip)
+│   │   │       ├── palette-ui.ts       # Shadow-DOM palette CSS + shared types (+.recovery-btn from M34 error states)
 │   │   │       ├── palette-files.ts    # File tree indexing & fuzzy matching
 │   │   │       ├── secrets-scan.ts      # M18 outbound scan decision (paste/export) over @vexel/core
 │   │   │       ├── notify-queue.ts      # M33 pure notification queue (injectable clock, dedupe by key, error TTL ≥ 8 s clamp, last-50 history ring)
@@ -55,7 +56,7 @@ vexel/
 │   │   │       ├── icons.ts            # Inline SVG Lucide icon builders
 │   │   │       └── ui-tokens.ts        # Legacy TS design-token constants still feeding the surfaces’ own row/panel CSS (controls migrated to @vexel/ui primitives in M30; deleted when the last surface CSS role leaves)
 │   │   └── test/
-│   │       ├── unit/               # Pure logic unit tests (Vitest project: unit)
+│   │       ├── unit/               # Pure logic unit tests (Vitest project: unit) — palette machine golden scripts/property in palette-machine.test.ts, rows/windowing in palette-rows.test.ts, module budget (<400 lines) in palette-module-budget.test.ts
 │   │       ├── dom/                # Happy-DOM / LinkeDOM integration tests (Vitest project: dom)
 │   │       └── e2e/run-e2e.ts      # Full-stack Playwright + real bridge E2E suite
 │   └── bridge/                     # @vexel/bridge (Node.js local HTTP server on 127.0.0.1:49152)
