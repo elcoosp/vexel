@@ -39,6 +39,9 @@ export const STORAGE_KEYS = {
   // M36: the fuzzy search engine's frecency ledger — per-path hit counts
   // and last-used timestamps (no file content, names/paths only).
   searchFrecency: 'vexel:search-frecency:v1',
+  // M53: the code block toolbar's per-language display prefs (wrap/
+  // collapse/line numbers booleans — no code text, no paths).
+  codeToolbarPrefs: 'vexel:code-toolbar-prefs:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -230,6 +233,50 @@ const isSkillIndexCache = (raw: unknown): raw is SkillIndexCacheV1 =>
   Array.isArray(raw.skills) &&
   raw.skills.every((s) => isRecord(s) && typeof s.id === 'string' && typeof s.name === 'string')
 
+/**
+ * M53 (milestones/M53.md): the code block toolbar's per-language display
+ * preferences — "Wrap/collapse/line numbers persisted per language."
+ * Three booleans per registry language id; no code text, no paths.
+ */
+export interface CodeToolbarPrefsV1 {
+  wrap: boolean
+  collapse: boolean
+  lineNumbers: boolean
+}
+
+const isCodeToolbarPrefs = (raw: unknown): raw is CodeToolbarPrefsV1 =>
+  isRecord(raw) &&
+  typeof raw.wrap === 'boolean' &&
+  typeof raw.collapse === 'boolean' &&
+  typeof raw.lineNumbers === 'boolean'
+
+const isCodeToolbarPrefsMap = (raw: unknown): raw is Record<string, CodeToolbarPrefsV1> =>
+  isRecord(raw) && Object.values(raw).every(isCodeToolbarPrefs)
+
+export const CODE_TOOLBAR_PREFS_STORE_DEF: StoreDef<Record<string, CodeToolbarPrefsV1>> = {
+  key: STORAGE_KEYS.codeToolbarPrefs,
+  version: 1,
+  validate: isCodeToolbarPrefsMap,
+  migrations: { 0: () => ({}) },
+  fallback: {},
+  maxBytes: NAMESPACE_BUDGETS.recents,
+  // Bounded per-language map (the pure half lives in
+  // features/code-toolbar/prefs.ts, LANGUAGE_CAP = 24); storage-side
+  // eviction trims whole-language entries oldest-first.
+  evict: (value, budgetBytes) => {
+    const keys = Object.keys(value)
+    let out = value
+    while (keys.length > 0 && JSON.stringify(out).length > budgetBytes) {
+      const oldest = keys.shift()
+      if (oldest === undefined) break
+      const copy = { ...out }
+      delete copy[oldest]
+      out = copy
+    }
+    return out
+  },
+}
+
 export const SKILL_INDEX_STORE_DEF: StoreDef<SkillIndexCacheV1> = {
   key: STORAGE_KEYS.skillIndex,
   version: 1,
@@ -252,6 +299,8 @@ export interface VexelStores {
     recentFiles: VersionedStore<RecentFileEntryV1[]>
     /** M36: the fuzzy search engine's per-path frecency ledger. */
     searchFrecency: VersionedStore<Record<string, SearchFrecencyEntryV1>>
+    /** M53: the code block toolbar's per-language display prefs. */
+    codeToolbarPrefs: VersionedStore<Record<string, CodeToolbarPrefsV1>>
   }
   /** `local` area — TTL/LRU-bounded caches (M20: encrypted at rest). */
   cache: {
@@ -308,6 +357,8 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
       recentFiles: defineStore(RECENT_FILES_STORE_DEF, { area: local, ...ports }),
       /** M36: the fuzzy engine's per-path frecency ledger. */
       searchFrecency: defineStore(SEARCH_FRECENCY_STORE_DEF, { area: local, ...ports }),
+      /** M53: the code block toolbar's per-language display prefs. */
+      codeToolbarPrefs: defineStore(CODE_TOOLBAR_PREFS_STORE_DEF, { area: local, ...ports }),
     },
     cache: {
       threadCache: defineStore(THREAD_CACHE_STORE_DEF, { area: local, ...ports }),
