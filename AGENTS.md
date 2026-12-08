@@ -21,7 +21,7 @@ vexel/
 │   │   │   ├── popup.ts            # Extension popup (language switcher, status, settings)
 │   │   │   ├── options.ts          # M4 extension options page (schema-driven settings UI)
 │   │   │   ├── i18n.ts             # Lingui runtime setup & live locale hot-swap
-│   │   │   ├── storage/            # M3 versioned storage facade (defineStore, namespaces, quotas, locks)
+│   │   │   ├── storage/            # M3 versioned storage facade (defineStore, namespaces, quotas, locks; M53 adds vexel:code-toolbar-prefs:v1 — the toolbar's per-language display prefs)
 │   │   │   ├── settings/           # M4 typed settings schema + live controller (defaults, patch/import validation, managed overlay; M18 secrets.scanMode)
 │   │   │   ├── privacy/            # M20 privacy inventory enforcement, AES-GCM vault core + background client, Forget-everything engine (docs/privacy/inventory.yml is the source of truth)
 │   │   │   ├── fs-host/            # M21 extension-origin filesystem host: core (policy-gated ops over ports), page/offscreen document, background client, one-time page-origin purge migration
@@ -32,6 +32,7 @@ vexel/
 │   │   │   ├── locales/            # Compiled & source .po message catalogs
 │   │   │   └── features/
 │   │   │       ├── host.ts             # M6 FeatureHost: topo boot, reverse dispose, kill switches (?vexel=off, features.* settings)
+│   │   │       ├── code-toolbar/       # M53 code block toolbar: variants.ts (pure copy variants — raw byte-exact, fence via the M1 core fence, filename header via the M52 registry's comment token, formatted deduped-when-identical), prefs.ts (pure per-language wrap/collapse/lineNumbers map, LANGUAGE_CAP 24, insertion-order eviction), toolbar-core.ts (the shadow-root DOM core — role="toolbar" real buttons, scroll-synced gutter, guard-attr idempotency, labels injected) and toolbar.ts (the i18n wrapper rendering the catalog strings; repair attaches through it)
 │   │   │       ├── registry.ts         # M6 VEXEL_FEATURES + M11 lazyChunk seam: every feature module loads through import() (one chunk per feature); sync init/dispose contract preserved
 │   │   │       ├── waapi.ts             # M11 Web Animations helper (tween/spring/bezier, `.finished`, cancel-on-replace); M32 preset form `animate(el, keyframes, { preset })` resolves durations/easings from @vexel/ui motion tokens (compositor-only; width/height stay on the raw form for content-sized surfaces)
 │   │   │       ├── observer-hub.ts     # M10 shared scheduler: ONE MutationObserver, per-frame dirty roots, lanes (user-visible/idle/lazy), hidden pause, perf counters
