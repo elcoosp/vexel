@@ -8,8 +8,9 @@
  * can never be routed around by a different writer (SEC-11).
  *
  * `unifiedDiff` renders the overwrite preview the confirm flow shows the
- * user; M55 (unified diff and patch handling) extends this module for
- * patch parsing/apply. Pure logic only: no `node:` imports, no DOM.
+ * user; M55 (unified diff and patch handling) parses and applies patches
+ * in the sibling `patch.ts` module. Pure logic only: no `node:` imports,
+ * no DOM.
  */
 
 import { checkWritePath } from './path-policy.ts'
