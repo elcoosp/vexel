@@ -10,6 +10,7 @@ including your remaps from the options page.
 | Shortcut | Action | Setting |
 |---|---|---|
 | Alt+/ | Show the shortcut cheat sheet (this table) | `shortcuts.cheatSheet` |
+| Alt+Shift+H | history.open | `shortcuts.open` |
 | Alt+N | Open the notification history drawer | `shortcuts.history` |
 | Alt+Shift+X | thread.copyContext | `shortcuts.copyContext` |
 | Alt+Shift+C | thread.copyTurn | `shortcuts.copyTurn` |
