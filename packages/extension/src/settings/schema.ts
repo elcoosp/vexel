@@ -126,6 +126,15 @@ export interface VexelSettings {
     /** Seconds an idle engine instance stays loaded before unload (30..600). */
     idleUnloadSeconds: number
   }
+  /**
+   * M106 (milestones/M106.md): the local embedding engine. "Opt-in" is the
+   * privacy posture — vectors of library threads are derived user content,
+   * so nothing is embedded until this flag is explicitly true; the vectors
+   * ride the same sealed-envelope discipline as the threads themselves.
+   */
+  embeddings: {
+    enabled: boolean
+  }
   privacy: {
     threadCacheOptIn: boolean
     threadCacheTtlDays: number
@@ -244,6 +253,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   history: { enabled: false, retentionDays: 30, maxEntries: 500 },
   library: { enabled: false, autoCapture: false, maxThreads: 200 },
   ai: { enabled: false, allowFallbackEngine: true, idleUnloadSeconds: 120 },
+  embeddings: { enabled: false },
   privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
   secrets: { scanMode: 'warn' },
   features: {
@@ -297,6 +307,7 @@ const SECTION_ORDER: SettingsSection[] = [
   'history',
   'library',
   'ai',
+  'embeddings',
   'privacy',
   'secrets',
   'features',
@@ -665,6 +676,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     max: 600,
     description:
       'Seconds an idle AI engine instance stays loaded before it is unloaded (M105 resource governor).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'embeddings.enabled',
+    section: 'embeddings',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Embed captured library threads locally (int8-quantized vectors, sealed at rest) so library search can rank semantically (M106: opt-in, default off).',
     since: '0.4.0',
     stability: 'experimental',
   },
