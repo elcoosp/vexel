@@ -55,14 +55,20 @@ export const SETTINGS_STORE_DEF: StoreDef<VexelSettings> = {
   // section; migration 1 backfills every additive leaf with its default so
   // an upgrade preserves the user's stored settings instead of resetting
   // them (the same hole the M59 `aggressiveness` addition shipped).
-  version: 2,
+  // v3 (M62): the copy-turn / copy-as-context shortcuts ride the same
+  // backfill (migration 2).
+  version: 3,
   validate: isVexelSettings,
   // `vexel:settings` is new in v0.4.0; a bare value under this key would be a
   // foreign write, so identity-migrate it into the envelope (the facade
   // validates the result and degrades to schema-mismatch otherwise).
   // Migration 1: backfill the additive leaf defaults (see
   // `backfillSettingsDefaults`).
-  migrations: { 0: (raw) => raw, 1: (raw) => backfillSettingsDefaults(raw) },
+  migrations: {
+    0: (raw) => raw,
+    1: (raw) => backfillSettingsDefaults(raw),
+    2: (raw) => backfillSettingsDefaults(raw),
+  },
   fallback: DEFAULT_SETTINGS,
   maxBytes: NAMESPACE_BUDGETS.settings,
 }
