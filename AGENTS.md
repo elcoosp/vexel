@@ -39,10 +39,11 @@ vexel/
 │   │   │       ├── code-repair.ts      # Truncated code reassembly, heredoc/heading recovery, FollowUp renderer (M10: hub-driven dirty-root scans); M50 rewires it over the pure stage pipeline (payload path via the M49 readPayloadCarrier seam, content-hash signatures, max-3 re-scan loop guard, debug bundle v2 on demand)
 │   │   │       ├── repair/             # M50 pure stage pipeline: pure.ts (detect → assemble → validate, the RepairAssembler seam with the verbatim reconstructed decision table + the authoritative payload assembler, validateAssembled, fnv1a content-hash signatures, RescanBudget max-3 loop guard; the M0-era pure classifiers live here and code-repair.ts re-exports them) and transaction.ts (capture anchors → render → commit/rollback, reused by the tail render and the follow-up card replacement); M51 adds verify.ts (the ValidityOracle seam: bridge engine over POST /v1/repair/verify — real tree-sitter parse — with the heuristic fallback whose `reasons` names the refusing check; the pill's verified-syntax badge reads the verdict, zero false positives)
 │   │   │       ├── code-highlight.ts   # Zero-dependency tokenizer & structural indentation reconstructor
+│   │   │       ├── highlight/          # M52 grammar registry + M58 coverage expansion: grammar-registry.ts (42 canonical grammars — the M58 scope languages Dockerfile/Makefile/XML/INI/Scala/Elixir/Haskell/OCaml/R/Julia/PowerShell/Perl/Clojure/Elm/Solidity/GraphQL/protobuf plus the formatter-covered set; scala/kotlin un-folded from the java alias; `fallbackTier` documents exact→alias→default), tokenizer.ts (one scanner), service.ts/worker.ts/virtual.ts; docs/languages.md pins the merged highlight+formatter capability matrix (scripts/capability-matrix.ts) and docs/language-coverage.md the highlight rows — both docs-match-code via `pnpm highlight:coverage`
 │   │   │       ├── code-save.ts        # One-click "Save to file" drawer; M54 ranked inference (top-1 of the core inferApplyPaths ranking, recents mirror as workspace hints) + the Merge action on diverged overwrites (session lastWritten base, fs.read disk, core merge3 preview, apply through fs.write/fs.writeConfirm) + the M55 Apply-patch affordance; M55 hunk-review panel in apply-patch.ts; M56 hosts the multi-file batch panel (multi-file.ts) when the turn root carries ≥2 code blocks
 │   │   │       ├── apply-patch.ts     # M55 patch-review panel: per-hunk accept/reject checkboxes with confidence badges, conflict display + .rej report for failed hunks, delete/rename preview-only rows, writes through the M17 pipeline
 │   │   │       ├── multi-file.ts      # M56 multi-file answer panel inside the save drawer: collectTurnBlocks (turn-root blocks minus Vexel UI/patch-shaped blocks), the tree view with New/Overwrite badges from settled disk reads, per-file diff previews, Apply all over the core atomic batch (fs.write → fs.writeConfirm → reverse fs.undo rollback) with the Undo-all action, and Download zip over the core builder (M18 outbound scan, warn)
-│   │   │       ├── dom-booster.ts      # Long-thread offscreen virtualization for smooth scrolling
+│   │   │       ├── dom-booster.ts      # Long-thread offscreen virtualization for smooth scrolling; M59 rewires the prune pass over the windowing policy (content-visibility default, DOM detach a last resort for ≥ 300 turns via virtualization.aggressiveness, fixed-popover opt-out), rebuilds the turn text index on boot/render/prune (pre-detach captures), compensates scroll on restore (scroll-anchoring.ts) and exposes domBoosterDiagnostics() (telemetry-free index stats + detach threshold)
 │   │   │       ├── instant-preview.ts  # Live attachment / snippet preview
 │   │   │       ├── local-fs.ts         # M21 pure RPC client for the zero-server folder seam (no IDB/picker — the fs-host owns handles)
 │   │   │       ├── palette.ts          # M34 palette feature wrapper: DOM events → machine events (357-line composition shell)
@@ -71,7 +72,10 @@ vexel/
 │   │   │       ├── skill-review.ts      # M23 skills trust review dialog (rendered SKILL.md, file list, warning hits, diff-on-update; explicit trust/reject)
 │   │       ├── secrets-dialog.ts    # M18 attach findings dialog (redact / never-for-this-file)
 │   │       ├── builtin-skills.ts   # Built-in prompt skills
-│   │   │       ├── thread-tools.ts     # Thread export (.md) & prompt utilities
+│   │   │       ├── windowing-policy.ts  # M59 pure decision table: resolveDetachThreshold (conservative 600 / balanced 300 / aggressive 120 — "only detach DOM as a last resort for ≥ 300 turns"), decideWindowing (visible for recent/fixed-descendant turns, contain below the threshold, detach offscreen past it), OPT_OUT_SELECTORS (popover/menu opt-out list)
+│   │   │       ├── turn-index.ts       # M59 plain-text index of every turn ("for search, TOC and export independent of DOM state"): buildTurnIndex (12k-char per-turn cap), searchTurnIndex (case-insensitive, bounded snippets — the Ctrl+F surface for detached turns), turnTextAt, turnIndexStats (coverage/truncation), the setActiveTurnIndex/getActiveTurnIndex snapshot seam
+│   │   │       ├── scroll-anchoring.ts # M59 pure math: compensateScroll (keep the reading anchor at the same viewport position when restore grows/shrinks content above it), clampScroll, anchorDelta
+│   │   │       ├── thread-tools.ts     # Thread export (.md) & prompt utilities; M59: the TOC enumerates detached turn roots first-class — previews read the turn index by ordinal and ticks target the root ("Export/TOC include 100% of turns" without restoring)
 │   │   │       ├── icons.ts            # Inline SVG Lucide icon builders
 │   │   │       └── ui-tokens.ts        # Legacy TS design-token constants still feeding the surfaces’ own row/panel CSS (controls migrated to @vexel/ui primitives in M30; deleted when the last surface CSS role leaves)
 │   │   └── test/
@@ -188,6 +192,11 @@ Google AI Mode mutates the DOM dozens of times per second during response stream
   - **Python**: `ruff`
   - **Rust / Go / Shell / TOML / Lua / Zig / Nix**: `rustfmt`, `gofmt`, `shfmt`, `taplo`, `stylua`, `zig`, `alejandra`
   - **C / C++ / Obj-C / Java / C# / Proto**: `clang-format`
+  - **XML**: `xmllint` (M58)
+  - **Haskell**: `ormolu` (M58, pinned release)
+  - **Elm**: `elm-format` (M58, pinned release)
+  - **Clojure**: `cljstyle` (M58, pinned release)
+  - **Perl**: `perltidy` (M58)
   - **Terraform / HCL**: `tofu` → `terraform`
   - **SQL**: `sleek` → `sqruff` → `pg_format`
   - **Ruby**: `rubyfmt` (Rust) → `standardrb` → `rubocop`
@@ -196,7 +205,7 @@ Google AI Mode mutates the DOM dozens of times per second during response stream
 - **Cold-Start Timeouts & Exit-Code Handling**:
   - Keep `runProcessWithStdin` timeout at `8000 ms` (`9000 ms` in `code-repair.ts` / `background.ts`) so large binaries (`terraform`, `rubocop`) never get killed on cold start.
   - Set `allowNonZeroWithStdout: true` for linters like `rubocop` / `standardrb` that emit autocorrected code on `stdout` while exiting `1` on remaining uncorrectable offenses.
-- **Strict E2E Verification**: Run `VEXEL_E2E_STRICT_FORMATTERS=1 pnpm test:e2e` (after freeing port `:49152`) to assert that all 13 matrix languages resolve to a real native formatter engine rather than `local`.
+- **Strict E2E Verification**: Run `VEXEL_E2E_STRICT_FORMATTERS=1 pnpm test:e2e` (after freeing port `:49152`) to assert that all 13 matrix languages resolve to a real native formatter engine rather than `local`. M58 extends the chain with `xmllint`, `ormolu`, `elm-format`, `cljstyle` and `perltidy` (installed in CI from pinned releases + SHA-256, see `.github/workflows/ci.yml`), and every engine a spec names must resolve to an `installHintFor` entry — a dead chain answers `status: 'unavailable'` with the hint, never an error.
 
 ---
 
