@@ -7,6 +7,20 @@ import {
   setRepruneHook,
   takePrunedEntry,
 } from './pruned-turns'
+import {
+  decideWindowing,
+  OPT_OUT_SELECTORS,
+  type VirtualizationAggressiveness,
+} from './windowing-policy'
+import {
+  buildTurnIndex,
+  getActiveTurnIndex,
+  setActiveTurnIndex,
+  turnIndexStats,
+  type TurnIndex,
+} from './turn-index'
+import { compensateScroll } from './scroll-anchoring'
+import { resolveDetachThreshold } from './windowing-policy'
 import { getSettingsSnapshot, subscribeToSettings } from '../settings/store'
 import { getShortcutCenter } from './shortcut-center'
 const DEFAULT_ESTIMATED_HEIGHT = 480
@@ -191,9 +205,29 @@ export function initDomBooster(): () => void {
   const restoreTurn = (turn: HTMLElement) => {
     const entry = takePrunedEntry(turn)
     if (!entry) return
+    // M59 (milestones/M59.md): "Scroll anchoring on restore; compensate
+    // height deltas" — the minHeight placeholder under-claims the real
+    // height, so re-attaching shifts everything below; measure, restore,
+    // then compensate in one write (batched reads then writes).
+    const prevScrollTop = window.scrollY
+    const prevScrollHeight = document.documentElement.scrollHeight
+    const anchorOffset = turn.getBoundingClientRect().top + Math.max(0, prevScrollTop)
     turn.replaceChildren(entry.fragment)
     turn.style.minHeight = ''
     delete turn.dataset.vexelPruned
+    const nextScrollHeight = document.documentElement.scrollHeight
+    if (nextScrollHeight !== prevScrollHeight) {
+      window.scrollTo(
+        0,
+        compensateScroll({
+          prevScrollTop,
+          prevScrollHeight,
+          nextScrollHeight,
+          anchorOffset,
+          viewportHeight: window.innerHeight,
+        })
+      )
+    }
   }
 
   const pruneObserver =
@@ -212,6 +246,24 @@ export function initDomBooster(): () => void {
         )
       : null
 
+  // M59: the plain-text index of every turn ("Keep a plain-text index of
+  // every turn for search, TOC and export independent of DOM state").
+  // Detached turns read their pre-detach capture from `capturedTexts`;
+  // connected turns read live textContent. Published through
+  // turn-index.ts's snapshot seam so thread-tools and search never depend
+  // on DOM state.
+  const capturedTexts = new WeakMap<HTMLElement, string>()
+  let activeIndex: TurnIndex = buildTurnIndex([])
+  const refreshTurnIndex = (turns: readonly HTMLElement[]): void => {
+    const texts: string[] = []
+    for (const turn of turns) {
+      const captured = capturedTexts.get(turn)
+      texts.push(captured !== undefined ? captured : (turn.textContent ?? ''))
+    }
+    activeIndex = buildTurnIndex(texts)
+    setActiveTurnIndex(activeIndex)
+  }
+
   const runPrunePass = (respectBooting: boolean): void => {
     // The booting guard protects only the automatic passes during initial
     // paint; explicit post-load passes (re-prune after export) skip it.
@@ -221,16 +273,30 @@ export function initDomBooster(): () => void {
     const virtualization = getSettingsSnapshot().virtualization
     if (!virtualization.enabled) return
     const keepRecent = Math.max(2, virtualization.keepRecentTurns)
+    const aggressiveness: VirtualizationAggressiveness = virtualization.aggressiveness ?? 'balanced'
     const turns = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
-    // Prune only well above the keep-N line (keep + 4 headroom; the default
-    // 8 + 4 preserves the historical ">12 turns" threshold).
-    if (turns.length <= keepRecent + 4) return
-    const candidates = turns.slice(0, -keepRecent)
-    for (const turn of candidates) {
+    refreshTurnIndex(turns)
+    let detachedAny = false
+    for (let i = 0; i < turns.length; i++) {
+      const turn = turns[i]!
       if (isPrunedTurn(turn) || !turn.isConnected) continue
+      // M59: the windowing policy owns the decision — content-visibility
+      // is the default, DOM detach is the last resort for ≥ 300 turns
+      // (milestones/M59.md scope task 1), and turns hosting fixed
+      // descendants (popovers/menus) stay fully visible (scope task 5).
       const rect = turn.getBoundingClientRect()
-      // Only prune turns well above the current viewport
-      if (rect.bottom > -900) continue
+      const verdict = decideWindowing({
+        turnCount: turns.length,
+        keepRecentTurns: keepRecent,
+        aggressiveness,
+        offscreen: rect.bottom <= -900,
+        isRecent: i >= turns.length - keepRecent,
+        containsFixedUI: OPT_OUT_SELECTORS.some((sel) => turn.querySelector(sel) !== null),
+      })
+      if (verdict.action !== 'detach') continue
+      // Capture the plain text BEFORE the children leave the DOM — the
+      // turn index must stay complete regardless of DOM state.
+      capturedTexts.set(turn, turn.textContent ?? '')
       const height = Math.max(120, Math.round(rect.height))
       const fragment = document.createDocumentFragment()
       while (turn.firstChild) {
@@ -241,7 +307,9 @@ export function initDomBooster(): () => void {
       turn.dataset.vexelPruned = '1'
       registerPrunedTurn(turn, { fragment, height })
       pruneObserver?.observe(turn)
+      detachedAny = true
     }
+    if (detachedAny) refreshTurnIndex(turns)
   }
 
   const pruneOldTurns = () => runPrunePass(true)
@@ -253,12 +321,14 @@ export function initDomBooster(): () => void {
 
   // M4 live propagation: the virtualization toggles apply without a reload —
   // disabling restores ALL pruned turns (acceptance criterion), re-enabling
-  // and keep-N changes re-run the prune pass against the new budget.
+  // and keep-N/aggressiveness changes re-run the prune pass against the new
+  // budget.
   let lastVirtualization = { ...getSettingsSnapshot().virtualization }
   const unsubscribeSettings = subscribeToSettings((next) => {
     if (
       next.virtualization.enabled === lastVirtualization.enabled &&
-      next.virtualization.keepRecentTurns === lastVirtualization.keepRecentTurns
+      next.virtualization.keepRecentTurns === lastVirtualization.keepRecentTurns &&
+      next.virtualization.aggressiveness === lastVirtualization.aggressiveness
     ) {
       return
     }
@@ -271,10 +341,16 @@ export function initDomBooster(): () => void {
   })
 
   const handlePruneRenderComplete = (): void => {
+    // M59: new turns stream in — re-index the full thread before the
+    // deferred prune pass captures any of them.
+    refreshTurnIndex(Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot)))
     window.setTimeout(pruneOldTurns, 400)
   }
   document.addEventListener(A.renderCompleteEvent, handlePruneRenderComplete, true)
   const pruneTimer = window.setTimeout(pruneOldTurns, 2600)
+  // M59: index the thread at boot so search/TOC/export have coverage even
+  // before the first deferred prune pass.
+  refreshTurnIndex(Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot)))
 
   // M2 dispose() contract: disconnect the pruning observer and drop globals.
   return () => {
@@ -320,4 +396,23 @@ export function initDomBooster(): () => void {
 let activePrunePass: (() => void) | null = null
 export function pruneOldTurnsNow(): void {
   activePrunePass?.()
+}
+
+/**
+ * M59 — the telemetry-free local stats the diagnostics bundle prints
+ * ("Settings: aggressiveness and keep-N turns; telemetry-free local stats
+ * in diagnostics"): indexed turns, chars, truncation and coverage, plus
+ * the live aggressiveness verdict thresholds. Reads the shared snapshot
+ * (turn-index.ts), never the DOM.
+ */
+export function domBoosterDiagnostics(): {
+  index: ReturnType<typeof turnIndexStats>
+  detachThreshold: number
+} {
+  const aggressiveness: VirtualizationAggressiveness =
+    getSettingsSnapshot().virtualization.aggressiveness ?? 'balanced'
+  return {
+    index: turnIndexStats(getActiveTurnIndex()),
+    detachThreshold: resolveDetachThreshold(aggressiveness),
+  }
 }
