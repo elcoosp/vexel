@@ -83,6 +83,25 @@ to their root — the M59 index restores content on approach), and `n`/`p`
 run next/prev prompt while `c`/`C` run next/prev code block through the
 pure navigation table (`thread-model.ts › resolveRailNavigation`).
 
+## Copy actions (M62)
+
+Every turn head and code row in the rail carries a **Copy** affordance
+(visually hidden until the row is hovered or the button itself is focused,
+so keyboard users get it too). Activating it opens a `role=menu` surface
+("Copy actions") with one `role=menuitem` per action — Copy turn / Copy
+answer / Copy prompt / Copy code / Copy as context. `↓`/`↑` walk the items
+(focus moves, wrapping at the ends), `Enter`/`Space` run the focused item,
+and `Esc` closes the menu; an outside click closes it too
+(`copy-actions.dom.test.ts › Escape closes`, `m62-rail-copy.dom.test.ts ›
+every turn head carries the hover affordance`).
+
+Global shortcuts (the M37 registry, remappable in settings → Shortcuts):
+`Alt+Shift+C` copies the current turn as clean Markdown and `Alt+Shift+X`
+copies it as a prompt-ready context block — the active rail turn when one
+is selected, else the last turn. Both fire only outside editables (the
+BUG-07 guard) and announce the result through the M33 toast with the size
+in KB (`m62-rail-copy.dom.test.ts › Alt+Shift+C copies the last turn`).
+
 ## Motion
 
 `prefers-reduced-motion: reduce` disables every spring/tween (the waapi
