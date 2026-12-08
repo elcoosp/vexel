@@ -62,7 +62,7 @@ msgstr "{1} トークンのうち {0} · {2}"
 msgid "{0} possible secrets"
 msgstr "機密情報の可能性 {0} 件"
 
-#: src/features/code-repair.ts:583
+#: src/features/code-repair.ts:592
 msgid "{count} errors"
 msgstr "{count} 件のエラー"
 
@@ -445,8 +445,8 @@ msgstr "変更"
 msgid "Check for updates"
 msgstr "更新を確認"
 
-#: src/features/code-repair.ts:583
-#: src/features/code-repair.ts:585
+#: src/features/code-repair.ts:592
+#: src/features/code-repair.ts:594
 msgid "Check syntax"
 msgstr "構文を確認"
 
@@ -519,9 +519,17 @@ msgstr "添付パネルを閉じる"
 msgid "Close the palette"
 msgstr "パレットを閉じる"
 
+#: src/features/code-toolbar/toolbar.ts:138
+msgid "Code block actions"
+msgstr "コードブロックの操作"
+
 #: src/options.ts:61
 msgid "Code repair"
 msgstr "コード修復"
+
+#: src/features/code-toolbar/toolbar.ts:155
+msgid "Collapse"
+msgstr "折りたたむ"
 
 #: src/options.ts:71
 #: src/popup.ts:334
@@ -598,7 +606,7 @@ msgstr "次へ"
 msgid "Conversation exported ({kb} KB)"
 msgstr "会話をエクスポートしました（{kb} KB）"
 
-#: src/features/code-highlight.ts:587
+#: src/features/code-highlight.ts:88
 #: src/popup.ts:517
 msgid "Copied"
 msgstr "コピー済み"
@@ -612,25 +620,30 @@ msgid "Copied ✓"
 msgstr "コピーしました ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1357
+#: src/features/code-repair.ts:1401
 msgid "Copied repaired & formatted code ({0})"
 msgstr "修復・整形済みコードをコピーしました ({0})"
 
-#: src/features/code-repair.ts:1354
+#: src/features/code-repair.ts:1398
 msgid "Copied with unverified syntax"
 msgstr "未検証の構文のままコピーしました"
 
-#: src/features/code-repair.ts:1352
+#: src/features/code-repair.ts:1396
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "未検証の構文のままコピーしました（{errLine}行目）"
 
-#: src/features/code-highlight.ts:584
-#: src/features/code-highlight.ts:589
+#: src/features/code-highlight.ts:82
+#: src/features/code-highlight.ts:90
+#: src/features/code-toolbar/toolbar.ts:149
 #: src/features/palette/view.ts:84
 #: src/popup.ts:251
 #: src/popup.ts:519
 msgid "Copy"
 msgstr "コピー"
+
+#: src/features/code-toolbar/toolbar.ts:150
+msgid "Copy as Markdown"
+msgstr "Markdown としてコピー"
 
 #: src/features/palette/view.ts:84
 msgid "Copy clean Markdown thread to clipboard"
@@ -643,6 +656,10 @@ msgstr "診断情報をコピー"
 #: src/doctor/surface.ts:183
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "コピーに失敗しました — コマンド: {BRIDGE_START_COMMAND}"
+
+#: src/features/code-toolbar/toolbar.ts:153
+msgid "Copy with path"
+msgstr "パス付きでコピー"
 
 #: src/features/palette/effects.ts:179
 #: src/features/palette/effects.ts:184
@@ -663,7 +680,7 @@ msgstr "明確なトレードオフとデータフローを備えた実用的で
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/code-repair.ts:707
+#: src/features/code-repair.ts:716
 msgid "Download repair debug bundle (metadata + code)"
 msgstr "リペアデバッグバンドルをダウンロード（メタデータ + コード）"
 
@@ -815,7 +832,7 @@ msgstr "フォルダの権限が失われました"
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
-#: src/features/code-repair.ts:1311
+#: src/features/code-repair.ts:1320
 msgid "Follow-up inserted"
 msgstr "フォローアップを挿入しました"
 
@@ -924,7 +941,7 @@ msgstr "無効な JSON — 何も適用されません"
 msgid "Jump to last user prompt"
 msgstr "最後のユーザープロンプトへ移動"
 
-#: src/features/code-repair.ts:914
+#: src/features/code-repair.ts:923
 msgid "Jump to line"
 msgstr "行へ移動"
 
@@ -971,6 +988,10 @@ msgstr "旧トークンでペアリング済み — 更新するには再ペア�
 #: src/features/secrets-dialog.ts:119
 msgid "line {0}:{1}"
 msgstr "{0} 行 {1} 文字目"
+
+#: src/features/code-toolbar/toolbar.ts:156
+msgid "Line numbers"
+msgstr "行番号"
 
 #: src/features/palette/view-rows.ts:343
 msgid "Loading files..."
@@ -1042,7 +1063,7 @@ msgstr "新規フォルダ"
 msgid "New folder on save"
 msgstr "保存時に新規フォルダ作成"
 
-#: src/features/code-repair.ts:906
+#: src/features/code-repair.ts:915
 msgid "Next error"
 msgstr "次のエラー"
 
@@ -1258,7 +1279,7 @@ msgstr "キーを押してください…"
 msgid "Preview the selected file"
 msgstr "選択したファイルをプレビュー"
 
-#: src/features/code-repair.ts:905
+#: src/features/code-repair.ts:914
 msgid "Previous error"
 msgstr "前のエラー"
 
@@ -1278,11 +1299,11 @@ msgstr "隔離中 — 選択してレビュー"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "隔離中 — レビューするまでこのスキルはプロンプトに注入されません。"
 
-#: src/features/code-repair.ts:605
+#: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "{engineLabel} で再結合・検証済み（{durationMs} ms）"
 
-#: src/features/code-repair.ts:612
+#: src/features/code-repair.ts:621
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "分割ブロックから再結合済み（ネイティブ構文チェック不可）"
 
@@ -1367,8 +1388,8 @@ msgstr "修復"
 msgid "Repair scan interval (ms)"
 msgstr "修復スキャン間隔（ミリ秒）"
 
-#: src/features/code-repair.ts:576
-#: src/features/code-repair.ts:577
+#: src/features/code-repair.ts:585
+#: src/features/code-repair.ts:586
 msgid "Repaired"
 msgstr "修復済み"
 
@@ -1669,11 +1690,11 @@ msgstr "ストレージ使用量は正常"
 msgid "Switch folder"
 msgstr "フォルダを切り替え"
 
-#: src/features/code-repair.ts:597
+#: src/features/code-repair.ts:606
 msgid "Syntax issue detected by native formatter"
 msgstr "ネイティブフォーマッタが構文エラーを検出しました"
 
-#: src/features/code-repair.ts:173
+#: src/features/code-repair.ts:182
 msgid "Syntax verified by parser"
 msgstr "パーサーが構文を検証済み"
 
@@ -1851,6 +1872,10 @@ msgstr "パレットを開いている間"
 #: src/popup.ts:109
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "ワークスペース: {bridgeRoot}"
+
+#: src/features/code-toolbar/toolbar.ts:154
+msgid "Wrap lines"
+msgstr "行を折り返す"
 
 #: src/popup.ts:555
 msgid "Wrong pairing code — check the bridge window"
