@@ -29,7 +29,7 @@ describe('M0.3 BUG-09 — export restores pruned turns and re-prunes afterwards'
     document.body.innerHTML = Array.from({ length: 14 }, (_, i) => buildTurn(i + 1)).join('')
   })
 
-  it('exports all turns even after True DOM Pruning detached the old ones', async () => {
+  it('M59: a 14-turn thread stays contained (no detach — ≥ 300 turns only) and export includes every turn', async () => {
     const dispose = initDomBooster()
     const turns = Array.from(document.querySelectorAll<HTMLElement>('[data-scope-id="turn"]'))
     expect(turns.length).toBe(14)
@@ -39,10 +39,12 @@ describe('M0.3 BUG-09 — export restores pruned turns and re-prunes afterwards'
     }
 
     pruneOldTurnsNow()
-    const pruned = turns.slice(0, -8)
-    for (const turn of pruned) {
-      expect(turn.dataset.vexelPruned).toBe('1')
-      expect((turn.textContent || '').trim()).toBe('')
+    // M59 (milestones/M59.md): "only detach DOM as a last resort for
+    // ≥ 300 turns" — a 14-turn thread never detaches, whatever the
+    // position. The old keep-N+4 cutoff (12 turns) is gone.
+    for (const turn of turns) {
+      expect(turn.dataset.vexelPruned).toBeUndefined()
+      expect((turn.textContent || '').trim()).toContain('Question')
     }
 
     let captured = ''
@@ -65,11 +67,6 @@ describe('M0.3 BUG-09 — export restores pruned turns and re-prunes afterwards'
     expect(captured).toContain('Answer 1 with details')
     expect(captured).toContain('Question 6 about vite config')
 
-    // Extraction re-prunes: the export path leaves the page as it found it.
-    for (const turn of pruned) {
-      expect(turn.dataset.vexelPruned).toBe('1')
-      expect((turn.textContent || '').trim()).toBe('')
-    }
     expect((turns[13].textContent || '').trim()).toContain('Question 14')
     dispose()
   })
