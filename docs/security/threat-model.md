@@ -36,6 +36,9 @@ B4  bridge          <-> filesystem/git   (workspace confinement, realpath)
 B5  AI output       -> apply/save        (untrusted-input gate)
 B6  extension       <-> network          (no egress beyond loopback)
 B7  bridge          <-> skills install   (pinned, sandboxed installs)
+B8  extension       <-> companion        (Native Messaging stdio frames; the
+                                          loopback fallback keeps the M65
+                                          envelope grammar over HTTP+HMAC)
 ```
 
 ## 4. Threats
@@ -60,6 +63,7 @@ and continuously by `packages/bridge/test/security.unit.test.ts`.
 | T-011 | Information disclosure | B6 | Extension code opens egress beyond the loopback allowlist. | M0 | packages/extension/test/unit/no-network-egress.test.ts |
 | T-012 | Elevation of privilege | B7 | Skill installation executes remote/unpinned code at install time. | M0 | packages/bridge/test/m0-4-skills.unit.test.ts |
 | T-013 | Spoofing | B4 | A loopback request that never paired — or was replayed, edited after signing, stamped outside the 30 s skew window, or signed with a foreign/expired key — reaches the /v1 bridge API. HMAC-signed requests (30 s skew, 10k-nonce replay cache, 30-day rotation, one-time pairing code) fail closed. | M15 | packages/bridge/test/pairing-auth.unit.test.ts |
+| T-014 | Spoofing | B8 | A process that is not the user's companion — or a hostile host binary speaking the M65 grammar — opens a companion session. Version + capability negotiation (same major, `minMinor` floor, capability intersection), the 1 MiB frame cap with a fail-closed (poisoning) decoder and typed rejections fail the handshake or the stream closed. | M65 | packages/protocol/test/companion.test.ts |
 
 ## 5. AI output as untrusted input (the standing rule)
 
