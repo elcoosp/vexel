@@ -23,6 +23,11 @@
 | [0028](0028-git-context-modes.md) | Git context modes: one pure builder behind the five selectors (M46) | Accepted |
 | [0029](0029-context-attachment-formats.md) | Context attachment formats: collision-safe markdown default, three formats, one marker spec (M47) | Accepted |
 | [0030](0030-response-model.md) | Response model: payload-first with heuristic fallback (M49) | Accepted |
+| [0031](0031-highlight-worker-grammars.md) | Highlighting v2: registry grammars in a Worker, virtualized long blocks (M52) | Accepted |
+| [0032](0032-apply-plan.md) | Save and Apply v2: ranked inference, three-way merge, patch handling (M54, M55) | Accepted |
+| [0033](0033-companion-native-messaging.md) | Companion transport: Native Messaging first, loopback HTTP+HMAC fallback (M65) | Accepted |
+| [0034](0034-ai-capability-layer.md) | On-device AI capability layer: typed detection, consent-gated downloads, no-remote-code fallback (M105) | Accepted |
+| [0035](0035-thread-library-schema.md) | Thread library: schema v1 over the M61 export turns, one sealed envelope, structural dedupe (M108) | Accepted |
 
 ## How to add an ADR
 
