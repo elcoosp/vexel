@@ -84,6 +84,8 @@ const PANEL_CSS = `
 .text .pin { color: var(--vx-warning, #b45309); }
 .meta { color: var(--vx-on-surface-muted, #80868b); font-size: 11px; }
 .tag { display: inline-block; border: 1px solid var(--vx-border, #dadce0); border-radius: 999px; padding: 0 8px; font-size: 10.5px; color: var(--vx-on-surface-muted, #80868b); }
+.snippet { color: var(--vx-on-surface, #1f1f1f); font-size: 11px; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.snippet mark { background: var(--vx-accent-subtle, #e8f0fe); color: var(--vx-on-surface, #1f1f1f); border-radius: 3px; padding: 0 1px; }
 .btns { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
 .btns button, .close {
   appearance: none; border: none; background: transparent; color: var(--vx-accent, #1a73e8);
@@ -234,6 +236,27 @@ interface QuerySummary {
 
 type LibraryView = 'all' | 'pinned' | 'archived'
 
+/**
+ * M109: the `library.search` hit — a summary + bounded snippet with
+ * highlight ranges (never turn bodies; the wire stays summary-shaped).
+ */
+interface SearchHit {
+  id: string
+  title: string
+  capturedAt: number
+  updatedAt: number
+  sourceUrl?: string | null
+  modelLabel?: string | null
+  tags: string[]
+  collection?: string | null
+  pinned: boolean
+  archived: boolean
+  turnCount: number
+  codeLanguages: string[]
+  score: { fts: number; semantic: number; fused: number }
+  snippet?: { text: string; ranges: Array<{ start: number; end: number }> }
+}
+
 function formatDate(at: number): string {
   try {
     return new Intl.DateTimeFormat(undefined, {
@@ -319,6 +342,10 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
   search.type = 'search'
   search.placeholder = t`Search threads…`
   search.setAttribute('aria-label', t`Search threads`)
+  // The input rides the row it was styled for — created-but-never-appended
+  // left the M108 search box invisible in the DOM (surfaced by the M109
+  // search tests).
+  searchRow.append(search)
   const views: Array<{ id: LibraryView; label: () => string }> = [
     { id: 'all', label: () => t`All` },
     { id: 'pinned', label: () => t`Pinned` },
@@ -335,6 +362,17 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
     searchRow.append(btn)
     return btn
   })
+  // M109 filter (scope: "Filters: date, tags, language, has-code,
+  // collection"): the has-code chip narrows the search to threads that
+  // carry code blocks; the full filter set rides the `library.search`
+  // request shape.
+  const codeChip = document.createElement('button')
+  codeChip.type = 'button'
+  codeChip.className = 'filter'
+  codeChip.dataset.filter = 'has-code'
+  codeChip.textContent = t`Code only`
+  codeChip.setAttribute('aria-pressed', 'false')
+  searchRow.append(codeChip)
 
   const rows = document.createElement('div')
   rows.className = 'rows'
@@ -352,6 +390,7 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
   let closed = false
   let queryHandle: ReturnType<typeof setTimeout> | undefined
   let view: LibraryView = 'all'
+  let hasCodeOnly = false
   let clearArmed = false
   let clearTimer: ReturnType<typeof setTimeout> | undefined
   let offSettings: (() => void) | null = null
@@ -396,6 +435,35 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
 
   const refresh = async (): Promise<void> => {
     if (closed) return
+    const query = search.value.trim()
+    if (query !== '') {
+      // M109: the ranked search path — BM25 over the runtime inverted
+      // index, hybrid with the M106 embeddings when the background's
+      // opt-ins allow, filters over the request shape.
+      const res = await rpc('library.search', {
+        query,
+        view,
+        tag: undefined,
+        collection: undefined,
+        codeLanguage: undefined,
+        hasCode: hasCodeOnly || undefined,
+        capturedFrom: undefined,
+        capturedTo: undefined,
+        semantic: undefined,
+        limit: 200,
+      })
+      if (closed) return
+      rows.textContent = ''
+      if (!res.ok) {
+        const empty = document.createElement('div')
+        empty.className = 'empty'
+        empty.textContent = t`Thread library is unavailable` + ' (' + res.error.code + ').'
+        rows.append(empty)
+        return
+      }
+      renderHits(res.value.hits)
+      return
+    }
     const res = await rpc('library.query', {
       query: search.value,
       tag: undefined,
@@ -526,6 +594,121 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
     return row
   }
 
+  /**
+   * M109 (milestones/M109.md): "Result previews with highlighted matches
+   * and jump to the page URL." The snippet line renders the bounded window
+   * with <mark> over the highlight ranges; the Open action navigates to
+   * the thread's captured source page.
+   */
+  const renderSnippet = (hit: SearchHit): HTMLElement | null => {
+    if (!hit.snippet) return null
+    const line = document.createElement('div')
+    line.className = 'snippet'
+    const ranges = [...(hit.snippet.ranges ?? [])].sort((a, b) => a.start - b.start)
+    const text = hit.snippet.text
+    let cursor = 0
+    for (const range of ranges) {
+      if (range.start < cursor || range.start >= range.end || range.end > text.length) continue
+      if (range.start > cursor) {
+        line.append(document.createTextNode(text.slice(cursor, range.start)))
+      }
+      const mark = document.createElement('mark')
+      mark.textContent = text.slice(range.start, range.end)
+      line.append(mark)
+      cursor = range.end
+    }
+    if (cursor < text.length) {
+      line.append(document.createTextNode(text.slice(cursor)))
+    }
+    return line
+  }
+
+  const renderHitRow = (hit: SearchHit): HTMLElement => {
+    const row = document.createElement('div')
+    row.className = 'row'
+    row.dataset.thread = hit.id
+
+    const top = document.createElement('div')
+    top.className = 'row-top'
+    const text = document.createElement('span')
+    text.className = 'text'
+    if (hit.pinned) {
+      const pin = document.createElement('span')
+      pin.className = 'pin'
+      pin.textContent = '★ '
+      text.append(pin)
+    }
+    text.append(document.createTextNode(hit.title === '' ? t`Untitled thread` : hit.title))
+    const meta = document.createElement('span')
+    meta.className = 'meta'
+    meta.textContent = formatDate(hit.capturedAt)
+    top.append(text, meta)
+    row.append(top)
+
+    const snippet = renderSnippet(hit)
+    if (snippet) row.append(snippet)
+
+    const meta2 = document.createElement('div')
+    meta2.className = 'meta'
+    const parts: string[] = [t`${String(hit.turnCount)} turns`]
+    if (hit.codeLanguages.length > 0) parts.push(hit.codeLanguages.join(', '))
+    if (hit.archived) parts.push(t`archived`)
+    if (hit.collection) parts.push(hit.collection)
+    meta2.textContent = parts.join(' · ')
+    row.append(meta2)
+
+    if (hit.tags.length > 0) {
+      const tagRow = document.createElement('div')
+      tagRow.className = 'meta'
+      for (const tag of hit.tags) {
+        const chip = document.createElement('span')
+        chip.className = 'tag'
+        chip.textContent = tag
+        tagRow.append(chip)
+      }
+      row.append(tagRow)
+    }
+
+    const btns = document.createElement('div')
+    btns.className = 'btns'
+    const addBtn = (label: string, run: () => void, attrs: Record<string, string> = {}): void => {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.textContent = label
+      for (const [k, v] of Object.entries(attrs)) btn.setAttribute(k, v)
+      btn.addEventListener('click', () => void run())
+      btns.append(btn)
+    }
+    addBtn(hit.pinned ? t`Unpin` : t`Pin`, () => void act(hit.id, hit.pinned ? 'unpin' : 'pin'), {
+      'data-act': 'pin',
+      'data-on': String(hit.pinned),
+    })
+    addBtn(
+      hit.archived ? t`Unarchive` : t`Archive`,
+      () => void act(hit.id, hit.archived ? 'unarchive' : 'archive')
+    )
+    if (hit.sourceUrl) {
+      addBtn(t`Open source page`, () => {
+        window.open(hit.sourceUrl ?? '', '_blank', 'noopener,noreferrer')
+      })
+    }
+    addBtn(t`Delete`, () => void act(hit.id, 'delete'), { 'data-act': 'delete' })
+    row.append(btns)
+    return row
+  }
+
+  const renderHits = (hits: SearchHit[]): void => {
+    rows.textContent = ''
+    if (hits.length === 0) {
+      const empty = document.createElement('div')
+      empty.className = 'empty'
+      empty.textContent = t`No matching threads.`
+      rows.append(empty)
+      return
+    }
+    for (const hit of hits) rows.append(renderHitRow(hit))
+  }
+
   captureBtn.addEventListener('click', () => {
     void captureCurrentThread(deps.adapter).then((outcome) => {
       if (!outcome.ok) {
@@ -624,6 +807,13 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
       void refresh()
     })
   }
+
+  codeChip.addEventListener('click', () => {
+    hasCodeOnly = !hasCodeOnly
+    codeChip.setAttribute('aria-pressed', String(hasCodeOnly))
+    codeChip.setAttribute('data-active', String(hasCodeOnly))
+    void refresh()
+  })
 
   search.addEventListener('input', () => {
     if (queryHandle) clearTimeout(queryHandle)
