@@ -1274,7 +1274,11 @@ function formatHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
       if (!code.trim()) {
         return ok({ ok: true, status: 'empty', formatted: code, engine: 'empty' })
       }
-      const result = await getSharedFormatterService().format({ code, lang, filenameHint: filename })
+      const result = await getSharedFormatterService().format({
+        code,
+        lang,
+        filenameHint: filename,
+      })
       return ok(result)
     } catch (err: unknown) {
       return failure(err, deps, mode)
