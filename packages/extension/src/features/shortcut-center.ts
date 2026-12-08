@@ -137,6 +137,10 @@ export function createShortcutCenter(deps: { platform?: Platform } = {}): Shortc
       DEFAULT_BINDINGS,
       {
         'thread.scrollLastPrompt': s.scrollLastPrompt,
+        'thread.nextPrompt': s.nextPrompt,
+        'thread.prevPrompt': s.prevPrompt,
+        'thread.nextCodeBlock': s.nextCodeBlock,
+        'thread.prevCodeBlock': s.prevCodeBlock,
         'notify.history': s.notifyHistory,
         'help.cheatSheet': s.cheatSheet,
       },
