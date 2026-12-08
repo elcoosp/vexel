@@ -29,7 +29,25 @@ import {
   THREAD_CACHE_TTL_MS,
   type EncryptedCacheEntry,
 } from './features/preview-cache'
-import { getVexelStores } from './storage/namespaces'
+import {
+  applyRetention,
+  isHistoryEnabled,
+  planCapture,
+  planDelete,
+  planFavorite,
+  planFork,
+  searchHistory,
+  PROMPT_HISTORY_MAX_ENTRIES,
+  PROMPT_HISTORY_RETENTION_DAYS,
+  PROMPT_HISTORY_SEARCH_LIMIT,
+  type PromptAttachmentDescriptor,
+  type PromptHistoryEntry,
+} from './features/prompt-history'
+import {
+  getVexelStores,
+  type PromptHistoryEnvelopeV1,
+  type VersionedStore,
+} from './storage/namespaces'
 import { createNotifyHistory } from './background/notify-history'
 
 /**
@@ -463,6 +481,81 @@ const handlers: RpcHandlerMap = {
     if (!result) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host is unavailable')
     return result
   },
+  /**
+   * M94 (milestones/M94.md): the opt-in prompt history. The background is
+   * the wire gate — it re-checks the opt-in (default off, the acceptance
+   * criterion), mutates through the pure decision tables and seals the
+   * plaintext through the vault; only the envelope reaches chrome.storage.
+   * A vault failure is BRIDGE_DOWN — no plaintext fallback, ever.
+   */
+  'history.capture': async ({
+    text,
+    attachments,
+    reRunOfId,
+  }: CatalogRequest<'history.capture'>) => {
+    const limits = await historyLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'Prompt history is opt-in and disabled')
+    const store = getVexelStores().history.promptHistory
+    const entries = await unsealHistory(store)
+    if (entries === null) throw new RpcHandlerError('BRIDGE_DOWN', 'History store unavailable')
+    const descriptors: PromptAttachmentDescriptor[] = attachments.map((a) => ({
+      name: a.name,
+      relPath: a.relPath ?? null,
+      tokens: a.tokens ?? null,
+    }))
+    const res = planCapture(entries, {
+      text,
+      attachments: descriptors,
+      now: Date.now(),
+      reRunOfId: reRunOfId ?? null,
+    })
+    const pruned = applyRetention(res.entries, Date.now(), limits)
+    if (!(await sealHistory(store, pruned))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return { kind: res.capture.kind, id: res.capture.id ?? undefined }
+  },
+  'history.query': async ({ query, filter, limit }: CatalogRequest<'history.query'>) => {
+    const limits = await historyLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'Prompt history is opt-in and disabled')
+    const entries = await unsealHistory(getVexelStores().history.promptHistory)
+    if (entries === null) throw new RpcHandlerError('BRIDGE_DOWN', 'History store unavailable')
+    const ranked = searchHistory(entries, query, filter, limit ?? PROMPT_HISTORY_SEARCH_LIMIT)
+    return { entries: ranked }
+  },
+  'history.act': async ({ id, action, versionIndex }: CatalogRequest<'history.act'>) => {
+    const limits = await historyLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'Prompt history is opt-in and disabled')
+    const store = getVexelStores().history.promptHistory
+    const entries = await unsealHistory(store)
+    if (entries === null) throw new RpcHandlerError('BRIDGE_DOWN', 'History store unavailable')
+    let next: PromptHistoryEntry[]
+    let forkId: string | undefined
+    switch (action) {
+      case 'favorite':
+        next = planFavorite(entries, id, true)
+        break
+      case 'unfavorite':
+        next = planFavorite(entries, id, false)
+        break
+      case 'delete':
+        next = planDelete(entries, id)
+        break
+      case 'fork': {
+        const fork = planFork(entries, id, versionIndex ?? -1, Date.now())
+        next = applyRetention(fork.entries, Date.now(), limits)
+        forkId = fork.forkId === '' ? undefined : fork.forkId
+        break
+      }
+    }
+    if (!(await sealHistory(store, next))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return { ok: true, forkId }
+  },
 }
 
 /** Effective TTL from the settings controller (M4), SEC-14 default fallback. */
@@ -477,6 +570,65 @@ async function cacheTtlMs(): Promise<number> {
     // Settings unavailable (cold start) — the SEC-14 default applies.
   }
   return THREAD_CACHE_TTL_MS
+}
+
+/** Effective M94 opt-in + retention limits (M4 controller, SEC-14 defaults). */
+async function historyLimits(): Promise<{
+  enabled: boolean
+  retentionDays: number
+  maxEntries: number
+}> {
+  try {
+    const controller = getSettingsController()
+    await controller.ready()
+    const effective = await controller.getEffective()
+    return {
+      enabled: isHistoryEnabled(effective.history.enabled),
+      retentionDays: effective.history.retentionDays,
+      maxEntries: effective.history.maxEntries,
+    }
+  } catch {
+    // Settings unavailable (cold start) — the opt-in stays OFF by default.
+    return {
+      enabled: false,
+      retentionDays: PROMPT_HISTORY_RETENTION_DAYS,
+      maxEntries: PROMPT_HISTORY_MAX_ENTRIES,
+    }
+  }
+}
+
+/**
+ * Unseal the store's envelope into plaintext entries (memory/wire only).
+ * An empty envelope is an empty history; a vault or parse failure is null —
+ * the handlers answer BRIDGE_DOWN rather than fall back to plaintext.
+ */
+async function unsealHistory(
+  store: VersionedStore<PromptHistoryEnvelopeV1>
+): Promise<PromptHistoryEntry[] | null> {
+  const res = await store.get()
+  if (!res.ok) return null
+  const { enc, updatedAt } = res.value
+  if (updatedAt === 0 && enc.iv === '' && enc.ct === '') return []
+  const plain = await vaultDecrypt(enc)
+  if (plain === null) return null
+  try {
+    const parsed: unknown = JSON.parse(plain)
+    if (!Array.isArray(parsed)) return null
+    return parsed as PromptHistoryEntry[]
+  } catch {
+    return null
+  }
+}
+
+/** Seal the plaintext entries into ONE envelope and write it. */
+async function sealHistory(
+  store: VersionedStore<PromptHistoryEnvelopeV1>,
+  entries: PromptHistoryEntry[]
+): Promise<boolean> {
+  const enc = await vaultEncrypt(JSON.stringify(entries))
+  if (!enc) return false
+  const res = await store.set({ enc, updatedAt: Date.now() })
+  return res.ok
 }
 
 const route = createMessageRouter(handlers, { extensionId: () => chrome.runtime.id })
