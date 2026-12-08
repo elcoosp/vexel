@@ -6,8 +6,11 @@ import {
   SETTINGS_FIELDS,
   importSettings,
   type SettingsField,
+  type VexelSettings,
 } from './settings/schema'
 import { getSettingsController, getSettingsSnapshot } from './settings/store'
+import { getProfilesController, type ProfilesController } from './settings/profiles-store'
+import { settingsMatchQuery, settingSearchHaystack } from './settings/search'
 import { forgetEverything, KNOWN_IDB_DATABASES } from './privacy/forget'
 import { closeVaultDocument } from './privacy/vault-client'
 import { loadBridgeAuth, signedBridgeHeaders } from './bridge/auth'
@@ -85,10 +88,41 @@ const fieldLabels: Record<string, () => string> = {
 const controller = getSettingsController()
 let pinnedPaths = new Set<string>()
 let statusTimer = 0
+// M63: the profiles controller (named profiles + per-site overrides) and
+// the reset-undo snapshot (the doc captured before a "Reset all").
+let profiles: ProfilesController
+let preResetDoc: VexelSettings | null = null
 
 function fieldLabel(field: SettingsField): string {
   const build = fieldLabels[field.path]
   return build ? build() : field.path
+}
+
+function statusUndo(): void {
+  // M63 "undo for resets": the last pre-reset doc is restorable for the
+  // status window; the button rides the same status bar.
+  const status = document.querySelector('#status')
+  if (!status || !preResetDoc) return
+  const undo = document.createElement('button')
+  undo.type = 'button'
+  undo.className = 'reset-btn'
+  undo.textContent = t`Undo reset`
+  undo.setAttribute('aria-label', t`Restore the settings from before the reset`)
+  undo.addEventListener('click', () => {
+    if (!preResetDoc) return
+    const captured = preResetDoc
+    preResetDoc = null
+    void controller.applyPatch(captured as unknown as Record<string, unknown>).then((res) => {
+      if (!res.ok) {
+        setStatus(res.issues[0]?.message ?? 'Invalid settings', true)
+        return
+      }
+      setStatus(t`Reset undone`)
+      render()
+    })
+  })
+  status.appendChild(document.createTextNode(' '))
+  status.appendChild(undo)
 }
 
 function setStatus(message: string, isError = false): void {
@@ -233,7 +267,11 @@ function renderSection(sectionKey: string, fields: SettingsField[]): HTMLElement
   for (const field of fields) {
     const row = document.createElement('div')
     row.className = 'row'
-    row.dataset.search = (fieldLabel(field) + ' ' + field.path).toLowerCase()
+    row.dataset.path = field.path
+    // M63 "Every setting reachable by search": the haystack now carries the
+    // description too (label + path + description), so a topic word finds
+    // the row — the conjunctive matcher is settingsMatchQuery.
+    row.dataset.search = settingSearchHaystack(field, fieldLabel(field))
 
     const label = document.createElement('label')
     label.textContent = fieldLabel(field)
@@ -286,19 +324,211 @@ function render(): void {
   applySearchFilter()
 }
 
+function fieldByPath(path: string): SettingsField | null {
+  return SETTINGS_FIELDS.find((field) => field.path === path) ?? null
+}
+
 function applySearchFilter(): void {
   const query = (document.querySelector<HTMLInputElement>('#search')?.value ?? '')
     .trim()
     .toLowerCase()
   for (const row of document.querySelectorAll<HTMLElement>('.row')) {
-    const haystack = row.dataset.search ?? ''
-    row.classList.toggle('hidden', query !== '' && !haystack.includes(query))
+    const path = row.dataset.path ?? ''
+    const field = fieldByPath(path)
+    const label = field ? fieldLabel(field) : (row.dataset.search ?? '')
+    const matches =
+      query === '' ||
+      (field ? settingsMatchQuery(field, label, query) : (row.dataset.search ?? '').includes(query))
+    row.classList.toggle('hidden', !matches)
   }
   for (const sectionEl of document.querySelectorAll<HTMLElement>('section')) {
     const anyVisible = sectionEl.querySelectorAll('.row:not(.hidden)').length > 0
     sectionEl.classList.toggle('hidden', !anyVisible)
     ;(sectionEl.querySelector('h2') as HTMLElement | null)?.classList.toggle('hidden', !anyVisible)
   }
+}
+
+// ---------------------------------------------------------------------------
+// M63 — profiles and per-site overrides (the options-page surface).
+// ---------------------------------------------------------------------------
+
+/** The current doc as a full profile patch (a switch restores it exactly). */
+function currentSettingsPatch(): Record<string, unknown> {
+  return getSettingsSnapshot() as unknown as Record<string, unknown>
+}
+
+function renderProfiles(): void {
+  const wrap = document.querySelector('#profiles-body')
+  if (!wrap) return
+  const doc = profiles.doc()
+  const activeId = doc.activeProfileId
+
+  const active = document.querySelector<HTMLSelectElement>('#profile-select')
+  if (active) {
+    active.replaceChildren()
+    const none = document.createElement('option')
+    none.value = ''
+    none.textContent = t`No profile`
+    active.append(none)
+    for (const profile of doc.profiles) {
+      const opt = document.createElement('option')
+      opt.value = profile.id
+      opt.textContent = profile.name
+      active.append(opt)
+    }
+    active.value = activeId ?? ''
+  }
+
+  const overrideProfile = document.querySelector<HTMLSelectElement>('#override-profile')
+  if (overrideProfile) {
+    overrideProfile.replaceChildren()
+    for (const profile of doc.profiles) {
+      const opt = document.createElement('option')
+      opt.value = profile.id
+      opt.textContent = profile.name
+      overrideProfile.append(opt)
+    }
+  }
+
+  const overrideList = document.querySelector('#override-list')
+  if (overrideList) {
+    overrideList.replaceChildren()
+    for (const override of doc.siteOverrides) {
+      const profile = doc.profiles.find((p) => p.id === override.profileId)
+      const row = document.createElement('div')
+      row.className = 'override-row'
+      const label = document.createElement('span')
+      label.className = 'override-label'
+      label.textContent = override.pattern + ' → ' + (profile?.name ?? override.profileId)
+      const remove = document.createElement('button')
+      remove.type = 'button'
+      remove.className = 'reset-btn'
+      remove.textContent = t`Remove`
+      remove.setAttribute('aria-label', t`Remove the override for ${override.pattern}`)
+      remove.addEventListener('click', () => {
+        void profiles.removeOverride(override.pattern).then(() => renderProfiles())
+      })
+      row.append(label, remove)
+      overrideList.append(row)
+    }
+    if (doc.siteOverrides.length === 0) {
+      const empty = document.createElement('p')
+      empty.className = 'profiles-empty'
+      empty.textContent = t`No per-site overrides yet — pin a profile to a site below.`
+      overrideList.append(empty)
+    }
+  }
+
+  const deleteBtn = document.querySelector<HTMLButtonElement>('#profile-delete')
+  if (deleteBtn) deleteBtn.disabled = !activeId
+}
+
+function profileIssue(message: string): void {
+  setStatus(message, true)
+}
+
+async function setupProfilesSection(): Promise<void> {
+  profiles = getProfilesController()
+  await profiles.ready()
+  renderProfiles()
+
+  const select = document.querySelector<HTMLSelectElement>('#profile-select')
+  select?.addEventListener('change', () => {
+    const id = select.value === '' ? null : select.value
+    const profile = profiles.doc().profiles.find((candidate) => candidate.id === select.value)
+    void profiles
+      .setActive(id)
+      .then(() => {
+        // The switch rides the M4 controller's single-writer applyPatch; a
+        // full-doc patch restores the profile exactly (and reverts the
+        // previous profile's leaves), well inside the 200 ms budget.
+        const patch = profile ? profile.patch : ({} as Record<string, unknown>)
+        return controller.applyPatch(patch)
+      })
+      .then((res) => {
+        if (!res.ok) {
+          profileIssue(res.issues[0]?.message ?? 'Invalid settings')
+          return
+        }
+        setStatus(t`Profile applied`)
+        render()
+      })
+      .catch(() => undefined)
+  })
+
+  document.querySelector<HTMLInputElement>('#profile-name')?.addEventListener('keydown', (ev) => {
+    if ((ev as KeyboardEvent).key === 'Enter') {
+      ev.preventDefault()
+      void createProfileFromCurrent()
+    }
+  })
+  document
+    .querySelector('#profile-create')
+    ?.addEventListener('click', () => void createProfileFromCurrent())
+
+  document.querySelector('#profile-delete')?.addEventListener('click', () => {
+    const id = profiles.doc().activeProfileId
+    if (!id) return
+    void profiles.removeProfile(id).then(() => {
+      setStatus(t`Profile deleted`)
+      renderProfiles()
+    })
+  })
+
+  document.querySelector('#override-add')?.addEventListener('click', () => {
+    const patternInput = document.querySelector<HTMLInputElement>('#override-pattern')
+    const profileSelect = document.querySelector<HTMLSelectElement>('#override-profile')
+    if (!patternInput || !profileSelect || !profileSelect.value) return
+    const pattern = patternInput.value.trim()
+    void profiles
+      .setOverride(pattern, profileSelect.value)
+      .then((res) => {
+        if (!res.ok) {
+          profileIssue(res.issues[0]?.message ?? 'Invalid override')
+          return
+        }
+        patternInput.value = ''
+        setStatus(t`Override saved`)
+        renderProfiles()
+      })
+      .catch(() => undefined)
+  })
+}
+
+async function createProfileFromCurrent(): Promise<void> {
+  const nameInput = document.querySelector<HTMLInputElement>('#profile-name')
+  const name = (nameInput?.value ?? '').trim()
+  if (!nameInput || !name) {
+    setStatus(t`Name the profile first`, true)
+    return
+  }
+  const res = await profiles.saveProfile(name, currentSettingsPatch())
+  if (!res.ok) {
+    profileIssue(res.issues[0]?.message ?? 'Invalid profile')
+    return
+  }
+  nameInput.value = ''
+  setStatus(t`Profile created from current settings`)
+  renderProfiles()
+}
+
+/** M63 "deep links": `options.html#setting=<path>` highlights one row. */
+function applyDeepLink(): void {
+  const hash = typeof location === 'undefined' ? '' : location.hash
+  const match = /^#setting=(.+)$/.exec(hash)
+  if (!match) return
+  const path = decodeURIComponent(match[1] ?? '')
+  const row = document.querySelector<HTMLElement>('.row[data-path="' + path + '"]')
+  if (!row) return
+  const search = document.querySelector<HTMLInputElement>('#search')
+  if (search) search.value = ''
+  row.scrollIntoView({ block: 'center' })
+  row.classList.add('deep-linked')
+  row.setAttribute('aria-current', 'true')
+  window.setTimeout(() => {
+    row.classList.remove('deep-linked')
+    row.removeAttribute('aria-current')
+  }, 3200)
 }
 
 async function openImportDialog(): Promise<void> {
@@ -511,6 +741,9 @@ async function boot(): Promise<void> {
       render()
     })
   })
+  // M63: the profiles + overrides section rides its own controller.
+  await setupProfilesSection()
+  applyDeepLink()
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -542,14 +775,18 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('#search')?.addEventListener('input', applySearchFilter)
   document.querySelector('#btn-import')?.addEventListener('click', () => void openImportDialog())
   document.querySelector('#btn-export')?.addEventListener('click', () => void exportSettings())
-  document.querySelector('#btn-reset-all')?.addEventListener(
-    'click',
-    () =>
-      void controller.resetAll().then(() => {
-        setStatus(t`Saved`)
+  // M63 "undo for resets": capture the doc before the destructive reset;
+  // the Undo action in the status bar restores it via the same validator.
+  document.querySelector('#btn-reset-all')?.addEventListener('click', () => {
+    void controller.getEffective().then((before) => {
+      preResetDoc = JSON.parse(JSON.stringify(before)) as VexelSettings
+      return controller.resetAll().then(() => {
+        setStatus(t`Settings reset — defaults restored`)
+        statusUndo()
         render()
       })
-  )
+    })
+  })
   document.querySelector('#import-cancel')?.addEventListener('click', () => {
     document.querySelector<HTMLDialogElement>('#import-dialog')?.close()
   })
@@ -596,6 +833,37 @@ document.addEventListener('DOMContentLoaded', () => {
     )
   document.querySelector('#doctor-run')?.replaceChildren(document.createTextNode(t`Run checks`))
   mountDoctor()
+
+  // M63: the profiles + per-site overrides section (localized like the rest).
+  document
+    .querySelector('#profiles-title')
+    ?.replaceChildren(document.createTextNode(t`Profiles & per-site settings`))
+  document
+    .querySelector('#profiles-sub')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`Save the current settings as a named profile, switch profiles, and pin one to a site.`
+      )
+    )
+  document
+    .querySelector('#lbl-active-profile')
+    ?.replaceChildren(document.createTextNode(t`Active profile`))
+  document
+    .querySelector('#lbl-profile-name')
+    ?.replaceChildren(document.createTextNode(t`New profile name`))
+  document
+    .querySelector('#profile-create')
+    ?.replaceChildren(document.createTextNode(t`Create from current settings`))
+  document
+    .querySelector('#profile-delete')
+    ?.replaceChildren(document.createTextNode(t`Delete active profile`))
+  document
+    .querySelector('#lbl-override-pattern')
+    ?.replaceChildren(document.createTextNode(t`Site (host or *.suffix)`))
+  document
+    .querySelector('#lbl-override-profile')
+    ?.replaceChildren(document.createTextNode(t`Profile`))
+  document.querySelector('#override-add')?.replaceChildren(document.createTextNode(t`Pin override`))
 
   void boot()
 })
