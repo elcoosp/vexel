@@ -183,7 +183,7 @@ msgstr "✓ Skill \"{0}\" vertraut und aktiviert"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ Skill \"{removedName}\" entfernt!"
 
-#: src/features/code-save.ts:642
+#: src/features/code-save.ts:747
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Füge zuerst eine Dateiendung hinzu (z. B. .{suggestedExt})"
 
@@ -207,13 +207,33 @@ msgstr "Alle Systeme normal"
 msgid "Already up to date."
 msgstr "Bereits auf dem neuesten Stand."
 
+#: src/features/apply-patch.ts:219
+#: src/features/apply-patch.ts:235
+#: src/features/apply-patch.ts:242
+msgid "Apply"
+msgstr "Anwenden"
+
 #: src/options.ts:536
 msgid "Apply import"
 msgstr "Import anwenden"
 
+#: src/features/code-save.ts:664
+#: src/features/code-save.ts:720
+#: src/features/code-save.ts:729
+msgid "Apply merged"
+msgstr "Zusammenführung anwenden"
+
+#: src/features/code-save.ts:463
+msgid "Apply patch"
+msgstr "Patch anwenden"
+
 #: src/features/skill-review.ts:285
 msgid "Apply update"
 msgstr "Update anwenden"
+
+#: src/features/apply-patch.ts:229
+msgid "Applying..."
+msgstr "Wende an..."
 
 #: src/features/intake-drop.ts:734
 msgid "Arrow"
@@ -423,7 +443,7 @@ msgstr "Letzter Austausch aus dem Cache ({0} Runden)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Letzter Austausch aus dem Cache ({0} Runden) • Lesen"
 
-#: src/features/code-save.ts:301
+#: src/features/code-save.ts:271
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
@@ -519,7 +539,7 @@ msgstr "Anhang-Panel schließen"
 msgid "Close the palette"
 msgstr "Palette schließen"
 
-#: src/features/code-toolbar/toolbar.ts:138
+#: src/features/code-toolbar/toolbar.ts:15
 msgid "Code block actions"
 msgstr "Codeblock-Aktionen"
 
@@ -527,7 +547,7 @@ msgstr "Codeblock-Aktionen"
 msgid "Code repair"
 msgstr "Code-Reparatur"
 
-#: src/features/code-toolbar/toolbar.ts:155
+#: src/features/code-toolbar/toolbar.ts:20
 msgid "Collapse"
 msgstr "Einklappen"
 
@@ -634,14 +654,14 @@ msgstr "Mit ungeprüfter Syntax kopiert (Zeile {errLine})"
 
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
-#: src/features/code-toolbar/toolbar.ts:149
+#: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:84
 #: src/popup.ts:251
 #: src/popup.ts:519
 msgid "Copy"
 msgstr "Kopieren"
 
-#: src/features/code-toolbar/toolbar.ts:150
+#: src/features/code-toolbar/toolbar.ts:17
 msgid "Copy as Markdown"
 msgstr "Als Markdown kopieren"
 
@@ -657,7 +677,7 @@ msgstr "Diagnose kopieren"
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Kopieren fehlgeschlagen — der Befehl lautet: {BRIDGE_START_COMMAND}"
 
-#: src/features/code-toolbar/toolbar.ts:153
+#: src/features/code-toolbar/toolbar.ts:18
 msgid "Copy with path"
 msgstr "Mit Pfad kopieren"
 
@@ -671,6 +691,10 @@ msgstr "Skill-Inhalt konnte nicht geladen werden"
 #: src/options.ts:78
 msgid "Debug logging"
 msgstr "Debug-Protokollierung"
+
+#: src/features/apply-patch.ts:287
+msgid "Delete/rename operations are preview-only here — the bridge patch pipeline applies them."
+msgstr "Löschen/Umbenennen ist hier nur Vorschau — die Bridge-Patch-Pipeline wendet sie an."
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -743,8 +767,8 @@ msgstr "Einstellungen exportieren"
 #~ msgid "Exported"
 #~ msgstr "Exportiert"
 
-#: src/features/code-save.ts:611
-#: src/features/code-save.ts:684
+#: src/features/code-save.ts:601
+#: src/features/code-save.ts:789
 msgid "Failed to write file"
 msgstr "Datei konnte nicht geschrieben werden"
 
@@ -774,7 +798,7 @@ msgstr "Rufe {name} ({repo}) ab…"
 msgid "file"
 msgstr "Datei"
 
-#: src/features/code-save.ts:547
+#: src/features/code-save.ts:536
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Datei existiert — Diff prüfen, dann überschreiben:"
 
@@ -809,7 +833,7 @@ msgstr "Erstes-Onboarding"
 msgid "Fix"
 msgstr "Beheben"
 
-#: src/features/code-save.ts:382
+#: src/features/code-save.ts:352
 msgid "Folder"
 msgstr "Ordner"
 
@@ -828,7 +852,7 @@ msgstr "Kein Ordner verbunden — im Popup oder in der Palette wählen"
 msgid "Folder permission lost"
 msgstr "Ordnerberechtigung verloren"
 
-#: src/features/code-save.ts:287
+#: src/features/code-save.ts:257
 msgid "folder/filename.ext"
 msgstr "ordner/dateiname.ext"
 
@@ -950,7 +974,7 @@ msgstr "Zur Zeile springen"
 msgid "Keep"
 msgstr "Behalten"
 
-#: src/features/code-save.ts:581
+#: src/features/code-save.ts:570
 msgid "Keep current file"
 msgstr "Aktuelle Datei behalten"
 
@@ -989,7 +1013,7 @@ msgstr "Altes Token gekoppelt — zum Aktualisieren neu koppeln"
 msgid "line {0}:{1}"
 msgstr "Zeile {0}:{1}"
 
-#: src/features/code-toolbar/toolbar.ts:156
+#: src/features/code-toolbar/toolbar.ts:21
 msgid "Line numbers"
 msgstr "Zeilennummern"
 
@@ -1025,6 +1049,26 @@ msgstr "Lokaler Ordner verbunden"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "Stellt Datenfluss, Zustandsgrenzen und Engpässe in klaren, strukturierten Diagrammen dar."
 
+#: src/features/code-save.ts:648
+msgid "Merge"
+msgstr "Zusammenführen"
+
+#: src/features/code-save.ts:731
+msgid "Merge failed — the file changed on disk; reopen and review"
+msgstr "Zusammenführung fehlgeschlagen — die Datei hat sich auf dem Datenträger geändert; bitte neu öffnen und prüfen"
+
+#: src/features/code-save.ts:665
+msgid "Merge preview ready"
+msgstr "Vorschau der Zusammenführung bereit"
+
+#: src/features/code-save.ts:689
+msgid "Merged into {relPath} ({mergedBytes} B)"
+msgstr "Zusammengeführt in {relPath} ({mergedBytes} B)"
+
+#: src/features/code-save.ts:659
+msgid "Merged version (your on-disk edits + this block):"
+msgstr "Zusammengeführte Version (Ihre Änderungen auf dem Datenträger + dieser Block):"
+
 #. placeholder {0}: item.name
 #: src/features/attachment-panel.ts:347
 msgid "Move {0} down"
@@ -1055,11 +1099,11 @@ msgstr "Navigation: Pfeile | Auswählen: Leertaste | Anfügen: Enter | Packen: U
 msgid "Never for this file"
 msgstr "Nie für diese Datei"
 
-#: src/features/code-save.ts:462
+#: src/features/code-save.ts:432
 msgid "new folder"
 msgstr "neuer Ordner"
 
-#: src/features/code-save.ts:464
+#: src/features/code-save.ts:434
 msgid "New folder on save"
 msgstr "Neuer Ordner beim Speichern"
 
@@ -1083,6 +1127,10 @@ msgstr "Hier wurde kein Git-Repository gefunden"
 #: src/doctor/surface.ts:130
 msgid "No local folder connected"
 msgstr "Kein lokaler Ordner verbunden"
+
+#: src/features/apply-patch.ts:100
+msgid "No matching context for this hunk — it will be skipped."
+msgstr "Kein passender Kontext für diesen Hunk — er wird übersprungen."
 
 #: src/features/palette/view-rows.ts:361
 msgid "No matching references."
@@ -1166,10 +1214,10 @@ msgstr "Öffne das Vexel-Popup, um die Bridge zu koppeln"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Langsame SQL-Abfragen, zusammengesetzte Indizes und Ausführungspläne optimieren."
 
-#: src/features/code-save.ts:382
-#: src/features/code-save.ts:576
-#: src/features/code-save.ts:598
-#: src/features/code-save.ts:610
+#: src/features/code-save.ts:352
+#: src/features/code-save.ts:565
+#: src/features/code-save.ts:588
+#: src/features/code-save.ts:600
 msgid "Overwrite"
 msgstr "Überschreiben"
 
@@ -1238,6 +1286,29 @@ msgstr "Text in den Composer zurückgesetzt"
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
 msgstr "Inline eingefügt — Anhang entfernt"
+
+#: src/features/apply-patch.ts:142
+#: src/features/apply-patch.ts:147
+#: src/features/apply-patch.ts:236
+msgid "Patch failed: {relPath}"
+msgstr "Patch fehlgeschlagen: {relPath}"
+
+#: src/features/apply-patch.ts:236
+#~ msgid "Patch failed: {targetPath}"
+#~ msgstr ""
+
+#: src/features/apply-patch.ts:50
+msgid "Patch hunks"
+msgstr "Patch-Hunks"
+
+#: src/features/code-save.ts:471
+msgid "Patch hunks ready for review"
+msgstr "Patch-Hunks zur Prüfung bereit"
+
+#. placeholder {0}: result.path
+#: src/features/apply-patch.ts:246
+msgid "Patched {0}"
+msgstr "{0} gepatcht"
 
 #: src/fs-host/main.ts:322
 #: src/fs-host/main.ts:329
@@ -1312,7 +1383,7 @@ msgstr "Aus geteilten Blöcken zusammengesetzt (keine native Syntaxprüfung verf
 msgid "Recent files cache"
 msgstr "Cache der zuletzt verwendeten Dateien"
 
-#: src/features/code-save.ts:496
+#: src/features/code-save.ts:485
 msgid "Recent:"
 msgstr "Zuletzt:"
 
@@ -1418,9 +1489,14 @@ msgstr "Ignore-Regeln beachten"
 msgid "Retry"
 msgstr "Wiederholen"
 
-#: src/features/code-save.ts:710
+#: src/features/code-save.ts:699
+#: src/features/code-save.ts:819
 msgid "Reverted {relPath}"
 msgstr "{relPath} zurückgesetzt"
+
+#: src/features/code-save.ts:464
+msgid "Review and apply this patch hunk by hunk"
+msgstr "Diesen Patch hunkweise prüfen und anwenden"
 
 #: src/features/palette/review.ts:47
 msgid "Review failed"
@@ -1443,13 +1519,13 @@ msgstr "Führe die Verbindungs- und Speicherprüfungen aus — jedes gefundene P
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Sandbox-Composer — hier einen Slash-Skill ausprobieren"
 
-#: src/features/code-save.ts:297
-#: src/features/code-save.ts:662
-#: src/features/code-save.ts:679
+#: src/features/code-save.ts:267
+#: src/features/code-save.ts:767
+#: src/features/code-save.ts:784
 msgid "Save"
 msgstr "Speichern"
 
-#: src/features/code-save.ts:179
+#: src/features/code-save.ts:149
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Codeblock über Vexel Bridge in lokale Datei speichern"
 
@@ -1460,12 +1536,14 @@ msgstr "Code in Datei speichern"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
-#: src/features/code-save.ts:600
-#: src/features/code-save.ts:664
+#: src/features/apply-patch.ts:137
+#: src/features/code-save.ts:590
+#: src/features/code-save.ts:722
+#: src/features/code-save.ts:769
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Speichern durch die Workspace-Richtlinie verweigert: {0}"
 
-#: src/features/code-save.ts:185
+#: src/features/code-save.ts:155
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "In Datei speichern"
@@ -1480,12 +1558,12 @@ msgstr "Gespeichert"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:592
-#: src/features/code-save.ts:701
+#: src/features/code-save.ts:582
+#: src/features/code-save.ts:810
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Gespeichert: {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:532
+#: src/features/code-save.ts:521
 msgid "Saved ✓"
 msgstr "Gespeichert ✓"
 
@@ -1494,14 +1572,15 @@ msgstr "Gespeichert ✓"
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:616
-#: src/features/code-save.ts:691
+#: src/features/code-save.ts:609
+#: src/features/code-save.ts:798
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Lokal gespeichert: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:586
-#: src/features/code-save.ts:648
-#: src/features/code-save.ts:650
+#: src/features/code-save.ts:575
+#: src/features/code-save.ts:669
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:755
 msgid "Saving..."
 msgstr "Wird gespeichert..."
 
@@ -1796,12 +1875,14 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "{failedPath} konnte nicht gelesen werden"
 
-#: src/features/code-save.ts:706
+#: src/features/code-save.ts:694
+#: src/features/code-save.ts:815
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Rückgängig"
 
-#: src/features/code-save.ts:714
+#: src/features/code-save.ts:703
+#: src/features/code-save.ts:823
 msgid "Undo failed"
 msgstr "Rückgängig machen fehlgeschlagen"
 
@@ -1873,7 +1954,7 @@ msgstr "Bei geöffneter Palette"
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "Arbeitsverzeichnis: {bridgeRoot}"
 
-#: src/features/code-toolbar/toolbar.ts:154
+#: src/features/code-toolbar/toolbar.ts:19
 msgid "Wrap lines"
 msgstr "Zeilen umbrechen"
 
