@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
+  collectExportTurns,
   copyCleanThread,
-  exportConversationMarkdown,
   initThreadTools,
 } from '../../src/features/thread-tools'
 
@@ -50,26 +50,30 @@ describe('thread-tools Clean Markdown & floating TOC rail (linkedom)', () => {
     expect(copiedText).toContain('  - Inner item')
     expect(copiedText).toContain('````md')
 
-    let downloaded = ''
-    const origCreate = document.createElement.bind(document)
-    document.createElement = ((tag: string) => {
-      const el = origCreate(tag)
-      if (tag === 'a')
-        el.click = () => {
-          downloaded = (el as HTMLAnchorElement).download
-        }
-      return el
-    }) as typeof document.createElement
-    globalThis.URL.createObjectURL = () => 'blob:md'
-    globalThis.URL.revokeObjectURL = () => {}
-
-    exportConversationMarkdown((input) => toasts.push(input.title))
-    expect(downloaded).toMatch(/^google-ai-mode-.*\.md$/)
+    // M61: the old one-dump export became the export dialog's data source
+    // (features/export/render.ts renders it; export-dialog.dom.test.ts
+    // drives the dialog). The collector exposes the same thread as plain
+    // ExportTurn data — prompt, attachments and the payload-first blocks.
+    const turns = collectExportTurns()
+    expect(turns.length).toBe(1)
+    expect(turns[0]?.prompt).toBe('Fix this nested markdown block')
+    expect(turns[0]?.attachments).toEqual(['ci-failure.log'])
+    expect(turns[0]?.blocks.some((b) => b.kind === 'code' && b.text.includes('const x = 1'))).toBe(
+      true
+    )
 
     initThreadTools()
     await new Promise((r) => setTimeout(r, 150))
     const tocHost = document.getElementById('vexel-toc-host')
-    expect(tocHost?.shadowRoot?.querySelectorAll('.tick-wrap').length).toBe(1)
+    // M60: the rail renders the thread model — the prompt tick plus the
+    // turn's outline children (the H3 heading and the code block; the list
+    // block is not rail-eligible).
+    expect(tocHost?.shadowRoot?.querySelectorAll('.tick-wrap').length).toBe(3)
+    const treeItems = tocHost?.shadowRoot?.querySelectorAll('[role="treeitem"]') ?? []
+    expect(treeItems.length).toBe(3)
+    expect(treeItems[0]?.getAttribute('aria-level')).toBe('1')
+    expect(treeItems[0]?.getAttribute('aria-expanded')).toBe('true')
+    expect(treeItems[1]?.getAttribute('aria-level')).toBe('2')
     // M30: the rail tick is a real, named, keyboard-operable control with a
     // tooltip primitive (was a bare hover-only div).
     const tick = tocHost?.shadowRoot?.querySelector('vx-icon-button')
