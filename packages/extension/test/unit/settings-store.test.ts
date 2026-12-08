@@ -75,8 +75,31 @@ describe('M4 — settings controller: defaults, patch, import, watch', () => {
       data: VexelSettings
     }
     expect(envelope.__vexelStore).toBe(1)
-    expect(envelope.version).toBe(1)
+    expect(envelope.version).toBe(2)
     expect(envelope.data.repair.enabled).toBe(false)
+  })
+
+  it('migrates a v1 envelope missing the M60 shortcut leaves without resetting the user doc', async () => {
+    // M60 added four remappable rail shortcuts. A pre-M60 stored doc lacks
+    // those leaves; migration 1 backfills their defaults and preserves
+    // everything the user set (the facade answers schema-mismatch with a
+    // full reset — the backfill is what keeps the upgrade lossless).
+    const stored = JSON.parse(JSON.stringify(DEFAULT_SETTINGS)) as Record<string, unknown>
+    const shortcuts = stored.shortcuts as Record<string, unknown>
+    delete shortcuts.nextPrompt
+    delete shortcuts.prevPrompt
+    delete shortcuts.nextCodeBlock
+    delete shortcuts.prevCodeBlock
+    shortcuts.scrollLastPrompt = 'Alt+ArrowUp' // the user's own remap survives
+    const envelope = { __vexelStore: 1, version: 1, updatedAt: 1, data: stored }
+    const { controller } = controllerWith({ [SETTINGS_KEY]: envelope })
+    const settings = await controller.ready()
+    expect(settings.shortcuts.scrollLastPrompt).toBe('Alt+ArrowUp')
+    expect(settings.shortcuts.nextPrompt).toBe('Ctrl+Alt+ArrowDown')
+    expect(settings.shortcuts.prevPrompt).toBe('Ctrl+Alt+ArrowUp')
+    expect(settings.shortcuts.nextCodeBlock).toBe('Ctrl+Alt+ArrowRight')
+    expect(settings.shortcuts.prevCodeBlock).toBe('Ctrl+Alt+ArrowLeft')
+    expect(settings.general.language).toBe('auto')
   })
 
   it('migrates a v0.3.x profile: legacy locale / cache flag / paired token seed the settings doc', async () => {
