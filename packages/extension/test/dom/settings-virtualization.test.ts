@@ -70,9 +70,9 @@ describe('M4 — toggling virtualization off restores pruned turns mid-session',
 
   beforeEach(() => {
     document.head.innerHTML = ''
-    document.body.innerHTML = Array.from({ length: TURN_COUNT }, (_, i) =>
-      buildTurn(i + 1)
-    ).join('')
+    document.body.innerHTML = Array.from({ length: TURN_COUNT }, (_, i) => buildTurn(i + 1)).join(
+      ''
+    )
     // The prune registry is module-level; drop entries from the previous
     // fixture (their elements are disconnected — same cleanup a real
     // navigation gets from restoreAllPrunedTurns).
@@ -81,33 +81,38 @@ describe('M4 — toggling virtualization off restores pruned turns mid-session',
     disposeSettings = undefined
   })
 
-  it('a ' + String(TURN_COUNT) + '-turn thread detaches past keep-N, and disabling virtualization restores ALL turns', async () => {
-    const settings = initLiveSettings({ ports: memoryPorts() })
-    await settings.ready()
-    disposeBooster = initDomBooster()
-    stubAboveViewport()
+  it(
+    'a ' +
+      String(TURN_COUNT) +
+      '-turn thread detaches past keep-N, and disabling virtualization restores ALL turns',
+    async () => {
+      const settings = initLiveSettings({ ports: memoryPorts() })
+      await settings.ready()
+      disposeBooster = initDomBooster()
+      stubAboveViewport()
 
-    // Defaults: keep 8 recent turns; the ≥ 300-turn thread detaches the
-    // offscreen rest (302).
-    pruneOldTurnsNow()
-    expect(countPrunedTurns()).toBe(TURN_COUNT - KEEP_RECENT)
-    const pruned = document.querySelectorAll<HTMLElement>('[data-vexel-pruned]')
-    expect(pruned.length).toBe(TURN_COUNT - KEEP_RECENT)
+      // Defaults: keep 8 recent turns; the ≥ 300-turn thread detaches the
+      // offscreen rest (302).
+      pruneOldTurnsNow()
+      expect(countPrunedTurns()).toBe(TURN_COUNT - KEEP_RECENT)
+      const pruned = document.querySelectorAll<HTMLElement>('[data-vexel-pruned]')
+      expect(pruned.length).toBe(TURN_COUNT - KEEP_RECENT)
 
-    // The options-page write path: patch -> subscribers fire -> restore all.
-    const res = await settings.applyPatch({ virtualization: { enabled: false } })
-    expect(res.ok).toBe(true)
-    expect(countPrunedTurns()).toBe(0)
-    expect(document.querySelectorAll('[data-vexel-pruned]').length).toBe(0)
-    // Every turn's content is back in the DOM (export/TOC see the full thread).
-    const turns = document.querySelectorAll<HTMLElement>('[data-scope-id="turn"]')
-    for (const turn of turns) {
-      expect((turn.textContent || '').includes('about vite config')).toBe(true)
+      // The options-page write path: patch -> subscribers fire -> restore all.
+      const res = await settings.applyPatch({ virtualization: { enabled: false } })
+      expect(res.ok).toBe(true)
+      expect(countPrunedTurns()).toBe(0)
+      expect(document.querySelectorAll('[data-vexel-pruned]').length).toBe(0)
+      // Every turn's content is back in the DOM (export/TOC see the full thread).
+      const turns = document.querySelectorAll<HTMLElement>('[data-scope-id="turn"]')
+      for (const turn of turns) {
+        expect((turn.textContent || '').includes('about vite config')).toBe(true)
+      }
+      // And pruning stays off while the setting says so.
+      pruneOldTurnsNow()
+      expect(countPrunedTurns()).toBe(0)
     }
-    // And pruning stays off while the setting says so.
-    pruneOldTurnsNow()
-    expect(countPrunedTurns()).toBe(0)
-  })
+  )
 
   it('re-enabling virtualization resumes pruning without a reload', async () => {
     const settings = initLiveSettings({ ports: memoryPorts() })
