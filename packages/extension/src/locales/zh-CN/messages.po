@@ -7,21 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-CN\n"
 
-#: src/features/export-dialog.ts:226
-msgid "(answer only)"
-msgstr "（仅回答）"
-
-#: src/features/export-dialog.ts:226
-msgid "(detached — text from the index)"
-msgstr "（已虚拟化 — 文本来自索引）"
-
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:312
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 项}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:297
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# 个引用 — {skillTitle}} other {# 个引用 — {skillTitle}}}"
 
@@ -70,14 +62,8 @@ msgstr "{1} 个 token 中已用 {0} — 超出预算"
 msgid "{0} of {1} tokens · {2}"
 msgstr "{1} 个 token 中已用 {0} · {2}"
 
-#. placeholder {0}: String(selected)
-#. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
-msgid "{0} of {1} turns selected"
-msgstr "已选 {1} 轮中的 {0} 轮"
-
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:287
+#: src/features/palette/view.ts:284
 msgid "{0} possible secrets"
 msgstr "{0} 个疑似密钥"
 
@@ -109,11 +95,11 @@ msgstr "{first} 等 {extra} 项：未知文件类型"
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} 次安装"
 
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:309
 msgid "{localCount} local"
 msgstr "{localCount} 个本地"
 
-#: src/features/palette/view.ts:311
+#: src/features/palette/view.ts:308
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} 个本地 • skills.sh 上 {remoteCount} 个"
 
@@ -162,7 +148,7 @@ msgstr "发现 {problems} 个问题 — 每个都有修复方法"
 #~ msgstr "{toastMsg}（已复制）"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:289
+#: src/features/palette/view.ts:286
 msgid "~{0} tok · {scan}"
 msgstr "约 {0} token · {scan}"
 
@@ -210,6 +196,10 @@ msgstr "请先添加文件扩展名（例如 .{suggestedExt}）"
 msgid "Advanced"
 msgstr "高级"
 
+#: src/features/export-panel.ts:303
+msgid "All"
+msgstr "全部"
+
 #: src/doctor/surface.ts:274
 msgid "All checks passed"
 msgstr "全部检查通过"
@@ -250,7 +240,7 @@ msgstr "策略已阻止全部应用：{0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "将此回答的所有文件作为一个原子批次应用"
 
-#: src/options.ts:540
+#: src/options.ts:536
 msgid "Apply import"
 msgstr "应用导入"
 
@@ -301,7 +291,7 @@ msgstr "使用 @ 附加文件并打包整个文件夹"
 msgid "Attach redacted"
 msgstr "脱敏后附加"
 
-#: src/features/cheat-sheet.ts:39
+#: src/features/cheat-sheet.ts:35
 msgid "Attach the selected entry"
 msgstr "附加所选条目"
 
@@ -324,7 +314,7 @@ msgstr "已附加文件：{fileName}"
 msgid "Attachment could not be removed"
 msgstr "无法移除附件"
 
-#: src/options.ts:74
+#: src/options.ts:70
 msgid "Attachment manager panel"
 msgstr "附件管理面板"
 
@@ -353,11 +343,10 @@ msgstr "附件已重命名为 {next}"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
 msgid "Attachments"
 msgstr "附件"
 
-#: src/options.ts:188
+#: src/options.ts:184
 msgid "Auto"
 msgstr "自动"
 
@@ -365,7 +354,7 @@ msgstr "自动"
 msgid "Auto ({code})"
 msgstr "自动 ({code})"
 
-#: src/options.ts:66
+#: src/options.ts:62
 msgid "Auto-format repaired code"
 msgstr "自动格式化修复的代码"
 
@@ -377,7 +366,7 @@ msgstr "可在 skills.sh 获取"
 msgid "Back"
 msgstr "返回"
 
-#: src/features/palette/view.ts:117
+#: src/features/palette/view.ts:114
 msgid "Back to skills"
 msgstr "返回技能"
 
@@ -403,7 +392,7 @@ msgstr "方框"
 msgid "Bridge"
 msgstr "桥接"
 
-#: src/options.ts:497
+#: src/options.ts:493
 msgid "Bridge journal purged"
 msgstr "桥接日志已清除"
 
@@ -433,7 +422,7 @@ msgstr "已与桥接配对"
 msgid "Bridge paired — signed requests enabled"
 msgstr "桥接已配对 — 已启用签名请求"
 
-#: src/options.ts:81
+#: src/options.ts:77
 msgid "Bridge pairing"
 msgstr "桥接配对"
 
@@ -445,7 +434,7 @@ msgstr "桥接配对已过期 — 请重新配对"
 msgid "Bridge running"
 msgstr "桥接运行中"
 
-#: src/options.ts:498
+#: src/options.ts:494
 msgid "Bridge unreachable — journal kept"
 msgstr "无法连接桥接 — 已保留日志"
 
@@ -469,7 +458,7 @@ msgstr "浏览器受支持"
 msgid "Browser unsupported"
 msgstr "浏览器不受支持"
 
-#: src/options.ts:63
+#: src/options.ts:59
 msgid "Budget warn threshold (%)"
 msgstr "预算警告阈值（%）"
 
@@ -477,12 +466,12 @@ msgstr "预算警告阈值（%）"
 msgid "Built for effortless keyboard flow"
 msgstr "专为流畅的键盘操作流而打造"
 
-#: src/options.ts:70
+#: src/options.ts:66
 #: src/popup.ts:270
 msgid "Cache answers on this device"
 msgstr "在本机缓存回答"
 
-#: src/options.ts:71
+#: src/options.ts:67
 msgid "Cached answers expire after (days)"
 msgstr "缓存答案的有效期（天）"
 
@@ -497,12 +486,12 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 
 #: src/features/code-save.ts:274
-#: src/features/export-dialog.ts:274
+#: src/features/export-panel.ts:354
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
-#: src/options.ts:539
-#: src/options.ts:566
+#: src/options.ts:535
+#: src/options.ts:562
 msgid "Cancel"
 msgstr "取消"
 
@@ -510,8 +499,8 @@ msgstr "取消"
 msgid "Captured screenshot"
 msgstr "已捕获的截图"
 
-#: src/options.ts:119
-#: src/options.ts:150
+#: src/options.ts:115
+#: src/options.ts:146
 msgid "Change"
 msgstr "更改"
 
@@ -528,15 +517,7 @@ msgstr "检查语法"
 msgid "chip"
 msgstr "页面"
 
-#: src/features/export-dialog.ts:155
-msgid "Choose turns, format and what to include — the file stays on this device."
-msgstr "选择轮次、格式与包含内容 — 文件仅保存在本机。"
-
-#: src/features/export-dialog.ts:264
-msgid "Citations"
-msgstr "引用"
-
-#: src/features/thread-tools.ts:337
+#: src/features/thread-tools.ts:315
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "已将整洁对话复制到剪贴板（{kb} KB）"
 
@@ -544,11 +525,11 @@ msgstr "已将整洁对话复制到剪贴板（{kb} KB）"
 msgid "Clear"
 msgstr "清除"
 
-#: src/options.ts:562
+#: src/options.ts:558
 msgid "Clear all Vexel data"
 msgstr "清除所有 Vexel 数据"
 
-#: src/options.ts:565
+#: src/options.ts:561
 msgid "Clear all Vexel data?"
 msgstr "清除所有 Vexel 数据？"
 
@@ -557,16 +538,16 @@ msgstr "清除所有 Vexel 数据？"
 msgid "Clear cached threads"
 msgstr "清除已缓存的对话"
 
-#: src/options.ts:569
+#: src/options.ts:565
 msgid "Clear everything"
 msgstr "全部清除"
 
-#: src/features/palette/view.ts:136
+#: src/features/palette/view.ts:133
 msgid "Clear search"
 msgstr "清除搜索"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:499
+#: src/options.ts:495
 msgid "Cleared {0} storage entries"
 msgstr "已清除 {0} 个存储条目"
 
@@ -583,11 +564,11 @@ msgstr "再次点击以永久删除"
 msgid "Clipboard image could not be normalized"
 msgstr "无法规范化剪贴板图片"
 
-#: src/features/thread-tools.ts:340
+#: src/features/thread-tools.ts:318
 msgid "Clipboard write blocked"
 msgstr "剪贴板写入被阻止"
 
-#: src/features/cheat-sheet.ts:128
+#: src/features/cheat-sheet.ts:124
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 msgid "Close"
@@ -597,7 +578,7 @@ msgstr "关闭"
 msgid "Close attachments panel"
 msgstr "关闭附件面板"
 
-#: src/features/cheat-sheet.ts:34
+#: src/features/cheat-sheet.ts:30
 msgid "Close the palette"
 msgstr "关闭面板"
 
@@ -605,11 +586,7 @@ msgstr "关闭面板"
 msgid "Code block actions"
 msgstr "代码块操作"
 
-#: src/features/export-dialog.ts:262
-msgid "Code blocks"
-msgstr "代码块"
-
-#: src/options.ts:65
+#: src/options.ts:61
 msgid "Code repair"
 msgstr "代码修复"
 
@@ -617,11 +594,12 @@ msgstr "代码修复"
 msgid "Collapse"
 msgstr "折叠"
 
-#: src/features/thread-tools.ts:692
-msgid "Collapse this turn"
-msgstr "折叠此轮对话"
+#: src/features/thread-rail.ts:266
+#: src/features/thread-rail.ts:508
+msgid "Collapse outline"
+msgstr "折叠大纲"
 
-#: src/options.ts:75
+#: src/options.ts:71
 #: src/popup.ts:334
 msgid "Command palette"
 msgstr "命令面板"
@@ -684,7 +662,7 @@ msgstr "已连接：{name}（点击切换）"
 msgid "Context"
 msgstr "上下文"
 
-#: src/options.ts:62
+#: src/options.ts:58
 msgid "Context token budget"
 msgstr "上下文 token 预算"
 
@@ -692,7 +670,7 @@ msgstr "上下文 token 预算"
 msgid "Continue"
 msgstr "继续"
 
-#: src/features/export-dialog.ts:367
+#: src/features/thread-tools.ts:358
 msgid "Conversation exported ({kb} KB)"
 msgstr "对话已导出（{kb} KB）"
 
@@ -725,7 +703,7 @@ msgstr "已复制（语法未验证，第 {errLine} 行）"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:85
+#: src/features/palette/view.ts:84
 #: src/popup.ts:251
 #: src/popup.ts:519
 msgid "Copy"
@@ -735,7 +713,7 @@ msgstr "复制"
 msgid "Copy as Markdown"
 msgstr "以 Markdown 复制"
 
-#: src/features/palette/view.ts:85
+#: src/features/palette/view.ts:84
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "复制整洁的 Markdown 对话到剪贴板"
 
@@ -758,7 +736,7 @@ msgstr "含路径复制"
 msgid "Could not load skill content"
 msgstr "无法加载技能内容"
 
-#: src/options.ts:82
+#: src/options.ts:78
 msgid "Debug logging"
 msgstr "调试日志"
 
@@ -775,7 +753,7 @@ msgstr "设计务实、可扩展的系统架构，明确技术权衡与数据流
 msgid "Diff preview: {0}"
 msgstr "差异预览：{0}"
 
-#: src/options.ts:589
+#: src/options.ts:585
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -828,42 +806,51 @@ msgstr "空文件夹或无匹配文件。"
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "每个操作都在你需要的那一毫秒之前保持隐身，绝不打扰。"
 
-#: src/options.ts:523
+#: src/options.ts:519
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一项可调行为，一键即可恢复默认。"
 
-#: src/features/thread-tools.ts:692
-msgid "Expand this turn"
-msgstr "展开此轮对话"
-
-#: src/features/export-dialog.ts:278
+#: src/features/export-panel.ts:358
 msgid "Export"
 msgstr "导出"
 
 #: src/features/palette/view.ts:85
-#~ msgid "Export .md"
-#~ msgstr "导出 .md"
+msgid "Export .md"
+msgstr "导出 .md"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-panel.ts:404
+#: src/features/thread-tools.ts:336
 msgid "Export blocked — possible secrets: {0}"
 msgstr "导出已阻止 — 疑似机密信息：{0}"
 
+#: src/features/export-panel.ts:344
+msgid "Export blocked if the scan finds secrets (secrets.scanMode)"
+msgstr "扫描发现密钥时将阻止导出（secrets.scanMode）"
+
+#: src/features/export-panel.ts:346
+msgid "Export is scanned for secrets; findings are redacted"
+msgstr "导出会扫描密钥，发现的内容将被遮蔽"
+
+#: src/features/export-panel.ts:347
+msgid "Export is scanned for secrets; findings are reported"
+msgstr "导出会扫描密钥，发现的内容将被报告"
+
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-panel.ts:423
+#: src/features/thread-tools.ts:355
 msgid "Export redacted: {0}"
 msgstr "脱敏后导出：{0}"
 
-#: src/options.ts:534
+#: src/options.ts:530
 msgid "Export settings"
 msgstr "导出设置"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-panel.ts:227
 msgid "Export thread"
 msgstr "导出对话"
 
-#: src/features/palette/view.ts:86
+#: src/features/thread-rail.ts:255
 msgid "Export…"
 msgstr "导出…"
 
@@ -871,10 +858,10 @@ msgstr "导出…"
 #~ msgid "Exported"
 #~ msgstr "已导出"
 
-#. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
-msgid "Exported with possible secrets: {0}"
-msgstr "已导出，可能含有机密：{0}"
+#. placeholder {0}: String(doc.turns.length)
+#: src/features/export-panel.ts:424
+msgid "Exported {0} turns"
+msgstr "已导出 {0} 个回合"
 
 #: src/features/code-save.ts:623
 #: src/features/code-save.ts:812
@@ -911,7 +898,7 @@ msgstr "文件"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "文件已存在 — 请核对差异后再覆盖："
 
-#: src/features/palette/view.ts:81
+#: src/features/palette/view.ts:80
 #: src/popup.ts:257
 msgid "Files"
 msgstr "文件"
@@ -921,24 +908,19 @@ msgstr "文件"
 msgid "Files ({0})"
 msgstr "文件（{0}）"
 
-#: src/features/thread-tools.ts:551
-#: src/features/thread-tools.ts:552
-msgid "Filter rail items"
-msgstr "筛选导航栏条目"
-
-#: src/features/palette/view.ts:197
+#: src/features/palette/view.ts:194
 msgid "Filter references..."
 msgstr "筛选引用…"
 
-#: src/features/palette/view.ts:200
+#: src/features/palette/view.ts:197
 msgid "Filter skills..."
 msgstr "筛选技能..."
 
-#: src/features/palette/view.ts:199
+#: src/features/palette/view.ts:196
 msgid "Filter this folder or search files..."
 msgstr "筛选此文件夹或搜索文件..."
 
-#: src/options.ts:79
+#: src/options.ts:75
 #: src/popup.ts:338
 msgid "First-run onboarding"
 msgstr "首次使用引导"
@@ -982,8 +964,7 @@ msgstr "取消配对"
 msgid "Forgotten ✓"
 msgstr "已取消配对 ✓"
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-panel.ts:236
 msgid "Format"
 msgstr "格式"
 
@@ -995,7 +976,7 @@ msgstr "通用"
 msgid "Generate high-signal unit and integration tests covering happy paths, boundaries, and failures."
 msgstr "生成高价值的单元测试和集成测试，覆盖正常路径、边界条件和异常情况。"
 
-#: src/features/cheat-sheet.ts:38
+#: src/features/cheat-sheet.ts:34
 msgid "Go to the parent folder"
 msgstr "转到上级文件夹"
 
@@ -1003,7 +984,7 @@ msgstr "转到上级文件夹"
 msgid "Hover any code block to write"
 msgstr "悬停任意代码块即可写入本地"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-panel.ts:242
 msgid "HTML"
 msgstr "HTML"
 
@@ -1025,14 +1006,22 @@ msgstr "已从剪贴板附加图片"
 msgid "Image attached: {0}"
 msgstr "已附加图片：{0}"
 
-#: src/options.ts:531
-#: src/options.ts:538
+#: src/options.ts:527
+#: src/options.ts:534
 msgid "Import settings"
 msgstr "导入设置"
 
-#: src/features/export-dialog.ts:252
-msgid "Include"
-msgstr "包含"
+#: src/features/export-panel.ts:289
+msgid "Include attachment names"
+msgstr "包含附件名称"
+
+#: src/features/export-panel.ts:280
+msgid "Include citations"
+msgstr "包含引用"
+
+#: src/features/export-panel.ts:271
+msgid "Include code blocks"
+msgstr "包含代码块"
 
 #: src/features/palette/view-rows.ts:62
 msgid "Inject staged + unstaged repository changes"
@@ -1071,16 +1060,16 @@ msgstr "安装失败：{errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "正在通过 npx 安装 {instName}..."
 
-#: src/options.ts:78
+#: src/options.ts:74
 #: src/popup.ts:337
 msgid "Instant preview cache"
 msgstr "即时预览缓存"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:89
 msgid "Interactive welcome tour & local folder setup"
 msgstr "交互式欢迎导览与本地文件夹设置"
 
-#: src/options.ts:326
+#: src/options.ts:322
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON 无效 — 未应用任何更改"
 
@@ -1088,7 +1077,7 @@ msgstr "JSON 无效 — 未应用任何更改"
 #~ msgid "Isolates root cause, reproduces failure mode, and writes a surgical regression test."
 #~ msgstr "定位根本原因、复现故障模式并编写精准的回归测试。"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-panel.ts:243
 msgid "JSON"
 msgstr "JSON"
 
@@ -1100,22 +1089,6 @@ msgstr "跳转到最后一条用户提问"
 msgid "Jump to line"
 msgstr "跳转到行"
 
-#: src/features/cheat-sheet.ts:30
-msgid "Jump to the next code block"
-msgstr "跳转到下一个代码块"
-
-#: src/features/cheat-sheet.ts:28
-msgid "Jump to the next prompt"
-msgstr "跳转到下一个提问"
-
-#: src/features/cheat-sheet.ts:31
-msgid "Jump to the previous code block"
-msgstr "跳转到上一个代码块"
-
-#: src/features/cheat-sheet.ts:29
-msgid "Jump to the previous prompt"
-msgstr "跳转到上一个提问"
-
 #: src/features/instant-preview.ts:312
 #: src/features/instant-preview.ts:316
 msgid "Keep"
@@ -1125,8 +1098,8 @@ msgstr "保持"
 msgid "Keep current file"
 msgstr "保留当前文件"
 
-#: src/features/cheat-sheet.ts:91
-#: src/features/cheat-sheet.ts:93
+#: src/features/cheat-sheet.ts:87
+#: src/features/cheat-sheet.ts:89
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
@@ -1196,7 +1169,7 @@ msgstr "已连接本地文件夹"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "以清晰的结构化图表梳理数据流、状态边界与性能瓶颈。"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-panel.ts:241
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -1230,11 +1203,11 @@ msgstr "下移 {0}"
 msgid "Move {0} up"
 msgstr "上移 {0}"
 
-#: src/features/cheat-sheet.ts:35
+#: src/features/cheat-sheet.ts:31
 msgid "Move the selection down"
 msgstr "下移选择"
 
-#: src/features/cheat-sheet.ts:36
+#: src/features/cheat-sheet.ts:32
 msgid "Move the selection up"
 msgstr "上移选择"
 
@@ -1242,11 +1215,11 @@ msgstr "上移选择"
 msgid "Multi-file answer"
 msgstr "多文件回答"
 
-#: src/features/palette/view.ts:166
+#: src/features/palette/view.ts:163
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "导航：方向键 | 插入：Enter | 上级目录：左方向键"
 
-#: src/features/palette/view.ts:165
+#: src/features/palette/view.ts:162
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "导航：方向键 | 选择：空格 | 附加：回车 | 打包：Shift+回车"
 
@@ -1266,24 +1239,17 @@ msgstr "新建文件夹"
 msgid "New folder on save"
 msgstr "保存时新建文件夹"
 
-#: src/options.ts:57
-msgid "Next code block"
-msgstr "下一个代码块"
-
 #: src/features/code-repair.ts:915
 msgid "Next error"
 msgstr "下一个错误"
 
-#: src/options.ts:55
-msgid "Next prompt"
-msgstr "下一个提问"
-
-#: src/options.ts:344
+#: src/options.ts:340
 msgid "No changes"
 msgstr "无更改"
 
-#: src/features/export-dialog.ts:131
-#: src/features/thread-tools.ts:331
+#: src/features/export-panel.ts:215
+#: src/features/thread-tools.ts:309
+#: src/features/thread-tools.ts:326
 msgid "No conversation turns found"
 msgstr "未找到对话轮次"
 
@@ -1294,6 +1260,10 @@ msgstr "此处未找到 Git 仓库"
 #: src/doctor/surface.ts:130
 msgid "No local folder connected"
 msgstr "未连接本地文件夹"
+
+#: src/features/thread-rail.ts:385
+msgid "No matches"
+msgstr "无匹配项"
 
 #: src/features/apply-patch.ts:100
 msgid "No matching context for this hunk — it will be skipped."
@@ -1313,13 +1283,17 @@ msgstr "没有匹配的技能。"
 msgid "No notifications yet"
 msgstr "暂无通知"
 
-#: src/features/thread-tools.ts:804
-msgid "No rail matches"
-msgstr "导航栏无匹配项"
-
-#: src/features/palette/view.ts:288
+#: src/features/palette/view.ts:285
 msgid "No secrets detected"
 msgstr "未检测到密钥"
+
+#: src/features/export-panel.ts:394
+msgid "No turns selected"
+msgstr "未选择任何回合"
+
+#: src/features/export-panel.ts:307
+msgid "None"
+msgstr "全不选"
 
 #: src/features/onboarding.ts:200
 msgid "Not now"
@@ -1338,7 +1312,7 @@ msgstr "还没有附加任何内容。"
 msgid "Nothing safe to archive — every path was refused"
 msgstr "没有可安全归档的内容 — 所有路径均被拒绝"
 
-#: src/options.ts:59
+#: src/options.ts:55
 msgid "Notification history"
 msgstr "通知历史"
 
@@ -1352,7 +1326,7 @@ msgstr "通知"
 #~ msgid "npx error"
 #~ msgstr "npx 错误"
 
-#: src/features/cheat-sheet.ts:44
+#: src/features/cheat-sheet.ts:40
 msgid "On the page (never while typing)"
 msgstr "在页面上（输入时永不触发）"
 
@@ -1372,7 +1346,7 @@ msgstr "打开本地文件夹"
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
 msgstr "打开一次快捷键速查表即可完成本步骤 — 每个功能都会在你需要时才出现。"
 
-#: src/features/cheat-sheet.ts:32
+#: src/features/cheat-sheet.ts:28
 msgid "Open the notification history drawer"
 msgstr "打开通知历史抽屉"
 
@@ -1445,7 +1419,7 @@ msgstr "粘贴内容无法送达 — 请从源处重新复制"
 msgid "Paste inline"
 msgstr "改为内联粘贴"
 
-#: src/options.ts:73
+#: src/options.ts:69
 #: src/popup.ts:333
 msgid "Paste interception"
 msgstr "粘贴拦截"
@@ -1499,7 +1473,7 @@ msgstr "选择文件夹"
 msgid "Pinned"
 msgstr "已固定"
 
-#: src/options.ts:251
+#: src/options.ts:247
 msgid "Pinned by policy"
 msgstr "由策略锁定"
 
@@ -1522,25 +1496,17 @@ msgstr "检测到疑似机密信息：{0}"
 msgid "Possible secrets: {0}"
 msgstr "疑似密钥：{0}"
 
-#: src/options.ts:127
+#: src/options.ts:123
 msgid "Press keys…"
 msgstr "请按键…"
 
-#: src/features/cheat-sheet.ts:37
+#: src/features/cheat-sheet.ts:33
 msgid "Preview the selected file"
 msgstr "预览所选文件"
-
-#: src/options.ts:58
-msgid "Previous code block"
-msgstr "上一个代码块"
 
 #: src/features/code-repair.ts:914
 msgid "Previous error"
 msgstr "上一个错误"
-
-#: src/options.ts:56
-msgid "Previous prompt"
-msgstr "上一个提问"
 
 #: src/options.ts:39
 msgid "Privacy"
@@ -1570,7 +1536,7 @@ msgstr "已重组并通过 {engineLabel} 验证（{durationMs} ms）"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "已从拆分代码块重组（无可用原生语法检查）"
 
-#: src/options.ts:80
+#: src/options.ts:76
 #: src/popup.ts:339
 msgid "Recent files cache"
 msgstr "最近文件缓存"
@@ -1587,10 +1553,6 @@ msgstr "最近使用"
 msgid "Recursively pack non-gitignored files into context"
 msgstr "递归打包未被 gitignore 忽略的文件到上下文"
 
-#: src/features/export-dialog.ts:265
-msgid "Redact possible secrets (M18 scan)"
-msgstr "遮盖可能的机密（M18 扫描）"
-
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
 #: src/features/palette/effects.ts:65
@@ -1606,7 +1568,7 @@ msgstr "已添加引用 “{0}”"
 msgid "Reject & remove"
 msgstr "拒绝并移除"
 
-#: src/features/cheat-sheet.ts:96
+#: src/features/cheat-sheet.ts:92
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "在选项页中重新映射页面快捷键；浏览器级快捷键在扩展程序页管理。"
 
@@ -1651,7 +1613,7 @@ msgstr "重命名"
 msgid "Repair"
 msgstr "修复"
 
-#: src/options.ts:67
+#: src/options.ts:63
 msgid "Repair scan interval (ms)"
 msgstr "修复扫描间隔（毫秒）"
 
@@ -1664,20 +1626,20 @@ msgstr "已修复"
 msgid "Report a bug"
 msgstr "报告问题"
 
-#: src/options.ts:259
+#: src/options.ts:255
 msgid "Reset"
 msgstr "重置"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:260
+#: src/options.ts:256
 msgid "Reset {0} to its default"
 msgstr "将 {0} 重置为默认值"
 
-#: src/options.ts:535
+#: src/options.ts:531
 msgid "Reset all"
 msgstr "全部重置"
 
-#: src/options.ts:61
+#: src/options.ts:57
 msgid "Respect ignore rules"
 msgstr "遵循忽略规则"
 
@@ -1703,11 +1665,11 @@ msgstr "审查失败"
 msgid "Review skill \"{0}\""
 msgstr "审查技能\"{0}\""
 
-#: src/options.ts:597
+#: src/options.ts:593
 msgid "Run checks"
 msgstr "运行检查"
 
-#: src/options.ts:594
+#: src/options.ts:590
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "运行连接与存储检查 — 发现的每个问题都附带修复方法。"
 
@@ -1725,7 +1687,7 @@ msgstr "保存"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "通过 Vexel Bridge 将代码块保存到本地文件"
 
-#: src/options.ts:76
+#: src/options.ts:72
 #: src/popup.ts:335
 msgid "Save code to file"
 msgstr "代码保存为文件"
@@ -1744,8 +1706,8 @@ msgstr "保存被工作区策略拒绝：{0}"
 msgid "Save to file"
 msgstr "保存到文件"
 
-#: src/options.ts:224
-#: src/options.ts:549
+#: src/options.ts:220
+#: src/options.ts:545
 msgid "Saved"
 msgstr "已保存"
 
@@ -1810,17 +1772,25 @@ msgstr "滚动到最后一条提问"
 msgid "Scroll to your last prompt"
 msgstr "滚动到你最后一条提问"
 
-#: src/features/palette/view.ts:129
+#: src/features/palette/view.ts:126
 msgid "Search a skill or file..."
 msgstr "搜索技能或文件..."
 
-#: src/options.ts:528
+#: src/options.ts:524
 msgid "Search settings"
 msgstr "搜索设置"
+
+#: src/features/thread-rail.ts:262
+msgid "Search the thread outline"
+msgstr "搜索对话大纲"
 
 #: src/features/palette/view-rows.ts:213
 msgid "Searching skills.sh..."
 msgstr "正在搜索 skills.sh..."
+
+#: src/features/export-panel.ts:342
+msgid "Secret scan off (secrets.scanMode)"
+msgstr "密钥扫描已关闭（secrets.scanMode）"
 
 #: src/features/attachment-panel.ts:323
 msgid "secrets: none"
@@ -1829,14 +1799,6 @@ msgstr "密钥：无"
 #: src/features/attachment-panel.ts:324
 msgid "secrets: unknown"
 msgstr "密钥：未知"
-
-#: src/features/export-dialog.ts:199
-msgid "Select all"
-msgstr "全选"
-
-#: src/features/export-dialog.ts:203
-msgid "Select none"
-msgstr "全不选"
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:554
@@ -1849,15 +1811,15 @@ msgstr "发送已阻止 — 疑似机密信息：{0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "资深代码审查，聚焦 Bug、安全边界、竞态条件与可维护性。"
 
-#: src/options.ts:390
+#: src/options.ts:386
 msgid "Settings exported"
 msgstr "设置已导出"
 
-#: src/options.ts:377
+#: src/options.ts:373
 msgid "Settings imported"
 msgstr "设置已导入"
 
-#: src/options.ts:60
+#: src/options.ts:56
 msgid "Shortcut cheat sheet"
 msgstr "快捷键速查表"
 
@@ -1865,7 +1827,12 @@ msgstr "快捷键速查表"
 msgid "Shortcuts"
 msgstr "快捷键"
 
-#: src/features/cheat-sheet.ts:33
+#: src/features/thread-rail.ts:248
+#: src/features/thread-rail.ts:508
+msgid "Show outline"
+msgstr "显示大纲"
+
+#: src/features/cheat-sheet.ts:29
 msgid "Show this cheat sheet"
 msgstr "显示此速查表"
 
@@ -1911,8 +1878,8 @@ msgstr "Skill \"{name}\" installed — review it to enable"
 msgid "Skill updated — quarantined until re-review"
 msgstr "技能已更新 — 重新审查前保持隔离"
 
-#: src/features/palette/view.ts:78
-#: src/features/palette/view.ts:120
+#: src/features/palette/view.ts:77
+#: src/features/palette/view.ts:117
 #: src/popup.ts:255
 msgid "Skills"
 msgstr "技能"
@@ -1921,7 +1888,7 @@ msgstr "技能"
 msgid "Skip"
 msgstr "跳过"
 
-#: src/features/thread-tools.ts:541
+#: src/features/thread-rail.ts:239
 msgid "Skip turn navigation"
 msgstr "跳过回合导航"
 
@@ -1967,7 +1934,7 @@ msgstr "第 3 步，共 3 步 · 流畅与速度"
 msgid "Storage quota tight"
 msgstr "存储配额紧张"
 
-#: src/options.ts:417
+#: src/options.ts:413
 msgid "Storage unavailable — nothing was cleared"
 msgstr "存储不可用 — 未清除任何内容"
 
@@ -2003,18 +1970,18 @@ msgstr "主题"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "此浏览器没有 File System Access API — 请改用已配对的桥接。"
 
-#: src/options.ts:574
+#: src/options.ts:570
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "此操作将永久删除此设备上的所有 Vexel 存储条目、加密的回答缓存及其密钥、已连接文件夹的凭据、缓存的文件以及桥接配对密钥。设置将恢复为默认值。此操作无法撤销。"
 
-#: src/options.ts:77
+#: src/options.ts:73
 #: src/popup.ts:336
 msgid "Thread export & TOC"
 msgstr "会话导出与目录"
 
-#: src/features/thread-tools.ts:560
-msgid "Thread navigation"
-msgstr "对话导航"
+#: src/features/thread-rail.ts:274
+msgid "Thread outline"
+msgstr "对话大纲"
 
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
@@ -2028,11 +1995,11 @@ msgstr "提示：悬停任意代码块即可保存为文件"
 msgid "Tip: type / for instant prompt skills"
 msgstr "提示：输入 / 即可调用即时提示技能"
 
-#: src/features/cheat-sheet.ts:40
+#: src/features/cheat-sheet.ts:36
 msgid "Toggle multi-select on the selected rows"
 msgstr "切换所选行的多选"
 
-#: src/options.ts:64
+#: src/options.ts:60
 msgid "Token calibration (%)"
 msgstr "令牌校准（%）"
 
@@ -2060,20 +2027,15 @@ msgstr "已信任 — 已由你在此设备上审查。"
 msgid "Try it in the sandbox below — the step completes when you invoke a real built-in skill."
 msgstr "在下方沙盒中试一试 — 调用真实的内置技能即可完成本步骤。"
 
-#. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
-msgid "Turn {0}"
-msgstr "轮次 {0}"
-
 #: src/features/onboarding.ts:188
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "将重复的工程提示词转化为一键斜杠命令——开箱即用，无需配置。"
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-panel.ts:299
 msgid "Turns"
-msgstr "轮次"
+msgstr "回合"
 
-#: src/options.ts:69
+#: src/options.ts:65
 msgid "Turns to keep rendered"
 msgstr "保持渲染的轮数"
 
@@ -2146,7 +2108,7 @@ msgstr "Vexel — 技能 (/) 与文件 (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel 读取你附加的文件，并写入你保存的文件 — 仅限你在此选择的文件夹内。文件夹由扩展程序自身记住，网页绝不会记住。"
 
-#: src/options.ts:518
+#: src/options.ts:514
 msgid "Vexel settings"
 msgstr "Vexel 设置"
 
@@ -2162,7 +2124,7 @@ msgstr "Vexel 已更新——请刷新页面以重新启用。"
 msgid "Virtualization"
 msgstr "虚拟化"
 
-#: src/options.ts:68
+#: src/options.ts:64
 msgid "Virtualize long threads"
 msgstr "虚拟化长会话"
 
@@ -2181,7 +2143,7 @@ msgstr "警告（{0}）"
 msgid "Welcome to Vexel"
 msgstr "欢迎使用 Vexel"
 
-#: src/features/cheat-sheet.ts:45
+#: src/features/cheat-sheet.ts:41
 msgid "While the palette is open"
 msgstr "面板打开时"
 
