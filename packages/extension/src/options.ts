@@ -15,6 +15,7 @@ import { forgetEverything, KNOWN_IDB_DATABASES } from './privacy/forget'
 import { closeVaultDocument } from './privacy/vault-client'
 import { loadBridgeAuth, signedBridgeHeaders } from './bridge/auth'
 import { mountDoctor } from './doctor/surface'
+import { openAiManagerPanel } from './features/ai-manager-panel'
 
 /**
  * M4 (milestones/M4.md) — the extension options page.
@@ -833,6 +834,22 @@ document.addEventListener('DOMContentLoaded', () => {
     )
   document.querySelector('#doctor-run')?.replaceChildren(document.createTextNode(t`Run checks`))
   mountDoctor()
+
+  // M105 (milestones/M105.md): the on-device AI section + model manager.
+  document.querySelector('#ai-title')?.replaceChildren(document.createTextNode(t`On-device AI`))
+  document
+    .querySelector('#ai-sub')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`The built-in browser models and the bundled local engine — everything runs on this device.`
+      )
+    )
+  document
+    .querySelector('#ai-manage')
+    ?.replaceChildren(document.createTextNode(t`Manage AI models`))
+  document.querySelector('#ai-manage')?.addEventListener('click', () => {
+    openAiManagerPanel()
+  })
 
   // M63: the profiles + per-site overrides section (localized like the rest).
   document
