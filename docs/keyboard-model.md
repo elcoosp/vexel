@@ -65,12 +65,28 @@ when they run. `notify.test.ts › the history drawer` pins the shortcut path.
 
 ## Thread rail (turn navigation)
 
-The rail is a list of named `vx-icon-button` ticks, each with a
-`vx-tooltip` hint (`#n · preview`). Tabbing into the rail first hits the
-**Skip turn navigation** link (M31) which jumps focus back to the composer;
-each tick activates with `Enter` and scrolls its turn into view. The
-current turn is tracked visually; ticks carry their preview as the
-accessible name.
+M60 rebuilt the rail over the thread model (`features/thread-model.ts`) as
+an accessible tree: a `role="tree"` list of `role="treeitem"` rows with
+`aria-level` (1 = prompt, 2 = heading/code block) and `aria-expanded`
+prompts. Tabbing into the rail first hits the **Skip turn navigation** link
+(M31) which jumps focus back to the composer; each tick activates with
+`Enter` and scrolls to its target — a prompt's turn, or the exact
+heading/code node the M49 model recorded (per-block anchors). Inside the
+rail, `ArrowDown`/`ArrowUp` walk the items and `ArrowLeft`/`ArrowRight`
+collapse/expand the focused turn (the standard tree pattern). The rail
+expands over its labels on hover or keyboard focus (`:focus-within`), with
+a filter input on top ("Filter rail items") that bounds matches over labels
+and inferred code filenames.
+
+Global keyboard navigation (remappable via `shortcuts.*`, registered in
+the M37 keymap): `Ctrl+Alt+ArrowDown`/`Ctrl+Alt+ArrowUp` jump to the
+next/previous prompt, `Ctrl+Alt+ArrowRight`/`Ctrl+Alt+ArrowLeft` to the
+next/previous code block — stepwise walks over the stable per-turn/block
+ids, so a turn whose children are detached (the ≥ 300-turn last resort)
+stays navigable exactly like a connected one. The one-shot
+`Alt+ArrowDown` ("Scroll to your last prompt") keeps its meaning. The
+current turn is tracked visually by stable id (the mark survives rail
+rebuilds); scrolling releases the pin and follows the reading position.
 
 ## Motion
 
