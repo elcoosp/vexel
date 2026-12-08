@@ -12,6 +12,11 @@ describe('protocol/catalog — message catalogue v1', () => {
   it('defines exactly the planned methods (M17 confirm/undo, M18 allowlist, M20 encrypted cache, M21 the fs-host seam, M23 the skills trust wire, M33 the notification centre wire)', () => {
     expect(Object.keys(CATALOG).sort()).toEqual(
       [
+        // M105: the on-device AI capability layer (matrix, manager, run).
+        'ai.capabilities',
+        'ai.modelAct',
+        'ai.models',
+        'ai.run',
         'bridge.health',
         'cache.get',
         'cache.put',
@@ -35,6 +40,15 @@ describe('protocol/catalog — message catalogue v1', () => {
         'history.act',
         'history.capture',
         'history.query',
+        // M108: the opt-in local thread library (capture/query/detail,
+        // mutations, import/export, clear-all).
+        'library.act',
+        'library.capture',
+        'library.clear',
+        'library.export',
+        'library.import',
+        'library.query',
+        'library.thread',
         'notify.history',
         'notify.push',
         // M51: parser-backed repair verification (the verified-syntax badge).
