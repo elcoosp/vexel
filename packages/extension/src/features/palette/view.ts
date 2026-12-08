@@ -20,7 +20,8 @@ import { t, plural } from '@lingui/core/macro'
 import { animate } from '../waapi.ts'
 import { createLucideIcon, type LucideIconName } from '../icons.ts'
 import { openOnboardingModal } from '../onboarding.ts'
-import { copyCleanThread, exportConversationMarkdown } from '../thread-tools.ts'
+import { copyCleanThread } from '../thread-tools.ts'
+import { openExportDialog } from '../export-dialog.ts'
 import type { NotifyFn } from '../notify.ts'
 import { POPOVER_CSS } from '../palette-ui.ts'
 import { buildRows, computeWindow, isItem } from './rows.ts'
@@ -82,7 +83,7 @@ export function createPaletteView(
   const headerRight = document.createElement('div')
   headerRight.className = 'header-actions'
   const btnCopy = pillButton(t`Copy`, 'copy', t`Copy clean Markdown thread to clipboard`)
-  const btnExport = pillButton(t`Export .md`, 'download')
+  const btnExport = pillButton(t`Export…`, 'download')
   const btnTour = document.createElement('vx-icon-button') as HTMLElement & VxIconButtonElement
   btnTour.className = 'action-pill icon-only'
   btnTour.setAttribute('size', 'sm')
@@ -92,7 +93,9 @@ export function createPaletteView(
   btnCopy.addEventListener('click', () => void copyCleanThread(notify))
   btnExport.addEventListener('click', () => {
     animate(btnExport, { scale: [0.95, 1] }, { type: 'spring', stiffness: 550, damping: 28 })
-    exportConversationMarkdown(notify)
+    // M61: the export dialog replaces the one-dump .md path — format,
+    // turn selection, include/exclude options and the M18 redaction pass.
+    openExportDialog(notify)
   })
   headerRight.append(btnCopy, btnExport, btnTour)
   header.append(tabs, headerRight)
