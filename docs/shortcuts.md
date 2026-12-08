@@ -11,6 +11,10 @@ including your remaps from the options page.
 |---|---|---|
 | Alt+/ | Show the shortcut cheat sheet (this table) | `shortcuts.cheatSheet` |
 | Alt+N | Open the notification history drawer | `shortcuts.history` |
+| Ctrl+Alt+ArrowRight | thread.nextCodeBlock | `shortcuts.nextCodeBlock` |
+| Ctrl+Alt+ArrowDown | thread.nextPrompt | `shortcuts.nextPrompt` |
+| Ctrl+Alt+ArrowLeft | thread.prevCodeBlock | `shortcuts.prevCodeBlock` |
+| Ctrl+Alt+ArrowUp | thread.prevPrompt | `shortcuts.prevPrompt` |
 | Alt+ArrowDown | Scroll to your last prompt (BUG-07: never fires while typing) | `shortcuts.scrollLastPrompt` |
 
 ## Palette shortcuts (while the palette is open)
