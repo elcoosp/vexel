@@ -50,6 +50,29 @@ jobs:
           rustup component add rustfmt
           terraform version && gem install --no-document rubocop -v 1.93.0 && "$(ruby -e 'puts Gem.user_dir')/bin/rubocop" --version
           echo "$(ruby -e 'puts Gem.user_dir')/bin" >> "$GITHUB_PATH"
+      # M58 (milestones/M58.md): "CI strict-formatter job extended with new
+      # tools installed from pinned versions" — the xml/haskell/elm/clojure/
+      # perl chains get their engines here, releases pinned by tag AND
+      # SHA-256 (the M22 pattern).
+      - name: Install pinned ormolu, cljstyle, elm-format, xmllint & perltidy (M58)
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://github.com/tweag/ormolu/releases/download/0.9.0.0/ormolu-x86_64-linux.zip -o /tmp/ormolu.zip
+          echo "367eb4969986504cf171f71f91e24ea5d7d9d97c41701e8e6eef9b642fd0d201  /tmp/ormolu.zip" | sha256sum -c -
+          unzip -j /tmp/ormolu.zip -d "$HOME/.local/bin"
+          curl -fsSL https://github.com/greglook/cljstyle/releases/download/0.17.642/cljstyle_0.17.642_linux_amd64_static.zip -o /tmp/cljstyle.zip
+          echo "913e8985588aea63e49bdc697c9b54e82a170b08424167a725001324fe810621  /tmp/cljstyle.zip" | sha256sum -c -
+          unzip -j /tmp/cljstyle.zip -d "$HOME/.local/bin"
+          curl -fsSL https://github.com/avh4/elm-format/releases/download/0.8.8/elm-format-0.8.8-linux-x64.tgz -o /tmp/elm-format.tgz
+          echo "ee749898a07871e5dcbe7adf77a6c3d95de2fcde2e15de30e4fa7457faf05a71  /tmp/elm-format.tgz" | sha256sum -c -
+          tar -xzf /tmp/elm-format.tgz -C "$HOME/.local/bin"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxml2-utils perltidy
+          xmllint --version 2>&1 | head -1
+          "$HOME/.local/bin/ormolu" --version
+          "$HOME/.local/bin/cljstyle" version
+          "$HOME/.local/bin/elm-format" 2>&1 | head -1
+          perltidy --version | head -1
       - run: pnpm install --frozen-lockfile
       - run: pnpm fmt --check
       - run: pnpm typecheck
