@@ -533,6 +533,86 @@ export const CATALOG = {
     timeoutMs: 5000,
     idempotent: true,
   },
+  'history.capture': {
+    // M94 (milestones/M94.md): "Capture on send via adapter event; store
+    // text and attachment descriptors (not content) by default." The
+    // background is the gate: it re-checks the opt-in (default off) and
+    // seals the plaintext through the vault — only the envelope reaches
+    // chrome.storage.
+    type: 'HISTORY_CAPTURE',
+    request: s.object({
+      text: s.string().min(1).max(40000),
+      attachments: s.array(
+        s.object({
+          name: s.string().min(1).max(200),
+          relPath: s.optional(s.string().max(512)),
+          tokens: s.optional(s.number()),
+        })
+      ),
+      reRunOfId: s.optional(s.string().max(64)),
+    }),
+    response: s.object({
+      kind: s.string(),
+      id: s.optional(s.string()),
+    }),
+    maxBytes: 160 * 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
+  'history.query': {
+    // M94: search + list over the decrypted in-memory index. The plaintext
+    // crosses the rpc wire only (extension-internal), never the page.
+    type: 'HISTORY_QUERY',
+    request: s.object({
+      query: s.string().max(200),
+      filter: s.union(s.literal('all'), s.literal('favorites')),
+      limit: s.optional(s.number()),
+    }),
+    response: s.object({
+      entries: s.array(
+        s.object({
+          id: s.string(),
+          versions: s.array(s.object({ text: s.string(), at: s.number() })),
+          attachments: s.array(
+            s.object({
+              name: s.string(),
+              relPath: s.optional(s.string()),
+              tokens: s.optional(s.number()),
+            })
+          ),
+          favorite: s.boolean(),
+          useCount: s.number(),
+          createdAt: s.number(),
+          lastUsedAt: s.number(),
+        })
+      ),
+    }),
+    maxBytes: 4 * 1024 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'history.act': {
+    // M94: the panel's mutations — favorite toggle, delete, fork from a
+    // version. Each act re-opens the store, mutates immutably and re-seals.
+    type: 'HISTORY_ACT',
+    request: s.object({
+      id: s.string().min(1).max(64),
+      action: s.union(
+        s.literal('favorite'),
+        s.literal('unfavorite'),
+        s.literal('delete'),
+        s.literal('fork')
+      ),
+      versionIndex: s.optional(s.number()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      forkId: s.optional(s.string()),
+    }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
   'fs.pick': {
     // M21 (milestones/M21.md): "Expose fs.pick/list/read/write/pack over RPC
     // with the shared FsGuard policy from core" — the fs-host document (the
