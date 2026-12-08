@@ -67,6 +67,10 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `ai.allowFallbackEngine` | boolean | `true` | Let the bundled local extractive engine serve the summarize task when no built-in model is available (M105 fallback). | 0.4.0 | experimental |
 | `ai.idleUnloadSeconds` | number 30–600 | `120` | Seconds an idle AI engine instance stays loaded before it is unloaded (M105 resource governor). | 0.4.0 | experimental |
 
+## embeddings
+
+| `embeddings.enabled` | boolean | `false` | Embed captured library threads locally (int8-quantized vectors, sealed at rest) so library search can rank semantically (M106: opt-in, default off). | 0.4.0 | experimental |
+
 ## privacy
 
 | `privacy.threadCacheOptIn` | boolean | `false` | Cache the last prompt+answer per thread on this device (SEC-14: opt-in). | 0.4.0 | stable |
