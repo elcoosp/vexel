@@ -111,6 +111,18 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: 7 days (TTL), capped at 25 threads, byte-budgeted with LRU eviction (M3)
       userControl: 'Popup "Clear cached threads"; options "Clear all Vexel data"'
+    - key: vexel:prompt-history:v1
+      purpose: >-
+        Only if you opted in (M94, default OFF): the prompts you sent, with
+        attachment NAMES and token estimates only — never attachment file
+        contents. ENCRYPTED AT REST: one AES-GCM ciphertext envelope
+        (base64 IV + ct) sealing the whole entry list; plaintext exists only
+        in memory and on the extension-internal rpc wire, never in storage.
+        The decryption key is a non-extractable CryptoKey held in extension
+        IndexedDB (vexel-vault-db)
+      location: chrome.storage.local (extension origin)
+      retention: 30 days for non-favorites (configurable 1-365), capped at 500 entries (configurable, favorites kept first), byte-budgeted (M3)
+      userControl: 'Options "Prompt history" section: opt-in toggle, retention days, max entries, per-prompt delete in the panel; "Clear all Vexel data"'
     - key: 'vexel:page-fs-purge-done'
       purpose: >-
         M21: boolean flag recording that the one-time migration purged the
