@@ -303,6 +303,14 @@ export function cheatSheetEntries(
  */
 export const DEFAULT_BINDINGS: readonly KeyBinding[] = [
   { id: 'thread.scrollLastPrompt', combo: 'Alt+ArrowDown', when: 'global', remappable: true },
+  // M60 (milestones/M60.md): "Keyboard navigation (next/prev prompt,
+  // next/prev code block)" — the rail's stepwise walk. Ctrl+Alt sits
+  // outside the browser-reserved Ctrl/Meta single-character layer and the
+  // Alt-only editable collisions (the M37 reservation matrix).
+  { id: 'thread.nextPrompt', combo: 'Ctrl+Alt+ArrowDown', when: 'global', remappable: true },
+  { id: 'thread.prevPrompt', combo: 'Ctrl+Alt+ArrowUp', when: 'global', remappable: true },
+  { id: 'thread.nextCodeBlock', combo: 'Ctrl+Alt+ArrowRight', when: 'global', remappable: true },
+  { id: 'thread.prevCodeBlock', combo: 'Ctrl+Alt+ArrowLeft', when: 'global', remappable: true },
   { id: 'notify.history', combo: 'Alt+N', when: 'global', remappable: true },
   { id: 'help.cheatSheet', combo: 'Alt+/', when: 'global', remappable: true },
   { id: 'palette.close', combo: 'Escape', when: 'palette-open', remappable: false },
