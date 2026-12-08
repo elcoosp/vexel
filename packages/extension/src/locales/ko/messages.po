@@ -33,6 +33,12 @@ msgstr "첨부 {0}개, 토큰 {1}개"
 msgid "{0} features degraded"
 msgstr "{0}개 기능 저하됨"
 
+#. placeholder {0}: files.length
+#: src/features/multi-file.ts:126
+msgid "{0} files"
+msgstr "파일 {0}개"
+
+
 #. placeholder {0}: parts.installs
 #: src/features/palette/view-rows.ts:57
 msgid "{0} installs"
@@ -183,7 +189,7 @@ msgstr "✓ 스킬 \"{0}\" 신뢰 및 활성화됨"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 스킬 \"{removedName}\" 제거 완료!"
 
-#: src/features/code-save.ts:747
+#: src/features/code-save.ts:770
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "먼저 파일 확장자를 입력하세요 (예: .{suggestedExt})"
 
@@ -207,23 +213,45 @@ msgstr "모두 정상"
 msgid "Already up to date."
 msgstr "이미 최신 상태입니다."
 
-#: src/features/apply-patch.ts:219
-#: src/features/apply-patch.ts:235
-#: src/features/apply-patch.ts:242
+#. placeholder {0}: outcome.committed.length
+#: src/features/multi-file.ts:422
+msgid "Applied {0} files"
+msgstr "파일 {0}개를 적용했습니다"
+
+
+#: src/features/apply-patch.ts:223
+#: src/features/apply-patch.ts:247
+#: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "적용"
+
+#: src/features/multi-file.ts:301
+msgid "Apply all"
+msgstr "모두 적용"
+
+
+#. placeholder {0}: plan.refusals.map((r) => r.relPath).join(', ')
+#: src/features/multi-file.ts:393
+msgid "Apply all blocked by policy: {0}"
+msgstr "모두 적용이 정책에 의해 차단되었습니다: {0}"
+
+
+#: src/features/multi-file.ts:302
+msgid "Apply every file of this answer as one atomic batch"
+msgstr "이 답변의 모든 파일을 하나의 원자적 배치로 적용"
+
 
 #: src/options.ts:536
 msgid "Apply import"
 msgstr "가져오기 적용"
 
-#: src/features/code-save.ts:664
-#: src/features/code-save.ts:720
-#: src/features/code-save.ts:729
+#: src/features/code-save.ts:686
+#: src/features/code-save.ts:742
+#: src/features/code-save.ts:752
 msgid "Apply merged"
 msgstr "병합 적용"
 
-#: src/features/code-save.ts:463
+#: src/features/code-save.ts:466
 msgid "Apply patch"
 msgstr "패치 적용"
 
@@ -231,7 +259,13 @@ msgstr "패치 적용"
 msgid "Apply update"
 msgstr "업데이트 적용"
 
-#: src/features/apply-patch.ts:229
+#. placeholder {0}: plan.writes.length
+#: src/features/multi-file.ts:400
+msgid "Applying {0} files…"
+msgstr "파일 {0}개 적용 중…"
+
+
+#: src/features/apply-patch.ts:233
 msgid "Applying..."
 msgstr "적용 중..."
 
@@ -338,6 +372,18 @@ msgstr "뒤로"
 msgid "Back to skills"
 msgstr "스킬로 돌아가기"
 
+#. placeholder {0}: outcome.failed.relPath
+#. placeholder {1}: outcome.undone.length
+#: src/features/multi-file.ts:408
+msgid "Batch failed at {0} — rolled back {1} files"
+msgstr "배치가 {0}에서 실패 — 파일 {1}개를 롤백했습니다"
+
+
+#: src/features/multi-file.ts:434
+msgid "Batch undone"
+msgstr "배치를 되돌렸습니다"
+
+
 #: src/features/intake-drop.ts:736
 msgid "Blur"
 msgstr "흐림"
@@ -443,7 +489,7 @@ msgstr "캐시된 마지막 대화 ({0}턴)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "캐시된 마지막 대화 ({0}턴) • 읽는 중"
 
-#: src/features/code-save.ts:271
+#: src/features/code-save.ts:274
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
@@ -692,13 +738,19 @@ msgstr "스킬 콘텐츠를 불러올 수 없습니다"
 msgid "Debug logging"
 msgstr "디버그 로깅"
 
-#: src/features/apply-patch.ts:287
+#: src/features/apply-patch.ts:299
 msgid "Delete/rename operations are preview-only here — the bridge patch pipeline applies them."
 msgstr "삭제/이름 바꾸기는 여기서는 미리보기만 가능 — 브리지 패치 파이프라인이 적용합니다."
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "명확한 트레이드오프와 데이터 흐름을 갖춘 실용적이고 확장 가능한 시스템 아키텍처를 설계합니다."
+
+#. placeholder {0}: file.relPath
+#: src/features/multi-file.ts:264
+msgid "Diff preview: {0}"
+msgstr "diff 미리보기: {0}"
+
 
 #: src/options.ts:585
 msgid "Doctor"
@@ -711,6 +763,16 @@ msgstr "복구 디버그 번들 다운로드 (메타데이터 + 코드)"
 #: src/features/code-repair.ts:1099
 #~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
 #~ msgstr "복구 디버그 번들 다운로드(메타데이터 + 전/후 HTML)"
+
+#: src/features/multi-file.ts:317
+msgid "Download the files of this answer as one zip archive"
+msgstr "이 답변의 파일을 하나의 zip 아카이브로 다운로드"
+
+
+#: src/features/multi-file.ts:316
+msgid "Download zip"
+msgstr "zip 다운로드"
+
 
 #: src/features/intake-drop.ts:833
 msgid "Drag a selection on the screenshot first"
@@ -732,6 +794,11 @@ msgstr "파일, 폴더 또는 이미지를 드롭하여 첨부하세요"
 #: src/features/intake-drop.ts:483
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "드롭 계획: {acceptedCount}개 첨부, {0}개 건너뜀 · {tokens} / {budget} 토큰"
+
+#: src/features/multi-file.ts:216
+msgid "Duplicate target"
+msgstr "중복 대상"
+
 
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
@@ -767,8 +834,8 @@ msgstr "설정 내보내기"
 #~ msgid "Exported"
 #~ msgstr "내보내기 완료"
 
-#: src/features/code-save.ts:601
-#: src/features/code-save.ts:789
+#: src/features/code-save.ts:623
+#: src/features/code-save.ts:812
 msgid "Failed to write file"
 msgstr "파일 쓰기 실패"
 
@@ -798,7 +865,7 @@ msgstr "{name}({repo}) 가져오는 중…"
 msgid "file"
 msgstr "파일"
 
-#: src/features/code-save.ts:536
+#: src/features/code-save.ts:558
 msgid "File exists — review the diff, then overwrite:"
 msgstr "파일이 존재합니다 — diff를 확인한 뒤 덮어쓰세요:"
 
@@ -833,7 +900,7 @@ msgstr "첫 실행 안내"
 msgid "Fix"
 msgstr "수정"
 
-#: src/features/code-save.ts:352
+#: src/features/code-save.ts:355
 msgid "Folder"
 msgstr "폴더"
 
@@ -852,7 +919,7 @@ msgstr "연결된 폴더 없음 — 팝업 또는 팔레트에서 선택하세�
 msgid "Folder permission lost"
 msgstr "폴더 권한이 상실되었습니다"
 
-#: src/features/code-save.ts:257
+#: src/features/code-save.ts:260
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -974,7 +1041,7 @@ msgstr "줄로 이동"
 msgid "Keep"
 msgstr "유지"
 
-#: src/features/code-save.ts:570
+#: src/features/code-save.ts:592
 msgid "Keep current file"
 msgstr "현재 파일 유지"
 
@@ -1049,23 +1116,23 @@ msgstr "로컬 폴더 연결됨"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "데이터 흐름, 상태 경계 및 병목 지점을 명확하고 구조화된 다이어그램으로 시각화합니다."
 
-#: src/features/code-save.ts:648
+#: src/features/code-save.ts:670
 msgid "Merge"
 msgstr "병합"
 
-#: src/features/code-save.ts:731
+#: src/features/code-save.ts:754
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "병합 실패 — 디스크의 파일이 변경되었습니다. 다시 열어 확인하세요"
 
-#: src/features/code-save.ts:665
+#: src/features/code-save.ts:687
 msgid "Merge preview ready"
 msgstr "병합 미리보기 준비 완료"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:711
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath}에 병합됨 ({mergedBytes} B)"
 
-#: src/features/code-save.ts:659
+#: src/features/code-save.ts:681
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "병합 버전(디스크 편집 + 이 블록):"
 
@@ -1087,6 +1154,11 @@ msgstr "선택 항목 아래로 이동"
 msgid "Move the selection up"
 msgstr "선택 항목 위로 이동"
 
+#: src/features/multi-file.ts:123
+msgid "Multi-file answer"
+msgstr "다중 파일 답변"
+
+
 #: src/features/palette/view.ts:163
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "이동: 방향키 | 삽입: Enter | 상위 폴더: 왼쪽 화살표"
@@ -1099,11 +1171,16 @@ msgstr "이동: 화살표 | 선택: Space | 첨부: Enter | 팩: Shift+Enter"
 msgid "Never for this file"
 msgstr "이 파일에서는 다시 묻지 않기"
 
-#: src/features/code-save.ts:432
+#: src/features/multi-file.ts:170
+msgid "New"
+msgstr "새 파일"
+
+
+#: src/features/code-save.ts:435
 msgid "new folder"
 msgstr "새 폴더"
 
-#: src/features/code-save.ts:434
+#: src/features/code-save.ts:437
 msgid "New folder on save"
 msgstr "저장 시 새 폴더 생성"
 
@@ -1163,6 +1240,11 @@ msgstr "아직 검증되지 않음"
 msgid "Nothing attached yet."
 msgstr "아직 첨부된 것이 없습니다."
 
+#: src/features/multi-file.ts:460
+msgid "Nothing safe to archive — every path was refused"
+msgstr "안전하게 보관할 것이 없습니다 — 모든 경로가 거부되었습니다"
+
+
 #: src/options.ts:55
 msgid "Notification history"
 msgstr "알림 기록"
@@ -1214,10 +1296,11 @@ msgstr "브리지를 페어링하려면 Vexel 팝업을 여세요"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "느린 SQL 쿼리, 복합 인덱스 및 실행 계획을 최적화합니다."
 
-#: src/features/code-save.ts:352
-#: src/features/code-save.ts:565
-#: src/features/code-save.ts:588
-#: src/features/code-save.ts:600
+#: src/features/code-save.ts:355
+#: src/features/code-save.ts:587
+#: src/features/code-save.ts:610
+#: src/features/code-save.ts:622
+#: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "덮어쓰기"
 
@@ -1287,9 +1370,9 @@ msgstr "텍스트를 작성창으로 복원했습니다"
 msgid "Pasted inline — attachment removed"
 msgstr "인라인으로 붙여넣었습니다 — 첨부는 제거되었습니다"
 
-#: src/features/apply-patch.ts:142
-#: src/features/apply-patch.ts:147
-#: src/features/apply-patch.ts:236
+#: src/features/apply-patch.ts:146
+#: src/features/apply-patch.ts:151
+#: src/features/apply-patch.ts:248
 msgid "Patch failed: {relPath}"
 msgstr "패치 실패: {relPath}"
 
@@ -1301,12 +1384,12 @@ msgstr "패치 실패: {relPath}"
 msgid "Patch hunks"
 msgstr "패치 hunk"
 
-#: src/features/code-save.ts:471
+#: src/features/code-save.ts:474
 msgid "Patch hunks ready for review"
 msgstr "패치 hunk 검토 준비 완료"
 
 #. placeholder {0}: result.path
-#: src/features/apply-patch.ts:246
+#: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "{0}에 패치 적용됨"
 
@@ -1326,6 +1409,11 @@ msgstr "고정됨"
 #: src/options.ts:247
 msgid "Pinned by policy"
 msgstr "정책에 의해 고정됨"
+
+#: src/features/multi-file.ts:218
+msgid "Policy refuses"
+msgstr "정책이 거부"
+
 
 #: src/features/secrets-dialog.ts:100
 msgid "Possible secrets detected"
@@ -1370,6 +1458,11 @@ msgstr "검역 중 — 선택하여 검토"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "검역 중 — 검토할 때까지 이 스킬은 프롬프트에 삽입되지 않습니다."
 
+#: src/features/multi-file.ts:332
+msgid "Reading disk state…"
+msgstr "디스크 상태를 읽는 중…"
+
+
 #: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "{engineLabel}로 재조립 및 검증 완료 ({durationMs} ms)"
@@ -1383,7 +1476,7 @@ msgstr "분할된 블록에서 재조립됨 (네이티브 구문 검사 불가)"
 msgid "Recent files cache"
 msgstr "최근 파일 캐시"
 
-#: src/features/code-save.ts:485
+#: src/features/code-save.ts:507
 msgid "Recent:"
 msgstr "최근:"
 
@@ -1489,12 +1582,12 @@ msgstr "무시 규칙 준수"
 msgid "Retry"
 msgstr "다시 시도"
 
-#: src/features/code-save.ts:699
-#: src/features/code-save.ts:819
+#: src/features/code-save.ts:721
+#: src/features/code-save.ts:842
 msgid "Reverted {relPath}"
 msgstr "{relPath} 되돌림"
 
-#: src/features/code-save.ts:464
+#: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
 msgstr "이 패치를 hunk 단위로 검토하여 적용"
 
@@ -1519,13 +1612,13 @@ msgstr "연결 및 저장소 검사를 실행하세요 — 발견된 모든 문�
 msgid "Sandbox composer — try a slash skill here"
 msgstr "샌드박스 컴포저 — 여기서 슬래시 스킬을 시도해 보세요"
 
-#: src/features/code-save.ts:267
-#: src/features/code-save.ts:767
-#: src/features/code-save.ts:784
+#: src/features/code-save.ts:270
+#: src/features/code-save.ts:790
+#: src/features/code-save.ts:807
 msgid "Save"
 msgstr "저장"
 
-#: src/features/code-save.ts:149
+#: src/features/code-save.ts:150
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge를 통해 코드 블록을 로컬 파일로 저장"
 
@@ -1536,14 +1629,14 @@ msgstr "코드를 파일로 저장"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
-#: src/features/apply-patch.ts:137
-#: src/features/code-save.ts:590
-#: src/features/code-save.ts:722
-#: src/features/code-save.ts:769
+#: src/features/apply-patch.ts:141
+#: src/features/code-save.ts:612
+#: src/features/code-save.ts:745
+#: src/features/code-save.ts:792
 msgid "Save denied by the workspace policy: {0}"
 msgstr "워크스페이스 정책이 저장을 거부했습니다: {0}"
 
-#: src/features/code-save.ts:155
+#: src/features/code-save.ts:156
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "파일로 저장"
@@ -1558,12 +1651,12 @@ msgstr "저장됨"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:582
-#: src/features/code-save.ts:810
+#: src/features/code-save.ts:604
+#: src/features/code-save.ts:833
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} 저장됨 ({remoteBytes} B)"
 
-#: src/features/code-save.ts:521
+#: src/features/code-save.ts:543
 msgid "Saved ✓"
 msgstr "저장됨 ✓"
 
@@ -1572,15 +1665,15 @@ msgstr "저장됨 ✓"
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:609
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:631
+#: src/features/code-save.ts:821
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "로컬에 저장됨: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:575
-#: src/features/code-save.ts:669
-#: src/features/code-save.ts:753
-#: src/features/code-save.ts:755
+#: src/features/code-save.ts:597
+#: src/features/code-save.ts:691
+#: src/features/code-save.ts:776
+#: src/features/code-save.ts:778
 msgid "Saving..."
 msgstr "저장 중..."
 
@@ -1721,6 +1814,13 @@ msgstr "건너뛰기"
 msgid "Skip turn navigation"
 msgstr "턴 탐색 건너뛰기"
 
+#. placeholder {0}: zip.refused.length
+#. placeholder {1}: zip.refused .map((r) => r.relPath) .join(', ')
+#: src/features/multi-file.ts:465
+msgid "Skipped {0} unsafe path(s): {1}"
+msgstr "안전하지 않은 경로 {0}개를 건너뜀: {1}"
+
+
 #: src/features/paste-chip.ts:173
 msgid "Smart paste attachment"
 msgstr "스마트 붙여넣기 첨부"
@@ -1764,6 +1864,11 @@ msgstr "저장소를 사용할 수 없음 — 아무것도 지워지지 않았�
 #: src/doctor/surface.ts:134
 msgid "Storage usage healthy"
 msgstr "저장소 사용량 정상"
+
+#: src/features/multi-file.ts:217
+msgid "Suspicious path"
+msgstr "의심스러운 경로"
+
 
 #: src/features/palette/view-rows.ts:264
 msgid "Switch folder"
@@ -1875,16 +1980,26 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "{failedPath}을(를) 읽을 수 없습니다"
 
-#: src/features/code-save.ts:694
-#: src/features/code-save.ts:815
+#: src/features/code-save.ts:716
+#: src/features/code-save.ts:838
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "실행 취소"
 
-#: src/features/code-save.ts:703
-#: src/features/code-save.ts:823
+#: src/features/multi-file.ts:428
+msgid "Undo all"
+msgstr "모두 되돌리기"
+
+
+#: src/features/code-save.ts:725
+#: src/features/code-save.ts:846
 msgid "Undo failed"
 msgstr "되돌리기 실패"
+
+#: src/features/multi-file.ts:435
+msgid "Undo failed for some files"
+msgstr "일부 파일을 되돌리지 못했습니다"
+
 
 #: src/features/palette/view-rows.ts:83
 msgid "Uninstall skill"
@@ -1969,3 +2084,14 @@ msgstr "페어링 코드가 올바르지 않습니다 — 브리지 창을 확�
 #: src/popup.ts:244
 msgid "Zero-Server Mode Ready"
 msgstr "서버리스 모드 준비 완료"
+
+#. placeholder {0}: zip.entries.length
+#: src/features/multi-file.ts:480
+msgid "Zip downloaded ({0} files)"
+msgstr "zip을 다운로드했습니다(파일 {0}개)"
+
+
+#. placeholder {0}: findingsSummary(findings)
+#: src/features/multi-file.ts:454
+msgid "Zip may contain secrets: {0}"
+msgstr "zip에 시크릿이 포함되어 있을 수 있습니다: {0}"
