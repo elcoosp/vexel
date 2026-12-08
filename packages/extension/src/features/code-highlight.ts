@@ -1,449 +1,35 @@
 import { t } from '@lingui/core/macro'
 import '../i18n'
+// M52 (milestones/M52.md): the highlighter is rebuilt over the registry
+// seam — the pure tokenizer (./highlight/tokenizer.ts) runs in a Worker
+// for full blocks and synchronously for streaming tails, the DOM emitter
+// (./highlight/render.ts) keeps the repair hot path's emission contract,
+// and long blocks virtualize (./highlight/virtual.ts). This module keeps
+// the public surface the repair/preview features already import.
+import {
+  ensureSemanticTokenStyles,
+  mirrorSemanticTokenStyles,
+  renderHighlightedFragment,
+} from './highlight/render.ts'
+import {
+  countLines,
+  exactSourceFor,
+  mountVirtualCodeView,
+  shouldVirtualize,
+  VIRTUALIZE_LINE_THRESHOLD,
+  type VirtualCodeView,
+} from './highlight/virtual.ts'
+import { getSharedHighlightService, type HighlightServiceLike } from './highlight/service.ts'
 
-const STYLE_TAG_ID = 'vexel-code-tok-styles'
+// API compatibility: the pure halves moved to dedicated modules in M52 —
+// the reindenter to repair/indentation.ts (scope line: "Preserve
+// indentation reconstruction as a separate pure module"), the DOM
+// emitters to highlight/render.ts.
+export { reconstructStructuralIndentation } from './repair/indentation.ts'
+export { ensureSemanticTokenStyles, mirrorSemanticTokenStyles }
+export { VIRTUALIZE_LINE_THRESHOLD }
 
-const PYTHON_KEYWORDS = new Set([
-  'False',
-  'None',
-  'True',
-  'and',
-  'as',
-  'assert',
-  'async',
-  'await',
-  'break',
-  'class',
-  'continue',
-  'def',
-  'del',
-  'elif',
-  'else',
-  'except',
-  'finally',
-  'for',
-  'from',
-  'global',
-  'if',
-  'import',
-  'in',
-  'is',
-  'lambda',
-  'nonlocal',
-  'not',
-  'or',
-  'pass',
-  'raise',
-  'return',
-  'try',
-  'while',
-  'with',
-  'yield',
-  'self',
-  'cls',
-])
-
-const JS_TS_KEYWORDS = new Set([
-  'abstract',
-  'as',
-  'async',
-  'await',
-  'boolean',
-  'break',
-  'case',
-  'catch',
-  'class',
-  'const',
-  'continue',
-  'debugger',
-  'declare',
-  'default',
-  'delete',
-  'do',
-  'else',
-  'enum',
-  'export',
-  'extends',
-  'false',
-  'finally',
-  'for',
-  'from',
-  'function',
-  'if',
-  'implements',
-  'import',
-  'in',
-  'instanceof',
-  'interface',
-  'let',
-  'new',
-  'null',
-  'number',
-  'of',
-  'package',
-  'private',
-  'protected',
-  'public',
-  'readonly',
-  'return',
-  'static',
-  'string',
-  'super',
-  'switch',
-  'this',
-  'throw',
-  'true',
-  'try',
-  'type',
-  'typeof',
-  'undefined',
-  'var',
-  'void',
-  'while',
-  'yield',
-])
-
-const RUST_GO_KEYWORDS = new Set([
-  'as',
-  'async',
-  'await',
-  'break',
-  'chan',
-  'const',
-  'continue',
-  'crate',
-  'defer',
-  'else',
-  'enum',
-  'extern',
-  'false',
-  'fn',
-  'for',
-  'func',
-  'go',
-  'if',
-  'impl',
-  'import',
-  'in',
-  'interface',
-  'let',
-  'loop',
-  'map',
-  'match',
-  'mod',
-  'move',
-  'mut',
-  'package',
-  'pub',
-  'range',
-  'ref',
-  'return',
-  'select',
-  'self',
-  'Self',
-  'static',
-  'struct',
-  'super',
-  'switch',
-  'trait',
-  'true',
-  'type',
-  'unsafe',
-  'use',
-  'var',
-  'where',
-  'while',
-])
-
-function getKeywordSet(lang: string): Set<string> {
-  const l = lang.toLowerCase()
-  if (l === 'py' || l === 'python') return PYTHON_KEYWORDS
-  if (l === 'rs' || l === 'rust' || l === 'go' || l === 'golang') return RUST_GO_KEYWORDS
-  return JS_TS_KEYWORDS
-}
-
-function stripPythonComment(line: string): string {
-  let q: string | null = null
-  for (let i = 0; i < line.length; i += 1) {
-    const ch = line[i]
-    if (q) {
-      if (ch === '\\') i += 1
-      else if (ch === q) q = null
-      continue
-    }
-    if (ch === "'" || ch === '"') q = ch
-    else if (ch === '#') return line.slice(0, i).trimEnd()
-  }
-  return line.trimEnd()
-}
-
-export function reconstructStructuralIndentation(
-  headCode: string,
-  strippedTail: string,
-  lang: string
-): string {
-  const l = lang.toLowerCase()
-  const isPython = l === 'py' || l === 'python'
-  const BT1 = String.fromCodePoint(96)
-
-  // Zero false positives + idempotency: an empty tail means there is nothing to
-  // re-indent, so the head must pass through untouched. Appending a trailing
-  // newline here would break idempotency (re-running on the already-reconstructed
-  // output would add another newline each pass).
-  if (strippedTail.length === 0) {
-    return headCode
-  }
-
-  // Bash / shell: scope is delimitd by `then/fi`, `do/done`, `case/esac` — NOT by
-  // braces. Heredoc bodies and `${...}`/`$(...)`/`((...))` constructs contain
-  // braces/parens that are string/arithmetic content, not scope structure. The
-  // brace-delimited branch below has no model for any of this, so feeding it a
-  // bash head whose heredoc body or command substitutions have unbalanced braces
-  // seeds a large `depth` and re-indents a flat tail many levels deep — the
-  // "cumulatively increasing indentation" symptom from repair-debug bash 18-35,
-  // and it is non-idempotent across re-scans (the spurious indent is baked back
-  // into the head). Bash tail lines arrive already indented by the model/stream,
-  // so the safe, idempotent, zero-false-positive behavior is to preserve the
-  // tail's own indentation verbatim and only normalize the head/tail join.
-  if (l === 'bash' || l === 'sh' || l === 'shell' || l === 'zsh') {
-    return headCode.replace(/\n+$/, '') + '\n' + strippedTail.replace(/^\n+/, '')
-  }
-
-  if (isPython) {
-    let inClass = false
-    let depth = 0
-    let bracketDepth = 0
-    const headLines = headCode.split('\n')
-    for (const raw of headLines) {
-      const trimmed = raw.trim()
-      if (!trimmed || trimmed.startsWith('#')) continue
-      const spaces = raw.length - raw.trimStart().length
-      if (spaces === 0) {
-        if (/^class\s+[A-Za-z_]/.test(trimmed)) inClass = true
-        else if (/^(?:def|async\s+def|if\s+__name__)\b/.test(trimmed)) inClass = false
-      }
-      const codeOnly = stripPythonComment(trimmed)
-      let q: string | null = null
-      for (let i = 0; i < codeOnly.length; i += 1) {
-        const c = codeOnly[i]
-        if (q) {
-          if (c === '\\') i += 1
-          else if (c === q) q = null
-          continue
-        }
-        if (c === "'" || c === '"') q = c
-        else if (c === '(' || c === '[' || c === '{') bracketDepth += 1
-        else if (c === ')' || c === ']' || c === '}') bracketDepth = Math.max(0, bracketDepth - 1)
-      }
-      depth = Math.floor(spaces / 4)
-      if (bracketDepth === 0 && codeOnly.endsWith(':')) depth += 1
-    }
-
-    let justReturned = false
-    const outLines: string[] = []
-    for (const rawLine of strippedTail.split('\n')) {
-      const line = rawLine.trim()
-      if (!line) {
-        outLines.push('')
-        continue
-      }
-      const codeOnly = stripPythonComment(line)
-      const minFloor = inClass ? 1 : 0
-
-      if (bracketDepth === 0) {
-        if (/^class\s+[A-Za-z_]/.test(codeOnly)) {
-          inClass = true
-          depth = 0
-          justReturned = false
-        } else if (/^if\s+__name__\s*==/.test(codeOnly)) {
-          inClass = false
-          depth = 0
-          justReturned = false
-        } else if (
-          /^@[A-Za-z_]/.test(codeOnly) ||
-          /^(?:async\s+def|def)\s+[A-Za-z_]/.test(codeOnly)
-        ) {
-          depth = inClass ? 1 : 0
-          justReturned = false
-        } else if (/^(?:elif\b|else\s*:|except\b|finally\s*:)/.test(codeOnly)) {
-          depth = Math.max(minFloor, depth - 1)
-          justReturned = false
-        } else if (justReturned && depth > minFloor) {
-          depth = Math.max(minFloor, depth - 1)
-          justReturned = false
-        }
-      }
-
-      const effectiveDepth = depth + (bracketDepth > 0 ? 1 : 0)
-      outLines.push('    '.repeat(Math.max(0, effectiveDepth)) + line)
-
-      let q: string | null = null
-      for (let i = 0; i < codeOnly.length; i += 1) {
-        const c = codeOnly[i]
-        if (q) {
-          if (c === '\\') i += 1
-          else if (c === q) q = null
-          continue
-        }
-        if (c === "'" || c === '"') q = c
-        else if (c === '(' || c === '[' || c === '{') bracketDepth += 1
-        else if (c === ')' || c === ']' || c === '}') bracketDepth = Math.max(0, bracketDepth - 1)
-      }
-
-      if (bracketDepth === 0 && codeOnly) {
-        if (codeOnly.endsWith(':')) {
-          depth += 1
-          justReturned = false
-        } else if (/^(?:return|raise|break|continue|pass)\b/.test(codeOnly)) {
-          justReturned = true
-        } else {
-          justReturned = false
-        }
-      }
-    }
-    return headCode.replace(/\n+$/, '') + '\n' + outLines.join('\n')
-  }
-
-  // Brace-delimited languages (TS, JS, Rust, Go, C/C++, Java, CSS, JSON)
-  let depth = 0
-  let inSingle = false
-  let inDouble = false
-  let inBacktick = false
-  let inBlockComment = false
-  for (let i = 0; i < headCode.length; i += 1) {
-    const ch = headCode[i]
-    const next = headCode[i + 1]
-    if (inBlockComment) {
-      if (ch === '*' && next === '/') {
-        inBlockComment = false
-        i += 1
-      }
-      continue
-    }
-    if (inSingle) {
-      if (ch === '\\') i += 1
-      else if (ch === "'") inSingle = false
-      continue
-    }
-    if (inDouble) {
-      if (ch === '\\') i += 1
-      else if (ch === '"') inDouble = false
-      continue
-    }
-    if (inBacktick) {
-      if (ch === '\\') i += 1
-      else if (ch === BT1) inBacktick = false
-      continue
-    }
-    if (ch === '/' && next === '*') {
-      inBlockComment = true
-      i += 1
-      continue
-    }
-    if (ch === '/' && next === '/') {
-      const nl = headCode.indexOf('\n', i)
-      if (nl === -1) break
-      i = nl
-      continue
-    }
-    if (ch === "'") inSingle = true
-    else if (ch === '"') inDouble = true
-    else if (ch === BT1) inBacktick = true
-    else if (ch === '{' || ch === '[' || ch === '(') depth += 1
-    else if (ch === '}' || ch === ']' || ch === ')') depth = Math.max(0, depth - 1)
-  }
-
-  const outLines: string[] = []
-  for (const rawLine of strippedTail.split('\n')) {
-    const line = rawLine.trim()
-    if (!line) {
-      outLines.push('')
-      continue
-    }
-    let leadingClosers = 0
-    for (let j = 0; j < line.length; j += 1) {
-      const c = line[j]
-      if (c === '}' || c === ']' || c === ')') leadingClosers += 1
-      else break
-    }
-    outLines.push('  '.repeat(Math.max(0, depth - leadingClosers)) + line)
-
-    let s1 = false
-    let s2 = false
-    let s3 = false
-    for (let j = 0; j < line.length; j += 1) {
-      const c = line[j]
-      const n = line.slice(j + 1, j + 2)
-      if (s1) {
-        if (c === '\\') j += 1
-        else if (c === "'") s1 = false
-        continue
-      }
-      if (s2) {
-        if (c === '\\') j += 1
-        else if (c === '"') s2 = false
-        continue
-      }
-      if (s3) {
-        if (c === '\\') j += 1
-        else if (c === BT1) s3 = false
-        continue
-      }
-      if (c === '/' && n === '/') break
-      if (c === "'") s1 = true
-      else if (c === '"') s2 = true
-      else if (c === BT1) s3 = true
-      else if (c === '{' || c === '[' || c === '(') depth += 1
-      else if (c === '}' || c === ']' || c === ')') depth = Math.max(0, depth - 1)
-    }
-  }
-  return headCode.replace(/\n+$/, '') + '\n' + outLines.join('\n')
-}
-
-export function ensureSemanticTokenStyles(doc: Document): void {
-  if (doc.getElementById(STYLE_TAG_ID)) return
-  const head = doc.head || doc.documentElement
-  if (!head) return
-  const style = doc.createElement('style')
-  style.id = STYLE_TAG_ID
-  style.textContent = [
-    '[data-vexel-tok="keyword"] { color: #9334e6; font-weight: 500; }',
-    '[data-vexel-tok="string"] { color: #188038; }',
-    '[data-vexel-tok="number"] { color: #b45908; }',
-    '[data-vexel-tok="function"] { color: #1967d2; }',
-    '[data-vexel-tok="type"] { color: #996900; }',
-    '[data-vexel-tok="decorator"] { color: #007b83; }',
-    '[data-vexel-tok="comment"] { color: #70757a; font-style: italic; }',
-    '@media (prefers-color-scheme: dark) {',
-    '  [data-vexel-tok="keyword"] { color: #c58af9; }',
-    '  [data-vexel-tok="string"] { color: #81c995; }',
-    '  [data-vexel-tok="number"] { color: #fdd663; }',
-    '  [data-vexel-tok="function"] { color: #8ab4f8; }',
-    '  [data-vexel-tok="type"] { color: #f6aea9; }',
-    '  [data-vexel-tok="decorator"] { color: #78d9ec; }',
-    '  [data-vexel-tok="comment"] { color: #9aa0a6; }',
-    '}',
-  ].join('\n')
-  head.appendChild(style)
-}
-
-function appendToken(
-  doc: Document,
-  frag: DocumentFragment,
-  tok: string | null,
-  text: string
-): void {
-  if (!text) return
-  if (!tok) {
-    frag.appendChild(doc.createTextNode(text))
-    return
-  }
-  const span = doc.createElement('span')
-
-  span.setAttribute('data-vexel-tok', tok)
-  span.textContent = text
-  frag.appendChild(span)
-}
+/** Render highlighted code into an element (the repair hot path). */
 export function renderHighlightedTail(
   tailEl: HTMLElement,
   code: string,
@@ -451,118 +37,30 @@ export function renderHighlightedTail(
   isFullBlock = false
 ): void {
   const doc = tailEl.ownerDocument || document
-  ensureSemanticTokenStyles(doc)
-  const keywords = getKeywordSet(lang)
-  const l = lang.toLowerCase()
-  const isPython = l === 'py' || l === 'python' || l === 'sh' || l === 'bash' || l === 'yaml'
-  const BT1 = String.fromCodePoint(96)
-  const frag = doc.createDocumentFragment()
-  // When rendering a tail appended after a head, a leading newline separates the
-  // tail from the head's last line. When rendering a full code block (replacing the
-  // entire <code> contents), there is no preceding head, so the leading newline
-  // would create a spurious blank first line — start empty instead.
-  let plainBuf = isFullBlock ? '' : '\n'
-  const emitToken = (tok: string | null, text: string) => {
-    if (!text) return
-    if (!tok) {
-      plainBuf += text
-      return
-    }
-    if (plainBuf) {
-      frag.appendChild(doc.createTextNode(plainBuf))
-      plainBuf = ''
-    }
-    appendToken(doc, frag, tok, text)
-  }
-  const lines = code.split('\n')
-  for (let lineIdx = 0; lineIdx < lines.length; lineIdx += 1) {
-    const line = lines[lineIdx] || ''
-    let i = 0
-    while (i < line.length) {
-      const ch = line[i]
-      const next = line[i + 1]
-      // Line comment
-      if ((isPython && ch === '#') || (!isPython && ch === '/' && next === '/')) {
-        emitToken('comment', line.slice(i))
-        i = line.length
-        continue
-      }
-      // String literal (single, double, backtick, with optional Python prefix f/r/b)
-      const isPrefixedStr =
-        isPython &&
-        (ch === 'f' || ch === 'r' || ch === 'b' || ch === 'F' || ch === 'R') &&
-        (next === '"' || next === "'")
-      if (ch === '"' || ch === "'" || ch === BT1 || isPrefixedStr) {
-        const quote = isPrefixedStr ? next : ch
-        let j = i + (isPrefixedStr ? 2 : 1)
-        while (j < line.length) {
-          const c = line[j]
-          if (c === String.fromCharCode(92)) {
-            j += 2
-            continue
-          }
-          j += 1
-          if (c === quote) break
-        }
-        emitToken('string', line.slice(i, j))
-        i = j
-        continue
-      }
-      // Decorator (@staticmethod, @dataclass)
-      if (ch === '@' && next && /[A-Za-z_]/.test(next)) {
-        let j = i + 1
-        while (j < line.length && /[A-Za-z0-9_.]/.test(line[j])) j += 1
-        emitToken('decorator', line.slice(i, j))
-        i = j
-        continue
-      }
-      // Numeric literal
-      if (/[0-9]/.test(ch) && (i === 0 || !/[A-Za-z0-9_]/.test(line[i - 1]))) {
-        let j = i + 1
-        while (j < line.length && /[0-9a-fA-FxXoObB._eE+-]/.test(line[j])) {
-          const cur = line[j]
-          if ((cur === '+' || cur === '-') && !/[eE]/.test(line[j - 1])) break
-          j += 1
-        }
-        emitToken('number', line.slice(i, j))
-        i = j
-        continue
-      }
-      // Identifier / Keyword / Type / Function call
-      if (/[A-Za-z_]/.test(ch)) {
-        let j = i + 1
-        while (j < line.length && /[A-Za-z0-9_]/.test(line[j])) j += 1
-        const word = line.slice(i, j)
-        const after = line.slice(j).trimStart()
-        if (keywords.has(word)) {
-          emitToken('keyword', word)
-        } else if (after.startsWith('(')) {
-          emitToken('function', word)
-        } else if (/^[A-Z][A-Za-z0-9_]*$/.test(word) && word.length > 1) {
-          emitToken('type', word)
-        } else {
-          emitToken(null, word)
-        }
-        i = j
-        continue
-      }
-      plainBuf += ch
-      i += 1
-    }
-    if (lineIdx < lines.length - 1) plainBuf += '\n'
-  }
-  if (plainBuf) frag.appendChild(doc.createTextNode(plainBuf))
-  tailEl.replaceChildren(frag)
+  tailEl.replaceChildren(renderHighlightedFragment(doc, code, lang, isFullBlock))
 }
 
-export function mirrorSemanticTokenStyles(doc: Document, target: ParentNode): void {
-  ensureSemanticTokenStyles(doc)
-  doc.head?.querySelectorAll('style').forEach((st) => {
-    if (st.textContent?.includes('data-vexel-tok')) {
-      target.appendChild(st.cloneNode(true))
-    }
-  })
+/**
+ * M52: paint a full block through the virtualized view when it is at or
+ * over the threshold (one window of DOM at any offset; exact-copy source
+ * registered on `registerOn`), otherwise paint synchronously. The first
+ * window always paints synchronously so callers hold valid DOM at once;
+ * the service pass (Worker when available) refines from the full cache.
+ */
+export function renderFullCodeBlock(
+  codeEl: HTMLElement,
+  code: string,
+  lang: string,
+  opts: { service?: HighlightServiceLike; registerOn?: Element; lineHeight?: number } = {}
+): VirtualCodeView | null {
+  if (!shouldVirtualize(code)) {
+    renderHighlightedTail(codeEl, code, lang, true)
+    return null
+  }
+  return mountVirtualCodeView(codeEl.parentElement as HTMLElement, codeEl, code, lang, opts)
 }
+
+export { countLines, exactSourceFor }
 
 export function createLightCodeCardElement(
   doc: Document,
@@ -583,7 +81,10 @@ export function createLightCodeCardElement(
   // BUG-31 (M0.3): button labels go through the catalogs (were French).
   copyBtn.textContent = t`Copy`
   copyBtn.addEventListener('click', () => {
-    navigator.clipboard?.writeText(codeText).catch(() => {})
+    // M52: virtualized blocks paint a window — copy reads the registered
+    // exact source so the clipboard always holds the full text.
+    const source = exactSourceFor(wrapper) ?? codeText
+    navigator.clipboard?.writeText(source).catch(() => {})
     copyBtn.textContent = t`Copied`
     window.setTimeout(() => {
       copyBtn.textContent = t`Copy`
@@ -593,8 +94,15 @@ export function createLightCodeCardElement(
 
   const pre = doc.createElement('pre')
   const codeEl = doc.createElement('code')
-  renderHighlightedTail(codeEl, codeText, lang || 'code', true)
   pre.appendChild(codeEl)
+  if (countLines(codeText) >= VIRTUALIZE_LINE_THRESHOLD) {
+    mountVirtualCodeView(pre, codeEl, codeText, lang || 'code', {
+      service: getSharedHighlightService(),
+      registerOn: wrapper,
+    })
+  } else {
+    renderHighlightedTail(codeEl, codeText, lang || 'code', true)
+  }
   wrapper.append(bar, pre)
   return wrapper
 }
