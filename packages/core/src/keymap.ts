@@ -317,6 +317,9 @@ export const DEFAULT_BINDINGS: readonly KeyBinding[] = [
   // Ctrl/Meta single-character layer and away from the M60 navigation set.
   { id: 'thread.copyTurn', combo: 'Alt+Shift+C', when: 'global', remappable: true },
   { id: 'thread.copyContext', combo: 'Alt+Shift+X', when: 'global', remappable: true },
+  // M94 (milestones/M94.md): the prompt history panel trigger rides the
+  // Alt+Shift layer, clear of the M60 navigation set.
+  { id: 'history.open', combo: 'Alt+Shift+H', when: 'global', remappable: true },
   { id: 'help.cheatSheet', combo: 'Alt+/', when: 'global', remappable: true },
   { id: 'palette.close', combo: 'Escape', when: 'palette-open', remappable: false },
   { id: 'palette.next', combo: 'ArrowDown', when: 'palette-open', remappable: false },
