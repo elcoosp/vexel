@@ -41,6 +41,15 @@ node examples/protocol-rpc.mts
   thresholds, one policy pass over a 310-turn thread (detach vs contain vs
   popover opt-out), a 100%-coverage turn index whose search reaches the
   detached head, and the scroll compensation a restore applies.
+- `thread-rail-v2.mts` — the M60 thread model: the stable-id outline over a
+  310-turn thread whose head is virtualized (100% of turns navigable), the
+  collapse decision table, bounded rail search over labels and inferred
+  filenames, and the next/prev prompt/code keyboard walk.
+- `export-v2.mts` — the M61 export pipeline: the three formats over a
+  fixture thread (Markdown front matter + stable headings, self-contained
+  offline HTML with the print stylesheet, versioned JSON), per-turn
+  selection with include/exclude options, the streamed chunk shape, and
+  the M18 redaction pass over the rendered document.
 - `bridge-security.mts` — boot the M0.1-hardened bridge on a random port and
   walk its security gate: unauthenticated `/health`, credential-enforced
   routes (401), Host allowlist (421), origin pinning (403), symlink
