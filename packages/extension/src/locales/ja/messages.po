@@ -33,6 +33,12 @@ msgstr "添付 {0} 件、{1} トークン"
 msgid "{0} features degraded"
 msgstr "{0} 個の機能が縮退中"
 
+#. placeholder {0}: files.length
+#: src/features/multi-file.ts:126
+msgid "{0} files"
+msgstr "{0} 件のファイル"
+
+
 #. placeholder {0}: parts.installs
 #: src/features/palette/view-rows.ts:57
 msgid "{0} installs"
@@ -183,7 +189,7 @@ msgstr "✓ スキル「{0}」を信頼して有効化しました"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ スキル「{removedName}」を削除しました！"
 
-#: src/features/code-save.ts:747
+#: src/features/code-save.ts:770
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "先にファイル拡張子を追加してください（例: .{suggestedExt}）"
 
@@ -207,23 +213,45 @@ msgstr "すべて正常"
 msgid "Already up to date."
 msgstr "すでに最新です。"
 
-#: src/features/apply-patch.ts:219
-#: src/features/apply-patch.ts:235
-#: src/features/apply-patch.ts:242
+#. placeholder {0}: outcome.committed.length
+#: src/features/multi-file.ts:422
+msgid "Applied {0} files"
+msgstr "{0} 件のファイルを適用しました"
+
+
+#: src/features/apply-patch.ts:223
+#: src/features/apply-patch.ts:247
+#: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "適用"
+
+#: src/features/multi-file.ts:301
+msgid "Apply all"
+msgstr "すべて適用"
+
+
+#. placeholder {0}: plan.refusals.map((r) => r.relPath).join(', ')
+#: src/features/multi-file.ts:393
+msgid "Apply all blocked by policy: {0}"
+msgstr "すべて適用はポリシーでブロックされました: {0}"
+
+
+#: src/features/multi-file.ts:302
+msgid "Apply every file of this answer as one atomic batch"
+msgstr "この回答のすべてのファイルを 1 つのアトミックなバッチとして適用"
+
 
 #: src/options.ts:536
 msgid "Apply import"
 msgstr "インポートを適用"
 
-#: src/features/code-save.ts:664
-#: src/features/code-save.ts:720
-#: src/features/code-save.ts:729
+#: src/features/code-save.ts:686
+#: src/features/code-save.ts:742
+#: src/features/code-save.ts:752
 msgid "Apply merged"
 msgstr "マージを適用"
 
-#: src/features/code-save.ts:463
+#: src/features/code-save.ts:466
 msgid "Apply patch"
 msgstr "パッチを適用"
 
@@ -231,7 +259,13 @@ msgstr "パッチを適用"
 msgid "Apply update"
 msgstr "更新を適用"
 
-#: src/features/apply-patch.ts:229
+#. placeholder {0}: plan.writes.length
+#: src/features/multi-file.ts:400
+msgid "Applying {0} files…"
+msgstr "{0} 件のファイルを適用中…"
+
+
+#: src/features/apply-patch.ts:233
 msgid "Applying..."
 msgstr "適用中..."
 
@@ -338,6 +372,18 @@ msgstr "戻る"
 msgid "Back to skills"
 msgstr "スキルに戻る"
 
+#. placeholder {0}: outcome.failed.relPath
+#. placeholder {1}: outcome.undone.length
+#: src/features/multi-file.ts:408
+msgid "Batch failed at {0} — rolled back {1} files"
+msgstr "バッチが {0} で失敗 — {1} 件のファイルをロールバックしました"
+
+
+#: src/features/multi-file.ts:434
+msgid "Batch undone"
+msgstr "バッチを元に戻しました"
+
+
 #: src/features/intake-drop.ts:736
 msgid "Blur"
 msgstr "ぼかし"
@@ -443,7 +489,7 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読書中"
 
-#: src/features/code-save.ts:271
+#: src/features/code-save.ts:274
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
@@ -692,13 +738,19 @@ msgstr "スキルの内容を読み込めませんでした"
 msgid "Debug logging"
 msgstr "デバッグログ"
 
-#: src/features/apply-patch.ts:287
+#: src/features/apply-patch.ts:299
 msgid "Delete/rename operations are preview-only here — the bridge patch pipeline applies them."
 msgstr "削除/名前変更はここではプレビューのみ — ブリッジのパッチパイプラインが適用します。"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "明確なトレードオフとデータフローを備えた実用的でスケーラブルなシステム設計を行います。"
+
+#. placeholder {0}: file.relPath
+#: src/features/multi-file.ts:264
+msgid "Diff preview: {0}"
+msgstr "差分プレビュー: {0}"
+
 
 #: src/options.ts:585
 msgid "Doctor"
@@ -711,6 +763,16 @@ msgstr "リペアデバッグバンドルをダウンロード（メタデータ
 #: src/features/code-repair.ts:1099
 #~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
 #~ msgstr "修復デバッグバンドルをダウンロード（メタデータ + 前後のHTML）"
+
+#: src/features/multi-file.ts:317
+msgid "Download the files of this answer as one zip archive"
+msgstr "この回答のファイルを 1 つの zip アーカイブとしてダウンロード"
+
+
+#: src/features/multi-file.ts:316
+msgid "Download zip"
+msgstr "zip をダウンロード"
+
 
 #: src/features/intake-drop.ts:833
 msgid "Drag a selection on the screenshot first"
@@ -732,6 +794,11 @@ msgstr "ファイル・フォルダ・画像をドロップして添付"
 #: src/features/intake-drop.ts:483
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "ドロップ計画: {acceptedCount} 件を添付、{0} 件をスキップ · {tokens} / {budget} トークン"
+
+#: src/features/multi-file.ts:216
+msgid "Duplicate target"
+msgstr "重複するターゲット"
+
 
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
@@ -767,8 +834,8 @@ msgstr "設定をエクスポート"
 #~ msgid "Exported"
 #~ msgstr "出力完了"
 
-#: src/features/code-save.ts:601
-#: src/features/code-save.ts:789
+#: src/features/code-save.ts:623
+#: src/features/code-save.ts:812
 msgid "Failed to write file"
 msgstr "ファイルの書き込みに失敗しました"
 
@@ -798,7 +865,7 @@ msgstr "{name}（{repo}）を取得中…"
 msgid "file"
 msgstr "ファイル"
 
-#: src/features/code-save.ts:536
+#: src/features/code-save.ts:558
 msgid "File exists — review the diff, then overwrite:"
 msgstr "ファイルが存在します — 差分を確認してから上書きしてください："
 
@@ -833,7 +900,7 @@ msgstr "初回オンボーディング"
 msgid "Fix"
 msgstr "修正"
 
-#: src/features/code-save.ts:352
+#: src/features/code-save.ts:355
 msgid "Folder"
 msgstr "フォルダ"
 
@@ -852,7 +919,7 @@ msgstr "フォルダ未接続 — ポップアップまたはパレットから�
 msgid "Folder permission lost"
 msgstr "フォルダの権限が失われました"
 
-#: src/features/code-save.ts:257
+#: src/features/code-save.ts:260
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -974,7 +1041,7 @@ msgstr "行へ移動"
 msgid "Keep"
 msgstr "保持"
 
-#: src/features/code-save.ts:570
+#: src/features/code-save.ts:592
 msgid "Keep current file"
 msgstr "現在のファイルを保持"
 
@@ -1049,23 +1116,23 @@ msgstr "ローカルフォルダ接続済み"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "データフロー、状態境界、ボトルネックを分かりやすい構造図に整理します。"
 
-#: src/features/code-save.ts:648
+#: src/features/code-save.ts:670
 msgid "Merge"
 msgstr "マージ"
 
-#: src/features/code-save.ts:731
+#: src/features/code-save.ts:754
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "マージに失敗しました — ディスク上のファイルが変更されています。開き直して確認してください"
 
-#: src/features/code-save.ts:665
+#: src/features/code-save.ts:687
 msgid "Merge preview ready"
 msgstr "マージプレビューの準備ができました"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:711
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath} にマージしました ({mergedBytes} B)"
 
-#: src/features/code-save.ts:659
+#: src/features/code-save.ts:681
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "マージ版（ディスク上の編集 + このブロック）:"
 
@@ -1087,6 +1154,11 @@ msgstr "選択を下へ移動"
 msgid "Move the selection up"
 msgstr "選択を上へ移動"
 
+#: src/features/multi-file.ts:123
+msgid "Multi-file answer"
+msgstr "複数ファイルの回答"
+
+
 #: src/features/palette/view.ts:163
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "移動: 矢印キー | 挿入: Enter | 上位フォルダ: 左矢印"
@@ -1099,11 +1171,16 @@ msgstr "移動: 矢印 | 選択: Space | 添付: Enter | パック: Shift+Enter"
 msgid "Never for this file"
 msgstr "このファイルでは今後しない"
 
-#: src/features/code-save.ts:432
+#: src/features/multi-file.ts:170
+msgid "New"
+msgstr "新規"
+
+
+#: src/features/code-save.ts:435
 msgid "new folder"
 msgstr "新規フォルダ"
 
-#: src/features/code-save.ts:434
+#: src/features/code-save.ts:437
 msgid "New folder on save"
 msgstr "保存時に新規フォルダ作成"
 
@@ -1163,6 +1240,11 @@ msgstr "未検証"
 msgid "Nothing attached yet."
 msgstr "添付はまだありません。"
 
+#: src/features/multi-file.ts:460
+msgid "Nothing safe to archive — every path was refused"
+msgstr "アーカイブできる安全なものがありません — すべてのパスが拒否されました"
+
+
 #: src/options.ts:55
 msgid "Notification history"
 msgstr "通知履歴"
@@ -1214,10 +1296,11 @@ msgstr "ブリッジをペアリングするには Vexel のポップアップ�
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "低速な SQL クエリ、複合インデックス、実行計画を最適化します。"
 
-#: src/features/code-save.ts:352
-#: src/features/code-save.ts:565
-#: src/features/code-save.ts:588
-#: src/features/code-save.ts:600
+#: src/features/code-save.ts:355
+#: src/features/code-save.ts:587
+#: src/features/code-save.ts:610
+#: src/features/code-save.ts:622
+#: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "上書き"
 
@@ -1287,9 +1370,9 @@ msgstr "テキストをコンポーザーに復元しました"
 msgid "Pasted inline — attachment removed"
 msgstr "インラインで貼り付けました — 添付は削除されました"
 
-#: src/features/apply-patch.ts:142
-#: src/features/apply-patch.ts:147
-#: src/features/apply-patch.ts:236
+#: src/features/apply-patch.ts:146
+#: src/features/apply-patch.ts:151
+#: src/features/apply-patch.ts:248
 msgid "Patch failed: {relPath}"
 msgstr "パッチ失敗: {relPath}"
 
@@ -1301,12 +1384,12 @@ msgstr "パッチ失敗: {relPath}"
 msgid "Patch hunks"
 msgstr "パッチの hunk"
 
-#: src/features/code-save.ts:471
+#: src/features/code-save.ts:474
 msgid "Patch hunks ready for review"
 msgstr "パッチの hunk を確認できます"
 
 #. placeholder {0}: result.path
-#: src/features/apply-patch.ts:246
+#: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "{0} にパッチを適用しました"
 
@@ -1326,6 +1409,11 @@ msgstr "ピン留め"
 #: src/options.ts:247
 msgid "Pinned by policy"
 msgstr "ポリシーにより固定"
+
+#: src/features/multi-file.ts:218
+msgid "Policy refuses"
+msgstr "ポリシーが拒否"
+
 
 #: src/features/secrets-dialog.ts:100
 msgid "Possible secrets detected"
@@ -1370,6 +1458,11 @@ msgstr "隔離中 — 選択してレビュー"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "隔離中 — レビューするまでこのスキルはプロンプトに注入されません。"
 
+#: src/features/multi-file.ts:332
+msgid "Reading disk state…"
+msgstr "ディスク状態を読み込み中…"
+
+
 #: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "{engineLabel} で再結合・検証済み（{durationMs} ms）"
@@ -1383,7 +1476,7 @@ msgstr "分割ブロックから再結合済み（ネイティブ構文チェッ
 msgid "Recent files cache"
 msgstr "最近のファイルのキャッシュ"
 
-#: src/features/code-save.ts:485
+#: src/features/code-save.ts:507
 msgid "Recent:"
 msgstr "最近:"
 
@@ -1489,12 +1582,12 @@ msgstr "無視ルールを尊重"
 msgid "Retry"
 msgstr "再試行"
 
-#: src/features/code-save.ts:699
-#: src/features/code-save.ts:819
+#: src/features/code-save.ts:721
+#: src/features/code-save.ts:842
 msgid "Reverted {relPath}"
 msgstr "{relPath} を元に戻しました"
 
-#: src/features/code-save.ts:464
+#: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
 msgstr "このパッチを hunk 単位で確認して適用する"
 
@@ -1519,13 +1612,13 @@ msgstr "接続とストレージのチェックを実行 — 見つかった問�
 msgid "Sandbox composer — try a slash skill here"
 msgstr "サンドボックス コンポーザ — スラッシュスキルを試す"
 
-#: src/features/code-save.ts:267
-#: src/features/code-save.ts:767
-#: src/features/code-save.ts:784
+#: src/features/code-save.ts:270
+#: src/features/code-save.ts:790
+#: src/features/code-save.ts:807
 msgid "Save"
 msgstr "保存"
 
-#: src/features/code-save.ts:149
+#: src/features/code-save.ts:150
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge 経由でコードブロックをローカルに保存"
 
@@ -1536,14 +1629,14 @@ msgstr "コードをファイルに保存"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
-#: src/features/apply-patch.ts:137
-#: src/features/code-save.ts:590
-#: src/features/code-save.ts:722
-#: src/features/code-save.ts:769
+#: src/features/apply-patch.ts:141
+#: src/features/code-save.ts:612
+#: src/features/code-save.ts:745
+#: src/features/code-save.ts:792
 msgid "Save denied by the workspace policy: {0}"
 msgstr "ワークスペースのポリシーにより保存が拒否されました: {0}"
 
-#: src/features/code-save.ts:155
+#: src/features/code-save.ts:156
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "ファイルに保存"
@@ -1558,12 +1651,12 @@ msgstr "保存しました"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:582
-#: src/features/code-save.ts:810
+#: src/features/code-save.ts:604
+#: src/features/code-save.ts:833
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} を保存しました（{remoteBytes} B）"
 
-#: src/features/code-save.ts:521
+#: src/features/code-save.ts:543
 msgid "Saved ✓"
 msgstr "保存完了 ✓"
 
@@ -1572,15 +1665,15 @@ msgstr "保存完了 ✓"
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:609
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:631
+#: src/features/code-save.ts:821
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "ローカルに保存しました: {relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:575
-#: src/features/code-save.ts:669
-#: src/features/code-save.ts:753
-#: src/features/code-save.ts:755
+#: src/features/code-save.ts:597
+#: src/features/code-save.ts:691
+#: src/features/code-save.ts:776
+#: src/features/code-save.ts:778
 msgid "Saving..."
 msgstr "保存中..."
 
@@ -1721,6 +1814,13 @@ msgstr "スキップ"
 msgid "Skip turn navigation"
 msgstr "ターン移動をスキップ"
 
+#. placeholder {0}: zip.refused.length
+#. placeholder {1}: zip.refused .map((r) => r.relPath) .join(', ')
+#: src/features/multi-file.ts:465
+msgid "Skipped {0} unsafe path(s): {1}"
+msgstr "安全でないパス {0} 件をスキップ: {1}"
+
+
 #: src/features/paste-chip.ts:173
 msgid "Smart paste attachment"
 msgstr "スマート貼り付けの添付"
@@ -1764,6 +1864,11 @@ msgstr "ストレージを利用できません — 何も消去されていま�
 #: src/doctor/surface.ts:134
 msgid "Storage usage healthy"
 msgstr "ストレージ使用量は正常"
+
+#: src/features/multi-file.ts:217
+msgid "Suspicious path"
+msgstr "疑わしいパス"
+
 
 #: src/features/palette/view-rows.ts:264
 msgid "Switch folder"
@@ -1875,16 +1980,26 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "{failedPath} を読み込めませんでした"
 
-#: src/features/code-save.ts:694
-#: src/features/code-save.ts:815
+#: src/features/code-save.ts:716
+#: src/features/code-save.ts:838
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "元に戻す"
 
-#: src/features/code-save.ts:703
-#: src/features/code-save.ts:823
+#: src/features/multi-file.ts:428
+msgid "Undo all"
+msgstr "すべて元に戻す"
+
+
+#: src/features/code-save.ts:725
+#: src/features/code-save.ts:846
 msgid "Undo failed"
 msgstr "元に戻せませんでした"
+
+#: src/features/multi-file.ts:435
+msgid "Undo failed for some files"
+msgstr "一部のファイルを元に戻せませんでした"
+
 
 #: src/features/palette/view-rows.ts:83
 msgid "Uninstall skill"
@@ -1969,3 +2084,14 @@ msgstr "ペアリングコードが正しくありません — ブリッジの�
 #: src/popup.ts:244
 msgid "Zero-Server Mode Ready"
 msgstr "ゼロサーバーモード準備完了"
+
+#. placeholder {0}: zip.entries.length
+#: src/features/multi-file.ts:480
+msgid "Zip downloaded ({0} files)"
+msgstr "zip をダウンロードしました（{0} 件のファイル）"
+
+
+#. placeholder {0}: findingsSummary(findings)
+#: src/features/multi-file.ts:454
+msgid "Zip may contain secrets: {0}"
+msgstr "zip にシークレットが含まれている可能性があります: {0}"
