@@ -56,6 +56,15 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Until changed or removed; the map caps at 24 languages
       userControl: '"Clear all Vexel data" or removing the extension'
+    - key: vexel:settings-profiles:v1
+      purpose: >-
+        M63 settings profiles: your named setting profiles (Work/Personal —
+        schema-validated settings leaves) and the per-site override pointers
+        (origin pattern to profile id). No prompts, answers, tokens or file
+        contents
+      location: chrome.storage.local (extension origin)
+      retention: Until changed or removed; the list caps at 16 profiles
+      userControl: 'Options page profiles section, or "Clear all Vexel data"'
     - key: vexel:skill-index:v1
       purpose: >-
         M24 palette cache: the last metadata index of your locally installed
