@@ -88,6 +88,18 @@ export interface VexelSettings {
      */
     aggressiveness: 'conservative' | 'balanced' | 'aggressive'
   }
+  /**
+   * M94 (milestones/M94.md): the opt-in prompt history. "Opt-in default
+   * off" is the acceptance criterion — nothing is captured until this flag
+   * is explicitly true; retention is the inventory's TTL row.
+   */
+  history: {
+    enabled: boolean
+    /** Days a prompt that is not a favorite stays in history (1..365). */
+    retentionDays: number
+    /** Maximum stored prompts (50..1000); favorites are kept first. */
+    maxEntries: number
+  }
   privacy: {
     threadCacheOptIn: boolean
     threadCacheTtlDays: number
@@ -140,6 +152,8 @@ export interface VexelSettings {
     copyTurn: string
     /** M62: copy the current turn as a prompt-ready context block. */
     copyContext: string
+    /** M94: open the prompt history panel. */
+    historyOpen: string
   }
   advanced: {
     debugLogging: boolean
@@ -199,6 +213,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   context: { honorIgnore: true, tokenBudget: 60000, warnPercent: 80, calibrationPercent: 100 },
   repair: { enabled: true, autoFormat: true },
   virtualization: { enabled: true, keepRecentTurns: 8, aggressiveness: 'balanced' },
+  history: { enabled: false, retentionDays: 30, maxEntries: 500 },
   privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
   secrets: { scanMode: 'warn' },
   features: {
@@ -231,6 +246,10 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     // shortcuts" scope task) — registry defaults mirrored in the keymap.
     copyTurn: 'Alt+Shift+C',
     copyContext: 'Alt+Shift+X',
+    // M94 (milestones/M94.md): the prompt history panel trigger. Alt+Shift
+    // keeps it in the M62 modifier layer, clear of the browser-reserved
+    // Ctrl/Meta single-character layer and the M60 navigation set.
+    historyOpen: 'Alt+Shift+H',
   },
   advanced: { debugLogging: false },
 }
@@ -242,6 +261,7 @@ const SECTION_ORDER: SettingsSection[] = [
   'context',
   'repair',
   'virtualization',
+  'history',
   'privacy',
   'secrets',
   'features',
@@ -398,6 +418,15 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     stability: 'stable',
   },
   {
+    path: 'shortcuts.historyOpen',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Alt+Shift+H',
+    description: 'Shortcut that opens the prompt history panel (M94).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
     path: 'context.honorIgnore',
     section: 'context',
     kind: 'boolean',
@@ -495,6 +524,39 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     kind: 'boolean',
     default: false,
     description: 'Cache the last prompt+answer per thread on this device (SEC-14: opt-in).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'history.enabled',
+    section: 'history',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Store the prompts you send on this device, encrypted at rest, so they can be searched, re-run and converted to skills (M94: opt-in, default off).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'history.retentionDays',
+    section: 'history',
+    kind: 'number',
+    default: 30,
+    min: 1,
+    max: 365,
+    description:
+      'Days a prompt that is not a favorite stays in the local history before expiry (M94 retention).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'history.maxEntries',
+    section: 'history',
+    kind: 'number',
+    default: 500,
+    min: 50,
+    max: 1000,
+    description: 'Maximum stored prompts; favorites are kept first when the cap applies (M94).',
     since: '0.4.0',
     stability: 'stable',
   },
