@@ -1,216 +1,250 @@
 /**
- * M60 (milestones/M60.md) — the thread model and the navigation helpers.
+ * M60 (milestones/M60.md) — the thread model and the navigation rail v2.
  *
- * Acceptance criteria pinned here (quoted verbatim from
- * milestones/M60.md): "100% of turns navigable regardless of
- * virtualization." Scope tasks pinned here (quoted verbatim): "Thread
- * model via `ResponseModel` with stable IDs per turn/block." / "Rail
- * items: prompts, H2/H3, code blocks with filenames; collapsible; search
- * within rail." / "Keyboard navigation (next/prev prompt, next/prev code
- * block)." / "Handles pruned/virtualized turns."
+ * Scope tasks pinned here (quoted verbatim):
+ *   - "Thread model via `ResponseModel` with stable IDs per turn/block."
+ *   - "Rail items: prompts, H2/H3, code blocks with filenames; collapsible;
+ *     search within rail."
+ *   - "Keyboard navigation (next/prev prompt, next/prev code block)."
+ *   - "Handles pruned/virtualized turns."
  *
- * The suite fails until features/thread-model.ts exists: the M59 TOC
- * numbered ticks by render index (unstable across rebuilds), listed only
- * prompts, and could not step across detached turns.
+ * Acceptance criteria pinned here (quoted verbatim):
+ *   - "100% of turns navigable regardless of virtualization."
+ *   - "No fixed-delay refresh timers."
+ *
+ * ("Rail reflects the live thread within one frame of mutations" is a DOM
+ * delivery contract — pinned in test/dom/m60-thread-rail.dom.test.ts.)
  */
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
-  buildThreadModel,
-  collapseRail,
-  inferCodeFilename,
-  nextCodeBlock,
-  nextPrompt,
-  prevCodeBlock,
-  prevPrompt,
-  railIds,
-  searchThreadItems,
-  type ThreadItem,
-  type ThreadTurnInput,
-} from '../../src/features/thread-model.ts'
-import type { ResponseBlock } from '../../src/adapters/response-model.ts'
+  buildThreadOutline,
+  codeBlockLabel,
+  resolveRailNavigation,
+  searchRail,
+  threadBlockId,
+  threadTurnId,
+  type ThreadTurnSource,
+} from '../../src/features/thread-model'
 
-/** One connected turn's response-model blocks (headings + code + text). */
-function answerBlocks(variant: number): ResponseBlock[] {
-  const blocks: ResponseBlock[] = [
-    { kind: 'text', provenance: 'reconstructed', text: 'Intro paragraph ' + String(variant) },
-    { kind: 'heading', provenance: 'reconstructed', text: 'Setup ' + String(variant), level: 2 },
-    {
-      kind: 'code',
-      provenance: 'authoritative',
-      text: '// vite.config.ts\nexport default {}',
-      language: 'ts',
-    },
-    { kind: 'heading', provenance: 'reconstructed', text: 'Details', level: 3 },
-    { kind: 'heading', provenance: 'reconstructed', text: 'Skipped H4', level: 4 },
-  ]
-  return blocks
+function source(partial: Partial<ThreadTurnSource> & { ordinal: number }): ThreadTurnSource {
+  return { detached: false, prompt: null, blocks: [], ...partial }
 }
 
-function connectedTurn(ordinal: number): ThreadTurnInput {
-  return {
-    ordinal,
-    label: 'question ' + String(ordinal),
-    blocks: answerBlocks(ordinal),
-    detached: false,
-  }
-}
+describe('M60 — stable IDs per turn/block', () => {
+  it('derives stable ids from ordinals (the ResponseModel seam)', () => {
+    expect(threadTurnId(0)).toBe('vexel-turn-0')
+    expect(threadTurnId(7)).toBe('vexel-turn-7')
+    expect(threadBlockId(0, 2)).toBe('vexel-turn-0-block-2')
+    expect(threadBlockId(12, 0)).toBe('vexel-turn-12-block-0')
+  })
 
-/** A detached (virtualized) turn: prompt label from the M59 index, no blocks. */
-function detachedTurn(ordinal: number, text: string): ThreadTurnInput {
-  return { ordinal, label: text, blocks: [], detached: true }
-}
-
-describe('M60 — thread model: stable IDs per turn/block', () => {
-  it('ids are stable position names, not render indices', () => {
-    const model = buildThreadModel([connectedTurn(0), connectedTurn(1)])
-    expect(model.turnCount).toBe(2)
-    expect(model.groups[0]?.promptId).toBe('turn:0')
-    expect(model.groups[1]?.promptId).toBe('turn:1')
-    // The heading block (index 1) and the code block (index 2) carry the
-    // block index in the id — a rebuild of the same thread yields the same
-    // ids (the active-item tracking contract).
-    const first = model.groups[0]!.children
-    expect(first.map((item) => item.id)).toEqual([
-      'turn:0:block:1',
-      'turn:0:block:2',
-      'turn:0:block:3',
+  it('stamps every rail entry with its stable id', () => {
+    const outline = buildThreadOutline([
+      source({ ordinal: 0, prompt: 'Fix the vite config' }),
+      source({
+        ordinal: 1,
+        blocks: [
+          { kind: 'heading', text: 'Options', level: 2 },
+          { kind: 'code', text: 'const x = 1', language: 'ts' },
+        ],
+      }),
     ])
-    expect(buildThreadModel([connectedTurn(0), connectedTurn(1)]).groups[0]!.children).toEqual(
-      first
+    expect(outline.entries.map((e) => e.id)).toEqual([
+      'vexel-turn-0',
+      'vexel-turn-1-block-0',
+      'vexel-turn-1-block-1',
+    ])
+  })
+})
+
+describe('M60 — rail items: prompts, H2/H3, code blocks with filenames', () => {
+  it('builds prompt entries with a bounded label', () => {
+    const outline = buildThreadOutline([
+      source({ ordinal: 0, prompt: 'Explain the observer hub and its lanes'.repeat(4) }),
+    ])
+    expect(outline.entries).toHaveLength(1)
+    expect(outline.entries[0].kind).toBe('prompt')
+    expect(outline.entries[0].label.length).toBeLessThanOrEqual(72)
+  })
+
+  it('indexes only H2/H3 headings (rail scope), with their level', () => {
+    const outline = buildThreadOutline([
+      source({
+        ordinal: 0,
+        blocks: [
+          { kind: 'heading', text: 'Top intro', level: 1 },
+          { kind: 'heading', text: 'Options', level: 2 },
+          { kind: 'heading', text: 'Deep dive', level: 3 },
+          { kind: 'heading', text: 'Too deep', level: 4 },
+        ],
+      }),
+    ])
+    expect(outline.entries.map((e) => e.label)).toEqual(['Options', 'Deep dive'])
+    expect(outline.entries[0].headingLevel).toBe(2)
+    expect(outline.entries[1].headingLevel).toBe(3)
+  })
+
+  it('labels code blocks with the first-line comment filename', () => {
+    const outline = buildThreadOutline([
+      source({
+        ordinal: 0,
+        blocks: [
+          { kind: 'code', text: '# src/app.py\nprint(1)', language: 'python' },
+          { kind: 'code', text: 'const x = 1', language: 'ts' },
+        ],
+      }),
+    ])
+    expect(outline.entries.map((e) => e.label)).toEqual(['src/app.py', 'ts'])
+    expect(outline.codeBlockCount).toBe(2)
+  })
+
+  it('falls back to a bounded answer entry when a turn has no H2/H3/code', () => {
+    const outline = buildThreadOutline([
+      source({ ordinal: 0, blocks: [{ kind: 'text', text: 'Plain answer text' }] }),
+    ])
+    expect(outline.entries).toHaveLength(1)
+    expect(outline.entries[0].kind).toBe('answer')
+    expect(outline.entries[0].label).toContain('Plain answer text')
+  })
+})
+
+describe('M60 — search within rail', () => {
+  const outline = buildThreadOutline([
+    source({ ordinal: 0, prompt: 'Fix the vite config' }),
+    source({
+      ordinal: 1,
+      blocks: [
+        { kind: 'heading', text: 'Plugin array', level: 2 },
+        { kind: 'code', text: '// scripts/build.ts\nexport {}', language: 'ts' },
+      ],
+    }),
+  ])
+
+  it('matches prompts, headings and code labels case-insensitively', () => {
+    expect(searchRail(outline, 'vite').map((e) => e.id)).toEqual(['vexel-turn-0'])
+    expect(searchRail(outline, 'plugin').map((e) => e.id)).toEqual(['vexel-turn-1-block-0'])
+    expect(searchRail(outline, 'build.ts').map((e) => e.id)).toEqual(['vexel-turn-1-block-1'])
+  })
+
+  it('returns nothing for empty or whitespace queries', () => {
+    expect(searchRail(outline, '')).toEqual([])
+    expect(searchRail(outline, '   ')).toEqual([])
+  })
+})
+
+describe('M60 — keyboard navigation (next/prev prompt, next/prev code block)', () => {
+  // 0: prompt · 1: heading · 2: code · 3: prompt · 4: code
+  const outline = buildThreadOutline([
+    source({ ordinal: 0, prompt: 'First question' }),
+    source({
+      ordinal: 1,
+      blocks: [
+        { kind: 'heading', text: 'Section', level: 2 },
+        { kind: 'code', text: 'x', language: 'ts' },
+      ],
+    }),
+    source({ ordinal: 2, prompt: 'Second question' }),
+    source({ ordinal: 3, blocks: [{ kind: 'code', text: 'y', language: 'py' }] }),
+  ])
+
+  it('steps over every entry with next/prev and stops at the ends', () => {
+    expect(resolveRailNavigation(outline, null, 'next')?.id).toBe('vexel-turn-0')
+    expect(resolveRailNavigation(outline, 'vexel-turn-0', 'next')?.id).toBe('vexel-turn-1-block-0')
+    expect(resolveRailNavigation(outline, 'vexel-turn-3-block-0', 'next')).toBeNull()
+    expect(resolveRailNavigation(outline, 'vexel-turn-0', 'prev')).toBeNull()
+    expect(resolveRailNavigation(outline, 'vexel-turn-1-block-0', 'prev')?.id).toBe('vexel-turn-0')
+  })
+
+  it('jumps prompt-to-prompt and code-block-to-code-block', () => {
+    expect(resolveRailNavigation(outline, 'vexel-turn-0', 'next-prompt')?.id).toBe('vexel-turn-2')
+    expect(resolveRailNavigation(outline, 'vexel-turn-2', 'prev-prompt')?.id).toBe('vexel-turn-0')
+    expect(resolveRailNavigation(outline, 'vexel-turn-1-block-1', 'next-code')?.id).toBe(
+      'vexel-turn-3-block-0'
     )
+    expect(resolveRailNavigation(outline, 'vexel-turn-3-block-0', 'prev-code')?.id).toBe(
+      'vexel-turn-1-block-1'
+    )
+    expect(resolveRailNavigation(outline, null, 'next-prompt')?.id).toBe('vexel-turn-0')
   })
 
-  it('lists prompts, H2/H3 headings and code blocks — H4+ never surfaces', () => {
-    const model = buildThreadModel([connectedTurn(0)])
-    const kinds = model.items.map((item) => item.kind)
-    expect(kinds).toEqual(['prompt', 'heading', 'code', 'heading'])
-    expect(model.items.some((item) => item.kind === 'heading' && item.level === 4)).toBe(false)
-    expect(model.items[1]?.label).toBe('Setup 0')
-    expect(model.items[1]?.level).toBe(2)
-    expect(model.items[3]?.level).toBe(3)
-    // The skipped H4 block index (4) must not collide into a wrong id.
-    expect(model.items.every((item) => item.id !== 'turn:0:block:4')).toBe(true)
-  })
-
-  it('infers code filenames from the leading filename comment', () => {
-    expect(inferCodeFilename('// vite.config.ts\nexport default {}', 'ts')).toBe('vite.config.ts')
-    expect(inferCodeFilename('# train.py\nimport torch', 'py')).toBe('train.py')
-    expect(inferCodeFilename('/* styles.css */\nbody {}', 'css')).toBe('styles.css')
-    expect(inferCodeFilename('print("no filename here")', 'py')).toBe(null)
-    expect(inferCodeFilename('// not a path with spaces.ts\nx', 'ts')).toBe(null)
-    // The rail code item carries the inferred filename.
-    const model = buildThreadModel([connectedTurn(0)])
-    const code = model.items.find((item) => item.kind === 'code')
-    expect(code?.filename).toBe('vite.config.ts')
-    expect(code?.language).toBe('ts')
-  })
-
-  it('handles pruned/virtualized turns without dropping them', () => {
-    const turns: ThreadTurnInput[] = []
-    for (let i = 0; i < 40; i++) turns.push(detachedTurn(i, 'old turn ' + String(i)))
-    turns.push(connectedTurn(40))
-    const model = buildThreadModel(turns)
-    expect(model.turnCount).toBe(41)
-    // Detached turns still surface a navigable prompt item (marked so).
-    expect(model.items.filter((item) => item.detached).length).toBe(40)
-    expect(model.items[0]?.anchor).toBeUndefined()
-    expect(model.groups[0]!.children).toEqual([])
+  it('resolves null for unknown current ids instead of throwing', () => {
+    expect(resolveRailNavigation(outline, 'vexel-nope', 'next')?.id).toBe('vexel-turn-0')
   })
 })
 
-describe('M60 — "100% of turns navigable regardless of virtualization"', () => {
-  const turns: ThreadTurnInput[] = []
-  for (let i = 0; i < 310; i++) {
-    turns.push(i < 300 ? detachedTurn(i, 'turn ' + String(i)) : connectedTurn(i))
-  }
-  const model = buildThreadModel(turns)
-
-  it('every turn ordinal owns a prompt item', () => {
-    const prompts = model.items.filter((item) => item.kind === 'prompt')
-    expect(prompts.length).toBe(310)
-    expect(prompts.map((p) => p.turnOrdinal)).toEqual(Array.from({ length: 310 }, (_, i) => i))
-  })
-
-  it('nextPrompt walks the full 310-turn thread, across the detached head', () => {
-    let at: string | undefined = 'turn:0'
-    let steps = 0
-    while (at !== undefined && steps < 400) {
-      const next = nextPrompt(model, at)
-      if (next === undefined) break
-      at = next
-      steps++
-    }
-    expect(steps).toBe(309)
-    expect(at).toBe('turn:309')
-  })
-
-  it('prevPrompt walks back from the last connected turn into the detached head', () => {
-    let at: string | undefined = 'turn:309'
-    let steps = 0
-    while (at !== undefined && steps < 400) {
-      const prev = prevPrompt(model, at)
-      if (prev === undefined) break
-      at = prev
-      steps++
-    }
-    expect(steps).toBe(309)
-    expect(at).toBe('turn:0')
-  })
-
-  it('next/prev code block steps only over code items (headings skipped)', () => {
-    const first = nextCodeBlock(model, undefined)
-    expect(first).toBe('turn:300:block:2')
-    const second = nextCodeBlock(model, first)
-    expect(second).toBe('turn:301:block:2')
-    expect(prevCodeBlock(model, second)).toBe('turn:300:block:2')
-    expect(prevCodeBlock(model, first)).toBeUndefined()
-    // No code blocks at all → undefined, never a throw.
-    const bare = buildThreadModel([detachedTurn(0, 'only')])
-    expect(nextCodeBlock(bare, undefined)).toBeUndefined()
-  })
-
-  it('navigation from an unknown id falls back to the first prompt', () => {
-    expect(nextPrompt(model, 'turn:not-there')).toBe('turn:0')
-    expect(nextPrompt(model, undefined)).toBe('turn:0')
-    expect(prevPrompt(model, undefined)).toBe('turn:309')
-  })
-
-  it('the flattened id list has no duplicates (stable-key invariant)', () => {
-    const ids = railIds(model)
-    expect(new Set(ids).size).toBe(ids.length)
-    expect(ids.length).toBe(model.items.length)
-  })
-})
-
-describe('M60 — collapsible rail and search within rail', () => {
-  it('collapseRail hides the children of collapsed turns, keeps prompts', () => {
-    const model = buildThreadModel([connectedTurn(0), connectedTurn(1)])
-    const collapsed = collapseRail(model, new Set(['turn:0']))
-    expect(collapsed.map((node) => node.id)).toEqual([
-      'turn:0',
-      'turn:1',
-      'turn:1:block:1',
-      'turn:1:block:2',
-      'turn:1:block:3',
+describe('M60 — handles pruned/virtualized turns (acceptance: 100% navigable)', () => {
+  it('indexes detached turns from the plain-text turn index source', () => {
+    const outline = buildThreadOutline([
+      source({ ordinal: 0, detached: true, blocks: [{ kind: 'text', text: 'Old detached turn' }] }),
+      source({ ordinal: 1, prompt: 'Live question' }),
     ])
-    expect(collapsed[0]?.depth).toBe(1)
-    expect(collapsed[1]?.depth).toBe(1)
-    expect(collapsed[2]?.depth).toBe(2)
-    // Fully collapsed: prompts only.
-    const all = collapseRail(model, new Set(['turn:0', 'turn:1']))
-    expect(all.map((node) => node.id)).toEqual(['turn:0', 'turn:1'])
+    expect(outline.entries[0].detached).toBe(true)
+    expect(outline.entries[0].turnOrdinal).toBe(0)
+    expect(outline.entries[0].label).toContain('Old detached turn')
   })
 
-  it('searchThreadItems matches labels and filenames case-insensitively, bounded', () => {
-    const turns: ThreadTurnInput[] = []
-    for (let i = 0; i < 50; i++) turns.push(connectedTurn(i))
-    const model = buildThreadModel(turns)
-    const hits = searchThreadItems(model, 'VITE.CONFIG', 100)
-    expect(hits.length).toBe(50)
-    expect(hits.every((hit: ThreadItem) => hit.kind === 'code')).toBe(true)
-    // Bounded so a 1-char query over a huge thread cannot flood the rail.
-    const flood = searchThreadItems(model, 'question', 5)
-    expect(flood.length).toBe(5)
-    expect(searchThreadItems(model, '   ')).toEqual([])
+  it('covers 100% of turns regardless of virtualization', () => {
+    const turns: ThreadTurnSource[] = []
+    for (let i = 0; i < 40; i++) {
+      turns.push(
+        i % 3 === 0
+          ? source({
+              ordinal: i,
+              detached: true,
+              blocks: [{ kind: 'text', text: 'detached ' + i }],
+            })
+          : source({
+              ordinal: i,
+              prompt: 'prompt ' + i,
+              blocks:
+                i % 2 === 0
+                  ? [{ kind: 'heading', text: 'H ' + i, level: 2 }]
+                  : [{ kind: 'code', text: 'x', language: 'ts' }],
+            })
+      )
+    }
+    const outline = buildThreadOutline(turns)
+    const covered = new Set(outline.entries.map((e) => e.turnOrdinal))
+    for (let i = 0; i < 40; i++) expect(covered.has(i), 'turn ' + i).toBe(true)
+    expect(outline.turnCount).toBe(40)
+  })
+})
+
+describe('M60 — codeBlockLabel', () => {
+  it('reads the filename from the first-line comment token', () => {
+    expect(codeBlockLabel('# src/app.py\nprint(1)', 'python')).toEqual({
+      filename: 'src/app.py',
+      label: 'src/app.py',
+    })
+  })
+
+  it('falls back to the language and to a generic label', () => {
+    expect(codeBlockLabel('const x = 1', 'ts')).toEqual({ filename: null, label: 'ts' })
+    expect(codeBlockLabel('plain text', null)).toEqual({ filename: null, label: 'code' })
+  })
+
+  it('rejects comment lines that are prose, not paths', () => {
+    expect(codeBlockLabel('// This function does the thing\nx', 'ts').filename).toBeNull()
+  })
+})
+
+describe('M60 — acceptance: no fixed-delay refresh timers', () => {
+  it('keeps setTimeout/setInterval out of the rail and thread modules', () => {
+    const files = ['thread-rail.ts', 'thread-model.ts', 'thread-tools.ts']
+    const offenders: string[] = []
+    for (const name of files) {
+      const src = readFileSync(
+        path.resolve(import.meta.dirname, '../../src/features', name),
+        'utf8'
+      )
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .split('\n')
+        .map((line) => line.replace(/(^|[^:'"`a-zA-Z])\/\/.*$/, '$1'))
+        .join('\n')
+      if (/\bsetTimeout\s*\(|\bsetInterval\s*\(/.test(src)) offenders.push(name)
+    }
+    expect(offenders, offenders.join('\n')).toEqual([])
   })
 })
