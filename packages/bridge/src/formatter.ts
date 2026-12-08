@@ -21,6 +21,13 @@ export interface FormatResult {
   status: FormatStatus
   formatted: string
   engine: string
+  /**
+   * M58 (milestones/M58.md acceptance criterion): "Missing tool yields a
+   * helpful install hint, not an error." Set on `status: 'unavailable'`
+   * with the first candidate engine's install command, so callers render
+   * guidance instead of a dead end.
+   */
+  installHint?: string
   diagnostic?: FormatDiagnostic
   diagnostics?: FormatDiagnostic[]
 }
@@ -148,6 +155,49 @@ export const LANG_TO_EXT: Record<string, string> = {
   rb: 'rb',
   ruby: 'rb',
   dart: 'dart',
+  // M58 (milestones/M58.md): the expanded language set maps fence tags to
+  // resolving extensions even where no native formatter exists — the
+  // capability matrix and the format.code route both answer with the
+  // fallback hint instead of an unmapped-language error.
+  clojure: 'clj',
+  clj: 'clj',
+  cljs: 'clj',
+  elixir: 'ex',
+  ex: 'ex',
+  exs: 'exs',
+  haskell: 'hs',
+  hs: 'hs',
+  ini: 'ini',
+  cfg: 'ini',
+  conf: 'ini',
+  properties: 'ini',
+  julia: 'jl',
+  jl: 'jl',
+  scala: 'scala',
+  sc: 'scala',
+  makefile: 'makefile',
+  make: 'makefile',
+  mk: 'makefile',
+  ocaml: 'ml',
+  ml: 'ml',
+  mli: 'mli',
+  fsharp: 'fs',
+  fs: 'fs',
+  perl: 'pl',
+  pl: 'pl',
+  pm: 'pm',
+  powershell: 'ps1',
+  ps1: 'ps1',
+  ps: 'ps1',
+  pwsh: 'ps1',
+  solidity: 'sol',
+  sol: 'sol',
+  xml: 'xml',
+  xhtml: 'xml',
+  xsd: 'xml',
+  r: 'r',
+  dockerfile: 'dockerfile',
+  docker: 'dockerfile',
 }
 
 const FORMATTER_SPECS_BY_EXT: Record<string, FormatterSpec[]> = {
@@ -268,6 +318,23 @@ const FORMATTER_SPECS_BY_EXT: Record<string, FormatterSpec[]> = {
       args: (filename) => ['--assume-filename=' + filename],
     },
   ],
+  // M58 (milestones/M58.md scope task 1): native chains for the expanded
+  // language set — every engine here ships a pin-able binary (the CI
+  // strict-formatter job installs ormolu/elm-format/cljstyle from pinned
+  // releases and xmllint/perltidy from the distro, see
+  // .github/workflows/ci.yml).
+  xml: [{ engine: 'xmllint', binName: 'xmllint', args: () => ['--format', '-'] }],
+  hs: [
+    {
+      engine: 'ormolu',
+      binName: 'ormolu',
+      args: (filename) => ['--stdin-input-file', filename],
+    },
+  ],
+  elm: [{ engine: 'elm-format', binName: 'elm-format', args: () => ['--stdin', '--yes'] }],
+  clj: [{ engine: 'cljstyle', binName: 'cljstyle', args: () => ['pipe'] }],
+  pl: [{ engine: 'perltidy', binName: 'perltidy', args: () => ['-se'] }],
+  pm: [{ engine: 'perltidy', binName: 'perltidy', args: () => ['-se'] }],
 }
 
 interface BinaryCacheEntry {
@@ -412,6 +479,137 @@ export function getCandidateSpecs(ext: string, mode?: 'format' | 'fix'): Formatt
   }
   if (mode === undefined) return specs
   return specs.filter((spec) => (spec.mode ?? 'format') === mode)
+}
+
+// ---------------------------------------------------------------------------
+// M58 — install hints and the formatter coverage registry. "Missing tool
+// yields a helpful install hint, not an error" (milestones/M58.md): every
+// engine a spec names resolves to a human install command, and the chain
+// attaches the first candidate's hint to the `unavailable` result. The
+// coverage rows mirror the highlight registry's languageCoverageMatrix()
+// and feed the generated capability matrix (docs/languages.md).
+// ---------------------------------------------------------------------------
+
+/**
+ * Install commands per engine. The completeness contract (every engine in
+ * a spec row has an entry) is pinned by
+ * packages/bridge/test/formatter-m58.unit.test.ts.
+ */
+export const INSTALL_HINTS: Record<string, string> = {
+  alejandra:
+    'Install alejandra: download a pinned release from github.com/kamadorueda/alejandra/releases',
+  biome: 'Install biome: npm install -g @biomejs/biome',
+  'clang-format': 'Install clang-format: apt install clang-format (or brew install clang-format)',
+  cljstyle:
+    'Install cljstyle: download a pinned release from github.com/greglook/cljstyle/releases',
+  dart: 'Install dart: https://dart.dev/get-dart',
+  'elm-format':
+    'Install elm-format: download a pinned release from github.com/avh4/elm-format/releases',
+  'google-java-format': 'Install google-java-format: npm install -g google-java-format',
+  gofmt: 'Install gofmt: install Go from https://golang.org/dl',
+  ktfmt: 'Install ktfmt: https://github.com/facebookincubator/ktfmt',
+  mago: 'Install mago: download a pinned release from github.com/carbon-php/mago/releases',
+  nixfmt: 'Install nixfmt: nix-env -iA nixpkgs.nixfmt-rfc-style',
+  oxfmt: 'Install oxfmt: npm install -g oxfmt',
+  pg_format: 'Install pg_format: apt install postgresql-contrib (pgFormatter)',
+  'php-cs-fixer':
+    'Install php-cs-fixer: download a pinned release from github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases',
+  'pretty-php': 'Install pretty-php: npm install -g pretty-php',
+  perltidy: 'Install perltidy: apt install perltidy (or brew install perltidy)',
+  rubocop: 'Install rubocop: gem install rubocop',
+  rubyfmt:
+    'Install rubyfmt: download a pinned release from github.com/fables-tales/rubyfmt/releases',
+  ruff: 'Install ruff: pip install ruff',
+  rustfmt: 'Install rustfmt: rustup component add rustfmt',
+  shfmt: 'Install shfmt: go install mvdan.cc/sh/v3/cmd/shfmt@latest',
+  sleek: 'Install sleek: go install github.com/karriere-at/sleek@latest',
+  sqruff: 'Install sqruff: pip install sqruff',
+  standardrb: 'Install standardrb: gem install standard',
+  stylua: 'Install stylua: download a pinned release from github.com/JohnnyMorganz/StyLua/releases',
+  'swift-format': 'Install swift-format: https://github.com/swiftlang/swift-format',
+  swiftformat: 'Install swiftformat: https://github.com/nicklockwood/Swiftformat',
+  taplo: 'Install taplo: npm install -g @taplo/cli',
+  terraform: 'Install terraform: https://developer.hashicorp.com/terraform/install',
+  tofu: 'Install tofu: https://opentofu.org/docs/intro/install/',
+  xmllint: 'Install xmllint: apt install libxml2-utils (or brew install libxml2)',
+  yamlfmt: 'Install yamlfmt: go install github.com/google/yamlfmt/cmd/yamlfmt@latest',
+  zig: 'Install zig: download a pinned release from ziglang.org/download',
+  ormolu: 'Install ormolu: download a pinned release from github.com/tweag/ormolu/releases',
+  rumdl: 'Install rumdl: pip install rumdl',
+}
+
+/** The hint for one engine, composed into a full sentence. */
+export function installHintFor(engine: string): string {
+  const command = Object.hasOwn(INSTALL_HINTS, engine) ? INSTALL_HINTS[engine] : ''
+  if (!command) return ''
+  return command.startsWith('Install') ? command : 'Install ' + engine + ': ' + command
+}
+
+/** Canonical language rows the capability matrix lists (sorted, unique). */
+export interface FormatterCoverageRow {
+  language: string
+  ext: string
+  engines: readonly string[]
+}
+
+const FORMATTER_COVERAGE_LANGUAGES: ReadonlyArray<{ language: string; ext: string }> = [
+  { language: 'astro', ext: 'astro' },
+  { language: 'bash', ext: 'sh' },
+  { language: 'c', ext: 'c' },
+  { language: 'clojure', ext: 'clj' },
+  { language: 'cpp', ext: 'cpp' },
+  { language: 'csharp', ext: 'cs' },
+  { language: 'css', ext: 'css' },
+  { language: 'dart', ext: 'dart' },
+  { language: 'elixir', ext: 'ex' },
+  { language: 'elm', ext: 'elm' },
+  { language: 'fsharp', ext: 'fs' },
+  { language: 'go', ext: 'go' },
+  { language: 'graphql', ext: 'graphql' },
+  { language: 'haskell', ext: 'hs' },
+  { language: 'html', ext: 'html' },
+  { language: 'ini', ext: 'ini' },
+  { language: 'java', ext: 'java' },
+  { language: 'javascript', ext: 'js' },
+  { language: 'json', ext: 'json' },
+  { language: 'kotlin', ext: 'kt' },
+  { language: 'less', ext: 'less' },
+  { language: 'lua', ext: 'lua' },
+  { language: 'markdown', ext: 'md' },
+  { language: 'nix', ext: 'nix' },
+  { language: 'objc', ext: 'm' },
+  { language: 'ocaml', ext: 'ml' },
+  { language: 'perl', ext: 'pl' },
+  { language: 'php', ext: 'php' },
+  { language: 'protobuf', ext: 'proto' },
+  { language: 'python', ext: 'py' },
+  { language: 'ruby', ext: 'rb' },
+  { language: 'rust', ext: 'rs' },
+  { language: 'scala', ext: 'scala' },
+  { language: 'scss', ext: 'scss' },
+  { language: 'solidity', ext: 'sol' },
+  { language: 'sql', ext: 'sql' },
+  { language: 'swift', ext: 'swift' },
+  { language: 'terraform', ext: 'tf' },
+  { language: 'toml', ext: 'toml' },
+  { language: 'typescript', ext: 'ts' },
+  { language: 'xml', ext: 'xml' },
+  { language: 'yaml', ext: 'yml' },
+  { language: 'zig', ext: 'zig' },
+]
+
+/**
+ * The formatter twin of the highlight registry's languageCoverageMatrix():
+ * one row per canonical language whose extension resolves to a candidate
+ * chain, engines in documented chain order. Feeds the generated
+ * capability matrix (docs/languages.md, docs-match-code).
+ */
+export function formatterCoverageMatrix(): FormatterCoverageRow[] {
+  return FORMATTER_COVERAGE_LANGUAGES.map(({ language, ext }) => ({
+    language,
+    ext,
+    engines: getCandidateSpecs(ext).map((spec) => spec.engine),
+  })).filter((row) => row.engines.length > 0)
 }
 
 // ---------------------------------------------------------------------------
@@ -1005,5 +1203,11 @@ export async function formatCodeWithNativeTool(
     status: sawTimeout ? 'timeout' : 'unavailable',
     formatted: code,
     engine: 'fallback',
+    // M58: "Missing tool yields a helpful install hint, not an error" —
+    // the first candidate engine's install command, so a dead chain
+    // still tells the user what to reach for.
+    ...(sawTimeout
+      ? {}
+      : { installHint: specs.length > 0 ? installHintFor(specs[0]!.engine) : undefined }),
   }
 }
