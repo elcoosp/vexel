@@ -9,6 +9,13 @@ node examples/core-pack.mts
 node examples/protocol-rpc.mts
 ```
 
+- `apply-plan.mts` — the M54 Apply decision table: ranked path inference
+  over a code block, disk comparison, the patch-in-place symbol splice, the
+  three-way merge against the last Vexel-written version, and the M17
+  verdict each plan rides.
+- `patch-apply.mts` — the M55 patch engine: parse the three styles, fuzzy
+  hunk apply with confidence, per-hunk review, the `.rej` report,
+  reverse-apply, and the M17 policy routing.
 - `core-pack.mts` — pack a fixture folder with the same planner the bridge
   `/pack-folder` endpoint and the zero-server FS-Access path use, plus
   collision-safe `fence` and SKILL.md `parseFrontmatter`.
