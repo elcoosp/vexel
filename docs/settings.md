@@ -28,6 +28,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `shortcuts.cheatSheet` | shortcut | `"Alt+/"` | Shortcut that opens the keyboard shortcut cheat sheet. | 0.4.0 | stable |
 | `shortcuts.copyTurn` | shortcut | `"Alt+Shift+C"` | Shortcut that copies the current turn as clean Markdown (M62). | 0.4.0 | stable |
 | `shortcuts.copyContext` | shortcut | `"Alt+Shift+X"` | Shortcut that copies the current turn as a prompt-ready context block (M62). | 0.4.0 | stable |
+| `shortcuts.historyOpen` | shortcut | `"Alt+Shift+H"` | Shortcut that opens the prompt history panel (M94). | 0.4.0 | stable |
 
 ## context
 
@@ -46,6 +47,12 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `virtualization.enabled` | boolean | `true` | Prune offscreen turns to keep long threads fast; disabling restores pruned turns live. | 0.4.0 | stable |
 | `virtualization.keepRecentTurns` | number 2–50 | `8` | Always keep this many recent turns rendered; older offscreen turns may prune. | 0.4.0 | stable |
 | `virtualization.aggressiveness` | enum: conservative \| balanced \| aggressive | `"balanced"` | DOM detach threshold for very long threads: conservative detaches from 600 turns, balanced from 300 (M59 last resort), aggressive from 120. | 0.4.0 | stable |
+
+## history
+
+| `history.enabled` | boolean | `false` | Store the prompts you send on this device, encrypted at rest, so they can be searched, re-run and converted to skills (M94: opt-in, default off). | 0.4.0 | stable |
+| `history.retentionDays` | number 1–365 | `30` | Days a prompt that is not a favorite stays in the local history before expiry (M94 retention). | 0.4.0 | stable |
+| `history.maxEntries` | number 50–1000 | `500` | Maximum stored prompts; favorites are kept first when the cap applies (M94). | 0.4.0 | stable |
 
 ## privacy
 
