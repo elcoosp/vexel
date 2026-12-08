@@ -26,6 +26,17 @@ node examples/protocol-rpc.mts
 - `protocol-rpc.mts` — define a message with the schema DSL, validate a
   payload, and dispatch it through the typed background router with sender
   verification, exactly as `background.ts` does in the extension.
+- `prompt-history.mts` — the M94 prompt-history semantics: the capture
+  decision table (created / bumped / versioned via re-run marking), the
+  favorites-pinned retention sweep, a between-versions diff, a fork, the
+  10k-prompt search against its 50 ms budget, and the convert-to-skill
+  output validated by the M38 verifier seam.
+- `companion-protocol.mts` — the M65 companion prototype: the hello/ready
+  handshake (version + capability negotiation), an echo request, a 2 MB
+  read through the chunking protocol, and cancellation, over in-memory
+  transports wired to a demo companion (`docs/companion-protocol.md` is the
+  spec; the conformance suite drives the same grammar over a real stdio
+  process).
 
 - `formatter-service.mts` — the M57 formatter service over a fake formatter
   binary: the exit taxonomy (usage-error vs syntax-error vs crash), 12
