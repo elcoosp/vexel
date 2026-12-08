@@ -31,6 +31,7 @@ const DESCRIPTIONS: Record<string, () => string> = {
   'thread.prevCodeBlock': () => t`Jump to the previous code block`,
   'notify.history': () => t`Open the notification history drawer`,
   'history.open': () => t`Open the prompt history panel`,
+  'library.open': () => t`Open the thread library panel`,
   'help.cheatSheet': () => t`Show this cheat sheet`,
   'palette.close': () => t`Close the palette`,
   'palette.next': () => t`Move the selection down`,
