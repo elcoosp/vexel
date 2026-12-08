@@ -11,6 +11,8 @@ including your remaps from the options page.
 |---|---|---|
 | Alt+/ | Show the shortcut cheat sheet (this table) | `shortcuts.cheatSheet` |
 | Alt+N | Open the notification history drawer | `shortcuts.history` |
+| Alt+Shift+X | thread.copyContext | `shortcuts.copyContext` |
+| Alt+Shift+C | thread.copyTurn | `shortcuts.copyTurn` |
 | Ctrl+Alt+ArrowRight | thread.nextCodeBlock | `shortcuts.nextCodeBlock` |
 | Ctrl+Alt+ArrowDown | thread.nextPrompt | `shortcuts.nextPrompt` |
 | Ctrl+Alt+ArrowLeft | thread.prevCodeBlock | `shortcuts.prevCodeBlock` |
