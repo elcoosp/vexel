@@ -20,6 +20,11 @@ describe('protocol/catalog — message catalogue v1', () => {
         'bridge.health',
         'cache.get',
         'cache.put',
+        // M106: the local embedding layer (model manager status, the
+        // progress-bearing re-embed, the privacy reset).
+        'embeddings.clear',
+        'embeddings.reembed',
+        'embeddings.status',
         'format.code',
         'intake.capture',
         'fs.browse',
@@ -41,13 +46,15 @@ describe('protocol/catalog — message catalogue v1', () => {
         'history.capture',
         'history.query',
         // M108: the opt-in local thread library (capture/query/detail,
-        // mutations, import/export, clear-all).
+        // mutations, import/export, clear-all). M109 adds the ranked
+        // search route (BM25 + optional semantic fusion, filters).
         'library.act',
         'library.capture',
         'library.clear',
         'library.export',
         'library.import',
         'library.query',
+        'library.search',
         'library.thread',
         'notify.history',
         'notify.push',
