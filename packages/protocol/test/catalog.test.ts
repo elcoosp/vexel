@@ -31,6 +31,10 @@ describe('protocol/catalog — message catalogue v1', () => {
         'fs.writeConfirm',
         'fs.writeLocal',
         'git.diff',
+        // M94: the opt-in prompt history (capture, search, panel mutations).
+        'history.act',
+        'history.capture',
+        'history.query',
         'notify.history',
         'notify.push',
         // M51: parser-backed repair verification (the verified-syntax badge).
