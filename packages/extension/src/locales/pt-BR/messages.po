@@ -42,12 +42,17 @@ msgid "{0} attachments, {1} tokens"
 msgstr "{0} anexos, {1} tokens"
 
 #. placeholder {0}: String(bytes)
-#: src/features/ai-manager-panel.ts:91
+#: src/features/ai-manager-panel.ts:92
 msgid "{0} B"
 msgstr "{0} B"
 
+#. placeholder {0}: String(bytes)
+#: src/features/embeddings-manager-panel.ts:85
+msgid "{0} B of vectors"
+msgstr "{0} B de vetores"
+
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/thread-library-panel.ts:560
+#: src/features/thread-library-panel.ts:758
 msgid "{0} duplicate(s) skipped"
 msgstr "{0} duplicado(s) ignorado(s)"
 
@@ -67,14 +72,24 @@ msgid "{0} installs"
 msgstr "{0} instalações"
 
 #. placeholder {0}: String(Math.round(bytes / 1024))
-#: src/features/ai-manager-panel.ts:92
+#: src/features/ai-manager-panel.ts:93
 msgid "{0} kB"
 msgstr "{0} kB"
 
+#. placeholder {0}: String(Math.round(bytes / 1024))
+#: src/features/embeddings-manager-panel.ts:86
+msgid "{0} kB of vectors"
+msgstr "{0} kB de vetores"
+
 #. placeholder {0}: String((bytes / (1024 * 1024)).toFixed(1))
-#: src/features/ai-manager-panel.ts:93
+#: src/features/ai-manager-panel.ts:94
 msgid "{0} MB"
 msgstr "{0} MB"
+
+#. placeholder {0}: String((bytes / (1024 * 1024)).toFixed(1))
+#: src/features/embeddings-manager-panel.ts:87
+msgid "{0} MB of vectors"
+msgstr "{0} MB de vetores"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
@@ -106,8 +121,22 @@ msgstr "{0} de {1} turnos selecionados"
 msgid "{0} possible secrets"
 msgstr "{0} possíveis segredos"
 
+#. placeholder {0}: String(status.entries)
+#. placeholder {1}: status.model
+#: src/features/embeddings-manager-panel.ts:257
+msgid "{0} thread indexed · model {1}"
+msgstr "{0} conversa indexada · modelo {1}"
+
+#. placeholder {0}: String(status.entries)
+#. placeholder {1}: status.model
+#: src/features/embeddings-manager-panel.ts:258
+msgid "{0} threads indexed · model {1}"
+msgstr "{0} conversas indexadas · modelo {1}"
+
+#. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/thread-library-panel.ts:444
+#: src/features/thread-library-panel.ts:525
+#: src/features/thread-library-panel.ts:653
 msgid "{0} turns"
 msgstr "{0} turnos"
 
@@ -237,7 +266,7 @@ msgstr "✓ Skill \"{0}\" confiada e habilitada"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ Skill \"{removedName}\" removido!"
 
-#: src/options.ts:867
+#: src/options.ts:876
 msgid "Active profile"
 msgstr "Perfil ativo"
 
@@ -245,33 +274,33 @@ msgstr "Perfil ativo"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Adicione primeiro uma extensão de arquivo (ex.: .{suggestedExt})"
 
-#: src/features/thread-library-panel.ts:487
+#: src/features/thread-library-panel.ts:569
 msgid "Add tag to this thread"
 msgstr "Adicionar etiqueta a esta conversa"
 
-#: src/features/thread-library-panel.ts:486
+#: src/features/thread-library-panel.ts:568
 msgid "Add tag…"
 msgstr "Adicionar etiqueta…"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Advanced"
 msgstr "Avançado"
 
-#: src/features/ai-manager-panel.ts:230
+#: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
 msgstr "A camada de IA não está disponível"
 
-#: src/features/ai-manager-panel.ts:204
+#: src/features/ai-manager-panel.ts:205
 msgid "AI model manager opened"
 msgstr "Gerenciador de modelos de IA aberto"
 
-#: src/features/ai-manager-panel.ts:153
-#: src/features/ai-manager-panel.ts:158
+#: src/features/ai-manager-panel.ts:154
+#: src/features/ai-manager-panel.ts:159
 msgid "AI models"
 msgstr "Modelos de IA"
 
 #: src/features/export-panel.ts:298
-#: src/features/thread-library-panel.ts:319
+#: src/features/thread-library-panel.ts:350
 msgid "All"
 msgstr "Tudo"
 
@@ -287,7 +316,7 @@ msgstr "Todos os recursos estão saudáveis"
 msgid "All systems normal"
 msgstr "Tudo funcionando normalmente"
 
-#: src/features/thread-library-panel.ts:526
+#: src/features/thread-library-panel.ts:720
 msgid "Already in the library — duplicate skipped."
 msgstr "Já está na biblioteca — duplicado ignorado."
 
@@ -319,7 +348,7 @@ msgstr "Aplicar tudo bloqueado pela política: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Aplica todos os arquivos desta resposta como um lote atômico"
 
-#: src/options.ts:774
+#: src/options.ts:775
 msgid "Apply import"
 msgstr "Aplicar importação"
 
@@ -346,15 +375,17 @@ msgstr "Aplicando {0} arquivos…"
 msgid "Applying..."
 msgstr "Aplicando..."
 
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:561
+#: src/features/thread-library-panel.ts:688
 msgid "Archive"
 msgstr "Arquivar"
 
-#: src/features/thread-library-panel.ts:445
+#: src/features/thread-library-panel.ts:526
+#: src/features/thread-library-panel.ts:655
 msgid "archived"
 msgstr "arquivado"
 
-#: src/features/thread-library-panel.ts:321
+#: src/features/thread-library-panel.ts:352
 msgid "Archived"
 msgstr "Arquivadas"
 
@@ -405,7 +436,7 @@ msgstr "Arquivo anexado: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "Não foi possível remover o anexo"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Attachment manager panel"
 msgstr "Painel de gerenciamento de anexos"
 
@@ -438,7 +469,7 @@ msgstr "Anexo renomeado para {next}"
 msgid "Attachments"
 msgstr "Anexos"
 
-#: src/options.ts:223
+#: src/options.ts:224
 msgid "Auto"
 msgstr "Automático"
 
@@ -446,11 +477,11 @@ msgstr "Automático"
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Auto-format repaired code"
 msgstr "Formatar código reparado automaticamente"
 
-#: src/features/ai-manager-panel.ts:123
+#: src/features/ai-manager-panel.ts:124
 msgid "available"
 msgstr "disponível"
 
@@ -484,11 +515,11 @@ msgstr "Desfoque"
 msgid "Box"
 msgstr "Moldura"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "Bridge"
 msgstr "Ponte"
 
-#: src/options.ts:728
+#: src/options.ts:729
 msgid "Bridge journal purged"
 msgstr "Diário do bridge limpo"
 
@@ -518,7 +549,7 @@ msgstr "Bridge pareado"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Ponte pareada — requisições assinadas ativadas"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Bridge pairing"
 msgstr "Pareamento da ponte"
 
@@ -530,7 +561,7 @@ msgstr "Pareamento do bridge expirou — pareie novamente"
 msgid "Bridge running"
 msgstr "Ponte em execução"
 
-#: src/options.ts:729
+#: src/options.ts:730
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge inacessível — diário mantido"
 
@@ -554,7 +585,7 @@ msgstr "Navegador compatível"
 msgid "Browser unsupported"
 msgstr "Navegador incompatível"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Budget warn threshold (%)"
 msgstr "Limite de aviso do orçamento (%)"
 
@@ -562,24 +593,28 @@ msgstr "Limite de aviso do orçamento (%)"
 msgid "Built for effortless keyboard flow"
 msgstr "Feito para um fluxo rápido pelo teclado"
 
-#: src/features/ai-manager-panel.ts:171
+#: src/features/ai-manager-panel.ts:172
 msgid "Built-in AI"
 msgstr "IA integrada"
 
-#: src/features/ai-manager-panel.ts:253
+#: src/features/ai-manager-panel.ts:254
 msgid "Built-in model"
 msgstr "Modelo integrado"
 
-#: src/features/ai-manager-panel.ts:255
+#: src/features/embeddings-manager-panel.ts:223
+msgid "Bundled in the extension package — no download."
+msgstr "Incluído na extensão — sem download."
+
+#: src/features/ai-manager-panel.ts:256
 msgid "Bundled local engine"
 msgstr "Motor local embutido"
 
-#: src/options.ts:74
+#: src/options.ts:75
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "Manter respostas em cache neste dispositivo"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Cached answers expire after (days)"
 msgstr "Respostas em cache expiram em (dias)"
 
@@ -599,16 +634,16 @@ msgstr "Última troca em cache ({0} turnos) • Lendo"
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
-#: src/options.ts:773
-#: src/options.ts:804
+#: src/options.ts:774
+#: src/options.ts:805
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/features/thread-library-panel.ts:522
+#: src/features/thread-library-panel.ts:716
 msgid "Capture failed"
 msgstr "Falha ao capturar"
 
-#: src/features/thread-library-panel.ts:291
+#: src/features/thread-library-panel.ts:318
 msgid "Capture this thread"
 msgstr "Capturar esta conversa"
 
@@ -616,8 +651,8 @@ msgstr "Capturar esta conversa"
 msgid "Captured screenshot"
 msgstr "Captura de tela"
 
-#: src/options.ts:154
-#: src/options.ts:185
+#: src/options.ts:155
+#: src/options.ts:186
 msgid "Change"
 msgstr "Alterar"
 
@@ -650,17 +685,17 @@ msgstr "Conversa limpa copiada para a área de transferência ({kb} KB)"
 msgid "Clear"
 msgstr "Limpar"
 
-#: src/features/thread-library-panel.ts:309
-#: src/features/thread-library-panel.ts:584
-#: src/features/thread-library-panel.ts:590
+#: src/features/thread-library-panel.ts:336
+#: src/features/thread-library-panel.ts:782
+#: src/features/thread-library-panel.ts:788
 msgid "Clear all"
 msgstr "Limpar tudo"
 
-#: src/options.ts:800
+#: src/options.ts:801
 msgid "Clear all Vexel data"
 msgstr "Apagar todos os dados do Vexel"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Clear all Vexel data?"
 msgstr "Apagar todos os dados do Vexel?"
 
@@ -669,7 +704,7 @@ msgstr "Apagar todos os dados do Vexel?"
 msgid "Clear cached threads"
 msgstr "Limpar conversas em cache"
 
-#: src/options.ts:807
+#: src/options.ts:808
 msgid "Clear everything"
 msgstr "Apagar tudo"
 
@@ -677,8 +712,12 @@ msgstr "Apagar tudo"
 msgid "Clear search"
 msgstr "Limpar pesquisa"
 
+#: src/features/embeddings-manager-panel.ts:276
+msgid "Clear vectors"
+msgstr "Apagar vetores"
+
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:730
+#: src/options.ts:731
 msgid "Cleared {0} storage entries"
 msgstr "{0} entradas de armazenamento apagadas"
 
@@ -687,7 +726,7 @@ msgstr "{0} entradas de armazenamento apagadas"
 msgid "Cleared ✓"
 msgstr "Limpo ✓"
 
-#: src/features/thread-library-panel.ts:581
+#: src/features/thread-library-panel.ts:779
 msgid "Click again to clear everything"
 msgstr "Clique novamente para limpar tudo"
 
@@ -714,13 +753,17 @@ msgstr "Gravação na área de transferência bloqueada"
 msgid "Close"
 msgstr "Fechar"
 
-#: src/features/ai-manager-panel.ts:162
+#: src/features/ai-manager-panel.ts:163
 msgid "Close AI model manager"
 msgstr "Fechar o gerenciador de modelos de IA"
 
 #: src/features/attachment-panel.ts:220
 msgid "Close attachments panel"
 msgstr "Fechar o painel de anexos"
+
+#: src/features/embeddings-manager-panel.ts:132
+msgid "Close embedding model manager"
+msgstr "Fechar o gerenciador de modelos de embeddings"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -730,7 +773,7 @@ msgstr "Fechar o painel de histórico de prompts"
 msgid "Close the palette"
 msgstr "Fechar a paleta"
 
-#: src/features/thread-library-panel.ts:283
+#: src/features/thread-library-panel.ts:310
 msgid "Close thread library panel"
 msgstr "Fechar a biblioteca de conversas"
 
@@ -742,7 +785,11 @@ msgstr "Ações do bloco de código"
 msgid "Code blocks"
 msgstr "Blocos de código"
 
-#: src/options.ts:69
+#: src/features/thread-library-panel.ts:373
+msgid "Code only"
+msgstr "Somente código"
+
+#: src/options.ts:70
 msgid "Code repair"
 msgstr "Reparação de código"
 
@@ -755,7 +802,7 @@ msgstr "Recolher"
 msgid "Collapse outline"
 msgstr "Recolher estrutura"
 
-#: src/options.ts:79
+#: src/options.ts:80
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "Paleta de comandos"
@@ -814,11 +861,11 @@ msgstr "Conectado: {0} — você pode fechar esta janela."
 msgid "Connected: {name} (click to switch)"
 msgstr "Conectado: {name} (clique para trocar)"
 
-#: src/options.ts:40
+#: src/options.ts:41
 msgid "Context"
 msgstr "Contexto"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Context token budget"
 msgstr "Orçamento de tokens do contexto"
 
@@ -934,20 +981,21 @@ msgstr "Copiar com caminho"
 msgid "Could not load skill content"
 msgstr "Não foi possível carregar o conteúdo do skill"
 
-#: src/options.ts:873
+#: src/options.ts:882
 msgid "Create from current settings"
 msgstr "Criar a partir das configurações atuais"
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Debug logging"
 msgstr "Registro de depuração"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/thread-library-panel.ts:510
+#: src/features/thread-library-panel.ts:591
+#: src/features/thread-library-panel.ts:696
 msgid "Delete"
 msgstr "Excluir"
 
-#: src/options.ts:876
+#: src/options.ts:885
 msgid "Delete active profile"
 msgstr "Excluir perfil ativo"
 
@@ -972,15 +1020,20 @@ msgstr "Diff"
 msgid "Diff preview: {0}"
 msgstr "Pré-visualização do diff: {0}"
 
-#: src/options.ts:827
+#. placeholder {0}: String(status.engine.dim)
+#: src/features/embeddings-manager-panel.ts:226
+msgid "Dimension {0} · hashed word and character features"
+msgstr "Dimensão {0} · características hash de palavras e caracteres"
+
+#: src/options.ts:828
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/ai-manager-panel.ts:293
+#: src/features/ai-manager-panel.ts:294
 msgid "Download"
 msgstr "Baixar"
 
-#: src/features/ai-manager-panel.ts:306
+#: src/features/ai-manager-panel.ts:307
 msgid "Download refused"
 msgstr "Download recusado"
 
@@ -1000,15 +1053,15 @@ msgstr "Baixa os arquivos desta resposta como um arquivo zip"
 msgid "Download zip"
 msgstr "Baixar zip"
 
-#: src/features/ai-manager-panel.ts:125
+#: src/features/ai-manager-panel.ts:126
 msgid "downloadable"
 msgstr "disponível para download"
 
-#: src/features/ai-manager-panel.ts:90
+#: src/features/ai-manager-panel.ts:91
 msgid "Downloaded and managed by your browser — size reported at install time."
 msgstr "Baixado e gerenciado pelo seu navegador — o tamanho é informado na instalação."
 
-#: src/features/ai-manager-panel.ts:127
+#: src/features/ai-manager-panel.ts:128
 msgid "downloading"
 msgstr "baixando"
 
@@ -1037,21 +1090,38 @@ msgstr "Plano do descarte: {acceptedCount} anexados, {0} ignorados · {tokens} d
 msgid "Duplicate target"
 msgstr "Destino duplicado"
 
+#: src/features/embeddings-manager-panel.ts:197
+msgid "Embedding layer is unavailable"
+msgstr "A camada de embeddings não está disponível"
+
+#: src/features/embeddings-manager-panel.ts:170
+msgid "Embedding model manager opened"
+msgstr "Gerenciador de modelos de embeddings aberto"
+
+#: src/features/embeddings-manager-panel.ts:123
+#: src/features/embeddings-manager-panel.ts:128
+msgid "Embedding models"
+msgstr "Modelos de embeddings"
+
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
 msgstr "Pasta vazia ou nenhum arquivo correspondente."
+
+#: src/features/embeddings-manager-panel.ts:141
+msgid "Engine"
+msgstr "Motor"
 
 #: src/features/onboarding.ts:253
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "Cada ação fica fora do caminho até o exato milissegundo em que você precisa dela."
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Cada comportamento ajustável do Vexel, com o padrão a um clique."
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
-#: src/features/thread-library-panel.ts:503
+#: src/features/thread-library-panel.ts:585
 msgid "Export"
 msgstr "Exportar"
 
@@ -1078,11 +1148,11 @@ msgstr "A exportação é verificada quanto a segredos; as ocorrências são cen
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "A exportação é verificada quanto a segredos; as ocorrências são relatadas"
 
-#: src/features/thread-library-panel.ts:302
+#: src/features/thread-library-panel.ts:329
 msgid "Export JSON"
 msgstr "Exportar JSON"
 
-#: src/features/thread-library-panel.ts:305
+#: src/features/thread-library-panel.ts:332
 msgid "Export Markdown"
 msgstr "Exportar Markdown"
 
@@ -1093,7 +1163,7 @@ msgstr "Exportar Markdown"
 msgid "Export redacted: {0}"
 msgstr "Exportação com censura: {0}"
 
-#: src/options.ts:768
+#: src/options.ts:769
 msgid "Export settings"
 msgstr "Exportar configurações"
 
@@ -1122,7 +1192,7 @@ msgstr "{0} mensagens exportadas"
 msgid "Exported with possible secrets: {0}"
 msgstr "Exportado com possíveis segredos: {0}"
 
-#: src/features/ai-manager-panel.ts:135
+#: src/features/ai-manager-panel.ts:136
 msgid "failed"
 msgstr "falhou"
 
@@ -1143,7 +1213,7 @@ msgstr "Adicionado aos favoritos"
 msgid "Favorites"
 msgstr "Favoritos"
 
-#: src/options.ts:44
+#: src/options.ts:45
 #: src/popup.ts:346
 msgid "Features"
 msgstr "Recursos"
@@ -1195,7 +1265,7 @@ msgstr "Filtrar skills..."
 msgid "Filter this folder or search files..."
 msgstr "Filtrar esta pasta ou buscar arquivos..."
 
-#: src/options.ts:83
+#: src/options.ts:84
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "Onboarding da primeira execução"
@@ -1253,7 +1323,7 @@ msgstr "Bifurcado em um novo prompt."
 msgid "Format"
 msgstr "Formato"
 
-#: src/options.ts:37
+#: src/options.ts:38
 msgid "General"
 msgstr "Geral"
 
@@ -1278,11 +1348,11 @@ msgstr "Passe o cursor sobre qualquer bloco de código para salvar"
 msgid "HTML"
 msgstr "HTML"
 
-#: src/features/ai-manager-panel.ts:290
+#: src/features/ai-manager-panel.ts:291
 msgid "I agree"
 msgstr "Eu concordo"
 
-#: src/features/ai-manager-panel.ts:289
+#: src/features/ai-manager-panel.ts:290
 msgid "I agree to download this model on this device"
 msgstr "Concordo em baixar este modelo neste dispositivo"
 
@@ -1304,25 +1374,25 @@ msgstr "Imagem anexada da área de transferência"
 msgid "Image attached: {0}"
 msgstr "Imagem anexada: {0}"
 
-#: src/features/thread-library-panel.ts:294
+#: src/features/thread-library-panel.ts:321
 msgid "Import"
 msgstr "Importar"
 
-#: src/features/thread-library-panel.ts:544
+#: src/features/thread-library-panel.ts:742
 msgid "Import failed"
 msgstr "Falha ao importar"
 
-#: src/features/thread-library-panel.ts:550
+#: src/features/thread-library-panel.ts:748
 msgid "Import refused"
 msgstr "Importação recusada"
 
-#: src/options.ts:765
-#: src/options.ts:772
+#: src/options.ts:766
+#: src/options.ts:773
 msgid "Import settings"
 msgstr "Importar configurações"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/thread-library-panel.ts:558
+#: src/features/thread-library-panel.ts:756
 msgid "Imported {0} thread(s)"
 msgstr "{0} conversa(s) importada(s)"
 
@@ -1350,7 +1420,7 @@ msgstr "Injetar alterações staged + unstaged do repositório"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "Injeta um checklist sênior de revisão de código: casos extremos, race conditions, segurança e patches mínimos."
 
-#: src/options.ts:38
+#: src/options.ts:39
 msgid "Input"
 msgstr "Entrada"
 
@@ -1379,7 +1449,7 @@ msgstr "Falha na instalação: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "Instalando {instName} via npx..."
 
-#: src/options.ts:82
+#: src/options.ts:83
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Cache de pré-visualização instantânea"
@@ -1388,7 +1458,7 @@ msgstr "Cache de pré-visualização instantânea"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Tour interativo de boas-vindas e configuração de pasta local"
 
-#: src/options.ts:557
+#: src/options.ts:558
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON inválido — nada aplicado"
 
@@ -1439,7 +1509,7 @@ msgstr "Manter o arquivo atual"
 msgid "Keyboard shortcuts"
 msgstr "Atalhos de teclado"
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Language"
 msgstr "Idioma"
 
@@ -1451,7 +1521,7 @@ msgstr "Colagem grande mantida como texto no composer"
 msgid "Large paste restored partially as text"
 msgstr "Colagem grande restaurada parcialmente como texto"
 
-#: src/options.ts:52
+#: src/options.ts:53
 msgid "Large paste threshold"
 msgstr "Limite de colagem grande"
 
@@ -1463,13 +1533,17 @@ msgstr "Último prompt"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Token legado pareado — pareie novamente para atualizar"
 
-#: src/features/thread-library-panel.ts:594
+#: src/features/thread-library-panel.ts:792
 msgid "Library cleared"
 msgstr "Biblioteca limpa"
 
-#: src/features/thread-library-panel.ts:593
+#: src/features/thread-library-panel.ts:791
 msgid "Library cleared — everything removed."
 msgstr "Biblioteca limpa — tudo removido."
+
+#: src/features/embeddings-manager-panel.ts:239
+msgid "Library thread vectors"
+msgstr "Vetores de conversas da biblioteca"
 
 #. placeholder {0}: finding.line
 #. placeholder {1}: finding.col
@@ -1501,6 +1575,10 @@ msgstr "Bridge local conectada"
 #~ msgid "Local bridge unreachable (127.0.0.1:49152)"
 #~ msgstr "Bridge local inacessível (127.0.0.1:49152)"
 
+#: src/features/embeddings-manager-panel.ts:289
+msgid "Local embeddings are opt-in — enable them in the settings below."
+msgstr "Os embeddings locais são opcionais — ative-os nas configurações abaixo."
+
 #: src/doctor/surface.ts:130
 msgid "Local folder connected"
 msgstr "Pasta local conectada"
@@ -1509,9 +1587,13 @@ msgstr "Pasta local conectada"
 msgid "Local Folder Connected"
 msgstr "Pasta local conectada"
 
-#: src/options.ts:849
+#: src/options.ts:850
 msgid "Manage AI models"
 msgstr "Gerenciar modelos de IA"
+
+#: src/options.ts:858
+msgid "Manage embeddings"
+msgstr "Gerenciar embeddings"
 
 #: src/features/onboarding.ts:175
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
@@ -1542,11 +1624,11 @@ msgstr "Mesclado em {relPath} ({mergedBytes} B)"
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Versão mesclada (suas edições no disco + este bloco):"
 
-#: src/features/ai-manager-panel.ts:304
+#: src/features/ai-manager-panel.ts:305
 msgid "Model ready"
 msgstr "Modelo pronto"
 
-#: src/features/ai-manager-panel.ts:181
+#: src/features/ai-manager-panel.ts:182
 msgid "Models and engines"
 msgstr "Modelos e motores"
 
@@ -1572,7 +1654,7 @@ msgstr "Mover a seleção para cima"
 msgid "Multi-file answer"
 msgstr "Resposta multiarquivo"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Name the profile first"
 msgstr "Dê um nome ao perfil primeiro"
 
@@ -1583,6 +1665,10 @@ msgstr "Navegar: setas | Inserir: Enter | Pasta pai: esquerda"
 #: src/features/palette/view.ts:165
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Navegar: setas | Selecionar: Espaço | Anexar: Enter | Empacotar: Shift+Enter"
+
+#: src/features/embeddings-manager-panel.ts:108
+msgid "needs re-embed"
+msgstr "precisa de re-embedding"
 
 #: src/features/secrets-dialog.ts:147
 msgid "Never for this file"
@@ -1600,11 +1686,11 @@ msgstr "nova pasta"
 msgid "New folder on save"
 msgstr "Nova pasta ao salvar"
 
-#: src/options.ts:870
+#: src/options.ts:879
 msgid "New profile name"
 msgstr "Nome do novo perfil"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Next code block"
 msgstr "Próximo bloco de código"
 
@@ -1612,11 +1698,11 @@ msgstr "Próximo bloco de código"
 msgid "Next error"
 msgstr "Próximo erro"
 
-#: src/options.ts:59
+#: src/options.ts:60
 msgid "Next prompt"
 msgstr "Próximo prompt"
 
-#: src/options.ts:575
+#: src/options.ts:576
 msgid "No changes"
 msgstr "Nenhuma alteração"
 
@@ -1629,7 +1715,7 @@ msgstr "Nenhuma alteração"
 msgid "No conversation turns found"
 msgstr "Nenhum turno de conversa encontrado"
 
-#: src/features/ai-manager-panel.ts:256
+#: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
 msgstr "Nenhum motor disponível ainda"
 
@@ -1661,11 +1747,12 @@ msgstr "Nenhuma referência correspondente."
 msgid "No matching skills."
 msgstr "Nenhum skill correspondente."
 
-#: src/features/thread-library-panel.ts:412
+#: src/features/thread-library-panel.ts:493
+#: src/features/thread-library-panel.ts:706
 msgid "No matching threads."
 msgstr "Nenhuma conversa correspondente."
 
-#: src/features/ai-manager-panel.ts:350
+#: src/features/ai-manager-panel.ts:351
 msgid "No models yet."
 msgstr "Nenhum modelo ainda."
 
@@ -1675,11 +1762,11 @@ msgstr "Nenhum modelo ainda."
 msgid "No notifications yet"
 msgstr "Nenhuma notificação ainda"
 
-#: src/options.ts:418
+#: src/options.ts:419
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Ainda sem sobreposições por site — fixe um perfil a um site abaixo."
 
-#: src/options.ts:372
+#: src/options.ts:373
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "Sem perfil"
@@ -1696,7 +1783,7 @@ msgstr "Nenhuma mensagem selecionada"
 msgid "None"
 msgstr "Nenhum"
 
-#: src/features/ai-manager-panel.ts:133
+#: src/features/ai-manager-panel.ts:134
 msgid "not downloaded"
 msgstr "não baixado"
 
@@ -1714,7 +1801,7 @@ msgid "Nothing attached yet."
 msgstr "Nada anexado ainda."
 
 #: src/features/prompt-history-panel.ts:382
-#: src/features/thread-library-panel.ts:413
+#: src/features/thread-library-panel.ts:494
 msgid "Nothing captured yet."
 msgstr "Nada capturado ainda."
 
@@ -1722,7 +1809,7 @@ msgstr "Nada capturado ainda."
 msgid "Nothing safe to archive — every path was refused"
 msgstr "Nada seguro para arquivar — todos os caminhos foram recusados"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Notification history"
 msgstr "Histórico de notificações"
 
@@ -1736,11 +1823,15 @@ msgstr "Notificações"
 #~ msgid "npx error"
 #~ msgstr "erro do npx"
 
+#: src/features/embeddings-manager-panel.ts:107
+msgid "off"
+msgstr "desativado"
+
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
 msgstr "Na página (nunca ao digitar)"
 
-#: src/options.ts:839
+#: src/options.ts:840
 msgid "On-device AI"
 msgstr "IA no dispositivo"
 
@@ -1755,6 +1846,10 @@ msgstr "Abrir Google AI Mode"
 #: src/features/palette/view-rows.ts:334
 msgid "Open Local Folder"
 msgstr "Abrir pasta local"
+
+#: src/features/thread-library-panel.ts:692
+msgid "Open source page"
+msgstr "Abrir página de origem"
 
 #: src/features/onboarding.ts:451
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
@@ -1785,7 +1880,7 @@ msgstr "Abra o popup do Vexel para parear a ponte"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Otimizar consultas SQL lentas, índices compostos e planos de execução."
 
-#: src/options.ts:492
+#: src/options.ts:493
 msgid "Override saved"
 msgstr "Sobreposição salva"
 
@@ -1845,7 +1940,7 @@ msgstr "A colagem não pôde ser entregue — copie-a novamente da origem"
 msgid "Paste inline"
 msgstr "Colar inline"
 
-#: src/options.ts:77
+#: src/options.ts:78
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "Interceptação de colagem"
@@ -1895,20 +1990,21 @@ msgstr "A escolha falhou — tente novamente."
 msgid "Pick folder"
 msgstr "Escolher pasta"
 
-#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:556
+#: src/features/thread-library-panel.ts:683
 msgid "Pin"
 msgstr "Fixar"
 
-#: src/options.ts:883
+#: src/options.ts:892
 msgid "Pin override"
 msgstr "Fixar sobreposição"
 
 #: src/features/instant-preview.ts:316
-#: src/features/thread-library-panel.ts:320
+#: src/features/thread-library-panel.ts:351
 msgid "Pinned"
 msgstr "Fixado"
 
-#: src/options.ts:290
+#: src/options.ts:291
 msgid "Pinned by policy"
 msgstr "Fixado por política"
 
@@ -1935,7 +2031,7 @@ msgstr "Possíveis segredos detectados: {0}"
 msgid "Possible secrets: {0}"
 msgstr "Possíveis segredos: {0}"
 
-#: src/options.ts:162
+#: src/options.ts:163
 msgid "Press keys…"
 msgstr "Pressione as teclas…"
 
@@ -1943,7 +2039,7 @@ msgstr "Pressione as teclas…"
 msgid "Preview the selected file"
 msgstr "Pré-visualizar o arquivo selecionado"
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Previous code block"
 msgstr "Bloco de código anterior"
 
@@ -1951,32 +2047,32 @@ msgstr "Bloco de código anterior"
 msgid "Previous error"
 msgstr "Erro anterior"
 
-#: src/options.ts:60
+#: src/options.ts:61
 msgid "Previous prompt"
 msgstr "Prompt anterior"
 
-#: src/options.ts:43
+#: src/options.ts:44
 msgid "Privacy"
 msgstr "Privacidade"
 
-#: src/options.ts:882
+#: src/options.ts:891
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Perfil"
 
-#: src/options.ts:454
+#: src/options.ts:455
 msgid "Profile applied"
 msgstr "Perfil aplicado"
 
-#: src/options.ts:512
+#: src/options.ts:513
 msgid "Profile created from current settings"
 msgstr "Perfil criado a partir das configurações atuais"
 
-#: src/options.ts:474
+#: src/options.ts:475
 msgid "Profile deleted"
 msgstr "Perfil excluído"
 
-#: src/options.ts:857
+#: src/options.ts:866
 msgid "Profiles & per-site settings"
 msgstr "Perfis e configurações por site"
 
@@ -2013,6 +2109,26 @@ msgstr "Em quarentena — selecione para revisar"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "Em quarentena — esta skill não pode ser injetada em prompts até você revisá-la."
 
+#: src/features/embeddings-manager-panel.ts:265
+msgid "Re-embed"
+msgstr "Recalcular"
+
+#: src/features/embeddings-manager-panel.ts:318
+msgid "Re-embed paused"
+msgstr "Recálculo pausado"
+
+#: src/features/embeddings-manager-panel.ts:304
+#: src/features/embeddings-manager-panel.ts:305
+msgid "Re-embed refused"
+msgstr "Recálculo recusado"
+
+#. placeholder {0}: String(value.done)
+#. placeholder {1}: String(value.total)
+#. placeholder {2}: String(percent)
+#: src/features/embeddings-manager-panel.ts:310
+msgid "Re-embedding {0} of {1} ({2}%)"
+msgstr "Recalculando {0} de {1} ({2}%)"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "Executar novamente"
@@ -2021,7 +2137,7 @@ msgstr "Executar novamente"
 msgid "Reading disk state…"
 msgstr "Lendo o estado do disco…"
 
-#: src/features/ai-manager-panel.ts:129
+#: src/features/ai-manager-panel.ts:130
 msgid "ready"
 msgstr "pronto"
 
@@ -2033,7 +2149,7 @@ msgstr "Remontado e verificado com {engineLabel} ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Remontado a partir de blocos divididos (sem verificação nativa de sintaxe)"
 
-#: src/options.ts:84
+#: src/options.ts:85
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "Cache de arquivos recentes"
@@ -2075,7 +2191,7 @@ msgstr "Remapeie os atalhos da página na página de opções; o atalho do naveg
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:407
+#: src/options.ts:408
 msgid "Remove"
 msgstr "Remover"
 
@@ -2098,12 +2214,12 @@ msgstr "erro ao remover"
 msgid "Remove failed: {errMsg}"
 msgstr "Falha ao remover: {errMsg}"
 
-#: src/features/ai-manager-panel.ts:333
+#: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
 msgstr "Remover registro"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:408
+#: src/options.ts:409
 msgid "Remove the override for {0}"
 msgstr "Remover a sobreposição de {0}"
 
@@ -2124,11 +2240,11 @@ msgstr "Removendo..."
 msgid "Rename"
 msgstr "Renomear"
 
-#: src/options.ts:41
+#: src/options.ts:42
 msgid "Repair"
 msgstr "Reparação"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Repair scan interval (ms)"
 msgstr "Intervalo de varredura de reparação (ms)"
 
@@ -2141,28 +2257,28 @@ msgstr "Reparado"
 msgid "Report a bug"
 msgstr "Relatar um bug"
 
-#: src/options.ts:298
+#: src/options.ts:299
 msgid "Reset"
 msgstr "Redefinir"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:299
+#: src/options.ts:300
 msgid "Reset {0} to its default"
 msgstr "Redefinir {0} para o padrão"
 
-#: src/options.ts:769
+#: src/options.ts:770
 msgid "Reset all"
 msgstr "Redefinir tudo"
 
-#: src/options.ts:121
+#: src/options.ts:122
 msgid "Reset undone"
 msgstr "Redefinição desfeita"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Respect ignore rules"
 msgstr "Respeitar regras de ignore"
 
-#: src/options.ts:111
+#: src/options.ts:112
 msgid "Restore the settings from before the reset"
 msgstr "Restaurar as configurações de antes da redefinição"
 
@@ -2188,15 +2304,15 @@ msgstr "Falha na revisão"
 msgid "Review skill \"{0}\""
 msgstr "Revisar a skill \"{0}\""
 
-#: src/options.ts:835
+#: src/options.ts:836
 msgid "Run checks"
 msgstr "Executar verificações"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Execute as verificações de conexão e armazenamento — cada problema encontrado vem com uma correção."
 
-#: src/features/ai-manager-panel.ts:198
+#: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
 msgstr "Executa apenas neste dispositivo — nada do que você envia é enviado pelo Vexel."
 
@@ -2214,7 +2330,7 @@ msgstr "Salvar"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Salvar bloco de código em arquivo local via Vexel Bridge"
 
-#: src/options.ts:80
+#: src/options.ts:81
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "Salvar código em arquivo"
@@ -2228,7 +2344,7 @@ msgstr "Salvar código em arquivo"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Salvamento negado pela política do workspace: {0}"
 
-#: src/options.ts:862
+#: src/options.ts:871
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Salve as configurações atuais como um perfil nomeado, troque perfis e fixe um a um site."
 
@@ -2237,7 +2353,7 @@ msgstr "Salve as configurações atuais como um perfil nomeado, troque perfis e 
 msgid "Save to file"
 msgstr "Salvar em arquivo"
 
-#: src/options.ts:259
+#: src/options.ts:260
 msgid "Saved"
 msgstr "Salvo"
 
@@ -2294,7 +2410,7 @@ msgstr "Recorte da captura"
 msgid "Screenshot crop failed on this device"
 msgstr "O recorte da captura falhou neste dispositivo"
 
-#: src/options.ts:58
+#: src/options.ts:59
 msgid "Scroll to last prompt"
 msgstr "Rolar até o último prompt"
 
@@ -2314,7 +2430,7 @@ msgstr "Pesquisar prompts"
 msgid "Search prompts…"
 msgstr "Pesquisar prompts…"
 
-#: src/options.ts:762
+#: src/options.ts:763
 msgid "Search settings"
 msgstr "Pesquisar configurações"
 
@@ -2322,11 +2438,11 @@ msgstr "Pesquisar configurações"
 msgid "Search the thread outline"
 msgstr "Pesquisar na estrutura da conversa"
 
-#: src/features/thread-library-panel.ts:317
+#: src/features/thread-library-panel.ts:344
 msgid "Search threads"
 msgstr "Pesquisar conversas"
 
-#: src/features/thread-library-panel.ts:316
+#: src/features/thread-library-panel.ts:343
 msgid "Search threads…"
 msgstr "Pesquisar conversas…"
 
@@ -2365,23 +2481,23 @@ msgstr "Envio bloqueado — possíveis segredos: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Revisão sênior de código focada em bugs, casos extremos de segurança, race conditions e manutenibilidade."
 
-#: src/options.ts:621
+#: src/options.ts:622
 msgid "Settings exported"
 msgstr "Configurações exportadas"
 
-#: src/options.ts:608
+#: src/options.ts:609
 msgid "Settings imported"
 msgstr "Configurações importadas"
 
-#: src/options.ts:785
+#: src/options.ts:786
 msgid "Settings reset — defaults restored"
 msgstr "Configurações redefinidas — padrões restaurados"
 
-#: src/options.ts:64
+#: src/options.ts:65
 msgid "Shortcut cheat sheet"
 msgstr "Guia de atalhos"
 
-#: src/options.ts:39
+#: src/options.ts:40
 msgid "Shortcuts"
 msgstr "Atalhos"
 
@@ -2398,7 +2514,7 @@ msgstr "Mostrar este guia"
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Transforma funções complexas em módulos limpos, idiomáticos e testáveis sem alterar o comportamento."
 
-#: src/options.ts:879
+#: src/options.ts:888
 msgid "Site (host or *.suffix)"
 msgstr "Site (host ou *.sufixo)"
 
@@ -2479,7 +2595,7 @@ msgstr "{0} caminho(s) inseguro(s) ignorado(s): {1}"
 msgid "Smart paste attachment"
 msgstr "Anexo do colar inteligente"
 
-#: src/options.ts:54
+#: src/options.ts:55
 msgid "Smart paste confidence (%)"
 msgstr "Confiança do colar inteligente (%)"
 
@@ -2511,7 +2627,7 @@ msgstr "Passo 3 de 3 · Fluxo e velocidade"
 msgid "Storage quota tight"
 msgstr "Cota de armazenamento apertada"
 
-#: src/options.ts:648
+#: src/options.ts:649
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Armazenamento indisponível — nada foi apagado"
 
@@ -2521,7 +2637,7 @@ msgstr "Uso de armazenamento saudável"
 
 #. placeholder {0}: String(mb(usage.usage))
 #. placeholder {1}: String(mb(usage.quota))
-#: src/features/ai-manager-panel.ts:357
+#: src/features/ai-manager-panel.ts:358
 msgid "Storage used {0} MB of {1} MB"
 msgstr "{0} MB de {1} MB de armazenamento usados"
 
@@ -2545,15 +2661,15 @@ msgstr "Sintaxe verificada pelo analisador"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "Diagnóstico sistemático de causa raiz a partir de stack traces, logs e código sem suposições."
 
-#: src/features/thread-library-panel.ts:490
+#: src/features/thread-library-panel.ts:572
 msgid "Tag"
 msgstr "Marcar"
 
-#: src/options.ts:844
+#: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Os modelos integrados do navegador e o motor local embutido — tudo é executado neste dispositivo."
 
-#: src/options.ts:51
+#: src/options.ts:52
 msgid "Theme"
 msgstr "Tema"
 
@@ -2561,7 +2677,7 @@ msgstr "Tema"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Este navegador não tem a API File System Access — use o bridge pareado em vez disso."
 
-#: src/options.ts:812
+#: src/options.ts:813
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Isso remove permanentemente todas as entradas de armazenamento do Vexel, o cache de respostas criptografado e sua chave, a credencial da pasta conectada, os arquivos em cache e a chave de pareamento do bridge neste dispositivo. As configurações voltam ao padrão. Isso não pode ser desfeito."
 
@@ -2569,29 +2685,30 @@ msgstr "Isso remove permanentemente todas as entradas de armazenamento do Vexel,
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "Este prompt não pode ser convertido em uma skill válida."
 
-#: src/features/thread-library-panel.ts:529
+#: src/features/thread-library-panel.ts:727
 msgid "Thread captured"
 msgstr "Conversa capturada"
 
-#: src/options.ts:81
+#: src/options.ts:82
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "Exportação de conversas e sumário"
 
-#: src/features/thread-library-panel.ts:274
-#: src/features/thread-library-panel.ts:279
+#: src/features/thread-library-panel.ts:301
+#: src/features/thread-library-panel.ts:306
 msgid "Thread library"
 msgstr "Biblioteca de conversas"
 
-#: src/features/thread-library-panel.ts:163
+#: src/features/thread-library-panel.ts:165
 msgid "Thread library is off — enable it in settings first."
 msgstr "A biblioteca de conversas está desativada — ative-a nas configurações primeiro."
 
-#: src/features/thread-library-panel.ts:398
+#: src/features/thread-library-panel.ts:460
+#: src/features/thread-library-panel.ts:479
 msgid "Thread library is unavailable"
 msgstr "A biblioteca de conversas não está disponível"
 
-#: src/features/thread-library-panel.ts:346
+#: src/features/thread-library-panel.ts:388
 msgid "Thread library opened"
 msgstr "Biblioteca de conversas aberta"
 
@@ -2599,8 +2716,8 @@ msgstr "Biblioteca de conversas aberta"
 msgid "Thread outline"
 msgstr "Estrutura da conversa"
 
-#: src/features/thread-library-panel.ts:191
-#: src/features/thread-library-panel.ts:528
+#: src/features/thread-library-panel.ts:195
+#: src/features/thread-library-panel.ts:724
 msgid "Thread saved to the library"
 msgstr "Conversa salva na biblioteca"
 
@@ -2624,7 +2741,7 @@ msgstr "Converter em skill"
 msgid "Toggle multi-select on the selected rows"
 msgstr "Alternar a multisseleção das linhas selecionadas"
 
-#: src/options.ts:68
+#: src/options.ts:69
 msgid "Token calibration (%)"
 msgstr "Calibração de tokens (%)"
 
@@ -2632,11 +2749,11 @@ msgstr "Calibração de tokens (%)"
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Muitas tentativas — gere um novo código no bridge"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Trigger characters"
 msgstr "Caracteres de gatilho"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Trigger mode"
 msgstr "Modo de gatilho"
 
@@ -2666,7 +2783,7 @@ msgstr "Turno {0}"
 msgid "Turns"
 msgstr "Mensagens"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Turns to keep rendered"
 msgstr "Turnos mantidos renderizados"
 
@@ -2695,11 +2812,12 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "Não foi possível ler {failedPath}"
 
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:561
+#: src/features/thread-library-panel.ts:688
 msgid "Unarchive"
 msgstr "Desarquivar"
 
-#: src/features/ai-manager-panel.ts:131
+#: src/features/ai-manager-panel.ts:132
 msgid "unavailable"
 msgstr "indisponível"
 
@@ -2722,7 +2840,7 @@ msgstr "Falha ao desfazer"
 msgid "Undo failed for some files"
 msgstr "Não foi possível desfazer alguns arquivos"
 
-#: src/options.ts:110
+#: src/options.ts:111
 msgid "Undo reset"
 msgstr "Desfazer redefinição"
 
@@ -2738,13 +2856,19 @@ msgstr "Removido dos favoritos"
 msgid "Uninstall skill"
 msgstr "Desinstalar skill"
 
-#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:556
+#: src/features/thread-library-panel.ts:683
 msgid "Unpin"
 msgstr "Desafixar"
 
-#: src/features/thread-library-panel.ts:435
+#: src/features/thread-library-panel.ts:516
+#: src/features/thread-library-panel.ts:641
 msgid "Untitled thread"
 msgstr "Conversa sem título"
+
+#: src/features/embeddings-manager-panel.ts:108
+msgid "up to date"
+msgstr "em dia"
 
 #: src/features/skill-review.ts:263
 #: src/features/skill-review.ts:312
@@ -2760,7 +2884,28 @@ msgstr "Atualize seu navegador para a versão mais recente e repita as verifica�
 msgid "used {0} times"
 msgstr "usado {0} vezes"
 
-#: src/features/ai-manager-panel.ts:315
+#: src/features/embeddings-manager-panel.ts:150
+msgid "Vector store"
+msgstr "Armazenamento de vetores"
+
+#: src/features/embeddings-manager-panel.ts:164
+msgid "Vectors are derived locally from your library and sealed at rest — nothing leaves this device."
+msgstr "Os vetores são derivados localmente da sua biblioteca e selados em repouso — nada sai deste dispositivo."
+
+#: src/features/embeddings-manager-panel.ts:279
+msgid "Vectors cleared"
+msgstr "Vetores apagados"
+
+#: src/features/embeddings-manager-panel.ts:314
+msgid "Vectors up to date"
+msgstr "Vetores em dia"
+
+#. placeholder {0}: String(value.done)
+#: src/features/embeddings-manager-panel.ts:313
+msgid "Vectors up to date ({0} threads)."
+msgstr "Vetores em dia ({0} conversas)."
+
+#: src/features/ai-manager-panel.ts:316
 msgid "Verify"
 msgstr "Verificar"
 
@@ -2776,7 +2921,7 @@ msgstr "Vexel — Skills (/) e Arquivos (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "O Vexel lê os arquivos que você anexa e grava os arquivos que você salva — somente dentro da pasta escolhida aqui. A pasta é lembrada pela própria extensão, nunca pela página web."
 
-#: src/options.ts:752
+#: src/options.ts:753
 msgid "Vexel settings"
 msgstr "Configurações do Vexel"
 
@@ -2788,11 +2933,11 @@ msgstr "O Vexel foi atualizado — recarregue a página para reativá-lo."
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel: {message}"
 
-#: src/options.ts:42
+#: src/options.ts:43
 msgid "Virtualization"
 msgstr "Virtualização"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Virtualize long threads"
 msgstr "Virtualizar conversas longas"
 
