@@ -170,6 +170,15 @@
       .pair-btn:hover {
         background: #d2e3fc;
       }
+      /* M63: the popup profile quick-switch select. */
+      .profile-select {
+        padding: 4px 8px;
+        border: 1px solid #dadce0;
+        border-radius: 7px;
+        font-size: 12px;
+        background: #fff;
+        max-width: 170px;
+      }
       .cache-row {
         margin-top: 9px;
         display: flex;
@@ -423,6 +432,12 @@
           >
         </div>
       </details>
+      <!-- M63 (milestones/M63.md): the profile quick-switch ("Profiles
+           (e.g. Work/Personal) switchable from the popup"). -->
+      <div class="cache-row" id="profile-row">
+        <label class="cache-label" for="profile-select"><span>Profile</span></label>
+        <select id="profile-select" class="profile-select" aria-label="Active profile"></select>
+      </div>
       <div class="cache-row" id="health-row">
         <span class="cache-label" id="health-line" role="status">All systems normal</span>
         <button type="button" class="cache-clear" id="diag-copy">Copy diagnostics</button>
