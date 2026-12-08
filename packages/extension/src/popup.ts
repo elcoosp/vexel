@@ -21,6 +21,7 @@ import {
   initLiveSettings,
   subscribeToSettings,
 } from './settings/store'
+import { getProfilesController } from './settings/profiles-store'
 import { rpc } from '@vexel/protocol'
 import { getVexelStores } from './storage/namespaces'
 import { THREAD_CACHE_ENABLED_KEY, THREAD_CACHE_STORAGE_KEY } from './features/preview-cache'
@@ -352,6 +353,60 @@ function renderFeatureToggles(): void {
   }
 }
 
+/**
+ * M63 (milestones/M63.md): "Profiles (e.g. Work/Personal) switchable from
+ * the popup." The quick-switch mirrors the options page: choosing a profile
+ * applies its full-doc patch through the M4 controller (one write, the
+ * live subscription reconciles open AI Mode tabs), and "No profile" just
+ * clears the active pointer — settings stay as they are.
+ */
+async function renderProfileSwitcher(): Promise<void> {
+  const select = document.querySelector<HTMLSelectElement>('#profile-select')
+  if (!select) return
+  const profiles = getProfilesController()
+  await profiles.ready()
+  const doc = profiles.doc()
+  const activeId = doc.activeProfileId
+  select.replaceChildren()
+  const none = document.createElement('option')
+  none.value = ''
+  none.textContent = t`No profile`
+  select.append(none)
+  for (const profile of doc.profiles) {
+    const opt = document.createElement('option')
+    opt.value = profile.id
+    opt.textContent = profile.name
+    select.append(opt)
+  }
+  select.value = activeId ?? ''
+}
+
+function wireProfileSwitcher(): void {
+  const select = document.querySelector<HTMLSelectElement>('#profile-select')
+  if (!select) return
+  const label = document.querySelector('#profile-row .cache-label span')
+  if (label) label.textContent = t`Profile`
+  select.addEventListener('change', () => {
+    const profiles = getProfilesController()
+    const id = select.value === '' ? null : select.value
+    const profile = profiles.doc().profiles.find((candidate) => candidate.id === select.value)
+    void profiles
+      .setActive(id)
+      .then(() => {
+        if (!profile) return undefined
+        return getSettingsController()
+          .applyPatch(profile.patch)
+          .then((res) => {
+            if (!res.ok) throw new Error(res.issues[0]?.message ?? 'Invalid settings')
+            return undefined
+          })
+      })
+      .then(() => renderProfileSwitcher())
+      .catch(() => renderProfileSwitcher())
+  })
+  void renderProfileSwitcher()
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   try {
     const v = chrome.runtime.getManifest().version
@@ -402,6 +457,9 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch(() => undefined)
     })
   })
+
+  // M63: the profile quick-switch (named profiles over the same controller).
+  wireProfileSwitcher()
 
   // M38 (milestones/M38.md): re-open the guided tour on the active tab —
   // the same tab-message bridge the M37 cheat-sheet command uses; the
