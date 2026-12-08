@@ -29,6 +29,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `shortcuts.copyTurn` | shortcut | `"Alt+Shift+C"` | Shortcut that copies the current turn as clean Markdown (M62). | 0.4.0 | stable |
 | `shortcuts.copyContext` | shortcut | `"Alt+Shift+X"` | Shortcut that copies the current turn as a prompt-ready context block (M62). | 0.4.0 | stable |
 | `shortcuts.historyOpen` | shortcut | `"Alt+Shift+H"` | Shortcut that opens the prompt history panel (M94). | 0.4.0 | stable |
+| `shortcuts.libraryOpen` | shortcut | `"Alt+Shift+L"` | Shortcut that opens the thread library panel (M108). | 0.4.0 | stable |
 
 ## context
 
@@ -53,6 +54,18 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `history.enabled` | boolean | `false` | Store the prompts you send on this device, encrypted at rest, so they can be searched, re-run and converted to skills (M94: opt-in, default off). | 0.4.0 | stable |
 | `history.retentionDays` | number 1–365 | `30` | Days a prompt that is not a favorite stays in the local history before expiry (M94 retention). | 0.4.0 | stable |
 | `history.maxEntries` | number 50–1000 | `500` | Maximum stored prompts; favorites are kept first when the cap applies (M94). | 0.4.0 | stable |
+
+## library
+
+| `library.enabled` | boolean | `false` | Keep a local, encrypted library of the conversations you capture — searchable, taggable, importable and exportable (M108: opt-in, default off). | 0.4.0 | stable |
+| `library.autoCapture` | boolean | `false` | Also capture a thread automatically when a response completes (M108; needs the library enabled). | 0.4.0 | stable |
+| `library.maxThreads` | number 50–500 | `200` | Maximum stored threads; pinned threads are kept first when the cap applies (M108 retention). | 0.4.0 | stable |
+
+## ai
+
+| `ai.enabled` | boolean | `false` | Run AI tasks on this device through the built-in browser model or the bundled local engine (M105: opt-in, default off; nothing ever leaves the device). | 0.4.0 | experimental |
+| `ai.allowFallbackEngine` | boolean | `true` | Let the bundled local extractive engine serve the summarize task when no built-in model is available (M105 fallback). | 0.4.0 | experimental |
+| `ai.idleUnloadSeconds` | number 30–600 | `120` | Seconds an idle AI engine instance stays loaded before it is unloaded (M105 resource governor). | 0.4.0 | experimental |
 
 ## privacy
 
