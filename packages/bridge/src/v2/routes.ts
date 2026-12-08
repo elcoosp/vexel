@@ -41,7 +41,11 @@ import {
   REPO_MAP_LANGUAGES,
   type GrammarFailure,
 } from '../repo-map/tree-sitter-outline.ts'
-import { formatCodeWithNativeTool } from '../formatter.ts'
+// M57 (milestones/M57.md): the format routes ride the shared formatter
+// service — one concurrency-2 queue and one content-hash LRU for the whole
+// bridge, so parallel format.code requests never exceed 2 processes and a
+// streaming replay is answered from the cache.
+import { getSharedFormatterService } from '../formatter-service.ts'
 import {
   GitRepoError,
   bridgeVersion,
@@ -1270,7 +1274,7 @@ function formatHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
       if (!code.trim()) {
         return ok({ ok: true, status: 'empty', formatted: code, engine: 'empty' })
       }
-      const result = await formatCodeWithNativeTool(code, lang, filename)
+      const result = await getSharedFormatterService().format({ code, lang, filenameHint: filename })
       return ok(result)
     } catch (err: unknown) {
       return failure(err, deps, mode)
@@ -1313,9 +1317,10 @@ function repairVerifyHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandl
       }
       let idempotent: boolean | undefined
       if (checks.includes('idempotence')) {
-        const first = await formatCodeWithNativeTool(code, lang)
+        const service = getSharedFormatterService()
+        const first = await service.format({ code, lang })
         const second =
-          first.formatted === code ? first : await formatCodeWithNativeTool(first.formatted, lang)
+          first.formatted === code ? first : await service.format({ code: first.formatted, lang })
         idempotent = second.formatted === first.formatted
       }
       const { open, close } = (() => {
