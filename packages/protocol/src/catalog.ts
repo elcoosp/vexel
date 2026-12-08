@@ -892,6 +892,124 @@ export const CATALOG = {
     timeoutMs: 8000,
     idempotent: false,
   },
+  'library.search': {
+    // M109 (milestones/M109.md): "Search across the library with full-text
+    // and semantic ranking, with filters" — BM25 over the runtime inverted
+    // index, optionally fused with the M106 embedding cosine (the
+    // background gates the semantic tier on embeddings.enabled), and the
+    // filter set (view/tag/collection/codeLanguage/hasCode/date range).
+    // Hits carry SUMMARIES + bounded snippets with highlight ranges —
+    // never turn bodies (the M108 wire discipline).
+    type: 'LIBRARY_SEARCH',
+    request: s.object({
+      query: s.string().min(1).max(200),
+      view: s.union(s.literal('all'), s.literal('pinned'), s.literal('archived')),
+      tag: s.optional(s.union(s.string().max(40), s.literal(null))),
+      collection: s.optional(s.union(s.string().max(60), s.literal(null))),
+      codeLanguage: s.optional(s.union(s.string().max(40), s.literal(null))),
+      hasCode: s.optional(s.boolean()),
+      capturedFrom: s.optional(s.union(s.number(), s.literal(null))),
+      capturedTo: s.optional(s.union(s.number(), s.literal(null))),
+      semantic: s.optional(s.boolean()),
+      limit: s.optional(s.number()),
+    }),
+    response: s.object({
+      hits: s.array(
+        s.object({
+          id: s.string(),
+          title: s.string(),
+          capturedAt: s.number(),
+          updatedAt: s.number(),
+          sourceUrl: s.optional(s.union(s.string(), s.literal(null))),
+          modelLabel: s.optional(s.union(s.string(), s.literal(null))),
+          tags: s.array(s.string()),
+          collection: s.optional(s.union(s.string(), s.literal(null))),
+          pinned: s.boolean(),
+          archived: s.boolean(),
+          turnCount: s.number(),
+          codeLanguages: s.array(s.string()),
+          score: s.object({
+            fts: s.number(),
+            semantic: s.number(),
+            fused: s.number(),
+          }),
+          snippet: s.optional(
+            s.object({
+              text: s.string(),
+              ranges: s.array(s.object({ start: s.number(), end: s.number() })),
+            })
+          ),
+        })
+      ),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 30000,
+    idempotent: true,
+  },
+  'embeddings.status': {
+    // M106 (milestones/M106.md): the embedding model manager's data route —
+    // the engine registry row (the bundled deterministic engine; a neural
+    // tier stays a maintainer-gated dependency decision per ROADMAP §11.7),
+    // the vector store's version tag and entry count, and the byte estimate
+    // the panel renders. Metadata only — never vector bytes.
+    type: 'EMBEDDINGS_STATUS',
+    request: s.object({}),
+    response: s.object({
+      enabled: s.boolean(),
+      engine: s.object({
+        id: s.string(),
+        label: s.string(),
+        tier: s.string(),
+        dim: s.number(),
+        bundled: s.boolean(),
+      }),
+      entries: s.number(),
+      model: s.string(),
+      dim: s.number(),
+      bytesEstimate: s.number(),
+      updatedAt: s.number(),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'embeddings.reembed': {
+    // M106 acceptance: "Model upgrade triggers background re-embed with
+    // progress." The background re-checks BOTH opt-ins (embeddings.enabled
+    // AND library.enabled — the vectors exist for the library), then runs
+    // planReEmbedBatch over the live thread set in bounded batches; the
+    // route answers the progress table, the panel re-invokes until
+    // complete. On-device only, like ai.run.
+    type: 'EMBEDDINGS_REEMBED',
+    request: s.object({
+      limit: s.optional(s.number()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      reason: s.optional(s.string()),
+      embedded: s.number(),
+      done: s.number(),
+      total: s.number(),
+      percent: s.number(),
+      complete: s.boolean(),
+      staleRemoved: s.number(),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 120000,
+    idempotent: false,
+  },
+  'embeddings.clear': {
+    // M106: the privacy reset for the vector store (the Forget-everything
+    // engine wipes the key entirely; this route resets the envelope in
+    // place — a deletion, so it stays ungated like library.clear's
+    // double-click discipline on the panel side).
+    type: 'EMBEDDINGS_CLEAR',
+    request: s.object({}),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
   'fs.pick': {
     // M21 (milestones/M21.md): "Expose fs.pick/list/read/write/pack over RPC
     // with the shared FsGuard policy from core" — the fs-host document (the
