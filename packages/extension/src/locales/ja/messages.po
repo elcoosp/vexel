@@ -7,13 +7,21 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ja\n"
 
+#: src/features/export-dialog.ts:226
+msgid "(answer only)"
+msgstr "（回答のみ）"
+
+#: src/features/export-dialog.ts:226
+msgid "(detached — text from the index)"
+msgstr "（分離 — インデックスのテキスト）"
+
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:315
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 件}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:297
+#: src/features/palette/view.ts:300
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# 参照 — {skillTitle}} other {# 参照 — {skillTitle}}}"
 
@@ -29,7 +37,7 @@ msgid "{0} attachments, {1} tokens"
 msgstr "添付 {0} 件、{1} トークン"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:143
+#: src/popup.ts:144
 msgid "{0} features degraded"
 msgstr "{0} 個の機能が縮退中"
 
@@ -62,8 +70,14 @@ msgstr "{1} トークンのうち {0} — 上限超過"
 msgid "{0} of {1} tokens · {2}"
 msgstr "{1} トークンのうち {0} · {2}"
 
+#. placeholder {0}: String(selected)
+#. placeholder {1}: String(allTurns.length)
+#: src/features/export-dialog.ts:233
+msgid "{0} of {1} turns selected"
+msgstr "{1} 件中 {0} 件のターンを選択中"
+
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:284
+#: src/features/palette/view.ts:287
 msgid "{0} possible secrets"
 msgstr "機密情報の可能性 {0} 件"
 
@@ -95,11 +109,11 @@ msgstr "{first} と {extra} 件: 不明なファイル形式"
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} インストール"
 
-#: src/features/palette/view.ts:309
+#: src/features/palette/view.ts:312
 msgid "{localCount} local"
 msgstr "ローカル {localCount} 件"
 
-#: src/features/palette/view.ts:308
+#: src/features/palette/view.ts:311
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "ローカル {localCount} 件 • skills.sh {remoteCount} 件"
 
@@ -148,7 +162,7 @@ msgstr "{problems} 件の問題が見つかりました — すべて修正手�
 #~ msgstr "{toastMsg}（コピー済み）"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:286
+#: src/features/palette/view.ts:289
 msgid "~{0} tok · {scan}"
 msgstr "約{0} トークン · {scan}"
 
@@ -188,15 +202,19 @@ msgstr "✓ スキル「{0}」を信頼して有効化しました"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ スキル「{removedName}」を削除しました！"
 
+#: src/options.ts:862
+msgid "Active profile"
+msgstr "現在のプロファイル"
+
 #: src/features/code-save.ts:770
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "先にファイル拡張子を追加してください（例: .{suggestedExt}）"
 
-#: src/options.ts:42
+#: src/options.ts:48
 msgid "Advanced"
 msgstr "詳細"
 
-#: src/features/export-panel.ts:303
+#: src/features/export-panel.ts:298
 msgid "All"
 msgstr "すべて"
 
@@ -208,7 +226,7 @@ msgstr "すべてのチェックに合格しました"
 msgid "All features healthy"
 msgstr "すべての機能は正常です"
 
-#: src/popup.ts:139
+#: src/popup.ts:140
 msgid "All systems normal"
 msgstr "すべて正常"
 
@@ -240,7 +258,7 @@ msgstr "すべて適用はポリシーでブロックされました: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "この回答のすべてのファイルを 1 つのアトミックなバッチとして適用"
 
-#: src/options.ts:536
+#: src/options.ts:782
 msgid "Apply import"
 msgstr "インポートを適用"
 
@@ -291,7 +309,7 @@ msgstr "@ でファイル添付＆フォルダ一括パック"
 msgid "Attach redacted"
 msgstr "マスクして添付"
 
-#: src/features/cheat-sheet.ts:35
+#: src/features/cheat-sheet.ts:39
 msgid "Attach the selected entry"
 msgstr "選択した項目を添付"
 
@@ -314,7 +332,7 @@ msgstr "ファイルを添付しました: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "添付を削除できませんでした"
 
-#: src/options.ts:70
+#: src/options.ts:80
 msgid "Attachment manager panel"
 msgstr "添付マネージャーパネル"
 
@@ -343,18 +361,19 @@ msgstr "添付を {next} に変更しました"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
+#: src/features/export-dialog.ts:263
 msgid "Attachments"
 msgstr "添付ファイル"
 
-#: src/options.ts:184
+#: src/options.ts:225
 msgid "Auto"
 msgstr "自動"
 
-#: src/popup.ts:197
+#: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "自動 ({code})"
 
-#: src/options.ts:62
+#: src/options.ts:72
 msgid "Auto-format repaired code"
 msgstr "修復したコードを自動整形"
 
@@ -366,7 +385,7 @@ msgstr "skills.sh で利用可能"
 msgid "Back"
 msgstr "戻る"
 
-#: src/features/palette/view.ts:114
+#: src/features/palette/view.ts:117
 msgid "Back to skills"
 msgstr "スキルに戻る"
 
@@ -388,11 +407,11 @@ msgstr "ぼかし"
 msgid "Box"
 msgstr "枠"
 
-#: src/options.ts:41
+#: src/options.ts:47
 msgid "Bridge"
 msgstr "ブリッジ"
 
-#: src/options.ts:493
+#: src/options.ts:736
 msgid "Bridge journal purged"
 msgstr "ブリッジのジャーナルを消去しました"
 
@@ -413,8 +432,8 @@ msgid "Bridge outdated"
 msgstr "ブリッジが古いバージョンです"
 
 #: src/doctor/surface.ts:126
-#: src/popup.ts:226
-#: src/popup.ts:543
+#: src/popup.ts:227
+#: src/popup.ts:601
 msgid "Bridge paired"
 msgstr "ブリッジとペアリング済み"
 
@@ -422,11 +441,11 @@ msgstr "ブリッジとペアリング済み"
 msgid "Bridge paired — signed requests enabled"
 msgstr "ブリッジ ペアリング済み — 署名付きリクエストが有効"
 
-#: src/options.ts:77
+#: src/options.ts:87
 msgid "Bridge pairing"
 msgstr "ブリッジのペアリング"
 
-#: src/popup.ts:221
+#: src/popup.ts:222
 msgid "Bridge pairing expired — pair again"
 msgstr "ブリッジのペアリングが期限切れです — 再ペアリングしてください"
 
@@ -434,15 +453,15 @@ msgstr "ブリッジのペアリングが期限切れです — 再ペアリン�
 msgid "Bridge running"
 msgstr "ブリッジ実行中"
 
-#: src/options.ts:494
+#: src/options.ts:737
 msgid "Bridge unreachable — journal kept"
 msgstr "ブリッジに接続できません — ジャーナルは保持されました"
 
-#: src/popup.ts:551
+#: src/popup.ts:609
 msgid "Bridge unreachable — start it and try again"
 msgstr "ブリッジに接続できません — 起動してから再試行してください"
 
-#: src/popup.ts:235
+#: src/popup.ts:236
 msgid "Bridge version: {bridgeRoot}"
 msgstr "ブリッジバージョン: {bridgeRoot}"
 
@@ -458,7 +477,7 @@ msgstr "ブラウザ対応済み"
 msgid "Browser unsupported"
 msgstr "ブラウザ非対応"
 
-#: src/options.ts:59
+#: src/options.ts:69
 msgid "Budget warn threshold (%)"
 msgstr "予算警告しきい値（%）"
 
@@ -466,12 +485,12 @@ msgstr "予算警告しきい値（%）"
 msgid "Built for effortless keyboard flow"
 msgstr "スムーズなキーボード操作のために設計"
 
-#: src/options.ts:66
-#: src/popup.ts:270
+#: src/options.ts:76
+#: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "この端末に回答をキャッシュする"
 
-#: src/options.ts:67
+#: src/options.ts:77
 msgid "Cached answers expire after (days)"
 msgstr "キャッシュした回答の有効期限（日）"
 
@@ -486,12 +505,13 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読書中"
 
 #: src/features/code-save.ts:274
-#: src/features/export-panel.ts:354
+#: src/features/export-dialog.ts:274
+#: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
-#: src/options.ts:535
-#: src/options.ts:562
+#: src/options.ts:781
+#: src/options.ts:815
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -499,8 +519,8 @@ msgstr "キャンセル"
 msgid "Captured screenshot"
 msgstr "キャプチャしたスクリーンショット"
 
-#: src/options.ts:115
-#: src/options.ts:146
+#: src/options.ts:156
+#: src/options.ts:187
 msgid "Change"
 msgstr "変更"
 
@@ -517,7 +537,15 @@ msgstr "構文を確認"
 msgid "chip"
 msgstr "サイト"
 
-#: src/features/thread-tools.ts:315
+#: src/features/export-dialog.ts:155
+msgid "Choose turns, format and what to include — the file stays on this device."
+msgstr "ターン・形式・内容を選択してください。ファイルはこの端末から出ません。"
+
+#: src/features/export-dialog.ts:264
+msgid "Citations"
+msgstr "引用"
+
+#: src/features/thread-tools.ts:318
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "整形済みスレッドをクリップボードにコピーしました（{kb} KB）"
 
@@ -525,34 +553,34 @@ msgstr "整形済みスレッドをクリップボードにコピーしました
 msgid "Clear"
 msgstr "クリア"
 
-#: src/options.ts:558
+#: src/options.ts:811
 msgid "Clear all Vexel data"
 msgstr "Vexel のデータをすべて消去"
 
-#: src/options.ts:561
+#: src/options.ts:814
 msgid "Clear all Vexel data?"
 msgstr "Vexel のデータをすべて消去しますか？"
 
-#: src/popup.ts:273
-#: src/popup.ts:504
+#: src/popup.ts:274
+#: src/popup.ts:562
 msgid "Clear cached threads"
 msgstr "キャッシュしたスレッドを削除"
 
-#: src/options.ts:565
+#: src/options.ts:818
 msgid "Clear everything"
 msgstr "すべて消去"
 
-#: src/features/palette/view.ts:133
+#: src/features/palette/view.ts:136
 msgid "Clear search"
 msgstr "検索をクリア"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:495
+#: src/options.ts:738
 msgid "Cleared {0} storage entries"
 msgstr "{0} 件のストレージエントリを消去しました"
 
-#: src/popup.ts:272
-#: src/popup.ts:501
+#: src/popup.ts:273
+#: src/popup.ts:559
 msgid "Cleared ✓"
 msgstr "削除しました ✓"
 
@@ -564,11 +592,12 @@ msgstr "もう一度クリックすると完全に削除します"
 msgid "Clipboard image could not be normalized"
 msgstr "クリップボードの画像を正規化できませんでした"
 
-#: src/features/thread-tools.ts:318
+#: src/features/copy-actions.ts:113
+#: src/features/thread-tools.ts:321
 msgid "Clipboard write blocked"
 msgstr "クリップボードへの書き込みがブロックされました"
 
-#: src/features/cheat-sheet.ts:124
+#: src/features/cheat-sheet.ts:128
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 msgid "Close"
@@ -578,7 +607,7 @@ msgstr "閉じる"
 msgid "Close attachments panel"
 msgstr "添付パネルを閉じる"
 
-#: src/features/cheat-sheet.ts:30
+#: src/features/cheat-sheet.ts:34
 msgid "Close the palette"
 msgstr "パレットを閉じる"
 
@@ -586,7 +615,11 @@ msgstr "パレットを閉じる"
 msgid "Code block actions"
 msgstr "コードブロックの操作"
 
-#: src/options.ts:61
+#: src/features/export-dialog.ts:262
+msgid "Code blocks"
+msgstr "コードブロック"
+
+#: src/options.ts:71
 msgid "Code repair"
 msgstr "コード修復"
 
@@ -594,13 +627,13 @@ msgstr "コード修復"
 msgid "Collapse"
 msgstr "折りたたむ"
 
-#: src/features/thread-rail.ts:266
-#: src/features/thread-rail.ts:508
+#: src/features/thread-rail.ts:285
+#: src/features/thread-rail.ts:622
 msgid "Collapse outline"
 msgstr "アウトラインを折りたたむ"
 
-#: src/options.ts:71
-#: src/popup.ts:334
+#: src/options.ts:81
+#: src/popup.ts:335
 msgid "Command palette"
 msgstr "コマンドパレット"
 
@@ -641,7 +674,7 @@ msgstr "接続されたフォルダー: {0}"
 #~ msgid "Connected folder: {folderName}"
 #~ msgstr "接続中のフォルダ: {folderName}"
 
-#: src/popup.ts:240
+#: src/popup.ts:241
 msgid "Connected folder: {localFolderRoot}"
 msgstr "接続フォルダ: {localFolderRoot}"
 
@@ -658,11 +691,11 @@ msgstr "接続済み: {0} — このウィンドウを閉じられます。"
 msgid "Connected: {name} (click to switch)"
 msgstr "接続済み: {name}（クリックで切り替え）"
 
-#: src/options.ts:36
+#: src/options.ts:42
 msgid "Context"
 msgstr "コンテキスト"
 
-#: src/options.ts:58
+#: src/options.ts:68
 msgid "Context token budget"
 msgstr "コンテキストのトークン予算"
 
@@ -670,12 +703,13 @@ msgstr "コンテキストのトークン予算"
 msgid "Continue"
 msgstr "次へ"
 
-#: src/features/thread-tools.ts:358
+#: src/features/export-dialog.ts:367
+#: src/features/thread-tools.ts:361
 msgid "Conversation exported ({kb} KB)"
 msgstr "会話をエクスポートしました（{kb} KB）"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:517
+#: src/popup.ts:575
 msgid "Copied"
 msgstr "コピー済み"
 
@@ -683,7 +717,11 @@ msgstr "コピー済み"
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "コピーしました — ターミナルで実行してからチェックを再実行してください"
 
-#: src/popup.ts:488
+#: src/features/copy-actions.ts:118
+msgid "Copied {kb} KB — a large copy"
+msgstr "{kb} KB をコピーしました — 大きなコピーです"
+
+#: src/popup.ts:546
 msgid "Copied ✓"
 msgstr "コピーしました ✓"
 
@@ -691,6 +729,10 @@ msgstr "コピーしました ✓"
 #: src/features/code-repair.ts:1401
 msgid "Copied repaired & formatted code ({0})"
 msgstr "修復・整形済みコードをコピーしました ({0})"
+
+#: src/features/copy-actions.ts:121
+msgid "Copied to clipboard ({kb} KB)"
+msgstr "クリップボードにコピーしました（{kb} KB）"
 
 #: src/features/code-repair.ts:1398
 msgid "Copied with unverified syntax"
@@ -703,27 +745,60 @@ msgstr "未検証の構文のままコピーしました（{errLine}行目）"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:84
-#: src/popup.ts:251
-#: src/popup.ts:519
+#: src/features/palette/view.ts:85
+#: src/features/thread-rail.ts:397
+#: src/popup.ts:252
+#: src/popup.ts:577
 msgid "Copy"
 msgstr "コピー"
+
+#: src/features/copy-actions.ts:142
+msgid "Copy actions"
+msgstr "コピー操作"
+
+#: src/features/thread-rail.ts:401
+msgid "Copy actions for this code block"
+msgstr "このコードブロックのコピー操作"
+
+#: src/features/thread-rail.ts:401
+msgid "Copy actions for this turn"
+msgstr "このターンのコピー操作"
+
+#: src/features/copy-actions.ts:210
+msgid "Copy answer"
+msgstr "回答をコピー"
+
+#: src/features/copy-actions.ts:223
+msgid "Copy as context"
+msgstr "コンテキストとしてコピー"
 
 #: src/features/code-toolbar/toolbar.ts:17
 msgid "Copy as Markdown"
 msgstr "Markdown としてコピー"
 
-#: src/features/palette/view.ts:84
+#: src/features/palette/view.ts:85
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "整形済み Markdown スレッドをコピー"
 
-#: src/popup.ts:491
+#: src/features/copy-actions.ts:215
+msgid "Copy code"
+msgstr "コードをコピー"
+
+#: src/popup.ts:549
 msgid "Copy diagnostics"
 msgstr "診断情報をコピー"
 
 #: src/doctor/surface.ts:183
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "コピーに失敗しました — コマンド: {BRIDGE_START_COMMAND}"
+
+#: src/features/copy-actions.ts:212
+msgid "Copy prompt"
+msgstr "プロンプトをコピー"
+
+#: src/features/copy-actions.ts:208
+msgid "Copy turn"
+msgstr "ターンをコピー"
 
 #: src/features/code-toolbar/toolbar.ts:18
 msgid "Copy with path"
@@ -736,9 +811,17 @@ msgstr "パス付きでコピー"
 msgid "Could not load skill content"
 msgstr "スキルの内容を読み込めませんでした"
 
-#: src/options.ts:78
+#: src/options.ts:868
+msgid "Create from current settings"
+msgstr "現在の設定から作成"
+
+#: src/options.ts:88
 msgid "Debug logging"
 msgstr "デバッグログ"
+
+#: src/options.ts:871
+msgid "Delete active profile"
+msgstr "現在のプロファイルを削除"
 
 #: src/features/apply-patch.ts:299
 msgid "Delete/rename operations are preview-only here — the bridge patch pipeline applies them."
@@ -753,7 +836,7 @@ msgstr "明確なトレードオフとデータフローを備えた実用的で
 msgid "Diff preview: {0}"
 msgstr "差分プレビュー: {0}"
 
-#: src/options.ts:585
+#: src/options.ts:838
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -806,51 +889,57 @@ msgstr "空のフォルダか一致するファイルがありません。"
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "必要なその瞬間まで作業の邪魔をしないよう設計されています。"
 
-#: src/options.ts:519
+#: src/options.ts:765
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "調整できる Vexel のすべての動作と、ワンクリックで戻せる既定値。"
 
-#: src/features/export-panel.ts:358
+#: src/features/export-dialog.ts:278
+#: src/features/export-panel.ts:353
 msgid "Export"
 msgstr "エクスポート"
 
 #: src/features/palette/view.ts:85
-msgid "Export .md"
-msgstr ".md 出力"
+#~ msgid "Export .md"
+#~ msgstr ".md 出力"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-panel.ts:404
-#: src/features/thread-tools.ts:336
+#: src/features/export-dialog.ts:333
+#: src/features/export-panel.ts:393
+#: src/features/thread-tools.ts:339
 msgid "Export blocked — possible secrets: {0}"
 msgstr "エクスポートをブロック — 機密情報の可能性: {0}"
 
-#: src/features/export-panel.ts:344
+#: src/features/export-panel.ts:339
 msgid "Export blocked if the scan finds secrets (secrets.scanMode)"
 msgstr "スキャンがシークレットを検出するとエクスポートはブロックされます（secrets.scanMode）"
 
-#: src/features/export-panel.ts:346
+#: src/features/export-panel.ts:341
 msgid "Export is scanned for secrets; findings are redacted"
 msgstr "エクスポートはシークレットをスキャンされ、検出箇所はマスキングされます"
 
-#: src/features/export-panel.ts:347
+#: src/features/export-panel.ts:342
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "エクスポートはシークレットをスキャンされ、検出箇所は通知されます"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-panel.ts:423
-#: src/features/thread-tools.ts:355
+#: src/features/export-dialog.ts:356
+#: src/features/export-panel.ts:412
+#: src/features/thread-tools.ts:358
 msgid "Export redacted: {0}"
 msgstr "マスクしてエクスポート: {0}"
 
-#: src/options.ts:530
+#: src/options.ts:776
 msgid "Export settings"
 msgstr "設定をエクスポート"
 
-#: src/features/export-panel.ts:227
+#: src/features/export-dialog.ts:146
+#: src/features/export-dialog.ts:152
+#: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "スレッドをエクスポート"
 
-#: src/features/thread-rail.ts:255
+#: src/features/palette/view.ts:86
+#: src/features/thread-rail.ts:274
 msgid "Export…"
 msgstr "エクスポート…"
 
@@ -859,17 +948,22 @@ msgstr "エクスポート…"
 #~ msgstr "出力完了"
 
 #. placeholder {0}: String(doc.turns.length)
-#: src/features/export-panel.ts:424
+#: src/features/export-panel.ts:413
 msgid "Exported {0} turns"
 msgstr "{0} 件のターンをエクスポートしました"
+
+#. placeholder {0}: findingsSummary(decision.findings)
+#: src/features/export-dialog.ts:362
+msgid "Exported with possible secrets: {0}"
+msgstr "機密情報の可能性があるまま書き出しました: {0}"
 
 #: src/features/code-save.ts:623
 #: src/features/code-save.ts:812
 msgid "Failed to write file"
 msgstr "ファイルの書き込みに失敗しました"
 
-#: src/options.ts:40
-#: src/popup.ts:345
+#: src/options.ts:46
+#: src/popup.ts:346
 msgid "Features"
 msgstr "機能"
 
@@ -898,8 +992,8 @@ msgstr "ファイル"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "ファイルが存在します — 差分を確認してから上書きしてください："
 
-#: src/features/palette/view.ts:80
-#: src/popup.ts:257
+#: src/features/palette/view.ts:81
+#: src/popup.ts:258
 msgid "Files"
 msgstr "ファイル"
 
@@ -908,20 +1002,20 @@ msgstr "ファイル"
 msgid "Files ({0})"
 msgstr "ファイル（{0}）"
 
-#: src/features/palette/view.ts:194
+#: src/features/palette/view.ts:197
 msgid "Filter references..."
 msgstr "参照を絞り込み…"
 
-#: src/features/palette/view.ts:197
+#: src/features/palette/view.ts:200
 msgid "Filter skills..."
 msgstr "スキルを絞り込み..."
 
-#: src/features/palette/view.ts:196
+#: src/features/palette/view.ts:199
 msgid "Filter this folder or search files..."
 msgstr "フォルダ内を絞り込み、またはファイルを検索..."
 
-#: src/options.ts:75
-#: src/popup.ts:338
+#: src/options.ts:85
+#: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "初回オンボーディング"
 
@@ -956,19 +1050,21 @@ msgstr "folder/filename.ext"
 msgid "Follow-up inserted"
 msgstr "フォローアップを挿入しました"
 
-#: src/popup.ts:217
+#: src/popup.ts:218
 msgid "Forget bridge"
 msgstr "ブリッジを削除"
 
-#: src/popup.ts:563
+#: src/popup.ts:621
 msgid "Forgotten ✓"
 msgstr "削除しました ✓"
 
-#: src/features/export-panel.ts:236
+#: src/features/export-dialog.ts:163
+#: src/features/export-dialog.ts:167
+#: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "フォーマット"
 
-#: src/options.ts:33
+#: src/options.ts:39
 msgid "General"
 msgstr "一般"
 
@@ -976,7 +1072,7 @@ msgstr "一般"
 msgid "Generate high-signal unit and integration tests covering happy paths, boundaries, and failures."
 msgstr "正常系・境界値・異常系を網羅した高品質な単体・統合テストを生成します。"
 
-#: src/features/cheat-sheet.ts:34
+#: src/features/cheat-sheet.ts:38
 msgid "Go to the parent folder"
 msgstr "親フォルダへ移動"
 
@@ -984,7 +1080,8 @@ msgstr "親フォルダへ移動"
 msgid "Hover any code block to write"
 msgstr "コードブロックにホバーして保存"
 
-#: src/features/export-panel.ts:242
+#: src/features/export-dialog.ts:176
+#: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
 
@@ -1006,20 +1103,24 @@ msgstr "クリップボードから画像を添付しました"
 msgid "Image attached: {0}"
 msgstr "画像を添付しました: {0}"
 
-#: src/options.ts:527
-#: src/options.ts:534
+#: src/options.ts:773
+#: src/options.ts:780
 msgid "Import settings"
 msgstr "設定をインポート"
 
-#: src/features/export-panel.ts:289
+#: src/features/export-dialog.ts:252
+msgid "Include"
+msgstr "含める"
+
+#: src/features/export-panel.ts:284
 msgid "Include attachment names"
 msgstr "添付ファイル名を含める"
 
-#: src/features/export-panel.ts:280
+#: src/features/export-panel.ts:275
 msgid "Include citations"
 msgstr "引用を含める"
 
-#: src/features/export-panel.ts:271
+#: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "コードブロックを含める"
 
@@ -1031,7 +1132,7 @@ msgstr "ステージ済みおよび未ステージの Git 変更を挿入"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "シニアレベルのコードレビューチェックリスト（エッジケース、非同期競合、セキュリティ、最小パッチ）を挿入します。"
 
-#: src/options.ts:34
+#: src/options.ts:40
 msgid "Input"
 msgstr "入力"
 
@@ -1060,16 +1161,16 @@ msgstr "インストール失敗: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "npx で {instName} をインストール中..."
 
-#: src/options.ts:74
-#: src/popup.ts:337
+#: src/options.ts:84
+#: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "インスタントプレビューのキャッシュ"
 
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:90
 msgid "Interactive welcome tour & local folder setup"
 msgstr "インタラクティブガイドとローカルフォルダ設定"
 
-#: src/options.ts:322
+#: src/options.ts:565
 msgid "Invalid JSON — nothing applied"
 msgstr "無効な JSON — 何も適用されません"
 
@@ -1077,7 +1178,8 @@ msgstr "無効な JSON — 何も適用されません"
 #~ msgid "Isolates root cause, reproduces failure mode, and writes a surgical regression test."
 #~ msgstr "根本原因を特定し、不具合を再現してピンポイントな回帰テストを作成します。"
 
-#: src/features/export-panel.ts:243
+#: src/features/export-dialog.ts:176
+#: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
 
@@ -1089,6 +1191,22 @@ msgstr "最後のユーザープロンプトへ移動"
 msgid "Jump to line"
 msgstr "行へ移動"
 
+#: src/features/cheat-sheet.ts:30
+msgid "Jump to the next code block"
+msgstr "次のコードブロックへ移動"
+
+#: src/features/cheat-sheet.ts:28
+msgid "Jump to the next prompt"
+msgstr "次のプロンプトへ移動"
+
+#: src/features/cheat-sheet.ts:31
+msgid "Jump to the previous code block"
+msgstr "前のコードブロックへ移動"
+
+#: src/features/cheat-sheet.ts:29
+msgid "Jump to the previous prompt"
+msgstr "前のプロンプトへ移動"
+
 #: src/features/instant-preview.ts:312
 #: src/features/instant-preview.ts:316
 msgid "Keep"
@@ -1098,12 +1216,12 @@ msgstr "保持"
 msgid "Keep current file"
 msgstr "現在のファイルを保持"
 
-#: src/features/cheat-sheet.ts:87
-#: src/features/cheat-sheet.ts:89
+#: src/features/cheat-sheet.ts:91
+#: src/features/cheat-sheet.ts:93
 msgid "Keyboard shortcuts"
 msgstr "キーボードショートカット"
 
-#: src/options.ts:46
+#: src/options.ts:52
 msgid "Language"
 msgstr "言語"
 
@@ -1115,15 +1233,15 @@ msgstr "大きなペーストをコンポーザ内にテキストで保持しま
 msgid "Large paste restored partially as text"
 msgstr "大きなペーストを一部テキストとして復元しました"
 
-#: src/options.ts:48
+#: src/options.ts:54
 msgid "Large paste threshold"
 msgstr "大きな貼り付けのしきい値"
 
-#: src/popup.ts:259
+#: src/popup.ts:260
 msgid "Last prompt"
 msgstr "最後のプロンプト"
 
-#: src/popup.ts:225
+#: src/popup.ts:226
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "旧トークンでペアリング済み — 更新するには再ペアリングしてください"
 
@@ -1149,7 +1267,7 @@ msgstr "スキルを読み込み中..."
 msgid "Loading..."
 msgstr "読み込み中..."
 
-#: src/popup.ts:234
+#: src/popup.ts:235
 msgid "Local Bridge Connected"
 msgstr "ローカルブリッジ接続済み"
 
@@ -1161,7 +1279,7 @@ msgstr "ローカルブリッジ接続済み"
 msgid "Local folder connected"
 msgstr "ローカルフォルダ接続済み"
 
-#: src/popup.ts:239
+#: src/popup.ts:240
 msgid "Local Folder Connected"
 msgstr "ローカルフォルダ接続済み"
 
@@ -1169,7 +1287,8 @@ msgstr "ローカルフォルダ接続済み"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "データフロー、状態境界、ボトルネックを分かりやすい構造図に整理します。"
 
-#: src/features/export-panel.ts:241
+#: src/features/export-dialog.ts:176
+#: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -1203,11 +1322,11 @@ msgstr "{0} を下へ"
 msgid "Move {0} up"
 msgstr "{0} を上へ"
 
-#: src/features/cheat-sheet.ts:31
+#: src/features/cheat-sheet.ts:35
 msgid "Move the selection down"
 msgstr "選択を下へ移動"
 
-#: src/features/cheat-sheet.ts:32
+#: src/features/cheat-sheet.ts:36
 msgid "Move the selection up"
 msgstr "選択を上へ移動"
 
@@ -1215,11 +1334,15 @@ msgstr "選択を上へ移動"
 msgid "Multi-file answer"
 msgstr "複数ファイルの回答"
 
-#: src/features/palette/view.ts:163
+#: src/options.ts:511
+msgid "Name the profile first"
+msgstr "先にプロファイル名を入力してください"
+
+#: src/features/palette/view.ts:166
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "移動: 矢印キー | 挿入: Enter | 上位フォルダ: 左矢印"
 
-#: src/features/palette/view.ts:162
+#: src/features/palette/view.ts:165
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "移動: 矢印 | 選択: Space | 添付: Enter | パック: Shift+Enter"
 
@@ -1239,17 +1362,32 @@ msgstr "新規フォルダ"
 msgid "New folder on save"
 msgstr "保存時に新規フォルダ作成"
 
+#: src/options.ts:865
+msgid "New profile name"
+msgstr "新しいプロファイル名"
+
+#: src/options.ts:63
+msgid "Next code block"
+msgstr "次のコードブロック"
+
 #: src/features/code-repair.ts:915
 msgid "Next error"
 msgstr "次のエラー"
 
-#: src/options.ts:340
+#: src/options.ts:61
+msgid "Next prompt"
+msgstr "次のプロンプト"
+
+#: src/options.ts:583
 msgid "No changes"
 msgstr "変更なし"
 
-#: src/features/export-panel.ts:215
-#: src/features/thread-tools.ts:309
-#: src/features/thread-tools.ts:326
+#: src/features/export-dialog.ts:131
+#: src/features/export-panel.ts:210
+#: src/features/thread-rail.ts:567
+#: src/features/thread-rail.ts:579
+#: src/features/thread-tools.ts:312
+#: src/features/thread-tools.ts:329
 msgid "No conversation turns found"
 msgstr "会話ターンが見つかりません"
 
@@ -1261,7 +1399,7 @@ msgstr "Git リポジトリが見つかりません"
 msgid "No local folder connected"
 msgstr "ローカルフォルダ未接続"
 
-#: src/features/thread-rail.ts:385
+#: src/features/thread-rail.ts:422
 msgid "No matches"
 msgstr "一致する項目はありません"
 
@@ -1278,20 +1416,29 @@ msgid "No matching skills."
 msgstr "一致するスキルがありません。"
 
 #: src/features/notify.ts:293
-#: src/popup.ts:89
-#: src/popup.ts:95
+#: src/popup.ts:90
+#: src/popup.ts:96
 msgid "No notifications yet"
 msgstr "まだ通知はありません"
 
-#: src/features/palette/view.ts:285
+#: src/options.ts:420
+msgid "No per-site overrides yet — pin a profile to a site below."
+msgstr "サイト別のオーバーライドはまだありません — 下でプロファイルをサイトに固定してください。"
+
+#: src/options.ts:374
+#: src/popup.ts:373
+msgid "No profile"
+msgstr "プロファイルなし"
+
+#: src/features/palette/view.ts:288
 msgid "No secrets detected"
 msgstr "機密情報は検出されませんでした"
 
-#: src/features/export-panel.ts:394
+#: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "ターンが選択されていません"
 
-#: src/features/export-panel.ts:307
+#: src/features/export-panel.ts:302
 msgid "None"
 msgstr "なし"
 
@@ -1312,7 +1459,7 @@ msgstr "添付はまだありません。"
 msgid "Nothing safe to archive — every path was refused"
 msgstr "アーカイブできる安全なものがありません — すべてのパスが拒否されました"
 
-#: src/options.ts:55
+#: src/options.ts:65
 msgid "Notification history"
 msgstr "通知履歴"
 
@@ -1326,15 +1473,15 @@ msgstr "通知"
 #~ msgid "npx error"
 #~ msgstr "npx エラー"
 
-#: src/features/cheat-sheet.ts:40
+#: src/features/cheat-sheet.ts:44
 msgid "On the page (never while typing)"
 msgstr "ページ上（入力中は無効）"
 
-#: src/popup.ts:421
+#: src/popup.ts:479
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "ツアーをやり直すには Google AI Mode のタブを開いてください"
 
-#: src/popup.ts:253
+#: src/popup.ts:254
 msgid "Open Google AI Mode"
 msgstr "Google AI モードを開く"
 
@@ -1346,7 +1493,7 @@ msgstr "ローカルフォルダを開く"
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
 msgstr "チートシートを一度開くとステップが完了します — どの操作も必要な瞬間まで邪魔をしません。"
 
-#: src/features/cheat-sheet.ts:28
+#: src/features/cheat-sheet.ts:32
 msgid "Open the notification history drawer"
 msgstr "通知履歴ドロワーを開く"
 
@@ -1362,6 +1509,10 @@ msgstr "ブリッジをペアリングするには Vexel のポップアップ�
 #: src/features/builtin-skills.ts:89
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "低速な SQL クエリ、複合インデックス、実行計画を最適化します。"
+
+#: src/options.ts:500
+msgid "Override saved"
+msgstr "オーバーライドを保存しました"
 
 #: src/features/code-save.ts:355
 #: src/features/code-save.ts:587
@@ -1391,7 +1542,7 @@ msgstr "{dirName}/ をパック中..."
 msgid "Packing Git diff..."
 msgstr "Git diff をパック中..."
 
-#: src/popup.ts:546
+#: src/popup.ts:604
 msgid "Pair"
 msgstr "ペアリング"
 
@@ -1399,7 +1550,7 @@ msgstr "ペアリング"
 msgid "Pair bridge"
 msgstr "ブリッジをペアリング"
 
-#: src/popup.ts:542
+#: src/popup.ts:600
 msgid "Paired ✓"
 msgstr "ペアリング済み ✓"
 
@@ -1419,8 +1570,8 @@ msgstr "ペーストを配信できませんでした — 元から再コピー�
 msgid "Paste inline"
 msgstr "インラインで貼り付け"
 
-#: src/options.ts:69
-#: src/popup.ts:333
+#: src/options.ts:79
+#: src/popup.ts:334
 msgid "Paste interception"
 msgstr "ペーストの取り込み"
 
@@ -1469,11 +1620,15 @@ msgstr "選択に失敗しました — もう一度お試しください。"
 msgid "Pick folder"
 msgstr "フォルダを選択"
 
+#: src/options.ts:876
+msgid "Pin override"
+msgstr "オーバーライドを固定"
+
 #: src/features/instant-preview.ts:316
 msgid "Pinned"
 msgstr "ピン留め"
 
-#: src/options.ts:247
+#: src/options.ts:292
 msgid "Pinned by policy"
 msgstr "ポリシーにより固定"
 
@@ -1496,21 +1651,50 @@ msgstr "機密情報の可能性を検出: {0}"
 msgid "Possible secrets: {0}"
 msgstr "秘密情報の可能性: {0}"
 
-#: src/options.ts:123
+#: src/options.ts:164
 msgid "Press keys…"
 msgstr "キーを押してください…"
 
-#: src/features/cheat-sheet.ts:33
+#: src/features/cheat-sheet.ts:37
 msgid "Preview the selected file"
 msgstr "選択したファイルをプレビュー"
+
+#: src/options.ts:64
+msgid "Previous code block"
+msgstr "前のコードブロック"
 
 #: src/features/code-repair.ts:914
 msgid "Previous error"
 msgstr "前のエラー"
 
-#: src/options.ts:39
+#: src/options.ts:62
+msgid "Previous prompt"
+msgstr "前のプロンプト"
+
+#: src/options.ts:45
 msgid "Privacy"
 msgstr "プライバシー"
+
+#: src/options.ts:875
+#: src/popup.ts:388
+msgid "Profile"
+msgstr "プロファイル"
+
+#: src/options.ts:460
+msgid "Profile applied"
+msgstr "プロファイルを適用しました"
+
+#: src/options.ts:520
+msgid "Profile created from current settings"
+msgstr "現在の設定からプロファイルを作成しました"
+
+#: src/options.ts:482
+msgid "Profile deleted"
+msgstr "プロファイルを削除しました"
+
+#: src/options.ts:852
+msgid "Profiles & per-site settings"
+msgstr "プロファイルとサイト別設定"
 
 #: src/features/palette.ts:1071
 #~ msgid "quarantine"
@@ -1536,8 +1720,8 @@ msgstr "{engineLabel} で再結合・検証済み（{durationMs} ms）"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "分割ブロックから再結合済み（ネイティブ構文チェック不可）"
 
-#: src/options.ts:76
-#: src/popup.ts:339
+#: src/options.ts:86
+#: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "最近のファイルのキャッシュ"
 
@@ -1552,6 +1736,10 @@ msgstr "最近使用した項目"
 #: src/features/palette/view-rows.ts:127
 msgid "Recursively pack non-gitignored files into context"
 msgstr "gitignore 対象外のファイルを再帰的にコンテキストへパック"
+
+#: src/features/export-dialog.ts:265
+msgid "Redact possible secrets (M18 scan)"
+msgstr "機密情報の可能性をマスキング（M18 スキャン）"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
@@ -1568,12 +1756,13 @@ msgstr "参照「{0}」を追加しました"
 msgid "Reject & remove"
 msgstr "却下して削除"
 
-#: src/features/cheat-sheet.ts:92
+#: src/features/cheat-sheet.ts:96
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "ページのショートカットはオプションページで変更し、ブラウザー側のショートカットは拡張機能のページで管理します。"
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
+#: src/options.ts:409
 msgid "Remove"
 msgstr "削除"
 
@@ -1596,6 +1785,11 @@ msgstr "削除エラー"
 msgid "Remove failed: {errMsg}"
 msgstr "削除に失敗しました: {errMsg}"
 
+#. placeholder {0}: override.pattern
+#: src/options.ts:410
+msgid "Remove the override for {0}"
+msgstr "{0} のオーバーライドを削除"
+
 #: src/features/palette.ts:1113
 #~ msgid "Removing {removingName}..."
 #~ msgstr "{removingName} を削除中..."
@@ -1609,11 +1803,11 @@ msgstr "削除中..."
 msgid "Rename"
 msgstr "名前を変更"
 
-#: src/options.ts:37
+#: src/options.ts:43
 msgid "Repair"
 msgstr "修復"
 
-#: src/options.ts:63
+#: src/options.ts:73
 msgid "Repair scan interval (ms)"
 msgstr "修復スキャン間隔（ミリ秒）"
 
@@ -1622,26 +1816,34 @@ msgstr "修復スキャン間隔（ミリ秒）"
 msgid "Repaired"
 msgstr "修復済み"
 
-#: src/popup.ts:266
+#: src/popup.ts:267
 msgid "Report a bug"
 msgstr "バグを報告"
 
-#: src/options.ts:255
+#: src/options.ts:300
 msgid "Reset"
 msgstr "リセット"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:256
+#: src/options.ts:301
 msgid "Reset {0} to its default"
 msgstr "{0} を既定値にリセット"
 
-#: src/options.ts:531
+#: src/options.ts:777
 msgid "Reset all"
 msgstr "すべてリセット"
 
-#: src/options.ts:57
+#: src/options.ts:123
+msgid "Reset undone"
+msgstr "リセットを元に戻しました"
+
+#: src/options.ts:67
 msgid "Respect ignore rules"
 msgstr "無視ルールを尊重"
+
+#: src/options.ts:113
+msgid "Restore the settings from before the reset"
+msgstr "リセット前の設定を復元"
 
 #: src/features/palette/view-rows.ts:330
 msgid "Retry"
@@ -1665,11 +1867,11 @@ msgstr "レビューに失敗しました"
 msgid "Review skill \"{0}\""
 msgstr "スキル「{0}」をレビュー"
 
-#: src/options.ts:593
+#: src/options.ts:846
 msgid "Run checks"
 msgstr "チェックを実行"
 
-#: src/options.ts:590
+#: src/options.ts:843
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "接続とストレージのチェックを実行 — 見つかった問題にはすべて修正手段が付きます。"
 
@@ -1687,8 +1889,8 @@ msgstr "保存"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge 経由でコードブロックをローカルに保存"
 
-#: src/options.ts:72
-#: src/popup.ts:335
+#: src/options.ts:82
+#: src/popup.ts:336
 msgid "Save code to file"
 msgstr "コードをファイルに保存"
 
@@ -1701,13 +1903,16 @@ msgstr "コードをファイルに保存"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "ワークスペースのポリシーにより保存が拒否されました: {0}"
 
+#: src/options.ts:857
+msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
+msgstr "現在の設定に名前を付けて保存し、プロファイルを切り替え、サイトに固定できます。"
+
 #: src/features/code-save.ts:156
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "ファイルに保存"
 
-#: src/options.ts:220
-#: src/options.ts:545
+#: src/options.ts:261
 msgid "Saved"
 msgstr "保存しました"
 
@@ -1764,7 +1969,7 @@ msgstr "スクリーンショットの切り抜き"
 msgid "Screenshot crop failed on this device"
 msgstr "この端末ではスクリーンショットの切り抜きに失敗しました"
 
-#: src/options.ts:54
+#: src/options.ts:60
 msgid "Scroll to last prompt"
 msgstr "最後のプロンプトへスクロール"
 
@@ -1772,15 +1977,15 @@ msgstr "最後のプロンプトへスクロール"
 msgid "Scroll to your last prompt"
 msgstr "直近のプロンプトへスクロール"
 
-#: src/features/palette/view.ts:126
+#: src/features/palette/view.ts:129
 msgid "Search a skill or file..."
 msgstr "スキルまたはファイルを検索..."
 
-#: src/options.ts:524
+#: src/options.ts:770
 msgid "Search settings"
 msgstr "設定を検索"
 
-#: src/features/thread-rail.ts:262
+#: src/features/thread-rail.ts:281
 msgid "Search the thread outline"
 msgstr "スレッドのアウトラインを検索"
 
@@ -1788,7 +1993,7 @@ msgstr "スレッドのアウトラインを検索"
 msgid "Searching skills.sh..."
 msgstr "skills.sh を検索中..."
 
-#: src/features/export-panel.ts:342
+#: src/features/export-panel.ts:337
 msgid "Secret scan off (secrets.scanMode)"
 msgstr "シークレットスキャンはオフです（secrets.scanMode）"
 
@@ -1799,6 +2004,14 @@ msgstr "秘密情報: なし"
 #: src/features/attachment-panel.ts:324
 msgid "secrets: unknown"
 msgstr "秘密情報: 不明"
+
+#: src/features/export-dialog.ts:199
+msgid "Select all"
+msgstr "すべて選択"
+
+#: src/features/export-dialog.ts:203
+msgid "Select none"
+msgstr "何も選択しない"
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:554
@@ -1811,34 +2024,42 @@ msgstr "送信をブロック — 機密情報の可能性: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "バグ、セキュリティのエッジケース、競合状態、保守性に焦点を当てたシニアコードレビュー。"
 
-#: src/options.ts:386
+#: src/options.ts:629
 msgid "Settings exported"
 msgstr "設定をエクスポートしました"
 
-#: src/options.ts:373
+#: src/options.ts:616
 msgid "Settings imported"
 msgstr "設定をインポートしました"
 
-#: src/options.ts:56
+#: src/options.ts:795
+msgid "Settings reset — defaults restored"
+msgstr "設定をリセットしました — 既定値に戻りました"
+
+#: src/options.ts:66
 msgid "Shortcut cheat sheet"
 msgstr "ショートカット一覧"
 
-#: src/options.ts:35
+#: src/options.ts:41
 msgid "Shortcuts"
 msgstr "ショートカット"
 
-#: src/features/thread-rail.ts:248
-#: src/features/thread-rail.ts:508
+#: src/features/thread-rail.ts:267
+#: src/features/thread-rail.ts:622
 msgid "Show outline"
 msgstr "アウトラインを表示"
 
-#: src/features/cheat-sheet.ts:29
+#: src/features/cheat-sheet.ts:33
 msgid "Show this cheat sheet"
 msgstr "この一覧を表示"
 
 #: src/features/builtin-skills.ts:63
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "振る舞いを変えずに複雑な関数をクリーンでテストしやすいモジュールへリファクタリングします。"
+
+#: src/options.ts:874
+msgid "Site (host or *.suffix)"
+msgstr "サイト（ホストまたは *.サフィックス）"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
@@ -1878,9 +2099,9 @@ msgstr "Skill \"{name}\" installed — review it to enable"
 msgid "Skill updated — quarantined until re-review"
 msgstr "スキルを更新しました — 再レビューまで隔離されます"
 
-#: src/features/palette/view.ts:77
-#: src/features/palette/view.ts:117
-#: src/popup.ts:255
+#: src/features/palette/view.ts:78
+#: src/features/palette/view.ts:120
+#: src/popup.ts:256
 msgid "Skills"
 msgstr "スキル"
 
@@ -1888,7 +2109,7 @@ msgstr "スキル"
 msgid "Skip"
 msgstr "スキップ"
 
-#: src/features/thread-rail.ts:239
+#: src/features/thread-rail.ts:258
 msgid "Skip turn navigation"
 msgstr "ターン移動をスキップ"
 
@@ -1902,7 +2123,7 @@ msgstr "安全でないパス {0} 件をスキップ: {1}"
 msgid "Smart paste attachment"
 msgstr "スマート貼り付けの添付"
 
-#: src/options.ts:50
+#: src/options.ts:56
 msgid "Smart paste confidence (%)"
 msgstr "スマート貼り付けの信頼度 (%)"
 
@@ -1910,7 +2131,7 @@ msgstr "スマート貼り付けの信頼度 (%)"
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
-#: src/popup.ts:262
+#: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "GitHub でスター"
 
@@ -1934,7 +2155,7 @@ msgstr "ステップ 3 / 3 · フロー＆スピード"
 msgid "Storage quota tight"
 msgstr "ストレージの空きが少なくなっています"
 
-#: src/options.ts:413
+#: src/options.ts:656
 msgid "Storage unavailable — nothing was cleared"
 msgstr "ストレージを利用できません — 何も消去されていません"
 
@@ -1962,7 +2183,7 @@ msgstr "パーサーが構文を検証済み"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "推測に頼らずスタックトレース・ログ・コードから根本原因を体系的に診断します。"
 
-#: src/options.ts:47
+#: src/options.ts:53
 msgid "Theme"
 msgstr "テーマ"
 
@@ -1970,16 +2191,16 @@ msgstr "テーマ"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "このブラウザには File System Access API がありません — 代わりにペアリング済みのブリッジを使用してください。"
 
-#: src/options.ts:570
+#: src/options.ts:823
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "この操作により、この端末上のすべての Vexel ストレージエントリ、暗号化された回答キャッシュとその鍵、接続フォルダの資格情報、キャッシュされたファイル、ブリッジのペアリング鍵が完全に削除されます。設定は既定値に戻ります。この操作は元に戻せません。"
 
-#: src/options.ts:73
-#: src/popup.ts:336
+#: src/options.ts:83
+#: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "スレッド書き出しと目次"
 
-#: src/features/thread-rail.ts:274
+#: src/features/thread-rail.ts:293
 msgid "Thread outline"
 msgstr "スレッドのアウトライン"
 
@@ -1995,23 +2216,23 @@ msgstr "ヒント: コードブロックにカーソルを合わせてファイ�
 msgid "Tip: type / for instant prompt skills"
 msgstr "ヒント: 「/」でプロンプトスキルを即呼び出し"
 
-#: src/features/cheat-sheet.ts:36
+#: src/features/cheat-sheet.ts:40
 msgid "Toggle multi-select on the selected rows"
 msgstr "選択行の複数選択を切り替え"
 
-#: src/options.ts:60
+#: src/options.ts:70
 msgid "Token calibration (%)"
 msgstr "トークン較正（%）"
 
-#: src/popup.ts:553
+#: src/popup.ts:611
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "試行回数が多すぎます — ブリッジで新しいコードを生成してください"
 
-#: src/options.ts:51
+#: src/options.ts:57
 msgid "Trigger characters"
 msgstr "トリガー文字"
 
-#: src/options.ts:52
+#: src/options.ts:58
 msgid "Trigger mode"
 msgstr "トリガーモード"
 
@@ -2027,19 +2248,25 @@ msgstr "信頼済み — このデバイスであなたがレビューしまし�
 msgid "Try it in the sandbox below — the step completes when you invoke a real built-in skill."
 msgstr "下のサンドボックスで試してみてください — 実際の組み込みスキルを呼び出すとステップが完了します。"
 
+#. placeholder {0}: String(turn.ordinal + 1)
+#: src/features/export-dialog.ts:217
+msgid "Turn {0}"
+msgstr "ターン {0}"
+
 #: src/features/onboarding.ts:188
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "繰り返しのエンジニアリングプロンプトをワンキーのスラッシュコマンドに変換（設定不要ですぐに利用可能）。"
 
-#: src/features/export-panel.ts:299
+#: src/features/export-dialog.ts:191
+#: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "ターン"
 
-#: src/options.ts:65
+#: src/options.ts:75
 msgid "Turns to keep rendered"
 msgstr "描画を維持するターン数"
 
-#: src/popup.ts:246
+#: src/popup.ts:247
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Google AI モードで @ を入力してローカルフォルダを選択するか、CLI ブリッジを起動します:"
 
@@ -2083,6 +2310,10 @@ msgstr "元に戻せませんでした"
 msgid "Undo failed for some files"
 msgstr "一部のファイルを元に戻せませんでした"
 
+#: src/options.ts:112
+msgid "Undo reset"
+msgstr "リセットを元に戻す"
+
 #: src/features/palette/view-rows.ts:83
 msgid "Uninstall skill"
 msgstr "スキルをアンインストール"
@@ -2108,7 +2339,7 @@ msgstr "Vexel — スキル (/) & ファイル (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel は添付したファイルを読み取り、保存したファイルを書き込みます — ここで選択したフォルダ内のみです。フォルダは拡張機能自身が記憶し、Web ページが記憶することはありません。"
 
-#: src/options.ts:514
+#: src/options.ts:760
 msgid "Vexel settings"
 msgstr "Vexel 設定"
 
@@ -2120,11 +2351,11 @@ msgstr "Vexel が更新されました。再度有効にするにはページを
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel: {message}"
 
-#: src/options.ts:38
+#: src/options.ts:44
 msgid "Virtualization"
 msgstr "仮想化"
 
-#: src/options.ts:64
+#: src/options.ts:74
 msgid "Virtualize long threads"
 msgstr "長いスレッドを仮想化"
 
@@ -2143,7 +2374,7 @@ msgstr "警告（{0}）"
 msgid "Welcome to Vexel"
 msgstr "Vexel へようこそ"
 
-#: src/features/cheat-sheet.ts:41
+#: src/features/cheat-sheet.ts:45
 msgid "While the palette is open"
 msgstr "パレットを開いている間"
 
@@ -2155,7 +2386,7 @@ msgstr "パレットを開いている間"
 msgid "Wrap lines"
 msgstr "行を折り返す"
 
-#: src/popup.ts:555
+#: src/popup.ts:613
 msgid "Wrong pairing code — check the bridge window"
 msgstr "ペアリングコードが正しくありません — ブリッジの画面を確認してください"
 
@@ -2163,7 +2394,7 @@ msgstr "ペアリングコードが正しくありません — ブリッジの�
 #~ msgid "Zero-server mode"
 #~ msgstr "ゼロサーバーモード"
 
-#: src/popup.ts:244
+#: src/popup.ts:245
 msgid "Zero-Server Mode Ready"
 msgstr "ゼロサーバーモード準備完了"
 
