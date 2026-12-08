@@ -42,6 +42,10 @@ export const STORAGE_KEYS = {
   // M53: the code block toolbar's per-language display prefs (wrap/
   // collapse/line numbers booleans — no code text, no paths).
   codeToolbarPrefs: 'vexel:code-toolbar-prefs:v1',
+  // M63: named setting profiles + per-site override pointers (profile ids
+  // and origin patterns — no profile patch data beyond schema-validated
+  // settings leaves).
+  settingsProfiles: 'vexel:settings-profiles:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -49,6 +53,8 @@ export const STORAGE_KEYS = {
 /** Per-namespace byte budgets (M3: "byte budget per namespace"). */
 export const NAMESPACE_BUDGETS = {
   settings: 64 * 1024,
+  // M63: the profiles doc (16 profiles × small patches + overrides).
+  profiles: 32 * 1024,
   recents: 64 * 1024,
   cache: 2 * 1024 * 1024,
   secretsRef: 16 * 1024,
