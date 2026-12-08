@@ -183,7 +183,7 @@ msgstr "✓ 技能\"{0}\"已信任并启用"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 技能 “{removedName}” 已移除！"
 
-#: src/features/code-save.ts:642
+#: src/features/code-save.ts:747
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "请先添加文件扩展名（例如 .{suggestedExt}）"
 
@@ -207,13 +207,33 @@ msgstr "一切正常"
 msgid "Already up to date."
 msgstr "已是最新版本。"
 
+#: src/features/apply-patch.ts:219
+#: src/features/apply-patch.ts:235
+#: src/features/apply-patch.ts:242
+msgid "Apply"
+msgstr "应用"
+
 #: src/options.ts:536
 msgid "Apply import"
 msgstr "应用导入"
 
+#: src/features/code-save.ts:664
+#: src/features/code-save.ts:720
+#: src/features/code-save.ts:729
+msgid "Apply merged"
+msgstr "应用合并"
+
+#: src/features/code-save.ts:463
+msgid "Apply patch"
+msgstr "应用补丁"
+
 #: src/features/skill-review.ts:285
 msgid "Apply update"
 msgstr "应用更新"
+
+#: src/features/apply-patch.ts:229
+msgid "Applying..."
+msgstr "应用中…"
 
 #: src/features/intake-drop.ts:734
 msgid "Arrow"
@@ -423,7 +443,7 @@ msgstr "已缓存的最近一次对话（{0} 轮）"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 
-#: src/features/code-save.ts:301
+#: src/features/code-save.ts:271
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
@@ -519,7 +539,7 @@ msgstr "关闭附件面板"
 msgid "Close the palette"
 msgstr "关闭面板"
 
-#: src/features/code-toolbar/toolbar.ts:138
+#: src/features/code-toolbar/toolbar.ts:15
 msgid "Code block actions"
 msgstr "代码块操作"
 
@@ -527,7 +547,7 @@ msgstr "代码块操作"
 msgid "Code repair"
 msgstr "代码修复"
 
-#: src/features/code-toolbar/toolbar.ts:155
+#: src/features/code-toolbar/toolbar.ts:20
 msgid "Collapse"
 msgstr "折叠"
 
@@ -634,14 +654,14 @@ msgstr "已复制（语法未验证，第 {errLine} 行）"
 
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
-#: src/features/code-toolbar/toolbar.ts:149
+#: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:84
 #: src/popup.ts:251
 #: src/popup.ts:519
 msgid "Copy"
 msgstr "复制"
 
-#: src/features/code-toolbar/toolbar.ts:150
+#: src/features/code-toolbar/toolbar.ts:17
 msgid "Copy as Markdown"
 msgstr "以 Markdown 复制"
 
@@ -657,7 +677,7 @@ msgstr "复制诊断信息"
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "复制失败 — 命令为：{BRIDGE_START_COMMAND}"
 
-#: src/features/code-toolbar/toolbar.ts:153
+#: src/features/code-toolbar/toolbar.ts:18
 msgid "Copy with path"
 msgstr "含路径复制"
 
@@ -671,6 +691,10 @@ msgstr "无法加载技能内容"
 #: src/options.ts:78
 msgid "Debug logging"
 msgstr "调试日志"
+
+#: src/features/apply-patch.ts:287
+msgid "Delete/rename operations are preview-only here — the bridge patch pipeline applies them."
+msgstr "删除/重命名在此仅作预览——由桥接补丁管线执行。"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -743,8 +767,8 @@ msgstr "导出设置"
 #~ msgid "Exported"
 #~ msgstr "已导出"
 
-#: src/features/code-save.ts:611
-#: src/features/code-save.ts:684
+#: src/features/code-save.ts:601
+#: src/features/code-save.ts:789
 msgid "Failed to write file"
 msgstr "写入文件失败"
 
@@ -774,7 +798,7 @@ msgstr "正在获取 {name}（{repo}）…"
 msgid "file"
 msgstr "文件"
 
-#: src/features/code-save.ts:547
+#: src/features/code-save.ts:536
 msgid "File exists — review the diff, then overwrite:"
 msgstr "文件已存在 — 请核对差异后再覆盖："
 
@@ -809,7 +833,7 @@ msgstr "首次使用引导"
 msgid "Fix"
 msgstr "修复"
 
-#: src/features/code-save.ts:382
+#: src/features/code-save.ts:352
 msgid "Folder"
 msgstr "文件夹"
 
@@ -828,7 +852,7 @@ msgstr "未连接文件夹 — 请从弹窗或面板中选择"
 msgid "Folder permission lost"
 msgstr "文件夹权限已丢失"
 
-#: src/features/code-save.ts:287
+#: src/features/code-save.ts:257
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -950,7 +974,7 @@ msgstr "跳转到行"
 msgid "Keep"
 msgstr "保持"
 
-#: src/features/code-save.ts:581
+#: src/features/code-save.ts:570
 msgid "Keep current file"
 msgstr "保留当前文件"
 
@@ -989,7 +1013,7 @@ msgstr "旧令牌已配对 — 请重新配对以升级"
 msgid "line {0}:{1}"
 msgstr "第 {0} 行第 {1} 列"
 
-#: src/features/code-toolbar/toolbar.ts:156
+#: src/features/code-toolbar/toolbar.ts:21
 msgid "Line numbers"
 msgstr "行号"
 
@@ -1025,6 +1049,26 @@ msgstr "已连接本地文件夹"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "以清晰的结构化图表梳理数据流、状态边界与性能瓶颈。"
 
+#: src/features/code-save.ts:648
+msgid "Merge"
+msgstr "合并"
+
+#: src/features/code-save.ts:731
+msgid "Merge failed — the file changed on disk; reopen and review"
+msgstr "合并失败——磁盘上的文件已变更，请重新打开并检查"
+
+#: src/features/code-save.ts:665
+msgid "Merge preview ready"
+msgstr "合并预览已就绪"
+
+#: src/features/code-save.ts:689
+msgid "Merged into {relPath} ({mergedBytes} B)"
+msgstr "已合并到 {relPath}（{mergedBytes} B）"
+
+#: src/features/code-save.ts:659
+msgid "Merged version (your on-disk edits + this block):"
+msgstr "合并版本（磁盘上的编辑 + 本代码块）："
+
 #. placeholder {0}: item.name
 #: src/features/attachment-panel.ts:347
 msgid "Move {0} down"
@@ -1055,11 +1099,11 @@ msgstr "导航：方向键 | 选择：空格 | 附加：回车 | 打包：Shift+
 msgid "Never for this file"
 msgstr "此文件不再提醒"
 
-#: src/features/code-save.ts:462
+#: src/features/code-save.ts:432
 msgid "new folder"
 msgstr "新建文件夹"
 
-#: src/features/code-save.ts:464
+#: src/features/code-save.ts:434
 msgid "New folder on save"
 msgstr "保存时新建文件夹"
 
@@ -1083,6 +1127,10 @@ msgstr "此处未找到 Git 仓库"
 #: src/doctor/surface.ts:130
 msgid "No local folder connected"
 msgstr "未连接本地文件夹"
+
+#: src/features/apply-patch.ts:100
+msgid "No matching context for this hunk — it will be skipped."
+msgstr "此补丁块没有匹配的上下文——将跳过。"
 
 #: src/features/palette/view-rows.ts:361
 msgid "No matching references."
@@ -1166,10 +1214,10 @@ msgstr "打开 Vexel 弹窗以配对桥接"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "优化慢 SQL 查询、复合索引与执行计划。"
 
-#: src/features/code-save.ts:382
-#: src/features/code-save.ts:576
-#: src/features/code-save.ts:598
-#: src/features/code-save.ts:610
+#: src/features/code-save.ts:352
+#: src/features/code-save.ts:565
+#: src/features/code-save.ts:588
+#: src/features/code-save.ts:600
 msgid "Overwrite"
 msgstr "覆盖"
 
@@ -1238,6 +1286,29 @@ msgstr "文本已恢复到输入框"
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
 msgstr "已内联粘贴 — 附件已移除"
+
+#: src/features/apply-patch.ts:142
+#: src/features/apply-patch.ts:147
+#: src/features/apply-patch.ts:236
+msgid "Patch failed: {relPath}"
+msgstr "补丁失败：{relPath}"
+
+#: src/features/apply-patch.ts:236
+#~ msgid "Patch failed: {targetPath}"
+#~ msgstr ""
+
+#: src/features/apply-patch.ts:50
+msgid "Patch hunks"
+msgstr "补丁块"
+
+#: src/features/code-save.ts:471
+msgid "Patch hunks ready for review"
+msgstr "补丁块已就绪，可检查"
+
+#. placeholder {0}: result.path
+#: src/features/apply-patch.ts:246
+msgid "Patched {0}"
+msgstr "已修补 {0}"
 
 #: src/fs-host/main.ts:322
 #: src/fs-host/main.ts:329
@@ -1312,7 +1383,7 @@ msgstr "已从拆分代码块重组（无可用原生语法检查）"
 msgid "Recent files cache"
 msgstr "最近文件缓存"
 
-#: src/features/code-save.ts:496
+#: src/features/code-save.ts:485
 msgid "Recent:"
 msgstr "最近："
 
@@ -1418,9 +1489,14 @@ msgstr "遵循忽略规则"
 msgid "Retry"
 msgstr "重试"
 
-#: src/features/code-save.ts:710
+#: src/features/code-save.ts:699
+#: src/features/code-save.ts:819
 msgid "Reverted {relPath}"
 msgstr "已回退 {relPath}"
+
+#: src/features/code-save.ts:464
+msgid "Review and apply this patch hunk by hunk"
+msgstr "逐块检查并应用此补丁"
 
 #: src/features/palette/review.ts:47
 msgid "Review failed"
@@ -1443,13 +1519,13 @@ msgstr "运行连接与存储检查 — 发现的每个问题都附带修复方�
 msgid "Sandbox composer — try a slash skill here"
 msgstr "沙盒输入框 — 在此尝试斜杠技能"
 
-#: src/features/code-save.ts:297
-#: src/features/code-save.ts:662
-#: src/features/code-save.ts:679
+#: src/features/code-save.ts:267
+#: src/features/code-save.ts:767
+#: src/features/code-save.ts:784
 msgid "Save"
 msgstr "保存"
 
-#: src/features/code-save.ts:179
+#: src/features/code-save.ts:149
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "通过 Vexel Bridge 将代码块保存到本地文件"
 
@@ -1460,12 +1536,14 @@ msgstr "代码保存为文件"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
-#: src/features/code-save.ts:600
-#: src/features/code-save.ts:664
+#: src/features/apply-patch.ts:137
+#: src/features/code-save.ts:590
+#: src/features/code-save.ts:722
+#: src/features/code-save.ts:769
 msgid "Save denied by the workspace policy: {0}"
 msgstr "保存被工作区策略拒绝：{0}"
 
-#: src/features/code-save.ts:185
+#: src/features/code-save.ts:155
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "保存到文件"
@@ -1480,12 +1558,12 @@ msgstr "已保存"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:592
-#: src/features/code-save.ts:701
+#: src/features/code-save.ts:582
+#: src/features/code-save.ts:810
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "已保存 {relPath}（{remoteBytes} B）"
 
-#: src/features/code-save.ts:532
+#: src/features/code-save.ts:521
 msgid "Saved ✓"
 msgstr "已保存 ✓"
 
@@ -1494,14 +1572,15 @@ msgstr "已保存 ✓"
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:616
-#: src/features/code-save.ts:691
+#: src/features/code-save.ts:609
+#: src/features/code-save.ts:798
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "已保存到本地：{relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:586
-#: src/features/code-save.ts:648
-#: src/features/code-save.ts:650
+#: src/features/code-save.ts:575
+#: src/features/code-save.ts:669
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:755
 msgid "Saving..."
 msgstr "正在保存..."
 
@@ -1796,12 +1875,14 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "无法读取 {failedPath}"
 
-#: src/features/code-save.ts:706
+#: src/features/code-save.ts:694
+#: src/features/code-save.ts:815
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "撤销"
 
-#: src/features/code-save.ts:714
+#: src/features/code-save.ts:703
+#: src/features/code-save.ts:823
 msgid "Undo failed"
 msgstr "撤销失败"
 
@@ -1873,7 +1954,7 @@ msgstr "面板打开时"
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "工作区根目录：{bridgeRoot}"
 
-#: src/features/code-toolbar/toolbar.ts:154
+#: src/features/code-toolbar/toolbar.ts:19
 msgid "Wrap lines"
 msgstr "自动换行"
 
