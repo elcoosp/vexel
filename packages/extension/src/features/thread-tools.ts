@@ -6,6 +6,7 @@ import { t } from '@lingui/core/macro'
 import '../i18n'
 import { animate } from './waapi'
 import { withTurnsRestored } from './pruned-turns'
+import { getActiveTurnIndex, turnTextAt } from './turn-index'
 import { getSharedObserverHub } from './observer-hub'
 import { maxBacktickRun } from '@vexel/core'
 import { getSettingsSnapshot } from '../settings/store'
@@ -51,6 +52,26 @@ function getUserTurnElements(): HTMLElement[] {
   }
 
   return results
+}
+
+/**
+ * M59 (milestones/M59.md): "Export/TOC include 100% of turns" — the TOC
+ * scans the live DOM on the observer schedule, so a turn whose children
+ * are detached (the ≥ 300-turn last resort) would drop its tick entirely.
+ * For those turns the preview reads the plain-text index
+ * (features/turn-index.ts) instead of restoring the DOM; connected turns
+ * keep the live-text read.
+ */
+function turnPreviewText(el: HTMLElement): string {
+  const live = (el.textContent || '').replace(/\s+/g, ' ').trim()
+  if (live) return live.slice(0, 72)
+  const turnRoot = el.closest<HTMLElement>(A.turnRoot)
+  if (!turnRoot || turnRoot.dataset.vexelPruned !== '1') return ''
+  const turnRoots = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
+  const ordinal = turnRoots.indexOf(turnRoot)
+  if (ordinal === -1) return ''
+  const text = turnTextAt(getActiveTurnIndex(), ordinal)
+  return text ? text.slice(0, 72) : ''
 }
 
 function extractTurns(): ThreadTurn[] {
@@ -554,11 +575,24 @@ export function initThreadTools(): (() => void) | undefined {
     railInner.appendChild(wrap)
   }
   const refreshToc = () => {
-    const userEls = getUserTurnElements()
     const nextItems: Array<{ el: HTMLElement; preview: string }> = []
+    // M59: detached turn roots (children off-DOM) get first-class ticks —
+    // the preview reads the plain-text index and the tick targets the
+    // root, so "Export/TOC include 100% of turns" holds without restoring
+    // anything (the IntersectionObserver re-attaches children on approach).
+    // Detached roots are always the older turns, so they precede the
+    // connected ones in document order.
+    const turnRoots = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
+    for (const root of turnRoots) {
+      if (root.dataset.vexelPruned !== '1') continue
+      const text = turnTextAt(getActiveTurnIndex(), turnRoots.indexOf(root))
+      const preview = text ? text.slice(0, 72) : ''
+      if (preview) nextItems.push({ el: root, preview })
+    }
+    const userEls = getUserTurnElements()
     for (let i = 0; i < userEls.length; i++) {
       const el = userEls[i]
-      const preview = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 72)
+      const preview = turnPreviewText(el)
       if (preview) nextItems.push({ el, preview })
     }
     const canAppendIncrementally =
