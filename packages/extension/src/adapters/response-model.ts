@@ -59,6 +59,15 @@ export interface ResponseTurnModel {
   complete: boolean
   userText: string | null
   blocks: readonly ResponseBlock[]
+  /**
+   * M60 (milestones/M60.md) — the source element per block, aligned with
+   * `blocks` by index: the interactive consumers (the nav rail's block
+   * activation) scroll to the exact heading/code node without re-walking
+   * the DOM. `null` for blocks assembled from a payload carrier (no single
+   * source element) or stripped wrappers. Pure consumers that don't need
+   * handles ignore the field.
+   */
+  anchors?: readonly (HTMLElement | null)[]
 }
 
 export interface ResponseCoverage {
@@ -267,14 +276,21 @@ function hasLinkInListItems(el: HTMLElement): boolean {
 /**
  * The ordered walk: classify each element of the answer body, recurse into
  * unknown containers, skip Vexel UI wrappers and empty prose. This is the
- * block contract the features consume — no DOM below this line.
+ * block contract the features consume — no DOM below this line. The M60
+ * rail rides the parallel `anchors` out-param: each pushed block records
+ * the element it was derived from (aligned by index — the caller passes a
+ * growable array or ignores the handles entirely).
  */
-function walkBlocks(el: HTMLElement, out: ResponseBlock[]): void {
+function walkBlocks(el: HTMLElement, out: ResponseBlock[], anchors?: (HTMLElement | null)[]): void {
+  const record = (block: ResponseBlock, anchor: HTMLElement | null): void => {
+    out.push(block)
+    anchors?.push(anchor)
+  }
   for (const node of Array.from(el.childNodes)) {
     if (node.nodeType === 8) continue
     if (node.nodeType !== 1) {
       const text = (node.textContent ?? '').replace(/\u00a0/g, ' ').trim()
-      if (text) out.push({ kind: 'text', provenance: 'reconstructed', text })
+      if (text) record({ kind: 'text', provenance: 'reconstructed', text }, el)
       continue
     }
     const child = node as HTMLElement
@@ -285,21 +301,24 @@ function walkBlocks(el: HTMLElement, out: ResponseBlock[]): void {
           ? (child as HTMLPreElement)
           : (child.querySelector('pre') as HTMLPreElement | null)
       if (pre) {
-        out.push(codeBlockFrom(pre))
+        record(codeBlockFrom(pre), pre)
         continue
       }
     }
     if (isHeading(child)) {
-      out.push({
-        kind: 'heading',
-        provenance: 'reconstructed',
-        text: visibleText(child),
-        level: headingLevel(child),
-      })
+      record(
+        {
+          kind: 'heading',
+          provenance: 'reconstructed',
+          text: visibleText(child),
+          level: headingLevel(child),
+        },
+        child
+      )
       continue
     }
     if (child.tagName.toUpperCase() === 'TABLE') {
-      out.push({ kind: 'table', provenance: 'reconstructed', text: tableText(child) })
+      record({ kind: 'table', provenance: 'reconstructed', text: tableText(child) }, child)
       continue
     }
     if (
@@ -311,32 +330,35 @@ function walkBlocks(el: HTMLElement, out: ResponseBlock[]): void {
       // links; a plain bullet list stays a list block (links ride inside
       // its item text).
       if (child.getAttribute('role') === 'list' && hasLinkInListItems(child)) {
-        for (const citation of citationsFrom(child)) out.push(citation)
+        for (const citation of citationsFrom(child)) record(citation, child)
         continue
       }
       const text = listText(child)
-      if (text) out.push({ kind: 'list', provenance: 'reconstructed', text })
+      if (text) record({ kind: 'list', provenance: 'reconstructed', text }, child)
       continue
     }
     if (child.tagName.toUpperCase() === 'A' && child.getAttribute('href')) {
       const text = visibleText(child)
       if (text) {
-        out.push({
-          kind: 'citation',
-          provenance: 'reconstructed',
-          text,
-          href: child.getAttribute('href'),
-        })
+        record(
+          {
+            kind: 'citation',
+            provenance: 'reconstructed',
+            text,
+            href: child.getAttribute('href'),
+          },
+          child
+        )
       }
       continue
     }
     const text = visibleText(child)
     if (text && (child.tagName.toUpperCase() === 'P' || child.children.length === 0)) {
-      out.push({ kind: 'text', provenance: 'reconstructed', text })
+      record({ kind: 'text', provenance: 'reconstructed', text }, child)
       continue
     }
     // Unknown container: recurse (the answer body nests freely).
-    walkBlocks(child, out)
+    walkBlocks(child, out, anchors)
   }
 }
 
@@ -344,17 +366,23 @@ function walkBlocks(el: HTMLElement, out: ResponseBlock[]): void {
  * Build the model for ONE turn: ordered blocks over the answer body with
  * provenance flags, the prompt text and the completion flag. Never throws
  * on any DOM shape (the 100%-of-corpus contract) — an unresolvable answer
- * yields zero blocks, not an error.
+ * yields zero blocks, not an error. Pass `anchors` to receive the per-block
+ * source elements (M60 rail activation).
  */
-export function buildResponseModel(turn: AdapterTurn): ResponseTurnModel {
+export function buildResponseModel(
+  turn: AdapterTurn,
+  anchors?: (HTMLElement | null)[]
+): ResponseTurnModel {
   const blocks: ResponseBlock[] = []
-  if (turn.answer) walkBlocks(turn.answer, blocks)
-  return {
+  if (turn.answer) walkBlocks(turn.answer, blocks, anchors)
+  const model: ResponseTurnModel = {
     root: turn.root,
     complete: turn.complete,
     userText: turn.user ? visibleText(turn.user) || null : null,
     blocks,
   }
+  if (anchors) model.anchors = anchors
+  return model
 }
 
 /** Quantified payload coverage over the built turns (the ADR numbers). */
