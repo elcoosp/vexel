@@ -52,6 +52,10 @@ const fieldLabels: Record<string, () => string> = {
   'input.triggerMode': () => t`Trigger mode`,
   // M37: the remappable global shortcuts (capture control).
   'shortcuts.scrollLastPrompt': () => t`Scroll to last prompt`,
+  'shortcuts.nextPrompt': () => t`Next prompt`,
+  'shortcuts.prevPrompt': () => t`Previous prompt`,
+  'shortcuts.nextCodeBlock': () => t`Next code block`,
+  'shortcuts.prevCodeBlock': () => t`Previous code block`,
   'shortcuts.notifyHistory': () => t`Notification history`,
   'shortcuts.cheatSheet': () => t`Shortcut cheat sheet`,
   'context.honorIgnore': () => t`Respect ignore rules`,
