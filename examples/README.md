@@ -32,6 +32,15 @@ node examples/protocol-rpc.mts
   concurrent requests through the concurrency-2 queue with real
   process-concurrency log evidence, and the streaming replay answered from
   the content-hash LRU.
+- `language-coverage.mts` — the M58 capability matrix: fence-tag resolution
+  with the documented fallback tiers over the 42-grammar registry, one
+  scanner over an elixir and a clojure block, the generated matrix bytes
+  (what docs/languages.md pins), and a dead formatter chain ending in the
+  ormolu install hint instead of an error.
+- `virtualization-v2.mts` — the M59 windowing seams: the aggressiveness
+  thresholds, one policy pass over a 310-turn thread (detach vs contain vs
+  popover opt-out), a 100%-coverage turn index whose search reaches the
+  detached head, and the scroll compensation a restore applies.
 - `bridge-security.mts` — boot the M0.1-hardened bridge on a random port and
   walk its security gate: unauthenticated `/health`, credential-enforced
   routes (401), Host allowlist (421), origin pinning (403), symlink
