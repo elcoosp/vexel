@@ -42,12 +42,17 @@ msgid "{0} attachments, {1} tokens"
 msgstr "첨부 {0}개, 토큰 {1}개"
 
 #. placeholder {0}: String(bytes)
-#: src/features/ai-manager-panel.ts:91
+#: src/features/ai-manager-panel.ts:92
 msgid "{0} B"
 msgstr "{0} B"
 
+#. placeholder {0}: String(bytes)
+#: src/features/embeddings-manager-panel.ts:85
+msgid "{0} B of vectors"
+msgstr "벡터 {0} B"
+
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/thread-library-panel.ts:560
+#: src/features/thread-library-panel.ts:758
 msgid "{0} duplicate(s) skipped"
 msgstr "중복 {0}개 건너뜀"
 
@@ -67,14 +72,24 @@ msgid "{0} installs"
 msgstr "{0}회 설치"
 
 #. placeholder {0}: String(Math.round(bytes / 1024))
-#: src/features/ai-manager-panel.ts:92
+#: src/features/ai-manager-panel.ts:93
 msgid "{0} kB"
 msgstr "{0} kB"
 
+#. placeholder {0}: String(Math.round(bytes / 1024))
+#: src/features/embeddings-manager-panel.ts:86
+msgid "{0} kB of vectors"
+msgstr "벡터 {0} kB"
+
 #. placeholder {0}: String((bytes / (1024 * 1024)).toFixed(1))
-#: src/features/ai-manager-panel.ts:93
+#: src/features/ai-manager-panel.ts:94
 msgid "{0} MB"
 msgstr "{0} MB"
+
+#. placeholder {0}: String((bytes / (1024 * 1024)).toFixed(1))
+#: src/features/embeddings-manager-panel.ts:87
+msgid "{0} MB of vectors"
+msgstr "벡터 {0} MB"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
@@ -106,8 +121,22 @@ msgstr "{1}개 턴 중 {0}개 선택됨"
 msgid "{0} possible secrets"
 msgstr "가능한 비밀 {0}건"
 
+#. placeholder {0}: String(status.entries)
+#. placeholder {1}: status.model
+#: src/features/embeddings-manager-panel.ts:257
+msgid "{0} thread indexed · model {1}"
+msgstr "{0}개 스레드 색인됨 · 모델 {1}"
+
+#. placeholder {0}: String(status.entries)
+#. placeholder {1}: status.model
+#: src/features/embeddings-manager-panel.ts:258
+msgid "{0} threads indexed · model {1}"
+msgstr "{0}개 스레드 색인됨 · 모델 {1}"
+
+#. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/thread-library-panel.ts:444
+#: src/features/thread-library-panel.ts:525
+#: src/features/thread-library-panel.ts:653
 msgid "{0} turns"
 msgstr "턴 {0}개"
 
@@ -237,7 +266,7 @@ msgstr "✓ 스킬 \"{0}\" 신뢰 및 활성화됨"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 스킬 \"{removedName}\" 제거 완료!"
 
-#: src/options.ts:867
+#: src/options.ts:876
 msgid "Active profile"
 msgstr "활성 프로필"
 
@@ -245,33 +274,33 @@ msgstr "활성 프로필"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "먼저 파일 확장자를 입력하세요 (예: .{suggestedExt})"
 
-#: src/features/thread-library-panel.ts:487
+#: src/features/thread-library-panel.ts:569
 msgid "Add tag to this thread"
 msgstr "이 스레드에 태그 추가"
 
-#: src/features/thread-library-panel.ts:486
+#: src/features/thread-library-panel.ts:568
 msgid "Add tag…"
 msgstr "태그 추가…"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Advanced"
 msgstr "고급"
 
-#: src/features/ai-manager-panel.ts:230
+#: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
 msgstr "AI 레이어를 사용할 수 없습니다"
 
-#: src/features/ai-manager-panel.ts:204
+#: src/features/ai-manager-panel.ts:205
 msgid "AI model manager opened"
 msgstr "AI 모델 관리자가 열렸습니다"
 
-#: src/features/ai-manager-panel.ts:153
-#: src/features/ai-manager-panel.ts:158
+#: src/features/ai-manager-panel.ts:154
+#: src/features/ai-manager-panel.ts:159
 msgid "AI models"
 msgstr "AI 모델"
 
 #: src/features/export-panel.ts:298
-#: src/features/thread-library-panel.ts:319
+#: src/features/thread-library-panel.ts:350
 msgid "All"
 msgstr "모두"
 
@@ -287,7 +316,7 @@ msgstr "모든 기능이 정상입니다"
 msgid "All systems normal"
 msgstr "모두 정상"
 
-#: src/features/thread-library-panel.ts:526
+#: src/features/thread-library-panel.ts:720
 msgid "Already in the library — duplicate skipped."
 msgstr "이미 라이브러리에 있습니다 — 중복을 건너뛰었습니다."
 
@@ -319,7 +348,7 @@ msgstr "모두 적용이 정책에 의해 차단되었습니다: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "이 답변의 모든 파일을 하나의 원자적 배치로 적용"
 
-#: src/options.ts:774
+#: src/options.ts:775
 msgid "Apply import"
 msgstr "가져오기 적용"
 
@@ -346,15 +375,17 @@ msgstr "파일 {0}개 적용 중…"
 msgid "Applying..."
 msgstr "적용 중..."
 
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:561
+#: src/features/thread-library-panel.ts:688
 msgid "Archive"
 msgstr "보관"
 
-#: src/features/thread-library-panel.ts:445
+#: src/features/thread-library-panel.ts:526
+#: src/features/thread-library-panel.ts:655
 msgid "archived"
 msgstr "보관됨"
 
-#: src/features/thread-library-panel.ts:321
+#: src/features/thread-library-panel.ts:352
 msgid "Archived"
 msgstr "보관됨"
 
@@ -405,7 +436,7 @@ msgstr "파일 첨부됨: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "첨부를 제거할 수 없습니다"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Attachment manager panel"
 msgstr "첨부 파일 관리 패널"
 
@@ -438,7 +469,7 @@ msgstr "첨부 이름이 {next}(으)로 변경되었습니다"
 msgid "Attachments"
 msgstr "첨부 파일"
 
-#: src/options.ts:223
+#: src/options.ts:224
 msgid "Auto"
 msgstr "자동"
 
@@ -446,11 +477,11 @@ msgstr "자동"
 msgid "Auto ({code})"
 msgstr "자동 ({code})"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Auto-format repaired code"
 msgstr "복구된 코드 자동 포맷"
 
-#: src/features/ai-manager-panel.ts:123
+#: src/features/ai-manager-panel.ts:124
 msgid "available"
 msgstr "사용 가능"
 
@@ -484,11 +515,11 @@ msgstr "흐림"
 msgid "Box"
 msgstr "상자"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "Bridge"
 msgstr "브리지"
 
-#: src/options.ts:728
+#: src/options.ts:729
 msgid "Bridge journal purged"
 msgstr "브리지 저널을 비웠습니다"
 
@@ -518,7 +549,7 @@ msgstr "브리지 페어링됨"
 msgid "Bridge paired — signed requests enabled"
 msgstr "브리지 페어링됨 — 서명된 요청 활성화됨"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Bridge pairing"
 msgstr "브리지 페어링"
 
@@ -530,7 +561,7 @@ msgstr "브리지 페어링이 만료되었습니다 — 다시 페어링하세�
 msgid "Bridge running"
 msgstr "브리지 실행 중"
 
-#: src/options.ts:729
+#: src/options.ts:730
 msgid "Bridge unreachable — journal kept"
 msgstr "브리지에 연결할 수 없음 — 저널이 유지되었습니다"
 
@@ -554,7 +585,7 @@ msgstr "브라우저 지원됨"
 msgid "Browser unsupported"
 msgstr "브라우저 미지원"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Budget warn threshold (%)"
 msgstr "예산 경고 임계값(%)"
 
@@ -562,24 +593,28 @@ msgstr "예산 경고 임계값(%)"
 msgid "Built for effortless keyboard flow"
 msgstr "매끄러운 키보드 중심 워크플로를 위한 설계"
 
-#: src/features/ai-manager-panel.ts:171
+#: src/features/ai-manager-panel.ts:172
 msgid "Built-in AI"
 msgstr "내장 AI"
 
-#: src/features/ai-manager-panel.ts:253
+#: src/features/ai-manager-panel.ts:254
 msgid "Built-in model"
 msgstr "내장 모델"
 
-#: src/features/ai-manager-panel.ts:255
+#: src/features/embeddings-manager-panel.ts:223
+msgid "Bundled in the extension package — no download."
+msgstr "확장 프로그램에 내장 — 다운로드 없음."
+
+#: src/features/ai-manager-panel.ts:256
 msgid "Bundled local engine"
 msgstr "번들 로컬 엔진"
 
-#: src/options.ts:74
+#: src/options.ts:75
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "이 기기에 답변 캐시"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Cached answers expire after (days)"
 msgstr "캐시된 답변 만료 (일)"
 
@@ -599,16 +634,16 @@ msgstr "캐시된 마지막 대화 ({0}턴) • 읽는 중"
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
-#: src/options.ts:773
-#: src/options.ts:804
+#: src/options.ts:774
+#: src/options.ts:805
 msgid "Cancel"
 msgstr "취소"
 
-#: src/features/thread-library-panel.ts:522
+#: src/features/thread-library-panel.ts:716
 msgid "Capture failed"
 msgstr "캡처 실패"
 
-#: src/features/thread-library-panel.ts:291
+#: src/features/thread-library-panel.ts:318
 msgid "Capture this thread"
 msgstr "이 스레드 캡처"
 
@@ -616,8 +651,8 @@ msgstr "이 스레드 캡처"
 msgid "Captured screenshot"
 msgstr "캡처한 스크린샷"
 
-#: src/options.ts:154
-#: src/options.ts:185
+#: src/options.ts:155
+#: src/options.ts:186
 msgid "Change"
 msgstr "변경"
 
@@ -650,17 +685,17 @@ msgstr "정리된 스레드를 클립보드에 복사했습니다 ({kb} KB)"
 msgid "Clear"
 msgstr "지우기"
 
-#: src/features/thread-library-panel.ts:309
-#: src/features/thread-library-panel.ts:584
-#: src/features/thread-library-panel.ts:590
+#: src/features/thread-library-panel.ts:336
+#: src/features/thread-library-panel.ts:782
+#: src/features/thread-library-panel.ts:788
 msgid "Clear all"
 msgstr "모두 지우기"
 
-#: src/options.ts:800
+#: src/options.ts:801
 msgid "Clear all Vexel data"
 msgstr "Vexel 데이터 모두 지우기"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Clear all Vexel data?"
 msgstr "Vexel 데이터를 모두 지울까요?"
 
@@ -669,7 +704,7 @@ msgstr "Vexel 데이터를 모두 지울까요?"
 msgid "Clear cached threads"
 msgstr "캐시된 스레드 지우기"
 
-#: src/options.ts:807
+#: src/options.ts:808
 msgid "Clear everything"
 msgstr "모두 지우기"
 
@@ -677,8 +712,12 @@ msgstr "모두 지우기"
 msgid "Clear search"
 msgstr "검색 지우기"
 
+#: src/features/embeddings-manager-panel.ts:276
+msgid "Clear vectors"
+msgstr "벡터 지우기"
+
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:730
+#: src/options.ts:731
 msgid "Cleared {0} storage entries"
 msgstr "저장소 항목 {0}개를 지웠습니다"
 
@@ -687,7 +726,7 @@ msgstr "저장소 항목 {0}개를 지웠습니다"
 msgid "Cleared ✓"
 msgstr "지웠습니다 ✓"
 
-#: src/features/thread-library-panel.ts:581
+#: src/features/thread-library-panel.ts:779
 msgid "Click again to clear everything"
 msgstr "한 번 더 클릭하면 모두 지워집니다"
 
@@ -714,13 +753,17 @@ msgstr "클립보드 쓰기가 차단되었습니다"
 msgid "Close"
 msgstr "닫기"
 
-#: src/features/ai-manager-panel.ts:162
+#: src/features/ai-manager-panel.ts:163
 msgid "Close AI model manager"
 msgstr "AI 모델 관리자 닫기"
 
 #: src/features/attachment-panel.ts:220
 msgid "Close attachments panel"
 msgstr "첨부 패널 닫기"
+
+#: src/features/embeddings-manager-panel.ts:132
+msgid "Close embedding model manager"
+msgstr "임베딩 모델 관리자 닫기"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -730,7 +773,7 @@ msgstr "프롬프트 기록 패널 닫기"
 msgid "Close the palette"
 msgstr "팔레트 닫기"
 
-#: src/features/thread-library-panel.ts:283
+#: src/features/thread-library-panel.ts:310
 msgid "Close thread library panel"
 msgstr "스레드 라이브러리 닫기"
 
@@ -742,7 +785,11 @@ msgstr "코드 블록 작업"
 msgid "Code blocks"
 msgstr "코드 블록"
 
-#: src/options.ts:69
+#: src/features/thread-library-panel.ts:373
+msgid "Code only"
+msgstr "코드만"
+
+#: src/options.ts:70
 msgid "Code repair"
 msgstr "코드 복구"
 
@@ -755,7 +802,7 @@ msgstr "접기"
 msgid "Collapse outline"
 msgstr "개요 접기"
 
-#: src/options.ts:79
+#: src/options.ts:80
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "명령 팔레트"
@@ -814,11 +861,11 @@ msgstr "연결됨: {0} — 이 창을 닫아도 됩니다."
 msgid "Connected: {name} (click to switch)"
 msgstr "연결됨: {name} (클릭하여 변경)"
 
-#: src/options.ts:40
+#: src/options.ts:41
 msgid "Context"
 msgstr "컨텍스트"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Context token budget"
 msgstr "컨텍스트 토큰 예산"
 
@@ -934,20 +981,21 @@ msgstr "경로 포함 복사"
 msgid "Could not load skill content"
 msgstr "스킬 콘텐츠를 불러올 수 없습니다"
 
-#: src/options.ts:873
+#: src/options.ts:882
 msgid "Create from current settings"
 msgstr "현재 설정으로 만들기"
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Debug logging"
 msgstr "디버그 로깅"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/thread-library-panel.ts:510
+#: src/features/thread-library-panel.ts:591
+#: src/features/thread-library-panel.ts:696
 msgid "Delete"
 msgstr "삭제"
 
-#: src/options.ts:876
+#: src/options.ts:885
 msgid "Delete active profile"
 msgstr "활성 프로필 삭제"
 
@@ -972,15 +1020,20 @@ msgstr "diff"
 msgid "Diff preview: {0}"
 msgstr "diff 미리보기: {0}"
 
-#: src/options.ts:827
+#. placeholder {0}: String(status.engine.dim)
+#: src/features/embeddings-manager-panel.ts:226
+msgid "Dimension {0} · hashed word and character features"
+msgstr "차원 {0} · 단어·문자 해시 특징"
+
+#: src/options.ts:828
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/ai-manager-panel.ts:293
+#: src/features/ai-manager-panel.ts:294
 msgid "Download"
 msgstr "다운로드"
 
-#: src/features/ai-manager-panel.ts:306
+#: src/features/ai-manager-panel.ts:307
 msgid "Download refused"
 msgstr "다운로드가 거부되었습니다"
 
@@ -1000,15 +1053,15 @@ msgstr "이 답변의 파일을 하나의 zip 아카이브로 다운로드"
 msgid "Download zip"
 msgstr "zip 다운로드"
 
-#: src/features/ai-manager-panel.ts:125
+#: src/features/ai-manager-panel.ts:126
 msgid "downloadable"
 msgstr "다운로드 가능"
 
-#: src/features/ai-manager-panel.ts:90
+#: src/features/ai-manager-panel.ts:91
 msgid "Downloaded and managed by your browser — size reported at install time."
 msgstr "브라우저가 다운로드하고 관리합니다 — 크기는 설치 시 표시됩니다."
 
-#: src/features/ai-manager-panel.ts:127
+#: src/features/ai-manager-panel.ts:128
 msgid "downloading"
 msgstr "다운로드 중"
 
@@ -1037,21 +1090,38 @@ msgstr "드롭 계획: {acceptedCount}개 첨부, {0}개 건너뜀 · {tokens} /
 msgid "Duplicate target"
 msgstr "중복 대상"
 
+#: src/features/embeddings-manager-panel.ts:197
+msgid "Embedding layer is unavailable"
+msgstr "임베딩 레이어를 사용할 수 없습니다"
+
+#: src/features/embeddings-manager-panel.ts:170
+msgid "Embedding model manager opened"
+msgstr "임베딩 모델 관리자를 열었습니다"
+
+#: src/features/embeddings-manager-panel.ts:123
+#: src/features/embeddings-manager-panel.ts:128
+msgid "Embedding models"
+msgstr "임베딩 모델"
+
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
 msgstr "빈 폴더이거나 일치하는 파일이 없습니다."
+
+#: src/features/embeddings-manager-panel.ts:141
+msgid "Engine"
+msgstr "엔진"
 
 #: src/features/onboarding.ts:253
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "모든 기능은 정확히 필요한 순간이 오기 전까지 작업을 방해하지 않도록 설계되었습니다."
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "조정 가능한 모든 Vexel 동작과 클릭 한 번으로 복원되는 기본값."
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
-#: src/features/thread-library-panel.ts:503
+#: src/features/thread-library-panel.ts:585
 msgid "Export"
 msgstr "내보내기"
 
@@ -1078,11 +1148,11 @@ msgstr "내보내기는 시크릿을 검사하며, 발견 항목은 가려집니
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "내보내기는 시크릿을 검사하며, 발견 항목이 보고됩니다"
 
-#: src/features/thread-library-panel.ts:302
+#: src/features/thread-library-panel.ts:329
 msgid "Export JSON"
 msgstr "JSON 내보내기"
 
-#: src/features/thread-library-panel.ts:305
+#: src/features/thread-library-panel.ts:332
 msgid "Export Markdown"
 msgstr "Markdown 내보내기"
 
@@ -1093,7 +1163,7 @@ msgstr "Markdown 내보내기"
 msgid "Export redacted: {0}"
 msgstr "가려서 내보냄: {0}"
 
-#: src/options.ts:768
+#: src/options.ts:769
 msgid "Export settings"
 msgstr "설정 내보내기"
 
@@ -1122,7 +1192,7 @@ msgstr "{0}개 턴을 내보냈습니다"
 msgid "Exported with possible secrets: {0}"
 msgstr "가능한 시크릿과 함께 내보냈습니다: {0}"
 
-#: src/features/ai-manager-panel.ts:135
+#: src/features/ai-manager-panel.ts:136
 msgid "failed"
 msgstr "실패"
 
@@ -1143,7 +1213,7 @@ msgstr "즐겨찾기에 추가했습니다"
 msgid "Favorites"
 msgstr "즐겨찾기"
 
-#: src/options.ts:44
+#: src/options.ts:45
 #: src/popup.ts:346
 msgid "Features"
 msgstr "기능"
@@ -1195,7 +1265,7 @@ msgstr "스킬 필터링..."
 msgid "Filter this folder or search files..."
 msgstr "이 폴더 필터링 또는 파일 검색..."
 
-#: src/options.ts:83
+#: src/options.ts:84
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "첫 실행 안내"
@@ -1253,7 +1323,7 @@ msgstr "새 프롬프트로 포크했습니다."
 msgid "Format"
 msgstr "형식"
 
-#: src/options.ts:37
+#: src/options.ts:38
 msgid "General"
 msgstr "일반"
 
@@ -1278,11 +1348,11 @@ msgstr "코드 블록에 마우스를 올려 파일로 저장"
 msgid "HTML"
 msgstr "HTML"
 
-#: src/features/ai-manager-panel.ts:290
+#: src/features/ai-manager-panel.ts:291
 msgid "I agree"
 msgstr "동의합니다"
 
-#: src/features/ai-manager-panel.ts:289
+#: src/features/ai-manager-panel.ts:290
 msgid "I agree to download this model on this device"
 msgstr "이 기기에 이 모델을 다운로드하는 데 동의합니다"
 
@@ -1304,25 +1374,25 @@ msgstr "클립보드에서 이미지를 첨부했습니다"
 msgid "Image attached: {0}"
 msgstr "이미지 첨부됨: {0}"
 
-#: src/features/thread-library-panel.ts:294
+#: src/features/thread-library-panel.ts:321
 msgid "Import"
 msgstr "가져오기"
 
-#: src/features/thread-library-panel.ts:544
+#: src/features/thread-library-panel.ts:742
 msgid "Import failed"
 msgstr "가져오기 실패"
 
-#: src/features/thread-library-panel.ts:550
+#: src/features/thread-library-panel.ts:748
 msgid "Import refused"
 msgstr "가져오기가 거부되었습니다"
 
-#: src/options.ts:765
-#: src/options.ts:772
+#: src/options.ts:766
+#: src/options.ts:773
 msgid "Import settings"
 msgstr "설정 가져오기"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/thread-library-panel.ts:558
+#: src/features/thread-library-panel.ts:756
 msgid "Imported {0} thread(s)"
 msgstr "스레드 {0}개를 가져왔습니다"
 
@@ -1350,7 +1420,7 @@ msgstr "스테이징된 변경사항 및 미스테이징 변경사항 삽입"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "시니어 코드 리뷰 체크리스트(엣지 케이스, 비동기 경쟁 상태, 보안 및 최소 패치)를 삽입합니다."
 
-#: src/options.ts:38
+#: src/options.ts:39
 msgid "Input"
 msgstr "입력"
 
@@ -1379,7 +1449,7 @@ msgstr "설치 실패: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "npx로 {instName} 설치 중..."
 
-#: src/options.ts:82
+#: src/options.ts:83
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "인스턴트 미리보기 캐시"
@@ -1388,7 +1458,7 @@ msgstr "인스턴트 미리보기 캐시"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "대화형 시작 가이드 및 로컬 폴더 설정"
 
-#: src/options.ts:557
+#: src/options.ts:558
 msgid "Invalid JSON — nothing applied"
 msgstr "잘못된 JSON — 적용된 내용 없음"
 
@@ -1439,7 +1509,7 @@ msgstr "현재 파일 유지"
 msgid "Keyboard shortcuts"
 msgstr "키보드 단축키"
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Language"
 msgstr "언어"
 
@@ -1451,7 +1521,7 @@ msgstr "큰 붙여넣기가 컴포저에 텍스트로 유지되었습니다"
 msgid "Large paste restored partially as text"
 msgstr "큰 붙여넣기가 부분적으로 텍스트로 복원되었습니다"
 
-#: src/options.ts:52
+#: src/options.ts:53
 msgid "Large paste threshold"
 msgstr "큰 붙여넣기 임계값"
 
@@ -1463,13 +1533,17 @@ msgstr "마지막 프롬프트"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "레거시 토큰 페어링됨 — 업그레이드하려면 다시 페어링하세요"
 
-#: src/features/thread-library-panel.ts:594
+#: src/features/thread-library-panel.ts:792
 msgid "Library cleared"
 msgstr "라이브러리 비움"
 
-#: src/features/thread-library-panel.ts:593
+#: src/features/thread-library-panel.ts:791
 msgid "Library cleared — everything removed."
 msgstr "라이브러리를 비웠습니다 — 모두 제거되었습니다."
+
+#: src/features/embeddings-manager-panel.ts:239
+msgid "Library thread vectors"
+msgstr "라이브러리 스레드 벡터"
 
 #. placeholder {0}: finding.line
 #. placeholder {1}: finding.col
@@ -1501,6 +1575,10 @@ msgstr "로컬 브리지 연결됨"
 #~ msgid "Local bridge unreachable (127.0.0.1:49152)"
 #~ msgstr "로컬 브리지에 연결할 수 없습니다 (127.0.0.1:49152)"
 
+#: src/features/embeddings-manager-panel.ts:289
+msgid "Local embeddings are opt-in — enable them in the settings below."
+msgstr "로컬 임베딩은 옵트인입니다 — 아래 설정에서 사용하세요."
+
 #: src/doctor/surface.ts:130
 msgid "Local folder connected"
 msgstr "로컬 폴더 연결됨"
@@ -1509,9 +1587,13 @@ msgstr "로컬 폴더 연결됨"
 msgid "Local Folder Connected"
 msgstr "로컬 폴더 연결됨"
 
-#: src/options.ts:849
+#: src/options.ts:850
 msgid "Manage AI models"
 msgstr "AI 모델 관리"
+
+#: src/options.ts:858
+msgid "Manage embeddings"
+msgstr "임베딩 관리"
 
 #: src/features/onboarding.ts:175
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
@@ -1542,11 +1624,11 @@ msgstr "{relPath}에 병합됨 ({mergedBytes} B)"
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "병합 버전(디스크 편집 + 이 블록):"
 
-#: src/features/ai-manager-panel.ts:304
+#: src/features/ai-manager-panel.ts:305
 msgid "Model ready"
 msgstr "모델 준비 완료"
 
-#: src/features/ai-manager-panel.ts:181
+#: src/features/ai-manager-panel.ts:182
 msgid "Models and engines"
 msgstr "모델과 엔진"
 
@@ -1572,7 +1654,7 @@ msgstr "선택 항목 위로 이동"
 msgid "Multi-file answer"
 msgstr "다중 파일 답변"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Name the profile first"
 msgstr "먼저 프로필 이름을 입력하세요"
 
@@ -1583,6 +1665,10 @@ msgstr "이동: 방향키 | 삽입: Enter | 상위 폴더: 왼쪽 화살표"
 #: src/features/palette/view.ts:165
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "이동: 화살표 | 선택: Space | 첨부: Enter | 팩: Shift+Enter"
+
+#: src/features/embeddings-manager-panel.ts:108
+msgid "needs re-embed"
+msgstr "재임베딩 필요"
 
 #: src/features/secrets-dialog.ts:147
 msgid "Never for this file"
@@ -1600,11 +1686,11 @@ msgstr "새 폴더"
 msgid "New folder on save"
 msgstr "저장 시 새 폴더 생성"
 
-#: src/options.ts:870
+#: src/options.ts:879
 msgid "New profile name"
 msgstr "새 프로필 이름"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Next code block"
 msgstr "다음 코드 블록"
 
@@ -1612,11 +1698,11 @@ msgstr "다음 코드 블록"
 msgid "Next error"
 msgstr "다음 오류"
 
-#: src/options.ts:59
+#: src/options.ts:60
 msgid "Next prompt"
 msgstr "다음 프롬프트"
 
-#: src/options.ts:575
+#: src/options.ts:576
 msgid "No changes"
 msgstr "변경 없음"
 
@@ -1629,7 +1715,7 @@ msgstr "변경 없음"
 msgid "No conversation turns found"
 msgstr "대화 턴을 찾을 수 없습니다"
 
-#: src/features/ai-manager-panel.ts:256
+#: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
 msgstr "아직 사용 가능한 엔진이 없습니다"
 
@@ -1661,11 +1747,12 @@ msgstr "일치하는 참조가 없습니다."
 msgid "No matching skills."
 msgstr "일치하는 스킬이 없습니다."
 
-#: src/features/thread-library-panel.ts:412
+#: src/features/thread-library-panel.ts:493
+#: src/features/thread-library-panel.ts:706
 msgid "No matching threads."
 msgstr "일치하는 스레드가 없습니다."
 
-#: src/features/ai-manager-panel.ts:350
+#: src/features/ai-manager-panel.ts:351
 msgid "No models yet."
 msgstr "아직 모델이 없습니다."
 
@@ -1675,11 +1762,11 @@ msgstr "아직 모델이 없습니다."
 msgid "No notifications yet"
 msgstr "아직 알림이 없습니다"
 
-#: src/options.ts:418
+#: src/options.ts:419
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "아직 사이트별 재정의가 없습니다 — 아래에서 사이트에 프로필을 고정하세요."
 
-#: src/options.ts:372
+#: src/options.ts:373
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "프로필 없음"
@@ -1696,7 +1783,7 @@ msgstr "선택된 턴이 없습니다"
 msgid "None"
 msgstr "없음"
 
-#: src/features/ai-manager-panel.ts:133
+#: src/features/ai-manager-panel.ts:134
 msgid "not downloaded"
 msgstr "다운로드되지 않음"
 
@@ -1714,7 +1801,7 @@ msgid "Nothing attached yet."
 msgstr "아직 첨부된 것이 없습니다."
 
 #: src/features/prompt-history-panel.ts:382
-#: src/features/thread-library-panel.ts:413
+#: src/features/thread-library-panel.ts:494
 msgid "Nothing captured yet."
 msgstr "아직 캡처된 내용이 없습니다."
 
@@ -1722,7 +1809,7 @@ msgstr "아직 캡처된 내용이 없습니다."
 msgid "Nothing safe to archive — every path was refused"
 msgstr "안전하게 보관할 것이 없습니다 — 모든 경로가 거부되었습니다"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Notification history"
 msgstr "알림 기록"
 
@@ -1736,11 +1823,15 @@ msgstr "알림"
 #~ msgid "npx error"
 #~ msgstr "npx 오류"
 
+#: src/features/embeddings-manager-panel.ts:107
+msgid "off"
+msgstr "꺼짐"
+
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
 msgstr "페이지에서(입력 중에는 없음)"
 
-#: src/options.ts:839
+#: src/options.ts:840
 msgid "On-device AI"
 msgstr "온디바이스 AI"
 
@@ -1755,6 +1846,10 @@ msgstr "Google AI 모드 열기"
 #: src/features/palette/view-rows.ts:334
 msgid "Open Local Folder"
 msgstr "로컬 폴더 열기"
+
+#: src/features/thread-library-panel.ts:692
+msgid "Open source page"
+msgstr "원본 페이지 열기"
 
 #: src/features/onboarding.ts:451
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
@@ -1785,7 +1880,7 @@ msgstr "브리지를 페어링하려면 Vexel 팝업을 여세요"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "느린 SQL 쿼리, 복합 인덱스 및 실행 계획을 최적화합니다."
 
-#: src/options.ts:492
+#: src/options.ts:493
 msgid "Override saved"
 msgstr "재정의가 저장되었습니다"
 
@@ -1845,7 +1940,7 @@ msgstr "붙여넣기를 전달할 수 없습니다 — 원본에서 다시 복�
 msgid "Paste inline"
 msgstr "인라인으로 붙여넣기"
 
-#: src/options.ts:77
+#: src/options.ts:78
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "붙여넣기 가로채기"
@@ -1895,20 +1990,21 @@ msgstr "선택에 실패했습니다 — 다시 시도하세요."
 msgid "Pick folder"
 msgstr "폴더 선택"
 
-#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:556
+#: src/features/thread-library-panel.ts:683
 msgid "Pin"
 msgstr "고정"
 
-#: src/options.ts:883
+#: src/options.ts:892
 msgid "Pin override"
 msgstr "재정의 고정"
 
 #: src/features/instant-preview.ts:316
-#: src/features/thread-library-panel.ts:320
+#: src/features/thread-library-panel.ts:351
 msgid "Pinned"
 msgstr "고정됨"
 
-#: src/options.ts:290
+#: src/options.ts:291
 msgid "Pinned by policy"
 msgstr "정책에 의해 고정됨"
 
@@ -1935,7 +2031,7 @@ msgstr "비밀 정보가 감지되었습니다: {0}"
 msgid "Possible secrets: {0}"
 msgstr "시크릿 가능성: {0}"
 
-#: src/options.ts:162
+#: src/options.ts:163
 msgid "Press keys…"
 msgstr "키를 누르세요…"
 
@@ -1943,7 +2039,7 @@ msgstr "키를 누르세요…"
 msgid "Preview the selected file"
 msgstr "선택한 파일 미리 보기"
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Previous code block"
 msgstr "이전 코드 블록"
 
@@ -1951,32 +2047,32 @@ msgstr "이전 코드 블록"
 msgid "Previous error"
 msgstr "이전 오류"
 
-#: src/options.ts:60
+#: src/options.ts:61
 msgid "Previous prompt"
 msgstr "이전 프롬프트"
 
-#: src/options.ts:43
+#: src/options.ts:44
 msgid "Privacy"
 msgstr "개인정보"
 
-#: src/options.ts:882
+#: src/options.ts:891
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "프로필"
 
-#: src/options.ts:454
+#: src/options.ts:455
 msgid "Profile applied"
 msgstr "프로필이 적용되었습니다"
 
-#: src/options.ts:512
+#: src/options.ts:513
 msgid "Profile created from current settings"
 msgstr "현재 설정으로 프로필을 만들었습니다"
 
-#: src/options.ts:474
+#: src/options.ts:475
 msgid "Profile deleted"
 msgstr "프로필이 삭제되었습니다"
 
-#: src/options.ts:857
+#: src/options.ts:866
 msgid "Profiles & per-site settings"
 msgstr "프로필 및 사이트별 설정"
 
@@ -2013,6 +2109,26 @@ msgstr "검역 중 — 선택하여 검토"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "검역 중 — 검토할 때까지 이 스킬은 프롬프트에 삽입되지 않습니다."
 
+#: src/features/embeddings-manager-panel.ts:265
+msgid "Re-embed"
+msgstr "재임베딩"
+
+#: src/features/embeddings-manager-panel.ts:318
+msgid "Re-embed paused"
+msgstr "재임베딩 일시 중지"
+
+#: src/features/embeddings-manager-panel.ts:304
+#: src/features/embeddings-manager-panel.ts:305
+msgid "Re-embed refused"
+msgstr "재임베딩이 거부되었습니다"
+
+#. placeholder {0}: String(value.done)
+#. placeholder {1}: String(value.total)
+#. placeholder {2}: String(percent)
+#: src/features/embeddings-manager-panel.ts:310
+msgid "Re-embedding {0} of {1} ({2}%)"
+msgstr "재임베딩 중 {0}/{1}({2}%)"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "다시 실행"
@@ -2021,7 +2137,7 @@ msgstr "다시 실행"
 msgid "Reading disk state…"
 msgstr "디스크 상태를 읽는 중…"
 
-#: src/features/ai-manager-panel.ts:129
+#: src/features/ai-manager-panel.ts:130
 msgid "ready"
 msgstr "준비됨"
 
@@ -2033,7 +2149,7 @@ msgstr "{engineLabel}로 재조립 및 검증 완료 ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "분할된 블록에서 재조립됨 (네이티브 구문 검사 불가)"
 
-#: src/options.ts:84
+#: src/options.ts:85
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "최근 파일 캐시"
@@ -2075,7 +2191,7 @@ msgstr "페이지 단축키는 옵션 페이지에서 변경하고, 브라우저
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:407
+#: src/options.ts:408
 msgid "Remove"
 msgstr "제거"
 
@@ -2098,12 +2214,12 @@ msgstr "제거 오류"
 msgid "Remove failed: {errMsg}"
 msgstr "제거 실패: {errMsg}"
 
-#: src/features/ai-manager-panel.ts:333
+#: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
 msgstr "기록 삭제"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:408
+#: src/options.ts:409
 msgid "Remove the override for {0}"
 msgstr "{0}에 대한 재정의 제거"
 
@@ -2124,11 +2240,11 @@ msgstr "제거 중..."
 msgid "Rename"
 msgstr "이름 변경"
 
-#: src/options.ts:41
+#: src/options.ts:42
 msgid "Repair"
 msgstr "복구"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Repair scan interval (ms)"
 msgstr "복구 검사 간격 (ms)"
 
@@ -2141,28 +2257,28 @@ msgstr "복구됨"
 msgid "Report a bug"
 msgstr "버그 신고"
 
-#: src/options.ts:298
+#: src/options.ts:299
 msgid "Reset"
 msgstr "초기화"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:299
+#: src/options.ts:300
 msgid "Reset {0} to its default"
 msgstr "{0}을(를) 기본값으로 초기화"
 
-#: src/options.ts:769
+#: src/options.ts:770
 msgid "Reset all"
 msgstr "모두 초기화"
 
-#: src/options.ts:121
+#: src/options.ts:122
 msgid "Reset undone"
 msgstr "초기화가 되돌려졌습니다"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Respect ignore rules"
 msgstr "무시 규칙 준수"
 
-#: src/options.ts:111
+#: src/options.ts:112
 msgid "Restore the settings from before the reset"
 msgstr "초기화 이전 설정 복원"
 
@@ -2188,15 +2304,15 @@ msgstr "검토 실패"
 msgid "Review skill \"{0}\""
 msgstr "스킬 \"{0}\" 검토"
 
-#: src/options.ts:835
+#: src/options.ts:836
 msgid "Run checks"
 msgstr "검사 실행"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "연결 및 저장소 검사를 실행하세요 — 발견된 모든 문제에 수정 방법이 따라옵니다."
 
-#: src/features/ai-manager-panel.ts:198
+#: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
 msgstr "이 기기에서만 실행됩니다 — 보내는 내용은 Vexel이 업로드하지 않습니다."
 
@@ -2214,7 +2330,7 @@ msgstr "저장"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge를 통해 코드 블록을 로컬 파일로 저장"
 
-#: src/options.ts:80
+#: src/options.ts:81
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "코드를 파일로 저장"
@@ -2228,7 +2344,7 @@ msgstr "코드를 파일로 저장"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "워크스페이스 정책이 저장을 거부했습니다: {0}"
 
-#: src/options.ts:862
+#: src/options.ts:871
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "현재 설정을 이름 있는 프로필로 저장하고, 프로필을 전환하고, 사이트에 고정하세요."
 
@@ -2237,7 +2353,7 @@ msgstr "현재 설정을 이름 있는 프로필로 저장하고, 프로필을 �
 msgid "Save to file"
 msgstr "파일로 저장"
 
-#: src/options.ts:259
+#: src/options.ts:260
 msgid "Saved"
 msgstr "저장됨"
 
@@ -2294,7 +2410,7 @@ msgstr "스크린샷 크롭"
 msgid "Screenshot crop failed on this device"
 msgstr "이 기기에서 스크린샷 크롭에 실패했습니다"
 
-#: src/options.ts:58
+#: src/options.ts:59
 msgid "Scroll to last prompt"
 msgstr "마지막 프롬프트로 이동"
 
@@ -2314,7 +2430,7 @@ msgstr "프롬프트 검색"
 msgid "Search prompts…"
 msgstr "프롬프트 검색…"
 
-#: src/options.ts:762
+#: src/options.ts:763
 msgid "Search settings"
 msgstr "설정 검색"
 
@@ -2322,11 +2438,11 @@ msgstr "설정 검색"
 msgid "Search the thread outline"
 msgstr "스레드 개요 검색"
 
-#: src/features/thread-library-panel.ts:317
+#: src/features/thread-library-panel.ts:344
 msgid "Search threads"
 msgstr "스레드 검색"
 
-#: src/features/thread-library-panel.ts:316
+#: src/features/thread-library-panel.ts:343
 msgid "Search threads…"
 msgstr "스레드 검색…"
 
@@ -2365,23 +2481,23 @@ msgstr "전송 차단 — 비밀 정보 가능성: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "버그, 보안 엣지 케이스, 경쟁 상태 및 유지보수성에 집중하는 시니어 코드 리뷰."
 
-#: src/options.ts:621
+#: src/options.ts:622
 msgid "Settings exported"
 msgstr "설정을 내보냈습니다"
 
-#: src/options.ts:608
+#: src/options.ts:609
 msgid "Settings imported"
 msgstr "설정을 가져왔습니다"
 
-#: src/options.ts:785
+#: src/options.ts:786
 msgid "Settings reset — defaults restored"
 msgstr "설정이 초기화되었습니다 — 기본값이 복원되었습니다"
 
-#: src/options.ts:64
+#: src/options.ts:65
 msgid "Shortcut cheat sheet"
 msgstr "단축키 안내"
 
-#: src/options.ts:39
+#: src/options.ts:40
 msgid "Shortcuts"
 msgstr "단축키"
 
@@ -2398,7 +2514,7 @@ msgstr "이 안내 표시"
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "동작을 변경하지 않고 복잡한 함수를 깔끔하고 관용적이며 테스트 가능한 모듈로 변환합니다."
 
-#: src/options.ts:879
+#: src/options.ts:888
 msgid "Site (host or *.suffix)"
 msgstr "사이트(호스트 또는 *.접미사)"
 
@@ -2479,7 +2595,7 @@ msgstr "안전하지 않은 경로 {0}개를 건너뜀: {1}"
 msgid "Smart paste attachment"
 msgstr "스마트 붙여넣기 첨부"
 
-#: src/options.ts:54
+#: src/options.ts:55
 msgid "Smart paste confidence (%)"
 msgstr "스마트 붙여넣기 신뢰도 (%)"
 
@@ -2511,7 +2627,7 @@ msgstr "3/3단계 · 흐름과 속도"
 msgid "Storage quota tight"
 msgstr "저장소 할당량이 부족합니다"
 
-#: src/options.ts:648
+#: src/options.ts:649
 msgid "Storage unavailable — nothing was cleared"
 msgstr "저장소를 사용할 수 없음 — 아무것도 지워지지 않았습니다"
 
@@ -2521,7 +2637,7 @@ msgstr "저장소 사용량 정상"
 
 #. placeholder {0}: String(mb(usage.usage))
 #. placeholder {1}: String(mb(usage.quota))
-#: src/features/ai-manager-panel.ts:357
+#: src/features/ai-manager-panel.ts:358
 msgid "Storage used {0} MB of {1} MB"
 msgstr "{1} MB 중 {0} MB 저장소 사용"
 
@@ -2545,15 +2661,15 @@ msgstr "파서가 구문을 검증함"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "추측 없이 스택 트레이스, 로그 및 코드를 바탕으로 체계적인 근본 원인을 진단합니다."
 
-#: src/features/thread-library-panel.ts:490
+#: src/features/thread-library-panel.ts:572
 msgid "Tag"
 msgstr "태그"
 
-#: src/options.ts:844
+#: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "브라우저의 내장 모델과 번들된 로컬 엔진 — 모두 이 기기에서 실행됩니다."
 
-#: src/options.ts:51
+#: src/options.ts:52
 msgid "Theme"
 msgstr "테마"
 
@@ -2561,7 +2677,7 @@ msgstr "테마"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "이 브라우저에는 File System Access API가 없습니다 — 대신 페어링된 브리지를 사용하세요."
 
-#: src/options.ts:812
+#: src/options.ts:813
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "이 작업은 이 기기의 모든 Vexel 저장소 항목, 암호화된 답변 캐시와 그 키, 연결된 폴더 자격 증명, 캐시된 파일, 브리지 페어링 키를 영구적으로 제거합니다. 설정은 기본값으로 돌아갑니다. 되돌릴 수 없습니다."
 
@@ -2569,29 +2685,30 @@ msgstr "이 작업은 이 기기의 모든 Vexel 저장소 항목, 암호화된 
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "이 프롬프트는 유효한 스킬로 변환할 수 없습니다."
 
-#: src/features/thread-library-panel.ts:529
+#: src/features/thread-library-panel.ts:727
 msgid "Thread captured"
 msgstr "스레드가 캡처되었습니다"
 
-#: src/options.ts:81
+#: src/options.ts:82
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "스레드 내보내기 및 목차"
 
-#: src/features/thread-library-panel.ts:274
-#: src/features/thread-library-panel.ts:279
+#: src/features/thread-library-panel.ts:301
+#: src/features/thread-library-panel.ts:306
 msgid "Thread library"
 msgstr "스레드 라이브러리"
 
-#: src/features/thread-library-panel.ts:163
+#: src/features/thread-library-panel.ts:165
 msgid "Thread library is off — enable it in settings first."
 msgstr "스레드 라이브러리가 꺼져 있습니다 — 먼저 설정에서 활성화하세요."
 
-#: src/features/thread-library-panel.ts:398
+#: src/features/thread-library-panel.ts:460
+#: src/features/thread-library-panel.ts:479
 msgid "Thread library is unavailable"
 msgstr "스레드 라이브러리를 사용할 수 없습니다"
 
-#: src/features/thread-library-panel.ts:346
+#: src/features/thread-library-panel.ts:388
 msgid "Thread library opened"
 msgstr "스레드 라이브러리가 열렸습니다"
 
@@ -2599,8 +2716,8 @@ msgstr "스레드 라이브러리가 열렸습니다"
 msgid "Thread outline"
 msgstr "스레드 개요"
 
-#: src/features/thread-library-panel.ts:191
-#: src/features/thread-library-panel.ts:528
+#: src/features/thread-library-panel.ts:195
+#: src/features/thread-library-panel.ts:724
 msgid "Thread saved to the library"
 msgstr "스레드가 라이브러리에 저장되었습니다"
 
@@ -2624,7 +2741,7 @@ msgstr "스킬로 변환"
 msgid "Toggle multi-select on the selected rows"
 msgstr "선택 행의 다중 선택 전환"
 
-#: src/options.ts:68
+#: src/options.ts:69
 msgid "Token calibration (%)"
 msgstr "토큰 보정(%)"
 
@@ -2632,11 +2749,11 @@ msgstr "토큰 보정(%)"
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "시도가 너무 많습니다 — 브리지에서 새 코드를 생성하세요"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Trigger characters"
 msgstr "트리거 문자"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Trigger mode"
 msgstr "트리거 모드"
 
@@ -2666,7 +2783,7 @@ msgstr "턴 {0}"
 msgid "Turns"
 msgstr "턴"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Turns to keep rendered"
 msgstr "렌더링 유지할 턴 수"
 
@@ -2695,11 +2812,12 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "{failedPath}을(를) 읽을 수 없습니다"
 
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:561
+#: src/features/thread-library-panel.ts:688
 msgid "Unarchive"
 msgstr "보관 해제"
 
-#: src/features/ai-manager-panel.ts:131
+#: src/features/ai-manager-panel.ts:132
 msgid "unavailable"
 msgstr "사용 불가"
 
@@ -2722,7 +2840,7 @@ msgstr "되돌리기 실패"
 msgid "Undo failed for some files"
 msgstr "일부 파일을 되돌리지 못했습니다"
 
-#: src/options.ts:110
+#: src/options.ts:111
 msgid "Undo reset"
 msgstr "초기화 되돌리기"
 
@@ -2738,13 +2856,19 @@ msgstr "즐겨찾기에서 해제했습니다"
 msgid "Uninstall skill"
 msgstr "스킬 제거"
 
-#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:556
+#: src/features/thread-library-panel.ts:683
 msgid "Unpin"
 msgstr "고정 해제"
 
-#: src/features/thread-library-panel.ts:435
+#: src/features/thread-library-panel.ts:516
+#: src/features/thread-library-panel.ts:641
 msgid "Untitled thread"
 msgstr "제목 없는 스레드"
+
+#: src/features/embeddings-manager-panel.ts:108
+msgid "up to date"
+msgstr "최신 상태"
 
 #: src/features/skill-review.ts:263
 #: src/features/skill-review.ts:312
@@ -2760,7 +2884,28 @@ msgstr "브라우저를 최신 버전으로 업데이트한 후 검사를 다시
 msgid "used {0} times"
 msgstr "{0}회 사용됨"
 
-#: src/features/ai-manager-panel.ts:315
+#: src/features/embeddings-manager-panel.ts:150
+msgid "Vector store"
+msgstr "벡터 저장소"
+
+#: src/features/embeddings-manager-panel.ts:164
+msgid "Vectors are derived locally from your library and sealed at rest — nothing leaves this device."
+msgstr "벡터는 라이브러리에서 로컬로 생성되며 저장 시 암호화됩니다 — 이 기기를 벗어나지 않습니다."
+
+#: src/features/embeddings-manager-panel.ts:279
+msgid "Vectors cleared"
+msgstr "벡터를 지웠습니다"
+
+#: src/features/embeddings-manager-panel.ts:314
+msgid "Vectors up to date"
+msgstr "벡터가 최신 상태입니다"
+
+#. placeholder {0}: String(value.done)
+#: src/features/embeddings-manager-panel.ts:313
+msgid "Vectors up to date ({0} threads)."
+msgstr "벡터가 최신 상태입니다({0}개 스레드)."
+
+#: src/features/ai-manager-panel.ts:316
 msgid "Verify"
 msgstr "검증"
 
@@ -2776,7 +2921,7 @@ msgstr "Vexel — 스킬 (/) 및 파일 (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel은 첨부한 파일을 읽고 저장한 파일을 기록합니다 — 여기서 선택한 폴더 내부에서만 가능합니다. 폴더는 확장 프로그램 자체가 기억하며 웹 페이지는 절대 기억하지 않습니다."
 
-#: src/options.ts:752
+#: src/options.ts:753
 msgid "Vexel settings"
 msgstr "Vexel 설정"
 
@@ -2788,11 +2933,11 @@ msgstr "Vexel이 업데이트되었습니다. 다시 활성화하려면 페이�
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel: {message}"
 
-#: src/options.ts:42
+#: src/options.ts:43
 msgid "Virtualization"
 msgstr "가상화"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Virtualize long threads"
 msgstr "긴 스레드 가상화"
 
