@@ -145,6 +145,8 @@ export function createShortcutCenter(deps: { platform?: Platform } = {}): Shortc
         'thread.copyTurn': s.copyTurn,
         'thread.copyContext': s.copyContext,
         'notify.history': s.notifyHistory,
+        // M94: the prompt history panel trigger is remappable like the rest.
+        'history.open': s.historyOpen,
         'help.cheatSheet': s.cheatSheet,
       },
       platform
