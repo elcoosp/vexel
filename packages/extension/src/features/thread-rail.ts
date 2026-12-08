@@ -34,6 +34,16 @@ import type { NotifyFn } from './notify'
 import { openExportPanel } from './export-panel'
 import { prefersReducedMotion } from './waapi'
 import { getActiveTurnIndex, turnTextAt } from './turn-index'
+// M62: the copy actions surface (menu, clipboard fallbacks, shortcuts).
+import {
+  buildTurnCopyMenu,
+  defaultClipboardDeps,
+  notifyCopyOutcome,
+  turnCopyActions,
+  writeClipboard,
+} from './copy-actions'
+import { copyAsContext, turnToMarkdown } from './copy-model'
+import { getShortcutCenter } from './shortcut-center'
 import {
   buildThreadOutline,
   resolveRailNavigation,
@@ -71,6 +81,16 @@ const RAIL_CSS = [
   '.group { display: flex; flex-direction: column; gap: 1px; margin-left: 12px; }',
   '.group[hidden] { display: none; }',
   '.no-matches { padding: 8px 6px; font-size: 12px; color: #80868b; }',
+  // M62: the per-turn hover copy affordance — visually hidden until the
+  // row is hovered or the button itself is focused (keyboard path).
+  '.row .copy-btn { flex-shrink: 0; border: none; background: transparent; color: #5f6368; font: inherit; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; cursor: pointer; opacity: 0; transition: opacity 0.12s ease; }',
+  '.row:hover .copy-btn, .row .copy-btn:focus-visible { opacity: 1; }',
+  '.row .copy-btn:hover { background: rgba(0, 0, 0, 0.06); }',
+  '.row .copy-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.4); }',
+  // M62: the per-turn copy menu (mounted in the rail's shadow root).
+  '.copy-menu { position: fixed; display: flex; flex-direction: column; min-width: 150px; padding: 4px; border-radius: 10px; background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.12); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); z-index: 2147483641; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif; }',
+  '.copy-menu-item { border: none; background: transparent; text-align: left; font: inherit; font-size: 12px; color: #202124; padding: 6px 10px; border-radius: 6px; cursor: pointer; }',
+  '.copy-menu-item:hover, .copy-menu-item:focus-visible { background: #e8f0fe; outline: none; }',
   // M31: the skip link is visually hidden until focused (keyboard bypass).
   '.vx-skip-link { position: absolute; left: 50%; top: 0; transform: translate(-50%, -200%); width: 140px; margin: 0; border: none; background: #1a73e8; color: #ffffff; font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 999px; cursor: pointer; opacity: 0; pointer-events: none; }',
   '.vx-skip-link:focus-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); outline: none; box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.4); }',
@@ -92,6 +112,8 @@ function blockSource(block: ResponseBlock): OutlineBlockSource {
     text: block.text,
     level: block.level,
     language: block.language ?? null,
+    // M62: the citation target rides to the copy model (the outline ignores it).
+    href: block.href ?? null,
   }
 }
 
@@ -366,6 +388,24 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
       chevron.setAttribute('aria-hidden', 'true')
       row.appendChild(chevron)
     }
+    // M62: the per-turn hover copy affordance — on turn heads and code
+    // rows; the click opens the copy menu (not the navigation jump).
+    if (entry.kind !== 'heading') {
+      const copyBtn = document.createElement('button')
+      copyBtn.type = 'button'
+      copyBtn.className = 'copy-btn'
+      copyBtn.textContent = t`Copy`
+      copyBtn.setAttribute('aria-haspopup', 'menu')
+      copyBtn.setAttribute(
+        'aria-label',
+        entry.kind === 'code' ? t`Copy actions for this code block` : t`Copy actions for this turn`
+      )
+      copyBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation()
+        openCopyMenu(copyBtn, entry)
+      })
+      row.appendChild(copyBtn)
+    }
     return row
   }
 
@@ -476,6 +516,81 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
   }
 
   refresh()
+
+  // --- M62: the per-turn copy actions (menu + shortcuts) ------------------
+  const noopNotify: NotifyFn = () => ({
+    id: 0,
+    update: () => undefined,
+    complete: () => undefined,
+    fail: () => undefined,
+    dismiss: () => undefined,
+  })
+  const copyNotify = notify ?? noopNotify
+  let openMenu: { el: HTMLElement; onOutside: (ev: Event) => void } | null = null
+
+  const closeCopyMenu = (): void => {
+    if (!openMenu) return
+    document.removeEventListener('click', openMenu.onOutside, true)
+    openMenu.el.remove()
+    openMenu = null
+  }
+
+  const openCopyMenu = (anchor: HTMLElement, entry: RailEntry): void => {
+    closeCopyMenu()
+    const source = sources.find((candidate) => candidate.ordinal === entry.turnOrdinal)
+    if (!source) return
+    const codeText =
+      entry.kind === 'code' && entry.blockIndex !== null
+        ? (source.blocks[entry.blockIndex]?.text ?? '')
+        : undefined
+    const actions = turnCopyActions(
+      source,
+      { ...defaultClipboardDeps(), notify: copyNotify },
+      { codeText }
+    )
+    if (actions.length === 0) return
+    const el = buildTurnCopyMenu(actions)
+    const rect = anchor.getBoundingClientRect()
+    el.style.top = String(Math.round(rect.bottom) + 4) + 'px'
+    el.style.left = String(Math.max(8, Math.round(rect.right) - 160)) + 'px'
+    el.addEventListener('menu-close', closeCopyMenu)
+    const onOutside = (ev: Event): void => {
+      if (ev.target !== anchor && !el.contains(ev.target as Node)) closeCopyMenu()
+    }
+    document.addEventListener('click', onOutside, true)
+    shadow.appendChild(el)
+    openMenu = { el, onOutside }
+  }
+
+  const copyActiveTurn = (mode: 'turn' | 'context'): void => {
+    if (sources.length === 0) {
+      copyNotify({ title: t`No conversation turns found`, kind: 'info' })
+      return
+    }
+    const activeOrdinal = activeId
+      ? outline.entries.find((entry) => entry.id === activeId)?.turnOrdinal
+      : undefined
+    const source =
+      (activeOrdinal !== undefined
+        ? sources.find((candidate) => candidate.ordinal === activeOrdinal)
+        : undefined) ?? sources[sources.length - 1]!
+    const markdown = turnToMarkdown(source, 'turn')
+    if (!markdown) {
+      copyNotify({ title: t`No conversation turns found`, kind: 'info' })
+      return
+    }
+    const payload =
+      mode === 'context' ? copyAsContext({ ordinal: source.ordinal, markdown }).content : markdown
+    void writeClipboard(payload, defaultClipboardDeps()).then((outcome) => {
+      notifyCopyOutcome(copyNotify, outcome, payload.length)
+    })
+  }
+
+  const shortcutCenter = getShortcutCenter()
+  const offCopyTurn = shortcutCenter.register('thread.copyTurn', () => copyActiveTurn('turn'))
+  const offCopyContext = shortcutCenter.register('thread.copyContext', () =>
+    copyActiveTurn('context')
+  )
 
   // --- observer-driven refresh (M10 hub; no timers) -----------------------
   const hub = getSharedObserverHub()
@@ -594,8 +709,12 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
   })
 
   // M2 dispose() contract: drop the hub wiring and the shadow host itself.
+  // M62: the copy shortcuts and any open copy menu die with the rail.
   return () => {
     unsubHub?.()
+    offCopyTurn()
+    offCopyContext()
+    closeCopyMenu()
     rail.remove()
     host.remove()
     prevSignature = ''
