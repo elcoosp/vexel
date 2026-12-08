@@ -147,6 +147,8 @@ export function createShortcutCenter(deps: { platform?: Platform } = {}): Shortc
         'notify.history': s.notifyHistory,
         // M94: the prompt history panel trigger is remappable like the rest.
         'history.open': s.historyOpen,
+        // M108: the thread library panel trigger is remappable like the rest.
+        'library.open': s.libraryOpen,
         'help.cheatSheet': s.cheatSheet,
       },
       platform
