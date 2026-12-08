@@ -124,6 +124,14 @@ export interface VexelSettings {
   shortcuts: {
     /** Scroll to the last user prompt (BUG-07 seam: guarded out of editables). */
     scrollLastPrompt: string
+    /** M60: step to the next prompt in the thread rail. */
+    nextPrompt: string
+    /** M60: step to the previous prompt in the thread rail. */
+    prevPrompt: string
+    /** M60: step to the next code block in the thread rail. */
+    nextCodeBlock: string
+    /** M60: step to the previous code block in the thread rail. */
+    prevCodeBlock: string
     /** Toggle the notification history drawer. */
     notifyHistory: string
     /** Toggle the keyboard shortcut cheat sheet. */
@@ -209,6 +217,10 @@ export const DEFAULT_SETTINGS: VexelSettings = {
    */
   shortcuts: {
     scrollLastPrompt: 'Alt+ArrowDown',
+    nextPrompt: 'Ctrl+Alt+ArrowDown',
+    prevPrompt: 'Ctrl+Alt+ArrowUp',
+    nextCodeBlock: 'Ctrl+Alt+ArrowRight',
+    prevCodeBlock: 'Ctrl+Alt+ArrowLeft',
     notifyHistory: 'Alt+N',
     cheatSheet: 'Alt+/',
   },
@@ -302,6 +314,42 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     kind: 'shortcut',
     default: 'Alt+ArrowDown',
     description: 'Shortcut that scrolls to your last prompt (BUG-07: never fires while typing).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'shortcuts.nextPrompt',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Ctrl+Alt+ArrowDown',
+    description: 'Shortcut that steps to the next prompt in the thread rail (M60).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'shortcuts.prevPrompt',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Ctrl+Alt+ArrowUp',
+    description: 'Shortcut that steps to the previous prompt in the thread rail (M60).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'shortcuts.nextCodeBlock',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Ctrl+Alt+ArrowRight',
+    description: 'Shortcut that steps to the next code block in the thread rail (M60).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'shortcuts.prevCodeBlock',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Ctrl+Alt+ArrowLeft',
+    description: 'Shortcut that steps to the previous code block in the thread rail (M60).',
     since: '0.4.0',
     stability: 'stable',
   },
@@ -835,6 +883,26 @@ function setPath(target: Record<string, unknown>, path: string, value: unknown):
     }
   }
   node[parts[parts.length - 1]] = value
+}
+
+/**
+ * The forward migration for additive settings fields (M3: "forward
+ * migrations"): a stored doc written by an older release lacks the new
+ * leaf paths, and `validateSettings` rejects missing fields — without this
+ * backfill every schema extension would schema-mismatch the whole doc and
+ * reset the user's settings to defaults (the M59 `aggressiveness` addition
+ * shipped exactly that hole; the M60 shortcut fields close it generically).
+ * Missing leaf paths get their documented default; everything the user set
+ * is preserved. Exported so the settings store's migration chain rides it.
+ */
+export function backfillSettingsDefaults(raw: unknown): unknown {
+  if (!isRecord(raw)) return raw
+  const doc: Record<string, unknown> = structuredClone(raw)
+  for (const field of SETTINGS_FIELDS) {
+    if (getPath(doc, field.path) !== undefined) continue
+    setPath(doc, field.path, field.default)
+  }
+  return doc
 }
 
 function checkField(field: SettingsField, value: unknown): SettingsIssue | null {
