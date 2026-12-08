@@ -39,6 +39,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 
 | `virtualization.enabled` | boolean | `true` | Prune offscreen turns to keep long threads fast; disabling restores pruned turns live. | 0.4.0 | stable |
 | `virtualization.keepRecentTurns` | number 2–50 | `8` | Always keep this many recent turns rendered; older offscreen turns may prune. | 0.4.0 | stable |
+| `virtualization.aggressiveness` | enum: conservative \| balanced \| aggressive | `"balanced"` | DOM detach threshold for very long threads: conservative detaches from 600 turns, balanced from 300 (M59 last resort), aggressive from 120. | 0.4.0 | stable |
 
 ## privacy
 
