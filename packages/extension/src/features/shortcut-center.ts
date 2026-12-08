@@ -141,6 +141,9 @@ export function createShortcutCenter(deps: { platform?: Platform } = {}): Shortc
         'thread.prevPrompt': s.prevPrompt,
         'thread.nextCodeBlock': s.nextCodeBlock,
         'thread.prevCodeBlock': s.prevCodeBlock,
+        // M62: the per-turn copy actions are remappable like the navigation set.
+        'thread.copyTurn': s.copyTurn,
+        'thread.copyContext': s.copyContext,
         'notify.history': s.notifyHistory,
         'help.cheatSheet': s.cheatSheet,
       },
