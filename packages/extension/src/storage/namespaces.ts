@@ -51,6 +51,14 @@ export const STORAGE_KEYS = {
   // through the offscreen vault); plaintext entries exist only in memory and
   // on the rpc wire (the M20 cache discipline).
   promptHistory: 'vexel:prompt-history:v1',
+  // M105: the AI model manager's records (id, label, state, byte size,
+  // sha256 for engine bundles) — metadata only, never model weights or any
+  // user content; the built-in models live in the browser's own storage.
+  aiModels: 'vexel:ai-models:v1',
+  // M108: the opt-in local thread library — ONE sealed envelope ({iv, ct},
+  // AES-GCM through the offscreen vault); plaintext threads exist only in
+  // memory and on the rpc wire (the M20/M94 cache discipline).
+  threadLibrary: 'vexel:thread-library:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -67,6 +75,13 @@ export const NAMESPACE_BUDGETS = {
   // table keeps the realistic store near a megabyte, the budget refuses
   // pathological ones instead of silently evicting favorites).
   history: 8 * 1024 * 1024,
+  // M105: the AI model manager's record map (a handful of small metadata
+  // rows — ids, labels, states, sizes, hashes).
+  aiModels: 16 * 1024,
+  // M108: the sealed library envelope (≤ 500 capped threads of M61 export
+  // turns; the retention table keeps the realistic store small, the budget
+  // refuses pathological ones instead of silently evicting user data).
+  library: 16 * 1024 * 1024,
   session: 128 * 1024,
 } as const
 
@@ -248,6 +263,76 @@ export const BRIDGE_TOKEN_STORE_DEF: StoreDef<string> = {
   maxBytes: NAMESPACE_BUDGETS.secretsRef,
 }
 
+/**
+ * M105 (milestones/M105.md): the AI model manager's records — one row per
+ * known model/engine: label, lifecycle state, byte size (null = the
+ * browser manages the download and reports its own size) and the sha256
+ * pinned for bundled engines. METADATA ONLY: no model weights, no user
+ * content, no prompts — the built-in models live in the browser's own
+ * storage, which is why the rows stay unencrypted (like the M24 skill
+ * index) and the inventory documents them as such.
+ */
+export interface AiModelRecordV1 {
+  id: string
+  kind: 'native' | 'engine'
+  api: string | null
+  label: string
+  state: 'registered' | 'downloading' | 'ready' | 'failed'
+  bytes: number | null
+  sha256: string | null
+  updatedAt: number
+}
+
+const isAiModelRecord = (raw: unknown): raw is AiModelRecordV1 =>
+  isRecord(raw) &&
+  typeof raw.id === 'string' &&
+  (raw.kind === 'native' || raw.kind === 'engine') &&
+  (typeof raw.api === 'string' || raw.api === null) &&
+  typeof raw.label === 'string' &&
+  (raw.state === 'registered' ||
+    raw.state === 'downloading' ||
+    raw.state === 'ready' ||
+    raw.state === 'failed') &&
+  (typeof raw.bytes === 'number' || raw.bytes === null) &&
+  (typeof raw.sha256 === 'string' || raw.sha256 === null) &&
+  typeof raw.updatedAt === 'number'
+
+export const AI_MODELS_STORE_DEF: StoreDef<Record<string, AiModelRecordV1>> = {
+  key: STORAGE_KEYS.aiModels,
+  version: 1,
+  validate: (raw): raw is Record<string, AiModelRecordV1> =>
+    isRecord(raw) && Object.values(raw).every(isAiModelRecord),
+  migrations: { 0: () => ({}) },
+  fallback: {},
+  maxBytes: NAMESPACE_BUDGETS.aiModels,
+}
+
+/** M108: the at-rest shape — ONE sealed envelope, no plaintext at rest. */
+export interface ThreadLibraryEnvelopeV1 {
+  enc: { iv: string; ct: string }
+  updatedAt: number
+}
+
+const isThreadLibraryEnvelope = (raw: unknown): raw is ThreadLibraryEnvelopeV1 =>
+  isRecord(raw) &&
+  isRecord(raw.enc) &&
+  typeof raw.enc.iv === 'string' &&
+  typeof raw.enc.ct === 'string' &&
+  typeof raw.updatedAt === 'number'
+
+export const THREAD_LIBRARY_STORE_DEF: StoreDef<ThreadLibraryEnvelopeV1> = {
+  key: STORAGE_KEYS.threadLibrary,
+  version: 1,
+  validate: isThreadLibraryEnvelope,
+  // An absent envelope is the store's empty state (iv/ct '' = no threads
+  // yet); a raw non-envelope value can only be corruption and is dropped —
+  // the plaintext-threads shape was never stored at any version (the
+  // M20/M94 sealed-envelope discipline).
+  migrations: { 0: () => ({ enc: { iv: '', ct: '' }, updatedAt: 0 }) },
+  fallback: { enc: { iv: '', ct: '' }, updatedAt: 0 },
+  maxBytes: NAMESPACE_BUDGETS.library,
+}
+
 export const SESSION_STORE_DEF: StoreDef<Record<string, unknown>> = {
   key: STORAGE_KEYS.session,
   version: 1,
@@ -346,6 +431,14 @@ export interface VexelStores {
   history: {
     promptHistory: VersionedStore<PromptHistoryEnvelopeV1>
   }
+  /** `local` area — the M108 opt-in thread library (sealed envelope at rest). */
+  library: {
+    threads: VersionedStore<ThreadLibraryEnvelopeV1>
+  }
+  /** `local` area — the M105 AI model manager's metadata records. */
+  ai: {
+    models: VersionedStore<Record<string, AiModelRecordV1>>
+  }
   /** `local` area — TTL/LRU-bounded caches (M20: encrypted at rest). */
   cache: {
     threadCache: VersionedStore<Record<string, ThreadCacheEntryV2>>
@@ -406,6 +499,14 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     },
     history: {
       promptHistory: defineStore(PROMPT_HISTORY_STORE_DEF, { area: local, ...ports }),
+    },
+    library: {
+      /** M108: the opt-in local thread library (sealed envelope at rest). */
+      threads: defineStore(THREAD_LIBRARY_STORE_DEF, { area: local, ...ports }),
+    },
+    ai: {
+      /** M105: the AI model manager's metadata records. */
+      models: defineStore(AI_MODELS_STORE_DEF, { area: local, ...ports }),
     },
     cache: {
       threadCache: defineStore(THREAD_CACHE_STORE_DEF, { area: local, ...ports }),
