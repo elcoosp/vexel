@@ -114,13 +114,14 @@ describe('M59 — virtualization v2 (measured windowing + turn index)', () => {
     expect(turns[0].dataset.vexelPruned).toBe('1')
 
     initThreadTools()
-    // The rail refreshes on its observer schedule (180 ms debounce chain).
-    await new Promise((resolve) => setTimeout(resolve, 400))
+    // M60: the rail builds its outline synchronously from the turn index
+    // (detached turns are first-class entries); the settle just proves the
+    // observer-driven path adds nothing stale — there are no refresh timers.
+    await new Promise((resolve) => setTimeout(resolve, 50))
     const tocHost = document.getElementById('vexel-toc-host')
-    const ticks = tocHost?.shadowRoot?.querySelectorAll('.tick-wrap').length ?? 0
-    expect(ticks).toBe(TURN_COUNT)
-    const firstTick = tocHost?.shadowRoot?.querySelector('vx-icon-button')
-    expect(firstTick?.getAttribute('label')).toContain('Question 1')
+    const rows = tocHost?.shadowRoot?.querySelectorAll('[role="treeitem"]') ?? []
+    expect(rows.length).toBe(TURN_COUNT)
+    expect(rows[0]?.querySelector('.label')?.textContent).toContain('Question 1')
 
     disposeBooster()
   })
