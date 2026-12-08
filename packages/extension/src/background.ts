@@ -45,12 +45,29 @@ import {
 } from './features/prompt-history'
 import {
   getVexelStores,
+  type EmbeddingsEnvelopeV1,
   type PromptHistoryEnvelopeV1,
   type ThreadLibraryEnvelopeV1,
   type VersionedStore,
 } from './storage/namespaces'
 import { createNotifyHistory } from './background/notify-history'
 import { getAiManager, type AiSettingsEnv } from './features/ai-manager'
+import {
+  CURRENT_EMBEDDING_MODEL,
+  EMBEDDING_DIM,
+  EMBEDDING_ENGINE,
+  emptyEmbeddingStore,
+  isEmbeddingStore,
+  threadEmbeddingText,
+  type EmbeddingStoreV1,
+} from './features/embeddings'
+import { getEmbeddingsManager } from './features/embeddings-manager'
+import {
+  buildLibraryIndex,
+  searchLibrary,
+  updateLibraryIndex,
+  type LibraryIndexV1,
+} from './features/library-search'
 import {
   applyLibraryRetention,
   LIBRARY_TAGS_MAX,
@@ -650,6 +667,7 @@ const handlers: RpcHandlerMap = {
     if (!(await sealLibrary(store, pruned))) {
       throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
     }
+    void catchUpEmbeddings(pruned)
     return {
       ok: true,
       addedId: res.added[0]?.id,
@@ -733,6 +751,8 @@ const handlers: RpcHandlerMap = {
     if (!(await sealLibrary(store, next))) {
       throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
     }
+    // A deleted thread's vectors are derived content of a deleted source.
+    if (action === 'delete') void getEmbeddingsManager().removeSources([id])
     return { ok: true, tag: tag === undefined ? undefined : tag }
   },
   'library.export': async ({ ids, format }: CatalogRequest<'library.export'>) => {
@@ -827,8 +847,206 @@ const handlers: RpcHandlerMap = {
     if (!(await sealLibrary(store, planClearAll()))) {
       throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
     }
+    // The vectors were derived from the threads — the library reset takes
+    // them with it (fire-and-forget; the re-embed catch-up never resurrects
+    // sources that no longer exist).
+    void getEmbeddingsManager().clear()
     return { ok: true }
   },
+  /**
+   * M109 (milestones/M109.md): "Search across the library with full-text
+   * and semantic ranking, with filters." The runtime inverted index is
+   * updated incrementally (content-hash keyed) on every call; the semantic
+   * tier rides the M106 vectors ONLY when both opt-ins are on
+   * (embeddings.enabled AND library.enabled) — otherwise the search
+   * degrades to honest full-text. Hits are summaries + bounded snippets,
+   * never turn bodies.
+   */
+  'library.search': async ({
+    query,
+    view,
+    tag,
+    collection,
+    codeLanguage,
+    hasCode,
+    capturedFrom,
+    capturedTo,
+    semantic,
+    limit,
+  }: CatalogRequest<'library.search'>) => {
+    const limits = await libraryLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
+    const threads = await unsealLibrary(getVexelStores().library.threads)
+    if (threads === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Library store unavailable')
+    const index = updateRuntimeLibraryIndex(threads)
+
+    let semanticVectors: Map<string, { vec: string; normQ: number }> | null = null
+    let semanticQuery: { vec: string; normQ: number } | null = null
+    if (semantic === true) {
+      const env = await embeddingsLimits()
+      if (env.enabled) {
+        const store = await unsealEmbeddings(getVexelStores().embeddings.vectors)
+        if (store !== null && Object.keys(store.entries).length > 0) {
+          semanticVectors = new Map(
+            Object.entries(store.entries).map(([id, record]) => [
+              id,
+              { vec: record.vec, normQ: record.normQ },
+            ])
+          )
+          const embedded = await getEmbeddingsManager().embedTexts([query], { enabled: true })
+          if (embedded.ok && embedded.vectors[0]) {
+            semanticQuery = { vec: embedded.vectors[0].vec, normQ: embedded.vectors[0].normQ }
+          }
+        }
+      }
+    }
+
+    const res = searchLibrary(threads, index, query, {
+      filters: { view, tag, collection, codeLanguage, hasCode, capturedFrom, capturedTo },
+      semantic: semanticVectors,
+      semanticQuery,
+      limit: limit ?? 50,
+    })
+    return {
+      hits: res.hits.map((hit) => ({
+        id: hit.id,
+        title: hit.title,
+        capturedAt: hit.capturedAt,
+        updatedAt: hit.updatedAt,
+        sourceUrl: hit.sourceUrl,
+        modelLabel: hit.modelLabel,
+        tags: hit.tags,
+        collection: hit.collection,
+        pinned: hit.pinned,
+        archived: hit.archived,
+        turnCount: hit.turnCount,
+        codeLanguages: hit.codeLanguages,
+        score: { fts: hit.score.fts, semantic: hit.score.semantic, fused: hit.score.fused },
+        snippet: hit.snippet ?? undefined,
+      })),
+    }
+  },
+  /**
+   * M106 (milestones/M106.md): the local embedding engine. Status is
+   * metadata-only and ungated (the model manager is how the user discovers
+   * the feature); the re-embed route re-checks BOTH opt-ins
+   * (embeddings.enabled AND library.enabled — the vectors exist for the
+   * library) and executes on-device only through planReEmbedBatch.
+   */
+  'embeddings.status': async () => {
+    const env = await embeddingsLimits()
+    const store = await unsealEmbeddings(getVexelStores().embeddings.vectors)
+    if (store === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Embeddings store unavailable')
+    let bytes = 0
+    for (const record of Object.values(store.entries)) {
+      bytes += record.vec.length + 160
+    }
+    return {
+      enabled: env.enabled,
+      engine: {
+        id: EMBEDDING_ENGINE.id,
+        label: EMBEDDING_ENGINE.label,
+        tier: EMBEDDING_ENGINE.tier,
+        dim: EMBEDDING_ENGINE.dim,
+        bundled: EMBEDDING_ENGINE.bundled,
+      },
+      entries: Object.keys(store.entries).length,
+      model: store.model,
+      dim: EMBEDDING_DIM,
+      bytesEstimate: bytes,
+      updatedAt: 0,
+    }
+  },
+  'embeddings.reembed': async ({ limit }: CatalogRequest<'embeddings.reembed'>) => {
+    const env = await embeddingsLimits()
+    if (!env.enabled)
+      throw new RpcHandlerError('DENIED', 'Local embeddings are opt-in and disabled')
+    const library = await libraryLimits()
+    if (!library.enabled)
+      throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
+    const threads = await unsealLibrary(getVexelStores().library.threads)
+    if (threads === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Library store unavailable')
+    const sources = threads.map((thread) => ({ id: thread.id, text: threadEmbeddingText(thread) }))
+    return await getEmbeddingsManager().syncSources(sources, {
+      enabled: true,
+      maxBatches: 4,
+      batchSize: limit ?? 16,
+    })
+  },
+  'embeddings.clear': async () => {
+    return { ok: await getEmbeddingsManager().clear() }
+  },
+}
+
+/**
+ * Effective M106 embedding settings (M4 controller, SEC-14 defaults): the
+ * opt-in defaults OFF — a cold start without settings never embeds.
+ */
+async function embeddingsLimits(): Promise<{ enabled: boolean }> {
+  try {
+    const controller = getSettingsController()
+    await controller.ready()
+    const effective = await controller.getEffective()
+    return { enabled: effective.embeddings.enabled === true }
+  } catch {
+    return { enabled: false }
+  }
+}
+
+/**
+ * Unseal the store's envelope into plaintext embeddings (memory/wire only).
+ * An empty envelope is an empty store; a vault or parse failure is null —
+ * the handlers answer BRIDGE_DOWN rather than fall back to plaintext.
+ */
+async function unsealEmbeddings(
+  store: VersionedStore<EmbeddingsEnvelopeV1>
+): Promise<EmbeddingStoreV1 | null> {
+  const res = await store.get()
+  if (!res.ok) return null
+  const { enc, updatedAt } = res.value
+  if (updatedAt === 0 && enc.iv === '' && enc.ct === '') return emptyEmbeddingStore()
+  const plain = await vaultDecrypt(enc)
+  if (plain === null) return null
+  try {
+    const parsed: unknown = JSON.parse(plain)
+    return isEmbeddingStore(parsed) ? parsed : emptyEmbeddingStore(CURRENT_EMBEDDING_MODEL)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * M109: the runtime search index — built from the decrypted library on
+ * demand and updated INCREMENTALLY (content-hash keyed: unchanged docs
+ * keep their postings, changed docs re-post, removals rebuild from stored
+ * terms). Runtime-only state: the M109 rebuild budget (< 30 s for 5k
+ * threads) makes persistence unnecessary, and the index never reaches
+ * chrome.storage — it is derived from the already-sealed library.
+ */
+let runtimeLibraryIndex: LibraryIndexV1 | null = null
+
+function updateRuntimeLibraryIndex(threads: readonly LibraryThreadV1[]): LibraryIndexV1 {
+  runtimeLibraryIndex = runtimeLibraryIndex
+    ? updateLibraryIndex(runtimeLibraryIndex, threads).index
+    : buildLibraryIndex(threads)
+  return runtimeLibraryIndex
+}
+
+/**
+ * M106: fire-and-forget catch-up after a library capture/import — embed
+ * the sources the vector store is missing (a model upgrade keeps riding
+ * the explicit reembed route, which answers progress).
+ */
+async function catchUpEmbeddings(threads: readonly LibraryThreadV1[]): Promise<void> {
+  try {
+    const env = await embeddingsLimits()
+    if (!env.enabled) return
+    const sources = threads.map((thread) => ({ id: thread.id, text: threadEmbeddingText(thread) }))
+    await getEmbeddingsManager().syncSources(sources, { enabled: true })
+  } catch {
+    // Best-effort: the reembed route is the catch-up authority.
+  }
 }
 
 /** Effective TTL from the settings controller (M4), SEC-14 default fallback. */
