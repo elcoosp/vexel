@@ -147,6 +147,19 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Until changed or removed; byte-budgeted (M3)
       userControl: 'Options "On-device AI" → "Manage AI models" (Remove record); "Clear all Vexel data"'
+    - key: vexel:embeddings:v1
+      purpose: >-
+        Only if you opted in (M106, default OFF): int8-quantized embedding
+        vectors of YOUR captured library threads, computed on-device by the
+        bundled engine so library search can rank semantically. DERIVED
+        user content, ENCRYPTED AT REST: one AES-GCM ciphertext envelope
+        (base64 IV + ct) sealing the whole vector map; plaintext vectors
+        exist only in memory and on the extension-internal rpc wire, never
+        in storage. The decryption key is a non-extractable CryptoKey held
+        in extension IndexedDB (vexel-vault-db)
+      location: chrome.storage.local (extension origin)
+      retention: Until the source thread is deleted/cleared or the vectors are cleared; capped at the library's thread maximum, byte-budgeted (M3)
+      userControl: 'Options "On-device AI" → "Manage embeddings" (Re-embed, "Clear vectors"); options "Local embeddings" opt-in toggle; library "Clear all"; "Clear all Vexel data"'
     - key: 'vexel:page-fs-purge-done'
       purpose: >-
         M21: boolean flag recording that the one-time migration purged the
