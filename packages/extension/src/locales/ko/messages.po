@@ -7,13 +7,21 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ko\n"
 
+#: src/features/export-dialog.ts:226
+msgid "(answer only)"
+msgstr "(답변만)"
+
+#: src/features/export-dialog.ts:226
+msgid "(detached — text from the index)"
+msgstr "(분리됨 — 인덱스의 텍스트)"
+
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:315
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {#개 항목}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:297
+#: src/features/palette/view.ts:300
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# 참조 — {skillTitle}} other {# 참조 — {skillTitle}}}"
 
@@ -29,7 +37,7 @@ msgid "{0} attachments, {1} tokens"
 msgstr "첨부 {0}개, 토큰 {1}개"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:143
+#: src/popup.ts:144
 msgid "{0} features degraded"
 msgstr "{0}개 기능 저하됨"
 
@@ -62,8 +70,14 @@ msgstr "토큰 {1} 중 {0} — 예산 초과"
 msgid "{0} of {1} tokens · {2}"
 msgstr "토큰 {1} 중 {0} · {2}"
 
+#. placeholder {0}: String(selected)
+#. placeholder {1}: String(allTurns.length)
+#: src/features/export-dialog.ts:233
+msgid "{0} of {1} turns selected"
+msgstr "{1}개 턴 중 {0}개 선택됨"
+
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:284
+#: src/features/palette/view.ts:287
 msgid "{0} possible secrets"
 msgstr "가능한 비밀 {0}건"
 
@@ -95,11 +109,11 @@ msgstr "{first}와(과) {extra}개: 알 수 없는 파일 형식"
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount}회 설치"
 
-#: src/features/palette/view.ts:309
+#: src/features/palette/view.ts:312
 msgid "{localCount} local"
 msgstr "로컬 {localCount}개"
 
-#: src/features/palette/view.ts:308
+#: src/features/palette/view.ts:311
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "로컬 {localCount}개 • skills.sh {remoteCount}개"
 
@@ -148,7 +162,7 @@ msgstr "{problems}개의 문제를 발견했습니다 — 모두 수정 방법�
 #~ msgstr "{toastMsg} (복사됨)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:286
+#: src/features/palette/view.ts:289
 msgid "~{0} tok · {scan}"
 msgstr "~{0} 토큰 · {scan}"
 
@@ -188,15 +202,19 @@ msgstr "✓ 스킬 \"{0}\" 신뢰 및 활성화됨"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 스킬 \"{removedName}\" 제거 완료!"
 
+#: src/options.ts:862
+msgid "Active profile"
+msgstr "활성 프로필"
+
 #: src/features/code-save.ts:770
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "먼저 파일 확장자를 입력하세요 (예: .{suggestedExt})"
 
-#: src/options.ts:42
+#: src/options.ts:48
 msgid "Advanced"
 msgstr "고급"
 
-#: src/features/export-panel.ts:303
+#: src/features/export-panel.ts:298
 msgid "All"
 msgstr "모두"
 
@@ -208,7 +226,7 @@ msgstr "모든 검사를 통과했습니다"
 msgid "All features healthy"
 msgstr "모든 기능이 정상입니다"
 
-#: src/popup.ts:139
+#: src/popup.ts:140
 msgid "All systems normal"
 msgstr "모두 정상"
 
@@ -240,7 +258,7 @@ msgstr "모두 적용이 정책에 의해 차단되었습니다: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "이 답변의 모든 파일을 하나의 원자적 배치로 적용"
 
-#: src/options.ts:536
+#: src/options.ts:782
 msgid "Apply import"
 msgstr "가져오기 적용"
 
@@ -291,7 +309,7 @@ msgstr "@로 파일 첨부 및 전체 폴더 패키징"
 msgid "Attach redacted"
 msgstr "가려서 첨부"
 
-#: src/features/cheat-sheet.ts:35
+#: src/features/cheat-sheet.ts:39
 msgid "Attach the selected entry"
 msgstr "선택한 항목 첨부"
 
@@ -314,7 +332,7 @@ msgstr "파일 첨부됨: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "첨부를 제거할 수 없습니다"
 
-#: src/options.ts:70
+#: src/options.ts:80
 msgid "Attachment manager panel"
 msgstr "첨부 파일 관리 패널"
 
@@ -343,18 +361,19 @@ msgstr "첨부 이름이 {next}(으)로 변경되었습니다"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
+#: src/features/export-dialog.ts:263
 msgid "Attachments"
 msgstr "첨부 파일"
 
-#: src/options.ts:184
+#: src/options.ts:225
 msgid "Auto"
 msgstr "자동"
 
-#: src/popup.ts:197
+#: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "자동 ({code})"
 
-#: src/options.ts:62
+#: src/options.ts:72
 msgid "Auto-format repaired code"
 msgstr "복구된 코드 자동 포맷"
 
@@ -366,7 +385,7 @@ msgstr "skills.sh에서 사용 가능"
 msgid "Back"
 msgstr "뒤로"
 
-#: src/features/palette/view.ts:114
+#: src/features/palette/view.ts:117
 msgid "Back to skills"
 msgstr "스킬로 돌아가기"
 
@@ -388,11 +407,11 @@ msgstr "흐림"
 msgid "Box"
 msgstr "상자"
 
-#: src/options.ts:41
+#: src/options.ts:47
 msgid "Bridge"
 msgstr "브리지"
 
-#: src/options.ts:493
+#: src/options.ts:736
 msgid "Bridge journal purged"
 msgstr "브리지 저널을 비웠습니다"
 
@@ -413,8 +432,8 @@ msgid "Bridge outdated"
 msgstr "브리지가 오래된 버전입니다"
 
 #: src/doctor/surface.ts:126
-#: src/popup.ts:226
-#: src/popup.ts:543
+#: src/popup.ts:227
+#: src/popup.ts:601
 msgid "Bridge paired"
 msgstr "브리지 페어링됨"
 
@@ -422,11 +441,11 @@ msgstr "브리지 페어링됨"
 msgid "Bridge paired — signed requests enabled"
 msgstr "브리지 페어링됨 — 서명된 요청 활성화됨"
 
-#: src/options.ts:77
+#: src/options.ts:87
 msgid "Bridge pairing"
 msgstr "브리지 페어링"
 
-#: src/popup.ts:221
+#: src/popup.ts:222
 msgid "Bridge pairing expired — pair again"
 msgstr "브리지 페어링이 만료되었습니다 — 다시 페어링하세요"
 
@@ -434,15 +453,15 @@ msgstr "브리지 페어링이 만료되었습니다 — 다시 페어링하세�
 msgid "Bridge running"
 msgstr "브리지 실행 중"
 
-#: src/options.ts:494
+#: src/options.ts:737
 msgid "Bridge unreachable — journal kept"
 msgstr "브리지에 연결할 수 없음 — 저널이 유지되었습니다"
 
-#: src/popup.ts:551
+#: src/popup.ts:609
 msgid "Bridge unreachable — start it and try again"
 msgstr "브리지에 연결할 수 없습니다 — 시작한 후 다시 시도하세요"
 
-#: src/popup.ts:235
+#: src/popup.ts:236
 msgid "Bridge version: {bridgeRoot}"
 msgstr "브리지 버전: {bridgeRoot}"
 
@@ -458,7 +477,7 @@ msgstr "브라우저 지원됨"
 msgid "Browser unsupported"
 msgstr "브라우저 미지원"
 
-#: src/options.ts:59
+#: src/options.ts:69
 msgid "Budget warn threshold (%)"
 msgstr "예산 경고 임계값(%)"
 
@@ -466,12 +485,12 @@ msgstr "예산 경고 임계값(%)"
 msgid "Built for effortless keyboard flow"
 msgstr "매끄러운 키보드 중심 워크플로를 위한 설계"
 
-#: src/options.ts:66
-#: src/popup.ts:270
+#: src/options.ts:76
+#: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "이 기기에 답변 캐시"
 
-#: src/options.ts:67
+#: src/options.ts:77
 msgid "Cached answers expire after (days)"
 msgstr "캐시된 답변 만료 (일)"
 
@@ -486,12 +505,13 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "캐시된 마지막 대화 ({0}턴) • 읽는 중"
 
 #: src/features/code-save.ts:274
-#: src/features/export-panel.ts:354
+#: src/features/export-dialog.ts:274
+#: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
-#: src/options.ts:535
-#: src/options.ts:562
+#: src/options.ts:781
+#: src/options.ts:815
 msgid "Cancel"
 msgstr "취소"
 
@@ -499,8 +519,8 @@ msgstr "취소"
 msgid "Captured screenshot"
 msgstr "캡처한 스크린샷"
 
-#: src/options.ts:115
-#: src/options.ts:146
+#: src/options.ts:156
+#: src/options.ts:187
 msgid "Change"
 msgstr "변경"
 
@@ -517,7 +537,15 @@ msgstr "구문 확인"
 msgid "chip"
 msgstr "사이트"
 
-#: src/features/thread-tools.ts:315
+#: src/features/export-dialog.ts:155
+msgid "Choose turns, format and what to include — the file stays on this device."
+msgstr "턴, 형식, 포함 항목을 선택하세요 — 파일은 이 기기에만 저장됩니다."
+
+#: src/features/export-dialog.ts:264
+msgid "Citations"
+msgstr "인용"
+
+#: src/features/thread-tools.ts:318
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "정리된 스레드를 클립보드에 복사했습니다 ({kb} KB)"
 
@@ -525,34 +553,34 @@ msgstr "정리된 스레드를 클립보드에 복사했습니다 ({kb} KB)"
 msgid "Clear"
 msgstr "지우기"
 
-#: src/options.ts:558
+#: src/options.ts:811
 msgid "Clear all Vexel data"
 msgstr "Vexel 데이터 모두 지우기"
 
-#: src/options.ts:561
+#: src/options.ts:814
 msgid "Clear all Vexel data?"
 msgstr "Vexel 데이터를 모두 지울까요?"
 
-#: src/popup.ts:273
-#: src/popup.ts:504
+#: src/popup.ts:274
+#: src/popup.ts:562
 msgid "Clear cached threads"
 msgstr "캐시된 스레드 지우기"
 
-#: src/options.ts:565
+#: src/options.ts:818
 msgid "Clear everything"
 msgstr "모두 지우기"
 
-#: src/features/palette/view.ts:133
+#: src/features/palette/view.ts:136
 msgid "Clear search"
 msgstr "검색 지우기"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:495
+#: src/options.ts:738
 msgid "Cleared {0} storage entries"
 msgstr "저장소 항목 {0}개를 지웠습니다"
 
-#: src/popup.ts:272
-#: src/popup.ts:501
+#: src/popup.ts:273
+#: src/popup.ts:559
 msgid "Cleared ✓"
 msgstr "지웠습니다 ✓"
 
@@ -564,11 +592,12 @@ msgstr "영구 삭제하려면 다시 클릭하세요"
 msgid "Clipboard image could not be normalized"
 msgstr "클립보드 이미지를 정규화하지 못했습니다"
 
-#: src/features/thread-tools.ts:318
+#: src/features/copy-actions.ts:113
+#: src/features/thread-tools.ts:321
 msgid "Clipboard write blocked"
 msgstr "클립보드 쓰기가 차단되었습니다"
 
-#: src/features/cheat-sheet.ts:124
+#: src/features/cheat-sheet.ts:128
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 msgid "Close"
@@ -578,7 +607,7 @@ msgstr "닫기"
 msgid "Close attachments panel"
 msgstr "첨부 패널 닫기"
 
-#: src/features/cheat-sheet.ts:30
+#: src/features/cheat-sheet.ts:34
 msgid "Close the palette"
 msgstr "팔레트 닫기"
 
@@ -586,7 +615,11 @@ msgstr "팔레트 닫기"
 msgid "Code block actions"
 msgstr "코드 블록 작업"
 
-#: src/options.ts:61
+#: src/features/export-dialog.ts:262
+msgid "Code blocks"
+msgstr "코드 블록"
+
+#: src/options.ts:71
 msgid "Code repair"
 msgstr "코드 복구"
 
@@ -594,13 +627,13 @@ msgstr "코드 복구"
 msgid "Collapse"
 msgstr "접기"
 
-#: src/features/thread-rail.ts:266
-#: src/features/thread-rail.ts:508
+#: src/features/thread-rail.ts:285
+#: src/features/thread-rail.ts:622
 msgid "Collapse outline"
 msgstr "개요 접기"
 
-#: src/options.ts:71
-#: src/popup.ts:334
+#: src/options.ts:81
+#: src/popup.ts:335
 msgid "Command palette"
 msgstr "명령 팔레트"
 
@@ -641,7 +674,7 @@ msgstr "연결된 폴더: {0}"
 #~ msgid "Connected folder: {folderName}"
 #~ msgstr "연결된 폴더: {folderName}"
 
-#: src/popup.ts:240
+#: src/popup.ts:241
 msgid "Connected folder: {localFolderRoot}"
 msgstr "연결된 폴더: {localFolderRoot}"
 
@@ -658,11 +691,11 @@ msgstr "연결됨: {0} — 이 창을 닫아도 됩니다."
 msgid "Connected: {name} (click to switch)"
 msgstr "연결됨: {name} (클릭하여 변경)"
 
-#: src/options.ts:36
+#: src/options.ts:42
 msgid "Context"
 msgstr "컨텍스트"
 
-#: src/options.ts:58
+#: src/options.ts:68
 msgid "Context token budget"
 msgstr "컨텍스트 토큰 예산"
 
@@ -670,12 +703,13 @@ msgstr "컨텍스트 토큰 예산"
 msgid "Continue"
 msgstr "계속"
 
-#: src/features/thread-tools.ts:358
+#: src/features/export-dialog.ts:367
+#: src/features/thread-tools.ts:361
 msgid "Conversation exported ({kb} KB)"
 msgstr "대화를 내보냈습니다 ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:517
+#: src/popup.ts:575
 msgid "Copied"
 msgstr "복사됨"
 
@@ -683,7 +717,11 @@ msgstr "복사됨"
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "복사됨 — 터미널에서 실행한 후 검사를 다시 실행하세요"
 
-#: src/popup.ts:488
+#: src/features/copy-actions.ts:118
+msgid "Copied {kb} KB — a large copy"
+msgstr "{kb} KB 복사됨 — 큰 복사입니다"
+
+#: src/popup.ts:546
 msgid "Copied ✓"
 msgstr "복사됨 ✓"
 
@@ -691,6 +729,10 @@ msgstr "복사됨 ✓"
 #: src/features/code-repair.ts:1401
 msgid "Copied repaired & formatted code ({0})"
 msgstr "복구 및 포맷된 코드가 복사되었습니다 ({0})"
+
+#: src/features/copy-actions.ts:121
+msgid "Copied to clipboard ({kb} KB)"
+msgstr "클립보드에 복사되었습니다({kb} KB)"
 
 #: src/features/code-repair.ts:1398
 msgid "Copied with unverified syntax"
@@ -703,27 +745,60 @@ msgstr "검증되지 않은 구문으로 복사됨 ({errLine}행)"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:84
-#: src/popup.ts:251
-#: src/popup.ts:519
+#: src/features/palette/view.ts:85
+#: src/features/thread-rail.ts:397
+#: src/popup.ts:252
+#: src/popup.ts:577
 msgid "Copy"
 msgstr "복사"
+
+#: src/features/copy-actions.ts:142
+msgid "Copy actions"
+msgstr "복사 작업"
+
+#: src/features/thread-rail.ts:401
+msgid "Copy actions for this code block"
+msgstr "이 코드 블록의 복사 작업"
+
+#: src/features/thread-rail.ts:401
+msgid "Copy actions for this turn"
+msgstr "이 턴의 복사 작업"
+
+#: src/features/copy-actions.ts:210
+msgid "Copy answer"
+msgstr "답변 복사"
+
+#: src/features/copy-actions.ts:223
+msgid "Copy as context"
+msgstr "컨텍스트로 복사"
 
 #: src/features/code-toolbar/toolbar.ts:17
 msgid "Copy as Markdown"
 msgstr "Markdown으로 복사"
 
-#: src/features/palette/view.ts:84
+#: src/features/palette/view.ts:85
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "정리된 Markdown 스레드를 클립보드에 복사"
 
-#: src/popup.ts:491
+#: src/features/copy-actions.ts:215
+msgid "Copy code"
+msgstr "코드 복사"
+
+#: src/popup.ts:549
 msgid "Copy diagnostics"
 msgstr "진단 정보 복사"
 
 #: src/doctor/surface.ts:183
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "복사 실패 — 명령: {BRIDGE_START_COMMAND}"
+
+#: src/features/copy-actions.ts:212
+msgid "Copy prompt"
+msgstr "프롬프트 복사"
+
+#: src/features/copy-actions.ts:208
+msgid "Copy turn"
+msgstr "턴 복사"
 
 #: src/features/code-toolbar/toolbar.ts:18
 msgid "Copy with path"
@@ -736,9 +811,17 @@ msgstr "경로 포함 복사"
 msgid "Could not load skill content"
 msgstr "스킬 콘텐츠를 불러올 수 없습니다"
 
-#: src/options.ts:78
+#: src/options.ts:868
+msgid "Create from current settings"
+msgstr "현재 설정으로 만들기"
+
+#: src/options.ts:88
 msgid "Debug logging"
 msgstr "디버그 로깅"
+
+#: src/options.ts:871
+msgid "Delete active profile"
+msgstr "활성 프로필 삭제"
 
 #: src/features/apply-patch.ts:299
 msgid "Delete/rename operations are preview-only here — the bridge patch pipeline applies them."
@@ -753,7 +836,7 @@ msgstr "명확한 트레이드오프와 데이터 흐름을 갖춘 실용적이�
 msgid "Diff preview: {0}"
 msgstr "diff 미리보기: {0}"
 
-#: src/options.ts:585
+#: src/options.ts:838
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -806,51 +889,57 @@ msgstr "빈 폴더이거나 일치하는 파일이 없습니다."
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "모든 기능은 정확히 필요한 순간이 오기 전까지 작업을 방해하지 않도록 설계되었습니다."
 
-#: src/options.ts:519
+#: src/options.ts:765
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "조정 가능한 모든 Vexel 동작과 클릭 한 번으로 복원되는 기본값."
 
-#: src/features/export-panel.ts:358
+#: src/features/export-dialog.ts:278
+#: src/features/export-panel.ts:353
 msgid "Export"
 msgstr "내보내기"
 
 #: src/features/palette/view.ts:85
-msgid "Export .md"
-msgstr ".md 내보내기"
+#~ msgid "Export .md"
+#~ msgstr ".md 내보내기"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-panel.ts:404
-#: src/features/thread-tools.ts:336
+#: src/features/export-dialog.ts:333
+#: src/features/export-panel.ts:393
+#: src/features/thread-tools.ts:339
 msgid "Export blocked — possible secrets: {0}"
 msgstr "내보내기 차단 — 비밀 정보 가능성: {0}"
 
-#: src/features/export-panel.ts:344
+#: src/features/export-panel.ts:339
 msgid "Export blocked if the scan finds secrets (secrets.scanMode)"
 msgstr "스캔에서 시크릿이 발견되면 내보내기가 차단됩니다(secrets.scanMode)"
 
-#: src/features/export-panel.ts:346
+#: src/features/export-panel.ts:341
 msgid "Export is scanned for secrets; findings are redacted"
 msgstr "내보내기는 시크릿을 검사하며, 발견 항목은 가려집니다"
 
-#: src/features/export-panel.ts:347
+#: src/features/export-panel.ts:342
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "내보내기는 시크릿을 검사하며, 발견 항목이 보고됩니다"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-panel.ts:423
-#: src/features/thread-tools.ts:355
+#: src/features/export-dialog.ts:356
+#: src/features/export-panel.ts:412
+#: src/features/thread-tools.ts:358
 msgid "Export redacted: {0}"
 msgstr "가려서 내보냄: {0}"
 
-#: src/options.ts:530
+#: src/options.ts:776
 msgid "Export settings"
 msgstr "설정 내보내기"
 
-#: src/features/export-panel.ts:227
+#: src/features/export-dialog.ts:146
+#: src/features/export-dialog.ts:152
+#: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "스레드 내보내기"
 
-#: src/features/thread-rail.ts:255
+#: src/features/palette/view.ts:86
+#: src/features/thread-rail.ts:274
 msgid "Export…"
 msgstr "내보내기…"
 
@@ -859,17 +948,22 @@ msgstr "내보내기…"
 #~ msgstr "내보내기 완료"
 
 #. placeholder {0}: String(doc.turns.length)
-#: src/features/export-panel.ts:424
+#: src/features/export-panel.ts:413
 msgid "Exported {0} turns"
 msgstr "{0}개 턴을 내보냈습니다"
+
+#. placeholder {0}: findingsSummary(decision.findings)
+#: src/features/export-dialog.ts:362
+msgid "Exported with possible secrets: {0}"
+msgstr "가능한 시크릿과 함께 내보냈습니다: {0}"
 
 #: src/features/code-save.ts:623
 #: src/features/code-save.ts:812
 msgid "Failed to write file"
 msgstr "파일 쓰기 실패"
 
-#: src/options.ts:40
-#: src/popup.ts:345
+#: src/options.ts:46
+#: src/popup.ts:346
 msgid "Features"
 msgstr "기능"
 
@@ -898,8 +992,8 @@ msgstr "파일"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "파일이 존재합니다 — diff를 확인한 뒤 덮어쓰세요:"
 
-#: src/features/palette/view.ts:80
-#: src/popup.ts:257
+#: src/features/palette/view.ts:81
+#: src/popup.ts:258
 msgid "Files"
 msgstr "파일"
 
@@ -908,20 +1002,20 @@ msgstr "파일"
 msgid "Files ({0})"
 msgstr "파일({0})"
 
-#: src/features/palette/view.ts:194
+#: src/features/palette/view.ts:197
 msgid "Filter references..."
 msgstr "참조 필터링…"
 
-#: src/features/palette/view.ts:197
+#: src/features/palette/view.ts:200
 msgid "Filter skills..."
 msgstr "스킬 필터링..."
 
-#: src/features/palette/view.ts:196
+#: src/features/palette/view.ts:199
 msgid "Filter this folder or search files..."
 msgstr "이 폴더 필터링 또는 파일 검색..."
 
-#: src/options.ts:75
-#: src/popup.ts:338
+#: src/options.ts:85
+#: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "첫 실행 안내"
 
@@ -956,19 +1050,21 @@ msgstr "folder/filename.ext"
 msgid "Follow-up inserted"
 msgstr "후속 프롬프트가 삽입되었습니다"
 
-#: src/popup.ts:217
+#: src/popup.ts:218
 msgid "Forget bridge"
 msgstr "브리지 삭제"
 
-#: src/popup.ts:563
+#: src/popup.ts:621
 msgid "Forgotten ✓"
 msgstr "삭제되었습니다 ✓"
 
-#: src/features/export-panel.ts:236
+#: src/features/export-dialog.ts:163
+#: src/features/export-dialog.ts:167
+#: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "형식"
 
-#: src/options.ts:33
+#: src/options.ts:39
 msgid "General"
 msgstr "일반"
 
@@ -976,7 +1072,7 @@ msgstr "일반"
 msgid "Generate high-signal unit and integration tests covering happy paths, boundaries, and failures."
 msgstr "정상 경로, 경계 조건 및 오류 상황을 포괄하는 핵심 단위 및 통합 테스트를 생성합니다."
 
-#: src/features/cheat-sheet.ts:34
+#: src/features/cheat-sheet.ts:38
 msgid "Go to the parent folder"
 msgstr "상위 폴더로 이동"
 
@@ -984,7 +1080,8 @@ msgstr "상위 폴더로 이동"
 msgid "Hover any code block to write"
 msgstr "코드 블록에 마우스를 올려 파일로 저장"
 
-#: src/features/export-panel.ts:242
+#: src/features/export-dialog.ts:176
+#: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
 
@@ -1006,20 +1103,24 @@ msgstr "클립보드에서 이미지를 첨부했습니다"
 msgid "Image attached: {0}"
 msgstr "이미지 첨부됨: {0}"
 
-#: src/options.ts:527
-#: src/options.ts:534
+#: src/options.ts:773
+#: src/options.ts:780
 msgid "Import settings"
 msgstr "설정 가져오기"
 
-#: src/features/export-panel.ts:289
+#: src/features/export-dialog.ts:252
+msgid "Include"
+msgstr "포함"
+
+#: src/features/export-panel.ts:284
 msgid "Include attachment names"
 msgstr "첨부 파일 이름 포함"
 
-#: src/features/export-panel.ts:280
+#: src/features/export-panel.ts:275
 msgid "Include citations"
 msgstr "인용 포함"
 
-#: src/features/export-panel.ts:271
+#: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "코드 블록 포함"
 
@@ -1031,7 +1132,7 @@ msgstr "스테이징된 변경사항 및 미스테이징 변경사항 삽입"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "시니어 코드 리뷰 체크리스트(엣지 케이스, 비동기 경쟁 상태, 보안 및 최소 패치)를 삽입합니다."
 
-#: src/options.ts:34
+#: src/options.ts:40
 msgid "Input"
 msgstr "입력"
 
@@ -1060,16 +1161,16 @@ msgstr "설치 실패: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "npx로 {instName} 설치 중..."
 
-#: src/options.ts:74
-#: src/popup.ts:337
+#: src/options.ts:84
+#: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "인스턴트 미리보기 캐시"
 
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:90
 msgid "Interactive welcome tour & local folder setup"
 msgstr "대화형 시작 가이드 및 로컬 폴더 설정"
 
-#: src/options.ts:322
+#: src/options.ts:565
 msgid "Invalid JSON — nothing applied"
 msgstr "잘못된 JSON — 적용된 내용 없음"
 
@@ -1077,7 +1178,8 @@ msgstr "잘못된 JSON — 적용된 내용 없음"
 #~ msgid "Isolates root cause, reproduces failure mode, and writes a surgical regression test."
 #~ msgstr "근본 원인을 분리하고 실패 모드를 재현하여 정확한 회귀 테스트를 작성합니다."
 
-#: src/features/export-panel.ts:243
+#: src/features/export-dialog.ts:176
+#: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
 
@@ -1089,6 +1191,22 @@ msgstr "마지막 사용자 프롬프트로 이동"
 msgid "Jump to line"
 msgstr "줄로 이동"
 
+#: src/features/cheat-sheet.ts:30
+msgid "Jump to the next code block"
+msgstr "다음 코드 블록으로 이동"
+
+#: src/features/cheat-sheet.ts:28
+msgid "Jump to the next prompt"
+msgstr "다음 프롬프트로 이동"
+
+#: src/features/cheat-sheet.ts:31
+msgid "Jump to the previous code block"
+msgstr "이전 코드 블록으로 이동"
+
+#: src/features/cheat-sheet.ts:29
+msgid "Jump to the previous prompt"
+msgstr "이전 프롬프트로 이동"
+
 #: src/features/instant-preview.ts:312
 #: src/features/instant-preview.ts:316
 msgid "Keep"
@@ -1098,12 +1216,12 @@ msgstr "유지"
 msgid "Keep current file"
 msgstr "현재 파일 유지"
 
-#: src/features/cheat-sheet.ts:87
-#: src/features/cheat-sheet.ts:89
+#: src/features/cheat-sheet.ts:91
+#: src/features/cheat-sheet.ts:93
 msgid "Keyboard shortcuts"
 msgstr "키보드 단축키"
 
-#: src/options.ts:46
+#: src/options.ts:52
 msgid "Language"
 msgstr "언어"
 
@@ -1115,15 +1233,15 @@ msgstr "큰 붙여넣기가 컴포저에 텍스트로 유지되었습니다"
 msgid "Large paste restored partially as text"
 msgstr "큰 붙여넣기가 부분적으로 텍스트로 복원되었습니다"
 
-#: src/options.ts:48
+#: src/options.ts:54
 msgid "Large paste threshold"
 msgstr "큰 붙여넣기 임계값"
 
-#: src/popup.ts:259
+#: src/popup.ts:260
 msgid "Last prompt"
 msgstr "마지막 프롬프트"
 
-#: src/popup.ts:225
+#: src/popup.ts:226
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "레거시 토큰 페어링됨 — 업그레이드하려면 다시 페어링하세요"
 
@@ -1149,7 +1267,7 @@ msgstr "스킬 불러오는 중..."
 msgid "Loading..."
 msgstr "불러오는 중..."
 
-#: src/popup.ts:234
+#: src/popup.ts:235
 msgid "Local Bridge Connected"
 msgstr "로컬 브리지 연결됨"
 
@@ -1161,7 +1279,7 @@ msgstr "로컬 브리지 연결됨"
 msgid "Local folder connected"
 msgstr "로컬 폴더 연결됨"
 
-#: src/popup.ts:239
+#: src/popup.ts:240
 msgid "Local Folder Connected"
 msgstr "로컬 폴더 연결됨"
 
@@ -1169,7 +1287,8 @@ msgstr "로컬 폴더 연결됨"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "데이터 흐름, 상태 경계 및 병목 지점을 명확하고 구조화된 다이어그램으로 시각화합니다."
 
-#: src/features/export-panel.ts:241
+#: src/features/export-dialog.ts:176
+#: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -1203,11 +1322,11 @@ msgstr "{0} 아래로 이동"
 msgid "Move {0} up"
 msgstr "{0} 위로 이동"
 
-#: src/features/cheat-sheet.ts:31
+#: src/features/cheat-sheet.ts:35
 msgid "Move the selection down"
 msgstr "선택 항목 아래로 이동"
 
-#: src/features/cheat-sheet.ts:32
+#: src/features/cheat-sheet.ts:36
 msgid "Move the selection up"
 msgstr "선택 항목 위로 이동"
 
@@ -1215,11 +1334,15 @@ msgstr "선택 항목 위로 이동"
 msgid "Multi-file answer"
 msgstr "다중 파일 답변"
 
-#: src/features/palette/view.ts:163
+#: src/options.ts:511
+msgid "Name the profile first"
+msgstr "먼저 프로필 이름을 입력하세요"
+
+#: src/features/palette/view.ts:166
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "이동: 방향키 | 삽입: Enter | 상위 폴더: 왼쪽 화살표"
 
-#: src/features/palette/view.ts:162
+#: src/features/palette/view.ts:165
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "이동: 화살표 | 선택: Space | 첨부: Enter | 팩: Shift+Enter"
 
@@ -1239,17 +1362,32 @@ msgstr "새 폴더"
 msgid "New folder on save"
 msgstr "저장 시 새 폴더 생성"
 
+#: src/options.ts:865
+msgid "New profile name"
+msgstr "새 프로필 이름"
+
+#: src/options.ts:63
+msgid "Next code block"
+msgstr "다음 코드 블록"
+
 #: src/features/code-repair.ts:915
 msgid "Next error"
 msgstr "다음 오류"
 
-#: src/options.ts:340
+#: src/options.ts:61
+msgid "Next prompt"
+msgstr "다음 프롬프트"
+
+#: src/options.ts:583
 msgid "No changes"
 msgstr "변경 없음"
 
-#: src/features/export-panel.ts:215
-#: src/features/thread-tools.ts:309
-#: src/features/thread-tools.ts:326
+#: src/features/export-dialog.ts:131
+#: src/features/export-panel.ts:210
+#: src/features/thread-rail.ts:567
+#: src/features/thread-rail.ts:579
+#: src/features/thread-tools.ts:312
+#: src/features/thread-tools.ts:329
 msgid "No conversation turns found"
 msgstr "대화 턴을 찾을 수 없습니다"
 
@@ -1261,7 +1399,7 @@ msgstr "여기서 Git 저장소를 찾을 수 없습니다"
 msgid "No local folder connected"
 msgstr "연결된 로컬 폴더 없음"
 
-#: src/features/thread-rail.ts:385
+#: src/features/thread-rail.ts:422
 msgid "No matches"
 msgstr "일치 항목 없음"
 
@@ -1278,20 +1416,29 @@ msgid "No matching skills."
 msgstr "일치하는 스킬이 없습니다."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:89
-#: src/popup.ts:95
+#: src/popup.ts:90
+#: src/popup.ts:96
 msgid "No notifications yet"
 msgstr "아직 알림이 없습니다"
 
-#: src/features/palette/view.ts:285
+#: src/options.ts:420
+msgid "No per-site overrides yet — pin a profile to a site below."
+msgstr "아직 사이트별 재정의가 없습니다 — 아래에서 사이트에 프로필을 고정하세요."
+
+#: src/options.ts:374
+#: src/popup.ts:373
+msgid "No profile"
+msgstr "프로필 없음"
+
+#: src/features/palette/view.ts:288
 msgid "No secrets detected"
 msgstr "비밀이 감지되지 않았습니다"
 
-#: src/features/export-panel.ts:394
+#: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "선택된 턴이 없습니다"
 
-#: src/features/export-panel.ts:307
+#: src/features/export-panel.ts:302
 msgid "None"
 msgstr "없음"
 
@@ -1312,7 +1459,7 @@ msgstr "아직 첨부된 것이 없습니다."
 msgid "Nothing safe to archive — every path was refused"
 msgstr "안전하게 보관할 것이 없습니다 — 모든 경로가 거부되었습니다"
 
-#: src/options.ts:55
+#: src/options.ts:65
 msgid "Notification history"
 msgstr "알림 기록"
 
@@ -1326,15 +1473,15 @@ msgstr "알림"
 #~ msgid "npx error"
 #~ msgstr "npx 오류"
 
-#: src/features/cheat-sheet.ts:40
+#: src/features/cheat-sheet.ts:44
 msgid "On the page (never while typing)"
 msgstr "페이지에서(입력 중에는 없음)"
 
-#: src/popup.ts:421
+#: src/popup.ts:479
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "투어를 다시 실행하려면 Google AI Mode 탭을 여세요"
 
-#: src/popup.ts:253
+#: src/popup.ts:254
 msgid "Open Google AI Mode"
 msgstr "Google AI 모드 열기"
 
@@ -1346,7 +1493,7 @@ msgstr "로컬 폴더 열기"
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
 msgstr "치트 시트를 한 번 열면 단계가 완료됩니다 — 모든 기능은 필요할 때만 나타납니다."
 
-#: src/features/cheat-sheet.ts:28
+#: src/features/cheat-sheet.ts:32
 msgid "Open the notification history drawer"
 msgstr "알림 기록 서랍 열기"
 
@@ -1362,6 +1509,10 @@ msgstr "브리지를 페어링하려면 Vexel 팝업을 여세요"
 #: src/features/builtin-skills.ts:89
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "느린 SQL 쿼리, 복합 인덱스 및 실행 계획을 최적화합니다."
+
+#: src/options.ts:500
+msgid "Override saved"
+msgstr "재정의가 저장되었습니다"
 
 #: src/features/code-save.ts:355
 #: src/features/code-save.ts:587
@@ -1391,7 +1542,7 @@ msgstr "{dirName}/ 패키징 중..."
 msgid "Packing Git diff..."
 msgstr "Git diff 패키징 중..."
 
-#: src/popup.ts:546
+#: src/popup.ts:604
 msgid "Pair"
 msgstr "페어링"
 
@@ -1399,7 +1550,7 @@ msgstr "페어링"
 msgid "Pair bridge"
 msgstr "브리지 페어링"
 
-#: src/popup.ts:542
+#: src/popup.ts:600
 msgid "Paired ✓"
 msgstr "페어링됨 ✓"
 
@@ -1419,8 +1570,8 @@ msgstr "붙여넣기를 전달할 수 없습니다 — 원본에서 다시 복�
 msgid "Paste inline"
 msgstr "인라인으로 붙여넣기"
 
-#: src/options.ts:69
-#: src/popup.ts:333
+#: src/options.ts:79
+#: src/popup.ts:334
 msgid "Paste interception"
 msgstr "붙여넣기 가로채기"
 
@@ -1469,11 +1620,15 @@ msgstr "선택에 실패했습니다 — 다시 시도하세요."
 msgid "Pick folder"
 msgstr "폴더 선택"
 
+#: src/options.ts:876
+msgid "Pin override"
+msgstr "재정의 고정"
+
 #: src/features/instant-preview.ts:316
 msgid "Pinned"
 msgstr "고정됨"
 
-#: src/options.ts:247
+#: src/options.ts:292
 msgid "Pinned by policy"
 msgstr "정책에 의해 고정됨"
 
@@ -1496,21 +1651,50 @@ msgstr "비밀 정보가 감지되었습니다: {0}"
 msgid "Possible secrets: {0}"
 msgstr "시크릿 가능성: {0}"
 
-#: src/options.ts:123
+#: src/options.ts:164
 msgid "Press keys…"
 msgstr "키를 누르세요…"
 
-#: src/features/cheat-sheet.ts:33
+#: src/features/cheat-sheet.ts:37
 msgid "Preview the selected file"
 msgstr "선택한 파일 미리 보기"
+
+#: src/options.ts:64
+msgid "Previous code block"
+msgstr "이전 코드 블록"
 
 #: src/features/code-repair.ts:914
 msgid "Previous error"
 msgstr "이전 오류"
 
-#: src/options.ts:39
+#: src/options.ts:62
+msgid "Previous prompt"
+msgstr "이전 프롬프트"
+
+#: src/options.ts:45
 msgid "Privacy"
 msgstr "개인정보"
+
+#: src/options.ts:875
+#: src/popup.ts:388
+msgid "Profile"
+msgstr "프로필"
+
+#: src/options.ts:460
+msgid "Profile applied"
+msgstr "프로필이 적용되었습니다"
+
+#: src/options.ts:520
+msgid "Profile created from current settings"
+msgstr "현재 설정으로 프로필을 만들었습니다"
+
+#: src/options.ts:482
+msgid "Profile deleted"
+msgstr "프로필이 삭제되었습니다"
+
+#: src/options.ts:852
+msgid "Profiles & per-site settings"
+msgstr "프로필 및 사이트별 설정"
 
 #: src/features/palette.ts:1071
 #~ msgid "quarantine"
@@ -1536,8 +1720,8 @@ msgstr "{engineLabel}로 재조립 및 검증 완료 ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "분할된 블록에서 재조립됨 (네이티브 구문 검사 불가)"
 
-#: src/options.ts:76
-#: src/popup.ts:339
+#: src/options.ts:86
+#: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "최근 파일 캐시"
 
@@ -1552,6 +1736,10 @@ msgstr "최근 사용 항목"
 #: src/features/palette/view-rows.ts:127
 msgid "Recursively pack non-gitignored files into context"
 msgstr "gitignore되지 않은 파일을 재귀적으로 컨텍스트에 패키징"
+
+#: src/features/export-dialog.ts:265
+msgid "Redact possible secrets (M18 scan)"
+msgstr "가능한 시크릿 가리기 (M18 검사)"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
@@ -1568,12 +1756,13 @@ msgstr "참조 \"{0}\" 추가됨"
 msgid "Reject & remove"
 msgstr "거부 및 제거"
 
-#: src/features/cheat-sheet.ts:92
+#: src/features/cheat-sheet.ts:96
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "페이지 단축키는 옵션 페이지에서 변경하고, 브라우저 단축키는 확장 프로그램 페이지에서 관리합니다."
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
+#: src/options.ts:409
 msgid "Remove"
 msgstr "제거"
 
@@ -1596,6 +1785,11 @@ msgstr "제거 오류"
 msgid "Remove failed: {errMsg}"
 msgstr "제거 실패: {errMsg}"
 
+#. placeholder {0}: override.pattern
+#: src/options.ts:410
+msgid "Remove the override for {0}"
+msgstr "{0}에 대한 재정의 제거"
+
 #: src/features/palette.ts:1113
 #~ msgid "Removing {removingName}..."
 #~ msgstr "{removingName} 제거 중..."
@@ -1609,11 +1803,11 @@ msgstr "제거 중..."
 msgid "Rename"
 msgstr "이름 변경"
 
-#: src/options.ts:37
+#: src/options.ts:43
 msgid "Repair"
 msgstr "복구"
 
-#: src/options.ts:63
+#: src/options.ts:73
 msgid "Repair scan interval (ms)"
 msgstr "복구 검사 간격 (ms)"
 
@@ -1622,26 +1816,34 @@ msgstr "복구 검사 간격 (ms)"
 msgid "Repaired"
 msgstr "복구됨"
 
-#: src/popup.ts:266
+#: src/popup.ts:267
 msgid "Report a bug"
 msgstr "버그 신고"
 
-#: src/options.ts:255
+#: src/options.ts:300
 msgid "Reset"
 msgstr "초기화"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:256
+#: src/options.ts:301
 msgid "Reset {0} to its default"
 msgstr "{0}을(를) 기본값으로 초기화"
 
-#: src/options.ts:531
+#: src/options.ts:777
 msgid "Reset all"
 msgstr "모두 초기화"
 
-#: src/options.ts:57
+#: src/options.ts:123
+msgid "Reset undone"
+msgstr "초기화가 되돌려졌습니다"
+
+#: src/options.ts:67
 msgid "Respect ignore rules"
 msgstr "무시 규칙 준수"
+
+#: src/options.ts:113
+msgid "Restore the settings from before the reset"
+msgstr "초기화 이전 설정 복원"
 
 #: src/features/palette/view-rows.ts:330
 msgid "Retry"
@@ -1665,11 +1867,11 @@ msgstr "검토 실패"
 msgid "Review skill \"{0}\""
 msgstr "스킬 \"{0}\" 검토"
 
-#: src/options.ts:593
+#: src/options.ts:846
 msgid "Run checks"
 msgstr "검사 실행"
 
-#: src/options.ts:590
+#: src/options.ts:843
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "연결 및 저장소 검사를 실행하세요 — 발견된 모든 문제에 수정 방법이 따라옵니다."
 
@@ -1687,8 +1889,8 @@ msgstr "저장"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge를 통해 코드 블록을 로컬 파일로 저장"
 
-#: src/options.ts:72
-#: src/popup.ts:335
+#: src/options.ts:82
+#: src/popup.ts:336
 msgid "Save code to file"
 msgstr "코드를 파일로 저장"
 
@@ -1701,13 +1903,16 @@ msgstr "코드를 파일로 저장"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "워크스페이스 정책이 저장을 거부했습니다: {0}"
 
+#: src/options.ts:857
+msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
+msgstr "현재 설정을 이름 있는 프로필로 저장하고, 프로필을 전환하고, 사이트에 고정하세요."
+
 #: src/features/code-save.ts:156
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "파일로 저장"
 
-#: src/options.ts:220
-#: src/options.ts:545
+#: src/options.ts:261
 msgid "Saved"
 msgstr "저장됨"
 
@@ -1764,7 +1969,7 @@ msgstr "스크린샷 크롭"
 msgid "Screenshot crop failed on this device"
 msgstr "이 기기에서 스크린샷 크롭에 실패했습니다"
 
-#: src/options.ts:54
+#: src/options.ts:60
 msgid "Scroll to last prompt"
 msgstr "마지막 프롬프트로 이동"
 
@@ -1772,15 +1977,15 @@ msgstr "마지막 프롬프트로 이동"
 msgid "Scroll to your last prompt"
 msgstr "최근 프롬프트로 이동"
 
-#: src/features/palette/view.ts:126
+#: src/features/palette/view.ts:129
 msgid "Search a skill or file..."
 msgstr "스킬 또는 파일 검색..."
 
-#: src/options.ts:524
+#: src/options.ts:770
 msgid "Search settings"
 msgstr "설정 검색"
 
-#: src/features/thread-rail.ts:262
+#: src/features/thread-rail.ts:281
 msgid "Search the thread outline"
 msgstr "스레드 개요 검색"
 
@@ -1788,7 +1993,7 @@ msgstr "스레드 개요 검색"
 msgid "Searching skills.sh..."
 msgstr "skills.sh 검색 중..."
 
-#: src/features/export-panel.ts:342
+#: src/features/export-panel.ts:337
 msgid "Secret scan off (secrets.scanMode)"
 msgstr "시크릿 스캔 꺼짐(secrets.scanMode)"
 
@@ -1799,6 +2004,14 @@ msgstr "시크릿: 없음"
 #: src/features/attachment-panel.ts:324
 msgid "secrets: unknown"
 msgstr "시크릿: 알 수 없음"
+
+#: src/features/export-dialog.ts:199
+msgid "Select all"
+msgstr "모두 선택"
+
+#: src/features/export-dialog.ts:203
+msgid "Select none"
+msgstr "모두 해제"
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:554
@@ -1811,34 +2024,42 @@ msgstr "전송 차단 — 비밀 정보 가능성: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "버그, 보안 엣지 케이스, 경쟁 상태 및 유지보수성에 집중하는 시니어 코드 리뷰."
 
-#: src/options.ts:386
+#: src/options.ts:629
 msgid "Settings exported"
 msgstr "설정을 내보냈습니다"
 
-#: src/options.ts:373
+#: src/options.ts:616
 msgid "Settings imported"
 msgstr "설정을 가져왔습니다"
 
-#: src/options.ts:56
+#: src/options.ts:795
+msgid "Settings reset — defaults restored"
+msgstr "설정이 초기화되었습니다 — 기본값이 복원되었습니다"
+
+#: src/options.ts:66
 msgid "Shortcut cheat sheet"
 msgstr "단축키 안내"
 
-#: src/options.ts:35
+#: src/options.ts:41
 msgid "Shortcuts"
 msgstr "단축키"
 
-#: src/features/thread-rail.ts:248
-#: src/features/thread-rail.ts:508
+#: src/features/thread-rail.ts:267
+#: src/features/thread-rail.ts:622
 msgid "Show outline"
 msgstr "개요 표시"
 
-#: src/features/cheat-sheet.ts:29
+#: src/features/cheat-sheet.ts:33
 msgid "Show this cheat sheet"
 msgstr "이 안내 표시"
 
 #: src/features/builtin-skills.ts:63
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "동작을 변경하지 않고 복잡한 함수를 깔끔하고 관용적이며 테스트 가능한 모듈로 변환합니다."
+
+#: src/options.ts:874
+msgid "Site (host or *.suffix)"
+msgstr "사이트(호스트 또는 *.접미사)"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
@@ -1878,9 +2099,9 @@ msgstr "Skill \"{name}\" installed — review it to enable"
 msgid "Skill updated — quarantined until re-review"
 msgstr "스킬 업데이트됨 — 재검토까지 검역 상태"
 
-#: src/features/palette/view.ts:77
-#: src/features/palette/view.ts:117
-#: src/popup.ts:255
+#: src/features/palette/view.ts:78
+#: src/features/palette/view.ts:120
+#: src/popup.ts:256
 msgid "Skills"
 msgstr "스킬"
 
@@ -1888,7 +2109,7 @@ msgstr "스킬"
 msgid "Skip"
 msgstr "건너뛰기"
 
-#: src/features/thread-rail.ts:239
+#: src/features/thread-rail.ts:258
 msgid "Skip turn navigation"
 msgstr "턴 탐색 건너뛰기"
 
@@ -1902,7 +2123,7 @@ msgstr "안전하지 않은 경로 {0}개를 건너뜀: {1}"
 msgid "Smart paste attachment"
 msgstr "스마트 붙여넣기 첨부"
 
-#: src/options.ts:50
+#: src/options.ts:56
 msgid "Smart paste confidence (%)"
 msgstr "스마트 붙여넣기 신뢰도 (%)"
 
@@ -1910,7 +2131,7 @@ msgstr "스마트 붙여넣기 신뢰도 (%)"
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
-#: src/popup.ts:262
+#: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "GitHub 스타"
 
@@ -1934,7 +2155,7 @@ msgstr "3/3단계 · 흐름과 속도"
 msgid "Storage quota tight"
 msgstr "저장소 할당량이 부족합니다"
 
-#: src/options.ts:413
+#: src/options.ts:656
 msgid "Storage unavailable — nothing was cleared"
 msgstr "저장소를 사용할 수 없음 — 아무것도 지워지지 않았습니다"
 
@@ -1962,7 +2183,7 @@ msgstr "파서가 구문을 검증함"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "추측 없이 스택 트레이스, 로그 및 코드를 바탕으로 체계적인 근본 원인을 진단합니다."
 
-#: src/options.ts:47
+#: src/options.ts:53
 msgid "Theme"
 msgstr "테마"
 
@@ -1970,16 +2191,16 @@ msgstr "테마"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "이 브라우저에는 File System Access API가 없습니다 — 대신 페어링된 브리지를 사용하세요."
 
-#: src/options.ts:570
+#: src/options.ts:823
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "이 작업은 이 기기의 모든 Vexel 저장소 항목, 암호화된 답변 캐시와 그 키, 연결된 폴더 자격 증명, 캐시된 파일, 브리지 페어링 키를 영구적으로 제거합니다. 설정은 기본값으로 돌아갑니다. 되돌릴 수 없습니다."
 
-#: src/options.ts:73
-#: src/popup.ts:336
+#: src/options.ts:83
+#: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "스레드 내보내기 및 목차"
 
-#: src/features/thread-rail.ts:274
+#: src/features/thread-rail.ts:293
 msgid "Thread outline"
 msgstr "스레드 개요"
 
@@ -1995,23 +2216,23 @@ msgstr "팁: 코드 블록에 마우스를 올려 파일로 저장하세요"
 msgid "Tip: type / for instant prompt skills"
 msgstr "팁: / 를 입력해 즉시 프롬프트 스킬을 호출하세요"
 
-#: src/features/cheat-sheet.ts:36
+#: src/features/cheat-sheet.ts:40
 msgid "Toggle multi-select on the selected rows"
 msgstr "선택 행의 다중 선택 전환"
 
-#: src/options.ts:60
+#: src/options.ts:70
 msgid "Token calibration (%)"
 msgstr "토큰 보정(%)"
 
-#: src/popup.ts:553
+#: src/popup.ts:611
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "시도가 너무 많습니다 — 브리지에서 새 코드를 생성하세요"
 
-#: src/options.ts:51
+#: src/options.ts:57
 msgid "Trigger characters"
 msgstr "트리거 문자"
 
-#: src/options.ts:52
+#: src/options.ts:58
 msgid "Trigger mode"
 msgstr "트리거 모드"
 
@@ -2027,19 +2248,25 @@ msgstr "신뢰됨 — 이 기기에서 직접 검토했습니다."
 msgid "Try it in the sandbox below — the step completes when you invoke a real built-in skill."
 msgstr "아래 샌드박스에서 시도해 보세요 — 실제 내장 스킬을 호출하면 단계가 완료됩니다."
 
+#. placeholder {0}: String(turn.ordinal + 1)
+#: src/features/export-dialog.ts:217
+msgid "Turn {0}"
+msgstr "턴 {0}"
+
 #: src/features/onboarding.ts:188
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "반복되는 엔지니어링 프롬프트를 원키 슬래시 명령으로 전환하세요. 별도 설정 없이 바로 사용할 수 있습니다."
 
-#: src/features/export-panel.ts:299
+#: src/features/export-dialog.ts:191
+#: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "턴"
 
-#: src/options.ts:65
+#: src/options.ts:75
 msgid "Turns to keep rendered"
 msgstr "렌더링 유지할 턴 수"
 
-#: src/popup.ts:246
+#: src/popup.ts:247
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Google AI 모드에서 @ 를 입력해 로컬 폴더를 선택하거나 선택적 CLI 브리지를 실행하세요:"
 
@@ -2083,6 +2310,10 @@ msgstr "되돌리기 실패"
 msgid "Undo failed for some files"
 msgstr "일부 파일을 되돌리지 못했습니다"
 
+#: src/options.ts:112
+msgid "Undo reset"
+msgstr "초기화 되돌리기"
+
 #: src/features/palette/view-rows.ts:83
 msgid "Uninstall skill"
 msgstr "스킬 제거"
@@ -2108,7 +2339,7 @@ msgstr "Vexel — 스킬 (/) 및 파일 (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel은 첨부한 파일을 읽고 저장한 파일을 기록합니다 — 여기서 선택한 폴더 내부에서만 가능합니다. 폴더는 확장 프로그램 자체가 기억하며 웹 페이지는 절대 기억하지 않습니다."
 
-#: src/options.ts:514
+#: src/options.ts:760
 msgid "Vexel settings"
 msgstr "Vexel 설정"
 
@@ -2120,11 +2351,11 @@ msgstr "Vexel이 업데이트되었습니다. 다시 활성화하려면 페이�
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel: {message}"
 
-#: src/options.ts:38
+#: src/options.ts:44
 msgid "Virtualization"
 msgstr "가상화"
 
-#: src/options.ts:64
+#: src/options.ts:74
 msgid "Virtualize long threads"
 msgstr "긴 스레드 가상화"
 
@@ -2143,7 +2374,7 @@ msgstr "경고({0})"
 msgid "Welcome to Vexel"
 msgstr "Vexel에 오신 것을 환영합니다"
 
-#: src/features/cheat-sheet.ts:41
+#: src/features/cheat-sheet.ts:45
 msgid "While the palette is open"
 msgstr "팔레트가 열려 있는 동안"
 
@@ -2155,7 +2386,7 @@ msgstr "팔레트가 열려 있는 동안"
 msgid "Wrap lines"
 msgstr "줄 바꿈"
 
-#: src/popup.ts:555
+#: src/popup.ts:613
 msgid "Wrong pairing code — check the bridge window"
 msgstr "페어링 코드가 올바르지 않습니다 — 브리지 창을 확인하세요"
 
@@ -2163,7 +2394,7 @@ msgstr "페어링 코드가 올바르지 않습니다 — 브리지 창을 확�
 #~ msgid "Zero-server mode"
 #~ msgstr "무서버 모드"
 
-#: src/popup.ts:244
+#: src/popup.ts:245
 msgid "Zero-Server Mode Ready"
 msgstr "서버리스 모드 준비 완료"
 
