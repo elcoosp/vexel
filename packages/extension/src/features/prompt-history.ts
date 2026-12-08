@@ -335,7 +335,9 @@ export function diffPromptVersions(oldText: string, newText: string): DiffLine[]
   // bound below clips pathological pairs before rendering).
   const n = Math.min(a.length, DIFF_MAX_LINES)
   const m = Math.min(b.length, DIFF_MAX_LINES)
-  const lcs: number[][] = Array.from({ length: n + 1 }, () => Array.from({ length: m + 1 }, () => 0))
+  const lcs: number[][] = Array.from({ length: n + 1 }, () =>
+    Array.from({ length: m + 1 }, () => 0)
+  )
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
       lcs[i]![j] =
