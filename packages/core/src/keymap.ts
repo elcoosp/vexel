@@ -320,6 +320,9 @@ export const DEFAULT_BINDINGS: readonly KeyBinding[] = [
   // M94 (milestones/M94.md): the prompt history panel trigger rides the
   // Alt+Shift layer, clear of the M60 navigation set.
   { id: 'history.open', combo: 'Alt+Shift+H', when: 'global', remappable: true },
+  // M108 (milestones/M108.md): the thread library panel trigger, same
+  // Alt+Shift layer, clear of the M94 H binding and the M62 C/X copy set.
+  { id: 'library.open', combo: 'Alt+Shift+L', when: 'global', remappable: true },
   { id: 'help.cheatSheet', combo: 'Alt+/', when: 'global', remappable: true },
   { id: 'palette.close', combo: 'Escape', when: 'palette-open', remappable: false },
   { id: 'palette.next', combo: 'ArrowDown', when: 'palette-open', remappable: false },
