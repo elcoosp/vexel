@@ -156,4 +156,13 @@ export const THREATS: readonly Threat[] = [
     mitigatedBy: 'M15',
     verifiedBy: 'packages/bridge/test/pairing-auth.unit.test.ts',
   },
+  {
+    id: 'T-014',
+    stride: 'Spoofing',
+    boundary: 'extension ↔ companion (Native Messaging / loopback fallback)',
+    description:
+      "A process that is not the user's companion — or a hostile host binary speaking the M65 grammar — opens a companion session: an incompatible major version, a downgrade below the client minimum minor, or an oversized/hostile frame must fail the handshake or poison the stream closed (M65: version + capability negotiation, 1 MiB frame cap, fail-closed decoder, typed rejections).",
+    mitigatedBy: 'M65',
+    verifiedBy: 'packages/protocol/test/companion.test.ts',
+  },
 ]
