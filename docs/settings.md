@@ -26,6 +26,8 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `shortcuts.prevCodeBlock` | shortcut | `"Ctrl+Alt+ArrowLeft"` | Shortcut that steps to the previous code block in the thread rail (M60). | 0.4.0 | stable |
 | `shortcuts.notifyHistory` | shortcut | `"Alt+N"` | Shortcut that opens the notification history drawer. | 0.4.0 | stable |
 | `shortcuts.cheatSheet` | shortcut | `"Alt+/"` | Shortcut that opens the keyboard shortcut cheat sheet. | 0.4.0 | stable |
+| `shortcuts.copyTurn` | shortcut | `"Alt+Shift+C"` | Shortcut that copies the current turn as clean Markdown (M62). | 0.4.0 | stable |
+| `shortcuts.copyContext` | shortcut | `"Alt+Shift+X"` | Shortcut that copies the current turn as a prompt-ready context block (M62). | 0.4.0 | stable |
 
 ## context
 
