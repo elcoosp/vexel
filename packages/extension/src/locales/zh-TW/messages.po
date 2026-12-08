@@ -62,7 +62,7 @@ msgstr "{1} 個 token 中已用 {0} · {2}"
 msgid "{0} possible secrets"
 msgstr "{0} 個疑似密鑰"
 
-#: src/features/code-repair.ts:583
+#: src/features/code-repair.ts:592
 msgid "{count} errors"
 msgstr "{count} 個錯誤"
 
@@ -445,8 +445,8 @@ msgstr "變更"
 msgid "Check for updates"
 msgstr "檢查更新"
 
-#: src/features/code-repair.ts:583
-#: src/features/code-repair.ts:585
+#: src/features/code-repair.ts:592
+#: src/features/code-repair.ts:594
 msgid "Check syntax"
 msgstr "檢查語法"
 
@@ -519,9 +519,17 @@ msgstr "關閉附件面板"
 msgid "Close the palette"
 msgstr "關閉面板"
 
+#: src/features/code-toolbar/toolbar.ts:138
+msgid "Code block actions"
+msgstr "程式碼區塊操作"
+
 #: src/options.ts:61
 msgid "Code repair"
 msgstr "程式碼修復"
+
+#: src/features/code-toolbar/toolbar.ts:155
+msgid "Collapse"
+msgstr "摺疊"
 
 #: src/options.ts:71
 #: src/popup.ts:334
@@ -598,7 +606,7 @@ msgstr "繼續"
 msgid "Conversation exported ({kb} KB)"
 msgstr "對話已匯出（{kb} KB）"
 
-#: src/features/code-highlight.ts:587
+#: src/features/code-highlight.ts:88
 #: src/popup.ts:517
 msgid "Copied"
 msgstr "已複製"
@@ -612,25 +620,30 @@ msgid "Copied ✓"
 msgstr "已複製 ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1357
+#: src/features/code-repair.ts:1401
 msgid "Copied repaired & formatted code ({0})"
 msgstr "已複製修復並格式化的程式碼 ({0})"
 
-#: src/features/code-repair.ts:1354
+#: src/features/code-repair.ts:1398
 msgid "Copied with unverified syntax"
 msgstr "已複製（語法未驗證）"
 
-#: src/features/code-repair.ts:1352
+#: src/features/code-repair.ts:1396
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "已複製（語法未驗證，第 {errLine} 行）"
 
-#: src/features/code-highlight.ts:584
-#: src/features/code-highlight.ts:589
+#: src/features/code-highlight.ts:82
+#: src/features/code-highlight.ts:90
+#: src/features/code-toolbar/toolbar.ts:149
 #: src/features/palette/view.ts:84
 #: src/popup.ts:251
 #: src/popup.ts:519
 msgid "Copy"
 msgstr "複製"
+
+#: src/features/code-toolbar/toolbar.ts:150
+msgid "Copy as Markdown"
+msgstr "以 Markdown 複製"
 
 #: src/features/palette/view.ts:84
 msgid "Copy clean Markdown thread to clipboard"
@@ -643,6 +656,10 @@ msgstr "複製診斷資訊"
 #: src/doctor/surface.ts:183
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "複製失敗 — 指令為：{BRIDGE_START_COMMAND}"
+
+#: src/features/code-toolbar/toolbar.ts:153
+msgid "Copy with path"
+msgstr "含路徑複製"
 
 #: src/features/palette/effects.ts:179
 #: src/features/palette/effects.ts:184
@@ -663,7 +680,7 @@ msgstr "設計務實、可擴展的系統架構，明確技術權衡與資料流
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/code-repair.ts:707
+#: src/features/code-repair.ts:716
 msgid "Download repair debug bundle (metadata + code)"
 msgstr "下載修復除錯包（中繼資料 + 程式碼）"
 
@@ -815,7 +832,7 @@ msgstr "資料夾權限已遺失"
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
-#: src/features/code-repair.ts:1311
+#: src/features/code-repair.ts:1320
 msgid "Follow-up inserted"
 msgstr "已插入跟進提示"
 
@@ -916,7 +933,7 @@ msgstr "JSON 無效 — 未套用任何變更"
 msgid "Jump to last user prompt"
 msgstr "跳轉到最後一條使用者提問"
 
-#: src/features/code-repair.ts:914
+#: src/features/code-repair.ts:923
 msgid "Jump to line"
 msgstr "跳轉到行"
 
@@ -963,6 +980,10 @@ msgstr "舊權杖已配對 — 請重新配對以升級"
 #: src/features/secrets-dialog.ts:119
 msgid "line {0}:{1}"
 msgstr "第 {0} 行第 {1} 列"
+
+#: src/features/code-toolbar/toolbar.ts:156
+msgid "Line numbers"
+msgstr "行號"
 
 #: src/features/palette/view-rows.ts:343
 msgid "Loading files..."
@@ -1030,7 +1051,7 @@ msgstr "新增資料夾"
 msgid "New folder on save"
 msgstr "儲存時新增資料夾"
 
-#: src/features/code-repair.ts:906
+#: src/features/code-repair.ts:915
 msgid "Next error"
 msgstr "下一個錯誤"
 
@@ -1246,7 +1267,7 @@ msgstr "請按鍵…"
 msgid "Preview the selected file"
 msgstr "預覽所選檔案"
 
-#: src/features/code-repair.ts:905
+#: src/features/code-repair.ts:914
 msgid "Previous error"
 msgstr "上一個錯誤"
 
@@ -1266,11 +1287,11 @@ msgstr "已隔離 — 選取以審查"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "已隔離 — 在你審查之前，此技能不會注入到提示詞中。"
 
-#: src/features/code-repair.ts:605
+#: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "已重組並通過 {engineLabel} 驗證（{durationMs} ms）"
 
-#: src/features/code-repair.ts:612
+#: src/features/code-repair.ts:621
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "已從拆分程式碼區塊重組（無可用原生語法檢查）"
 
@@ -1355,8 +1376,8 @@ msgstr "修復"
 msgid "Repair scan interval (ms)"
 msgstr "修復掃描間隔（毫秒）"
 
-#: src/features/code-repair.ts:576
-#: src/features/code-repair.ts:577
+#: src/features/code-repair.ts:585
+#: src/features/code-repair.ts:586
 msgid "Repaired"
 msgstr "已修復"
 
@@ -1657,11 +1678,11 @@ msgstr "儲存使用量正常"
 msgid "Switch folder"
 msgstr "切換資料夾"
 
-#: src/features/code-repair.ts:597
+#: src/features/code-repair.ts:606
 msgid "Syntax issue detected by native formatter"
 msgstr "原生格式化工具偵測到語法問題"
 
-#: src/features/code-repair.ts:173
+#: src/features/code-repair.ts:182
 msgid "Syntax verified by parser"
 msgstr "解析器已驗證語法"
 
@@ -1835,6 +1856,10 @@ msgstr "歡迎使用 Vexel"
 #: src/features/cheat-sheet.ts:41
 msgid "While the palette is open"
 msgstr "面板開啟時"
+
+#: src/features/code-toolbar/toolbar.ts:154
+msgid "Wrap lines"
+msgstr "自動換行"
 
 #: src/popup.ts:555
 msgid "Wrong pairing code — check the bridge window"
