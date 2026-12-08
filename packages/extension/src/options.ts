@@ -16,6 +16,7 @@ import { closeVaultDocument } from './privacy/vault-client'
 import { loadBridgeAuth, signedBridgeHeaders } from './bridge/auth'
 import { mountDoctor } from './doctor/surface'
 import { openAiManagerPanel } from './features/ai-manager-panel'
+import { openEmbeddingsManagerPanel } from './features/embeddings-manager-panel'
 
 /**
  * M4 (milestones/M4.md) — the extension options page.
@@ -849,6 +850,14 @@ document.addEventListener('DOMContentLoaded', () => {
     ?.replaceChildren(document.createTextNode(t`Manage AI models`))
   document.querySelector('#ai-manage')?.addEventListener('click', () => {
     openAiManagerPanel()
+  })
+
+  // M106 (milestones/M106.md): the local embeddings section + model manager.
+  document
+    .querySelector('#embeddings-manage')
+    ?.replaceChildren(document.createTextNode(t`Manage embeddings`))
+  document.querySelector('#embeddings-manage')?.addEventListener('click', () => {
+    openEmbeddingsManagerPanel()
   })
 
   // M63: the profiles + per-site overrides section (localized like the rest).
