@@ -101,6 +101,17 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       lazyChunk(ctx, import('./attachment-panel.ts'), (m) => m.initAttachmentManager(ctx)),
   },
   {
+    // M94: the opt-in prompt history — capture on send through the adapter's
+    // submit affordances plus the Alt+Shift+H panel. The kill switch IS the
+    // opt-in (`history.enabled`, default off): a disabled history disposes
+    // the capture listeners live and the background refuses the wire.
+    when: aiModeOnly,
+    id: 'prompt-history',
+    killSwitchPath: 'history.enabled',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./prompt-history-panel.ts'), (m) => m.initPromptHistory(ctx)),
+  },
+  {
     // M48: rich intake — drop zone with type routing, folder drops through
     // the M43 planner, clipboard image normalization and the region
     // screenshot. The composer must exist, so AI-Mode only.
