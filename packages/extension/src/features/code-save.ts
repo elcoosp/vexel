@@ -5,58 +5,23 @@ import type { NotifyFn } from './notify'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
+// M54 (milestones/M54.md): Save becomes Apply — the ranked path inference,
+// the disk comparison, the three-way merge and the M17 verdict all come
+// from the shared pure engine in @vexel/core (same code on every transport).
+import {
+  extForLanguage,
+  inferApplyPaths,
+  languageDefaultName,
+  planApply,
+  unifiedDiff,
+} from '@vexel/core'
 import { browseLocalFs, writeLocalFsFile } from './local-fs'
+import { looksLikePatch } from '@vexel/core'
+import { mountPatchApply } from './apply-patch'
 import { animate } from './waapi'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
 import { loadRecentFiles, initRecentFilesCache } from './palette-files'
 import type { BrowseEntry } from './palette-ui'
-
-const EXT_BY_LANG: Record<string, string> = {
-  typescript: 'ts',
-  ts: 'ts',
-  tsx: 'tsx',
-  javascript: 'js',
-  js: 'js',
-  jsx: 'jsx',
-  python: 'py',
-  py: 'py',
-  rust: 'rs',
-  rs: 'rs',
-  go: 'go',
-  json: 'json',
-  html: 'html',
-  css: 'css',
-  bash: 'sh',
-  sh: 'sh',
-  shell: 'sh',
-  zsh: 'sh',
-  yaml: 'yml',
-  yml: 'yml',
-  markdown: 'md',
-  md: 'md',
-  sql: 'sql',
-  java: 'java',
-  kotlin: 'kt',
-  swift: 'swift',
-  c: 'c',
-  cpp: 'cpp',
-}
-
-const DEFAULT_NAME_BY_EXT: Record<string, string> = {
-  py: 'script.py',
-  ts: 'index.ts',
-  tsx: 'Component.tsx',
-  js: 'index.js',
-  jsx: 'Component.jsx',
-  rs: 'main.rs',
-  go: 'main.go',
-  sh: 'run.sh',
-  json: 'config.json',
-  md: 'README.md',
-  html: 'index.html',
-  css: 'styles.css',
-  sql: 'query.sql',
-}
 
 function getRecentFolderPaths(): string[] {
   // PRIV-02 (M0.2): hydrate the chrome.storage-backed recents cache before
@@ -100,47 +65,52 @@ function detectLanguage(container: HTMLElement, codeEl: HTMLElement, header: HTM
     }
   }
   const rawLabel = rawText.trim().split(/\s+/).find(Boolean)?.toLowerCase() || ''
-  if (rawLabel && EXT_BY_LANG[rawLabel]) {
+  if (rawLabel && extForLanguage(rawLabel)) {
     return rawLabel
   }
 
   return ''
 }
 
-function inferSuggestedPath(
+/**
+ * M54 (milestones/M54.md): "Path inference ranking: explicit header,
+ * filename in nearby text, language default, workspace match by
+ * symbol/content similarity." The single-path `inferSuggestedPath` becomes
+ * the ranked core engine — top-1 fills the drawer, and the recent-files
+ * mirror (PRIV-02 chrome.storage cache, never page storage) supplies the
+ * workspace hints the symbol/stem ranker matches against.
+ */
+function inferRankedPaths(
   container: HTMLElement,
   codeText: string,
   lang: string,
   recentFolders: string[]
-): string {
-  const defaultFolder = recentFolders.find(Boolean) || ''
-  const withFolder = (filePath: string): string => {
-    if (!defaultFolder || filePath.includes('/')) return filePath
-    return defaultFolder + '/' + filePath
-  }
-
-  const firstLine = (codeText.split('\n').find(() => true) || '').trim()
-  const commentPathMatch = firstLine.match(
-    /^(?:\/\/|#|\/\*|<!--)\s*(?:file:\s*)?([a-zA-Z0-9_./-]+\.[a-zA-Z0-9]+)/i
-  )
-  const cm = commentPathMatch ? commentPathMatch.slice(1, 2).find(Boolean) : undefined
-  if (cm) return withFolder(cm)
-
+): ReturnType<typeof inferApplyPaths> {
+  let nearby = ''
   let prev: Element | null = container.previousElementSibling
   for (let step = 0; step < 2 && prev; step++) {
-    const txt = (prev.textContent || '').trim()
-    const headerMatch = txt.match(
-      /(?:File:|Path:|\b)([a-zA-Z0-9_.-]+\/[a-zA-Z0-9_./-]+\.[a-zA-Z0-9]+)/
-    )
-    const hm = headerMatch ? headerMatch.slice(1, 2).find(Boolean) : undefined
-    if (hm) return hm
+    nearby += '\n' + (prev.textContent || '')
     prev = prev.previousElementSibling
   }
-
-  const ext = EXT_BY_LANG[lang] || 'txt'
-  const baseName = DEFAULT_NAME_BY_EXT[ext] || 'snippet.' + ext
-  return withFolder(baseName)
+  const workspaceFiles = loadRecentFiles()
+    .filter((entry) => !entry.isDir)
+    .slice(0, 64)
+    .map((entry) => ({ relPath: entry.relPath }))
+  return inferApplyPaths(codeText, {
+    lang,
+    nearbyText: nearby.trim(),
+    recentFolders,
+    workspaceFiles,
+  })
 }
+
+/**
+ * M54: the last content Vexel itself wrote per path (this session) — the
+ * three-way merge base (quoted: "base = last Vexel-written version").
+ * In-memory only: nothing new is persisted, and Forget-everything clears
+ * it with the page.
+ */
+const lastWrittenByPath = new Map<string, string>()
 
 export function initCodeSave(notify: NotifyFn): () => void {
   const mountSaveButton = (container: HTMLElement) => {
@@ -219,7 +189,9 @@ export function initCodeSave(notify: NotifyFn): () => void {
 
       const recentFolders = getRecentFolderPaths()
       const currentCode = codeEl.textContent || ''
-      const suggested = inferSuggestedPath(container, currentCode, lang, recentFolders)
+      const suggested =
+        inferRankedPaths(container, currentCode, lang, recentFolders)[0]?.relPath ??
+        languageDefaultName(lang)
 
       const positionDrawer = () => {
         if (!drawerEl) return
@@ -483,6 +455,25 @@ export function initCodeSave(notify: NotifyFn): () => void {
         }, 90)
       }
       drawer.appendChild(acList)
+      // M55 (milestones/M55.md): a block that IS a patch gets the hunk
+      // review flow — per-hunk accept/reject and a policy-checked apply
+      // through the M17 pipeline, right in the same drawer.
+      if (looksLikePatch(currentCode)) {
+        const patchBtn = document.createElement('vx-button') as HTMLElement & VxButtonElement
+        patchBtn.setAttribute('variant', 'secondary')
+        patchBtn.setAttribute('size', 'sm')
+        patchBtn.textContent = t`Apply patch`
+        patchBtn.setAttribute('aria-label', t`Review and apply this patch hunk by hunk`)
+        patchBtn.addEventListener('click', (e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          if (drawer.querySelector('[data-vexel-patch-panel]')) return
+          const panel = mountPatchApply(drawer, currentCode, notify, markSaved, closeDrawer)
+          if (panel) panel.setAttribute('data-vexel-patch-panel', 'true')
+          announce(t`Patch hunks ready for review`, { priority: 'polite' })
+        })
+        topRow.insertBefore(patchBtn, saveBtn)
+      }
       if (recentFolders.length > 0) {
         const chipsRow = document.createElement('div')
         Object.assign(chipsRow.style, {
@@ -587,6 +578,7 @@ export function initCodeSave(notify: NotifyFn): () => void {
           void rpc('fs.writeConfirm', { planId }).then(async (confirmRes) => {
             const confirmData = confirmRes.ok ? confirmRes.value : undefined
             if (confirmRes.ok && confirmData?.ok) {
+              lastWrittenByPath.set(relPath, fileBody)
               markSaved()
               const remoteBytes = confirmData.bytes ?? 0
               notify({ title: t`Saved ${relPath} (${remoteBytes} B)`, kind: 'success' })
@@ -612,6 +604,9 @@ export function initCodeSave(notify: NotifyFn): () => void {
               return
             }
             markSaved()
+            // M54: even a local (fs-host fallback) write is a Vexel write —
+            // it becomes the merge base for the next overwrite of this path.
+            lastWrittenByPath.set(relPath, fileBody)
             const localBytes = localRes.bytes ?? 0
             notify({ title: t`Saved locally: ${relPath} (${localBytes} B)`, kind: 'success' })
             window.setTimeout(() => closeDrawer(), 420)
@@ -630,6 +625,119 @@ export function initCodeSave(notify: NotifyFn): () => void {
           drawerEl.appendChild(btnRow)
         }
         confirmBtn.button.focus()
+        /**
+         * M54: three-way merge alternative (quoted: "Three-way merge
+         * (base = last Vexel-written version) with conflict markers or UI
+         * resolution"). Offered only when Vexel wrote this file earlier in
+         * the session AND the disk content has diverged from that base —
+         * the merge itself is computed by the shared core engine
+         * (`planApply` → `merge3`), previewed as a diff, and only written
+         * after the explicit second click. A conflicted merge never
+         * auto-applies: the Overwrite/Keep decision stays with the user.
+         */
+        void rpc('fs.read', { relPath }).then((readRes) => {
+          if (!readRes.ok) return
+          const disk = readRes.value.content
+          const base = lastWrittenByPath.get(relPath)
+          if (typeof base !== 'string' || base === disk) return
+          const decision = planApply({ code: fileBody, relPath, disk, base, lang })
+          const merge = decision.merge
+          if (!merge || !merge.clean || merge.merged === disk) return
+          const mergeBtn = document.createElement('vx-button') as HTMLElement & VxButtonElement
+          mergeBtn.setAttribute('variant', 'secondary')
+          mergeBtn.setAttribute('size', 'sm')
+          mergeBtn.style.flex = '1'
+          mergeBtn.textContent = t`Merge`
+          let mergePreviewed = false
+          mergeBtn.addEventListener('click', (e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            if (!mergePreviewed) {
+              mergePreviewed = true
+              // First click: swap the preview to the merged-vs-disk diff.
+              // The apply click below is the explicit confirmation for
+              // exactly these bytes (M17: never overwrite without a diff
+              // and confirmation — both are on screen at that moment).
+              warn.textContent = t`Merged version (your on-disk edits + this block):`
+              diffPre.textContent = unifiedDiff(disk, merge.merged, {
+                fromLabel: 'a/' + relPath,
+                toLabel: 'b/' + relPath,
+              })
+              mergeBtn.textContent = t`Apply merged`
+              announce(t`Merge preview ready`, { priority: 'polite' })
+              return
+            }
+            mergeBtn.setAttribute('disabled', '')
+            mergeBtn.textContent = t`Saving...`
+            void rpc('fs.write', { relPath, content: merge.merged }).then(async (writeRes) => {
+              const data = writeRes.ok ? writeRes.value : undefined
+              const mergedPlanId = data?.planId
+              if (
+                writeRes.ok &&
+                data?.status === 'needs-confirm' &&
+                typeof mergedPlanId === 'string'
+              ) {
+                // The Apply-merged click above confirmed these bytes; the
+                // plan/confirm round trip is the pipeline mechanism that
+                // journals the write for undo (M17).
+                const mergedConfirm = await rpc('fs.writeConfirm', { planId: mergedPlanId })
+                const confirmData = mergedConfirm.ok ? mergedConfirm.value : undefined
+                if (mergedConfirm.ok && confirmData?.ok) {
+                  lastWrittenByPath.set(relPath, merge.merged)
+                  markSaved()
+                  const mergedBytes = confirmData.bytes ?? 0
+                  const mergedJournal = confirmData.journalId
+                  notify({
+                    title: t`Merged into ${relPath} (${mergedBytes} B)`,
+                    kind: 'success',
+                    actions: mergedJournal
+                      ? [
+                          {
+                            label: t`Undo`,
+                            run: () => {
+                              void rpc('fs.undo', { journalId: mergedJournal, ws: undefined }).then(
+                                (undoRes) => {
+                                  if (undoRes.ok && undoRes.value.ok) {
+                                    notify({ title: t`Reverted ${relPath}`, kind: 'info' })
+                                  } else {
+                                    notify({
+                                      title: undoRes.ok
+                                        ? (undoRes.value.error ?? t`Undo failed`)
+                                        : undoRes.error.message,
+                                      kind: 'error',
+                                    })
+                                  }
+                                }
+                              )
+                            },
+                          },
+                        ]
+                      : undefined,
+                  })
+                  window.setTimeout(() => closeDrawer(), 420)
+                  return
+                }
+                if (mergedConfirm.ok && confirmData && confirmData.error === 'E_DENIED') {
+                  mergeBtn.removeAttribute('disabled')
+                  mergeBtn.textContent = t`Apply merged`
+                  notify({
+                    title:
+                      t`Save denied by the workspace policy: ${confirmData.message ?? ''}`.trim(),
+                    kind: 'error',
+                  })
+                  return
+                }
+              }
+              mergeBtn.removeAttribute('disabled')
+              mergeBtn.textContent = t`Apply merged`
+              notify({
+                title: t`Merge failed — the file changed on disk; reopen and review`,
+                kind: 'error',
+              })
+            })
+          })
+          btnRow.insertBefore(mergeBtn, keepBtn)
+        })
       }
 
       const commitSave = () => {
@@ -638,7 +746,7 @@ export function initCodeSave(notify: NotifyFn): () => void {
         if (!hasValidFileExt(relPath)) {
           vxInput.setAttribute('invalid', '')
           animate(vxInput, { x: Array(-4, 4, -3, 3, 0) }, { preset: 'shake' })
-          const suggestedExt = EXT_BY_LANG[lang] || 'txt'
+          const suggestedExt = extForLanguage(lang) ?? 'txt'
           notify({ title: t`Add a file extension first (e.g. .${suggestedExt})`, kind: 'error' })
           input.focus()
           return
@@ -687,6 +795,8 @@ export function initCodeSave(notify: NotifyFn): () => void {
               return
             }
             markSaved()
+            // M54: a local fs-host write is still a Vexel write — merge base.
+            lastWrittenByPath.set(relPath, fileBody)
             const localBytes = localRes.bytes ?? 0
             notify({ title: t`Saved locally: ${relPath} (${localBytes} B)`, kind: 'success' })
             window.setTimeout(() => closeDrawer(), 420)
@@ -694,6 +804,8 @@ export function initCodeSave(notify: NotifyFn): () => void {
           }
           markSaved()
           const remoteBytes = res.data.bytes ?? 0
+          // M54: remember this session's write — the three-way merge base.
+          lastWrittenByPath.set(relPath, fileBody)
           // M33: the save surfaces an Undo action for the journaled write
           // (M17 fs.undo) — it lives as long as the notification does.
           const journalId = res.data.journalId
