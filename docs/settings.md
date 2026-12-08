@@ -20,6 +20,10 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 ## shortcuts
 
 | `shortcuts.scrollLastPrompt` | shortcut | `"Alt+ArrowDown"` | Shortcut that scrolls to your last prompt (BUG-07: never fires while typing). | 0.4.0 | stable |
+| `shortcuts.nextPrompt` | shortcut | `"Ctrl+Alt+ArrowDown"` | Shortcut that steps to the next prompt in the thread rail (M60). | 0.4.0 | stable |
+| `shortcuts.prevPrompt` | shortcut | `"Ctrl+Alt+ArrowUp"` | Shortcut that steps to the previous prompt in the thread rail (M60). | 0.4.0 | stable |
+| `shortcuts.nextCodeBlock` | shortcut | `"Ctrl+Alt+ArrowRight"` | Shortcut that steps to the next code block in the thread rail (M60). | 0.4.0 | stable |
+| `shortcuts.prevCodeBlock` | shortcut | `"Ctrl+Alt+ArrowLeft"` | Shortcut that steps to the previous code block in the thread rail (M60). | 0.4.0 | stable |
 | `shortcuts.notifyHistory` | shortcut | `"Alt+N"` | Shortcut that opens the notification history drawer. | 0.4.0 | stable |
 | `shortcuts.cheatSheet` | shortcut | `"Alt+/"` | Shortcut that opens the keyboard shortcut cheat sheet. | 0.4.0 | stable |
 
