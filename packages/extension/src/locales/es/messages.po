@@ -33,6 +33,12 @@ msgstr "{0} adjuntos, {1} tokens"
 msgid "{0} features degraded"
 msgstr "{0} funciones degradadas"
 
+#. placeholder {0}: files.length
+#: src/features/multi-file.ts:126
+msgid "{0} files"
+msgstr "{0} archivos"
+
+
 #. placeholder {0}: parts.installs
 #: src/features/palette/view-rows.ts:57
 msgid "{0} installs"
@@ -183,7 +189,7 @@ msgstr "✓ Skill \"{0}\" confiado y habilitado"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ ¡Skill \"{removedName}\" eliminado!"
 
-#: src/features/code-save.ts:747
+#: src/features/code-save.ts:770
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Añade primero una extensión de archivo (ej. .{suggestedExt})"
 
@@ -207,23 +213,45 @@ msgstr "Todos los sistemas funcionan"
 msgid "Already up to date."
 msgstr "Ya está actualizado."
 
-#: src/features/apply-patch.ts:219
-#: src/features/apply-patch.ts:235
-#: src/features/apply-patch.ts:242
+#. placeholder {0}: outcome.committed.length
+#: src/features/multi-file.ts:422
+msgid "Applied {0} files"
+msgstr "Se aplicaron {0} archivos"
+
+
+#: src/features/apply-patch.ts:223
+#: src/features/apply-patch.ts:247
+#: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "Aplicar"
+
+#: src/features/multi-file.ts:301
+msgid "Apply all"
+msgstr "Aplicar todo"
+
+
+#. placeholder {0}: plan.refusals.map((r) => r.relPath).join(', ')
+#: src/features/multi-file.ts:393
+msgid "Apply all blocked by policy: {0}"
+msgstr "Aplicar todo bloqueado por la política: {0}"
+
+
+#: src/features/multi-file.ts:302
+msgid "Apply every file of this answer as one atomic batch"
+msgstr "Aplica todos los archivos de esta respuesta como un lote atómico"
+
 
 #: src/options.ts:536
 msgid "Apply import"
 msgstr "Aplicar importación"
 
-#: src/features/code-save.ts:664
-#: src/features/code-save.ts:720
-#: src/features/code-save.ts:729
+#: src/features/code-save.ts:686
+#: src/features/code-save.ts:742
+#: src/features/code-save.ts:752
 msgid "Apply merged"
 msgstr "Aplicar combinado"
 
-#: src/features/code-save.ts:463
+#: src/features/code-save.ts:466
 msgid "Apply patch"
 msgstr "Aplicar parche"
 
@@ -231,7 +259,13 @@ msgstr "Aplicar parche"
 msgid "Apply update"
 msgstr "Aplicar actualización"
 
-#: src/features/apply-patch.ts:229
+#. placeholder {0}: plan.writes.length
+#: src/features/multi-file.ts:400
+msgid "Applying {0} files…"
+msgstr "Aplicando {0} archivos…"
+
+
+#: src/features/apply-patch.ts:233
 msgid "Applying..."
 msgstr "Aplicando..."
 
@@ -338,6 +372,18 @@ msgstr "Volver"
 msgid "Back to skills"
 msgstr "Volver a Skills"
 
+#. placeholder {0}: outcome.failed.relPath
+#. placeholder {1}: outcome.undone.length
+#: src/features/multi-file.ts:408
+msgid "Batch failed at {0} — rolled back {1} files"
+msgstr "El lote falló en {0} — se revirtieron {1} archivos"
+
+
+#: src/features/multi-file.ts:434
+msgid "Batch undone"
+msgstr "Lote revertido"
+
+
 #: src/features/intake-drop.ts:736
 msgid "Blur"
 msgstr "Desenfoque"
@@ -443,7 +489,7 @@ msgstr "Último intercambio en caché ({0} turnos)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Último intercambio en caché ({0} turnos) • Leyendo"
 
-#: src/features/code-save.ts:271
+#: src/features/code-save.ts:274
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
@@ -692,13 +738,19 @@ msgstr "No se pudo cargar el contenido del skill"
 msgid "Debug logging"
 msgstr "Registro de depuración"
 
-#: src/features/apply-patch.ts:287
+#: src/features/apply-patch.ts:299
 msgid "Delete/rename operations are preview-only here — the bridge patch pipeline applies them."
 msgstr "Eliminar/renombrar son solo vista previa aquí — el pipeline de parches del bridge los aplica."
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "Diseñar una arquitectura de sistema pragmática y escalable con compromisos claros y flujo de datos."
+
+#. placeholder {0}: file.relPath
+#: src/features/multi-file.ts:264
+msgid "Diff preview: {0}"
+msgstr "Vista previa del diff: {0}"
+
 
 #: src/options.ts:585
 msgid "Doctor"
@@ -711,6 +763,16 @@ msgstr "Descargar paquete de depuración de reparación (metadatos + código)"
 #: src/features/code-repair.ts:1099
 #~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
 #~ msgstr "Descargar paquete de depuración (metadatos + HTML antes/después)"
+
+#: src/features/multi-file.ts:317
+msgid "Download the files of this answer as one zip archive"
+msgstr "Descarga los archivos de esta respuesta como un archivo zip"
+
+
+#: src/features/multi-file.ts:316
+msgid "Download zip"
+msgstr "Descargar zip"
+
 
 #: src/features/intake-drop.ts:833
 msgid "Drag a selection on the screenshot first"
@@ -732,6 +794,11 @@ msgstr "Suelta archivos, carpetas o imágenes para adjuntarlos"
 #: src/features/intake-drop.ts:483
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Plan de lo soltado: {acceptedCount} adjuntos, {0} omitidos · {tokens} de {budget} tokens"
+
+#: src/features/multi-file.ts:216
+msgid "Duplicate target"
+msgstr "Destino duplicado"
+
 
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
@@ -767,8 +834,8 @@ msgstr "Exportar ajustes"
 #~ msgid "Exported"
 #~ msgstr "Exportado"
 
-#: src/features/code-save.ts:601
-#: src/features/code-save.ts:789
+#: src/features/code-save.ts:623
+#: src/features/code-save.ts:812
 msgid "Failed to write file"
 msgstr "Error al escribir el archivo"
 
@@ -798,7 +865,7 @@ msgstr "Obteniendo {name} ({repo})…"
 msgid "file"
 msgstr "archivo"
 
-#: src/features/code-save.ts:536
+#: src/features/code-save.ts:558
 msgid "File exists — review the diff, then overwrite:"
 msgstr "El archivo existe — revisa el diff y sobrescribe:"
 
@@ -833,7 +900,7 @@ msgstr "Guía de primera ejecución"
 msgid "Fix"
 msgstr "Corregir"
 
-#: src/features/code-save.ts:352
+#: src/features/code-save.ts:355
 msgid "Folder"
 msgstr "Carpeta"
 
@@ -852,7 +919,7 @@ msgstr "Sin carpeta conectada — elige una desde el popup o la paleta"
 msgid "Folder permission lost"
 msgstr "Permiso de la carpeta perdido"
 
-#: src/features/code-save.ts:257
+#: src/features/code-save.ts:260
 msgid "folder/filename.ext"
 msgstr "carpeta/nombre-archivo.ext"
 
@@ -974,7 +1041,7 @@ msgstr "Ir a la línea"
 msgid "Keep"
 msgstr "Mantener"
 
-#: src/features/code-save.ts:570
+#: src/features/code-save.ts:592
 msgid "Keep current file"
 msgstr "Conservar el archivo actual"
 
@@ -1049,23 +1116,23 @@ msgstr "Carpeta local conectada"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "Mapea el flujo de datos, los límites de estado y los cuellos de botella en diagramas claros."
 
-#: src/features/code-save.ts:648
+#: src/features/code-save.ts:670
 msgid "Merge"
 msgstr "Combinar"
 
-#: src/features/code-save.ts:731
+#: src/features/code-save.ts:754
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "La combinación falló — el archivo cambió en el disco; vuelve a abrir y revisa"
 
-#: src/features/code-save.ts:665
+#: src/features/code-save.ts:687
 msgid "Merge preview ready"
 msgstr "Vista previa de la combinación lista"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:711
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Combinado en {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:659
+#: src/features/code-save.ts:681
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Versión combinada (sus ediciones en disco + este bloque):"
 
@@ -1087,6 +1154,11 @@ msgstr "Mover la selección abajo"
 msgid "Move the selection up"
 msgstr "Mover la selección arriba"
 
+#: src/features/multi-file.ts:123
+msgid "Multi-file answer"
+msgstr "Respuesta multiarchivo"
+
+
 #: src/features/palette/view.ts:163
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Navegar: flechas | Insertar: Intro | Superior: izquierda"
@@ -1099,11 +1171,16 @@ msgstr "Navegar: flechas | Seleccionar: Espacio | Adjuntar: Enter | Empaquetar: 
 msgid "Never for this file"
 msgstr "Nunca para este archivo"
 
-#: src/features/code-save.ts:432
+#: src/features/multi-file.ts:170
+msgid "New"
+msgstr "Nuevo"
+
+
+#: src/features/code-save.ts:435
 msgid "new folder"
 msgstr "nueva carpeta"
 
-#: src/features/code-save.ts:434
+#: src/features/code-save.ts:437
 msgid "New folder on save"
 msgstr "Nueva carpeta al guardar"
 
@@ -1163,6 +1240,11 @@ msgstr "Aún sin verificar"
 msgid "Nothing attached yet."
 msgstr "Todavía no hay adjuntos."
 
+#: src/features/multi-file.ts:460
+msgid "Nothing safe to archive — every path was refused"
+msgstr "Nada seguro que archivar — se rechazó cada ruta"
+
+
 #: src/options.ts:55
 msgid "Notification history"
 msgstr "Historial de notificaciones"
@@ -1214,10 +1296,11 @@ msgstr "Abre el popup de Vexel para emparejar el puente"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Optimizar consultas SQL lentas, índices compuestos y planes de ejecución."
 
-#: src/features/code-save.ts:352
-#: src/features/code-save.ts:565
-#: src/features/code-save.ts:588
-#: src/features/code-save.ts:600
+#: src/features/code-save.ts:355
+#: src/features/code-save.ts:587
+#: src/features/code-save.ts:610
+#: src/features/code-save.ts:622
+#: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Sobrescribir"
 
@@ -1287,9 +1370,9 @@ msgstr "Texto restaurado en el compositor"
 msgid "Pasted inline — attachment removed"
 msgstr "Pegado en línea — adjunto quitado"
 
-#: src/features/apply-patch.ts:142
-#: src/features/apply-patch.ts:147
-#: src/features/apply-patch.ts:236
+#: src/features/apply-patch.ts:146
+#: src/features/apply-patch.ts:151
+#: src/features/apply-patch.ts:248
 msgid "Patch failed: {relPath}"
 msgstr "Error del parche: {relPath}"
 
@@ -1301,12 +1384,12 @@ msgstr "Error del parche: {relPath}"
 msgid "Patch hunks"
 msgstr "Hunks del parche"
 
-#: src/features/code-save.ts:471
+#: src/features/code-save.ts:474
 msgid "Patch hunks ready for review"
 msgstr "Hunks del parche listos para revisar"
 
 #. placeholder {0}: result.path
-#: src/features/apply-patch.ts:246
+#: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "{0} parcheado"
 
@@ -1326,6 +1409,11 @@ msgstr "Fijado"
 #: src/options.ts:247
 msgid "Pinned by policy"
 msgstr "Fijado por política"
+
+#: src/features/multi-file.ts:218
+msgid "Policy refuses"
+msgstr "La política lo rechaza"
+
 
 #: src/features/secrets-dialog.ts:100
 msgid "Possible secrets detected"
@@ -1370,6 +1458,11 @@ msgstr "En cuarentena — selecciona para revisar"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "En cuarentena — este skill no puede inyectarse en los prompts hasta que lo revises."
 
+#: src/features/multi-file.ts:332
+msgid "Reading disk state…"
+msgstr "Leyendo el estado del disco…"
+
+
 #: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "Reensamblado y verificado con {engineLabel} ({durationMs} ms)"
@@ -1383,7 +1476,7 @@ msgstr "Reensamblado desde bloques divididos (sin comprobación de sintaxis nati
 msgid "Recent files cache"
 msgstr "Caché de archivos recientes"
 
-#: src/features/code-save.ts:485
+#: src/features/code-save.ts:507
 msgid "Recent:"
 msgstr "Reciente:"
 
@@ -1489,12 +1582,12 @@ msgstr "Respetar reglas de ignore"
 msgid "Retry"
 msgstr "Reintentar"
 
-#: src/features/code-save.ts:699
-#: src/features/code-save.ts:819
+#: src/features/code-save.ts:721
+#: src/features/code-save.ts:842
 msgid "Reverted {relPath}"
 msgstr "{relPath} revertido"
 
-#: src/features/code-save.ts:464
+#: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Revisar y aplicar este parche hunk por hunk"
 
@@ -1519,13 +1612,13 @@ msgstr "Ejecuta las comprobaciones de conexión y almacenamiento — cada proble
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Compositor de pruebas — prueba una habilidad con / aquí"
 
-#: src/features/code-save.ts:267
-#: src/features/code-save.ts:767
-#: src/features/code-save.ts:784
+#: src/features/code-save.ts:270
+#: src/features/code-save.ts:790
+#: src/features/code-save.ts:807
 msgid "Save"
 msgstr "Guardar"
 
-#: src/features/code-save.ts:149
+#: src/features/code-save.ts:150
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Guardar bloque de código en archivo local mediante Vexel Bridge"
 
@@ -1536,14 +1629,14 @@ msgstr "Guardar código en archivo"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
-#: src/features/apply-patch.ts:137
-#: src/features/code-save.ts:590
-#: src/features/code-save.ts:722
-#: src/features/code-save.ts:769
+#: src/features/apply-patch.ts:141
+#: src/features/code-save.ts:612
+#: src/features/code-save.ts:745
+#: src/features/code-save.ts:792
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Guardado denegado por la política del workspace: {0}"
 
-#: src/features/code-save.ts:155
+#: src/features/code-save.ts:156
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Guardar en archivo"
@@ -1558,12 +1651,12 @@ msgstr "Guardado"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:582
-#: src/features/code-save.ts:810
+#: src/features/code-save.ts:604
+#: src/features/code-save.ts:833
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Guardado {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:521
+#: src/features/code-save.ts:543
 msgid "Saved ✓"
 msgstr "Guardado ✓"
 
@@ -1572,15 +1665,15 @@ msgstr "Guardado ✓"
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:609
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:631
+#: src/features/code-save.ts:821
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Guardado localmente: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:575
-#: src/features/code-save.ts:669
-#: src/features/code-save.ts:753
-#: src/features/code-save.ts:755
+#: src/features/code-save.ts:597
+#: src/features/code-save.ts:691
+#: src/features/code-save.ts:776
+#: src/features/code-save.ts:778
 msgid "Saving..."
 msgstr "Guardando..."
 
@@ -1721,6 +1814,13 @@ msgstr "Omitir"
 msgid "Skip turn navigation"
 msgstr "Omitir navegación de turnos"
 
+#. placeholder {0}: zip.refused.length
+#. placeholder {1}: zip.refused .map((r) => r.relPath) .join(', ')
+#: src/features/multi-file.ts:465
+msgid "Skipped {0} unsafe path(s): {1}"
+msgstr "Se omitieron {0} ruta(s) insegura(s): {1}"
+
+
 #: src/features/paste-chip.ts:173
 msgid "Smart paste attachment"
 msgstr "Adjunto del pegado inteligente"
@@ -1764,6 +1864,11 @@ msgstr "Almacenamiento no disponible — no se borró nada"
 #: src/doctor/surface.ts:134
 msgid "Storage usage healthy"
 msgstr "Uso de almacenamiento sano"
+
+#: src/features/multi-file.ts:217
+msgid "Suspicious path"
+msgstr "Ruta sospechosa"
+
 
 #: src/features/palette/view-rows.ts:264
 msgid "Switch folder"
@@ -1875,16 +1980,26 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "No se pudo leer {failedPath}"
 
-#: src/features/code-save.ts:694
-#: src/features/code-save.ts:815
+#: src/features/code-save.ts:716
+#: src/features/code-save.ts:838
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Deshacer"
 
-#: src/features/code-save.ts:703
-#: src/features/code-save.ts:823
+#: src/features/multi-file.ts:428
+msgid "Undo all"
+msgstr "Deshacer todo"
+
+
+#: src/features/code-save.ts:725
+#: src/features/code-save.ts:846
 msgid "Undo failed"
 msgstr "No se pudo deshacer"
+
+#: src/features/multi-file.ts:435
+msgid "Undo failed for some files"
+msgstr "No se pudo deshacer para algunos archivos"
+
 
 #: src/features/palette/view-rows.ts:83
 msgid "Uninstall skill"
@@ -1969,3 +2084,14 @@ msgstr "Código de emparejamiento incorrecto — revisa la ventana del bridge"
 #: src/popup.ts:244
 msgid "Zero-Server Mode Ready"
 msgstr "Modo sin servidor listo"
+
+#. placeholder {0}: zip.entries.length
+#: src/features/multi-file.ts:480
+msgid "Zip downloaded ({0} files)"
+msgstr "Zip descargado ({0} archivos)"
+
+
+#. placeholder {0}: findingsSummary(findings)
+#: src/features/multi-file.ts:454
+msgid "Zip may contain secrets: {0}"
+msgstr "El zip puede contener secretos: {0}"
