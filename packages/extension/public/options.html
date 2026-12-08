@@ -247,6 +247,76 @@
         border-color: #1a73e8;
         font-weight: 600;
       }
+      /* M63 — the profiles + per-site overrides section. */
+      #profiles-section {
+        max-width: 860px;
+        margin: 18px auto 0 auto;
+        padding: 16px 20px;
+        border: 1px solid #e8eaed;
+        border-radius: 12px;
+        background: #fff;
+      }
+      #profiles-title {
+        margin: 0 0 4px 0;
+        font-size: 16px;
+        color: #1f1f1f;
+        border-bottom: none;
+        text-transform: none;
+        letter-spacing: normal;
+      }
+      .profiles-sub {
+        margin: 0 0 12px 0;
+        font-size: 12.5px;
+        color: #5f6368;
+      }
+      .profiles-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0;
+        flex-wrap: wrap;
+      }
+      .profiles-row label {
+        font-size: 13px;
+        color: #1f1f1f;
+      }
+      .profiles-row input[type='text'],
+      .profiles-row select {
+        padding: 6px 9px;
+        border: 1px solid #dadce0;
+        border-radius: 7px;
+        font-size: 13px;
+        background: #fff;
+      }
+      #override-list {
+        margin: 6px 0;
+      }
+      .override-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 10px;
+        border: 1px solid #e8eaed;
+        border-radius: 8px;
+        margin-bottom: 6px;
+        font-size: 12.5px;
+        color: #1f1f1f;
+      }
+      .override-label {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 12px;
+      }
+      .profiles-empty {
+        color: #80868b;
+        font-size: 12.5px;
+        margin: 4px 0;
+      }
+      /* M63 deep links: the targeted row flashes while it is on screen. */
+      .row.deep-linked {
+        background: #e8f0fe;
+        border-radius: 8px;
+      }
       /* M38 — the Doctor section (checks + fixes). */
       #doctor-section {
         max-width: 860px;
@@ -328,6 +398,30 @@
     </p>
     <input id="search" type="search" placeholder="Search settings" />
     <main id="sections"></main>
+    <section id="profiles-section" aria-labelledby="profiles-title">
+      <h2 id="profiles-title">Profiles &amp; per-site settings</h2>
+      <p class="profiles-sub" id="profiles-sub">
+        Save the current settings as a named profile, switch profiles, and pin one to a site.
+      </p>
+      <div class="profiles-row">
+        <label for="profile-select" id="lbl-active-profile">Active profile</label>
+        <select id="profile-select"></select>
+        <button id="profile-delete" type="button" class="reset-btn">Delete active profile</button>
+      </div>
+      <div class="profiles-row">
+        <label for="profile-name" id="lbl-profile-name">New profile name</label>
+        <input id="profile-name" type="text" maxlength="64" />
+        <button id="profile-create" type="button">Create from current settings</button>
+      </div>
+      <div id="override-list" aria-label="Per-site overrides"></div>
+      <div class="profiles-row">
+        <label for="override-pattern" id="lbl-override-pattern">Site (host or *.suffix)</label>
+        <input id="override-pattern" type="text" placeholder="*.google.com" />
+        <label for="override-profile" id="lbl-override-profile">Profile</label>
+        <select id="override-profile"></select>
+        <button id="override-add" type="button">Pin override</button>
+      </div>
+    </section>
     <section id="doctor-section">
       <h2 id="doctor-title">Doctor</h2>
       <p class="doctor-sub" id="doctor-sub">
