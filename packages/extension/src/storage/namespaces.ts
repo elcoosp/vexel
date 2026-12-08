@@ -20,6 +20,7 @@
  * PRIVACY.md stay authoritative.
  */
 import { defaultLockRunner, defineStore, memoryAreaPort, promisifyChromeArea } from './store.ts'
+export type { VersionedStore } from './store.ts'
 import type {
   KeyLockRunner,
   StorageAreaLike,
@@ -46,6 +47,10 @@ export const STORAGE_KEYS = {
   // and origin patterns — no profile patch data beyond schema-validated
   // settings leaves).
   settingsProfiles: 'vexel:settings-profiles:v1',
+  // M94: the opt-in prompt history — ONE sealed envelope ({iv, ct}, AES-GCM
+  // through the offscreen vault); plaintext entries exist only in memory and
+  // on the rpc wire (the M20 cache discipline).
+  promptHistory: 'vexel:prompt-history:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -58,6 +63,10 @@ export const NAMESPACE_BUDGETS = {
   recents: 64 * 1024,
   cache: 2 * 1024 * 1024,
   secretsRef: 16 * 1024,
+  // M94: the sealed history envelope (≤ 1000 capped entries; the retention
+  // table keeps the realistic store near a megabyte, the budget refuses
+  // pathological ones instead of silently evicting favorites).
+  history: 8 * 1024 * 1024,
   session: 128 * 1024,
 } as const
 
@@ -205,6 +214,31 @@ export const THREAD_CACHE_STORE_DEF: StoreDef<Record<string, ThreadCacheEntryV2>
   evict: dropOldestUntilUnderBudget,
 }
 
+/** M94: the at-rest shape — ONE sealed envelope, no plaintext at rest. */
+export interface PromptHistoryEnvelopeV1 {
+  enc: { iv: string; ct: string }
+  updatedAt: number
+}
+
+const isPromptHistoryEnvelope = (raw: unknown): raw is PromptHistoryEnvelopeV1 =>
+  isRecord(raw) &&
+  isRecord(raw.enc) &&
+  typeof raw.enc.iv === 'string' &&
+  typeof raw.enc.ct === 'string' &&
+  typeof raw.updatedAt === 'number'
+
+export const PROMPT_HISTORY_STORE_DEF: StoreDef<PromptHistoryEnvelopeV1> = {
+  key: STORAGE_KEYS.promptHistory,
+  version: 1,
+  validate: isPromptHistoryEnvelope,
+  // An absent envelope is the store's empty state (iv/ct '' = no history
+  // yet); a raw non-envelope value can only be corruption and is dropped —
+  // the plaintext-entries shape was never stored at any version.
+  migrations: { 0: () => ({ enc: { iv: '', ct: '' }, updatedAt: 0 }) },
+  fallback: { enc: { iv: '', ct: '' }, updatedAt: 0 },
+  maxBytes: NAMESPACE_BUDGETS.history,
+}
+
 export const BRIDGE_TOKEN_STORE_DEF: StoreDef<string> = {
   key: STORAGE_KEYS.bridgeToken,
   version: 1,
@@ -308,6 +342,10 @@ export interface VexelStores {
     /** M53: the code block toolbar's per-language display prefs. */
     codeToolbarPrefs: VersionedStore<Record<string, CodeToolbarPrefsV1>>
   }
+  /** `local` area — the M94 opt-in prompt history (sealed envelope at rest). */
+  history: {
+    promptHistory: VersionedStore<PromptHistoryEnvelopeV1>
+  }
   /** `local` area — TTL/LRU-bounded caches (M20: encrypted at rest). */
   cache: {
     threadCache: VersionedStore<Record<string, ThreadCacheEntryV2>>
@@ -365,6 +403,9 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
       searchFrecency: defineStore(SEARCH_FRECENCY_STORE_DEF, { area: local, ...ports }),
       /** M53: the code block toolbar's per-language display prefs. */
       codeToolbarPrefs: defineStore(CODE_TOOLBAR_PREFS_STORE_DEF, { area: local, ...ports }),
+    },
+    history: {
+      promptHistory: defineStore(PROMPT_HISTORY_STORE_DEF, { area: local, ...ports }),
     },
     cache: {
       threadCache: defineStore(THREAD_CACHE_STORE_DEF, { area: local, ...ports }),
