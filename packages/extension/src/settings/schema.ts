@@ -136,6 +136,10 @@ export interface VexelSettings {
     notifyHistory: string
     /** Toggle the keyboard shortcut cheat sheet. */
     cheatSheet: string
+    /** M62: copy the current turn as clean Markdown. */
+    copyTurn: string
+    /** M62: copy the current turn as a prompt-ready context block. */
+    copyContext: string
   }
   advanced: {
     debugLogging: boolean
@@ -223,6 +227,10 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     prevCodeBlock: 'Ctrl+Alt+ArrowLeft',
     notifyHistory: 'Alt+N',
     cheatSheet: 'Alt+/',
+    // M62 (milestones/M62.md): the per-turn copy actions ("Keyboard
+    // shortcuts" scope task) — registry defaults mirrored in the keymap.
+    copyTurn: 'Alt+Shift+C',
+    copyContext: 'Alt+Shift+X',
   },
   advanced: { debugLogging: false },
 }
@@ -368,6 +376,24 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     kind: 'shortcut',
     default: 'Alt+/',
     description: 'Shortcut that opens the keyboard shortcut cheat sheet.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'shortcuts.copyTurn',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Alt+Shift+C',
+    description: 'Shortcut that copies the current turn as clean Markdown (M62).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'shortcuts.copyContext',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Alt+Shift+X',
+    description: 'Shortcut that copies the current turn as a prompt-ready context block (M62).',
     since: '0.4.0',
     stability: 'stable',
   },
