@@ -100,6 +100,32 @@ export interface VexelSettings {
     /** Maximum stored prompts (50..1000); favorites are kept first. */
     maxEntries: number
   }
+  /**
+   * M108 (milestones/M108.md): the opt-in local thread library. "Opt-in"
+   * is the privacy posture — nothing is captured until this flag is
+   * explicitly true, exactly like the M94 history above; autoCapture is a
+   * second opt-in on top.
+   */
+  library: {
+    enabled: boolean
+    autoCapture: boolean
+    /** Maximum stored threads (50..500); pinned are kept first. */
+    maxThreads: number
+  }
+  /**
+   * M105 (milestones/M105.md): the on-device AI capability layer. "Every
+   * AI feature degrades gracefully when no model is available" is the
+   * acceptance criterion — the layer answers typed degradations, and the
+   * opt-in (default off) gates the run route the same way the M94 history
+   * opt-in gates capture.
+   */
+  ai: {
+    enabled: boolean
+    /** The bundled local extractive engine backs the summarize task. */
+    allowFallbackEngine: boolean
+    /** Seconds an idle engine instance stays loaded before unload (30..600). */
+    idleUnloadSeconds: number
+  }
   privacy: {
     threadCacheOptIn: boolean
     threadCacheTtlDays: number
@@ -154,6 +180,8 @@ export interface VexelSettings {
     copyContext: string
     /** M94: open the prompt history panel. */
     historyOpen: string
+    /** M108: open the thread library panel. */
+    libraryOpen: string
   }
   advanced: {
     debugLogging: boolean
@@ -214,6 +242,8 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   repair: { enabled: true, autoFormat: true },
   virtualization: { enabled: true, keepRecentTurns: 8, aggressiveness: 'balanced' },
   history: { enabled: false, retentionDays: 30, maxEntries: 500 },
+  library: { enabled: false, autoCapture: false, maxThreads: 200 },
+  ai: { enabled: false, allowFallbackEngine: true, idleUnloadSeconds: 120 },
   privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
   secrets: { scanMode: 'warn' },
   features: {
@@ -250,6 +280,9 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     // keeps it in the M62 modifier layer, clear of the browser-reserved
     // Ctrl/Meta single-character layer and the M60 navigation set.
     historyOpen: 'Alt+Shift+H',
+    // M108 (milestones/M108.md): the thread library panel trigger, same
+    // Alt+Shift modifier layer, clear of the M94 H binding.
+    libraryOpen: 'Alt+Shift+L',
   },
   advanced: { debugLogging: false },
 }
@@ -262,6 +295,8 @@ const SECTION_ORDER: SettingsSection[] = [
   'repair',
   'virtualization',
   'history',
+  'library',
+  'ai',
   'privacy',
   'secrets',
   'features',
@@ -427,6 +462,15 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     stability: 'stable',
   },
   {
+    path: 'shortcuts.libraryOpen',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Alt+Shift+L',
+    description: 'Shortcut that opens the thread library panel (M108).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
     path: 'context.honorIgnore',
     section: 'context',
     kind: 'boolean',
@@ -559,6 +603,70 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     description: 'Maximum stored prompts; favorites are kept first when the cap applies (M94).',
     since: '0.4.0',
     stability: 'stable',
+  },
+  {
+    path: 'library.enabled',
+    section: 'library',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Keep a local, encrypted library of the conversations you capture — searchable, taggable, importable and exportable (M108: opt-in, default off).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'library.autoCapture',
+    section: 'library',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Also capture a thread automatically when a response completes (M108; needs the library enabled).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'library.maxThreads',
+    section: 'library',
+    kind: 'number',
+    default: 200,
+    min: 50,
+    max: 500,
+    description:
+      'Maximum stored threads; pinned threads are kept first when the cap applies (M108 retention).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'ai.enabled',
+    section: 'ai',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Run AI tasks on this device through the built-in browser model or the bundled local engine (M105: opt-in, default off; nothing ever leaves the device).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'ai.allowFallbackEngine',
+    section: 'ai',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Let the bundled local extractive engine serve the summarize task when no built-in model is available (M105 fallback).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'ai.idleUnloadSeconds',
+    section: 'ai',
+    kind: 'number',
+    default: 120,
+    min: 30,
+    max: 600,
+    description:
+      'Seconds an idle AI engine instance stays loaded before it is unloaded (M105 resource governor).',
+    since: '0.4.0',
+    stability: 'experimental',
   },
   {
     path: 'privacy.threadCacheTtlDays',
