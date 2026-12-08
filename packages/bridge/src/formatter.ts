@@ -30,6 +30,15 @@ export interface FormatterSpec {
   binName: string
   args: (filename: string) => string[]
   allowNonZeroWithStdout?: boolean
+  /**
+   * M57: `fix` specs rewrite the document in place (linters run with an
+   * autofix flag); `format` specs never do. The default chain keeps today's
+   * order; an explicit `mode: 'fix'` request runs ONLY fixers and
+   * `mode: 'format'` runs only formatters — autofix happens only on
+   * explicit request (quoted scope: "Separate `format` from `fix` modes;
+   * autofix only on explicit request").
+   */
+  mode?: 'format' | 'fix'
 }
 
 const OXFMT_EXTS = new Set([
@@ -174,6 +183,7 @@ const FORMATTER_SPECS_BY_EXT: Record<string, FormatterSpec[]> = {
       engine: 'sqruff',
       binName: 'sqruff',
       args: (filename) => ['fix', '--stdin-filename', filename, '-'],
+      mode: 'fix',
     },
     { engine: 'pg_format', binName: 'pg_format', args: () => ['-'] },
   ],
@@ -216,6 +226,7 @@ const FORMATTER_SPECS_BY_EXT: Record<string, FormatterSpec[]> = {
       engine: 'php-cs-fixer',
       binName: 'php-cs-fixer',
       args: () => ['fix', '--using-cache=no', '--quiet', '-'],
+      mode: 'fix',
     },
   ],
   rb: [
@@ -225,6 +236,7 @@ const FORMATTER_SPECS_BY_EXT: Record<string, FormatterSpec[]> = {
       binName: 'standardrb',
       args: (filename) => ['--stdin', filename, '--fix', '--format', 'quiet', '--stderr'],
       allowNonZeroWithStdout: true,
+      mode: 'fix',
     },
     {
       engine: 'rubocop',
@@ -240,6 +252,7 @@ const FORMATTER_SPECS_BY_EXT: Record<string, FormatterSpec[]> = {
         '--stderr',
       ],
       allowNonZeroWithStdout: true,
+      mode: 'fix',
     },
   ],
   dart: [
@@ -322,16 +335,19 @@ async function resolveBinary(binName: string): Promise<string | null> {
     return entry.value
   }
   if (entry) binaryPathCache.delete(binName)
-  const suffix = process.platform === 'win32' ? '.exe' : ''
+  // M57 (quoted scope: "Windows `.cmd` shims"): every candidate suffix is
+  // tried (`.exe`, then the npm `.cmd` shim, then the bare name).
   for (const dir of getSearchDirs()) {
-    const candidate = path.join(dir, binName + suffix)
-    try {
-      await fs.promises.access(candidate, fs.constants.X_OK)
-      binaryPathCache.set(binName, { value: candidate, at: Date.now() })
-      return candidate
-    } catch {
-      // PAT-04 (M5): a miss in one search dir moves on to the next; the
-      // negative result is owned by the BUG-17 TTL cache.
+    for (const candidateName of binaryCandidateNames(binName)) {
+      const candidate = path.join(dir, candidateName)
+      try {
+        await fs.promises.access(candidate, fs.constants.X_OK)
+        binaryPathCache.set(binName, { value: candidate, at: Date.now() })
+        return candidate
+      } catch {
+        // PAT-04 (M5): a miss in one search dir moves on to the next; the
+        // negative result is owned by the BUG-17 TTL cache.
+      }
     }
   }
   try {
@@ -360,9 +376,16 @@ export function resolveTargetExtension(langOrExt: string, filenameHint?: string)
   return hintExt || mapped || cleanKey || 'txt'
 }
 
-export function getCandidateSpecs(ext: string): FormatterSpec[] {
+/**
+ * M57: the candidate chain, optionally filtered by mode. `undefined` (the
+ * default) keeps the documented chain order unchanged; `'fix'` returns only
+ * fixer specs and `'format'` only formatters, so an explicit format request
+ * can never autofix and an explicit fix request never runs a pure formatter.
+ */
+export function getCandidateSpecs(ext: string, mode?: 'format' | 'fix'): FormatterSpec[] {
+  let specs: FormatterSpec[]
   if (OXFMT_EXTS.has(ext)) {
-    return [
+    specs = [
       {
         engine: 'oxfmt',
         binName: 'oxfmt',
@@ -374,41 +397,121 @@ export function getCandidateSpecs(ext: string): FormatterSpec[] {
         args: (filename) => ['format', '--stdin-file-path', filename],
       },
     ]
-  }
-  if (CLANG_FORMAT_EXTS.has(ext)) {
-    return [
+  } else if (CLANG_FORMAT_EXTS.has(ext)) {
+    specs = [
       {
         engine: 'clang-format',
         binName: 'clang-format',
         args: (filename) => [`--assume-filename=${filename}`],
       },
     ]
+  } else {
+    // BUG-29 (M0): `FORMATTER_SPECS_BY_EXT[ext]` returned Object.prototype
+    // members for keys like `constructor`/`__proto__`; own-property check only.
+    specs = Object.hasOwn(FORMATTER_SPECS_BY_EXT, ext) ? (FORMATTER_SPECS_BY_EXT[ext] ?? []) : []
   }
-  // BUG-29 (M0): `FORMATTER_SPECS_BY_EXT[ext]` returned Object.prototype
-  // members for keys like `constructor`/`__proto__`; own-property check only.
-  return Object.hasOwn(FORMATTER_SPECS_BY_EXT, ext) ? FORMATTER_SPECS_BY_EXT[ext] : []
+  if (mode === undefined) return specs
+  return specs.filter((spec) => (spec.mode ?? 'format') === mode)
 }
 
-interface ProcessRunOutcome {
-  kind: 'formatted' | 'syntax_error' | 'timeout' | 'spawn_error' | 'unavailable'
-  stdout: string
-  stderr: string
+// ---------------------------------------------------------------------------
+// M57 — the exit taxonomy ("Per-tool exit classification table (usage
+// error, syntax error, success, crash)") and the Windows tree-kill seam.
+// ---------------------------------------------------------------------------
+
+export type ExitClass = 'success' | 'usage-error' | 'syntax-error' | 'crash'
+
+/**
+ * Usage-error stderr patterns. A tool that rejects its own arguments (an
+ * old rustfmt without `--edition`, an unknown flag) cannot run at all —
+ * BUG-11 generalized: this applies regardless of the exit code, so
+ * "rustfmt missing-edition" (exit 1) is no longer blamed on user code
+ * (quoted acceptance: "rustfmt missing-edition no longer reported as
+ * syntax error").
+ */
+const USAGE_ERROR_PATTERNS: RegExp =
+  /unknown option|unrecognized option|unknown argument|unexpected argument|invalid option|no such option|unknown flag|unrecognized flag|invalid value.*--edition|edition/i
+
+/** Crash exit codes: signal-style exits (128+n) and the null exit (signal). */
+function isCrashExit(exitCode: number | null): boolean {
+  if (exitCode === null) return true
+  return exitCode >= 128
 }
 
 /**
- * BUG-11 (M0): usage/flag errors (exit > 1 with "unknown option" style
- * stderr) mean the tool cannot run with the requested arguments — the
- * fallback chain moves on instead of blaming the user's code.
+ * The per-tool classification table (quoted scope: "Per-tool exit
+ * classification table (usage error, syntax error, success, crash)").
+ * Entries refine the shared defaults for tools whose stderr says something
+ * distinctive; a tool without an entry runs on the shared patterns.
  */
-function isUsageError(stderr: string): boolean {
-  return /unknown option|unrecognized option|unknown argument|unexpected argument|invalid option|no such option|edition/i.test(
-    stderr
-  )
+export const EXIT_TAXONOMY: Record<string, { usageError?: RegExp; crash?: RegExp }> = {
+  rustfmt: { usageError: /unrecognized option|invalid value .* --edition|missing edition/i },
+  taplo: { usageError: /unrecognized option/i },
+  biome: { usageError: /unrecognized option|invalid --/i },
+}
+
+/**
+ * The M57 exit classification. `exitCode === null` means the child died by
+ * signal (a crash of the tool, never a property of the user's code);
+ * exit codes ≥ 128 follow the shell signal convention.
+ */
+export function classifyExit(tool: string, exitCode: number | null, stderr: string): ExitClass {
+  if (exitCode === 0) return 'success'
+  const policy = Object.hasOwn(EXIT_TAXONOMY, tool) ? EXIT_TAXONOMY[tool] : undefined
+  if (policy?.usageError?.test(stderr) ?? false) return 'usage-error'
+  if (USAGE_ERROR_PATTERNS.test(stderr)) return 'usage-error'
+  if (policy?.crash?.test(stderr) ?? false) return 'crash'
+  if (isCrashExit(exitCode)) return 'crash'
+  return 'syntax-error'
+}
+
+/**
+ * M57 (quoted scope: "Kill the whole process group (Windows job object) on
+ * timeout"): on Windows a POSIX process group does not exist — `taskkill
+ * /T /F` reaps the whole child tree through the OS, which is the native
+ * job-tree equivalent available to a dependency-free bridge.
+ */
+export function windowsTreeKillArgs(pid: number): string[] {
+  return ['taskkill', '/pid', String(pid), '/T', '/F']
+}
+
+/**
+ * M57 (quoted scope: "Windows `.cmd` shims"): npm global installs expose
+ * `.cmd`/`.bat` shims on Windows; Node refuses to spawn them without a
+ * shell since v20, so resolution tries every candidate suffix and the run
+ * wraps shell-requiring paths.
+ */
+export function binaryCandidateNames(
+  binName: string,
+  platform: NodeJS.Platform = process.platform
+): string[] {
+  if (platform === 'win32') return [binName + '.exe', binName + '.cmd', binName]
+  return [binName]
+}
+
+/** True for paths Node can only spawn through a shell (`.cmd`/`.bat`). */
+export function needsShellWrapper(resolvedPath: string): boolean {
+  return /\.(cmd|bat)$/i.test(resolvedPath)
+}
+
+// --- M57 tool-version capture (cache-key ingredient + diagnostics). -------
+
+const toolVersionCache = new Map<string, string>()
+
+/** Test seam: clear the captured tool versions. */
+export function resetToolVersionCacheForTests(): void {
+  toolVersionCache.clear()
 }
 
 function stripAnsi(text: string): string {
   const esc = String.fromCodePoint(27)
   return text.replaceAll(new RegExp(esc + '\\[[0-9;]*[A-Za-z]', 'g'), '')
+}
+
+interface ProcessRunOutcome {
+  kind: 'formatted' | 'syntax_error' | 'timeout' | 'spawn_error' | 'unavailable' | 'crash'
+  stdout: string
+  stderr: string
 }
 
 export function isPureDecorationLine(line: string): boolean {
@@ -583,12 +686,50 @@ export function parseFormatterDiagnostic(tool: string, rawStderr: string): Forma
   return parseFormatterDiagnostics(rawStderr, tool)[0]
 }
 
+/** M57: where the tool process runs (quoted: "Spawn in temp cwd or
+ * workspace root by explicit policy"). `workspace-root` opts the caller IN
+ * to repo-local tool config; the isolated temp cwd stays the default so
+ * ambient config is never picked up implicitly (SEC-16). */
+export type SpawnPolicy = 'temp-cwd' | 'workspace-root'
+
+export interface FormatRunOptions {
+  mode?: 'format' | 'fix'
+  spawnPolicy?: SpawnPolicy
+  /** Absolute workspace root for `spawnPolicy: 'workspace-root'`. */
+  workspaceRoot?: string
+}
+
+/** Resolve the spawn cwd for a run; unsafe roots fall back to isolation. */
+function resolveRunCwd(opts: FormatRunOptions | undefined): string | undefined {
+  if (opts?.spawnPolicy === 'workspace-root' && opts.workspaceRoot) {
+    const root = opts.workspaceRoot
+    // Reject relative or suspicious roots — only a real absolute directory
+    // opts in to ambient config (the FsGuard confinement stays upstream).
+    if (path.isAbsolute(root) && !root.includes('..') && root.trim().length > 2) {
+      try {
+        if (fs.statSync(root).isDirectory()) return root
+      } catch {
+        // A missing root falls through to the isolated temp cwd.
+      }
+    }
+  }
+  // SEC-16: formatters run in an isolated empty temp cwd so repo-local
+  // config (`.rubocop.yml` that can `require:` Ruby, `.php-cs-fixer.php`,
+  // biome.json, Vexel's own .oxfmtrc.json) is never picked up implicitly.
+  try {
+    return fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-fmt-'))
+  } catch {
+    return undefined
+  }
+}
+
 function runProcessWithStdin(
   binPath: string,
   args: string[],
   stdinText: string,
   timeoutMs = 8000,
-  allowNonZeroWithStdout = false
+  allowNonZeroWithStdout = false,
+  spawnOpts?: FormatRunOptions
 ): Promise<ProcessRunOutcome> {
   return new Promise((resolve) => {
     let settled = false
@@ -598,31 +739,28 @@ function runProcessWithStdin(
       resolve(val)
     }
 
-    // SEC-16: formatters run in an isolated empty temp cwd so repo-local
-    // config (`.rubocop.yml` that can `require:` Ruby, `.php-cs-fixer.php`,
-    // biome.json, Vexel's own .oxfmtrc.json) is never picked up implicitly.
-    let runCwd: string | undefined
-    try {
-      runCwd = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-fmt-'))
-    } catch {
-      runCwd = undefined
-    }
+    const runCwd = resolveRunCwd(spawnOpts)
+    const shell = needsShellWrapper(binPath)
 
     const child = spawn(binPath, args, {
       cwd: runCwd,
       stdio: ['pipe', 'pipe', 'pipe'],
       windowsHide: true,
+      shell,
       // BUG-33 (M0): the child leads its own process group (POSIX) so the
-      // timeout reaps grandchildren too; on win32 the plain kill stays until
-      // the M28 CI matrix owns a job-tree strategy.
+      // timeout reaps grandchildren too.
       detached: process.platform !== 'win32',
     })
     const killTree = (): void => {
       try {
-        if (child.pid !== undefined && process.platform !== 'win32') {
+        if (child.pid === undefined) return
+        if (process.platform !== 'win32') {
           process.kill(-child.pid, 'SIGKILL')
         } else {
-          child.kill('SIGKILL')
+          // M57: the Windows job-tree strategy — `taskkill /T /F` reaps the
+          // whole child tree through the OS (fire-and-forget; the timeout
+          // finish() below still runs).
+          spawn('taskkill', windowsTreeKillArgs(child.pid), { windowsHide: true })
         }
       } catch {
         // PAT-04 (M5): an already-exited child makes the kill a no-op; the
@@ -652,25 +790,29 @@ function runProcessWithStdin(
     })
     child.on('error', () => {
       clearTimeout(timer)
-      cleanupCwd(runCwd)
+      cleanupCwd(runCwd, spawnOpts)
       finish({ kind: 'spawn_error', stdout: '', stderr: '' })
     })
     child.on('close', (code) => {
       clearTimeout(timer)
-      cleanupCwd(runCwd)
+      cleanupCwd(runCwd, spawnOpts)
       const stdout = Buffer.concat(outChunks).toString('utf8')
       const stderr = Buffer.concat(errChunks).toString('utf8')
       if ((code === 0 || (allowNonZeroWithStdout && code === 1)) && stdout.trim().length > 0) {
         finish({ kind: 'formatted', stdout, stderr })
       } else if (code === 0) {
         finish({ kind: 'formatted', stdout: stdinText, stderr })
-      } else if (typeof code === 'number' && code > 1 && isUsageError(stderr)) {
-        // BUG-11 (M0): a tool rejecting its own flags (rustfmt --edition on
-        // an old toolchain) is unavailable, never a syntax error in the
-        // user's code.
-        finish({ kind: 'unavailable', stdout, stderr })
       } else {
-        finish({ kind: 'syntax_error', stdout, stderr })
+        // M57: the per-tool exit taxonomy decides — a tool rejecting its
+        // own arguments (BUG-11, now regardless of the exit code) and a
+        // crashed tool (signal exit / 128+n) both move the chain on instead
+        // of blaming the user's code.
+        const exitClass = classifyExit(speclessTool(binPath), code, stderr)
+        if (exitClass === 'usage-error' || exitClass === 'crash') {
+          finish({ kind: exitClass === 'crash' ? 'crash' : 'unavailable', stdout, stderr })
+        } else {
+          finish({ kind: 'syntax_error', stdout, stderr })
+        }
       }
     })
 
@@ -679,8 +821,15 @@ function runProcessWithStdin(
   })
 }
 
-function cleanupCwd(cwd: string | undefined): void {
+/** The engine name of a resolved binary path (for diagnostics). */
+function speclessTool(binPath: string): string {
+  return path.basename(binPath)
+}
+
+function cleanupCwd(cwd: string | undefined, spawnOpts?: FormatRunOptions): void {
   if (!cwd) return
+  // The workspace root is owned by the caller — never deleted.
+  if (spawnOpts?.spawnPolicy === 'workspace-root' && cwd === spawnOpts.workspaceRoot) return
   try {
     fs.rmSync(cwd, { recursive: true, force: true })
   } catch {
@@ -691,9 +840,10 @@ function cleanupCwd(cwd: string | undefined): void {
 
 /**
  * SEC-16: `filenameHint` is passed as argv, so it must never look like an
- * option flag and is restricted to plain path characters.
+ * option flag and is restricted to plain path characters (M57: "reject
+ * unsafe filename hints" — exported for the service layer's cache key).
  */
-function safeFilenameHint(filenameHint: string | undefined, ext: string): string {
+export function safeFilenameHint(filenameHint: string | undefined, ext: string): string {
   const base = filenameHint ? path.basename(filenameHint) : ''
   if (!base || base.startsWith('-') || !/^[A-Za-z0-9._-]+$/.test(base)) {
     return 'snippet.' + ext
@@ -701,11 +851,77 @@ function safeFilenameHint(filenameHint: string | undefined, ext: string): string
   return base
 }
 
+/**
+ * M57: capture the tool version once per binary (`--version`, cached for
+ * the process lifetime). It is the cache-key ingredient
+ * `sha256(lang|code|tool-version|config-hash)` and the diagnostic
+ * "capture of version" field; a failed capture answers `unknown` and
+ * never breaks formatting.
+ */
+export async function captureToolVersion(binPath: string): Promise<string> {
+  const cached = toolVersionCache.get(binPath)
+  if (cached !== undefined) return cached
+  const version = await new Promise<string>((resolve) => {
+    let settled = false
+    const done = (value: string) => {
+      if (!settled) {
+        settled = true
+        resolve(value)
+      }
+    }
+    const timer = setTimeout(() => done('unknown'), 1500)
+    try {
+      const child = spawn(binPath, ['--version'], {
+        stdio: ['ignore', 'pipe', 'pipe'],
+        windowsHide: true,
+        shell: needsShellWrapper(binPath),
+      })
+      let out = ''
+      child.stdout.on('data', (chunk: Buffer) => {
+        out += chunk.toString('utf8')
+      })
+      child.on('error', () => {
+        clearTimeout(timer)
+        done('unknown')
+      })
+      child.on('close', () => {
+        clearTimeout(timer)
+        const first = stripAnsi(out).split(/\r?\n/).find(Boolean)?.trim()
+        done(first && first.length > 0 && first.length < 120 ? first : 'unknown')
+      })
+    } catch {
+      clearTimeout(timer)
+      done('unknown')
+    }
+  })
+  toolVersionCache.set(binPath, version)
+  return version
+}
+
+/**
+ * The first candidate of the chain whose binary actually exists — the
+ * service uses it for the cache key (tool version + config hash) without
+ * spawning a format run.
+ */
+export async function resolveFirstAvailable(
+  ext: string,
+  mode?: 'format' | 'fix'
+): Promise<{ spec: FormatterSpec; binPath: string; version: string } | null> {
+  for (const spec of getCandidateSpecs(ext, mode)) {
+    const binPath = await resolveBinary(spec.binName)
+    if (!binPath) continue
+    const version = await captureToolVersion(binPath)
+    return { spec, binPath, version }
+  }
+  return null
+}
+
 export async function formatCodeWithNativeTool(
   code: string,
   langOrExt: string,
   filenameHint?: string,
-  deadlineMs = 8_500
+  deadlineMs = 8_500,
+  runOpts?: FormatRunOptions
 ): Promise<FormatResult> {
   if (!code.trim()) {
     return {
@@ -719,7 +935,7 @@ export async function formatCodeWithNativeTool(
   const ext = resolveTargetExtension(langOrExt, filenameHint)
   const safeName = safeFilenameHint(filenameHint, ext)
 
-  const specs = getCandidateSpecs(ext)
+  const specs = getCandidateSpecs(ext, runOpts?.mode)
   let sawTimeout = false
   let firstSyntaxError: { engine: string; diagnostics: FormatDiagnostic[] } | null = null
   // BUG-33 (M0): the chain runs under one global deadline (the extension
@@ -740,7 +956,8 @@ export async function formatCodeWithNativeTool(
       spec.args(safeName),
       code,
       Math.min(8000, remaining),
-      Boolean(spec.allowNonZeroWithStdout)
+      Boolean(spec.allowNonZeroWithStdout),
+      runOpts
     )
     if (outcome.kind === 'formatted' && outcome.stdout.trim().length > 0) {
       return {
@@ -754,7 +971,14 @@ export async function formatCodeWithNativeTool(
       sawTimeout = true
       continue
     }
-    if (outcome.kind === 'unavailable') {
+    if (
+      outcome.kind === 'unavailable' ||
+      outcome.kind === 'crash' ||
+      outcome.kind === 'spawn_error'
+    ) {
+      // M57: a crashed tool (signal exit) is a broken installation, never a
+      // property of the user's code — the chain moves on like for a
+      // missing/usage-broken tool.
       continue
     }
     if (outcome.kind === 'syntax_error' && !firstSyntaxError) {
