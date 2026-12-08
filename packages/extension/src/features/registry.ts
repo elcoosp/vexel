@@ -112,6 +112,18 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       lazyChunk(ctx, import('./prompt-history-panel.ts'), (m) => m.initPromptHistory(ctx)),
   },
   {
+    // M108: the opt-in local thread library — capture on demand from the
+    // panel plus the streaming→complete auto-capture edge over the M10 hub,
+    // and the Alt+Shift+L panel. The kill switch IS the opt-in
+    // (`library.enabled`, default off): a disabled library disposes the
+    // capture listeners live and the background refuses the wire.
+    when: aiModeOnly,
+    id: 'thread-library',
+    killSwitchPath: 'library.enabled',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./thread-library-panel.ts'), (m) => m.initThreadLibrary(ctx)),
+  },
+  {
     // M48: rich intake — drop zone with type routing, folder drops through
     // the M43 planner, clipboard image normalization and the region
     // screenshot. The composer must exist, so AI-Mode only.
