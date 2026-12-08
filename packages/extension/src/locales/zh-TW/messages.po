@@ -33,6 +33,12 @@ msgstr "{0} 個附件，{1} 個 token"
 msgid "{0} features degraded"
 msgstr "{0} 個功能已降級"
 
+#. placeholder {0}: files.length
+#: src/features/multi-file.ts:126
+msgid "{0} files"
+msgstr "{0} 個檔案"
+
+
 #. placeholder {0}: parts.installs
 #: src/features/palette/view-rows.ts:57
 msgid "{0} installs"
@@ -183,7 +189,7 @@ msgstr "✓ 技能「{0}」已信任並啟用"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 技能 “{removedName}” 已移除！"
 
-#: src/features/code-save.ts:747
+#: src/features/code-save.ts:770
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "請先新增檔案副檔名（例如 .{suggestedExt}）"
 
@@ -207,23 +213,45 @@ msgstr "一切正常"
 msgid "Already up to date."
 msgstr "已是最新版本。"
 
-#: src/features/apply-patch.ts:219
-#: src/features/apply-patch.ts:235
-#: src/features/apply-patch.ts:242
+#. placeholder {0}: outcome.committed.length
+#: src/features/multi-file.ts:422
+msgid "Applied {0} files"
+msgstr "已套用 {0} 個檔案"
+
+
+#: src/features/apply-patch.ts:223
+#: src/features/apply-patch.ts:247
+#: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "套用"
+
+#: src/features/multi-file.ts:301
+msgid "Apply all"
+msgstr "全部套用"
+
+
+#. placeholder {0}: plan.refusals.map((r) => r.relPath).join(', ')
+#: src/features/multi-file.ts:393
+msgid "Apply all blocked by policy: {0}"
+msgstr "原則已封鎖全部套用：{0}"
+
+
+#: src/features/multi-file.ts:302
+msgid "Apply every file of this answer as one atomic batch"
+msgstr "將此回答的所有檔案作為一個原子批次套用"
+
 
 #: src/options.ts:536
 msgid "Apply import"
 msgstr "套用匯入"
 
-#: src/features/code-save.ts:664
-#: src/features/code-save.ts:720
-#: src/features/code-save.ts:729
+#: src/features/code-save.ts:686
+#: src/features/code-save.ts:742
+#: src/features/code-save.ts:752
 msgid "Apply merged"
 msgstr "套用合併"
 
-#: src/features/code-save.ts:463
+#: src/features/code-save.ts:466
 msgid "Apply patch"
 msgstr "套用補丁"
 
@@ -231,7 +259,13 @@ msgstr "套用補丁"
 msgid "Apply update"
 msgstr "套用更新"
 
-#: src/features/apply-patch.ts:229
+#. placeholder {0}: plan.writes.length
+#: src/features/multi-file.ts:400
+msgid "Applying {0} files…"
+msgstr "正在套用 {0} 個檔案…"
+
+
+#: src/features/apply-patch.ts:233
 msgid "Applying..."
 msgstr "套用中…"
 
@@ -338,6 +372,18 @@ msgstr "返回"
 msgid "Back to skills"
 msgstr "返回技能"
 
+#. placeholder {0}: outcome.failed.relPath
+#. placeholder {1}: outcome.undone.length
+#: src/features/multi-file.ts:408
+msgid "Batch failed at {0} — rolled back {1} files"
+msgstr "批次在 {0} 處失敗 — 已復原 {1} 個檔案"
+
+
+#: src/features/multi-file.ts:434
+msgid "Batch undone"
+msgstr "批次已復原"
+
+
 #: src/features/intake-drop.ts:736
 msgid "Blur"
 msgstr "模糊"
@@ -443,7 +489,7 @@ msgstr "已快取的最近一次對話（{0} 輪）"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "已快取的最近一次對話（{0} 輪）• 閱讀中"
 
-#: src/features/code-save.ts:271
+#: src/features/code-save.ts:274
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
@@ -692,13 +738,19 @@ msgstr "無法載入技能內容"
 msgid "Debug logging"
 msgstr "偵錯日誌"
 
-#: src/features/apply-patch.ts:287
+#: src/features/apply-patch.ts:299
 msgid "Delete/rename operations are preview-only here — the bridge patch pipeline applies them."
 msgstr "刪除/重新命名在此僅供預覽——由橋接補丁管線執行。"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "設計務實、可擴展的系統架構，明確技術權衡與資料流向。"
+
+#. placeholder {0}: file.relPath
+#: src/features/multi-file.ts:264
+msgid "Diff preview: {0}"
+msgstr "差異預覽：{0}"
+
 
 #: src/options.ts:585
 msgid "Doctor"
@@ -711,6 +763,16 @@ msgstr "下載修復除錯包（中繼資料 + 程式碼）"
 #: src/features/code-repair.ts:1099
 #~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
 #~ msgstr "下載修復除錯包（中繼資料 + 修復前後 HTML）"
+
+#: src/features/multi-file.ts:317
+msgid "Download the files of this answer as one zip archive"
+msgstr "將此回答的檔案下載為一個 zip 壓縮包"
+
+
+#: src/features/multi-file.ts:316
+msgid "Download zip"
+msgstr "下載 zip"
+
 
 #: src/features/intake-drop.ts:833
 msgid "Drag a selection on the screenshot first"
@@ -732,6 +794,11 @@ msgstr "拖放檔案、資料夾或圖片即可附加"
 #: src/features/intake-drop.ts:483
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "拖放計畫：附加 {acceptedCount} 項，跳過 {0} 項 · {tokens} / {budget} token"
+
+#: src/features/multi-file.ts:216
+msgid "Duplicate target"
+msgstr "重複目標"
+
 
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
@@ -767,8 +834,8 @@ msgstr "匯出設定"
 #~ msgid "Exported"
 #~ msgstr "已匯出"
 
-#: src/features/code-save.ts:601
-#: src/features/code-save.ts:789
+#: src/features/code-save.ts:623
+#: src/features/code-save.ts:812
 msgid "Failed to write file"
 msgstr "寫入檔案失敗"
 
@@ -798,7 +865,7 @@ msgstr "正在擷取 {name}（{repo}）…"
 msgid "file"
 msgstr "檔案"
 
-#: src/features/code-save.ts:536
+#: src/features/code-save.ts:558
 msgid "File exists — review the diff, then overwrite:"
 msgstr "檔案已存在 — 請核對差異後再覆蓋："
 
@@ -833,7 +900,7 @@ msgstr "首次使用引導"
 msgid "Fix"
 msgstr "修復"
 
-#: src/features/code-save.ts:352
+#: src/features/code-save.ts:355
 msgid "Folder"
 msgstr "資料夾"
 
@@ -852,7 +919,7 @@ msgstr "未連接資料夾 — 請從彈出視窗或面板選擇"
 msgid "Folder permission lost"
 msgstr "資料夾權限已遺失"
 
-#: src/features/code-save.ts:257
+#: src/features/code-save.ts:260
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -966,7 +1033,7 @@ msgstr "跳轉到行"
 msgid "Keep"
 msgstr "保留"
 
-#: src/features/code-save.ts:570
+#: src/features/code-save.ts:592
 msgid "Keep current file"
 msgstr "保留目前檔案"
 
@@ -1037,23 +1104,23 @@ msgstr "本機資料夾已連接"
 msgid "Local Folder Connected"
 msgstr "已連接本機資料夾"
 
-#: src/features/code-save.ts:648
+#: src/features/code-save.ts:670
 msgid "Merge"
 msgstr "合併"
 
-#: src/features/code-save.ts:731
+#: src/features/code-save.ts:754
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "合併失敗——磁碟上的檔案已變更，請重新開啟並檢查"
 
-#: src/features/code-save.ts:665
+#: src/features/code-save.ts:687
 msgid "Merge preview ready"
 msgstr "合併預覽已就緒"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:711
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "已合併到 {relPath}（{mergedBytes} B）"
 
-#: src/features/code-save.ts:659
+#: src/features/code-save.ts:681
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "合併版本（磁碟上的編輯 + 此程式碼區塊）："
 
@@ -1075,6 +1142,11 @@ msgstr "下移選取"
 msgid "Move the selection up"
 msgstr "上移選取"
 
+#: src/features/multi-file.ts:123
+msgid "Multi-file answer"
+msgstr "多檔案回答"
+
+
 #: src/features/palette/view.ts:163
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "導航：方向鍵 | 插入：Enter | 上層目錄：左方向鍵"
@@ -1087,11 +1159,16 @@ msgstr "導覽：方向鍵 | 選取：空格 | 附加：Enter | 打包：Shift+E
 msgid "Never for this file"
 msgstr "此檔案不再提醒"
 
-#: src/features/code-save.ts:432
+#: src/features/multi-file.ts:170
+msgid "New"
+msgstr "新建"
+
+
+#: src/features/code-save.ts:435
 msgid "new folder"
 msgstr "新增資料夾"
 
-#: src/features/code-save.ts:434
+#: src/features/code-save.ts:437
 msgid "New folder on save"
 msgstr "儲存時新增資料夾"
 
@@ -1151,6 +1228,11 @@ msgstr "尚未驗證"
 msgid "Nothing attached yet."
 msgstr "還沒有附加任何內容。"
 
+#: src/features/multi-file.ts:460
+msgid "Nothing safe to archive — every path was refused"
+msgstr "沒有可安全封存的內容 — 所有路徑均被拒絕"
+
+
 #: src/options.ts:55
 msgid "Notification history"
 msgstr "通知記錄"
@@ -1202,10 +1284,11 @@ msgstr "開啟 Vexel 彈出視窗以配對橋接"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "最佳化慢 SQL 查詢、複合索引與執行計畫。"
 
-#: src/features/code-save.ts:352
-#: src/features/code-save.ts:565
-#: src/features/code-save.ts:588
-#: src/features/code-save.ts:600
+#: src/features/code-save.ts:355
+#: src/features/code-save.ts:587
+#: src/features/code-save.ts:610
+#: src/features/code-save.ts:622
+#: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "覆蓋"
 
@@ -1275,9 +1358,9 @@ msgstr "文字已恢復到輸入框"
 msgid "Pasted inline — attachment removed"
 msgstr "已內聯貼上 — 附件已移除"
 
-#: src/features/apply-patch.ts:142
-#: src/features/apply-patch.ts:147
-#: src/features/apply-patch.ts:236
+#: src/features/apply-patch.ts:146
+#: src/features/apply-patch.ts:151
+#: src/features/apply-patch.ts:248
 msgid "Patch failed: {relPath}"
 msgstr "補丁失敗：{relPath}"
 
@@ -1289,12 +1372,12 @@ msgstr "補丁失敗：{relPath}"
 msgid "Patch hunks"
 msgstr "補丁塊"
 
-#: src/features/code-save.ts:471
+#: src/features/code-save.ts:474
 msgid "Patch hunks ready for review"
 msgstr "補丁塊已就緒，可檢查"
 
 #. placeholder {0}: result.path
-#: src/features/apply-patch.ts:246
+#: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "已修補 {0}"
 
@@ -1314,6 +1397,11 @@ msgstr "已釘選"
 #: src/options.ts:247
 msgid "Pinned by policy"
 msgstr "由原則鎖定"
+
+#: src/features/multi-file.ts:218
+msgid "Policy refuses"
+msgstr "原則拒絕"
+
 
 #: src/features/secrets-dialog.ts:100
 msgid "Possible secrets detected"
@@ -1358,6 +1446,11 @@ msgstr "已隔離 — 選取以審查"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "已隔離 — 在你審查之前，此技能不會注入到提示詞中。"
 
+#: src/features/multi-file.ts:332
+msgid "Reading disk state…"
+msgstr "正在讀取磁碟狀態…"
+
+
 #: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "已重組並通過 {engineLabel} 驗證（{durationMs} ms）"
@@ -1371,7 +1464,7 @@ msgstr "已從拆分程式碼區塊重組（無可用原生語法檢查）"
 msgid "Recent files cache"
 msgstr "最近檔案快取"
 
-#: src/features/code-save.ts:485
+#: src/features/code-save.ts:507
 msgid "Recent:"
 msgstr "最近："
 
@@ -1477,12 +1570,12 @@ msgstr "遵循忽略規則"
 msgid "Retry"
 msgstr "重試"
 
-#: src/features/code-save.ts:699
-#: src/features/code-save.ts:819
+#: src/features/code-save.ts:721
+#: src/features/code-save.ts:842
 msgid "Reverted {relPath}"
 msgstr "已還原 {relPath}"
 
-#: src/features/code-save.ts:464
+#: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
 msgstr "逐塊檢查並套用此補丁"
 
@@ -1507,13 +1600,13 @@ msgstr "執行連線與儲存檢查 — 發現的每個問題都附帶修復方�
 msgid "Sandbox composer — try a slash skill here"
 msgstr "沙盒輸入框 — 在此嘗試斜線技能"
 
-#: src/features/code-save.ts:267
-#: src/features/code-save.ts:767
-#: src/features/code-save.ts:784
+#: src/features/code-save.ts:270
+#: src/features/code-save.ts:790
+#: src/features/code-save.ts:807
 msgid "Save"
 msgstr "儲存"
 
-#: src/features/code-save.ts:149
+#: src/features/code-save.ts:150
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "透過 Vexel Bridge 將程式碼區塊儲存到本機檔案"
 
@@ -1524,14 +1617,14 @@ msgstr "程式碼儲存為檔案"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
-#: src/features/apply-patch.ts:137
-#: src/features/code-save.ts:590
-#: src/features/code-save.ts:722
-#: src/features/code-save.ts:769
+#: src/features/apply-patch.ts:141
+#: src/features/code-save.ts:612
+#: src/features/code-save.ts:745
+#: src/features/code-save.ts:792
 msgid "Save denied by the workspace policy: {0}"
 msgstr "儲存被工作區原則拒絕：{0}"
 
-#: src/features/code-save.ts:155
+#: src/features/code-save.ts:156
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "儲存到檔案"
@@ -1546,12 +1639,12 @@ msgstr "已儲存"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:582
-#: src/features/code-save.ts:810
+#: src/features/code-save.ts:604
+#: src/features/code-save.ts:833
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "已儲存 {relPath}（{remoteBytes} B）"
 
-#: src/features/code-save.ts:521
+#: src/features/code-save.ts:543
 msgid "Saved ✓"
 msgstr "已儲存 ✓"
 
@@ -1560,15 +1653,15 @@ msgstr "已儲存 ✓"
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:609
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:631
+#: src/features/code-save.ts:821
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "已儲存到本機：{relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:575
-#: src/features/code-save.ts:669
-#: src/features/code-save.ts:753
-#: src/features/code-save.ts:755
+#: src/features/code-save.ts:597
+#: src/features/code-save.ts:691
+#: src/features/code-save.ts:776
+#: src/features/code-save.ts:778
 msgid "Saving..."
 msgstr "正在儲存..."
 
@@ -1709,6 +1802,13 @@ msgstr "跳過"
 msgid "Skip turn navigation"
 msgstr "跳過回合導航"
 
+#. placeholder {0}: zip.refused.length
+#. placeholder {1}: zip.refused .map((r) => r.relPath) .join(', ')
+#: src/features/multi-file.ts:465
+msgid "Skipped {0} unsafe path(s): {1}"
+msgstr "已跳過 {0} 個不安全路徑：{1}"
+
+
 #: src/features/paste-chip.ts:173
 msgid "Smart paste attachment"
 msgstr "智慧貼上附件"
@@ -1752,6 +1852,11 @@ msgstr "儲存不可用 — 未清除任何內容"
 #: src/doctor/surface.ts:134
 msgid "Storage usage healthy"
 msgstr "儲存使用量正常"
+
+#: src/features/multi-file.ts:217
+msgid "Suspicious path"
+msgstr "可疑路徑"
+
 
 #: src/features/palette/view-rows.ts:264
 msgid "Switch folder"
@@ -1863,16 +1968,26 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "無法讀取 {failedPath}"
 
-#: src/features/code-save.ts:694
-#: src/features/code-save.ts:815
+#: src/features/code-save.ts:716
+#: src/features/code-save.ts:838
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "復原"
 
-#: src/features/code-save.ts:703
-#: src/features/code-save.ts:823
+#: src/features/multi-file.ts:428
+msgid "Undo all"
+msgstr "全部復原"
+
+
+#: src/features/code-save.ts:725
+#: src/features/code-save.ts:846
 msgid "Undo failed"
 msgstr "還原失敗"
+
+#: src/features/multi-file.ts:435
+msgid "Undo failed for some files"
+msgstr "部分檔案復原失敗"
+
 
 #: src/features/palette/view-rows.ts:83
 msgid "Uninstall skill"
@@ -1953,3 +2068,14 @@ msgstr "配對碼錯誤 — 請檢查橋接視窗"
 #: src/popup.ts:244
 msgid "Zero-Server Mode Ready"
 msgstr "無伺服器模式已就緒"
+
+#. placeholder {0}: zip.entries.length
+#: src/features/multi-file.ts:480
+msgid "Zip downloaded ({0} files)"
+msgstr "zip 已下載（{0} 個檔案）"
+
+
+#. placeholder {0}: findingsSummary(findings)
+#: src/features/multi-file.ts:454
+msgid "Zip may contain secrets: {0}"
+msgstr "zip 可能包含機密資訊：{0}"
