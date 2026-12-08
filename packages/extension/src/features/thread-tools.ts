@@ -1,4 +1,5 @@
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
+import { buildResponseModel } from '../adapters/response-model.ts'
 import type { FeatureContext } from './host'
 import type { NotifyFn } from './notify'
 import { t } from '@lingui/core/macro'
@@ -8,6 +9,8 @@ import { maxBacktickRun } from '@vexel/core'
 import { getSettingsSnapshot } from '../settings/store'
 import { decideOutboundScan, findingsSummary } from './secrets-scan'
 import { initThreadRail } from './thread-rail'
+import { getActiveTurnIndex, turnTextAt } from './turn-index'
+import type { ExportTurn } from './export/render'
 
 interface ThreadTurn {
   index: number
@@ -388,6 +391,49 @@ export function extractLastExchangeMarkdown(): LastExchangeSnapshot | null {
       answerMarkdown,
       turnCount: turns.length,
     }
+  })
+}
+
+/**
+ * M61 (milestones/M61.md) — the export dialog's turn source: the full
+ * thread as `ExportTurn`s, detached (pruned) turns riding the M59 index so
+ * "100% of turns navigable regardless of virtualization" holds for the
+ * export listing too. Live turns go through the adapter layer's
+ * `buildResponseModel` (the M49 block walk — no site knowledge below that
+ * seam); the BUG-09 restore/re-prune handshake wraps the whole walk so a
+ * pruned thread still exports completely.
+ */
+export function collectExportTurns(): ExportTurn[] {
+  return withTurnsRestored(() => {
+    const roots = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
+    const index = getActiveTurnIndex()
+    return roots.map((root, ordinal) => {
+      if (root.dataset.vexelPruned === '1') {
+        const text = turnTextAt(index, ordinal) ?? ''
+        return {
+          ordinal,
+          prompt: null,
+          blocks: text ? [{ kind: 'text', provenance: 'reconstructed' as const, text }] : [],
+          attachments: [],
+          complete: false,
+        }
+      }
+      const user = root.querySelector<HTMLElement>(A.userPromptPrimary)
+      const answer = root.querySelector<HTMLElement>(A.answerBody)
+      const model = buildResponseModel({
+        root,
+        user,
+        answer,
+        complete: root.dataset.complete !== 'false',
+      })
+      return {
+        ordinal,
+        prompt: model.userText,
+        blocks: model.blocks,
+        attachments: extractUserAttachments(root),
+        complete: model.complete,
+      }
+    })
   })
 }
 
