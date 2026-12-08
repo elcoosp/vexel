@@ -59,6 +59,11 @@ export const STORAGE_KEYS = {
   // AES-GCM through the offscreen vault); plaintext threads exist only in
   // memory and on the rpc wire (the M20/M94 cache discipline).
   threadLibrary: 'vexel:thread-library:v1',
+  // M106: the local embedding vectors for library threads — ONE sealed
+  // envelope ({iv, ct}, AES-GCM through the offscreen vault). Vectors are
+  // DERIVED user content, so they follow the same at-rest discipline as the
+  // threads they summarize (int8-quantized, 512 B per thread).
+  embeddings: 'vexel:embeddings:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -82,6 +87,10 @@ export const NAMESPACE_BUDGETS = {
   // turns; the retention table keeps the realistic store small, the budget
   // refuses pathological ones instead of silently evicting user data).
   library: 16 * 1024 * 1024,
+  // M106: the sealed embeddings envelope (≤ 500 threads × 512 int8 bytes ≈
+  // 256 KB of vectors; the budget refuses pathological stores — the vectors
+  // are rebuildable, but they are derived user content, not a cache).
+  embeddings: 4 * 1024 * 1024,
   session: 128 * 1024,
 } as const
 
@@ -333,6 +342,32 @@ export const THREAD_LIBRARY_STORE_DEF: StoreDef<ThreadLibraryEnvelopeV1> = {
   maxBytes: NAMESPACE_BUDGETS.library,
 }
 
+/** M106: the at-rest shape — ONE sealed envelope, no plaintext at rest. */
+export interface EmbeddingsEnvelopeV1 {
+  enc: { iv: string; ct: string }
+  updatedAt: number
+}
+
+const isEmbeddingsEnvelope = (raw: unknown): raw is EmbeddingsEnvelopeV1 =>
+  isRecord(raw) &&
+  isRecord(raw.enc) &&
+  typeof raw.enc.iv === 'string' &&
+  typeof raw.enc.ct === 'string' &&
+  typeof raw.updatedAt === 'number'
+
+export const EMBEDDINGS_STORE_DEF: StoreDef<EmbeddingsEnvelopeV1> = {
+  key: STORAGE_KEYS.embeddings,
+  version: 1,
+  validate: isEmbeddingsEnvelope,
+  // An absent envelope is the store's empty state (iv/ct '' = no vectors
+  // yet); a raw non-envelope value can only be corruption and is dropped —
+  // the plaintext-vectors shape was never stored at any version (the
+  // M20/M94/M108 sealed-envelope discipline).
+  migrations: { 0: () => ({ enc: { iv: '', ct: '' }, updatedAt: 0 }) },
+  fallback: { enc: { iv: '', ct: '' }, updatedAt: 0 },
+  maxBytes: NAMESPACE_BUDGETS.embeddings,
+}
+
 export const SESSION_STORE_DEF: StoreDef<Record<string, unknown>> = {
   key: STORAGE_KEYS.session,
   version: 1,
@@ -435,6 +470,10 @@ export interface VexelStores {
   library: {
     threads: VersionedStore<ThreadLibraryEnvelopeV1>
   }
+  /** `local` area — the M106 local embedding vectors (sealed envelope at rest). */
+  embeddings: {
+    vectors: VersionedStore<EmbeddingsEnvelopeV1>
+  }
   /** `local` area — the M105 AI model manager's metadata records. */
   ai: {
     models: VersionedStore<Record<string, AiModelRecordV1>>
@@ -503,6 +542,10 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     library: {
       /** M108: the opt-in local thread library (sealed envelope at rest). */
       threads: defineStore(THREAD_LIBRARY_STORE_DEF, { area: local, ...ports }),
+    },
+    embeddings: {
+      /** M106: the local embedding vectors (sealed envelope at rest). */
+      vectors: defineStore(EMBEDDINGS_STORE_DEF, { area: local, ...ports }),
     },
     ai: {
       /** M105: the AI model manager's metadata records. */
