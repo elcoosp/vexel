@@ -16,6 +16,10 @@ node examples/protocol-rpc.mts
 - `patch-apply.mts` — the M55 patch engine: parse the three styles, fuzzy
   hunk apply with confidence, per-hunk review, the `.rej` report,
   reverse-apply, and the M17 policy routing.
+- `multi-file.mts` — the M56 multi-file seam: detection and grouping of one
+  answer's files (inferred paths + headers), the duplicate-target warning,
+  the tree skeleton, the atomic batch gate with a crash-injected rollback
+  over an in-memory executor, and the zip export matching the inferred tree.
 - `core-pack.mts` — pack a fixture folder with the same planner the bridge
   `/pack-folder` endpoint and the zero-server FS-Access path use, plus
   collision-safe `fence` and SKILL.md `parseFrontmatter`.
@@ -23,6 +27,11 @@ node examples/protocol-rpc.mts
   payload, and dispatch it through the typed background router with sender
   verification, exactly as `background.ts` does in the extension.
 
+- `formatter-service.mts` — the M57 formatter service over a fake formatter
+  binary: the exit taxonomy (usage-error vs syntax-error vs crash), 12
+  concurrent requests through the concurrency-2 queue with real
+  process-concurrency log evidence, and the streaming replay answered from
+  the content-hash LRU.
 - `bridge-security.mts` — boot the M0.1-hardened bridge on a random port and
   walk its security gate: unauthenticated `/health`, credential-enforced
   routes (401), Host allowlist (421), origin pinning (403), symlink
