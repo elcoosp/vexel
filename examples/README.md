@@ -187,3 +187,13 @@ node examples/protocol-rpc.mts
 - `repair-verify.mts` — M51: the validity oracle (verdicts per language, the flag-disagreement `reasons` seam), the accuracy corpus (provenance + the head/spill/payload → expected input contract) and the accuracy metric replay (per-language breakdown, FP = 0, documented input-side divergences).
 - `repair-v2.mts` — M50: the pure repair stage pipeline over a synthetic truncated card — the detect early-bail rule, the reconstructed vs authoritative `Assembler` seam (sibling absorption vs payload full code), the differential agreement check, the validate verdict, and the content-hash signature + max-3 re-scan loop guard. The DOM walker and the transactional renderer stay in the extension.
 - `response-model.mts` — M49: the ResponseModel over the real fixture corpus — the documented `TgQPHd|||` data carrier read from `code-payload.html`, the ordered block builder (heading/text/list/table/citation/code with provenance), the payload-removed mutation fallback and the corpus-wide coverage numbers ADR 0030 records.
+- `thread-rail.mts` — the M60 thread model: the outline (prompts, H2/H3,
+  code blocks with filenames) built from the response-model turn shape and
+  the M59 index shape for detached turns, the stable IDs, the 100%-of-turns
+  contract, the search-within-rail filter and the keyboard navigation
+  decision table — the pure seams the shadow-DOM rail renders.
+- `export-v2.mts` — the M61 export builders: turn selection (100% of the
+  selected turns), Markdown front matter with stable heading levels, the
+  offline HTML contract (embedded CSS + print stylesheet + highlight seam),
+  the versioned-JSON round-trip through the fail-closed re-import parser,
+  and the streamed 1000-turn chunking.
