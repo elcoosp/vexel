@@ -28,6 +28,8 @@
 | [0033](0033-companion-native-messaging.md) | Companion transport: Native Messaging first, loopback HTTP+HMAC fallback (M65) | Accepted |
 | [0034](0034-ai-capability-layer.md) | On-device AI capability layer: typed detection, consent-gated downloads, no-remote-code fallback (M105) | Accepted |
 | [0035](0035-thread-library-schema.md) | Thread library: schema v1 over the M61 export turns, one sealed envelope, structural dedupe (M108) | Accepted |
+| [0036](0036-local-embeddings.md) | Local embeddings: bundled hashing engine, one sealed vector envelope, store-derived re-embed progress (M106) | Accepted |
+| [0037](0037-library-search.md) | Library search: runtime inverted index, reciprocal-rank fusion, the honest semantic tier (M109) | Accepted |
 
 ## How to add an ADR
 
