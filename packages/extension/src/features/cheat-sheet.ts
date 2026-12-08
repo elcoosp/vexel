@@ -25,6 +25,10 @@ const COMMAND_MESSAGE_TYPE = 'cheat-sheet-toggle'
 
 const DESCRIPTIONS: Record<string, () => string> = {
   'thread.scrollLastPrompt': () => t`Scroll to your last prompt`,
+  'thread.nextPrompt': () => t`Jump to the next prompt`,
+  'thread.prevPrompt': () => t`Jump to the previous prompt`,
+  'thread.nextCodeBlock': () => t`Jump to the next code block`,
+  'thread.prevCodeBlock': () => t`Jump to the previous code block`,
   'notify.history': () => t`Open the notification history drawer`,
   'help.cheatSheet': () => t`Show this cheat sheet`,
   'palette.close': () => t`Close the palette`,
