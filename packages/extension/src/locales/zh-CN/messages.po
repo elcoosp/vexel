@@ -42,12 +42,17 @@ msgid "{0} attachments, {1} tokens"
 msgstr "{0} 个附件，{1} 个 token"
 
 #. placeholder {0}: String(bytes)
-#: src/features/ai-manager-panel.ts:91
+#: src/features/ai-manager-panel.ts:92
 msgid "{0} B"
 msgstr "{0} B"
 
+#. placeholder {0}: String(bytes)
+#: src/features/embeddings-manager-panel.ts:85
+msgid "{0} B of vectors"
+msgstr "{0} B 向量"
+
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/thread-library-panel.ts:560
+#: src/features/thread-library-panel.ts:758
 msgid "{0} duplicate(s) skipped"
 msgstr "跳过 {0} 个重复项"
 
@@ -67,14 +72,24 @@ msgid "{0} installs"
 msgstr "{0} 次安装"
 
 #. placeholder {0}: String(Math.round(bytes / 1024))
-#: src/features/ai-manager-panel.ts:92
+#: src/features/ai-manager-panel.ts:93
 msgid "{0} kB"
 msgstr "{0} kB"
 
+#. placeholder {0}: String(Math.round(bytes / 1024))
+#: src/features/embeddings-manager-panel.ts:86
+msgid "{0} kB of vectors"
+msgstr "{0} kB 向量"
+
 #. placeholder {0}: String((bytes / (1024 * 1024)).toFixed(1))
-#: src/features/ai-manager-panel.ts:93
+#: src/features/ai-manager-panel.ts:94
 msgid "{0} MB"
 msgstr "{0} MB"
+
+#. placeholder {0}: String((bytes / (1024 * 1024)).toFixed(1))
+#: src/features/embeddings-manager-panel.ts:87
+msgid "{0} MB of vectors"
+msgstr "{0} MB 向量"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
@@ -106,8 +121,22 @@ msgstr "已选 {1} 轮中的 {0} 轮"
 msgid "{0} possible secrets"
 msgstr "{0} 个疑似密钥"
 
+#. placeholder {0}: String(status.entries)
+#. placeholder {1}: status.model
+#: src/features/embeddings-manager-panel.ts:257
+msgid "{0} thread indexed · model {1}"
+msgstr "已索引 {0} 个会话 · 模型 {1}"
+
+#. placeholder {0}: String(status.entries)
+#. placeholder {1}: status.model
+#: src/features/embeddings-manager-panel.ts:258
+msgid "{0} threads indexed · model {1}"
+msgstr "已索引 {0} 个会话 · 模型 {1}"
+
+#. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/thread-library-panel.ts:444
+#: src/features/thread-library-panel.ts:525
+#: src/features/thread-library-panel.ts:653
 msgid "{0} turns"
 msgstr "{0} 轮"
 
@@ -237,7 +266,7 @@ msgstr "✓ 技能\"{0}\"已信任并启用"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 技能 “{removedName}” 已移除！"
 
-#: src/options.ts:867
+#: src/options.ts:876
 msgid "Active profile"
 msgstr "当前配置档案"
 
@@ -245,33 +274,33 @@ msgstr "当前配置档案"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "请先添加文件扩展名（例如 .{suggestedExt}）"
 
-#: src/features/thread-library-panel.ts:487
+#: src/features/thread-library-panel.ts:569
 msgid "Add tag to this thread"
 msgstr "为此会话添加标签"
 
-#: src/features/thread-library-panel.ts:486
+#: src/features/thread-library-panel.ts:568
 msgid "Add tag…"
 msgstr "添加标签…"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Advanced"
 msgstr "高级"
 
-#: src/features/ai-manager-panel.ts:230
+#: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
 msgstr "AI 层不可用"
 
-#: src/features/ai-manager-panel.ts:204
+#: src/features/ai-manager-panel.ts:205
 msgid "AI model manager opened"
 msgstr "AI 模型管理器已打开"
 
-#: src/features/ai-manager-panel.ts:153
-#: src/features/ai-manager-panel.ts:158
+#: src/features/ai-manager-panel.ts:154
+#: src/features/ai-manager-panel.ts:159
 msgid "AI models"
 msgstr "AI 模型"
 
 #: src/features/export-panel.ts:298
-#: src/features/thread-library-panel.ts:319
+#: src/features/thread-library-panel.ts:350
 msgid "All"
 msgstr "全部"
 
@@ -287,7 +316,7 @@ msgstr "所有功能正常"
 msgid "All systems normal"
 msgstr "一切正常"
 
-#: src/features/thread-library-panel.ts:526
+#: src/features/thread-library-panel.ts:720
 msgid "Already in the library — duplicate skipped."
 msgstr "已在库中 — 跳过重复项。"
 
@@ -319,7 +348,7 @@ msgstr "策略已阻止全部应用：{0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "将此回答的所有文件作为一个原子批次应用"
 
-#: src/options.ts:774
+#: src/options.ts:775
 msgid "Apply import"
 msgstr "应用导入"
 
@@ -346,15 +375,17 @@ msgstr "正在应用 {0} 个文件…"
 msgid "Applying..."
 msgstr "应用中…"
 
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:561
+#: src/features/thread-library-panel.ts:688
 msgid "Archive"
 msgstr "归档"
 
-#: src/features/thread-library-panel.ts:445
+#: src/features/thread-library-panel.ts:526
+#: src/features/thread-library-panel.ts:655
 msgid "archived"
 msgstr "已归档"
 
-#: src/features/thread-library-panel.ts:321
+#: src/features/thread-library-panel.ts:352
 msgid "Archived"
 msgstr "已归档"
 
@@ -405,7 +436,7 @@ msgstr "已附加文件：{fileName}"
 msgid "Attachment could not be removed"
 msgstr "无法移除附件"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Attachment manager panel"
 msgstr "附件管理面板"
 
@@ -438,7 +469,7 @@ msgstr "附件已重命名为 {next}"
 msgid "Attachments"
 msgstr "附件"
 
-#: src/options.ts:223
+#: src/options.ts:224
 msgid "Auto"
 msgstr "自动"
 
@@ -446,11 +477,11 @@ msgstr "自动"
 msgid "Auto ({code})"
 msgstr "自动 ({code})"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Auto-format repaired code"
 msgstr "自动格式化修复的代码"
 
-#: src/features/ai-manager-panel.ts:123
+#: src/features/ai-manager-panel.ts:124
 msgid "available"
 msgstr "可用"
 
@@ -484,11 +515,11 @@ msgstr "模糊"
 msgid "Box"
 msgstr "方框"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "Bridge"
 msgstr "桥接"
 
-#: src/options.ts:728
+#: src/options.ts:729
 msgid "Bridge journal purged"
 msgstr "桥接日志已清除"
 
@@ -518,7 +549,7 @@ msgstr "已与桥接配对"
 msgid "Bridge paired — signed requests enabled"
 msgstr "桥接已配对 — 已启用签名请求"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Bridge pairing"
 msgstr "桥接配对"
 
@@ -530,7 +561,7 @@ msgstr "桥接配对已过期 — 请重新配对"
 msgid "Bridge running"
 msgstr "桥接运行中"
 
-#: src/options.ts:729
+#: src/options.ts:730
 msgid "Bridge unreachable — journal kept"
 msgstr "无法连接桥接 — 已保留日志"
 
@@ -554,7 +585,7 @@ msgstr "浏览器受支持"
 msgid "Browser unsupported"
 msgstr "浏览器不受支持"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Budget warn threshold (%)"
 msgstr "预算警告阈值（%）"
 
@@ -562,24 +593,28 @@ msgstr "预算警告阈值（%）"
 msgid "Built for effortless keyboard flow"
 msgstr "专为流畅的键盘操作流而打造"
 
-#: src/features/ai-manager-panel.ts:171
+#: src/features/ai-manager-panel.ts:172
 msgid "Built-in AI"
 msgstr "内置 AI"
 
-#: src/features/ai-manager-panel.ts:253
+#: src/features/ai-manager-panel.ts:254
 msgid "Built-in model"
 msgstr "内置模型"
 
-#: src/features/ai-manager-panel.ts:255
+#: src/features/embeddings-manager-panel.ts:223
+msgid "Bundled in the extension package — no download."
+msgstr "内置于扩展程序 — 无需下载。"
+
+#: src/features/ai-manager-panel.ts:256
 msgid "Bundled local engine"
 msgstr "内置本地引擎"
 
-#: src/options.ts:74
+#: src/options.ts:75
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "在本机缓存回答"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Cached answers expire after (days)"
 msgstr "缓存答案的有效期（天）"
 
@@ -599,16 +634,16 @@ msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
-#: src/options.ts:773
-#: src/options.ts:804
+#: src/options.ts:774
+#: src/options.ts:805
 msgid "Cancel"
 msgstr "取消"
 
-#: src/features/thread-library-panel.ts:522
+#: src/features/thread-library-panel.ts:716
 msgid "Capture failed"
 msgstr "捕获失败"
 
-#: src/features/thread-library-panel.ts:291
+#: src/features/thread-library-panel.ts:318
 msgid "Capture this thread"
 msgstr "捕获当前会话"
 
@@ -616,8 +651,8 @@ msgstr "捕获当前会话"
 msgid "Captured screenshot"
 msgstr "已捕获的截图"
 
-#: src/options.ts:154
-#: src/options.ts:185
+#: src/options.ts:155
+#: src/options.ts:186
 msgid "Change"
 msgstr "更改"
 
@@ -650,17 +685,17 @@ msgstr "已将整洁对话复制到剪贴板（{kb} KB）"
 msgid "Clear"
 msgstr "清除"
 
-#: src/features/thread-library-panel.ts:309
-#: src/features/thread-library-panel.ts:584
-#: src/features/thread-library-panel.ts:590
+#: src/features/thread-library-panel.ts:336
+#: src/features/thread-library-panel.ts:782
+#: src/features/thread-library-panel.ts:788
 msgid "Clear all"
 msgstr "全部清除"
 
-#: src/options.ts:800
+#: src/options.ts:801
 msgid "Clear all Vexel data"
 msgstr "清除所有 Vexel 数据"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Clear all Vexel data?"
 msgstr "清除所有 Vexel 数据？"
 
@@ -669,7 +704,7 @@ msgstr "清除所有 Vexel 数据？"
 msgid "Clear cached threads"
 msgstr "清除已缓存的对话"
 
-#: src/options.ts:807
+#: src/options.ts:808
 msgid "Clear everything"
 msgstr "全部清除"
 
@@ -677,8 +712,12 @@ msgstr "全部清除"
 msgid "Clear search"
 msgstr "清除搜索"
 
+#: src/features/embeddings-manager-panel.ts:276
+msgid "Clear vectors"
+msgstr "清除向量"
+
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:730
+#: src/options.ts:731
 msgid "Cleared {0} storage entries"
 msgstr "已清除 {0} 个存储条目"
 
@@ -687,7 +726,7 @@ msgstr "已清除 {0} 个存储条目"
 msgid "Cleared ✓"
 msgstr "已清除 ✓"
 
-#: src/features/thread-library-panel.ts:581
+#: src/features/thread-library-panel.ts:779
 msgid "Click again to clear everything"
 msgstr "再次点击以全部清除"
 
@@ -714,13 +753,17 @@ msgstr "剪贴板写入被阻止"
 msgid "Close"
 msgstr "关闭"
 
-#: src/features/ai-manager-panel.ts:162
+#: src/features/ai-manager-panel.ts:163
 msgid "Close AI model manager"
 msgstr "关闭 AI 模型管理器"
 
 #: src/features/attachment-panel.ts:220
 msgid "Close attachments panel"
 msgstr "关闭附件面板"
+
+#: src/features/embeddings-manager-panel.ts:132
+msgid "Close embedding model manager"
+msgstr "关闭嵌入模型管理器"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -730,7 +773,7 @@ msgstr "关闭提示词历史面板"
 msgid "Close the palette"
 msgstr "关闭面板"
 
-#: src/features/thread-library-panel.ts:283
+#: src/features/thread-library-panel.ts:310
 msgid "Close thread library panel"
 msgstr "关闭会话库面板"
 
@@ -742,7 +785,11 @@ msgstr "代码块操作"
 msgid "Code blocks"
 msgstr "代码块"
 
-#: src/options.ts:69
+#: src/features/thread-library-panel.ts:373
+msgid "Code only"
+msgstr "仅代码"
+
+#: src/options.ts:70
 msgid "Code repair"
 msgstr "代码修复"
 
@@ -755,7 +802,7 @@ msgstr "折叠"
 msgid "Collapse outline"
 msgstr "折叠大纲"
 
-#: src/options.ts:79
+#: src/options.ts:80
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "命令面板"
@@ -814,11 +861,11 @@ msgstr "已连接：{0} — 你可以关闭此窗口。"
 msgid "Connected: {name} (click to switch)"
 msgstr "已连接：{name}（点击切换）"
 
-#: src/options.ts:40
+#: src/options.ts:41
 msgid "Context"
 msgstr "上下文"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Context token budget"
 msgstr "上下文 token 预算"
 
@@ -934,20 +981,21 @@ msgstr "含路径复制"
 msgid "Could not load skill content"
 msgstr "无法加载技能内容"
 
-#: src/options.ts:873
+#: src/options.ts:882
 msgid "Create from current settings"
 msgstr "从当前设置创建"
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Debug logging"
 msgstr "调试日志"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/thread-library-panel.ts:510
+#: src/features/thread-library-panel.ts:591
+#: src/features/thread-library-panel.ts:696
 msgid "Delete"
 msgstr "删除"
 
-#: src/options.ts:876
+#: src/options.ts:885
 msgid "Delete active profile"
 msgstr "删除当前配置档案"
 
@@ -972,15 +1020,20 @@ msgstr "差异"
 msgid "Diff preview: {0}"
 msgstr "差异预览：{0}"
 
-#: src/options.ts:827
+#. placeholder {0}: String(status.engine.dim)
+#: src/features/embeddings-manager-panel.ts:226
+msgid "Dimension {0} · hashed word and character features"
+msgstr "维度 {0} · 哈希词与字符特征"
+
+#: src/options.ts:828
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/ai-manager-panel.ts:293
+#: src/features/ai-manager-panel.ts:294
 msgid "Download"
 msgstr "下载"
 
-#: src/features/ai-manager-panel.ts:306
+#: src/features/ai-manager-panel.ts:307
 msgid "Download refused"
 msgstr "下载被拒绝"
 
@@ -1000,15 +1053,15 @@ msgstr "将此回答的文件下载为一个 zip 压缩包"
 msgid "Download zip"
 msgstr "下载 zip"
 
-#: src/features/ai-manager-panel.ts:125
+#: src/features/ai-manager-panel.ts:126
 msgid "downloadable"
 msgstr "可下载"
 
-#: src/features/ai-manager-panel.ts:90
+#: src/features/ai-manager-panel.ts:91
 msgid "Downloaded and managed by your browser — size reported at install time."
 msgstr "由您的浏览器下载并管理 — 大小在安装时显示。"
 
-#: src/features/ai-manager-panel.ts:127
+#: src/features/ai-manager-panel.ts:128
 msgid "downloading"
 msgstr "下载中"
 
@@ -1037,21 +1090,38 @@ msgstr "拖放计划：附加 {acceptedCount} 项，跳过 {0} 项 · {tokens} /
 msgid "Duplicate target"
 msgstr "重复目标"
 
+#: src/features/embeddings-manager-panel.ts:197
+msgid "Embedding layer is unavailable"
+msgstr "嵌入层不可用"
+
+#: src/features/embeddings-manager-panel.ts:170
+msgid "Embedding model manager opened"
+msgstr "已打开嵌入模型管理器"
+
+#: src/features/embeddings-manager-panel.ts:123
+#: src/features/embeddings-manager-panel.ts:128
+msgid "Embedding models"
+msgstr "嵌入模型"
+
 #: src/features/palette/view-rows.ts:348
 msgid "Empty folder or no matching files."
 msgstr "空文件夹或无匹配文件。"
+
+#: src/features/embeddings-manager-panel.ts:141
+msgid "Engine"
+msgstr "引擎"
 
 #: src/features/onboarding.ts:253
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "每个操作都在你需要的那一毫秒之前保持隐身，绝不打扰。"
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一项可调行为，一键即可恢复默认。"
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
-#: src/features/thread-library-panel.ts:503
+#: src/features/thread-library-panel.ts:585
 msgid "Export"
 msgstr "导出"
 
@@ -1078,11 +1148,11 @@ msgstr "导出会扫描密钥，发现的内容将被遮蔽"
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "导出会扫描密钥，发现的内容将被报告"
 
-#: src/features/thread-library-panel.ts:302
+#: src/features/thread-library-panel.ts:329
 msgid "Export JSON"
 msgstr "导出 JSON"
 
-#: src/features/thread-library-panel.ts:305
+#: src/features/thread-library-panel.ts:332
 msgid "Export Markdown"
 msgstr "导出 Markdown"
 
@@ -1093,7 +1163,7 @@ msgstr "导出 Markdown"
 msgid "Export redacted: {0}"
 msgstr "脱敏后导出：{0}"
 
-#: src/options.ts:768
+#: src/options.ts:769
 msgid "Export settings"
 msgstr "导出设置"
 
@@ -1122,7 +1192,7 @@ msgstr "已导出 {0} 个回合"
 msgid "Exported with possible secrets: {0}"
 msgstr "已导出，可能包含机密信息：{0}"
 
-#: src/features/ai-manager-panel.ts:135
+#: src/features/ai-manager-panel.ts:136
 msgid "failed"
 msgstr "失败"
 
@@ -1143,7 +1213,7 @@ msgstr "已收藏"
 msgid "Favorites"
 msgstr "收藏"
 
-#: src/options.ts:44
+#: src/options.ts:45
 #: src/popup.ts:346
 msgid "Features"
 msgstr "功能"
@@ -1195,7 +1265,7 @@ msgstr "筛选技能..."
 msgid "Filter this folder or search files..."
 msgstr "筛选此文件夹或搜索文件..."
 
-#: src/options.ts:83
+#: src/options.ts:84
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "首次使用引导"
@@ -1253,7 +1323,7 @@ msgstr "已派生为新提示词。"
 msgid "Format"
 msgstr "格式"
 
-#: src/options.ts:37
+#: src/options.ts:38
 msgid "General"
 msgstr "通用"
 
@@ -1278,11 +1348,11 @@ msgstr "悬停任意代码块即可写入本地"
 msgid "HTML"
 msgstr "HTML"
 
-#: src/features/ai-manager-panel.ts:290
+#: src/features/ai-manager-panel.ts:291
 msgid "I agree"
 msgstr "我同意"
 
-#: src/features/ai-manager-panel.ts:289
+#: src/features/ai-manager-panel.ts:290
 msgid "I agree to download this model on this device"
 msgstr "我同意在此设备上下载此模型"
 
@@ -1304,25 +1374,25 @@ msgstr "已从剪贴板附加图片"
 msgid "Image attached: {0}"
 msgstr "已附加图片：{0}"
 
-#: src/features/thread-library-panel.ts:294
+#: src/features/thread-library-panel.ts:321
 msgid "Import"
 msgstr "导入"
 
-#: src/features/thread-library-panel.ts:544
+#: src/features/thread-library-panel.ts:742
 msgid "Import failed"
 msgstr "导入失败"
 
-#: src/features/thread-library-panel.ts:550
+#: src/features/thread-library-panel.ts:748
 msgid "Import refused"
 msgstr "导入被拒绝"
 
-#: src/options.ts:765
-#: src/options.ts:772
+#: src/options.ts:766
+#: src/options.ts:773
 msgid "Import settings"
 msgstr "导入设置"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/thread-library-panel.ts:558
+#: src/features/thread-library-panel.ts:756
 msgid "Imported {0} thread(s)"
 msgstr "已导入 {0} 个会话"
 
@@ -1350,7 +1420,7 @@ msgstr "注入暂存区与未暂存的仓库变更"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "注入资深代码审查清单：边界情况、异步竞态条件、安全性与最小化补丁。"
 
-#: src/options.ts:38
+#: src/options.ts:39
 msgid "Input"
 msgstr "输入"
 
@@ -1379,7 +1449,7 @@ msgstr "安装失败：{errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "正在通过 npx 安装 {instName}..."
 
-#: src/options.ts:82
+#: src/options.ts:83
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "即时预览缓存"
@@ -1388,7 +1458,7 @@ msgstr "即时预览缓存"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "交互式欢迎导览与本地文件夹设置"
 
-#: src/options.ts:557
+#: src/options.ts:558
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON 无效 — 未应用任何更改"
 
@@ -1439,7 +1509,7 @@ msgstr "保留当前文件"
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Language"
 msgstr "语言"
 
@@ -1451,7 +1521,7 @@ msgstr "大段粘贴已以文本形式保留在输入框中"
 msgid "Large paste restored partially as text"
 msgstr "大段粘贴已部分恢复为文本"
 
-#: src/options.ts:52
+#: src/options.ts:53
 msgid "Large paste threshold"
 msgstr "大粘贴阈值"
 
@@ -1463,13 +1533,17 @@ msgstr "上一条提示词"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "旧令牌已配对 — 请重新配对以升级"
 
-#: src/features/thread-library-panel.ts:594
+#: src/features/thread-library-panel.ts:792
 msgid "Library cleared"
 msgstr "库已清空"
 
-#: src/features/thread-library-panel.ts:593
+#: src/features/thread-library-panel.ts:791
 msgid "Library cleared — everything removed."
 msgstr "库已清空 — 一切已删除。"
+
+#: src/features/embeddings-manager-panel.ts:239
+msgid "Library thread vectors"
+msgstr "库会话向量"
 
 #. placeholder {0}: finding.line
 #. placeholder {1}: finding.col
@@ -1501,6 +1575,10 @@ msgstr "已连接本地桥接器"
 #~ msgid "Local bridge unreachable (127.0.0.1:49152)"
 #~ msgstr "无法连接本地桥接服务 (127.0.0.1:49152)"
 
+#: src/features/embeddings-manager-panel.ts:289
+msgid "Local embeddings are opt-in — enable them in the settings below."
+msgstr "本地嵌入需手动启用 — 请在下方设置中开启。"
+
 #: src/doctor/surface.ts:130
 msgid "Local folder connected"
 msgstr "本地文件夹已连接"
@@ -1509,9 +1587,13 @@ msgstr "本地文件夹已连接"
 msgid "Local Folder Connected"
 msgstr "已连接本地文件夹"
 
-#: src/options.ts:849
+#: src/options.ts:850
 msgid "Manage AI models"
 msgstr "管理 AI 模型"
+
+#: src/options.ts:858
+msgid "Manage embeddings"
+msgstr "管理嵌入"
 
 #: src/features/onboarding.ts:175
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
@@ -1542,11 +1624,11 @@ msgstr "已合并到 {relPath}（{mergedBytes} B）"
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "合并版本（磁盘上的编辑 + 本代码块）："
 
-#: src/features/ai-manager-panel.ts:304
+#: src/features/ai-manager-panel.ts:305
 msgid "Model ready"
 msgstr "模型已就绪"
 
-#: src/features/ai-manager-panel.ts:181
+#: src/features/ai-manager-panel.ts:182
 msgid "Models and engines"
 msgstr "模型与引擎"
 
@@ -1572,7 +1654,7 @@ msgstr "上移选择"
 msgid "Multi-file answer"
 msgstr "多文件回答"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Name the profile first"
 msgstr "请先为配置档案命名"
 
@@ -1583,6 +1665,10 @@ msgstr "导航：方向键 | 插入：Enter | 上级目录：左方向键"
 #: src/features/palette/view.ts:165
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "导航：方向键 | 选择：空格 | 附加：回车 | 打包：Shift+回车"
+
+#: src/features/embeddings-manager-panel.ts:108
+msgid "needs re-embed"
+msgstr "需要重新嵌入"
 
 #: src/features/secrets-dialog.ts:147
 msgid "Never for this file"
@@ -1600,11 +1686,11 @@ msgstr "新建文件夹"
 msgid "New folder on save"
 msgstr "保存时新建文件夹"
 
-#: src/options.ts:870
+#: src/options.ts:879
 msgid "New profile name"
 msgstr "新配置档案名称"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Next code block"
 msgstr "下一个代码块"
 
@@ -1612,11 +1698,11 @@ msgstr "下一个代码块"
 msgid "Next error"
 msgstr "下一个错误"
 
-#: src/options.ts:59
+#: src/options.ts:60
 msgid "Next prompt"
 msgstr "下一个提示词"
 
-#: src/options.ts:575
+#: src/options.ts:576
 msgid "No changes"
 msgstr "无更改"
 
@@ -1629,7 +1715,7 @@ msgstr "无更改"
 msgid "No conversation turns found"
 msgstr "未找到对话轮次"
 
-#: src/features/ai-manager-panel.ts:256
+#: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
 msgstr "暂无可用引擎"
 
@@ -1661,11 +1747,12 @@ msgstr "没有匹配的引用。"
 msgid "No matching skills."
 msgstr "没有匹配的技能。"
 
-#: src/features/thread-library-panel.ts:412
+#: src/features/thread-library-panel.ts:493
+#: src/features/thread-library-panel.ts:706
 msgid "No matching threads."
 msgstr "没有匹配的会话。"
 
-#: src/features/ai-manager-panel.ts:350
+#: src/features/ai-manager-panel.ts:351
 msgid "No models yet."
 msgstr "暂无模型。"
 
@@ -1675,11 +1762,11 @@ msgstr "暂无模型。"
 msgid "No notifications yet"
 msgstr "暂无通知"
 
-#: src/options.ts:418
+#: src/options.ts:419
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "还没有按站点的覆盖 — 在下方把配置档案固定到某个站点。"
 
-#: src/options.ts:372
+#: src/options.ts:373
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "无配置档案"
@@ -1696,7 +1783,7 @@ msgstr "未选择任何回合"
 msgid "None"
 msgstr "全不选"
 
-#: src/features/ai-manager-panel.ts:133
+#: src/features/ai-manager-panel.ts:134
 msgid "not downloaded"
 msgstr "未下载"
 
@@ -1714,7 +1801,7 @@ msgid "Nothing attached yet."
 msgstr "还没有附加任何内容。"
 
 #: src/features/prompt-history-panel.ts:382
-#: src/features/thread-library-panel.ts:413
+#: src/features/thread-library-panel.ts:494
 msgid "Nothing captured yet."
 msgstr "尚未捕获任何内容。"
 
@@ -1722,7 +1809,7 @@ msgstr "尚未捕获任何内容。"
 msgid "Nothing safe to archive — every path was refused"
 msgstr "没有可安全归档的内容 — 所有路径均被拒绝"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Notification history"
 msgstr "通知历史"
 
@@ -1736,11 +1823,15 @@ msgstr "通知"
 #~ msgid "npx error"
 #~ msgstr "npx 错误"
 
+#: src/features/embeddings-manager-panel.ts:107
+msgid "off"
+msgstr "关闭"
+
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
 msgstr "在页面上（输入时永不触发）"
 
-#: src/options.ts:839
+#: src/options.ts:840
 msgid "On-device AI"
 msgstr "设备端 AI"
 
@@ -1755,6 +1846,10 @@ msgstr "打开 Google AI 模式"
 #: src/features/palette/view-rows.ts:334
 msgid "Open Local Folder"
 msgstr "打开本地文件夹"
+
+#: src/features/thread-library-panel.ts:692
+msgid "Open source page"
+msgstr "打开来源页面"
 
 #: src/features/onboarding.ts:451
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
@@ -1785,7 +1880,7 @@ msgstr "打开 Vexel 弹窗以配对桥接"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "优化慢 SQL 查询、复合索引与执行计划。"
 
-#: src/options.ts:492
+#: src/options.ts:493
 msgid "Override saved"
 msgstr "覆盖已保存"
 
@@ -1845,7 +1940,7 @@ msgstr "粘贴内容无法送达 — 请从源处重新复制"
 msgid "Paste inline"
 msgstr "改为内联粘贴"
 
-#: src/options.ts:77
+#: src/options.ts:78
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "粘贴拦截"
@@ -1895,20 +1990,21 @@ msgstr "选择失败 — 请重试。"
 msgid "Pick folder"
 msgstr "选择文件夹"
 
-#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:556
+#: src/features/thread-library-panel.ts:683
 msgid "Pin"
 msgstr "置顶"
 
-#: src/options.ts:883
+#: src/options.ts:892
 msgid "Pin override"
 msgstr "固定覆盖"
 
 #: src/features/instant-preview.ts:316
-#: src/features/thread-library-panel.ts:320
+#: src/features/thread-library-panel.ts:351
 msgid "Pinned"
 msgstr "已固定"
 
-#: src/options.ts:290
+#: src/options.ts:291
 msgid "Pinned by policy"
 msgstr "由策略锁定"
 
@@ -1935,7 +2031,7 @@ msgstr "检测到疑似机密信息：{0}"
 msgid "Possible secrets: {0}"
 msgstr "疑似密钥：{0}"
 
-#: src/options.ts:162
+#: src/options.ts:163
 msgid "Press keys…"
 msgstr "请按键…"
 
@@ -1943,7 +2039,7 @@ msgstr "请按键…"
 msgid "Preview the selected file"
 msgstr "预览所选文件"
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Previous code block"
 msgstr "上一个代码块"
 
@@ -1951,32 +2047,32 @@ msgstr "上一个代码块"
 msgid "Previous error"
 msgstr "上一个错误"
 
-#: src/options.ts:60
+#: src/options.ts:61
 msgid "Previous prompt"
 msgstr "上一个提示词"
 
-#: src/options.ts:43
+#: src/options.ts:44
 msgid "Privacy"
 msgstr "隐私"
 
-#: src/options.ts:882
+#: src/options.ts:891
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "配置档案"
 
-#: src/options.ts:454
+#: src/options.ts:455
 msgid "Profile applied"
 msgstr "配置档案已应用"
 
-#: src/options.ts:512
+#: src/options.ts:513
 msgid "Profile created from current settings"
 msgstr "已从当前设置创建配置档案"
 
-#: src/options.ts:474
+#: src/options.ts:475
 msgid "Profile deleted"
 msgstr "配置档案已删除"
 
-#: src/options.ts:857
+#: src/options.ts:866
 msgid "Profiles & per-site settings"
 msgstr "配置档案与按站点设置"
 
@@ -2013,6 +2109,26 @@ msgstr "已隔离 — 选中以审查"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "已隔离 — 在你审查之前，此技能不会注入到提示词中。"
 
+#: src/features/embeddings-manager-panel.ts:265
+msgid "Re-embed"
+msgstr "重新嵌入"
+
+#: src/features/embeddings-manager-panel.ts:318
+msgid "Re-embed paused"
+msgstr "重新嵌入已暂停"
+
+#: src/features/embeddings-manager-panel.ts:304
+#: src/features/embeddings-manager-panel.ts:305
+msgid "Re-embed refused"
+msgstr "重新嵌入被拒绝"
+
+#. placeholder {0}: String(value.done)
+#. placeholder {1}: String(value.total)
+#. placeholder {2}: String(percent)
+#: src/features/embeddings-manager-panel.ts:310
+msgid "Re-embedding {0} of {1} ({2}%)"
+msgstr "正在重新嵌入 {0}/{1}（{2}%）"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "重新运行"
@@ -2021,7 +2137,7 @@ msgstr "重新运行"
 msgid "Reading disk state…"
 msgstr "正在读取磁盘状态…"
 
-#: src/features/ai-manager-panel.ts:129
+#: src/features/ai-manager-panel.ts:130
 msgid "ready"
 msgstr "就绪"
 
@@ -2033,7 +2149,7 @@ msgstr "已重组并通过 {engineLabel} 验证（{durationMs} ms）"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "已从拆分代码块重组（无可用原生语法检查）"
 
-#: src/options.ts:84
+#: src/options.ts:85
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "最近文件缓存"
@@ -2075,7 +2191,7 @@ msgstr "在选项页中重新映射页面快捷键；浏览器级快捷键在扩
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:407
+#: src/options.ts:408
 msgid "Remove"
 msgstr "移除"
 
@@ -2098,12 +2214,12 @@ msgstr "移除错误"
 msgid "Remove failed: {errMsg}"
 msgstr "移除失败：{errMsg}"
 
-#: src/features/ai-manager-panel.ts:333
+#: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
 msgstr "删除记录"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:408
+#: src/options.ts:409
 msgid "Remove the override for {0}"
 msgstr "移除 {0} 的覆盖"
 
@@ -2124,11 +2240,11 @@ msgstr "正在移除..."
 msgid "Rename"
 msgstr "重命名"
 
-#: src/options.ts:41
+#: src/options.ts:42
 msgid "Repair"
 msgstr "修复"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Repair scan interval (ms)"
 msgstr "修复扫描间隔（毫秒）"
 
@@ -2141,28 +2257,28 @@ msgstr "已修复"
 msgid "Report a bug"
 msgstr "报告问题"
 
-#: src/options.ts:298
+#: src/options.ts:299
 msgid "Reset"
 msgstr "重置"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:299
+#: src/options.ts:300
 msgid "Reset {0} to its default"
 msgstr "将 {0} 重置为默认值"
 
-#: src/options.ts:769
+#: src/options.ts:770
 msgid "Reset all"
 msgstr "全部重置"
 
-#: src/options.ts:121
+#: src/options.ts:122
 msgid "Reset undone"
 msgstr "已撤销重置"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Respect ignore rules"
 msgstr "遵循忽略规则"
 
-#: src/options.ts:111
+#: src/options.ts:112
 msgid "Restore the settings from before the reset"
 msgstr "恢复重置之前的设置"
 
@@ -2188,15 +2304,15 @@ msgstr "审查失败"
 msgid "Review skill \"{0}\""
 msgstr "审查技能\"{0}\""
 
-#: src/options.ts:835
+#: src/options.ts:836
 msgid "Run checks"
 msgstr "运行检查"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "运行连接与存储检查 — 发现的每个问题都附带修复方法。"
 
-#: src/features/ai-manager-panel.ts:198
+#: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
 msgstr "仅在此设备上运行 — 您发送的任何内容都不会被 Vexel 上传。"
 
@@ -2214,7 +2330,7 @@ msgstr "保存"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "通过 Vexel Bridge 将代码块保存到本地文件"
 
-#: src/options.ts:80
+#: src/options.ts:81
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "代码保存为文件"
@@ -2228,7 +2344,7 @@ msgstr "代码保存为文件"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "保存被工作区策略拒绝：{0}"
 
-#: src/options.ts:862
+#: src/options.ts:871
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "把当前设置保存为命名配置档案，切换配置档案，并固定到某个站点。"
 
@@ -2237,7 +2353,7 @@ msgstr "把当前设置保存为命名配置档案，切换配置档案，并固
 msgid "Save to file"
 msgstr "保存到文件"
 
-#: src/options.ts:259
+#: src/options.ts:260
 msgid "Saved"
 msgstr "已保存"
 
@@ -2294,7 +2410,7 @@ msgstr "截图裁剪"
 msgid "Screenshot crop failed on this device"
 msgstr "此设备上截图裁剪失败"
 
-#: src/options.ts:58
+#: src/options.ts:59
 msgid "Scroll to last prompt"
 msgstr "滚动到最后一条提问"
 
@@ -2314,7 +2430,7 @@ msgstr "搜索提示词"
 msgid "Search prompts…"
 msgstr "搜索提示词…"
 
-#: src/options.ts:762
+#: src/options.ts:763
 msgid "Search settings"
 msgstr "搜索设置"
 
@@ -2322,11 +2438,11 @@ msgstr "搜索设置"
 msgid "Search the thread outline"
 msgstr "搜索对话大纲"
 
-#: src/features/thread-library-panel.ts:317
+#: src/features/thread-library-panel.ts:344
 msgid "Search threads"
 msgstr "搜索会话"
 
-#: src/features/thread-library-panel.ts:316
+#: src/features/thread-library-panel.ts:343
 msgid "Search threads…"
 msgstr "搜索会话…"
 
@@ -2365,23 +2481,23 @@ msgstr "发送已阻止 — 疑似机密信息：{0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "资深代码审查，聚焦 Bug、安全边界、竞态条件与可维护性。"
 
-#: src/options.ts:621
+#: src/options.ts:622
 msgid "Settings exported"
 msgstr "设置已导出"
 
-#: src/options.ts:608
+#: src/options.ts:609
 msgid "Settings imported"
 msgstr "设置已导入"
 
-#: src/options.ts:785
+#: src/options.ts:786
 msgid "Settings reset — defaults restored"
 msgstr "设置已重置 — 已恢复默认值"
 
-#: src/options.ts:64
+#: src/options.ts:65
 msgid "Shortcut cheat sheet"
 msgstr "快捷键速查表"
 
-#: src/options.ts:39
+#: src/options.ts:40
 msgid "Shortcuts"
 msgstr "快捷键"
 
@@ -2398,7 +2514,7 @@ msgstr "显示此速查表"
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "在不改变行为的前提下，将复杂函数重构为整洁、地道且易于测试的模块。"
 
-#: src/options.ts:879
+#: src/options.ts:888
 msgid "Site (host or *.suffix)"
 msgstr "站点（主机名或 *.后缀）"
 
@@ -2479,7 +2595,7 @@ msgstr "已跳过 {0} 个不安全路径：{1}"
 msgid "Smart paste attachment"
 msgstr "智能粘贴附件"
 
-#: src/options.ts:54
+#: src/options.ts:55
 msgid "Smart paste confidence (%)"
 msgstr "智能粘贴置信度（%）"
 
@@ -2511,7 +2627,7 @@ msgstr "第 3 步，共 3 步 · 流畅与速度"
 msgid "Storage quota tight"
 msgstr "存储配额紧张"
 
-#: src/options.ts:648
+#: src/options.ts:649
 msgid "Storage unavailable — nothing was cleared"
 msgstr "存储不可用 — 未清除任何内容"
 
@@ -2521,7 +2637,7 @@ msgstr "存储使用正常"
 
 #. placeholder {0}: String(mb(usage.usage))
 #. placeholder {1}: String(mb(usage.quota))
-#: src/features/ai-manager-panel.ts:357
+#: src/features/ai-manager-panel.ts:358
 msgid "Storage used {0} MB of {1} MB"
 msgstr "已使用 {0} MB / 共 {1} MB"
 
@@ -2545,15 +2661,15 @@ msgstr "解析器已验证语法"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "基于堆栈跟踪、日志和代码进行系统性根因诊断，拒绝盲目猜测。"
 
-#: src/features/thread-library-panel.ts:490
+#: src/features/thread-library-panel.ts:572
 msgid "Tag"
 msgstr "加标签"
 
-#: src/options.ts:844
+#: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "浏览器的内置模型与内置本地引擎 — 一切都在此设备上运行。"
 
-#: src/options.ts:51
+#: src/options.ts:52
 msgid "Theme"
 msgstr "主题"
 
@@ -2561,7 +2677,7 @@ msgstr "主题"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "此浏览器没有 File System Access API — 请改用已配对的桥接。"
 
-#: src/options.ts:812
+#: src/options.ts:813
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "此操作将永久删除此设备上的所有 Vexel 存储条目、加密的回答缓存及其密钥、已连接文件夹的凭据、缓存的文件以及桥接配对密钥。设置将恢复为默认值。此操作无法撤销。"
 
@@ -2569,29 +2685,30 @@ msgstr "此操作将永久删除此设备上的所有 Vexel 存储条目、加�
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "此提示词无法转换为有效技能。"
 
-#: src/features/thread-library-panel.ts:529
+#: src/features/thread-library-panel.ts:727
 msgid "Thread captured"
 msgstr "会话已捕获"
 
-#: src/options.ts:81
+#: src/options.ts:82
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "会话导出与目录"
 
-#: src/features/thread-library-panel.ts:274
-#: src/features/thread-library-panel.ts:279
+#: src/features/thread-library-panel.ts:301
+#: src/features/thread-library-panel.ts:306
 msgid "Thread library"
 msgstr "会话库"
 
-#: src/features/thread-library-panel.ts:163
+#: src/features/thread-library-panel.ts:165
 msgid "Thread library is off — enable it in settings first."
 msgstr "会话库已关闭 — 请先在设置中启用。"
 
-#: src/features/thread-library-panel.ts:398
+#: src/features/thread-library-panel.ts:460
+#: src/features/thread-library-panel.ts:479
 msgid "Thread library is unavailable"
 msgstr "会话库不可用"
 
-#: src/features/thread-library-panel.ts:346
+#: src/features/thread-library-panel.ts:388
 msgid "Thread library opened"
 msgstr "会话库已打开"
 
@@ -2599,8 +2716,8 @@ msgstr "会话库已打开"
 msgid "Thread outline"
 msgstr "对话大纲"
 
-#: src/features/thread-library-panel.ts:191
-#: src/features/thread-library-panel.ts:528
+#: src/features/thread-library-panel.ts:195
+#: src/features/thread-library-panel.ts:724
 msgid "Thread saved to the library"
 msgstr "会话已保存到库"
 
@@ -2624,7 +2741,7 @@ msgstr "转为技能"
 msgid "Toggle multi-select on the selected rows"
 msgstr "切换所选行的多选"
 
-#: src/options.ts:68
+#: src/options.ts:69
 msgid "Token calibration (%)"
 msgstr "令牌校准（%）"
 
@@ -2632,11 +2749,11 @@ msgstr "令牌校准（%）"
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "尝试次数过多 — 请在桥接端生成新配对码"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Trigger characters"
 msgstr "触发字符"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Trigger mode"
 msgstr "触发模式"
 
@@ -2666,7 +2783,7 @@ msgstr "第 {0} 轮"
 msgid "Turns"
 msgstr "回合"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Turns to keep rendered"
 msgstr "保持渲染的轮数"
 
@@ -2695,11 +2812,12 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "无法读取 {failedPath}"
 
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:561
+#: src/features/thread-library-panel.ts:688
 msgid "Unarchive"
 msgstr "取消归档"
 
-#: src/features/ai-manager-panel.ts:131
+#: src/features/ai-manager-panel.ts:132
 msgid "unavailable"
 msgstr "不可用"
 
@@ -2722,7 +2840,7 @@ msgstr "撤销失败"
 msgid "Undo failed for some files"
 msgstr "部分文件撤销失败"
 
-#: src/options.ts:110
+#: src/options.ts:111
 msgid "Undo reset"
 msgstr "撤销重置"
 
@@ -2738,13 +2856,19 @@ msgstr "已取消收藏"
 msgid "Uninstall skill"
 msgstr "卸载技能"
 
-#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:556
+#: src/features/thread-library-panel.ts:683
 msgid "Unpin"
 msgstr "取消置顶"
 
-#: src/features/thread-library-panel.ts:435
+#: src/features/thread-library-panel.ts:516
+#: src/features/thread-library-panel.ts:641
 msgid "Untitled thread"
 msgstr "未命名会话"
+
+#: src/features/embeddings-manager-panel.ts:108
+msgid "up to date"
+msgstr "已是最新"
 
 #: src/features/skill-review.ts:263
 #: src/features/skill-review.ts:312
@@ -2760,7 +2884,28 @@ msgstr "请将浏览器更新到最新版本后重新运行检查"
 msgid "used {0} times"
 msgstr "已使用 {0} 次"
 
-#: src/features/ai-manager-panel.ts:315
+#: src/features/embeddings-manager-panel.ts:150
+msgid "Vector store"
+msgstr "向量存储"
+
+#: src/features/embeddings-manager-panel.ts:164
+msgid "Vectors are derived locally from your library and sealed at rest — nothing leaves this device."
+msgstr "向量由您的库在本地派生并静态加密 — 任何数据都不会离开此设备。"
+
+#: src/features/embeddings-manager-panel.ts:279
+msgid "Vectors cleared"
+msgstr "已清除向量"
+
+#: src/features/embeddings-manager-panel.ts:314
+msgid "Vectors up to date"
+msgstr "向量已是最新"
+
+#. placeholder {0}: String(value.done)
+#: src/features/embeddings-manager-panel.ts:313
+msgid "Vectors up to date ({0} threads)."
+msgstr "向量已是最新（{0} 个会话）。"
+
+#: src/features/ai-manager-panel.ts:316
 msgid "Verify"
 msgstr "验证"
 
@@ -2776,7 +2921,7 @@ msgstr "Vexel — 技能 (/) 与文件 (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel 读取你附加的文件，并写入你保存的文件 — 仅限你在此选择的文件夹内。文件夹由扩展程序自身记住，网页绝不会记住。"
 
-#: src/options.ts:752
+#: src/options.ts:753
 msgid "Vexel settings"
 msgstr "Vexel 设置"
 
@@ -2788,11 +2933,11 @@ msgstr "Vexel 已更新——请刷新页面以重新启用。"
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel：{message}"
 
-#: src/options.ts:42
+#: src/options.ts:43
 msgid "Virtualization"
 msgstr "虚拟化"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Virtualize long threads"
 msgstr "虚拟化长会话"
 
