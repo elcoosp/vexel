@@ -123,7 +123,11 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
   {
     when: aiModeOnly,
     id: 'export',
-    init: (ctx) => lazyChunk(ctx, import('./thread-tools.ts'), (m) => m.initThreadTools()),
+    init: (ctx) =>
+      lazyChunk(ctx, import('./thread-tools.ts'), (m) =>
+        // M60: the thread rail rides the adapter's M49 response model.
+        m.initThreadTools(ctx)
+      ),
   },
   {
     when: aiModeOnly,
