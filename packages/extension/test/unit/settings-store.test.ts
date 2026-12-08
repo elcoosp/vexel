@@ -75,7 +75,7 @@ describe('M4 — settings controller: defaults, patch, import, watch', () => {
       data: VexelSettings
     }
     expect(envelope.__vexelStore).toBe(1)
-    expect(envelope.version).toBe(2)
+    expect(envelope.version).toBe(3)
     expect(envelope.data.repair.enabled).toBe(false)
   })
 
