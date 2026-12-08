@@ -208,3 +208,14 @@ node examples/protocol-rpc.mts
   offline HTML contract (embedded CSS + print stylesheet + highlight seam),
   the versioned-JSON round-trip through the fail-closed re-import parser,
   and the streamed 1000-turn chunking.
+- `embeddings.mts` — M106: the local embedding layer without a browser — the
+  tokenizer (words + boundary trigrams + CJK bigrams), the 512-dim hashing
+  embedder, symmetric int8 quantization with the scale-cancelling cosine,
+  the `vexel.embeddings/v1` store round-trip, the re-embed migration
+  marching done/total/percent across a model upgrade, the retrieval
+  recall@10 harness over a topical corpus, and the thread → text seam.
+- `library-search.mts` — M109: the library search engine without a browser —
+  the stemming tokenizer, the BM25 inverted index with the content-hash
+  incremental update, the filter set, the hybrid fusion with the M106
+  embeddings surfacing the paraphrase BM25 cannot see, and the bounded
+  snippet with highlight ranges.
