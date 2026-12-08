@@ -1,0 +1,130 @@
+# Vexel Companion Protocol (v1.0)
+
+> Milestone [M65](../milestones/M65.md). The companion is Vexel's native host
+> process (M66+): the single binary that owns the filesystem, git, the index
+> and MCP. This document specifies the wire protocol between the extension
+> and the companion; `packages/protocol/src/companion.ts` is its executable
+> half, and the conformance suite
+> (`packages/protocol/test/companion.test.ts`,
+> `packages/protocol/test/companion-stub-host.test.ts`) pins every example
+> below as a test.
+
+## 1. Transport
+
+Native Messaging over stdio is the primary transport (ADR 0033): the browser
+launches the companion and speaks length-prefixed frames over its stdin/stdout,
+binding the channel to the extension ID by browser-enforced manifest. No port
+is opened and no local process can connect — the whole loopback attack class
+of the HTTP bridge (T-007) disappears.
+
+The framing does not depend on which side of the browser boundary it runs:
+
+```text
+frame    := length u32le + payload      (length ≤ MAX_FRAME_BYTES = 1 MiB)
+payload  := one UTF-8 JSON envelope
+```
+
+`CompanionTransport` (`packages/protocol/src/companion.ts`) is the byte-port
+seam: `send(bytes)`, `onData(cb)`, `onClose?(cb)`, `close()`. The M65
+prototype wires it over OS stdio pipes; M66 wires it over
+`chrome.runtime.connectNative`, which speaks exactly this framing.
+
+## 2. Envelope
+
+Every payload is exactly one JSON object, validated by the M2 schema DSL
+(`validateEnvelope`). `type` discriminates:
+
+| Envelope | Direction | Fields | Purpose |
+|---|---|---|---|
+| `hello` | client → host | `proto {major, minor}`, `caps: string[]` | Open the session; propose protocol version + requested capabilities |
+| `ready` | host → client | `proto {major, minor}`, `caps: string[]` | Accept: the negotiated version and provided capabilities |
+| `reject` | host → client | `reason: 'version' \| 'capability'` | Refuse the handshake; fail-closed |
+| `req` | client → host | `id`, `method`, `params?` | Start a request |
+| `res` | host → client | `id`, `ok: true`, `value` / `ok: false`, `error {code, message}` | Answer a request (small values) |
+| `stream` | host → client | `id`, `seq`, `data` (base64) | One chunk of a streamed response |
+| `stream-end` | host → client | `id`, `totalBytes` | Close a stream; the byte count must match |
+| `cancel` | client → host (and host → client) | `id`, `reason?` | Cancel a pending request/transfer |
+
+Unknown envelope types and unknown capability strings are tolerated by the
+validator (forward compatibility) but ignored by the v1 session — a session
+never acts on an envelope it does not know.
+
+## 3. Message size limits and chunking
+
+- One frame carries at most **1 MiB** of payload (`MAX_FRAME_BYTES`), the
+  Native Messaging inbound cap. A decoder fed a hostile length header
+  (`> 1 MiB`) is poisoned: it fails closed and the session closes (§7).
+- Payloads larger than the frame cap travel as `stream` chunks. The client
+  library emits chunks of `CHUNK_SIZE = 256 KiB` of *raw* bytes — base64
+  inflates them to ≈ 349 KiB, well inside the cap with JSON overhead.
+- A streamed response is `stream` frames with `seq` starting at 0 and
+  increasing strictly by 1, terminated by `stream-end` whose `totalBytes`
+  equals the accumulated byte count. A sequence gap, a repeat or a
+  `totalBytes` mismatch fails the transfer with the typed `CHUNKS` error and
+  sends `cancel` for the transfer id.
+
+## 4. Handshake (versioning + capabilities)
+
+The client opens with `hello`. The host answers `ready` or `reject`.
+
+**Version rule.** Same `major` required; the negotiated minor is
+`min(client.minor, host.minor)` — within a major, the protocol degrades to
+the lower minor (downgrade behavior). A client that needs a feature from a
+newer minor pins `minMinor`; a host below it is refused with `VERSION`. A
+major mismatch is always refused with `VERSION` (incompatible change).
+
+**Capability rule.** The vocabulary is `fs.read`, `fs.write`, `exec`, `git`,
+`index`, `mcp` (`COMPANION_CAPABILITIES`). The negotiated set is the
+intersection of what the client requested and what the host provided. The
+host enforces capabilities per workspace at request time (M66/M74); the
+handshake intersection is the client's honest view of what it may call.
+Unknown capability strings the host advertises are ignored, not errors.
+
+**Failure.** A handshake that gets no `ready` inside `handshakeTimeoutMs`
+(default 5 s) fails with `TIMEOUT` and closes the transport. A `reject`
+frame maps to `VERSION` / `CAPABILITY` by its `reason`.
+
+## 5. Request/response and streaming
+
+- `req` carries a client-generated `id` (`r0`, `r1`, …). Requests issued
+  before the handshake completes are parked and flushed on success — they
+  fail with the handshake error otherwise.
+- A small answer is one `res` frame. A byte-transfer answer (file reads,
+  bundles) is the `stream` … `stream-end` sequence of §3.
+- Per-request timeout (default 30 s) sends `cancel` and fails with `TIMEOUT`.
+- Errors are typed: `VERSION`, `CAPABILITY`, `PROTOCOL`, `TIMEOUT`,
+  `CANCELLED`, `CLOSED`, `CHUNKS`, `PEER` (`CompanionProtocolError`). Session
+  APIs are Result-shaped and never throw (the M2 rpc contract).
+
+## 6. Cancellation
+
+`cancel(id, reason?)` rejects the pending request locally with `CANCELLED`
+*and* informs the peer, which stops emitting frames for that id (the stub
+host's `stream` does exactly this). Late frames for a cancelled id are
+ignored, never surfaced. A peer-initiated `cancel` fails the matching
+pending request with `CANCELLED`.
+
+## 7. Failure semantics
+
+Fail closed: a malformed envelope, an undecodable frame, a poisoned decoder
+or a closed transport fails every pending request with the typed error
+(`PROTOCOL` / `CLOSED`) and closes the channel. No partial state survives;
+the next session re-handshakes from scratch.
+
+## 8. Conformance examples
+
+Each acceptance criterion of M65 runs against a real OS stdio process
+(`companion-stub-host.mts`) and over the in-memory transport:
+
+1. **echo** — `req echo {n: 41}` answered by `res {ok: true, value: {n: 41}}`.
+2. **5 MB chunked transfer** — `stream {bytes: 5242880}` arrives as 20 ×
+   256 KiB chunks; the assembled bytes compare byte-exact.
+3. **cancellation** — a slow stream is cancelled; the pending promise
+   rejects `CANCELLED`, the peer stops, and a follow-up request still works.
+
+Measured on the prototype host (Linux, Node 24, `pnpm bench` +
+`packages/protocol/test/companion-stub-host.test.ts`): framing path 0.005 ms
+p95, envelope validation 0.005 ms p95, in-memory echo round trip 0.026 ms p95,
+5 MB reassembly 241 ms p95, and a real stdio echo RTT of 0.045 ms median /
+0.45 ms p95 over 300 requests (full numbers and the transport comparison in
+ADR 0033). The three-OS matrix rides the M28 CI matrix.
