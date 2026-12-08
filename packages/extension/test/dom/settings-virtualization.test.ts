@@ -11,12 +11,18 @@
  * The options page writes through the settings controller; the content
  * runtime subscribes and applies — this test drives the exact same seam
  * (`applyPatch` -> subscribers) with an in-memory storage port, so the
- * propagation contract is verified without Chrome.
+ * propagation contract is verified without Chrome. The fixtures cross the
+ * M59 detach threshold ("only detach DOM as a last resort for ≥ 300
+ * turns") because that is the only regime where detach exists to
+ * propagate; below 300 turns nothing detaches under any position.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { initDomBooster, pruneOldTurnsNow } from '../../src/features/dom-booster'
 import { countPrunedTurns, restoreAllPrunedTurns } from '../../src/features/pruned-turns'
 import { initLiveSettings } from '../../src/settings/store'
+
+const TURN_COUNT = 310
+const KEEP_RECENT = 8
 
 function buildTurn(index: number): string {
   return `
@@ -64,7 +70,9 @@ describe('M4 — toggling virtualization off restores pruned turns mid-session',
 
   beforeEach(() => {
     document.head.innerHTML = ''
-    document.body.innerHTML = Array.from({ length: 30 }, (_, i) => buildTurn(i + 1)).join('')
+    document.body.innerHTML = Array.from({ length: TURN_COUNT }, (_, i) =>
+      buildTurn(i + 1)
+    ).join('')
     // The prune registry is module-level; drop entries from the previous
     // fixture (their elements are disconnected — same cleanup a real
     // navigation gets from restoreAllPrunedTurns).
@@ -73,17 +81,18 @@ describe('M4 — toggling virtualization off restores pruned turns mid-session',
     disposeSettings = undefined
   })
 
-  it('30-turn fixture prunes above the keep-N budget, and disabling virtualization restores ALL turns', async () => {
+  it('a ' + String(TURN_COUNT) + '-turn thread detaches past keep-N, and disabling virtualization restores ALL turns', async () => {
     const settings = initLiveSettings({ ports: memoryPorts() })
     await settings.ready()
     disposeBooster = initDomBooster()
     stubAboveViewport()
 
-    // Defaults: keep 8 recent turns, prune only above 12 -> 22 pruned.
+    // Defaults: keep 8 recent turns; the ≥ 300-turn thread detaches the
+    // offscreen rest (302).
     pruneOldTurnsNow()
-    expect(countPrunedTurns()).toBe(22)
+    expect(countPrunedTurns()).toBe(TURN_COUNT - KEEP_RECENT)
     const pruned = document.querySelectorAll<HTMLElement>('[data-vexel-pruned]')
-    expect(pruned.length).toBe(22)
+    expect(pruned.length).toBe(TURN_COUNT - KEEP_RECENT)
 
     // The options-page write path: patch -> subscribers fire -> restore all.
     const res = await settings.applyPatch({ virtualization: { enabled: false } })
@@ -110,7 +119,7 @@ describe('M4 — toggling virtualization off restores pruned turns mid-session',
     expect(countPrunedTurns()).toBe(0)
     await settings.applyPatch({ virtualization: { enabled: true } })
     pruneOldTurnsNow()
-    expect(countPrunedTurns()).toBe(22)
+    expect(countPrunedTurns()).toBe(TURN_COUNT - KEEP_RECENT)
   })
 
   it('keepRecentTurns is a live setting: lowering it prunes deeper without a reload', async () => {
@@ -120,13 +129,12 @@ describe('M4 — toggling virtualization off restores pruned turns mid-session',
     stubAboveViewport()
 
     pruneOldTurnsNow()
-    expect(countPrunedTurns()).toBe(22)
+    expect(countPrunedTurns()).toBe(TURN_COUNT - KEEP_RECENT)
 
     await settings.applyPatch({ virtualization: { keepRecentTurns: 2 } })
-    // keep 2 + 4 headroom: 30 > 6 -> all but the last 2 turns are candidates;
-    // the 22 already pruned stay, 6 more join them.
+    // The keep-N line drops to 2: 6 more turns join the detached set.
     pruneOldTurnsNow()
-    expect(countPrunedTurns()).toBe(28)
+    expect(countPrunedTurns()).toBe(TURN_COUNT - 2)
   })
 
   it('the live snapshot updates synchronously for hot-path reads after a patch', async () => {
