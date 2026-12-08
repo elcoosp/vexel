@@ -80,6 +80,13 @@ export interface VexelSettings {
   virtualization: {
     enabled: boolean
     keepRecentTurns: number
+    /**
+     * M59 (milestones/M59.md): "Settings: aggressiveness and keep-N
+     * turns" — the detach threshold behind the windowing policy
+     * (features/windowing-policy.ts): content-visibility first, DOM
+     * detach only as a last resort for ≥ 300 turns at the default.
+     */
+    aggressiveness: 'conservative' | 'balanced' | 'aggressive'
   }
   privacy: {
     threadCacheOptIn: boolean
@@ -179,7 +186,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   },
   context: { honorIgnore: true, tokenBudget: 60000, warnPercent: 80, calibrationPercent: 100 },
   repair: { enabled: true, autoFormat: true },
-  virtualization: { enabled: true, keepRecentTurns: 8 },
+  virtualization: { enabled: true, keepRecentTurns: 8, aggressiveness: 'balanced' },
   privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
   secrets: { scanMode: 'warn' },
   features: {
@@ -394,6 +401,17 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     min: 2,
     max: 50,
     description: 'Always keep this many recent turns rendered; older offscreen turns may prune.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'virtualization.aggressiveness',
+    section: 'virtualization',
+    kind: 'enum',
+    default: 'balanced',
+    options: ['conservative', 'balanced', 'aggressive'],
+    description:
+      'DOM detach threshold for very long threads: conservative detaches from 600 turns, balanced from 300 (M59 last resort), aggressive from 120.',
     since: '0.4.0',
     stability: 'stable',
   },
