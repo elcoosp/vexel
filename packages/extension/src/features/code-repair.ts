@@ -11,6 +11,15 @@ import {
   reconstructStructuralIndentation,
   renderHighlightedTail,
 } from './code-highlight'
+// M52 (milestones/M52.md): long finalized blocks render through the
+// virtualized view over the shared highlight service (worker tokenization,
+// one window of DOM at any offset, exact-copy source on the card).
+import { countLines, mountVirtualCodeView, VIRTUALIZE_LINE_THRESHOLD } from './highlight/virtual'
+import { getSharedHighlightService } from './highlight/service'
+// M53 (milestones/M53.md): the unified, accessible code block toolbar.
+import { attachCodeToolbar } from './code-toolbar/toolbar'
+import { getVexelStores } from '../storage/namespaces'
+import type { CodeToolbarPrefsV1 } from '../storage/namespaces'
 // M50 (milestones/M50.md): the repair pipeline split into pure stages —
 // detect → assemble → validate live in ./repair/pure (no DOM), the
 // transactional renderer in ./repair/transaction. This module keeps the
@@ -1325,6 +1334,41 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, notify: Not
   replaceElementTransactionally(host, () => cleanHost)
 }
 
+/** M53: per-language toolbar prefs — cache first, storage mirrored async. */
+let toolbarPrefsCache: Record<string, CodeToolbarPrefsV1> | null = null
+
+function loadToolbarPrefs(): Record<string, CodeToolbarPrefsV1> {
+  if (toolbarPrefsCache) return toolbarPrefsCache
+  toolbarPrefsCache = {}
+  try {
+    void getVexelStores()
+      .recents.codeToolbarPrefs.get()
+      .then((res) => {
+        if (res && res.ok) toolbarPrefsCache = res.value
+      })
+      .catch(() => undefined)
+  } catch {
+    // Storage unavailable (tests, restricted profiles): defaults apply.
+  }
+  return toolbarPrefsCache
+}
+
+function saveToolbarPrefs(map: Record<string, CodeToolbarPrefsV1>): void {
+  toolbarPrefsCache = map
+  try {
+    void getVexelStores()
+      .recents.codeToolbarPrefs.set(map)
+      .then((res) => {
+        if (!res.ok) {
+          console.warn('[Vexel] code toolbar prefs not persisted:', res.code)
+        }
+      })
+      .catch(() => undefined)
+  } catch {
+    // Degradation: the in-memory cache stays authoritative this session.
+  }
+}
+
 function bindNativeCopyOverride(codeCard: Element, notify: NotifyFn): void {
   if (codeCard.getAttribute('data-vexel-copy-bound') === '1') return
   codeCard.setAttribute('data-vexel-copy-bound', '1')
@@ -1576,6 +1620,15 @@ async function repairBrokenSequenceFromCodeCard(
           diagnostic: undefined,
           diagnostics: undefined,
         }
+    const stillUnclosed = hasUnclosedCodeDelimiter(formatted)
+    // Finality requires the assembled+formatted code to be closed. A terminal
+    // boundary (FollowUp block, legal footer) reached while the code is still
+    // open means the spill was truncated at a real boundary but the code itself
+    // is incomplete — keep the card unfinalized so a later streaming wave (or a
+    // manual re-scan) can extend it, rather than stamping a structurally-broken
+    // card as final. (M52: hoisted above the render — the virtualized path
+    // renders only for finalized blocks.)
+    const isFinalized = plan.outcome.terminal ? !stillUnclosed : isTurnFinished && !stillUnclosed
     const spilledSiblings = plan.outcome.absorbed.map((i) => candidates[i]?.node) as ChildNode[]
     if (spilledSiblings.length > 0) {
       // Transactional DOM mutation (C-1 via ./repair/transaction): capture each
@@ -1611,7 +1664,18 @@ async function repairBrokenSequenceFromCodeCard(
           // Formatter restructured the head, or the tail is empty after formatting:
           // render the full formatted output so the visible <pre> matches the record.
           codeEl.style.whiteSpace = 'pre'
-          renderHighlightedTail(codeEl, formatted, lang, true)
+          // M52: finalized blocks at/over the 2,000-line threshold paint
+          // through the virtualized view (first window synchronously, the
+          // rest from the worker cache per scroll frame); everything else
+          // keeps the full synchronous paint.
+          if (isFinalized && countLines(formatted) >= VIRTUALIZE_LINE_THRESHOLD) {
+            mountVirtualCodeView(pre, codeEl, formatted, lang, {
+              service: getSharedHighlightService(),
+              registerOn: codeCard,
+            })
+          } else {
+            renderHighlightedTail(codeEl, formatted, lang, true)
+          }
         }
         // Tail rendered successfully — now commit the sibling removals.
         commitRemovals(removalAnchors)
@@ -1631,14 +1695,6 @@ async function repairBrokenSequenceFromCodeCard(
         finished: isTurnFinished,
       })
     )
-    const stillUnclosed = hasUnclosedCodeDelimiter(formatted)
-    // Finality requires the assembled+formatted code to be closed. A terminal
-    // boundary (FollowUp block, legal footer) reached while the code is still
-    // open means the spill was truncated at a real boundary but the code itself
-    // is incomplete — keep the card unfinalized so a later streaming wave (or a
-    // manual re-scan) can extend it, rather than stamping a structurally-broken
-    // card as final.
-    const isFinalized = plan.outcome.terminal ? !stillUnclosed : isTurnFinished && !stillUnclosed
     if (isFinalized) {
       codeCard.setAttribute('data-vexel-repaired-final', '1')
       pre.setAttribute('data-vexel-final-pre', '1')
@@ -1675,6 +1731,18 @@ async function repairBrokenSequenceFromCodeCard(
     repairedCodeByContainer.set(codeCard as HTMLElement, record)
     bindNativeCopyOverride(codeCard, notify)
     mountFormatStatusPill(codeCard, pre, headerEl, record, isFinalized)
+    // M53: the toolbar rides every repaired card — copy variants read
+    // the record's exact code (the M52 exact-source seam), the native
+    // copy override stays untouched, wrap/collapse/line numbers persist
+    // per language through the M53 store.
+    attachCodeToolbar(codeCard, {
+      lang,
+      path: filenameHint,
+      getSource: () => repairedCodeByContainer.get(codeCard as HTMLElement)?.code ?? '',
+      getFormatted: record.engine !== 'local' ? () => record.code : undefined,
+      loadPrefs: () => loadToolbarPrefs(),
+      savePrefs: (map) => saveToolbarPrefs(map),
+    })
     // M51: parser-backed verification rides after the pill mounts (async,
     // non-blocking; the badge appears only on a positive verdict).
     void verifyAndStampVerifiedBadge(codeCard, record)
