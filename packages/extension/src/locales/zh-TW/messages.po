@@ -30,6 +30,11 @@ msgstr "{0, plural, one {# 個引用 — {skillTitle}} other {# 個引用 — {s
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, other {# 個引用}}"
 
+#. placeholder {0}: String(entry.attachments.length)
+#: src/features/prompt-history-panel.ts:419
+msgid "{0} attachments"
+msgstr "{0} 個附件"
+
 #. placeholder {0}: ledger.totals.count
 #. placeholder {1}: ledger.totals.tokens
 #: src/features/attachment-panel.ts:357
@@ -80,6 +85,11 @@ msgstr "已選 {1} 輪中的 {0} 輪"
 #: src/features/palette/view.ts:287
 msgid "{0} possible secrets"
 msgstr "{0} 個疑似密鑰"
+
+#. placeholder {0}: String(entry.versions.length)
+#: src/features/prompt-history-panel.ts:418
+msgid "{0} versions"
+msgstr "{0} 個版本"
 
 #: src/features/code-repair.ts:592
 msgid "{count} errors"
@@ -202,7 +212,7 @@ msgstr "✓ 技能「{0}」已信任並啟用"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 技能 “{removedName}” 已移除！"
 
-#: src/options.ts:862
+#: src/options.ts:850
 msgid "Active profile"
 msgstr "目前設定檔"
 
@@ -210,7 +220,7 @@ msgstr "目前設定檔"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "請先新增檔案副檔名（例如 .{suggestedExt}）"
 
-#: src/options.ts:48
+#: src/options.ts:45
 msgid "Advanced"
 msgstr "進階"
 
@@ -258,7 +268,7 @@ msgstr "原則已封鎖全部套用：{0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "將此回答的所有檔案作為一個原子批次套用"
 
-#: src/options.ts:782
+#: src/options.ts:773
 msgid "Apply import"
 msgstr "套用匯入"
 
@@ -309,7 +319,7 @@ msgstr "使用 @ 附加檔案並打包整個資料夾"
 msgid "Attach redacted"
 msgstr "遮蔽後附加"
 
-#: src/features/cheat-sheet.ts:39
+#: src/features/cheat-sheet.ts:40
 msgid "Attach the selected entry"
 msgstr "附加所選項目"
 
@@ -332,7 +342,7 @@ msgstr "已附加檔案：{fileName}"
 msgid "Attachment could not be removed"
 msgstr "無法移除附件"
 
-#: src/options.ts:80
+#: src/options.ts:77
 msgid "Attachment manager panel"
 msgstr "附件管理面板"
 
@@ -365,7 +375,7 @@ msgstr "附件已重新命名為 {next}"
 msgid "Attachments"
 msgstr "附件"
 
-#: src/options.ts:225
+#: src/options.ts:222
 msgid "Auto"
 msgstr "自動"
 
@@ -373,7 +383,7 @@ msgstr "自動"
 msgid "Auto ({code})"
 msgstr "自動 ({code})"
 
-#: src/options.ts:72
+#: src/options.ts:69
 msgid "Auto-format repaired code"
 msgstr "自動格式化修復的程式碼"
 
@@ -407,11 +417,11 @@ msgstr "模糊"
 msgid "Box"
 msgstr "方框"
 
-#: src/options.ts:47
+#: src/options.ts:44
 msgid "Bridge"
 msgstr "橋接"
 
-#: src/options.ts:736
+#: src/options.ts:727
 msgid "Bridge journal purged"
 msgstr "橋接日誌已清除"
 
@@ -441,7 +451,7 @@ msgstr "已與橋接配對"
 msgid "Bridge paired — signed requests enabled"
 msgstr "橋接已配對 — 已啟用簽章請求"
 
-#: src/options.ts:87
+#: src/options.ts:84
 msgid "Bridge pairing"
 msgstr "橋接配對"
 
@@ -453,7 +463,7 @@ msgstr "橋接配對已過期 — 請重新配對"
 msgid "Bridge running"
 msgstr "橋接執行中"
 
-#: src/options.ts:737
+#: src/options.ts:728
 msgid "Bridge unreachable — journal kept"
 msgstr "無法連線橋接 — 已保留日誌"
 
@@ -477,7 +487,7 @@ msgstr "瀏覽器受支援"
 msgid "Browser unsupported"
 msgstr "瀏覽器不受支援"
 
-#: src/options.ts:69
+#: src/options.ts:66
 msgid "Budget warn threshold (%)"
 msgstr "預算警告閾值（%）"
 
@@ -485,12 +495,12 @@ msgstr "預算警告閾值（%）"
 msgid "Built for effortless keyboard flow"
 msgstr "專為流暢的鍵盤操作流而打造"
 
-#: src/options.ts:76
+#: src/options.ts:73
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "在本機快取回答"
 
-#: src/options.ts:77
+#: src/options.ts:74
 msgid "Cached answers expire after (days)"
 msgstr "快取答案的有效期（天）"
 
@@ -510,8 +520,8 @@ msgstr "已快取的最近一次對話（{0} 輪）• 閱讀中"
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
 #: src/fs-host/main.ts:288
-#: src/options.ts:781
-#: src/options.ts:815
+#: src/options.ts:772
+#: src/options.ts:803
 msgid "Cancel"
 msgstr "取消"
 
@@ -519,8 +529,8 @@ msgstr "取消"
 msgid "Captured screenshot"
 msgstr "已擷取的螢幕截圖"
 
-#: src/options.ts:156
-#: src/options.ts:187
+#: src/options.ts:153
+#: src/options.ts:184
 msgid "Change"
 msgstr "變更"
 
@@ -553,11 +563,11 @@ msgstr "已將整潔對話複製到剪貼簿（{kb} KB）"
 msgid "Clear"
 msgstr "清除"
 
-#: src/options.ts:811
+#: src/options.ts:799
 msgid "Clear all Vexel data"
 msgstr "清除所有 Vexel 資料"
 
-#: src/options.ts:814
+#: src/options.ts:802
 msgid "Clear all Vexel data?"
 msgstr "清除所有 Vexel 資料？"
 
@@ -566,7 +576,7 @@ msgstr "清除所有 Vexel 資料？"
 msgid "Clear cached threads"
 msgstr "清除已快取的對話"
 
-#: src/options.ts:818
+#: src/options.ts:806
 msgid "Clear everything"
 msgstr "全部清除"
 
@@ -575,7 +585,7 @@ msgid "Clear search"
 msgstr "清除搜尋"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:738
+#: src/options.ts:729
 msgid "Cleared {0} storage entries"
 msgstr "已清除 {0} 個儲存條目"
 
@@ -592,12 +602,16 @@ msgstr "再次點擊以永久刪除"
 msgid "Clipboard image could not be normalized"
 msgstr "無法正規化剪貼簿圖片"
 
-#: src/features/copy-actions.ts:113
+#: src/features/prompt-history-panel.ts:449
+msgid "Clipboard unavailable."
+msgstr "剪貼簿無法使用。"
+
+#: src/features/copy-actions.ts:120
 #: src/features/thread-tools.ts:321
 msgid "Clipboard write blocked"
 msgstr "剪貼簿寫入被阻止"
 
-#: src/features/cheat-sheet.ts:128
+#: src/features/cheat-sheet.ts:129
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 msgid "Close"
@@ -607,7 +621,11 @@ msgstr "關閉"
 msgid "Close attachments panel"
 msgstr "關閉附件面板"
 
-#: src/features/cheat-sheet.ts:34
+#: src/features/prompt-history-panel.ts:298
+msgid "Close prompt history panel"
+msgstr "關閉提示詞歷史面板"
+
+#: src/features/cheat-sheet.ts:35
 msgid "Close the palette"
 msgstr "關閉面板"
 
@@ -619,7 +637,7 @@ msgstr "程式碼區塊操作"
 msgid "Code blocks"
 msgstr "程式碼區塊"
 
-#: src/options.ts:71
+#: src/options.ts:68
 msgid "Code repair"
 msgstr "程式碼修復"
 
@@ -628,11 +646,11 @@ msgid "Collapse"
 msgstr "摺疊"
 
 #: src/features/thread-rail.ts:285
-#: src/features/thread-rail.ts:622
+#: src/features/thread-rail.ts:620
 msgid "Collapse outline"
 msgstr "摺疊大綱"
 
-#: src/options.ts:81
+#: src/options.ts:78
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "命令面板"
@@ -691,11 +709,11 @@ msgstr "已連接：{0} — 你可以關閉此視窗。"
 msgid "Connected: {name} (click to switch)"
 msgstr "已連接：{name}（點擊切換）"
 
-#: src/options.ts:42
+#: src/options.ts:39
 msgid "Context"
 msgstr "上下文"
 
-#: src/options.ts:68
+#: src/options.ts:65
 msgid "Context token budget"
 msgstr "上下文 token 預算"
 
@@ -717,7 +735,7 @@ msgstr "已複製"
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "已複製 — 在終端機執行後再重新檢查"
 
-#: src/features/copy-actions.ts:118
+#: src/features/copy-actions.ts:125
 msgid "Copied {kb} KB — a large copy"
 msgstr "已複製 {kb} KB — 內容較大"
 
@@ -730,7 +748,7 @@ msgstr "已複製 ✓"
 msgid "Copied repaired & formatted code ({0})"
 msgstr "已複製修復並格式化的程式碼 ({0})"
 
-#: src/features/copy-actions.ts:121
+#: src/features/copy-actions.ts:128
 msgid "Copied to clipboard ({kb} KB)"
 msgstr "已複製到剪貼簿（{kb} KB）"
 
@@ -752,7 +770,7 @@ msgstr "已複製（語法未驗證，第 {errLine} 行）"
 msgid "Copy"
 msgstr "複製"
 
-#: src/features/copy-actions.ts:142
+#: src/features/copy-actions.ts:149
 msgid "Copy actions"
 msgstr "複製操作"
 
@@ -764,11 +782,11 @@ msgstr "此程式碼區塊的複製操作"
 msgid "Copy actions for this turn"
 msgstr "此輪的複製操作"
 
-#: src/features/copy-actions.ts:210
+#: src/features/copy-actions.ts:219
 msgid "Copy answer"
 msgstr "複製回答"
 
-#: src/features/copy-actions.ts:223
+#: src/features/copy-actions.ts:232
 msgid "Copy as context"
 msgstr "複製為上下文"
 
@@ -780,7 +798,7 @@ msgstr "以 Markdown 複製"
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "複製整潔的 Markdown 對話到剪貼簿"
 
-#: src/features/copy-actions.ts:215
+#: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "複製程式碼"
 
@@ -792,11 +810,11 @@ msgstr "複製診斷資訊"
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "複製失敗 — 指令為：{BRIDGE_START_COMMAND}"
 
-#: src/features/copy-actions.ts:212
+#: src/features/copy-actions.ts:221
 msgid "Copy prompt"
 msgstr "複製提示詞"
 
-#: src/features/copy-actions.ts:208
+#: src/features/copy-actions.ts:217
 msgid "Copy turn"
 msgstr "複製整輪"
 
@@ -811,15 +829,19 @@ msgstr "含路徑複製"
 msgid "Could not load skill content"
 msgstr "無法載入技能內容"
 
-#: src/options.ts:868
+#: src/options.ts:856
 msgid "Create from current settings"
 msgstr "從目前設定建立"
 
-#: src/options.ts:88
+#: src/options.ts:85
 msgid "Debug logging"
 msgstr "偵錯日誌"
 
-#: src/options.ts:871
+#: src/features/prompt-history-panel.ts:503
+msgid "Delete"
+msgstr "刪除"
+
+#: src/options.ts:859
 msgid "Delete active profile"
 msgstr "刪除目前設定檔"
 
@@ -827,16 +849,24 @@ msgstr "刪除目前設定檔"
 msgid "Delete/rename operations are preview-only here — the bridge patch pipeline applies them."
 msgstr "刪除/重新命名在此僅供預覽——由橋接補丁管線執行。"
 
+#: src/features/prompt-history-panel.ts:507
+msgid "Deleted from history."
+msgstr "已從歷史中刪除。"
+
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "設計務實、可擴展的系統架構，明確技術權衡與資料流向。"
+
+#: src/features/prompt-history-panel.ts:455
+msgid "Diff"
+msgstr "差異"
 
 #. placeholder {0}: file.relPath
 #: src/features/multi-file.ts:265
 msgid "Diff preview: {0}"
 msgstr "差異預覽：{0}"
 
-#: src/options.ts:838
+#: src/options.ts:826
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -889,7 +919,7 @@ msgstr "空資料夾或無匹配檔案。"
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "每個操作都在你需要的那一毫秒之前保持隱形，絕不打擾。"
 
-#: src/options.ts:765
+#: src/options.ts:756
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一項可調行為，一鍵即可還原預設。"
 
@@ -928,7 +958,7 @@ msgstr "匯出會掃描金鑰，發現的內容將被報告"
 msgid "Export redacted: {0}"
 msgstr "遮蔽後匯出：{0}"
 
-#: src/options.ts:776
+#: src/options.ts:767
 msgid "Export settings"
 msgstr "匯出設定"
 
@@ -962,7 +992,19 @@ msgstr "已匯出，可能包含機密資訊：{0}"
 msgid "Failed to write file"
 msgstr "寫入檔案失敗"
 
-#: src/options.ts:46
+#: src/features/prompt-history-panel.ts:462
+msgid "Favorite"
+msgstr "收藏"
+
+#: src/features/prompt-history-panel.ts:474
+msgid "Favorited"
+msgstr "已收藏"
+
+#: src/features/prompt-history-panel.ts:311
+msgid "Favorites"
+msgstr "收藏"
+
+#: src/options.ts:43
 #: src/popup.ts:346
 msgid "Features"
 msgstr "功能"
@@ -1014,7 +1056,7 @@ msgstr "篩選技能..."
 msgid "Filter this folder or search files..."
 msgstr "篩選此資料夾或搜尋檔案..."
 
-#: src/options.ts:85
+#: src/options.ts:82
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "首次使用引導"
@@ -1058,13 +1100,21 @@ msgstr "取消配對"
 msgid "Forgotten ✓"
 msgstr "已取消配對 ✓"
 
+#: src/features/prompt-history-panel.ts:485
+msgid "Fork previous"
+msgstr "從上一版本派生"
+
+#: src/features/prompt-history-panel.ts:491
+msgid "Forked into a new prompt."
+msgstr "已派生為新提示詞。"
+
 #: src/features/export-dialog.ts:163
 #: src/features/export-dialog.ts:167
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "格式"
 
-#: src/options.ts:39
+#: src/options.ts:36
 msgid "General"
 msgstr "一般"
 
@@ -1072,9 +1122,13 @@ msgstr "一般"
 msgid "Generate high-signal unit and integration tests covering happy paths, boundaries, and failures."
 msgstr "產生高價值的單元測試和整合測試，涵蓋正常路徑、邊界條件和異常情況。"
 
-#: src/features/cheat-sheet.ts:38
+#: src/features/cheat-sheet.ts:39
 msgid "Go to the parent folder"
 msgstr "返回上層資料夾"
+
+#: src/features/prompt-history-panel.ts:455
+msgid "Hide diff"
+msgstr "收合差異"
 
 #: src/features/onboarding.ts:393
 msgid "Hover any code block to write"
@@ -1103,8 +1157,8 @@ msgstr "已從剪貼簿附加圖片"
 msgid "Image attached: {0}"
 msgstr "已附加圖片：{0}"
 
-#: src/options.ts:773
-#: src/options.ts:780
+#: src/options.ts:764
+#: src/options.ts:771
 msgid "Import settings"
 msgstr "匯入設定"
 
@@ -1128,7 +1182,7 @@ msgstr "包含程式碼區塊"
 msgid "Inject staged + unstaged repository changes"
 msgstr "注入暫存區與未暫存的儲存庫變更"
 
-#: src/options.ts:40
+#: src/options.ts:37
 msgid "Input"
 msgstr "輸入"
 
@@ -1157,7 +1211,7 @@ msgstr "安裝失敗：{errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "正在透過 npx 安裝 {instName}..."
 
-#: src/options.ts:84
+#: src/options.ts:81
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "即時預覽快取"
@@ -1166,7 +1220,7 @@ msgstr "即時預覽快取"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "互動式歡迎導覽與本機資料夾設定"
 
-#: src/options.ts:565
+#: src/options.ts:556
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON 無效 — 未套用任何變更"
 
@@ -1208,12 +1262,12 @@ msgstr "保留"
 msgid "Keep current file"
 msgstr "保留目前檔案"
 
-#: src/features/cheat-sheet.ts:91
-#: src/features/cheat-sheet.ts:93
+#: src/features/cheat-sheet.ts:92
+#: src/features/cheat-sheet.ts:94
 msgid "Keyboard shortcuts"
 msgstr "鍵盤快速鍵"
 
-#: src/options.ts:52
+#: src/options.ts:49
 msgid "Language"
 msgstr "語言"
 
@@ -1225,7 +1279,7 @@ msgstr "大段貼上已以文字形式保留在輸入框中"
 msgid "Large paste restored partially as text"
 msgstr "大段貼上已部分恢復為文字"
 
-#: src/options.ts:54
+#: src/options.ts:51
 msgid "Large paste threshold"
 msgstr "大貼上閾值"
 
@@ -1310,11 +1364,11 @@ msgstr "下移 {0}"
 msgid "Move {0} up"
 msgstr "上移 {0}"
 
-#: src/features/cheat-sheet.ts:35
+#: src/features/cheat-sheet.ts:36
 msgid "Move the selection down"
 msgstr "下移選取"
 
-#: src/features/cheat-sheet.ts:36
+#: src/features/cheat-sheet.ts:37
 msgid "Move the selection up"
 msgstr "上移選取"
 
@@ -1322,7 +1376,7 @@ msgstr "上移選取"
 msgid "Multi-file answer"
 msgstr "多檔案回答"
 
-#: src/options.ts:511
+#: src/options.ts:502
 msgid "Name the profile first"
 msgstr "請先為設定檔命名"
 
@@ -1350,11 +1404,11 @@ msgstr "新增資料夾"
 msgid "New folder on save"
 msgstr "儲存時新增資料夾"
 
-#: src/options.ts:865
+#: src/options.ts:853
 msgid "New profile name"
 msgstr "新設定檔名稱"
 
-#: src/options.ts:63
+#: src/options.ts:60
 msgid "Next code block"
 msgstr "下一個程式碼區塊"
 
@@ -1362,11 +1416,11 @@ msgstr "下一個程式碼區塊"
 msgid "Next error"
 msgstr "下一個錯誤"
 
-#: src/options.ts:61
+#: src/options.ts:58
 msgid "Next prompt"
 msgstr "下一個提示詞"
 
-#: src/options.ts:583
+#: src/options.ts:574
 msgid "No changes"
 msgstr "無變更"
 
@@ -1395,6 +1449,10 @@ msgstr "無符合項目"
 msgid "No matching context for this hunk — it will be skipped."
 msgstr "此補丁塊沒有符合的上下文——將跳過。"
 
+#: src/features/prompt-history-panel.ts:381
+msgid "No matching prompts."
+msgstr "沒有符合的提示詞。"
+
 #: src/features/palette/view-rows.ts:361
 msgid "No matching references."
 msgstr "沒有匹配的引用。"
@@ -1409,11 +1467,11 @@ msgstr "沒有匹配的技能。"
 msgid "No notifications yet"
 msgstr "尚無通知"
 
-#: src/options.ts:420
+#: src/options.ts:417
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "還沒有按網站的覆寫 — 在下方把設定檔固定到某個網站。"
 
-#: src/options.ts:374
+#: src/options.ts:371
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "無設定檔"
@@ -1443,11 +1501,15 @@ msgstr "尚未驗證"
 msgid "Nothing attached yet."
 msgstr "還沒有附加任何內容。"
 
+#: src/features/prompt-history-panel.ts:382
+msgid "Nothing captured yet."
+msgstr "尚未擷取任何內容。"
+
 #: src/features/multi-file.ts:460
 msgid "Nothing safe to archive — every path was refused"
 msgstr "沒有可安全封存的內容 — 所有路徑均被拒絕"
 
-#: src/options.ts:65
+#: src/options.ts:62
 msgid "Notification history"
 msgstr "通知記錄"
 
@@ -1461,7 +1523,7 @@ msgstr "通知"
 #~ msgid "npx error"
 #~ msgstr "npx 錯誤"
 
-#: src/features/cheat-sheet.ts:44
+#: src/features/cheat-sheet.ts:45
 msgid "On the page (never while typing)"
 msgstr "在頁面上（輸入時永不觸發）"
 
@@ -1485,6 +1547,10 @@ msgstr "開啟一次快速鍵一覽即可完成此步驟 — 每個功能都會�
 msgid "Open the notification history drawer"
 msgstr "開啟通知記錄抽屜"
 
+#: src/features/cheat-sheet.ts:33
+msgid "Open the prompt history panel"
+msgstr "開啟提示詞歷史面板"
+
 #: src/features/onboarding.ts:415
 msgid "Open the shortcut cheat sheet"
 msgstr "開啟快速鍵一覽"
@@ -1498,7 +1564,7 @@ msgstr "開啟 Vexel 彈出視窗以配對橋接"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "最佳化慢 SQL 查詢、複合索引與執行計畫。"
 
-#: src/options.ts:500
+#: src/options.ts:491
 msgid "Override saved"
 msgstr "覆寫已保存"
 
@@ -1558,7 +1624,7 @@ msgstr "貼上內容無法送達 — 請從來源重新複製"
 msgid "Paste inline"
 msgstr "改為內聯貼上"
 
-#: src/options.ts:79
+#: src/options.ts:76
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "貼上攔截"
@@ -1608,7 +1674,7 @@ msgstr "選擇失敗 — 請重試。"
 msgid "Pick folder"
 msgstr "選擇資料夾"
 
-#: src/options.ts:876
+#: src/options.ts:866
 msgid "Pin override"
 msgstr "固定覆寫"
 
@@ -1616,9 +1682,13 @@ msgstr "固定覆寫"
 msgid "Pinned"
 msgstr "已釘選"
 
-#: src/options.ts:292
+#: src/options.ts:289
 msgid "Pinned by policy"
 msgstr "由原則鎖定"
+
+#: src/features/prompt-history-panel.ts:472
+msgid "Pinned to favorites."
+msgstr "已釘選到收藏。"
 
 #: src/features/multi-file.ts:218
 msgid "Policy refuses"
@@ -1639,15 +1709,15 @@ msgstr "偵測到疑似機密資訊：{0}"
 msgid "Possible secrets: {0}"
 msgstr "疑似金鑰：{0}"
 
-#: src/options.ts:164
+#: src/options.ts:161
 msgid "Press keys…"
 msgstr "請按鍵…"
 
-#: src/features/cheat-sheet.ts:37
+#: src/features/cheat-sheet.ts:38
 msgid "Preview the selected file"
 msgstr "預覽所選檔案"
 
-#: src/options.ts:64
+#: src/options.ts:61
 msgid "Previous code block"
 msgstr "上一個程式碼區塊"
 
@@ -1655,34 +1725,55 @@ msgstr "上一個程式碼區塊"
 msgid "Previous error"
 msgstr "上一個錯誤"
 
-#: src/options.ts:62
+#: src/options.ts:59
 msgid "Previous prompt"
 msgstr "上一個提示詞"
 
-#: src/options.ts:45
+#: src/options.ts:42
 msgid "Privacy"
 msgstr "隱私"
 
-#: src/options.ts:875
+#: src/options.ts:865
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "設定檔"
 
-#: src/options.ts:460
+#: src/options.ts:453
 msgid "Profile applied"
 msgstr "設定檔已套用"
 
-#: src/options.ts:520
+#: src/options.ts:511
 msgid "Profile created from current settings"
 msgstr "已從目前設定建立設定檔"
 
-#: src/options.ts:482
+#: src/options.ts:473
 msgid "Profile deleted"
 msgstr "設定檔已刪除"
 
-#: src/options.ts:852
+#: src/options.ts:840
 msgid "Profiles & per-site settings"
 msgstr "設定檔與按網站設定"
+
+#: src/features/prompt-history-panel.ts:446
+msgid "Prompt copied — paste, edit and send to re-run it."
+msgstr "提示詞已複製 — 貼上、修改後傳送即可重新執行。"
+
+#: src/features/prompt-history-panel.ts:289
+#: src/features/prompt-history-panel.ts:294
+msgid "Prompt history"
+msgstr "提示詞歷史"
+
+#: src/features/prompt-history-panel.ts:232
+msgid "Prompt history is off — enable it in settings first."
+msgstr "提示詞歷史已關閉 — 請先在設定中啟用。"
+
+#: src/features/prompt-history-panel.ts:366
+msgid "Prompt history is unavailable"
+msgstr "提示詞歷史無法使用"
+
+#: src/features/prompt-history-panel.ts:326
+msgid "Prompt history opened"
+msgstr "已開啟提示詞歷史"
 
 #: src/features/palette.ts:1071
 #~ msgid "quarantine"
@@ -1696,6 +1787,10 @@ msgstr "已隔離 — 選取以審查"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "已隔離 — 在你審查之前，此技能不會注入到提示詞中。"
 
+#: src/features/prompt-history-panel.ts:440
+msgid "Re-run"
+msgstr "重新執行"
+
 #: src/features/multi-file.ts:333
 msgid "Reading disk state…"
 msgstr "正在讀取磁碟狀態…"
@@ -1708,7 +1803,7 @@ msgstr "已重組並通過 {engineLabel} 驗證（{durationMs} ms）"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "已從拆分程式碼區塊重組（無可用原生語法檢查）"
 
-#: src/options.ts:86
+#: src/options.ts:83
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "最近檔案快取"
@@ -1744,13 +1839,13 @@ msgstr "已新增引用 “{0}”"
 msgid "Reject & remove"
 msgstr "拒絕並移除"
 
-#: src/features/cheat-sheet.ts:96
+#: src/features/cheat-sheet.ts:97
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "在選項頁中重新映射頁面快捷鍵；瀏覽器層級快捷鍵在擴充功能頁管理。"
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:409
+#: src/options.ts:406
 msgid "Remove"
 msgstr "移除"
 
@@ -1774,9 +1869,13 @@ msgid "Remove failed: {errMsg}"
 msgstr "移除失敗：{errMsg}"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:410
+#: src/options.ts:407
 msgid "Remove the override for {0}"
 msgstr "移除 {0} 的覆寫"
+
+#: src/features/prompt-history-panel.ts:472
+msgid "Removed from favorites."
+msgstr "已從收藏中移除。"
 
 #: src/features/palette.ts:1113
 #~ msgid "Removing {removingName}..."
@@ -1791,11 +1890,11 @@ msgstr "正在移除..."
 msgid "Rename"
 msgstr "重新命名"
 
-#: src/options.ts:43
+#: src/options.ts:40
 msgid "Repair"
 msgstr "修復"
 
-#: src/options.ts:73
+#: src/options.ts:70
 msgid "Repair scan interval (ms)"
 msgstr "修復掃描間隔（毫秒）"
 
@@ -1808,28 +1907,28 @@ msgstr "已修復"
 msgid "Report a bug"
 msgstr "回報問題"
 
-#: src/options.ts:300
+#: src/options.ts:297
 msgid "Reset"
 msgstr "重設"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:301
+#: src/options.ts:298
 msgid "Reset {0} to its default"
 msgstr "將 {0} 重設為預設值"
 
-#: src/options.ts:777
+#: src/options.ts:768
 msgid "Reset all"
 msgstr "全部重設"
 
-#: src/options.ts:123
+#: src/options.ts:120
 msgid "Reset undone"
 msgstr "已復原重設"
 
-#: src/options.ts:67
+#: src/options.ts:64
 msgid "Respect ignore rules"
 msgstr "遵循忽略規則"
 
-#: src/options.ts:113
+#: src/options.ts:110
 msgid "Restore the settings from before the reset"
 msgstr "復原重設之前的設定"
 
@@ -1855,11 +1954,11 @@ msgstr "審查失敗"
 msgid "Review skill \"{0}\""
 msgstr "審查技能「{0}」"
 
-#: src/options.ts:846
+#: src/options.ts:834
 msgid "Run checks"
 msgstr "執行檢查"
 
-#: src/options.ts:843
+#: src/options.ts:831
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "執行連線與儲存檢查 — 發現的每個問題都附帶修復方法。"
 
@@ -1877,7 +1976,7 @@ msgstr "儲存"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "透過 Vexel Bridge 將程式碼區塊儲存到本機檔案"
 
-#: src/options.ts:82
+#: src/options.ts:79
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "程式碼儲存為檔案"
@@ -1891,7 +1990,7 @@ msgstr "程式碼儲存為檔案"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "儲存被工作區原則拒絕：{0}"
 
-#: src/options.ts:857
+#: src/options.ts:845
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "把目前設定保存為命名設定檔，切換設定檔，並固定到某個網站。"
 
@@ -1900,7 +1999,7 @@ msgstr "把目前設定保存為命名設定檔，切換設定檔，並固定到
 msgid "Save to file"
 msgstr "儲存到檔案"
 
-#: src/options.ts:261
+#: src/options.ts:258
 msgid "Saved"
 msgstr "已儲存"
 
@@ -1957,7 +2056,7 @@ msgstr "螢幕截圖裁切"
 msgid "Screenshot crop failed on this device"
 msgstr "此裝置上螢幕截圖裁切失敗"
 
-#: src/options.ts:60
+#: src/options.ts:57
 msgid "Scroll to last prompt"
 msgstr "捲動到最後一條提問"
 
@@ -1969,7 +2068,15 @@ msgstr "捲動到你最後一條提問"
 msgid "Search a skill or file..."
 msgstr "搜尋技能或檔案..."
 
-#: src/options.ts:770
+#: src/features/prompt-history-panel.ts:307
+msgid "Search prompts"
+msgstr "搜尋提示詞"
+
+#: src/features/prompt-history-panel.ts:306
+msgid "Search prompts…"
+msgstr "搜尋提示詞…"
+
+#: src/options.ts:761
 msgid "Search settings"
 msgstr "搜尋設定"
 
@@ -2012,32 +2119,32 @@ msgstr "傳送已封鎖 — 疑似機密資訊：{0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "資深程式碼審查，聚焦 Bug、安全邊界、競態條件與可維護性。"
 
-#: src/options.ts:629
+#: src/options.ts:620
 msgid "Settings exported"
 msgstr "設定已匯出"
 
-#: src/options.ts:616
+#: src/options.ts:607
 msgid "Settings imported"
 msgstr "設定已匯入"
 
-#: src/options.ts:795
+#: src/options.ts:784
 msgid "Settings reset — defaults restored"
 msgstr "設定已重設 — 已恢復預設值"
 
-#: src/options.ts:66
+#: src/options.ts:63
 msgid "Shortcut cheat sheet"
 msgstr "快速鍵速查表"
 
-#: src/options.ts:41
+#: src/options.ts:38
 msgid "Shortcuts"
 msgstr "快速鍵"
 
 #: src/features/thread-rail.ts:267
-#: src/features/thread-rail.ts:622
+#: src/features/thread-rail.ts:620
 msgid "Show outline"
 msgstr "顯示大綱"
 
-#: src/features/cheat-sheet.ts:33
+#: src/features/cheat-sheet.ts:34
 msgid "Show this cheat sheet"
 msgstr "顯示此速查表"
 
@@ -2045,7 +2152,7 @@ msgstr "顯示此速查表"
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "在不改變行為的前提下，將複雜函式重構為整潔、道地且易於測試的模組。"
 
-#: src/options.ts:874
+#: src/options.ts:862
 msgid "Site (host or *.suffix)"
 msgstr "網站（主機名稱或 *.後綴）"
 
@@ -2083,9 +2190,24 @@ msgstr "Skill \"{name}\" installed"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
+#: src/features/prompt-history-panel.ts:569
+msgid "Skill exists — confirm the overwrite in the save drawer."
+msgstr "技能已存在 — 請在儲存抽屜中確認覆寫。"
+
+#: src/features/prompt-history-panel.ts:577
+#: src/features/prompt-history-panel.ts:578
+msgid "Skill saved"
+msgstr "技能已儲存"
+
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
 msgstr "技能已更新 — 重新審查前保持隔離"
+
+#: src/features/prompt-history-panel.ts:561
+#: src/features/prompt-history-panel.ts:580
+#: src/features/prompt-history-panel.ts:584
+msgid "Skill write failed"
+msgstr "技能寫入失敗"
 
 #: src/features/palette/view.ts:78
 #: src/features/palette/view.ts:120
@@ -2111,7 +2233,7 @@ msgstr "已跳過 {0} 個不安全路徑：{1}"
 msgid "Smart paste attachment"
 msgstr "智慧貼上附件"
 
-#: src/options.ts:56
+#: src/options.ts:53
 msgid "Smart paste confidence (%)"
 msgstr "智慧貼上信心度（%）"
 
@@ -2143,7 +2265,7 @@ msgstr "第 3 步，共 3 步 · 流暢與速度"
 msgid "Storage quota tight"
 msgstr "儲存空間配額吃緊"
 
-#: src/options.ts:656
+#: src/options.ts:647
 msgid "Storage unavailable — nothing was cleared"
 msgstr "儲存不可用 — 未清除任何內容"
 
@@ -2171,7 +2293,7 @@ msgstr "解析器已驗證語法"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "基於堆疊追蹤、日誌和程式碼進行系統性根因診斷，拒絕盲目猜測。"
 
-#: src/options.ts:53
+#: src/options.ts:50
 msgid "Theme"
 msgstr "主題"
 
@@ -2179,11 +2301,15 @@ msgstr "主題"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "此瀏覽器沒有 File System Access API — 請改用已配對的橋接。"
 
-#: src/options.ts:823
+#: src/options.ts:811
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "此操作將永久刪除此裝置上的所有 Vexel 儲存條目、加密的回答快取及其金鑰、已連線資料夾的憑證、快取的檔案以及橋接配對金鑰。設定將恢復為預設值。此操作無法復原。"
 
-#: src/options.ts:83
+#: src/features/prompt-history-panel.ts:554
+msgid "This prompt cannot be converted into a valid skill."
+msgstr "此提示詞無法轉換為有效技能。"
+
+#: src/options.ts:80
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "會話匯出與目錄"
@@ -2204,11 +2330,15 @@ msgstr "提示：懸停任意程式碼區塊即可儲存為檔案"
 msgid "Tip: type / for instant prompt skills"
 msgstr "提示：輸入 / 即可呼叫即時提示技能"
 
-#: src/features/cheat-sheet.ts:40
+#: src/features/prompt-history-panel.ts:498
+msgid "To skill"
+msgstr "轉為技能"
+
+#: src/features/cheat-sheet.ts:41
 msgid "Toggle multi-select on the selected rows"
 msgstr "切換所選行的多選"
 
-#: src/options.ts:70
+#: src/options.ts:67
 msgid "Token calibration (%)"
 msgstr "權杖校準（%）"
 
@@ -2216,11 +2346,11 @@ msgstr "權杖校準（%）"
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "嘗試次數過多 — 請在橋接端產生新配對碼"
 
-#: src/options.ts:57
+#: src/options.ts:54
 msgid "Trigger characters"
 msgstr "觸發字元"
 
-#: src/options.ts:58
+#: src/options.ts:55
 msgid "Trigger mode"
 msgstr "觸發模式"
 
@@ -2250,7 +2380,7 @@ msgstr "第 {0} 輪"
 msgid "Turns"
 msgstr "回合"
 
-#: src/options.ts:75
+#: src/options.ts:72
 msgid "Turns to keep rendered"
 msgstr "保持渲染的輪數"
 
@@ -2298,9 +2428,17 @@ msgstr "還原失敗"
 msgid "Undo failed for some files"
 msgstr "部分檔案復原失敗"
 
-#: src/options.ts:112
+#: src/options.ts:109
 msgid "Undo reset"
 msgstr "復原重設"
+
+#: src/features/prompt-history-panel.ts:462
+msgid "Unfavorite"
+msgstr "取消收藏"
+
+#: src/features/prompt-history-panel.ts:474
+msgid "Unfavorited"
+msgstr "已取消收藏"
 
 #: src/features/palette/view-rows.ts:83
 msgid "Uninstall skill"
@@ -2315,6 +2453,11 @@ msgstr "更新差異（固定 → 最新）"
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "請將瀏覽器更新至最新版本後重新執行檢查"
 
+#. placeholder {0}: String(entry.useCount)
+#: src/features/prompt-history-panel.ts:417
+msgid "used {0} times"
+msgstr "已使用 {0} 次"
+
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — 連接資料夾"
@@ -2327,7 +2470,7 @@ msgstr "Vexel — 技能 (/) 與檔案 (@)"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel 讀取你附加的檔案，並寫入你儲存的檔案 — 僅限你在此選擇的資料夾內。資料夾由擴充功能自身記住，網頁絕不會記住。"
 
-#: src/options.ts:760
+#: src/options.ts:751
 msgid "Vexel settings"
 msgstr "Vexel 設定"
 
@@ -2339,11 +2482,11 @@ msgstr "Vexel 已更新——請重新整理頁面以重新啟用。"
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel：{message}"
 
-#: src/options.ts:44
+#: src/options.ts:41
 msgid "Virtualization"
 msgstr "虛擬化"
 
-#: src/options.ts:74
+#: src/options.ts:71
 msgid "Virtualize long threads"
 msgstr "虛擬化長會話"
 
@@ -2362,7 +2505,7 @@ msgstr "警告（{0}）"
 msgid "Welcome to Vexel"
 msgstr "歡迎使用 Vexel"
 
-#: src/features/cheat-sheet.ts:45
+#: src/features/cheat-sheet.ts:46
 msgid "While the palette is open"
 msgstr "面板開啟時"
 
