@@ -46,9 +46,32 @@ import {
 import {
   getVexelStores,
   type PromptHistoryEnvelopeV1,
+  type ThreadLibraryEnvelopeV1,
   type VersionedStore,
 } from './storage/namespaces'
 import { createNotifyHistory } from './background/notify-history'
+import { getAiManager, type AiSettingsEnv } from './features/ai-manager'
+import {
+  applyLibraryRetention,
+  LIBRARY_TAGS_MAX,
+  parseLibraryJson,
+  planArchive,
+  planCaptureThreads,
+  planClearAll,
+  planDeleteThread,
+  planPin,
+  planRenameThread,
+  planSetCollection,
+  planTag,
+  planUntag,
+  queryLibrary,
+  serializeLibraryJson,
+  serializeThreadMarkdown,
+  threadFromExportDoc,
+  threadSummary,
+  type LibraryThreadV1,
+} from './features/thread-library'
+import { parseExportJson } from '@vexel/core'
 
 /**
  * M33 (milestones/M33.md): the session-scoped notification history the
@@ -556,6 +579,256 @@ const handlers: RpcHandlerMap = {
     }
     return { ok: true, forkId }
   },
+  /**
+   * M105 (milestones/M105.md): the on-device AI capability layer. The
+   * manager panel routes (capabilities/models/modelAct) are metadata-only
+   * and ungated — the manager is how the user discovers the feature; the
+   * RUN route re-checks the opt-in (`ai.enabled`, default off) exactly like
+   * the M94 capture gate, then plans through the pure table (governor,
+   * consent, degradation) and executes on-device only: native surface or
+   * the bundled engine Worker, never a network call.
+   */
+  'ai.capabilities': async () => {
+    const env = await aiLimits()
+    return await getAiManager().capabilities(env)
+  },
+  'ai.models': async () => {
+    return await getAiManager().models()
+  },
+  'ai.modelAct': async ({ id, action, consent, sizeDisplayed }: CatalogRequest<'ai.modelAct'>) => {
+    const manager = getAiManager()
+    if (action === 'download') {
+      const res = await manager.download(id, {
+        consent: consent === true,
+        sizeDisplayed: sizeDisplayed === true,
+      })
+      if (!res.ok) return { ok: false, reason: res.reason ?? 'unknown-model' }
+      return { ok: true, state: res.state }
+    }
+    if (action === 'remove') {
+      const res = await manager.remove(id)
+      return { ok: res.ok }
+    }
+    const res = await manager.verify(id)
+    return { ok: true, verdict: res.verdict }
+  },
+  'ai.run': async ({ task, input, streaming, timeoutMs }: CatalogRequest<'ai.run'>) => {
+    const env = await aiLimits()
+    if (!env.enabled) throw new RpcHandlerError('DENIED', 'On-device AI is opt-in and disabled')
+    return await getAiManager().run({ task, input, streaming, timeoutMs }, env)
+  },
+  /**
+   * M108 (milestones/M108.md): the opt-in local thread library. The
+   * background is the wire gate — it re-checks the opt-in (default off),
+   * dedupes by content hash through the pure decision tables and seals the
+   * plaintext through the vault; only the envelope reaches chrome.storage
+   * (the M94 discipline).
+   */
+  'library.capture': async ({
+    turns,
+    sourceUrl,
+    modelLabel,
+  }: CatalogRequest<'library.capture'>) => {
+    const limits = await libraryLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
+    const store = getVexelStores().library.threads
+    const threads = await unsealLibrary(store)
+    if (threads === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Library store unavailable')
+    const res = planCaptureThreads(
+      threads,
+      {
+        turns,
+        sourceUrl: sourceUrl ?? null,
+        modelLabel: modelLabel ?? null,
+        capturedAt: Date.now(),
+      },
+      { now: Date.now() }
+    )
+    if ('refused' in res) return { ok: true, refused: res.refused, duplicates: 0 }
+    const pruned = applyLibraryRetention(res.threads, limits)
+    if (!(await sealLibrary(store, pruned))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return {
+      ok: true,
+      addedId: res.added[0]?.id,
+      addedTitle: res.added[0]?.title,
+      duplicates: res.duplicates.length,
+    }
+  },
+  'library.query': async ({
+    query,
+    tag,
+    collection,
+    view,
+    limit,
+  }: CatalogRequest<'library.query'>) => {
+    const limits = await libraryLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
+    const threads = await unsealLibrary(getVexelStores().library.threads)
+    if (threads === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Library store unavailable')
+    const ranked = queryLibrary(threads, { query, tag, collection, view })
+    return { threads: ranked.slice(0, limit ?? 200).map(threadSummary) }
+  },
+  'library.thread': async ({ id }: CatalogRequest<'library.thread'>) => {
+    const limits = await libraryLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
+    const threads = await unsealLibrary(getVexelStores().library.threads)
+    if (threads === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Library store unavailable')
+    const thread = threads.find((t) => t.id === id)
+    if (!thread) return { thread: undefined }
+    return {
+      thread: {
+        id: thread.id,
+        title: thread.title,
+        capturedAt: thread.capturedAt,
+        turns: thread.turns,
+      },
+    }
+  },
+  'library.act': async ({ id, action, value }: CatalogRequest<'library.act'>) => {
+    const limits = await libraryLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
+    const store = getVexelStores().library.threads
+    const threads = await unsealLibrary(store)
+    if (threads === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Library store unavailable')
+    let next: LibraryThreadV1[]
+    let tag: string | null | undefined
+    switch (action) {
+      case 'pin':
+        next = planPin(threads, id, true, Date.now())
+        break
+      case 'unpin':
+        next = planPin(threads, id, false, Date.now())
+        break
+      case 'archive':
+        next = planArchive(threads, id, true, Date.now())
+        break
+      case 'unarchive':
+        next = planArchive(threads, id, false, Date.now())
+        break
+      case 'delete':
+        next = planDeleteThread(threads, id)
+        break
+      case 'tag': {
+        const res = planTag(threads, id, value ?? '', Date.now())
+        next = res.threads
+        tag = res.tag
+        break
+      }
+      case 'untag':
+        next = planUntag(threads, id, value ?? '', Date.now()).threads
+        break
+      case 'collection':
+        next = planSetCollection(threads, id, value ?? null, Date.now())
+        break
+      case 'rename':
+        next = planRenameThread(threads, id, value ?? '', Date.now())
+        break
+    }
+    if (!(await sealLibrary(store, next))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return { ok: true, tag: tag === undefined ? undefined : tag }
+  },
+  'library.export': async ({ ids, format }: CatalogRequest<'library.export'>) => {
+    const limits = await libraryLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
+    const threads = await unsealLibrary(getVexelStores().library.threads)
+    if (threads === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Library store unavailable')
+    const selected = ids ? threads.filter((t) => ids.includes(t.id)) : threads
+    const stamp = new Date().toISOString().slice(0, 10)
+    if (format === 'markdown') {
+      const payload = selected.map(serializeThreadMarkdown).join('\n\n---\n\n')
+      return { payload, filename: 'vexel-library-' + stamp + '.md' }
+    }
+    const payload = JSON.stringify(serializeLibraryJson(selected, Date.now()), null, 2)
+    return { payload, filename: 'vexel-library-' + stamp + '.json' }
+  },
+  'library.import': async ({ payload }: CatalogRequest<'library.import'>) => {
+    const limits = await libraryLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
+    const store = getVexelStores().library.threads
+    const threads = await unsealLibrary(store)
+    if (threads === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Library store unavailable')
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(payload)
+    } catch {
+      return { ok: false, reason: 'invalid JSON', added: 0, duplicates: 0 }
+    }
+    // Two accepted import shapes: the library bundle (exact round-trip) or
+    // one M61 export document (the M108 re-import seam). Both fail closed.
+    const library = parseLibraryJson(parsed)
+    const incoming: LibraryThreadV1[] = library.ok
+      ? library.threads
+      : (() => {
+          const doc = parseExportJson(payload)
+          return doc.ok ? [threadFromExportDoc(doc.doc, { capturedAt: Date.now() })] : []
+        })()
+    if (!library.ok && incoming.length === 0) {
+      return { ok: false, reason: 'unknown schema', added: 0, duplicates: 0 }
+    }
+    let added = 0
+    let duplicates = 0
+    let next = threads
+    for (const thread of incoming) {
+      const res = planCaptureThreads(
+        next,
+        {
+          turns: thread.turns,
+          sourceUrl: thread.sourceUrl,
+          modelLabel: thread.modelLabel,
+          capturedAt: thread.capturedAt,
+        },
+        { now: Date.now(), dedupe: 'always-add' }
+      )
+      if ('refused' in res) break
+      next = res.threads
+      added += res.added.length
+      duplicates += res.duplicates.length
+    }
+    // Import carries thread metadata (tags/collections/pin) the capture
+    // path does not: restore the stored fields for imported rows.
+    if (library.ok && added > 0) {
+      const byHash = new Map<string, LibraryThreadV1>()
+      for (const t of next) byHash.set(t.contentHash, t)
+      for (const thread of library.threads) {
+        const target = byHash.get(thread.contentHash)
+        if (target && target.capturedAt === thread.capturedAt) {
+          next = updateOneThread(next, target.id, {
+            tags: thread.tags.slice(0, LIBRARY_TAGS_MAX),
+            collection: thread.collection,
+            pinned: thread.pinned,
+            archived: thread.archived,
+            title: thread.title,
+          })
+        }
+      }
+    }
+    const pruned = applyLibraryRetention(next, limits)
+    if (!(await sealLibrary(store, pruned))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return { ok: true, added, duplicates }
+  },
+  'library.clear': async () => {
+    const limits = await libraryLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
+    const store = getVexelStores().library.threads
+    // Acceptance 3: "Clear-all removes everything."
+    if (!(await sealLibrary(store, planClearAll()))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return { ok: true }
+  },
 }
 
 /** Effective TTL from the settings controller (M4), SEC-14 default fallback. */
@@ -598,6 +871,25 @@ async function historyLimits(): Promise<{
 }
 
 /**
+ * Effective M105 AI layer settings (M4 controller, SEC-14 defaults): the
+ * opt-in defaults OFF — a cold start without settings never runs a model.
+ */
+async function aiLimits(): Promise<AiSettingsEnv> {
+  try {
+    const controller = getSettingsController()
+    await controller.ready()
+    const effective = await controller.getEffective()
+    return {
+      enabled: effective.ai.enabled === true,
+      allowFallbackEngine: effective.ai.allowFallbackEngine !== false,
+      idleUnloadSeconds: effective.ai.idleUnloadSeconds,
+    }
+  } catch {
+    return { enabled: false, allowFallbackEngine: true, idleUnloadSeconds: 120 }
+  }
+}
+
+/**
  * Unseal the store's envelope into plaintext entries (memory/wire only).
  * An empty envelope is an empty history; a vault or parse failure is null —
  * the handlers answer BRIDGE_DOWN rather than fall back to plaintext.
@@ -629,6 +921,63 @@ async function sealHistory(
   if (!enc) return false
   const res = await store.set({ enc, updatedAt: Date.now() })
   return res.ok
+}
+
+/** Effective M108 library limits (M4 controller, SEC-14 default: OFF). */
+async function libraryLimits(): Promise<{ enabled: boolean; maxThreads: number }> {
+  try {
+    const controller = getSettingsController()
+    await controller.ready()
+    const effective = await controller.getEffective()
+    return {
+      enabled: effective.library.enabled === true,
+      maxThreads: effective.library.maxThreads,
+    }
+  } catch {
+    // Settings unavailable (cold start) — the opt-in stays OFF by default.
+    return { enabled: false, maxThreads: 200 }
+  }
+}
+
+/**
+ * M108: unseal the library envelope into plaintext threads (memory/wire
+ * only, same vault discipline as the M94 history above).
+ */
+async function unsealLibrary(
+  store: VersionedStore<ThreadLibraryEnvelopeV1>
+): Promise<LibraryThreadV1[] | null> {
+  const res = await store.get()
+  if (!res.ok) return null
+  const { enc, updatedAt } = res.value
+  if (updatedAt === 0 && enc.iv === '' && enc.ct === '') return []
+  const plain = await vaultDecrypt(enc)
+  if (plain === null) return null
+  try {
+    const parsed: unknown = JSON.parse(plain)
+    if (!Array.isArray(parsed)) return null
+    return parsed as LibraryThreadV1[]
+  } catch {
+    return null
+  }
+}
+
+async function sealLibrary(
+  store: VersionedStore<ThreadLibraryEnvelopeV1>,
+  threads: LibraryThreadV1[]
+): Promise<boolean> {
+  const enc = await vaultEncrypt(JSON.stringify(threads))
+  if (!enc) return false
+  const res = await store.set({ enc, updatedAt: Date.now() })
+  return res.ok
+}
+
+/** Restore imported threads' library metadata (tags/pin/archive/…). */
+function updateOneThread(
+  threads: LibraryThreadV1[],
+  id: string,
+  patch: Partial<Pick<LibraryThreadV1, 'tags' | 'collection' | 'pinned' | 'archived' | 'title'>>
+): LibraryThreadV1[] {
+  return threads.map((t) => (t.id === id ? { ...t, ...patch } : t))
 }
 
 const route = createMessageRouter(handlers, { extensionId: () => chrome.runtime.id })
