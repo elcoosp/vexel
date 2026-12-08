@@ -26,6 +26,7 @@
 import {
   DEFAULT_SETTINGS,
   applyManagedOverlay,
+  backfillSettingsDefaults,
   importSettings,
   isVexelSettings,
   validateSettingsPatch,
@@ -50,12 +51,18 @@ export const SETTINGS_KEY = 'vexel:settings'
 
 export const SETTINGS_STORE_DEF: StoreDef<VexelSettings> = {
   key: SETTINGS_KEY,
-  version: 1,
+  // v2 (M60): the four remappable rail shortcuts joined the shortcuts
+  // section; migration 1 backfills every additive leaf with its default so
+  // an upgrade preserves the user's stored settings instead of resetting
+  // them (the same hole the M59 `aggressiveness` addition shipped).
+  version: 2,
   validate: isVexelSettings,
   // `vexel:settings` is new in v0.4.0; a bare value under this key would be a
   // foreign write, so identity-migrate it into the envelope (the facade
   // validates the result and degrades to schema-mismatch otherwise).
-  migrations: { 0: (raw) => raw },
+  // Migration 1: backfill the additive leaf defaults (see
+  // `backfillSettingsDefaults`).
+  migrations: { 0: (raw) => raw, 1: (raw) => backfillSettingsDefaults(raw) },
   fallback: DEFAULT_SETTINGS,
   maxBytes: NAMESPACE_BUDGETS.settings,
 }
