@@ -613,6 +613,285 @@ export const CATALOG = {
     timeoutMs: 8000,
     idempotent: false,
   },
+  'ai.capabilities': {
+    // M105 (milestones/M105.md): the typed capability matrix —
+    // "Capability detection with typed result (available|downloadable|
+    // unavailable) per API and per browser." Metadata only; no opt-in gate
+    // (the manager panel is how the user discovers the feature), the run
+    // route below IS gated.
+    type: 'AI_CAPABILITIES',
+    request: s.object({}),
+    response: s.object({
+      apis: s.array(
+        s.object({
+          api: s.string(),
+          state: s.string(),
+          engine: s.string(),
+        })
+      ),
+      fallback: s.boolean(),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'ai.models': {
+    // M105: "Model manager UI: sizes, download, delete, storage usage,
+    // verification by hash" — the manager panel's data route. Records are
+    // metadata only (ids, labels, states, byte sizes, hashes); the models
+    // themselves live in the browser's own storage or ship in the package.
+    type: 'AI_MODELS',
+    request: s.object({}),
+    response: s.object({
+      models: s.array(
+        s.object({
+          id: s.string(),
+          kind: s.string(),
+          api: s.optional(s.string()),
+          label: s.string(),
+          state: s.string(),
+          bytes: s.optional(s.number()),
+          sha256: s.optional(s.string()),
+          updatedAt: s.number(),
+        })
+      ),
+      usage: s.optional(s.object({ usage: s.number(), quota: s.number() })),
+    }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'ai.modelAct': {
+    // M105: the manager's mutations. "Downloads require explicit consent
+    // and show size" — consent AND sizeDisplayed must both be true (the
+    // pure table enforces both gates; the panel renders the size line).
+    type: 'AI_MODEL_ACT',
+    request: s.object({
+      id: s.string().min(1).max(64),
+      action: s.union(s.literal('download'), s.literal('remove'), s.literal('verify')),
+      consent: s.optional(s.boolean()),
+      sizeDisplayed: s.optional(s.boolean()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      state: s.optional(s.string()),
+      verdict: s.optional(s.string()),
+      reason: s.optional(s.string()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
+  'ai.run': {
+    // M105: the unified run seam — "ai.run(task, input, opts) with
+    // cancellation, streaming and timeouts." The background re-checks the
+    // opt-in (ai.enabled, default off — DENIED otherwise), plans through
+    // the pure table (governor, consent, degradation) and executes on the
+    // native surface or the bundled local engine. On-device only: no
+    // egress route exists behind this wire.
+    type: 'AI_RUN',
+    request: s.object({
+      task: s.union(
+        s.literal('summarize'),
+        s.literal('write'),
+        s.literal('rewrite'),
+        s.literal('prompt')
+      ),
+      input: s.string().min(1).max(200000),
+      streaming: s.optional(s.boolean()),
+      timeoutMs: s.optional(s.number()),
+    }),
+    response: s.object({
+      outcome: s.union(s.literal('done'), s.literal('degraded')),
+      text: s.optional(s.string()),
+      engine: s.optional(s.string()),
+      reason: s.optional(s.string()),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 35000,
+    idempotent: false,
+  },
+  'library.capture': {
+    // M108 (milestones/M108.md): "Capture on demand and optional
+    // auto-capture per setting" over the M61 export turns. The background
+    // is the gate: it re-checks the opt-in (`library.enabled`, default
+    // off), dedupes by content hash and seals the plaintext through the
+    // vault — only the envelope reaches chrome.storage.
+    type: 'LIBRARY_CAPTURE',
+    request: s.object({
+      turns: s.array(
+        s.object({
+          id: s.string().min(1).max(120),
+          prompt: s.union(s.string().max(40000), s.literal(null)),
+          blocks: s.array(
+            s.object({
+              kind: s.union(
+                // The DSL's typed unions cap at 4 branches — nest them.
+                s.union(
+                  s.literal('text'),
+                  s.literal('heading'),
+                  s.literal('code'),
+                  s.literal('table')
+                ),
+                s.union(s.literal('list'), s.literal('citation'))
+              ),
+              text: s.string().max(40000),
+              level: s.optional(s.number()),
+              language: s.optional(s.union(s.string().max(40), s.literal(null))),
+              href: s.optional(s.union(s.string().max(2048), s.literal(null))),
+            })
+          ),
+          attachments: s.array(s.string().max(300)),
+        })
+      ),
+      sourceUrl: s.optional(s.union(s.string().max(2048), s.literal(null))),
+      modelLabel: s.optional(s.union(s.string().max(120), s.literal(null))),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      refused: s.optional(s.string()),
+      addedId: s.optional(s.string()),
+      addedTitle: s.optional(s.string()),
+      duplicates: s.number(),
+    }),
+    maxBytes: 8 * 1024 * 1024,
+    timeoutMs: 30000,
+    idempotent: false,
+  },
+  'library.query': {
+    // M108: the panel's list route — thread SUMMARIES (no turn bodies) so
+    // the list stays fast; the full thread rides `library.thread`.
+    type: 'LIBRARY_QUERY',
+    request: s.object({
+      query: s.string().max(200),
+      tag: s.optional(s.union(s.string().max(40), s.literal(null))),
+      collection: s.optional(s.union(s.string().max(60), s.literal(null))),
+      view: s.union(s.literal('all'), s.literal('pinned'), s.literal('archived')),
+      limit: s.optional(s.number()),
+    }),
+    response: s.object({
+      threads: s.array(
+        s.object({
+          id: s.string(),
+          title: s.string(),
+          capturedAt: s.number(),
+          updatedAt: s.number(),
+          sourceUrl: s.optional(s.union(s.string(), s.literal(null))),
+          modelLabel: s.optional(s.union(s.string(), s.literal(null))),
+          tags: s.array(s.string()),
+          collection: s.optional(s.union(s.string(), s.literal(null))),
+          pinned: s.boolean(),
+          archived: s.boolean(),
+          turnCount: s.number(),
+          sizeBytes: s.number(),
+        })
+      ),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'library.thread': {
+    // M108: one full thread (turns/blocks) for the panel's detail view.
+    type: 'LIBRARY_THREAD',
+    request: s.object({ id: s.string().min(1).max(64) }),
+    response: s.object({
+      thread: s.optional(
+        s.object({
+          id: s.string(),
+          title: s.string(),
+          capturedAt: s.number(),
+          turns: s.array(
+            s.object({
+              id: s.string(),
+              prompt: s.union(s.string(), s.literal(null)),
+              blocks: s.array(
+                s.object({
+                  kind: s.string(),
+                  text: s.string(),
+                  level: s.optional(s.number()),
+                  language: s.optional(s.union(s.string(), s.literal(null))),
+                  href: s.optional(s.union(s.string(), s.literal(null))),
+                })
+              ),
+              attachments: s.array(s.string()),
+            })
+          ),
+        })
+      ),
+    }),
+    maxBytes: 4 * 1024 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'library.act': {
+    // M108: the panel's mutations — pin/archive/delete/tag/untag/
+    // collection/rename. Each act re-opens the store, mutates immutably
+    // and re-seals.
+    type: 'LIBRARY_ACT',
+    request: s.object({
+      id: s.string().min(1).max(64),
+      action: s.union(
+        // The DSL's typed unions cap at 4 branches — nest them.
+        s.union(s.literal('pin'), s.literal('unpin'), s.literal('archive'), s.literal('unarchive')),
+        s.union(s.literal('delete'), s.literal('tag'), s.literal('untag'), s.literal('collection')),
+        s.literal('rename')
+      ),
+      value: s.optional(s.string().max(120)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      tag: s.optional(s.union(s.string(), s.literal(null))),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
+  'library.export': {
+    // M108: "Import/export JSON (M61) and Markdown" — the selected threads
+    // (null = all) serialized as the `vexel.library/v1` bundle or one
+    // Markdown document per thread.
+    type: 'LIBRARY_EXPORT',
+    request: s.object({
+      ids: s.optional(s.array(s.string().max(64))),
+      format: s.union(s.literal('json'), s.literal('markdown')),
+    }),
+    response: s.object({
+      payload: s.string(),
+      filename: s.string(),
+    }),
+    maxBytes: 16 * 1024 * 1024,
+    timeoutMs: 30000,
+    idempotent: true,
+  },
+  'library.import': {
+    // M108: import from a `vexel.library/v1` bundle or the M61
+    // `vexel.export/v1` document — both parsed fail-closed, deduped by
+    // content hash, then sealed.
+    type: 'LIBRARY_IMPORT',
+    request: s.object({
+      payload: s.string().min(1),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      reason: s.optional(s.string()),
+      added: s.number(),
+      duplicates: s.number(),
+    }),
+    maxBytes: 16 * 1024 * 1024,
+    timeoutMs: 30000,
+    idempotent: false,
+  },
+  'library.clear': {
+    // M108 acceptance: "Clear-all removes everything." The store resets to
+    // the empty sealed envelope (Forget-everything wipes the key entirely).
+    type: 'LIBRARY_CLEAR',
+    request: s.object({}),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
   'fs.pick': {
     // M21 (milestones/M21.md): "Expose fs.pick/list/read/write/pack over RPC
     // with the shared FsGuard policy from core" — the fs-host document (the
