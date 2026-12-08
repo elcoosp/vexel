@@ -62,13 +62,16 @@ export function threadBlockId(turnOrdinal: number, blockIndex: number): string {
 /**
  * The block subset of the M49 ResponseBlock the outline needs (structural
  * typing: a ResponseBlock satisfies it as-is). Detached turns carry one
- * synthesized `text` block built from the M59 index.
+ * synthesized `text` block built from the M59 index. M62: the citation
+ * `href` rides along for the copy model (the outline itself ignores it).
  */
 export interface OutlineBlockSource {
   kind: 'text' | 'heading' | 'code' | 'table' | 'list' | 'citation'
   text: string
   level?: number
   language?: string | null
+  /** Citation target (citation blocks; M62 copy seam). */
+  href?: string | null
 }
 
 /**
