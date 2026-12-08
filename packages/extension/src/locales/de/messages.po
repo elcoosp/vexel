@@ -62,7 +62,7 @@ msgstr "{0} von {1} Token · {2}"
 msgid "{0} possible secrets"
 msgstr "{0} mögliche Geheimnisse"
 
-#: src/features/code-repair.ts:583
+#: src/features/code-repair.ts:592
 msgid "{count} errors"
 msgstr "{count} Fehler"
 
@@ -445,8 +445,8 @@ msgstr "Ändern"
 msgid "Check for updates"
 msgstr "Nach Updates suchen"
 
-#: src/features/code-repair.ts:583
-#: src/features/code-repair.ts:585
+#: src/features/code-repair.ts:592
+#: src/features/code-repair.ts:594
 msgid "Check syntax"
 msgstr "Syntax prüfen"
 
@@ -519,9 +519,17 @@ msgstr "Anhang-Panel schließen"
 msgid "Close the palette"
 msgstr "Palette schließen"
 
+#: src/features/code-toolbar/toolbar.ts:138
+msgid "Code block actions"
+msgstr "Codeblock-Aktionen"
+
 #: src/options.ts:61
 msgid "Code repair"
 msgstr "Code-Reparatur"
+
+#: src/features/code-toolbar/toolbar.ts:155
+msgid "Collapse"
+msgstr "Einklappen"
 
 #: src/options.ts:71
 #: src/popup.ts:334
@@ -598,7 +606,7 @@ msgstr "Weiter"
 msgid "Conversation exported ({kb} KB)"
 msgstr "Unterhaltung exportiert ({kb} KB)"
 
-#: src/features/code-highlight.ts:587
+#: src/features/code-highlight.ts:88
 #: src/popup.ts:517
 msgid "Copied"
 msgstr "Kopiert"
@@ -612,25 +620,30 @@ msgid "Copied ✓"
 msgstr "Kopiert ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1357
+#: src/features/code-repair.ts:1401
 msgid "Copied repaired & formatted code ({0})"
 msgstr "Reparierten & formatierten Code kopiert ({0})"
 
-#: src/features/code-repair.ts:1354
+#: src/features/code-repair.ts:1398
 msgid "Copied with unverified syntax"
 msgstr "Mit ungeprüfter Syntax kopiert"
 
-#: src/features/code-repair.ts:1352
+#: src/features/code-repair.ts:1396
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "Mit ungeprüfter Syntax kopiert (Zeile {errLine})"
 
-#: src/features/code-highlight.ts:584
-#: src/features/code-highlight.ts:589
+#: src/features/code-highlight.ts:82
+#: src/features/code-highlight.ts:90
+#: src/features/code-toolbar/toolbar.ts:149
 #: src/features/palette/view.ts:84
 #: src/popup.ts:251
 #: src/popup.ts:519
 msgid "Copy"
 msgstr "Kopieren"
+
+#: src/features/code-toolbar/toolbar.ts:150
+msgid "Copy as Markdown"
+msgstr "Als Markdown kopieren"
 
 #: src/features/palette/view.ts:84
 msgid "Copy clean Markdown thread to clipboard"
@@ -643,6 +656,10 @@ msgstr "Diagnose kopieren"
 #: src/doctor/surface.ts:183
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Kopieren fehlgeschlagen — der Befehl lautet: {BRIDGE_START_COMMAND}"
+
+#: src/features/code-toolbar/toolbar.ts:153
+msgid "Copy with path"
+msgstr "Mit Pfad kopieren"
 
 #: src/features/palette/effects.ts:179
 #: src/features/palette/effects.ts:184
@@ -663,7 +680,7 @@ msgstr "Pragmatische, skalierbare Systemarchitektur mit klaren Kompromissen und 
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/code-repair.ts:707
+#: src/features/code-repair.ts:716
 msgid "Download repair debug bundle (metadata + code)"
 msgstr "Reparatur-Debug-Paket herunterladen (Metadaten + Code)"
 
@@ -815,7 +832,7 @@ msgstr "Ordnerberechtigung verloren"
 msgid "folder/filename.ext"
 msgstr "ordner/dateiname.ext"
 
-#: src/features/code-repair.ts:1311
+#: src/features/code-repair.ts:1320
 msgid "Follow-up inserted"
 msgstr "Follow-up eingefügt"
 
@@ -924,7 +941,7 @@ msgstr "Ungültiges JSON — nichts angewendet"
 msgid "Jump to last user prompt"
 msgstr "Zum letzten Benutzer-Prompt springen"
 
-#: src/features/code-repair.ts:914
+#: src/features/code-repair.ts:923
 msgid "Jump to line"
 msgstr "Zur Zeile springen"
 
@@ -971,6 +988,10 @@ msgstr "Altes Token gekoppelt — zum Aktualisieren neu koppeln"
 #: src/features/secrets-dialog.ts:119
 msgid "line {0}:{1}"
 msgstr "Zeile {0}:{1}"
+
+#: src/features/code-toolbar/toolbar.ts:156
+msgid "Line numbers"
+msgstr "Zeilennummern"
 
 #: src/features/palette/view-rows.ts:343
 msgid "Loading files..."
@@ -1042,7 +1063,7 @@ msgstr "neuer Ordner"
 msgid "New folder on save"
 msgstr "Neuer Ordner beim Speichern"
 
-#: src/features/code-repair.ts:906
+#: src/features/code-repair.ts:915
 msgid "Next error"
 msgstr "Nächster Fehler"
 
@@ -1258,7 +1279,7 @@ msgstr "Tasten drücken…"
 msgid "Preview the selected file"
 msgstr "Ausgewählte Datei ansehen"
 
-#: src/features/code-repair.ts:905
+#: src/features/code-repair.ts:914
 msgid "Previous error"
 msgstr "Vorheriger Fehler"
 
@@ -1278,11 +1299,11 @@ msgstr "In Quarantäne — zur Prüfung auswählen"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "In Quarantäne — dieser Skill kann nicht in Prompts injiziert werden, bis du ihn prüfst."
 
-#: src/features/code-repair.ts:605
+#: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "Zusammengesetzt und mit {engineLabel} ({durationMs} ms) geprüft"
 
-#: src/features/code-repair.ts:612
+#: src/features/code-repair.ts:621
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Aus geteilten Blöcken zusammengesetzt (keine native Syntaxprüfung verfügbar)"
 
@@ -1367,8 +1388,8 @@ msgstr "Reparatur"
 msgid "Repair scan interval (ms)"
 msgstr "Reparatur-Scan-Intervall (ms)"
 
-#: src/features/code-repair.ts:576
-#: src/features/code-repair.ts:577
+#: src/features/code-repair.ts:585
+#: src/features/code-repair.ts:586
 msgid "Repaired"
 msgstr "Repariert"
 
@@ -1669,11 +1690,11 @@ msgstr "Speichernutzung gesund"
 msgid "Switch folder"
 msgstr "Ordner wechseln"
 
-#: src/features/code-repair.ts:597
+#: src/features/code-repair.ts:606
 msgid "Syntax issue detected by native formatter"
 msgstr "Syntaxproblem vom nativen Formatierer erkannt"
 
-#: src/features/code-repair.ts:173
+#: src/features/code-repair.ts:182
 msgid "Syntax verified by parser"
 msgstr "Syntax durch Parser überprüft"
 
@@ -1851,6 +1872,10 @@ msgstr "Bei geöffneter Palette"
 #: src/popup.ts:109
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "Arbeitsverzeichnis: {bridgeRoot}"
+
+#: src/features/code-toolbar/toolbar.ts:154
+msgid "Wrap lines"
+msgstr "Zeilen umbrechen"
 
 #: src/popup.ts:555
 msgid "Wrong pairing code — check the bridge window"
