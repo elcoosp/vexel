@@ -1,6 +1,8 @@
 import { adoptVexelTheme } from '@vexel/ui'
 import type { VxIconButtonElement, VxTooltipElement } from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
+import { buildResponseModel } from '../adapters/response-model.ts'
+import type { AdapterTurn } from '../adapters/types.ts'
 import type { NotifyFn } from './notify'
 import { t } from '@lingui/core/macro'
 import '../i18n'
@@ -9,8 +11,21 @@ import { withTurnsRestored } from './pruned-turns'
 import { getActiveTurnIndex, turnTextAt } from './turn-index'
 import { getSharedObserverHub } from './observer-hub'
 import { maxBacktickRun } from '@vexel/core'
-import { getSettingsSnapshot } from '../settings/store'
-import { decideOutboundScan, findingsSummary } from './secrets-scan'
+import { getShortcutCenter } from './shortcut-center'
+import type { ExportTurn } from './export/render'
+import {
+  buildThreadModel,
+  collapseRail,
+  nextCodeBlock,
+  nextPrompt,
+  prevCodeBlock,
+  prevPrompt,
+  searchThreadItems,
+  threadItemById,
+  type RailNode,
+  type ThreadModel,
+  type ThreadTurnInput,
+} from './thread-model'
 
 interface ThreadTurn {
   index: number
@@ -52,26 +67,6 @@ function getUserTurnElements(): HTMLElement[] {
   }
 
   return results
-}
-
-/**
- * M59 (milestones/M59.md): "Export/TOC include 100% of turns" — the TOC
- * scans the live DOM on the observer schedule, so a turn whose children
- * are detached (the ≥ 300-turn last resort) would drop its tick entirely.
- * For those turns the preview reads the plain-text index
- * (features/turn-index.ts) instead of restoring the DOM; connected turns
- * keep the live-text read.
- */
-function turnPreviewText(el: HTMLElement): string {
-  const live = (el.textContent || '').replace(/\s+/g, ' ').trim()
-  if (live) return live.slice(0, 72)
-  const turnRoot = el.closest<HTMLElement>(A.turnRoot)
-  if (!turnRoot || turnRoot.dataset.vexelPruned !== '1') return ''
-  const turnRoots = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
-  const ordinal = turnRoots.indexOf(turnRoot)
-  if (ordinal === -1) return ''
-  const text = turnTextAt(getActiveTurnIndex(), ordinal)
-  return text ? text.slice(0, 72) : ''
 }
 
 function extractTurns(): ThreadTurn[] {
@@ -347,62 +342,86 @@ export async function copyCleanThread(notify: NotifyFn): Promise<boolean> {
   }
 }
 
-export function exportConversationMarkdown(notify: NotifyFn): void {
-  const md = buildCleanThreadMarkdown()
-  if (!md) {
-    notify({ title: t`No conversation turns found`, kind: 'info' })
-    return
-  }
-  // M18 (milestones/M18.md): "Scan also paste-to-file and thread export."
-  // The export leaves the device as a file, so it runs the same outbound
-  // scan with the `secrets.scanMode` setting: warn proceeds with a note,
-  // redact exports the redacted document, block refuses the download.
-  const decision = decideOutboundScan(md, getSettingsSnapshot().secrets.scanMode)
-  if (!decision.proceed) {
-    notify({
-      title: t`Export blocked — possible secrets: ${findingsSummary(decision.findings)}`,
-      kind: 'error',
-    })
-    return
-  }
-  const exported = decision.content
-  const timestamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')
-  const lines = exported.split('\n')
-  const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = 'google-ai-mode-' + timestamp + '.md'
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  URL.revokeObjectURL(url)
-  const kb = Math.round(exported.length / 100) / 10
-  if (decision.findings.length > 0) {
-    notify({ title: t`Export redacted: ${findingsSummary(decision.findings)}`, kind: 'info' })
-    return
-  }
-  notify({ title: t`Conversation exported (${kb} KB)`, kind: 'success' })
+/**
+ * M61 (milestones/M61.md) — the export data source: the full thread as
+ * plain `ExportTurn` data for the pure render pipeline
+ * (features/export/render.ts). BUG-09's restore/re-prune handshake wraps
+ * the scan; detached turns (the M59 last resort) contribute their prompt
+ * from the plain-text index and no blocks (the 100%-of-turns contract);
+ * connected turns build the M49 ResponseModel so the export carries the
+ * payload-first blocks with their provenance. The M18 outbound scan does
+ * NOT run here — the export dialog runs it over the RENDERED document
+ * (the user may exclude code/citations; scanning the post-options doc is
+ * the honest pass).
+ */
+export function collectExportTurns(): ExportTurn[] {
+  return withTurnsRestored(() => {
+    const roots = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
+    const turns: ExportTurn[] = []
+    for (let ordinal = 0; ordinal < roots.length; ordinal++) {
+      const root = roots[ordinal]!
+      const detached = root.dataset.vexelPruned === '1'
+      const attachments = extractUserAttachments(root)
+      if (detached) {
+        const text = turnTextAt(getActiveTurnIndex(), ordinal) ?? ''
+        turns.push({
+          ordinal,
+          prompt: text ? text.slice(0, 140) : null,
+          blocks: [],
+          attachments,
+          complete: true,
+        })
+        continue
+      }
+      const user = root.querySelector<HTMLElement>(A.userPromptExtended)
+      const answer = root.querySelector<HTMLElement>(A.answerBody)
+      const model = buildResponseModel({ root, user, answer, complete: true })
+      const prompt = model.userText ?? null
+      turns.push({ ordinal, prompt, blocks: [...model.blocks], attachments, complete: true })
+    }
+    return turns
+  })
 }
 
 const TOC_CSS = [
   ':host { all: initial; color-scheme: light; }',
-  '.rail { box-sizing: border-box; position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 2147483640; display: none; flex-direction: column; align-items: center; width: 28px; max-height: min(62vh, 420px); padding: 6px 0; border-radius: 999px; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(16px); border: 1px solid rgba(0, 0, 0, 0.08); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif; transition: width 0.2s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease, box-shadow 0.2s ease; }',
-  '.rail.overflowing:hover { width: 32px; }',
+  '.rail { box-sizing: border-box; position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 2147483640; display: none; flex-direction: column; align-items: stretch; width: 28px; max-height: min(62vh, 420px); padding: 6px 0; border-radius: 999px; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(16px); border: 1px solid rgba(0, 0, 0, 0.08); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif; transition: width 0.2s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease, box-shadow 0.2s ease, border-radius 0.2s cubic-bezier(0.2, 0, 0, 1); }',
+  // M60: the rail expands over the prompt/heading/code labels (hover or
+  // keyboard focus inside — the keyboard-only path must see the labels too).
+  '.rail.expanded { width: 272px; border-radius: 16px; }',
+  '.rail.overflowing:not(.expanded):hover { width: 32px; }',
   '.rail.visible { display: flex; }',
-  '.rail:hover { background: rgba(255, 255, 255, 0.98); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05); }',
+  '.rail:not(.expanded):hover { background: rgba(255, 255, 255, 0.98); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05); }',
+  '.rail-search { box-sizing: border-box; display: none; margin: 0 8px 4px; height: 24px; padding: 0 8px; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 999px; background: rgba(255, 255, 255, 0.9); font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif; color: #202124; outline: none; }',
+  '.rail-search:focus-visible { border-color: #1a73e8; box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.25); }',
+  '.rail.expanded .rail-search { display: block; }',
   '.rail-scroll { box-sizing: border-box; position: relative; width: 100%; max-height: calc(min(62vh, 420px) - 12px); overflow-y: auto; overflow-x: visible; overscroll-behavior: contain; scrollbar-width: none; }',
   '.rail-scroll::-webkit-scrollbar { display: none; }',
   '.rail-scroll.overflowing { mask-image: linear-gradient(to bottom, transparent 0%, #000 10px, #000 calc(100% - 10px), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10px, #000 calc(100% - 10px), transparent 100%); }',
-  '.rail-inner { position: relative; width: 18px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; }',
+  '.rail-inner { position: relative; width: 100%; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; }',
+  '.rail.expanded .rail-inner { align-items: stretch; padding: 0 6px; }',
   '.active-pill { position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 999px; background: #e8f0fe; pointer-events: none; will-change: transform; }',
+  '.rail.expanded .active-pill { display: none; }',
   '.custom-thumb { position: absolute; right: 3px; top: 8px; width: 3px; height: 24px; border-radius: 999px; background: rgba(60, 64, 67, 0.28); opacity: 0; pointer-events: none; transition: opacity 0.18s ease, background-color 0.18s ease; }',
-  '.rail.overflowing:hover .custom-thumb { opacity: 1; }',
+  '.rail.overflowing:not(.expanded):hover .custom-thumb { opacity: 1; }',
   // M30: each tick is a real vx-icon-button (focusable, named) wrapped in a
   // vx-tooltip; the surface styles the primitives through their parts.
   '.tick-wrap { position: relative; z-index: 1; width: 18px; height: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }',
+  // M60: expanded rows — the label surfaces next to the tick; a turn with
+  // outline children carries the collapse affordance (M60 "collapsible").
+  '.rail-row { display: flex; align-items: center; gap: 2px; min-height: 18px; flex-shrink: 0; }',
+  '.rail-row .tick-wrap { width: auto; }',
+  '.rail-child-row .tick-wrap { padding-left: 14px; }',
+  '.rail-label { flex: 1; min-width: 0; font-size: 11px; line-height: 18px; color: #3c4043; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; user-select: none; }',
+  '.rail-label.is-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; color: #188038; }',
+  '.rail-row.current .rail-label { color: #1a73e8; font-weight: 600; }',
+  '.group-toggle { display: none; width: 16px; height: 16px; flex-shrink: 0; align-items: center; justify-content: center; border: none; background: transparent; padding: 0; cursor: pointer; color: #5f6368; font-size: 10px; line-height: 1; }',
+  '.rail.expanded .group-toggle { display: flex; }',
+  '.group-toggle:hover { color: #1a73e8; }',
+  '.rail-empty { display: none; padding: 4px 10px; font-size: 11px; color: #5f6368; }',
+  '.rail.expanded .rail-empty:not(:empty) { display: block; }',
   // M31: the skip link is visually hidden until focused (keyboard bypass).
-  '.vx-skip-link { position: absolute; left: 50%; top: 0; transform: translate(-50%, -200%); width: 120px; margin: 0; border: none; background: #1a73e8; color: #ffffff; font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 999px; cursor: pointer; opacity: 0; pointer-events: none; }',
+  '.vx-skip-link { position: absolute; left: 50%; top: 0; transform: translate(-50%, -200%); width: 120px; margin: 0; border: none; background: #1a73e8; color: #ffffff; font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 999px; cursor: pointer; opacity: 0; pointer-events: none; z-index: 2; }',
   '.vx-skip-link:focus-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); outline: none; box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.4); }',
   'vx-icon-button.rail-tick::part(button) { width: 18px; height: 18px; }',
   'vx-icon-button.rail-tick:hover::part(button) { background: transparent; }',
@@ -411,7 +430,8 @@ const TOC_CSS = [
   '.tick-wrap.current .tick { background: #1a73e8; transform: scale(1.2); }',
   '@media (max-width: 900px) {',
   '  .rail { right: 4px; width: 24px; }',
-  '  .rail.overflowing:hover { width: 26px; }',
+  '  .rail.expanded { width: min(272px, 72vw); }',
+  '  .rail.overflowing:not(.expanded):hover { width: 26px; }',
   '}',
 ].join('\n')
 
@@ -448,6 +468,60 @@ export function extractLastExchangeMarkdown(): LastExchangeSnapshot | null {
   })
 }
 
+/**
+ * Collect the per-turn inputs for the thread model (M60). The scan rides
+ * the adapter's turn anchor (`A.turnRoot` — the same basis the M59 turn
+ * index and dom-booster use, so ordinals align across all three readers):
+ * detached turns (the ≥ 300-turn last resort) take their label from the
+ * plain-text index and carry no outline children; connected turns build
+ * the M49 ResponseModel per turn — blocks WITH their per-block anchors
+ * (the M60 `anchors` out-param) so activation scrolls to the exact
+ * heading/code node. "Handles pruned/virtualized turns" without restoring
+ * anything.
+ */
+function collectTurnInputs(): {
+  inputs: ThreadTurnInput[]
+  rootByOrdinal: Map<number, HTMLElement>
+} {
+  const roots = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
+  const inputs: ThreadTurnInput[] = []
+  const rootByOrdinal = new Map<number, HTMLElement>()
+  for (let ordinal = 0; ordinal < roots.length; ordinal++) {
+    const root = roots[ordinal]!
+    rootByOrdinal.set(ordinal, root)
+    const detached = root.dataset.vexelPruned === '1'
+    if (detached) {
+      const indexed = turnTextAt(getActiveTurnIndex(), ordinal) ?? ''
+      inputs.push({ ordinal, label: indexed, blocks: [], detached: true })
+      continue
+    }
+    const user = root.querySelector<HTMLElement>(A.userPromptExtended)
+    const answer = root.querySelector<HTMLElement>(A.answerBody)
+    const blocks: (HTMLElement | null)[] = []
+    // Completion state is irrelevant for the outline (the M9 adapter owns
+    // turn-state decisions; the rail never reads the flag).
+    const turn: AdapterTurn = { root, user, answer, complete: true }
+    const model = buildResponseModel(turn, blocks)
+    const promptText = model.userText ?? indexedFallback(root, ordinal)
+    inputs.push({
+      ordinal,
+      label: promptText,
+      blocks: model.blocks,
+      blockAnchors: blocks,
+      anchor: user,
+      detached: false,
+    })
+  }
+  return { inputs, rootByOrdinal }
+}
+
+/** A connected turn without a resolvable prompt still surfaces (answer head). */
+function indexedFallback(root: HTMLElement, ordinal: number): string {
+  const live = (root.textContent ?? '').replace(/\s+/g, ' ').trim()
+  if (live) return live.slice(0, 72)
+  return turnTextAt(getActiveTurnIndex(), ordinal) ?? ''
+}
+
 export function initThreadTools(): (() => void) | undefined {
   if (document.getElementById('vexel-toc-host')) return
   const host = document.createElement('div')
@@ -469,23 +543,62 @@ export function initThreadTools(): (() => void) | undefined {
     const composer = document.querySelector<HTMLElement>('textarea, [contenteditable="true"]')
     composer?.focus()
   })
+  // M60: "search within rail" — a bounded filter over the model's labels
+  // and inferred filenames (empty query = no filter, not "no results").
+  const search = document.createElement('input')
+  search.type = 'text'
+  search.className = 'rail-search'
+  search.setAttribute('aria-label', t`Filter rail items`)
+  search.setAttribute('placeholder', t`Filter rail items`)
   const railScroll = document.createElement('div')
   railScroll.className = 'rail-scroll'
   const railInner = document.createElement('div')
   railInner.className = 'rail-inner'
+  // M60: accessible tree semantics — a real tree of treeitems with
+  // aria-level (1 = prompt, 2 = heading/code) and aria-expanded prompts.
+  railInner.setAttribute('role', 'tree')
+  railInner.setAttribute('aria-label', t`Thread navigation`)
+  const emptyNote = document.createElement('div')
+  emptyNote.className = 'rail-empty'
   const activePill = document.createElement('div')
   activePill.className = 'active-pill'
   const customThumb = document.createElement('div')
   customThumb.className = 'custom-thumb'
   railScroll.appendChild(railInner)
-  rail.append(skipLink, railScroll, customThumb)
+  rail.append(skipLink, search, railScroll, emptyNote, customThumb)
 
   shadow.append(styleEl, rail)
   document.body.appendChild(host)
 
-  let renderedPreviews: string[] = []
-  let currentIdx = -1
-  let turnEntries: Array<{ wrap: HTMLDivElement; target: HTMLElement }> = []
+  // ---------------------------------------------------------------------
+  // State. `model` is the M60 thread model (stable ids per turn/block);
+  // `collapsed` keys on stable group ids so collapse state survives
+  // refreshes; `currentId` replaces the old render-index tracking (the
+  // M59 ticks reset on every rebuild — the stable ids fix that class).
+  // ---------------------------------------------------------------------
+  let model: ThreadModel = buildThreadModel([])
+  let collapsed = new Set<string>()
+  let currentId: string | undefined
+  let renderedIds: string[] = []
+  let searchQuery = ''
+  interface RailEntry {
+    id: string
+    wrap: HTMLDivElement
+    target: HTMLElement | null
+    depth: number
+  }
+  let entries: RailEntry[] = []
+
+  const expand = (on: boolean): void => {
+    rail.classList.toggle('expanded', on)
+  }
+  rail.addEventListener('pointerenter', () => expand(true))
+  rail.addEventListener('pointerleave', () => {
+    if (!shadow.activeElement) expand(false)
+  })
+  rail.addEventListener('focusin', () => expand(true))
+  rail.addEventListener('focusout', () => expand(false))
+
   const syncThumb = () => {
     const sh = railScroll.scrollHeight
     const ch = railScroll.clientHeight
@@ -505,9 +618,120 @@ export function initThreadTools(): (() => void) | undefined {
     },
     { passive: true }
   )
+
+  /** The element a rail item scrolls to (null for detached turns). */
+  const targetFor = (
+    node: RailNode,
+    rootByOrdinal: Map<number, HTMLElement>
+  ): HTMLElement | null => {
+    if (node.item.anchor) return node.item.anchor
+    return rootByOrdinal.get(node.item.turnOrdinal) ?? null
+  }
+
+  const restoreTurn = (target: HTMLElement): void => {
+    // The M59 virtualization restore handshake: clear the detach stamps and
+    // let the IntersectionObserver re-attach children on approach.
+    const turnRoot = (target.closest(A.turnRootClass) || target) as HTMLElement
+    turnRoot.classList.remove('vexel-virtualized')
+    turnRoot.style.contentVisibility = ''
+    turnRoot.style.containIntrinsicSize = ''
+    turnRoot.style.contain = ''
+    turnRoot.inert = false
+    turnRoot.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const createTickNode = (node: RailNode, rootByOrdinal: Map<number, HTMLElement>): RailEntry => {
+    const isPrompt = node.depth === 1
+    const wrap = document.createElement('div')
+    wrap.className = 'rail-row' + (isPrompt ? '' : ' rail-child-row')
+    const tickWrap = document.createElement('div')
+    tickWrap.className = 'tick-wrap'
+    const preview = node.item.filename ?? node.item.label
+    const tooltip = document.createElement('vx-tooltip') as HTMLElement & VxTooltipElement
+    tooltip.setAttribute(
+      'label',
+      (isPrompt ? '#' + String(node.item.turnOrdinal + 1) + ' · ' : '') + preview
+    )
+    tooltip.setAttribute('show-delay', '80')
+    tooltip.setAttribute('placement', 'left')
+    const btn = document.createElement('vx-icon-button') as HTMLElement & VxIconButtonElement
+    btn.className = 'rail-tick'
+    btn.setAttribute('size', 'sm')
+    btn.setAttribute('label', preview)
+    // M60: accessible tree semantics — flattened tree with aria-level;
+    // prompts expose their expand/collapse state.
+    btn.setAttribute('role', 'treeitem')
+    btn.setAttribute('aria-level', String(node.depth))
+    if (isPrompt) {
+      btn.setAttribute('aria-expanded', String(!collapsed.has(node.id)))
+      btn.dataset.kind = 'prompt'
+    } else {
+      btn.dataset.kind = node.item.kind
+    }
+    const dot = document.createElement('span')
+    dot.className = 'tick'
+    dot.setAttribute('aria-hidden', 'true')
+    btn.appendChild(dot)
+    tooltip.appendChild(btn)
+    tickWrap.appendChild(tooltip)
+    wrap.appendChild(tickWrap)
+    // The expanded rail surfaces the item text; clicking it activates too.
+    const label = document.createElement('span')
+    label.className = 'rail-label' + (node.item.kind === 'code' ? ' is-code' : '')
+    label.textContent = preview
+    label.addEventListener('click', () => activate(node.id))
+    wrap.appendChild(label)
+    // Collapsible turns (scope: "collapsible"): the chevron toggles the
+    // group; the keyboard path uses ArrowLeft/ArrowRight on the tree.
+    if (isPrompt && (model.groups[node.item.turnOrdinal]?.children.length ?? 0) > 0) {
+      const toggle = document.createElement('button')
+      toggle.type = 'button'
+      toggle.className = 'group-toggle'
+      toggle.setAttribute(
+        'aria-label',
+        collapsed.has(node.id) ? t`Expand this turn` : t`Collapse this turn`
+      )
+      toggle.setAttribute('aria-hidden', 'false')
+      toggle.textContent = collapsed.has(node.id) ? '▸' : '▾'
+      toggle.addEventListener('click', () => toggleCollapse(node.id))
+      wrap.appendChild(toggle)
+    }
+    const target = targetFor(node, rootByOrdinal)
+    if (target) {
+      btn.addEventListener('click', () => activate(node.id))
+    }
+    entries.push({ id: node.id, wrap, target, depth: node.depth })
+    railInner.appendChild(wrap)
+    return { id: node.id, wrap, target, depth: node.depth }
+  }
+
+  const toggleCollapse = (id: string): void => {
+    if (collapsed.has(id)) collapsed.delete(id)
+    else collapsed.add(id)
+    rebuildRail(true)
+  }
+
+  const activate = (id: string | undefined): void => {
+    if (!id) return
+    currentId = id
+    const entry = entries.find((e) => e.id === id)
+    if (entry?.target) restoreTurn(entry.target)
+    else {
+      // Detached turn: the item has no anchor; target its root (the M59
+      // restore handshake + IntersectionObserver re-attach the children).
+      const item = threadItemById(model, id)
+      if (item) {
+        const roots = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
+        const root = roots[item.turnOrdinal]
+        if (root) restoreTurn(root)
+      }
+    }
+    syncCurrentMark(false)
+  }
+
   const moveActivePill = (idx: number, instant = false) => {
-    if (idx < 0 || idx >= turnEntries.length) return
-    const targetY = turnEntries[idx].wrap.offsetTop
+    if (idx < 0 || idx >= entries.length) return
+    const targetY = entries[idx].wrap.offsetTop
     if (instant) {
       activePill.style.transform = 'translateY(' + targetY + 'px)'
     } else {
@@ -518,134 +742,175 @@ export function initThreadTools(): (() => void) | undefined {
       railScroll.scrollTo({ top: desiredTop, behavior: instant ? 'auto' : 'smooth' })
     }
   }
-  const updateCurrentTurn = (instant = false) => {
-    if (turnEntries.length === 0) return
+
+  const syncCurrentMark = (instant = false) => {
+    const promptEntries = entries.filter((e) => e.depth === 1)
+    if (promptEntries.length === 0) return
     const mid = window.innerHeight * 0.42
     let lo = 0
-    let hi = turnEntries.length - 1
+    let hi = promptEntries.length - 1
     while (lo < hi) {
       const m = (lo + hi) >> 1
-      if (turnEntries[m].target.getBoundingClientRect().top < mid) lo = m + 1
+      const top = promptEntries[m].target?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
+      if (top < mid) lo = m + 1
       else hi = m
     }
     let bestIdx = lo
     if (lo > 0) {
-      const dPrev = Math.abs(turnEntries[lo - 1].target.getBoundingClientRect().top - mid)
-      const dCurr = Math.abs(turnEntries[lo].target.getBoundingClientRect().top - mid)
+      const dPrev = Math.abs((promptEntries[lo - 1].target?.getBoundingClientRect().top ?? 0) - mid)
+      const dCurr = Math.abs((promptEntries[lo].target?.getBoundingClientRect().top ?? 0) - mid)
       if (dPrev < dCurr) bestIdx = lo - 1
     }
-    if (bestIdx !== currentIdx || instant) {
-      currentIdx = bestIdx
-      for (let i = 0; i < turnEntries.length; i++) {
-        turnEntries[i].wrap.classList.toggle('current', i === bestIdx)
-      }
-      moveActivePill(bestIdx, instant)
+    // An explicit activation (keyboard walk, tick click) pins the mark to
+    // its item; otherwise the mark follows the reading position.
+    const pinned =
+      currentId !== undefined && promptEntries.some((e) => e.id === currentId)
+        ? currentId
+        : undefined
+    const bestId = pinned ?? promptEntries[bestIdx].id
+    for (const entry of entries) {
+      entry.wrap.classList.toggle('current', entry.id === bestId)
     }
+    const flat = entries.findIndex((e) => e.id === bestId)
+    if (flat >= 0) moveActivePill(flat, instant)
   }
-  const createTickNode = (el: HTMLElement, preview: string, idx: number) => {
-    // M30: the tick is a real, named vx-icon-button (keyboard operable) and
-    // its hint is a vx-tooltip — the hand-rolled shared-tip flyout, its
-    // hover timers and its manual positioning are the primitive's job now.
-    const wrap = document.createElement('div')
-    wrap.className = 'tick-wrap'
-    const tooltip = document.createElement('vx-tooltip') as HTMLElement & VxTooltipElement
-    tooltip.setAttribute('label', '#' + String(idx + 1) + ' · ' + preview)
-    tooltip.setAttribute('show-delay', '80')
-    tooltip.setAttribute('placement', 'left')
-    const btn = document.createElement('vx-icon-button') as HTMLElement & VxIconButtonElement
-    btn.className = 'rail-tick'
-    btn.setAttribute('size', 'sm')
-    btn.setAttribute('label', '#' + String(idx + 1) + ' · ' + preview)
-    const dot = document.createElement('span')
-    dot.className = 'tick'
-    dot.setAttribute('aria-hidden', 'true')
-    btn.appendChild(dot)
-    tooltip.appendChild(btn)
-    wrap.appendChild(tooltip)
-    const turnRoot = (el.closest(A.turnRootClass) || el) as HTMLElement
-    turnEntries.push({ wrap, target: turnRoot })
-    wrap.addEventListener('click', () => {
-      turnRoot.classList.remove('vexel-virtualized')
-      turnRoot.style.contentVisibility = ''
-      turnRoot.style.containIntrinsicSize = ''
-      turnRoot.style.contain = ''
-      turnRoot.inert = false
-      turnRoot.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+  /**
+   * Rebuild the whole rail from the model (collapse + search applied).
+   * One DocumentFragment-style pass: entries are cleared, nodes created
+   * through `createTickNode` (which appends), then the overflow state syncs.
+   */
+  const rebuildRail = (instant = false): void => {
+    const { inputs, rootByOrdinal } = collectTurnInputs()
+    model = buildThreadModel(inputs)
+    const query = searchQuery.trim()
+    let nodes: readonly RailNode[]
+    if (query) {
+      const hits = searchThreadItems(model, query, 40)
+      nodes = hits.map((item) => ({
+        item,
+        depth: item.kind === 'prompt' ? 1 : 2,
+        id: item.id,
+      }))
+    } else {
+      nodes = collapseRail(model, collapsed)
+    }
+    entries = []
+    currentId = undefined
+    railInner.replaceChildren(activePill)
+    renderedIds = nodes.map((n) => n.id)
+    // The "no rail matches" note only speaks inside the expanded rail with
+    // an active filter that hit nothing (`:empty` hides it otherwise).
+    emptyNote.textContent = query && nodes.length === 0 ? t`No rail matches` : ''
+    if (nodes.length < 1) {
+      rail.classList.remove('visible')
+      return
+    }
+    rail.classList.add('visible')
+    for (const node of nodes) createTickNode(node, rootByOrdinal)
+    window.requestAnimationFrame(() => {
+      if (!rail.classList.contains('visible')) return
+      const isOverflow = railScroll.scrollHeight > railScroll.clientHeight
+      rail.classList.toggle('overflowing', isOverflow)
+      railScroll.classList.toggle('overflowing', isOverflow)
+      syncThumb()
+      syncCurrentMark(instant)
     })
-    railInner.appendChild(wrap)
   }
-  const refreshToc = () => {
-    const nextItems: Array<{ el: HTMLElement; preview: string }> = []
-    // M59: detached turn roots (children off-DOM) get first-class ticks —
-    // the preview reads the plain-text index and the tick targets the
-    // root, so "Export/TOC include 100% of turns" holds without restoring
-    // anything (the IntersectionObserver re-attaches children on approach).
-    // Detached roots are always the older turns, so they precede the
-    // connected ones in document order.
-    const turnRoots = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
-    for (const root of turnRoots) {
-      if (root.dataset.vexelPruned !== '1') continue
-      const text = turnTextAt(getActiveTurnIndex(), turnRoots.indexOf(root))
-      const preview = text ? text.slice(0, 72) : ''
-      if (preview) nextItems.push({ el: root, preview })
+
+  /**
+   * M60 acceptance: "Rail reflects the live thread within one frame of
+   * mutations." The refresh rides the observer hub's dirty-root deliveries
+   * (user-visible lane — one rAF-coalesced pass). The streaming fast path
+   * appends when the rendered id list only GREW at the tail (new turns /
+   * new outline blocks at the end) — the common streaming case — and a
+   * full rebuild happens for any other change. There are NO timers: every
+   * refresh is observer- or user-event-driven.
+   */
+  const refreshRail = (): void => {
+    if (searchQuery.trim()) {
+      rebuildRail(false)
+      return
     }
-    const userEls = getUserTurnElements()
-    for (let i = 0; i < userEls.length; i++) {
-      const el = userEls[i]
-      const preview = turnPreviewText(el)
-      if (preview) nextItems.push({ el, preview })
-    }
-    const canAppendIncrementally =
-      nextItems.length > renderedPreviews.length &&
-      renderedPreviews.length >= 2 &&
-      renderedPreviews.every((prev, i) => nextItems[i]?.preview === prev)
-    if (canAppendIncrementally) {
-      for (let i = renderedPreviews.length; i < nextItems.length; i++) {
-        createTickNode(nextItems[i].el, nextItems[i].preview, i)
+    const { inputs, rootByOrdinal } = collectTurnInputs()
+    model = buildThreadModel(inputs)
+    const nodes = collapseRail(model, collapsed)
+    const nextIds = nodes.map((n) => n.id)
+    const canAppend =
+      nextIds.length > renderedIds.length &&
+      renderedIds.length > 0 &&
+      renderedIds.every((prev, i) => nextIds[i] === prev)
+    if (canAppend) {
+      for (let i = renderedIds.length; i < nextIds.length; i++) {
+        createTickNode(nodes[i]!, rootByOrdinal)
       }
-      renderedPreviews = nextItems.map((x) => x.preview)
+      renderedIds = nextIds
       window.requestAnimationFrame(() => {
         if (!rail.classList.contains('visible')) return
         const isOverflow = railScroll.scrollHeight > railScroll.clientHeight
         rail.classList.toggle('overflowing', isOverflow)
         railScroll.classList.toggle('overflowing', isOverflow)
         syncThumb()
-        updateCurrentTurn(false)
+        syncCurrentMark(false)
       })
       return
     }
-    if (
-      nextItems.length === renderedPreviews.length &&
-      nextItems.every((item, i) => item.preview === renderedPreviews[i])
-    ) {
+    if (nextIds.length === renderedIds.length && nextIds.every((id, i) => id === renderedIds[i])) {
       return
     }
-    renderedPreviews = nextItems.map((x) => x.preview)
-    turnEntries = []
-    currentIdx = -1
-    railInner.replaceChildren(activePill)
-    if (nextItems.length < 1) {
-      rail.classList.remove('visible')
-      return
-    }
-    rail.classList.add('visible')
-    for (let i = 0; i < nextItems.length; i++) {
-      createTickNode(nextItems[i].el, nextItems[i].preview, i)
-    }
-    window.requestAnimationFrame(() => {
-      const isOverflow = railScroll.scrollHeight > railScroll.clientHeight
-      rail.classList.toggle('overflowing', isOverflow)
-      railScroll.classList.toggle('overflowing', isOverflow)
-      syncThumb()
-      updateCurrentTurn(true)
-    })
+    rebuildRail(false)
   }
+
+  search.addEventListener('input', () => {
+    searchQuery = search.value
+    rebuildRail(false)
+  })
+  // M60: standard tree keyboard pattern inside the rail — ArrowLeft/Right
+  // collapse/expand the focused prompt; ArrowUp/Down walk the items.
+  railInner.addEventListener('keydown', (ev) => {
+    const target = ev.target as HTMLElement | null
+    if (!target || target.getAttribute('role') !== 'treeitem') return
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+      const entry = entries.find((e) => e.wrap.contains(target))
+      if (!entry || entry.depth !== 1) return
+      ev.preventDefault()
+      if (
+        (ev.key === 'ArrowLeft' && !collapsed.has(entry.id)) ||
+        (ev.key === 'ArrowRight' && collapsed.has(entry.id))
+      ) {
+        toggleCollapse(entry.id)
+        return
+      }
+    }
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault()
+      const idx = entries.findIndex((e) => e.wrap.contains(target))
+      const next = entries[idx + (ev.key === 'ArrowDown' ? 1 : -1)]
+      next?.wrap.querySelector<HTMLElement>('[role="treeitem"]')?.focus()
+    }
+  })
+
+  // M60 scope: "Keyboard navigation (next/prev prompt, next/prev code
+  // block)" — the remappable thread.* bindings (M37 keymap registry).
+  const offShortcuts = [
+    getShortcutCenter().register('thread.nextPrompt', () => activate(nextPrompt(model, currentId))),
+    getShortcutCenter().register('thread.prevPrompt', () => activate(prevPrompt(model, currentId))),
+    getShortcutCenter().register('thread.nextCodeBlock', () =>
+      activate(nextCodeBlock(model, currentId))
+    ),
+    getShortcutCenter().register('thread.prevCodeBlock', () =>
+      activate(prevCodeBlock(model, currentId))
+    ),
+  ]
+
   let scrollTicking = false
   const handleTocScroll = () => {
     if (scrollTicking) return
     scrollTicking = true
     window.requestAnimationFrame(() => {
-      updateCurrentTurn(false)
+      // Scrolling releases any pinned activation mark (position takes over).
+      currentId = undefined
+      syncCurrentMark(false)
       scrollTicking = false
     })
   }
@@ -662,39 +927,21 @@ export function initThreadTools(): (() => void) | undefined {
     })
   }
   window.addEventListener('resize', handleTocResize, { passive: true })
-  // M10 (milestones/M10.md): the TOC refresh rides the observer hub's
-  // dirty-root deliveries (user-visible lane) instead of the blind
-  // 800/2200 ms refresh timers. The user-interaction bursts (Enter, send
-  // click) and the content-visibility accelerators stay — they are
-  // user-driven events, not polling.
+  // M10: the rail refresh rides the observer hub's dirty-root deliveries
+  // (user-visible lane) — observer-driven, zero timers. M60 removes the
+  // M0-era fixed-delay refresh bursts (Array(150, 550, 1400, 2700) and the
+  // scheduleToc timers): the acceptance criterion "No fixed-delay refresh
+  // timers" leaves the hub as the only refresh scheduler, and the
+  // user-driven events below are accelerators (hub.hint() / direct
+  // refresh), never polling.
   const hub = getSharedObserverHub()
   const unsubHub = hub?.subscribe({ priority: 'user-visible', label: 'thread-tools' }, () => {
-    refreshToc()
+    refreshRail()
   })
-  let tocTimer: number | undefined
-  const burstTimers = new Set<number>()
-  const scheduleToc = (delay = 180) => {
-    if (tocTimer) window.clearTimeout(tocTimer)
-    tocTimer = window.setTimeout(() => {
-      refreshToc()
-    }, delay)
-  }
-  const scheduleSyncBurst = (delays: number[]) => {
-    for (const id of burstTimers) window.clearTimeout(id)
-    burstTimers.clear()
-    for (const d of delays) {
-      const id = window.setTimeout(() => {
-        burstTimers.delete(id)
-        refreshToc()
-      }, d)
-      burstTimers.add(id)
-    }
-  }
-  // Instant sync right after sending a message (Enter or Send button click)
+  // User-interaction accelerators: pull the next hub delivery into the
+  // current frame batch (the M10 hint contract) — no delay arrays.
   const handleTocKeydown = (ev: KeyboardEvent): void => {
-    if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) {
-      scheduleSyncBurst(Array(120, 500, 1300, 2600))
-    }
+    if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) hub?.hint()
   }
   document.addEventListener('keydown', handleTocKeydown, true)
   const handleTocClick = (ev: MouseEvent): void => {
@@ -704,24 +951,24 @@ export function initThreadTools(): (() => void) | undefined {
       // or composer form) — never via localized aria-label text.
       target?.closest(`${A.composerPlate} button, ${A.searchForm} button`)
     ) {
-      scheduleSyncBurst(Array(150, 550, 1400, 2700))
+      hub?.hint()
     }
   }
   document.addEventListener('click', handleTocClick, true)
   const handleTocCvStateChange = (ev: Event): void => {
     const target = ev.target as HTMLElement | null
-    if (target && target.getAttribute('data-scope-id') === 'turn') scheduleToc(120)
+    if (target && target.getAttribute('data-scope-id') === 'turn') refreshRail()
   }
   document.addEventListener('contentvisibilityautostatechange', handleTocCvStateChange, true)
   const navTarget = (window as unknown as { navigation?: EventTarget }).navigation
-  const handleTocNavigateSuccess = (): void => scheduleToc(250)
+  const handleTocNavigateSuccess = (): void => refreshRail()
   navTarget?.addEventListener('navigatesuccess', handleTocNavigateSuccess)
-  const handleTocPopstate = (): void => scheduleToc(200)
+  const handleTocPopstate = (): void => refreshRail()
   window.addEventListener('popstate', handleTocPopstate)
-  const handleTocLoad = (): void => scheduleToc(200)
+  const handleTocLoad = (): void => refreshRail()
   window.addEventListener('load', handleTocLoad, { once: true })
-  scheduleToc(100)
-  // M2 dispose() contract: drop every global toc wiring and timer.
+  refreshRail()
+  // M2 dispose() contract: drop every global wiring and registration.
   return () => {
     window.removeEventListener('scroll', handleTocScroll)
     window.removeEventListener('resize', handleTocResize)
@@ -731,8 +978,7 @@ export function initThreadTools(): (() => void) | undefined {
     navTarget?.removeEventListener('navigatesuccess', handleTocNavigateSuccess)
     window.removeEventListener('popstate', handleTocPopstate)
     window.removeEventListener('load', handleTocLoad)
-    if (tocTimer) window.clearTimeout(tocTimer)
-    for (const id of burstTimers) window.clearTimeout(id)
+    for (const off of offShortcuts) off()
     unsubHub?.()
     rail.remove()
     // M6 (leak harness): the shadow host itself must leave the document —
