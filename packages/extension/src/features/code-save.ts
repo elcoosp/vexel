@@ -18,6 +18,7 @@ import {
 import { browseLocalFs, writeLocalFsFile } from './local-fs'
 import { looksLikePatch } from '@vexel/core'
 import { mountPatchApply } from './apply-patch'
+import { collectTurnBlocks, mountMultiFilePanel } from './multi-file'
 import { animate } from './waapi'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
 import { loadRecentFiles, initRecentFilesCache } from './palette-files'
@@ -473,6 +474,25 @@ export function initCodeSave(notify: NotifyFn): () => void {
           announce(t`Patch hunks ready for review`, { priority: 'polite' })
         })
         topRow.insertBefore(patchBtn, saveBtn)
+      }
+      // M56 (milestones/M56.md): when the answer this block belongs to is a
+      // multi-file answer, the same drawer gains the batch panel — tree view
+      // with status badges, Apply all (atomic gate + rollback from core) and
+      // Download zip. Single-block answers keep the drawer unchanged.
+      const turnRoot = container.closest<HTMLElement>(A.turnRoot)
+      if (turnRoot) {
+        const turnBlocks = collectTurnBlocks(turnRoot)
+        if (turnBlocks.length >= 2) {
+          const panel = mountMultiFilePanel(drawer, turnBlocks, {
+            notify,
+            onWritten: (relPath, content) => {
+              // Every batch write is a Vexel write — the merge-base mirror.
+              lastWrittenByPath.set(relPath, content)
+            },
+            onClose: closeDrawer,
+          })
+          if (panel) panel.setAttribute('data-vexel-multi-panel', 'true')
+        }
       }
       if (recentFolders.length > 0) {
         const chipsRow = document.createElement('div')
