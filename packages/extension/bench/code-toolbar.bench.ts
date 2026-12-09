@@ -89,6 +89,7 @@ for (let i = 0; i < 200; i++) {
       wrap: 'Wrap lines',
       collapse: 'Collapse',
       lineNumbers: 'Line numbers',
+      saveSnippet: 'Save snippet',
     },
   })
   const host = card.querySelector('[data-vexel-code-toolbar="1"]')
