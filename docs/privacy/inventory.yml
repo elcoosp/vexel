@@ -152,6 +152,20 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Rolling window capped at the newest 200 verdicts, byte-budgeted (M3)
       userControl: '"Clear all Vexel data"; the rewrite assist opt-out stops all writes'
+    - key: vexel:pii-restore:v1
+      purpose: >-
+        Only if you opted in (M116, default OFF): the reversible-redaction
+        restore map for the active thread — the <KIND_N> placeholder to
+        original-value bindings the M115 detector redacted, so answers stay
+        readable on the device while the sent content stays redacted. RAW
+        VALUES AT REST, ENCRYPTED: one AES-GCM ciphertext envelope (base64
+        IV + ct) sealing the per-thread map; plaintext values exist only in
+        memory, never in storage and never in a log. The decryption key is
+        a non-extractable CryptoKey held in extension IndexedDB
+        (vexel-vault-db)
+      location: chrome.storage.local (extension origin)
+      retention: TTL (configurable 1-30 days, default 7) from the last redaction, capped at the newest 50 threads, wiped with the thread and by "Clear all Vexel data"
+      userControl: 'Options "PII restore" section: opt-in toggle, raw-placeholder view, copy/export mode, TTL days; "Clear all Vexel data"'
     - key: vexel:ai-models:v1
       purpose: >-
         M105 on-device AI: the model manager's metadata records — one small
