@@ -19,3 +19,14 @@ export function isAiModeConversationUrl(href: string): boolean {
     return false
   }
 }
+
+/**
+ * M124 (milestones/M124.md) — "start new thread with carry-over": the
+ * fresh AI-Mode conversation URL (the same `udm=50` carrier the adapter
+ * detects, without a query). The carry-over prompt travels on the
+ * clipboard, never in a URL parameter — prompts are user content, and the
+ * address bar is not a storage key.
+ */
+export function newAiModeThreadUrl(): string {
+  return 'https://www.google.com/search?udm=50'
+}
