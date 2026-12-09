@@ -13,6 +13,7 @@ including your remaps from the options page.
 | Alt+Shift+H | history.open | `shortcuts.open` |
 | Alt+Shift+L | library.open | `shortcuts.open` |
 | Alt+N | Open the notification history drawer | `shortcuts.history` |
+| Alt+Shift+A | readaloud.open | `shortcuts.open` |
 | Alt+Shift+R | rewrite.open | `shortcuts.open` |
 | Alt+Shift+X | thread.copyContext | `shortcuts.copyContext` |
 | Alt+Shift+C | thread.copyTurn | `shortcuts.copyTurn` |
@@ -21,6 +22,7 @@ including your remaps from the options page.
 | Ctrl+Alt+ArrowLeft | thread.prevCodeBlock | `shortcuts.prevCodeBlock` |
 | Ctrl+Alt+ArrowUp | thread.prevPrompt | `shortcuts.prevPrompt` |
 | Alt+ArrowDown | Scroll to your last prompt (BUG-07: never fires while typing) | `shortcuts.scrollLastPrompt` |
+| Alt+Shift+D | voice.dictate | `shortcuts.dictate` |
 
 ## Palette shortcuts (while the palette is open)
 
