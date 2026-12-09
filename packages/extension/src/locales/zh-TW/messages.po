@@ -51,6 +51,11 @@ msgstr "{0} B"
 msgid "{0} B of vectors"
 msgstr "{0} B 向量"
 
+#. placeholder {0}: String(node.childCount)
+#: src/features/branch-panel.ts:314
+msgid "{0} branches"
+msgstr "{0} 個分支"
+
 #. placeholder {0}: String(res.value.duplicates)
 #: src/features/thread-library-panel.ts:805
 msgid "{0} duplicate(s) skipped"
@@ -141,7 +146,9 @@ msgid "{0} titles · {1} summaries · {2} tag sets"
 msgstr "{0} 個標題 · {1} 個摘要 · {2} 組標籤"
 
 #. placeholder {0}: String(hit.turnCount)
+#. placeholder {0}: String(node.turnCount)
 #. placeholder {0}: String(thread.turnCount)
+#: src/features/branch-panel.ts:313
 #: src/features/thread-library-panel.ts:565
 #: src/features/thread-library-panel.ts:701
 msgid "{0} turns"
@@ -232,6 +239,14 @@ msgstr "發現 {problems} 個問題 — 每個都有修復方法"
 #~ msgid "{toastMsg} (copied)"
 #~ msgstr "{toastMsg}（已複製）"
 
+#: src/features/branch-panel.ts:178
+msgid "↑/↓ nodes · →/← into/out · Enter jump · F favorite · X prune"
+msgstr "↑/↓ 節點 · →/← 進入/退出 · Enter 跳轉 · F 收藏 · X 剪枝"
+
+#: src/features/compare-panel.ts:309
+msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
+msgstr "↑/↓ 列 · n/p 變更 · c 程式碼差異 · e 複製 · Esc 關閉"
+
 #. placeholder {0}: preview.tokensEst
 #: src/features/palette/view.ts:289
 msgid "~{0} tok · {scan}"
@@ -276,6 +291,18 @@ msgstr "✓ 技能「{0}」已信任並啟用"
 #: src/features/prompt-lint-card.ts:176
 msgid "A credential-shaped value is about to leave the machine."
 msgstr "一個疑似憑證的值即將離開本機。"
+
+#. placeholder {0}: String(pair.aIndex + 1)
+#. placeholder {1}: String(pair.bIndex + 1)
+#: src/features/compare-panel.ts:476
+#~ msgid "A{0} ↔ B{1}"
+#~ msgstr "A{0} ↔ B{1}"
+
+#. placeholder {0}: String(pair.aIndex + 1)
+#. placeholder {1}: String(pair.bIndex + 1)
+#: src/features/compare-panel.ts:476
+msgid "A{0} vs B{1}"
+msgstr "A{0} vs B{1}"
 
 #: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
@@ -342,6 +369,24 @@ msgstr "已在庫中 — 跳過重複項。"
 #: src/features/skill-review.ts:306
 msgid "Already up to date."
 msgstr "已是最新版本。"
+
+#: src/features/branch-panel.ts:168
+msgid "Annotate"
+msgstr "註記"
+
+#: src/features/branch-panel.ts:165
+msgid "Annotate the selected branch"
+msgstr "重新命名選取的分支"
+
+#: src/features/branch-panel.ts:164
+msgid "Annotate the selected branch…"
+msgstr "重新命名選取的分支…"
+
+#. placeholder {0}: String(turn.ordinal + 1)
+#: src/features/compare-panel.ts:102
+#: src/features/compare-panel.ts:352
+msgid "Answer {0}"
+msgstr "回答 {0}"
 
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
@@ -551,6 +596,18 @@ msgstr "模糊"
 msgid "Box"
 msgstr "方框"
 
+#: src/features/branch-panel.ts:300
+msgid "branch"
+msgstr "分支"
+
+#: src/features/branch-panel.ts:297
+msgid "Branch point"
+msgstr "分支點"
+
+#: src/features/thread-rail.ts:305
+msgid "Branches"
+msgstr "分支"
+
 #: src/options.ts:46
 msgid "Bridge"
 msgstr "橋接"
@@ -692,11 +749,17 @@ msgstr "已擷取的螢幕截圖"
 msgid "Change"
 msgstr "變更"
 
+#: src/features/compare-panel.ts:519
+#: src/features/compare-panel.ts:551
+#: src/features/compare-panel.ts:553
+msgid "changed"
+msgstr "已變更"
+
 #: src/features/skill-review.ts:299
 msgid "Check for updates"
 msgstr "檢查更新"
 
-#: src/features/citations-panel.ts:328
+#: src/features/citations-panel.ts:331
 msgid "Check link"
 msgstr "檢查連結"
 
@@ -705,7 +768,7 @@ msgstr "檢查連結"
 msgid "Check syntax"
 msgstr "檢查語法"
 
-#: src/features/citations-panel.ts:329
+#: src/features/citations-panel.ts:332
 msgid "Checking…"
 msgstr "檢查中…"
 
@@ -782,7 +845,8 @@ msgstr "再次點擊以永久刪除"
 msgid "Clipboard image could not be normalized"
 msgstr "無法正規化剪貼簿圖片"
 
-#: src/features/citations-panel.ts:233
+#: src/features/citations-panel.ts:236
+#: src/features/compare-panel.ts:671
 msgid "Clipboard unavailable — select and copy instead."
 msgstr "剪貼簿不可用 — 請手動選取並複製。"
 
@@ -809,6 +873,14 @@ msgstr "關閉 AI 模型管理器"
 msgid "Close attachments panel"
 msgstr "關閉附件面板"
 
+#: src/features/branch-panel.ts:149
+msgid "Close branch panel"
+msgstr "關閉分支面板"
+
+#: src/features/compare-panel.ts:266
+msgid "Close compare panel"
+msgstr "關閉比較面板"
+
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "關閉嵌入模型管理器"
@@ -825,7 +897,7 @@ msgstr "關閉提示詞檢查"
 msgid "Close rewrite assist"
 msgstr "關閉改寫助理"
 
-#: src/features/citations-panel.ts:181
+#: src/features/citations-panel.ts:184
 msgid "Close sources panel"
 msgstr "關閉來源面板"
 
@@ -837,6 +909,10 @@ msgstr "關閉面板"
 msgid "Close thread library panel"
 msgstr "關閉會話庫面板"
 
+#: src/features/compare-panel.ts:473
+msgid "code"
+msgstr "程式碼"
+
 #: src/features/code-toolbar/toolbar.ts:15
 msgid "Code block actions"
 msgstr "程式碼區塊操作"
@@ -844,6 +920,11 @@ msgstr "程式碼區塊操作"
 #: src/features/export-dialog.ts:262
 msgid "Code blocks"
 msgstr "程式碼區塊"
+
+#. placeholder {0}: String(index + 1)
+#: src/features/compare-panel.ts:468
+msgid "Code diff {0}"
+msgstr "程式碼差異 {0}"
 
 #: src/features/thread-library-panel.ts:396
 msgid "Code only"
@@ -857,8 +938,8 @@ msgstr "程式碼修復"
 msgid "Collapse"
 msgstr "摺疊"
 
-#: src/features/thread-rail.ts:294
-#: src/features/thread-rail.ts:629
+#: src/features/thread-rail.ts:312
+#: src/features/thread-rail.ts:647
 msgid "Collapse outline"
 msgstr "摺疊大綱"
 
@@ -866,6 +947,31 @@ msgstr "摺疊大綱"
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "命令面板"
+
+#: src/features/thread-rail.ts:296
+msgid "Compare"
+msgstr "比較"
+
+#: src/features/compare-panel.ts:257
+#: src/features/compare-panel.ts:262
+msgid "Compare answers"
+msgstr "比較回答"
+
+#: src/features/compare-panel.ts:314
+msgid "Compare answers opened"
+msgstr "已開啟比較面板"
+
+#: src/features/compare-panel.ts:681
+msgid "Comparison copied as Markdown."
+msgstr "已將比較複製為 Markdown。"
+
+#: src/features/compare-panel.ts:306
+msgid "Comparison rows"
+msgstr "比較列"
+
+#: src/features/compare-panel.ts:275
+msgid "Comparison source"
+msgstr "比較來源"
 
 #: src/features/palette/view-rows.ts:89
 msgid "Confirm?"
@@ -933,6 +1039,19 @@ msgstr "上下文 token 預算"
 msgid "Continue"
 msgstr "繼續"
 
+#: src/features/branch-panel.ts:174
+msgid "Conversation branch tree"
+msgstr "會話分支樹"
+
+#: src/features/branch-panel.ts:140
+#: src/features/branch-panel.ts:145
+msgid "Conversation branches"
+msgstr "會話分支"
+
+#: src/features/branch-panel.ts:188
+msgid "Conversation branches opened"
+msgstr "已開啟會話分支面板"
+
 #: src/features/export-dialog.ts:367
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
@@ -976,7 +1095,7 @@ msgstr "已複製（語法未驗證，第 {errLine} 行）"
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
-#: src/features/thread-rail.ts:406
+#: src/features/thread-rail.ts:424
 #: src/popup.ts:252
 #: src/popup.ts:577
 msgid "Copy"
@@ -986,11 +1105,11 @@ msgstr "複製"
 msgid "Copy actions"
 msgstr "複製操作"
 
-#: src/features/thread-rail.ts:410
+#: src/features/thread-rail.ts:428
 msgid "Copy actions for this code block"
 msgstr "此程式碼區塊的複製操作"
 
-#: src/features/thread-rail.ts:410
+#: src/features/thread-rail.ts:428
 msgid "Copy actions for this turn"
 msgstr "此輪的複製操作"
 
@@ -1006,7 +1125,7 @@ msgstr "複製為上下文"
 msgid "Copy as Markdown"
 msgstr "以 Markdown 複製"
 
-#: src/features/citations-panel.ts:242
+#: src/features/citations-panel.ts:245
 msgid "Copy BibTeX"
 msgstr "複製 BibTeX"
 
@@ -1018,6 +1137,10 @@ msgstr "複製整潔的 Markdown 對話到剪貼簿"
 msgid "Copy code"
 msgstr "複製程式碼"
 
+#: src/features/compare-panel.ts:298
+msgid "Copy comparison as Markdown"
+msgstr "將比較複製為 Markdown"
+
 #: src/popup.ts:549
 msgid "Copy diagnostics"
 msgstr "複製診斷資訊"
@@ -1026,11 +1149,11 @@ msgstr "複製診斷資訊"
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "複製失敗 — 指令為：{BRIDGE_START_COMMAND}"
 
-#: src/features/citations-panel.ts:319
+#: src/features/citations-panel.ts:322
 msgid "Copy link"
 msgstr "複製連結"
 
-#: src/features/citations-panel.ts:239
+#: src/features/citations-panel.ts:242
 msgid "Copy Markdown"
 msgstr "複製 Markdown"
 
@@ -1273,6 +1396,11 @@ msgstr "失敗"
 msgid "Failed to write file"
 msgstr "寫入檔案失敗"
 
+#: src/features/branch-panel.ts:300
+msgid "family"
+msgstr "會話組"
+
+#: src/features/branch-panel.ts:341
 #: src/features/prompt-history-panel.ts:462
 msgid "Favorite"
 msgstr "收藏"
@@ -1284,6 +1412,10 @@ msgstr "已收藏"
 #: src/features/prompt-history-panel.ts:311
 msgid "Favorites"
 msgstr "收藏"
+
+#: src/features/branch-panel.ts:445
+msgid "Favorites apply to a branch leaf."
+msgstr "收藏僅適用於葉子分支。"
 
 #: src/options.ts:45
 #: src/popup.ts:346
@@ -1306,7 +1438,7 @@ msgstr "功能已降級"
 msgid "Fetching {name} ({repo})..."
 msgstr "正在擷取 {name}（{repo}）…"
 
-#: src/features/citations-panel.ts:341
+#: src/features/citations-panel.ts:344
 msgid "Fetching…"
 msgstr "擷取中…"
 
@@ -1393,6 +1525,10 @@ msgstr "取消配對"
 msgid "Forgotten ✓"
 msgstr "已取消配對 ✓"
 
+#: src/features/branch-panel.ts:300
+msgid "fork"
+msgstr "分叉"
+
 #: src/features/prompt-history-panel.ts:485
 msgid "Fork previous"
 msgstr "從上一版本派生"
@@ -1439,6 +1575,10 @@ msgstr "我同意"
 #: src/features/ai-manager-panel.ts:290
 msgid "I agree to download this model on this device"
 msgstr "我同意在此裝置上下載此模型"
+
+#: src/features/compare-panel.ts:528
+msgid "identical"
+msgstr "相同"
 
 #: src/features/intake-drop.ts:443
 #: src/features/intake-drop.ts:850
@@ -1547,6 +1687,10 @@ msgstr "JSON 無效 — 未套用任何變更"
 msgid "JSON"
 msgstr "JSON"
 
+#: src/features/branch-panel.ts:334
+msgid "Jump"
+msgstr "跳轉"
+
 #: src/features/onboarding.ts:394
 msgid "Jump to last user prompt"
 msgstr "跳轉到最後一條使用者提問"
@@ -1609,6 +1753,10 @@ msgstr "上一條提示詞"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "舊權杖已配對 — 請重新配對以升級"
 
+#: src/features/compare-panel.ts:281
+msgid "Library"
+msgstr "資料庫"
+
 #: src/features/thread-library-panel.ts:885
 msgid "Library cleared"
 msgstr "庫已清空"
@@ -1631,7 +1779,7 @@ msgstr "第 {0} 行第 {1} 列"
 msgid "Line numbers"
 msgstr "行號"
 
-#: src/features/citations-panel.ts:320
+#: src/features/citations-panel.ts:323
 msgid "Link copied."
 msgstr "連結已複製。"
 
@@ -1786,7 +1934,7 @@ msgstr "下一個提示詞"
 msgid "No changes"
 msgstr "無變更"
 
-#: src/features/citations-panel.ts:216
+#: src/features/citations-panel.ts:219
 msgid "No citations found in this thread yet."
 msgstr "此會話中尚未找到引用來源。"
 
@@ -1800,8 +1948,8 @@ msgstr "未找到約束——請補充語言、版本或不可更改的內容。
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:576
-#: src/features/thread-rail.ts:588
+#: src/features/thread-rail.ts:594
+#: src/features/thread-rail.ts:606
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -1827,7 +1975,7 @@ msgstr "此處未找到 Git 儲存庫"
 msgid "No local folder connected"
 msgstr "未連接本機資料夾"
 
-#: src/features/thread-rail.ts:431
+#: src/features/thread-rail.ts:449
 msgid "No matches"
 msgstr "無符合項目"
 
@@ -1900,6 +2048,10 @@ msgstr "尚未驗證"
 msgid "Nothing attached yet."
 msgstr "還沒有附加任何內容。"
 
+#: src/features/branch-panel.ts:366
+msgid "Nothing captured yet — captured threads and their forks appear here."
+msgstr "還沒有擷取內容 — 擷取的會話與其分支會顯示在這裡。"
+
 #: src/features/prompt-history-panel.ts:382
 #: src/features/thread-library-panel.ts:517
 msgid "Nothing captured yet."
@@ -1908,6 +2060,19 @@ msgstr "尚未擷取任何內容。"
 #: src/features/multi-file.ts:460
 msgid "Nothing safe to archive — every path was refused"
 msgstr "沒有可安全封存的內容 — 所有路徑均被拒絕"
+
+#: src/features/compare-panel.ts:505
+#: src/features/compare-panel.ts:539
+msgid "Nothing to compare — both sides are empty."
+msgstr "沒有可比較的內容 — 兩側均為空。"
+
+#: src/features/compare-panel.ts:504
+msgid "Nothing to compare yet — pick two answers or threads."
+msgstr "還沒有可比較的內容 — 請選取兩個回答或會話。"
+
+#: src/features/compare-panel.ts:678
+msgid "Nothing to compare yet."
+msgstr "還沒有可比較的內容。"
 
 #: src/options.ts:64
 msgid "Notification history"
@@ -1934,6 +2099,26 @@ msgstr "在頁面上（輸入時永不觸發）"
 #: src/options.ts:840
 msgid "On-device AI"
 msgstr "裝置端 AI"
+
+#: src/features/compare-panel.ts:523
+#: src/features/compare-panel.ts:551
+msgid "only in A"
+msgstr "僅 A 有"
+
+#. placeholder {0}: String(pair.aIndex + 1)
+#: src/features/compare-panel.ts:478
+msgid "only in A{0}"
+msgstr "僅 A{0} 有"
+
+#: src/features/compare-panel.ts:527
+#: src/features/compare-panel.ts:553
+msgid "only in B"
+msgstr "僅 B 有"
+
+#. placeholder {0}: String((pair.bIndex ?? 0) + 1)
+#: src/features/compare-panel.ts:479
+msgid "only in B{0}"
+msgstr "僅 B{0} 有"
 
 #: src/popup.ts:479
 msgid "Open a Google AI Mode tab to re-run the tour"
@@ -2085,11 +2270,11 @@ msgstr "補丁塊已就緒，可檢查"
 msgid "Patched {0}"
 msgstr "已修補 {0}"
 
-#: src/features/citations-panel.ts:332
+#: src/features/citations-panel.ts:335
 msgid "Permission or network unavailable — no check performed."
 msgstr "權限或網路不可用 — 未執行檢查。"
 
-#: src/features/citations-panel.ts:345
+#: src/features/citations-panel.ts:348
 msgid "Permission or network unavailable — no fetch performed."
 msgstr "權限或網路不可用 — 未執行擷取。"
 
@@ -2154,6 +2339,10 @@ msgstr "疑似金鑰：{0}"
 #: src/options.ts:163
 msgid "Press keys…"
 msgstr "請按鍵…"
+
+#: src/features/branch-panel.ts:264
+msgid "Press Prune again to delete this branch."
+msgstr "再次點擊「剪枝」以刪除此分支。"
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -2234,9 +2423,17 @@ msgstr "提示詞檢查通過"
 msgid "Prompt lint clean — draft updated."
 msgstr "提示詞檢查通過——草稿已更新。"
 
-#: src/features/prompt-lint-card.ts:438
+#: src/features/prompt-lint-card.ts:436
 msgid "Prompt lint: "
 msgstr "提示詞檢查："
+
+#: src/features/branch-panel.ts:345
+msgid "Prune"
+msgstr "剪枝"
+
+#: src/features/branch-panel.ts:458
+msgid "Pruning applies to a branch leaf."
+msgstr "剪枝僅適用於葉子分支。"
 
 #: src/features/palette.ts:1071
 #~ msgid "quarantine"
@@ -2274,7 +2471,7 @@ msgstr "正在重新嵌入 {0}/{1}（{2}%）"
 msgid "Re-run"
 msgstr "重新執行"
 
-#: src/features/citations-panel.ts:339
+#: src/features/citations-panel.ts:342
 msgid "Reader view"
 msgstr "閱讀檢視"
 
@@ -2337,6 +2534,10 @@ msgstr "已新增引用 “{0}”"
 #: src/features/palette.ts:1517
 #~ msgid "Reference \"{relPath}\" added"
 #~ msgstr "已新增引用 “{relPath}”"
+
+#: src/features/branch-panel.ts:157
+msgid "Refresh"
+msgstr "重新整理"
 
 #: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
@@ -2443,7 +2644,7 @@ msgstr "遵循忽略規則"
 msgid "Restore the settings from before the reset"
 msgstr "復原重設之前的設定"
 
-#: src/features/pii-restore-overlay.ts:275
+#: src/features/pii-restore-overlay.ts:288
 msgid "Restored personal data (kept on this device)"
 msgstr "已還原的個人資料（僅保存在本裝置）"
 
@@ -2456,7 +2657,7 @@ msgstr "重試"
 msgid "Reverted {relPath}"
 msgstr "已還原 {relPath}"
 
-#: src/features/prompt-lint-card.ts:441
+#: src/features/prompt-lint-card.ts:439
 msgid "Review"
 msgstr "檢視"
 
@@ -2525,6 +2726,12 @@ msgstr "執行連線與儲存檢查 — 發現的每個問題都附帶修復方�
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
 msgstr "僅在此裝置上執行 — 您傳送的任何內容都不會被 Vexel 上傳。"
+
+#: src/features/compare-panel.ts:515
+#: src/features/compare-panel.ts:551
+#: src/features/compare-panel.ts:553
+msgid "same"
+msgstr "相同"
 
 #: src/features/onboarding.ts:310
 msgid "Sandbox composer — try a slash skill here"
@@ -2676,6 +2883,10 @@ msgstr "金鑰：無"
 msgid "secrets: unknown"
 msgstr "金鑰：未知"
 
+#: src/features/branch-panel.ts:388
+msgid "Select a branch leaf to annotate first."
+msgstr "請先選取要註記的葉子分支。"
+
 #: src/features/export-dialog.ts:199
 msgid "Select all"
 msgstr "全選"
@@ -2724,13 +2935,29 @@ msgid "Shortcuts"
 msgstr "快速鍵"
 
 #: src/features/thread-rail.ts:267
-#: src/features/thread-rail.ts:629
+#: src/features/thread-rail.ts:647
 msgid "Show outline"
 msgstr "顯示大綱"
 
 #: src/features/cheat-sheet.ts:35
 msgid "Show this cheat sheet"
 msgstr "顯示此速查表"
+
+#: src/features/compare-panel.ts:285
+msgid "Side A"
+msgstr "A 側"
+
+#: src/features/compare-panel.ts:287
+msgid "Side A answer"
+msgstr "A 側回答"
+
+#: src/features/compare-panel.ts:289
+msgid "Side B"
+msgstr "B 側"
+
+#: src/features/compare-panel.ts:291
+msgid "Side B answer"
+msgstr "B 側回答"
 
 #: src/features/builtin-skills.ts:63
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
@@ -2825,17 +3052,17 @@ msgstr "智慧貼上信心度（%）"
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
-#: src/features/citations-panel.ts:172
-#: src/features/citations-panel.ts:177
+#: src/features/citations-panel.ts:175
+#: src/features/citations-panel.ts:180
 #: src/features/thread-rail.ts:287
 msgid "Sources"
 msgstr "來源"
 
-#: src/features/citations-panel.ts:243
+#: src/features/citations-panel.ts:246
 msgid "Sources copied as BibTeX."
 msgstr "來源已以 BibTeX 複製。"
 
-#: src/features/citations-panel.ts:240
+#: src/features/citations-panel.ts:243
 msgid "Sources copied as Markdown."
 msgstr "來源已以 Markdown 複製。"
 
@@ -2905,6 +3132,10 @@ msgstr "基於堆疊追蹤、日誌和程式碼進行系統性根因診斷，拒
 msgid "Tag"
 msgstr "加標籤"
 
+#: src/features/branch-panel.ts:358
+msgid "The branch tree needs the thread library — enable it in settings first."
+msgstr "分支樹需要會話資料庫 — 請先在設定中啟用。"
+
 #: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "瀏覽器的內建模型與內建本機引擎 — 一切都在此裝置上執行。"
@@ -2937,6 +3168,10 @@ msgstr "此操作將永久刪除此裝置上的所有 Vexel 儲存條目、加�
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "此提示詞無法轉換為有效技能。"
 
+#: src/features/compare-panel.ts:278
+msgid "This thread"
+msgstr "目前會話"
+
 #: src/features/thread-library-panel.ts:774
 msgid "Thread captured"
 msgstr "會話已擷取"
@@ -2964,7 +3199,7 @@ msgstr "會話庫無法使用"
 msgid "Thread library opened"
 msgstr "會話庫已開啟"
 
-#: src/features/thread-rail.ts:302
+#: src/features/thread-rail.ts:320
 msgid "Thread outline"
 msgstr "對話大綱"
 
@@ -3051,6 +3286,10 @@ msgstr "在任意位置輸入 / 即可呼叫可複用技能"
 msgid "Type / here to try a skill…"
 msgstr "在此輸入 / 試用技能…"
 
+#: src/features/branch-panel.ts:393
+msgid "Type an annotation first."
+msgstr "請先輸入註記。"
+
 #: src/features/palette/effects.ts:281
 msgid "Unable to pack folder"
 msgstr "無法打包資料夾"
@@ -3100,6 +3339,7 @@ msgstr "復原修正"
 msgid "Undo reset"
 msgstr "復原重設"
 
+#: src/features/branch-panel.ts:341
 #: src/features/prompt-history-panel.ts:462
 msgid "Unfavorite"
 msgstr "取消收藏"
@@ -3112,15 +3352,23 @@ msgstr "已取消收藏"
 msgid "Uninstall skill"
 msgstr "解除安裝技能"
 
+#. placeholder {0}: String(unique.a.length)
+#. placeholder {1}: String(unique.b.length)
+#: src/features/compare-panel.ts:532
+msgid "unique: {0} in A, {1} in B"
+msgstr "獨有：A {0} 處，B {1} 處"
+
 #: src/features/thread-library-panel.ts:604
 #: src/features/thread-library-panel.ts:730
 msgid "Unpin"
 msgstr "取消置頂"
 
-#: src/features/citations-panel.ts:335
+#: src/features/citations-panel.ts:338
 msgid "Unreachable"
 msgstr "無法存取"
 
+#: src/features/compare-panel.ts:123
+#: src/features/compare-panel.ts:636
 #: src/features/thread-library-panel.ts:539
 #: src/features/thread-library-panel.ts:689
 msgid "Untitled thread"
