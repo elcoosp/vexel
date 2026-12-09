@@ -91,6 +91,13 @@ export interface CodeToolbarDeps {
   /** Prefs store seam (default: in-memory defaults, no persistence). */
   loadPrefs?(): ToolbarPrefsMap | undefined
   savePrefs?(map: ToolbarPrefsMap): void | Promise<void>
+  /**
+   * M127 (milestones/M127.md): "Save from toolbar" — the snippet-library
+   * save seam (the wired entry routes it through `snippets.save`; the
+   * background re-checks the kill switch and flags duplicates). Absent →
+   * no button renders (the benches/examples stubs stay label-complete).
+   */
+  saveSnippet?(content: string, lang: string, path?: string): void
 }
 
 /**
@@ -106,6 +113,8 @@ export interface ToolbarLabels {
   wrap: string
   collapse: string
   lineNumbers: string
+  /** M127: the snippet-library save action (rendered when the dep exists). */
+  saveSnippet: string
 }
 
 export interface CodeToolbarCoreDeps extends CodeToolbarDeps {
@@ -173,9 +182,17 @@ export function attachCodeToolbarCore(card: Element, deps: CodeToolbarCoreDeps):
   const wrapBtn = makeButton('wrap', deps.labels.wrap)
   const collapseBtn = makeButton('collapse', deps.labels.collapse)
   const lineNumbersBtn = makeButton('line-numbers', deps.labels.lineNumbers)
+  // M127: the snippet save renders ONLY when the dep exists — a toolbar
+  // without the library seam stays honest (the wired entry always passes
+  // it; the benches/examples stubs omit it).
+  const saveSnippetBtn =
+    typeof deps.saveSnippet === 'function'
+      ? makeButton('save-snippet', deps.labels.saveSnippet)
+      : null
 
   bar.append(copyRaw, copyFence)
   if (copyPath) bar.appendChild(copyPath)
+  if (saveSnippetBtn) bar.appendChild(saveSnippetBtn)
   bar.append(wrapBtn, collapseBtn, lineNumbersBtn)
 
   // The slotted block: the pre moves inside the host so the gutter can
@@ -228,6 +245,13 @@ export function attachCodeToolbarCore(card: Element, deps: CodeToolbarCoreDeps):
   copyRaw.addEventListener('click', onCopy('raw'))
   copyFence.addEventListener('click', onCopy('fence'))
   if (copyPath) copyPath.addEventListener('click', onCopy('path-header'))
+  // M127: the save rides the injected seam (exact source bytes — the same
+  // getSource() the copy variants read; insertions never rewrite them).
+  if (saveSnippetBtn) {
+    saveSnippetBtn.addEventListener('click', () => {
+      deps.saveSnippet?.(deps.getSource(), deps.lang, deps.path)
+    })
+  }
 
   wrapBtn.addEventListener('click', () => {
     const on = wrapBtn.getAttribute('aria-pressed') !== 'true'
