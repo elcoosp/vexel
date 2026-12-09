@@ -210,6 +210,50 @@ export interface VexelSettings {
     ocr: boolean
   }
   /**
+   * M131 (milestones/M131.md): voice dictation for the composer. "It must
+   * be strictly opt-in because some browser speech engines send audio to
+   * the cloud" — `enabled` is BOTH the M6 kill switch and the opt-in
+   * (default off, the SEC-14 rule). The local-first posture is the default
+   * posture: `localOnly: true` refuses every cloud engine, and a cloud
+   * engine additionally needs the explicit `cloudAllowed` — its
+   * description IS the disclosure the acceptance criterion pins.
+   */
+  voice: {
+    enabled: boolean
+    /** Push-to-talk holds while pressed; toggle flips per activation. */
+    mode: VoiceModeSetting
+    /** The recognizer language; 'auto' follows the navigator locale. */
+    lang: VoiceLangSetting
+    /** Refuse every cloud engine (the local-first default). */
+    localOnly: boolean
+    /**
+     * Allow the browser's cloud speech engine — audio leaves the device.
+     * Default false; the panel renders the disclosure when this is true.
+     */
+    cloudAllowed: boolean
+  }
+  /**
+   * M132 (milestones/M132.md): read-aloud preferences — "Speed and pause
+   * persistence" is the scope task, so the rate, the between-blocks pause
+   * and the code-aware reading mode live here (no separate storage key:
+   * the settings envelope is the ONE persistence, PRIV-01 unchanged).
+   * The voice name ('' = auto) rides the M131 disclosure discipline: the
+   * pick table prefers `localService` voices and `localVoicesOnly` filters
+   * cloud voices out entirely.
+   */
+  audio: {
+    /** Speech rate (0.5..2, the Web Speech range). */
+    rate: number
+    /** Silence between blocks in milliseconds (0..2000). */
+    pauseMs: number
+    /** How code blocks are read: skipped, summarized, or read in full. */
+    codeMode: AudioCodeModeSetting
+    /** Filter cloud voices out entirely (on-device voices only). */
+    localVoicesOnly: boolean
+    /** The preferred voice name; '' = auto (the pick table decides). */
+    voice: string
+  }
+  /**
    * M6 (milestones/M6.md): per-feature kill switches — the popup and options
    * toggles write through here and the feature host disposes the feature
    * live. Features that pre-date this section keep their dedicated switch as
@@ -236,6 +280,8 @@ export interface VexelSettings {
     snippets: boolean
     /** M129: the web clipper (the `clip-page` command's preview card; the M6 default kill switch). */
     clipper: boolean
+    /** M132: the read-aloud card (the M6 default kill switch — on; it speaks only on an explicit action). */
+    readAloud: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -276,6 +322,10 @@ export interface VexelSettings {
     libraryOpen: string
     /** M113: open the prompt rewrite assist card. */
     rewriteOpen: string
+    /** M131: start or stop voice dictation. */
+    voiceDictate: string
+    /** M132: open the read-aloud card. */
+    readAloud: string
   }
   advanced: {
     debugLogging: boolean
@@ -288,10 +338,12 @@ export interface SettingsField {
   /** Dotted leaf path, e.g. `input.pasteThreshold`. */
   path: string
   section: SettingsSection
-  kind: 'boolean' | 'number' | 'enum' | 'string' | 'shortcut'
+  kind: 'boolean' | 'number' | 'enum' | 'string' | 'shortcut' | 'text'
   default: boolean | number | string
   min?: number
   max?: number
+  /** M132: allow non-integer numbers (the speech rate 0.5..2). */
+  float?: boolean
   options?: readonly string[]
   /** User-facing doc line (options page + docs/settings.md). */
   description: string
@@ -319,6 +371,29 @@ export const LANGUAGE_OPTIONS = [
   'zh-TW',
   'ko',
 ] as const satisfies readonly ('auto' | SettingsLocale)[]
+
+/**
+ * M131 (milestones/M131.md): the dictation settings unions, kept local like
+ * LANGUAGE_OPTIONS so the generated docs script stays dependency-free
+ * (pinned in lockstep with the pure layer by settings-schema.test.ts and
+ * voice-dictation.test.ts).
+ */
+export type VoiceModeSetting = 'toggle' | 'push-to-talk'
+
+export type VoiceLangSetting =
+  | 'auto'
+  | 'en'
+  | 'fr'
+  | 'es'
+  | 'de'
+  | 'pt-BR'
+  | 'ja'
+  | 'zh-CN'
+  | 'zh-TW'
+  | 'ko'
+
+/** M132: the code-aware reading modes ("Code blocks can be skipped or summarized."). */
+export type AudioCodeModeSetting = 'skip' | 'summary' | 'full'
 
 /**
  * Defaults are the constants M4 replaces — behavior is identical until the
@@ -358,6 +433,25 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   imageIntake: {
     ocr: false,
   },
+  // M131 (milestones/M131.md): the strict local-first posture — opt-in off,
+  // cloud engines refused until BOTH gates move.
+  voice: {
+    enabled: false,
+    mode: 'toggle',
+    lang: 'auto',
+    localOnly: true,
+    cloudAllowed: false,
+  },
+  // M132 (milestones/M132.md): the speech defaults — engine-neutral speed,
+  // a 400 ms between-blocks pause, code summarized (the honest default), no
+  // voice restriction.
+  audio: {
+    rate: 1,
+    pauseMs: 400,
+    codeMode: 'summary',
+    localVoicesOnly: false,
+    voice: '',
+  },
   features: {
     paste: true,
     attachments: true,
@@ -373,6 +467,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     budget: true,
     snippets: true,
     clipper: true,
+    readAloud: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -411,6 +506,11 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     // M113 (milestones/M113.md): the rewrite assist card, same Alt+Shift
     // layer, clear of the M94 H / M108 L / M62 C+X bindings.
     rewriteOpen: 'Alt+Shift+R',
+    // M131 (milestones/M131.md): the dictation card trigger, same Alt+Shift
+    // layer, clear of the H/L/R/C/X bindings.
+    voiceDictate: 'Alt+Shift+D',
+    // M132 (milestones/M132.md): the read-aloud card trigger, same layer.
+    readAloud: 'Alt+Shift+A',
   },
   advanced: { debugLogging: false },
 }
@@ -431,6 +531,8 @@ const SECTION_ORDER: SettingsSection[] = [
   'lint',
   'piiRestore',
   'imageIntake',
+  'voice',
+  'audio',
   'budget',
   'features',
   'bridge',
@@ -609,6 +711,24 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     kind: 'shortcut',
     default: 'Alt+Shift+R',
     description: 'Shortcut that opens the prompt rewrite assist card (M113).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'shortcuts.voiceDictate',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Alt+Shift+D',
+    description: 'Shortcut that starts or stops voice dictation (M131).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'shortcuts.readAloud',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Alt+Shift+A',
+    description: 'Shortcut that opens the read aloud card (M132).',
     since: '0.4.0',
     stability: 'experimental',
   },
@@ -982,6 +1102,115 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     stability: 'experimental',
   },
   {
+    path: 'voice.enabled',
+    section: 'voice',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Dictate into the composer (M131). Strictly opt-in — some browser speech engines send audio to the cloud, so nothing records until this is explicitly on.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'voice.mode',
+    section: 'voice',
+    kind: 'enum',
+    default: 'toggle',
+    options: ['toggle', 'push-to-talk'],
+    description:
+      'Dictation activation mode (M131): toggle flips per Alt+Shift+D press (the keyboard-friendly default), push-to-talk records while the card mic button is held.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'voice.lang',
+    section: 'voice',
+    kind: 'enum',
+    default: 'auto',
+    options: LANGUAGE_OPTIONS,
+    description:
+      'Recognition language for dictation (M131): Auto follows the browser locale; an explicit locale maps onto its speech tag. Code-vocabulary hints from your draft bias recognition where the engine supports it.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'voice.localOnly',
+    section: 'voice',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Refuse every cloud speech engine (M131): dictation runs only through engines that can work on-device. Turn off to let the browser engine be considered at all.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'voice.cloudAllowed',
+    section: 'voice',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Disclosure (M131): allowing the browser cloud speech engine means your audio may LEAVE THE DEVICE while dictating. Requires Local only to be off; the dictation card repeats this warning whenever a cloud engine is active.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'audio.rate',
+    section: 'audio',
+    kind: 'number',
+    default: 1,
+    min: 0.5,
+    max: 2,
+    float: true,
+    description:
+      'Read aloud speech rate (M132): 0.5 is half speed, 2 is double speed. Persisted per device — the card remembers it.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'audio.pauseMs',
+    section: 'audio',
+    kind: 'number',
+    default: 400,
+    min: 0,
+    max: 2000,
+    description:
+      'Read aloud silence between blocks in milliseconds (M132): 0 reads straight through, 400 gives paragraphs room to breathe.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'audio.codeMode',
+    section: 'audio',
+    kind: 'enum',
+    default: 'summary',
+    options: ['skip', 'summary', 'full'],
+    description:
+      'How read aloud treats code blocks (M132): Skip reads a line count only, Summary names the defined symbols and sizes (default), Full reads the code aloud with symbols spoken and indentation summarized — long blocks degrade to the summary form.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'audio.localVoicesOnly',
+    section: 'audio',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Restrict read aloud to on-device voices (M132): cloud voices are filtered out entirely, so spoken text never leaves the device.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'audio.voice',
+    section: 'audio',
+    kind: 'text',
+    default: '',
+    max: 120,
+    description:
+      'Preferred read aloud voice name (M132): empty picks automatically — on-device voices are preferred over cloud ones. Cloud voices announce themselves in the card.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
     path: 'features.paste',
     section: 'features',
     kind: 'boolean',
@@ -1111,6 +1340,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'Kill switch: the web clipper (M129) — the browser "Clip page" command harvests the page or selection as clean Markdown and the AI-Mode preview card edits it before attach; the sensitive-site warning and the outbound secret scan gate every attach.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.readAloud',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the read aloud card (M132) — text-to-speech for answers with code-aware reading and block-wise keyboard controls.',
     since: '0.4.0',
     stability: 'experimental',
   },
@@ -1473,8 +1712,15 @@ function checkField(field: SettingsField, value: unknown): SettingsIssue | null 
       }
       return null
     case 'number': {
-      if (typeof value !== 'number' || !Number.isFinite(value) || !Number.isInteger(value)) {
-        return { path, message: `${path} must be an integer` }
+      if (
+        typeof value !== 'number' ||
+        !Number.isFinite(value) ||
+        (field.float !== true && !Number.isInteger(value))
+      ) {
+        return {
+          path,
+          message: field.float === true ? `${path} must be a number` : `${path} must be an integer`,
+        }
       }
       if (field.min !== undefined && value < field.min) {
         return { path, message: `${path} must be >= ${field.min}` }
@@ -1516,6 +1762,18 @@ function checkField(field: SettingsField, value: unknown): SettingsIssue | null 
         }
       }
       return null
+    case 'text': {
+      // M132: bounded free-form text (voice names) — plain strings with a
+      // length cap; control characters are stripped at the seam, never here.
+      if (typeof value !== 'string') {
+        return { path, message: `${path} must be a string` }
+      }
+      const cap = field.max ?? 120
+      if (value.length > cap) {
+        return { path, message: `${path} must be at most ${cap} characters` }
+      }
+      return null
+    }
   }
 }
 
