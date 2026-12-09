@@ -196,6 +196,29 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) => lazyChunk(ctx, import('./citations-panel.ts'), (m) => m.initCitations(ctx)),
   },
   {
+    // M135: the diagram viewer — "Render diagram code blocks locally into
+    // SVG with pan/zoom, export and edit-and-rerender." Detection rides the
+    // M49 ResponseModel (the M10 hub's idle lane, one stamped pass per
+    // turn); rendering goes through the pure engine → sanitizer pipeline
+    // before any injection, and PlantUML degrades honestly (its renderer
+    // rides the companion/WASM tier per the plan). The M6 kill switch
+    // `features.diagrams` is default on; nothing is stored, no egress.
+    when: aiModeOnly,
+    id: 'diagrams',
+    init: (ctx) => lazyChunk(ctx, import('./diagram-panel.ts'), (m) => m.initDiagrams(ctx)),
+  },
+  {
+    // M136: the structured content viewer — math blocks render to safe
+    // MathML behind the MathEngine seam (ADR 0052, the KaTeX-budget
+    // precedent), GFM tables get sticky headers with sort/filter/copy
+    // CSV+Markdown tools (byte-exact restore on dispose), and JSON code
+    // blocks get a bounded ARIA tree with search and copy-path. The M6
+    // kill switch `features.structured` is default on; nothing stored.
+    when: aiModeOnly,
+    id: 'structured',
+    init: (ctx) => lazyChunk(ctx, import('./structured-panel.ts'), (m) => m.initStructured(ctx)),
+  },
+  {
     // M122: the compare-answers panel — the M60 rail header's Compare
     // button dispatches `vexel-compare-open` and this feature listens
     // (the M6 kill switch `features.compare`, default on): the panel pairs
