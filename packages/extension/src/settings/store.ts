@@ -57,7 +57,11 @@ export const SETTINGS_STORE_DEF: StoreDef<VexelSettings> = {
   // them (the same hole the M59 `aggressiveness` addition shipped).
   // v3 (M62): the copy-turn / copy-as-context shortcuts ride the same
   // backfill (migration 2).
-  version: 3,
+  // v4 (M131): the voice section + the dictation shortcut ride the same
+  // additive backfill (migration 3).
+  // v5 (M132): the audio section + the read-aloud feature/shortcut ride the
+  // same backfill (migration 4).
+  version: 5,
   validate: isVexelSettings,
   // `vexel:settings` is new in v0.4.0; a bare value under this key would be a
   // foreign write, so identity-migrate it into the envelope (the facade
@@ -68,6 +72,8 @@ export const SETTINGS_STORE_DEF: StoreDef<VexelSettings> = {
     0: (raw) => raw,
     1: (raw) => backfillSettingsDefaults(raw),
     2: (raw) => backfillSettingsDefaults(raw),
+    3: (raw) => backfillSettingsDefaults(raw),
+    4: (raw) => backfillSettingsDefaults(raw),
   },
   fallback: DEFAULT_SETTINGS,
   maxBytes: NAMESPACE_BUDGETS.settings,
