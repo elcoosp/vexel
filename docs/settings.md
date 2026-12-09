@@ -30,6 +30,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `shortcuts.copyContext` | shortcut | `"Alt+Shift+X"` | Shortcut that copies the current turn as a prompt-ready context block (M62). | 0.4.0 | stable |
 | `shortcuts.historyOpen` | shortcut | `"Alt+Shift+H"` | Shortcut that opens the prompt history panel (M94). | 0.4.0 | stable |
 | `shortcuts.libraryOpen` | shortcut | `"Alt+Shift+L"` | Shortcut that opens the thread library panel (M108). | 0.4.0 | stable |
+| `shortcuts.rewriteOpen` | shortcut | `"Alt+Shift+R"` | Shortcut that opens the prompt rewrite assist card (M113). | 0.4.0 | experimental |
 
 ## context
 
@@ -59,6 +60,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 
 | `library.enabled` | boolean | `false` | Keep a local, encrypted library of the conversations you capture — searchable, taggable, importable and exportable (M108: opt-in, default off). | 0.4.0 | stable |
 | `library.autoCapture` | boolean | `false` | Also capture a thread automatically when a response completes (M108; needs the library enabled). | 0.4.0 | stable |
+| `library.autoLabel` | boolean | `false` | Generate titles, summaries and tags for captured threads on this device — the built-in model or the local heuristic engine, never the network (M110: opt-in, default off; needs the library enabled; your own edits are never overwritten). | 0.4.0 | experimental |
 | `library.maxThreads` | number 50–500 | `200` | Maximum stored threads; pinned threads are kept first when the cap applies (M108 retention). | 0.4.0 | stable |
 
 ## ai
@@ -66,6 +68,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `ai.enabled` | boolean | `false` | Run AI tasks on this device through the built-in browser model or the bundled local engine (M105: opt-in, default off; nothing ever leaves the device). | 0.4.0 | experimental |
 | `ai.allowFallbackEngine` | boolean | `true` | Let the bundled local extractive engine serve the summarize task when no built-in model is available (M105 fallback). | 0.4.0 | experimental |
 | `ai.idleUnloadSeconds` | number 30–600 | `120` | Seconds an idle AI engine instance stays loaded before it is unloaded (M105 resource governor). | 0.4.0 | experimental |
+| `ai.rewriteAssist` | boolean | `false` | Offer on-device rewrite suggestions for your draft prompt, shown as a diff you explicitly accept or reject (M113: opt-in, default off; code blocks and file references are preserved verbatim; nothing is applied without your accept). | 0.4.0 | experimental |
 
 ## embeddings
 
