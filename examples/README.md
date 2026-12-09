@@ -239,3 +239,18 @@ node examples/protocol-rpc.mts
   identical), the verbatim guard over an AI-shaped reply, the M94 LCS diff
   the card renders, the explicit accept/reject decision table, and the
   capped accept/reject learning ledger.
+- `web-clipper.mts` — M129: the web clipper without a browser — the
+  readability block filter over a hostile page's raw blocks (cookie
+  banners, nav, share rails dropped), the `> Source:` + ISO `> Clipped:`
+  header lines, the collision-safe fences, the sensitive-site heuristic
+  (banking/webmail/health), the present/run gate tables (gesture rule,
+  sensitive confirmation) and the M18 outbound secret policy over the
+  EDITED text (warn / redact / block).
+- `image-intake.mts` — M130: the image intake OCR without a browser — the
+  engine registry (bundled deterministic tier available, WASM tier
+  maintainer-gated per ROADMAP §11.7), the header sniffing + large-image
+  downscale plan, the run gate (opt-in × gesture × the M105 governor), the
+  rendered code-screenshot recognition with per-line confidence, the ≥ 95%
+  eval gate over the corpus, the annotation integration (blurred regions
+  excluded from recognition AND destroyed in the pixels — the irreversible
+  blur kernel), the honest diagram description and the attach decision.
