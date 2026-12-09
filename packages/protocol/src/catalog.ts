@@ -761,6 +761,9 @@ export const CATALOG = {
   'library.query': {
     // M108: the panel's list route — thread SUMMARIES (no turn bodies) so
     // the list stays fast; the full thread rides `library.thread`.
+    // M110 adds the optional provenance/label fields (the auto title/
+    // summary/tags marker vocabulary: 'auto' | 'edited'; absence = the
+    // M108 capture-derived state) — additive, M108 clients keep working.
     type: 'LIBRARY_QUERY',
     request: s.object({
       query: s.string().max(200),
@@ -784,6 +787,15 @@ export const CATALOG = {
           archived: s.boolean(),
           turnCount: s.number(),
           sizeBytes: s.number(),
+          titleProvenance: s.optional(s.union(s.literal('auto'), s.literal('edited'))),
+          summary: s.optional(s.union(s.string(), s.literal(null))),
+          summaryProvenance: s.optional(
+            s.union(s.union(s.literal('auto'), s.literal('edited')), s.literal(null))
+          ),
+          autoTags: s.optional(s.array(s.string())),
+          tagsProvenance: s.optional(
+            s.union(s.union(s.literal('auto'), s.literal('edited')), s.literal(null))
+          ),
         })
       ),
     }),
@@ -793,6 +805,7 @@ export const CATALOG = {
   },
   'library.thread': {
     // M108: one full thread (turns/blocks) for the panel's detail view.
+    // M110 adds the optional provenance/label fields (see library.query).
     type: 'LIBRARY_THREAD',
     request: s.object({ id: s.string().min(1).max(64) }),
     response: s.object({
@@ -801,6 +814,15 @@ export const CATALOG = {
           id: s.string(),
           title: s.string(),
           capturedAt: s.number(),
+          titleProvenance: s.optional(s.union(s.literal('auto'), s.literal('edited'))),
+          summary: s.optional(s.union(s.string(), s.literal(null))),
+          summaryProvenance: s.optional(
+            s.union(s.union(s.literal('auto'), s.literal('edited')), s.literal(null))
+          ),
+          autoTags: s.optional(s.array(s.string())),
+          tagsProvenance: s.optional(
+            s.union(s.union(s.literal('auto'), s.literal('edited')), s.literal(null))
+          ),
           turns: s.array(
             s.object({
               id: s.string(),
@@ -890,6 +912,36 @@ export const CATALOG = {
     response: s.object({ ok: s.boolean() }),
     maxBytes: 1024,
     timeoutMs: 8000,
+    idempotent: false,
+  },
+  'library.autolabel': {
+    // M110 (milestones/M110.md): "Generate concise titles, summaries and
+    // tags for library threads with on-device models, always editable and
+    // attributable." The background re-checks BOTH opt-ins (library.enabled
+    // AND library.autoLabel — the labels mutate captured threads), then
+    // runs planAutoLabelQueue in bounded batches: the AI tier through the
+    // M105 ai.run seam when enabled, the heuristic engine otherwise —
+    // offline by construction. The response is the progress table the
+    // panel re-invokes until complete (the embeddings.reembed shape);
+    // provenance `edited` labels are never touched, and cancellation is
+    // the panel's explicit stop (the next call starts a fresh epoch).
+    type: 'LIBRARY_AUTOLABEL',
+    request: s.object({
+      limit: s.optional(s.number()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      reason: s.optional(s.string()),
+      titled: s.number(),
+      summarized: s.number(),
+      tagged: s.number(),
+      done: s.number(),
+      total: s.number(),
+      percent: s.number(),
+      complete: s.boolean(),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 120000,
     idempotent: false,
   },
   'library.search': {
@@ -1007,6 +1059,57 @@ export const CATALOG = {
     request: s.object({}),
     response: s.object({ ok: s.boolean() }),
     maxBytes: 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
+  'rewrite.suggest': {
+    // M113 (milestones/M113.md): "Offer on-device suggestions to clarify
+    // and structure prompts, shown as a diff the user can accept or
+    // reject." The background re-checks the opt-in (ai.rewriteAssist,
+    // default off — DENIED otherwise), plans through the pure table (the
+    // AI tier only when ai.enabled is also on; the deterministic scaffold
+    // engine otherwise — offline by construction) and returns the
+    // suggestion as finding codes, the rationale slugs, the M94 LCS diff
+    // lines and the rewritten text. NOTHING is applied here — the content
+    // script applies on the user's explicit accept (acceptance: "No
+    // change applied without explicit accept"); code blocks and @file /
+    // /command tokens are preserved verbatim or the AI reply is discarded.
+    type: 'REWRITE_SUGGEST',
+    request: s.object({
+      text: s.string().min(1).max(32768),
+      locale: s.optional(s.union(s.string().max(12), s.literal(null))),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      reason: s.optional(s.string()),
+      changed: s.boolean(),
+      findings: s.array(s.string()),
+      rationale: s.array(s.string()),
+      rewritten: s.optional(s.string()),
+      diff: s.array(
+        s.object({
+          kind: s.union(s.literal('same'), s.literal('added'), s.literal('removed')),
+          text: s.string(),
+        })
+      ),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'rewrite.feedback': {
+    // M113: "Learn from accept/reject locally to tune style." The content
+    // script reports the user's explicit verdict per suggested finding
+    // CODE (never prompt text); the background appends to the capped
+    // ledger sealed in vexel:rewrite-feedback:v1, and the suggest route
+    // folds it through tuneFindings. On-device only.
+    type: 'REWRITE_FEEDBACK',
+    request: s.object({
+      codes: s.array(s.string().max(40)),
+      accepted: s.boolean(),
+    }),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 4 * 1024,
     timeoutMs: 8000,
     idempotent: false,
   },
