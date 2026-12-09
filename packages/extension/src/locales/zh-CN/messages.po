@@ -52,7 +52,7 @@ msgid "{0} B of vectors"
 msgstr "{0} B 向量"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/thread-library-panel.ts:758
+#: src/features/thread-library-panel.ts:797
 msgid "{0} duplicate(s) skipped"
 msgstr "跳过 {0} 个重复项"
 
@@ -133,10 +133,17 @@ msgstr "已索引 {0} 个会话 · 模型 {1}"
 msgid "{0} threads indexed · model {1}"
 msgstr "已索引 {0} 个会话 · 模型 {1}"
 
+#. placeholder {0}: String(titled)
+#. placeholder {1}: String(summarized)
+#. placeholder {2}: String(tagged)
+#: src/features/thread-library-panel.ts:852
+msgid "{0} titles · {1} summaries · {2} tag sets"
+msgstr "{0} 个标题 · {1} 个摘要 · {2} 组标签"
+
 #. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/thread-library-panel.ts:525
-#: src/features/thread-library-panel.ts:653
+#: src/features/thread-library-panel.ts:557
+#: src/features/thread-library-panel.ts:693
 msgid "{0} turns"
 msgstr "{0} 轮"
 
@@ -266,6 +273,10 @@ msgstr "✓ 技能\"{0}\"已信任并启用"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 技能 “{removedName}” 已移除！"
 
+#: src/features/prompt-rewrite-panel.ts:218
+msgid "Accept"
+msgstr "接受"
+
 #: src/options.ts:876
 msgid "Active profile"
 msgstr "当前配置档案"
@@ -274,11 +285,11 @@ msgstr "当前配置档案"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "请先添加文件扩展名（例如 .{suggestedExt}）"
 
-#: src/features/thread-library-panel.ts:569
+#: src/features/thread-library-panel.ts:609
 msgid "Add tag to this thread"
 msgstr "为此会话添加标签"
 
-#: src/features/thread-library-panel.ts:568
+#: src/features/thread-library-panel.ts:608
 msgid "Add tag…"
 msgstr "添加标签…"
 
@@ -300,7 +311,7 @@ msgid "AI models"
 msgstr "AI 模型"
 
 #: src/features/export-panel.ts:298
-#: src/features/thread-library-panel.ts:350
+#: src/features/thread-library-panel.ts:365
 msgid "All"
 msgstr "全部"
 
@@ -316,7 +327,7 @@ msgstr "所有功能正常"
 msgid "All systems normal"
 msgstr "一切正常"
 
-#: src/features/thread-library-panel.ts:720
+#: src/features/thread-library-panel.ts:759
 msgid "Already in the library — duplicate skipped."
 msgstr "已在库中 — 跳过重复项。"
 
@@ -375,17 +386,17 @@ msgstr "正在应用 {0} 个文件…"
 msgid "Applying..."
 msgstr "应用中…"
 
-#: src/features/thread-library-panel.ts:561
-#: src/features/thread-library-panel.ts:688
+#: src/features/thread-library-panel.ts:601
+#: src/features/thread-library-panel.ts:727
 msgid "Archive"
 msgstr "归档"
 
-#: src/features/thread-library-panel.ts:526
-#: src/features/thread-library-panel.ts:655
+#: src/features/thread-library-panel.ts:558
+#: src/features/thread-library-panel.ts:695
 msgid "archived"
 msgstr "已归档"
 
-#: src/features/thread-library-panel.ts:352
+#: src/features/thread-library-panel.ts:367
 msgid "Archived"
 msgstr "已归档"
 
@@ -469,6 +480,7 @@ msgstr "附件已重命名为 {next}"
 msgid "Attachments"
 msgstr "附件"
 
+#: src/features/thread-library-panel.ts:538
 #: src/options.ts:224
 msgid "Auto"
 msgstr "自动"
@@ -480,6 +492,22 @@ msgstr "自动 ({code})"
 #: src/options.ts:71
 msgid "Auto-format repaired code"
 msgstr "自动格式化修复的代码"
+
+#: src/features/thread-library-panel.ts:347
+msgid "Auto-label"
+msgstr "自动标注"
+
+#: src/features/thread-library-panel.ts:843
+msgid "Auto-label failed"
+msgstr "自动标注失败"
+
+#: src/features/thread-library-panel.ts:850
+msgid "Auto-label queue stopped early — run it again to continue."
+msgstr "自动标注队列提前停止——再次运行以继续。"
+
+#: src/features/thread-library-panel.ts:849
+msgid "Auto-labels generated"
+msgstr "自动标注已生成"
 
 #: src/features/ai-manager-panel.ts:124
 msgid "available"
@@ -639,11 +667,11 @@ msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 msgid "Cancel"
 msgstr "取消"
 
-#: src/features/thread-library-panel.ts:716
+#: src/features/thread-library-panel.ts:755
 msgid "Capture failed"
 msgstr "捕获失败"
 
-#: src/features/thread-library-panel.ts:318
+#: src/features/thread-library-panel.ts:327
 msgid "Capture this thread"
 msgstr "捕获当前会话"
 
@@ -685,9 +713,9 @@ msgstr "已将整洁对话复制到剪贴板（{kb} KB）"
 msgid "Clear"
 msgstr "清除"
 
-#: src/features/thread-library-panel.ts:336
-#: src/features/thread-library-panel.ts:782
-#: src/features/thread-library-panel.ts:788
+#: src/features/thread-library-panel.ts:351
+#: src/features/thread-library-panel.ts:868
+#: src/features/thread-library-panel.ts:874
 msgid "Clear all"
 msgstr "全部清除"
 
@@ -726,7 +754,7 @@ msgstr "已清除 {0} 个存储条目"
 msgid "Cleared ✓"
 msgstr "已清除 ✓"
 
-#: src/features/thread-library-panel.ts:779
+#: src/features/thread-library-panel.ts:865
 msgid "Click again to clear everything"
 msgstr "再次点击以全部清除"
 
@@ -769,11 +797,15 @@ msgstr "关闭嵌入模型管理器"
 msgid "Close prompt history panel"
 msgstr "关闭提示词历史面板"
 
+#: src/features/prompt-rewrite-panel.ts:130
+msgid "Close rewrite assist"
+msgstr "关闭改写助手"
+
 #: src/features/cheat-sheet.ts:36
 msgid "Close the palette"
 msgstr "关闭面板"
 
-#: src/features/thread-library-panel.ts:310
+#: src/features/thread-library-panel.ts:319
 msgid "Close thread library panel"
 msgstr "关闭会话库面板"
 
@@ -785,7 +817,7 @@ msgstr "代码块操作"
 msgid "Code blocks"
 msgstr "代码块"
 
-#: src/features/thread-library-panel.ts:373
+#: src/features/thread-library-panel.ts:388
 msgid "Code only"
 msgstr "仅代码"
 
@@ -990,8 +1022,8 @@ msgid "Debug logging"
 msgstr "调试日志"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/thread-library-panel.ts:591
-#: src/features/thread-library-panel.ts:696
+#: src/features/thread-library-panel.ts:631
+#: src/features/thread-library-panel.ts:735
 msgid "Delete"
 msgstr "删除"
 
@@ -1121,7 +1153,7 @@ msgstr "Vexel 的每一项可调行为，一键即可恢复默认。"
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
-#: src/features/thread-library-panel.ts:585
+#: src/features/thread-library-panel.ts:625
 msgid "Export"
 msgstr "导出"
 
@@ -1148,11 +1180,11 @@ msgstr "导出会扫描密钥，发现的内容将被遮蔽"
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "导出会扫描密钥，发现的内容将被报告"
 
-#: src/features/thread-library-panel.ts:329
+#: src/features/thread-library-panel.ts:338
 msgid "Export JSON"
 msgstr "导出 JSON"
 
-#: src/features/thread-library-panel.ts:332
+#: src/features/thread-library-panel.ts:341
 msgid "Export Markdown"
 msgstr "导出 Markdown"
 
@@ -1374,15 +1406,15 @@ msgstr "已从剪贴板附加图片"
 msgid "Image attached: {0}"
 msgstr "已附加图片：{0}"
 
-#: src/features/thread-library-panel.ts:321
+#: src/features/thread-library-panel.ts:330
 msgid "Import"
 msgstr "导入"
 
-#: src/features/thread-library-panel.ts:742
+#: src/features/thread-library-panel.ts:781
 msgid "Import failed"
 msgstr "导入失败"
 
-#: src/features/thread-library-panel.ts:748
+#: src/features/thread-library-panel.ts:787
 msgid "Import refused"
 msgstr "导入被拒绝"
 
@@ -1392,7 +1424,7 @@ msgid "Import settings"
 msgstr "导入设置"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/thread-library-panel.ts:756
+#: src/features/thread-library-panel.ts:795
 msgid "Imported {0} thread(s)"
 msgstr "已导入 {0} 个会话"
 
@@ -1533,11 +1565,11 @@ msgstr "上一条提示词"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "旧令牌已配对 — 请重新配对以升级"
 
-#: src/features/thread-library-panel.ts:792
+#: src/features/thread-library-panel.ts:878
 msgid "Library cleared"
 msgstr "库已清空"
 
-#: src/features/thread-library-panel.ts:791
+#: src/features/thread-library-panel.ts:877
 msgid "Library cleared — everything removed."
 msgstr "库已清空 — 一切已删除。"
 
@@ -1706,6 +1738,14 @@ msgstr "下一个提示词"
 msgid "No changes"
 msgstr "无更改"
 
+#: src/features/prompt-rewrite-panel.ts:184
+msgid "No clarity issues found — nothing to rewrite."
+msgstr "未发现清晰度问题——无需改写。"
+
+#: src/features/prompt-rewrite-panel.ts:105
+msgid "No constraints found — add the language, versions, or what must not change."
+msgstr "未找到约束——请补充语言、版本或不可更改的内容。"
+
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:567
@@ -1718,6 +1758,10 @@ msgstr "未找到对话轮次"
 #: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
 msgstr "暂无可用引擎"
+
+#: src/features/prompt-rewrite-panel.ts:106
+msgid "No expected output found — describe the shape of the answer you want."
+msgstr "未找到预期输出——请描述你想要的答案形式。"
 
 #: src/features/palette/effects.ts:319
 msgid "No git repository found here"
@@ -1747,8 +1791,8 @@ msgstr "没有匹配的引用。"
 msgid "No matching skills."
 msgstr "没有匹配的技能。"
 
-#: src/features/thread-library-panel.ts:493
-#: src/features/thread-library-panel.ts:706
+#: src/features/thread-library-panel.ts:508
+#: src/features/thread-library-panel.ts:745
 msgid "No matching threads."
 msgstr "没有匹配的会话。"
 
@@ -1801,7 +1845,7 @@ msgid "Nothing attached yet."
 msgstr "还没有附加任何内容。"
 
 #: src/features/prompt-history-panel.ts:382
-#: src/features/thread-library-panel.ts:494
+#: src/features/thread-library-panel.ts:509
 msgid "Nothing captured yet."
 msgstr "尚未捕获任何内容。"
 
@@ -1847,7 +1891,7 @@ msgstr "打开 Google AI 模式"
 msgid "Open Local Folder"
 msgstr "打开本地文件夹"
 
-#: src/features/thread-library-panel.ts:692
+#: src/features/thread-library-panel.ts:731
 msgid "Open source page"
 msgstr "打开来源页面"
 
@@ -1990,8 +2034,8 @@ msgstr "选择失败 — 请重试。"
 msgid "Pick folder"
 msgstr "选择文件夹"
 
-#: src/features/thread-library-panel.ts:556
-#: src/features/thread-library-panel.ts:683
+#: src/features/thread-library-panel.ts:596
+#: src/features/thread-library-panel.ts:722
 msgid "Pin"
 msgstr "置顶"
 
@@ -2000,7 +2044,7 @@ msgid "Pin override"
 msgstr "固定覆盖"
 
 #: src/features/instant-preview.ts:316
-#: src/features/thread-library-panel.ts:351
+#: src/features/thread-library-panel.ts:366
 msgid "Pinned"
 msgstr "已固定"
 
@@ -2181,6 +2225,10 @@ msgstr "已添加引用 “{0}”"
 #~ msgid "Reference \"{relPath}\" added"
 #~ msgstr "已添加引用 “{relPath}”"
 
+#: src/features/prompt-rewrite-panel.ts:215
+msgid "Reject"
+msgstr "拒绝"
+
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "拒绝并移除"
@@ -2303,6 +2351,47 @@ msgstr "审查失败"
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "审查技能\"{0}\""
+
+#: src/features/prompt-rewrite-panel.ts:227
+msgid "Rewrite applied"
+msgstr "改写已应用"
+
+#: src/features/prompt-rewrite-panel.ts:226
+msgid "Rewrite applied to your draft."
+msgstr "改写已应用到你的草稿。"
+
+#: src/features/prompt-rewrite-panel.ts:121
+#: src/features/prompt-rewrite-panel.ts:126
+msgid "Rewrite assist"
+msgstr "改写助手"
+
+#: src/features/prompt-rewrite-panel.ts:186
+msgid "Rewrite assist found nothing to improve"
+msgstr "改写助手未发现可改进之处"
+
+#: src/features/prompt-rewrite-panel.ts:270
+msgid "Rewrite assist is off — enable it in settings first."
+msgstr "改写助手已关闭——请先在设置中开启。"
+
+#: src/features/prompt-rewrite-panel.ts:176
+msgid "Rewrite assist is unavailable"
+msgstr "改写助手不可用"
+
+#: src/features/prompt-rewrite-panel.ts:167
+msgid "Rewrite assist opened with an empty draft"
+msgstr "已在空草稿上打开改写助手"
+
+#: src/features/prompt-rewrite-panel.ts:241
+msgid "Rewrite assist suggestion ready"
+msgstr "改写建议已就绪"
+
+#: src/features/prompt-rewrite-panel.ts:230
+msgid "Rewrite rejected"
+msgstr "改写已拒绝"
+
+#: src/features/prompt-rewrite-panel.ts:229
+msgid "Rewrite rejected — your draft is unchanged."
+msgstr "改写已拒绝——你的草稿保持不变。"
 
 #: src/options.ts:836
 msgid "Run checks"
@@ -2438,11 +2527,11 @@ msgstr "搜索设置"
 msgid "Search the thread outline"
 msgstr "搜索对话大纲"
 
-#: src/features/thread-library-panel.ts:344
+#: src/features/thread-library-panel.ts:359
 msgid "Search threads"
 msgstr "搜索会话"
 
-#: src/features/thread-library-panel.ts:343
+#: src/features/thread-library-panel.ts:358
 msgid "Search threads…"
 msgstr "搜索会话…"
 
@@ -2641,6 +2730,10 @@ msgstr "存储使用正常"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "已使用 {0} MB / 共 {1} MB"
 
+#: src/features/prompt-rewrite-panel.ts:201
+msgid "Suggested rewrite diff"
+msgstr "建议改写的差异"
+
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
 msgstr "可疑路径"
@@ -2661,13 +2754,17 @@ msgstr "解析器已验证语法"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "基于堆栈跟踪、日志和代码进行系统性根因诊断，拒绝盲目猜测。"
 
-#: src/features/thread-library-panel.ts:572
+#: src/features/thread-library-panel.ts:612
 msgid "Tag"
 msgstr "加标签"
 
 #: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "浏览器的内置模型与内置本地引擎 — 一切都在此设备上运行。"
+
+#: src/features/prompt-rewrite-panel.ts:103
+msgid "The draft has no explicit ask — state what you want done."
+msgstr "草稿没有明确的请求——请说明你想做什么。"
 
 #: src/options.ts:52
 msgid "Theme"
@@ -2685,7 +2782,7 @@ msgstr "此操作将永久删除此设备上的所有 Vexel 存储条目、加�
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "此提示词无法转换为有效技能。"
 
-#: src/features/thread-library-panel.ts:727
+#: src/features/thread-library-panel.ts:766
 msgid "Thread captured"
 msgstr "会话已捕获"
 
@@ -2694,21 +2791,21 @@ msgstr "会话已捕获"
 msgid "Thread export & TOC"
 msgstr "会话导出与目录"
 
-#: src/features/thread-library-panel.ts:301
-#: src/features/thread-library-panel.ts:306
+#: src/features/thread-library-panel.ts:310
+#: src/features/thread-library-panel.ts:315
 msgid "Thread library"
 msgstr "会话库"
 
-#: src/features/thread-library-panel.ts:165
+#: src/features/thread-library-panel.ts:168
 msgid "Thread library is off — enable it in settings first."
 msgstr "会话库已关闭 — 请先在设置中启用。"
 
-#: src/features/thread-library-panel.ts:460
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:494
 msgid "Thread library is unavailable"
 msgstr "会话库不可用"
 
-#: src/features/thread-library-panel.ts:388
+#: src/features/thread-library-panel.ts:403
 msgid "Thread library opened"
 msgstr "会话库已打开"
 
@@ -2716,8 +2813,8 @@ msgstr "会话库已打开"
 msgid "Thread outline"
 msgstr "对话大纲"
 
-#: src/features/thread-library-panel.ts:195
-#: src/features/thread-library-panel.ts:724
+#: src/features/thread-library-panel.ts:198
+#: src/features/thread-library-panel.ts:763
 msgid "Thread saved to the library"
 msgstr "会话已保存到库"
 
@@ -2812,8 +2909,8 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "无法读取 {failedPath}"
 
-#: src/features/thread-library-panel.ts:561
-#: src/features/thread-library-panel.ts:688
+#: src/features/thread-library-panel.ts:601
+#: src/features/thread-library-panel.ts:727
 msgid "Unarchive"
 msgstr "取消归档"
 
@@ -2856,13 +2953,13 @@ msgstr "已取消收藏"
 msgid "Uninstall skill"
 msgstr "卸载技能"
 
-#: src/features/thread-library-panel.ts:556
-#: src/features/thread-library-panel.ts:683
+#: src/features/thread-library-panel.ts:596
+#: src/features/thread-library-panel.ts:722
 msgid "Unpin"
 msgstr "取消置顶"
 
-#: src/features/thread-library-panel.ts:516
-#: src/features/thread-library-panel.ts:641
+#: src/features/thread-library-panel.ts:531
+#: src/features/thread-library-panel.ts:681
 msgid "Untitled thread"
 msgstr "未命名会话"
 
@@ -2971,6 +3068,10 @@ msgstr "自动换行"
 #: src/popup.ts:613
 msgid "Wrong pairing code — check the bridge window"
 msgstr "配对码错误 — 请检查桥接窗口"
+
+#: src/features/prompt-rewrite-panel.ts:165
+msgid "Your composer draft is empty — write a prompt first."
+msgstr "输入框草稿为空——请先写一条提示词。"
 
 #: src/features/palette.ts:765
 #~ msgid "Zero-server mode"
