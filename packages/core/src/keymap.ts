@@ -326,6 +326,13 @@ export const DEFAULT_BINDINGS: readonly KeyBinding[] = [
   // M113 (milestones/M113.md): the rewrite assist card, same Alt+Shift
   // layer, clear of the M94 H / M108 L / M62 C+X bindings.
   { id: 'rewrite.open', combo: 'Alt+Shift+R', when: 'global', remappable: true },
+  // M131 (milestones/M131.md): the dictation card trigger, same Alt+Shift
+  // layer, clear of the H/L/R/C/X bindings (the reservation matrix rejects
+  // anything the browser or the text-editing layer owns).
+  { id: 'voice.dictate', combo: 'Alt+Shift+D', when: 'global', remappable: true },
+  // M132 (milestones/M132.md): the read-aloud card trigger, same Alt+Shift
+  // layer, clear of the H/L/R/D/C/X bindings.
+  { id: 'readaloud.open', combo: 'Alt+Shift+A', when: 'global', remappable: true },
   { id: 'help.cheatSheet', combo: 'Alt+/', when: 'global', remappable: true },
   { id: 'palette.close', combo: 'Escape', when: 'palette-open', remappable: false },
   { id: 'palette.next', combo: 'ArrowDown', when: 'palette-open', remappable: false },
