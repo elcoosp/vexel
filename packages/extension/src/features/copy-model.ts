@@ -27,6 +27,7 @@
  * content surface (the module-budget rule of the M34 decomposition).
  */
 import { fence, formatFileAttachment, type ContextFormat } from '@vexel/core'
+import { applyCurrentPiiRestorePolicy } from './pii-restore'
 import type { ThreadTurnSource } from './thread-model'
 
 export type CopyPart = 'turn' | 'answer' | 'prompt'
@@ -134,10 +135,24 @@ function blockToMarkdown(block: {
  * a blank line; empty blocks and empty turns render as '' — the caller
  * decides what an empty copy means (the surface reports "nothing found"
  * instead of writing an empty clipboard).
+ *
+ * M116: the answer text rides the reversible-redaction policy (the
+ * pii-restore registry) BEFORE rendering — 'keep-placeholders' (the
+ * default) copies the redacted form verbatim, 'restore-values'
+ * re-substitutes the originals. The policy is a no-op while the M116
+ * feature is disabled, so every pre-M116 copy path is byte-identical.
  */
 export function turnToMarkdown(source: ThreadTurnSource, part: CopyPart = 'turn'): string {
-  const prompt = cleanBlock(source.prompt ?? '')
-  const answer = source.blocks
+  const restored: ThreadTurnSource = {
+    ...source,
+    prompt: source.prompt === null ? null : applyCurrentPiiRestorePolicy(source.prompt),
+    blocks: source.blocks.map((block) => ({
+      ...block,
+      text: applyCurrentPiiRestorePolicy(block.text),
+    })),
+  }
+  const prompt = cleanBlock(restored.prompt ?? '')
+  const answer = restored.blocks
     .map(blockToMarkdown)
     .filter((md) => md.length > 0)
     .join('\n\n')
