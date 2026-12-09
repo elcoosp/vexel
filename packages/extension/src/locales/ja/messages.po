@@ -57,7 +57,7 @@ msgid "{0} branches"
 msgstr "ブランチ {0} 件"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/snippet-panel.ts:516
+#: src/features/snippet-panel.ts:523
 msgid "{0} duplicate(s) flagged"
 msgstr "{0} 件の重複を検出"
 
@@ -168,23 +168,23 @@ msgstr "{0} 個のバージョン"
 msgid "{count} errors"
 msgstr "{count} 件のエラー"
 
-#: src/features/intake-drop.ts:497
+#: src/features/intake-drop.ts:506
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} と {extra} 件はトークン予算に収まりません"
 
-#: src/features/intake-drop.ts:499
+#: src/features/intake-drop.ts:508
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} と {extra} 件: アーカイブは既定では添付されません"
 
-#: src/features/intake-drop.ts:501
+#: src/features/intake-drop.ts:510
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} と {extra} 件: 実行ファイルは既定では添付されません"
 
-#: src/features/intake-drop.ts:503
+#: src/features/intake-drop.ts:512
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} と {extra} 件: 1 ファイルあたりの上限を超えています"
 
-#: src/features/intake-drop.ts:504
+#: src/features/intake-drop.ts:513
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} と {extra} 件: 不明なファイル形式"
 
@@ -200,23 +200,23 @@ msgstr "ローカル {localCount} 件"
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "ローカル {localCount} 件 • skills.sh {remoteCount} 件"
 
-#: src/features/intake-drop.ts:255
+#: src/features/intake-drop.ts:264
 msgid "{name}: archives are not attached by default"
 msgstr "{name}: アーカイブは既定では添付されません"
 
-#: src/features/intake-drop.ts:257
+#: src/features/intake-drop.ts:266
 msgid "{name}: executables are not attached by default"
 msgstr "{name}: 実行ファイルは既定では添付されません"
 
-#: src/features/intake-drop.ts:261
+#: src/features/intake-drop.ts:270
 msgid "{name}: over the per-file size limit"
 msgstr "{name}: 1 ファイルあたりの上限を超えています"
 
-#: src/features/intake-drop.ts:263
+#: src/features/intake-drop.ts:272
 msgid "{name}: skipped"
 msgstr "{name}: スキップしました"
 
-#: src/features/intake-drop.ts:259
+#: src/features/intake-drop.ts:268
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}: 不明なファイル形式 — テキスト・コード・画像を添付してください"
 
@@ -497,7 +497,7 @@ msgstr "アーカイブ済み"
 msgid "Archived"
 msgstr "アーカイブ済み"
 
-#: src/features/intake-drop.ts:734
+#: src/features/intake-drop.ts:743
 msgid "Arrow"
 msgstr "矢印"
 
@@ -505,7 +505,15 @@ msgstr "矢印"
 msgid "Attach anyway"
 msgstr "それでも添付"
 
-#: src/features/intake-drop.ts:739
+#: src/features/clipper-panel.ts:297
+msgid "Attach blocked — secrets found and the scan mode blocks them."
+msgstr "添付をブロックしました — シークレットが検出され、スキャンモードがブロックします。"
+
+#: src/features/ocr-preview-card.ts:222
+msgid "Attach both"
+msgstr "両方を添付"
+
+#: src/features/intake-drop.ts:748
 msgid "Attach crop"
 msgstr "切り抜きを添付"
 
@@ -517,13 +525,25 @@ msgstr "ファイルを添付またはフォルダをパック"
 msgid "Attach files & pack entire folders with @"
 msgstr "@ でファイル添付＆フォルダ一括パック"
 
+#: src/features/ocr-preview-card.ts:219
+msgid "Attach image"
+msgstr "画像を添付"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "マスクして添付"
 
+#: src/features/ocr-preview-card.ts:215
+msgid "Attach text"
+msgstr "テキストを添付"
+
 #: src/features/cheat-sheet.ts:41
 msgid "Attach the selected entry"
 msgstr "選択した項目を添付"
+
+#: src/features/clipper-panel.ts:205
+msgid "Attach to composer"
+msgstr "コンポーザーに添付"
 
 #: src/features/palette/chips-view.ts:59
 msgid "Attached context"
@@ -632,11 +652,11 @@ msgstr "バッチが {0} で失敗 — {1} 件のファイルをロールバッ�
 msgid "Batch undone"
 msgstr "バッチを元に戻しました"
 
-#: src/features/intake-drop.ts:736
+#: src/features/intake-drop.ts:745
 msgid "Blur"
 msgstr "ぼかし"
 
-#: src/features/intake-drop.ts:735
+#: src/features/intake-drop.ts:744
 msgid "Box"
 msgstr "枠"
 
@@ -772,7 +792,8 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読�
 #: src/features/code-save.ts:274
 #: src/features/export-dialog.ts:274
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:742
+#: src/features/intake-drop.ts:751
+#: src/features/ocr-preview-card.ts:227
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
@@ -789,7 +810,7 @@ msgstr "キャプチャに失敗しました"
 msgid "Capture this thread"
 msgstr "このスレッドをキャプチャ"
 
-#: src/features/intake-drop.ts:701
+#: src/features/intake-drop.ts:710
 msgid "Captured screenshot"
 msgstr "キャプチャしたスクリーンショット"
 
@@ -894,9 +915,46 @@ msgstr "もう一度クリックするとすべて消去されます"
 msgid "Click again to delete permanently"
 msgstr "もう一度クリックすると完全に削除します"
 
-#: src/features/intake-drop.ts:652
+#: src/features/clipper-panel.ts:183
+msgid "Clip anyway"
+msgstr "それでもクリップ"
+
+#: src/features/clipper-panel.ts:324
+msgid "Clip attached to the composer."
+msgstr "クリップをコンポーザーに添付しました。"
+
+#: src/features/clipper-panel.ts:310
+msgid "Clip attached with redactions — copied instead."
+msgstr "マスク付きでクリップを添付しました — 代わりにコピーしました。"
+
+#: src/features/clipper-panel.ts:323
+msgid "Clip attached with redactions."
+msgstr "マスク付きでクリップを添付しました。"
+
+#: src/features/clipper-panel.ts:310
+msgid "Clip copied — no composer found."
+msgstr "クリップをコピーしました — コンポーザーが見つかりません。"
+
+#: src/features/clipper-panel.ts:332
+msgid "Clip copied."
+msgstr "クリップをコピーしました。"
+
+#: src/features/clipper-panel.ts:191
+msgid "Clip preview — edit before attaching"
+msgstr "クリップのプレビュー — 添付前に編集"
+
+#: src/features/clipper-panel.ts:287
+msgid "Clip refused — no user gesture."
+msgstr "クリップを拒否しました — ユーザー操作がありません。"
+
+#: src/features/intake-drop.ts:661
 msgid "Clipboard image could not be normalized"
 msgstr "クリップボードの画像を正規化できませんでした"
+
+#: src/features/clipper-panel.ts:315
+#: src/features/clipper-panel.ts:333
+msgid "Clipboard unavailable — copy from the card."
+msgstr "クリップボードを利用できません — カードからコピーしてください。"
 
 #: src/features/budget-panel.ts:268
 #: src/features/citations-panel.ts:236
@@ -932,6 +990,10 @@ msgstr "添付パネルを閉じる"
 msgid "Close branch panel"
 msgstr "ブランチパネルを閉じる"
 
+#: src/features/clipper-panel.ts:171
+msgid "Close clip preview"
+msgstr "クリップのプレビューを閉じる"
+
 #: src/features/compare-panel.ts:266
 msgid "Close compare panel"
 msgstr "比較パネルを閉じる"
@@ -963,6 +1025,10 @@ msgstr "スニペットパネルを閉じる"
 #: src/features/citations-panel.ts:184
 msgid "Close sources panel"
 msgstr "ソースパネルを閉じる"
+
+#: src/features/ocr-preview-card.ts:196
+msgid "Close text recognition"
+msgstr "テキスト認識を閉じる"
 
 #: src/features/cheat-sheet.ts:36
 msgid "Close the palette"
@@ -1008,7 +1074,7 @@ msgid "Collapse"
 msgstr "折りたたむ"
 
 #: src/features/thread-rail.ts:336
-#: src/features/thread-rail.ts:712
+#: src/features/thread-rail.ts:721
 msgid "Collapse outline"
 msgstr "アウトラインを折りたたむ"
 
@@ -1041,6 +1107,10 @@ msgstr "比較行"
 #: src/features/compare-panel.ts:275
 msgid "Comparison source"
 msgstr "比較ソース"
+
+#: src/features/clipper-panel.ts:289
+msgid "Confirm the sensitive-page warning first."
+msgstr "先に機密ページの警告を確認してください。"
 
 #: src/features/palette/view-rows.ts:89
 msgid "Confirm?"
@@ -1173,12 +1243,13 @@ msgstr "未検証の構文のままコピーしました"
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "未検証の構文のままコピーしました（{errLine}行目）"
 
+#: src/features/clipper-panel.ts:208
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
 #: src/features/snippet-panel.ts:405
-#: src/features/thread-rail.ts:452
+#: src/features/thread-rail.ts:461
 #: src/popup.ts:252
 #: src/popup.ts:577
 msgid "Copy"
@@ -1188,11 +1259,11 @@ msgstr "コピー"
 msgid "Copy actions"
 msgstr "コピー操作"
 
-#: src/features/thread-rail.ts:456
+#: src/features/thread-rail.ts:465
 msgid "Copy actions for this code block"
 msgstr "このコードブロックのコピー操作"
 
-#: src/features/thread-rail.ts:456
+#: src/features/thread-rail.ts:465
 msgid "Copy actions for this turn"
 msgstr "このターンのコピー操作"
 
@@ -1268,7 +1339,7 @@ msgid "Debug logging"
 msgstr "デバッグログ"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/snippet-panel.ts:442
+#: src/features/snippet-panel.ts:444
 #: src/features/thread-library-panel.ts:639
 #: src/features/thread-library-panel.ts:743
 msgid "Delete"
@@ -1348,24 +1419,24 @@ msgstr "お使いのブラウザがダウンロードして管理します — �
 msgid "downloading"
 msgstr "ダウンロード中"
 
-#: src/features/intake-drop.ts:833
+#: src/features/intake-drop.ts:842
 msgid "Drag a selection on the screenshot first"
 msgstr "まずスクリーンショットで範囲をドラッグしてください"
 
-#: src/features/intake-drop.ts:709
+#: src/features/intake-drop.ts:718
 msgid "Drag to select a region, annotate, then attach"
 msgstr "ドラッグで範囲を選び、注釈を付けてから添付します"
 
-#: src/features/intake-drop.ts:606
+#: src/features/intake-drop.ts:615
 msgid "Drop could not be attached — try the paperclip"
 msgstr "ドロップを添付できませんでした — クリップの利用をお試しください"
 
-#: src/features/intake-drop.ts:341
+#: src/features/intake-drop.ts:350
 msgid "Drop files, folders or images to attach"
 msgstr "ファイル・フォルダ・画像をドロップして添付"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:483
+#: src/features/intake-drop.ts:492
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "ドロップ計画: {acceptedCount} 件を添付、{0} 件をスキップ · {tokens} / {budget} トークン"
 
@@ -1611,7 +1682,7 @@ msgstr "フォルダ"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:582
+#: src/features/intake-drop.ts:591
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "{folderName} のフォルダコンテキスト: {0} ファイル、{1} 件スキップ · {2} トークン"
 
@@ -1698,21 +1769,22 @@ msgstr "このデバイスにこのモデルをダウンロードすることに
 msgid "identical"
 msgstr "同一"
 
-#: src/features/intake-drop.ts:443
-#: src/features/intake-drop.ts:850
+#: src/features/intake-drop.ts:452
+#: src/features/intake-drop.ts:896
+#: src/features/ocr-preview-card.ts:340
 msgid "Image attach failed — the composer refused the file"
 msgstr "画像の添付に失敗しました — 入力欄がファイルを拒否しました"
 
-#: src/features/intake-drop.ts:422
+#: src/features/intake-drop.ts:431
 msgid "Image attach failed — the composer refused the files"
 msgstr "画像の添付に失敗しました — 入力欄がファイルを拒否しました"
 
-#: src/features/intake-drop.ts:664
+#: src/features/intake-drop.ts:673
 msgid "Image attached from clipboard"
 msgstr "クリップボードから画像を添付しました"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:440
+#: src/features/intake-drop.ts:449
 msgid "Image attached: {0}"
 msgstr "画像を添付しました: {0}"
 
@@ -1732,7 +1804,7 @@ msgstr "JSON を取り込む"
 msgid "Import refused"
 msgstr "インポートが拒否されました"
 
-#: src/features/snippet-panel.ts:508
+#: src/features/snippet-panel.ts:515
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "取り込みを拒否しました — 不明または破損したバンドルです。"
 
@@ -1742,7 +1814,7 @@ msgid "Import settings"
 msgstr "設定をインポート"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/snippet-panel.ts:514
+#: src/features/snippet-panel.ts:521
 msgid "Imported {0} snippet(s)"
 msgstr "{0} 件のスニペットを取り込みました"
 
@@ -1915,6 +1987,11 @@ msgstr "ライブラリを消去しました — すべて削除されました�
 #: src/features/embeddings-manager-panel.ts:239
 msgid "Library thread vectors"
 msgstr "ライブラリスレッドのベクトル"
+
+#. placeholder {0}: String(diagram.labels.length)
+#: src/features/ocr-preview-card.ts:307
+msgid "Likely a diagram — labels recognized: {0}"
+msgstr "図の可能性が高います — 認識されたラベル {0}"
 
 #. placeholder {0}: finding.line
 #. placeholder {1}: finding.col
@@ -2121,8 +2198,8 @@ msgstr "制約が見つかりません。言語、バージョン、変更して
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:659
-#: src/features/thread-rail.ts:671
+#: src/features/thread-rail.ts:668
+#: src/features/thread-rail.ts:680
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -2152,7 +2229,7 @@ msgstr "Git リポジトリが見つかりません"
 msgid "No local folder connected"
 msgstr "ローカルフォルダ未接続"
 
-#: src/features/thread-rail.ts:493
+#: src/features/thread-rail.ts:502
 msgid "No matches"
 msgstr "一致する項目はありません"
 
@@ -2196,6 +2273,10 @@ msgstr "サイト別のオーバーライドはまだありません — 下で�
 msgid "No profile"
 msgstr "プロファイルなし"
 
+#: src/features/ocr-preview-card.ts:296
+msgid "No readable text found."
+msgstr "読み取れるテキストがありません。"
+
 #: src/features/palette/view.ts:288
 msgid "No secrets detected"
 msgstr "機密情報は検出されませんでした"
@@ -2207,6 +2288,10 @@ msgstr "この検索に一致するスニペットはありません。"
 #: src/features/snippet-panel.ts:332
 msgid "No snippets yet — save one from the code toolbar or below."
 msgstr "まだスニペットがありません — コードツールバーまたは下から保存してください。"
+
+#: src/features/ocr-preview-card.ts:309
+msgid "no structure is invented."
+msgstr "構造は一切でっち上げません。"
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -2242,9 +2327,21 @@ msgstr "まだキャプチャがありません — キャプチャした会話�
 msgid "Nothing captured yet."
 msgstr "まだ記録されたものはありません。"
 
+#: src/features/clipper-panel.ts:213
+msgid "Nothing is stored — the clip lives in this card only."
+msgstr "何も保存しません — クリップはこのカードの中だけに存在します。"
+
+#: src/features/ocr-preview-card.ts:295
+msgid "Nothing readable outside the blurred regions."
+msgstr "ぼかし領域の外に読み取れるものはありません。"
+
 #: src/features/multi-file.ts:460
 msgid "Nothing safe to archive — every path was refused"
 msgstr "アーカイブできる安全なものがありません — すべてのパスが拒否されました"
+
+#: src/features/clipper-panel.ts:291
+msgid "Nothing to attach — the clip is empty."
+msgstr "添付するものがありません — クリップは空です。"
 
 #: src/features/compare-panel.ts:505
 #: src/features/compare-panel.ts:539
@@ -2393,6 +2490,10 @@ msgstr "{dirName}/ をパック中..."
 #: src/features/palette/effects.ts:311
 msgid "Packing Git diff..."
 msgstr "Git diff をパック中..."
+
+#: src/features/clipper-panel.ts:235
+msgid "Page clipped — review before attaching"
+msgstr "ページをクリップしました — 添付前に確認してください"
 
 #: src/popup.ts:604
 msgid "Pair"
@@ -2721,6 +2822,26 @@ msgstr "最近:"
 msgid "Recently Used"
 msgstr "最近使用した項目"
 
+#: src/features/ocr-preview-card.ts:202
+msgid "Recognized on-device — edit before attaching."
+msgstr "デバイス上で認識しました — 添付前に編集してください。"
+
+#: src/features/ocr-preview-card.ts:192
+msgid "Recognized text"
+msgstr "認識されたテキスト"
+
+#: src/features/ocr-preview-card.ts:205
+msgid "Recognized text — edit before attaching"
+msgstr "認識されたテキスト — 添付前に編集"
+
+#: src/features/ocr-preview-card.ts:331
+msgid "Recognized text attached."
+msgstr "認識したテキストを添付しました。"
+
+#: src/features/ocr-preview-card.ts:329
+msgid "Recognized text copied — no composer found."
+msgstr "認識したテキストをコピーしました — コンポーザーが見つかりません。"
+
 #: src/features/palette/view-rows.ts:127
 msgid "Recursively pack non-gitignored files into context"
 msgstr "gitignore 対象外のファイルを再帰的にコンテキストへパック"
@@ -2895,6 +3016,10 @@ msgstr "レビューに失敗しました"
 msgid "Review skill \"{0}\""
 msgstr "スキル「{0}」をレビュー"
 
+#: src/features/clipper-panel.ts:272
+msgid "review the scan rules before sending."
+msgstr "送信前にスキャンルールを確認してください。"
+
 #: src/features/prompt-rewrite-panel.ts:228
 msgid "Rewrite applied"
 msgstr "リライトを適用しました"
@@ -2983,7 +3108,7 @@ msgid "Save denied by the workspace policy: {0}"
 msgstr "ワークスペースのポリシーにより保存が拒否されました: {0}"
 
 #: src/features/code-toolbar/toolbar.ts:22
-#: src/features/snippet-panel.ts:463
+#: src/features/snippet-panel.ts:470
 msgid "Save snippet"
 msgstr "スニペットを保存"
 
@@ -2991,7 +3116,7 @@ msgstr "スニペットを保存"
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "現在の設定に名前を付けて保存し、プロファイルを切り替え、サイトに固定できます。"
 
-#: src/features/snippet-panel.ts:452
+#: src/features/snippet-panel.ts:459
 msgid "Save this thread's code blocks"
 msgstr "このスレッドのコードブロックを保存"
 
@@ -3035,27 +3160,31 @@ msgstr "ローカルに保存しました: {relPath}（{localBytes} B）"
 msgid "Saving..."
 msgstr "保存中..."
 
-#: src/features/intake-drop.ts:354
+#: src/features/intake-drop.ts:363
 msgid "Screenshot"
 msgstr "スクリーンショット"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:865
+#: src/features/intake-drop.ts:911
 msgid "Screenshot attached ({0} ms)"
 msgstr "スクリーンショットを添付しました ({0} ms)"
 
-#: src/features/intake-drop.ts:897
+#: src/features/intake-drop.ts:943
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "スクリーンショットの取得が拒否されました — ページを操作してから再試行してください"
 
-#: src/features/intake-drop.ts:693
+#: src/features/intake-drop.ts:702
 msgid "Screenshot crop"
 msgstr "スクリーンショットの切り抜き"
 
-#: src/features/intake-drop.ts:842
-#: src/features/intake-drop.ts:871
+#: src/features/intake-drop.ts:851
+#: src/features/intake-drop.ts:917
 msgid "Screenshot crop failed on this device"
 msgstr "この端末ではスクリーンショットの切り抜きに失敗しました"
+
+#: src/features/ocr-preview-card.ts:187
+msgid "Screenshot text recognition"
+msgstr "スクリーンショットのテキスト認識"
 
 #: src/options.ts:59
 msgid "Scroll to last prompt"
@@ -3100,6 +3229,11 @@ msgstr "スレッドを検索…"
 #: src/features/palette/view-rows.ts:213
 msgid "Searching skills.sh..."
 msgstr "skills.sh を検索中..."
+
+#. placeholder {0}: String(findings.length)
+#: src/features/clipper-panel.ts:270
+msgid "Secret findings attached ({0})"
+msgstr "シークレット検出を添付しました（{0}）"
 
 #: src/features/export-panel.ts:337
 msgid "Secret scan off (secrets.scanMode)"
@@ -3169,7 +3303,7 @@ msgid "Shortcuts"
 msgstr "ショートカット"
 
 #: src/features/thread-rail.ts:273
-#: src/features/thread-rail.ts:712
+#: src/features/thread-rail.ts:721
 msgid "Show outline"
 msgstr "アウトラインを表示"
 
@@ -3423,6 +3557,22 @@ msgstr "タグ名"
 msgid "Tag…"
 msgstr "タグ…"
 
+#: src/features/ocr-preview-card.ts:316
+msgid "Text recognition failed — attach the image only."
+msgstr "テキスト認識に失敗しました — 画像だけを添付してください。"
+
+#: src/features/ocr-preview-card.ts:269
+msgid "Text recognition is off — enable it in settings."
+msgstr "テキスト認識はオフです — 設定で有効にしてください。"
+
+#: src/features/ocr-preview-card.ts:233
+msgid "Text recognition opened"
+msgstr "テキスト認識を開きました"
+
+#: src/features/ocr-preview-card.ts:270
+msgid "Text recognition refused on this device."
+msgstr "このデバイスではテキスト認識を利用できません。"
+
 #: src/features/branch-panel.ts:358
 msgid "The branch tree needs the thread library — enable it in settings first."
 msgstr "ブランチツリーにはスレッド ライブラリが必要です — まず設定で有効にしてください。"
@@ -3430,6 +3580,10 @@ msgstr "ブランチツリーにはスレッド ライブラリが必要です �
 #: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "ブラウザの組み込みモデルとバンドルされたローカルエンジン — すべてこのデバイス上で実行されます。"
+
+#: src/features/clipper-panel.ts:293
+msgid "The clip is over the size cap — trim it first."
+msgstr "クリップがサイズ上限を超えています — まず切り詰めてください。"
 
 #: src/features/prompt-rewrite-panel.ts:103
 msgid "The draft has no explicit ask — state what you want done."
@@ -3450,6 +3604,22 @@ msgstr "このブラウザには File System Access API がありません — �
 #: src/features/prompt-lint-card.ts:179
 msgid "This content is over the size cap — attach it as a file instead."
 msgstr "この内容はサイズ上限を超えています。ファイルとして添付してください。"
+
+#: src/features/ocr-preview-card.ts:279
+msgid "This device cannot decode the screenshot — attach the image only."
+msgstr "このデバイスはスクリーンショットをデコードできません — 画像だけを添付してください。"
+
+#: src/features/clipper-panel.ts:137
+msgid "This page looks like a banking or payments site."
+msgstr "このページは銀行または決済サイトのようです。"
+
+#: src/features/clipper-panel.ts:139
+msgid "This page looks like a health or medical portal."
+msgstr "このページは健康・医療ポータルのようです。"
+
+#: src/features/clipper-panel.ts:138
+msgid "This page looks like an email inbox."
+msgstr "このページはメール受信トレイのようです。"
 
 #: src/options.ts:813
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
@@ -3490,7 +3660,7 @@ msgstr "スレッドライブラリを利用できません"
 msgid "Thread library opened"
 msgstr "スレッドライブラリを開きました"
 
-#: src/features/thread-rail.ts:344
+#: src/features/thread-rail.ts:353
 msgid "Thread outline"
 msgstr "スレッドのアウトライン"
 
@@ -3770,6 +3940,11 @@ msgstr "警告（{0}、うち {criticals} 件が重大）"
 #: src/features/skill-review.ts:207
 msgid "Warnings ({0})"
 msgstr "警告（{0}）"
+
+#: src/features/clipper-panel.ts:162
+#: src/features/clipper-panel.ts:167
+msgid "Web clipper"
+msgstr "Web クリッパー"
 
 #: src/features/onboarding.ts:152
 #: src/features/onboarding.ts:164
