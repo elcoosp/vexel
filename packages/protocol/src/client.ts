@@ -215,7 +215,14 @@ export async function rpc<M extends CatalogName>(
 export const INTERNAL_MARKER = '__vexelInternal'
 export const INTERNAL_REPLY_MARKER = '__vexelInternalReply'
 
-export type InternalChannel = 'vault' | 'fs-host'
+/**
+ * The M121 citations net channel joins the internal service channels: the
+ * background answers it (the on-demand reader view / dead-link check —
+ * fetch ONLY on an explicit panel click, optional per-origin permission
+ * requested on demand), so unlike vault/fs-host it is NOT a service-page
+ * channel. `isInternalRequest` still skips the catalogue router for it.
+ */
+export type InternalChannel = 'vault' | 'fs-host' | 'citations'
 
 export interface InternalRequest {
   __vexelInternal: 1
