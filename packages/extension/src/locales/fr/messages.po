@@ -273,7 +273,7 @@ msgstr "✓ Skill « {0} » approuvé et activé"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ Skill \"{removedName}\" supprimé !"
 
-#: src/features/prompt-lint-card.ts:174
+#: src/features/prompt-lint-card.ts:176
 msgid "A credential-shaped value is about to leave the machine."
 msgstr "Une valeur ressemblant à un identifiant est sur le point de quitter la machine."
 
@@ -289,7 +289,7 @@ msgstr "Profil actif"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Ajoutez d'abord une extension de fichier (ex. : .{suggestedExt})"
 
-#: src/features/prompt-lint-card.ts:183
+#: src/features/prompt-lint-card.ts:186
 msgid "Add structure"
 msgstr "Ajouter la structure"
 
@@ -696,10 +696,18 @@ msgstr "Modifier"
 msgid "Check for updates"
 msgstr "Rechercher des mises à jour"
 
+#: src/features/citations-panel.ts:328
+msgid "Check link"
+msgstr "Vérifier le lien"
+
 #: src/features/code-repair.ts:592
 #: src/features/code-repair.ts:594
 msgid "Check syntax"
 msgstr "Vérifier la syntaxe"
+
+#: src/features/citations-panel.ts:329
+msgid "Checking…"
+msgstr "Vérification…"
 
 #: src/features/attachment-panel.ts:330
 msgid "chip"
@@ -713,7 +721,7 @@ msgstr "Choisissez les tours, le format et le contenu — le fichier reste sur c
 msgid "Citations"
 msgstr "Citations"
 
-#: src/features/thread-tools.ts:318
+#: src/features/thread-tools.ts:319
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "Fil copié proprement dans le presse-papiers ({kb} Ko)"
 
@@ -774,12 +782,16 @@ msgstr "Cliquez à nouveau pour supprimer définitivement"
 msgid "Clipboard image could not be normalized"
 msgstr "Impossible de normaliser l’image du presse-papiers"
 
+#: src/features/citations-panel.ts:233
+msgid "Clipboard unavailable — select and copy instead."
+msgstr "Presse-papiers indisponible — sélectionnez et copiez manuellement."
+
 #: src/features/prompt-history-panel.ts:449
 msgid "Clipboard unavailable."
 msgstr "Presse-papiers indisponible."
 
 #: src/features/copy-actions.ts:120
-#: src/features/thread-tools.ts:321
+#: src/features/thread-tools.ts:322
 msgid "Clipboard write blocked"
 msgstr "Impossible d'écrire dans le presse-papiers"
 
@@ -805,13 +817,17 @@ msgstr "Fermer le gestionnaire de modèles d’embeddings"
 msgid "Close prompt history panel"
 msgstr "Fermer le panneau d'historique des prompts"
 
-#: src/features/prompt-lint-card.ts:226
+#: src/features/prompt-lint-card.ts:229
 msgid "Close prompt lint"
 msgstr "Fermer l'analyse du prompt"
 
 #: src/features/prompt-rewrite-panel.ts:130
 msgid "Close rewrite assist"
 msgstr "Fermer l'assistant de réécriture"
+
+#: src/features/citations-panel.ts:181
+msgid "Close sources panel"
+msgstr "Fermer le panneau des sources"
 
 #: src/features/cheat-sheet.ts:36
 msgid "Close the palette"
@@ -841,8 +857,8 @@ msgstr "Réparation de code"
 msgid "Collapse"
 msgstr "Replier"
 
-#: src/features/thread-rail.ts:285
-#: src/features/thread-rail.ts:620
+#: src/features/thread-rail.ts:294
+#: src/features/thread-rail.ts:629
 msgid "Collapse outline"
 msgstr "Réduire le plan"
 
@@ -918,7 +934,7 @@ msgid "Continue"
 msgstr "Continuer"
 
 #: src/features/export-dialog.ts:367
-#: src/features/thread-tools.ts:361
+#: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "Conversation exportée ({kb} Ko)"
 
@@ -960,7 +976,7 @@ msgstr "Copié avec une syntaxe non vérifiée (Ligne {errLine})"
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
-#: src/features/thread-rail.ts:397
+#: src/features/thread-rail.ts:406
 #: src/popup.ts:252
 #: src/popup.ts:577
 msgid "Copy"
@@ -970,11 +986,11 @@ msgstr "Copier"
 msgid "Copy actions"
 msgstr "Actions de copie"
 
-#: src/features/thread-rail.ts:401
+#: src/features/thread-rail.ts:410
 msgid "Copy actions for this code block"
 msgstr "Actions de copie pour ce bloc de code"
 
-#: src/features/thread-rail.ts:401
+#: src/features/thread-rail.ts:410
 msgid "Copy actions for this turn"
 msgstr "Actions de copie pour ce tour"
 
@@ -989,6 +1005,10 @@ msgstr "Copier comme contexte"
 #: src/features/code-toolbar/toolbar.ts:17
 msgid "Copy as Markdown"
 msgstr "Copier en Markdown"
+
+#: src/features/citations-panel.ts:242
+msgid "Copy BibTeX"
+msgstr "Copier le BibTeX"
 
 #: src/features/palette/view.ts:85
 msgid "Copy clean Markdown thread to clipboard"
@@ -1005,6 +1025,14 @@ msgstr "Copier le diagnostic"
 #: src/doctor/surface.ts:183
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Échec de la copie — la commande est : {BRIDGE_START_COMMAND}"
+
+#: src/features/citations-panel.ts:319
+msgid "Copy link"
+msgstr "Copier le lien"
+
+#: src/features/citations-panel.ts:239
+msgid "Copy Markdown"
+msgstr "Copier le Markdown"
 
 #: src/features/copy-actions.ts:221
 msgid "Copy prompt"
@@ -1176,7 +1204,7 @@ msgstr "Exporter"
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/export-dialog.ts:333
 #: src/features/export-panel.ts:393
-#: src/features/thread-tools.ts:339
+#: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
 msgstr "Export bloqué — secrets potentiels : {0}"
 
@@ -1203,7 +1231,7 @@ msgstr "Exporter en Markdown"
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/export-dialog.ts:356
 #: src/features/export-panel.ts:412
-#: src/features/thread-tools.ts:358
+#: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
 msgstr "Export expurgé : {0}"
 
@@ -1278,6 +1306,10 @@ msgstr "Fonctionnalités dégradées"
 msgid "Fetching {name} ({repo})..."
 msgstr "Récupération de {name} ({repo})…"
 
+#: src/features/citations-panel.ts:341
+msgid "Fetching…"
+msgstr "Récupération…"
+
 #: src/features/attachment-panel.ts:330
 #: src/features/paste-chip.ts:182
 msgid "file"
@@ -1318,11 +1350,11 @@ msgstr "Tutoriel de première utilisation"
 msgid "Fix"
 msgstr "Corriger"
 
-#: src/features/prompt-lint-card.ts:351
+#: src/features/prompt-lint-card.ts:354
 msgid "Fix applied"
 msgstr "Correction appliquée"
 
-#: src/features/prompt-lint-card.ts:273
+#: src/features/prompt-lint-card.ts:276
 msgid "Fix undone"
 msgstr "Correction annulée"
 
@@ -1607,6 +1639,10 @@ msgstr "ligne {0}:{1}"
 msgid "Line numbers"
 msgstr "Numéros de ligne"
 
+#: src/features/citations-panel.ts:320
+msgid "Link copied."
+msgstr "Lien copié."
+
 #: src/features/palette/view-rows.ts:343
 msgid "Loading files..."
 msgstr "Chargement des fichiers..."
@@ -1676,7 +1712,7 @@ msgstr "Fusionné dans {relPath} ({mergedBytes} B)"
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Version fusionnée (vos modifications sur disque + ce bloc) :"
 
-#: src/features/prompt-lint-card.ts:191
+#: src/features/prompt-lint-card.ts:194
 msgid "Missing context"
 msgstr "Contexte manquant"
 
@@ -1762,6 +1798,10 @@ msgstr "Prochaine requête"
 msgid "No changes"
 msgstr "Aucune modification"
 
+#: src/features/citations-panel.ts:216
+msgid "No citations found in this thread yet."
+msgstr "Aucune citation trouvée dans ce fil pour le moment."
+
 #: src/features/prompt-rewrite-panel.ts:184
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "Aucun problème de clarté trouvé — rien à réécrire."
@@ -1772,10 +1812,10 @@ msgstr "Aucune contrainte trouvée — ajoutez le langage, les versions ou ce qu
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:567
-#: src/features/thread-rail.ts:579
-#: src/features/thread-tools.ts:312
-#: src/features/thread-tools.ts:329
+#: src/features/thread-rail.ts:576
+#: src/features/thread-rail.ts:588
+#: src/features/thread-tools.ts:313
+#: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
 msgstr "Aucun tour de conversation trouvé"
 
@@ -1787,7 +1827,7 @@ msgstr "Aucun moteur disponible pour l'instant"
 msgid "No expected output found — describe the shape of the answer you want."
 msgstr "Aucune sortie attendue — décrivez la forme de la réponse souhaitée."
 
-#: src/features/prompt-lint-card.ts:344
+#: src/features/prompt-lint-card.ts:347
 msgid "No fix available for this finding."
 msgstr "Aucune correction disponible pour ce constat."
 
@@ -1799,7 +1839,7 @@ msgstr "Aucun dépôt Git trouvé ici"
 msgid "No local folder connected"
 msgstr "Aucun dossier local connecté"
 
-#: src/features/thread-rail.ts:422
+#: src/features/thread-rail.ts:431
 msgid "No matches"
 msgstr "Aucun résultat"
 
@@ -1956,7 +1996,7 @@ msgstr "Optimiser les requêtes SQL lentes, les index composites et les plans d'
 msgid "Override saved"
 msgstr "Dérogation enregistrée"
 
-#: src/features/prompt-lint-card.ts:190
+#: src/features/prompt-lint-card.ts:193
 msgid "Oversized"
 msgstr "Trop volumineux"
 
@@ -2057,11 +2097,19 @@ msgstr "Hunks du patch prêts pour examen"
 msgid "Patched {0}"
 msgstr "{0} patché"
 
-#: src/features/prompt-lint-card.ts:189
+#: src/features/citations-panel.ts:332
+msgid "Permission or network unavailable — no check performed."
+msgstr "Autorisation ou réseau indisponible — aucune vérification effectuée."
+
+#: src/features/citations-panel.ts:345
+msgid "Permission or network unavailable — no fetch performed."
+msgstr "Autorisation ou réseau indisponible — aucun chargement effectué."
+
+#: src/features/prompt-lint-card.ts:192
 msgid "Personal data"
 msgstr "Données personnelles"
 
-#: src/features/prompt-lint-card.ts:175
+#: src/features/prompt-lint-card.ts:177
 msgid "Personal data detected — redact or review before sending."
 msgstr "Données personnelles détectées — censurez ou vérifiez avant d'envoyer."
 
@@ -2181,24 +2229,24 @@ msgstr "Historique des prompts indisponible"
 msgid "Prompt history opened"
 msgstr "Historique des prompts ouvert"
 
-#: src/features/prompt-lint-card.ts:216
-#: src/features/prompt-lint-card.ts:221
+#: src/features/prompt-lint-card.ts:219
+#: src/features/prompt-lint-card.ts:224
 msgid "Prompt lint"
 msgstr "Analyse du prompt"
 
-#: src/features/prompt-lint-card.ts:221
+#: src/features/prompt-lint-card.ts:224
 msgid "Prompt lint — send prevented"
 msgstr "Analyse du prompt — envoi bloqué"
 
-#: src/features/prompt-lint-card.ts:289
+#: src/features/prompt-lint-card.ts:292
 msgid "Prompt lint clean"
 msgstr "Analyse du prompt : rien à signaler"
 
-#: src/features/prompt-lint-card.ts:288
+#: src/features/prompt-lint-card.ts:291
 msgid "Prompt lint clean — draft updated."
 msgstr "Analyse du prompt : rien à signaler — brouillon mis à jour."
 
-#: src/features/prompt-lint-card.ts:430
+#: src/features/prompt-lint-card.ts:438
 msgid "Prompt lint: "
 msgstr "Analyse du prompt : "
 
@@ -2238,6 +2286,10 @@ msgstr "Recalcul : {0} sur {1} ({2}%)"
 msgid "Re-run"
 msgstr "Relancer"
 
+#: src/features/citations-panel.ts:339
+msgid "Reader view"
+msgstr "Vue lecture"
+
 #: src/features/multi-file.ts:333
 msgid "Reading disk state…"
 msgstr "Lecture de l'état du disque…"
@@ -2271,7 +2323,7 @@ msgstr "Utilisés récemment"
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Empaqueter récursivement les fichiers non ignorés par Git dans le contexte"
 
-#: src/features/prompt-lint-card.ts:182
+#: src/features/prompt-lint-card.ts:185
 msgid "Redact personal data"
 msgstr "Censurer les données personnelles"
 
@@ -2279,11 +2331,11 @@ msgstr "Censurer les données personnelles"
 msgid "Redact possible secrets (M18 scan)"
 msgstr "Caviarder d’éventuels secrets (analyse M18)"
 
-#: src/features/prompt-lint-card.ts:181
+#: src/features/prompt-lint-card.ts:184
 msgid "Redact secrets"
 msgstr "Censurer les secrets"
 
-#: src/features/prompt-lint-card.ts:321
+#: src/features/prompt-lint-card.ts:324
 msgid "Redact this finding"
 msgstr "Censurer ce constat"
 
@@ -2403,6 +2455,10 @@ msgstr "Respecter les règles d'ignore"
 msgid "Restore the settings from before the reset"
 msgstr "Restaurer les réglages d’avant la réinitialisation"
 
+#: src/features/pii-restore-overlay.ts:275
+msgid "Restored personal data (kept on this device)"
+msgstr "Données personnelles restaurées (conservées sur cet appareil)"
+
 #: src/features/palette/view-rows.ts:330
 msgid "Retry"
 msgstr "Réessayer"
@@ -2412,7 +2468,7 @@ msgstr "Réessayer"
 msgid "Reverted {relPath}"
 msgstr "{relPath} restauré"
 
-#: src/features/prompt-lint-card.ts:433
+#: src/features/prompt-lint-card.ts:441
 msgid "Review"
 msgstr "Consulter"
 
@@ -2620,7 +2676,7 @@ msgstr "Recherche sur skills.sh..."
 msgid "Secret scan off (secrets.scanMode)"
 msgstr "Analyse des secrets désactivée (secrets.scanMode)"
 
-#: src/features/prompt-lint-card.ts:188
+#: src/features/prompt-lint-card.ts:191
 msgid "Secrets"
 msgstr "Secrets"
 
@@ -2640,11 +2696,11 @@ msgstr "Tout sélectionner"
 msgid "Select none"
 msgstr "Tout désélectionner"
 
-#: src/features/prompt-lint-card.ts:367
+#: src/features/prompt-lint-card.ts:370
 msgid "Send allowed for this draft"
 msgstr "Envoi autorisé pour ce brouillon"
 
-#: src/features/prompt-lint-card.ts:363
+#: src/features/prompt-lint-card.ts:366
 msgid "Send anyway"
 msgstr "Envoyer quand même"
 
@@ -2680,7 +2736,7 @@ msgid "Shortcuts"
 msgstr "Raccourcis"
 
 #: src/features/thread-rail.ts:267
-#: src/features/thread-rail.ts:620
+#: src/features/thread-rail.ts:629
 msgid "Show outline"
 msgstr "Afficher le plan"
 
@@ -2781,6 +2837,20 @@ msgstr "Confiance du collage intelligent (%)"
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
+#: src/features/citations-panel.ts:172
+#: src/features/citations-panel.ts:177
+#: src/features/thread-rail.ts:287
+msgid "Sources"
+msgstr "Sources"
+
+#: src/features/citations-panel.ts:243
+msgid "Sources copied as BibTeX."
+msgstr "Sources copiées en BibTeX."
+
+#: src/features/citations-panel.ts:240
+msgid "Sources copied as Markdown."
+msgstr "Sources copiées en Markdown."
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "Étoiler sur GitHub"
@@ -2855,7 +2925,7 @@ msgstr "Les modèles intégrés du navigateur et le moteur local intégré — t
 msgid "The draft has no explicit ask — state what you want done."
 msgstr "Le brouillon n'a pas de demande explicite — dites ce que vous voulez obtenir."
 
-#: src/features/prompt-lint-card.ts:177
+#: src/features/prompt-lint-card.ts:180
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "Le brouillon manque de structure — objectif, contraintes ou sortie attendue."
 
@@ -2867,7 +2937,7 @@ msgstr "Thème"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Ce navigateur n'a pas l'API File System Access — utilisez le bridge appairé à la place."
 
-#: src/features/prompt-lint-card.ts:176
+#: src/features/prompt-lint-card.ts:179
 msgid "This content is over the size cap — attach it as a file instead."
 msgstr "Ce contenu dépasse la limite de taille — joignez-le plutôt comme fichier."
 
@@ -2906,7 +2976,7 @@ msgstr "La bibliothèque de fils n'est pas disponible"
 msgid "Thread library opened"
 msgstr "Bibliothèque de fils ouverte"
 
-#: src/features/thread-rail.ts:293
+#: src/features/thread-rail.ts:302
 msgid "Thread outline"
 msgstr "Plan du fil"
 
@@ -3034,7 +3104,7 @@ msgstr "Échec de l'annulation"
 msgid "Undo failed for some files"
 msgstr "L'annulation a échoué pour certains fichiers"
 
-#: src/features/prompt-lint-card.ts:267
+#: src/features/prompt-lint-card.ts:270
 msgid "Undo fix"
 msgstr "Annuler la correction"
 
@@ -3058,6 +3128,10 @@ msgstr "Désinstaller le skill"
 #: src/features/thread-library-panel.ts:730
 msgid "Unpin"
 msgstr "Désépingler"
+
+#: src/features/citations-panel.ts:335
+msgid "Unreachable"
+msgstr "Injoignable"
 
 #: src/features/thread-library-panel.ts:539
 #: src/features/thread-library-panel.ts:689
