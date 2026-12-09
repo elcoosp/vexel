@@ -110,6 +110,8 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `features.onboarding` | boolean | `true` | Kill switch: the first-run tour overlay on AI Mode conversations. | 0.4.0 | stable |
 | `features.recents` | boolean | `true` | Kill switch: the recent-files cache the palette and save drawer share. | 0.4.0 | stable |
 | `features.citations` | boolean | `true` | Kill switch: the citations and sources panel (M121) — the thread rail's Sources button collects the answer citations into domain groups with Markdown/BibTeX export; reader view and link checks fetch only on an explicit click with a per-origin permission. | 0.4.0 | experimental |
+| `features.compare` | boolean | `true` | Kill switch: the compare-answers panel (M122) — the thread rail's Compare button pairs two answers (this thread's turns or two library threads) with semantic paragraph alignment, per-hunk code diffs, unique-point badges and a Markdown export; local by construction, nothing is stored. | 0.4.0 | experimental |
+| `features.branches` | boolean | `true` | Kill switch: the conversation branch tree panel (M123) — the thread rail's Branches button renders the library captures' fork structure as an ARIA tree with jump/favorite/prune/annotate actions; the tree is a pure projection of the library, no extra storage. | 0.4.0 | experimental |
 
 ## bridge
 
