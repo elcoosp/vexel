@@ -59,6 +59,10 @@ export const STORAGE_KEYS = {
   // AES-GCM through the offscreen vault); plaintext threads exist only in
   // memory and on the rpc wire (the M20/M94 cache discipline).
   threadLibrary: 'vexel:thread-library:v1',
+  // M127: the snippet library — ONE sealed envelope ({iv, ct}) like the
+  // M108 library: the plaintext snippets live only in memory and on the
+  // extension-internal rpc wire; at rest the key holds ciphertext only.
+  snippets: 'vexel:snippets:v1',
   // M106: the local embedding vectors for library threads — ONE sealed
   // envelope ({iv, ct}, AES-GCM through the offscreen vault). Vectors are
   // DERIVED user content, so they follow the same at-rest discipline as the
@@ -93,6 +97,10 @@ export const NAMESPACE_BUDGETS = {
   // turns; the retention table keeps the realistic store small, the budget
   // refuses pathological ones instead of silently evicting user data).
   library: 16 * 1024 * 1024,
+  // M127: the snippet library's sealed envelope (200 snippets x 64 kB
+  // content cap at the store limit — the envelope carries the ciphertext,
+  // which is slightly larger; 16 MiB mirrors the M108 budget).
+  snippets: 16 * 1024 * 1024,
   // M106: the sealed embeddings envelope (≤ 500 threads × 512 int8 bytes ≈
   // 256 KB of vectors; the budget refuses pathological stores — the vectors
   // are rebuildable, but they are derived user content, not a cache).
@@ -352,6 +360,31 @@ export const THREAD_LIBRARY_STORE_DEF: StoreDef<ThreadLibraryEnvelopeV1> = {
   maxBytes: NAMESPACE_BUDGETS.library,
 }
 
+/** M127: the at-rest shape — ONE sealed envelope, no plaintext at rest. */
+export interface SnippetsEnvelopeV1 {
+  enc: { iv: string; ct: string }
+  updatedAt: number
+}
+
+const isSnippetsEnvelope = (raw: unknown): raw is SnippetsEnvelopeV1 =>
+  isRecord(raw) &&
+  isRecord(raw.enc) &&
+  typeof raw.enc.iv === 'string' &&
+  typeof raw.enc.ct === 'string' &&
+  typeof raw.updatedAt === 'number'
+
+export const SNIPPETS_STORE_DEF: StoreDef<SnippetsEnvelopeV1> = {
+  key: STORAGE_KEYS.snippets,
+  version: 1,
+  validate: isSnippetsEnvelope,
+  // An absent envelope is the store's empty state (the M108 discipline):
+  // iv/ct '' = no snippets yet; a raw non-envelope value is corruption and
+  // is dropped (the plaintext shape was never stored at any version).
+  migrations: { 0: () => ({ enc: { iv: '', ct: '' }, updatedAt: 0 }) },
+  fallback: { enc: { iv: '', ct: '' }, updatedAt: 0 },
+  maxBytes: NAMESPACE_BUDGETS.snippets,
+}
+
 /** M106: the at-rest shape — ONE sealed envelope, no plaintext at rest. */
 export interface EmbeddingsEnvelopeV1 {
   enc: { iv: string; ct: string }
@@ -507,6 +540,10 @@ export interface VexelStores {
   library: {
     threads: VersionedStore<ThreadLibraryEnvelopeV1>
   }
+  /** `local` area — the M127 snippet library (sealed envelope at rest). */
+  snippets: {
+    snippets: VersionedStore<SnippetsEnvelopeV1>
+  }
   /** `local` area — the M106 local embedding vectors (sealed envelope at rest). */
   embeddings: {
     vectors: VersionedStore<EmbeddingsEnvelopeV1>
@@ -583,6 +620,10 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     library: {
       /** M108: the opt-in local thread library (sealed envelope at rest). */
       threads: defineStore(THREAD_LIBRARY_STORE_DEF, { area: local, ...ports }),
+    },
+    snippets: {
+      /** M127: the snippet library (sealed envelope at rest). */
+      snippets: defineStore(SNIPPETS_STORE_DEF, { area: local, ...ports }),
     },
     embeddings: {
       /** M106: the local embedding vectors (sealed envelope at rest). */
