@@ -598,8 +598,13 @@ export function runPiiEval(samples: readonly PiiEvalSample[]): PiiEvalResult {
  * placeholders (all of them, or the per-item override when `selected` is
  * given) and folds the map state so the next turn stays stable. `null`
  * from redact means "nothing applied" — the M114 fail-open contract.
+ *
+ * The optional `watch` hook (M116) fires after every fold with the new
+ * map — the reversible-redaction layer publishes through it so the answer
+ * overlay, the copy and the export paths see the same placeholders the
+ * composer sent. The hook observes; it never mutates.
  */
-export function makeThreadPiiDetector(): {
+export function makeThreadPiiDetector(watch?: (map: PiiPlaceholderMap) => void): {
   detect: (text: string) => readonly { id: string; kind: string; masked: string; where: string }[]
   redact: (text: string, selected?: readonly string[]) => string | null
 } {
@@ -611,6 +616,7 @@ export function makeThreadPiiDetector(): {
         ? redactPiiSelected(text, threadMap, selected)
         : redactPii(text, threadMap)
       threadMap = res.map
+      watch?.(threadMap)
       return res.count > 0 ? res.content : null
     },
   }
