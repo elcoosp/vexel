@@ -63,3 +63,55 @@ fixture still produce null-valued results).
 - `packages/extension/src/adapters/google-ai-mode/index.ts` —
   `createGoogleAiModeAdapter()`, `detectAiModeFromUrl()`, the
   `setActiveAdapter()`/`getActiveAdapter()` seam features consume.
+
+## SDK v2 — capability flags, conformance and the feature matrix (M155)
+
+Generated from `packages/extension/src/adapters/v2/` and `milestones/M155.md`.
+The v2 SDK wraps the v1 contract with frozen **capability flags** and runs
+every adapter through the **conformance suite** — the checklist above,
+enforced mechanically.
+
+### Capability flags
+
+`composer`, `attachments`, `streaming`, `code model`, `history`. The v2 shim
+`toV2(adapter)` infers the flags structurally from the v1 contract (an
+optional-seam presence check — a shim can never claim more than its object
+implements); `defineAdapter(meta, impl)` freezes an explicit declaration for
+v2-native adapters, and the conformance suite holds the declaration against
+the implementation. Features consult the flags instead of feature-detecting
+on every call.
+
+### Conformance suite
+
+`runConformance(adapter)` executes the nine rules (detect, composer, submit,
+turn shape, turn state, streaming, health ledger, capability honesty,
+idempotent dispose) over the adapter's own API against whatever fixture the
+adapter was constructed with — the M8 corpus (`packages/testkit/fixtures`)
+for the real adapter, synthetic fixtures for the self-tests. Failures answer
+the rule id, the expected/actual pair and a fix hint
+(`formatConformanceDiagnostics`); the suite never throws. The suite
+self-tests live in `packages/extension/test/unit/adapter-conformance.test.ts`.
+
+### Feature matrix (generated — docs-match-code)
+
+The row below is pinned byte-wise against `buildAdapterFeatureMatrix` +
+`renderMatrixMarkdown` by the unit suite; regenerate by re-running the
+generator (the same discipline as the settings doc and the language matrix).
+
+| Adapter | composer | attachments | streaming | code model | history |
+|---|---|---|---|---|---|
+| `google-ai-mode` | yes | yes | yes | yes | no |
+
+### Standardized health
+
+`standardHealth(adapter, health)` projects every adapter's raw M7 ledger
+onto one `AdapterHealthReport` with the M7 bands: score ≥ 0.9 `healthy`,
+≥ 0.5 `degraded`, else `broken`.
+
+### Files
+
+- `packages/extension/src/adapters/v2/contract.ts` — the capability
+  vocabulary, `toV2`, `defineAdapter`, `standardHealth`.
+- `packages/extension/src/adapters/v2/conformance.ts` — the rule set, the
+  verdict and the diagnostics formatter.
+- `packages/extension/src/adapters/v2/matrix.ts` — the generated matrix.
