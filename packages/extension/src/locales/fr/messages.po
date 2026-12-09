@@ -57,7 +57,7 @@ msgid "{0} branches"
 msgstr "{0} branches"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/snippet-panel.ts:516
+#: src/features/snippet-panel.ts:523
 msgid "{0} duplicate(s) flagged"
 msgstr "{0} doublon(s) signalé(s)"
 
@@ -168,23 +168,23 @@ msgstr "{0} versions"
 msgid "{count} errors"
 msgstr "{count} erreurs"
 
-#: src/features/intake-drop.ts:497
+#: src/features/intake-drop.ts:506
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} et {extra} autres ne tiennent pas dans le budget de tokens"
 
-#: src/features/intake-drop.ts:499
+#: src/features/intake-drop.ts:508
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} et {extra} autres : les archives ne sont pas jointes par défaut"
 
-#: src/features/intake-drop.ts:501
+#: src/features/intake-drop.ts:510
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} et {extra} autres : les exécutables ne sont pas joints par défaut"
 
-#: src/features/intake-drop.ts:503
+#: src/features/intake-drop.ts:512
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} et {extra} autres : au-delà de la limite par fichier"
 
-#: src/features/intake-drop.ts:504
+#: src/features/intake-drop.ts:513
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} et {extra} autres : type de fichier inconnu"
 
@@ -200,23 +200,23 @@ msgstr "{localCount} locaux"
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} locaux • {remoteCount} sur skills.sh"
 
-#: src/features/intake-drop.ts:255
+#: src/features/intake-drop.ts:264
 msgid "{name}: archives are not attached by default"
 msgstr "{name} : les archives ne sont pas jointes par défaut"
 
-#: src/features/intake-drop.ts:257
+#: src/features/intake-drop.ts:266
 msgid "{name}: executables are not attached by default"
 msgstr "{name} : les exécutables ne sont pas joints par défaut"
 
-#: src/features/intake-drop.ts:261
+#: src/features/intake-drop.ts:270
 msgid "{name}: over the per-file size limit"
 msgstr "{name} : au-delà de la limite par fichier"
 
-#: src/features/intake-drop.ts:263
+#: src/features/intake-drop.ts:272
 msgid "{name}: skipped"
 msgstr "{name} : ignoré"
 
-#: src/features/intake-drop.ts:259
+#: src/features/intake-drop.ts:268
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name} : type de fichier inconnu — joignez du texte, du code ou des images"
 
@@ -497,7 +497,7 @@ msgstr "archivé"
 msgid "Archived"
 msgstr "Archivés"
 
-#: src/features/intake-drop.ts:734
+#: src/features/intake-drop.ts:743
 msgid "Arrow"
 msgstr "Flèche"
 
@@ -505,7 +505,15 @@ msgstr "Flèche"
 msgid "Attach anyway"
 msgstr "Joindre quand même"
 
-#: src/features/intake-drop.ts:739
+#: src/features/clipper-panel.ts:297
+msgid "Attach blocked — secrets found and the scan mode blocks them."
+msgstr "Attachement bloqué — des secrets ont été trouvés et le mode de scan les bloque."
+
+#: src/features/ocr-preview-card.ts:222
+msgid "Attach both"
+msgstr "Joindre les deux"
+
+#: src/features/intake-drop.ts:748
 msgid "Attach crop"
 msgstr "Joindre le recadrage"
 
@@ -517,13 +525,25 @@ msgstr "Joindre un fichier ou empaqueter un dossier"
 msgid "Attach files & pack entire folders with @"
 msgstr "Joindre des fichiers et empaqueter des dossiers entiers avec @"
 
+#: src/features/ocr-preview-card.ts:219
+msgid "Attach image"
+msgstr "Joindre l’image"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "Joindre la version expurgée"
 
+#: src/features/ocr-preview-card.ts:215
+msgid "Attach text"
+msgstr "Joindre le texte"
+
 #: src/features/cheat-sheet.ts:41
 msgid "Attach the selected entry"
 msgstr "Joindre l'entrée sélectionnée"
+
+#: src/features/clipper-panel.ts:205
+msgid "Attach to composer"
+msgstr "Joindre au composer"
 
 #: src/features/palette/chips-view.ts:59
 msgid "Attached context"
@@ -632,11 +652,11 @@ msgstr "Échec du lot à {0} — {1} fichiers annulés"
 msgid "Batch undone"
 msgstr "Lot annulé"
 
-#: src/features/intake-drop.ts:736
+#: src/features/intake-drop.ts:745
 msgid "Blur"
 msgstr "Flou"
 
-#: src/features/intake-drop.ts:735
+#: src/features/intake-drop.ts:744
 msgid "Box"
 msgstr "Cadre"
 
@@ -772,7 +792,8 @@ msgstr "Dernier échange en cache ({0} tours) • Lecture"
 #: src/features/code-save.ts:274
 #: src/features/export-dialog.ts:274
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:742
+#: src/features/intake-drop.ts:751
+#: src/features/ocr-preview-card.ts:227
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
@@ -789,7 +810,7 @@ msgstr "Échec de la capture"
 msgid "Capture this thread"
 msgstr "Capturer ce fil"
 
-#: src/features/intake-drop.ts:701
+#: src/features/intake-drop.ts:710
 msgid "Captured screenshot"
 msgstr "Capture d'écran prise"
 
@@ -894,9 +915,46 @@ msgstr "Cliquez à nouveau pour tout effacer"
 msgid "Click again to delete permanently"
 msgstr "Cliquez à nouveau pour supprimer définitivement"
 
-#: src/features/intake-drop.ts:652
+#: src/features/clipper-panel.ts:183
+msgid "Clip anyway"
+msgstr "Clipper quand même"
+
+#: src/features/clipper-panel.ts:324
+msgid "Clip attached to the composer."
+msgstr "Extrait attaché au composer."
+
+#: src/features/clipper-panel.ts:310
+msgid "Clip attached with redactions — copied instead."
+msgstr "Extrait attaché avec des expurgations — copié à la place."
+
+#: src/features/clipper-panel.ts:323
+msgid "Clip attached with redactions."
+msgstr "Extrait attaché avec des expurgations."
+
+#: src/features/clipper-panel.ts:310
+msgid "Clip copied — no composer found."
+msgstr "Extrait copié — aucun composer trouvé."
+
+#: src/features/clipper-panel.ts:332
+msgid "Clip copied."
+msgstr "Extrait copié."
+
+#: src/features/clipper-panel.ts:191
+msgid "Clip preview — edit before attaching"
+msgstr "Aperçu de l’extrait — modifier avant de joindre"
+
+#: src/features/clipper-panel.ts:287
+msgid "Clip refused — no user gesture."
+msgstr "Extrait refusé — aucun geste de l’utilisateur."
+
+#: src/features/intake-drop.ts:661
 msgid "Clipboard image could not be normalized"
 msgstr "Impossible de normaliser l’image du presse-papiers"
+
+#: src/features/clipper-panel.ts:315
+#: src/features/clipper-panel.ts:333
+msgid "Clipboard unavailable — copy from the card."
+msgstr "Presse-papiers indisponible — copiez depuis la carte."
 
 #: src/features/budget-panel.ts:268
 #: src/features/citations-panel.ts:236
@@ -932,6 +990,10 @@ msgstr "Fermer le panneau des pièces jointes"
 msgid "Close branch panel"
 msgstr "Fermer le panneau des branches"
 
+#: src/features/clipper-panel.ts:171
+msgid "Close clip preview"
+msgstr "Fermer l’aperçu de l’extrait"
+
 #: src/features/compare-panel.ts:266
 msgid "Close compare panel"
 msgstr "Fermer le panneau de comparaison"
@@ -963,6 +1025,10 @@ msgstr "Fermer le panneau de snippets"
 #: src/features/citations-panel.ts:184
 msgid "Close sources panel"
 msgstr "Fermer le panneau des sources"
+
+#: src/features/ocr-preview-card.ts:196
+msgid "Close text recognition"
+msgstr "Fermer la reconnaissance de texte"
 
 #: src/features/cheat-sheet.ts:36
 msgid "Close the palette"
@@ -1008,7 +1074,7 @@ msgid "Collapse"
 msgstr "Replier"
 
 #: src/features/thread-rail.ts:336
-#: src/features/thread-rail.ts:712
+#: src/features/thread-rail.ts:721
 msgid "Collapse outline"
 msgstr "Réduire le plan"
 
@@ -1041,6 +1107,10 @@ msgstr "Lignes de comparaison"
 #: src/features/compare-panel.ts:275
 msgid "Comparison source"
 msgstr "Source de la comparaison"
+
+#: src/features/clipper-panel.ts:289
+msgid "Confirm the sensitive-page warning first."
+msgstr "Confirmez d’abord l’avertissement de page sensible."
 
 #: src/features/palette/view-rows.ts:89
 msgid "Confirm?"
@@ -1173,12 +1243,13 @@ msgstr "Copié avec une syntaxe non vérifiée"
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "Copié avec une syntaxe non vérifiée (Ligne {errLine})"
 
+#: src/features/clipper-panel.ts:208
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
 #: src/features/snippet-panel.ts:405
-#: src/features/thread-rail.ts:452
+#: src/features/thread-rail.ts:461
 #: src/popup.ts:252
 #: src/popup.ts:577
 msgid "Copy"
@@ -1188,11 +1259,11 @@ msgstr "Copier"
 msgid "Copy actions"
 msgstr "Actions de copie"
 
-#: src/features/thread-rail.ts:456
+#: src/features/thread-rail.ts:465
 msgid "Copy actions for this code block"
 msgstr "Actions de copie pour ce bloc de code"
 
-#: src/features/thread-rail.ts:456
+#: src/features/thread-rail.ts:465
 msgid "Copy actions for this turn"
 msgstr "Actions de copie pour ce tour"
 
@@ -1268,7 +1339,7 @@ msgid "Debug logging"
 msgstr "Journalisation de débogage"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/snippet-panel.ts:442
+#: src/features/snippet-panel.ts:444
 #: src/features/thread-library-panel.ts:639
 #: src/features/thread-library-panel.ts:743
 msgid "Delete"
@@ -1348,24 +1419,24 @@ msgstr "Téléchargé et géré par votre navigateur — la taille est indiquée
 msgid "downloading"
 msgstr "téléchargement"
 
-#: src/features/intake-drop.ts:833
+#: src/features/intake-drop.ts:842
 msgid "Drag a selection on the screenshot first"
 msgstr "Tracez d'abord une sélection sur la capture"
 
-#: src/features/intake-drop.ts:709
+#: src/features/intake-drop.ts:718
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Tracez une sélection, annotez, puis joignez"
 
-#: src/features/intake-drop.ts:606
+#: src/features/intake-drop.ts:615
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Le dépôt n’a pas pu être joint — essayez le trombone"
 
-#: src/features/intake-drop.ts:341
+#: src/features/intake-drop.ts:350
 msgid "Drop files, folders or images to attach"
 msgstr "Déposez des fichiers, des dossiers ou des images pour les joindre"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:483
+#: src/features/intake-drop.ts:492
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Plan du dépôt : {acceptedCount} joints, {0} ignorés · {tokens} sur {budget} tokens"
 
@@ -1611,7 +1682,7 @@ msgstr "Dossier"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:582
+#: src/features/intake-drop.ts:591
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Contexte du dossier {folderName} : {0} fichiers, {1} ignorés · {2} tokens"
 
@@ -1698,21 +1769,22 @@ msgstr "J'accepte de télécharger ce modèle sur cet appareil"
 msgid "identical"
 msgstr "identique"
 
-#: src/features/intake-drop.ts:443
-#: src/features/intake-drop.ts:850
+#: src/features/intake-drop.ts:452
+#: src/features/intake-drop.ts:896
+#: src/features/ocr-preview-card.ts:340
 msgid "Image attach failed — the composer refused the file"
 msgstr "Impossible de joindre l’image — le composeur a refusé le fichier"
 
-#: src/features/intake-drop.ts:422
+#: src/features/intake-drop.ts:431
 msgid "Image attach failed — the composer refused the files"
 msgstr "Impossible de joindre les images — le composeur a refusé les fichiers"
 
-#: src/features/intake-drop.ts:664
+#: src/features/intake-drop.ts:673
 msgid "Image attached from clipboard"
 msgstr "Image jointe depuis le presse-papiers"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:440
+#: src/features/intake-drop.ts:449
 msgid "Image attached: {0}"
 msgstr "Image jointe : {0}"
 
@@ -1732,7 +1804,7 @@ msgstr "Importer JSON"
 msgid "Import refused"
 msgstr "Importation refusée"
 
-#: src/features/snippet-panel.ts:508
+#: src/features/snippet-panel.ts:515
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "Importation refusée — paquet inconnu ou corrompu."
 
@@ -1742,7 +1814,7 @@ msgid "Import settings"
 msgstr "Importer des réglages"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/snippet-panel.ts:514
+#: src/features/snippet-panel.ts:521
 msgid "Imported {0} snippet(s)"
 msgstr "{0} snippet(s) importé(s)"
 
@@ -1915,6 +1987,11 @@ msgstr "Bibliothèque vidée — tout supprimé."
 #: src/features/embeddings-manager-panel.ts:239
 msgid "Library thread vectors"
 msgstr "Vecteurs des fils de la bibliothèque"
+
+#. placeholder {0}: String(diagram.labels.length)
+#: src/features/ocr-preview-card.ts:307
+msgid "Likely a diagram — labels recognized: {0}"
+msgstr "Probablement un diagramme — libellés reconnus : {0}"
 
 #. placeholder {0}: finding.line
 #. placeholder {1}: finding.col
@@ -2121,8 +2198,8 @@ msgstr "Aucune contrainte trouvée — ajoutez le langage, les versions ou ce qu
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:659
-#: src/features/thread-rail.ts:671
+#: src/features/thread-rail.ts:668
+#: src/features/thread-rail.ts:680
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -2152,7 +2229,7 @@ msgstr "Aucun dépôt Git trouvé ici"
 msgid "No local folder connected"
 msgstr "Aucun dossier local connecté"
 
-#: src/features/thread-rail.ts:493
+#: src/features/thread-rail.ts:502
 msgid "No matches"
 msgstr "Aucun résultat"
 
@@ -2196,6 +2273,10 @@ msgstr "Aucune dérogation par site — épinglez un profil à un site ci-dessou
 msgid "No profile"
 msgstr "Aucun profil"
 
+#: src/features/ocr-preview-card.ts:296
+msgid "No readable text found."
+msgstr "Aucun texte lisible trouvé."
+
 #: src/features/palette/view.ts:288
 msgid "No secrets detected"
 msgstr "Aucun secret détecté"
@@ -2207,6 +2288,10 @@ msgstr "Aucun snippet ne correspond à cette recherche."
 #: src/features/snippet-panel.ts:332
 msgid "No snippets yet — save one from the code toolbar or below."
 msgstr "Pas encore de snippets — enregistrez-en un depuis la barre de code ou ci-dessous."
+
+#: src/features/ocr-preview-card.ts:309
+msgid "no structure is invented."
+msgstr "aucune structure n’est inventée."
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -2242,9 +2327,21 @@ msgstr "Rien de capturé pour l'instant — les conversations capturées et leur
 msgid "Nothing captured yet."
 msgstr "Rien de capturé pour l'instant."
 
+#: src/features/clipper-panel.ts:213
+msgid "Nothing is stored — the clip lives in this card only."
+msgstr "Rien n’est stocké — l’extrait ne vit que dans cette carte."
+
+#: src/features/ocr-preview-card.ts:295
+msgid "Nothing readable outside the blurred regions."
+msgstr "Rien de lisible hors des zones floutées."
+
 #: src/features/multi-file.ts:460
 msgid "Nothing safe to archive — every path was refused"
 msgstr "Rien de sûr à archiver — tous les chemins ont été refusés"
+
+#: src/features/clipper-panel.ts:291
+msgid "Nothing to attach — the clip is empty."
+msgstr "Rien à joindre — l’extrait est vide."
 
 #: src/features/compare-panel.ts:505
 #: src/features/compare-panel.ts:539
@@ -2393,6 +2490,10 @@ msgstr "Empaquetage de {dirName}/..."
 #: src/features/palette/effects.ts:311
 msgid "Packing Git diff..."
 msgstr "Empaquetage du diff Git..."
+
+#: src/features/clipper-panel.ts:235
+msgid "Page clipped — review before attaching"
+msgstr "Page clippée — vérifiez avant de joindre"
 
 #: src/popup.ts:604
 msgid "Pair"
@@ -2721,6 +2822,26 @@ msgstr "Récent :"
 msgid "Recently Used"
 msgstr "Utilisés récemment"
 
+#: src/features/ocr-preview-card.ts:202
+msgid "Recognized on-device — edit before attaching."
+msgstr "Reconnu sur l’appareil — modifiez avant de joindre."
+
+#: src/features/ocr-preview-card.ts:192
+msgid "Recognized text"
+msgstr "Texte reconnu"
+
+#: src/features/ocr-preview-card.ts:205
+msgid "Recognized text — edit before attaching"
+msgstr "Texte reconnu — modifier avant de joindre"
+
+#: src/features/ocr-preview-card.ts:331
+msgid "Recognized text attached."
+msgstr "Texte reconnu attaché."
+
+#: src/features/ocr-preview-card.ts:329
+msgid "Recognized text copied — no composer found."
+msgstr "Texte reconnu copié — aucun composer trouvé."
+
 #: src/features/palette/view-rows.ts:127
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Empaqueter récursivement les fichiers non ignorés par Git dans le contexte"
@@ -2895,6 +3016,10 @@ msgstr "Échec de l’examen"
 msgid "Review skill \"{0}\""
 msgstr "Examiner le skill « {0} »"
 
+#: src/features/clipper-panel.ts:272
+msgid "review the scan rules before sending."
+msgstr "vérifiez les règles de scan avant l’envoi."
+
 #: src/features/prompt-rewrite-panel.ts:228
 msgid "Rewrite applied"
 msgstr "Réécriture appliquée"
@@ -2983,7 +3108,7 @@ msgid "Save denied by the workspace policy: {0}"
 msgstr "Enregistrement refusé par la règle du workspace : {0}"
 
 #: src/features/code-toolbar/toolbar.ts:22
-#: src/features/snippet-panel.ts:463
+#: src/features/snippet-panel.ts:470
 msgid "Save snippet"
 msgstr "Enregistrer le snippet"
 
@@ -2991,7 +3116,7 @@ msgstr "Enregistrer le snippet"
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Enregistrez les réglages actuels comme profil nommé, changez de profil et épinglez-en un à un site."
 
-#: src/features/snippet-panel.ts:452
+#: src/features/snippet-panel.ts:459
 msgid "Save this thread's code blocks"
 msgstr "Enregistrer les blocs de code de ce fil"
 
@@ -3035,27 +3160,31 @@ msgstr "Enregistré localement : {relPath} ({localBytes} O)"
 msgid "Saving..."
 msgstr "Enregistrement..."
 
-#: src/features/intake-drop.ts:354
+#: src/features/intake-drop.ts:363
 msgid "Screenshot"
 msgstr "Capture"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:865
+#: src/features/intake-drop.ts:911
 msgid "Screenshot attached ({0} ms)"
 msgstr "Capture jointe ({0} ms)"
 
-#: src/features/intake-drop.ts:897
+#: src/features/intake-drop.ts:943
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "La capture a été refusée — réessayez après avoir interagi avec la page"
 
-#: src/features/intake-drop.ts:693
+#: src/features/intake-drop.ts:702
 msgid "Screenshot crop"
 msgstr "Recadrage de la capture"
 
-#: src/features/intake-drop.ts:842
-#: src/features/intake-drop.ts:871
+#: src/features/intake-drop.ts:851
+#: src/features/intake-drop.ts:917
 msgid "Screenshot crop failed on this device"
 msgstr "Le recadrage de la capture a échoué sur cet appareil"
+
+#: src/features/ocr-preview-card.ts:187
+msgid "Screenshot text recognition"
+msgstr "Reconnaissance de texte de capture d’écran"
 
 #: src/options.ts:59
 msgid "Scroll to last prompt"
@@ -3100,6 +3229,11 @@ msgstr "Rechercher des fils…"
 #: src/features/palette/view-rows.ts:213
 msgid "Searching skills.sh..."
 msgstr "Recherche sur skills.sh..."
+
+#. placeholder {0}: String(findings.length)
+#: src/features/clipper-panel.ts:270
+msgid "Secret findings attached ({0})"
+msgstr "Secrets détectés attachés ({0})"
 
 #: src/features/export-panel.ts:337
 msgid "Secret scan off (secrets.scanMode)"
@@ -3169,7 +3303,7 @@ msgid "Shortcuts"
 msgstr "Raccourcis"
 
 #: src/features/thread-rail.ts:273
-#: src/features/thread-rail.ts:712
+#: src/features/thread-rail.ts:721
 msgid "Show outline"
 msgstr "Afficher le plan"
 
@@ -3423,6 +3557,22 @@ msgstr "nom de l'étiquette"
 msgid "Tag…"
 msgstr "Étiqueter…"
 
+#: src/features/ocr-preview-card.ts:316
+msgid "Text recognition failed — attach the image only."
+msgstr "Échec de la reconnaissance de texte — joignez l’image seule."
+
+#: src/features/ocr-preview-card.ts:269
+msgid "Text recognition is off — enable it in settings."
+msgstr "La reconnaissance de texte est désactivée — activez-la dans les réglages."
+
+#: src/features/ocr-preview-card.ts:233
+msgid "Text recognition opened"
+msgstr "Reconnaissance de texte ouverte"
+
+#: src/features/ocr-preview-card.ts:270
+msgid "Text recognition refused on this device."
+msgstr "Reconnaissance de texte refusée sur cet appareil."
+
 #: src/features/branch-panel.ts:358
 msgid "The branch tree needs the thread library — enable it in settings first."
 msgstr "L'arbre des branches nécessite la bibliothèque de conversations — activez-la d'abord dans les réglages."
@@ -3430,6 +3580,10 @@ msgstr "L'arbre des branches nécessite la bibliothèque de conversations — ac
 #: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Les modèles intégrés du navigateur et le moteur local intégré — tout s'exécute sur cet appareil."
+
+#: src/features/clipper-panel.ts:293
+msgid "The clip is over the size cap — trim it first."
+msgstr "L’extrait dépasse la limite de taille — raccourcissez-le d’abord."
 
 #: src/features/prompt-rewrite-panel.ts:103
 msgid "The draft has no explicit ask — state what you want done."
@@ -3450,6 +3604,22 @@ msgstr "Ce navigateur n'a pas l'API File System Access — utilisez le bridge ap
 #: src/features/prompt-lint-card.ts:179
 msgid "This content is over the size cap — attach it as a file instead."
 msgstr "Ce contenu dépasse la limite de taille — joignez-le plutôt comme fichier."
+
+#: src/features/ocr-preview-card.ts:279
+msgid "This device cannot decode the screenshot — attach the image only."
+msgstr "Cet appareil ne peut pas décoder la capture — joignez l’image seule."
+
+#: src/features/clipper-panel.ts:137
+msgid "This page looks like a banking or payments site."
+msgstr "Cette page ressemble à un site bancaire ou de paiement."
+
+#: src/features/clipper-panel.ts:139
+msgid "This page looks like a health or medical portal."
+msgstr "Cette page ressemble à un portail de santé ou médical."
+
+#: src/features/clipper-panel.ts:138
+msgid "This page looks like an email inbox."
+msgstr "Cette page ressemble à une boîte de réception d’e-mails."
 
 #: src/options.ts:813
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
@@ -3490,7 +3660,7 @@ msgstr "La bibliothèque de fils n'est pas disponible"
 msgid "Thread library opened"
 msgstr "Bibliothèque de fils ouverte"
 
-#: src/features/thread-rail.ts:344
+#: src/features/thread-rail.ts:353
 msgid "Thread outline"
 msgstr "Plan du fil"
 
@@ -3770,6 +3940,11 @@ msgstr "Avertissements ({0}, {criticals} critiques)"
 #: src/features/skill-review.ts:207
 msgid "Warnings ({0})"
 msgstr "Avertissements ({0})"
+
+#: src/features/clipper-panel.ts:162
+#: src/features/clipper-panel.ts:167
+msgid "Web clipper"
+msgstr "Coupe web"
 
 #: src/features/onboarding.ts:152
 #: src/features/onboarding.ts:164
