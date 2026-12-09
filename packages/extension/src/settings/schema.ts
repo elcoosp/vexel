@@ -286,6 +286,8 @@ export interface VexelSettings {
     diagrams: boolean
     /** M136: the structured content viewer — math/tables/JSON (the M6 default kill switch). */
     structured: boolean
+    /** M137: the reading card — TL;DR/outline/extract (the M6 default kill switch). */
+    reading: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -474,6 +476,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     readAloud: true,
     diagrams: true,
     structured: true,
+    reading: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1376,6 +1379,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'Kill switch: the structured content viewer (M136) — math blocks render to safe MathML, Markdown tables gain sticky headers with sort/filter and CSV/Markdown copy, and JSON code blocks gain a bounded searchable tree with copy-path.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.reading',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the reading card (M137) — one-click TL;DR, outline and extraction of TODOs/commands/links from long answers; the summary rides the on-device AI tier with a bundled heuristic fallback and is always labeled generated, outline rows jump over the block anchors, and extracted commands are display only.',
     since: '0.4.0',
     stability: 'experimental',
   },
