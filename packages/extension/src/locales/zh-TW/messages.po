@@ -57,6 +57,11 @@ msgid "{0} branches"
 msgstr "{0} 個分支"
 
 #. placeholder {0}: String(res.value.duplicates)
+#: src/features/snippet-panel.ts:516
+msgid "{0} duplicate(s) flagged"
+msgstr "標記了 {0} 個重複"
+
+#. placeholder {0}: String(res.value.duplicates)
 #: src/features/thread-library-panel.ts:805
 msgid "{0} duplicate(s) skipped"
 msgstr "跳過 {0} 個重複項"
@@ -247,6 +252,23 @@ msgstr "↑/↓ 節點 · →/← 進入/退出 · Enter 跳轉 · F 收藏 · X
 msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ 列 · n/p 變更 · c 程式碼差異 · e 複製 · Esc 關閉"
 
+#. placeholder {0}: String(pending)
+#: src/features/budget-panel.ts:327
+msgid "+{0} pending attachments"
+msgstr "+{0} 個待傳送附件"
+
+#. placeholder {0}: String(warning.tokens)
+#: src/features/budget-panel.ts:367
+msgid "~ {0} tokens"
+msgstr "≈ {0} 個 token"
+
+#. placeholder {0}: String(model.totalTokens)
+#. placeholder {1}: String(model.assumedContextTokens)
+#. placeholder {2}: String(pct)
+#: src/features/budget-panel.ts:326
+msgid "~ {0} tokens of {1} ({2}%)"
+msgstr "≈ {0} / {1} 個 token（{2}%）"
+
 #. placeholder {0}: preview.tokensEst
 #: src/features/palette/view.ts:289
 msgid "~{0} tok · {scan}"
@@ -255,6 +277,18 @@ msgstr "約 {0} token · {scan}"
 #: src/features/paste-chip.ts:198
 msgid "~{tokens} tokens"
 msgstr "約 {tokens} 個 token"
+
+#. placeholder {0}: String(warning.tokens)
+#: src/features/budget-panel.ts:359
+#~ msgid "≈ {0} tokens"
+#~ msgstr "≈ {0} 個 token"
+
+#. placeholder {0}: String(model.totalTokens)
+#. placeholder {1}: String(model.assumedContextTokens)
+#. placeholder {2}: String(pct)
+#: src/features/budget-panel.ts:319
+#~ msgid "≈ {0} tokens of {1} ({2}%)"
+#~ msgstr "≈ {0} / {1} 個 token（{2}%）"
 
 #. placeholder {0}: item.findingsCount
 #: src/features/attachment-panel.ts:321
@@ -312,6 +346,10 @@ msgstr "接受"
 msgid "Active profile"
 msgstr "目前設定檔"
 
+#: src/features/snippet-panel.ts:420
+msgid "Add"
+msgstr "新增"
+
 #: src/features/code-save.ts:770
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "請先新增檔案副檔名（例如 .{suggestedExt}）"
@@ -358,6 +396,10 @@ msgstr "全部檢查通過"
 msgid "All features healthy"
 msgstr "所有功能正常"
 
+#: src/features/snippet-panel.ts:208
+msgid "All kinds"
+msgstr "全部類型"
+
 #: src/popup.ts:140
 msgid "All systems normal"
 msgstr "一切正常"
@@ -382,9 +424,11 @@ msgstr "重新命名選取的分支"
 msgid "Annotate the selected branch…"
 msgstr "重新命名選取的分支…"
 
+#. placeholder {0}: String(ordinal + 1)
 #. placeholder {0}: String(turn.ordinal + 1)
 #: src/features/compare-panel.ts:102
 #: src/features/compare-panel.ts:352
+#: src/features/snippet-panel.ts:145
 msgid "Answer {0}"
 msgstr "回答 {0}"
 
@@ -604,7 +648,7 @@ msgstr "分支"
 msgid "Branch point"
 msgstr "分支點"
 
-#: src/features/thread-rail.ts:305
+#: src/features/thread-rail.ts:311
 msgid "Branches"
 msgstr "分支"
 
@@ -678,6 +722,10 @@ msgstr "瀏覽器受支援"
 msgid "Browser unsupported"
 msgstr "瀏覽器不受支援"
 
+#: src/features/thread-rail.ts:320
+msgid "Budget"
+msgstr "預算"
+
 #: src/options.ts:68
 msgid "Budget warn threshold (%)"
 msgstr "預算警告閾值（%）"
@@ -726,6 +774,7 @@ msgstr "已快取的最近一次對話（{0} 輪）• 閱讀中"
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
+#: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
 #: src/options.ts:774
 #: src/options.ts:805
@@ -743,6 +792,10 @@ msgstr "擷取目前會話"
 #: src/features/intake-drop.ts:701
 msgid "Captured screenshot"
 msgstr "已擷取的螢幕截圖"
+
+#: src/features/budget-panel.ts:266
+msgid "Carry-over copied — paste it in the new thread."
+msgstr "已複製銜接內容 — 請貼上新會話。"
 
 #: src/options.ts:155
 #: src/options.ts:186
@@ -845,8 +898,10 @@ msgstr "再次點擊以永久刪除"
 msgid "Clipboard image could not be normalized"
 msgstr "無法正規化剪貼簿圖片"
 
+#: src/features/budget-panel.ts:268
 #: src/features/citations-panel.ts:236
 #: src/features/compare-panel.ts:671
+#: src/features/snippet-panel.ts:315
 msgid "Clipboard unavailable — select and copy instead."
 msgstr "剪貼簿不可用 — 請手動選取並複製。"
 
@@ -881,6 +936,10 @@ msgstr "關閉分支面板"
 msgid "Close compare panel"
 msgstr "關閉比較面板"
 
+#: src/features/budget-panel.ts:167
+msgid "Close context budget panel"
+msgstr "關閉上下文預算面板"
+
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "關閉嵌入模型管理器"
@@ -897,6 +956,10 @@ msgstr "關閉提示詞檢查"
 msgid "Close rewrite assist"
 msgstr "關閉改寫助理"
 
+#: src/features/snippet-panel.ts:194
+msgid "Close snippet panel"
+msgstr "關閉程式碼片段面板"
+
 #: src/features/citations-panel.ts:184
 msgid "Close sources panel"
 msgstr "關閉來源面板"
@@ -910,7 +973,13 @@ msgid "Close thread library panel"
 msgstr "關閉會話庫面板"
 
 #: src/features/compare-panel.ts:473
+#: src/features/snippet-panel.ts:147
+#: src/features/snippet-panel.ts:343
 msgid "code"
+msgstr "程式碼"
+
+#: src/features/snippet-panel.ts:209
+msgid "Code"
 msgstr "程式碼"
 
 #: src/features/code-toolbar/toolbar.ts:15
@@ -938,8 +1007,8 @@ msgstr "程式碼修復"
 msgid "Collapse"
 msgstr "摺疊"
 
-#: src/features/thread-rail.ts:312
-#: src/features/thread-rail.ts:647
+#: src/features/thread-rail.ts:336
+#: src/features/thread-rail.ts:712
 msgid "Collapse outline"
 msgstr "摺疊大綱"
 
@@ -948,7 +1017,7 @@ msgstr "摺疊大綱"
 msgid "Command palette"
 msgstr "命令面板"
 
-#: src/features/thread-rail.ts:296
+#: src/features/thread-rail.ts:302
 msgid "Compare"
 msgstr "比較"
 
@@ -1031,9 +1100,22 @@ msgstr "已連接：{name}（點擊切換）"
 msgid "Context"
 msgstr "上下文"
 
+#: src/features/budget-panel.ts:158
+#: src/features/budget-panel.ts:163
+msgid "Context budget"
+msgstr "上下文預算"
+
+#: src/features/budget-panel.ts:199
+msgid "Context budget opened"
+msgstr "已開啟上下文預算面板"
+
 #: src/options.ts:67
 msgid "Context token budget"
 msgstr "上下文 token 預算"
+
+#: src/features/budget-panel.ts:360
+msgid "Context window nearly full"
+msgstr "上下文視窗即將用滿"
 
 #: src/features/onboarding.ts:461
 msgid "Continue"
@@ -1095,7 +1177,8 @@ msgstr "已複製（語法未驗證，第 {errLine} 行）"
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
-#: src/features/thread-rail.ts:424
+#: src/features/snippet-panel.ts:405
+#: src/features/thread-rail.ts:452
 #: src/popup.ts:252
 #: src/popup.ts:577
 msgid "Copy"
@@ -1105,11 +1188,11 @@ msgstr "複製"
 msgid "Copy actions"
 msgstr "複製操作"
 
-#: src/features/thread-rail.ts:428
+#: src/features/thread-rail.ts:456
 msgid "Copy actions for this code block"
 msgstr "此程式碼區塊的複製操作"
 
-#: src/features/thread-rail.ts:428
+#: src/features/thread-rail.ts:456
 msgid "Copy actions for this turn"
 msgstr "此輪的複製操作"
 
@@ -1185,6 +1268,7 @@ msgid "Debug logging"
 msgstr "偵錯日誌"
 
 #: src/features/prompt-history-panel.ts:503
+#: src/features/snippet-panel.ts:442
 #: src/features/thread-library-panel.ts:639
 #: src/features/thread-library-panel.ts:743
 msgid "Delete"
@@ -1219,6 +1303,10 @@ msgstr "差異預覽：{0}"
 #: src/features/embeddings-manager-panel.ts:226
 msgid "Dimension {0} · hashed word and character features"
 msgstr "維度 {0} · 雜湊詞與字元特徵"
+
+#: src/features/budget-panel.ts:306
+msgid "Dismiss"
+msgstr "忽略"
 
 #: src/options.ts:828
 msgid "Doctor"
@@ -1281,6 +1369,15 @@ msgstr "拖放檔案、資料夾或圖片即可附加"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "拖放計畫：附加 {acceptedCount} 項，跳過 {0} 項 · {tokens} / {budget} token"
 
+#: src/features/code-repair.ts:1763
+msgid "Duplicate snippet — already stored"
+msgstr "重複程式碼片段 — 已存在"
+
+#. placeholder {0}: String(existingId)
+#: src/features/snippet-panel.ts:270
+msgid "Duplicate snippet — already stored ({0})"
+msgstr "重複程式碼片段 — 已存在（{0}）"
+
 #: src/features/multi-file.ts:216
 msgid "Duplicate target"
 msgstr "重複目標"
@@ -1306,6 +1403,18 @@ msgstr "空資料夾或無匹配檔案。"
 msgid "Engine"
 msgstr "引擎"
 
+#: src/features/budget-panel.ts:371
+msgid "estimated, never measured"
+msgstr "僅為估算，並非實測"
+
+#: src/features/budget-panel.ts:193
+msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
+msgstr "估算基於裝置端的 M42 token 計數器（p95 校準誤差 ±20%）。任何資料都不會離開裝置。"
+
+#: src/features/budget-panel.ts:193
+#~ msgid "Estimates ride the on-device M42 token counter (±20% p95 calibration). Nothing leaves the device."
+#~ msgstr "估算基於裝置端的 M42 token 計數器（p95 校準誤差 ±20%）。任何資料都不會離開裝置。"
+
 #: src/features/onboarding.ts:253
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "每個操作都在你需要的那一毫秒之前保持隱形，絕不打擾。"
@@ -1313,6 +1422,10 @@ msgstr "引擎"
 #: src/options.ts:758
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一項可調行為，一鍵即可還原預設。"
+
+#: src/features/snippet-panel.ts:378
+msgid "expansion is all-or-nothing."
+msgstr "展開是全有或全無。"
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
@@ -1343,6 +1456,7 @@ msgstr "匯出會掃描金鑰，發現的內容將被遮蔽"
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "匯出會掃描金鑰，發現的內容將被報告"
 
+#: src/features/snippet-panel.ts:226
 #: src/features/thread-library-panel.ts:338
 msgid "Export JSON"
 msgstr "匯出 JSON"
@@ -1369,7 +1483,7 @@ msgid "Export thread"
 msgstr "匯出對話"
 
 #: src/features/palette/view.ts:86
-#: src/features/thread-rail.ts:274
+#: src/features/thread-rail.ts:280
 msgid "Export…"
 msgstr "匯出…"
 
@@ -1555,6 +1669,10 @@ msgstr "產生高價值的單元測試和整合測試，涵蓋正常路徑、邊
 msgid "Go to the parent folder"
 msgstr "返回上層資料夾"
 
+#: src/features/budget-panel.ts:363
+msgid "Half the assumed context window used"
+msgstr "已用假定上下文視窗的一半"
+
 #: src/features/prompt-history-panel.ts:455
 msgid "Hide diff"
 msgstr "收合差異"
@@ -1606,14 +1724,27 @@ msgstr "匯入"
 msgid "Import failed"
 msgstr "匯入失敗"
 
+#: src/features/snippet-panel.ts:229
+msgid "Import JSON"
+msgstr "匯入 JSON"
+
 #: src/features/thread-library-panel.ts:795
 msgid "Import refused"
 msgstr "匯入被拒絕"
+
+#: src/features/snippet-panel.ts:508
+msgid "Import refused — unknown or corrupt bundle."
+msgstr "匯入被拒絕 — 未知或損壞的套件。"
 
 #: src/options.ts:766
 #: src/options.ts:773
 msgid "Import settings"
 msgstr "匯入設定"
+
+#. placeholder {0}: String(res.value.added)
+#: src/features/snippet-panel.ts:514
+msgid "Imported {0} snippet(s)"
+msgstr "已匯入 {0} 個程式碼片段"
 
 #. placeholder {0}: String(res.value.added)
 #: src/features/thread-library-panel.ts:803
@@ -1643,6 +1774,14 @@ msgstr "注入暫存區與未暫存的儲存庫變更"
 #: src/options.ts:39
 msgid "Input"
 msgstr "輸入"
+
+#: src/features/snippet-panel.ts:404
+msgid "Insert"
+msgstr "插入"
+
+#: src/features/snippet-panel.ts:367
+msgid "Insert expanded"
+msgstr "插入展開版"
 
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
@@ -1815,6 +1954,10 @@ msgstr "本機資料夾已連接"
 msgid "Local Folder Connected"
 msgstr "已連接本機資料夾"
 
+#: src/features/budget-panel.ts:362
+msgid "Long thread — the model may drop earlier details"
+msgstr "會話較長 — 模型可能遺失較早的細節"
+
 #: src/options.ts:850
 msgid "Manage AI models"
 msgstr "管理 AI 模型"
@@ -1851,6 +1994,11 @@ msgstr "合併版本（磁碟上的編輯 + 此程式碼區塊）："
 #: src/features/prompt-lint-card.ts:194
 msgid "Missing context"
 msgstr "缺少上下文"
+
+#. placeholder {0}: String(res.missing.join(', '))
+#: src/features/snippet-panel.ts:376
+msgid "Missing variables: {0}"
+msgstr "缺少變數：{0}"
 
 #: src/features/ai-manager-panel.ts:305
 msgid "Model ready"
@@ -1918,6 +2066,15 @@ msgstr "儲存時新增資料夾"
 msgid "New profile name"
 msgstr "新設定檔名稱"
 
+#. placeholder {0}: String(snippet.title)
+#: src/features/snippet-panel.ts:416
+msgid "New tag for {0}"
+msgstr "為 {0} 新增標籤"
+
+#: src/features/budget-panel.ts:304
+msgid "New thread with carry-over"
+msgstr "帶銜接內容的新會話"
+
 #: src/options.ts:62
 msgid "Next code block"
 msgstr "下一個程式碼區塊"
@@ -1942,18 +2099,26 @@ msgstr "此會話中尚未找到引用來源。"
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "未發現清晰度問題——無需改寫。"
 
+#: src/features/budget-panel.ts:440
+msgid "No composer found — nothing is attached."
+msgstr "找不到輸入框 — 沒有附件。"
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "未找到約束——請補充語言、版本或不可更改的內容。"
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:594
-#: src/features/thread-rail.ts:606
+#: src/features/thread-rail.ts:659
+#: src/features/thread-rail.ts:671
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
 msgstr "未找到對話輪次"
+
+#: src/features/budget-panel.ts:349
+msgid "No conversation turns yet — the meter fills as the thread grows."
+msgstr "還沒有會話輪次 — 計量器會隨會話增長而填充。"
 
 #: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
@@ -1975,7 +2140,7 @@ msgstr "此處未找到 Git 儲存庫"
 msgid "No local folder connected"
 msgstr "未連接本機資料夾"
 
-#: src/features/thread-rail.ts:449
+#: src/features/thread-rail.ts:493
 msgid "No matches"
 msgstr "無符合項目"
 
@@ -2022,6 +2187,14 @@ msgstr "無設定檔"
 #: src/features/palette/view.ts:288
 msgid "No secrets detected"
 msgstr "未偵測到密鑰"
+
+#: src/features/snippet-panel.ts:333
+msgid "No snippet matches this search."
+msgstr "沒有符合此搜尋的程式碼片段。"
+
+#: src/features/snippet-panel.ts:332
+msgid "No snippets yet — save one from the code toolbar or below."
+msgstr "還沒有程式碼片段 — 請從程式碼工具列或下方儲存。"
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -2073,6 +2246,10 @@ msgstr "還沒有可比較的內容 — 請選取兩個回答或會話。"
 #: src/features/compare-panel.ts:678
 msgid "Nothing to compare yet."
 msgstr "還沒有可比較的內容。"
+
+#: src/features/budget-panel.ts:253
+msgid "Nothing to summarize yet — the thread is empty."
+msgstr "還沒有可摘要的內容 — 會話為空。"
 
 #: src/options.ts:64
 msgid "Notification history"
@@ -2135,6 +2312,10 @@ msgstr "開啟本機資料夾"
 #: src/features/thread-library-panel.ts:739
 msgid "Open source page"
 msgstr "開啟來源頁面"
+
+#: src/features/budget-panel.ts:297
+msgid "Open the attachment manager to remove large attachments."
+msgstr "請開啟附件管理員以移除大附件。"
 
 #: src/features/onboarding.ts:451
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
@@ -2270,6 +2451,10 @@ msgstr "補丁塊已就緒，可檢查"
 msgid "Patched {0}"
 msgstr "已修補 {0}"
 
+#: src/features/budget-panel.ts:190
+msgid "Per-turn cost"
+msgstr "每輪成本"
+
 #: src/features/citations-panel.ts:335
 msgid "Permission or network unavailable — no check performed."
 msgstr "權限或網路不可用 — 未執行檢查。"
@@ -2385,6 +2570,10 @@ msgstr "設定檔已刪除"
 msgid "Profiles & per-site settings"
 msgstr "設定檔與按網站設定"
 
+#: src/features/snippet-panel.ts:343
+msgid "prompt"
+msgstr "提示"
+
 #: src/features/prompt-history-panel.ts:446
 msgid "Prompt copied — paste, edit and send to re-run it."
 msgstr "提示詞已複製 — 貼上、修改後傳送即可重新執行。"
@@ -2427,6 +2616,10 @@ msgstr "提示詞檢查通過——草稿已更新。"
 msgid "Prompt lint: "
 msgstr "提示詞檢查："
 
+#: src/features/snippet-panel.ts:210
+msgid "Prompts"
+msgstr "提示"
+
 #: src/features/branch-panel.ts:345
 msgid "Prune"
 msgstr "剪枝"
@@ -2446,6 +2639,18 @@ msgstr "已隔離 — 選取以審查"
 #: src/features/skill-review.ts:196
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "已隔離 — 在你審查之前，此技能不會注入到提示詞中。"
+
+#. placeholder {0}: String(warning.range.lo)
+#. placeholder {1}: String(warning.range.hi)
+#: src/features/budget-panel.ts:369
+msgid "range {0}–{1}"
+msgstr "範圍 {0}–{1}"
+
+#. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
+#. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
+#: src/features/budget-panel.ts:341
+msgid "range {0}–{1} tokens (assumed window)"
+msgstr "範圍 {0}–{1} 個 token（假定視窗）"
 
 #: src/features/embeddings-manager-panel.ts:265
 msgid "Re-embed"
@@ -2575,6 +2780,10 @@ msgstr "移除錯誤"
 #: src/features/palette/effects.ts:81
 msgid "Remove failed: {errMsg}"
 msgstr "移除失敗：{errMsg}"
+
+#: src/features/budget-panel.ts:305
+msgid "Remove large attachments"
+msgstr "移除大附件"
 
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
@@ -2761,9 +2970,18 @@ msgstr "程式碼儲存為檔案"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "儲存被工作區原則拒絕：{0}"
 
+#: src/features/code-toolbar/toolbar.ts:22
+#: src/features/snippet-panel.ts:463
+msgid "Save snippet"
+msgstr "儲存程式碼片段"
+
 #: src/options.ts:871
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "把目前設定保存為命名設定檔，切換設定檔，並固定到某個網站。"
+
+#: src/features/snippet-panel.ts:452
+msgid "Save this thread's code blocks"
+msgstr "儲存本會話的程式碼塊"
 
 #: src/features/code-save.ts:156
 #: src/features/onboarding.ts:393
@@ -2851,7 +3069,11 @@ msgstr "搜尋提示詞…"
 msgid "Search settings"
 msgstr "搜尋設定"
 
-#: src/features/thread-rail.ts:281
+#: src/features/snippet-panel.ts:203
+msgid "Search snippets"
+msgstr "搜尋程式碼片段"
+
+#: src/features/thread-rail.ts:287
 msgid "Search the thread outline"
 msgstr "搜尋對話大綱"
 
@@ -2934,8 +3156,8 @@ msgstr "快速鍵速查表"
 msgid "Shortcuts"
 msgstr "快速鍵"
 
-#: src/features/thread-rail.ts:267
-#: src/features/thread-rail.ts:647
+#: src/features/thread-rail.ts:273
+#: src/features/thread-rail.ts:712
 msgid "Show outline"
 msgstr "顯示大綱"
 
@@ -3030,7 +3252,7 @@ msgstr "技能"
 msgid "Skip"
 msgstr "跳過"
 
-#: src/features/thread-rail.ts:258
+#: src/features/thread-rail.ts:264
 msgid "Skip turn navigation"
 msgstr "跳過回合導航"
 
@@ -3048,13 +3270,54 @@ msgstr "智慧貼上附件"
 msgid "Smart paste confidence (%)"
 msgstr "智慧貼上信心度（%）"
 
+#: src/features/snippet-panel.ts:313
+msgid "Snippet copied — no composer found."
+msgstr "已複製程式碼片段 — 找不到輸入框。"
+
+#: src/features/snippet-panel.ts:408
+msgid "Snippet copied verbatim."
+msgstr "已按原樣複製程式碼片段。"
+
+#: src/features/snippet-panel.ts:206
+msgid "Snippet kind filter"
+msgstr "程式碼片段類型篩選"
+
+#: src/features/snippet-panel.ts:185
+#: src/features/snippet-panel.ts:190
+msgid "Snippet library"
+msgstr "程式碼片段庫"
+
+#: src/features/snippet-panel.ts:243
+msgid "Snippet library opened"
+msgstr "已開啟程式碼片段庫"
+
+#: src/features/code-repair.ts:1759
+msgid "Snippet save failed"
+msgstr "程式碼片段儲存失敗"
+
+#: src/features/snippet-panel.ts:290
+msgid "Snippet save refused — check the size caps."
+msgstr "儲存被拒絕 — 請檢查大小上限。"
+
+#: src/features/code-repair.ts:1766
+msgid "Snippet saved to the library"
+msgstr "程式碼片段已儲存到庫中"
+
+#: src/features/snippet-panel.ts:297
+msgid "Snippet saved to the library."
+msgstr "程式碼片段已儲存到庫中。"
+
+#: src/features/thread-rail.ts:329
+msgid "Snippets"
+msgstr "片段"
+
 #: src/features/palette/view-rows.ts:325
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
 #: src/features/citations-panel.ts:175
 #: src/features/citations-panel.ts:180
-#: src/features/thread-rail.ts:287
+#: src/features/thread-rail.ts:293
 msgid "Sources"
 msgstr "來源"
 
@@ -3104,9 +3367,17 @@ msgstr "儲存使用量正常"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "已使用 {0} MB / 共 {1} MB"
 
+#: src/features/snippet-panel.ts:237
+msgid "Stored sealed on this device only."
+msgstr "僅在本機加密儲存。"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "建議改寫的差異"
+
+#: src/features/budget-panel.ts:303
+msgid "Summarize"
+msgstr "摘要"
 
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
@@ -3131,6 +3402,14 @@ msgstr "基於堆疊追蹤、日誌和程式碼進行系統性根因診斷，拒
 #: src/features/thread-library-panel.ts:620
 msgid "Tag"
 msgstr "加標籤"
+
+#: src/features/snippet-panel.ts:415
+msgid "tag name"
+msgstr "標籤名"
+
+#: src/features/snippet-panel.ts:412
+msgid "Tag…"
+msgstr "標籤…"
 
 #: src/features/branch-panel.ts:358
 msgid "The branch tree needs the thread library — enable it in settings first."
@@ -3199,7 +3478,7 @@ msgstr "會話庫無法使用"
 msgid "Thread library opened"
 msgstr "會話庫已開啟"
 
-#: src/features/thread-rail.ts:320
+#: src/features/thread-rail.ts:344
 msgid "Thread outline"
 msgstr "對話大綱"
 
@@ -3260,6 +3539,18 @@ msgstr "在下方沙盒試試看 — 呼叫真實的內建技能即可完成此�
 #: src/features/export-dialog.ts:217
 msgid "Turn {0}"
 msgstr "第 {0} 輪"
+
+#. placeholder {0}: String(turn.ordinal + 1)
+#. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
+#: src/features/budget-panel.ts:396
+msgid "Turn {0}: ~ {1} tokens"
+msgstr "第 {0} 輪：≈ {1} 個 token"
+
+#. placeholder {0}: String(turn.ordinal + 1)
+#. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
+#: src/features/budget-panel.ts:388
+#~ msgid "Turn {0}: ≈ {1} tokens"
+#~ msgstr "第 {0} 輪：≈ {1} 個 token"
 
 #: src/features/onboarding.ts:188
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
@@ -3391,6 +3682,15 @@ msgstr "請將瀏覽器更新至最新版本後重新執行檢查"
 #: src/features/prompt-history-panel.ts:417
 msgid "used {0} times"
 msgstr "已使用 {0} 次"
+
+#. placeholder {0}: String(name)
+#: src/features/snippet-panel.ts:361
+msgid "Value for {0}"
+msgstr "{0} 的值"
+
+#: src/features/snippet-panel.ts:355
+msgid "Variables:"
+msgstr "變數："
 
 #: src/features/embeddings-manager-panel.ts:150
 msgid "Vector store"
