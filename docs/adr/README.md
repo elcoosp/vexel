@@ -36,6 +36,8 @@
 | [0043](0043-citations-panel.md) | Citations panel: extraction stays pure, fetching rides one on-demand internal channel (M121) | Accepted |
 | [0044](0044-compare-answers.md) | Compare answers: normalized-paragraph alignment over one bounded LCS, sides from the M60/M108 seams, zero new transport (M122) | Accepted |
 | [0045](0045-branch-tree.md) | Branch tree: derived from library captures, metadata rides the M108 fields, one background route (M123) | Accepted |
+| [0046](0046-context-budget.md) | Context budget: a labeled estimate over the M42 estimator, no storage, one assumed-window knob (M124) | Accepted |
+| [0047](0047-snippet-library.md) | Snippet library: one sealed envelope, `/snippet` rides the skills rows, all-or-nothing variables (M127) | Accepted |
 
 ## How to add an ADR
 
