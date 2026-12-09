@@ -1063,6 +1063,115 @@ export const CATALOG = {
     timeoutMs: 8000,
     idempotent: true,
   },
+  'snippets.query': {
+    // M127 (milestones/M127.md): "Save code blocks and prompt fragments
+    // into a tagged library and insert them via `/snippet` with variables."
+    // The full rows ride the wire (content included — the palette's
+    // /snippet rows insert the stored bytes verbatim and the panel previews
+    // and expands them; the store caps keep the payload bounded: 200
+    // entries x 64 kB). Gated on the features.snippets kill switch like
+    // every snippets.* route; the ranked search runs client-side over this
+    // list (searchSnippets, p95 < 30 ms measured by the bench).
+    type: 'SNIPPETS_QUERY',
+    request: s.object({}),
+    response: s.object({
+      snippets: s.array(
+        s.object({
+          id: s.string().max(64),
+          title: s.string().max(120),
+          content: s.string().max(65536),
+          kind: s.union(s.literal('code'), s.literal('prompt')),
+          language: s.union(s.string().max(40), s.literal(null)),
+          tags: s.array(s.string().max(24)),
+          autoTags: s.array(s.string().max(24)),
+          sourceUrl: s.union(s.string().max(2048), s.literal(null)),
+          createdAt: s.number(),
+          updatedAt: s.number(),
+          contentHash: s.string().max(24),
+          usageCount: s.number(),
+          lastUsedAt: s.union(s.number(), s.literal(null)),
+        })
+      ),
+    }),
+    maxBytes: 16 * 1024 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'snippets.save': {
+    // M127: "Save from toolbar/thread" — the content arrives from the code
+    // toolbar's save action or the panel's save flow; the background
+    // re-checks the kill switch, hashes and dedupes through the pure table
+    // (an identical hash answers duplicateOf — "Duplicates flagged.") and
+    // re-seals. `force` saves past the verdict on an explicit confirm.
+    type: 'SNIPPETS_SAVE',
+    request: s.object({
+      content: s.string().min(1).max(65536),
+      kind: s.union(s.literal('code'), s.literal('prompt')),
+      language: s.optional(s.union(s.string().max(40), s.literal(null))),
+      title: s.optional(s.string().max(120)),
+      tags: s.optional(s.array(s.string().max(24))),
+      sourceUrl: s.optional(s.union(s.string().max(2048), s.literal(null))),
+      force: s.optional(s.boolean()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      id: s.optional(s.string().max(64)),
+      title: s.optional(s.string().max(120)),
+      duplicateOf: s.optional(s.string().max(64)),
+    }),
+    maxBytes: 128 * 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
+  'snippets.act': {
+    // M127: the panel's and the palette insert's mutations — rename, tag,
+    // untag, delete, and `use` (the insert recency ledger the search
+    // ranking consumes).
+    type: 'SNIPPETS_ACT',
+    request: s.object({
+      id: s.string().min(1).max(64),
+      action: s.union(
+        s.union(s.literal('rename'), s.literal('tag'), s.literal('untag')),
+        s.union(s.literal('delete'), s.literal('use'))
+      ),
+      value: s.optional(s.string().max(120)),
+    }),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
+  'snippets.export': {
+    // M127: "Sync via export/import" — the whole store as the versioned
+    // vexel.snippets/v1 bundle (the fail-closed parse side lives in the
+    // panel and in any importer).
+    type: 'SNIPPETS_EXPORT',
+    request: s.object({}),
+    response: s.object({
+      payload: s.string(),
+      filename: s.string(),
+    }),
+    maxBytes: 16 * 1024 * 1024,
+    timeoutMs: 30000,
+    idempotent: true,
+  },
+  'snippets.import': {
+    // M127: import from a vexel.snippets/v1 bundle — parsed fail-closed,
+    // deduped by content hash, then sealed.
+    type: 'SNIPPETS_IMPORT',
+    request: s.object({
+      payload: s.string().min(1),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      reason: s.optional(s.string()),
+      added: s.number(),
+      duplicates: s.number(),
+    }),
+    maxBytes: 16 * 1024 * 1024,
+    timeoutMs: 30000,
+    idempotent: false,
+  },
   'embeddings.reembed': {
     // M106 acceptance: "Model upgrade triggers background re-embed with
     // progress." The background re-checks BOTH opt-ins (embeddings.enabled
