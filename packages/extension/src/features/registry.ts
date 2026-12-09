@@ -136,6 +136,28 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       lazyChunk(ctx, import('./prompt-rewrite-panel.ts'), (m) => m.initPromptRewrite(ctx)),
   },
   {
+    // M131: the opt-in voice dictation — the Alt+Shift+D card over the
+    // composer (the page-world relay is the only engine bridge; the pure
+    // plan table refuses cloud engines until both gates move). The kill
+    // switch IS the opt-in (`voice.enabled`, default off): a disabled
+    // dictation disposes the shortcut live and never injects the relay.
+    when: aiModeOnly,
+    id: 'voice-dictation',
+    killSwitchPath: 'voice.enabled',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./voice-dictation-panel.ts'), (m) => m.initVoiceDictation(ctx)),
+  },
+  {
+    // M132: the read-aloud card — text-to-speech for answers with the
+    // code-aware verbalizer and the block-wise keyboard walk (Alt+Shift+A).
+    // The M6 kill switch `features.readAloud` is default ON: the card never
+    // speaks without an explicit action, exactly like the citations panel.
+    when: aiModeOnly,
+    id: 'read-aloud',
+    killSwitchPath: 'features.readAloud',
+    init: (ctx) => lazyChunk(ctx, import('./read-aloud-panel.ts'), (m) => m.initReadAloud(ctx)),
+  },
+  {
     // M114: the pre-send prompt linter — send-time interception through the
     // M94 capture seam (adapter submit affordances), per-rule modes over the
     // `lint.*` settings (warn default, block only when configured) and the
