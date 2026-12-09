@@ -64,6 +64,12 @@ export const STORAGE_KEYS = {
   // DERIVED user content, so they follow the same at-rest discipline as the
   // threads they summarize (int8-quantized, 512 B per thread).
   embeddings: 'vexel:embeddings:v1',
+  // M113: the rewrite assist's accept/reject feedback ledger — ONE sealed
+  // envelope ({iv, ct}, AES-GCM through the offscreen vault). FINDING CODES
+  // only (missing-goal / missing-constraints / missing-output + accepted +
+  // a timestamp), never prompt text: the ledger tunes which clarity checks
+  // stay suggested.
+  rewriteFeedback: 'vexel:rewrite-feedback:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -91,6 +97,10 @@ export const NAMESPACE_BUDGETS = {
   // 256 KB of vectors; the budget refuses pathological stores — the vectors
   // are rebuildable, but they are derived user content, not a cache).
   embeddings: 4 * 1024 * 1024,
+  // M113: the sealed rewrite-feedback ledger (≤ 200 entries of finding
+  // codes + booleans — a few KB at the cap; the budget refuses pathological
+  // stores; the ledger is the accept/reject tuning signal, never content).
+  rewriteFeedback: 16 * 1024,
   session: 128 * 1024,
 } as const
 
@@ -368,6 +378,33 @@ export const EMBEDDINGS_STORE_DEF: StoreDef<EmbeddingsEnvelopeV1> = {
   maxBytes: NAMESPACE_BUDGETS.embeddings,
 }
 
+/** M113: the at-rest shape — ONE sealed envelope, no plaintext at rest. */
+export interface RewriteFeedbackEnvelopeV1 {
+  enc: { iv: string; ct: string }
+  updatedAt: number
+}
+
+const isRewriteFeedbackEnvelope = (raw: unknown): raw is RewriteFeedbackEnvelopeV1 =>
+  isRecord(raw) &&
+  isRecord(raw.enc) &&
+  typeof raw.enc.iv === 'string' &&
+  typeof raw.enc.ct === 'string' &&
+  typeof raw.updatedAt === 'number'
+
+export const REWRITE_FEEDBACK_STORE_DEF: StoreDef<RewriteFeedbackEnvelopeV1> = {
+  key: STORAGE_KEYS.rewriteFeedback,
+  version: 1,
+  validate: isRewriteFeedbackEnvelope,
+  // An absent envelope is the store's empty state (iv/ct '' = no feedback
+  // yet); a raw non-envelope value can only be corruption and is dropped —
+  // the plaintext-ledger shape was never stored at any version (the
+  // M20/M94/M108 sealed-envelope discipline). The ledger carries finding
+  // CODES only — never prompt text.
+  migrations: { 0: () => ({ enc: { iv: '', ct: '' }, updatedAt: 0 }) },
+  fallback: { enc: { iv: '', ct: '' }, updatedAt: 0 },
+  maxBytes: NAMESPACE_BUDGETS.rewriteFeedback,
+}
+
 export const SESSION_STORE_DEF: StoreDef<Record<string, unknown>> = {
   key: STORAGE_KEYS.session,
   version: 1,
@@ -474,6 +511,10 @@ export interface VexelStores {
   embeddings: {
     vectors: VersionedStore<EmbeddingsEnvelopeV1>
   }
+  /** `local` area — the M113 rewrite feedback ledger (sealed envelope at rest). */
+  rewrite: {
+    feedback: VersionedStore<RewriteFeedbackEnvelopeV1>
+  }
   /** `local` area — the M105 AI model manager's metadata records. */
   ai: {
     models: VersionedStore<Record<string, AiModelRecordV1>>
@@ -546,6 +587,10 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     embeddings: {
       /** M106: the local embedding vectors (sealed envelope at rest). */
       vectors: defineStore(EMBEDDINGS_STORE_DEF, { area: local, ...ports }),
+    },
+    rewrite: {
+      /** M113: the rewrite accept/reject feedback ledger (sealed envelope). */
+      feedback: defineStore(REWRITE_FEEDBACK_STORE_DEF, { area: local, ...ports }),
     },
     ai: {
       /** M105: the AI model manager's metadata records. */
