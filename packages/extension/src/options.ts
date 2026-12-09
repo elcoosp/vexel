@@ -41,6 +41,8 @@ const sectionLabels: Record<string, () => string> = {
   context: () => t`Context`,
   repair: () => t`Repair`,
   virtualization: () => t`Virtualization`,
+  voice: () => t`Voice dictation`,
+  audio: () => t`Read aloud`,
   privacy: () => t`Privacy`,
   features: () => t`Features`,
   bridge: () => t`Bridge`,
@@ -70,6 +72,21 @@ const fieldLabels: Record<string, () => string> = {
   'repair.enabled': () => t`Code repair`,
   'repair.autoFormat': () => t`Auto-format repaired code`,
   'repair.scanIntervalMs': () => t`Repair scan interval (ms)`,
+  // M131: the dictation section (opt-in + disclosure posture).
+  'voice.enabled': () => t`Voice dictation`,
+  'voice.mode': () => t`Dictation mode`,
+  'voice.lang': () => t`Dictation language`,
+  'voice.localOnly': () => t`Local engines only`,
+  'voice.cloudAllowed': () => t`Allow cloud speech engines`,
+  'shortcuts.voiceDictate': () => t`Voice dictation`,
+  // M132: the read-aloud section + trigger.
+  'audio.rate': () => t`Speech rate`,
+  'audio.pauseMs': () => t`Pause between blocks (ms)`,
+  'audio.codeMode': () => t`Code reading`,
+  'audio.localVoicesOnly': () => t`On-device voices only`,
+  'audio.voice': () => t`Preferred voice`,
+  'features.readAloud': () => t`Read aloud card`,
+  'shortcuts.readAloud': () => t`Read aloud`,
   'virtualization.enabled': () => t`Virtualize long threads`,
   'virtualization.keepRecentTurns': () => t`Turns to keep rendered`,
   'privacy.threadCacheOptIn': () => t`Cache answers on this device`,
@@ -208,7 +225,7 @@ function buildControl(field: SettingsField, value: unknown): HTMLElement {
     input.value = String(value ?? '')
     input.addEventListener('change', () => {
       const parsed = Number(input.value)
-      if (!Number.isInteger(parsed)) {
+      if (field.float === true ? !Number.isFinite(parsed) : !Number.isInteger(parsed)) {
         input.value = String(getPath(field.path))
         return
       }
