@@ -99,6 +99,10 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `piiRestore.exportMode` | enum: keep-placeholders \| restore-values | `"keep-placeholders"` | What copy and export carry for redacted content (M116): keep-placeholders sends the redacted form, restore-values re-substitutes the original values. | 0.4.0 | experimental |
 | `piiRestore.ttlDays` | number 1–30 | `7` | Days the sealed per-thread placeholder map stays restorable (M116). After the TTL the map is dropped and answers keep their placeholders only. | 0.4.0 | experimental |
 
+## budget
+
+| `budget.assumedContextTokens` | number 8192–10000000 | `128000` | The assumed context window in tokens the budget meter measures against (M124). Raise it to match your model; the meter bands at 50/70/90% of this window and explains the +/-20% calibration uncertainty on every card. | 0.4.0 | experimental |
+
 ## features
 
 | `features.paste` | boolean | `true` | Kill switch: intercept oversized pastes and offer them as .txt attachments. | 0.4.0 | stable |
@@ -112,6 +116,8 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `features.citations` | boolean | `true` | Kill switch: the citations and sources panel (M121) — the thread rail's Sources button collects the answer citations into domain groups with Markdown/BibTeX export; reader view and link checks fetch only on an explicit click with a per-origin permission. | 0.4.0 | experimental |
 | `features.compare` | boolean | `true` | Kill switch: the compare-answers panel (M122) — the thread rail's Compare button pairs two answers (this thread's turns or two library threads) with semantic paragraph alignment, per-hunk code diffs, unique-point badges and a Markdown export; local by construction, nothing is stored. | 0.4.0 | experimental |
 | `features.branches` | boolean | `true` | Kill switch: the conversation branch tree panel (M123) — the thread rail's Branches button renders the library captures' fork structure as an ARIA tree with jump/favorite/prune/annotate actions; the tree is a pure projection of the library, no extra storage. | 0.4.0 | experimental |
+| `features.budget` | boolean | `true` | Kill switch: the context-budget meter (M124) — the thread rail's Budget button plus the per-turn cost bars; the estimate rides the M42 calibrated token counter and every number is shown as a labeled range, never a promise. | 0.4.0 | experimental |
+| `features.snippets` | boolean | `true` | Kill switch: the snippet library (M127) — save code blocks and prompt fragments from the code toolbar or the panel, search and insert them via the palette's /snippet rows with {{variable}} expansion; every write is an explicit save, sealed at rest. | 0.4.0 | experimental |
 
 ## bridge
 
