@@ -136,6 +136,18 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       lazyChunk(ctx, import('./prompt-rewrite-panel.ts'), (m) => m.initPromptRewrite(ctx)),
   },
   {
+    // M114: the pre-send prompt linter — send-time interception through the
+    // M94 capture seam (adapter submit affordances), per-rule modes over the
+    // `lint.*` settings (warn default, block only when configured) and the
+    // findings card with one-click atomic+undoable fixes. The composer must
+    // exist, so AI-Mode only. The kill switch is `lint.enabled` (default on
+    // — the linter is non-blocking by construction).
+    when: aiModeOnly,
+    id: 'prompt-lint',
+    killSwitchPath: 'lint.enabled',
+    init: (ctx) => lazyChunk(ctx, import('./prompt-lint-card.ts'), (m) => m.initPromptLint(ctx)),
+  },
+  {
     // M48: rich intake — drop zone with type routing, folder drops through
     // the M43 planner, clipboard image normalization and the region
     // screenshot. The composer must exist, so AI-Mode only.
