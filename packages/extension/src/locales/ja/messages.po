@@ -273,7 +273,7 @@ msgstr "✓ スキル「{0}」を信頼して有効化しました"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ スキル「{removedName}」を削除しました！"
 
-#: src/features/prompt-lint-card.ts:174
+#: src/features/prompt-lint-card.ts:176
 msgid "A credential-shaped value is about to leave the machine."
 msgstr "資格情報の形式を持つ値が端末から送信されようとしています。"
 
@@ -289,7 +289,7 @@ msgstr "現在のプロファイル"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "先にファイル拡張子を追加してください（例: .{suggestedExt}）"
 
-#: src/features/prompt-lint-card.ts:183
+#: src/features/prompt-lint-card.ts:186
 msgid "Add structure"
 msgstr "構成を追加"
 
@@ -696,10 +696,18 @@ msgstr "変更"
 msgid "Check for updates"
 msgstr "更新を確認"
 
+#: src/features/citations-panel.ts:328
+msgid "Check link"
+msgstr "リンクを確認"
+
 #: src/features/code-repair.ts:592
 #: src/features/code-repair.ts:594
 msgid "Check syntax"
 msgstr "構文を確認"
+
+#: src/features/citations-panel.ts:329
+msgid "Checking…"
+msgstr "確認中…"
 
 #: src/features/attachment-panel.ts:330
 msgid "chip"
@@ -713,7 +721,7 @@ msgstr "ターン・形式・内容を選択してください。ファイルは
 msgid "Citations"
 msgstr "引用"
 
-#: src/features/thread-tools.ts:318
+#: src/features/thread-tools.ts:319
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "整形済みスレッドをクリップボードにコピーしました（{kb} KB）"
 
@@ -774,12 +782,16 @@ msgstr "もう一度クリックすると完全に削除します"
 msgid "Clipboard image could not be normalized"
 msgstr "クリップボードの画像を正規化できませんでした"
 
+#: src/features/citations-panel.ts:233
+msgid "Clipboard unavailable — select and copy instead."
+msgstr "クリップボードを利用できません — 選択して手動でコピーしてください。"
+
 #: src/features/prompt-history-panel.ts:449
 msgid "Clipboard unavailable."
 msgstr "クリップボードを利用できません。"
 
 #: src/features/copy-actions.ts:120
-#: src/features/thread-tools.ts:321
+#: src/features/thread-tools.ts:322
 msgid "Clipboard write blocked"
 msgstr "クリップボードへの書き込みがブロックされました"
 
@@ -805,13 +817,17 @@ msgstr "埋め込みモデルマネージャーを閉じる"
 msgid "Close prompt history panel"
 msgstr "プロンプト履歴パネルを閉じる"
 
-#: src/features/prompt-lint-card.ts:226
+#: src/features/prompt-lint-card.ts:229
 msgid "Close prompt lint"
 msgstr "プロンプト検査を閉じる"
 
 #: src/features/prompt-rewrite-panel.ts:130
 msgid "Close rewrite assist"
 msgstr "リライトアシストを閉じる"
+
+#: src/features/citations-panel.ts:181
+msgid "Close sources panel"
+msgstr "ソースパネルを閉じる"
 
 #: src/features/cheat-sheet.ts:36
 msgid "Close the palette"
@@ -841,8 +857,8 @@ msgstr "コード修復"
 msgid "Collapse"
 msgstr "折りたたむ"
 
-#: src/features/thread-rail.ts:285
-#: src/features/thread-rail.ts:620
+#: src/features/thread-rail.ts:294
+#: src/features/thread-rail.ts:629
 msgid "Collapse outline"
 msgstr "アウトラインを折りたたむ"
 
@@ -918,7 +934,7 @@ msgid "Continue"
 msgstr "次へ"
 
 #: src/features/export-dialog.ts:367
-#: src/features/thread-tools.ts:361
+#: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "会話をエクスポートしました（{kb} KB）"
 
@@ -960,7 +976,7 @@ msgstr "未検証の構文のままコピーしました（{errLine}行目）"
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
-#: src/features/thread-rail.ts:397
+#: src/features/thread-rail.ts:406
 #: src/popup.ts:252
 #: src/popup.ts:577
 msgid "Copy"
@@ -970,11 +986,11 @@ msgstr "コピー"
 msgid "Copy actions"
 msgstr "コピー操作"
 
-#: src/features/thread-rail.ts:401
+#: src/features/thread-rail.ts:410
 msgid "Copy actions for this code block"
 msgstr "このコードブロックのコピー操作"
 
-#: src/features/thread-rail.ts:401
+#: src/features/thread-rail.ts:410
 msgid "Copy actions for this turn"
 msgstr "このターンのコピー操作"
 
@@ -989,6 +1005,10 @@ msgstr "コンテキストとしてコピー"
 #: src/features/code-toolbar/toolbar.ts:17
 msgid "Copy as Markdown"
 msgstr "Markdown としてコピー"
+
+#: src/features/citations-panel.ts:242
+msgid "Copy BibTeX"
+msgstr "BibTeX をコピー"
 
 #: src/features/palette/view.ts:85
 msgid "Copy clean Markdown thread to clipboard"
@@ -1005,6 +1025,14 @@ msgstr "診断情報をコピー"
 #: src/doctor/surface.ts:183
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "コピーに失敗しました — コマンド: {BRIDGE_START_COMMAND}"
+
+#: src/features/citations-panel.ts:319
+msgid "Copy link"
+msgstr "リンクをコピー"
+
+#: src/features/citations-panel.ts:239
+msgid "Copy Markdown"
+msgstr "Markdown をコピー"
 
 #: src/features/copy-actions.ts:221
 msgid "Copy prompt"
@@ -1176,7 +1204,7 @@ msgstr "エクスポート"
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/export-dialog.ts:333
 #: src/features/export-panel.ts:393
-#: src/features/thread-tools.ts:339
+#: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
 msgstr "エクスポートをブロック — 機密情報の可能性: {0}"
 
@@ -1203,7 +1231,7 @@ msgstr "Markdown をエクスポート"
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/export-dialog.ts:356
 #: src/features/export-panel.ts:412
-#: src/features/thread-tools.ts:358
+#: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
 msgstr "マスクしてエクスポート: {0}"
 
@@ -1278,6 +1306,10 @@ msgstr "機能が劣化しています"
 msgid "Fetching {name} ({repo})..."
 msgstr "{name}（{repo}）を取得中…"
 
+#: src/features/citations-panel.ts:341
+msgid "Fetching…"
+msgstr "取得中…"
+
 #: src/features/attachment-panel.ts:330
 #: src/features/paste-chip.ts:182
 msgid "file"
@@ -1318,11 +1350,11 @@ msgstr "初回オンボーディング"
 msgid "Fix"
 msgstr "修正"
 
-#: src/features/prompt-lint-card.ts:351
+#: src/features/prompt-lint-card.ts:354
 msgid "Fix applied"
 msgstr "修正を適用しました"
 
-#: src/features/prompt-lint-card.ts:273
+#: src/features/prompt-lint-card.ts:276
 msgid "Fix undone"
 msgstr "修正を元に戻しました"
 
@@ -1607,6 +1639,10 @@ msgstr "{0} 行 {1} 文字目"
 msgid "Line numbers"
 msgstr "行番号"
 
+#: src/features/citations-panel.ts:320
+msgid "Link copied."
+msgstr "リンクをコピーしました。"
+
 #: src/features/palette/view-rows.ts:343
 msgid "Loading files..."
 msgstr "ファイルを読み込み中..."
@@ -1676,7 +1712,7 @@ msgstr "{relPath} にマージしました ({mergedBytes} B)"
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "マージ版（ディスク上の編集 + このブロック）:"
 
-#: src/features/prompt-lint-card.ts:191
+#: src/features/prompt-lint-card.ts:194
 msgid "Missing context"
 msgstr "文脈の欠落"
 
@@ -1762,6 +1798,10 @@ msgstr "次のプロンプト"
 msgid "No changes"
 msgstr "変更なし"
 
+#: src/features/citations-panel.ts:216
+msgid "No citations found in this thread yet."
+msgstr "このスレッドにはまだ引用がありません。"
+
 #: src/features/prompt-rewrite-panel.ts:184
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "明確さの問題は見つかりませんでした。リライトの必要はありません。"
@@ -1772,10 +1812,10 @@ msgstr "制約が見つかりません。言語、バージョン、変更して
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:567
-#: src/features/thread-rail.ts:579
-#: src/features/thread-tools.ts:312
-#: src/features/thread-tools.ts:329
+#: src/features/thread-rail.ts:576
+#: src/features/thread-rail.ts:588
+#: src/features/thread-tools.ts:313
+#: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
 msgstr "会話ターンが見つかりません"
 
@@ -1787,7 +1827,7 @@ msgstr "利用可能なエンジンはまだありません"
 msgid "No expected output found — describe the shape of the answer you want."
 msgstr "期待する出力が見つかりません。欲しい回答の形を書いてください。"
 
-#: src/features/prompt-lint-card.ts:344
+#: src/features/prompt-lint-card.ts:347
 msgid "No fix available for this finding."
 msgstr "この指摘に利用できる修正はありません。"
 
@@ -1799,7 +1839,7 @@ msgstr "Git リポジトリが見つかりません"
 msgid "No local folder connected"
 msgstr "ローカルフォルダ未接続"
 
-#: src/features/thread-rail.ts:422
+#: src/features/thread-rail.ts:431
 msgid "No matches"
 msgstr "一致する項目はありません"
 
@@ -1956,7 +1996,7 @@ msgstr "低速な SQL クエリ、複合インデックス、実行計画を最�
 msgid "Override saved"
 msgstr "オーバーライドを保存しました"
 
-#: src/features/prompt-lint-card.ts:190
+#: src/features/prompt-lint-card.ts:193
 msgid "Oversized"
 msgstr "サイズ超過"
 
@@ -2057,11 +2097,19 @@ msgstr "パッチの hunk を確認できます"
 msgid "Patched {0}"
 msgstr "{0} にパッチを適用しました"
 
-#: src/features/prompt-lint-card.ts:189
+#: src/features/citations-panel.ts:332
+msgid "Permission or network unavailable — no check performed."
+msgstr "権限またはネットワークが利用できません — 確認は行いませんでした。"
+
+#: src/features/citations-panel.ts:345
+msgid "Permission or network unavailable — no fetch performed."
+msgstr "権限またはネットワークが利用できません — 取得は行いませんでした。"
+
+#: src/features/prompt-lint-card.ts:192
 msgid "Personal data"
 msgstr "個人データ"
 
-#: src/features/prompt-lint-card.ts:175
+#: src/features/prompt-lint-card.ts:177
 msgid "Personal data detected — redact or review before sending."
 msgstr "個人データが検出されました。送信前にマスクするか確認してください。"
 
@@ -2181,24 +2229,24 @@ msgstr "プロンプト履歴を利用できません"
 msgid "Prompt history opened"
 msgstr "プロンプト履歴を開きました"
 
-#: src/features/prompt-lint-card.ts:216
-#: src/features/prompt-lint-card.ts:221
+#: src/features/prompt-lint-card.ts:219
+#: src/features/prompt-lint-card.ts:224
 msgid "Prompt lint"
 msgstr "プロンプト検査"
 
-#: src/features/prompt-lint-card.ts:221
+#: src/features/prompt-lint-card.ts:224
 msgid "Prompt lint — send prevented"
 msgstr "プロンプト検査 — 送信を阻止しました"
 
-#: src/features/prompt-lint-card.ts:289
+#: src/features/prompt-lint-card.ts:292
 msgid "Prompt lint clean"
 msgstr "プロンプト検査は問題なし"
 
-#: src/features/prompt-lint-card.ts:288
+#: src/features/prompt-lint-card.ts:291
 msgid "Prompt lint clean — draft updated."
 msgstr "プロンプト検査は問題なし。下書きを更新しました。"
 
-#: src/features/prompt-lint-card.ts:430
+#: src/features/prompt-lint-card.ts:438
 msgid "Prompt lint: "
 msgstr "プロンプト検査: "
 
@@ -2238,6 +2286,10 @@ msgstr "再埋め込み中 {0}/{1}（{2}%）"
 msgid "Re-run"
 msgstr "再実行"
 
+#: src/features/citations-panel.ts:339
+msgid "Reader view"
+msgstr "リーダービュー"
+
 #: src/features/multi-file.ts:333
 msgid "Reading disk state…"
 msgstr "ディスク状態を読み込み中…"
@@ -2271,7 +2323,7 @@ msgstr "最近使用した項目"
 msgid "Recursively pack non-gitignored files into context"
 msgstr "gitignore 対象外のファイルを再帰的にコンテキストへパック"
 
-#: src/features/prompt-lint-card.ts:182
+#: src/features/prompt-lint-card.ts:185
 msgid "Redact personal data"
 msgstr "個人データをマスク"
 
@@ -2279,11 +2331,11 @@ msgstr "個人データをマスク"
 msgid "Redact possible secrets (M18 scan)"
 msgstr "機密情報の可能性をマスキング（M18 スキャン）"
 
-#: src/features/prompt-lint-card.ts:181
+#: src/features/prompt-lint-card.ts:184
 msgid "Redact secrets"
 msgstr "シークレットをマスク"
 
-#: src/features/prompt-lint-card.ts:321
+#: src/features/prompt-lint-card.ts:324
 msgid "Redact this finding"
 msgstr "この指摘をマスク"
 
@@ -2403,6 +2455,10 @@ msgstr "無視ルールを尊重"
 msgid "Restore the settings from before the reset"
 msgstr "リセット前の設定を復元"
 
+#: src/features/pii-restore-overlay.ts:275
+msgid "Restored personal data (kept on this device)"
+msgstr "復元された個人データ（このデバイスにのみ保存）"
+
 #: src/features/palette/view-rows.ts:330
 msgid "Retry"
 msgstr "再試行"
@@ -2412,7 +2468,7 @@ msgstr "再試行"
 msgid "Reverted {relPath}"
 msgstr "{relPath} を元に戻しました"
 
-#: src/features/prompt-lint-card.ts:433
+#: src/features/prompt-lint-card.ts:441
 msgid "Review"
 msgstr "確認"
 
@@ -2620,7 +2676,7 @@ msgstr "skills.sh を検索中..."
 msgid "Secret scan off (secrets.scanMode)"
 msgstr "シークレットスキャンはオフです（secrets.scanMode）"
 
-#: src/features/prompt-lint-card.ts:188
+#: src/features/prompt-lint-card.ts:191
 msgid "Secrets"
 msgstr "シークレット"
 
@@ -2640,11 +2696,11 @@ msgstr "すべて選択"
 msgid "Select none"
 msgstr "何も選択しない"
 
-#: src/features/prompt-lint-card.ts:367
+#: src/features/prompt-lint-card.ts:370
 msgid "Send allowed for this draft"
 msgstr "この下書きの送信を許可しました"
 
-#: src/features/prompt-lint-card.ts:363
+#: src/features/prompt-lint-card.ts:366
 msgid "Send anyway"
 msgstr "それでも送信"
 
@@ -2680,7 +2736,7 @@ msgid "Shortcuts"
 msgstr "ショートカット"
 
 #: src/features/thread-rail.ts:267
-#: src/features/thread-rail.ts:620
+#: src/features/thread-rail.ts:629
 msgid "Show outline"
 msgstr "アウトラインを表示"
 
@@ -2781,6 +2837,20 @@ msgstr "スマート貼り付けの信頼度 (%)"
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
+#: src/features/citations-panel.ts:172
+#: src/features/citations-panel.ts:177
+#: src/features/thread-rail.ts:287
+msgid "Sources"
+msgstr "ソース"
+
+#: src/features/citations-panel.ts:243
+msgid "Sources copied as BibTeX."
+msgstr "ソースを BibTeX としてコピーしました。"
+
+#: src/features/citations-panel.ts:240
+msgid "Sources copied as Markdown."
+msgstr "ソースを Markdown としてコピーしました。"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "GitHub でスター"
@@ -2855,7 +2925,7 @@ msgstr "ブラウザの組み込みモデルとバンドルされたローカル
 msgid "The draft has no explicit ask — state what you want done."
 msgstr "下書きに明確な依頼がありません。何をさせたいかを書いてください。"
 
-#: src/features/prompt-lint-card.ts:177
+#: src/features/prompt-lint-card.ts:180
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "下書きに構成が欠けています。目標・制約・期待する出力を追加してください。"
 
@@ -2867,7 +2937,7 @@ msgstr "テーマ"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "このブラウザには File System Access API がありません — 代わりにペアリング済みのブリッジを使用してください。"
 
-#: src/features/prompt-lint-card.ts:176
+#: src/features/prompt-lint-card.ts:179
 msgid "This content is over the size cap — attach it as a file instead."
 msgstr "この内容はサイズ上限を超えています。ファイルとして添付してください。"
 
@@ -2906,7 +2976,7 @@ msgstr "スレッドライブラリを利用できません"
 msgid "Thread library opened"
 msgstr "スレッドライブラリを開きました"
 
-#: src/features/thread-rail.ts:293
+#: src/features/thread-rail.ts:302
 msgid "Thread outline"
 msgstr "スレッドのアウトライン"
 
@@ -3034,7 +3104,7 @@ msgstr "元に戻せませんでした"
 msgid "Undo failed for some files"
 msgstr "一部のファイルを元に戻せませんでした"
 
-#: src/features/prompt-lint-card.ts:267
+#: src/features/prompt-lint-card.ts:270
 msgid "Undo fix"
 msgstr "修正を元に戻す"
 
@@ -3058,6 +3128,10 @@ msgstr "スキルをアンインストール"
 #: src/features/thread-library-panel.ts:730
 msgid "Unpin"
 msgstr "ピン解除"
+
+#: src/features/citations-panel.ts:335
+msgid "Unreachable"
+msgstr "到達できません"
 
 #: src/features/thread-library-panel.ts:539
 #: src/features/thread-library-panel.ts:689
