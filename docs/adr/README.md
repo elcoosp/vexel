@@ -38,6 +38,8 @@
 | [0045](0045-branch-tree.md) | Branch tree: derived from library captures, metadata rides the M108 fields, one background route (M123) | Accepted |
 | [0046](0046-context-budget.md) | Context budget: a labeled estimate over the M42 estimator, no storage, one assumed-window knob (M124) | Accepted |
 | [0047](0047-snippet-library.md) | Snippet library: one sealed envelope, `/snippet` rides the skills rows, all-or-nothing variables (M127) | Accepted |
+| [0048](0048-web-clipper.md) | Web clipper: command-only gesture, one pure seam, the M18 policy at attach (M129) | Accepted |
+| [0049](0049-image-intake-ocr.md) | Image intake OCR: a bundled deterministic engine, the WASM tier stays maintainer-gated, position-aware template matching (M130) | Accepted |
 
 ## How to add an ADR
 
