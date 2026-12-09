@@ -48,9 +48,17 @@ import {
   getVexelStores,
   type EmbeddingsEnvelopeV1,
   type PromptHistoryEnvelopeV1,
+  type SnippetsEnvelopeV1,
   type ThreadLibraryEnvelopeV1,
   type VersionedStore,
 } from './storage/namespaces'
+import {
+  parseSnippetsJson,
+  planSaveSnippet,
+  planSnippetAct,
+  serializeSnippetsJson,
+  type SnippetV1,
+} from './features/snippet-library'
 import { createNotifyHistory } from './background/notify-history'
 import { getAiManager, type AiSettingsEnv } from './features/ai-manager'
 import {
@@ -881,6 +889,123 @@ const handlers: RpcHandlerMap = {
     return { ok: true }
   },
   /**
+   * M127 (milestones/M127.md): the snippet library. "Save code blocks and
+   * prompt fragments into a tagged library and insert them via `/snippet`
+   * with variables." The background is the wire gate — it re-checks the
+   * M6 kill switch (`features.snippets`, default on: every write is an
+   * explicit save, nothing auto-captures), dedupes by content hash
+   * through the pure table ("Duplicates flagged.") and seals the
+   * plaintext through the vault; only the envelope reaches chrome.storage
+   * (the M94/M108 discipline).
+   */
+  'snippets.query': async () => {
+    if (!(await snippetsEnabled()))
+      throw new RpcHandlerError('DENIED', 'The snippet library is disabled')
+    const snippets = await unsealSnippets(getVexelStores().snippets.snippets)
+    if (snippets === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Snippet store unavailable')
+    return { snippets }
+  },
+  'snippets.save': async ({
+    content,
+    kind,
+    language,
+    title,
+    tags,
+    sourceUrl,
+    force,
+  }: CatalogRequest<'snippets.save'>) => {
+    if (!(await snippetsEnabled()))
+      throw new RpcHandlerError('DENIED', 'The snippet library is disabled')
+    const store = getVexelStores().snippets.snippets
+    const snippets = await unsealSnippets(store)
+    if (snippets === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Snippet store unavailable')
+    const res = planSaveSnippet(
+      snippets,
+      {
+        content,
+        kind,
+        language: language ?? null,
+        title,
+        tags,
+        sourceUrl: sourceUrl ?? null,
+        capturedAt: Date.now(),
+      },
+      { now: Date.now(), force: force === true }
+    )
+    if ('refused' in res) return { ok: false }
+    if (!(await sealSnippets(store, res.snippets))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    const added = res.added[0]
+    const duplicate = res.duplicates[0]
+    if (duplicate) return { ok: true, duplicateOf: duplicate.existingId }
+    return { ok: true, id: added?.id, title: added?.title }
+  },
+  'snippets.act': async ({ id, action, value }: CatalogRequest<'snippets.act'>) => {
+    if (!(await snippetsEnabled()))
+      throw new RpcHandlerError('DENIED', 'The snippet library is disabled')
+    const store = getVexelStores().snippets.snippets
+    const snippets = await unsealSnippets(store)
+    if (snippets === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Snippet store unavailable')
+    const next = planSnippetAct(snippets, id, action, value, Date.now())
+    if (!(await sealSnippets(store, next))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return { ok: true }
+  },
+  'snippets.export': async () => {
+    if (!(await snippetsEnabled()))
+      throw new RpcHandlerError('DENIED', 'The snippet library is disabled')
+    const snippets = await unsealSnippets(getVexelStores().snippets.snippets)
+    if (snippets === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Snippet store unavailable')
+    const stamp = new Date().toISOString().slice(0, 10)
+    const payload = JSON.stringify(serializeSnippetsJson(snippets, Date.now()), null, 2)
+    return { payload, filename: 'vexel-snippets-' + stamp + '.json' }
+  },
+  'snippets.import': async ({ payload }: CatalogRequest<'snippets.import'>) => {
+    if (!(await snippetsEnabled()))
+      throw new RpcHandlerError('DENIED', 'The snippet library is disabled')
+    const store = getVexelStores().snippets.snippets
+    const snippets = await unsealSnippets(store)
+    if (snippets === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Snippet store unavailable')
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(payload)
+    } catch {
+      return { ok: false, reason: 'invalid JSON', added: 0, duplicates: 0 }
+    }
+    const doc = parseSnippetsJson(parsed)
+    if (!doc.ok) return { ok: false, reason: doc.reason, added: 0, duplicates: 0 }
+    let next = snippets
+    let added = 0
+    let duplicates = 0
+    for (const incoming of doc.snippets) {
+      const res = planSaveSnippet(
+        next,
+        {
+          content: incoming.content,
+          kind: incoming.kind,
+          language: incoming.language,
+          title: incoming.title,
+          tags: incoming.tags,
+          sourceUrl: incoming.sourceUrl,
+          capturedAt: incoming.createdAt,
+        },
+        { now: Date.now(), force: true }
+      )
+      if ('refused' in res) break
+      if (res.duplicates.length > 0) duplicates += 1
+      else {
+        added += 1
+        next = res.snippets
+      }
+    }
+    if (!(await sealSnippets(store, next))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return { ok: true, added, duplicates }
+  },
+  /**
    * M123 (milestones/M123.md): "Detect branch points via adapter and URL
    * state." / "Tree view with labels and previews." / "Persistence in the
    * library." The branch tree is computed HERE, over the unsealed library
@@ -1486,6 +1611,47 @@ async function sealLibrary(
   threads: LibraryThreadV1[]
 ): Promise<boolean> {
   const enc = await vaultEncrypt(JSON.stringify(threads))
+  if (!enc) return false
+  const res = await store.set({ enc, updatedAt: Date.now() })
+  return res.ok
+}
+
+/** M127: the kill-switch read — the M6 features.snippets gate. */
+async function snippetsEnabled(): Promise<boolean> {
+  try {
+    const controller = getSettingsController()
+    await controller.ready()
+    const effective = await controller.getEffective()
+    return effective.features.snippets === true
+  } catch {
+    // Settings unavailable (cold start) — fail closed like the opt-ins.
+    return false
+  }
+}
+
+async function unsealSnippets(
+  store: VersionedStore<SnippetsEnvelopeV1>
+): Promise<SnippetV1[] | null> {
+  const res = await store.get()
+  if (!res.ok) return null
+  const { enc, updatedAt } = res.value
+  if (updatedAt === 0 && enc.iv === '' && enc.ct === '') return []
+  const plain = await vaultDecrypt(enc)
+  if (plain === null) return null
+  try {
+    const parsed: unknown = JSON.parse(plain)
+    if (!Array.isArray(parsed)) return null
+    return parsed as SnippetV1[]
+  } catch {
+    return null
+  }
+}
+
+async function sealSnippets(
+  store: VersionedStore<SnippetsEnvelopeV1>,
+  snippets: SnippetV1[]
+): Promise<boolean> {
+  const enc = await vaultEncrypt(JSON.stringify(snippets))
   if (!enc) return false
   const res = await store.set({ enc, updatedAt: Date.now() })
   return res.ok
