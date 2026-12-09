@@ -27,7 +27,7 @@
  * content surface (the module-budget rule of the M34 decomposition).
  */
 import { fence, formatFileAttachment, type ContextFormat } from '@vexel/core'
-import { applyCurrentPiiRestorePolicy } from './pii-restore'
+import { applyCurrentPiiRestorePolicy } from './pii-restore.ts'
 import type { ThreadTurnSource } from './thread-model'
 
 export type CopyPart = 'turn' | 'answer' | 'prompt'
