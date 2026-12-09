@@ -30,6 +30,10 @@
 | [0037](0037-library-search.md) | Library search: runtime inverted index, reciprocal-rank fusion, the honest semantic tier (M109) | Accepted |
 | [0038](0038-thread-autolabel.md) | Thread auto-labels: heuristic-first engine, provenance in the sealed schema, idle-scheduled batches (M110) | Accepted |
 | [0039](0039-prompt-rewrite-assist.md) | Prompt rewrite assist: a verbatim-guarded two-engine seam behind one explicit accept (M113) | Accepted |
+| [0040](0040-prompt-lint.md) | Prompt lint: a four-rule pre-send decision table with a fail-open interception seam (M114) | Accepted |
+| [0041](0041-pii-redaction.md) | PII detection: published-structure rules, an injected NER, and a thread-stable reversible placeholder map (M115) | Accepted |
+| [0042](0042-pii-restore.md) | PII restore-in-answers: one shared thread map, a sealed ledger, and a host-safe overlay (M116) | Accepted |
+| [0043](0043-citations-panel.md) | Citations panel: extraction stays pure, fetching rides one on-demand internal channel (M121) | Accepted |
 
 ## How to add an ADR
 
