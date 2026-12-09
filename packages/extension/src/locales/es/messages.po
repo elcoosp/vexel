@@ -52,7 +52,7 @@ msgid "{0} B of vectors"
 msgstr "{0} B de vectores"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/thread-library-panel.ts:758
+#: src/features/thread-library-panel.ts:797
 msgid "{0} duplicate(s) skipped"
 msgstr "{0} duplicado(s) omitido(s)"
 
@@ -133,10 +133,17 @@ msgstr "{0} conversa indexada · modelo {1}"
 msgid "{0} threads indexed · model {1}"
 msgstr "{0} conversas indexadas · modelo {1}"
 
+#. placeholder {0}: String(titled)
+#. placeholder {1}: String(summarized)
+#. placeholder {2}: String(tagged)
+#: src/features/thread-library-panel.ts:852
+msgid "{0} titles · {1} summaries · {2} tag sets"
+msgstr "{0} títulos · {1} resúmenes · {2} conjuntos de etiquetas"
+
 #. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/thread-library-panel.ts:525
-#: src/features/thread-library-panel.ts:653
+#: src/features/thread-library-panel.ts:557
+#: src/features/thread-library-panel.ts:693
 msgid "{0} turns"
 msgstr "{0} respuestas"
 
@@ -266,6 +273,10 @@ msgstr "✓ Skill \"{0}\" confiado y habilitado"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ ¡Skill \"{removedName}\" eliminado!"
 
+#: src/features/prompt-rewrite-panel.ts:218
+msgid "Accept"
+msgstr "Aceptar"
+
 #: src/options.ts:876
 msgid "Active profile"
 msgstr "Perfil activo"
@@ -274,11 +285,11 @@ msgstr "Perfil activo"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Añade primero una extensión de archivo (ej. .{suggestedExt})"
 
-#: src/features/thread-library-panel.ts:569
+#: src/features/thread-library-panel.ts:609
 msgid "Add tag to this thread"
 msgstr "Añadir etiqueta a este hilo"
 
-#: src/features/thread-library-panel.ts:568
+#: src/features/thread-library-panel.ts:608
 msgid "Add tag…"
 msgstr "Añadir etiqueta…"
 
@@ -300,7 +311,7 @@ msgid "AI models"
 msgstr "Modelos de IA"
 
 #: src/features/export-panel.ts:298
-#: src/features/thread-library-panel.ts:350
+#: src/features/thread-library-panel.ts:365
 msgid "All"
 msgstr "Todos"
 
@@ -316,7 +327,7 @@ msgstr "Todas las funciones están sanas"
 msgid "All systems normal"
 msgstr "Todos los sistemas funcionan"
 
-#: src/features/thread-library-panel.ts:720
+#: src/features/thread-library-panel.ts:759
 msgid "Already in the library — duplicate skipped."
 msgstr "Ya está en la biblioteca — duplicado omitido."
 
@@ -375,17 +386,17 @@ msgstr "Aplicando {0} archivos…"
 msgid "Applying..."
 msgstr "Aplicando..."
 
-#: src/features/thread-library-panel.ts:561
-#: src/features/thread-library-panel.ts:688
+#: src/features/thread-library-panel.ts:601
+#: src/features/thread-library-panel.ts:727
 msgid "Archive"
 msgstr "Archivar"
 
-#: src/features/thread-library-panel.ts:526
-#: src/features/thread-library-panel.ts:655
+#: src/features/thread-library-panel.ts:558
+#: src/features/thread-library-panel.ts:695
 msgid "archived"
 msgstr "archivado"
 
-#: src/features/thread-library-panel.ts:352
+#: src/features/thread-library-panel.ts:367
 msgid "Archived"
 msgstr "Archivadas"
 
@@ -469,6 +480,7 @@ msgstr "Adjunto renombrado a {next}"
 msgid "Attachments"
 msgstr "Adjuntos"
 
+#: src/features/thread-library-panel.ts:538
 #: src/options.ts:224
 msgid "Auto"
 msgstr "Auto"
@@ -480,6 +492,22 @@ msgstr "Auto ({code})"
 #: src/options.ts:71
 msgid "Auto-format repaired code"
 msgstr "Formatear automáticamente el código reparado"
+
+#: src/features/thread-library-panel.ts:347
+msgid "Auto-label"
+msgstr "Etiquetado automático"
+
+#: src/features/thread-library-panel.ts:843
+msgid "Auto-label failed"
+msgstr "Error al etiquetar automáticamente"
+
+#: src/features/thread-library-panel.ts:850
+msgid "Auto-label queue stopped early — run it again to continue."
+msgstr "La cola de etiquetado automático se detuvo antes de tiempo: ejecútala de nuevo para continuar."
+
+#: src/features/thread-library-panel.ts:849
+msgid "Auto-labels generated"
+msgstr "Etiquetas automáticas generadas"
 
 #: src/features/ai-manager-panel.ts:124
 msgid "available"
@@ -639,11 +667,11 @@ msgstr "Último intercambio en caché ({0} turnos) • Leyendo"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/features/thread-library-panel.ts:716
+#: src/features/thread-library-panel.ts:755
 msgid "Capture failed"
 msgstr "Error al capturar"
 
-#: src/features/thread-library-panel.ts:318
+#: src/features/thread-library-panel.ts:327
 msgid "Capture this thread"
 msgstr "Capturar esta conversación"
 
@@ -685,9 +713,9 @@ msgstr "Hilo copiado limpio al portapapeles ({kb} KB)"
 msgid "Clear"
 msgstr "Limpiar"
 
-#: src/features/thread-library-panel.ts:336
-#: src/features/thread-library-panel.ts:782
-#: src/features/thread-library-panel.ts:788
+#: src/features/thread-library-panel.ts:351
+#: src/features/thread-library-panel.ts:868
+#: src/features/thread-library-panel.ts:874
 msgid "Clear all"
 msgstr "Borrar todo"
 
@@ -726,7 +754,7 @@ msgstr "{0} entradas de almacenamiento borradas"
 msgid "Cleared ✓"
 msgstr "Borrado ✓"
 
-#: src/features/thread-library-panel.ts:779
+#: src/features/thread-library-panel.ts:865
 msgid "Click again to clear everything"
 msgstr "Haga clic de nuevo para borrar todo"
 
@@ -769,11 +797,15 @@ msgstr "Cerrar el gestor de modelos de embeddings"
 msgid "Close prompt history panel"
 msgstr "Cerrar el panel de historial de prompts"
 
+#: src/features/prompt-rewrite-panel.ts:130
+msgid "Close rewrite assist"
+msgstr "Cerrar el asistente de reescritura"
+
 #: src/features/cheat-sheet.ts:36
 msgid "Close the palette"
 msgstr "Cerrar la paleta"
 
-#: src/features/thread-library-panel.ts:310
+#: src/features/thread-library-panel.ts:319
 msgid "Close thread library panel"
 msgstr "Cerrar la biblioteca de conversaciones"
 
@@ -785,7 +817,7 @@ msgstr "Acciones del bloque de código"
 msgid "Code blocks"
 msgstr "Bloques de código"
 
-#: src/features/thread-library-panel.ts:373
+#: src/features/thread-library-panel.ts:388
 msgid "Code only"
 msgstr "Solo código"
 
@@ -990,8 +1022,8 @@ msgid "Debug logging"
 msgstr "Registro de depuración"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/thread-library-panel.ts:591
-#: src/features/thread-library-panel.ts:696
+#: src/features/thread-library-panel.ts:631
+#: src/features/thread-library-panel.ts:735
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -1121,7 +1153,7 @@ msgstr "Cada comportamiento ajustable de Vexel, con su valor predeterminado a un
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
-#: src/features/thread-library-panel.ts:585
+#: src/features/thread-library-panel.ts:625
 msgid "Export"
 msgstr "Exportar"
 
@@ -1148,11 +1180,11 @@ msgstr "La exportación se analiza en busca de secretos; los hallazgos se censur
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "La exportación se analiza en busca de secretos; los hallazgos se informan"
 
-#: src/features/thread-library-panel.ts:329
+#: src/features/thread-library-panel.ts:338
 msgid "Export JSON"
 msgstr "Exportar JSON"
 
-#: src/features/thread-library-panel.ts:332
+#: src/features/thread-library-panel.ts:341
 msgid "Export Markdown"
 msgstr "Exportar Markdown"
 
@@ -1374,15 +1406,15 @@ msgstr "Imagen adjuntada desde el portapapeles"
 msgid "Image attached: {0}"
 msgstr "Imagen adjuntada: {0}"
 
-#: src/features/thread-library-panel.ts:321
+#: src/features/thread-library-panel.ts:330
 msgid "Import"
 msgstr "Importar"
 
-#: src/features/thread-library-panel.ts:742
+#: src/features/thread-library-panel.ts:781
 msgid "Import failed"
 msgstr "Error al importar"
 
-#: src/features/thread-library-panel.ts:748
+#: src/features/thread-library-panel.ts:787
 msgid "Import refused"
 msgstr "Importación rechazada"
 
@@ -1392,7 +1424,7 @@ msgid "Import settings"
 msgstr "Importar ajustes"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/thread-library-panel.ts:756
+#: src/features/thread-library-panel.ts:795
 msgid "Imported {0} thread(s)"
 msgstr "{0} conversación(es) importada(s)"
 
@@ -1533,11 +1565,11 @@ msgstr "Último prompt"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Token heredado vinculado — vuelve a vincular para actualizar"
 
-#: src/features/thread-library-panel.ts:792
+#: src/features/thread-library-panel.ts:878
 msgid "Library cleared"
 msgstr "Biblioteca borrada"
 
-#: src/features/thread-library-panel.ts:791
+#: src/features/thread-library-panel.ts:877
 msgid "Library cleared — everything removed."
 msgstr "Biblioteca borrada — todo eliminado."
 
@@ -1706,6 +1738,14 @@ msgstr "Siguiente prompt"
 msgid "No changes"
 msgstr "Sin cambios"
 
+#: src/features/prompt-rewrite-panel.ts:184
+msgid "No clarity issues found — nothing to rewrite."
+msgstr "No se encontraron problemas de claridad: nada que reescribir."
+
+#: src/features/prompt-rewrite-panel.ts:105
+msgid "No constraints found — add the language, versions, or what must not change."
+msgstr "Sin restricciones: añade el lenguaje, las versiones o lo que no debe cambiar."
+
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:567
@@ -1718,6 +1758,10 @@ msgstr "No se encontraron turnos de conversación"
 #: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
 msgstr "Aún no hay motor disponible"
+
+#: src/features/prompt-rewrite-panel.ts:106
+msgid "No expected output found — describe the shape of the answer you want."
+msgstr "Sin salida esperada: describe la forma de la respuesta que quieres."
 
 #: src/features/palette/effects.ts:319
 msgid "No git repository found here"
@@ -1747,8 +1791,8 @@ msgstr "No hay referencias coincidentes."
 msgid "No matching skills."
 msgstr "No hay skills coincidentes."
 
-#: src/features/thread-library-panel.ts:493
-#: src/features/thread-library-panel.ts:706
+#: src/features/thread-library-panel.ts:508
+#: src/features/thread-library-panel.ts:745
 msgid "No matching threads."
 msgstr "No hay conversaciones coincidentes."
 
@@ -1801,7 +1845,7 @@ msgid "Nothing attached yet."
 msgstr "Todavía no hay adjuntos."
 
 #: src/features/prompt-history-panel.ts:382
-#: src/features/thread-library-panel.ts:494
+#: src/features/thread-library-panel.ts:509
 msgid "Nothing captured yet."
 msgstr "Aún no hay nada capturado."
 
@@ -1847,7 +1891,7 @@ msgstr "Abrir Google AI Mode"
 msgid "Open Local Folder"
 msgstr "Abrir carpeta local"
 
-#: src/features/thread-library-panel.ts:692
+#: src/features/thread-library-panel.ts:731
 msgid "Open source page"
 msgstr "Abrir página de origen"
 
@@ -1990,8 +2034,8 @@ msgstr "La selección falló — inténtalo de nuevo."
 msgid "Pick folder"
 msgstr "Elegir carpeta"
 
-#: src/features/thread-library-panel.ts:556
-#: src/features/thread-library-panel.ts:683
+#: src/features/thread-library-panel.ts:596
+#: src/features/thread-library-panel.ts:722
 msgid "Pin"
 msgstr "Fijar"
 
@@ -2000,7 +2044,7 @@ msgid "Pin override"
 msgstr "Fijar override"
 
 #: src/features/instant-preview.ts:316
-#: src/features/thread-library-panel.ts:351
+#: src/features/thread-library-panel.ts:366
 msgid "Pinned"
 msgstr "Fijado"
 
@@ -2181,6 +2225,10 @@ msgstr "Referencia \"{0}\" añadida"
 #~ msgid "Reference \"{relPath}\" added"
 #~ msgstr "Referencia \\\"{relPath}\\\" añadida"
 
+#: src/features/prompt-rewrite-panel.ts:215
+msgid "Reject"
+msgstr "Rechazar"
+
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "Rechazar y eliminar"
@@ -2303,6 +2351,47 @@ msgstr "La revisión falló"
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "Revisar el skill \"{0}\""
+
+#: src/features/prompt-rewrite-panel.ts:227
+msgid "Rewrite applied"
+msgstr "Reescritura aplicada"
+
+#: src/features/prompt-rewrite-panel.ts:226
+msgid "Rewrite applied to your draft."
+msgstr "Reescritura aplicada a tu borrador."
+
+#: src/features/prompt-rewrite-panel.ts:121
+#: src/features/prompt-rewrite-panel.ts:126
+msgid "Rewrite assist"
+msgstr "Asistente de reescritura"
+
+#: src/features/prompt-rewrite-panel.ts:186
+msgid "Rewrite assist found nothing to improve"
+msgstr "El asistente no encontró nada que mejorar"
+
+#: src/features/prompt-rewrite-panel.ts:270
+msgid "Rewrite assist is off — enable it in settings first."
+msgstr "El asistente de reescritura está desactivado: actívalo primero en los ajustes."
+
+#: src/features/prompt-rewrite-panel.ts:176
+msgid "Rewrite assist is unavailable"
+msgstr "El asistente de reescritura no está disponible"
+
+#: src/features/prompt-rewrite-panel.ts:167
+msgid "Rewrite assist opened with an empty draft"
+msgstr "Asistente de reescritura abierto con un borrador vacío"
+
+#: src/features/prompt-rewrite-panel.ts:241
+msgid "Rewrite assist suggestion ready"
+msgstr "Sugerencia de reescritura lista"
+
+#: src/features/prompt-rewrite-panel.ts:230
+msgid "Rewrite rejected"
+msgstr "Reescritura rechazada"
+
+#: src/features/prompt-rewrite-panel.ts:229
+msgid "Rewrite rejected — your draft is unchanged."
+msgstr "Reescritura rechazada: tu borrador no ha cambiado."
 
 #: src/options.ts:836
 msgid "Run checks"
@@ -2438,11 +2527,11 @@ msgstr "Buscar ajustes"
 msgid "Search the thread outline"
 msgstr "Buscar en el esquema del hilo"
 
-#: src/features/thread-library-panel.ts:344
+#: src/features/thread-library-panel.ts:359
 msgid "Search threads"
 msgstr "Buscar conversaciones"
 
-#: src/features/thread-library-panel.ts:343
+#: src/features/thread-library-panel.ts:358
 msgid "Search threads…"
 msgstr "Buscar conversaciones…"
 
@@ -2641,6 +2730,10 @@ msgstr "Uso de almacenamiento sano"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "{0} MB de {1} MB de almacenamiento usados"
 
+#: src/features/prompt-rewrite-panel.ts:201
+msgid "Suggested rewrite diff"
+msgstr "Diff de la reescritura sugerida"
+
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
 msgstr "Ruta sospechosa"
@@ -2661,13 +2754,17 @@ msgstr "Sintaxis verificada por el analizador"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "Diagnóstico sistemático de causa raíz a partir de trazas de pila, registros y código sin conjeturas."
 
-#: src/features/thread-library-panel.ts:572
+#: src/features/thread-library-panel.ts:612
 msgid "Tag"
 msgstr "Etiquetar"
 
 #: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Los modelos integrados del navegador y el motor local incluido — todo se ejecuta en este dispositivo."
+
+#: src/features/prompt-rewrite-panel.ts:103
+msgid "The draft has no explicit ask — state what you want done."
+msgstr "El borrador no tiene una petición explícita: indique qué quiere que se haga."
 
 #: src/options.ts:52
 msgid "Theme"
@@ -2685,7 +2782,7 @@ msgstr "Esto elimina permanentemente cada entrada de almacenamiento de Vexel, la
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "Este prompt no se puede convertir en una skill válida."
 
-#: src/features/thread-library-panel.ts:727
+#: src/features/thread-library-panel.ts:766
 msgid "Thread captured"
 msgstr "Conversación capturada"
 
@@ -2694,21 +2791,21 @@ msgstr "Conversación capturada"
 msgid "Thread export & TOC"
 msgstr "Exportación de hilos y índice"
 
-#: src/features/thread-library-panel.ts:301
-#: src/features/thread-library-panel.ts:306
+#: src/features/thread-library-panel.ts:310
+#: src/features/thread-library-panel.ts:315
 msgid "Thread library"
 msgstr "Biblioteca de conversaciones"
 
-#: src/features/thread-library-panel.ts:165
+#: src/features/thread-library-panel.ts:168
 msgid "Thread library is off — enable it in settings first."
 msgstr "La biblioteca de conversaciones está desactivada — actívela primero en la configuración."
 
-#: src/features/thread-library-panel.ts:460
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:494
 msgid "Thread library is unavailable"
 msgstr "La biblioteca de conversaciones no está disponible"
 
-#: src/features/thread-library-panel.ts:388
+#: src/features/thread-library-panel.ts:403
 msgid "Thread library opened"
 msgstr "Biblioteca de conversaciones abierta"
 
@@ -2716,8 +2813,8 @@ msgstr "Biblioteca de conversaciones abierta"
 msgid "Thread outline"
 msgstr "Esquema del hilo"
 
-#: src/features/thread-library-panel.ts:195
-#: src/features/thread-library-panel.ts:724
+#: src/features/thread-library-panel.ts:198
+#: src/features/thread-library-panel.ts:763
 msgid "Thread saved to the library"
 msgstr "Conversación guardada en la biblioteca"
 
@@ -2812,8 +2909,8 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "No se pudo leer {failedPath}"
 
-#: src/features/thread-library-panel.ts:561
-#: src/features/thread-library-panel.ts:688
+#: src/features/thread-library-panel.ts:601
+#: src/features/thread-library-panel.ts:727
 msgid "Unarchive"
 msgstr "Desarchivar"
 
@@ -2856,13 +2953,13 @@ msgstr "Quitado de favoritos"
 msgid "Uninstall skill"
 msgstr "Desinstalar skill"
 
-#: src/features/thread-library-panel.ts:556
-#: src/features/thread-library-panel.ts:683
+#: src/features/thread-library-panel.ts:596
+#: src/features/thread-library-panel.ts:722
 msgid "Unpin"
 msgstr "Dejar de fijar"
 
-#: src/features/thread-library-panel.ts:516
-#: src/features/thread-library-panel.ts:641
+#: src/features/thread-library-panel.ts:531
+#: src/features/thread-library-panel.ts:681
 msgid "Untitled thread"
 msgstr "Conversación sin título"
 
@@ -2971,6 +3068,10 @@ msgstr "Ajustar líneas"
 #: src/popup.ts:613
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Código de emparejamiento incorrecto — revisa la ventana del bridge"
+
+#: src/features/prompt-rewrite-panel.ts:165
+msgid "Your composer draft is empty — write a prompt first."
+msgstr "Tu borrador del compositor está vacío — escribe primero un prompt."
 
 #: src/features/palette.ts:765
 #~ msgid "Zero-server mode"
