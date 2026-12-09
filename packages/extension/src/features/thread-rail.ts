@@ -279,11 +279,20 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
   search.type = 'search'
   search.className = 'rail-search'
   search.placeholder = t`Search the thread outline`
+  const citationsBtn = document.createElement('button')
+  citationsBtn.type = 'button'
+  citationsBtn.className = 'rail-btn'
+  // M121: the citations and sources panel (the registered feature
+  // listens; a disabled feature makes this an honest no-op).
+  citationsBtn.textContent = t`Sources`
+  citationsBtn.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('vexel-citations-open'))
+  })
   const collapseBtn = document.createElement('button')
   collapseBtn.type = 'button'
   collapseBtn.className = 'rail-btn'
   collapseBtn.textContent = t`Collapse outline`
-  header.append(search, exportBtn, collapseBtn)
+  header.append(search, citationsBtn, exportBtn, collapseBtn)
 
   const body = document.createElement('div')
   body.className = 'rail-body'
