@@ -288,11 +288,29 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
   citationsBtn.addEventListener('click', () => {
     document.dispatchEvent(new CustomEvent('vexel-citations-open'))
   })
+  const compareBtn = document.createElement('button')
+  compareBtn.type = 'button'
+  compareBtn.className = 'rail-btn'
+  // M122: the compare-answers panel (the registered feature listens; a
+  // disabled feature makes this an honest no-op).
+  compareBtn.textContent = t`Compare`
+  compareBtn.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('vexel-compare-open'))
+  })
+  const branchesBtn = document.createElement('button')
+  branchesBtn.type = 'button'
+  branchesBtn.className = 'rail-btn'
+  // M123: the conversation branch tree (the registered feature listens;
+  // a disabled feature makes this an honest no-op).
+  branchesBtn.textContent = t`Branches`
+  branchesBtn.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('vexel-branches-open'))
+  })
   const collapseBtn = document.createElement('button')
   collapseBtn.type = 'button'
   collapseBtn.className = 'rail-btn'
   collapseBtn.textContent = t`Collapse outline`
-  header.append(search, citationsBtn, exportBtn, collapseBtn)
+  header.append(search, citationsBtn, compareBtn, branchesBtn, exportBtn, collapseBtn)
 
   const body = document.createElement('div')
   body.className = 'rail-body'
