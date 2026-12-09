@@ -174,6 +174,30 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) => lazyChunk(ctx, import('./citations-panel.ts'), (m) => m.initCitations(ctx)),
   },
   {
+    // M122: the compare-answers panel — the M60 rail header's Compare
+    // button dispatches `vexel-compare-open` and this feature listens
+    // (the M6 kill switch `features.compare`, default on): the panel pairs
+    // two answers (this thread's M60 turns or two M108 library threads)
+    // into the pure semantic alignment with per-hunk code diffs (the M52
+    // tokenizer), unique-point badges, a Markdown export and the keyboard
+    // navigation table — local by construction, nothing is stored.
+    when: aiModeOnly,
+    id: 'compare',
+    init: (ctx) => lazyChunk(ctx, import('./compare-panel.ts'), (m) => m.initCompare(ctx)),
+  },
+  {
+    // M123: the conversation branch tree — the M60 rail header's Branches
+    // button dispatches `vexel-branches-open` and this feature listens
+    // (the M6 kill switch `features.branches`, default on): the panel
+    // renders the background's `branches.tree` projection (the pure
+    // buildBranchTree over the M108 captures — fork points, labels,
+    // previews) as an ARIA tree with jump/favorite/prune/annotate, all of
+    // which route through `library.act` — the library IS the persistence.
+    when: aiModeOnly,
+    id: 'branches',
+    init: (ctx) => lazyChunk(ctx, import('./branch-panel.ts'), (m) => m.initBranches(ctx)),
+  },
+  {
     // M48: rich intake — drop zone with type routing, folder drops through
     // the M43 planner, clipboard image normalization and the region
     // screenshot. The composer must exist, so AI-Mode only.
