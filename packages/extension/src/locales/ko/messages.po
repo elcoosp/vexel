@@ -52,7 +52,7 @@ msgid "{0} B of vectors"
 msgstr "벡터 {0} B"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/thread-library-panel.ts:758
+#: src/features/thread-library-panel.ts:797
 msgid "{0} duplicate(s) skipped"
 msgstr "중복 {0}개 건너뜀"
 
@@ -133,10 +133,17 @@ msgstr "{0}개 스레드 색인됨 · 모델 {1}"
 msgid "{0} threads indexed · model {1}"
 msgstr "{0}개 스레드 색인됨 · 모델 {1}"
 
+#. placeholder {0}: String(titled)
+#. placeholder {1}: String(summarized)
+#. placeholder {2}: String(tagged)
+#: src/features/thread-library-panel.ts:852
+msgid "{0} titles · {1} summaries · {2} tag sets"
+msgstr "제목 {0}개 · 요약 {1}개 · 태그 {2}세트"
+
 #. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/thread-library-panel.ts:525
-#: src/features/thread-library-panel.ts:653
+#: src/features/thread-library-panel.ts:557
+#: src/features/thread-library-panel.ts:693
 msgid "{0} turns"
 msgstr "턴 {0}개"
 
@@ -266,6 +273,10 @@ msgstr "✓ 스킬 \"{0}\" 신뢰 및 활성화됨"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 스킬 \"{removedName}\" 제거 완료!"
 
+#: src/features/prompt-rewrite-panel.ts:218
+msgid "Accept"
+msgstr "수락"
+
 #: src/options.ts:876
 msgid "Active profile"
 msgstr "활성 프로필"
@@ -274,11 +285,11 @@ msgstr "활성 프로필"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "먼저 파일 확장자를 입력하세요 (예: .{suggestedExt})"
 
-#: src/features/thread-library-panel.ts:569
+#: src/features/thread-library-panel.ts:609
 msgid "Add tag to this thread"
 msgstr "이 스레드에 태그 추가"
 
-#: src/features/thread-library-panel.ts:568
+#: src/features/thread-library-panel.ts:608
 msgid "Add tag…"
 msgstr "태그 추가…"
 
@@ -300,7 +311,7 @@ msgid "AI models"
 msgstr "AI 모델"
 
 #: src/features/export-panel.ts:298
-#: src/features/thread-library-panel.ts:350
+#: src/features/thread-library-panel.ts:365
 msgid "All"
 msgstr "모두"
 
@@ -316,7 +327,7 @@ msgstr "모든 기능이 정상입니다"
 msgid "All systems normal"
 msgstr "모두 정상"
 
-#: src/features/thread-library-panel.ts:720
+#: src/features/thread-library-panel.ts:759
 msgid "Already in the library — duplicate skipped."
 msgstr "이미 라이브러리에 있습니다 — 중복을 건너뛰었습니다."
 
@@ -375,17 +386,17 @@ msgstr "파일 {0}개 적용 중…"
 msgid "Applying..."
 msgstr "적용 중..."
 
-#: src/features/thread-library-panel.ts:561
-#: src/features/thread-library-panel.ts:688
+#: src/features/thread-library-panel.ts:601
+#: src/features/thread-library-panel.ts:727
 msgid "Archive"
 msgstr "보관"
 
-#: src/features/thread-library-panel.ts:526
-#: src/features/thread-library-panel.ts:655
+#: src/features/thread-library-panel.ts:558
+#: src/features/thread-library-panel.ts:695
 msgid "archived"
 msgstr "보관됨"
 
-#: src/features/thread-library-panel.ts:352
+#: src/features/thread-library-panel.ts:367
 msgid "Archived"
 msgstr "보관됨"
 
@@ -469,6 +480,7 @@ msgstr "첨부 이름이 {next}(으)로 변경되었습니다"
 msgid "Attachments"
 msgstr "첨부 파일"
 
+#: src/features/thread-library-panel.ts:538
 #: src/options.ts:224
 msgid "Auto"
 msgstr "자동"
@@ -480,6 +492,22 @@ msgstr "자동 ({code})"
 #: src/options.ts:71
 msgid "Auto-format repaired code"
 msgstr "복구된 코드 자동 포맷"
+
+#: src/features/thread-library-panel.ts:347
+msgid "Auto-label"
+msgstr "자동 레이블"
+
+#: src/features/thread-library-panel.ts:843
+msgid "Auto-label failed"
+msgstr "자동 레이블 실패"
+
+#: src/features/thread-library-panel.ts:850
+msgid "Auto-label queue stopped early — run it again to continue."
+msgstr "자동 레이블 대기열이 일찍 중단되었습니다. 계속하려면 다시 실행하세요."
+
+#: src/features/thread-library-panel.ts:849
+msgid "Auto-labels generated"
+msgstr "자동 레이블이 생성되었습니다"
 
 #: src/features/ai-manager-panel.ts:124
 msgid "available"
@@ -639,11 +667,11 @@ msgstr "캐시된 마지막 대화 ({0}턴) • 읽는 중"
 msgid "Cancel"
 msgstr "취소"
 
-#: src/features/thread-library-panel.ts:716
+#: src/features/thread-library-panel.ts:755
 msgid "Capture failed"
 msgstr "캡처 실패"
 
-#: src/features/thread-library-panel.ts:318
+#: src/features/thread-library-panel.ts:327
 msgid "Capture this thread"
 msgstr "이 스레드 캡처"
 
@@ -685,9 +713,9 @@ msgstr "정리된 스레드를 클립보드에 복사했습니다 ({kb} KB)"
 msgid "Clear"
 msgstr "지우기"
 
-#: src/features/thread-library-panel.ts:336
-#: src/features/thread-library-panel.ts:782
-#: src/features/thread-library-panel.ts:788
+#: src/features/thread-library-panel.ts:351
+#: src/features/thread-library-panel.ts:868
+#: src/features/thread-library-panel.ts:874
 msgid "Clear all"
 msgstr "모두 지우기"
 
@@ -726,7 +754,7 @@ msgstr "저장소 항목 {0}개를 지웠습니다"
 msgid "Cleared ✓"
 msgstr "지웠습니다 ✓"
 
-#: src/features/thread-library-panel.ts:779
+#: src/features/thread-library-panel.ts:865
 msgid "Click again to clear everything"
 msgstr "한 번 더 클릭하면 모두 지워집니다"
 
@@ -769,11 +797,15 @@ msgstr "임베딩 모델 관리자 닫기"
 msgid "Close prompt history panel"
 msgstr "프롬프트 기록 패널 닫기"
 
+#: src/features/prompt-rewrite-panel.ts:130
+msgid "Close rewrite assist"
+msgstr "재작성 도우미 닫기"
+
 #: src/features/cheat-sheet.ts:36
 msgid "Close the palette"
 msgstr "팔레트 닫기"
 
-#: src/features/thread-library-panel.ts:310
+#: src/features/thread-library-panel.ts:319
 msgid "Close thread library panel"
 msgstr "스레드 라이브러리 닫기"
 
@@ -785,7 +817,7 @@ msgstr "코드 블록 작업"
 msgid "Code blocks"
 msgstr "코드 블록"
 
-#: src/features/thread-library-panel.ts:373
+#: src/features/thread-library-panel.ts:388
 msgid "Code only"
 msgstr "코드만"
 
@@ -990,8 +1022,8 @@ msgid "Debug logging"
 msgstr "디버그 로깅"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/thread-library-panel.ts:591
-#: src/features/thread-library-panel.ts:696
+#: src/features/thread-library-panel.ts:631
+#: src/features/thread-library-panel.ts:735
 msgid "Delete"
 msgstr "삭제"
 
@@ -1121,7 +1153,7 @@ msgstr "조정 가능한 모든 Vexel 동작과 클릭 한 번으로 복원되�
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
-#: src/features/thread-library-panel.ts:585
+#: src/features/thread-library-panel.ts:625
 msgid "Export"
 msgstr "내보내기"
 
@@ -1148,11 +1180,11 @@ msgstr "내보내기는 시크릿을 검사하며, 발견 항목은 가려집니
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "내보내기는 시크릿을 검사하며, 발견 항목이 보고됩니다"
 
-#: src/features/thread-library-panel.ts:329
+#: src/features/thread-library-panel.ts:338
 msgid "Export JSON"
 msgstr "JSON 내보내기"
 
-#: src/features/thread-library-panel.ts:332
+#: src/features/thread-library-panel.ts:341
 msgid "Export Markdown"
 msgstr "Markdown 내보내기"
 
@@ -1374,15 +1406,15 @@ msgstr "클립보드에서 이미지를 첨부했습니다"
 msgid "Image attached: {0}"
 msgstr "이미지 첨부됨: {0}"
 
-#: src/features/thread-library-panel.ts:321
+#: src/features/thread-library-panel.ts:330
 msgid "Import"
 msgstr "가져오기"
 
-#: src/features/thread-library-panel.ts:742
+#: src/features/thread-library-panel.ts:781
 msgid "Import failed"
 msgstr "가져오기 실패"
 
-#: src/features/thread-library-panel.ts:748
+#: src/features/thread-library-panel.ts:787
 msgid "Import refused"
 msgstr "가져오기가 거부되었습니다"
 
@@ -1392,7 +1424,7 @@ msgid "Import settings"
 msgstr "설정 가져오기"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/thread-library-panel.ts:756
+#: src/features/thread-library-panel.ts:795
 msgid "Imported {0} thread(s)"
 msgstr "스레드 {0}개를 가져왔습니다"
 
@@ -1533,11 +1565,11 @@ msgstr "마지막 프롬프트"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "레거시 토큰 페어링됨 — 업그레이드하려면 다시 페어링하세요"
 
-#: src/features/thread-library-panel.ts:792
+#: src/features/thread-library-panel.ts:878
 msgid "Library cleared"
 msgstr "라이브러리 비움"
 
-#: src/features/thread-library-panel.ts:791
+#: src/features/thread-library-panel.ts:877
 msgid "Library cleared — everything removed."
 msgstr "라이브러리를 비웠습니다 — 모두 제거되었습니다."
 
@@ -1706,6 +1738,14 @@ msgstr "다음 프롬프트"
 msgid "No changes"
 msgstr "변경 없음"
 
+#: src/features/prompt-rewrite-panel.ts:184
+msgid "No clarity issues found — nothing to rewrite."
+msgstr "명확성 문제가 없습니다. 재작성할 것이 없습니다."
+
+#: src/features/prompt-rewrite-panel.ts:105
+msgid "No constraints found — add the language, versions, or what must not change."
+msgstr "제약 조건이 없습니다. 언어, 버전 또는 변경하면 안 되는 것을 추가하세요."
+
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:567
@@ -1718,6 +1758,10 @@ msgstr "대화 턴을 찾을 수 없습니다"
 #: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
 msgstr "아직 사용 가능한 엔진이 없습니다"
+
+#: src/features/prompt-rewrite-panel.ts:106
+msgid "No expected output found — describe the shape of the answer you want."
+msgstr "기대하는 출력이 없습니다. 원하는 답변의 형태를 적어 주세요."
 
 #: src/features/palette/effects.ts:319
 msgid "No git repository found here"
@@ -1747,8 +1791,8 @@ msgstr "일치하는 참조가 없습니다."
 msgid "No matching skills."
 msgstr "일치하는 스킬이 없습니다."
 
-#: src/features/thread-library-panel.ts:493
-#: src/features/thread-library-panel.ts:706
+#: src/features/thread-library-panel.ts:508
+#: src/features/thread-library-panel.ts:745
 msgid "No matching threads."
 msgstr "일치하는 스레드가 없습니다."
 
@@ -1801,7 +1845,7 @@ msgid "Nothing attached yet."
 msgstr "아직 첨부된 것이 없습니다."
 
 #: src/features/prompt-history-panel.ts:382
-#: src/features/thread-library-panel.ts:494
+#: src/features/thread-library-panel.ts:509
 msgid "Nothing captured yet."
 msgstr "아직 캡처된 내용이 없습니다."
 
@@ -1847,7 +1891,7 @@ msgstr "Google AI 모드 열기"
 msgid "Open Local Folder"
 msgstr "로컬 폴더 열기"
 
-#: src/features/thread-library-panel.ts:692
+#: src/features/thread-library-panel.ts:731
 msgid "Open source page"
 msgstr "원본 페이지 열기"
 
@@ -1990,8 +2034,8 @@ msgstr "선택에 실패했습니다 — 다시 시도하세요."
 msgid "Pick folder"
 msgstr "폴더 선택"
 
-#: src/features/thread-library-panel.ts:556
-#: src/features/thread-library-panel.ts:683
+#: src/features/thread-library-panel.ts:596
+#: src/features/thread-library-panel.ts:722
 msgid "Pin"
 msgstr "고정"
 
@@ -2000,7 +2044,7 @@ msgid "Pin override"
 msgstr "재정의 고정"
 
 #: src/features/instant-preview.ts:316
-#: src/features/thread-library-panel.ts:351
+#: src/features/thread-library-panel.ts:366
 msgid "Pinned"
 msgstr "고정됨"
 
@@ -2181,6 +2225,10 @@ msgstr "참조 \"{0}\" 추가됨"
 #~ msgid "Reference \"{relPath}\" added"
 #~ msgstr "참조 \\\"{relPath}\\\" 추가됨"
 
+#: src/features/prompt-rewrite-panel.ts:215
+msgid "Reject"
+msgstr "거부"
+
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "거부 및 제거"
@@ -2303,6 +2351,47 @@ msgstr "검토 실패"
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "스킬 \"{0}\" 검토"
+
+#: src/features/prompt-rewrite-panel.ts:227
+msgid "Rewrite applied"
+msgstr "재작성 적용됨"
+
+#: src/features/prompt-rewrite-panel.ts:226
+msgid "Rewrite applied to your draft."
+msgstr "초안에 재작성을 적용했습니다."
+
+#: src/features/prompt-rewrite-panel.ts:121
+#: src/features/prompt-rewrite-panel.ts:126
+msgid "Rewrite assist"
+msgstr "재작성 도우미"
+
+#: src/features/prompt-rewrite-panel.ts:186
+msgid "Rewrite assist found nothing to improve"
+msgstr "재작성 도우미가 개선점을 찾지 못했습니다"
+
+#: src/features/prompt-rewrite-panel.ts:270
+msgid "Rewrite assist is off — enable it in settings first."
+msgstr "재작성 도우미가 꺼져 있습니다. 먼저 설정에서 사용하세요."
+
+#: src/features/prompt-rewrite-panel.ts:176
+msgid "Rewrite assist is unavailable"
+msgstr "재작성 도우미를 사용할 수 없습니다"
+
+#: src/features/prompt-rewrite-panel.ts:167
+msgid "Rewrite assist opened with an empty draft"
+msgstr "빈 초안으로 재작성 도우미를 열었습니다"
+
+#: src/features/prompt-rewrite-panel.ts:241
+msgid "Rewrite assist suggestion ready"
+msgstr "재작성 제안이 준비되었습니다"
+
+#: src/features/prompt-rewrite-panel.ts:230
+msgid "Rewrite rejected"
+msgstr "재작성 거부됨"
+
+#: src/features/prompt-rewrite-panel.ts:229
+msgid "Rewrite rejected — your draft is unchanged."
+msgstr "재작성이 거부되었습니다. 초안은 변경되지 않았습니다."
 
 #: src/options.ts:836
 msgid "Run checks"
@@ -2438,11 +2527,11 @@ msgstr "설정 검색"
 msgid "Search the thread outline"
 msgstr "스레드 개요 검색"
 
-#: src/features/thread-library-panel.ts:344
+#: src/features/thread-library-panel.ts:359
 msgid "Search threads"
 msgstr "스레드 검색"
 
-#: src/features/thread-library-panel.ts:343
+#: src/features/thread-library-panel.ts:358
 msgid "Search threads…"
 msgstr "스레드 검색…"
 
@@ -2641,6 +2730,10 @@ msgstr "저장소 사용량 정상"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "{1} MB 중 {0} MB 저장소 사용"
 
+#: src/features/prompt-rewrite-panel.ts:201
+msgid "Suggested rewrite diff"
+msgstr "제안된 재작성 차이"
+
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
 msgstr "의심스러운 경로"
@@ -2661,13 +2754,17 @@ msgstr "파서가 구문을 검증함"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "추측 없이 스택 트레이스, 로그 및 코드를 바탕으로 체계적인 근본 원인을 진단합니다."
 
-#: src/features/thread-library-panel.ts:572
+#: src/features/thread-library-panel.ts:612
 msgid "Tag"
 msgstr "태그"
 
 #: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "브라우저의 내장 모델과 번들된 로컬 엔진 — 모두 이 기기에서 실행됩니다."
+
+#: src/features/prompt-rewrite-panel.ts:103
+msgid "The draft has no explicit ask — state what you want done."
+msgstr "초안에 명시적인 요청이 없습니다. 원하는 작업을 적어 주세요."
 
 #: src/options.ts:52
 msgid "Theme"
@@ -2685,7 +2782,7 @@ msgstr "이 작업은 이 기기의 모든 Vexel 저장소 항목, 암호화된 
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "이 프롬프트는 유효한 스킬로 변환할 수 없습니다."
 
-#: src/features/thread-library-panel.ts:727
+#: src/features/thread-library-panel.ts:766
 msgid "Thread captured"
 msgstr "스레드가 캡처되었습니다"
 
@@ -2694,21 +2791,21 @@ msgstr "스레드가 캡처되었습니다"
 msgid "Thread export & TOC"
 msgstr "스레드 내보내기 및 목차"
 
-#: src/features/thread-library-panel.ts:301
-#: src/features/thread-library-panel.ts:306
+#: src/features/thread-library-panel.ts:310
+#: src/features/thread-library-panel.ts:315
 msgid "Thread library"
 msgstr "스레드 라이브러리"
 
-#: src/features/thread-library-panel.ts:165
+#: src/features/thread-library-panel.ts:168
 msgid "Thread library is off — enable it in settings first."
 msgstr "스레드 라이브러리가 꺼져 있습니다 — 먼저 설정에서 활성화하세요."
 
-#: src/features/thread-library-panel.ts:460
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:494
 msgid "Thread library is unavailable"
 msgstr "스레드 라이브러리를 사용할 수 없습니다"
 
-#: src/features/thread-library-panel.ts:388
+#: src/features/thread-library-panel.ts:403
 msgid "Thread library opened"
 msgstr "스레드 라이브러리가 열렸습니다"
 
@@ -2716,8 +2813,8 @@ msgstr "스레드 라이브러리가 열렸습니다"
 msgid "Thread outline"
 msgstr "스레드 개요"
 
-#: src/features/thread-library-panel.ts:195
-#: src/features/thread-library-panel.ts:724
+#: src/features/thread-library-panel.ts:198
+#: src/features/thread-library-panel.ts:763
 msgid "Thread saved to the library"
 msgstr "스레드가 라이브러리에 저장되었습니다"
 
@@ -2812,8 +2909,8 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "{failedPath}을(를) 읽을 수 없습니다"
 
-#: src/features/thread-library-panel.ts:561
-#: src/features/thread-library-panel.ts:688
+#: src/features/thread-library-panel.ts:601
+#: src/features/thread-library-panel.ts:727
 msgid "Unarchive"
 msgstr "보관 해제"
 
@@ -2856,13 +2953,13 @@ msgstr "즐겨찾기에서 해제했습니다"
 msgid "Uninstall skill"
 msgstr "스킬 제거"
 
-#: src/features/thread-library-panel.ts:556
-#: src/features/thread-library-panel.ts:683
+#: src/features/thread-library-panel.ts:596
+#: src/features/thread-library-panel.ts:722
 msgid "Unpin"
 msgstr "고정 해제"
 
-#: src/features/thread-library-panel.ts:516
-#: src/features/thread-library-panel.ts:641
+#: src/features/thread-library-panel.ts:531
+#: src/features/thread-library-panel.ts:681
 msgid "Untitled thread"
 msgstr "제목 없는 스레드"
 
@@ -2971,6 +3068,10 @@ msgstr "줄 바꿈"
 #: src/popup.ts:613
 msgid "Wrong pairing code — check the bridge window"
 msgstr "페어링 코드가 올바르지 않습니다 — 브리지 창을 확인하세요"
+
+#: src/features/prompt-rewrite-panel.ts:165
+msgid "Your composer draft is empty — write a prompt first."
+msgstr "작성란 초안이 비어 있습니다. 먼저 프롬프트를 작성하세요."
 
 #: src/features/palette.ts:765
 #~ msgid "Zero-server mode"
