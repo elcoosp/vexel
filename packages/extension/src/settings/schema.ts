@@ -282,6 +282,10 @@ export interface VexelSettings {
     clipper: boolean
     /** M132: the read-aloud card (the M6 default kill switch — on; it speaks only on an explicit action). */
     readAloud: boolean
+    /** M135: the diagram viewer (the M6 default kill switch — on; renders locally, nothing stored). */
+    diagrams: boolean
+    /** M136: the structured content viewer — math/tables/JSON (the M6 default kill switch). */
+    structured: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -468,6 +472,8 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     snippets: true,
     clipper: true,
     readAloud: true,
+    diagrams: true,
+    structured: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1350,6 +1356,26 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'Kill switch: the read aloud card (M132) — text-to-speech for answers with code-aware reading and block-wise keyboard controls.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.diagrams',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the diagram viewer (M135) — Mermaid flowcharts and Graphviz digraphs render locally into sanitized, theme-aware SVG with pan/zoom, SVG/PNG export and edit-and-rerender; unsupported kinds degrade honestly (PlantUML rides the companion/WASM tier).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.structured',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the structured content viewer (M136) — math blocks render to safe MathML, Markdown tables gain sticky headers with sort/filter and CSV/Markdown copy, and JSON code blocks gain a bounded searchable tree with copy-path.',
     since: '0.4.0',
     stability: 'experimental',
   },
