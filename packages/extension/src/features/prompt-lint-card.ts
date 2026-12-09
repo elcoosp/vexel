@@ -39,6 +39,7 @@ import {
   type PromptSendDecision,
 } from './prompt-lint.ts'
 import { makeThreadPiiDetector } from './pii-redact.ts'
+import { publishPiiRestoreMap } from './pii-restore.ts'
 import { readComposerDraft, writeComposerDraft } from './prompt-rewrite-panel.ts'
 import { getSettingsSnapshot } from '../settings/store.ts'
 import type { VexelSettings } from '../settings/schema.ts'
@@ -404,8 +405,11 @@ export function planPromptInterception(
 export function initPromptLint(ctx: FeatureContext): () => void {
   const notify = ctx.ui.notify
   // The M115 detector plugs in here — one thread-stable map per feature
-  // instance, disposed with it (no storage key, no logs, no egress).
-  setPromptLintPiiDetector(makeThreadPiiDetector() as never)
+  // instance, disposed with it (no storage key, no logs, no egress). The
+  // M116 restore layer observes every fold (publishPiiRestoreMap) so the
+  // answer overlay, the copy and the export paths see the same
+  // placeholders the composer sent.
+  setPromptLintPiiDetector(makeThreadPiiDetector((map) => publishPiiRestoreMap(map)) as never)
 
   const intercept = (ev: Event): boolean => {
     // Fail-open (M114): any error here logs and lets the send through.
