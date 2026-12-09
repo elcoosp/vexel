@@ -92,6 +92,13 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `lint.oversized` | enum: off \| warn \| block | `"warn"` | Oversized rule: off, warn (flag findings), block (prevent the send). No auto-fix — the finding links the attach-as-file guidance instead of guessing what to cut. | 0.4.0 | experimental |
 | `lint.maxPromptChars` | number 1024–131072 | `32768` | Prompt or attachment size above which the oversized rule flags the send (M114). The linter refuses inputs beyond 32768 chars regardless — the latency budget. | 0.4.0 | experimental |
 
+## piiRestore
+
+| `piiRestore.enabled` | boolean | `false` | Restore redacted values in rendered answers (M116): placeholders like <EMAIL_1> are re-substituted locally so the thread stays readable. The value map stays on the device in one sealed (AES-GCM) envelope. | 0.4.0 | experimental |
+| `piiRestore.showRawPlaceholders` | boolean | `false` | Show placeholders verbatim — the raw <KIND_N> tokens — instead of the restored values (M116): the visual indicator stays either way. | 0.4.0 | experimental |
+| `piiRestore.exportMode` | enum: keep-placeholders \| restore-values | `"keep-placeholders"` | What copy and export carry for redacted content (M116): keep-placeholders sends the redacted form, restore-values re-substitutes the original values. | 0.4.0 | experimental |
+| `piiRestore.ttlDays` | number 1–30 | `7` | Days the sealed per-thread placeholder map stays restorable (M116). After the TTL the map is dropped and answers keep their placeholders only. | 0.4.0 | experimental |
+
 ## features
 
 | `features.paste` | boolean | `true` | Kill switch: intercept oversized pastes and offer them as .txt attachments. | 0.4.0 | stable |
@@ -102,6 +109,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `features.preview` | boolean | `true` | Kill switch: the instant preview card cached from the last exchange. | 0.4.0 | stable |
 | `features.onboarding` | boolean | `true` | Kill switch: the first-run tour overlay on AI Mode conversations. | 0.4.0 | stable |
 | `features.recents` | boolean | `true` | Kill switch: the recent-files cache the palette and save drawer share. | 0.4.0 | stable |
+| `features.citations` | boolean | `true` | Kill switch: the citations and sources panel (M121) — the thread rail's Sources button collects the answer citations into domain groups with Markdown/BibTeX export; reader view and link checks fetch only on an explicit click with a per-origin permission. | 0.4.0 | experimental |
 
 ## bridge
 
