@@ -323,6 +323,9 @@ export const DEFAULT_BINDINGS: readonly KeyBinding[] = [
   // M108 (milestones/M108.md): the thread library panel trigger, same
   // Alt+Shift layer, clear of the M94 H binding and the M62 C/X copy set.
   { id: 'library.open', combo: 'Alt+Shift+L', when: 'global', remappable: true },
+  // M113 (milestones/M113.md): the rewrite assist card, same Alt+Shift
+  // layer, clear of the M94 H / M108 L / M62 C+X bindings.
+  { id: 'rewrite.open', combo: 'Alt+Shift+R', when: 'global', remappable: true },
   { id: 'help.cheatSheet', combo: 'Alt+/', when: 'global', remappable: true },
   { id: 'palette.close', combo: 'Escape', when: 'palette-open', remappable: false },
   { id: 'palette.next', combo: 'ArrowDown', when: 'palette-open', remappable: false },
