@@ -19,6 +19,12 @@ export default defineConfig({
             // import() edges in features/registry.ts and i18n.ts.
             content: resolve(import.meta.dirname, 'src/content.ts'),
             boot: resolve(import.meta.dirname, 'src/boot.ts'),
+            // M131 (milestones/M131.md): the page-world dictation relay —
+            // Chrome keeps SpeechRecognition in the main world only, so the
+            // panel injects this standalone script (web_accessible_resources)
+            // inside the dictation gesture; it speaks only through the two
+            // relay CustomEvents the pure layer owns.
+            'voice-relay': resolve(import.meta.dirname, 'src/voice-relay.ts'),
           }
         : {
             background: resolve(import.meta.dirname, 'src/background.ts'),
