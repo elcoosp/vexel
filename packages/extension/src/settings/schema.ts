@@ -35,6 +35,9 @@ export type SecretScanMode = 'off' | 'warn' | 'redact' | 'block'
 /** M114: off / warn (default) / block — the pre-send lint rule modes. */
 export type LintRuleModeSetting = 'off' | 'warn' | 'block'
 
+/** M116: the copy/export behavior for redacted placeholders. */
+export type PiiExportModeSetting = 'keep-placeholders' | 'restore-values'
+
 export interface VexelSettings {
   general: {
     /** 'auto' follows the browser UI language (i18n.ts detectBrowserLocale). */
@@ -181,6 +184,21 @@ export interface VexelSettings {
     maxPromptChars: number
   }
   /**
+   * M116 (milestones/M116.md): the reversible-redaction restore layer.
+   * `enabled` is the kill switch AND the opt-in (default off — the overlay
+   * renders restored values on the host page, so it starts disabled, the
+   * M94 SEC-14 rule); `showRawPlaceholders` is the "show raw placeholders"
+   * toggle (the visual-indicator task's inverse view); `exportMode`
+   * governs the copy/export behavior ("Copy/export honor the chosen
+   * mode."); `ttlDays` bounds the sealed per-thread map ledger.
+   */
+  piiRestore: {
+    enabled: boolean
+    showRawPlaceholders: boolean
+    exportMode: PiiExportModeSetting
+    ttlDays: number
+  }
+  /**
    * M6 (milestones/M6.md): per-feature kill switches — the popup and options
    * toggles write through here and the feature host disposes the feature
    * live. Features that pre-date this section keep their dedicated switch as
@@ -195,6 +213,8 @@ export interface VexelSettings {
     preview: boolean
     onboarding: boolean
     recents: boolean
+    /** M121: the citations and sources panel (the M6 default kill switch). */
+    citations: boolean
   }
   bridge: {
     pairingStatus: PairingStatus
@@ -298,6 +318,12 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     oversized: 'warn',
     maxPromptChars: 32768,
   },
+  piiRestore: {
+    enabled: false,
+    showRawPlaceholders: false,
+    exportMode: 'keep-placeholders',
+    ttlDays: 7,
+  },
   features: {
     paste: true,
     attachments: true,
@@ -307,6 +333,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     preview: true,
     onboarding: true,
     recents: true,
+    citations: true,
   },
   bridge: { pairingStatus: 'unpaired' },
   /**
@@ -356,6 +383,7 @@ const SECTION_ORDER: SettingsSection[] = [
   'privacy',
   'secrets',
   'lint',
+  'piiRestore',
   'features',
   'bridge',
   'advanced',
@@ -853,6 +881,49 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     stability: 'experimental',
   },
   {
+    path: 'piiRestore.enabled',
+    section: 'piiRestore',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Restore redacted values in rendered answers (M116): placeholders like <EMAIL_1> are re-substituted locally so the thread stays readable. The value map stays on the device in one sealed (AES-GCM) envelope.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'piiRestore.showRawPlaceholders',
+    section: 'piiRestore',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Show placeholders verbatim — the raw <KIND_N> tokens — instead of the restored values (M116): the visual indicator stays either way.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'piiRestore.exportMode',
+    section: 'piiRestore',
+    kind: 'enum',
+    default: 'keep-placeholders',
+    options: ['keep-placeholders', 'restore-values'],
+    description:
+      'What copy and export carry for redacted content (M116): keep-placeholders sends the redacted form, restore-values re-substitutes the original values.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'piiRestore.ttlDays',
+    section: 'piiRestore',
+    kind: 'number',
+    default: 7,
+    min: 1,
+    max: 30,
+    description:
+      'Days the sealed per-thread placeholder map stays restorable (M116). After the TTL the map is dropped and answers keep their placeholders only.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
     path: 'features.paste',
     section: 'features',
     kind: 'boolean',
@@ -924,6 +995,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     description: 'Kill switch: the recent-files cache the palette and save drawer share.',
     since: '0.4.0',
     stability: 'stable',
+  },
+  {
+    path: 'features.citations',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      "Kill switch: the citations and sources panel (M121) — the thread rail's Sources button collects the answer citations into domain groups with Markdown/BibTeX export; reader view and link checks fetch only on an explicit click with a per-origin permission.",
+    since: '0.4.0',
+    stability: 'experimental',
   },
   {
     path: 'bridge.pairingStatus',
