@@ -57,6 +57,11 @@ msgid "{0} branches"
 msgstr "ブランチ {0} 件"
 
 #. placeholder {0}: String(res.value.duplicates)
+#: src/features/snippet-panel.ts:516
+msgid "{0} duplicate(s) flagged"
+msgstr "{0} 件の重複を検出"
+
+#. placeholder {0}: String(res.value.duplicates)
 #: src/features/thread-library-panel.ts:805
 msgid "{0} duplicate(s) skipped"
 msgstr "{0} 件の重複をスキップ"
@@ -247,6 +252,23 @@ msgstr "↑/↓ ノード · →/← 移動/退出 · Enter ジャンプ · F �
 msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ 行 · n/p 変更行 · c コード差分 · e コピー · Esc で閉じる"
 
+#. placeholder {0}: String(pending)
+#: src/features/budget-panel.ts:327
+msgid "+{0} pending attachments"
+msgstr "+{0} 件の未送信添付"
+
+#. placeholder {0}: String(warning.tokens)
+#: src/features/budget-panel.ts:367
+msgid "~ {0} tokens"
+msgstr "≈ {0} トークン"
+
+#. placeholder {0}: String(model.totalTokens)
+#. placeholder {1}: String(model.assumedContextTokens)
+#. placeholder {2}: String(pct)
+#: src/features/budget-panel.ts:326
+msgid "~ {0} tokens of {1} ({2}%)"
+msgstr "≈ {0} / {1} トークン ({2}%)"
+
 #. placeholder {0}: preview.tokensEst
 #: src/features/palette/view.ts:289
 msgid "~{0} tok · {scan}"
@@ -255,6 +277,18 @@ msgstr "約{0} トークン · {scan}"
 #: src/features/paste-chip.ts:198
 msgid "~{tokens} tokens"
 msgstr "約 {tokens} トークン"
+
+#. placeholder {0}: String(warning.tokens)
+#: src/features/budget-panel.ts:359
+#~ msgid "≈ {0} tokens"
+#~ msgstr "≈ {0} トークン"
+
+#. placeholder {0}: String(model.totalTokens)
+#. placeholder {1}: String(model.assumedContextTokens)
+#. placeholder {2}: String(pct)
+#: src/features/budget-panel.ts:319
+#~ msgid "≈ {0} tokens of {1} ({2}%)"
+#~ msgstr "≈ {0} / {1} トークン ({2}%)"
 
 #. placeholder {0}: item.findingsCount
 #: src/features/attachment-panel.ts:321
@@ -312,6 +346,10 @@ msgstr "受け入れる"
 msgid "Active profile"
 msgstr "現在のプロファイル"
 
+#: src/features/snippet-panel.ts:420
+msgid "Add"
+msgstr "追加"
+
 #: src/features/code-save.ts:770
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "先にファイル拡張子を追加してください（例: .{suggestedExt}）"
@@ -358,6 +396,10 @@ msgstr "すべてのチェックに合格しました"
 msgid "All features healthy"
 msgstr "すべての機能は正常です"
 
+#: src/features/snippet-panel.ts:208
+msgid "All kinds"
+msgstr "すべての種類"
+
 #: src/popup.ts:140
 msgid "All systems normal"
 msgstr "すべて正常"
@@ -382,9 +424,11 @@ msgstr "選択したブランチの名前を変更"
 msgid "Annotate the selected branch…"
 msgstr "選択したブランチの名前を変更…"
 
+#. placeholder {0}: String(ordinal + 1)
 #. placeholder {0}: String(turn.ordinal + 1)
 #: src/features/compare-panel.ts:102
 #: src/features/compare-panel.ts:352
+#: src/features/snippet-panel.ts:145
 msgid "Answer {0}"
 msgstr "回答 {0}"
 
@@ -604,7 +648,7 @@ msgstr "ブランチ"
 msgid "Branch point"
 msgstr "分岐点"
 
-#: src/features/thread-rail.ts:305
+#: src/features/thread-rail.ts:311
 msgid "Branches"
 msgstr "ブランチ"
 
@@ -678,6 +722,10 @@ msgstr "ブラウザ対応済み"
 msgid "Browser unsupported"
 msgstr "ブラウザ非対応"
 
+#: src/features/thread-rail.ts:320
+msgid "Budget"
+msgstr "予算"
+
 #: src/options.ts:68
 msgid "Budget warn threshold (%)"
 msgstr "予算警告しきい値（%）"
@@ -726,6 +774,7 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読�
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
+#: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
 #: src/options.ts:774
 #: src/options.ts:805
@@ -743,6 +792,10 @@ msgstr "このスレッドをキャプチャ"
 #: src/features/intake-drop.ts:701
 msgid "Captured screenshot"
 msgstr "キャプチャしたスクリーンショット"
+
+#: src/features/budget-panel.ts:266
+msgid "Carry-over copied — paste it in the new thread."
+msgstr "引き継ぎをコピーしました — 新しいスレッドに貼り付けてください。"
 
 #: src/options.ts:155
 #: src/options.ts:186
@@ -845,8 +898,10 @@ msgstr "もう一度クリックすると完全に削除します"
 msgid "Clipboard image could not be normalized"
 msgstr "クリップボードの画像を正規化できませんでした"
 
+#: src/features/budget-panel.ts:268
 #: src/features/citations-panel.ts:236
 #: src/features/compare-panel.ts:671
+#: src/features/snippet-panel.ts:315
 msgid "Clipboard unavailable — select and copy instead."
 msgstr "クリップボードを利用できません — 選択して手動でコピーしてください。"
 
@@ -881,6 +936,10 @@ msgstr "ブランチパネルを閉じる"
 msgid "Close compare panel"
 msgstr "比較パネルを閉じる"
 
+#: src/features/budget-panel.ts:167
+msgid "Close context budget panel"
+msgstr "コンテキスト予算パネルを閉じる"
+
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "埋め込みモデルマネージャーを閉じる"
@@ -897,6 +956,10 @@ msgstr "プロンプト検査を閉じる"
 msgid "Close rewrite assist"
 msgstr "リライトアシストを閉じる"
 
+#: src/features/snippet-panel.ts:194
+msgid "Close snippet panel"
+msgstr "スニペットパネルを閉じる"
+
 #: src/features/citations-panel.ts:184
 msgid "Close sources panel"
 msgstr "ソースパネルを閉じる"
@@ -910,7 +973,13 @@ msgid "Close thread library panel"
 msgstr "スレッドライブラリを閉じる"
 
 #: src/features/compare-panel.ts:473
+#: src/features/snippet-panel.ts:147
+#: src/features/snippet-panel.ts:343
 msgid "code"
+msgstr "コード"
+
+#: src/features/snippet-panel.ts:209
+msgid "Code"
 msgstr "コード"
 
 #: src/features/code-toolbar/toolbar.ts:15
@@ -938,8 +1007,8 @@ msgstr "コード修復"
 msgid "Collapse"
 msgstr "折りたたむ"
 
-#: src/features/thread-rail.ts:312
-#: src/features/thread-rail.ts:647
+#: src/features/thread-rail.ts:336
+#: src/features/thread-rail.ts:712
 msgid "Collapse outline"
 msgstr "アウトラインを折りたたむ"
 
@@ -948,7 +1017,7 @@ msgstr "アウトラインを折りたたむ"
 msgid "Command palette"
 msgstr "コマンドパレット"
 
-#: src/features/thread-rail.ts:296
+#: src/features/thread-rail.ts:302
 msgid "Compare"
 msgstr "比較"
 
@@ -1031,9 +1100,22 @@ msgstr "接続済み: {name}（クリックで切り替え）"
 msgid "Context"
 msgstr "コンテキスト"
 
+#: src/features/budget-panel.ts:158
+#: src/features/budget-panel.ts:163
+msgid "Context budget"
+msgstr "コンテキスト予算"
+
+#: src/features/budget-panel.ts:199
+msgid "Context budget opened"
+msgstr "コンテキスト予算パネルを開きました"
+
 #: src/options.ts:67
 msgid "Context token budget"
 msgstr "コンテキストのトークン予算"
+
+#: src/features/budget-panel.ts:360
+msgid "Context window nearly full"
+msgstr "コンテキストウィンドウがほぼ満杯です"
 
 #: src/features/onboarding.ts:461
 msgid "Continue"
@@ -1095,7 +1177,8 @@ msgstr "未検証の構文のままコピーしました（{errLine}行目）"
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
-#: src/features/thread-rail.ts:424
+#: src/features/snippet-panel.ts:405
+#: src/features/thread-rail.ts:452
 #: src/popup.ts:252
 #: src/popup.ts:577
 msgid "Copy"
@@ -1105,11 +1188,11 @@ msgstr "コピー"
 msgid "Copy actions"
 msgstr "コピー操作"
 
-#: src/features/thread-rail.ts:428
+#: src/features/thread-rail.ts:456
 msgid "Copy actions for this code block"
 msgstr "このコードブロックのコピー操作"
 
-#: src/features/thread-rail.ts:428
+#: src/features/thread-rail.ts:456
 msgid "Copy actions for this turn"
 msgstr "このターンのコピー操作"
 
@@ -1185,6 +1268,7 @@ msgid "Debug logging"
 msgstr "デバッグログ"
 
 #: src/features/prompt-history-panel.ts:503
+#: src/features/snippet-panel.ts:442
 #: src/features/thread-library-panel.ts:639
 #: src/features/thread-library-panel.ts:743
 msgid "Delete"
@@ -1219,6 +1303,10 @@ msgstr "差分プレビュー: {0}"
 #: src/features/embeddings-manager-panel.ts:226
 msgid "Dimension {0} · hashed word and character features"
 msgstr "次元 {0} · 単語と文字のハッシュ特徴"
+
+#: src/features/budget-panel.ts:306
+msgid "Dismiss"
+msgstr "閉じる"
 
 #: src/options.ts:828
 msgid "Doctor"
@@ -1281,6 +1369,15 @@ msgstr "ファイル・フォルダ・画像をドロップして添付"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "ドロップ計画: {acceptedCount} 件を添付、{0} 件をスキップ · {tokens} / {budget} トークン"
 
+#: src/features/code-repair.ts:1763
+msgid "Duplicate snippet — already stored"
+msgstr "スニペットの重複 — すでに保存されています"
+
+#. placeholder {0}: String(existingId)
+#: src/features/snippet-panel.ts:270
+msgid "Duplicate snippet — already stored ({0})"
+msgstr "スニペットの重複 — すでに保存されています（{0}）"
+
 #: src/features/multi-file.ts:216
 msgid "Duplicate target"
 msgstr "重複するターゲット"
@@ -1306,6 +1403,18 @@ msgstr "空のフォルダか一致するファイルがありません。"
 msgid "Engine"
 msgstr "エンジン"
 
+#: src/features/budget-panel.ts:371
+msgid "estimated, never measured"
+msgstr "推定値であり実測ではありません"
+
+#: src/features/budget-panel.ts:193
+msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
+msgstr "推定はデバイス内 M42 トークンカウンタに基づきます（p95 誤差 ±20%）。データは端末の外に出ません。"
+
+#: src/features/budget-panel.ts:193
+#~ msgid "Estimates ride the on-device M42 token counter (±20% p95 calibration). Nothing leaves the device."
+#~ msgstr "推定はデバイス内 M42 トークンカウンタに基づきます（p95 誤差 ±20%）。データは端末の外に出ません。"
+
 #: src/features/onboarding.ts:253
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "必要なその瞬間まで作業の邪魔をしないよう設計されています。"
@@ -1313,6 +1422,10 @@ msgstr "エンジン"
 #: src/options.ts:758
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "調整できる Vexel のすべての動作と、ワンクリックで戻せる既定値。"
+
+#: src/features/snippet-panel.ts:378
+msgid "expansion is all-or-nothing."
+msgstr "展開は全か無かです。"
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
@@ -1343,6 +1456,7 @@ msgstr "エクスポートはシークレットをスキャンされ、検出箇
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "エクスポートはシークレットをスキャンされ、検出箇所は通知されます"
 
+#: src/features/snippet-panel.ts:226
 #: src/features/thread-library-panel.ts:338
 msgid "Export JSON"
 msgstr "JSON をエクスポート"
@@ -1369,7 +1483,7 @@ msgid "Export thread"
 msgstr "スレッドをエクスポート"
 
 #: src/features/palette/view.ts:86
-#: src/features/thread-rail.ts:274
+#: src/features/thread-rail.ts:280
 msgid "Export…"
 msgstr "エクスポート…"
 
@@ -1555,6 +1669,10 @@ msgstr "正常系・境界値・異常系を網羅した高品質な単体・統
 msgid "Go to the parent folder"
 msgstr "親フォルダへ移動"
 
+#: src/features/budget-panel.ts:363
+msgid "Half the assumed context window used"
+msgstr "想定コンテキストウィンドウの半分を使用しました"
+
 #: src/features/prompt-history-panel.ts:455
 msgid "Hide diff"
 msgstr "差分を隠す"
@@ -1606,14 +1724,27 @@ msgstr "インポート"
 msgid "Import failed"
 msgstr "インポートに失敗しました"
 
+#: src/features/snippet-panel.ts:229
+msgid "Import JSON"
+msgstr "JSON を取り込む"
+
 #: src/features/thread-library-panel.ts:795
 msgid "Import refused"
 msgstr "インポートが拒否されました"
+
+#: src/features/snippet-panel.ts:508
+msgid "Import refused — unknown or corrupt bundle."
+msgstr "取り込みを拒否しました — 不明または破損したバンドルです。"
 
 #: src/options.ts:766
 #: src/options.ts:773
 msgid "Import settings"
 msgstr "設定をインポート"
+
+#. placeholder {0}: String(res.value.added)
+#: src/features/snippet-panel.ts:514
+msgid "Imported {0} snippet(s)"
+msgstr "{0} 件のスニペットを取り込みました"
 
 #. placeholder {0}: String(res.value.added)
 #: src/features/thread-library-panel.ts:803
@@ -1647,6 +1778,14 @@ msgstr "ステージ済みおよび未ステージの Git 変更を挿入"
 #: src/options.ts:39
 msgid "Input"
 msgstr "入力"
+
+#: src/features/snippet-panel.ts:404
+msgid "Insert"
+msgstr "挿入"
+
+#: src/features/snippet-panel.ts:367
+msgid "Insert expanded"
+msgstr "展開して挿入"
 
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
@@ -1823,6 +1962,10 @@ msgstr "ローカルフォルダ接続済み"
 msgid "Local Folder Connected"
 msgstr "ローカルフォルダ接続済み"
 
+#: src/features/budget-panel.ts:362
+msgid "Long thread — the model may drop earlier details"
+msgstr "スレッドが長いです — モデルは前の詳細を落とす可能性があります"
+
 #: src/options.ts:850
 msgid "Manage AI models"
 msgstr "AIモデルを管理"
@@ -1863,6 +2006,11 @@ msgstr "マージ版（ディスク上の編集 + このブロック）:"
 #: src/features/prompt-lint-card.ts:194
 msgid "Missing context"
 msgstr "文脈の欠落"
+
+#. placeholder {0}: String(res.missing.join(', '))
+#: src/features/snippet-panel.ts:376
+msgid "Missing variables: {0}"
+msgstr "未入力の変数: {0}"
 
 #: src/features/ai-manager-panel.ts:305
 msgid "Model ready"
@@ -1930,6 +2078,15 @@ msgstr "保存時に新規フォルダ作成"
 msgid "New profile name"
 msgstr "新しいプロファイル名"
 
+#. placeholder {0}: String(snippet.title)
+#: src/features/snippet-panel.ts:416
+msgid "New tag for {0}"
+msgstr "{0} の新しいタグ"
+
+#: src/features/budget-panel.ts:304
+msgid "New thread with carry-over"
+msgstr "引き継ぎ付きの新規スレッド"
+
 #: src/options.ts:62
 msgid "Next code block"
 msgstr "次のコードブロック"
@@ -1954,18 +2111,26 @@ msgstr "このスレッドにはまだ引用がありません。"
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "明確さの問題は見つかりませんでした。リライトの必要はありません。"
 
+#: src/features/budget-panel.ts:440
+msgid "No composer found — nothing is attached."
+msgstr "コンポーザーが見つかりません — 何も添付されていません。"
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "制約が見つかりません。言語、バージョン、変更してはならないことを追記してください。"
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:594
-#: src/features/thread-rail.ts:606
+#: src/features/thread-rail.ts:659
+#: src/features/thread-rail.ts:671
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
 msgstr "会話ターンが見つかりません"
+
+#: src/features/budget-panel.ts:349
+msgid "No conversation turns yet — the meter fills as the thread grows."
+msgstr "まだターンがありません — スレッドが伸びると計器が埋まります。"
 
 #: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
@@ -1987,7 +2152,7 @@ msgstr "Git リポジトリが見つかりません"
 msgid "No local folder connected"
 msgstr "ローカルフォルダ未接続"
 
-#: src/features/thread-rail.ts:449
+#: src/features/thread-rail.ts:493
 msgid "No matches"
 msgstr "一致する項目はありません"
 
@@ -2034,6 +2199,14 @@ msgstr "プロファイルなし"
 #: src/features/palette/view.ts:288
 msgid "No secrets detected"
 msgstr "機密情報は検出されませんでした"
+
+#: src/features/snippet-panel.ts:333
+msgid "No snippet matches this search."
+msgstr "この検索に一致するスニペットはありません。"
+
+#: src/features/snippet-panel.ts:332
+msgid "No snippets yet — save one from the code toolbar or below."
+msgstr "まだスニペットがありません — コードツールバーまたは下から保存してください。"
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -2085,6 +2258,10 @@ msgstr "まだ比較するものがありません — 2 つの回答または�
 #: src/features/compare-panel.ts:678
 msgid "Nothing to compare yet."
 msgstr "まだ比較するものがありません。"
+
+#: src/features/budget-panel.ts:253
+msgid "Nothing to summarize yet — the thread is empty."
+msgstr "まだ要約するものがありません — スレッドは空です。"
 
 #: src/options.ts:64
 msgid "Notification history"
@@ -2147,6 +2324,10 @@ msgstr "ローカルフォルダを開く"
 #: src/features/thread-library-panel.ts:739
 msgid "Open source page"
 msgstr "ソースページを開く"
+
+#: src/features/budget-panel.ts:297
+msgid "Open the attachment manager to remove large attachments."
+msgstr "添付マネージャーを開いて大きな添付を取り除いてください。"
 
 #: src/features/onboarding.ts:451
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
@@ -2282,6 +2463,10 @@ msgstr "パッチの hunk を確認できます"
 msgid "Patched {0}"
 msgstr "{0} にパッチを適用しました"
 
+#: src/features/budget-panel.ts:190
+msgid "Per-turn cost"
+msgstr "ターンごとのコスト"
+
 #: src/features/citations-panel.ts:335
 msgid "Permission or network unavailable — no check performed."
 msgstr "権限またはネットワークが利用できません — 確認は行いませんでした。"
@@ -2397,6 +2582,10 @@ msgstr "プロファイルを削除しました"
 msgid "Profiles & per-site settings"
 msgstr "プロファイルとサイト別設定"
 
+#: src/features/snippet-panel.ts:343
+msgid "prompt"
+msgstr "プロンプト"
+
 #: src/features/prompt-history-panel.ts:446
 msgid "Prompt copied — paste, edit and send to re-run it."
 msgstr "プロンプトをコピーしました — 貼り付けて編集し、送信すると再実行されます。"
@@ -2439,6 +2628,10 @@ msgstr "プロンプト検査は問題なし。下書きを更新しました。
 msgid "Prompt lint: "
 msgstr "プロンプト検査: "
 
+#: src/features/snippet-panel.ts:210
+msgid "Prompts"
+msgstr "プロンプト"
+
 #: src/features/branch-panel.ts:345
 msgid "Prune"
 msgstr "削除"
@@ -2458,6 +2651,18 @@ msgstr "隔離中 — 選択してレビュー"
 #: src/features/skill-review.ts:196
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "隔離中 — レビューするまでこのスキルはプロンプトに注入されません。"
+
+#. placeholder {0}: String(warning.range.lo)
+#. placeholder {1}: String(warning.range.hi)
+#: src/features/budget-panel.ts:369
+msgid "range {0}–{1}"
+msgstr "範囲 {0}–{1}"
+
+#. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
+#. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
+#: src/features/budget-panel.ts:341
+msgid "range {0}–{1} tokens (assumed window)"
+msgstr "範囲 {0}–{1} トークン（想定ウィンドウ）"
 
 #: src/features/embeddings-manager-panel.ts:265
 msgid "Re-embed"
@@ -2587,6 +2792,10 @@ msgstr "削除エラー"
 #: src/features/palette/effects.ts:81
 msgid "Remove failed: {errMsg}"
 msgstr "削除に失敗しました: {errMsg}"
+
+#: src/features/budget-panel.ts:305
+msgid "Remove large attachments"
+msgstr "大きな添付を取り除く"
 
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
@@ -2773,9 +2982,18 @@ msgstr "コードをファイルに保存"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "ワークスペースのポリシーにより保存が拒否されました: {0}"
 
+#: src/features/code-toolbar/toolbar.ts:22
+#: src/features/snippet-panel.ts:463
+msgid "Save snippet"
+msgstr "スニペットを保存"
+
 #: src/options.ts:871
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "現在の設定に名前を付けて保存し、プロファイルを切り替え、サイトに固定できます。"
+
+#: src/features/snippet-panel.ts:452
+msgid "Save this thread's code blocks"
+msgstr "このスレッドのコードブロックを保存"
 
 #: src/features/code-save.ts:156
 #: src/features/onboarding.ts:393
@@ -2863,7 +3081,11 @@ msgstr "プロンプトを検索…"
 msgid "Search settings"
 msgstr "設定を検索"
 
-#: src/features/thread-rail.ts:281
+#: src/features/snippet-panel.ts:203
+msgid "Search snippets"
+msgstr "スニペットを検索"
+
+#: src/features/thread-rail.ts:287
 msgid "Search the thread outline"
 msgstr "スレッドのアウトラインを検索"
 
@@ -2946,8 +3168,8 @@ msgstr "ショートカット一覧"
 msgid "Shortcuts"
 msgstr "ショートカット"
 
-#: src/features/thread-rail.ts:267
-#: src/features/thread-rail.ts:647
+#: src/features/thread-rail.ts:273
+#: src/features/thread-rail.ts:712
 msgid "Show outline"
 msgstr "アウトラインを表示"
 
@@ -3042,7 +3264,7 @@ msgstr "スキル"
 msgid "Skip"
 msgstr "スキップ"
 
-#: src/features/thread-rail.ts:258
+#: src/features/thread-rail.ts:264
 msgid "Skip turn navigation"
 msgstr "ターン移動をスキップ"
 
@@ -3060,13 +3282,54 @@ msgstr "スマート貼り付けの添付"
 msgid "Smart paste confidence (%)"
 msgstr "スマート貼り付けの信頼度 (%)"
 
+#: src/features/snippet-panel.ts:313
+msgid "Snippet copied — no composer found."
+msgstr "スニペットをコピーしました — コンポーザーが見つかりません。"
+
+#: src/features/snippet-panel.ts:408
+msgid "Snippet copied verbatim."
+msgstr "スニペットをそのままコピーしました。"
+
+#: src/features/snippet-panel.ts:206
+msgid "Snippet kind filter"
+msgstr "スニペット種別フィルター"
+
+#: src/features/snippet-panel.ts:185
+#: src/features/snippet-panel.ts:190
+msgid "Snippet library"
+msgstr "スニペットライブラリ"
+
+#: src/features/snippet-panel.ts:243
+msgid "Snippet library opened"
+msgstr "スニペットライブラリを開きました"
+
+#: src/features/code-repair.ts:1759
+msgid "Snippet save failed"
+msgstr "スニペットの保存に失敗しました"
+
+#: src/features/snippet-panel.ts:290
+msgid "Snippet save refused — check the size caps."
+msgstr "保存を拒否しました — サイズ上限を確認してください。"
+
+#: src/features/code-repair.ts:1766
+msgid "Snippet saved to the library"
+msgstr "スニペットをライブラリに保存しました"
+
+#: src/features/snippet-panel.ts:297
+msgid "Snippet saved to the library."
+msgstr "スニペットをライブラリに保存しました。"
+
+#: src/features/thread-rail.ts:329
+msgid "Snippets"
+msgstr "スニペット"
+
 #: src/features/palette/view-rows.ts:325
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
 #: src/features/citations-panel.ts:175
 #: src/features/citations-panel.ts:180
-#: src/features/thread-rail.ts:287
+#: src/features/thread-rail.ts:293
 msgid "Sources"
 msgstr "ソース"
 
@@ -3116,9 +3379,17 @@ msgstr "ストレージ使用量は正常"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "{1} MB 中 {0} MB のストレージを使用"
 
+#: src/features/snippet-panel.ts:237
+msgid "Stored sealed on this device only."
+msgstr "この端末にのみ暗号化して保存します。"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "提案されたリライトの差分"
+
+#: src/features/budget-panel.ts:303
+msgid "Summarize"
+msgstr "要約"
 
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
@@ -3143,6 +3414,14 @@ msgstr "推測に頼らずスタックトレース・ログ・コードから根
 #: src/features/thread-library-panel.ts:620
 msgid "Tag"
 msgstr "タグ付け"
+
+#: src/features/snippet-panel.ts:415
+msgid "tag name"
+msgstr "タグ名"
+
+#: src/features/snippet-panel.ts:412
+msgid "Tag…"
+msgstr "タグ…"
 
 #: src/features/branch-panel.ts:358
 msgid "The branch tree needs the thread library — enable it in settings first."
@@ -3211,7 +3490,7 @@ msgstr "スレッドライブラリを利用できません"
 msgid "Thread library opened"
 msgstr "スレッドライブラリを開きました"
 
-#: src/features/thread-rail.ts:320
+#: src/features/thread-rail.ts:344
 msgid "Thread outline"
 msgstr "スレッドのアウトライン"
 
@@ -3272,6 +3551,18 @@ msgstr "下のサンドボックスで試してみてください — 実際の�
 #: src/features/export-dialog.ts:217
 msgid "Turn {0}"
 msgstr "ターン {0}"
+
+#. placeholder {0}: String(turn.ordinal + 1)
+#. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
+#: src/features/budget-panel.ts:396
+msgid "Turn {0}: ~ {1} tokens"
+msgstr "ターン {0}: ≈ {1} トークン"
+
+#. placeholder {0}: String(turn.ordinal + 1)
+#. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
+#: src/features/budget-panel.ts:388
+#~ msgid "Turn {0}: ≈ {1} tokens"
+#~ msgstr "ターン {0}: ≈ {1} トークン"
 
 #: src/features/onboarding.ts:188
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
@@ -3403,6 +3694,15 @@ msgstr "ブラウザを最新版に更新してから、チェックを再実行
 #: src/features/prompt-history-panel.ts:417
 msgid "used {0} times"
 msgstr "{0} 回使用"
+
+#. placeholder {0}: String(name)
+#: src/features/snippet-panel.ts:361
+msgid "Value for {0}"
+msgstr "{0} の値"
+
+#: src/features/snippet-panel.ts:355
+msgid "Variables:"
+msgstr "変数:"
 
 #: src/features/embeddings-manager-panel.ts:150
 msgid "Vector store"
