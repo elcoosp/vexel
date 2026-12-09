@@ -944,6 +944,44 @@ export const CATALOG = {
     timeoutMs: 120000,
     idempotent: false,
   },
+  'branches.tree': {
+    // M123 (milestones/M123.md): "Detect branch points via adapter and URL
+    // state." / "Tree view with labels and previews." / "Persistence in the
+    // library." The tree is computed IN THE BACKGROUND over the unsealed
+    // library captures (the pure buildBranchTree — the milestone's risk
+    // mitigation: rely on library captures, never on live host state) and
+    // the wire carries the FLAT node projection (parentId joins it), never
+    // the turn bodies. Gated on the library opt-in like every library.*
+    // route; the panel's mutations ride `library.act` (pin = favorite,
+    // delete = prune, rename = annotate) — no new storage, no new schema.
+    type: 'BRANCHES_TREE',
+    request: s.object({
+      limit: s.optional(s.number()),
+    }),
+    response: s.object({
+      nodes: s.array(
+        s.object({
+          id: s.string().max(64),
+          parentId: s.union(s.string().max(64), s.literal(null)),
+          depth: s.number(),
+          kind: s.union(s.literal('root'), s.literal('fork'), s.literal('leaf')),
+          label: s.string().max(300),
+          preview: s.string().max(300),
+          threadId: s.union(s.string().max(64), s.literal(null)),
+          turnCount: s.number(),
+          capturedAt: s.number(),
+          sourceUrl: s.union(s.string().max(2048), s.literal(null)),
+          favorite: s.boolean(),
+          childCount: s.number(),
+        })
+      ),
+      familyCount: s.number(),
+      leafCount: s.number(),
+    }),
+    maxBytes: 512 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
   'library.search': {
     // M109 (milestones/M109.md): "Search across the library with full-text
     // and semantic ranking, with filters" — BM25 over the runtime inverted
