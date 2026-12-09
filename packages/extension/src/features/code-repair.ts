@@ -1742,6 +1742,30 @@ async function repairBrokenSequenceFromCodeCard(
       getFormatted: record.engine !== 'local' ? () => record.code : undefined,
       loadPrefs: () => loadToolbarPrefs(),
       savePrefs: (map) => saveToolbarPrefs(map),
+      // M127: "Save from toolbar" — the exact source bytes ride
+      // `snippets.save` (the background re-checks features.snippets and
+      // flags duplicates); the result lands in the M33 notification centre.
+      saveSnippet: (content, saveLang) => {
+        void rpc('snippets.save', {
+          content,
+          kind: 'code',
+          language: saveLang,
+          title: undefined,
+          tags: undefined,
+          sourceUrl: typeof location === 'undefined' ? null : location.href,
+          force: undefined,
+        }).then((res) => {
+          if (!res.ok) {
+            notify({ title: t`Snippet save failed`, kind: 'error' })
+            return
+          }
+          if (res.value.duplicateOf !== undefined) {
+            notify({ title: t`Duplicate snippet — already stored`, kind: 'warning' })
+            return
+          }
+          notify({ title: t`Snippet saved to the library`, kind: 'success' })
+        })
+      },
     })
     // M51: parser-backed verification rides after the pill mounts (async,
     // non-blocking; the badge appears only on a positive verdict).
