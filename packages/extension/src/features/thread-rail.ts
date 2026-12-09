@@ -34,6 +34,9 @@ import type { NotifyFn } from './notify'
 import { openExportPanel } from './export-panel'
 import { prefersReducedMotion } from './waapi'
 import { getActiveTurnIndex, turnTextAt } from './turn-index'
+// M124: the context-budget meter — per-turn cost bars ride the pure model.
+import { budgetBarFractions, createBudgetEstimator, type BudgetTurnInput } from './context-budget'
+import { getSettingsSnapshot } from '../settings/store'
 // M62: the copy actions surface (menu, clipboard fallbacks, shortcuts).
 import {
   buildTurnCopyMenu,
@@ -70,10 +73,13 @@ const RAIL_CSS = [
   '.rail-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }',
   '.tree { display: flex; flex-direction: column; gap: 1px; }',
   '.tree[hidden] { display: none; }',
-  '.row { display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; border: none; background: transparent; padding: 3px 6px; border-radius: 6px; font: inherit; font-size: 12px; line-height: 1.3; color: #202124; text-align: left; cursor: pointer; }',
+  '.row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; box-sizing: border-box; border: none; background: transparent; padding: 3px 6px; border-radius: 6px; font: inherit; font-size: 12px; line-height: 1.3; color: #202124; text-align: left; cursor: pointer; }',
   '.row:hover { background: rgba(0, 0, 0, 0.05); }',
   '.row:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.4); }',
   '.row.current { background: #e8f0fe; }',
+  // M124: the per-turn cost bar wraps under the label (decorative).
+  '.costbar { flex-basis: 100%; height: 3px; border-radius: 999px; background: rgba(0, 0, 0, 0.06); overflow: hidden; }',
+  '.costbar > i { display: block; height: 100%; background: #1a73e8; border-radius: 999px; }',
   '.row .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
   '.row .badge { flex-shrink: 0; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #80868b; }',
   '.row .chevron { flex-shrink: 0; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #80868b; transition: transform 0.15s ease; }',
@@ -306,11 +312,38 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
   branchesBtn.addEventListener('click', () => {
     document.dispatchEvent(new CustomEvent('vexel-branches-open'))
   })
+  const budgetBtn = document.createElement('button')
+  budgetBtn.type = 'button'
+  budgetBtn.className = 'rail-btn'
+  // M124: the context-budget panel (the registered feature listens; a
+  // disabled feature makes this an honest no-op).
+  budgetBtn.textContent = t`Budget`
+  budgetBtn.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('vexel-budget-open'))
+  })
+  const snippetsBtn = document.createElement('button')
+  snippetsBtn.type = 'button'
+  snippetsBtn.className = 'rail-btn'
+  // M127: the snippet library (the registered feature listens; a disabled
+  // feature makes this an honest no-op).
+  snippetsBtn.textContent = t`Snippets`
+  snippetsBtn.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('vexel-snippets-open'))
+  })
   const collapseBtn = document.createElement('button')
   collapseBtn.type = 'button'
   collapseBtn.className = 'rail-btn'
   collapseBtn.textContent = t`Collapse outline`
-  header.append(search, citationsBtn, compareBtn, branchesBtn, exportBtn, collapseBtn)
+  header.append(
+    search,
+    citationsBtn,
+    compareBtn,
+    branchesBtn,
+    budgetBtn,
+    snippetsBtn,
+    exportBtn,
+    collapseBtn
+  )
 
   const body = document.createElement('div')
   body.className = 'rail-body'
@@ -335,6 +368,10 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
   let sources: ThreadTurnSource[] = []
   const targets = new Map<string, HTMLElement>()
   const collapsedTurns = new Set<number>()
+  // M124: the per-turn cost fractions (ordinal → 0..1 of the costliest
+  // turn), recomputed on each refresh when the kill switch is on.
+  const costBars = new Map<number, number>()
+  const budgetEstimator = createBudgetEstimator()
 
   const visibleRows = (): RailRow[] => {
     const out: RailRow[] = []
@@ -432,6 +469,22 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
         openCopyMenu(copyBtn, entry)
       })
       row.appendChild(copyBtn)
+    }
+    // M124: the per-turn cost bar on turn heads ("Per-turn cost bars in
+    // the rail") — decorative (the fraction is relative to the costliest
+    // turn; absolute numbers live in the panel with their uncertainty
+    // ranges), rendered only when the kill switch is on.
+    if (entry.blockIndex === null && entry.kind !== 'heading') {
+      const fraction = costBars.get(entry.turnOrdinal)
+      if (fraction !== undefined) {
+        const bar = document.createElement('span')
+        bar.className = 'costbar'
+        bar.setAttribute('aria-hidden', 'true')
+        const fill = document.createElement('i')
+        fill.style.width = (fraction * 100).toFixed(1) + '%'
+        bar.appendChild(fill)
+        row.appendChild(bar)
+      }
     }
     return row
   }
@@ -539,6 +592,27 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
     sources = adapter ? sourcesFromAdapter(adapter, turnRoots) : fallbackSources(adapter)
     outline = buildThreadOutline(sources)
     resolveTargets()
+    // M124: recompute the per-turn cost fractions only when the meter is
+    // enabled; the memoized estimator keeps a refresh O(new turns).
+    costBars.clear()
+    if (getSettingsSnapshot().features.budget) {
+      const inputs: BudgetTurnInput[] = sources.map((source) => ({
+        ordinal: source.ordinal,
+        prompt: source.prompt ?? '',
+        text: source.blocks.map((block) => block.text).join('\n\n'),
+        attachmentTokens: 0,
+      }))
+      const rows = inputs.map((input) => ({
+        ordinal: input.ordinal,
+        tokens: budgetEstimator.estimate(input),
+        attachmentTokens: input.attachmentTokens,
+        cumulativeTokens: 0,
+      }))
+      budgetBarFractions({ turns: rows }).forEach((fraction, index) => {
+        const input = inputs[index]
+        if (input) costBars.set(input.ordinal, fraction)
+      })
+    }
     render()
   }
 
