@@ -17,6 +17,9 @@ describe('protocol/catalog — message catalogue v1', () => {
         'ai.modelAct',
         'ai.models',
         'ai.run',
+        // M123: the conversation branch tree (the background-computed flat
+        // projection over the M108 captures — never turn bodies).
+        'branches.tree',
         'bridge.health',
         'cache.get',
         'cache.put',
