@@ -1,0 +1,5 @@
+---
+'@vexel/extension': minor
+---
+
+M155: the Adapter SDK v2 formalizes site adapters as a documented SDK with a conformance suite — the v2 contract wraps the v1 `SiteAdapter` with frozen capability flags (composer, attachments, streaming, code model, history) inferred structurally from the optional-seam presence (`toV2`) or declared and enforced (`defineAdapter`); the conformance runner executes nine observational rules over the adapter's own API against the M8 fixture corpus with the M7 confidence/turn/health vocabularies, and a lying capability declaration fails with the rule id, expected/actual and the fix hint instead of a stack trace. Health reporting is standardized onto one `AdapterHealthReport` with the M7 score bands (≥ 0.9 healthy), and the adapter feature matrix is generated into `docs/adapters.md` and pinned docs-match-code by the suite. The Google AI Mode adapter passes the full suite over the fixture corpus; `defineAdapter` + the suite are the new-adapter bootstrap path (M156–M160 unlock).
