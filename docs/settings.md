@@ -83,6 +83,15 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 
 | `secrets.scanMode` | enum: off \| warn \| redact \| block | `"warn"` | Secret scan for outbound pastes and exports: off, warn (flag findings), redact (replace with <REDACTED:id>), block (refuse to send). | 0.4.0 | stable |
 
+## lint
+
+| `lint.enabled` | boolean | `true` | Prompt linter before each send: flags missing context, oversized prompts or attachments, secrets and personal data before the draft leaves (M114). Non-blocking by default — a rule only prevents the send when its mode is block. | 0.4.0 | experimental |
+| `lint.missingContext` | enum: off \| warn \| block | `"warn"` | The M113 clarity checks rule: off, warn (flag findings), block (prevent the send). | 0.4.0 | experimental |
+| `lint.secrets` | enum: off \| warn \| block | `"warn"` | Secrets rule at send time (the M18 scanner): off, warn (flag findings), block (prevent the send). The one-click redact fix replaces findings with <REDACTED:id>. | 0.4.0 | experimental |
+| `lint.pii` | enum: off \| warn \| block | `"warn"` | Detects personal data at send time (the M115 detector): off, warn (flag findings), block (prevent the send). The one-click fix replaces findings with stable <KIND_N> placeholders. | 0.4.0 | experimental |
+| `lint.oversized` | enum: off \| warn \| block | `"warn"` | Oversized rule: off, warn (flag findings), block (prevent the send). No auto-fix — the finding links the attach-as-file guidance instead of guessing what to cut. | 0.4.0 | experimental |
+| `lint.maxPromptChars` | number 1024–131072 | `32768` | Prompt or attachment size above which the oversized rule flags the send (M114). The linter refuses inputs beyond 32768 chars regardless — the latency budget. | 0.4.0 | experimental |
+
 ## features
 
 | `features.paste` | boolean | `true` | Kill switch: intercept oversized pastes and offer them as .txt attachments. | 0.4.0 | stable |
