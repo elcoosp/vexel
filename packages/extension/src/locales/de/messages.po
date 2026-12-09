@@ -52,7 +52,7 @@ msgid "{0} B of vectors"
 msgstr "{0} B an Vektoren"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/thread-library-panel.ts:797
+#: src/features/thread-library-panel.ts:805
 msgid "{0} duplicate(s) skipped"
 msgstr "{0} Dublette(n) übersprungen"
 
@@ -136,14 +136,14 @@ msgstr "{0} Threads indexiert · Modell {1}"
 #. placeholder {0}: String(titled)
 #. placeholder {1}: String(summarized)
 #. placeholder {2}: String(tagged)
-#: src/features/thread-library-panel.ts:852
+#: src/features/thread-library-panel.ts:859
 msgid "{0} titles · {1} summaries · {2} tag sets"
 msgstr "{0} Titel · {1} Zusammenfassungen · {2} Tag-Sets"
 
 #. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/thread-library-panel.ts:557
-#: src/features/thread-library-panel.ts:693
+#: src/features/thread-library-panel.ts:565
+#: src/features/thread-library-panel.ts:701
 msgid "{0} turns"
 msgstr "{0} Antworten"
 
@@ -273,7 +273,11 @@ msgstr "✓ Skill \"{0}\" vertraut und aktiviert"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ Skill \"{removedName}\" entfernt!"
 
-#: src/features/prompt-rewrite-panel.ts:218
+#: src/features/prompt-lint-card.ts:174
+msgid "A credential-shaped value is about to leave the machine."
+msgstr "Ein wertähnliches Zugangsdatum verlässt gleich das Gerät."
+
+#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
 msgstr "Übernehmen"
 
@@ -285,11 +289,15 @@ msgstr "Aktives Profil"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Füge zuerst eine Dateiendung hinzu (z. B. .{suggestedExt})"
 
-#: src/features/thread-library-panel.ts:609
+#: src/features/prompt-lint-card.ts:183
+msgid "Add structure"
+msgstr "Struktur ergänzen"
+
+#: src/features/thread-library-panel.ts:617
 msgid "Add tag to this thread"
 msgstr "Tag zu diesem Thread hinzufügen"
 
-#: src/features/thread-library-panel.ts:608
+#: src/features/thread-library-panel.ts:616
 msgid "Add tag…"
 msgstr "Tag hinzufügen…"
 
@@ -311,7 +319,7 @@ msgid "AI models"
 msgstr "KI-Modelle"
 
 #: src/features/export-panel.ts:298
-#: src/features/thread-library-panel.ts:365
+#: src/features/thread-library-panel.ts:373
 msgid "All"
 msgstr "Alle"
 
@@ -327,7 +335,7 @@ msgstr "Alle Funktionen sind gesund"
 msgid "All systems normal"
 msgstr "Alle Systeme normal"
 
-#: src/features/thread-library-panel.ts:759
+#: src/features/thread-library-panel.ts:767
 msgid "Already in the library — duplicate skipped."
 msgstr "Bereits in der Bibliothek — Dublette übersprungen."
 
@@ -386,17 +394,17 @@ msgstr "Wende {0} Dateien an…"
 msgid "Applying..."
 msgstr "Wende an..."
 
-#: src/features/thread-library-panel.ts:601
-#: src/features/thread-library-panel.ts:727
+#: src/features/thread-library-panel.ts:609
+#: src/features/thread-library-panel.ts:735
 msgid "Archive"
 msgstr "Archivieren"
 
-#: src/features/thread-library-panel.ts:558
-#: src/features/thread-library-panel.ts:695
+#: src/features/thread-library-panel.ts:566
+#: src/features/thread-library-panel.ts:703
 msgid "archived"
 msgstr "archiviert"
 
-#: src/features/thread-library-panel.ts:367
+#: src/features/thread-library-panel.ts:375
 msgid "Archived"
 msgstr "Archiviert"
 
@@ -480,7 +488,7 @@ msgstr "Anhang umbenannt in {next}"
 msgid "Attachments"
 msgstr "Anhänge"
 
-#: src/features/thread-library-panel.ts:538
+#: src/features/thread-library-panel.ts:546
 #: src/options.ts:224
 msgid "Auto"
 msgstr "Auto"
@@ -497,15 +505,15 @@ msgstr "Reparierten Code automatisch formatieren"
 msgid "Auto-label"
 msgstr "Auto-Beschriftung"
 
-#: src/features/thread-library-panel.ts:843
+#: src/features/thread-library-panel.ts:851
 msgid "Auto-label failed"
 msgstr "Auto-Beschriftung fehlgeschlagen"
 
-#: src/features/thread-library-panel.ts:850
+#: src/features/thread-library-panel.ts:858
 msgid "Auto-label queue stopped early — run it again to continue."
 msgstr "Die Auto-Beschriftungswarteschlange wurde vorzeitig gestoppt — zum Fortfahren erneut ausführen."
 
-#: src/features/thread-library-panel.ts:849
+#: src/features/thread-library-panel.ts:857
 msgid "Auto-labels generated"
 msgstr "Auto-Beschriftungen erstellt"
 
@@ -667,7 +675,7 @@ msgstr "Letzter Austausch aus dem Cache ({0} Runden) • Lesen"
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: src/features/thread-library-panel.ts:755
+#: src/features/thread-library-panel.ts:763
 msgid "Capture failed"
 msgstr "Erfassung fehlgeschlagen"
 
@@ -714,8 +722,8 @@ msgid "Clear"
 msgstr "Leeren"
 
 #: src/features/thread-library-panel.ts:351
-#: src/features/thread-library-panel.ts:868
-#: src/features/thread-library-panel.ts:874
+#: src/features/thread-library-panel.ts:875
+#: src/features/thread-library-panel.ts:881
 msgid "Clear all"
 msgstr "Alles löschen"
 
@@ -754,7 +762,7 @@ msgstr "{0} Storage-Einträge gelöscht"
 msgid "Cleared ✓"
 msgstr "Gelöscht ✓"
 
-#: src/features/thread-library-panel.ts:865
+#: src/features/thread-library-panel.ts:872
 msgid "Click again to clear everything"
 msgstr "Zum endgültigen Löschen erneut klicken"
 
@@ -797,6 +805,10 @@ msgstr "Einbettungsmodell-Verwaltung schließen"
 msgid "Close prompt history panel"
 msgstr "Promptverlauf-Panel schließen"
 
+#: src/features/prompt-lint-card.ts:226
+msgid "Close prompt lint"
+msgstr "Prompt-Prüfung schließen"
+
 #: src/features/prompt-rewrite-panel.ts:130
 msgid "Close rewrite assist"
 msgstr "Umschreib-Assistenten schließen"
@@ -817,7 +829,7 @@ msgstr "Codeblock-Aktionen"
 msgid "Code blocks"
 msgstr "Codeblöcke"
 
-#: src/features/thread-library-panel.ts:388
+#: src/features/thread-library-panel.ts:396
 msgid "Code only"
 msgstr "Nur Code"
 
@@ -1022,8 +1034,8 @@ msgid "Debug logging"
 msgstr "Debug-Protokollierung"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/thread-library-panel.ts:631
-#: src/features/thread-library-panel.ts:735
+#: src/features/thread-library-panel.ts:639
+#: src/features/thread-library-panel.ts:743
 msgid "Delete"
 msgstr "Löschen"
 
@@ -1153,7 +1165,7 @@ msgstr "Jede anpassbare Vexel-Funktion, mit Standard nur einen Klick entfernt."
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
-#: src/features/thread-library-panel.ts:625
+#: src/features/thread-library-panel.ts:633
 msgid "Export"
 msgstr "Exportieren"
 
@@ -1306,6 +1318,14 @@ msgstr "Erstes-Onboarding"
 msgid "Fix"
 msgstr "Beheben"
 
+#: src/features/prompt-lint-card.ts:351
+msgid "Fix applied"
+msgstr "Fix angewendet"
+
+#: src/features/prompt-lint-card.ts:273
+msgid "Fix undone"
+msgstr "Fix zurückgenommen"
+
 #: src/features/code-save.ts:355
 msgid "Folder"
 msgstr "Ordner"
@@ -1410,11 +1430,11 @@ msgstr "Bild angehängt: {0}"
 msgid "Import"
 msgstr "Importieren"
 
-#: src/features/thread-library-panel.ts:781
+#: src/features/thread-library-panel.ts:789
 msgid "Import failed"
 msgstr "Import fehlgeschlagen"
 
-#: src/features/thread-library-panel.ts:787
+#: src/features/thread-library-panel.ts:795
 msgid "Import refused"
 msgstr "Import abgelehnt"
 
@@ -1424,7 +1444,7 @@ msgid "Import settings"
 msgstr "Einstellungen importieren"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/thread-library-panel.ts:795
+#: src/features/thread-library-panel.ts:803
 msgid "Imported {0} thread(s)"
 msgstr "{0} Thread(s) importiert"
 
@@ -1565,11 +1585,11 @@ msgstr "Letzter Prompt"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Altes Token gekoppelt — zum Aktualisieren neu koppeln"
 
-#: src/features/thread-library-panel.ts:878
+#: src/features/thread-library-panel.ts:885
 msgid "Library cleared"
 msgstr "Bibliothek geleert"
 
-#: src/features/thread-library-panel.ts:877
+#: src/features/thread-library-panel.ts:884
 msgid "Library cleared — everything removed."
 msgstr "Bibliothek geleert — alles entfernt."
 
@@ -1655,6 +1675,10 @@ msgstr "Zusammengeführt in {relPath} ({mergedBytes} B)"
 #: src/features/code-save.ts:681
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Zusammengeführte Version (Ihre Änderungen auf dem Datenträger + dieser Block):"
+
+#: src/features/prompt-lint-card.ts:191
+msgid "Missing context"
+msgstr "Fehlender Kontext"
 
 #: src/features/ai-manager-panel.ts:305
 msgid "Model ready"
@@ -1763,6 +1787,10 @@ msgstr "Noch keine Engine verfügbar"
 msgid "No expected output found — describe the shape of the answer you want."
 msgstr "Keine erwartete Ausgabe gefunden — beschreiben Sie die Form der Antwort."
 
+#: src/features/prompt-lint-card.ts:344
+msgid "No fix available for this finding."
+msgstr "Für diesen Befund ist kein Fix verfügbar."
+
 #: src/features/palette/effects.ts:319
 msgid "No git repository found here"
 msgstr "Hier wurde kein Git-Repository gefunden"
@@ -1791,8 +1819,8 @@ msgstr "Keine passenden Referenzen."
 msgid "No matching skills."
 msgstr "Keine passenden Skills."
 
-#: src/features/thread-library-panel.ts:508
-#: src/features/thread-library-panel.ts:745
+#: src/features/thread-library-panel.ts:516
+#: src/features/thread-library-panel.ts:753
 msgid "No matching threads."
 msgstr "Keine passenden Threads."
 
@@ -1845,7 +1873,7 @@ msgid "Nothing attached yet."
 msgstr "Noch nichts angehängt."
 
 #: src/features/prompt-history-panel.ts:382
-#: src/features/thread-library-panel.ts:509
+#: src/features/thread-library-panel.ts:517
 msgid "Nothing captured yet."
 msgstr "Noch nichts erfasst."
 
@@ -1891,7 +1919,7 @@ msgstr "Google AI Mode öffnen"
 msgid "Open Local Folder"
 msgstr "Lokalen Ordner öffnen"
 
-#: src/features/thread-library-panel.ts:731
+#: src/features/thread-library-panel.ts:739
 msgid "Open source page"
 msgstr "Quellseite öffnen"
 
@@ -1927,6 +1955,10 @@ msgstr "Langsame SQL-Abfragen, zusammengesetzte Indizes und Ausführungspläne o
 #: src/options.ts:493
 msgid "Override saved"
 msgstr "Override gespeichert"
+
+#: src/features/prompt-lint-card.ts:190
+msgid "Oversized"
+msgstr "Zu groß"
 
 #: src/features/code-save.ts:355
 #: src/features/code-save.ts:587
@@ -2025,6 +2057,14 @@ msgstr "Patch-Hunks zur Prüfung bereit"
 msgid "Patched {0}"
 msgstr "{0} gepatcht"
 
+#: src/features/prompt-lint-card.ts:189
+msgid "Personal data"
+msgstr "Personendaten"
+
+#: src/features/prompt-lint-card.ts:175
+msgid "Personal data detected — redact or review before sending."
+msgstr "Personendaten erkannt — vor dem Senden schwärzen oder prüfen."
+
 #: src/fs-host/main.ts:322
 #: src/fs-host/main.ts:329
 msgid "Pick failed — try again."
@@ -2034,8 +2074,8 @@ msgstr "Auswahl fehlgeschlagen — bitte erneut versuchen."
 msgid "Pick folder"
 msgstr "Ordner auswählen"
 
-#: src/features/thread-library-panel.ts:596
-#: src/features/thread-library-panel.ts:722
+#: src/features/thread-library-panel.ts:604
+#: src/features/thread-library-panel.ts:730
 msgid "Pin"
 msgstr "Anpinnen"
 
@@ -2044,7 +2084,7 @@ msgid "Pin override"
 msgstr "Override pinnen"
 
 #: src/features/instant-preview.ts:316
-#: src/features/thread-library-panel.ts:366
+#: src/features/thread-library-panel.ts:374
 msgid "Pinned"
 msgstr "Angeheftet"
 
@@ -2141,6 +2181,27 @@ msgstr "Promptverlauf nicht verfügbar"
 msgid "Prompt history opened"
 msgstr "Promptverlauf geöffnet"
 
+#: src/features/prompt-lint-card.ts:216
+#: src/features/prompt-lint-card.ts:221
+msgid "Prompt lint"
+msgstr "Prompt-Prüfung"
+
+#: src/features/prompt-lint-card.ts:221
+msgid "Prompt lint — send prevented"
+msgstr "Prompt-Prüfung — Senden verhindert"
+
+#: src/features/prompt-lint-card.ts:289
+msgid "Prompt lint clean"
+msgstr "Prompt-Prüfung sauber"
+
+#: src/features/prompt-lint-card.ts:288
+msgid "Prompt lint clean — draft updated."
+msgstr "Prompt-Prüfung sauber — Entwurf aktualisiert."
+
+#: src/features/prompt-lint-card.ts:430
+msgid "Prompt lint: "
+msgstr "Prompt-Prüfung: "
+
 #: src/features/palette.ts:1071
 #~ msgid "quarantine"
 #~ msgstr "Quarantäne"
@@ -2210,9 +2271,21 @@ msgstr "Zuletzt verwendet"
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Nicht von Git ignorierte Dateien rekursiv in den Kontext packen"
 
+#: src/features/prompt-lint-card.ts:182
+msgid "Redact personal data"
+msgstr "Personendaten schwärzen"
+
 #: src/features/export-dialog.ts:265
 msgid "Redact possible secrets (M18 scan)"
 msgstr "Mögliche Geheimnisse schwärzen (M18-Scan)"
+
+#: src/features/prompt-lint-card.ts:181
+msgid "Redact secrets"
+msgstr "Geheimnisse schwärzen"
+
+#: src/features/prompt-lint-card.ts:321
+msgid "Redact this finding"
+msgstr "Diesen Befund schwärzen"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
@@ -2225,7 +2298,7 @@ msgstr "Referenz \"{0}\" hinzugefügt"
 #~ msgid "Reference \"{relPath}\" added"
 #~ msgstr "Referenz \\\"{relPath}\\\" hinzugefügt"
 
-#: src/features/prompt-rewrite-panel.ts:215
+#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
 msgstr "Verwerfen"
 
@@ -2339,6 +2412,10 @@ msgstr "Wiederholen"
 msgid "Reverted {relPath}"
 msgstr "{relPath} zurückgesetzt"
 
+#: src/features/prompt-lint-card.ts:433
+msgid "Review"
+msgstr "Prüfen"
+
 #: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Diesen Patch hunkweise prüfen und anwenden"
@@ -2352,11 +2429,11 @@ msgstr "Prüfung fehlgeschlagen"
 msgid "Review skill \"{0}\""
 msgstr "Skill \"{0}\" prüfen"
 
-#: src/features/prompt-rewrite-panel.ts:227
+#: src/features/prompt-rewrite-panel.ts:228
 msgid "Rewrite applied"
 msgstr "Umschreibung angewendet"
 
-#: src/features/prompt-rewrite-panel.ts:226
+#: src/features/prompt-rewrite-panel.ts:227
 msgid "Rewrite applied to your draft."
 msgstr "Umschreibung auf Ihren Entwurf angewendet."
 
@@ -2369,7 +2446,7 @@ msgstr "Umschreib-Assistent"
 msgid "Rewrite assist found nothing to improve"
 msgstr "Der Umschreib-Assistent fand nichts zu verbessern"
 
-#: src/features/prompt-rewrite-panel.ts:270
+#: src/features/prompt-rewrite-panel.ts:271
 msgid "Rewrite assist is off — enable it in settings first."
 msgstr "Der Umschreib-Assistent ist aus — aktivieren Sie ihn zuerst in den Einstellungen."
 
@@ -2381,15 +2458,15 @@ msgstr "Der Umschreib-Assistent ist nicht verfügbar"
 msgid "Rewrite assist opened with an empty draft"
 msgstr "Umschreib-Assistent mit leerem Entwurf geöffnet"
 
-#: src/features/prompt-rewrite-panel.ts:241
+#: src/features/prompt-rewrite-panel.ts:242
 msgid "Rewrite assist suggestion ready"
 msgstr "Umschreibungs-Vorschlag bereit"
 
-#: src/features/prompt-rewrite-panel.ts:230
+#: src/features/prompt-rewrite-panel.ts:231
 msgid "Rewrite rejected"
 msgstr "Umschreibung verworfen"
 
-#: src/features/prompt-rewrite-panel.ts:229
+#: src/features/prompt-rewrite-panel.ts:230
 msgid "Rewrite rejected — your draft is unchanged."
 msgstr "Umschreibung verworfen — Ihr Entwurf ist unverändert."
 
@@ -2527,11 +2604,11 @@ msgstr "Einstellungen durchsuchen"
 msgid "Search the thread outline"
 msgstr "Thread-Gliederung durchsuchen"
 
-#: src/features/thread-library-panel.ts:359
+#: src/features/thread-library-panel.ts:367
 msgid "Search threads"
 msgstr "Threads durchsuchen"
 
-#: src/features/thread-library-panel.ts:358
+#: src/features/thread-library-panel.ts:366
 msgid "Search threads…"
 msgstr "Threads durchsuchen…"
 
@@ -2542,6 +2619,10 @@ msgstr "Suche auf skills.sh..."
 #: src/features/export-panel.ts:337
 msgid "Secret scan off (secrets.scanMode)"
 msgstr "Geheimnis-Scan aus (secrets.scanMode)"
+
+#: src/features/prompt-lint-card.ts:188
+msgid "Secrets"
+msgstr "Geheimnisse"
 
 #: src/features/attachment-panel.ts:323
 msgid "secrets: none"
@@ -2558,6 +2639,14 @@ msgstr "Alle auswählen"
 #: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "Keine auswählen"
+
+#: src/features/prompt-lint-card.ts:367
+msgid "Send allowed for this draft"
+msgstr "Senden für diesen Entwurf erlaubt"
+
+#: src/features/prompt-lint-card.ts:363
+msgid "Send anyway"
+msgstr "Trotzdem senden"
 
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:554
@@ -2754,7 +2843,7 @@ msgstr "Syntax durch Parser überprüft"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "Systematische Ursachenanalyse aus Stack-Traces, Logs und Code ohne Raten."
 
-#: src/features/thread-library-panel.ts:612
+#: src/features/thread-library-panel.ts:620
 msgid "Tag"
 msgstr "Tag setzen"
 
@@ -2766,6 +2855,10 @@ msgstr "Die integrierten Browser-Modelle und die mitgelieferte lokale Engine —
 msgid "The draft has no explicit ask — state what you want done."
 msgstr "Der Entwurf enthält keine klare Frage — sagen Sie, was getan werden soll."
 
+#: src/features/prompt-lint-card.ts:177
+msgid "The draft is missing structure — goal, constraints or expected output."
+msgstr "Dem Entwurf fehlt Struktur — Ziel, Randbedingungen oder erwartete Ausgabe."
+
 #: src/options.ts:52
 msgid "Theme"
 msgstr "Design"
@@ -2773,6 +2866,10 @@ msgstr "Design"
 #: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Dieser Browser hat keine File-System-Access-API — nutze stattdessen die gekoppelte Bridge."
+
+#: src/features/prompt-lint-card.ts:176
+msgid "This content is over the size cap — attach it as a file instead."
+msgstr "Dieser Inhalt ist über der Größen Grenze — stattdessen als Datei anhängen."
 
 #: src/options.ts:813
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
@@ -2782,7 +2879,7 @@ msgstr "Dies entfernt dauerhaft jeden Vexel-Storage-Eintrag, den verschlüsselte
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "Dieser Prompt kann nicht in einen gültigen Skill umgewandelt werden."
 
-#: src/features/thread-library-panel.ts:766
+#: src/features/thread-library-panel.ts:774
 msgid "Thread captured"
 msgstr "Thread erfasst"
 
@@ -2800,12 +2897,12 @@ msgstr "Thread-Bibliothek"
 msgid "Thread library is off — enable it in settings first."
 msgstr "Die Thread-Bibliothek ist aus — aktivieren Sie sie zuerst in den Einstellungen."
 
-#: src/features/thread-library-panel.ts:475
-#: src/features/thread-library-panel.ts:494
+#: src/features/thread-library-panel.ts:483
+#: src/features/thread-library-panel.ts:502
 msgid "Thread library is unavailable"
 msgstr "Thread-Bibliothek ist nicht verfügbar"
 
-#: src/features/thread-library-panel.ts:403
+#: src/features/thread-library-panel.ts:411
 msgid "Thread library opened"
 msgstr "Thread-Bibliothek geöffnet"
 
@@ -2814,7 +2911,7 @@ msgid "Thread outline"
 msgstr "Thread-Gliederung"
 
 #: src/features/thread-library-panel.ts:198
-#: src/features/thread-library-panel.ts:763
+#: src/features/thread-library-panel.ts:771
 msgid "Thread saved to the library"
 msgstr "Thread in der Bibliothek gespeichert"
 
@@ -2909,8 +3006,8 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "{failedPath} konnte nicht gelesen werden"
 
-#: src/features/thread-library-panel.ts:601
-#: src/features/thread-library-panel.ts:727
+#: src/features/thread-library-panel.ts:609
+#: src/features/thread-library-panel.ts:735
 msgid "Unarchive"
 msgstr "Wiederherstellen"
 
@@ -2937,6 +3034,10 @@ msgstr "Rückgängig machen fehlgeschlagen"
 msgid "Undo failed for some files"
 msgstr "Das Zurücksetzen schlug für einige Dateien fehl"
 
+#: src/features/prompt-lint-card.ts:267
+msgid "Undo fix"
+msgstr "Fix rückgängig"
+
 #: src/options.ts:111
 msgid "Undo reset"
 msgstr "Zurücksetzung rückgängig machen"
@@ -2953,13 +3054,13 @@ msgstr "Aus Favoriten entfernt"
 msgid "Uninstall skill"
 msgstr "Skill deinstallieren"
 
-#: src/features/thread-library-panel.ts:596
-#: src/features/thread-library-panel.ts:722
+#: src/features/thread-library-panel.ts:604
+#: src/features/thread-library-panel.ts:730
 msgid "Unpin"
 msgstr "Lösen"
 
-#: src/features/thread-library-panel.ts:531
-#: src/features/thread-library-panel.ts:681
+#: src/features/thread-library-panel.ts:539
+#: src/features/thread-library-panel.ts:689
 msgid "Untitled thread"
 msgstr "Unbenannter Thread"
 
