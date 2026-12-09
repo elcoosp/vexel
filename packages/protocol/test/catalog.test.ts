@@ -29,6 +29,13 @@ describe('protocol/catalog — message catalogue v1', () => {
         'embeddings.reembed',
         'embeddings.status',
         'format.code',
+        // M127: the snippet library (query with content, save with the
+        // duplicate verdict, panel/palette mutations, the v1 bundle sync).
+        'snippets.act',
+        'snippets.export',
+        'snippets.import',
+        'snippets.query',
+        'snippets.save',
         'intake.capture',
         'fs.browse',
         'fs.forget',
