@@ -51,6 +51,11 @@ msgstr "{0} o"
 msgid "{0} B of vectors"
 msgstr "{0} o de vecteurs"
 
+#. placeholder {0}: String(node.childCount)
+#: src/features/branch-panel.ts:314
+msgid "{0} branches"
+msgstr "{0} branches"
+
 #. placeholder {0}: String(res.value.duplicates)
 #: src/features/thread-library-panel.ts:805
 msgid "{0} duplicate(s) skipped"
@@ -141,7 +146,9 @@ msgid "{0} titles · {1} summaries · {2} tag sets"
 msgstr "{0} titres · {1} résumés · {2} jeux d'étiquettes"
 
 #. placeholder {0}: String(hit.turnCount)
+#. placeholder {0}: String(node.turnCount)
 #. placeholder {0}: String(thread.turnCount)
+#: src/features/branch-panel.ts:313
 #: src/features/thread-library-panel.ts:565
 #: src/features/thread-library-panel.ts:701
 msgid "{0} turns"
@@ -232,6 +239,14 @@ msgstr "{problems} problèmes détectés — chacun a une correction"
 #~ msgid "{toastMsg} (copied)"
 #~ msgstr "{toastMsg} (copié)"
 
+#: src/features/branch-panel.ts:178
+msgid "↑/↓ nodes · →/← into/out · Enter jump · F favorite · X prune"
+msgstr "↑/↓ nœuds · →/← entrer/sortir · Entrée sauter · F favori · X élaguer"
+
+#: src/features/compare-panel.ts:309
+msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
+msgstr "↑/↓ lignes · n/p modifiés · c diffs de code · e copier · Échap ferme"
+
 #. placeholder {0}: preview.tokensEst
 #: src/features/palette/view.ts:289
 msgid "~{0} tok · {scan}"
@@ -276,6 +291,18 @@ msgstr "✓ Skill « {0} » approuvé et activé"
 #: src/features/prompt-lint-card.ts:176
 msgid "A credential-shaped value is about to leave the machine."
 msgstr "Une valeur ressemblant à un identifiant est sur le point de quitter la machine."
+
+#. placeholder {0}: String(pair.aIndex + 1)
+#. placeholder {1}: String(pair.bIndex + 1)
+#: src/features/compare-panel.ts:476
+#~ msgid "A{0} ↔ B{1}"
+#~ msgstr "A{0} ↔ B{1}"
+
+#. placeholder {0}: String(pair.aIndex + 1)
+#. placeholder {1}: String(pair.bIndex + 1)
+#: src/features/compare-panel.ts:476
+msgid "A{0} vs B{1}"
+msgstr "A{0} vs B{1}"
 
 #: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
@@ -342,6 +369,24 @@ msgstr "Déjà dans la bibliothèque — doublon ignoré."
 #: src/features/skill-review.ts:306
 msgid "Already up to date."
 msgstr "Déjà à jour."
+
+#: src/features/branch-panel.ts:168
+msgid "Annotate"
+msgstr "Annoter"
+
+#: src/features/branch-panel.ts:165
+msgid "Annotate the selected branch"
+msgstr "Renommer la branche sélectionnée"
+
+#: src/features/branch-panel.ts:164
+msgid "Annotate the selected branch…"
+msgstr "Renommer la branche sélectionnée…"
+
+#. placeholder {0}: String(turn.ordinal + 1)
+#: src/features/compare-panel.ts:102
+#: src/features/compare-panel.ts:352
+msgid "Answer {0}"
+msgstr "Réponse {0}"
 
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
@@ -551,6 +596,18 @@ msgstr "Flou"
 msgid "Box"
 msgstr "Cadre"
 
+#: src/features/branch-panel.ts:300
+msgid "branch"
+msgstr "branche"
+
+#: src/features/branch-panel.ts:297
+msgid "Branch point"
+msgstr "Point de branchement"
+
+#: src/features/thread-rail.ts:305
+msgid "Branches"
+msgstr "Branches"
+
 #: src/options.ts:46
 msgid "Bridge"
 msgstr "Pont"
@@ -692,11 +749,17 @@ msgstr "Capture d'écran prise"
 msgid "Change"
 msgstr "Modifier"
 
+#: src/features/compare-panel.ts:519
+#: src/features/compare-panel.ts:551
+#: src/features/compare-panel.ts:553
+msgid "changed"
+msgstr "modifié"
+
 #: src/features/skill-review.ts:299
 msgid "Check for updates"
 msgstr "Rechercher des mises à jour"
 
-#: src/features/citations-panel.ts:328
+#: src/features/citations-panel.ts:331
 msgid "Check link"
 msgstr "Vérifier le lien"
 
@@ -705,7 +768,7 @@ msgstr "Vérifier le lien"
 msgid "Check syntax"
 msgstr "Vérifier la syntaxe"
 
-#: src/features/citations-panel.ts:329
+#: src/features/citations-panel.ts:332
 msgid "Checking…"
 msgstr "Vérification…"
 
@@ -782,7 +845,8 @@ msgstr "Cliquez à nouveau pour supprimer définitivement"
 msgid "Clipboard image could not be normalized"
 msgstr "Impossible de normaliser l’image du presse-papiers"
 
-#: src/features/citations-panel.ts:233
+#: src/features/citations-panel.ts:236
+#: src/features/compare-panel.ts:671
 msgid "Clipboard unavailable — select and copy instead."
 msgstr "Presse-papiers indisponible — sélectionnez et copiez manuellement."
 
@@ -809,6 +873,14 @@ msgstr "Fermer le gestionnaire de modèles d'IA"
 msgid "Close attachments panel"
 msgstr "Fermer le panneau des pièces jointes"
 
+#: src/features/branch-panel.ts:149
+msgid "Close branch panel"
+msgstr "Fermer le panneau des branches"
+
+#: src/features/compare-panel.ts:266
+msgid "Close compare panel"
+msgstr "Fermer le panneau de comparaison"
+
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "Fermer le gestionnaire de modèles d’embeddings"
@@ -825,7 +897,7 @@ msgstr "Fermer l'analyse du prompt"
 msgid "Close rewrite assist"
 msgstr "Fermer l'assistant de réécriture"
 
-#: src/features/citations-panel.ts:181
+#: src/features/citations-panel.ts:184
 msgid "Close sources panel"
 msgstr "Fermer le panneau des sources"
 
@@ -837,6 +909,10 @@ msgstr "Fermer la palette"
 msgid "Close thread library panel"
 msgstr "Fermer la bibliothèque de fils"
 
+#: src/features/compare-panel.ts:473
+msgid "code"
+msgstr "code"
+
 #: src/features/code-toolbar/toolbar.ts:15
 msgid "Code block actions"
 msgstr "Actions du bloc de code"
@@ -844,6 +920,11 @@ msgstr "Actions du bloc de code"
 #: src/features/export-dialog.ts:262
 msgid "Code blocks"
 msgstr "Blocs de code"
+
+#. placeholder {0}: String(index + 1)
+#: src/features/compare-panel.ts:468
+msgid "Code diff {0}"
+msgstr "Diff de code {0}"
 
 #: src/features/thread-library-panel.ts:396
 msgid "Code only"
@@ -857,8 +938,8 @@ msgstr "Réparation de code"
 msgid "Collapse"
 msgstr "Replier"
 
-#: src/features/thread-rail.ts:294
-#: src/features/thread-rail.ts:629
+#: src/features/thread-rail.ts:312
+#: src/features/thread-rail.ts:647
 msgid "Collapse outline"
 msgstr "Réduire le plan"
 
@@ -866,6 +947,31 @@ msgstr "Réduire le plan"
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "Palette de commandes"
+
+#: src/features/thread-rail.ts:296
+msgid "Compare"
+msgstr "Comparer"
+
+#: src/features/compare-panel.ts:257
+#: src/features/compare-panel.ts:262
+msgid "Compare answers"
+msgstr "Comparer les réponses"
+
+#: src/features/compare-panel.ts:314
+msgid "Compare answers opened"
+msgstr "Panneau de comparaison ouvert"
+
+#: src/features/compare-panel.ts:681
+msgid "Comparison copied as Markdown."
+msgstr "Comparaison copiée en Markdown."
+
+#: src/features/compare-panel.ts:306
+msgid "Comparison rows"
+msgstr "Lignes de comparaison"
+
+#: src/features/compare-panel.ts:275
+msgid "Comparison source"
+msgstr "Source de la comparaison"
 
 #: src/features/palette/view-rows.ts:89
 msgid "Confirm?"
@@ -933,6 +1039,19 @@ msgstr "Budget de tokens du contexte"
 msgid "Continue"
 msgstr "Continuer"
 
+#: src/features/branch-panel.ts:174
+msgid "Conversation branch tree"
+msgstr "Arbre des branches de conversation"
+
+#: src/features/branch-panel.ts:140
+#: src/features/branch-panel.ts:145
+msgid "Conversation branches"
+msgstr "Branches de conversation"
+
+#: src/features/branch-panel.ts:188
+msgid "Conversation branches opened"
+msgstr "Panneau des branches ouvert"
+
 #: src/features/export-dialog.ts:367
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
@@ -976,7 +1095,7 @@ msgstr "Copié avec une syntaxe non vérifiée (Ligne {errLine})"
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
-#: src/features/thread-rail.ts:406
+#: src/features/thread-rail.ts:424
 #: src/popup.ts:252
 #: src/popup.ts:577
 msgid "Copy"
@@ -986,11 +1105,11 @@ msgstr "Copier"
 msgid "Copy actions"
 msgstr "Actions de copie"
 
-#: src/features/thread-rail.ts:410
+#: src/features/thread-rail.ts:428
 msgid "Copy actions for this code block"
 msgstr "Actions de copie pour ce bloc de code"
 
-#: src/features/thread-rail.ts:410
+#: src/features/thread-rail.ts:428
 msgid "Copy actions for this turn"
 msgstr "Actions de copie pour ce tour"
 
@@ -1006,7 +1125,7 @@ msgstr "Copier comme contexte"
 msgid "Copy as Markdown"
 msgstr "Copier en Markdown"
 
-#: src/features/citations-panel.ts:242
+#: src/features/citations-panel.ts:245
 msgid "Copy BibTeX"
 msgstr "Copier le BibTeX"
 
@@ -1018,6 +1137,10 @@ msgstr "Copier le fil Markdown dans le presse-papiers"
 msgid "Copy code"
 msgstr "Copier le code"
 
+#: src/features/compare-panel.ts:298
+msgid "Copy comparison as Markdown"
+msgstr "Copier la comparaison en Markdown"
+
 #: src/popup.ts:549
 msgid "Copy diagnostics"
 msgstr "Copier le diagnostic"
@@ -1026,11 +1149,11 @@ msgstr "Copier le diagnostic"
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Échec de la copie — la commande est : {BRIDGE_START_COMMAND}"
 
-#: src/features/citations-panel.ts:319
+#: src/features/citations-panel.ts:322
 msgid "Copy link"
 msgstr "Copier le lien"
 
-#: src/features/citations-panel.ts:239
+#: src/features/citations-panel.ts:242
 msgid "Copy Markdown"
 msgstr "Copier le Markdown"
 
@@ -1273,6 +1396,11 @@ msgstr "échec"
 msgid "Failed to write file"
 msgstr "Échec de l'écriture du fichier"
 
+#: src/features/branch-panel.ts:300
+msgid "family"
+msgstr "groupe"
+
+#: src/features/branch-panel.ts:341
 #: src/features/prompt-history-panel.ts:462
 msgid "Favorite"
 msgstr "Favori"
@@ -1284,6 +1412,10 @@ msgstr "Ajouté aux favoris"
 #: src/features/prompt-history-panel.ts:311
 msgid "Favorites"
 msgstr "Favoris"
+
+#: src/features/branch-panel.ts:445
+msgid "Favorites apply to a branch leaf."
+msgstr "Les favoris s'appliquent aux feuilles des branches."
 
 #: src/options.ts:45
 #: src/popup.ts:346
@@ -1306,7 +1438,7 @@ msgstr "Fonctionnalités dégradées"
 msgid "Fetching {name} ({repo})..."
 msgstr "Récupération de {name} ({repo})…"
 
-#: src/features/citations-panel.ts:341
+#: src/features/citations-panel.ts:344
 msgid "Fetching…"
 msgstr "Récupération…"
 
@@ -1393,6 +1525,10 @@ msgstr "Oublier ce bridge"
 msgid "Forgotten ✓"
 msgstr "Oublié ✓"
 
+#: src/features/branch-panel.ts:300
+msgid "fork"
+msgstr "divergence"
+
 #: src/features/prompt-history-panel.ts:485
 msgid "Fork previous"
 msgstr "Dupliquer la version précédente"
@@ -1439,6 +1575,10 @@ msgstr "J'accepte"
 #: src/features/ai-manager-panel.ts:290
 msgid "I agree to download this model on this device"
 msgstr "J'accepte de télécharger ce modèle sur cet appareil"
+
+#: src/features/compare-panel.ts:528
+msgid "identical"
+msgstr "identique"
 
 #: src/features/intake-drop.ts:443
 #: src/features/intake-drop.ts:850
@@ -1555,6 +1695,10 @@ msgstr "JSON invalide — rien d'appliqué"
 msgid "JSON"
 msgstr "JSON"
 
+#: src/features/branch-panel.ts:334
+msgid "Jump"
+msgstr "Ouvrir"
+
 #: src/features/onboarding.ts:394
 msgid "Jump to last user prompt"
 msgstr "Aller au dernier prompt utilisateur"
@@ -1617,6 +1761,10 @@ msgstr "Dernier prompt"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Jeton hérité appairé — appairez à nouveau pour mettre à jour"
 
+#: src/features/compare-panel.ts:281
+msgid "Library"
+msgstr "Bibliothèque"
+
 #: src/features/thread-library-panel.ts:885
 msgid "Library cleared"
 msgstr "Bibliothèque vidée"
@@ -1639,7 +1787,7 @@ msgstr "ligne {0}:{1}"
 msgid "Line numbers"
 msgstr "Numéros de ligne"
 
-#: src/features/citations-panel.ts:320
+#: src/features/citations-panel.ts:323
 msgid "Link copied."
 msgstr "Lien copié."
 
@@ -1798,7 +1946,7 @@ msgstr "Prochaine requête"
 msgid "No changes"
 msgstr "Aucune modification"
 
-#: src/features/citations-panel.ts:216
+#: src/features/citations-panel.ts:219
 msgid "No citations found in this thread yet."
 msgstr "Aucune citation trouvée dans ce fil pour le moment."
 
@@ -1812,8 +1960,8 @@ msgstr "Aucune contrainte trouvée — ajoutez le langage, les versions ou ce qu
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:576
-#: src/features/thread-rail.ts:588
+#: src/features/thread-rail.ts:594
+#: src/features/thread-rail.ts:606
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -1839,7 +1987,7 @@ msgstr "Aucun dépôt Git trouvé ici"
 msgid "No local folder connected"
 msgstr "Aucun dossier local connecté"
 
-#: src/features/thread-rail.ts:431
+#: src/features/thread-rail.ts:449
 msgid "No matches"
 msgstr "Aucun résultat"
 
@@ -1912,6 +2060,10 @@ msgstr "Pas encore vérifié"
 msgid "Nothing attached yet."
 msgstr "Rien n'est attaché pour l'instant."
 
+#: src/features/branch-panel.ts:366
+msgid "Nothing captured yet — captured threads and their forks appear here."
+msgstr "Rien de capturé pour l'instant — les conversations capturées et leurs branches apparaissent ici."
+
 #: src/features/prompt-history-panel.ts:382
 #: src/features/thread-library-panel.ts:517
 msgid "Nothing captured yet."
@@ -1920,6 +2072,19 @@ msgstr "Rien de capturé pour l'instant."
 #: src/features/multi-file.ts:460
 msgid "Nothing safe to archive — every path was refused"
 msgstr "Rien de sûr à archiver — tous les chemins ont été refusés"
+
+#: src/features/compare-panel.ts:505
+#: src/features/compare-panel.ts:539
+msgid "Nothing to compare — both sides are empty."
+msgstr "Rien à comparer — les deux côtés sont vides."
+
+#: src/features/compare-panel.ts:504
+msgid "Nothing to compare yet — pick two answers or threads."
+msgstr "Rien à comparer pour l'instant — choisissez deux réponses ou conversations."
+
+#: src/features/compare-panel.ts:678
+msgid "Nothing to compare yet."
+msgstr "Rien à comparer pour l'instant."
 
 #: src/options.ts:64
 msgid "Notification history"
@@ -1946,6 +2111,26 @@ msgstr "Sur la page (jamais pendant la saisie)"
 #: src/options.ts:840
 msgid "On-device AI"
 msgstr "IA sur l'appareil"
+
+#: src/features/compare-panel.ts:523
+#: src/features/compare-panel.ts:551
+msgid "only in A"
+msgstr "seulement dans A"
+
+#. placeholder {0}: String(pair.aIndex + 1)
+#: src/features/compare-panel.ts:478
+msgid "only in A{0}"
+msgstr "seulement dans A{0}"
+
+#: src/features/compare-panel.ts:527
+#: src/features/compare-panel.ts:553
+msgid "only in B"
+msgstr "seulement dans B"
+
+#. placeholder {0}: String((pair.bIndex ?? 0) + 1)
+#: src/features/compare-panel.ts:479
+msgid "only in B{0}"
+msgstr "seulement dans B{0}"
 
 #: src/popup.ts:479
 msgid "Open a Google AI Mode tab to re-run the tour"
@@ -2097,11 +2282,11 @@ msgstr "Hunks du patch prêts pour examen"
 msgid "Patched {0}"
 msgstr "{0} patché"
 
-#: src/features/citations-panel.ts:332
+#: src/features/citations-panel.ts:335
 msgid "Permission or network unavailable — no check performed."
 msgstr "Autorisation ou réseau indisponible — aucune vérification effectuée."
 
-#: src/features/citations-panel.ts:345
+#: src/features/citations-panel.ts:348
 msgid "Permission or network unavailable — no fetch performed."
 msgstr "Autorisation ou réseau indisponible — aucun chargement effectué."
 
@@ -2166,6 +2351,10 @@ msgstr "Secrets possibles : {0}"
 #: src/options.ts:163
 msgid "Press keys…"
 msgstr "Appuyez sur les touches…"
+
+#: src/features/branch-panel.ts:264
+msgid "Press Prune again to delete this branch."
+msgstr "Appuyez à nouveau sur Élaguer pour supprimer cette branche."
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -2246,9 +2435,17 @@ msgstr "Analyse du prompt : rien à signaler"
 msgid "Prompt lint clean — draft updated."
 msgstr "Analyse du prompt : rien à signaler — brouillon mis à jour."
 
-#: src/features/prompt-lint-card.ts:438
+#: src/features/prompt-lint-card.ts:436
 msgid "Prompt lint: "
 msgstr "Analyse du prompt : "
+
+#: src/features/branch-panel.ts:345
+msgid "Prune"
+msgstr "Élaguer"
+
+#: src/features/branch-panel.ts:458
+msgid "Pruning applies to a branch leaf."
+msgstr "L'élagage s'applique aux feuilles des branches."
 
 #: src/features/palette.ts:1071
 #~ msgid "quarantine"
@@ -2286,7 +2483,7 @@ msgstr "Recalcul : {0} sur {1} ({2}%)"
 msgid "Re-run"
 msgstr "Relancer"
 
-#: src/features/citations-panel.ts:339
+#: src/features/citations-panel.ts:342
 msgid "Reader view"
 msgstr "Vue lecture"
 
@@ -2349,6 +2546,10 @@ msgstr "Référence \"{0}\" ajoutée"
 #: src/features/palette.ts:1517
 #~ msgid "Reference \"{relPath}\" added"
 #~ msgstr "Référence \\\"{relPath}\\\" ajoutée"
+
+#: src/features/branch-panel.ts:157
+msgid "Refresh"
+msgstr "Actualiser"
 
 #: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
@@ -2455,7 +2656,7 @@ msgstr "Respecter les règles d'ignore"
 msgid "Restore the settings from before the reset"
 msgstr "Restaurer les réglages d’avant la réinitialisation"
 
-#: src/features/pii-restore-overlay.ts:275
+#: src/features/pii-restore-overlay.ts:288
 msgid "Restored personal data (kept on this device)"
 msgstr "Données personnelles restaurées (conservées sur cet appareil)"
 
@@ -2468,7 +2669,7 @@ msgstr "Réessayer"
 msgid "Reverted {relPath}"
 msgstr "{relPath} restauré"
 
-#: src/features/prompt-lint-card.ts:441
+#: src/features/prompt-lint-card.ts:439
 msgid "Review"
 msgstr "Consulter"
 
@@ -2537,6 +2738,12 @@ msgstr "Lancez les contrôles de connexion et de stockage — chaque problème d
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
 msgstr "S'exécute uniquement sur cet appareil — Vexel ne téléverse rien de ce que vous envoyez."
+
+#: src/features/compare-panel.ts:515
+#: src/features/compare-panel.ts:551
+#: src/features/compare-panel.ts:553
+msgid "same"
+msgstr "identique"
 
 #: src/features/onboarding.ts:310
 msgid "Sandbox composer — try a slash skill here"
@@ -2688,6 +2895,10 @@ msgstr "secrets : aucun"
 msgid "secrets: unknown"
 msgstr "secrets : inconnu"
 
+#: src/features/branch-panel.ts:388
+msgid "Select a branch leaf to annotate first."
+msgstr "Sélectionnez d'abord une feuille à annoter."
+
 #: src/features/export-dialog.ts:199
 msgid "Select all"
 msgstr "Tout sélectionner"
@@ -2736,13 +2947,29 @@ msgid "Shortcuts"
 msgstr "Raccourcis"
 
 #: src/features/thread-rail.ts:267
-#: src/features/thread-rail.ts:629
+#: src/features/thread-rail.ts:647
 msgid "Show outline"
 msgstr "Afficher le plan"
 
 #: src/features/cheat-sheet.ts:35
 msgid "Show this cheat sheet"
 msgstr "Afficher cet aide-mémoire"
+
+#: src/features/compare-panel.ts:285
+msgid "Side A"
+msgstr "Côté A"
+
+#: src/features/compare-panel.ts:287
+msgid "Side A answer"
+msgstr "Réponse côté A"
+
+#: src/features/compare-panel.ts:289
+msgid "Side B"
+msgstr "Côté B"
+
+#: src/features/compare-panel.ts:291
+msgid "Side B answer"
+msgstr "Réponse côté B"
 
 #: src/features/builtin-skills.ts:63
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
@@ -2837,17 +3064,17 @@ msgstr "Confiance du collage intelligent (%)"
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
-#: src/features/citations-panel.ts:172
-#: src/features/citations-panel.ts:177
+#: src/features/citations-panel.ts:175
+#: src/features/citations-panel.ts:180
 #: src/features/thread-rail.ts:287
 msgid "Sources"
 msgstr "Sources"
 
-#: src/features/citations-panel.ts:243
+#: src/features/citations-panel.ts:246
 msgid "Sources copied as BibTeX."
 msgstr "Sources copiées en BibTeX."
 
-#: src/features/citations-panel.ts:240
+#: src/features/citations-panel.ts:243
 msgid "Sources copied as Markdown."
 msgstr "Sources copiées en Markdown."
 
@@ -2917,6 +3144,10 @@ msgstr "Diagnostic systématique de la cause racine à partir des stack traces, 
 msgid "Tag"
 msgstr "Étiqueter"
 
+#: src/features/branch-panel.ts:358
+msgid "The branch tree needs the thread library — enable it in settings first."
+msgstr "L'arbre des branches nécessite la bibliothèque de conversations — activez-la d'abord dans les réglages."
+
 #: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Les modèles intégrés du navigateur et le moteur local intégré — tout s'exécute sur cet appareil."
@@ -2949,6 +3180,10 @@ msgstr "Ceci supprime définitivement chaque entrée de stockage Vexel, le cache
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "Ce prompt ne peut pas être converti en skill valide."
 
+#: src/features/compare-panel.ts:278
+msgid "This thread"
+msgstr "Cette conversation"
+
 #: src/features/thread-library-panel.ts:774
 msgid "Thread captured"
 msgstr "Fil capturé"
@@ -2976,7 +3211,7 @@ msgstr "La bibliothèque de fils n'est pas disponible"
 msgid "Thread library opened"
 msgstr "Bibliothèque de fils ouverte"
 
-#: src/features/thread-rail.ts:302
+#: src/features/thread-rail.ts:320
 msgid "Thread outline"
 msgstr "Plan du fil"
 
@@ -3063,6 +3298,10 @@ msgstr "Tapez / n'importe où pour appeler vos skills réutilisables"
 msgid "Type / here to try a skill…"
 msgstr "Tapez / ici pour essayer une compétence…"
 
+#: src/features/branch-panel.ts:393
+msgid "Type an annotation first."
+msgstr "Tapez d'abord une annotation."
+
 #: src/features/palette/effects.ts:281
 msgid "Unable to pack folder"
 msgstr "Impossible d'empaqueter le dossier"
@@ -3112,6 +3351,7 @@ msgstr "Annuler la correction"
 msgid "Undo reset"
 msgstr "Annuler la réinitialisation"
 
+#: src/features/branch-panel.ts:341
 #: src/features/prompt-history-panel.ts:462
 msgid "Unfavorite"
 msgstr "Retirer des favoris"
@@ -3124,15 +3364,23 @@ msgstr "Retiré des favoris"
 msgid "Uninstall skill"
 msgstr "Désinstaller le skill"
 
+#. placeholder {0}: String(unique.a.length)
+#. placeholder {1}: String(unique.b.length)
+#: src/features/compare-panel.ts:532
+msgid "unique: {0} in A, {1} in B"
+msgstr "uniques : {0} dans A, {1} dans B"
+
 #: src/features/thread-library-panel.ts:604
 #: src/features/thread-library-panel.ts:730
 msgid "Unpin"
 msgstr "Désépingler"
 
-#: src/features/citations-panel.ts:335
+#: src/features/citations-panel.ts:338
 msgid "Unreachable"
 msgstr "Injoignable"
 
+#: src/features/compare-panel.ts:123
+#: src/features/compare-panel.ts:636
 #: src/features/thread-library-panel.ts:539
 #: src/features/thread-library-panel.ts:689
 msgid "Untitled thread"
