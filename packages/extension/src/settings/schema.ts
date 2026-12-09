@@ -199,6 +199,17 @@ export interface VexelSettings {
     ttlDays: number
   }
   /**
+   * M130 (milestones/M130.md): the on-device image intake. `ocr` is the
+   * opt-in (default OFF — the milestone's own risk mitigation "heavy
+   * models: lazy download and opt-in"; the bundled deterministic engine is
+   * local by construction, and the WASM tier stays maintainer-gated per
+   * ROADMAP §11.7, so nothing ever downloads). When on, the screenshot
+   * flow offers the recognized text (per-line confidence) before attach.
+   */
+  imageIntake: {
+    ocr: boolean
+  }
+  /**
    * M6 (milestones/M6.md): per-feature kill switches — the popup and options
    * toggles write through here and the feature host disposes the feature
    * live. Features that pre-date this section keep their dedicated switch as
@@ -223,6 +234,8 @@ export interface VexelSettings {
     budget: boolean
     /** M127: the snippet library, its toolbar save and its palette rows (the M6 default kill switch). */
     snippets: boolean
+    /** M129: the web clipper (the `clip-page` command's preview card; the M6 default kill switch). */
+    clipper: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -342,6 +355,9 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     exportMode: 'keep-placeholders',
     ttlDays: 7,
   },
+  imageIntake: {
+    ocr: false,
+  },
   features: {
     paste: true,
     attachments: true,
@@ -356,6 +372,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     branches: true,
     budget: true,
     snippets: true,
+    clipper: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -413,6 +430,7 @@ const SECTION_ORDER: SettingsSection[] = [
   'secrets',
   'lint',
   'piiRestore',
+  'imageIntake',
   'budget',
   'features',
   'bridge',
@@ -954,6 +972,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     stability: 'experimental',
   },
   {
+    path: 'imageIntake.ocr',
+    section: 'imageIntake',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Recognize text in screenshots before attaching (M130): the bundled deterministic engine runs on-device with per-line confidence, blurred regions are excluded, and the result is an editable preview — nothing leaves the device and nothing is stored. Opt-in; the heavier WASM tier stays a maintainer-gated decision.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
     path: 'features.paste',
     section: 'features',
     kind: 'boolean',
@@ -1073,6 +1101,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       "Kill switch: the snippet library (M127) — save code blocks and prompt fragments from the code toolbar or the panel, search and insert them via the palette's /snippet rows with {{variable}} expansion; every write is an explicit save, sealed at rest.",
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.clipper',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the web clipper (M129) — the browser "Clip page" command harvests the page or selection as clean Markdown and the AI-Mode preview card edits it before attach; the sensitive-site warning and the outbound secret scan gate every attach.',
     since: '0.4.0',
     stability: 'experimental',
   },
