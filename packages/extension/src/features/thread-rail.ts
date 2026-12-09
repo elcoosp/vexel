@@ -330,6 +330,15 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
   snippetsBtn.addEventListener('click', () => {
     document.dispatchEvent(new CustomEvent('vexel-snippets-open'))
   })
+  const readingBtn = document.createElement('button')
+  readingBtn.type = 'button'
+  readingBtn.className = 'rail-btn'
+  // M137: the reading card (the registered feature listens; a disabled
+  // feature makes this an honest no-op).
+  readingBtn.textContent = t`Read`
+  readingBtn.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('vexel-reading-open'))
+  })
   const collapseBtn = document.createElement('button')
   collapseBtn.type = 'button'
   collapseBtn.className = 'rail-btn'
@@ -341,6 +350,7 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
     branchesBtn,
     budgetBtn,
     snippetsBtn,
+    readingBtn,
     exportBtn,
     collapseBtn
   )
