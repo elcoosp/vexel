@@ -31,6 +31,8 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `shortcuts.historyOpen` | shortcut | `"Alt+Shift+H"` | Shortcut that opens the prompt history panel (M94). | 0.4.0 | stable |
 | `shortcuts.libraryOpen` | shortcut | `"Alt+Shift+L"` | Shortcut that opens the thread library panel (M108). | 0.4.0 | stable |
 | `shortcuts.rewriteOpen` | shortcut | `"Alt+Shift+R"` | Shortcut that opens the prompt rewrite assist card (M113). | 0.4.0 | experimental |
+| `shortcuts.voiceDictate` | shortcut | `"Alt+Shift+D"` | Shortcut that starts or stops voice dictation (M131). | 0.4.0 | experimental |
+| `shortcuts.readAloud` | shortcut | `"Alt+Shift+A"` | Shortcut that opens the read aloud card (M132). | 0.4.0 | experimental |
 
 ## context
 
@@ -103,6 +105,22 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 
 | `imageIntake.ocr` | boolean | `false` | Recognize text in screenshots before attaching (M130): the bundled deterministic engine runs on-device with per-line confidence, blurred regions are excluded, and the result is an editable preview — nothing leaves the device and nothing is stored. Opt-in; the heavier WASM tier stays a maintainer-gated decision. | 0.4.0 | experimental |
 
+## voice
+
+| `voice.enabled` | boolean | `false` | Dictate into the composer (M131). Strictly opt-in — some browser speech engines send audio to the cloud, so nothing records until this is explicitly on. | 0.4.0 | experimental |
+| `voice.mode` | enum: toggle \| push-to-talk | `"toggle"` | Dictation activation mode (M131): toggle flips per Alt+Shift+D press (the keyboard-friendly default), push-to-talk records while the card mic button is held. | 0.4.0 | experimental |
+| `voice.lang` | enum: auto \| en \| fr \| es \| de \| pt-BR \| ja \| zh-CN \| zh-TW \| ko | `"auto"` | Recognition language for dictation (M131): Auto follows the browser locale; an explicit locale maps onto its speech tag. Code-vocabulary hints from your draft bias recognition where the engine supports it. | 0.4.0 | experimental |
+| `voice.localOnly` | boolean | `true` | Refuse every cloud speech engine (M131): dictation runs only through engines that can work on-device. Turn off to let the browser engine be considered at all. | 0.4.0 | experimental |
+| `voice.cloudAllowed` | boolean | `false` | Disclosure (M131): allowing the browser cloud speech engine means your audio may LEAVE THE DEVICE while dictating. Requires Local only to be off; the dictation card repeats this warning whenever a cloud engine is active. | 0.4.0 | experimental |
+
+## audio
+
+| `audio.rate` | number 0.5–2 | `1` | Read aloud speech rate (M132): 0.5 is half speed, 2 is double speed. Persisted per device — the card remembers it. | 0.4.0 | experimental |
+| `audio.pauseMs` | number 0–2000 | `400` | Read aloud silence between blocks in milliseconds (M132): 0 reads straight through, 400 gives paragraphs room to breathe. | 0.4.0 | experimental |
+| `audio.codeMode` | enum: skip \| summary \| full | `"summary"` | How read aloud treats code blocks (M132): Skip reads a line count only, Summary names the defined symbols and sizes (default), Full reads the code aloud with symbols spoken and indentation summarized — long blocks degrade to the summary form. | 0.4.0 | experimental |
+| `audio.localVoicesOnly` | boolean | `false` | Restrict read aloud to on-device voices (M132): cloud voices are filtered out entirely, so spoken text never leaves the device. | 0.4.0 | experimental |
+| `audio.voice` | text | `""` | Preferred read aloud voice name (M132): empty picks automatically — on-device voices are preferred over cloud ones. Cloud voices announce themselves in the card. | 0.4.0 | experimental |
+
 ## budget
 
 | `budget.assumedContextTokens` | number 8192–10000000 | `128000` | The assumed context window in tokens the budget meter measures against (M124). Raise it to match your model; the meter bands at 50/70/90% of this window and explains the +/-20% calibration uncertainty on every card. | 0.4.0 | experimental |
@@ -123,6 +141,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `features.budget` | boolean | `true` | Kill switch: the context-budget meter (M124) — the thread rail's Budget button plus the per-turn cost bars; the estimate rides the M42 calibrated token counter and every number is shown as a labeled range, never a promise. | 0.4.0 | experimental |
 | `features.snippets` | boolean | `true` | Kill switch: the snippet library (M127) — save code blocks and prompt fragments from the code toolbar or the panel, search and insert them via the palette's /snippet rows with {{variable}} expansion; every write is an explicit save, sealed at rest. | 0.4.0 | experimental |
 | `features.clipper` | boolean | `true` | Kill switch: the web clipper (M129) — the browser "Clip page" command harvests the page or selection as clean Markdown and the AI-Mode preview card edits it before attach; the sensitive-site warning and the outbound secret scan gate every attach. | 0.4.0 | experimental |
+| `features.readAloud` | boolean | `true` | Kill switch: the read aloud card (M132) — text-to-speech for answers with code-aware reading and block-wise keyboard controls. | 0.4.0 | experimental |
 
 ## bridge
 
