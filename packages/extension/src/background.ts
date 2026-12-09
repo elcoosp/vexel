@@ -88,6 +88,21 @@ import {
   threadSummary,
   type LibraryThreadV1,
 } from './features/thread-library'
+import { getAutoLabelManager, initAutoLabelManager } from './features/autolabel-manager'
+import {
+  analyzePromptClarity,
+  buildRewritePrompt,
+  buildScaffoldSuggestion,
+  emptyRewriteFeedback,
+  parseRewriteFeedback,
+  planRewriteRun,
+  recordFeedback,
+  tuneFindings,
+  verifyVerbatimSegments,
+  type RewriteFeedbackLedgerV1,
+  type RewriteFindingCode,
+} from './features/prompt-rewrite'
+import { diffPromptVersions } from './features/prompt-history'
 import { parseExportJson } from '@vexel/core'
 
 /**
@@ -703,6 +718,16 @@ const handlers: RpcHandlerMap = {
         id: thread.id,
         title: thread.title,
         capturedAt: thread.capturedAt,
+        // M110: the provenance/label fields ride the detail view.
+        ...(thread.titleProvenance !== undefined
+          ? { titleProvenance: thread.titleProvenance }
+          : {}),
+        ...(thread.summary !== undefined ? { summary: thread.summary } : {}),
+        ...(thread.summaryProvenance !== undefined
+          ? { summaryProvenance: thread.summaryProvenance }
+          : {}),
+        ...(thread.autoTags !== undefined ? { autoTags: thread.autoTags } : {}),
+        ...(thread.tagsProvenance !== undefined ? { tagsProvenance: thread.tagsProvenance } : {}),
         turns: thread.turns,
       },
     }
@@ -854,6 +879,21 @@ const handlers: RpcHandlerMap = {
     return { ok: true }
   },
   /**
+   * M110 (milestones/M110.md): "Generate concise titles, summaries and
+   * tags for library threads with on-device models, always editable and
+   * attributable." The background re-checks BOTH opt-ins (library.enabled
+   * AND library.autoLabel — the labels mutate captured threads), then runs
+   * one bounded batch: the AI tier through the M105 ai.run seam when
+   * ai.enabled, the heuristic engine otherwise — offline by construction.
+   * Provenance `edited` labels are never touched (the pure apply table).
+   */
+  'library.autolabel': async ({ limit }: CatalogRequest<'library.autolabel'>) => {
+    const env = await autoLabelEnv()
+    if (!env.enabled)
+      throw new RpcHandlerError('DENIED', 'Thread auto-labels are opt-in and disabled')
+    return await getAutoLabelManager().runBatch({ limit }, env)
+  },
+  /**
    * M109 (milestones/M109.md): "Search across the library with full-text
    * and semantic ranking, with filters." The runtime inverted index is
    * updated incrementally (content-hash keyed) on every call; the semantic
@@ -977,6 +1017,190 @@ const handlers: RpcHandlerMap = {
   'embeddings.clear': async () => {
     return { ok: await getEmbeddingsManager().clear() }
   },
+  /**
+   * M113 (milestones/M113.md): "Offer on-device suggestions to clarify and
+   * structure prompts, shown as a diff the user can accept or reject."
+   * The background re-checks the opt-in (ai.rewriteAssist, default off),
+   * plans through the pure table — the AI tier only when ai.enabled is
+   * also on, the deterministic scaffold engine otherwise (offline by
+   * construction) — and verifies the verbatim rule on the AI reply: a
+   * dropped code block or @file reference discards the reply (acceptance:
+   * "Rewrites preserve code and attachments verbatim."). NOTHING is
+   * applied here; the content script applies on the explicit accept. The
+   * finding codes are tuned through the local feedback ledger before the
+   * suggestion is built.
+   */
+  'rewrite.suggest': async ({ text }: CatalogRequest<'rewrite.suggest'>) => {
+    const env = await rewriteEnv()
+    if (!env.rewriteEnabled)
+      throw new RpcHandlerError('DENIED', 'Rewrite assist is opt-in and disabled')
+    const caps = await getAiManager().capabilities({
+      enabled: env.aiEnabled,
+      allowFallbackEngine: env.allowFallbackEngine,
+      idleUnloadSeconds: env.idleUnloadSeconds,
+    })
+    const rewriter = caps.apis.find((api) => api.api === 'rewriter')?.state ?? 'unavailable'
+    const promptApi = caps.apis.find((api) => api.api === 'prompt')?.state ?? 'unavailable'
+    const plan = planRewriteRun(
+      { text },
+      {
+        rewriteEnabled: env.rewriteEnabled,
+        aiEnabled: env.aiEnabled,
+        rewriter,
+        promptApi,
+      }
+    )
+    if (plan.kind === 'degraded') {
+      return {
+        ok: false,
+        reason: plan.reason,
+        changed: false,
+        findings: [],
+        rationale: [],
+        diff: [],
+      }
+    }
+    // The tuner first: the codes the user keeps rejecting stop being
+    // suggested (the local accept/reject learning).
+    const stored = await unsealRewriteFeedback()
+    const analysis = await buildTunedAnalysis(text, stored ?? emptyRewriteFeedback())
+
+    if (plan.kind === 'native') {
+      const reply = await getAiManager().run(
+        {
+          task: plan.api === 'rewriter' ? 'rewrite' : 'prompt',
+          input: buildRewritePrompt(text, env.locale),
+          timeoutMs: plan.timeoutMs,
+        },
+        {
+          enabled: env.aiEnabled,
+          allowFallbackEngine: env.allowFallbackEngine,
+          idleUnloadSeconds: env.idleUnloadSeconds,
+        }
+      )
+      if (reply.outcome === 'done') {
+        const aiText = reply.text.trim()
+        // Acceptance 2: the verbatim rule beats the AI tier — a reply that
+        // dropped a code block or attachment is discarded.
+        const verdict = verifyVerbatimSegments(text, aiText)
+        if (verdict.ok && aiText !== text && analysis.findings.length > 0) {
+          return {
+            ok: true,
+            changed: true,
+            findings: analysis.findings.map((f) => f.code),
+            rationale: analysis.findings.map((f) => f.code),
+            rewritten: aiText,
+            diff: diffPromptVersions(text, aiText),
+          }
+        }
+      }
+      // The AI tier degraded or violated the verbatim rule — the scaffold
+      // engine answers (never a throw, never a violation).
+    }
+    const suggestion = analysis.findings.length > 0 ? buildScaffoldSuggestion(text, {}) : null
+    if (!suggestion) {
+      return { ok: true, changed: false, findings: [], rationale: [], diff: [] }
+    }
+    return {
+      ok: true,
+      changed: suggestion.changed,
+      findings: suggestion.findings.map((f) => f.code),
+      rationale: suggestion.rationale,
+      rewritten: suggestion.rewritten,
+      diff: suggestion.diff,
+    }
+  },
+  /**
+   * M113: "Learn from accept/reject locally to tune style." The content
+   * script reports the explicit verdict; the ledger appends the finding
+   * CODES (never prompt text) and re-seals the envelope.
+   */
+  'rewrite.feedback': async ({ codes, accepted }: CatalogRequest<'rewrite.feedback'>) => {
+    const env = await rewriteEnv()
+    if (!env.rewriteEnabled)
+      throw new RpcHandlerError('DENIED', 'Rewrite assist is opt-in and disabled')
+    const valid = codes.filter(isRewriteFindingCode)
+    if (valid.length === 0) return { ok: false }
+    const ledger = await unsealRewriteFeedback()
+    if (ledger === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Feedback store unavailable')
+    const next = recordFeedback(ledger, valid, accepted, Date.now())
+    if (!(await sealRewriteFeedback(next))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return { ok: true }
+  },
+}
+
+/** The M113 finding-code guard for the wire (fail-closed). */
+function isRewriteFindingCode(raw: string): raw is RewriteFindingCode {
+  return raw === 'missing-goal' || raw === 'missing-constraints' || raw === 'missing-output'
+}
+
+/**
+ * M113: the rewrite env — the feature opt-in (`ai.rewriteAssist`, default
+ * off) plus the AI tier's own env (the M105 settings folded for the
+ * manager's run seam).
+ */
+async function rewriteEnv(): Promise<{
+  rewriteEnabled: boolean
+  aiEnabled: boolean
+  allowFallbackEngine: boolean
+  idleUnloadSeconds: number
+  locale: string
+}> {
+  try {
+    const controller = getSettingsController()
+    await controller.ready()
+    const effective = await controller.getEffective()
+    return {
+      rewriteEnabled: effective.ai.rewriteAssist === true,
+      aiEnabled: effective.ai.enabled === true,
+      allowFallbackEngine: effective.ai.allowFallbackEngine !== false,
+      idleUnloadSeconds: effective.ai.idleUnloadSeconds,
+      locale: effective.general.language === 'auto' ? 'en' : effective.general.language,
+    }
+  } catch {
+    return {
+      rewriteEnabled: false,
+      aiEnabled: false,
+      allowFallbackEngine: true,
+      idleUnloadSeconds: 120,
+      locale: 'en',
+    }
+  }
+}
+
+/** The clarity analysis with the tuner's suppressed codes removed. */
+async function buildTunedAnalysis(
+  text: string,
+  ledger: RewriteFeedbackLedgerV1
+): Promise<{ findings: Array<{ code: RewriteFindingCode }> }> {
+  const tuned = tuneFindings(ledger, analyzePromptClarity(text).findings)
+  return { findings: tuned.findings }
+}
+
+/** Unseal the feedback envelope into the plaintext ledger (codes only). */
+async function unsealRewriteFeedback(): Promise<RewriteFeedbackLedgerV1 | null> {
+  const res = await getVexelStores().rewrite.feedback.get()
+  if (!res.ok) return null
+  const { enc, updatedAt } = res.value
+  if (updatedAt === 0 && enc.iv === '' && enc.ct === '') return emptyRewriteFeedback()
+  const plain = await vaultDecrypt(enc)
+  if (plain === null) return null
+  try {
+    const parsed: unknown = JSON.parse(plain)
+    const parsedLedger = parseRewriteFeedback(parsed)
+    return parsedLedger.ok ? parsedLedger.ledger : emptyRewriteFeedback()
+  } catch {
+    return null
+  }
+}
+
+async function sealRewriteFeedback(ledger: RewriteFeedbackLedgerV1): Promise<boolean> {
+  const enc = await vaultEncrypt(JSON.stringify(ledger))
+  if (!enc) return false
+  const res = await getVexelStores().rewrite.feedback.set({ enc, updatedAt: Date.now() })
+  return res.ok
 }
 
 /**
@@ -1142,7 +1366,11 @@ async function sealHistory(
 }
 
 /** Effective M108 library limits (M4 controller, SEC-14 default: OFF). */
-async function libraryLimits(): Promise<{ enabled: boolean; maxThreads: number }> {
+async function libraryLimits(): Promise<{
+  enabled: boolean
+  maxThreads: number
+  autoLabel: boolean
+}> {
   try {
     const controller = getSettingsController()
     await controller.ready()
@@ -1150,10 +1378,36 @@ async function libraryLimits(): Promise<{ enabled: boolean; maxThreads: number }
     return {
       enabled: effective.library.enabled === true,
       maxThreads: effective.library.maxThreads,
+      autoLabel: effective.library.autoLabel === true,
     }
   } catch {
     // Settings unavailable (cold start) — the opt-in stays OFF by default.
-    return { enabled: false, maxThreads: 200 }
+    return { enabled: false, maxThreads: 200, autoLabel: false }
+  }
+}
+
+/**
+ * M110 (milestones/M110.md): the auto-label env — BOTH opt-ins gate the
+ * feature (library.enabled AND library.autoLabel, default off), the AI
+ * tier rides ai.enabled, and the locale feeds the prompt templates'
+ * language awareness ('auto' resolves to the i18n default).
+ */
+async function autoLabelEnv(): Promise<{
+  enabled: boolean
+  aiEnabled: boolean
+  locale: string
+}> {
+  try {
+    const controller = getSettingsController()
+    await controller.ready()
+    const effective = await controller.getEffective()
+    return {
+      enabled: effective.library.enabled === true && effective.library.autoLabel === true,
+      aiEnabled: effective.ai.enabled === true,
+      locale: effective.general.language === 'auto' ? 'en' : effective.general.language,
+    }
+  } catch {
+    return { enabled: false, aiEnabled: false, locale: 'en' }
   }
 }
 
@@ -1199,6 +1453,49 @@ function updateOneThread(
 }
 
 const route = createMessageRouter(handlers, { extensionId: () => chrome.runtime.id })
+
+// M110 (milestones/M110.md): the auto-label manager rides the real ports —
+// the AI tier through the M105 ai.run seam (which re-checks ai.enabled and
+// degrades gracefully), the sealed library envelope through the vault, and
+// the heuristic engine as the offline fallback. Idle scheduling: the
+// background listens for chrome.idle 'idle' edges and lets the pure
+// decision table (opt-ins, pending work, the M105 governor) start one
+// bounded batch — labels generate while the host is idle, never mid-work.
+initAutoLabelManager({
+  aiRun: async (req) => {
+    const aiEnv = await aiLimits()
+    return await getAiManager().run(
+      { task: req.task, input: req.input, timeoutMs: req.timeoutMs },
+      aiEnv
+    )
+  },
+  loadThreads: async () => await unsealLibrary(getVexelStores().library.threads),
+  saveThreads: async (threads) => await sealLibrary(getVexelStores().library.threads, [...threads]),
+  locale: async () => (await autoLabelEnv()).locale,
+  battery: async () => {
+    const getBattery = (
+      globalThis as unknown as {
+        navigator?: { getBattery?: () => Promise<{ level: number; charging: boolean }> }
+      }
+    ).navigator?.getBattery
+    if (!getBattery) return null
+    try {
+      const battery = await getBattery()
+      return { level: battery.level, charging: battery.charging }
+    } catch {
+      return null
+    }
+  },
+  saveData: () =>
+    ((globalThis as unknown as { navigator?: { connection?: { saveData?: boolean } } }).navigator
+      ?.connection?.saveData ?? false) === true,
+})
+chrome.idle?.onStateChanged?.addListener((state) => {
+  if (state !== 'idle') return
+  void autoLabelEnv().then((env) =>
+    getAutoLabelManager().maybeStartScheduled({ ...env, idle: true })
+  )
+})
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   // M20/M21: internal service pages (vault, fs-host) answer their own
