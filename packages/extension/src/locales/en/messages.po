@@ -52,7 +52,7 @@ msgid "{0} B of vectors"
 msgstr "{0} B of vectors"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/thread-library-panel.ts:758
+#: src/features/thread-library-panel.ts:797
 msgid "{0} duplicate(s) skipped"
 msgstr "{0} duplicate(s) skipped"
 
@@ -133,10 +133,17 @@ msgstr "{0} thread indexed · model {1}"
 msgid "{0} threads indexed · model {1}"
 msgstr "{0} threads indexed · model {1}"
 
+#. placeholder {0}: String(titled)
+#. placeholder {1}: String(summarized)
+#. placeholder {2}: String(tagged)
+#: src/features/thread-library-panel.ts:852
+msgid "{0} titles · {1} summaries · {2} tag sets"
+msgstr "{0} titles · {1} summaries · {2} tag sets"
+
 #. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/thread-library-panel.ts:525
-#: src/features/thread-library-panel.ts:653
+#: src/features/thread-library-panel.ts:557
+#: src/features/thread-library-panel.ts:693
 msgid "{0} turns"
 msgstr "{0} turns"
 
@@ -266,6 +273,10 @@ msgstr "✓ Skill \"{0}\" trusted and enabled"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ Skill \"{removedName}\" removed!"
 
+#: src/features/prompt-rewrite-panel.ts:218
+msgid "Accept"
+msgstr "Accept"
+
 #: src/options.ts:876
 msgid "Active profile"
 msgstr "Active profile"
@@ -274,11 +285,11 @@ msgstr "Active profile"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Add a file extension first (e.g. .{suggestedExt})"
 
-#: src/features/thread-library-panel.ts:569
+#: src/features/thread-library-panel.ts:609
 msgid "Add tag to this thread"
 msgstr "Add tag to this thread"
 
-#: src/features/thread-library-panel.ts:568
+#: src/features/thread-library-panel.ts:608
 msgid "Add tag…"
 msgstr "Add tag…"
 
@@ -300,7 +311,7 @@ msgid "AI models"
 msgstr "AI models"
 
 #: src/features/export-panel.ts:298
-#: src/features/thread-library-panel.ts:350
+#: src/features/thread-library-panel.ts:365
 msgid "All"
 msgstr "All"
 
@@ -316,7 +327,7 @@ msgstr "All features healthy"
 msgid "All systems normal"
 msgstr "All systems normal"
 
-#: src/features/thread-library-panel.ts:720
+#: src/features/thread-library-panel.ts:759
 msgid "Already in the library — duplicate skipped."
 msgstr "Already in the library — duplicate skipped."
 
@@ -375,17 +386,17 @@ msgstr "Applying {0} files…"
 msgid "Applying..."
 msgstr "Applying..."
 
-#: src/features/thread-library-panel.ts:561
-#: src/features/thread-library-panel.ts:688
+#: src/features/thread-library-panel.ts:601
+#: src/features/thread-library-panel.ts:727
 msgid "Archive"
 msgstr "Archive"
 
-#: src/features/thread-library-panel.ts:526
-#: src/features/thread-library-panel.ts:655
+#: src/features/thread-library-panel.ts:558
+#: src/features/thread-library-panel.ts:695
 msgid "archived"
 msgstr "archived"
 
-#: src/features/thread-library-panel.ts:352
+#: src/features/thread-library-panel.ts:367
 msgid "Archived"
 msgstr "Archived"
 
@@ -469,6 +480,7 @@ msgstr "Attachment renamed to {next}"
 msgid "Attachments"
 msgstr "Attachments"
 
+#: src/features/thread-library-panel.ts:538
 #: src/options.ts:224
 msgid "Auto"
 msgstr "Auto"
@@ -480,6 +492,22 @@ msgstr "Auto ({code})"
 #: src/options.ts:71
 msgid "Auto-format repaired code"
 msgstr "Auto-format repaired code"
+
+#: src/features/thread-library-panel.ts:347
+msgid "Auto-label"
+msgstr "Auto-label"
+
+#: src/features/thread-library-panel.ts:843
+msgid "Auto-label failed"
+msgstr "Auto-label failed"
+
+#: src/features/thread-library-panel.ts:850
+msgid "Auto-label queue stopped early — run it again to continue."
+msgstr "Auto-label queue stopped early — run it again to continue."
+
+#: src/features/thread-library-panel.ts:849
+msgid "Auto-labels generated"
+msgstr "Auto-labels generated"
 
 #: src/features/ai-manager-panel.ts:124
 msgid "available"
@@ -639,11 +667,11 @@ msgstr "Cached last exchange ({0} turns) • Reading"
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/features/thread-library-panel.ts:716
+#: src/features/thread-library-panel.ts:755
 msgid "Capture failed"
 msgstr "Capture failed"
 
-#: src/features/thread-library-panel.ts:318
+#: src/features/thread-library-panel.ts:327
 msgid "Capture this thread"
 msgstr "Capture this thread"
 
@@ -685,9 +713,9 @@ msgstr "Clean thread copied to clipboard ({kb} KB)"
 msgid "Clear"
 msgstr "Clear"
 
-#: src/features/thread-library-panel.ts:336
-#: src/features/thread-library-panel.ts:782
-#: src/features/thread-library-panel.ts:788
+#: src/features/thread-library-panel.ts:351
+#: src/features/thread-library-panel.ts:868
+#: src/features/thread-library-panel.ts:874
 msgid "Clear all"
 msgstr "Clear all"
 
@@ -726,7 +754,7 @@ msgstr "Cleared {0} storage entries"
 msgid "Cleared ✓"
 msgstr "Cleared ✓"
 
-#: src/features/thread-library-panel.ts:779
+#: src/features/thread-library-panel.ts:865
 msgid "Click again to clear everything"
 msgstr "Click again to clear everything"
 
@@ -769,11 +797,15 @@ msgstr "Close embedding model manager"
 msgid "Close prompt history panel"
 msgstr "Close prompt history panel"
 
+#: src/features/prompt-rewrite-panel.ts:130
+msgid "Close rewrite assist"
+msgstr "Close rewrite assist"
+
 #: src/features/cheat-sheet.ts:36
 msgid "Close the palette"
 msgstr "Close the palette"
 
-#: src/features/thread-library-panel.ts:310
+#: src/features/thread-library-panel.ts:319
 msgid "Close thread library panel"
 msgstr "Close thread library panel"
 
@@ -785,7 +817,7 @@ msgstr "Code block actions"
 msgid "Code blocks"
 msgstr "Code blocks"
 
-#: src/features/thread-library-panel.ts:373
+#: src/features/thread-library-panel.ts:388
 msgid "Code only"
 msgstr "Code only"
 
@@ -990,8 +1022,8 @@ msgid "Debug logging"
 msgstr "Debug logging"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/thread-library-panel.ts:591
-#: src/features/thread-library-panel.ts:696
+#: src/features/thread-library-panel.ts:631
+#: src/features/thread-library-panel.ts:735
 msgid "Delete"
 msgstr "Delete"
 
@@ -1121,7 +1153,7 @@ msgstr "Every Vexel behavior you can tune, with its default one click away."
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
-#: src/features/thread-library-panel.ts:585
+#: src/features/thread-library-panel.ts:625
 msgid "Export"
 msgstr "Export"
 
@@ -1148,11 +1180,11 @@ msgstr "Export is scanned for secrets; findings are redacted"
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "Export is scanned for secrets; findings are reported"
 
-#: src/features/thread-library-panel.ts:329
+#: src/features/thread-library-panel.ts:338
 msgid "Export JSON"
 msgstr "Export JSON"
 
-#: src/features/thread-library-panel.ts:332
+#: src/features/thread-library-panel.ts:341
 msgid "Export Markdown"
 msgstr "Export Markdown"
 
@@ -1374,15 +1406,15 @@ msgstr "Image attached from clipboard"
 msgid "Image attached: {0}"
 msgstr "Image attached: {0}"
 
-#: src/features/thread-library-panel.ts:321
+#: src/features/thread-library-panel.ts:330
 msgid "Import"
 msgstr "Import"
 
-#: src/features/thread-library-panel.ts:742
+#: src/features/thread-library-panel.ts:781
 msgid "Import failed"
 msgstr "Import failed"
 
-#: src/features/thread-library-panel.ts:748
+#: src/features/thread-library-panel.ts:787
 msgid "Import refused"
 msgstr "Import refused"
 
@@ -1392,7 +1424,7 @@ msgid "Import settings"
 msgstr "Import settings"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/thread-library-panel.ts:756
+#: src/features/thread-library-panel.ts:795
 msgid "Imported {0} thread(s)"
 msgstr "Imported {0} thread(s)"
 
@@ -1533,11 +1565,11 @@ msgstr "Last prompt"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Legacy token paired — pair again to upgrade"
 
-#: src/features/thread-library-panel.ts:792
+#: src/features/thread-library-panel.ts:878
 msgid "Library cleared"
 msgstr "Library cleared"
 
-#: src/features/thread-library-panel.ts:791
+#: src/features/thread-library-panel.ts:877
 msgid "Library cleared — everything removed."
 msgstr "Library cleared — everything removed."
 
@@ -1706,6 +1738,14 @@ msgstr "Next prompt"
 msgid "No changes"
 msgstr "No changes"
 
+#: src/features/prompt-rewrite-panel.ts:184
+msgid "No clarity issues found — nothing to rewrite."
+msgstr "No clarity issues found — nothing to rewrite."
+
+#: src/features/prompt-rewrite-panel.ts:105
+msgid "No constraints found — add the language, versions, or what must not change."
+msgstr "No constraints found — add the language, versions, or what must not change."
+
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:567
@@ -1718,6 +1758,10 @@ msgstr "No conversation turns found"
 #: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
 msgstr "No engine available yet"
+
+#: src/features/prompt-rewrite-panel.ts:106
+msgid "No expected output found — describe the shape of the answer you want."
+msgstr "No expected output found — describe the shape of the answer you want."
 
 #: src/features/palette/effects.ts:319
 msgid "No git repository found here"
@@ -1747,8 +1791,8 @@ msgstr "No matching references."
 msgid "No matching skills."
 msgstr "No matching skills."
 
-#: src/features/thread-library-panel.ts:493
-#: src/features/thread-library-panel.ts:706
+#: src/features/thread-library-panel.ts:508
+#: src/features/thread-library-panel.ts:745
 msgid "No matching threads."
 msgstr "No matching threads."
 
@@ -1801,7 +1845,7 @@ msgid "Nothing attached yet."
 msgstr "Nothing attached yet."
 
 #: src/features/prompt-history-panel.ts:382
-#: src/features/thread-library-panel.ts:494
+#: src/features/thread-library-panel.ts:509
 msgid "Nothing captured yet."
 msgstr "Nothing captured yet."
 
@@ -1847,7 +1891,7 @@ msgstr "Open Google AI Mode"
 msgid "Open Local Folder"
 msgstr "Open Local Folder"
 
-#: src/features/thread-library-panel.ts:692
+#: src/features/thread-library-panel.ts:731
 msgid "Open source page"
 msgstr "Open source page"
 
@@ -1990,8 +2034,8 @@ msgstr "Pick failed — try again."
 msgid "Pick folder"
 msgstr "Pick folder"
 
-#: src/features/thread-library-panel.ts:556
-#: src/features/thread-library-panel.ts:683
+#: src/features/thread-library-panel.ts:596
+#: src/features/thread-library-panel.ts:722
 msgid "Pin"
 msgstr "Pin"
 
@@ -2000,7 +2044,7 @@ msgid "Pin override"
 msgstr "Pin override"
 
 #: src/features/instant-preview.ts:316
-#: src/features/thread-library-panel.ts:351
+#: src/features/thread-library-panel.ts:366
 msgid "Pinned"
 msgstr "Pinned"
 
@@ -2181,6 +2225,10 @@ msgstr "Reference \"{0}\" added"
 #~ msgid "Reference \"{relPath}\" added"
 #~ msgstr "Reference \"{relPath}\" added"
 
+#: src/features/prompt-rewrite-panel.ts:215
+msgid "Reject"
+msgstr "Reject"
+
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "Reject & remove"
@@ -2303,6 +2351,47 @@ msgstr "Review failed"
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "Review skill \"{0}\""
+
+#: src/features/prompt-rewrite-panel.ts:227
+msgid "Rewrite applied"
+msgstr "Rewrite applied"
+
+#: src/features/prompt-rewrite-panel.ts:226
+msgid "Rewrite applied to your draft."
+msgstr "Rewrite applied to your draft."
+
+#: src/features/prompt-rewrite-panel.ts:121
+#: src/features/prompt-rewrite-panel.ts:126
+msgid "Rewrite assist"
+msgstr "Rewrite assist"
+
+#: src/features/prompt-rewrite-panel.ts:186
+msgid "Rewrite assist found nothing to improve"
+msgstr "Rewrite assist found nothing to improve"
+
+#: src/features/prompt-rewrite-panel.ts:270
+msgid "Rewrite assist is off — enable it in settings first."
+msgstr "Rewrite assist is off — enable it in settings first."
+
+#: src/features/prompt-rewrite-panel.ts:176
+msgid "Rewrite assist is unavailable"
+msgstr "Rewrite assist is unavailable"
+
+#: src/features/prompt-rewrite-panel.ts:167
+msgid "Rewrite assist opened with an empty draft"
+msgstr "Rewrite assist opened with an empty draft"
+
+#: src/features/prompt-rewrite-panel.ts:241
+msgid "Rewrite assist suggestion ready"
+msgstr "Rewrite assist suggestion ready"
+
+#: src/features/prompt-rewrite-panel.ts:230
+msgid "Rewrite rejected"
+msgstr "Rewrite rejected"
+
+#: src/features/prompt-rewrite-panel.ts:229
+msgid "Rewrite rejected — your draft is unchanged."
+msgstr "Rewrite rejected — your draft is unchanged."
 
 #: src/options.ts:836
 msgid "Run checks"
@@ -2438,11 +2527,11 @@ msgstr "Search settings"
 msgid "Search the thread outline"
 msgstr "Search the thread outline"
 
-#: src/features/thread-library-panel.ts:344
+#: src/features/thread-library-panel.ts:359
 msgid "Search threads"
 msgstr "Search threads"
 
-#: src/features/thread-library-panel.ts:343
+#: src/features/thread-library-panel.ts:358
 msgid "Search threads…"
 msgstr "Search threads…"
 
@@ -2641,6 +2730,10 @@ msgstr "Storage usage healthy"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "Storage used {0} MB of {1} MB"
 
+#: src/features/prompt-rewrite-panel.ts:201
+msgid "Suggested rewrite diff"
+msgstr "Suggested rewrite diff"
+
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
 msgstr "Suspicious path"
@@ -2661,13 +2754,17 @@ msgstr "Syntax verified by parser"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 
-#: src/features/thread-library-panel.ts:572
+#: src/features/thread-library-panel.ts:612
 msgid "Tag"
 msgstr "Tag"
 
 #: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "The built-in browser models and the bundled local engine — everything runs on this device."
+
+#: src/features/prompt-rewrite-panel.ts:103
+msgid "The draft has no explicit ask — state what you want done."
+msgstr "The draft has no explicit ask — state what you want done."
 
 #: src/options.ts:52
 msgid "Theme"
@@ -2685,7 +2782,7 @@ msgstr "This permanently removes every Vexel storage entry, the encrypted answer
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "This prompt cannot be converted into a valid skill."
 
-#: src/features/thread-library-panel.ts:727
+#: src/features/thread-library-panel.ts:766
 msgid "Thread captured"
 msgstr "Thread captured"
 
@@ -2694,21 +2791,21 @@ msgstr "Thread captured"
 msgid "Thread export & TOC"
 msgstr "Thread export & TOC"
 
-#: src/features/thread-library-panel.ts:301
-#: src/features/thread-library-panel.ts:306
+#: src/features/thread-library-panel.ts:310
+#: src/features/thread-library-panel.ts:315
 msgid "Thread library"
 msgstr "Thread library"
 
-#: src/features/thread-library-panel.ts:165
+#: src/features/thread-library-panel.ts:168
 msgid "Thread library is off — enable it in settings first."
 msgstr "Thread library is off — enable it in settings first."
 
-#: src/features/thread-library-panel.ts:460
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:494
 msgid "Thread library is unavailable"
 msgstr "Thread library is unavailable"
 
-#: src/features/thread-library-panel.ts:388
+#: src/features/thread-library-panel.ts:403
 msgid "Thread library opened"
 msgstr "Thread library opened"
 
@@ -2716,8 +2813,8 @@ msgstr "Thread library opened"
 msgid "Thread outline"
 msgstr "Thread outline"
 
-#: src/features/thread-library-panel.ts:195
-#: src/features/thread-library-panel.ts:724
+#: src/features/thread-library-panel.ts:198
+#: src/features/thread-library-panel.ts:763
 msgid "Thread saved to the library"
 msgstr "Thread saved to the library"
 
@@ -2812,8 +2909,8 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "Unable to read {failedPath}"
 
-#: src/features/thread-library-panel.ts:561
-#: src/features/thread-library-panel.ts:688
+#: src/features/thread-library-panel.ts:601
+#: src/features/thread-library-panel.ts:727
 msgid "Unarchive"
 msgstr "Unarchive"
 
@@ -2856,13 +2953,13 @@ msgstr "Unfavorited"
 msgid "Uninstall skill"
 msgstr "Uninstall skill"
 
-#: src/features/thread-library-panel.ts:556
-#: src/features/thread-library-panel.ts:683
+#: src/features/thread-library-panel.ts:596
+#: src/features/thread-library-panel.ts:722
 msgid "Unpin"
 msgstr "Unpin"
 
-#: src/features/thread-library-panel.ts:516
-#: src/features/thread-library-panel.ts:641
+#: src/features/thread-library-panel.ts:531
+#: src/features/thread-library-panel.ts:681
 msgid "Untitled thread"
 msgstr "Untitled thread"
 
@@ -2971,6 +3068,10 @@ msgstr "Wrap lines"
 #: src/popup.ts:613
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Wrong pairing code — check the bridge window"
+
+#: src/features/prompt-rewrite-panel.ts:165
+msgid "Your composer draft is empty — write a prompt first."
+msgstr "Your composer draft is empty — write a prompt first."
 
 #: src/features/palette.ts:765
 #~ msgid "Zero-server mode"
