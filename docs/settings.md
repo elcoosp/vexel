@@ -144,6 +144,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `features.readAloud` | boolean | `true` | Kill switch: the read aloud card (M132) — text-to-speech for answers with code-aware reading and block-wise keyboard controls. | 0.4.0 | experimental |
 | `features.diagrams` | boolean | `true` | Kill switch: the diagram viewer (M135) — Mermaid flowcharts and Graphviz digraphs render locally into sanitized, theme-aware SVG with pan/zoom, SVG/PNG export and edit-and-rerender; unsupported kinds degrade honestly (PlantUML rides the companion/WASM tier). | 0.4.0 | experimental |
 | `features.structured` | boolean | `true` | Kill switch: the structured content viewer (M136) — math blocks render to safe MathML, Markdown tables gain sticky headers with sort/filter and CSV/Markdown copy, and JSON code blocks gain a bounded searchable tree with copy-path. | 0.4.0 | experimental |
+| `features.reading` | boolean | `true` | Kill switch: the reading card (M137) — one-click TL;DR, outline and extraction of TODOs/commands/links from long answers; the summary rides the on-device AI tier with a bundled heuristic fallback and is always labeled generated, outline rows jump over the block anchors, and extracted commands are display only. | 0.4.0 | experimental |
 
 ## bridge
 
