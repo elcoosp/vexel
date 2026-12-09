@@ -273,7 +273,7 @@ msgstr "✓ 技能「{0}」已信任並啟用"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 技能 “{removedName}” 已移除！"
 
-#: src/features/prompt-lint-card.ts:174
+#: src/features/prompt-lint-card.ts:176
 msgid "A credential-shaped value is about to leave the machine."
 msgstr "一個疑似憑證的值即將離開本機。"
 
@@ -289,7 +289,7 @@ msgstr "目前設定檔"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "請先新增檔案副檔名（例如 .{suggestedExt}）"
 
-#: src/features/prompt-lint-card.ts:183
+#: src/features/prompt-lint-card.ts:186
 msgid "Add structure"
 msgstr "補充結構"
 
@@ -696,10 +696,18 @@ msgstr "變更"
 msgid "Check for updates"
 msgstr "檢查更新"
 
+#: src/features/citations-panel.ts:328
+msgid "Check link"
+msgstr "檢查連結"
+
 #: src/features/code-repair.ts:592
 #: src/features/code-repair.ts:594
 msgid "Check syntax"
 msgstr "檢查語法"
+
+#: src/features/citations-panel.ts:329
+msgid "Checking…"
+msgstr "檢查中…"
 
 #: src/features/attachment-panel.ts:330
 msgid "chip"
@@ -713,7 +721,7 @@ msgstr "選擇輪次、格式與包含內容 — 檔案只保留在本機。"
 msgid "Citations"
 msgstr "引用來源"
 
-#: src/features/thread-tools.ts:318
+#: src/features/thread-tools.ts:319
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "已將整潔對話複製到剪貼簿（{kb} KB）"
 
@@ -774,12 +782,16 @@ msgstr "再次點擊以永久刪除"
 msgid "Clipboard image could not be normalized"
 msgstr "無法正規化剪貼簿圖片"
 
+#: src/features/citations-panel.ts:233
+msgid "Clipboard unavailable — select and copy instead."
+msgstr "剪貼簿不可用 — 請手動選取並複製。"
+
 #: src/features/prompt-history-panel.ts:449
 msgid "Clipboard unavailable."
 msgstr "剪貼簿無法使用。"
 
 #: src/features/copy-actions.ts:120
-#: src/features/thread-tools.ts:321
+#: src/features/thread-tools.ts:322
 msgid "Clipboard write blocked"
 msgstr "剪貼簿寫入被阻止"
 
@@ -805,13 +817,17 @@ msgstr "關閉嵌入模型管理器"
 msgid "Close prompt history panel"
 msgstr "關閉提示詞歷史面板"
 
-#: src/features/prompt-lint-card.ts:226
+#: src/features/prompt-lint-card.ts:229
 msgid "Close prompt lint"
 msgstr "關閉提示詞檢查"
 
 #: src/features/prompt-rewrite-panel.ts:130
 msgid "Close rewrite assist"
 msgstr "關閉改寫助理"
+
+#: src/features/citations-panel.ts:181
+msgid "Close sources panel"
+msgstr "關閉來源面板"
 
 #: src/features/cheat-sheet.ts:36
 msgid "Close the palette"
@@ -841,8 +857,8 @@ msgstr "程式碼修復"
 msgid "Collapse"
 msgstr "摺疊"
 
-#: src/features/thread-rail.ts:285
-#: src/features/thread-rail.ts:620
+#: src/features/thread-rail.ts:294
+#: src/features/thread-rail.ts:629
 msgid "Collapse outline"
 msgstr "摺疊大綱"
 
@@ -918,7 +934,7 @@ msgid "Continue"
 msgstr "繼續"
 
 #: src/features/export-dialog.ts:367
-#: src/features/thread-tools.ts:361
+#: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "對話已匯出（{kb} KB）"
 
@@ -960,7 +976,7 @@ msgstr "已複製（語法未驗證，第 {errLine} 行）"
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
-#: src/features/thread-rail.ts:397
+#: src/features/thread-rail.ts:406
 #: src/popup.ts:252
 #: src/popup.ts:577
 msgid "Copy"
@@ -970,11 +986,11 @@ msgstr "複製"
 msgid "Copy actions"
 msgstr "複製操作"
 
-#: src/features/thread-rail.ts:401
+#: src/features/thread-rail.ts:410
 msgid "Copy actions for this code block"
 msgstr "此程式碼區塊的複製操作"
 
-#: src/features/thread-rail.ts:401
+#: src/features/thread-rail.ts:410
 msgid "Copy actions for this turn"
 msgstr "此輪的複製操作"
 
@@ -989,6 +1005,10 @@ msgstr "複製為上下文"
 #: src/features/code-toolbar/toolbar.ts:17
 msgid "Copy as Markdown"
 msgstr "以 Markdown 複製"
+
+#: src/features/citations-panel.ts:242
+msgid "Copy BibTeX"
+msgstr "複製 BibTeX"
 
 #: src/features/palette/view.ts:85
 msgid "Copy clean Markdown thread to clipboard"
@@ -1005,6 +1025,14 @@ msgstr "複製診斷資訊"
 #: src/doctor/surface.ts:183
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "複製失敗 — 指令為：{BRIDGE_START_COMMAND}"
+
+#: src/features/citations-panel.ts:319
+msgid "Copy link"
+msgstr "複製連結"
+
+#: src/features/citations-panel.ts:239
+msgid "Copy Markdown"
+msgstr "複製 Markdown"
 
 #: src/features/copy-actions.ts:221
 msgid "Copy prompt"
@@ -1176,7 +1204,7 @@ msgstr "匯出"
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/export-dialog.ts:333
 #: src/features/export-panel.ts:393
-#: src/features/thread-tools.ts:339
+#: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
 msgstr "匯出已封鎖 — 疑似機密資訊：{0}"
 
@@ -1203,7 +1231,7 @@ msgstr "匯出 Markdown"
 #. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/export-dialog.ts:356
 #: src/features/export-panel.ts:412
-#: src/features/thread-tools.ts:358
+#: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
 msgstr "遮蔽後匯出：{0}"
 
@@ -1278,6 +1306,10 @@ msgstr "功能已降級"
 msgid "Fetching {name} ({repo})..."
 msgstr "正在擷取 {name}（{repo}）…"
 
+#: src/features/citations-panel.ts:341
+msgid "Fetching…"
+msgstr "擷取中…"
+
 #: src/features/attachment-panel.ts:330
 #: src/features/paste-chip.ts:182
 msgid "file"
@@ -1318,11 +1350,11 @@ msgstr "首次使用引導"
 msgid "Fix"
 msgstr "修復"
 
-#: src/features/prompt-lint-card.ts:351
+#: src/features/prompt-lint-card.ts:354
 msgid "Fix applied"
 msgstr "已套用修正"
 
-#: src/features/prompt-lint-card.ts:273
+#: src/features/prompt-lint-card.ts:276
 msgid "Fix undone"
 msgstr "已復原修正"
 
@@ -1599,6 +1631,10 @@ msgstr "第 {0} 行第 {1} 列"
 msgid "Line numbers"
 msgstr "行號"
 
+#: src/features/citations-panel.ts:320
+msgid "Link copied."
+msgstr "連結已複製。"
+
 #: src/features/palette/view-rows.ts:343
 msgid "Loading files..."
 msgstr "正在載入檔案..."
@@ -1664,7 +1700,7 @@ msgstr "已合併到 {relPath}（{mergedBytes} B）"
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "合併版本（磁碟上的編輯 + 此程式碼區塊）："
 
-#: src/features/prompt-lint-card.ts:191
+#: src/features/prompt-lint-card.ts:194
 msgid "Missing context"
 msgstr "缺少上下文"
 
@@ -1750,6 +1786,10 @@ msgstr "下一個提示詞"
 msgid "No changes"
 msgstr "無變更"
 
+#: src/features/citations-panel.ts:216
+msgid "No citations found in this thread yet."
+msgstr "此會話中尚未找到引用來源。"
+
 #: src/features/prompt-rewrite-panel.ts:184
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "未發現清晰度問題——無需改寫。"
@@ -1760,10 +1800,10 @@ msgstr "未找到約束——請補充語言、版本或不可更改的內容。
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:567
-#: src/features/thread-rail.ts:579
-#: src/features/thread-tools.ts:312
-#: src/features/thread-tools.ts:329
+#: src/features/thread-rail.ts:576
+#: src/features/thread-rail.ts:588
+#: src/features/thread-tools.ts:313
+#: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
 msgstr "未找到對話輪次"
 
@@ -1775,7 +1815,7 @@ msgstr "尚無可用引擎"
 msgid "No expected output found — describe the shape of the answer you want."
 msgstr "未找到預期輸出——請描述你想要的答案形式。"
 
-#: src/features/prompt-lint-card.ts:344
+#: src/features/prompt-lint-card.ts:347
 msgid "No fix available for this finding."
 msgstr "該發現沒有可用的修正。"
 
@@ -1787,7 +1827,7 @@ msgstr "此處未找到 Git 儲存庫"
 msgid "No local folder connected"
 msgstr "未連接本機資料夾"
 
-#: src/features/thread-rail.ts:422
+#: src/features/thread-rail.ts:431
 msgid "No matches"
 msgstr "無符合項目"
 
@@ -1944,7 +1984,7 @@ msgstr "最佳化慢 SQL 查詢、複合索引與執行計畫。"
 msgid "Override saved"
 msgstr "覆寫已保存"
 
-#: src/features/prompt-lint-card.ts:190
+#: src/features/prompt-lint-card.ts:193
 msgid "Oversized"
 msgstr "內容過大"
 
@@ -2045,11 +2085,19 @@ msgstr "補丁塊已就緒，可檢查"
 msgid "Patched {0}"
 msgstr "已修補 {0}"
 
-#: src/features/prompt-lint-card.ts:189
+#: src/features/citations-panel.ts:332
+msgid "Permission or network unavailable — no check performed."
+msgstr "權限或網路不可用 — 未執行檢查。"
+
+#: src/features/citations-panel.ts:345
+msgid "Permission or network unavailable — no fetch performed."
+msgstr "權限或網路不可用 — 未執行擷取。"
+
+#: src/features/prompt-lint-card.ts:192
 msgid "Personal data"
 msgstr "個人資料"
 
-#: src/features/prompt-lint-card.ts:175
+#: src/features/prompt-lint-card.ts:177
 msgid "Personal data detected — redact or review before sending."
 msgstr "偵測到個人資料——傳送前請先遮蓋或檢查。"
 
@@ -2169,24 +2217,24 @@ msgstr "提示詞歷史無法使用"
 msgid "Prompt history opened"
 msgstr "已開啟提示詞歷史"
 
-#: src/features/prompt-lint-card.ts:216
-#: src/features/prompt-lint-card.ts:221
+#: src/features/prompt-lint-card.ts:219
+#: src/features/prompt-lint-card.ts:224
 msgid "Prompt lint"
 msgstr "提示詞檢查"
 
-#: src/features/prompt-lint-card.ts:221
+#: src/features/prompt-lint-card.ts:224
 msgid "Prompt lint — send prevented"
 msgstr "提示詞檢查——已阻止傳送"
 
-#: src/features/prompt-lint-card.ts:289
+#: src/features/prompt-lint-card.ts:292
 msgid "Prompt lint clean"
 msgstr "提示詞檢查通過"
 
-#: src/features/prompt-lint-card.ts:288
+#: src/features/prompt-lint-card.ts:291
 msgid "Prompt lint clean — draft updated."
 msgstr "提示詞檢查通過——草稿已更新。"
 
-#: src/features/prompt-lint-card.ts:430
+#: src/features/prompt-lint-card.ts:438
 msgid "Prompt lint: "
 msgstr "提示詞檢查："
 
@@ -2226,6 +2274,10 @@ msgstr "正在重新嵌入 {0}/{1}（{2}%）"
 msgid "Re-run"
 msgstr "重新執行"
 
+#: src/features/citations-panel.ts:339
+msgid "Reader view"
+msgstr "閱讀檢視"
+
 #: src/features/multi-file.ts:333
 msgid "Reading disk state…"
 msgstr "正在讀取磁碟狀態…"
@@ -2259,7 +2311,7 @@ msgstr "最近使用"
 msgid "Recursively pack non-gitignored files into context"
 msgstr "遞迴打包未被 gitignore 忽略的檔案到上下文"
 
-#: src/features/prompt-lint-card.ts:182
+#: src/features/prompt-lint-card.ts:185
 msgid "Redact personal data"
 msgstr "遮蓋個人資料"
 
@@ -2267,11 +2319,11 @@ msgstr "遮蓋個人資料"
 msgid "Redact possible secrets (M18 scan)"
 msgstr "遮蔽可能的機密資訊（M18 掃描）"
 
-#: src/features/prompt-lint-card.ts:181
+#: src/features/prompt-lint-card.ts:184
 msgid "Redact secrets"
 msgstr "遮蓋密鑰"
 
-#: src/features/prompt-lint-card.ts:321
+#: src/features/prompt-lint-card.ts:324
 msgid "Redact this finding"
 msgstr "遮蓋此項"
 
@@ -2391,6 +2443,10 @@ msgstr "遵循忽略規則"
 msgid "Restore the settings from before the reset"
 msgstr "復原重設之前的設定"
 
+#: src/features/pii-restore-overlay.ts:275
+msgid "Restored personal data (kept on this device)"
+msgstr "已還原的個人資料（僅保存在本裝置）"
+
 #: src/features/palette/view-rows.ts:330
 msgid "Retry"
 msgstr "重試"
@@ -2400,7 +2456,7 @@ msgstr "重試"
 msgid "Reverted {relPath}"
 msgstr "已還原 {relPath}"
 
-#: src/features/prompt-lint-card.ts:433
+#: src/features/prompt-lint-card.ts:441
 msgid "Review"
 msgstr "檢視"
 
@@ -2608,7 +2664,7 @@ msgstr "正在搜尋 skills.sh..."
 msgid "Secret scan off (secrets.scanMode)"
 msgstr "金鑰掃描已關閉（secrets.scanMode）"
 
-#: src/features/prompt-lint-card.ts:188
+#: src/features/prompt-lint-card.ts:191
 msgid "Secrets"
 msgstr "密鑰"
 
@@ -2628,11 +2684,11 @@ msgstr "全選"
 msgid "Select none"
 msgstr "全不選"
 
-#: src/features/prompt-lint-card.ts:367
+#: src/features/prompt-lint-card.ts:370
 msgid "Send allowed for this draft"
 msgstr "已允許傳送此草稿"
 
-#: src/features/prompt-lint-card.ts:363
+#: src/features/prompt-lint-card.ts:366
 msgid "Send anyway"
 msgstr "仍要傳送"
 
@@ -2668,7 +2724,7 @@ msgid "Shortcuts"
 msgstr "快速鍵"
 
 #: src/features/thread-rail.ts:267
-#: src/features/thread-rail.ts:620
+#: src/features/thread-rail.ts:629
 msgid "Show outline"
 msgstr "顯示大綱"
 
@@ -2769,6 +2825,20 @@ msgstr "智慧貼上信心度（%）"
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
+#: src/features/citations-panel.ts:172
+#: src/features/citations-panel.ts:177
+#: src/features/thread-rail.ts:287
+msgid "Sources"
+msgstr "來源"
+
+#: src/features/citations-panel.ts:243
+msgid "Sources copied as BibTeX."
+msgstr "來源已以 BibTeX 複製。"
+
+#: src/features/citations-panel.ts:240
+msgid "Sources copied as Markdown."
+msgstr "來源已以 Markdown 複製。"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "在 GitHub 點星"
@@ -2843,7 +2913,7 @@ msgstr "瀏覽器的內建模型與內建本機引擎 — 一切都在此裝置�
 msgid "The draft has no explicit ask — state what you want done."
 msgstr "草稿沒有明確的請求——請說明你想做什麼。"
 
-#: src/features/prompt-lint-card.ts:177
+#: src/features/prompt-lint-card.ts:180
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "草稿缺少結構——目標、約束或期望輸出。"
 
@@ -2855,7 +2925,7 @@ msgstr "主題"
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "此瀏覽器沒有 File System Access API — 請改用已配對的橋接。"
 
-#: src/features/prompt-lint-card.ts:176
+#: src/features/prompt-lint-card.ts:179
 msgid "This content is over the size cap — attach it as a file instead."
 msgstr "該內容超過大小上限——請改為以檔案附件傳送。"
 
@@ -2894,7 +2964,7 @@ msgstr "會話庫無法使用"
 msgid "Thread library opened"
 msgstr "會話庫已開啟"
 
-#: src/features/thread-rail.ts:293
+#: src/features/thread-rail.ts:302
 msgid "Thread outline"
 msgstr "對話大綱"
 
@@ -3022,7 +3092,7 @@ msgstr "還原失敗"
 msgid "Undo failed for some files"
 msgstr "部分檔案復原失敗"
 
-#: src/features/prompt-lint-card.ts:267
+#: src/features/prompt-lint-card.ts:270
 msgid "Undo fix"
 msgstr "復原修正"
 
@@ -3046,6 +3116,10 @@ msgstr "解除安裝技能"
 #: src/features/thread-library-panel.ts:730
 msgid "Unpin"
 msgstr "取消置頂"
+
+#: src/features/citations-panel.ts:335
+msgid "Unreachable"
+msgstr "無法存取"
 
 #: src/features/thread-library-panel.ts:539
 #: src/features/thread-library-panel.ts:689
