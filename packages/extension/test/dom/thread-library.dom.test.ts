@@ -252,3 +252,135 @@ describe('M108 — the thread library panel', () => {
     expect(getOpenLibraryPanel()).toBe(null)
   })
 })
+
+/**
+ * M110 (milestones/M110.md): "Generate concise titles, summaries and tags
+ * for library threads with on-device models, always editable and
+ * attributable." The panel surface is pinned here: the provenance marker
+ * ("Provenance marker (`auto`/`edited`) in data" — visible in the UI), the
+ * summary line, the machine tags in their own attributable style, and the
+ * Auto-label action re-invoking the bounded batch route until complete.
+ */
+describe('M110 — the auto-label surface', () => {
+  const LABELED = [
+    {
+      id: 'lib-1',
+      title: 'Observer hub scheduling',
+      capturedAt: 1_700_000_000_000,
+      updatedAt: 1_700_000_000_000,
+      sourceUrl: null,
+      modelLabel: null,
+      tags: ['user-tag'],
+      collection: null,
+      pinned: false,
+      archived: false,
+      turnCount: 3,
+      sizeBytes: 4_000,
+      titleProvenance: 'auto',
+      summary: 'How the observer hub schedules dirty roots.',
+      summaryProvenance: 'auto',
+      autoTags: ['postgres', 'planner'],
+      tagsProvenance: 'auto',
+    },
+  ]
+
+  it('renders the provenance marker, the summary line and the machine tags', async () => {
+    setChrome((msg, cb) => {
+      if (msg.type === 'LIBRARY_QUERY') cb({ ok: true, data: { threads: LABELED } })
+      else cb({ ok: false, error: { code: 'INVALID' } })
+    })
+    openThreadLibraryPanel({ notify: () => ({ close() {} }) })
+    await flushRpc()
+    const row = panelShadow().querySelector('[data-thread]')!
+    expect(row.querySelector('.prov')!.textContent).toBe('Auto')
+    expect(row.querySelector('.summary')!.textContent).toContain('schedules dirty roots')
+    const autoChips = [...row.querySelectorAll<HTMLElement>('.tag.auto')]
+    expect(autoChips.map((c) => c.textContent)).toEqual(['postgres', 'planner'])
+    // The user's own tags keep the plain chip style — attributable, never mixed.
+    const plainChips = [...row.querySelectorAll<HTMLElement>('.tag:not(.auto)')]
+    expect(plainChips.map((c) => c.textContent)).toEqual(['user-tag'])
+  })
+
+  it('the Auto-label button loops the batch route until complete and notifies', async () => {
+    let calls = 0
+    const notifications: Array<{ kind: string; title?: string; detail?: string }> = []
+    setChrome((msg, cb) => {
+      if (msg.type === 'LIBRARY_QUERY') cb({ ok: true, data: { threads: SUMMARIES } })
+      else if (msg.type === 'LIBRARY_AUTOLABEL') {
+        calls += 1
+        if (calls < 3) {
+          cb({
+            ok: true,
+            data: {
+              ok: true,
+              titled: 1,
+              summarized: 0,
+              tagged: 0,
+              done: 1,
+              total: 2,
+              percent: 50,
+              complete: false,
+            },
+          })
+        } else {
+          cb({
+            ok: true,
+            data: {
+              ok: true,
+              titled: 1,
+              summarized: 2,
+              tagged: 2,
+              done: 2,
+              total: 2,
+              percent: 100,
+              complete: true,
+            },
+          })
+        }
+      } else cb({ ok: false, error: { code: 'INVALID', message: 'unexpected ' + msg.type } })
+    })
+    openThreadLibraryPanel({
+      notify: (n) => {
+        notifications.push(n as { kind: string; title?: string; detail?: string })
+        return { close() {} }
+      },
+    })
+    await flushRpc()
+    const shadow = panelShadow()
+    buttonByText(shadow, 'Auto-label').click()
+    await flushRpc()
+    await flushRpc()
+    await flushRpc()
+    expect(calls).toBe(3)
+    const success = notifications.find((n) => n.kind === 'success')
+    expect(success, 'the completion notification').toBeTruthy()
+    expect(success!.title).toContain('Auto-labels generated')
+    // The batch re-invocation carries only the optional limit — no thread
+    // content ever rides this wire.
+    for (const call of sent.filter((m) => m.type === 'LIBRARY_AUTOLABEL')) {
+      expect(Object.keys(call).filter((k) => k !== 'type' && k !== 'vsn')).toEqual(['limit'])
+    }
+  })
+
+  it('a refused auto-label run notifies the typed error', async () => {
+    const notifications: Array<{ kind: string; title?: string; detail?: string }> = []
+    setChrome((msg, cb) => {
+      if (msg.type === 'LIBRARY_QUERY') cb({ ok: true, data: { threads: SUMMARIES } })
+      else if (msg.type === 'LIBRARY_AUTOLABEL')
+        cb({ ok: false, error: { code: 'DENIED', message: 'opt-in disabled' } })
+      else cb({ ok: false, error: { code: 'INVALID' } })
+    })
+    openThreadLibraryPanel({
+      notify: (n) => {
+        notifications.push(n as { kind: string; title?: string; detail?: string })
+        return { close() {} }
+      },
+    })
+    await flushRpc()
+    buttonByText(panelShadow(), 'Auto-label').click()
+    await flushRpc()
+    const failure = notifications.find((n) => n.kind === 'error')
+    expect(failure, 'the refusal notification').toBeTruthy()
+    expect(failure!.title).toContain('Auto-label failed')
+  })
+})
