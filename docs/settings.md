@@ -142,6 +142,8 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `features.snippets` | boolean | `true` | Kill switch: the snippet library (M127) — save code blocks and prompt fragments from the code toolbar or the panel, search and insert them via the palette's /snippet rows with {{variable}} expansion; every write is an explicit save, sealed at rest. | 0.4.0 | experimental |
 | `features.clipper` | boolean | `true` | Kill switch: the web clipper (M129) — the browser "Clip page" command harvests the page or selection as clean Markdown and the AI-Mode preview card edits it before attach; the sensitive-site warning and the outbound secret scan gate every attach. | 0.4.0 | experimental |
 | `features.readAloud` | boolean | `true` | Kill switch: the read aloud card (M132) — text-to-speech for answers with code-aware reading and block-wise keyboard controls. | 0.4.0 | experimental |
+| `features.diagrams` | boolean | `true` | Kill switch: the diagram viewer (M135) — Mermaid flowcharts and Graphviz digraphs render locally into sanitized, theme-aware SVG with pan/zoom, SVG/PNG export and edit-and-rerender; unsupported kinds degrade honestly (PlantUML rides the companion/WASM tier). | 0.4.0 | experimental |
+| `features.structured` | boolean | `true` | Kill switch: the structured content viewer (M136) — math blocks render to safe MathML, Markdown tables gain sticky headers with sort/filter and CSV/Markdown copy, and JSON code blocks gain a bounded searchable tree with copy-path. | 0.4.0 | experimental |
 
 ## bridge
 
