@@ -215,6 +215,10 @@ export interface VexelSettings {
     recents: boolean
     /** M121: the citations and sources panel (the M6 default kill switch). */
     citations: boolean
+    /** M122: the compare-answers panel (the M6 default kill switch). */
+    compare: boolean
+    /** M123: the conversation branch tree panel (the M6 default kill switch). */
+    branches: boolean
   }
   bridge: {
     pairingStatus: PairingStatus
@@ -334,6 +338,8 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     onboarding: true,
     recents: true,
     citations: true,
+    compare: true,
+    branches: true,
   },
   bridge: { pairingStatus: 'unpaired' },
   /**
@@ -1003,6 +1009,26 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       "Kill switch: the citations and sources panel (M121) — the thread rail's Sources button collects the answer citations into domain groups with Markdown/BibTeX export; reader view and link checks fetch only on an explicit click with a per-origin permission.",
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.compare',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      "Kill switch: the compare-answers panel (M122) — the thread rail's Compare button pairs two answers (this thread's turns or two library threads) with semantic paragraph alignment, per-hunk code diffs, unique-point badges and a Markdown export; local by construction, nothing is stored.",
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.branches',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      "Kill switch: the conversation branch tree panel (M123) — the thread rail's Branches button renders the library captures' fork structure as an ARIA tree with jump/favorite/prune/annotate actions; the tree is a pure projection of the library, no extra storage.",
     since: '0.4.0',
     stability: 'experimental',
   },
