@@ -57,6 +57,11 @@ msgid "{0} branches"
 msgstr "{0} Verzweigungen"
 
 #. placeholder {0}: String(res.value.duplicates)
+#: src/features/snippet-panel.ts:516
+msgid "{0} duplicate(s) flagged"
+msgstr "{0} Dublette(n) markiert"
+
+#. placeholder {0}: String(res.value.duplicates)
 #: src/features/thread-library-panel.ts:805
 msgid "{0} duplicate(s) skipped"
 msgstr "{0} Dublette(n) übersprungen"
@@ -247,6 +252,23 @@ msgstr "↑/↓ Knoten · →/← hinein/hinaus · Enter springen · F Favorit �
 msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ Zeilen · n/p Änderungen · c Code-Diffs · e kopieren · Esc schließt"
 
+#. placeholder {0}: String(pending)
+#: src/features/budget-panel.ts:327
+msgid "+{0} pending attachments"
+msgstr "+{0} ausstehende Anhänge"
+
+#. placeholder {0}: String(warning.tokens)
+#: src/features/budget-panel.ts:367
+msgid "~ {0} tokens"
+msgstr "≈ {0} Token"
+
+#. placeholder {0}: String(model.totalTokens)
+#. placeholder {1}: String(model.assumedContextTokens)
+#. placeholder {2}: String(pct)
+#: src/features/budget-panel.ts:326
+msgid "~ {0} tokens of {1} ({2}%)"
+msgstr "≈ {0} von {1} Token ({2}%)"
+
 #. placeholder {0}: preview.tokensEst
 #: src/features/palette/view.ts:289
 msgid "~{0} tok · {scan}"
@@ -255,6 +277,18 @@ msgstr "~{0} Tok · {scan}"
 #: src/features/paste-chip.ts:198
 msgid "~{tokens} tokens"
 msgstr "≈{tokens} Token"
+
+#. placeholder {0}: String(warning.tokens)
+#: src/features/budget-panel.ts:359
+#~ msgid "≈ {0} tokens"
+#~ msgstr "≈ {0} Token"
+
+#. placeholder {0}: String(model.totalTokens)
+#. placeholder {1}: String(model.assumedContextTokens)
+#. placeholder {2}: String(pct)
+#: src/features/budget-panel.ts:319
+#~ msgid "≈ {0} tokens of {1} ({2}%)"
+#~ msgstr "≈ {0} von {1} Token ({2}%)"
 
 #. placeholder {0}: item.findingsCount
 #: src/features/attachment-panel.ts:321
@@ -312,6 +346,10 @@ msgstr "Übernehmen"
 msgid "Active profile"
 msgstr "Aktives Profil"
 
+#: src/features/snippet-panel.ts:420
+msgid "Add"
+msgstr "Hinzufügen"
+
 #: src/features/code-save.ts:770
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Füge zuerst eine Dateiendung hinzu (z. B. .{suggestedExt})"
@@ -358,6 +396,10 @@ msgstr "Alle Prüfungen bestanden"
 msgid "All features healthy"
 msgstr "Alle Funktionen sind gesund"
 
+#: src/features/snippet-panel.ts:208
+msgid "All kinds"
+msgstr "Alle Arten"
+
 #: src/popup.ts:140
 msgid "All systems normal"
 msgstr "Alle Systeme normal"
@@ -382,9 +424,11 @@ msgstr "Die ausgewählte Verzweigung benennen"
 msgid "Annotate the selected branch…"
 msgstr "Die ausgewählte Verzweigung benennen…"
 
+#. placeholder {0}: String(ordinal + 1)
 #. placeholder {0}: String(turn.ordinal + 1)
 #: src/features/compare-panel.ts:102
 #: src/features/compare-panel.ts:352
+#: src/features/snippet-panel.ts:145
 msgid "Answer {0}"
 msgstr "Antwort {0}"
 
@@ -604,7 +648,7 @@ msgstr "Verzweigung"
 msgid "Branch point"
 msgstr "Verzweigungspunkt"
 
-#: src/features/thread-rail.ts:305
+#: src/features/thread-rail.ts:311
 msgid "Branches"
 msgstr "Verzweigungen"
 
@@ -678,6 +722,10 @@ msgstr "Browser unterstützt"
 msgid "Browser unsupported"
 msgstr "Browser nicht unterstützt"
 
+#: src/features/thread-rail.ts:320
+msgid "Budget"
+msgstr "Budget"
+
 #: src/options.ts:68
 msgid "Budget warn threshold (%)"
 msgstr "Budget-Warnschwelle (%)"
@@ -726,6 +774,7 @@ msgstr "Letzter Austausch aus dem Cache ({0} Runden) • Lesen"
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:742
 #: src/features/secrets-dialog.ts:160
+#: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
 #: src/options.ts:774
 #: src/options.ts:805
@@ -743,6 +792,10 @@ msgstr "Diesen Thread erfassen"
 #: src/features/intake-drop.ts:701
 msgid "Captured screenshot"
 msgstr "Aufgenommener Screenshot"
+
+#: src/features/budget-panel.ts:266
+msgid "Carry-over copied — paste it in the new thread."
+msgstr "Übernahme kopiert — im neuen Gespräch einfügen."
 
 #: src/options.ts:155
 #: src/options.ts:186
@@ -845,8 +898,10 @@ msgstr "Erneut klicken zum endgültigen Löschen"
 msgid "Clipboard image could not be normalized"
 msgstr "Zwischenablagen-Bild konnte nicht normalisiert werden"
 
+#: src/features/budget-panel.ts:268
 #: src/features/citations-panel.ts:236
 #: src/features/compare-panel.ts:671
+#: src/features/snippet-panel.ts:315
 msgid "Clipboard unavailable — select and copy instead."
 msgstr "Zwischenablage nicht verfügbar — bitte manuell auswählen und kopieren."
 
@@ -881,6 +936,10 @@ msgstr "Verzweigungs-Panel schließen"
 msgid "Close compare panel"
 msgstr "Vergleichs-Panel schließen"
 
+#: src/features/budget-panel.ts:167
+msgid "Close context budget panel"
+msgstr "Kontextbudget-Panel schließen"
+
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "Einbettungsmodell-Verwaltung schließen"
@@ -897,6 +956,10 @@ msgstr "Prompt-Prüfung schließen"
 msgid "Close rewrite assist"
 msgstr "Umschreib-Assistenten schließen"
 
+#: src/features/snippet-panel.ts:194
+msgid "Close snippet panel"
+msgstr "Snippet-Panel schließen"
+
 #: src/features/citations-panel.ts:184
 msgid "Close sources panel"
 msgstr "Quellen-Panel schließen"
@@ -910,7 +973,13 @@ msgid "Close thread library panel"
 msgstr "Thread-Bibliothek schließen"
 
 #: src/features/compare-panel.ts:473
+#: src/features/snippet-panel.ts:147
+#: src/features/snippet-panel.ts:343
 msgid "code"
+msgstr "Code"
+
+#: src/features/snippet-panel.ts:209
+msgid "Code"
 msgstr "Code"
 
 #: src/features/code-toolbar/toolbar.ts:15
@@ -938,8 +1007,8 @@ msgstr "Code-Reparatur"
 msgid "Collapse"
 msgstr "Einklappen"
 
-#: src/features/thread-rail.ts:312
-#: src/features/thread-rail.ts:647
+#: src/features/thread-rail.ts:336
+#: src/features/thread-rail.ts:712
 msgid "Collapse outline"
 msgstr "Gliederung einklappen"
 
@@ -948,7 +1017,7 @@ msgstr "Gliederung einklappen"
 msgid "Command palette"
 msgstr "Befehlspalette"
 
-#: src/features/thread-rail.ts:296
+#: src/features/thread-rail.ts:302
 msgid "Compare"
 msgstr "Vergleichen"
 
@@ -1031,9 +1100,22 @@ msgstr "Verbunden: {name} (Klicken zum Wechseln)"
 msgid "Context"
 msgstr "Kontext"
 
+#: src/features/budget-panel.ts:158
+#: src/features/budget-panel.ts:163
+msgid "Context budget"
+msgstr "Kontextbudget"
+
+#: src/features/budget-panel.ts:199
+msgid "Context budget opened"
+msgstr "Kontextbudget-Panel geöffnet"
+
 #: src/options.ts:67
 msgid "Context token budget"
 msgstr "Token-Budget für Kontext"
+
+#: src/features/budget-panel.ts:360
+msgid "Context window nearly full"
+msgstr "Kontextfenster fast voll"
 
 #: src/features/onboarding.ts:461
 msgid "Continue"
@@ -1095,7 +1177,8 @@ msgstr "Mit ungeprüfter Syntax kopiert (Zeile {errLine})"
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
-#: src/features/thread-rail.ts:424
+#: src/features/snippet-panel.ts:405
+#: src/features/thread-rail.ts:452
 #: src/popup.ts:252
 #: src/popup.ts:577
 msgid "Copy"
@@ -1105,11 +1188,11 @@ msgstr "Kopieren"
 msgid "Copy actions"
 msgstr "Kopieraktionen"
 
-#: src/features/thread-rail.ts:428
+#: src/features/thread-rail.ts:456
 msgid "Copy actions for this code block"
 msgstr "Kopieraktionen für diesen Codeblock"
 
-#: src/features/thread-rail.ts:428
+#: src/features/thread-rail.ts:456
 msgid "Copy actions for this turn"
 msgstr "Kopieraktionen für diesen Abschnitt"
 
@@ -1185,6 +1268,7 @@ msgid "Debug logging"
 msgstr "Debug-Protokollierung"
 
 #: src/features/prompt-history-panel.ts:503
+#: src/features/snippet-panel.ts:442
 #: src/features/thread-library-panel.ts:639
 #: src/features/thread-library-panel.ts:743
 msgid "Delete"
@@ -1219,6 +1303,10 @@ msgstr "Diff-Vorschau: {0}"
 #: src/features/embeddings-manager-panel.ts:226
 msgid "Dimension {0} · hashed word and character features"
 msgstr "Dimension {0} · gehashte Wort- und Zeichenmerkmale"
+
+#: src/features/budget-panel.ts:306
+msgid "Dismiss"
+msgstr "Ausblenden"
 
 #: src/options.ts:828
 msgid "Doctor"
@@ -1281,6 +1369,15 @@ msgstr "Dateien, Ordner oder Bilder ablegen, um sie anzuhängen"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Ablageplan: {acceptedCount} angehängt, {0} übersprungen · {tokens} von {budget} Token"
 
+#: src/features/code-repair.ts:1763
+msgid "Duplicate snippet — already stored"
+msgstr "Snippet-Dublette — bereits gespeichert"
+
+#. placeholder {0}: String(existingId)
+#: src/features/snippet-panel.ts:270
+msgid "Duplicate snippet — already stored ({0})"
+msgstr "Snippet-Dublette — bereits gespeichert ({0})"
+
 #: src/features/multi-file.ts:216
 msgid "Duplicate target"
 msgstr "Doppeltes Ziel"
@@ -1306,6 +1403,18 @@ msgstr "Leerer Ordner oder keine passenden Dateien."
 msgid "Engine"
 msgstr "Engine"
 
+#: src/features/budget-panel.ts:371
+msgid "estimated, never measured"
+msgstr "geschätzt, nie gemessen"
+
+#: src/features/budget-panel.ts:193
+msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
+msgstr "Schätzungen basieren auf dem geräteinternen M42-Token-Zähler (±20 % p95-Kalibrierung). Nichts verlässt das Gerät."
+
+#: src/features/budget-panel.ts:193
+#~ msgid "Estimates ride the on-device M42 token counter (±20% p95 calibration). Nothing leaves the device."
+#~ msgstr "Schätzungen basieren auf dem geräteinternen M42-Token-Zähler (±20 % p95-Kalibrierung). Nichts verlässt das Gerät."
+
 #: src/features/onboarding.ts:253
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "Jede Aktion bleibt im Hintergrund, bis zu der exakten Millisekunde, in der du sie brauchst."
@@ -1313,6 +1422,10 @@ msgstr "Engine"
 #: src/options.ts:758
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Jede anpassbare Vexel-Funktion, mit Standard nur einen Klick entfernt."
+
+#: src/features/snippet-panel.ts:378
+msgid "expansion is all-or-nothing."
+msgstr "die Ersetzung ist alles-oder-nichts."
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
@@ -1343,6 +1456,7 @@ msgstr "Der Export wird auf Geheimnisse geprüft; Funde werden redigiert"
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "Der Export wird auf Geheimnisse geprüft; Funde werden gemeldet"
 
+#: src/features/snippet-panel.ts:226
 #: src/features/thread-library-panel.ts:338
 msgid "Export JSON"
 msgstr "JSON exportieren"
@@ -1369,7 +1483,7 @@ msgid "Export thread"
 msgstr "Thread exportieren"
 
 #: src/features/palette/view.ts:86
-#: src/features/thread-rail.ts:274
+#: src/features/thread-rail.ts:280
 msgid "Export…"
 msgstr "Exportieren…"
 
@@ -1555,6 +1669,10 @@ msgstr "Aussagekräftige Unit- und Integrationstests für Normalfälle, Grenzfä
 msgid "Go to the parent folder"
 msgstr "Zum übergeordneten Ordner wechseln"
 
+#: src/features/budget-panel.ts:363
+msgid "Half the assumed context window used"
+msgstr "Halbes angenommenes Kontextfenster verbraucht"
+
 #: src/features/prompt-history-panel.ts:455
 msgid "Hide diff"
 msgstr "Vergleich ausblenden"
@@ -1606,14 +1724,27 @@ msgstr "Importieren"
 msgid "Import failed"
 msgstr "Import fehlgeschlagen"
 
+#: src/features/snippet-panel.ts:229
+msgid "Import JSON"
+msgstr "JSON importieren"
+
 #: src/features/thread-library-panel.ts:795
 msgid "Import refused"
 msgstr "Import abgelehnt"
+
+#: src/features/snippet-panel.ts:508
+msgid "Import refused — unknown or corrupt bundle."
+msgstr "Import abgelehnt — unbekanntes oder beschädigtes Bundle."
 
 #: src/options.ts:766
 #: src/options.ts:773
 msgid "Import settings"
 msgstr "Einstellungen importieren"
+
+#. placeholder {0}: String(res.value.added)
+#: src/features/snippet-panel.ts:514
+msgid "Imported {0} snippet(s)"
+msgstr "{0} Snippet(s) importiert"
 
 #. placeholder {0}: String(res.value.added)
 #: src/features/thread-library-panel.ts:803
@@ -1647,6 +1778,14 @@ msgstr "Bereitgestellte & unbereitgestellte Repository-Änderungen einfügen"
 #: src/options.ts:39
 msgid "Input"
 msgstr "Eingabe"
+
+#: src/features/snippet-panel.ts:404
+msgid "Insert"
+msgstr "Einfügen"
+
+#: src/features/snippet-panel.ts:367
+msgid "Insert expanded"
+msgstr "Erweitert einfügen"
 
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
@@ -1823,6 +1962,10 @@ msgstr "Lokaler Ordner verbunden"
 msgid "Local Folder Connected"
 msgstr "Lokaler Ordner verbunden"
 
+#: src/features/budget-panel.ts:362
+msgid "Long thread — the model may drop earlier details"
+msgstr "Langes Gespräch — das Modell könnte frühere Details verlieren"
+
 #: src/options.ts:850
 msgid "Manage AI models"
 msgstr "KI-Modelle verwalten"
@@ -1863,6 +2006,11 @@ msgstr "Zusammengeführte Version (Ihre Änderungen auf dem Datenträger + diese
 #: src/features/prompt-lint-card.ts:194
 msgid "Missing context"
 msgstr "Fehlender Kontext"
+
+#. placeholder {0}: String(res.missing.join(', '))
+#: src/features/snippet-panel.ts:376
+msgid "Missing variables: {0}"
+msgstr "Fehlende Variablen: {0}"
 
 #: src/features/ai-manager-panel.ts:305
 msgid "Model ready"
@@ -1930,6 +2078,15 @@ msgstr "Neuer Ordner beim Speichern"
 msgid "New profile name"
 msgstr "Neuer Profilname"
 
+#. placeholder {0}: String(snippet.title)
+#: src/features/snippet-panel.ts:416
+msgid "New tag for {0}"
+msgstr "Neues Tag für {0}"
+
+#: src/features/budget-panel.ts:304
+msgid "New thread with carry-over"
+msgstr "Neues Gespräch mit Übernahme"
+
 #: src/options.ts:62
 msgid "Next code block"
 msgstr "Nächster Codeblock"
@@ -1954,18 +2111,26 @@ msgstr "Noch keine Zitate in diesem Thread gefunden."
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "Keine Klarheitsprobleme gefunden — nichts umzuschreiben."
 
+#: src/features/budget-panel.ts:440
+msgid "No composer found — nothing is attached."
+msgstr "Kein Eingabefeld gefunden — nichts angehängt."
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "Keine Einschränkungen gefunden — ergänzen Sie Sprache, Versionen oder Unveränderliches."
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:594
-#: src/features/thread-rail.ts:606
+#: src/features/thread-rail.ts:659
+#: src/features/thread-rail.ts:671
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
 msgstr "Keine Gesprächsrunden gefunden"
+
+#: src/features/budget-panel.ts:349
+msgid "No conversation turns yet — the meter fills as the thread grows."
+msgstr "Noch keine Gesprächsrunden — die Anzeige füllt sich mit dem Gespräch."
 
 #: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
@@ -1987,7 +2152,7 @@ msgstr "Hier wurde kein Git-Repository gefunden"
 msgid "No local folder connected"
 msgstr "Kein lokaler Ordner verbunden"
 
-#: src/features/thread-rail.ts:449
+#: src/features/thread-rail.ts:493
 msgid "No matches"
 msgstr "Keine Treffer"
 
@@ -2034,6 +2199,14 @@ msgstr "Kein Profil"
 #: src/features/palette/view.ts:288
 msgid "No secrets detected"
 msgstr "Keine Geheimnisse erkannt"
+
+#: src/features/snippet-panel.ts:333
+msgid "No snippet matches this search."
+msgstr "Kein Snippet passt zu dieser Suche."
+
+#: src/features/snippet-panel.ts:332
+msgid "No snippets yet — save one from the code toolbar or below."
+msgstr "Noch keine Snippets — speichere eines über die Code-Symbolleiste oder unten."
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -2085,6 +2258,10 @@ msgstr "Noch nichts zu vergleichen — wähle zwei Antworten oder Gespräche."
 #: src/features/compare-panel.ts:678
 msgid "Nothing to compare yet."
 msgstr "Noch nichts zu vergleichen."
+
+#: src/features/budget-panel.ts:253
+msgid "Nothing to summarize yet — the thread is empty."
+msgstr "Noch nichts zusammenzufassen — das Gespräch ist leer."
 
 #: src/options.ts:64
 msgid "Notification history"
@@ -2147,6 +2324,10 @@ msgstr "Lokalen Ordner öffnen"
 #: src/features/thread-library-panel.ts:739
 msgid "Open source page"
 msgstr "Quellseite öffnen"
+
+#: src/features/budget-panel.ts:297
+msgid "Open the attachment manager to remove large attachments."
+msgstr "Öffne den Anhang-Manager, um große Anhänge zu entfernen."
 
 #: src/features/onboarding.ts:451
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
@@ -2282,6 +2463,10 @@ msgstr "Patch-Hunks zur Prüfung bereit"
 msgid "Patched {0}"
 msgstr "{0} gepatcht"
 
+#: src/features/budget-panel.ts:190
+msgid "Per-turn cost"
+msgstr "Kosten pro Runde"
+
 #: src/features/citations-panel.ts:335
 msgid "Permission or network unavailable — no check performed."
 msgstr "Berechtigung oder Netzwerk nicht verfügbar — keine Prüfung durchgeführt."
@@ -2397,6 +2582,10 @@ msgstr "Profil gelöscht"
 msgid "Profiles & per-site settings"
 msgstr "Profile & seitenbezogene Einstellungen"
 
+#: src/features/snippet-panel.ts:343
+msgid "prompt"
+msgstr "Prompt"
+
 #: src/features/prompt-history-panel.ts:446
 msgid "Prompt copied — paste, edit and send to re-run it."
 msgstr "Prompt kopiert — einfügen, bearbeiten und senden, um ihn erneut auszuführen."
@@ -2439,6 +2628,10 @@ msgstr "Prompt-Prüfung sauber — Entwurf aktualisiert."
 msgid "Prompt lint: "
 msgstr "Prompt-Prüfung: "
 
+#: src/features/snippet-panel.ts:210
+msgid "Prompts"
+msgstr "Prompts"
+
 #: src/features/branch-panel.ts:345
 msgid "Prune"
 msgstr "Löschen"
@@ -2458,6 +2651,18 @@ msgstr "In Quarantäne — zur Prüfung auswählen"
 #: src/features/skill-review.ts:196
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "In Quarantäne — dieser Skill kann nicht in Prompts injiziert werden, bis du ihn prüfst."
+
+#. placeholder {0}: String(warning.range.lo)
+#. placeholder {1}: String(warning.range.hi)
+#: src/features/budget-panel.ts:369
+msgid "range {0}–{1}"
+msgstr "Bereich {0}–{1}"
+
+#. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
+#. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
+#: src/features/budget-panel.ts:341
+msgid "range {0}–{1} tokens (assumed window)"
+msgstr "Bereich {0}–{1} Token (angenommenes Fenster)"
 
 #: src/features/embeddings-manager-panel.ts:265
 msgid "Re-embed"
@@ -2587,6 +2792,10 @@ msgstr "Entfernungsfehler"
 #: src/features/palette/effects.ts:81
 msgid "Remove failed: {errMsg}"
 msgstr "Entfernen fehlgeschlagen: {errMsg}"
+
+#: src/features/budget-panel.ts:305
+msgid "Remove large attachments"
+msgstr "Große Anhänge entfernen"
 
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
@@ -2773,9 +2982,18 @@ msgstr "Code in Datei speichern"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Speichern durch die Workspace-Richtlinie verweigert: {0}"
 
+#: src/features/code-toolbar/toolbar.ts:22
+#: src/features/snippet-panel.ts:463
+msgid "Save snippet"
+msgstr "Snippet speichern"
+
 #: src/options.ts:871
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Speichere die aktuellen Einstellungen als benanntes Profil, wechsle Profile und pinne eines an eine Seite."
+
+#: src/features/snippet-panel.ts:452
+msgid "Save this thread's code blocks"
+msgstr "Die Code-Blöcke dieses Gesprächs speichern"
 
 #: src/features/code-save.ts:156
 #: src/features/onboarding.ts:393
@@ -2863,7 +3081,11 @@ msgstr "Prompts durchsuchen…"
 msgid "Search settings"
 msgstr "Einstellungen durchsuchen"
 
-#: src/features/thread-rail.ts:281
+#: src/features/snippet-panel.ts:203
+msgid "Search snippets"
+msgstr "Snippets durchsuchen"
+
+#: src/features/thread-rail.ts:287
 msgid "Search the thread outline"
 msgstr "Thread-Gliederung durchsuchen"
 
@@ -2946,8 +3168,8 @@ msgstr "Tastenkürzel-Übersicht"
 msgid "Shortcuts"
 msgstr "Tastenkürzel"
 
-#: src/features/thread-rail.ts:267
-#: src/features/thread-rail.ts:647
+#: src/features/thread-rail.ts:273
+#: src/features/thread-rail.ts:712
 msgid "Show outline"
 msgstr "Gliederung anzeigen"
 
@@ -3042,7 +3264,7 @@ msgstr "Skills"
 msgid "Skip"
 msgstr "Überspringen"
 
-#: src/features/thread-rail.ts:258
+#: src/features/thread-rail.ts:264
 msgid "Skip turn navigation"
 msgstr "Turnenavigation überspringen"
 
@@ -3060,13 +3282,54 @@ msgstr "Smart-Paste-Anhang"
 msgid "Smart paste confidence (%)"
 msgstr "Smart-Paste-Konfidenz (%)"
 
+#: src/features/snippet-panel.ts:313
+msgid "Snippet copied — no composer found."
+msgstr "Snippet kopiert — kein Eingabefeld gefunden."
+
+#: src/features/snippet-panel.ts:408
+msgid "Snippet copied verbatim."
+msgstr "Snippet wortwörtlich kopiert."
+
+#: src/features/snippet-panel.ts:206
+msgid "Snippet kind filter"
+msgstr "Snippet-Artenfilter"
+
+#: src/features/snippet-panel.ts:185
+#: src/features/snippet-panel.ts:190
+msgid "Snippet library"
+msgstr "Snippet-Bibliothek"
+
+#: src/features/snippet-panel.ts:243
+msgid "Snippet library opened"
+msgstr "Snippet-Bibliothek geöffnet"
+
+#: src/features/code-repair.ts:1759
+msgid "Snippet save failed"
+msgstr "Speichern des Snippets fehlgeschlagen"
+
+#: src/features/snippet-panel.ts:290
+msgid "Snippet save refused — check the size caps."
+msgstr "Speichern abgelehnt — prüfe die Größenlimits."
+
+#: src/features/code-repair.ts:1766
+msgid "Snippet saved to the library"
+msgstr "Snippet in der Bibliothek gespeichert"
+
+#: src/features/snippet-panel.ts:297
+msgid "Snippet saved to the library."
+msgstr "Snippet in der Bibliothek gespeichert."
+
+#: src/features/thread-rail.ts:329
+msgid "Snippets"
+msgstr "Snippets"
+
 #: src/features/palette/view-rows.ts:325
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
 #: src/features/citations-panel.ts:175
 #: src/features/citations-panel.ts:180
-#: src/features/thread-rail.ts:287
+#: src/features/thread-rail.ts:293
 msgid "Sources"
 msgstr "Quellen"
 
@@ -3116,9 +3379,17 @@ msgstr "Speichernutzung gesund"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "{0} MB von {1} MB Speicher belegt"
 
+#: src/features/snippet-panel.ts:237
+msgid "Stored sealed on this device only."
+msgstr "Verschlüsselt nur auf diesem Gerät gespeichert."
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "Vorgeschlagener Umschreibungs-Diff"
+
+#: src/features/budget-panel.ts:303
+msgid "Summarize"
+msgstr "Zusammenfassen"
 
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
@@ -3143,6 +3414,14 @@ msgstr "Systematische Ursachenanalyse aus Stack-Traces, Logs und Code ohne Raten
 #: src/features/thread-library-panel.ts:620
 msgid "Tag"
 msgstr "Tag setzen"
+
+#: src/features/snippet-panel.ts:415
+msgid "tag name"
+msgstr "Tag-Name"
+
+#: src/features/snippet-panel.ts:412
+msgid "Tag…"
+msgstr "Taggen…"
 
 #: src/features/branch-panel.ts:358
 msgid "The branch tree needs the thread library — enable it in settings first."
@@ -3211,7 +3490,7 @@ msgstr "Thread-Bibliothek ist nicht verfügbar"
 msgid "Thread library opened"
 msgstr "Thread-Bibliothek geöffnet"
 
-#: src/features/thread-rail.ts:320
+#: src/features/thread-rail.ts:344
 msgid "Thread outline"
 msgstr "Thread-Gliederung"
 
@@ -3272,6 +3551,18 @@ msgstr "Probiere es unten in der Sandbox — der Schritt ist abgeschlossen, soba
 #: src/features/export-dialog.ts:217
 msgid "Turn {0}"
 msgstr "Abschnitt {0}"
+
+#. placeholder {0}: String(turn.ordinal + 1)
+#. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
+#: src/features/budget-panel.ts:396
+msgid "Turn {0}: ~ {1} tokens"
+msgstr "Runde {0}: ≈ {1} Token"
+
+#. placeholder {0}: String(turn.ordinal + 1)
+#. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
+#: src/features/budget-panel.ts:388
+#~ msgid "Turn {0}: ≈ {1} tokens"
+#~ msgstr "Runde {0}: ≈ {1} Token"
 
 #: src/features/onboarding.ts:188
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
@@ -3403,6 +3694,15 @@ msgstr "Aktualisiere deinen Browser auf die neueste Version und wiederhole die P
 #: src/features/prompt-history-panel.ts:417
 msgid "used {0} times"
 msgstr "{0} Mal verwendet"
+
+#. placeholder {0}: String(name)
+#: src/features/snippet-panel.ts:361
+msgid "Value for {0}"
+msgstr "Wert für {0}"
+
+#: src/features/snippet-panel.ts:355
+msgid "Variables:"
+msgstr "Variablen:"
 
 #: src/features/embeddings-manager-panel.ts:150
 msgid "Vector store"
