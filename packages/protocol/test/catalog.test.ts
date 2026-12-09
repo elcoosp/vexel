@@ -48,7 +48,10 @@ describe('protocol/catalog — message catalogue v1', () => {
         // M108: the opt-in local thread library (capture/query/detail,
         // mutations, import/export, clear-all). M109 adds the ranked
         // search route (BM25 + optional semantic fusion, filters).
+        // M110 adds the auto-label progress route (bounded batches over
+        // the pending queue, the embeddings.reembed response shape).
         'library.act',
+        'library.autolabel',
         'library.capture',
         'library.clear',
         'library.export',
@@ -60,6 +63,8 @@ describe('protocol/catalog — message catalogue v1', () => {
         'notify.push',
         // M51: parser-backed repair verification (the verified-syntax badge).
         'repair.verify',
+        'rewrite.feedback',
+        'rewrite.suggest',
         'secrets.allow',
         'settings.get',
         'settings.set',
@@ -150,5 +155,112 @@ describe('protocol/catalog — message catalogue v1', () => {
         deferHandler: false,
       })
     }
+  })
+
+  it('M110: the autolabel route validates the progress table and the provenance fields', () => {
+    // The progress response (the embeddings.reembed shape the panel
+    // re-invokes until complete).
+    expect(
+      CATALOG['library.autolabel'].response.validate({
+        ok: true,
+        titled: 1,
+        summarized: 2,
+        tagged: 3,
+        done: 3,
+        total: 3,
+        percent: 100,
+        complete: true,
+      }).ok
+    ).toBe(true)
+    expect(
+      CATALOG['library.autolabel'].response.validate({
+        ok: true,
+        titled: 0,
+        summarized: 0,
+        tagged: 0,
+        done: 1,
+        total: 2,
+        percent: 50,
+        complete: false,
+        reason: 'cancelled',
+      }).ok
+    ).toBe(true)
+    expect(CATALOG['library.autolabel'].request.validate({ limit: 8 }).ok).toBe(true)
+    expect(CATALOG['library.autolabel'].request.validate({ limit: 'eight' }).ok).toBe(false)
+    // The M110 provenance vocabulary on the query thread rows — additive
+    // optional fields; M108 payloads without them keep validating.
+    const threadRow = {
+      id: 'lib-1',
+      title: 'T',
+      capturedAt: 1,
+      updatedAt: 1,
+      tags: [],
+      pinned: false,
+      archived: false,
+      turnCount: 0,
+      sizeBytes: 0,
+    }
+    expect(CATALOG['library.query'].response.validate({ threads: [threadRow] }).ok).toBe(true)
+    expect(
+      CATALOG['library.query'].response.validate({
+        threads: [
+          {
+            ...threadRow,
+            titleProvenance: 'auto',
+            summary: 'S',
+            summaryProvenance: null,
+            autoTags: ['a'],
+            tagsProvenance: 'edited',
+          },
+        ],
+      }).ok
+    ).toBe(true)
+    expect(
+      CATALOG['library.query'].response.validate({
+        threads: [{ ...threadRow, titleProvenance: 'forged' }],
+      }).ok
+    ).toBe(false)
+  })
+
+  it('M113: the rewrite routes validate the suggestion shape and the feedback verdicts', () => {
+    // The suggestion response — findings/rationale slugs, the diff lines,
+    // and the rewritten text the content script applies ONLY on accept.
+    expect(
+      CATALOG['rewrite.suggest'].response.validate({
+        ok: true,
+        changed: true,
+        findings: ['missing-goal', 'missing-output'],
+        rationale: ['missing-goal', 'missing-output'],
+        rewritten: 'Goal:\nDo the thing.',
+        diff: [
+          { kind: 'removed', text: 'Do the thing.' },
+          { kind: 'added', text: 'Goal:' },
+          { kind: 'added', text: 'Do the thing.' },
+        ],
+      }).ok
+    ).toBe(true)
+    expect(
+      CATALOG['rewrite.suggest'].response.validate({
+        ok: true,
+        changed: false,
+        findings: [],
+        rationale: [],
+        diff: [],
+      }).ok
+    ).toBe(true)
+    expect(CATALOG['rewrite.suggest'].request.validate({ text: 'p' }).ok).toBe(true)
+    expect(CATALOG['rewrite.suggest'].request.validate({ text: '' }).ok).toBe(false)
+    // The feedback verdict — finding CODES only, never prompt text. (The
+    // empty-codes case is refused at the HANDLER level — the schema is a
+    // plain array; the route comment pins that gate.)
+    expect(
+      CATALOG['rewrite.feedback'].request.validate({
+        codes: ['missing-goal'],
+        accepted: false,
+      }).ok
+    ).toBe(true)
+    expect(
+      CATALOG['rewrite.feedback'].request.validate({ codes: 'missing-goal', accepted: true }).ok
+    ).toBe(false)
   })
 })
