@@ -208,6 +208,18 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) => lazyChunk(ctx, import('./diagram-panel.ts'), (m) => m.initDiagrams(ctx)),
   },
   {
+    // M137: the reading card — one-click TL;DR, outline and extraction of
+    // TODOs/commands/links from long answers. The M60 rail header's Read
+    // button dispatches `vexel-reading-open` and this feature listens (the
+    // M6 kill switch `features.reading`, default on): the TL;DR rides the
+    // M105 ai.run seam with the bundled heuristic fallback and is always
+    // labeled generated, the outline jumps over the M49 block anchors, and
+    // extracted commands are display-only forever. Local by construction.
+    when: aiModeOnly,
+    id: 'reading',
+    init: (ctx) => lazyChunk(ctx, import('./reading-panel.ts'), (m) => m.initReading(ctx)),
+  },
+  {
     // M136: the structured content viewer — math blocks render to safe
     // MathML behind the MathEngine seam (ADR 0052, the KaTeX-budget
     // precedent), GFM tables get sticky headers with sort/filter/copy
