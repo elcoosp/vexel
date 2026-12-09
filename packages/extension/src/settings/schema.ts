@@ -219,6 +219,20 @@ export interface VexelSettings {
     compare: boolean
     /** M123: the conversation branch tree panel (the M6 default kill switch). */
     branches: boolean
+    /** M124: the context-budget meter and its rail bars (the M6 default kill switch). */
+    budget: boolean
+    /** M127: the snippet library, its toolbar save and its palette rows (the M6 default kill switch). */
+    snippets: boolean
+  }
+  /**
+   * M124 (milestones/M124.md): the context-budget configuration —
+   * "Visualization with thresholds configurable per assumed context size."
+   * The thresholds themselves stay constants of the pure model; the ASSUMED
+   * WINDOW is the user-facing knob.
+   */
+  budget: {
+    /** The assumed context window in tokens the meter measures against. */
+    assumedContextTokens: number
   }
   bridge: {
     pairingStatus: PairingStatus
@@ -340,6 +354,15 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     citations: true,
     compare: true,
     branches: true,
+    budget: true,
+    snippets: true,
+  },
+  budget: {
+    // M124: the meter needs SOME window to measure against — 128k is the
+    // conservative lower bound of current AI Mode deployments; the user
+    // raises it to match their model. The panel labels every number an
+    // ESTIMATE either way (the ±p95 calibration band, never a promise).
+    assumedContextTokens: 128_000,
   },
   bridge: { pairingStatus: 'unpaired' },
   /**
@@ -390,6 +413,7 @@ const SECTION_ORDER: SettingsSection[] = [
   'secrets',
   'lint',
   'piiRestore',
+  'budget',
   'features',
   'bridge',
   'advanced',
@@ -1029,6 +1053,38 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       "Kill switch: the conversation branch tree panel (M123) — the thread rail's Branches button renders the library captures' fork structure as an ARIA tree with jump/favorite/prune/annotate actions; the tree is a pure projection of the library, no extra storage.",
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.budget',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      "Kill switch: the context-budget meter (M124) — the thread rail's Budget button plus the per-turn cost bars; the estimate rides the M42 calibrated token counter and every number is shown as a labeled range, never a promise.",
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.snippets',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      "Kill switch: the snippet library (M127) — save code blocks and prompt fragments from the code toolbar or the panel, search and insert them via the palette's /snippet rows with {{variable}} expansion; every write is an explicit save, sealed at rest.",
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'budget.assumedContextTokens',
+    section: 'budget',
+    kind: 'number',
+    default: 128_000,
+    min: 8_192,
+    max: 10_000_000,
+    description:
+      'The assumed context window in tokens the budget meter measures against (M124). Raise it to match your model; the meter bands at 50/70/90% of this window and explains the +/-20% calibration uncertainty on every card.',
     since: '0.4.0',
     stability: 'experimental',
   },
