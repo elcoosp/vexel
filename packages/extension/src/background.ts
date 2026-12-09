@@ -23,6 +23,7 @@ import {
   fsHostStatus,
   fsHostWrite,
 } from './fs-host/client'
+import { registerCitationsNetListener } from './background/citations-net'
 import {
   isEncryptedEntryFresh,
   pruneEncryptedCacheEntries,
@@ -1503,6 +1504,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (isInternalRequest(message)) return false
   return route(message, sender, sendResponse)
 })
+
+// M121: the citations net channel — the background IS the answerer (the
+// on-demand reader view / dead-link check behind the optional per-origin
+// permission). Registered AFTER the router listener: internal requests
+// that reach this listener were skipped by the router above, and only the
+// 'citations' channel is handled here (vault/fs-host keep passing to
+// their service pages).
+registerCitationsNetListener(chrome.runtime)
 
 const AI_MODE_WELCOME_URL = ['https', '://', 'www', '.', 'google', '.', 'com/search?udm=50'].join(
   ''
