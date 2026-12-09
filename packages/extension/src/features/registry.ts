@@ -148,6 +148,32 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) => lazyChunk(ctx, import('./prompt-lint-card.ts'), (m) => m.initPromptLint(ctx)),
   },
   {
+    // M116: the reversible-redaction restore layer — the answer overlay
+    // re-substitutes the M115 placeholders with the original values (the
+    // visual indicator marks every restored span; the raw-placeholder
+    // toggle flips the view), the sealed per-thread map ledger persists
+    // with a TTL, and the copy/export policy rides the registry the copy
+    // model and the export collector consult. Opt-in (default off — the
+    // overlay renders on the host page): the kill switch IS the opt-in
+    // (`piiRestore.enabled`). The composer must exist, so AI-Mode only.
+    when: aiModeOnly,
+    id: 'pii-restore',
+    killSwitchPath: 'piiRestore.enabled',
+    init: (ctx) => lazyChunk(ctx, import('./pii-restore-overlay.ts'), (m) => m.initPiiRestore(ctx)),
+  },
+  {
+    // M121: the citations and sources panel — the M60 rail header's Sources
+    // button dispatches `vexel-citations-open` and this feature listens
+    // (the M6 kill switch `features.citations`, default on): the panel
+    // extracts the M49 citation blocks into deduped domain groups with
+    // Markdown/BibTeX export, and the reader view / dead-link check ride
+    // the internal 'citations' net channel — fetch ONLY on an explicit
+    // click, with the optional per-origin permission requested on demand.
+    when: aiModeOnly,
+    id: 'citations',
+    init: (ctx) => lazyChunk(ctx, import('./citations-panel.ts'), (m) => m.initCitations(ctx)),
+  },
+  {
     // M48: rich intake — drop zone with type routing, folder drops through
     // the M43 planner, clipboard image normalization and the region
     // screenshot. The composer must exist, so AI-Mode only.
