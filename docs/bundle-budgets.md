@@ -6,8 +6,8 @@ per-feature chunk ≤ 25 kB gz. Sizes below are measured from the last `pnpm bui
 
 | File | Raw | Gzip | Budget | Role | Status |
 |---|---|---|---|---|---|
-| `background.js` | 54.77 kB | 17.06 kB | — | extension page (not page payload) | tracked |
-| `boot.js` | 137.20 kB | 44.62 kB | 60.00 kB | initial AI-Mode payload | ok |
+| `background.js` | 76.79 kB | 23.98 kB | — | extension page (not page payload) | tracked |
+| `boot.js` | 151.67 kB | 48.94 kB | 60.00 kB | initial AI-Mode payload | ok |
 | `content.js` | 0.45 kB | 0.29 kB | 3.00 kB | loader (classic, dormant off-AI-Mode) | ok |
 | `fs-host.js` | 62.43 kB | 20.54 kB | 25.00 kB | on-demand chunk | ok |
 | `options.js` | 39.96 kB | 10.73 kB | — | extension page (not page payload) | tracked |
