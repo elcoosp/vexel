@@ -124,6 +124,18 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       lazyChunk(ctx, import('./thread-library-panel.ts'), (m) => m.initThreadLibrary(ctx)),
   },
   {
+    // M113: the opt-in prompt rewrite assist — the Alt+Shift+R card over
+    // the composer draft (clarity findings, the M94 LCS diff, explicit
+    // accept/reject). The kill switch IS the opt-in (`ai.rewriteAssist`,
+    // default off): a disabled assist disposes the shortcut live and the
+    // background refuses the wire.
+    when: aiModeOnly,
+    id: 'prompt-rewrite',
+    killSwitchPath: 'ai.rewriteAssist',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./prompt-rewrite-panel.ts'), (m) => m.initPromptRewrite(ctx)),
+  },
+  {
     // M48: rich intake — drop zone with type routing, folder drops through
     // the M43 planner, clipboard image normalization and the region
     // screenshot. The composer must exist, so AI-Mode only.
