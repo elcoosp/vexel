@@ -52,7 +52,7 @@ msgid "{0} B of vectors"
 msgstr "ベクトル {0} B"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/thread-library-panel.ts:758
+#: src/features/thread-library-panel.ts:797
 msgid "{0} duplicate(s) skipped"
 msgstr "{0} 件の重複をスキップ"
 
@@ -133,10 +133,17 @@ msgstr "{0} スレッド索引済み · モデル {1}"
 msgid "{0} threads indexed · model {1}"
 msgstr "{0} スレッド索引済み · モデル {1}"
 
+#. placeholder {0}: String(titled)
+#. placeholder {1}: String(summarized)
+#. placeholder {2}: String(tagged)
+#: src/features/thread-library-panel.ts:852
+msgid "{0} titles · {1} summaries · {2} tag sets"
+msgstr "タイトル {0} 件 · 要約 {1} 件 · タグ {2} 組"
+
 #. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/thread-library-panel.ts:525
-#: src/features/thread-library-panel.ts:653
+#: src/features/thread-library-panel.ts:557
+#: src/features/thread-library-panel.ts:693
 msgid "{0} turns"
 msgstr "{0} ターン"
 
@@ -266,6 +273,10 @@ msgstr "✓ スキル「{0}」を信頼して有効化しました"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ スキル「{removedName}」を削除しました！"
 
+#: src/features/prompt-rewrite-panel.ts:218
+msgid "Accept"
+msgstr "受け入れる"
+
 #: src/options.ts:876
 msgid "Active profile"
 msgstr "現在のプロファイル"
@@ -274,11 +285,11 @@ msgstr "現在のプロファイル"
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "先にファイル拡張子を追加してください（例: .{suggestedExt}）"
 
-#: src/features/thread-library-panel.ts:569
+#: src/features/thread-library-panel.ts:609
 msgid "Add tag to this thread"
 msgstr "このスレッドにタグを追加"
 
-#: src/features/thread-library-panel.ts:568
+#: src/features/thread-library-panel.ts:608
 msgid "Add tag…"
 msgstr "タグを追加…"
 
@@ -300,7 +311,7 @@ msgid "AI models"
 msgstr "AIモデル"
 
 #: src/features/export-panel.ts:298
-#: src/features/thread-library-panel.ts:350
+#: src/features/thread-library-panel.ts:365
 msgid "All"
 msgstr "すべて"
 
@@ -316,7 +327,7 @@ msgstr "すべての機能は正常です"
 msgid "All systems normal"
 msgstr "すべて正常"
 
-#: src/features/thread-library-panel.ts:720
+#: src/features/thread-library-panel.ts:759
 msgid "Already in the library — duplicate skipped."
 msgstr "すでにライブラリにあります — 重複をスキップしました。"
 
@@ -375,17 +386,17 @@ msgstr "{0} 件のファイルを適用中…"
 msgid "Applying..."
 msgstr "適用中..."
 
-#: src/features/thread-library-panel.ts:561
-#: src/features/thread-library-panel.ts:688
+#: src/features/thread-library-panel.ts:601
+#: src/features/thread-library-panel.ts:727
 msgid "Archive"
 msgstr "アーカイブ"
 
-#: src/features/thread-library-panel.ts:526
-#: src/features/thread-library-panel.ts:655
+#: src/features/thread-library-panel.ts:558
+#: src/features/thread-library-panel.ts:695
 msgid "archived"
 msgstr "アーカイブ済み"
 
-#: src/features/thread-library-panel.ts:352
+#: src/features/thread-library-panel.ts:367
 msgid "Archived"
 msgstr "アーカイブ済み"
 
@@ -469,6 +480,7 @@ msgstr "添付を {next} に変更しました"
 msgid "Attachments"
 msgstr "添付ファイル"
 
+#: src/features/thread-library-panel.ts:538
 #: src/options.ts:224
 msgid "Auto"
 msgstr "自動"
@@ -480,6 +492,22 @@ msgstr "自動 ({code})"
 #: src/options.ts:71
 msgid "Auto-format repaired code"
 msgstr "修復したコードを自動整形"
+
+#: src/features/thread-library-panel.ts:347
+msgid "Auto-label"
+msgstr "自動ラベル"
+
+#: src/features/thread-library-panel.ts:843
+msgid "Auto-label failed"
+msgstr "自動ラベルに失敗しました"
+
+#: src/features/thread-library-panel.ts:850
+msgid "Auto-label queue stopped early — run it again to continue."
+msgstr "自動ラベルのキューが途中で停止しました。続けるにはもう一度実行してください。"
+
+#: src/features/thread-library-panel.ts:849
+msgid "Auto-labels generated"
+msgstr "自動ラベルを生成しました"
 
 #: src/features/ai-manager-panel.ts:124
 msgid "available"
@@ -639,11 +667,11 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読�
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/features/thread-library-panel.ts:716
+#: src/features/thread-library-panel.ts:755
 msgid "Capture failed"
 msgstr "キャプチャに失敗しました"
 
-#: src/features/thread-library-panel.ts:318
+#: src/features/thread-library-panel.ts:327
 msgid "Capture this thread"
 msgstr "このスレッドをキャプチャ"
 
@@ -685,9 +713,9 @@ msgstr "整形済みスレッドをクリップボードにコピーしました
 msgid "Clear"
 msgstr "クリア"
 
-#: src/features/thread-library-panel.ts:336
-#: src/features/thread-library-panel.ts:782
-#: src/features/thread-library-panel.ts:788
+#: src/features/thread-library-panel.ts:351
+#: src/features/thread-library-panel.ts:868
+#: src/features/thread-library-panel.ts:874
 msgid "Clear all"
 msgstr "すべて消去"
 
@@ -726,7 +754,7 @@ msgstr "{0} 件のストレージエントリを消去しました"
 msgid "Cleared ✓"
 msgstr "削除しました ✓"
 
-#: src/features/thread-library-panel.ts:779
+#: src/features/thread-library-panel.ts:865
 msgid "Click again to clear everything"
 msgstr "もう一度クリックするとすべて消去されます"
 
@@ -769,11 +797,15 @@ msgstr "埋め込みモデルマネージャーを閉じる"
 msgid "Close prompt history panel"
 msgstr "プロンプト履歴パネルを閉じる"
 
+#: src/features/prompt-rewrite-panel.ts:130
+msgid "Close rewrite assist"
+msgstr "リライトアシストを閉じる"
+
 #: src/features/cheat-sheet.ts:36
 msgid "Close the palette"
 msgstr "パレットを閉じる"
 
-#: src/features/thread-library-panel.ts:310
+#: src/features/thread-library-panel.ts:319
 msgid "Close thread library panel"
 msgstr "スレッドライブラリを閉じる"
 
@@ -785,7 +817,7 @@ msgstr "コードブロックの操作"
 msgid "Code blocks"
 msgstr "コードブロック"
 
-#: src/features/thread-library-panel.ts:373
+#: src/features/thread-library-panel.ts:388
 msgid "Code only"
 msgstr "コードのみ"
 
@@ -990,8 +1022,8 @@ msgid "Debug logging"
 msgstr "デバッグログ"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/thread-library-panel.ts:591
-#: src/features/thread-library-panel.ts:696
+#: src/features/thread-library-panel.ts:631
+#: src/features/thread-library-panel.ts:735
 msgid "Delete"
 msgstr "削除"
 
@@ -1121,7 +1153,7 @@ msgstr "調整できる Vexel のすべての動作と、ワンクリックで�
 
 #: src/features/export-dialog.ts:278
 #: src/features/export-panel.ts:353
-#: src/features/thread-library-panel.ts:585
+#: src/features/thread-library-panel.ts:625
 msgid "Export"
 msgstr "エクスポート"
 
@@ -1148,11 +1180,11 @@ msgstr "エクスポートはシークレットをスキャンされ、検出箇
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "エクスポートはシークレットをスキャンされ、検出箇所は通知されます"
 
-#: src/features/thread-library-panel.ts:329
+#: src/features/thread-library-panel.ts:338
 msgid "Export JSON"
 msgstr "JSON をエクスポート"
 
-#: src/features/thread-library-panel.ts:332
+#: src/features/thread-library-panel.ts:341
 msgid "Export Markdown"
 msgstr "Markdown をエクスポート"
 
@@ -1374,15 +1406,15 @@ msgstr "クリップボードから画像を添付しました"
 msgid "Image attached: {0}"
 msgstr "画像を添付しました: {0}"
 
-#: src/features/thread-library-panel.ts:321
+#: src/features/thread-library-panel.ts:330
 msgid "Import"
 msgstr "インポート"
 
-#: src/features/thread-library-panel.ts:742
+#: src/features/thread-library-panel.ts:781
 msgid "Import failed"
 msgstr "インポートに失敗しました"
 
-#: src/features/thread-library-panel.ts:748
+#: src/features/thread-library-panel.ts:787
 msgid "Import refused"
 msgstr "インポートが拒否されました"
 
@@ -1392,7 +1424,7 @@ msgid "Import settings"
 msgstr "設定をインポート"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/thread-library-panel.ts:756
+#: src/features/thread-library-panel.ts:795
 msgid "Imported {0} thread(s)"
 msgstr "{0} 件のスレッドをインポートしました"
 
@@ -1533,11 +1565,11 @@ msgstr "最後のプロンプト"
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "旧トークンでペアリング済み — 更新するには再ペアリングしてください"
 
-#: src/features/thread-library-panel.ts:792
+#: src/features/thread-library-panel.ts:878
 msgid "Library cleared"
 msgstr "ライブラリを消去しました"
 
-#: src/features/thread-library-panel.ts:791
+#: src/features/thread-library-panel.ts:877
 msgid "Library cleared — everything removed."
 msgstr "ライブラリを消去しました — すべて削除されました。"
 
@@ -1706,6 +1738,14 @@ msgstr "次のプロンプト"
 msgid "No changes"
 msgstr "変更なし"
 
+#: src/features/prompt-rewrite-panel.ts:184
+msgid "No clarity issues found — nothing to rewrite."
+msgstr "明確さの問題は見つかりませんでした。リライトの必要はありません。"
+
+#: src/features/prompt-rewrite-panel.ts:105
+msgid "No constraints found — add the language, versions, or what must not change."
+msgstr "制約が見つかりません。言語、バージョン、変更してはならないことを追記してください。"
+
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:567
@@ -1718,6 +1758,10 @@ msgstr "会話ターンが見つかりません"
 #: src/features/ai-manager-panel.ts:257
 msgid "No engine available yet"
 msgstr "利用可能なエンジンはまだありません"
+
+#: src/features/prompt-rewrite-panel.ts:106
+msgid "No expected output found — describe the shape of the answer you want."
+msgstr "期待する出力が見つかりません。欲しい回答の形を書いてください。"
 
 #: src/features/palette/effects.ts:319
 msgid "No git repository found here"
@@ -1747,8 +1791,8 @@ msgstr "一致する参照がありません。"
 msgid "No matching skills."
 msgstr "一致するスキルがありません。"
 
-#: src/features/thread-library-panel.ts:493
-#: src/features/thread-library-panel.ts:706
+#: src/features/thread-library-panel.ts:508
+#: src/features/thread-library-panel.ts:745
 msgid "No matching threads."
 msgstr "一致するスレッドはありません。"
 
@@ -1801,7 +1845,7 @@ msgid "Nothing attached yet."
 msgstr "添付はまだありません。"
 
 #: src/features/prompt-history-panel.ts:382
-#: src/features/thread-library-panel.ts:494
+#: src/features/thread-library-panel.ts:509
 msgid "Nothing captured yet."
 msgstr "まだ記録されたものはありません。"
 
@@ -1847,7 +1891,7 @@ msgstr "Google AI モードを開く"
 msgid "Open Local Folder"
 msgstr "ローカルフォルダを開く"
 
-#: src/features/thread-library-panel.ts:692
+#: src/features/thread-library-panel.ts:731
 msgid "Open source page"
 msgstr "ソースページを開く"
 
@@ -1990,8 +2034,8 @@ msgstr "選択に失敗しました — もう一度お試しください。"
 msgid "Pick folder"
 msgstr "フォルダを選択"
 
-#: src/features/thread-library-panel.ts:556
-#: src/features/thread-library-panel.ts:683
+#: src/features/thread-library-panel.ts:596
+#: src/features/thread-library-panel.ts:722
 msgid "Pin"
 msgstr "ピン留め"
 
@@ -2000,7 +2044,7 @@ msgid "Pin override"
 msgstr "オーバーライドを固定"
 
 #: src/features/instant-preview.ts:316
-#: src/features/thread-library-panel.ts:351
+#: src/features/thread-library-panel.ts:366
 msgid "Pinned"
 msgstr "ピン留め"
 
@@ -2181,6 +2225,10 @@ msgstr "参照「{0}」を追加しました"
 #~ msgid "Reference \"{relPath}\" added"
 #~ msgstr "参照「{relPath}」を追加しました"
 
+#: src/features/prompt-rewrite-panel.ts:215
+msgid "Reject"
+msgstr "拒否"
+
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "却下して削除"
@@ -2303,6 +2351,47 @@ msgstr "レビューに失敗しました"
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "スキル「{0}」をレビュー"
+
+#: src/features/prompt-rewrite-panel.ts:227
+msgid "Rewrite applied"
+msgstr "リライトを適用しました"
+
+#: src/features/prompt-rewrite-panel.ts:226
+msgid "Rewrite applied to your draft."
+msgstr "リライトを下書きに適用しました。"
+
+#: src/features/prompt-rewrite-panel.ts:121
+#: src/features/prompt-rewrite-panel.ts:126
+msgid "Rewrite assist"
+msgstr "リライトアシスト"
+
+#: src/features/prompt-rewrite-panel.ts:186
+msgid "Rewrite assist found nothing to improve"
+msgstr "リライトアシストは改善点を見つけませんでした"
+
+#: src/features/prompt-rewrite-panel.ts:270
+msgid "Rewrite assist is off — enable it in settings first."
+msgstr "リライトアシストはオフです。先に設定で有効にしてください。"
+
+#: src/features/prompt-rewrite-panel.ts:176
+msgid "Rewrite assist is unavailable"
+msgstr "リライトアシストを利用できません"
+
+#: src/features/prompt-rewrite-panel.ts:167
+msgid "Rewrite assist opened with an empty draft"
+msgstr "空の下書きでリライトアシストを開きました"
+
+#: src/features/prompt-rewrite-panel.ts:241
+msgid "Rewrite assist suggestion ready"
+msgstr "リライトの提案の準備ができました"
+
+#: src/features/prompt-rewrite-panel.ts:230
+msgid "Rewrite rejected"
+msgstr "リライトを拒否しました"
+
+#: src/features/prompt-rewrite-panel.ts:229
+msgid "Rewrite rejected — your draft is unchanged."
+msgstr "リライトを拒否しました。下書きは変更されていません。"
 
 #: src/options.ts:836
 msgid "Run checks"
@@ -2438,11 +2527,11 @@ msgstr "設定を検索"
 msgid "Search the thread outline"
 msgstr "スレッドのアウトラインを検索"
 
-#: src/features/thread-library-panel.ts:344
+#: src/features/thread-library-panel.ts:359
 msgid "Search threads"
 msgstr "スレッドを検索"
 
-#: src/features/thread-library-panel.ts:343
+#: src/features/thread-library-panel.ts:358
 msgid "Search threads…"
 msgstr "スレッドを検索…"
 
@@ -2641,6 +2730,10 @@ msgstr "ストレージ使用量は正常"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "{1} MB 中 {0} MB のストレージを使用"
 
+#: src/features/prompt-rewrite-panel.ts:201
+msgid "Suggested rewrite diff"
+msgstr "提案されたリライトの差分"
+
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
 msgstr "疑わしいパス"
@@ -2661,13 +2754,17 @@ msgstr "パーサーが構文を検証済み"
 msgid "Systematic root-cause diagnosis from stack traces, logs, and code without guesswork."
 msgstr "推測に頼らずスタックトレース・ログ・コードから根本原因を体系的に診断します。"
 
-#: src/features/thread-library-panel.ts:572
+#: src/features/thread-library-panel.ts:612
 msgid "Tag"
 msgstr "タグ付け"
 
 #: src/options.ts:845
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "ブラウザの組み込みモデルとバンドルされたローカルエンジン — すべてこのデバイス上で実行されます。"
+
+#: src/features/prompt-rewrite-panel.ts:103
+msgid "The draft has no explicit ask — state what you want done."
+msgstr "下書きに明確な依頼がありません。何をさせたいかを書いてください。"
 
 #: src/options.ts:52
 msgid "Theme"
@@ -2685,7 +2782,7 @@ msgstr "この操作により、この端末上のすべての Vexel ストレ�
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "このプロンプトは有効なスキルに変換できません。"
 
-#: src/features/thread-library-panel.ts:727
+#: src/features/thread-library-panel.ts:766
 msgid "Thread captured"
 msgstr "スレッドをキャプチャしました"
 
@@ -2694,21 +2791,21 @@ msgstr "スレッドをキャプチャしました"
 msgid "Thread export & TOC"
 msgstr "スレッド書き出しと目次"
 
-#: src/features/thread-library-panel.ts:301
-#: src/features/thread-library-panel.ts:306
+#: src/features/thread-library-panel.ts:310
+#: src/features/thread-library-panel.ts:315
 msgid "Thread library"
 msgstr "スレッドライブラリ"
 
-#: src/features/thread-library-panel.ts:165
+#: src/features/thread-library-panel.ts:168
 msgid "Thread library is off — enable it in settings first."
 msgstr "スレッドライブラリはオフです — 先に設定で有効にしてください。"
 
-#: src/features/thread-library-panel.ts:460
-#: src/features/thread-library-panel.ts:479
+#: src/features/thread-library-panel.ts:475
+#: src/features/thread-library-panel.ts:494
 msgid "Thread library is unavailable"
 msgstr "スレッドライブラリを利用できません"
 
-#: src/features/thread-library-panel.ts:388
+#: src/features/thread-library-panel.ts:403
 msgid "Thread library opened"
 msgstr "スレッドライブラリを開きました"
 
@@ -2716,8 +2813,8 @@ msgstr "スレッドライブラリを開きました"
 msgid "Thread outline"
 msgstr "スレッドのアウトライン"
 
-#: src/features/thread-library-panel.ts:195
-#: src/features/thread-library-panel.ts:724
+#: src/features/thread-library-panel.ts:198
+#: src/features/thread-library-panel.ts:763
 msgid "Thread saved to the library"
 msgstr "スレッドをライブラリに保存しました"
 
@@ -2812,8 +2909,8 @@ msgstr "Unable to read {0}"
 #~ msgid "Unable to read {failedPath}"
 #~ msgstr "{failedPath} を読み込めませんでした"
 
-#: src/features/thread-library-panel.ts:561
-#: src/features/thread-library-panel.ts:688
+#: src/features/thread-library-panel.ts:601
+#: src/features/thread-library-panel.ts:727
 msgid "Unarchive"
 msgstr "アーカイブ解除"
 
@@ -2856,13 +2953,13 @@ msgstr "お気に入りから解除しました"
 msgid "Uninstall skill"
 msgstr "スキルをアンインストール"
 
-#: src/features/thread-library-panel.ts:556
-#: src/features/thread-library-panel.ts:683
+#: src/features/thread-library-panel.ts:596
+#: src/features/thread-library-panel.ts:722
 msgid "Unpin"
 msgstr "ピン解除"
 
-#: src/features/thread-library-panel.ts:516
-#: src/features/thread-library-panel.ts:641
+#: src/features/thread-library-panel.ts:531
+#: src/features/thread-library-panel.ts:681
 msgid "Untitled thread"
 msgstr "タイトルなしのスレッド"
 
@@ -2971,6 +3068,10 @@ msgstr "行を折り返す"
 #: src/popup.ts:613
 msgid "Wrong pairing code — check the bridge window"
 msgstr "ペアリングコードが正しくありません — ブリッジの画面を確認してください"
+
+#: src/features/prompt-rewrite-panel.ts:165
+msgid "Your composer draft is empty — write a prompt first."
+msgstr "入力欄の下書きが空です。先にプロンプトを書いてください。"
 
 #: src/features/palette.ts:765
 #~ msgid "Zero-server mode"
