@@ -109,6 +109,13 @@ export interface VexelSettings {
   library: {
     enabled: boolean
     autoCapture: boolean
+    /**
+     * M110 (milestones/M110.md): generate titles, summaries and tags for
+     * captured threads on-device (the AI tier when ai.enabled, the
+     * heuristic engine otherwise — offline either way). A second opt-in on
+     * top of `enabled`; user-edited labels are never overwritten.
+     */
+    autoLabel: boolean
     /** Maximum stored threads (50..500); pinned are kept first. */
     maxThreads: number
   }
@@ -125,6 +132,13 @@ export interface VexelSettings {
     allowFallbackEngine: boolean
     /** Seconds an idle engine instance stays loaded before unload (30..600). */
     idleUnloadSeconds: number
+    /**
+     * M113 (milestones/M113.md): the prompt rewrite assist — on-device
+     * clarity suggestions shown as a diff the user must explicitly accept.
+     * The feature opt-in (default off); the AI tier additionally respects
+     * ai.enabled, the deterministic scaffold engine works offline.
+     */
+    rewriteAssist: boolean
   }
   /**
    * M106 (milestones/M106.md): the local embedding engine. "Opt-in" is the
@@ -191,6 +205,8 @@ export interface VexelSettings {
     historyOpen: string
     /** M108: open the thread library panel. */
     libraryOpen: string
+    /** M113: open the prompt rewrite assist card. */
+    rewriteOpen: string
   }
   advanced: {
     debugLogging: boolean
@@ -251,8 +267,8 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   repair: { enabled: true, autoFormat: true },
   virtualization: { enabled: true, keepRecentTurns: 8, aggressiveness: 'balanced' },
   history: { enabled: false, retentionDays: 30, maxEntries: 500 },
-  library: { enabled: false, autoCapture: false, maxThreads: 200 },
-  ai: { enabled: false, allowFallbackEngine: true, idleUnloadSeconds: 120 },
+  library: { enabled: false, autoCapture: false, autoLabel: false, maxThreads: 200 },
+  ai: { enabled: false, allowFallbackEngine: true, idleUnloadSeconds: 120, rewriteAssist: false },
   embeddings: { enabled: false },
   privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
   secrets: { scanMode: 'warn' },
@@ -293,6 +309,9 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     // M108 (milestones/M108.md): the thread library panel trigger, same
     // Alt+Shift modifier layer, clear of the M94 H binding.
     libraryOpen: 'Alt+Shift+L',
+    // M113 (milestones/M113.md): the rewrite assist card, same Alt+Shift
+    // layer, clear of the M94 H / M108 L / M62 C+X bindings.
+    rewriteOpen: 'Alt+Shift+R',
   },
   advanced: { debugLogging: false },
 }
@@ -482,6 +501,15 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     stability: 'stable',
   },
   {
+    path: 'shortcuts.rewriteOpen',
+    section: 'shortcuts',
+    kind: 'shortcut',
+    default: 'Alt+Shift+R',
+    description: 'Shortcut that opens the prompt rewrite assist card (M113).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
     path: 'context.honorIgnore',
     section: 'context',
     kind: 'boolean',
@@ -636,6 +664,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     stability: 'stable',
   },
   {
+    path: 'library.autoLabel',
+    section: 'library',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Generate titles, summaries and tags for captured threads on this device — the built-in model or the local heuristic engine, never the network (M110: opt-in, default off; needs the library enabled; your own edits are never overwritten).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
     path: 'library.maxThreads',
     section: 'library',
     kind: 'number',
@@ -676,6 +714,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     max: 600,
     description:
       'Seconds an idle AI engine instance stays loaded before it is unloaded (M105 resource governor).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'ai.rewriteAssist',
+    section: 'ai',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Offer on-device rewrite suggestions for your draft prompt, shown as a diff you explicitly accept or reject (M113: opt-in, default off; code blocks and file references are preserved verbatim; nothing is applied without your accept).',
     since: '0.4.0',
     stability: 'experimental',
   },
