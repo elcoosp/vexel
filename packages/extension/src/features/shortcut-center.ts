@@ -149,6 +149,8 @@ export function createShortcutCenter(deps: { platform?: Platform } = {}): Shortc
         'history.open': s.historyOpen,
         // M108: the thread library panel trigger is remappable like the rest.
         'library.open': s.libraryOpen,
+        // M113: the rewrite assist card trigger is remappable like the rest.
+        'rewrite.open': s.rewriteOpen,
         'help.cheatSheet': s.cheatSheet,
       },
       platform
