@@ -90,6 +90,7 @@ import {
   type LibraryThreadV1,
 } from './features/thread-library'
 import { getAutoLabelManager, initAutoLabelManager } from './features/autolabel-manager'
+import { buildBranchTree } from './features/branch-tree'
 import {
   analyzePromptClarity,
   buildRewritePrompt,
@@ -880,6 +881,35 @@ const handlers: RpcHandlerMap = {
     return { ok: true }
   },
   /**
+   * M123 (milestones/M123.md): "Detect branch points via adapter and URL
+   * state." / "Tree view with labels and previews." / "Persistence in the
+   * library." The branch tree is computed HERE, over the unsealed library
+   * captures (the pure buildBranchTree — the milestone's risk mitigation:
+   * rely on library captures, never on live host state), so the panel
+   * never pulls 200 thread bodies. The wire carries the flat node
+   * projection, never turn bodies; the mutations ride `library.act` (pin
+   * = favorite, delete = prune, rename = annotate) — no new storage.
+   */
+  'branches.tree': async ({ limit }: CatalogRequest<'branches.tree'>) => {
+    const limits = await libraryLimits()
+    if (!limits.enabled)
+      throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
+    const threads = await unsealLibrary(getVexelStores().library.threads)
+    if (threads === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Library store unavailable')
+    const capped = threads.slice(0, Math.min(Math.max(limit ?? 200, 0), 200))
+    const inputs = capped.map((thread) => ({
+      id: thread.id,
+      title: thread.title,
+      capturedAt: thread.capturedAt,
+      updatedAt: thread.updatedAt,
+      sourceUrl: thread.sourceUrl,
+      pinned: thread.pinned,
+      turnPrompts: thread.turns.map((turn) => turn.prompt ?? '').filter((prompt) => prompt !== ''),
+      preview: firstAnswerPreview(thread.turns),
+    }))
+    return buildBranchTree(inputs)
+  },
+  /**
    * M110 (milestones/M110.md): "Generate concise titles, summaries and
    * tags for library threads with on-device models, always editable and
    * attributable." The background re-checks BOTH opt-ins (library.enabled
@@ -1272,6 +1302,23 @@ async function catchUpEmbeddings(threads: readonly LibraryThreadV1[]): Promise<v
   } catch {
     // Best-effort: the reembed route is the catch-up authority.
   }
+}
+
+/**
+ * M123: the bounded first-answer preview for the branch tree's leaves —
+ * the first non-empty answer text of the capture, whitespace-collapsed
+ * and clipped (the wire carries a subtitle, never a turn body).
+ */
+function firstAnswerPreview(turns: LibraryThreadV1['turns']): string {
+  for (const turn of turns) {
+    for (const block of turn.blocks) {
+      if (block.kind === 'text' && block.text.trim() !== '') {
+        const oneLine = block.text.replace(/\s+/g, ' ').trim()
+        return oneLine.length <= 140 ? oneLine : oneLine.slice(0, 139).trimEnd() + '…'
+      }
+    }
+  }
+  return ''
 }
 
 /** Effective TTL from the settings controller (M4), SEC-14 default fallback. */
