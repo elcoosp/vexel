@@ -198,6 +198,32 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) => lazyChunk(ctx, import('./branch-panel.ts'), (m) => m.initBranches(ctx)),
   },
   {
+    // M124: the context-budget meter — the M60 rail header's Budget button
+    // dispatches `vexel-budget-open` and this feature listens (the M6 kill
+    // switch `features.budget`, default on): the panel shows the M42-
+    // estimated cumulative cost against `budget.assumedContextTokens` with
+    // the ±p95 calibration range, the dismissible threshold warnings and
+    // their actions (M105 summarize, clipboard carry-over + fresh `udm=50`
+    // thread, the M41 manager for large attachments); the rail's per-turn
+    // cost bars ride the same pure model. Estimates only — nothing stored.
+    when: aiModeOnly,
+    id: 'context-budget',
+    init: (ctx) => lazyChunk(ctx, import('./budget-panel.ts'), (m) => m.initContextBudget(ctx)),
+  },
+  {
+    // M127: the snippet library — the M60 rail header's Snippets button
+    // dispatches `vexel-snippets-open` and this feature listens (the M6
+    // kill switch `features.snippets`, default on): the panel manages the
+    // tagged library (the scored search, the all-or-nothing {{variable}}
+    // expansion, per-snippet tag/delete, the JSON export/import) and saves
+    // this thread's code blocks; the palette's /snippet rows and the code
+    // toolbar's save action ride the same store through the snippets.*
+    // routes. Every write is an explicit save, sealed at rest.
+    when: aiModeOnly,
+    id: 'snippets',
+    init: (ctx) => lazyChunk(ctx, import('./snippet-panel.ts'), (m) => m.initSnippets(ctx)),
+  },
+  {
     // M48: rich intake — drop zone with type routing, folder drops through
     // the M43 planner, clipboard image normalization and the region
     // screenshot. The composer must exist, so AI-Mode only.
