@@ -102,6 +102,7 @@ console.log('3. the attach — one guarded shadow host, no duplicates')
       wrap: 'Wrap lines',
       collapse: 'Collapse',
       lineNumbers: 'Line numbers',
+      saveSnippet: 'Save snippet',
     },
   })
   attachCodeToolbarCore(card, {
@@ -115,6 +116,7 @@ console.log('3. the attach — one guarded shadow host, no duplicates')
       wrap: 'x',
       collapse: 'x',
       lineNumbers: 'x',
+      saveSnippet: 'x',
     },
   })
   const hosts = card.querySelectorAll('[data-vexel-code-toolbar="1"]')
