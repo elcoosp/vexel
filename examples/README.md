@@ -219,3 +219,15 @@ node examples/protocol-rpc.mts
   incremental update, the filter set, the hybrid fusion with the M106
   embeddings surfacing the paraphrase BM25 cannot see, and the bounded
   snippet with highlight ranges.
+- `thread-autolabel.mts` — M110: the thread auto-label engine without a
+  browser — the per-task prompt templates with length limits and language
+  awareness, the reply sanitizers, the heuristic engine (the offline
+  fallback: title/summary/tags), the queue planner with the idle-start
+  decision (the M105 governor), the provenance apply table (user edits are
+  sacred, machine tags stay separate), and the rated-sample quality eval.
+- `prompt-rewrite.mts` — M113: the prompt rewrite assist without a browser
+  — the clarity checks (missing goal/constraints/expected output), the
+  deterministic scaffold engine (prose + verbatim segments preserved byte-
+  identical), the verbatim guard over an AI-shaped reply, the M94 LCS diff
+  the card renders, the explicit accept/reject decision table, and the
+  capped accept/reject learning ledger.
