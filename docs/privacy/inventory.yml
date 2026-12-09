@@ -137,6 +137,22 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Until deleted or cleared; capped at the configured thread maximum (pinned first), byte-budgeted (M3)
       userControl: 'Library panel (Alt+Shift+L): per-thread delete, tag, archive, "Clear all"; options "Thread library" section: opt-in toggle, auto-capture, max threads; "Clear all Vexel data"'
+    - key: vexel:snippets:v1
+      purpose: >-
+        The snippet library (M127, kill switch features.snippets default ON):
+        the code blocks and prompt fragments YOU explicitly save from the
+        code toolbar or the snippet panel — content, language, kind, tags,
+        auto-tags, usage counts — for your private local reuse (palette
+        /snippet rows, panel insert/expand, JSON export/import). ENCRYPTED
+        AT REST: one AES-GCM ciphertext envelope (base64 IV + ct) sealing
+        the whole snippet list; plaintext exists only in memory and on the
+        extension-internal rpc wire, never in storage. The decryption key is
+        a non-extractable CryptoKey held in extension IndexedDB
+        (vexel-vault-db). Nothing is captured automatically — a write
+        happens only on an explicit save action.
+      location: chrome.storage.local (extension origin)
+      retention: Until deleted or cleared; capped at 200 snippets, byte-budgeted (M3)
+      userControl: 'Snippet panel (the rail Snippets button): per-snippet delete, tag, rename, export/import JSON, force-save past a duplicate; options "Features" section: kill switch; "Clear all Vexel data"'
     - key: vexel:rewrite-feedback:v1
       purpose: >-
         Only if you opted in (M113, default OFF): the rewrite assist's
