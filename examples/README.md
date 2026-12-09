@@ -26,6 +26,8 @@ node examples/protocol-rpc.mts
 - `protocol-rpc.mts` — define a message with the schema DSL, validate a
   payload, and dispatch it through the typed background router with sender
   verification, exactly as `background.ts` does in the extension.
+- `pii-redact.mts` — the M115 on-device PII detector: the multilingual rule sets (checksummed IBANs and national IDs — DE Steuer-IdNr ISO 7064, FR NIR mod-97, JP My Number, CA SIN Luhn, BR CPF), the optional NER seam (names/addresses only from the injected model, fail-open), the thread-stable `<KIND_N>` placeholder scheme across turns, the per-item override, the reversible restore, idempotent re-redaction, and the eval harness over the labeled corpus (recall ≥ 90% / precision ≥ 85% targets).
+- `prompt-lint.mts` — the M114 pre-send linter: the four-rule engine (missing context via the M113 clarity checks, oversized via the size cap, secrets via the M18 scanner, personal data via the injected detector seam), the send decision table with the non-blocking default ("Blocking rules prevent send only when configured."), per-rule off/warn/block modes, the fail-open behavior a broken detector must show, and the one-click fixes as atomic before/after whole-text pairs (apply `after`, undo with `before`).
 - `prompt-history.mts` — the M94 prompt-history semantics: the capture
   decision table (created / bumped / versioned via re-run marking), the
   favorites-pinned retention sweep, a between-versions diff, a fork, the
