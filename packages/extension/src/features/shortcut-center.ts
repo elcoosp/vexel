@@ -151,6 +151,10 @@ export function createShortcutCenter(deps: { platform?: Platform } = {}): Shortc
         'library.open': s.libraryOpen,
         // M113: the rewrite assist card trigger is remappable like the rest.
         'rewrite.open': s.rewriteOpen,
+        // M131: the dictation card trigger is remappable like the rest.
+        'voice.dictate': s.voiceDictate,
+        // M132: the read-aloud card trigger is remappable like the rest.
+        'readaloud.open': s.readAloud,
         'help.cheatSheet': s.cheatSheet,
       },
       platform
