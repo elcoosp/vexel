@@ -32,6 +32,8 @@ export type PairingStatus = 'unpaired' | 'paired'
 export type ThemePreference = 'system' | 'light' | 'dark' | 'high-contrast'
 /** M18: off / warn (default) / redact / block — the outbound scan modes. */
 export type SecretScanMode = 'off' | 'warn' | 'redact' | 'block'
+/** M114: off / warn (default) / block — the pre-send lint rule modes. */
+export type LintRuleModeSetting = 'off' | 'warn' | 'block'
 
 export interface VexelSettings {
   general: {
@@ -163,6 +165,22 @@ export interface VexelSettings {
     scanMode: SecretScanMode
   }
   /**
+   * M114 (milestones/M114.md): the pre-send prompt linter. Every rule has
+   * its own mode — 'off' skips it, 'warn' (the default) reports findings
+   * and sends anyway (the non-blocking default), 'block' prevents the send
+   * ("Blocking rules prevent send only when configured."). `enabled` is the
+   * M6 kill switch; `maxPromptChars` caps the prompt/attachment size the
+   * `oversized` rule flags.
+   */
+  lint: {
+    enabled: boolean
+    missingContext: LintRuleModeSetting
+    secrets: LintRuleModeSetting
+    pii: LintRuleModeSetting
+    oversized: LintRuleModeSetting
+    maxPromptChars: number
+  }
+  /**
    * M6 (milestones/M6.md): per-feature kill switches — the popup and options
    * toggles write through here and the feature host disposes the feature
    * live. Features that pre-date this section keep their dedicated switch as
@@ -272,6 +290,14 @@ export const DEFAULT_SETTINGS: VexelSettings = {
   embeddings: { enabled: false },
   privacy: { threadCacheOptIn: false, threadCacheTtlDays: 7 },
   secrets: { scanMode: 'warn' },
+  lint: {
+    enabled: true,
+    missingContext: 'warn',
+    secrets: 'warn',
+    pii: 'warn',
+    oversized: 'warn',
+    maxPromptChars: 32768,
+  },
   features: {
     paste: true,
     attachments: true,
@@ -329,6 +355,7 @@ const SECTION_ORDER: SettingsSection[] = [
   'embeddings',
   'privacy',
   'secrets',
+  'lint',
   'features',
   'bridge',
   'advanced',
@@ -758,6 +785,72 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
       'Secret scan for outbound pastes and exports: off, warn (flag findings), redact (replace with <REDACTED:id>), block (refuse to send).',
     since: '0.4.0',
     stability: 'stable',
+  },
+  {
+    path: 'lint.enabled',
+    section: 'lint',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Prompt linter before each send: flags missing context, oversized prompts or attachments, secrets and personal data before the draft leaves (M114). Non-blocking by default — a rule only prevents the send when its mode is block.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'lint.missingContext',
+    section: 'lint',
+    kind: 'enum',
+    default: 'warn',
+    options: ['off', 'warn', 'block'],
+    description:
+      'The M113 clarity checks rule: off, warn (flag findings), block (prevent the send).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'lint.secrets',
+    section: 'lint',
+    kind: 'enum',
+    default: 'warn',
+    options: ['off', 'warn', 'block'],
+    description:
+      'Secrets rule at send time (the M18 scanner): off, warn (flag findings), block (prevent the send). The one-click redact fix replaces findings with <REDACTED:id>.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'lint.pii',
+    section: 'lint',
+    kind: 'enum',
+    default: 'warn',
+    options: ['off', 'warn', 'block'],
+    description:
+      'Detects personal data at send time (the M115 detector): off, warn (flag findings), block (prevent the send). The one-click fix replaces findings with stable <KIND_N> placeholders.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'lint.oversized',
+    section: 'lint',
+    kind: 'enum',
+    default: 'warn',
+    options: ['off', 'warn', 'block'],
+    description:
+      'Oversized rule: off, warn (flag findings), block (prevent the send). No auto-fix — the finding links the attach-as-file guidance instead of guessing what to cut.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'lint.maxPromptChars',
+    section: 'lint',
+    kind: 'number',
+    default: 32768,
+    min: 1024,
+    max: 131072,
+    description:
+      'Prompt or attachment size above which the oversized rule flags the send (M114). The linter refuses inputs beyond 32768 chars regardless — the latency budget.',
+    since: '0.4.0',
+    stability: 'experimental',
   },
   {
     path: 'features.paste',
