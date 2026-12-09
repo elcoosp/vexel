@@ -10,6 +10,7 @@ import { getSettingsSnapshot } from '../settings/store'
 import { decideOutboundScan, findingsSummary } from './secrets-scan'
 import { initThreadRail } from './thread-rail'
 import { getActiveTurnIndex, turnTextAt } from './turn-index'
+import { applyCurrentPiiRestorePolicy } from './pii-restore'
 import type { ExportTurn } from './export/render'
 
 interface ThreadTurn {
@@ -407,7 +408,7 @@ export function collectExportTurns(): ExportTurn[] {
   return withTurnsRestored(() => {
     const roots = Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot))
     const index = getActiveTurnIndex()
-    return roots.map((root, ordinal) => {
+    const turns: ExportTurn[] = roots.map((root, ordinal) => {
       if (root.dataset.vexelPruned === '1') {
         const text = turnTextAt(index, ordinal) ?? ''
         return {
@@ -434,6 +435,19 @@ export function collectExportTurns(): ExportTurn[] {
         complete: model.complete,
       }
     })
+    // M116 ("Copy/export honor the chosen mode."): the export collector is
+    // the ONE text source every export format renders, so the policy rides
+    // HERE — 'keep-placeholders' (the default) exports the redacted form
+    // verbatim, 'restore-values' re-substitutes the originals. A no-op
+    // while the feature is disabled (every pre-M116 export identical).
+    return turns.map((turn) => ({
+      ...turn,
+      prompt: turn.prompt === null ? null : applyCurrentPiiRestorePolicy(turn.prompt),
+      blocks: turn.blocks.map((block) => ({
+        ...block,
+        text: applyCurrentPiiRestorePolicy(block.text),
+      })),
+    }))
   })
 }
 
