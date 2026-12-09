@@ -24,6 +24,7 @@ import {
   fsHostWrite,
 } from './fs-host/client'
 import { registerCitationsNetListener } from './background/citations-net'
+import { registerClipperCommands } from './background/clipper-net'
 import {
   isEncryptedEntryFresh,
   pruneEncryptedCacheEntries,
@@ -1760,6 +1761,13 @@ chrome.commands?.onCommand?.addListener((command: string) => {
     })
     .catch(() => {})
 })
+
+// M129 (milestones/M129.md): the web clipper — the `clip-page` command is
+// the ONLY producer (the acceptance's "Only runs on user gesture."): the
+// active tab is harvested through the gesture-granted scripting access and
+// the outline rides the extension-internal wire to the AI-Mode preview
+// card. No host permission at rest, no schedule, no egress.
+registerClipperCommands()
 
 try {
   chrome.runtime.setUninstallURL(UNINSTALL_FEEDBACK_URL)
