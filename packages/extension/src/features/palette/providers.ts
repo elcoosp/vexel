@@ -15,6 +15,7 @@ import { BUILTIN_SKILLS } from '../builtin-skills.ts'
 import { saveSkillIndexCache, type CachedSkillMeta } from '../skill-cache.ts'
 import { browseLocalFs, packLocalFsFolder, readLocalFsFile } from '../local-fs.ts'
 import { hitToBrowseEntry, type FuzzySearchService } from '../fuzzy-search.ts'
+import { fetchSnippetRows } from './snippets-source.ts'
 import type { BrowseEntry, RemoteSkill, SkillItem } from '../palette-ui.ts'
 
 /** Merge bridge metadata over the builtins — parity with the closure's M24 merge. */
@@ -61,19 +62,25 @@ export function createSkillsSource(): SkillsSource {
   return {
     load() {
       const mine = ++epoch
+      // M127: the /snippet rows ride the same list (see ./snippets-source.ts).
       return {
         epoch: mine,
-        result: rpc('skills.list', {}).then((res) => {
-          if (!res.ok) {
+        result: Promise.all([rpc('skills.list', {}), fetchSnippetRows()]).then(
+          ([skillsRes, snippetRows]) => {
+            if (!skillsRes.ok) {
+              return {
+                epoch: mine,
+                result: { ok: false, message: skillsRes.error.message } as SkillsLoadResult,
+              }
+            }
+            const list = (skillsRes.value?.skills as CachedSkillMeta[] | undefined) || []
+            saveSkillIndexCache(list)
             return {
               epoch: mine,
-              result: { ok: false, message: res.error.message } as SkillsLoadResult,
+              result: { ok: true, skills: [...mergeBridgeSkills(list), ...snippetRows] },
             }
           }
-          const list = (res.value?.skills as CachedSkillMeta[] | undefined) || []
-          saveSkillIndexCache(list)
-          return { epoch: mine, result: { ok: true, skills: mergeBridgeSkills(list) } }
-        }),
+        ),
       }
     },
     isCurrent: (e) => e === epoch,
