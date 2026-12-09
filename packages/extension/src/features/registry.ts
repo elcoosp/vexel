@@ -224,6 +224,17 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) => lazyChunk(ctx, import('./snippet-panel.ts'), (m) => m.initSnippets(ctx)),
   },
   {
+    // M129: the web clipper — the background's `clip-page` command is the
+    // ONLY producer (the user gesture on the page being clipped); this
+    // feature listens for the wire message and opens the preview card
+    // (the M6 kill switch `features.clipper`, default on): editable
+    // Markdown, the sensitive-page confirmation and the M18 outbound scan
+    // ride the pure web-clipper seam before anything reaches the composer.
+    when: aiModeOnly,
+    id: 'clipper',
+    init: (ctx) => lazyChunk(ctx, import('./clipper-panel.ts'), (m) => m.initClipper(ctx)),
+  },
+  {
     // M48: rich intake — drop zone with type routing, folder drops through
     // the M43 planner, clipboard image normalization and the region
     // screenshot. The composer must exist, so AI-Mode only.
