@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro'
 import '../i18n'
 import { planContext, sha256Hex } from '@vexel/core'
 import type { SiteAdapter } from '../adapters/types'
+import { getSettingsSnapshot } from '../settings/store.ts'
 import { findComposerFileInput, uploadAsTextFile } from './file-upload'
 import {
   FOLDER_MAX_DEPTH,
@@ -19,6 +20,7 @@ import {
   type IntakeRect,
   type IntakeReason,
 } from './intake'
+import type { OcrPreviewDeps } from './ocr-preview-card'
 import type { FeatureContext } from './host'
 
 /**
@@ -74,6 +76,13 @@ export interface IntakeDropPorts {
     rect: IntakeRect,
     annotations: readonly IntakeAnnotation[]
   ) => Promise<{ bytes: Uint8Array<ArrayBuffer>; width: number; height: number } | null>
+  /**
+   * M130: the OCR preview seam (tests inject; production lazy-loads the
+   * `ocr-preview-card` only when `imageIntake.ocr` is on). It owns the
+   * attach decision (recognized text and/or the image); absent = attach
+   * directly (the M48 behavior).
+   */
+  ocrPreview?: (deps: OcrPreviewDeps) => Promise<void>
 }
 
 export type IntakeAnnotationKind = 'arrow' | 'box' | 'blur'
@@ -844,7 +853,43 @@ export function initIntakeDrop(ctx: FeatureContext, ports?: IntakeDropPorts): ()
           }
           const stripped = stripImageExif(rendered.bytes)
           const bytes = stripped ? stripped.bytes : rendered.bytes
-          const file = new File([bytes], buildScreenshotFileName(startedAt), { type: 'image/png' })
+          const fileName = buildScreenshotFileName(startedAt)
+          // M130: the `imageIntake.ocr` opt-in routes the attach through
+          // the preview card — recognized text (per-line confidence) plus
+          // the annotated image, attach text and/or image, blur regions
+          // excluded from the text AND destroyed in the pixels. The card
+          // closes the crop overlay through onDone.
+          if (getSettingsSnapshot().imageIntake.ocr === true) {
+            const ocrPreview =
+              ports?.ocrPreview ??
+              (async (deps: OcrPreviewDeps): Promise<void> => {
+                const mod = await import('./ocr-preview-card.ts')
+                await mod.openOcrPreview(deps)
+              })
+            await ocrPreview({
+              bytes,
+              width: rendered.width,
+              height: rendered.height,
+              annotations: state.annotations,
+              notify: ctx.ui.notify,
+              attachImage: (file) => Boolean(composer) && attachImageFiles([file]),
+              insertText: (text) => {
+                if (!composer) return 'copied'
+                if (composer instanceof HTMLTextAreaElement) {
+                  composer.value = composer.value === '' ? text : composer.value + '\n\n' + text
+                  composer.dispatchEvent(new Event('input', { bubbles: true }))
+                } else {
+                  composer.focus()
+                  document.execCommand('insertText', false, text)
+                }
+                return 'inserted'
+              },
+              fileName,
+              onDone: closeCropOverlay,
+            })
+            return
+          }
+          const file = new File([bytes], fileName, { type: 'image/png' })
           if (!composer || !attachImageFiles([file])) {
             void ctx.ui.notify({
               title: t`Image attach failed — the composer refused the file`,
