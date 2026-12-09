@@ -84,6 +84,9 @@ const PANEL_CSS = `
 .text .pin { color: var(--vx-warning, #b45309); }
 .meta { color: var(--vx-on-surface-muted, #80868b); font-size: 11px; }
 .tag { display: inline-block; border: 1px solid var(--vx-border, #dadce0); border-radius: 999px; padding: 0 8px; font-size: 10.5px; color: var(--vx-on-surface-muted, #80868b); }
+.tag.auto { border-style: dashed; color: var(--vx-accent, #1a73e8); }
+.prov { display: inline-block; margin-left: 6px; border: 1px dashed var(--vx-border, #dadce0); border-radius: 999px; padding: 0 6px; font-size: 9.5px; font-weight: 500; color: var(--vx-on-surface-muted, #80868b); }
+.summary { color: var(--vx-on-surface-muted, #80868b); font-size: 11px; line-height: 1.4; }
 .snippet { color: var(--vx-on-surface, #1f1f1f); font-size: 11px; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .snippet mark { background: var(--vx-accent-subtle, #e8f0fe); color: var(--vx-on-surface, #1f1f1f); border-radius: 3px; padding: 0 1px; }
 .btns { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
@@ -232,6 +235,12 @@ interface QuerySummary {
   archived: boolean
   turnCount: number
   sizeBytes: number
+  // M110: the auto-label provenance/label fields (optional on the wire).
+  titleProvenance?: 'auto' | 'edited'
+  summary?: string | null
+  summaryProvenance?: 'auto' | 'edited' | null
+  autoTags?: string[]
+  tagsProvenance?: 'auto' | 'edited' | null
 }
 
 type LibraryView = 'all' | 'pinned' | 'archived'
@@ -330,11 +339,25 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
   const exportMdBtn = document.createElement('button')
   exportMdBtn.type = 'button'
   exportMdBtn.textContent = t`Export Markdown`
+  // M110: one click runs the auto-label queue (bounded batches re-invoked
+  // until complete); the queue itself stays idle-scheduled in the
+  // background when the user never opens the panel.
+  const autoLabelBtn = document.createElement('button')
+  autoLabelBtn.type = 'button'
+  autoLabelBtn.textContent = t`Auto-label`
   const clearBtn = document.createElement('button')
   clearBtn.type = 'button'
   clearBtn.dataset.act = 'delete'
   clearBtn.textContent = t`Clear all`
-  actions.append(captureBtn, importBtn, exportJsonBtn, exportMdBtn, clearBtn, importFile)
+  actions.append(
+    captureBtn,
+    importBtn,
+    exportJsonBtn,
+    exportMdBtn,
+    autoLabelBtn,
+    clearBtn,
+    importFile
+  )
 
   const searchRow = document.createElement('div')
   searchRow.className = 'search-row'
@@ -514,11 +537,28 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
       text.append(pin)
     }
     text.append(document.createTextNode(thread.title === '' ? t`Untitled thread` : thread.title))
+    // M110: the provenance marker is visible, always — "always editable
+    // and attributable" (the chip names the machine label; a user-edited
+    // title needs no attribution).
+    if (thread.titleProvenance === 'auto') {
+      const prov = document.createElement('span')
+      prov.className = 'prov'
+      prov.textContent = t`Auto`
+      text.append(prov)
+    }
     const meta = document.createElement('span')
     meta.className = 'meta'
     meta.textContent = formatDate(thread.capturedAt)
     top.append(text, meta)
     row.append(top)
+
+    // M110: the machine summary under the title (the detail line).
+    if (thread.summary) {
+      const summary = document.createElement('div')
+      summary.className = 'summary'
+      summary.textContent = thread.summary
+      row.append(summary)
+    }
 
     const meta2 = document.createElement('div')
     meta2.className = 'meta'
@@ -528,12 +568,20 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
     meta2.textContent = parts.join(' · ')
     row.append(meta2)
 
-    if (thread.tags.length > 0) {
+    if (thread.tags.length > 0 || (thread.autoTags?.length ?? 0) > 0) {
       const tagRow = document.createElement('div')
       tagRow.className = 'meta'
       for (const tag of thread.tags) {
         const chip = document.createElement('span')
         chip.className = 'tag'
+        chip.textContent = tag
+        tagRow.append(chip)
+      }
+      // M110: the machine tags render in their own style — attributable,
+      // never mixed into the user's own tag list.
+      for (const tag of thread.autoTags ?? []) {
+        const chip = document.createElement('span')
+        chip.className = 'tag auto'
         chip.textContent = tag
         tagRow.append(chip)
       }
@@ -770,6 +818,52 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
   }
   exportJsonBtn.addEventListener('click', () => exportAll('json'))
   exportMdBtn.addEventListener('click', () => exportAll('markdown'))
+
+  // M110: the panel's explicit generate action — re-invoke the bounded
+  // batch route until the queue reports complete (the embeddings.reembed
+  // loop shape), then refresh and report the per-task counts.
+  autoLabelBtn.addEventListener('click', () => {
+    void (async () => {
+      autoLabelBtn.disabled = true
+      try {
+        let titled = 0
+        let summarized = 0
+        let tagged = 0
+        let complete = false
+        let failure: string | null = null
+        for (let round = 0; round < 50; round++) {
+          const res = await rpc('library.autolabel', { limit: undefined })
+          if (!res.ok) {
+            failure = res.error.message
+            break
+          }
+          if (!res.value.ok) {
+            failure = res.value.reason ?? 'unknown'
+            break
+          }
+          titled += res.value.titled
+          summarized += res.value.summarized
+          tagged += res.value.tagged
+          complete = res.value.complete
+          if (complete) break
+        }
+        if (failure !== null) {
+          deps.notify({ kind: 'error', title: t`Auto-label failed`, detail: failure })
+          return
+        }
+        deps.notify({
+          kind: 'success',
+          title: complete
+            ? t`Auto-labels generated`
+            : t`Auto-label queue stopped early — run it again to continue.`,
+          detail: t`${String(titled)} titles · ${String(summarized)} summaries · ${String(tagged)} tag sets`,
+        })
+        await refresh()
+      } finally {
+        autoLabelBtn.disabled = false
+      }
+    })()
+  })
 
   // Destructive clear-all asks twice (the options page's confirm pattern).
   clearBtn.addEventListener('click', () => {
