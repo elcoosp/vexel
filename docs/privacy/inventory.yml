@@ -137,6 +137,21 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Until deleted or cleared; capped at the configured thread maximum (pinned first), byte-budgeted (M3)
       userControl: 'Library panel (Alt+Shift+L): per-thread delete, tag, archive, "Clear all"; options "Thread library" section: opt-in toggle, auto-capture, max threads; "Clear all Vexel data"'
+    - key: vexel:rewrite-feedback:v1
+      purpose: >-
+        Only if you opted in (M113, default OFF): the rewrite assist's
+        accept/reject verdicts per clarity check (missing-goal,
+        missing-constraints, missing-output + accepted + a timestamp), so
+        the on-device assist stops suggesting the checks you keep
+        rejecting. FINDING CODES ONLY — never your prompt text, never any
+        suggestion content. ENCRYPTED AT REST: one AES-GCM ciphertext
+        envelope (base64 IV + ct) sealing the capped ledger; plaintext
+        codes exist only in memory and on the extension-internal rpc wire,
+        never in storage. The decryption key is a non-extractable CryptoKey
+        held in extension IndexedDB (vexel-vault-db)
+      location: chrome.storage.local (extension origin)
+      retention: Rolling window capped at the newest 200 verdicts, byte-budgeted (M3)
+      userControl: '"Clear all Vexel data"; the rewrite assist opt-out stops all writes'
     - key: vexel:ai-models:v1
       purpose: >-
         M105 on-device AI: the model manager's metadata records — one small
