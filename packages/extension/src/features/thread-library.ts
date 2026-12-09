@@ -43,6 +43,15 @@ import {
 
 export const LIBRARY_SCHEMA = 'vexel.library/v1'
 
+/**
+ * The M110 provenance marker vocabulary ("Provenance marker (`auto`/`edited`)
+ * in data"): a label is machine-generated (`auto`), written by the user
+ * (`edited`), or absent — which means the M108 capture heuristic derived it.
+ * The schema field is optional so M108-era payloads stay valid (additive,
+ * fail-closed).
+ */
+export type LabelProvenance = 'auto' | 'edited'
+
 export interface LibraryThreadV1 {
   id: string
   title: string
@@ -62,6 +71,18 @@ export interface LibraryThreadV1 {
   turnCount: number
   /** Serialized turn bytes at capture (the size-cap input). */
   sizeBytes: number
+  /**
+   * M110 provenance of `title`. Undefined = derived at capture (the M108
+   * heuristic); `auto` = machine-generated (refreshable); `edited` = the
+   * user wrote it and NO auto label may ever overwrite it.
+   */
+  titleProvenance?: LabelProvenance
+  /** M110 machine/user one-paragraph summary (null = none yet). */
+  summary?: string | null
+  summaryProvenance?: LabelProvenance | null
+  /** M110 machine-generated tags — separate from the user's own `tags`. */
+  autoTags?: string[]
+  tagsProvenance?: LabelProvenance | null
 }
 
 /** Defaults for the caps (settings.library.maxEntries overrides at runtime). */
@@ -71,6 +92,8 @@ export const LIBRARY_TAG_LENGTH_MAX = 24
 export const LIBRARY_COLLECTION_LENGTH_MAX = 40
 export const LIBRARY_TITLE_LENGTH_MAX = 80
 export const LIBRARY_TURNS_MAX = 1000
+/** M110: the summary line's clamp (generated and user-edited alike). */
+export const LIBRARY_SUMMARY_LENGTH_MAX = 280
 
 // ---------------------------------------------------------------------------
 // Content hash + title
@@ -297,7 +320,31 @@ export function planRenameThread(
 ): LibraryThreadV1[] {
   const clipped = clipTitle(title)
   if (clipped === '') return [...threads]
-  return updateOne(threads, id, now, (t) => ({ ...t, title: clipped }))
+  // M110: a user rename marks the title `edited` — the auto label layer
+  // must never overwrite it ("Never overwrites user edits.").
+  return updateOne(threads, id, now, (t) => ({ ...t, title: clipped, titleProvenance: 'edited' }))
+}
+
+/**
+ * M110: the user's summary edit — clamped to LIBRARY_SUMMARY_LENGTH_MAX
+ * and marked `edited` so the auto label layer refuses to overwrite it.
+ * An empty string clears the summary (a deletion, provenance resets).
+ */
+export function planSetSummary(
+  threads: readonly LibraryThreadV1[],
+  id: string,
+  summary: string,
+  now: number = Date.now()
+): LibraryThreadV1[] {
+  const clipped = summary.replace(/\s+/g, ' ').trim()
+  return updateOne(threads, id, now, (t) => {
+    if (clipped === '') return { ...t, summary: null, summaryProvenance: null }
+    const bounded =
+      clipped.length <= LIBRARY_SUMMARY_LENGTH_MAX
+        ? clipped
+        : clipped.slice(0, LIBRARY_SUMMARY_LENGTH_MAX - 1).trimEnd() + '…'
+    return { ...t, summary: bounded, summaryProvenance: 'edited' }
+  })
 }
 
 export function planDeleteThread(
@@ -360,7 +407,10 @@ export function queryLibrary(
   let pool = [...threads]
   if (view === 'pinned') pool = pool.filter((t) => t.pinned)
   else if (view === 'archived') pool = pool.filter((t) => t.archived)
-  if (q.tag) pool = pool.filter((t) => t.tags.includes(q.tag!))
+  if (q.tag) {
+    // M110: the tag filter matches the user's tags AND the auto tags.
+    pool = pool.filter((t) => t.tags.includes(q.tag!) || (t.autoTags?.includes(q.tag!) ?? false))
+  }
   if (view === 'collection' && q.collection) {
     pool = pool.filter((t) => t.collection === q.collection)
   }
@@ -369,6 +419,9 @@ export function queryLibrary(
     pool = pool.filter((t) => {
       if (t.title.toLowerCase().includes(needle)) return true
       if (t.tags.some((tag) => tag.includes(needle))) return true
+      // M110: the summary and the auto tags are searchable too.
+      if ((t.summary ?? '').toLowerCase().includes(needle)) return true
+      if (t.autoTags?.some((tag) => tag.includes(needle))) return true
       return t.turns.some(
         (turn) =>
           (turn.prompt ?? '').toLowerCase().includes(needle) ||
@@ -457,7 +510,40 @@ function isLibraryThread(value: unknown): value is LibraryThreadV1 {
   if (typeof value.contentHash !== 'string') return false
   if (typeof value.turnCount !== 'number') return false
   if (typeof value.sizeBytes !== 'number') return false
+  // M110 provenance fields — optional, but present values are validated
+  // (fail-closed: a corrupt marker refuses the payload like any other).
+  if (
+    value.titleProvenance !== undefined &&
+    value.titleProvenance !== 'auto' &&
+    value.titleProvenance !== 'edited'
+  ) {
+    return false
+  }
+  if (value.summary !== undefined && value.summary !== null && typeof value.summary !== 'string') {
+    return false
+  }
+  if (
+    value.summaryProvenance !== undefined &&
+    value.summaryProvenance !== null &&
+    value.summaryProvenance !== 'auto' &&
+    value.summaryProvenance !== 'edited'
+  ) {
+    return false
+  }
+  if (value.autoTags !== undefined && !isStringArray(value.autoTags)) return false
+  if (
+    value.tagsProvenance !== undefined &&
+    value.tagsProvenance !== null &&
+    value.tagsProvenance !== 'auto' &&
+    value.tagsProvenance !== 'edited'
+  ) {
+    return false
+  }
   return true
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((entry) => typeof entry === 'string')
 }
 
 export type LibraryParseResult =
@@ -538,6 +624,12 @@ export interface LibraryThreadSummary {
   archived: boolean
   turnCount: number
   sizeBytes: number
+  /** M110 provenance/label fields — optional on the wire (M108 clients). */
+  titleProvenance?: LabelProvenance
+  summary?: string | null
+  summaryProvenance?: LabelProvenance | null
+  autoTags?: string[]
+  tagsProvenance?: LabelProvenance | null
 }
 
 /** The list-route shape: everything except the turn bodies. */
@@ -555,5 +647,12 @@ export function threadSummary(thread: LibraryThreadV1): LibraryThreadSummary {
     archived: thread.archived,
     turnCount: thread.turnCount,
     sizeBytes: thread.sizeBytes,
+    ...(thread.titleProvenance !== undefined ? { titleProvenance: thread.titleProvenance } : {}),
+    ...(thread.summary !== undefined ? { summary: thread.summary } : {}),
+    ...(thread.summaryProvenance !== undefined
+      ? { summaryProvenance: thread.summaryProvenance }
+      : {}),
+    ...(thread.autoTags !== undefined ? { autoTags: thread.autoTags } : {}),
+    ...(thread.tagsProvenance !== undefined ? { tagsProvenance: thread.tagsProvenance } : {}),
   }
 }
