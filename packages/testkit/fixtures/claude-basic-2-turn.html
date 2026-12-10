@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <body>
+    <main class="conversation-container">
+      <div data-testid="user-message">
+        <div class="font-user-message">How do I write quicksort in Python?</div>
+      </div>
+      <div data-testid="assistant-message">
+        <div class="font-claude-message">
+          <p>Here is a quicksort implementation.</p>
+        </div>
+        <div data-testid="message-actions">
+          <button data-testid="copy-action"></button>
+        </div>
+      </div>
+      <div data-testid="user-message">
+        <div class="font-user-message">Make it iterative.</div>
+      </div>
+      <div data-testid="assistant-message">
+        <div class="font-claude-message">
+          <p>The iterative version keeps an explicit stack.</p>
+        </div>
+        <div data-testid="message-actions">
+          <button data-testid="copy-action"></button>
+        </div>
+      </div>
+      <form>
+        <div
+          class="ProseMirror"
+          contenteditable="true"
+          role="textbox"
+          aria-label="How can I help you today?"
+        ></div>
+        <button data-testid="send-button"></button>
+      </form>
+    </main>
+  </body>
+</html>
