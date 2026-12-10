@@ -37,6 +37,10 @@ export default defineConfig({
             // M21 (milestones/M21.md): the extension-origin filesystem host
             // (offscreen ops + visible pick window owning the handle).
             'fs-host': resolve(import.meta.dirname, 'src/fs-host/main.ts'),
+            // M170 (milestones/M170.md): the DevTools page (creates the
+            // panel) and the panel UI page (the capture report surface).
+            devtools: resolve(import.meta.dirname, 'src/devtools/main.ts'),
+            'devtools-panel': resolve(import.meta.dirname, 'src/devtools/panel.ts'),
           },
       output: {
         entryFileNames: '[name].js',
