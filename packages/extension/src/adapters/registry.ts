@@ -1,0 +1,88 @@
+/**
+ * M156/M157 (milestones/M156.md, milestones/M157.md) — the multi-adapter
+ * registry.
+ *
+ *   M156 scope: "Adapter implementation with ResponseModel." for the
+ *   gemini web app; M157 the same for chatgpt.com. The M11 loader gate
+ *   ("AI-Mode-only activation") widens to the adapter host table in the
+ *   same PR — feature enablement follows the ACTIVE adapter's detect()
+ *   through the M6 `when` predicates (`ctx.adapter?.detect() ?? true`),
+ *   so a correctly registered adapter turns paste / palette / repair /
+ *   export on where the site supports them and nothing else changes.
+ *
+ * Design:
+ * - ONE host→adapter table (`detectAdapterFromUrl`) is the canonical
+ *   dispatch rule; `createAdapterForPage` constructs the adapter for the
+ *   current page. boot.ts consumes the factory; the content loader keeps
+ *   its own URL-gate copy of the host table (a classic script cannot
+ *   import) and the loader-activation suite pins BOTH implementations
+ *   against the same cases so drift fails a test.
+ * - `google-ai-mode` keeps the M7 default position: an unknown host
+ *   returns null (dormant — the loader never boots there), and boot.ts
+ *   falls back to the google-ai-mode adapter only in the degenerate
+ *   no-window environment where the gate could not have fired anyway.
+ * - Host rules are exact-host matches (no substring lookalikes):
+ *   `gemini.google.com` owns the whole app host, `chatgpt.com` (plus the
+ *   legacy `chat.openai.com` redirect host) owns ChatGPT, AI Mode stays
+ *   the `google.com` `/search` URL vocabulary (`udm=50` / `atvm=1`).
+ */
+import { createChatGptAdapter } from './chatgpt/index.ts'
+import { createGeminiAdapter, detectGeminiFromUrl } from './gemini/index.ts'
+import { createGoogleAiModeAdapter } from './google-ai-mode/index.ts'
+import type { TurnStateDecisionLog } from './types.ts'
+import type { AdapterId, SiteAdapter } from './types.ts'
+
+export interface AdapterFactoryOptions {
+  doc?: Document
+  /** The page URL (defaults to the current location; tests inject one). */
+  href?: string
+  now?: () => number
+  quiesceMs?: number
+  logger?: TurnStateDecisionLog
+}
+
+type AdapterFactory = (opts?: AdapterFactoryOptions) => SiteAdapter
+
+/**
+ * The registry: one entry per bootstrapped adapter (M156 gemini, M157
+ * chatgpt, and the M7 google-ai-mode default).
+ */
+const REGISTRY: Readonly<Record<AdapterId, AdapterFactory>> = {
+  gemini: (opts) => createGeminiAdapter(opts),
+  chatgpt: (opts) => createChatGptAdapter(opts),
+  'google-ai-mode': (opts) => createGoogleAiModeAdapter(opts),
+}
+
+/** The host→adapter dispatch rule (canonical; the loader mirrors it). */
+export function detectAdapterFromUrl(href?: string): AdapterId | null {
+  try {
+    const raw = href ?? (typeof window !== 'undefined' ? (window.location?.href ?? '') : '')
+    if (!raw) return null
+    const url = new URL(raw)
+    if (detectGeminiFromUrl(url.href)) return 'gemini'
+    if (url.hostname === 'chatgpt.com' || url.hostname === 'chat.openai.com') return 'chatgpt'
+    if (
+      (url.hostname === 'www.google.com' || url.hostname.endsWith('.google.com')) &&
+      url.pathname.startsWith('/search') &&
+      (url.searchParams.get('udm') === '50' || url.searchParams.get('atvm') === '1')
+    ) {
+      return 'google-ai-mode'
+    }
+    return null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Construct the adapter for the given page (`opts.href` wins, otherwise
+ * the current location). Returns null for pages outside the host table —
+ * callers stay dormant there instead of guessing a site adapter.
+ */
+export function createAdapterForPage(opts?: AdapterFactoryOptions): SiteAdapter | null {
+  const id = detectAdapterFromUrl(
+    opts?.href ?? (typeof window !== 'undefined' ? (window.location?.href ?? '') : '')
+  )
+  if (!id) return null
+  return REGISTRY[id](opts)
+}
