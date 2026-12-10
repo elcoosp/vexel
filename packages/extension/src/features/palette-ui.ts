@@ -70,11 +70,11 @@ export function formatChars(len: number): string {
 }
 
 export const DOCK_CSS = [
-  ':host { all: initial; display: inline-flex; align-items: center; vertical-align: middle; margin-left: 6px; color-scheme: light; }',
+  ':host { all: initial; display: inline-flex; align-items: center; vertical-align: middle; margin-inline-start: 6px; color-scheme: light; }',
   // M30: the dock chrome is the vx-button primitive; the surface keeps the
   // active-state accent (part override) and the kbd-key hints.
   `vx-button.dock-btn.active::part(button) { background: ${UI_COLORS.primarySoft}; border-color: ${UI_COLORS.primaryBorderStrong}; color: ${UI_COLORS.primaryText}; }`,
-  '.dock-keys { display: inline-flex; align-items: center; gap: 3px; margin-left: 2px; }',
+  '.dock-keys { display: inline-flex; align-items: center; gap: 3px; margin-inline-start: 2px; }',
   `.dock-keys kbd { font-family: ${UI_FONT_MONO}; font-size: 10px; font-weight: 600; line-height: 1; background: ${UI_COLORS.surfaceSolid}; border: 1px solid ${UI_COLORS.border}; border-bottom-width: 1.5px; padding: 2px 4px; border-radius: 5px; color: ${UI_COLORS.textMuted}; transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease; }`,
   `vx-button.dock-btn:hover .dock-keys kbd, vx-button.dock-btn.active .dock-keys kbd { border-color: ${UI_COLORS.primaryBorder}; color: ${UI_COLORS.primary}; }`,
   `.dock-keys kbd.lit { background: ${UI_COLORS.primary}; color: #ffffff !important; border-color: ${UI_COLORS.primary} !important; }`,
@@ -115,18 +115,18 @@ export const POPOVER_CSS = [
   `.item.active .item-title { color: ${UI_COLORS.primaryText}; }`,
   // M36: fuzzy match highlight spans inside the row title.
   `.item-title .fuzzy-hl { color: ${UI_COLORS.primaryText}; background: ${UI_COLORS.primarySoft}; border-radius: 2px; }`,
-  `.item-sub { font-size: 12px; color: ${UI_COLORS.textMuted}; line-height: 1.4; padding-left: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }`,
+  `.item-sub { font-size: 12px; color: ${UI_COLORS.textMuted}; line-height: 1.4; padding-inline-start: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }`,
   `.badge { display: inline-flex; align-items: center; font-family: ${UI_FONT_MONO}; font-size: 10.5px; font-weight: 500; color: ${UI_COLORS.textMuted}; background: rgba(60, 64, 67, 0.055); border: 1px solid rgba(60, 64, 67, 0.08); padding: 1px 7px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }`,
   `.item.active .badge { background: ${UI_COLORS.primarySoft}; color: ${UI_COLORS.primaryText}; }`,
-  `.badge.dir { margin-left: auto; font-family: inherit; font-weight: 500; color: ${UI_COLORS.primaryText}; background: ${UI_COLORS.primarySoft}; }`,
-  `.pack-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-family: ${UI_FONT_MONO}; font-size: 10.5px; font-weight: 600; line-height: 1; color: ${UI_COLORS.primaryText}; background: ${UI_COLORS.primarySoft}; border: 1px solid #d2e3fc; padding: 3px 8px; border-radius: 6px; cursor: pointer; opacity: 0; transition: opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease; flex-shrink: 0; appearance: none; -webkit-appearance: none; }`,
+  `.badge.dir { margin-inline-start: auto; font-family: inherit; font-weight: 500; color: ${UI_COLORS.primaryText}; background: ${UI_COLORS.primarySoft}; }`,
+  `.pack-btn { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 4px; font-family: ${UI_FONT_MONO}; font-size: 10.5px; font-weight: 600; line-height: 1; color: ${UI_COLORS.primaryText}; background: ${UI_COLORS.primarySoft}; border: 1px solid #d2e3fc; padding: 3px 8px; border-radius: 6px; cursor: pointer; opacity: 0; transition: opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease; flex-shrink: 0; appearance: none; -webkit-appearance: none; }`,
   '.item:hover .pack-btn, .item.active .pack-btn { opacity: 1; }',
   '.pack-btn:hover { background: #d2e3fc; color: #174ea6; }',
-  `.install-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1; color: #ffffff; background: ${UI_COLORS.primary}; border: none; padding: 5px 11px; border-radius: 7px; cursor: pointer; flex-shrink: 0; transition: background-color 0.14s ease; }`,
+  `.install-btn { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1; color: #ffffff; background: ${UI_COLORS.primary}; border: none; padding: 5px 11px; border-radius: 7px; cursor: pointer; flex-shrink: 0; transition: background-color 0.14s ease; }`,
   `.install-btn:hover { background: ${UI_COLORS.primaryHover}; color: #ffffff; }`,
   '.install-btn svg { stroke: #ffffff; flex-shrink: 0; }',
-  `.installing-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1; color: ${UI_COLORS.primaryText}; background: ${UI_COLORS.primarySoft}; border: 1px solid #d2e3fc; padding: 4px 10px; border-radius: 7px; flex-shrink: 0; }`,
-  '.del-btn { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 22px; height: 22px; padding: 0; border-radius: 6px; border: 1px solid transparent; background: transparent; color: #9aa0a6; font-size: 10px; font-weight: 600; line-height: 1; cursor: pointer; opacity: 0; transition: opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease; flex-shrink: 0; }',
+  `.installing-btn { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1; color: ${UI_COLORS.primaryText}; background: ${UI_COLORS.primarySoft}; border: 1px solid #d2e3fc; padding: 4px 10px; border-radius: 7px; flex-shrink: 0; }`,
+  '.del-btn { margin-inline-start: auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 22px; height: 22px; padding: 0; border-radius: 6px; border: 1px solid transparent; background: transparent; color: #9aa0a6; font-size: 10px; font-weight: 600; line-height: 1; cursor: pointer; opacity: 0; transition: opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease; flex-shrink: 0; }',
   '.item:hover .del-btn, .item.active .del-btn, .del-btn.confirm, .del-btn.removing { opacity: 1; }',
   `.del-btn:hover { background: rgba(197, 34, 31, 0.08); color: ${UI_COLORS.danger}; }`,
   `.del-btn.confirm { width: auto; padding: 0 7px; background: ${UI_COLORS.dangerSoft}; color: ${UI_COLORS.danger}; border-color: rgba(197, 34, 31, 0.24); }`,
@@ -150,5 +150,5 @@ export const POPOVER_CSS = [
   `.preview-title { font-family: ${UI_FONT_MONO}; font-size: 11px; font-weight: 600; color: ${UI_COLORS.textMuted}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }`,
   `.preview-meta { font-size: 10.5px; color: ${UI_COLORS.textSubtle}; flex-shrink: 0; }`,
   `.preview-lines { margin: 0; font-family: ${UI_FONT_MONO}; font-size: 10.5px; line-height: 1.5; color: ${UI_COLORS.textMuted}; white-space: pre; overflow: hidden; max-height: 72px; }`,
-  `.check-badge { margin-left: 0; }`,
+  `.check-badge { margin-inline-start: 0; }`,
 ].join('\n')
