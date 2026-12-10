@@ -703,6 +703,7 @@ const handlers: RpcHandlerMap = {
     turns,
     sourceUrl,
     modelLabel,
+    siteId,
   }: CatalogRequest<'library.capture'>) => {
     const limits = await libraryLimits()
     if (!limits.enabled)
@@ -717,6 +718,10 @@ const handlers: RpcHandlerMap = {
         sourceUrl: sourceUrl ?? null,
         modelLabel: modelLabel ?? null,
         capturedAt: Date.now(),
+        // M161: the capturing page's adapter id (the panel derives it from
+        // the active adapter — the site knowledge never leaves the wire
+        // shape; null = an unknown origin).
+        siteId: siteId ?? null,
       },
       { now: Date.now() }
     )
@@ -738,6 +743,7 @@ const handlers: RpcHandlerMap = {
     tag,
     collection,
     view,
+    siteId,
     limit,
   }: CatalogRequest<'library.query'>) => {
     const limits = await libraryLimits()
@@ -745,7 +751,8 @@ const handlers: RpcHandlerMap = {
       throw new RpcHandlerError('DENIED', 'The thread library is opt-in and disabled')
     const threads = await unsealLibrary(getVexelStores().library.threads)
     if (threads === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Library store unavailable')
-    const ranked = queryLibrary(threads, { query, tag, collection, view })
+    // M161: the site dimension rides the query (undefined = all sites).
+    const ranked = queryLibrary(threads, { query, tag, collection, view, siteId })
     return { threads: ranked.slice(0, limit ?? 200).map(threadSummary) }
   },
   'library.thread': async ({ id }: CatalogRequest<'library.thread'>) => {
@@ -1100,6 +1107,7 @@ const handlers: RpcHandlerMap = {
     hasCode,
     capturedFrom,
     capturedTo,
+    siteId,
     semantic,
     limit,
   }: CatalogRequest<'library.search'>) => {
@@ -1132,7 +1140,8 @@ const handlers: RpcHandlerMap = {
     }
 
     const res = searchLibrary(threads, index, query, {
-      filters: { view, tag, collection, codeLanguage, hasCode, capturedFrom, capturedTo },
+      // M161: the site dimension rides the filter set.
+      filters: { view, tag, collection, codeLanguage, hasCode, capturedFrom, capturedTo, siteId },
       semantic: semanticVectors,
       semanticQuery,
       limit: limit ?? 50,
