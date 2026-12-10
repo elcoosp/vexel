@@ -227,3 +227,36 @@ onto one `AdapterHealthReport` with the M7 bands: score ≥ 0.9 `healthy`,
   pure permission ledger (site-access schema, grant/revoke plans).
 - `packages/extension/src/adapters/site-access.ts` — the M160 permission
   flow over injected chrome ports (request/revoke/gate).
+
+## Drift defense — signed selector hot-patches (M188)
+
+When the canary catches a drifted anchor, the maintainer publishes a
+SIGNED, data-only patch envelope (revision, provenance, expiry, selector
+strings bound to the adapter's slot vocabulary) instead of waiting for a
+store release (ADR 0057). The channel is strictly opt-in
+(`driftPatch.enabled`, default off — the opt-in IS the kill switch); the
+background is the only fetcher, Ed25519 verification runs against one
+pinned public key, and every decision (signature, revision
+monotonicity, expiry, slot vocabulary, declarative selector grammar)
+lives in the one `planDriftPatchApply` table in `@vexel/core`. Every
+rejection — and every rollback — leaves the bundled anchor table
+resolving; a patch applies ON TOP of the bundled table at adapter
+creation (`resolveAiModeAnchors`), never replacing it.
+
+- `packages/core/src/drift-patch.ts` — the schema, canonical bytes, the
+  fail-closed envelope parser, the decision table and the ≤ 6 h bounded
+  poll plan.
+- `packages/extension/src/adapters/drift-patch-config.ts` — the pinned
+  key id + public key.
+- `packages/extension/src/adapters/drift-updates.ts` — the channel
+  manager over ports (gate, fetch, verify, the `vexel:drift-patch:v1`
+  store, the adapter seam) and the WebCrypto verify port.
+- `packages/extension/src/adapters/google-ai-mode/selectors.ts` —
+  `resolveAiModeAnchors` / `setCurrentAiModeAnchorOverrides` (the seam;
+  the bundled table stays the source of truth).
+- `packages/extension/src/background/drift-net.ts` — the background
+  singleton + the `driftPatch.status/sync/rollback` wire.
+- `packages/extension/src/adapters/drift-surface.ts` — the options-page
+  dashboard (state, Check now, Roll back).
+- `scripts/sign-drift-patch.ts` — the maintainer tool: `--generate`
+  (rotation), `--sign`, `--verify`.
