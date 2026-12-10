@@ -1,14 +1,16 @@
 /**
- * M156/M157 (milestones/M156.md, milestones/M157.md) — the multi-adapter
- * registry.
+ * M156/M157/M158/M159 (milestones/M156.md, M157.md, M158.md, M159.md) —
+ * the multi-adapter registry.
  *
  *   M156 scope: "Adapter implementation with ResponseModel." for the
- *   gemini web app; M157 the same for chatgpt.com. The M11 loader gate
- *   ("AI-Mode-only activation") widens to the adapter host table in the
- *   same PR — feature enablement follows the ACTIVE adapter's detect()
- *   through the M6 `when` predicates (`ctx.adapter?.detect() ?? true`),
- *   so a correctly registered adapter turns paste / palette / repair /
- *   export on where the site supports them and nothing else changes.
+ *   gemini web app; M157 the same for chatgpt.com; M158 the same for
+ *   claude.ai; M159 the same for perplexity.ai with the citation
+ *   emphasis. The M11 loader gate ("AI-Mode-only activation") widens to
+ *   the adapter host table in the same PR — feature enablement follows
+ *   the ACTIVE adapter's detect() through the M6 `when` predicates
+ *   (`ctx.adapter?.detect() ?? true`), so a correctly registered adapter
+ *   turns paste / palette / repair / export on where the site supports
+ *   them and nothing else changes.
  *
  * Design:
  * - ONE host→adapter table (`detectAdapterFromUrl`) is the canonical
@@ -23,8 +25,20 @@
  *   no-window environment where the gate could not have fired anyway.
  * - Host rules are exact-host matches (no substring lookalikes):
  *   `gemini.google.com` owns the whole app host, `chatgpt.com` (plus the
- *   legacy `chat.openai.com` redirect host) owns ChatGPT, AI Mode stays
- *   the `google.com` `/search` URL vocabulary (`udm=50` / `atvm=1`).
+ *   legacy `chat.openai.com` redirect host) owns ChatGPT, `claude.ai`
+ *   owns Claude, `perplexity.ai` owns Perplexity, and AI Mode stays the
+ *   `google.com` `/search` URL vocabulary (`udm=50` / `atvm=1`).
+ * - M158/M159 (milestones/M158.md, M159.md) — the payload budget note:
+ *   boot.js sat at 59.37 kB gz of the plan-pinned 60 kB M11 budget
+ *   ("Initial ≤ 60 kB gz", "AI-Mode only" payload) after M157 — every
+ *   statically-registered adapter taxes every AI-Mode page with dead
+ *   weight. The NEW adapters therefore ride the M11 lazy-chunk pattern
+ *   (the same `import()` edges the feature registry uses): their modules
+ *   load on their OWN hosts only, and `createAdapterForPage` answers
+ *   `SiteAdapter | Promise<SiteAdapter>` so callers `await` a uniform
+ *   value (awaiting a sync adapter is free). gemini and chatgpt stay
+ *   bundled from M156/M157; converting them to chunks is a follow-up if
+ *   the headroom is ever needed again.
  */
 import { createChatGptAdapter } from './chatgpt/index.ts'
 import { createGeminiAdapter, detectGeminiFromUrl } from './gemini/index.ts'
@@ -41,15 +55,30 @@ export interface AdapterFactoryOptions {
   logger?: TurnStateDecisionLog
 }
 
-type AdapterFactory = (opts?: AdapterFactoryOptions) => SiteAdapter
+/**
+ * M158/M159 — a factory may construct synchronously (the bundled M156/M157
+ * adapters and the M7 default) or load its module on demand (the M11
+ * lazy-chunk adapters); `await` normalizes both for the callers.
+ */
+type AdapterFactory = (opts?: AdapterFactoryOptions) => SiteAdapter | Promise<SiteAdapter>
 
 /**
  * The registry: one entry per bootstrapped adapter (M156 gemini, M157
- * chatgpt, and the M7 google-ai-mode default).
+ * chatgpt, M158 claude, M159 perplexity, and the M7 google-ai-mode
+ * default). claude and perplexity resolve through `import()` so their
+ * modules ride the M11 lazy-chunk pattern (see the budget note above).
  */
 const REGISTRY: Readonly<Record<AdapterId, AdapterFactory>> = {
   gemini: (opts) => createGeminiAdapter(opts),
   chatgpt: (opts) => createChatGptAdapter(opts),
+  claude: async (opts) => {
+    const { createClaudeAdapter } = await import('./claude/index.ts')
+    return createClaudeAdapter(opts)
+  },
+  perplexity: async (opts) => {
+    const { createPerplexityAdapter } = await import('./perplexity/index.ts')
+    return createPerplexityAdapter(opts)
+  },
   'google-ai-mode': (opts) => createGoogleAiModeAdapter(opts),
 }
 
@@ -61,6 +90,8 @@ export function detectAdapterFromUrl(href?: string): AdapterId | null {
     const url = new URL(raw)
     if (detectGeminiFromUrl(url.href)) return 'gemini'
     if (url.hostname === 'chatgpt.com' || url.hostname === 'chat.openai.com') return 'chatgpt'
+    if (url.hostname === 'claude.ai') return 'claude'
+    if (url.hostname === 'perplexity.ai') return 'perplexity'
     if (
       (url.hostname === 'www.google.com' || url.hostname.endsWith('.google.com')) &&
       url.pathname.startsWith('/search') &&
@@ -77,9 +108,13 @@ export function detectAdapterFromUrl(href?: string): AdapterId | null {
 /**
  * Construct the adapter for the given page (`opts.href` wins, otherwise
  * the current location). Returns null for pages outside the host table —
- * callers stay dormant there instead of guessing a site adapter.
+ * callers stay dormant there instead of guessing a site adapter. The
+ * lazy-chunk adapters (claude, perplexity — M158/M159) resolve through a
+ * promise; `await` the result (awaiting a sync adapter is free).
  */
-export function createAdapterForPage(opts?: AdapterFactoryOptions): SiteAdapter | null {
+export function createAdapterForPage(
+  opts?: AdapterFactoryOptions
+): Promise<SiteAdapter> | SiteAdapter | null {
   const id = detectAdapterFromUrl(
     opts?.href ?? (typeof window !== 'undefined' ? (window.location?.href ?? '') : '')
   )
