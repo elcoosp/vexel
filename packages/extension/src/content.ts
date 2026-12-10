@@ -48,14 +48,15 @@ export function shouldBootAiMode(href: string): boolean {
 }
 
 /**
- * M156/M157 (milestones/M156.md, milestones/M157.md) — the multi-site
- * activation gate: the M11 AI-Mode rule plus the registry's adapter hosts
- * (gemini.google.com, chatgpt.com). This is the loader's OWN copy of the
- * host table (a classic script cannot import the registry — the same
- * documented duplication contract as the AI-Mode rule above); the
- * loader-activation suite pins BOTH implementations against the same
- * cases so drift between the loader gate and `detectAdapterFromUrl`
- * fails a test. Exact-host matches only — no substring lookalikes.
+ * M156/M157/M158/M159 (milestones/M156.md, M157.md, M158.md, M159.md) —
+ * the multi-site activation gate: the M11 AI-Mode rule plus the
+ * registry's adapter hosts (gemini.google.com, chatgpt.com, claude.ai,
+ * perplexity.ai). This is the loader's OWN copy of the host table (a
+ * classic script cannot import the registry — the same documented
+ * duplication contract as the AI-Mode rule above); the loader-activation
+ * suite pins BOTH implementations against the same cases so drift between
+ * the loader gate and `detectAdapterFromUrl` fails a test. Exact-host
+ * matches only — no substring lookalikes.
  */
 export function shouldBootForSite(href: string): boolean {
   try {
@@ -63,6 +64,8 @@ export function shouldBootForSite(href: string): boolean {
     const url = new URL(href)
     if (url.hostname === 'gemini.google.com') return true
     if (url.hostname === 'chatgpt.com' || url.hostname === 'chat.openai.com') return true
+    if (url.hostname === 'claude.ai') return true
+    if (url.hostname === 'perplexity.ai') return true
     return shouldBootAiMode(href)
   } catch {
     return false
