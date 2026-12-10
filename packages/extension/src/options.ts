@@ -15,6 +15,8 @@ import { forgetEverything, KNOWN_IDB_DATABASES } from './privacy/forget'
 import { closeVaultDocument } from './privacy/vault-client'
 import { loadBridgeAuth, signedBridgeHeaders } from './bridge/auth'
 import { mountDoctor } from './doctor/surface'
+import { mountSiteAccess } from './adapters/site-access-surface'
+import { renderCapabilityMatrix } from './adapters/capability-matrix-surface'
 import { openAiManagerPanel } from './features/ai-manager-panel'
 import { openEmbeddingsManagerPanel } from './features/embeddings-manager-panel'
 import { openCrashViewer } from './features/error-viewer-panel'
@@ -897,6 +899,53 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('#error-viewer')?.addEventListener('click', () => {
     openCrashViewer()
   })
+
+  // M160 (milestones/M160.md): the site-access section — the per-origin
+  // opt-in + permission prompts for new origins ("User-facing opt-in per
+  // site and permission prompts for new origins."). The surface guards the
+  // chrome context (a non-extension environment renders nothing useful,
+  // but the mount itself never throws).
+  document
+    .querySelector('#site-access-title')
+    ?.replaceChildren(document.createTextNode(t`Site access`))
+  document
+    .querySelector('#site-access-sub')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time.`
+      )
+    )
+  try {
+    const siteAccessBody = document.querySelector('#site-access-body')
+    if (siteAccessBody) {
+      mountSiteAccess(siteAccessBody as HTMLElement)
+    }
+  } catch (error) {
+    // The chrome extension context is unavailable (tests, a bare page):
+    // the section renders its static text only.
+    void error
+  }
+
+  // M161 (milestones/M161.md): the capability matrix section — generated
+  // from the registered adapters ("Capability matrix UI in options." /
+  // "Matrix accurate (generated from adapters).").
+  document
+    .querySelector('#capability-matrix-title')
+    ?.replaceChildren(document.createTextNode(t`Site capability matrix`))
+  document
+    .querySelector('#capability-matrix-sub')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`What each supported site enables, generated from the registered adapters.`
+      )
+    )
+  const matrixBody = document.querySelector('#capability-matrix-body')
+  if (matrixBody) {
+    void renderCapabilityMatrix(matrixBody as HTMLElement).catch(() => {
+      // A lazy-chunk fetch failure (extension reload race) leaves the
+      // static text; a reload re-renders.
+    })
+  }
 
   // M63: the profiles + per-site overrides section (localized like the rest).
   document
