@@ -56,7 +56,7 @@ const ONBOARDING_CSS = [
   '.brand-logo { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; flex-shrink: 0; box-shadow: 0 2px 8px rgba(26, 115, 232, 0.25); }',
   '.body { padding: 20px 24px 22px 24px; }',
   '.step-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #e8f0fe; color: #1967d2; font-size: 11px; font-weight: 600; margin-bottom: 10px; }',
-  '.verify-badge { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #f1f3f4; color: #80868b; }',
+  '.verify-badge { display: inline-flex; align-items: center; gap: 5px; margin-inline-start: auto; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #f1f3f4; color: #80868b; }',
   '.verify-badge[data-verified="true"] { background: #e6f4ea; color: #137333; }',
   '.title { margin: 0 0 8px 0; font-size: 20px; font-weight: 600; color: #1f1f1f; letter-spacing: -0.02em; line-height: 1.25; }',
   '.desc { margin: 0 0 18px 0; font-size: 13.5px; color: #5f6368; line-height: 1.5; }',
