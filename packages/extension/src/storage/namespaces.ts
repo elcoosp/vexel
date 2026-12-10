@@ -74,6 +74,10 @@ export const STORAGE_KEYS = {
   // a timestamp), never prompt text: the ledger tunes which clarity checks
   // stay suggested.
   rewriteFeedback: 'vexel:rewrite-feedback:v1',
+  // M188: the applied drift hot-patch record (revision + overrides + the
+  // verify verdict) — maintainer-signed config data, not user content, so
+  // it rides a plain versioned envelope like the M105 model records.
+  driftPatch: 'vexel:drift-patch:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
