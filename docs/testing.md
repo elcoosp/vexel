@@ -145,3 +145,31 @@ the final DOM state so a slow CI worker cannot flake a mid-stream check).
   property in `code-repair-invariants.test.ts` (Invariant 3) hit one
   random-seed failure under coverage instrumentation during M25 bring-up
   (passes 3/3 uninstrumented); if it recurs, pin the seed and quarantine.
+
+## Chaos harness (M187)
+
+`packages/testkit/src/chaos/` implements the plan's chaos layer over the
+committed fixture corpus: a seeded DOM mutator (drop/rename adapter
+anchors, remove/reorder/duplicate nodes, truncate text mid-stream, inject
+junk look-alikes — every handle derived from the adapter's own anchor
+table via `anchors.ts`), fault injectors (event delay/duplication,
+companion kill/restart driven through the M186 reconnect controller), and
+six invariant assertions (`no-crash`, `no-data-loss`,
+`no-duplicate-turns`, `health-honest`, `repair-typed`,
+`degradation-typed`) checked over the real consumers — adapter, response
+model, turn index, repair stages, export builder with its fail-closed
+JSON re-import.
+
+- `pnpm test:unit` runs the full 1,000-run acceptance budget on every
+  pass (~0.5 s, seed 187001) plus the harness self-tests (determinism,
+  artifact + replay, fault injection).
+- `pnpm chaos` runs a 240-run smoke with a fixed seed; `pnpm
+  chaos:nightly` runs the 1,000-run budget on a rotating date-derived
+  seed (the nightly workflow, `.github/workflows/chaos-nightly.yml`,
+  uploads artifacts and files an issue on any finding).
+- Determinism: one child PRNG per run seeded from `(seed, run)` — the
+  same seed always replays the same ledger, so a violation artifact is a
+  regression recipe, not a flake report. Violations and crashes write
+  `seed-<n>-run-<k>.json` artifacts (mutations + faults + verdicts).
+- Budget: `packages/testkit/bench/chaos.bench.ts` pins mutator ≤ 1.5 ms
+  p95, per-run ≤ 4 ms and the 1,000-run session ≤ 8 s (measured 436 ms).
