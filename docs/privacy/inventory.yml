@@ -168,6 +168,24 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Rolling window capped at the newest 200 verdicts, byte-budgeted (M3)
       userControl: '"Clear all Vexel data"; the rewrite assist opt-out stops all writes'
+    - key: vexel:error-log:v1
+      purpose: >-
+        The M171 local error log (default ON, kill switch
+        features.errorLog): window errors and unhandled rejections, each
+        SANITIZED AT CAPTURE — absolute paths scrubbed to [path], the
+        stack capped at 10 frames, content-shaped context keys (prompt,
+        answer, code, file content) dropped entirely — then grouped by
+        signature with counters for the crash viewer. No message bodies of
+        your conversations, no file contents, no network transmission (the
+        share bundle is built locally and you submit it yourself).
+        ENCRYPTED AT REST: one AES-GCM ciphertext envelope (base64 IV + ct)
+        sealing the capped record ring; plaintext records exist only in
+        memory and on the extension-internal rpc wire. The decryption key
+        is a non-extractable CryptoKey held in extension IndexedDB
+        (vexel-vault-db)
+      location: chrome.storage.local (extension origin)
+      retention: Rolling window (30 days) capped at the newest 500 records; the viewer's Clear wipes memory and the sealed key
+      userControl: 'Options "Diagnostics" section: "Open the error log" viewer (review, build report, clear); features.errorLog kill switch stops capture; "Clear all Vexel data"'
     - key: vexel:pii-restore:v1
       purpose: >-
         Only if you opted in (M116, default OFF): the reversible-redaction
