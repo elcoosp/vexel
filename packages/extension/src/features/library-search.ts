@@ -490,6 +490,11 @@ export interface LibrarySearchFilters {
   hasCode?: boolean
   capturedFrom?: number | null
   capturedTo?: number | null
+  /**
+   * M161 — the site dimension ("Unified search/filter by site."): an
+   * exact AdapterId match; undefined = every site (the default view).
+   */
+  siteId?: string
 }
 
 export interface HybridWeights {
@@ -512,6 +517,8 @@ export interface LibrarySearchHit {
   turnCount: number
   /** The code-block languages (the language filter's dimension). */
   codeLanguages: string[]
+  /** M161 — the captured site (the badge input on the hybrid path). */
+  siteId?: string | null
   score: { fts: number; semantic: number; fused: number; ftsRank: number; semanticRank: number }
   snippet: { text: string; ranges: Array<{ start: number; end: number }> } | null
 }
@@ -542,6 +549,8 @@ function passesFilters(thread: LibraryThreadV1, filters: LibrarySearchFilters): 
   if (filters.view === 'archived' && !thread.archived) return false
   if (filters.tag && !thread.tags.includes(filters.tag)) return false
   if (filters.collection && thread.collection !== filters.collection) return false
+  // M161: the site dimension — exact AdapterId match, undefined = all.
+  if (filters.siteId !== undefined && thread.siteId !== filters.siteId) return false
   if (
     filters.capturedFrom !== null &&
     filters.capturedFrom !== undefined &&
@@ -699,6 +708,7 @@ function summaryHit(thread: LibraryThreadV1): LibrarySearchHit {
     archived: thread.archived,
     turnCount: thread.turnCount,
     codeLanguages: threadCodeLanguages(thread),
+    ...(thread.siteId !== undefined ? { siteId: thread.siteId } : {}),
     score: { fts: 0, semantic: 0, fused: 0, ftsRank: 0, semanticRank: 0 },
     snippet: null,
   }
