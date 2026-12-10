@@ -582,7 +582,7 @@ const STRUCTURED_CSS = `
 .vx-st-number, .vx-st-boolean { font-variant-numeric: tabular-nums; }
 .vx-st-string { white-space: pre-wrap; }
 .vx-st-null { opacity: 0.7; }
-.vx-st-path { margin-left: auto; flex: none; border: none; background: transparent; color: var(--vx-accent, #2563eb); cursor: pointer; font: inherit; font-size: 11px; padding: 2px 6px; border-radius: 4px; }
+.vx-st-path { margin-inline-start: auto; flex: none; border: none; background: transparent; color: var(--vx-accent, #2563eb); cursor: pointer; font: inherit; font-size: 11px; padding: 2px 6px; border-radius: 4px; }
 .vx-st-status { padding: 2px 10px; min-height: 1.1em; font-size: 12px; }
 .vx-st-math { padding: 8px 12px; overflow-x: auto; }
 .vx-st-math math { font-size: 1.2em; }
