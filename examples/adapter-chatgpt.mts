@@ -59,10 +59,12 @@ const href = 'https://chatgpt.com/c/abc123'
 console.log('registry dispatch:', detectAdapterFromUrl(href), '/', detectChatGptFromUrl(href))
 console.log('legacy host dispatch:', detectAdapterFromUrl('https://chat.openai.com/'))
 const doc = parseHTML(CHATGPT_PAGE).document
-const adapter = createAdapterForPage({ href, doc })
-console.log('constructed adapter:', adapter?.id)
+// M158/M159: await normalizes the lazy-chunk dispatch (sync adapters await free).
+const resolved = await createAdapterForPage({ href, doc })
+console.log('constructed adapter:', resolved?.id)
 
-if (!adapter) throw new Error('registry did not construct the chatgpt adapter')
+if (!resolved) throw new Error('registry did not construct the chatgpt adapter')
+const adapter = resolved
 
 // 2. Detection: URL rule first, structural probe second (fixtures carry
 //    no URL context, so the structural answer works everywhere).
