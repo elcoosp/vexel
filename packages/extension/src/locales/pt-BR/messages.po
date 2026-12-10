@@ -23,17 +23,17 @@ msgstr "(destacado — texto do índice)"
 #. placeholder {0}: fileItems(state).length
 #: src/features/palette/view.ts:315
 msgid "{0, plural, one {# item} other {# items}}"
-msgstr "{0, plural, one {# item} other {# itens}}"
+msgstr "{0, plural, one {# item} many {# itens} other {# itens}}"
 
 #. placeholder {0}: state.refs.length
 #: src/features/palette/view.ts:300
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
-msgstr "{0, plural, one {# referência — {skillTitle}} other {# referências — {skillTitle}}}"
+msgstr "{0, plural, one {# referência — {skillTitle}} many {# referências — {skillTitle}} other {# referências — {skillTitle}}}"
 
 #. placeholder {0}: parts.refCount
 #: src/features/palette/view-rows.ts:55
 msgid "{0, plural, one {# ref} other {# refs}}"
-msgstr "{0, plural, one {# ref} other {# refs}}"
+msgstr "{0, plural, one {# ref} many {# refs} other {# refs}}"
 
 #. placeholder {0}: String(entry.attachments.length)
 #: src/features/prompt-history-panel.ts:419
@@ -82,7 +82,7 @@ msgid "{0} files"
 msgstr "{0} arquivos"
 
 #. placeholder {0}: String(groups.length)
-#: src/features/error-viewer-panel.ts:255
+#: src/features/error-viewer-panel.ts:260
 msgid "{0} groups — expand a row for the sanitized sample."
 msgstr "{0} grupos — expanda uma linha para a amostra sanitizada."
 
@@ -520,7 +520,7 @@ msgstr "Crescente"
 msgid "Attach anyway"
 msgstr "Anexar mesmo assim"
 
-#: src/devtools/panel.ts:561
+#: src/devtools/panel.ts:573
 #: src/features/clipper-panel.ts:296
 msgid "Attach blocked — secrets found and the scan mode blocks them."
 msgstr "Anexo bloqueado — segredos encontrados e o modo de verificação os bloqueia."
@@ -549,7 +549,7 @@ msgstr "Anexar imagem"
 msgid "Attach redacted"
 msgstr "Anexar com censura"
 
-#: src/devtools/panel.ts:560
+#: src/devtools/panel.ts:572
 msgid "Attach refused — no user gesture."
 msgstr "Anexo recusado — sem gesto do usuário."
 
@@ -561,7 +561,7 @@ msgstr "Anexar texto"
 msgid "Attach the selected entry"
 msgstr "Anexar a entrada selecionada"
 
-#: src/devtools/panel.ts:471
+#: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
 msgid "Attach to composer"
 msgstr "Anexar ao composer"
@@ -769,7 +769,7 @@ msgstr "Orçamento"
 msgid "Budget warn threshold (%)"
 msgstr "Limite de aviso do orçamento (%)"
 
-#: src/features/error-viewer-panel.ts:171
+#: src/features/error-viewer-panel.ts:173
 msgid "Build report"
 msgstr "Gerar relatório"
 
@@ -916,8 +916,8 @@ msgstr "Limpar conversas em cache"
 msgid "Clear everything"
 msgstr "Apagar tudo"
 
-#: src/features/error-viewer-panel.ts:181
-#: src/features/error-viewer-panel.ts:283
+#: src/features/error-viewer-panel.ts:183
+#: src/features/error-viewer-panel.ts:288
 msgid "Clear log"
 msgstr "Limpar registro"
 
@@ -988,11 +988,11 @@ msgstr "Não foi possível normalizar a imagem da área de transferência"
 msgid "Clipboard unavailable — copy from the card."
 msgstr "Área de transferência indisponível — copie do cartão."
 
-#: src/devtools/panel.ts:582
+#: src/devtools/panel.ts:592
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "Área de transferência indisponível — copie do editor."
 
-#: src/features/error-viewer-panel.ts:317
+#: src/features/error-viewer-panel.ts:322
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Área de transferência indisponível — copie da pré-visualização."
 
@@ -1079,7 +1079,7 @@ msgstr "Fechar painel de fontes"
 msgid "Close text recognition"
 msgstr "Fechar o reconhecimento de texto"
 
-#: src/features/error-viewer-panel.ts:148
+#: src/features/error-viewer-panel.ts:150
 msgid "Close the error log"
 msgstr "Fechar o registro de erros"
 
@@ -1144,24 +1144,24 @@ msgstr "Recolher"
 msgid "Collapse outline"
 msgstr "Recolher estrutura"
 
-#: src/devtools/panel.ts:469
+#: src/devtools/panel.ts:473
 msgid "Collect"
 msgstr "Coletar"
 
-#: src/devtools/panel.ts:421
+#: src/devtools/panel.ts:425
 msgid "Collect console, network and performance entries from this tab, review, then attach."
 msgstr "Colete entradas de console, rede e desempenho desta aba, revise e anexe."
 
-#: src/devtools/panel.ts:466
+#: src/devtools/panel.ts:470
 msgid "Collect to preview the report here."
 msgstr "Colete para pré-visualizar o relatório aqui."
 
 #. placeholder {0}: String(collectedEntries)
-#: src/devtools/panel.ts:523
+#: src/devtools/panel.ts:536
 msgid "Collected {0} entries — review, then attach."
 msgstr "{0} entradas coletadas — revise e anexe."
 
-#: src/devtools/panel.ts:526
+#: src/devtools/panel.ts:538
 msgid "Collecting failed — the inspected page refused the collector."
 msgstr "Falha na coleta — a página inspecionada recusou o coletor."
 
@@ -1258,7 +1258,7 @@ msgstr "Conectado: {0} — você pode fechar esta janela."
 msgid "Connected: {name} (click to switch)"
 msgstr "Conectado: {name} (clique para trocar)"
 
-#: src/devtools/panel.ts:441
+#: src/devtools/panel.ts:445
 msgid "Console"
 msgstr "Console"
 
@@ -1339,7 +1339,7 @@ msgstr "Copiado com sintaxe não verificada"
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "Copiado com sintaxe não verificada (Linha {errLine})"
 
-#: src/devtools/panel.ts:473
+#: src/devtools/panel.ts:477
 #: src/features/clipper-panel.ts:207
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
@@ -1436,7 +1436,7 @@ msgstr "Copiar caminho"
 msgid "Copy prompt"
 msgstr "Copiar prompt"
 
-#: src/features/error-viewer-panel.ts:174
+#: src/features/error-viewer-panel.ts:176
 msgid "Copy report"
 msgstr "Copiar relatório"
 
@@ -1463,7 +1463,7 @@ msgstr "Criar a partir das configurações atuais"
 msgid "CSV copied"
 msgstr "CSV copiado"
 
-#: src/devtools/panel.ts:410
+#: src/devtools/panel.ts:414
 msgid "Current tab"
 msgstr "Aba atual"
 
@@ -1502,15 +1502,15 @@ msgstr "Decrescente"
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "Projetar arquitetura de sistema pragmática e escalável com trade-offs claros e fluxo de dados."
 
-#: src/devtools/panel.ts:464
+#: src/devtools/panel.ts:468
 msgid "DevTools report — edit before attaching"
 msgstr "Relatório do DevTools — edite antes de anexar"
 
-#: src/features/devtools-receiver.ts:43
+#: src/features/devtools-receiver.ts:46
 msgid "DevTools report attached to the composer."
 msgstr "Relatório do DevTools anexado ao composer."
 
-#: src/features/devtools-receiver.ts:44
+#: src/features/devtools-receiver.ts:47
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "Relatório do DevTools copiado — nenhum composer nesta aba."
 
@@ -1601,7 +1601,7 @@ msgstr "Baixar pacote de depuração do reparo (metadados + código)"
 #~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
 #~ msgstr "Baixar pacote de depuração (metadados + HTML antes/depois)"
 
-#: src/features/error-viewer-panel.ts:177
+#: src/features/error-viewer-panel.ts:179
 msgid "Download report"
 msgstr "Baixar relatório"
 
@@ -1684,20 +1684,20 @@ msgstr "Pasta vazia ou nenhum arquivo correspondente."
 msgid "Engine"
 msgstr "Motor"
 
-#: src/features/error-viewer-panel.ts:139
-#: src/features/error-viewer-panel.ts:144
+#: src/features/error-viewer-panel.ts:141
+#: src/features/error-viewer-panel.ts:146
 msgid "Error log"
 msgstr "Registro de erros"
 
-#: src/features/error-viewer-panel.ts:287
+#: src/features/error-viewer-panel.ts:292
 msgid "Error log cleared."
 msgstr "Registro de erros limpo."
 
-#: src/devtools/panel.ts:442
+#: src/devtools/panel.ts:446
 msgid "Errors and warnings"
 msgstr "Erros e avisos"
 
-#: src/features/error-viewer-panel.ts:154
+#: src/features/error-viewer-panel.ts:156
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Erros capturados neste dispositivo — sanitizados (caminhos removidos, campos de conteúdo descartados), agrupados por assinatura. Nada sai deste dispositivo a menos que você mesmo exporte e envie um relatório."
 
@@ -1723,9 +1723,9 @@ msgstr "As estimativas usam o contador de tokens local M42 (calibração p95 de 
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Cada comportamento ajustável do Vexel, com o padrão a um clique."
 
-#: src/devtools/panel.ts:443
 #: src/devtools/panel.ts:447
 #: src/devtools/panel.ts:451
+#: src/devtools/panel.ts:455
 msgid "Everything"
 msgstr "Tudo"
 
@@ -1821,7 +1821,7 @@ msgstr "Extrair"
 msgid "failed"
 msgstr "falhou"
 
-#: src/devtools/panel.ts:446
+#: src/devtools/panel.ts:450
 msgid "Failed requests"
 msgstr "Solicitudes com falha"
 
@@ -2095,8 +2095,8 @@ msgstr "{0} conversa(s) importada(s)"
 msgid "Include"
 msgstr "Incluir"
 
-#: src/devtools/panel.ts:457
-#: src/devtools/panel.ts:458
+#: src/devtools/panel.ts:461
+#: src/devtools/panel.ts:462
 msgid "Include a bounded DOM snapshot"
 msgstr "Incluir um instantâneo limitado do DOM"
 
@@ -2332,7 +2332,7 @@ msgstr "Pasta local conectada"
 msgid "Local Folder Connected"
 msgstr "Pasta local conectada"
 
-#: src/devtools/panel.ts:450
+#: src/devtools/panel.ts:454
 msgid "Long tasks"
 msgstr "Tarefas longas"
 
@@ -2443,7 +2443,7 @@ msgstr "Navegar: setas | Selecionar: Espaço | Anexar: Enter | Empacotar: Shift+
 msgid "needs re-embed"
 msgstr "precisa de re-embedding"
 
-#: src/devtools/panel.ts:445
+#: src/devtools/panel.ts:449
 msgid "Network"
 msgstr "Rede"
 
@@ -2533,7 +2533,7 @@ msgstr "Ainda sem turnos — o medidor enche conforme o tópico cresce."
 msgid "No engine available yet"
 msgstr "Nenhum motor disponível ainda"
 
-#: src/features/error-viewer-panel.ts:200
+#: src/features/error-viewer-panel.ts:202
 msgid "No errors captured."
 msgstr "Nenhum erro capturado."
 
@@ -2683,7 +2683,7 @@ msgstr "Nada legível fora das regiões desfocadas."
 msgid "Nothing safe to archive — every path was refused"
 msgstr "Nada seguro para arquivar — todos os caminhos foram recusados"
 
-#: src/devtools/panel.ts:556
+#: src/devtools/panel.ts:568
 msgid "Nothing to attach — collect first."
 msgstr "Nada para anexar — colete primeiro."
 
@@ -2962,7 +2962,7 @@ msgstr "Pausado"
 msgid "Per-turn cost"
 msgstr "Custo por turno"
 
-#: src/devtools/panel.ts:449
+#: src/devtools/panel.ts:453
 msgid "Performance"
 msgstr "Desempenho"
 
@@ -3277,7 +3277,7 @@ msgstr "pronto"
 msgid "Ready — {0} blocks"
 msgstr "Pronto — {0} blocos"
 
-#: src/features/error-viewer-panel.ts:279
+#: src/features/error-viewer-panel.ts:284
 msgid "Really clear?"
 msgstr "Limpar mesmo?"
 
@@ -3353,7 +3353,7 @@ msgstr "Referência \"{0}\" adicionada"
 #~ msgstr "Referência \\\"{relPath}\\\" adicionada"
 
 #: src/features/branch-panel.ts:157
-#: src/features/error-viewer-panel.ts:168
+#: src/features/error-viewer-panel.ts:170
 msgid "Refresh"
 msgstr "Atualizar"
 
@@ -3444,27 +3444,27 @@ msgstr "Reparado"
 msgid "Report a bug"
 msgstr "Relatar um bug"
 
-#: src/devtools/panel.ts:571
+#: src/devtools/panel.ts:581
 msgid "Report attached to the composer."
 msgstr "Relatório anexado ao composer."
 
-#: src/devtools/panel.ts:570
+#: src/devtools/panel.ts:581
 msgid "Report attached with redactions."
 msgstr "Relatório anexado com edições."
 
-#: src/features/error-viewer-panel.ts:316
+#: src/features/error-viewer-panel.ts:321
 msgid "Report copied — submit it yourself."
 msgstr "Relatório copiado — envie você mesmo."
 
-#: src/devtools/panel.ts:581
+#: src/devtools/panel.ts:591
 msgid "Report copied."
 msgstr "Relatório copiado."
 
-#: src/features/error-viewer-panel.ts:321
+#: src/features/error-viewer-panel.ts:326
 msgid "Report downloaded — submit it yourself."
 msgstr "Relatório baixado — envie você mesmo."
 
-#: src/features/error-viewer-panel.ts:161
+#: src/features/error-viewer-panel.ts:163
 msgid "Report preview — review before submitting"
 msgstr "Pré-visualização do relatório — revise antes de enviar"
 
@@ -3544,7 +3544,7 @@ msgstr "Falha na revisão"
 msgid "Review skill \"{0}\""
 msgstr "Revisar a skill \"{0}\""
 
-#: src/features/error-viewer-panel.ts:270
+#: src/features/error-viewer-panel.ts:275
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "Revise o relatório, depois copie ou baixe — você mesmo o envia."
 
@@ -4184,7 +4184,7 @@ msgstr "Os modelos integrados do navegador e o motor local embutido — tudo é 
 msgid "The clip is over the size cap — trim it first."
 msgstr "O clipe excede o limite de tamanho — apare-o primeiro."
 
-#: src/devtools/panel.ts:417
+#: src/devtools/panel.ts:421
 msgid "The DevTools capture is disabled in Vexel settings — re-enable it to attach reports."
 msgstr "A captura do DevTools está desativada nas configurações do Vexel — reative-a para anexar relatórios."
 
@@ -4196,23 +4196,23 @@ msgstr "O rascunho não tem um pedido explícito — diga o que você quer que s
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "O rascunho está sem estrutura — objetivo, restrições ou saída esperada."
 
-#: src/features/error-viewer-panel.ts:289
+#: src/features/error-viewer-panel.ts:294
 msgid "The error log refused the clear."
 msgstr "O registro de erros recusou a limpeza."
 
-#: src/features/error-viewer-panel.ts:258
+#: src/features/error-viewer-panel.ts:263
 msgid "The error log refused the read — is the extension context valid?"
 msgstr "O registro de erros recusou a leitura — o contexto da extensão é válido?"
 
-#: src/features/error-viewer-panel.ts:254
+#: src/features/error-viewer-panel.ts:259
 msgid "The log is empty."
 msgstr "O registro está vazio."
 
-#: src/devtools/panel.ts:575
+#: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "O relay recusou o anexo — o Vexel está ativo nesta aba?"
 
-#: src/devtools/panel.ts:558
+#: src/devtools/panel.ts:570
 msgid "The report is over the attach cap — trim the selection."
 msgstr "O relatório excede o limite de anexo — reduza a seleção."
 
@@ -4236,7 +4236,7 @@ msgstr "Este conteúdo passa do limite de tamanho — anexe como arquivo."
 msgid "This device cannot decode the screenshot — attach the image only."
 msgstr "Este dispositivo não consegue decodificar a captura — anexe apenas a imagem."
 
-#: src/devtools/panel.ts:419
+#: src/devtools/panel.ts:423
 msgid "This DevTools does not expose the inspected-window APIs Vexel collects through."
 msgstr "Este DevTools não expõe as APIs da janela inspecionada que o Vexel usa para coletar."
 
@@ -4558,7 +4558,7 @@ msgstr "Vexel — Conectar uma pasta"
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — Skills (/) e Arquivos (@)"
 
-#: src/devtools/panel.ts:409
+#: src/devtools/panel.ts:413
 msgid "Vexel DevTools capture"
 msgstr "Captura do Vexel DevTools"
 
