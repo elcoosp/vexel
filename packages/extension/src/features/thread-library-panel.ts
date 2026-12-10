@@ -85,7 +85,7 @@ const PANEL_CSS = `
 .meta { color: var(--vx-on-surface-muted, #80868b); font-size: 11px; }
 .tag { display: inline-block; border: 1px solid var(--vx-border, #dadce0); border-radius: 999px; padding: 0 8px; font-size: 10.5px; color: var(--vx-on-surface-muted, #80868b); }
 .tag.auto { border-style: dashed; color: var(--vx-accent, #1a73e8); }
-.prov { display: inline-block; margin-left: 6px; border: 1px dashed var(--vx-border, #dadce0); border-radius: 999px; padding: 0 6px; font-size: 9.5px; font-weight: 500; color: var(--vx-on-surface-muted, #80868b); }
+.prov { display: inline-block; margin-inline-start: 6px; border: 1px dashed var(--vx-border, #dadce0); border-radius: 999px; padding: 0 6px; font-size: 9.5px; font-weight: 500; color: var(--vx-on-surface-muted, #80868b); }
 .summary { color: var(--vx-on-surface-muted, #80868b); font-size: 11px; line-height: 1.4; }
 .snippet { color: var(--vx-on-surface, #1f1f1f); font-size: 11px; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .snippet mark { background: var(--vx-accent-subtle, #e8f0fe); color: var(--vx-on-surface, #1f1f1f); border-radius: 3px; padding: 0 1px; }
