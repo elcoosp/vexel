@@ -44,18 +44,19 @@ export interface FixtureSidecar {
   theme: 'light' | 'dark'
   source: 'generated' | 'captured'
   /**
-   * M156/M157 — the adapter the canary drives over this fixture. Optional
-   * for backward compatibility: a sidecar without the field is a
-   * google-ai-mode fixture (every pre-M156 corpus entry). The vocabulary
-   * mirrors `AdapterId` (packages/extension/src/adapters/types.ts) without
-   * importing it — this schema module stays dependency-free.
+   * M156/M157/M158/M159 — the adapter the canary drives over this
+   * fixture. Optional for backward compatibility: a sidecar without the
+   * field is a google-ai-mode fixture (every pre-M156 corpus entry). The
+   * vocabulary mirrors `AdapterId` (packages/extension/src/adapters/
+   * types.ts) without importing it — this schema module stays
+   * dependency-free.
    */
   adapter?: SidecarAdapterId
   expected: SidecarExpectations
 }
 
 /** The adapter vocabulary the canary dispatches on (see the field doc). */
-export type SidecarAdapterId = 'google-ai-mode' | 'gemini' | 'chatgpt'
+export type SidecarAdapterId = 'google-ai-mode' | 'gemini' | 'chatgpt' | 'claude' | 'perplexity'
 
 export class SidecarValidationError extends Error {
   constructor(message: string) {
@@ -88,10 +89,12 @@ export function validateSidecar(value: unknown): FixtureSidecar {
     sidecar.adapter !== undefined &&
     sidecar.adapter !== 'google-ai-mode' &&
     sidecar.adapter !== 'gemini' &&
-    sidecar.adapter !== 'chatgpt'
+    sidecar.adapter !== 'chatgpt' &&
+    sidecar.adapter !== 'claude' &&
+    sidecar.adapter !== 'perplexity'
   ) {
     throw new SidecarValidationError(
-      'sidecar.adapter must be google-ai-mode|gemini|chatgpt (M156/M157 multi-adapter canary)'
+      'sidecar.adapter must be google-ai-mode|gemini|chatgpt|claude|perplexity (M156–M159 multi-adapter canary)'
     )
   }
   const exp = sidecar.expected
