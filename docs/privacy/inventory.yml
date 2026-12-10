@@ -27,6 +27,33 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Overwritten continuously; ~2 min of history
       userControl: Removing the extension clears it
+    - key: vexel:resilience-status
+      purpose: >-
+        Dependency health for the status surfaces (M186): the bridge
+        reconnect state machine snapshot (state, attempt count, timestamps)
+        and the outcome of the last typed bridge.health resync — machine
+        fields only, no prompts, answers or file data
+      location: chrome.storage.local (extension origin)
+      retention: Overwritten on every state change; one record
+      userControl: Removing the extension clears it
+    - key: vexel:site-access:v1
+      purpose: >-
+        The per-origin grant ledger for non-Google sites (M155/M156+): which
+        host origins you explicitly granted Vexel access to, so the content
+        loader registers on exactly those origins and nowhere else. Origin
+        strings and grant timestamps only — no page content
+      location: chrome.storage.local (extension origin)
+      retention: Until you revoke the site or remove the extension
+      userControl: 'Revoke the site in the options page (per-site access), or remove the extension'
+    - key: vexel:site-access-hosts:v1
+      purpose: >-
+        The flat granted-hosts index the classic content script reads (M160
+        site-access flow): the list of origins you explicitly granted, so
+        the granted-origin gate boots Vexel only on those hosts. Origin
+        strings only — no page content
+      location: chrome.storage.local (extension origin)
+      retention: Until you revoke a site or remove the extension
+      userControl: 'Revoke the site in the options page (per-site access), or remove the extension'
     - key: vexel:settings
       purpose: >-
         Your Vexel settings (M4): thresholds, triggers, repair, virtualization,
