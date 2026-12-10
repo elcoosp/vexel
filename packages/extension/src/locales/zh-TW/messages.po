@@ -339,7 +339,12 @@ msgstr "A{0} vs B{1}"
 msgid "Accept"
 msgstr "接受"
 
-#: src/options.ts:963
+#. placeholder {0}: String(d.activeRevision)
+#: src/adapters/drift-surface.ts:43
+msgid "active patch revision {0}"
+msgstr "用中的修補版本 {0}"
+
+#: src/options.ts:980
 msgid "Active profile"
 msgstr "目前設定檔"
 
@@ -363,7 +368,7 @@ msgstr "為此會話新增標籤"
 msgid "Add tag…"
 msgstr "新增標籤…"
 
-#: src/options.ts:52
+#: src/options.ts:53
 msgid "Advanced"
 msgstr "進階"
 
@@ -405,7 +410,7 @@ msgstr "所有網站"
 msgid "All systems normal"
 msgstr "一切正常"
 
-#: src/options.ts:83
+#: src/options.ts:87
 msgid "Allow cloud speech engines"
 msgstr "允許雲端語音引擎"
 
@@ -471,7 +476,7 @@ msgstr "原則已封鎖全部套用：{0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "將此回答的所有檔案作為一個原子批次套用"
 
-#: src/options.ts:795
+#: src/options.ts:799
 msgid "Apply import"
 msgstr "套用匯入"
 
@@ -587,7 +592,7 @@ msgstr "已附加檔案：{fileName}"
 msgid "Attachment could not be removed"
 msgstr "無法移除附件"
 
-#: src/options.ts:99
+#: src/options.ts:103
 msgid "Attachment manager panel"
 msgstr "附件管理面板"
 
@@ -621,7 +626,7 @@ msgid "Attachments"
 msgstr "附件"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:244
+#: src/options.ts:248
 msgid "Auto"
 msgstr "自動"
 
@@ -629,7 +634,7 @@ msgstr "自動"
 msgid "Auto ({code})"
 msgstr "自動 ({code})"
 
-#: src/options.ts:76
+#: src/options.ts:78
 msgid "Auto-format repaired code"
 msgstr "自動格式化修復的程式碼"
 
@@ -695,11 +700,11 @@ msgstr "分支點"
 msgid "Branches"
 msgstr "分支"
 
-#: src/options.ts:51
+#: src/options.ts:52
 msgid "Bridge"
 msgstr "橋接"
 
-#: src/options.ts:749
+#: src/options.ts:753
 msgid "Bridge journal purged"
 msgstr "橋接日誌已清除"
 
@@ -729,7 +734,7 @@ msgstr "已與橋接配對"
 msgid "Bridge paired — signed requests enabled"
 msgstr "橋接已配對 — 已啟用簽章請求"
 
-#: src/options.ts:106
+#: src/options.ts:110
 msgid "Bridge pairing"
 msgstr "橋接配對"
 
@@ -741,7 +746,7 @@ msgstr "橋接配對已過期 — 請重新配對"
 msgid "Bridge running"
 msgstr "橋接執行中"
 
-#: src/options.ts:750
+#: src/options.ts:754
 msgid "Bridge unreachable — journal kept"
 msgstr "無法連線橋接 — 已保留日誌"
 
@@ -769,7 +774,7 @@ msgstr "瀏覽器不受支援"
 msgid "Budget"
 msgstr "預算"
 
-#: src/options.ts:73
+#: src/options.ts:75
 msgid "Budget warn threshold (%)"
 msgstr "預算警告閾值（%）"
 
@@ -801,12 +806,16 @@ msgstr "內建於擴充功能 — 無需下載。"
 msgid "Bundled local engine"
 msgstr "內建本機引擎"
 
-#: src/options.ts:95
+#: src/adapters/drift-surface.ts:44
+msgid "bundled selectors (no patch applied)"
+msgstr "建選擇器（未套用修補）"
+
+#: src/options.ts:99
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "在本機快取回答"
 
-#: src/options.ts:96
+#: src/options.ts:100
 msgid "Cached answers expire after (days)"
 msgstr "快取答案的有效期（天）"
 
@@ -828,8 +837,8 @@ msgstr "已快取的最近一次對話（{0} 輪）• 閱讀中"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:794
-#: src/options.ts:825
+#: src/options.ts:798
+#: src/options.ts:829
 msgid "Cancel"
 msgstr "取消"
 
@@ -849,8 +858,8 @@ msgstr "已擷取的螢幕截圖"
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "已複製銜接內容 — 請貼上新會話。"
 
-#: src/options.ts:175
-#: src/options.ts:206
+#: src/options.ts:179
+#: src/options.ts:210
 msgid "Change"
 msgstr "變更"
 
@@ -860,6 +869,11 @@ msgstr "變更"
 msgid "changed"
 msgstr "已變更"
 
+#: src/adapters/drift-surface.ts:40
+msgid "Channel {state} (opt-in)"
+msgstr "道 {state}（需主動開啟）"
+
+#: src/adapters/drift-surface.ts:57
 #: src/features/skill-review.ts:299
 msgid "Check for updates"
 msgstr "檢查更新"
@@ -903,11 +917,11 @@ msgstr "清除"
 msgid "Clear all"
 msgstr "全部清除"
 
-#: src/options.ts:821
+#: src/options.ts:825
 msgid "Clear all Vexel data"
 msgstr "清除所有 Vexel 資料"
 
-#: src/options.ts:824
+#: src/options.ts:828
 msgid "Clear all Vexel data?"
 msgstr "清除所有 Vexel 資料？"
 
@@ -916,7 +930,7 @@ msgstr "清除所有 Vexel 資料？"
 msgid "Clear cached threads"
 msgstr "清除已快取的對話"
 
-#: src/options.ts:828
+#: src/options.ts:832
 msgid "Clear everything"
 msgstr "全部清除"
 
@@ -934,7 +948,7 @@ msgid "Clear vectors"
 msgstr "清除向量"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:751
+#: src/options.ts:755
 msgid "Cleared {0} storage entries"
 msgstr "已清除 {0} 個儲存條目"
 
@@ -1131,11 +1145,11 @@ msgid "Code only"
 msgstr "僅程式碼"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:88
+#: src/options.ts:92
 msgid "Code reading"
 msgstr "程式碼朗讀"
 
-#: src/options.ts:75
+#: src/options.ts:77
 msgid "Code repair"
 msgstr "程式碼修復"
 
@@ -1174,7 +1188,7 @@ msgstr "收集失敗 — 被檢查的頁面拒絕了收集器。"
 msgid "Command"
 msgstr "命令"
 
-#: src/options.ts:100
+#: src/options.ts:104
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "命令面板"
@@ -1266,7 +1280,7 @@ msgstr "已連接：{name}（點擊切換）"
 msgid "Console"
 msgstr "主控台"
 
-#: src/options.ts:44
+#: src/options.ts:45
 msgid "Context"
 msgstr "上下文"
 
@@ -1279,7 +1293,7 @@ msgstr "上下文預算"
 msgid "Context budget opened"
 msgstr "已開啟上下文預算面板"
 
-#: src/options.ts:72
+#: src/options.ts:74
 msgid "Context token budget"
 msgstr "上下文 token 預算"
 
@@ -1459,7 +1473,7 @@ msgstr "含路徑複製"
 msgid "Could not load skill content"
 msgstr "無法載入技能內容"
 
-#: src/options.ts:969
+#: src/options.ts:986
 msgid "Create from current settings"
 msgstr "從目前設定建立"
 
@@ -1471,7 +1485,7 @@ msgstr "CSV 已複製"
 msgid "Current tab"
 msgstr "目前分頁"
 
-#: src/options.ts:107
+#: src/options.ts:111
 msgid "Debug logging"
 msgstr "偵錯日誌"
 
@@ -1486,7 +1500,7 @@ msgstr "預設語音"
 msgid "Delete"
 msgstr "刪除"
 
-#: src/options.ts:972
+#: src/options.ts:989
 msgid "Delete active profile"
 msgstr "刪除目前設定檔"
 
@@ -1518,7 +1532,7 @@ msgstr "DevTools 報告已附加到輸入框。"
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools 報告已複製 — 此分頁未找到輸入框。"
 
-#: src/options.ts:888
+#: src/options.ts:892
 msgid "Diagnostics"
 msgstr "診斷"
 
@@ -1544,11 +1558,11 @@ msgstr "聽寫閒置"
 msgid "Dictation is off — enable it in settings first."
 msgstr "聽寫已關閉 — 請先在設定中開啟。"
 
-#: src/options.ts:81
+#: src/options.ts:83
 msgid "Dictation language"
 msgstr "聽寫語言"
 
-#: src/options.ts:80
+#: src/options.ts:82
 msgid "Dictation mode"
 msgstr "聽寫模式"
 
@@ -1586,7 +1600,7 @@ msgstr "維度 {0} · 雜湊詞與字元特徵"
 msgid "Dismiss"
 msgstr "忽略"
 
-#: src/options.ts:848
+#: src/options.ts:852
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -1713,7 +1727,7 @@ msgstr "錯誤和警告"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "在此裝置上擷取的錯誤 — 已消毒（路徑已抹除、內容欄位已捨棄），依簽名分組。除非您親自匯出並提交報告，否則任何內容都不會離開此裝置。"
 
-#: src/options.ts:893
+#: src/options.ts:897
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "在此裝置上擷取、分組並消毒的錯誤。報告在本地產生並由您親自提交 — 不會自動傳送任何內容。"
 
@@ -1731,7 +1745,7 @@ msgstr "估算基於裝置端的 M42 token 計數器（p95 校準誤差 ±20%）
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "每個操作都在你需要的那一毫秒之前保持隱形，絕不打擾。"
 
-#: src/options.ts:778
+#: src/options.ts:782
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一項可調行為，一鍵即可還原預設。"
 
@@ -1793,7 +1807,7 @@ msgstr "匯出 PNG"
 msgid "Export redacted: {0}"
 msgstr "遮蔽後匯出：{0}"
 
-#: src/options.ts:789
+#: src/options.ts:793
 msgid "Export settings"
 msgstr "匯出設定"
 
@@ -1863,7 +1877,7 @@ msgstr "收藏"
 msgid "Favorites apply to a branch leaf."
 msgstr "收藏僅適用於葉子分支。"
 
-#: src/options.ts:50
+#: src/options.ts:51
 #: src/popup.ts:346
 msgid "Features"
 msgstr "功能"
@@ -1930,7 +1944,7 @@ msgstr "篩選此資料夾或搜尋檔案..."
 msgid "Finished reading"
 msgstr "朗讀完成"
 
-#: src/options.ts:104
+#: src/options.ts:108
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "首次使用引導"
@@ -2000,7 +2014,7 @@ msgstr "已派生為新提示詞。"
 msgid "Format"
 msgstr "格式"
 
-#: src/options.ts:41
+#: src/options.ts:42
 msgid "General"
 msgstr "一般"
 
@@ -2096,8 +2110,8 @@ msgstr "匯入被拒絕"
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "匯入被拒絕 — 未知或損壞的套件。"
 
-#: src/options.ts:786
-#: src/options.ts:793
+#: src/options.ts:790
+#: src/options.ts:797
 msgid "Import settings"
 msgstr "匯入設定"
 
@@ -2136,7 +2150,7 @@ msgstr "包含程式碼區塊"
 msgid "Inject staged + unstaged repository changes"
 msgstr "注入暫存區與未暫存的儲存庫變更"
 
-#: src/options.ts:42
+#: src/options.ts:43
 msgid "Input"
 msgstr "輸入"
 
@@ -2171,7 +2185,7 @@ msgstr "安裝失敗：{errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "正在透過 npx 安裝 {instName}..."
 
-#: src/options.ts:103
+#: src/options.ts:107
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "即時預覽快取"
@@ -2180,7 +2194,7 @@ msgstr "即時預覽快取"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "互動式歡迎導覽與本機資料夾設定"
 
-#: src/options.ts:578
+#: src/options.ts:582
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON 無效 — 未套用任何變更"
 
@@ -2243,7 +2257,7 @@ msgstr "保留目前檔案"
 msgid "Keyboard shortcuts"
 msgstr "鍵盤快速鍵"
 
-#: src/options.ts:56
+#: src/options.ts:58
 msgid "Language"
 msgstr "語言"
 
@@ -2255,13 +2269,23 @@ msgstr "大段貼上已以文字形式保留在輸入框中"
 msgid "Large paste restored partially as text"
 msgstr "大段貼上已部分恢復為文字"
 
-#: src/options.ts:58
+#: src/options.ts:60
 msgid "Large paste threshold"
 msgstr "大貼上閾值"
+
+#. placeholder {0}: verdict.reason
+#: src/adapters/drift-surface.ts:47
+msgid "last check: {0}"
+msgstr "次檢查：{0}"
 
 #: src/popup.ts:260
 msgid "Last prompt"
 msgstr "上一條提示詞"
+
+#. placeholder {0}: verdict.reason
+#: src/adapters/drift-surface.ts:47
+msgid "last verdict: {0}"
+msgstr "次判定：{0}"
 
 #: src/popup.ts:226
 msgid "Legacy token paired — pair again to upgrade"
@@ -2334,7 +2358,7 @@ msgstr "已連接本機橋接器"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr "本地嵌入需手動啟用 — 請在下方設定中開啟。"
 
-#: src/options.ts:82
+#: src/options.ts:84
 msgid "Local engines only"
 msgstr "僅本地引擎"
 
@@ -2354,11 +2378,11 @@ msgstr "長任務"
 msgid "Long thread — the model may drop earlier details"
 msgstr "會話較長 — 模型可能遺失較早的細節"
 
-#: src/options.ts:870
+#: src/options.ts:874
 msgid "Manage AI models"
 msgstr "管理 AI 模型"
 
-#: src/options.ts:878
+#: src/options.ts:882
 msgid "Manage embeddings"
 msgstr "管理嵌入"
 
@@ -2438,7 +2462,7 @@ msgstr "上移選取"
 msgid "Multi-file answer"
 msgstr "多檔案回答"
 
-#: src/options.ts:524
+#: src/options.ts:528
 msgid "Name the profile first"
 msgstr "請先為設定檔命名"
 
@@ -2474,7 +2498,7 @@ msgstr "新增資料夾"
 msgid "New folder on save"
 msgstr "儲存時新增資料夾"
 
-#: src/options.ts:966
+#: src/options.ts:983
 msgid "New profile name"
 msgstr "新設定檔名稱"
 
@@ -2491,7 +2515,12 @@ msgstr "帶銜接內容的新會話"
 msgid "Next block"
 msgstr "下一個區塊"
 
-#: src/options.ts:67
+#. placeholder {0}: delayLabel(d.nextCheckInMs)
+#: src/adapters/drift-surface.ts:49
+msgid "next check: {0}"
+msgstr "次檢查：{0}"
+
+#: src/options.ts:69
 msgid "Next code block"
 msgstr "下一個程式碼區塊"
 
@@ -2499,7 +2528,7 @@ msgstr "下一個程式碼區塊"
 msgid "Next error"
 msgstr "下一個錯誤"
 
-#: src/options.ts:65
+#: src/options.ts:67
 msgid "Next prompt"
 msgstr "下一個提示詞"
 
@@ -2507,7 +2536,7 @@ msgstr "下一個提示詞"
 msgid "No answers yet — ask something first."
 msgstr "還沒有回答 — 先提問吧。"
 
-#: src/options.ts:596
+#: src/options.ts:600
 msgid "No changes"
 msgstr "無變更"
 
@@ -2607,11 +2636,11 @@ msgstr "尚無通知"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "無大綱 — 此回答沒有標題、清單或程式碼。"
 
-#: src/options.ts:439
+#: src/options.ts:443
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "還沒有按網站的覆寫 — 在下方把設定檔固定到某個網站。"
 
-#: src/options.ts:393
+#: src/options.ts:397
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "無設定檔"
@@ -2732,7 +2761,7 @@ msgstr "沒有可摘要的內容 — 此回答沒有內文。"
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "還沒有可摘要的內容 — 會話為空。"
 
-#: src/options.ts:69
+#: src/options.ts:71
 msgid "Notification history"
 msgstr "通知記錄"
 
@@ -2744,15 +2773,20 @@ msgstr "通知"
 #~ msgid "npx error"
 #~ msgstr "npx 錯誤"
 
+#: src/adapters/drift-surface.ts:39
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "關閉"
+
+#: src/adapters/drift-surface.ts:39
+msgid "on"
+msgstr "啟"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
 msgstr "在頁面上（輸入時永不觸發）"
 
-#: src/options.ts:860
+#: src/options.ts:864
 msgid "On-device AI"
 msgstr "裝置端 AI"
 
@@ -2760,7 +2794,7 @@ msgstr "裝置端 AI"
 msgid "on-device model"
 msgstr "端側模型"
 
-#: src/options.ts:89
+#: src/options.ts:93
 msgid "On-device voices only"
 msgstr "僅裝置端語音"
 
@@ -2812,7 +2846,7 @@ msgstr "請開啟附件管理員以移除大附件。"
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
 msgstr "開啟一次快速鍵一覽即可完成此步驟 — 每個功能都會在你需要時才出現。"
 
-#: src/options.ts:898
+#: src/options.ts:902
 msgid "Open the error log"
 msgstr "開啟錯誤日誌"
 
@@ -2850,7 +2884,7 @@ msgstr "大綱"
 msgid "Outline truncated at {0} entries."
 msgstr "大綱已在 {0} 筆處截斷。"
 
-#: src/options.ts:513
+#: src/options.ts:517
 msgid "Override saved"
 msgstr "覆寫已保存"
 
@@ -2918,7 +2952,7 @@ msgstr "貼上內容無法送達 — 請從來源重新複製"
 msgid "Paste inline"
 msgstr "改為內聯貼上"
 
-#: src/options.ts:98
+#: src/options.ts:102
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "貼上攔截"
@@ -2943,6 +2977,10 @@ msgstr "補丁失敗：{relPath}"
 #~ msgid "Patch failed: {targetPath}"
 #~ msgstr ""
 
+#: src/options.ts:86
+msgid "Patch feed URL"
+msgstr "補來源 URL"
+
 #: src/features/apply-patch.ts:50
 msgid "Patch hunks"
 msgstr "補丁塊"
@@ -2965,7 +3003,7 @@ msgstr "路徑已複製"
 msgid "Pause"
 msgstr "暫停"
 
-#: src/options.ts:87
+#: src/options.ts:91
 msgid "Pause between blocks (ms)"
 msgstr "區塊間停頓（毫秒）"
 
@@ -3015,7 +3053,7 @@ msgstr "選擇資料夾"
 msgid "Pin"
 msgstr "置頂"
 
-#: src/options.ts:979
+#: src/options.ts:996
 msgid "Pin override"
 msgstr "固定覆寫"
 
@@ -3024,7 +3062,7 @@ msgstr "固定覆寫"
 msgid "Pinned"
 msgstr "已釘選"
 
-#: src/options.ts:311
+#: src/options.ts:315
 msgid "Pinned by policy"
 msgstr "由原則鎖定"
 
@@ -3055,11 +3093,11 @@ msgstr "偵測到疑似機密資訊：{0}"
 msgid "Possible secrets: {0}"
 msgstr "疑似金鑰：{0}"
 
-#: src/options.ts:90
+#: src/options.ts:94
 msgid "Preferred voice"
 msgstr "偏好語音"
 
-#: src/options.ts:183
+#: src/options.ts:187
 msgid "Press keys…"
 msgstr "請按鍵…"
 
@@ -3075,7 +3113,7 @@ msgstr "預覽所選檔案"
 msgid "Previous block"
 msgstr "上一個區塊"
 
-#: src/options.ts:68
+#: src/options.ts:70
 msgid "Previous code block"
 msgstr "上一個程式碼區塊"
 
@@ -3083,32 +3121,32 @@ msgstr "上一個程式碼區塊"
 msgid "Previous error"
 msgstr "上一個錯誤"
 
-#: src/options.ts:66
+#: src/options.ts:68
 msgid "Previous prompt"
 msgstr "上一個提示詞"
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Privacy"
 msgstr "隱私"
 
-#: src/options.ts:978
+#: src/options.ts:995
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "設定檔"
 
-#: src/options.ts:475
+#: src/options.ts:479
 msgid "Profile applied"
 msgstr "設定檔已套用"
 
-#: src/options.ts:533
+#: src/options.ts:537
 msgid "Profile created from current settings"
 msgstr "已從目前設定建立設定檔"
 
-#: src/options.ts:495
+#: src/options.ts:499
 msgid "Profile deleted"
 msgstr "設定檔已刪除"
 
-#: src/options.ts:953
+#: src/options.ts:970
 msgid "Profiles & per-site settings"
 msgstr "設定檔與按網站設定"
 
@@ -3223,12 +3261,12 @@ msgstr "閱讀"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:48
-#: src/options.ts:92
+#: src/options.ts:49
+#: src/options.ts:96
 msgid "Read aloud"
 msgstr "朗讀"
 
-#: src/options.ts:91
+#: src/options.ts:95
 msgid "Read aloud card"
 msgstr "朗讀卡片"
 
@@ -3308,7 +3346,7 @@ msgstr "已重組並通過 {engineLabel} 驗證（{durationMs} ms）"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "已從拆分程式碼區塊重組（無可用原生語法檢查）"
 
-#: src/options.ts:105
+#: src/options.ts:109
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "最近檔案快取"
@@ -3384,6 +3422,12 @@ msgstr "拒絕"
 msgid "Reject & remove"
 msgstr "拒絕並移除"
 
+#. placeholder {0}: res.reason
+#. placeholder {1}: res.detail
+#: src/adapters/drift-surface.ts:62
+msgid "Rejected: {0} — {1}"
+msgstr "拒絕：{0} — {1}"
+
 #: src/features/voice-dictation-panel.ts:362
 msgid "Release to stop"
 msgstr "放開即停止"
@@ -3394,7 +3438,7 @@ msgstr "在選項頁中重新映射頁面快捷鍵；瀏覽器層級快捷鍵在
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:428
+#: src/options.ts:432
 msgid "Remove"
 msgstr "移除"
 
@@ -3426,7 +3470,7 @@ msgid "Remove record"
 msgstr "刪除記錄"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:429
+#: src/options.ts:433
 msgid "Remove the override for {0}"
 msgstr "移除 {0} 的覆寫"
 
@@ -3446,11 +3490,11 @@ msgstr "正在移除..."
 msgid "Rename"
 msgstr "重新命名"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "Repair"
 msgstr "修復"
 
-#: src/options.ts:77
+#: src/options.ts:79
 msgid "Repair scan interval (ms)"
 msgstr "修復掃描間隔（毫秒）"
 
@@ -3491,20 +3535,20 @@ msgstr "報告預覽 — 提交前請檢查"
 msgid "Requesting microphone…"
 msgstr "正在請求麥克風…"
 
-#: src/options.ts:319
+#: src/options.ts:323
 msgid "Reset"
 msgstr "重設"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:320
+#: src/options.ts:324
 msgid "Reset {0} to its default"
 msgstr "將 {0} 重設為預設值"
 
-#: src/options.ts:790
+#: src/options.ts:794
 msgid "Reset all"
 msgstr "全部重設"
 
-#: src/options.ts:142
+#: src/options.ts:146
 msgid "Reset undone"
 msgstr "已復原重設"
 
@@ -3512,11 +3556,11 @@ msgstr "已復原重設"
 msgid "Reset view"
 msgstr "重置檢視"
 
-#: src/options.ts:71
+#: src/options.ts:73
 msgid "Respect ignore rules"
 msgstr "遵循忽略規則"
 
-#: src/options.ts:132
+#: src/options.ts:136
 msgid "Restore the settings from before the reset"
 msgstr "復原重設之前的設定"
 
@@ -3621,15 +3665,29 @@ msgstr "改寫已拒絕"
 msgid "Rewrite rejected — your draft is unchanged."
 msgstr "改寫已拒絕——你的草稿保持不變。"
 
+#: src/adapters/drift-surface.ts:71
+msgid "Roll back"
+msgstr "原"
+
+#. placeholder {0}: res.detail
+#: src/adapters/drift-surface.ts:76
+msgid "Rollback refused: {0}"
+msgstr "原被拒絕：{0}"
+
+#. placeholder {0}: res.detail
+#: src/adapters/drift-surface.ts:76
+msgid "Rolled back — {0}"
+msgstr "復原 — {0}"
+
 #: src/features/structured-panel.ts:481
 msgid "rows match"
 msgstr "列符合"
 
-#: src/options.ts:856
+#: src/options.ts:860
 msgid "Run checks"
 msgstr "執行檢查"
 
-#: src/options.ts:853
+#: src/options.ts:857
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "執行連線與儲存檢查 — 發現的每個問題都附帶修復方法。"
 
@@ -3657,7 +3715,7 @@ msgstr "儲存"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "透過 Vexel Bridge 將程式碼區塊儲存到本機檔案"
 
-#: src/options.ts:101
+#: src/options.ts:105
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "程式碼儲存為檔案"
@@ -3676,7 +3734,7 @@ msgstr "儲存被工作區原則拒絕：{0}"
 msgid "Save snippet"
 msgstr "儲存程式碼片段"
 
-#: src/options.ts:958
+#: src/options.ts:975
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "把目前設定保存為命名設定檔，切換設定檔，並固定到某個網站。"
 
@@ -3689,7 +3747,7 @@ msgstr "儲存本會話的程式碼塊"
 msgid "Save to file"
 msgstr "儲存到檔案"
 
-#: src/options.ts:280
+#: src/options.ts:284
 msgid "Saved"
 msgstr "已儲存"
 
@@ -3746,7 +3804,7 @@ msgstr "此裝置上螢幕截圖裁切失敗"
 msgid "Screenshot text recognition"
 msgstr "截圖文字辨識"
 
-#: src/options.ts:64
+#: src/options.ts:66
 msgid "Scroll to last prompt"
 msgstr "捲動到最後一條提問"
 
@@ -3774,7 +3832,7 @@ msgstr "搜尋提示詞"
 msgid "Search prompts…"
 msgstr "搜尋提示詞…"
 
-#: src/options.ts:783
+#: src/options.ts:787
 msgid "Search settings"
 msgstr "搜尋設定"
 
@@ -3831,6 +3889,11 @@ msgstr "全選"
 msgid "Select none"
 msgstr "全不選"
 
+#: src/options.ts:54
+#: src/options.ts:910
+msgid "Selector hot-patches"
+msgstr "擇器熱修補"
+
 #: src/features/prompt-lint-card.ts:370
 msgid "Send allowed for this draft"
 msgstr "已允許傳送此草稿"
@@ -3850,23 +3913,23 @@ msgstr "傳送已封鎖 — 疑似機密資訊：{0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "資深程式碼審查，聚焦 Bug、安全邊界、競態條件與可維護性。"
 
-#: src/options.ts:642
+#: src/options.ts:646
 msgid "Settings exported"
 msgstr "設定已匯出"
 
-#: src/options.ts:629
+#: src/options.ts:633
 msgid "Settings imported"
 msgstr "設定已匯入"
 
-#: src/options.ts:806
+#: src/options.ts:810
 msgid "Settings reset — defaults restored"
 msgstr "設定已重設 — 已恢復預設值"
 
-#: src/options.ts:70
+#: src/options.ts:72
 msgid "Shortcut cheat sheet"
 msgstr "快速鍵速查表"
 
-#: src/options.ts:43
+#: src/options.ts:44
 msgid "Shortcuts"
 msgstr "快速鍵"
 
@@ -3901,19 +3964,27 @@ msgstr "B 側"
 msgid "Side B answer"
 msgstr "B 側回答"
 
+#: src/options.ts:85
+msgid "Signed selector hot-patches"
+msgstr "簽署的選擇器熱修補"
+
+#: src/options.ts:915
+msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
+msgstr "對網站漂移的已簽署、純資料選擇器更新 — 預設關閉，使用固定金鑰驗證，內建選擇器始終有效。"
+
 #: src/features/builtin-skills.ts:63
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "在不改變行為的前提下，將複雜函式重構為整潔、道地且易於測試的模組。"
 
-#: src/options.ts:975
+#: src/options.ts:992
 msgid "Site (host or *.suffix)"
 msgstr "網站（主機名稱或 *.後綴）"
 
-#: src/options.ts:910
+#: src/options.ts:927
 msgid "Site access"
 msgstr "網站存取權限"
 
-#: src/options.ts:934
+#: src/options.ts:951
 msgid "Site capability matrix"
 msgstr "網站功能矩陣"
 
@@ -3997,7 +4068,7 @@ msgstr "已跳過 {0} 個不安全路徑：{1}"
 msgid "Smart paste attachment"
 msgstr "智慧貼上附件"
 
-#: src/options.ts:60
+#: src/options.ts:62
 msgid "Smart paste confidence (%)"
 msgstr "智慧貼上信心度（%）"
 
@@ -4077,7 +4148,7 @@ msgid "Sources copied as Markdown."
 msgstr "來源已以 Markdown 複製。"
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:86
+#: src/options.ts:90
 msgid "Speech rate"
 msgstr "語速"
 
@@ -4118,7 +4189,7 @@ msgstr "停止"
 msgid "Storage quota tight"
 msgstr "儲存空間配額吃緊"
 
-#: src/options.ts:669
+#: src/options.ts:673
 msgid "Storage unavailable — nothing was cleared"
 msgstr "儲存不可用 — 未清除任何內容"
 
@@ -4224,9 +4295,13 @@ msgstr "分支樹需要會話資料庫 — 請先在設定中啟用。"
 msgid "The browser refused the request — nothing was changed."
 msgstr "瀏覽器拒絕了請求 — 未做任何變更。"
 
-#: src/options.ts:865
+#: src/options.ts:869
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "瀏覽器的內建模型與內建本機引擎 — 一切都在此裝置上執行。"
+
+#: src/adapters/drift-surface.ts:65
+msgid "The channel check failed — bundled selectors stay active."
+msgstr "道檢查失敗 — 內建選擇器保持有效。"
 
 #: src/features/clipper-panel.ts:292
 msgid "The clip is over the size cap — trim it first."
@@ -4243,6 +4318,10 @@ msgstr "草稿沒有明確的請求——請說明你想做什麼。"
 #: src/features/prompt-lint-card.ts:180
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "草稿缺少結構——目標、約束或期望輸出。"
+
+#: src/adapters/drift-surface.ts:52
+msgid "The drift channel status is unavailable in this context."
+msgstr "前情境無法取得修補渠道的狀態。"
 
 #: src/features/error-viewer-panel.ts:294
 msgid "The error log refused the clear."
@@ -4264,11 +4343,15 @@ msgstr "中繼拒絕了附加 — 此分頁上的 Vexel 是否已啟用？"
 msgid "The report is over the attach cap — trim the selection."
 msgstr "報告超過附加上限 — 請縮減所選內容。"
 
+#: src/adapters/drift-surface.ts:78
+msgid "The rollback failed — the applied patch stays recorded."
+msgstr "原失敗 — 已套用的修補保留在記錄中。"
+
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "語音引擎失敗（網路）。"
 
-#: src/options.ts:57
+#: src/options.ts:59
 msgid "Theme"
 msgstr "主題"
 
@@ -4308,7 +4391,7 @@ msgstr "此頁面看起來像是健康或醫療入口網站。"
 msgid "This page looks like an email inbox."
 msgstr "此頁面看起來像是電子郵件收件匣。"
 
-#: src/options.ts:833
+#: src/options.ts:837
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "此操作將永久刪除此裝置上的所有 Vexel 儲存條目、加密的回答快取及其金鑰、已連線資料夾的憑證、快取的檔案以及橋接配對金鑰。設定將恢復為預設值。此操作無法復原。"
 
@@ -4324,7 +4407,7 @@ msgstr "目前會話"
 msgid "Thread captured"
 msgstr "會話已擷取"
 
-#: src/options.ts:102
+#: src/options.ts:106
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "會話匯出與目錄"
@@ -4385,7 +4468,7 @@ msgstr "TODO"
 msgid "Toggle multi-select on the selected rows"
 msgstr "切換所選行的多選"
 
-#: src/options.ts:74
+#: src/options.ts:76
 msgid "Token calibration (%)"
 msgstr "權杖校準（%）"
 
@@ -4401,11 +4484,11 @@ msgstr "已插入轉錄文字"
 msgid "Tree truncated to fit the render budget"
 msgstr "為符合渲染預算，樹已截斷"
 
-#: src/options.ts:61
+#: src/options.ts:63
 msgid "Trigger characters"
 msgstr "觸發字元"
 
-#: src/options.ts:62
+#: src/options.ts:64
 msgid "Trigger mode"
 msgstr "觸發模式"
 
@@ -4443,7 +4526,7 @@ msgstr "第 {0} 輪：≈ {1} 個 token"
 msgid "Turns"
 msgstr "回合"
 
-#: src/options.ts:94
+#: src/options.ts:98
 msgid "Turns to keep rendered"
 msgstr "保持渲染的輪數"
 
@@ -4507,7 +4590,7 @@ msgstr "部分檔案復原失敗"
 msgid "Undo fix"
 msgstr "復原修正"
 
-#: src/options.ts:131
+#: src/options.ts:135
 msgid "Undo reset"
 msgstr "復原重設"
 
@@ -4549,6 +4632,11 @@ msgstr "未命名會話"
 #: src/features/embeddings-manager-panel.ts:108
 msgid "up to date"
 msgstr "已是最新"
+
+#. placeholder {0}: res.reason
+#: src/adapters/drift-surface.ts:62
+msgid "Update applied: {0}"
+msgstr "套用更新：{0}"
 
 #: src/features/skill-review.ts:263
 #: src/features/skill-review.ts:312
@@ -4614,11 +4702,11 @@ msgstr "Vexel DevTools 收集"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel 讀取你附加的檔案，並寫入你儲存的檔案 — 僅限你在此選擇的資料夾內。資料夾由擴充功能自身記住，網頁絕不會記住。"
 
-#: src/options.ts:773
+#: src/options.ts:777
 msgid "Vexel settings"
 msgstr "Vexel 設定"
 
-#: src/options.ts:915
+#: src/options.ts:932
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel 在未授權的來源上保持休眠 — 啟用一個網站會彈出明確的按來源權限提示，且可隨時撤銷。"
 
@@ -4629,11 +4717,11 @@ msgstr "Vexel 已更新——請重新整理頁面以重新啟用。"
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel：{message}"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Virtualization"
 msgstr "虛擬化"
 
-#: src/options.ts:93
+#: src/options.ts:97
 msgid "Virtualize long threads"
 msgstr "虛擬化長會話"
 
@@ -4643,9 +4731,9 @@ msgstr "語音"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:47
-#: src/options.ts:79
-#: src/options.ts:84
+#: src/options.ts:48
+#: src/options.ts:81
+#: src/options.ts:88
 msgid "Voice dictation"
 msgstr "語音聽寫"
 
@@ -4673,7 +4761,7 @@ msgstr "網頁剪藏"
 msgid "Welcome to Vexel"
 msgstr "歡迎使用 Vexel"
 
-#: src/options.ts:939
+#: src/options.ts:956
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "每個受支援網站啟用的功能，由已註冊的配接器生成。"
 
