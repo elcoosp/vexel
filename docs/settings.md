@@ -113,6 +113,11 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `voice.localOnly` | boolean | `true` | Refuse every cloud speech engine (M131): dictation runs only through engines that can work on-device. Turn off to let the browser engine be considered at all. | 0.4.0 | experimental |
 | `voice.cloudAllowed` | boolean | `false` | Disclosure (M131): allowing the browser cloud speech engine means your audio may LEAVE THE DEVICE while dictating. Requires Local only to be off; the dictation card repeats this warning whenever a cloud engine is active. | 0.4.0 | experimental |
 
+## driftPatch
+
+| `driftPatch.enabled` | boolean | `false` | Signed, data-only selector hot-patches (M188): Ed25519-verified against a pinned key; strictly opt-in — off, the bundled selectors always resolve. | 0.4.0 | experimental |
+| `driftPatch.feedUrl` | text | `""` | The signed patch feed URL (M188): checked at most every 6 h while the channel is on; empty fetches nothing. | 0.4.0 | experimental |
+
 ## audio
 
 | `audio.rate` | number 0.5–2 | `1` | Read aloud speech rate (M132): 0.5 is half speed, 2 is double speed. Persisted per device — the card remembers it. | 0.4.0 | experimental |
