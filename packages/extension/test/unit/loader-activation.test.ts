@@ -118,6 +118,22 @@ describe('M156/M157 — the multi-site activation gate', () => {
     expect(shouldBootForSite('https://chat.openai.com/')).toBe(true)
   })
 
+  it('activates on claude.ai (any chat path), exact host only (M158)', async () => {
+    const { shouldBootForSite } = await loadLoader()
+    expect(shouldBootForSite('https://claude.ai/')).toBe(true)
+    expect(shouldBootForSite('https://claude.ai/chat/abc123')).toBe(true)
+    expect(shouldBootForSite('https://claude.example.com/chat')).toBe(false)
+    expect(shouldBootForSite('https://example.com/')).toBe(false)
+  })
+
+  it('activates on perplexity.ai (any app path), exact host only (M159)', async () => {
+    const { shouldBootForSite } = await loadLoader()
+    expect(shouldBootForSite('https://perplexity.ai/')).toBe(true)
+    expect(shouldBootForSite('https://perplexity.ai/search?q=vite')).toBe(true)
+    expect(shouldBootForSite('https://perplexity.example.com/search')).toBe(false)
+    expect(shouldBootForSite('https://example.com/')).toBe(false)
+  })
+
   it('never throws on malformed input', async () => {
     const { shouldBootForSite } = await loadLoader()
     expect(shouldBootForSite('')).toBe(false)
