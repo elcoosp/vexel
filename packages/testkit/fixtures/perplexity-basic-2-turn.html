@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <body>
+    <main class="thread-container">
+      <div data-testid="thread-item">
+        <div data-testid="thread-item-query">Compare Bun and Node for a CLI tool.</div>
+        <div data-testid="thread-item-answer">
+          <p>Their startup times differ by an order of magnitude.</p>
+          <div data-testid="citation-sources" role="list">
+            <div role="listitem"><a href="/source/runtime-docs">Runtime docs</a></div>
+            <div role="listitem"><a href="/source/cli-comparison">CLI comparison</a></div>
+          </div>
+        </div>
+        <div data-testid="thread-item-actions">
+          <button data-testid="copy-action"></button>
+        </div>
+      </div>
+      <div data-testid="thread-item">
+        <div data-testid="thread-item-query">Which one ships its own types?</div>
+        <div data-testid="thread-item-answer">
+          <p>Bun ships builtin types with the runtime.</p>
+          <div data-testid="citation-sources" role="list">
+            <div role="listitem"><a href="/source/bun-typings">Bun typings</a></div>
+            <div role="listitem"><a href="/source/node-types">Node types</a></div>
+          </div>
+        </div>
+        <div data-testid="thread-item-actions">
+          <button data-testid="copy-action"></button>
+        </div>
+      </div>
+      <form>
+        <div
+          data-testid="composer-textbox"
+          contenteditable="true"
+          role="textbox"
+          aria-label="Ask anything"
+        ></div>
+        <button data-testid="submit-button"></button>
+      </form>
+    </main>
+  </body>
+</html>
