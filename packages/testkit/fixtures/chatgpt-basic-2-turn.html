@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <body>
+    <main class="chat-thread">
+      <article data-testid="conversation-turn-1">
+        <div data-message-author-role="user" data-message-id="m-1">
+          <div class="whitespace-pre-wrap">How do I write quicksort in Python?</div>
+        </div>
+        <div data-message-author-role="assistant" data-message-id="m-2">
+          <div class="markdown">
+            <p>Here is a quicksort implementation.</p>
+            <div class="code-block-container">
+              <pre><code class="language-python">def quicksort(xs):
+    if len(xs) &lt;= 1:
+        return xs</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="conversation-actions">
+          <button data-testid="copy-turn-action-button"></button>
+          <button data-testid="good-response-button"></button>
+        </div>
+      </article>
+      <article data-testid="conversation-turn-2">
+        <div data-message-author-role="user" data-message-id="m-3">
+          <div class="whitespace-pre-wrap">Now make it iterative.</div>
+        </div>
+        <div data-message-author-role="assistant" data-message-id="m-4">
+          <div class="markdown">
+            <p>Use an explicit stack instead of recursion.</p>
+          </div>
+        </div>
+        <div class="conversation-actions">
+          <button data-testid="copy-turn-action-button"></button>
+        </div>
+      </article>
+      <form>
+        <div
+          id="prompt-textarea"
+          contenteditable="true"
+          role="textbox"
+          aria-label="Ask anything"
+        ></div>
+        <button data-testid="send-button"></button>
+      </form>
+    </main>
+  </body>
+</html>
