@@ -1,18 +1,20 @@
 /**
- * M156/M157/M158/M159 budget bench (milestones/M156.md, milestones/M157.md,
- * milestones/M158.md, milestones/M159.md) — the site adapters beyond AI
- * Mode.
+ * M156/M157/M158/M159/M160 budget bench (milestones/M156.md,
+ * milestones/M157.md, milestones/M158.md, milestones/M159.md,
+ * milestones/M160.md) — the site adapters beyond AI Mode.
  *
  * The registry dispatch and the new adapters run on every boot and inside
  * the feature `when` predicates, and the conformance suite re-runs over
  * the new fixture corpora — the cost must stay invisible. Measures, over
  * 400 iterations each, the p95 of (per adapter, gemini today; chatgpt
- * joins with M157, claude with M158, perplexity with M159):
+ * joins with M157, claude with M158, perplexity with M159, and the four
+ * M160 long-tail sites + the generic heuristic fallback with M160):
  * 1. the host dispatch (`detectAdapterFromUrl`) — runs in the loader gate
  *    and the boot registry,
  * 2. adapter construction over a fixture document,
  * 3. `turns()` over the multi-turn fixture,
- * 4. `responseModel()` over the same fixture,
+ * 4. `responseModel()` over the same fixture (the M160 minimal sets keep
+ *    the seam out — no responseModel check for the long-tail adapters),
  * 5. the full conformance run over the adapter.
  *
  * Budgets (aligned with adapter.bench / adapter-sdk.bench): the URL
@@ -30,7 +32,12 @@ import { parseHTML } from 'linkedom'
 
 import { createChatGptAdapter, detectChatGptFromUrl } from '../src/adapters/chatgpt/index.ts'
 import { createClaudeAdapter, detectClaudeFromUrl } from '../src/adapters/claude/index.ts'
+import { createCopilotAdapter, detectCopilotFromUrl } from '../src/adapters/copilot/index.ts'
+import { createDeepseekAdapter, detectDeepseekFromUrl } from '../src/adapters/deepseek/index.ts'
 import { createGeminiAdapter, detectGeminiFromUrl } from '../src/adapters/gemini/index.ts'
+import { createGenericAdapter, createGenericAdapterV2 } from '../src/adapters/generic/index.ts'
+import { createGrokAdapter, detectGrokFromUrl } from '../src/adapters/grok/index.ts'
+import { createMistralAdapter, detectMistralFromUrl } from '../src/adapters/mistral/index.ts'
 import {
   createPerplexityAdapter,
   detectPerplexityFromUrl,
@@ -403,3 +410,182 @@ check(
 )
 perplexity.dispose()
 perplexityFixtureAdapter.dispose()
+
+// ---------------------------------------------------------------------------
+// M160 — the long-tail adapters (copilot, mistral, deepseek, grok) and the
+// generic heuristic fallback
+// ---------------------------------------------------------------------------
+
+/** The M160 long-tail corpus shape (packages/testkit/fixtures): one
+ * container per exchange (user + answer + action row) — the chatgpt
+ * container rule each generated corpus models — parameterized by the
+ * site's semantic test hook. */
+function longTailDoc(site: 'copilot' | 'mistral' | 'deepseek' | 'grok', turns: number): Document {
+  const shapes = {
+    copilot: {
+      turn: 'article',
+      turnTestid: '',
+      user: 'user-query',
+      answer: 'response-content',
+      actions: 'turn-actions',
+      editable: '<textarea id="userInput"></textarea>',
+      send: 'submit-button',
+    },
+    mistral: {
+      turn: 'div',
+      turnTestid: 'chat-message',
+      user: 'user-message',
+      answer: 'assistant-message',
+      actions: 'message-actions',
+      editable: '<textarea id="chat-input"></textarea>',
+      send: 'send-message',
+    },
+    deepseek: {
+      turn: 'div',
+      turnTestid: 'chat-turn',
+      user: 'user-message',
+      answer: 'assistant-message',
+      actions: 'message-actions',
+      editable: '<textarea id="chat-input"></textarea>',
+      send: 'send-button',
+    },
+    grok: {
+      turn: 'div',
+      turnTestid: 'chat-turn',
+      user: 'user-message',
+      answer: 'assistant-message',
+      actions: 'message-actions',
+      editable: '<textarea></textarea>',
+      send: 'send-button',
+    },
+  } as const
+  const shape = shapes[site]
+  const parts: string[] = []
+  for (let i = 0; i < turns; i++) {
+    const turnOpen =
+      shape.turnTestid === '' ? '<article>' : `<${shape.turn} data-testid="${shape.turnTestid}">`
+    const turnClose = shape.turnTestid === '' ? '</article>' : `</${shape.turn}>`
+    parts.push(
+      `${turnOpen}` +
+        `<div data-testid="${shape.user}">Question ${i} about vite config</div>` +
+        `<div><div data-testid="${shape.answer}"><p>Answer ${i} with details about vite config.</p>` +
+        `<div class="code-card"><pre><code class="language-python">print(${i})</code></pre></div>` +
+        `</div></div>` +
+        `<div data-testid="${shape.actions}"><button data-testid="copy-action"></button></div>` +
+        `${turnClose}`
+    )
+  }
+  return parseHTML(
+    `<!doctype html><html><body><main class="thread-container">${parts.join('')}` +
+      `<form>${shape.editable}<button data-testid="${shape.send}"></button></form></main></body></html>`
+  ).document
+}
+
+const LONG_TAIL = [
+  {
+    site: 'copilot',
+    create: createCopilotAdapter,
+    detect: detectCopilotFromUrl,
+    host: 'https://copilot.microsoft.com/chats/abc',
+    fixture: 'copilot-basic-2-turn.html',
+  },
+  {
+    site: 'mistral',
+    create: createMistralAdapter,
+    detect: detectMistralFromUrl,
+    host: 'https://chat.mistral.ai/chat',
+    fixture: 'mistral-basic-2-turn.html',
+  },
+  {
+    site: 'deepseek',
+    create: createDeepseekAdapter,
+    detect: detectDeepseekFromUrl,
+    host: 'https://chat.deepseek.com/',
+    fixture: 'deepseek-basic-2-turn.html',
+  },
+  {
+    site: 'grok',
+    create: createGrokAdapter,
+    detect: detectGrokFromUrl,
+    host: 'https://grok.com/chat/abc',
+    fixture: 'grok-basic-2-turn.html',
+  },
+] as const
+
+for (const entry of LONG_TAIL) {
+  // 1. The host dispatch (the loader gate mirrors this rule).
+  check(
+    `detectAdapterFromUrl (${entry.site} host)`,
+    measure(() => detectAdapterFromUrl(entry.host)),
+    0.02
+  )
+  check(
+    `detect${entry.site.charAt(0).toUpperCase() + entry.site.slice(1)}FromUrl`,
+    measure(() => entry.detect(entry.host)),
+    0.02
+  )
+
+  // 2. Adapter construction over the fixture corpus shape.
+  const constructionDoc = longTailDoc(entry.site, 2)
+  check(
+    `create${entry.site.charAt(0).toUpperCase() + entry.site.slice(1)}Adapter (fixture document)`,
+    measure(() => entry.create({ doc: constructionDoc }).dispose()),
+    0.5
+  )
+
+  // 3. The adapter queries on the hot paths (the minimal set — the M160
+  //    scope keeps the response-model seam out, so no responseModel check).
+  const adapter = entry.create({ doc: longTailDoc(entry.site, 30) })
+  adapter.detect()
+  check(
+    `${entry.site} turns() (30-turn fixture)`,
+    measure(() => adapter.turns()),
+    0.5
+  )
+  check(
+    `${entry.site} codeCards() (30-turn fixture)`,
+    measure(() => adapter.codeCards()),
+    0.5
+  )
+
+  // 4. The conformance run over the committed fixture.
+  const fixtureDoc = parseHTML(readFileSync(path.join(FIXTURES, entry.fixture), 'utf8')).document
+  const fixtureAdapter: SiteAdapter = entry.create({ doc: fixtureDoc })
+  check(
+    `runConformance (${entry.site} adapter, one fixture)`,
+    measure(() => runConformance(toV2(fixtureAdapter))),
+    5
+  )
+  adapter.dispose()
+  fixtureAdapter.dispose()
+}
+
+// The generic heuristic fallback: the composer heuristic is the hot path
+// the paste pipeline and the palette dock poll, and the grant-gated
+// registry dispatch runs once per boot on granted unknown origins.
+const genericDoc = parseHTML(
+  readFileSync(path.join(FIXTURES, 'chatgpt-basic-2-turn.html'), 'utf8')
+).document
+check(
+  'createGenericAdapter (fixture document)',
+  measure(() => createGenericAdapter({ doc: genericDoc }).dispose()),
+  0.5
+)
+const genericAdapter = createGenericAdapter({ doc: genericDoc })
+genericAdapter.detect()
+check(
+  'generic composer() (heuristic sweep)',
+  measure(() => genericAdapter.composer()),
+  0.5
+)
+check(
+  'generic turns() (honest empty contract)',
+  measure(() => genericAdapter.turns()),
+  0.5
+)
+check(
+  'runConformance (generic adapter, one fixture)',
+  measure(() => runConformance(createGenericAdapterV2({ doc: genericDoc }))),
+  5
+)
+genericAdapter.dispose()
