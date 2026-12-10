@@ -84,6 +84,16 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       }),
   },
   {
+    // M171: the local error capture — the window hooks feed the
+    // background's sealed, retention-planned store over the internal wire.
+    // The kill switch IS the opt-out (`features.errorLog`, default on:
+    // capture is local-only; nothing is ever transmitted automatically).
+    id: 'error-capture',
+    killSwitchPath: 'features.errorLog',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./error-capture-feature.ts'), (m) => m.initErrorCapture(ctx)),
+  },
+  {
     id: 'paste',
     init: (ctx) =>
       lazyChunk(ctx, import('./file-upload.ts'), (m) =>
@@ -290,6 +300,17 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     when: aiModeOnly,
     id: 'clipper',
     init: (ctx) => lazyChunk(ctx, import('./clipper-panel.ts'), (m) => m.initClipper(ctx)),
+  },
+  {
+    // M170: the DevTools panel's content-side receiver — the panel composes
+    // and gates the capture report (the pure devtools-capture seam), the
+    // background relay broadcasts it, and THIS feature inserts it into the
+    // composer of the tab being debugged (the M6 kill switch
+    // `features.devtools`, default on). AI-Mode only: the composer must exist.
+    when: aiModeOnly,
+    id: 'devtools',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./devtools-receiver.ts'), (m) => m.initDevtoolsReceiver(ctx)),
   },
   {
     // M48: rich intake — drop zone with type routing, folder drops through
