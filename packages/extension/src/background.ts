@@ -25,6 +25,8 @@ import {
 } from './fs-host/client'
 import { registerCitationsNetListener } from './background/citations-net'
 import { registerClipperCommands } from './background/clipper-net'
+import { handleDevtoolsAttachRelay, productionRelayPorts } from './background/devtools-net'
+import { errorLogHandlers, installBackgroundErrorCapture } from './background/error-log-net'
 import {
   isEncryptedEntryFresh,
   pruneEncryptedCacheEntries,
@@ -332,6 +334,13 @@ const CAPABILITIES = [
   'fs.forget',
   // M48: the region-screenshot capture (activeTab, user-gesture driven).
   'intake.capture',
+  // M171: the local error capture (records + the viewer's grouped view).
+  'errorLog.record',
+  'errorLog.groups',
+  'errorLog.clear',
+  // M170: the DevTools panel's attach relay (the ONE producer is the
+  // background; the panel hands the gated report over the M2 wire).
+  'devtools.attach',
 ]
 
 const handlers: RpcHandlerMap = {
@@ -446,6 +455,29 @@ const handlers: RpcHandlerMap = {
     return { ok: true }
   },
   'notify.history': () => ({ entries: notifyHistory.list() }),
+  // M171 (milestones/M171.md): the local error capture — records are
+  // sanitized AGAIN at the store (defense in depth), the viewer reads the
+  // GROUPED view only, and the share bundle is built locally by the user
+  // who reviews it. Nothing here reaches the network.
+  'errorLog.record': errorLogHandlers['errorLog.record'],
+  'errorLog.groups': errorLogHandlers['errorLog.groups'],
+  'errorLog.clear': errorLogHandlers['errorLog.clear'],
+  // M170: the DevTools attach hop — the report was gated and scanned in
+  // the panel; this performs the kill-switch-gated broadcast.
+  'devtools.attach': async ({ markdown, redacted }: CatalogRequest<'devtools.attach'>) => {
+    const outcome = await handleDevtoolsAttachRelay(productionRelayPorts(), {
+      type: 'devtools-attach',
+      markdown,
+      redacted,
+    })
+    if (!outcome.ok) {
+      throw new RpcHandlerError(
+        'DENIED',
+        outcome.reason === 'disabled' ? 'DevTools capture disabled' : 'No relaying tab'
+      )
+    }
+    return { ok: true }
+  },
   // M48 (milestones/M48.md): "Region screenshot via captureVisibleTab".
   // `activeTab` is granted by the user gesture that opened the crop UI in
   // the tab; the capture returns the PNG data URL for that tab's overlay —
@@ -1768,6 +1800,12 @@ chrome.commands?.onCommand?.addListener((command: string) => {
 // the outline rides the extension-internal wire to the AI-Mode preview
 // card. No host permission at rest, no schedule, no egress.
 registerClipperCommands()
+
+// M171 (milestones/M171.md): the worker's own error hooks feed the local
+// error store directly (the service worker has no window; the hooks bind
+// to `self`). Capture is local-only — the share flow is an explicit,
+// reviewed export, and nothing is ever transmitted automatically.
+installBackgroundErrorCapture()
 
 try {
   chrome.runtime.setUninstallURL(UNINSTALL_FEEDBACK_URL)
