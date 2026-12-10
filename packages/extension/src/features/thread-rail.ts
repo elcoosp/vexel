@@ -82,9 +82,9 @@ const RAIL_CSS = [
   '.costbar > i { display: block; height: 100%; background: #1a73e8; border-radius: 999px; }',
   '.row .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
   '.row .badge { flex-shrink: 0; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #80868b; }',
-  '.row .chevron { flex-shrink: 0; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #80868b; transition: transform 0.15s ease; }',
+  '.row .chevron { flex-shrink: 0; width: 0; height: 0; border-inline-start: 4px solid transparent; border-inline-end: 4px solid transparent; border-top: 5px solid #80868b; transition: transform 0.15s ease; }',
   '.row.expanded .chevron { transform: rotate(-90deg); }',
-  '.group { display: flex; flex-direction: column; gap: 1px; margin-left: 12px; }',
+  '.group { display: flex; flex-direction: column; gap: 1px; margin-inline-start: 12px; }',
   '.group[hidden] { display: none; }',
   '.no-matches { padding: 8px 6px; font-size: 12px; color: #80868b; }',
   // M62: the per-turn hover copy affordance — visually hidden until the
