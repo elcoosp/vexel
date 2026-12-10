@@ -22,19 +22,23 @@ import { measureCodeProvenance } from '../../extension/src/adapters/response-mod
 import { createGoogleAiModeAdapter } from '../../extension/src/adapters/google-ai-mode/index.ts'
 import { createGeminiAdapter } from '../../extension/src/adapters/gemini/index.ts'
 import { createChatGptAdapter } from '../../extension/src/adapters/chatgpt/index.ts'
+import { createClaudeAdapter } from '../../extension/src/adapters/claude/index.ts'
+import { createPerplexityAdapter } from '../../extension/src/adapters/perplexity/index.ts'
 import type { SiteAdapter } from '../../extension/src/adapters/types.ts'
 import { readSidecar, type SidecarAdapterId } from './sidecar.ts'
 import { scanFixturePrivacy, type PrivacyViolation } from './privacy.ts'
 
 /**
- * M156/M157 — the adapter registry for the corpus sweep: one factory per
- * bootstrapped adapter, keyed by the sidecar's `adapter` field (a sidecar
- * without the field is a google-ai-mode fixture — the whole pre-M156
- * corpus).
+ * M156/M157/M158/M159 — the adapter registry for the corpus sweep: one
+ * factory per bootstrapped adapter, keyed by the sidecar's `adapter`
+ * field (a sidecar without the field is a google-ai-mode fixture — the
+ * whole pre-M156 corpus).
  */
 function adapterFor(sidecarAdapter: SidecarAdapterId | undefined): (doc: Document) => SiteAdapter {
   if (sidecarAdapter === 'gemini') return (doc) => createGeminiAdapter({ doc })
   if (sidecarAdapter === 'chatgpt') return (doc) => createChatGptAdapter({ doc })
+  if (sidecarAdapter === 'claude') return (doc) => createClaudeAdapter({ doc })
+  if (sidecarAdapter === 'perplexity') return (doc) => createPerplexityAdapter({ doc })
   return (doc) => createGoogleAiModeAdapter({ doc })
 }
 
