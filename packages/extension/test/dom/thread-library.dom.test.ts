@@ -384,3 +384,75 @@ describe('M110 — the auto-label surface', () => {
     expect(failure!.title).toContain('Auto-label failed')
   })
 })
+
+// ---------------------------------------------------------------------------
+// M161 (milestones/M161.md) — the cross-site panel: site badges and the
+// site filter ("Unified search/filter by site." / the Goal's "site
+// badges").
+// ---------------------------------------------------------------------------
+
+describe('M161 — the cross-site library panel', () => {
+  const CROSS_SITE_SUMMARIES = [
+    {
+      ...SUMMARIES[0]!,
+      id: 'lib-g1',
+      title: 'From gemini',
+      siteId: 'gemini',
+    },
+    {
+      ...SUMMARIES[1]!,
+      id: 'lib-g2',
+      title: 'From grok',
+      siteId: 'grok',
+    },
+    {
+      ...SUMMARIES[0]!,
+      id: 'lib-u1',
+      title: 'Unknown origin',
+      siteId: null,
+    },
+  ]
+
+  beforeEach(() => {
+    setChrome((msg, cb) => {
+      const type = msg.type as string
+      if (type === 'LIBRARY_QUERY') cb({ ok: true, data: { threads: CROSS_SITE_SUMMARIES } })
+      else cb({ ok: true, data: {} })
+    })
+  })
+
+  it('renders a site badge per captured thread, absent when siteId is null', async () => {
+    openThreadLibraryPanel({ notify: () => ({ close() {} }) })
+    await flushRpc()
+    const shadow = panelShadow()
+    const geminiRow = shadow.querySelector<HTMLElement>('[data-thread="lib-g1"]')!
+    expect(geminiRow.querySelector('.site-badge')?.textContent).toBe('gemini')
+    const grokRow = shadow.querySelector<HTMLElement>('[data-thread="lib-g2"]')!
+    expect(grokRow.querySelector('.site-badge')?.textContent).toBe('grok')
+    const unknownRow = shadow.querySelector<HTMLElement>('[data-thread="lib-u1"]')!
+    expect(unknownRow.querySelector('.site-badge')).toBeNull()
+  })
+
+  it('the site filter drives the query route with the siteId dimension', async () => {
+    openThreadLibraryPanel({ notify: () => ({ close() {} }) })
+    await flushRpc()
+    const shadow = panelShadow()
+    const select = shadow.querySelector<HTMLSelectElement>('.site-filter')
+    expect(select, 'the site filter exists').toBeTruthy()
+    // linkedom: a select's value is getter-only and the option `selected`
+    // flag does not feed it — pin the value with defineProperty (the same
+    // seam the user's change event reads through `select.value`).
+    const pick = (value: string): void => {
+      Object.defineProperty(select!, 'value', { value, configurable: true })
+      select!.dispatchEvent(new Event('change'))
+    }
+    pick('gemini')
+    await flushRpc()
+    const queries = sent.filter((m) => m.type === 'LIBRARY_QUERY') as Array<Record<string, unknown>>
+    expect(queries[queries.length - 1]!.siteId).toBe('gemini')
+    pick('')
+    await flushRpc()
+    const all = sent.filter((m) => m.type === 'LIBRARY_QUERY') as Array<Record<string, unknown>>
+    expect(all[all.length - 1]!.siteId).toBeUndefined()
+  })
+})
