@@ -267,7 +267,7 @@ function renderPickUi(): void {
     'p { font-size: 13px; color: #5f6368; line-height: 1.5; margin: 0 0 18px; }',
     'button { font: inherit; padding: 10px 18px; border-radius: 8px; border: none;',
     '  background: #1a73e8; color: #fff; cursor: pointer; }',
-    'button.secondary { background: #f1f3f4; color: #1f1f1f; margin-left: 10px; }',
+    'button.secondary { background: #f1f3f4; color: #1f1f1f; margin-inline-start: 10px; }',
     'button:disabled { opacity: 0.6; cursor: default; }',
     '#status { font-size: 12.5px; margin-top: 14px; color: #137333; min-height: 18px; }',
     '#status.error { color: #b3261e; }',
