@@ -24,13 +24,13 @@
 import type { ResponseModel } from './response-model.ts'
 
 /**
- * M156/M157 (milestones/M156.md, M157.md) — the adapter id vocabulary.
- * Each id names the site adapter that owns it (the M7 "the adapter is the
- * only code allowed to know a site's DOM" rule, keyed); the union grows
- * with every M155 bootstrapped adapter. `google-ai-mode` keeps the
- * pre-M156 default position in the union.
+ * M156/M157/M158/M159 (milestones/M156.md, M157.md, M158.md, M159.md) —
+ * the adapter id vocabulary. Each id names the site adapter that owns it
+ * (the M7 "the adapter is the only code allowed to know a site's DOM"
+ * rule, keyed); the union grows with every M155 bootstrapped adapter.
+ * `google-ai-mode` keeps the pre-M156 default position in the union.
  */
-export type AdapterId = 'google-ai-mode' | 'gemini' | 'chatgpt'
+export type AdapterId = 'google-ai-mode' | 'gemini' | 'chatgpt' | 'claude' | 'perplexity'
 
 export type AdapterConfidence = 'primary' | 'fallback' | 'missing'
 
