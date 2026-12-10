@@ -28,7 +28,7 @@ msgstr "{0, plural, other {# 项}}"
 #. placeholder {0}: state.refs.length
 #: src/features/palette/view.ts:300
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
-msgstr "{0, plural, one {# 个引用 — {skillTitle}} other {# 个引用 — {skillTitle}}}"
+msgstr "{0, plural, other {# 个引用 — {skillTitle}}}"
 
 #. placeholder {0}: parts.refCount
 #: src/features/palette/view-rows.ts:55
@@ -82,7 +82,7 @@ msgid "{0} files"
 msgstr "{0} 个文件"
 
 #. placeholder {0}: String(groups.length)
-#: src/features/error-viewer-panel.ts:255
+#: src/features/error-viewer-panel.ts:260
 msgid "{0} groups — expand a row for the sanitized sample."
 msgstr "{0} 个分组 — 展开某行查看消毒后的样本。"
 
@@ -520,7 +520,7 @@ msgstr "升序"
 msgid "Attach anyway"
 msgstr "仍然附加"
 
-#: src/devtools/panel.ts:561
+#: src/devtools/panel.ts:573
 #: src/features/clipper-panel.ts:296
 msgid "Attach blocked — secrets found and the scan mode blocks them."
 msgstr "已阻止附加 — 发现密钥，且扫描模式将其阻止。"
@@ -549,7 +549,7 @@ msgstr "附加图片"
 msgid "Attach redacted"
 msgstr "脱敏后附加"
 
-#: src/devtools/panel.ts:560
+#: src/devtools/panel.ts:572
 msgid "Attach refused — no user gesture."
 msgstr "附加被拒绝 — 没有用户手势。"
 
@@ -561,7 +561,7 @@ msgstr "附加文本"
 msgid "Attach the selected entry"
 msgstr "附加所选条目"
 
-#: src/devtools/panel.ts:471
+#: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
 msgid "Attach to composer"
 msgstr "附加到输入框"
@@ -769,7 +769,7 @@ msgstr "预算"
 msgid "Budget warn threshold (%)"
 msgstr "预算警告阈值（%）"
 
-#: src/features/error-viewer-panel.ts:171
+#: src/features/error-viewer-panel.ts:173
 msgid "Build report"
 msgstr "生成报告"
 
@@ -916,8 +916,8 @@ msgstr "清除已缓存的对话"
 msgid "Clear everything"
 msgstr "全部清除"
 
-#: src/features/error-viewer-panel.ts:181
-#: src/features/error-viewer-panel.ts:283
+#: src/features/error-viewer-panel.ts:183
+#: src/features/error-viewer-panel.ts:288
 msgid "Clear log"
 msgstr "清空日志"
 
@@ -988,11 +988,11 @@ msgstr "无法规范化剪贴板图片"
 msgid "Clipboard unavailable — copy from the card."
 msgstr "剪贴板不可用 — 请从卡片中复制。"
 
-#: src/devtools/panel.ts:582
+#: src/devtools/panel.ts:592
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "剪贴板不可用 — 请从编辑器中复制。"
 
-#: src/features/error-viewer-panel.ts:317
+#: src/features/error-viewer-panel.ts:322
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "剪贴板不可用 — 请从预览中复制。"
 
@@ -1079,7 +1079,7 @@ msgstr "关闭来源面板"
 msgid "Close text recognition"
 msgstr "关闭文字识别"
 
-#: src/features/error-viewer-panel.ts:148
+#: src/features/error-viewer-panel.ts:150
 msgid "Close the error log"
 msgstr "关闭错误日志"
 
@@ -1144,24 +1144,24 @@ msgstr "折叠"
 msgid "Collapse outline"
 msgstr "折叠大纲"
 
-#: src/devtools/panel.ts:469
+#: src/devtools/panel.ts:473
 msgid "Collect"
 msgstr "收集"
 
-#: src/devtools/panel.ts:421
+#: src/devtools/panel.ts:425
 msgid "Collect console, network and performance entries from this tab, review, then attach."
 msgstr "收集此标签页的控制台、网络和性能条目，检查后再附加。"
 
-#: src/devtools/panel.ts:466
+#: src/devtools/panel.ts:470
 msgid "Collect to preview the report here."
 msgstr "收集后即可在此预览报告。"
 
 #. placeholder {0}: String(collectedEntries)
-#: src/devtools/panel.ts:523
+#: src/devtools/panel.ts:536
 msgid "Collected {0} entries — review, then attach."
 msgstr "已收集 {0} 条条目 — 检查后再附加。"
 
-#: src/devtools/panel.ts:526
+#: src/devtools/panel.ts:538
 msgid "Collecting failed — the inspected page refused the collector."
 msgstr "收集失败 — 被检查的页面拒绝了收集器。"
 
@@ -1258,7 +1258,7 @@ msgstr "已连接：{0} — 你可以关闭此窗口。"
 msgid "Connected: {name} (click to switch)"
 msgstr "已连接：{name}（点击切换）"
 
-#: src/devtools/panel.ts:441
+#: src/devtools/panel.ts:445
 msgid "Console"
 msgstr "控制台"
 
@@ -1339,7 +1339,7 @@ msgstr "已复制（语法未验证）"
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "已复制（语法未验证，第 {errLine} 行）"
 
-#: src/devtools/panel.ts:473
+#: src/devtools/panel.ts:477
 #: src/features/clipper-panel.ts:207
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
@@ -1436,7 +1436,7 @@ msgstr "复制路径"
 msgid "Copy prompt"
 msgstr "复制提示词"
 
-#: src/features/error-viewer-panel.ts:174
+#: src/features/error-viewer-panel.ts:176
 msgid "Copy report"
 msgstr "复制报告"
 
@@ -1463,7 +1463,7 @@ msgstr "从当前设置创建"
 msgid "CSV copied"
 msgstr "CSV 已复制"
 
-#: src/devtools/panel.ts:410
+#: src/devtools/panel.ts:414
 msgid "Current tab"
 msgstr "当前标签页"
 
@@ -1502,15 +1502,15 @@ msgstr "降序"
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "设计务实、可扩展的系统架构，明确技术权衡与数据流向。"
 
-#: src/devtools/panel.ts:464
+#: src/devtools/panel.ts:468
 msgid "DevTools report — edit before attaching"
 msgstr "DevTools 报告 — 附加前先编辑"
 
-#: src/features/devtools-receiver.ts:43
+#: src/features/devtools-receiver.ts:46
 msgid "DevTools report attached to the composer."
 msgstr "DevTools 报告已附加到输入框。"
 
-#: src/features/devtools-receiver.ts:44
+#: src/features/devtools-receiver.ts:47
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools 报告已复制 — 此标签页未找到输入框。"
 
@@ -1601,7 +1601,7 @@ msgstr "下载修复调试包（元数据 + 代码）"
 #~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
 #~ msgstr "下载修复调试包（元数据 + 修复前后 HTML）"
 
-#: src/features/error-viewer-panel.ts:177
+#: src/features/error-viewer-panel.ts:179
 msgid "Download report"
 msgstr "下载报告"
 
@@ -1684,20 +1684,20 @@ msgstr "空文件夹或无匹配文件。"
 msgid "Engine"
 msgstr "引擎"
 
-#: src/features/error-viewer-panel.ts:139
-#: src/features/error-viewer-panel.ts:144
+#: src/features/error-viewer-panel.ts:141
+#: src/features/error-viewer-panel.ts:146
 msgid "Error log"
 msgstr "错误日志"
 
-#: src/features/error-viewer-panel.ts:287
+#: src/features/error-viewer-panel.ts:292
 msgid "Error log cleared."
 msgstr "错误日志已清空。"
 
-#: src/devtools/panel.ts:442
+#: src/devtools/panel.ts:446
 msgid "Errors and warnings"
 msgstr "错误和警告"
 
-#: src/features/error-viewer-panel.ts:154
+#: src/features/error-viewer-panel.ts:156
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "在此设备上捕获的错误 — 已消毒（路径已抹除、内容字段已丢弃），按签名分组。除非您亲自导出并提交报告，否则任何内容都不会离开此设备。"
 
@@ -1723,9 +1723,9 @@ msgstr "估算基于设备端的 M42 token 计数器（p95 校准误差 ±20%）
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一项可调行为，一键即可恢复默认。"
 
-#: src/devtools/panel.ts:443
 #: src/devtools/panel.ts:447
 #: src/devtools/panel.ts:451
+#: src/devtools/panel.ts:455
 msgid "Everything"
 msgstr "全部"
 
@@ -1821,7 +1821,7 @@ msgstr "提取"
 msgid "failed"
 msgstr "失败"
 
-#: src/devtools/panel.ts:446
+#: src/devtools/panel.ts:450
 msgid "Failed requests"
 msgstr "失败的请求"
 
@@ -2095,8 +2095,8 @@ msgstr "已导入 {0} 个会话"
 msgid "Include"
 msgstr "包含"
 
-#: src/devtools/panel.ts:457
-#: src/devtools/panel.ts:458
+#: src/devtools/panel.ts:461
+#: src/devtools/panel.ts:462
 msgid "Include a bounded DOM snapshot"
 msgstr "包含有上限的 DOM 快照"
 
@@ -2332,7 +2332,7 @@ msgstr "本地文件夹已连接"
 msgid "Local Folder Connected"
 msgstr "已连接本地文件夹"
 
-#: src/devtools/panel.ts:450
+#: src/devtools/panel.ts:454
 msgid "Long tasks"
 msgstr "长任务"
 
@@ -2443,7 +2443,7 @@ msgstr "导航：方向键 | 选择：空格 | 附加：回车 | 打包：Shift+
 msgid "needs re-embed"
 msgstr "需要重新嵌入"
 
-#: src/devtools/panel.ts:445
+#: src/devtools/panel.ts:449
 msgid "Network"
 msgstr "网络"
 
@@ -2533,7 +2533,7 @@ msgstr "还没有会话轮次 — 计量器会随会话增长而填充。"
 msgid "No engine available yet"
 msgstr "暂无可用引擎"
 
-#: src/features/error-viewer-panel.ts:200
+#: src/features/error-viewer-panel.ts:202
 msgid "No errors captured."
 msgstr "未捕获到错误。"
 
@@ -2683,7 +2683,7 @@ msgstr "模糊区域之外没有可读内容。"
 msgid "Nothing safe to archive — every path was refused"
 msgstr "没有可安全归档的内容 — 所有路径均被拒绝"
 
-#: src/devtools/panel.ts:556
+#: src/devtools/panel.ts:568
 msgid "Nothing to attach — collect first."
 msgstr "没有可附加的内容 — 请先收集。"
 
@@ -2962,7 +2962,7 @@ msgstr "已暂停"
 msgid "Per-turn cost"
 msgstr "每轮成本"
 
-#: src/devtools/panel.ts:449
+#: src/devtools/panel.ts:453
 msgid "Performance"
 msgstr "性能"
 
@@ -3277,7 +3277,7 @@ msgstr "就绪"
 msgid "Ready — {0} blocks"
 msgstr "就绪 — {0} 个块"
 
-#: src/features/error-viewer-panel.ts:279
+#: src/features/error-viewer-panel.ts:284
 msgid "Really clear?"
 msgstr "确定要清空吗？"
 
@@ -3353,7 +3353,7 @@ msgstr "已添加引用 “{0}”"
 #~ msgstr "已添加引用 “{relPath}”"
 
 #: src/features/branch-panel.ts:157
-#: src/features/error-viewer-panel.ts:168
+#: src/features/error-viewer-panel.ts:170
 msgid "Refresh"
 msgstr "刷新"
 
@@ -3444,27 +3444,27 @@ msgstr "已修复"
 msgid "Report a bug"
 msgstr "报告问题"
 
-#: src/devtools/panel.ts:571
+#: src/devtools/panel.ts:581
 msgid "Report attached to the composer."
 msgstr "报告已附加到输入框。"
 
-#: src/devtools/panel.ts:570
+#: src/devtools/panel.ts:581
 msgid "Report attached with redactions."
 msgstr "报告已带遮蔽附加。"
 
-#: src/features/error-viewer-panel.ts:316
+#: src/features/error-viewer-panel.ts:321
 msgid "Report copied — submit it yourself."
 msgstr "报告已复制 — 请自行提交。"
 
-#: src/devtools/panel.ts:581
+#: src/devtools/panel.ts:591
 msgid "Report copied."
 msgstr "报告已复制。"
 
-#: src/features/error-viewer-panel.ts:321
+#: src/features/error-viewer-panel.ts:326
 msgid "Report downloaded — submit it yourself."
 msgstr "报告已下载 — 请自行提交。"
 
-#: src/features/error-viewer-panel.ts:161
+#: src/features/error-viewer-panel.ts:163
 msgid "Report preview — review before submitting"
 msgstr "报告预览 — 提交前请检查"
 
@@ -3544,7 +3544,7 @@ msgstr "审查失败"
 msgid "Review skill \"{0}\""
 msgstr "审查技能\"{0}\""
 
-#: src/features/error-viewer-panel.ts:270
+#: src/features/error-viewer-panel.ts:275
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "检查报告，然后复制或下载 — 由您自行提交。"
 
@@ -4184,7 +4184,7 @@ msgstr "浏览器的内置模型与内置本地引擎 — 一切都在此设备�
 msgid "The clip is over the size cap — trim it first."
 msgstr "剪藏超过大小上限 — 请先精简。"
 
-#: src/devtools/panel.ts:417
+#: src/devtools/panel.ts:421
 msgid "The DevTools capture is disabled in Vexel settings — re-enable it to attach reports."
 msgstr "DevTools 收集已在 Vexel 设置中禁用 — 请重新启用以附加报告。"
 
@@ -4196,23 +4196,23 @@ msgstr "草稿没有明确的请求——请说明你想做什么。"
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "草稿缺少结构——目标、约束或期望输出。"
 
-#: src/features/error-viewer-panel.ts:289
+#: src/features/error-viewer-panel.ts:294
 msgid "The error log refused the clear."
 msgstr "错误日志拒绝了清空。"
 
-#: src/features/error-viewer-panel.ts:258
+#: src/features/error-viewer-panel.ts:263
 msgid "The error log refused the read — is the extension context valid?"
 msgstr "错误日志拒绝了读取 — 扩展上下文是否有效？"
 
-#: src/features/error-viewer-panel.ts:254
+#: src/features/error-viewer-panel.ts:259
 msgid "The log is empty."
 msgstr "日志为空。"
 
-#: src/devtools/panel.ts:575
+#: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "中继拒绝了附加 — 此标签页上的 Vexel 是否已启用？"
 
-#: src/devtools/panel.ts:558
+#: src/devtools/panel.ts:570
 msgid "The report is over the attach cap — trim the selection."
 msgstr "报告超过附加上限 — 请缩减所选内容。"
 
@@ -4236,7 +4236,7 @@ msgstr "该内容超过大小上限——请改为以文件附件发送。"
 msgid "This device cannot decode the screenshot — attach the image only."
 msgstr "此设备无法解码截图 — 请仅附加图片。"
 
-#: src/devtools/panel.ts:419
+#: src/devtools/panel.ts:423
 msgid "This DevTools does not expose the inspected-window APIs Vexel collects through."
 msgstr "此 DevTools 未暴露 Vexel 收集所依赖的被检查窗口 API。"
 
@@ -4558,7 +4558,7 @@ msgstr "Vexel — 连接文件夹"
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — 技能 (/) 与文件 (@)"
 
-#: src/devtools/panel.ts:409
+#: src/devtools/panel.ts:413
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools 收集"
 
