@@ -626,6 +626,7 @@ export function openComparePanel(deps: ComparePanelDeps): ComparePanelHandle {
       tag: undefined,
       collection: undefined,
       view: 'all',
+      siteId: undefined,
       limit: 200,
     })
     if (closed) return
