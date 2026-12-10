@@ -7,7 +7,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 |---|---|---|---|---|---|
 ## general
 
-| `general.language` | enum: auto \| en \| fr \| es \| de \| pt-BR \| ja \| zh-CN \| zh-TW \| ko | `"auto"` | UI language: Auto follows the browser, or pin one of the Vexel locales. | 0.4.0 | stable |
+| `general.language` | enum: auto \| en \| fr \| es \| de \| pt-BR \| ja \| zh-CN \| zh-TW \| ko \| it \| ru \| tr \| nl \| pl \| id \| vi \| th \| ar \| he \| hi \| uk \| sv \| cs \| pt-PT | `"auto"` | UI language: Auto follows the browser, or pin one of the Vexel locales. | 0.4.0 | stable |
 | `general.theme` | enum: system \| light \| dark \| high-contrast | `"system"` | UI theme: system follows the host page and OS, or force light, dark or high-contrast (M29). | 0.4.0 | stable |
 
 ## input
@@ -109,7 +109,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 
 | `voice.enabled` | boolean | `false` | Dictate into the composer (M131). Strictly opt-in — some browser speech engines send audio to the cloud, so nothing records until this is explicitly on. | 0.4.0 | experimental |
 | `voice.mode` | enum: toggle \| push-to-talk | `"toggle"` | Dictation activation mode (M131): toggle flips per Alt+Shift+D press (the keyboard-friendly default), push-to-talk records while the card mic button is held. | 0.4.0 | experimental |
-| `voice.lang` | enum: auto \| en \| fr \| es \| de \| pt-BR \| ja \| zh-CN \| zh-TW \| ko | `"auto"` | Recognition language for dictation (M131): Auto follows the browser locale; an explicit locale maps onto its speech tag. Code-vocabulary hints from your draft bias recognition where the engine supports it. | 0.4.0 | experimental |
+| `voice.lang` | enum: auto \| en \| fr \| es \| de \| pt-BR \| ja \| zh-CN \| zh-TW \| ko \| it \| ru \| tr \| nl \| pl \| id \| vi \| th \| ar \| he \| hi \| uk \| sv \| cs \| pt-PT | `"auto"` | Recognition language for dictation (M131): Auto follows the browser locale; an explicit locale maps onto its speech tag. Code-vocabulary hints from your draft bias recognition where the engine supports it. | 0.4.0 | experimental |
 | `voice.localOnly` | boolean | `true` | Refuse every cloud speech engine (M131): dictation runs only through engines that can work on-device. Turn off to let the browser engine be considered at all. | 0.4.0 | experimental |
 | `voice.cloudAllowed` | boolean | `false` | Disclosure (M131): allowing the browser cloud speech engine means your audio may LEAVE THE DEVICE while dictating. Requires Local only to be off; the dictation card repeats this warning whenever a cloud engine is active. | 0.4.0 | experimental |
 
