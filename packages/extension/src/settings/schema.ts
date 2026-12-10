@@ -233,6 +233,19 @@ export interface VexelSettings {
     cloudAllowed: boolean
   }
   /**
+   * M188 (milestones/M188.md): the signed selector hot-patch channel —
+   * strictly opt-in ("opt-in channel"), so `enabled` is BOTH the M6 kill
+   * switch and the consent gate (default off, the SEC-14 rule). With the
+   * channel off (or a rejected patch, or a rollback) the adapter keeps
+   * resolving through its bundled anchor table — "Bundled fallback
+   * always works."
+   */
+  driftPatch: {
+    enabled: boolean
+    /** The signed patch feed URL; required before the channel checks anything. */
+    feedUrl: string
+  }
+  /**
    * M132 (milestones/M132.md): read-aloud preferences — "Speed and pause
    * persistence" is the scope task, so the rate, the between-blocks pause
    * and the code-aware reading mode live here (no separate storage key:
@@ -499,6 +512,13 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     localOnly: true,
     cloudAllowed: false,
   },
+  // M188 (milestones/M188.md): the drift channel ships OFF — the bundled
+  // selector tables are always the fallback, the patch feed is empty
+  // until the user opts in and points it at a signed feed.
+  driftPatch: {
+    enabled: false,
+    feedUrl: '',
+  },
   // M132 (milestones/M132.md): the speech defaults — engine-neutral speed,
   // a 400 ms between-blocks pause, code summarized (the honest default), no
   // voice restriction.
@@ -594,6 +614,7 @@ const SECTION_ORDER: SettingsSection[] = [
   'piiRestore',
   'imageIntake',
   'voice',
+  'driftPatch',
   'audio',
   'budget',
   'features',
@@ -1170,6 +1191,27 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: false,
     description:
       'Dictate into the composer (M131). Strictly opt-in — some browser speech engines send audio to the cloud, so nothing records until this is explicitly on.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'driftPatch.enabled',
+    section: 'driftPatch',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Signed, data-only selector hot-patches (M188): Ed25519-verified against a pinned key; strictly opt-in — off, the bundled selectors always resolve.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'driftPatch.feedUrl',
+    section: 'driftPatch',
+    kind: 'text',
+    default: '',
+    max: 2048,
+    description:
+      'The signed patch feed URL (M188): checked at most every 6 h while the channel is on; empty fetches nothing.',
     since: '0.4.0',
     stability: 'experimental',
   },
