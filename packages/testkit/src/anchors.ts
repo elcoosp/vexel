@@ -40,6 +40,18 @@ export const ANCHORS = {
   turn: attrFromSelector(A.turnRoot),
   turnClass: firstClassFromSelector(A.turnRootClass),
   turnFallback: firstAttrFromSelectorList(A.turnRootFallback),
+  /**
+   * M187 — every `[attr="value"]` pair of the turn fallback list, in
+   * order: the DOM-truth selector the chaos harness counts turn roots
+   * with (primary + obfuscated fallbacks, no new site literal here).
+   */
+  turnFallbackAttrs: A.turnRootFallback.split(', ').flatMap((part) => {
+    try {
+      return [attrFromSelector(part)]
+    } catch {
+      return []
+    }
+  }),
   userPromptWrapper: firstAttrFromSelectorList(A.userPromptWrapper),
   userText: firstAttrFromSelectorList(A.userText),
   answer: attrFromSelector(A.answerBody),
