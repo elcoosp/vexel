@@ -27,6 +27,7 @@ import { registerCitationsNetListener } from './background/citations-net'
 import { registerClipperCommands } from './background/clipper-net'
 import { handleDevtoolsAttachRelay, productionRelayPorts } from './background/devtools-net'
 import { errorLogHandlers, installBackgroundErrorCapture } from './background/error-log-net'
+import { installBridgeResilienceMonitor } from './background/resilience-net'
 import {
   isEncryptedEntryFresh,
   pruneEncryptedCacheEntries,
@@ -1815,6 +1816,14 @@ registerClipperCommands()
 // to `self`). Capture is local-only — the share flow is an explicit,
 // reviewed export, and nothing is ever transmitted automatically.
 installBackgroundErrorCapture()
+
+// M186 (milestones/M186.md): the bridge auto-reconnect monitor — probes the
+// companion health endpoint with capped exponential backoff, resyncs the
+// typed bridge state once per recovery and publishes the resilience
+// snapshot under `vexel:resilience-status` so the doctor, the popup mirror
+// and diagnostics answer from one status source. Loopback-only; nothing is
+// ever transmitted beyond the extension wire.
+installBridgeResilienceMonitor()
 
 try {
   chrome.runtime.setUninstallURL(UNINSTALL_FEEDBACK_URL)
