@@ -24,6 +24,10 @@ import { createGeminiAdapter } from '../../extension/src/adapters/gemini/index.t
 import { createChatGptAdapter } from '../../extension/src/adapters/chatgpt/index.ts'
 import { createClaudeAdapter } from '../../extension/src/adapters/claude/index.ts'
 import { createPerplexityAdapter } from '../../extension/src/adapters/perplexity/index.ts'
+import { createCopilotAdapter } from '../../extension/src/adapters/copilot/index.ts'
+import { createMistralAdapter } from '../../extension/src/adapters/mistral/index.ts'
+import { createDeepseekAdapter } from '../../extension/src/adapters/deepseek/index.ts'
+import { createGrokAdapter } from '../../extension/src/adapters/grok/index.ts'
 import type { SiteAdapter } from '../../extension/src/adapters/types.ts'
 import { readSidecar, type SidecarAdapterId } from './sidecar.ts'
 import { scanFixturePrivacy, type PrivacyViolation } from './privacy.ts'
@@ -39,6 +43,10 @@ function adapterFor(sidecarAdapter: SidecarAdapterId | undefined): (doc: Documen
   if (sidecarAdapter === 'chatgpt') return (doc) => createChatGptAdapter({ doc })
   if (sidecarAdapter === 'claude') return (doc) => createClaudeAdapter({ doc })
   if (sidecarAdapter === 'perplexity') return (doc) => createPerplexityAdapter({ doc })
+  if (sidecarAdapter === 'copilot') return (doc) => createCopilotAdapter({ doc })
+  if (sidecarAdapter === 'mistral') return (doc) => createMistralAdapter({ doc })
+  if (sidecarAdapter === 'deepseek') return (doc) => createDeepseekAdapter({ doc })
+  if (sidecarAdapter === 'grok') return (doc) => createGrokAdapter({ doc })
   return (doc) => createGoogleAiModeAdapter({ doc })
 }
 
