@@ -7,19 +7,36 @@
  *   "Fixture contract tests: for every fixture, assert turns/code-cards
  *    counts equal an expected sidecar JSON."
  *
- * Every check runs the REAL google-ai-mode adapter over the fixture HTML
- * (committed corpus, or a live capture served by the fixture server) and
- * compares against the sidecar. The report is the workflow's payload: it
- * names each drifted fixture, the expected-vs-actual diff and the adapter
- * anchor report.
+ * Every check runs the REAL site adapter over the fixture HTML (committed
+ * corpus, or a live capture served by the fixture server) and compares
+ * against the sidecar. M156/M157: the sidecar's `adapter` field dispatches
+ * the factory — a sidecar without the field is a google-ai-mode fixture
+ * (every pre-M156 corpus entry), so the existing corpus is untouched.
+ * The report is the workflow's payload: it names each drifted fixture, the
+ * expected-vs-actual diff and the adapter anchor report.
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseHTML } from 'linkedom'
 import { measureCodeProvenance } from '../../extension/src/adapters/response-model.ts'
 import { createGoogleAiModeAdapter } from '../../extension/src/adapters/google-ai-mode/index.ts'
-import { readSidecar } from './sidecar.ts'
+import { createGeminiAdapter } from '../../extension/src/adapters/gemini/index.ts'
+import { createChatGptAdapter } from '../../extension/src/adapters/chatgpt/index.ts'
+import type { SiteAdapter } from '../../extension/src/adapters/types.ts'
+import { readSidecar, type SidecarAdapterId } from './sidecar.ts'
 import { scanFixturePrivacy, type PrivacyViolation } from './privacy.ts'
+
+/**
+ * M156/M157 — the adapter registry for the corpus sweep: one factory per
+ * bootstrapped adapter, keyed by the sidecar's `adapter` field (a sidecar
+ * without the field is a google-ai-mode fixture — the whole pre-M156
+ * corpus).
+ */
+function adapterFor(sidecarAdapter: SidecarAdapterId | undefined): (doc: Document) => SiteAdapter {
+  if (sidecarAdapter === 'gemini') return (doc) => createGeminiAdapter({ doc })
+  if (sidecarAdapter === 'chatgpt') return (doc) => createChatGptAdapter({ doc })
+  return (doc) => createGoogleAiModeAdapter({ doc })
+}
 
 export interface CanaryCheck {
   fixture: string
@@ -96,7 +113,7 @@ export function checkFixture(name: string, html: string, dir: string): CanaryChe
       payloadCoverage: { codeBlocks: 0, authoritative: 0, reconstructed: 0, authoritativeRatio: 0 },
     }
   }
-  const adapter = createGoogleAiModeAdapter({ doc: document })
+  const adapter = adapterFor(sidecar.adapter)(document)
   let healthScore = 0
   let missingAnchors: string[] = []
   let payloadCoverage: CanaryCheck['payloadCoverage']
@@ -201,7 +218,7 @@ export function checkFixture(name: string, html: string, dir: string): CanaryChe
 }
 
 /** M49 — best-effort payload coverage for the report; never throws. */
-function buildPayloadCoverageQuietly(adapter: ReturnType<typeof createGoogleAiModeAdapter>): {
+function buildPayloadCoverageQuietly(adapter: SiteAdapter): {
   codeBlocks: number
   authoritative: number
   reconstructed: number
