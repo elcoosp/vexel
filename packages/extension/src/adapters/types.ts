@@ -23,6 +23,15 @@
 
 import type { ResponseModel } from './response-model.ts'
 
+/**
+ * M156/M157 (milestones/M156.md, M157.md) — the adapter id vocabulary.
+ * Each id names the site adapter that owns it (the M7 "the adapter is the
+ * only code allowed to know a site's DOM" rule, keyed); the union grows
+ * with every M155 bootstrapped adapter. `google-ai-mode` keeps the
+ * pre-M156 default position in the union.
+ */
+export type AdapterId = 'google-ai-mode' | 'gemini' | 'chatgpt'
+
 export type AdapterConfidence = 'primary' | 'fallback' | 'missing'
 
 export interface AdapterResult<T> {
@@ -88,7 +97,7 @@ export interface TurnStateDecisionLog {
 }
 
 export interface AdapterHealth {
-  adapter: 'google-ai-mode'
+  adapter: AdapterId
   /** Whether the page was detected as AI Mode at the last detect() call. */
   detected: boolean
   /** resolved / attempted anchor ratio over the queries run so far (0..1). */
@@ -116,7 +125,8 @@ export interface AdapterAttachment {
 }
 
 export interface SiteAdapter {
-  readonly id: 'google-ai-mode'
+  /** The owning site adapter id (the health ledger's key; see AdapterId). */
+  readonly id: AdapterId
   /** AI Mode? URL params (`udm=50`, `atvm`) first, then a structural probe. */
   detect(): boolean
   /** The composer editable (textarea / contenteditable) with its plate. */
