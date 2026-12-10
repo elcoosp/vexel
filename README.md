@@ -121,8 +121,9 @@ Scroll through a multi-turn session as normal. Vexel virtualizes off-screen turn
 
 Vexel uses **Lingui v6** (`@lingui/core`, `@lingui/cli`, `@lingui/vite-plugin`) with ICU MessageFormat plurals and automatic browser UI language detection (`chrome.i18n.getUILanguage()` / `navigator.language`).
 
-- **Supported locales**: English (`en`), French (`fr`), Spanish (`es`), German (`de`), Portuguese (`pt-BR`), Japanese (`ja`), Simplified Chinese (`zh-CN`), and Korean (`ko`).
-- **Manual locale override**: Set `localStorage.setItem('vexel:locale', 'fr')` (or `'en'` / `'es'` / `'de'`) in DevTools to switch languages immediately.
+- **Supported locales (M173, 24)**: English (`en`), French (`fr`), Spanish (`es`), German (`de`), Portuguese (`pt-BR` / `pt-PT`), Japanese (`ja`), Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`), Korean (`ko`), Italian (`it`), Russian (`ru`), Turkish (`tr`), Dutch (`nl`), Polish (`pl`), Indonesian (`id`), Vietnamese (`vi`), Thai (`th`), Arabic (`ar`, RTL), Hebrew (`he`, RTL), Hindi (`hi`), Ukrainian (`uk`), Swedish (`sv`), Czech (`cs`).
+- **Manual locale override**: set the `vexel:locale` key in `chrome.storage.local` (the options page and the popup locale picker do this for you) — the page-origin `localStorage` is never used (PRIV-02).
+- **RTL & QA**: right-to-left locales (`ar`, `he`) flip every extension-owned surface via the `dir` attribute and logical properties; the `x-vexel-pseudo` pseudo-locale (QA-only) inflates strings to expose cramped layouts and hard-coded literals.
 - **Catalog workflow**:
   ```bash
   pnpm i18n:extract   # Extract new messages into src/locales/{en,fr,es,de}/messages.po
