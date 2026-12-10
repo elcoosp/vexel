@@ -48,6 +48,28 @@ export function shouldBootAiMode(href: string): boolean {
 }
 
 /**
+ * M156/M157 (milestones/M156.md, milestones/M157.md) — the multi-site
+ * activation gate: the M11 AI-Mode rule plus the registry's adapter hosts
+ * (gemini.google.com, chatgpt.com). This is the loader's OWN copy of the
+ * host table (a classic script cannot import the registry — the same
+ * documented duplication contract as the AI-Mode rule above); the
+ * loader-activation suite pins BOTH implementations against the same
+ * cases so drift between the loader gate and `detectAdapterFromUrl`
+ * fails a test. Exact-host matches only — no substring lookalikes.
+ */
+export function shouldBootForSite(href: string): boolean {
+  try {
+    if (!href) return false
+    const url = new URL(href)
+    if (url.hostname === 'gemini.google.com') return true
+    if (url.hostname === 'chatgpt.com' || url.hostname === 'chat.openai.com') return true
+    return shouldBootAiMode(href)
+  } catch {
+    return false
+  }
+}
+
+/**
  * Resolve the boot chunk URL through the extension origin. Returns null in
  * non-extension contexts (tests, plain Node) — the loader then stays
  * dormant. `chrome.runtime.getURL` is the only way a classic content script
@@ -67,7 +89,7 @@ export function resolveBootUrl(): string | null {
 const bootUrl = resolveBootUrl()
 const href = typeof location !== 'undefined' ? location.href : ''
 
-if (bootUrl !== null && shouldBootAiMode(href)) {
+if (bootUrl !== null && shouldBootForSite(href)) {
   import(bootUrl).catch((err: unknown) => {
     // The boot chunk failed (extension reload race, corrupted cache): the
     // page stays untouched — a reload re-runs the gate.
