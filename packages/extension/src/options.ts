@@ -20,6 +20,7 @@ import { renderCapabilityMatrix } from './adapters/capability-matrix-surface'
 import { openAiManagerPanel } from './features/ai-manager-panel'
 import { openEmbeddingsManagerPanel } from './features/embeddings-manager-panel'
 import { openCrashViewer } from './features/error-viewer-panel'
+import { mountDriftDashboard } from './adapters/drift-surface'
 
 /**
  * M4 (milestones/M4.md) — the extension options page.
@@ -50,6 +51,7 @@ const sectionLabels: Record<string, () => string> = {
   features: () => t`Features`,
   bridge: () => t`Bridge`,
   advanced: () => t`Advanced`,
+  driftPatch: () => t`Selector hot-patches`,
 }
 
 const fieldLabels: Record<string, () => string> = {
@@ -80,6 +82,8 @@ const fieldLabels: Record<string, () => string> = {
   'voice.mode': () => t`Dictation mode`,
   'voice.lang': () => t`Dictation language`,
   'voice.localOnly': () => t`Local engines only`,
+  'driftPatch.enabled': () => t`Signed selector hot-patches`,
+  'driftPatch.feedUrl': () => t`Patch feed URL`,
   'voice.cloudAllowed': () => t`Allow cloud speech engines`,
   'shortcuts.voiceDictate': () => t`Voice dictation`,
   // M132: the read-aloud section + trigger.
@@ -899,6 +903,21 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('#error-viewer')?.addEventListener('click', () => {
     openCrashViewer()
   })
+
+  // M188 (milestones/M188.md): the drift dashboard — the signed
+  // selector hot-patch channel's state, check and rollback, over the
+  // driftPatch.* routes (the background is the only fetcher).
+  document
+    .querySelector('#drift-title')
+    ?.replaceChildren(document.createTextNode(t`Selector hot-patches`))
+  document
+    .querySelector('#drift-sub')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work.`
+      )
+    )
+  mountDriftDashboard()
 
   // M160 (milestones/M160.md): the site-access section — the per-origin
   // opt-in + permission prompts for new origins ("User-facing opt-in per
