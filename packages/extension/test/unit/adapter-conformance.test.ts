@@ -56,6 +56,11 @@ import {
 } from '../../src/adapters/google-ai-mode/index.ts'
 import { createGeminiAdapter } from '../../src/adapters/gemini/index.ts'
 import { createChatGptAdapter } from '../../src/adapters/chatgpt/index.ts'
+import { createCopilotAdapter } from '../../src/adapters/copilot/index.ts'
+import { createMistralAdapter } from '../../src/adapters/mistral/index.ts'
+import { createDeepseekAdapter } from '../../src/adapters/deepseek/index.ts'
+import { createGrokAdapter } from '../../src/adapters/grok/index.ts'
+import { createGenericAdapterV2 } from '../../src/adapters/generic/index.ts'
 import type { AdapterHealth, AdapterTurn, SiteAdapter } from '../../src/adapters/types.ts'
 
 // ---------------------------------------------------------------------------
@@ -360,6 +365,39 @@ describe('M155 — the generated feature matrix', () => {
     expect(md).toContain('chatgpt')
     expect(md).toContain('attachments')
 
+    const docsPath = path.resolve(import.meta.dirname, '../../../..', 'docs/adapters.md')
+    const docs = readFileSync(docsPath, 'utf8')
+    for (const line of md.split('\n')) {
+      if (line.startsWith('|') === false || line.includes('Adapter')) continue
+      expect(docs).toContain(line.trim())
+    }
+  })
+
+  // M160 (milestones/M160.md) — "Adapters for 4 additional sites with
+  // minimal feature sets." + "Docs and matrix.": the long-tail adapters
+  // render their minimal capability rows (composer + streaming only —
+  // the M41/M49 seams stay absent) and the generic fallback declares its
+  // composer-only set explicitly; the committed docs section pins all of
+  // them (the M161 "Matrix accurate (generated from adapters)" honesty).
+  it('renders the M160 long-tail rows and pins the committed docs section', () => {
+    const doc = fixtureDoc(FIXTURE_HTML)
+    const copilot = toV2(createCopilotAdapter({ doc }))
+    const mistral = toV2(createMistralAdapter({ doc }))
+    const deepseek = toV2(createDeepseekAdapter({ doc }))
+    const grok = toV2(createGrokAdapter({ doc }))
+    const generic = createGenericAdapterV2({ doc })
+    expect(copilot.meta.capabilities).toEqual({
+      composer: true,
+      attachments: false,
+      streaming: true,
+      'code-model': false,
+      history: false,
+    })
+    expect(generic.meta.capabilities.composer).toBe(true)
+    expect(generic.meta.capabilities.streaming).toBe(false)
+    const rows = buildAdapterFeatureMatrix([copilot, mistral, deepseek, grok, generic])
+    expect(rows.map((row) => row.id)).toEqual(['copilot', 'mistral', 'deepseek', 'grok', 'generic'])
+    const md = renderMatrixMarkdown(rows)
     const docsPath = path.resolve(import.meta.dirname, '../../../..', 'docs/adapters.md')
     const docs = readFileSync(docsPath, 'utf8')
     for (const line of md.split('\n')) {
