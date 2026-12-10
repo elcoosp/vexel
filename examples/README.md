@@ -254,3 +254,16 @@ node examples/protocol-rpc.mts
   eval gate over the corpus, the annotation integration (blurred regions
   excluded from recognition AND destroyed in the pixels — the irreversible
   blur kernel), the honest diagram description and the attach decision.
+- `devtools-capture.mts` — M170: the DevTools capture without a browser —
+  the unconditional header redaction (the deny list plus the token-shaped
+  name classes, no mode argument), the per-section trimming caps, the
+  selection table (errors-only console, failed network, long tasks by
+  default), the provenance-stamped structured report and the attach gate
+  (gesture → selection → cap → the M18 outbound secret policy over the
+  EDITED text).
+- `error-capture.mts` — M171: the local error capture without a browser —
+  the capture-time sanitizer (paths scrubbed to `[path]`, content-shaped
+  context keys dropped — the canary discipline), the signature grouping
+  with the ≥ 80 % duplicate-reduction acceptance, the retention plan (TTL
+  + the store cap), the explicit share gate and the reviewed Markdown
+  bundle the user submits manually.
