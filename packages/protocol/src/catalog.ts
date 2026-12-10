@@ -746,6 +746,11 @@ export const CATALOG = {
       ),
       sourceUrl: s.optional(s.union(s.string().max(2048), s.literal(null))),
       modelLabel: s.optional(s.union(s.string().max(120), s.literal(null))),
+      // M161 (milestones/M161.md): the captured site — the AdapterId
+      // vocabulary, additive optional (M108 clients keep working). The
+      // panel derives it from the ACTIVE adapter (the capture happens on
+      // the page whose adapter is registered); null = an unknown origin.
+      siteId: s.optional(s.union(s.string().max(40), s.literal(null))),
     }),
     response: s.object({
       ok: s.boolean(),
@@ -770,6 +775,9 @@ export const CATALOG = {
       tag: s.optional(s.union(s.string().max(40), s.literal(null))),
       collection: s.optional(s.union(s.string().max(60), s.literal(null))),
       view: s.union(s.literal('all'), s.literal('pinned'), s.literal('archived')),
+      // M161: the site dimension — exact AdapterId match, undefined = all
+      // sites ("Unified search/filter by site.").
+      siteId: s.optional(s.string().max(40)),
       limit: s.optional(s.number()),
     }),
     response: s.object({
@@ -796,6 +804,8 @@ export const CATALOG = {
           tagsProvenance: s.optional(
             s.union(s.union(s.literal('auto'), s.literal('edited')), s.literal(null))
           ),
+          // M161: the captured site (the panel badge input), additive.
+          siteId: s.optional(s.union(s.string(), s.literal(null))),
         })
       ),
     }),
@@ -1000,6 +1010,8 @@ export const CATALOG = {
       hasCode: s.optional(s.boolean()),
       capturedFrom: s.optional(s.union(s.number(), s.literal(null))),
       capturedTo: s.optional(s.union(s.number(), s.literal(null))),
+      // M161: the site dimension — exact AdapterId match, undefined = all.
+      siteId: s.optional(s.string().max(40)),
       semantic: s.optional(s.boolean()),
       limit: s.optional(s.number()),
     }),
@@ -1018,6 +1030,8 @@ export const CATALOG = {
           archived: s.boolean(),
           turnCount: s.number(),
           codeLanguages: s.array(s.string()),
+          // M161: the captured site (the badge input on the hybrid path).
+          siteId: s.optional(s.union(s.string(), s.literal(null))),
           score: s.object({
             fts: s.number(),
             semantic: s.number(),
