@@ -94,13 +94,44 @@ self-tests live in `packages/extension/test/unit/adapter-conformance.test.ts`.
 
 ### Feature matrix (generated — docs-match-code)
 
-The row below is pinned byte-wise against `buildAdapterFeatureMatrix` +
+The rows below are pinned byte-wise against `buildAdapterFeatureMatrix` +
 `renderMatrixMarkdown` by the unit suite; regenerate by re-running the
 generator (the same discipline as the settings doc and the language matrix).
 
 | Adapter | composer | attachments | streaming | code model | history |
 |---|---|---|---|---|---|
 | `google-ai-mode` | yes | yes | yes | yes | no |
+| `gemini` | yes | yes | yes | yes | no |
+| `chatgpt` | yes | yes | yes | yes | no |
+
+### The adapter registry (M156/M157)
+
+`detectAdapterFromUrl(href)` is the ONE host→adapter dispatch rule:
+`gemini.google.com` (the whole app host, `/u/<n>/` account paths included)
+→ `gemini`, `chatgpt.com` (plus the legacy `chat.openai.com` redirect host)
+→ `chatgpt`, and the AI Mode URL vocabulary (`udm=50` / `atvm=1` on
+`/search`) → `google-ai-mode`. Unknown hosts answer null — dormant, never a
+guessed adapter. `createAdapterForPage(opts)` constructs the registered
+adapter for the page; `boot.ts` registers it as the active adapter, and the
+M6 feature `when` predicates follow its `detect()`, so paste / palette /
+repair / export enable on the new sites without per-feature changes. The
+content loader keeps its own copy of the host table (a classic script
+cannot import) and the loader-activation suite pins both implementations
+against the same cases.
+
+The canary (M8) dispatches on the fixture sidecars' `adapter` field — a
+sidecar without the field is a google-ai-mode fixture (the whole pre-M156
+corpus). The gemini and chatgpt corpora are GENERATED; their selector
+tables stamp every anchor `pending live canary (M156/M157)` until the
+first live drill refreshes the provenance (the M8 capture workflow against
+the live sites).
+
+ChatGPT affordance note: the M9 COUNT rule (idle shape = exactly one
+action button) does NOT transfer — the chatgpt composer permanently hosts
+extra tools (mic, model pickers), so the affordance reads the app's own
+semantic stop/send hooks (`data-testid="stop-button"` /
+`data-testid="send-button"`) instead: role-and-position by app-owned
+semantic attribute, still never label text.
 
 ### Standardized health
 
@@ -115,3 +146,9 @@ onto one `AdapterHealthReport` with the M7 bands: score ≥ 0.9 `healthy`,
 - `packages/extension/src/adapters/v2/conformance.ts` — the rule set, the
   verdict and the diagnostics formatter.
 - `packages/extension/src/adapters/v2/matrix.ts` — the generated matrix.
+- `packages/extension/src/adapters/registry.ts` — the host→adapter
+  dispatch (`detectAdapterFromUrl`, `createAdapterForPage`).
+- `packages/extension/src/adapters/gemini/` — the M156 gemini adapter
+  (`selectors.ts` carries the provenance table, `index.ts` the adapter).
+- `packages/extension/src/adapters/chatgpt/` — the M157 chatgpt adapter
+  (`selectors.ts` carries the provenance table, `index.ts` the adapter).
