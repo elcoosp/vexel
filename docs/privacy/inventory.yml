@@ -54,6 +54,19 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Until you revoke a site or remove the extension
       userControl: 'Revoke the site in the options page (per-site access), or remove the extension'
+    - key: vexel:drift-patch:v1
+      purpose: >-
+        The signed selector hot-patch channel record (M188): the applied
+        patch's revision, key id, per-slot selector overrides and the last
+        channel-check verdict — maintainer-signed config data and machine
+        fields only, no prompts, answers or file data. The channel is
+        strictly opt-in (off by default) and fetches only the feed URL you
+        configure
+      location: chrome.storage.local (extension origin)
+      retention: Overwritten on every channel check; cleared by rollback
+      userControl: >-
+        'Options page → Selector hot-patches → Roll back, or turn the
+        channel off; removing the extension clears it'
     - key: vexel:settings
       purpose: >-
         Your Vexel settings (M4): thresholds, triggers, repair, virtualization,
