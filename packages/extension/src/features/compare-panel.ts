@@ -188,7 +188,7 @@ const CARD_CSS = `
   font-size: 12px; line-height: 1.45;
 }
 .cell .badge {
-  display: inline-block; margin-right: 6px; border-radius: 999px; padding: 0 6px;
+  display: inline-block; margin-inline-end: 6px; border-radius: 999px; padding: 0 6px;
   font-size: 9.5px; font-weight: 650; color: var(--vx-on-surface-muted, #80868b);
   border: 1px solid var(--vx-border, #dadce0);
 }
