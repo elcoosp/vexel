@@ -43,8 +43,19 @@ export interface FixtureSidecar {
   viewport: 'desktop' | 'mobile'
   theme: 'light' | 'dark'
   source: 'generated' | 'captured'
+  /**
+   * M156/M157 — the adapter the canary drives over this fixture. Optional
+   * for backward compatibility: a sidecar without the field is a
+   * google-ai-mode fixture (every pre-M156 corpus entry). The vocabulary
+   * mirrors `AdapterId` (packages/extension/src/adapters/types.ts) without
+   * importing it — this schema module stays dependency-free.
+   */
+  adapter?: SidecarAdapterId
   expected: SidecarExpectations
 }
+
+/** The adapter vocabulary the canary dispatches on (see the field doc). */
+export type SidecarAdapterId = 'google-ai-mode' | 'gemini' | 'chatgpt'
 
 export class SidecarValidationError extends Error {
   constructor(message: string) {
@@ -72,6 +83,16 @@ export function validateSidecar(value: unknown): FixtureSidecar {
   }
   if (sidecar.source !== 'generated' && sidecar.source !== 'captured') {
     throw new SidecarValidationError('sidecar.source must be generated|captured')
+  }
+  if (
+    sidecar.adapter !== undefined &&
+    sidecar.adapter !== 'google-ai-mode' &&
+    sidecar.adapter !== 'gemini' &&
+    sidecar.adapter !== 'chatgpt'
+  ) {
+    throw new SidecarValidationError(
+      'sidecar.adapter must be google-ai-mode|gemini|chatgpt (M156/M157 multi-adapter canary)'
+    )
   }
   const exp = sidecar.expected
   if (!exp || typeof exp !== 'object') {
@@ -123,6 +144,7 @@ export function serializeSidecar(sidecar: FixtureSidecar): string {
     viewport: sidecar.viewport,
     theme: sidecar.theme,
     source: sidecar.source,
+    ...(sidecar.adapter !== undefined ? { adapter: sidecar.adapter } : {}),
     expected: {
       turnCount: sidecar.expected.turnCount,
       codeCardCount: sidecar.expected.codeCardCount,
