@@ -28,7 +28,7 @@ msgstr "{0, plural, other {#개 항목}}"
 #. placeholder {0}: state.refs.length
 #: src/features/palette/view.ts:300
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
-msgstr "{0, plural, one {# 참조 — {skillTitle}} other {# 참조 — {skillTitle}}}"
+msgstr "{0, plural, other {# 참조 — {skillTitle}}}"
 
 #. placeholder {0}: parts.refCount
 #: src/features/palette/view-rows.ts:55
@@ -82,7 +82,7 @@ msgid "{0} files"
 msgstr "파일 {0}개"
 
 #. placeholder {0}: String(groups.length)
-#: src/features/error-viewer-panel.ts:255
+#: src/features/error-viewer-panel.ts:260
 msgid "{0} groups — expand a row for the sanitized sample."
 msgstr "{0}개 그룹 — 행을 펼치면 삭제 처리된 샘플이 표시됩니다."
 
@@ -520,7 +520,7 @@ msgstr "오름차순"
 msgid "Attach anyway"
 msgstr "그래도 첨부"
 
-#: src/devtools/panel.ts:561
+#: src/devtools/panel.ts:573
 #: src/features/clipper-panel.ts:296
 msgid "Attach blocked — secrets found and the scan mode blocks them."
 msgstr "첨부가 차단되었습니다 — 시크릿이 발견되었고 스캔 모드가 이를 차단합니다."
@@ -549,7 +549,7 @@ msgstr "이미지 첨부"
 msgid "Attach redacted"
 msgstr "가려서 첨부"
 
-#: src/devtools/panel.ts:560
+#: src/devtools/panel.ts:572
 msgid "Attach refused — no user gesture."
 msgstr "첨부 거부됨 — 사용자 제스처가 없습니다."
 
@@ -561,7 +561,7 @@ msgstr "텍스트 첨부"
 msgid "Attach the selected entry"
 msgstr "선택한 항목 첨부"
 
-#: src/devtools/panel.ts:471
+#: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
 msgid "Attach to composer"
 msgstr "컴포저에 첨부"
@@ -769,7 +769,7 @@ msgstr "예산"
 msgid "Budget warn threshold (%)"
 msgstr "예산 경고 임계값(%)"
 
-#: src/features/error-viewer-panel.ts:171
+#: src/features/error-viewer-panel.ts:173
 msgid "Build report"
 msgstr "보고서 작성"
 
@@ -916,8 +916,8 @@ msgstr "캐시된 스레드 지우기"
 msgid "Clear everything"
 msgstr "모두 지우기"
 
-#: src/features/error-viewer-panel.ts:181
-#: src/features/error-viewer-panel.ts:283
+#: src/features/error-viewer-panel.ts:183
+#: src/features/error-viewer-panel.ts:288
 msgid "Clear log"
 msgstr "로그 지우기"
 
@@ -988,11 +988,11 @@ msgstr "클립보드 이미지를 정규화하지 못했습니다"
 msgid "Clipboard unavailable — copy from the card."
 msgstr "클립보드를 사용할 수 없습니다 — 카드에서 복사하세요."
 
-#: src/devtools/panel.ts:582
+#: src/devtools/panel.ts:592
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "클립보드를 사용할 수 없습니다 — 편집기에서 복사하세요."
 
-#: src/features/error-viewer-panel.ts:317
+#: src/features/error-viewer-panel.ts:322
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "클립보드를 사용할 수 없습니다 — 미리보기에서 복사하세요."
 
@@ -1079,7 +1079,7 @@ msgstr "소스 패널 닫기"
 msgid "Close text recognition"
 msgstr "텍스트 인식 닫기"
 
-#: src/features/error-viewer-panel.ts:148
+#: src/features/error-viewer-panel.ts:150
 msgid "Close the error log"
 msgstr "오류 로그 닫기"
 
@@ -1144,24 +1144,24 @@ msgstr "접기"
 msgid "Collapse outline"
 msgstr "개요 접기"
 
-#: src/devtools/panel.ts:469
+#: src/devtools/panel.ts:473
 msgid "Collect"
 msgstr "수집"
 
-#: src/devtools/panel.ts:421
+#: src/devtools/panel.ts:425
 msgid "Collect console, network and performance entries from this tab, review, then attach."
 msgstr "이 탭의 콘솔, 네트워크, 성능 항목을 수집하고 검토한 뒤 첨부하세요."
 
-#: src/devtools/panel.ts:466
+#: src/devtools/panel.ts:470
 msgid "Collect to preview the report here."
 msgstr "수집하면 여기에 보고서가 표시됩니다."
 
 #. placeholder {0}: String(collectedEntries)
-#: src/devtools/panel.ts:523
+#: src/devtools/panel.ts:536
 msgid "Collected {0} entries — review, then attach."
 msgstr "{0}개 항목을 수집했습니다 — 검토 후 첨부하세요."
 
-#: src/devtools/panel.ts:526
+#: src/devtools/panel.ts:538
 msgid "Collecting failed — the inspected page refused the collector."
 msgstr "수집 실패 — 검사 중인 페이지가 수집기를 거부했습니다."
 
@@ -1258,7 +1258,7 @@ msgstr "연결됨: {0} — 이 창을 닫아도 됩니다."
 msgid "Connected: {name} (click to switch)"
 msgstr "연결됨: {name} (클릭하여 변경)"
 
-#: src/devtools/panel.ts:441
+#: src/devtools/panel.ts:445
 msgid "Console"
 msgstr "콘솔"
 
@@ -1339,7 +1339,7 @@ msgstr "검증되지 않은 구문으로 복사됨"
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "검증되지 않은 구문으로 복사됨 ({errLine}행)"
 
-#: src/devtools/panel.ts:473
+#: src/devtools/panel.ts:477
 #: src/features/clipper-panel.ts:207
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
@@ -1436,7 +1436,7 @@ msgstr "경로 복사"
 msgid "Copy prompt"
 msgstr "프롬프트 복사"
 
-#: src/features/error-viewer-panel.ts:174
+#: src/features/error-viewer-panel.ts:176
 msgid "Copy report"
 msgstr "보고서 복사"
 
@@ -1463,7 +1463,7 @@ msgstr "현재 설정으로 만들기"
 msgid "CSV copied"
 msgstr "CSV 복사됨"
 
-#: src/devtools/panel.ts:410
+#: src/devtools/panel.ts:414
 msgid "Current tab"
 msgstr "현재 탭"
 
@@ -1502,15 +1502,15 @@ msgstr "내림차순"
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "명확한 트레이드오프와 데이터 흐름을 갖춘 실용적이고 확장 가능한 시스템 아키텍처를 설계합니다."
 
-#: src/devtools/panel.ts:464
+#: src/devtools/panel.ts:468
 msgid "DevTools report — edit before attaching"
 msgstr "DevTools 보고서 — 첨부 전 편집"
 
-#: src/features/devtools-receiver.ts:43
+#: src/features/devtools-receiver.ts:46
 msgid "DevTools report attached to the composer."
 msgstr "DevTools 보고서를 컴포저에 첨부했습니다."
 
-#: src/features/devtools-receiver.ts:44
+#: src/features/devtools-receiver.ts:47
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools 보고서를 복사했습니다 — 이 탭에서 컴포저를 찾지 못했습니다."
 
@@ -1601,7 +1601,7 @@ msgstr "복구 디버그 번들 다운로드 (메타데이터 + 코드)"
 #~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
 #~ msgstr "복구 디버그 번들 다운로드(메타데이터 + 전/후 HTML)"
 
-#: src/features/error-viewer-panel.ts:177
+#: src/features/error-viewer-panel.ts:179
 msgid "Download report"
 msgstr "보고서 다운로드"
 
@@ -1684,20 +1684,20 @@ msgstr "빈 폴더이거나 일치하는 파일이 없습니다."
 msgid "Engine"
 msgstr "엔진"
 
-#: src/features/error-viewer-panel.ts:139
-#: src/features/error-viewer-panel.ts:144
+#: src/features/error-viewer-panel.ts:141
+#: src/features/error-viewer-panel.ts:146
 msgid "Error log"
 msgstr "오류 로그"
 
-#: src/features/error-viewer-panel.ts:287
+#: src/features/error-viewer-panel.ts:292
 msgid "Error log cleared."
 msgstr "오류 로그를 지웠습니다."
 
-#: src/devtools/panel.ts:442
+#: src/devtools/panel.ts:446
 msgid "Errors and warnings"
 msgstr "오류 및 경고"
 
-#: src/features/error-viewer-panel.ts:154
+#: src/features/error-viewer-panel.ts:156
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "이 기기에서 캡처한 오류 — 삭제 처리(경로 제거, 내용 필드 제외), 시그니처별 그룹화. 직접 보고서를 내보내 제출하지 않는 한 아무 것도 이 기기를 떠나지 않습니다."
 
@@ -1723,9 +1723,9 @@ msgstr "추정치는 온디바이스 M42 토큰 카운터를 사용합니다(p95
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "조정 가능한 모든 Vexel 동작과 클릭 한 번으로 복원되는 기본값."
 
-#: src/devtools/panel.ts:443
 #: src/devtools/panel.ts:447
 #: src/devtools/panel.ts:451
+#: src/devtools/panel.ts:455
 msgid "Everything"
 msgstr "모두"
 
@@ -1821,7 +1821,7 @@ msgstr "추출"
 msgid "failed"
 msgstr "실패"
 
-#: src/devtools/panel.ts:446
+#: src/devtools/panel.ts:450
 msgid "Failed requests"
 msgstr "실패한 요청"
 
@@ -2095,8 +2095,8 @@ msgstr "스레드 {0}개를 가져왔습니다"
 msgid "Include"
 msgstr "포함"
 
-#: src/devtools/panel.ts:457
-#: src/devtools/panel.ts:458
+#: src/devtools/panel.ts:461
+#: src/devtools/panel.ts:462
 msgid "Include a bounded DOM snapshot"
 msgstr "크기가 제한된 DOM 스냅샷 포함"
 
@@ -2332,7 +2332,7 @@ msgstr "로컬 폴더 연결됨"
 msgid "Local Folder Connected"
 msgstr "로컬 폴더 연결됨"
 
-#: src/devtools/panel.ts:450
+#: src/devtools/panel.ts:454
 msgid "Long tasks"
 msgstr "긴 작업"
 
@@ -2443,7 +2443,7 @@ msgstr "이동: 화살표 | 선택: Space | 첨부: Enter | 팩: Shift+Enter"
 msgid "needs re-embed"
 msgstr "재임베딩 필요"
 
-#: src/devtools/panel.ts:445
+#: src/devtools/panel.ts:449
 msgid "Network"
 msgstr "네트워크"
 
@@ -2533,7 +2533,7 @@ msgstr "아직 턴이 없습니다 — 대화가 길어지면 계량기가 채�
 msgid "No engine available yet"
 msgstr "아직 사용 가능한 엔진이 없습니다"
 
-#: src/features/error-viewer-panel.ts:200
+#: src/features/error-viewer-panel.ts:202
 msgid "No errors captured."
 msgstr "캡처된 오류가 없습니다."
 
@@ -2683,7 +2683,7 @@ msgstr "흐림 처리한 영역 밖에 읽을 수 있는 것이 없습니다."
 msgid "Nothing safe to archive — every path was refused"
 msgstr "안전하게 보관할 것이 없습니다 — 모든 경로가 거부되었습니다"
 
-#: src/devtools/panel.ts:556
+#: src/devtools/panel.ts:568
 msgid "Nothing to attach — collect first."
 msgstr "첨부할 것이 없습니다 — 먼저 수집하세요."
 
@@ -2962,7 +2962,7 @@ msgstr "일시정지"
 msgid "Per-turn cost"
 msgstr "턴별 비용"
 
-#: src/devtools/panel.ts:449
+#: src/devtools/panel.ts:453
 msgid "Performance"
 msgstr "성능"
 
@@ -3277,7 +3277,7 @@ msgstr "준비됨"
 msgid "Ready — {0} blocks"
 msgstr "준비됨 — 블록 {0}개"
 
-#: src/features/error-viewer-panel.ts:279
+#: src/features/error-viewer-panel.ts:284
 msgid "Really clear?"
 msgstr "정말 지울까요?"
 
@@ -3353,7 +3353,7 @@ msgstr "참조 \"{0}\" 추가됨"
 #~ msgstr "참조 \\\"{relPath}\\\" 추가됨"
 
 #: src/features/branch-panel.ts:157
-#: src/features/error-viewer-panel.ts:168
+#: src/features/error-viewer-panel.ts:170
 msgid "Refresh"
 msgstr "새로 고침"
 
@@ -3444,27 +3444,27 @@ msgstr "복구됨"
 msgid "Report a bug"
 msgstr "버그 신고"
 
-#: src/devtools/panel.ts:571
+#: src/devtools/panel.ts:581
 msgid "Report attached to the composer."
 msgstr "보고서를 컴포저에 첨부했습니다."
 
-#: src/devtools/panel.ts:570
+#: src/devtools/panel.ts:581
 msgid "Report attached with redactions."
 msgstr "보고서가 삭제 처리되어 첨부되었습니다."
 
-#: src/features/error-viewer-panel.ts:316
+#: src/features/error-viewer-panel.ts:321
 msgid "Report copied — submit it yourself."
 msgstr "보고서를 복사했습니다 — 직접 제출하세요."
 
-#: src/devtools/panel.ts:581
+#: src/devtools/panel.ts:591
 msgid "Report copied."
 msgstr "보고서를 복사했습니다."
 
-#: src/features/error-viewer-panel.ts:321
+#: src/features/error-viewer-panel.ts:326
 msgid "Report downloaded — submit it yourself."
 msgstr "보고서를 다운로드했습니다 — 직접 제출하세요."
 
-#: src/features/error-viewer-panel.ts:161
+#: src/features/error-viewer-panel.ts:163
 msgid "Report preview — review before submitting"
 msgstr "보고서 미리보기 — 제출 전 검토"
 
@@ -3544,7 +3544,7 @@ msgstr "검토 실패"
 msgid "Review skill \"{0}\""
 msgstr "스킬 \"{0}\" 검토"
 
-#: src/features/error-viewer-panel.ts:270
+#: src/features/error-viewer-panel.ts:275
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "보고서를 검토한 뒤 복사하거나 다운로드하세요 — 제출은 직접 합니다."
 
@@ -4184,7 +4184,7 @@ msgstr "브라우저의 내장 모델과 번들된 로컬 엔진 — 모두 이 
 msgid "The clip is over the size cap — trim it first."
 msgstr "클립이 크기 상한을 초과했습니다 — 먼저 줄이세요."
 
-#: src/devtools/panel.ts:417
+#: src/devtools/panel.ts:421
 msgid "The DevTools capture is disabled in Vexel settings — re-enable it to attach reports."
 msgstr "DevTools 수집이 Vexel 설정에서 비활성화되었습니다 — 보고서를 첨부하려면 다시 활성화하세요."
 
@@ -4196,23 +4196,23 @@ msgstr "초안에 명시적인 요청이 없습니다. 원하는 작업을 적�
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "초안에 구조가 없습니다. 목표, 제약 조건 또는 기대 출력을 추가하세요."
 
-#: src/features/error-viewer-panel.ts:289
+#: src/features/error-viewer-panel.ts:294
 msgid "The error log refused the clear."
 msgstr "오류 로그가 지우기를 거부했습니다."
 
-#: src/features/error-viewer-panel.ts:258
+#: src/features/error-viewer-panel.ts:263
 msgid "The error log refused the read — is the extension context valid?"
 msgstr "오류 로그가 읽기를 거부했습니다 — 확장 프로그램 컨텍스트가 유효한가요?"
 
-#: src/features/error-viewer-panel.ts:254
+#: src/features/error-viewer-panel.ts:259
 msgid "The log is empty."
 msgstr "로그가 비어 있습니다."
 
-#: src/devtools/panel.ts:575
+#: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "릴레이가 첨부를 거부했습니다 — 이 탭에서 Vexel이 활성화되어 있나요?"
 
-#: src/devtools/panel.ts:558
+#: src/devtools/panel.ts:570
 msgid "The report is over the attach cap — trim the selection."
 msgstr "보고서가 첨부 한도를 초과했습니다 — 선택을 줄이세요."
 
@@ -4236,7 +4236,7 @@ msgstr "이 콘텐츠는 크기 상한을 초과했습니다. 파일로 첨부�
 msgid "This device cannot decode the screenshot — attach the image only."
 msgstr "이 기기는 스크린샷을 디코딩할 수 없습니다 — 이미지만 첨부하세요."
 
-#: src/devtools/panel.ts:419
+#: src/devtools/panel.ts:423
 msgid "This DevTools does not expose the inspected-window APIs Vexel collects through."
 msgstr "이 DevTools는 Vexel이 수집에 사용하는 검사 창 API를 노출하지 않습니다."
 
@@ -4558,7 +4558,7 @@ msgstr "Vexel — 폴더 연결"
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — 스킬 (/) 및 파일 (@)"
 
-#: src/devtools/panel.ts:409
+#: src/devtools/panel.ts:413
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools 수집"
 
