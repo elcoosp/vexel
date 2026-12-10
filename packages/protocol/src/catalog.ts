@@ -1514,6 +1514,75 @@ export const CATALOG = {
     timeoutMs: 8000,
     idempotent: false,
   },
+  // M171 (milestones/M171.md): the local error capture. Records ride the
+  // extension-internal wire fire-and-forget (the background store
+  // sanitizes AGAIN — defense in depth) and the crash viewer reads the
+  // GROUPED view (never the raw records) and clears the store. Nothing
+  // here reaches the network: the share bundle is built locally and the
+  // user submits it manually.
+  'errorLog.record': {
+    type: 'VEXEL_ERROR_RECORD',
+    request: s.object({
+      name: s.string().max(200),
+      message: s.string().max(8000),
+      stack: s.optional(s.string().max(16_000)),
+      scope: s.optional(s.string().max(200)),
+      context: s.optional(s.record(s.unknown())),
+    }),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 3000,
+    idempotent: false,
+  },
+  'errorLog.groups': {
+    type: 'VEXEL_ERROR_GROUPS',
+    request: s.object({}),
+    response: s.object({
+      groups: s.array(
+        s.object({
+          signature: s.string().max(600),
+          count: s.number(),
+          firstAt: s.number(),
+          lastAt: s.number(),
+          sample: s.object({
+            name: s.string(),
+            message: s.string(),
+            stack: s.string(),
+            scope: s.string(),
+            context: s.optional(s.record(s.unknown())),
+            capturedAt: s.number(),
+          }),
+        })
+      ),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 3000,
+    idempotent: true,
+  },
+  'errorLog.clear': {
+    type: 'VEXEL_ERROR_CLEAR',
+    request: s.object({}),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 1024,
+    timeoutMs: 3000,
+    idempotent: false,
+  },
+  // M170 (milestones/M170.md): the DevTools panel's attach hop — the panel
+  // gated and scanned the report upstream; the background performs the
+  // http(s)-tabs broadcast (the clipper-net discipline: ONE relay
+  // producer, the M6 kill switch enforced on the wire). The wire shape is
+  // the rpc client (the M2 single-entry discipline).
+  'devtools.attach': {
+    type: 'VEXEL_DEVTOOLS_ATTACH',
+    request: s.object({
+      markdown: s.string().max(140_000),
+      redacted: s.boolean(),
+    }),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 160 * 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
 } satisfies Record<string, MethodDef>
 
 export type CatalogName = keyof typeof CATALOG
