@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <body>
+    <main class="thread-container">
+      <div data-testid="chat-message">
+        <div data-testid="user-message">Compare Bun and Node for a CLI tool.</div>
+        <div>
+          <div data-testid="assistant-message">
+            <p>Their startup times differ by an order of magnitude.</p>
+          </div>
+        </div>
+        <div data-testid="message-actions">
+          <button data-testid="copy-action"></button>
+        </div>
+      </div>
+
+      <div data-testid="chat-message">
+        <div data-testid="user-message">Which one ships its own types?</div>
+        <div>
+          <div data-testid="assistant-message">
+            <p>Bun ships builtin types with the runtime.</p>
+          </div>
+        </div>
+        <div data-testid="message-actions">
+          <button data-testid="copy-action"></button>
+        </div>
+      </div>
+
+      <form>
+        <textarea id="chat-input" placeholder="Compose"></textarea>
+        <button data-testid="send-message"></button>
+      </form>
+    </main>
+  </body>
+</html>
