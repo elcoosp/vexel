@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <body>
+    <chat-window>
+      <conversation-container>
+        <user-query data-turn-visible="true">
+          <query-text>Name three sorting algorithms.</query-text>
+        </user-query>
+        <model-response>
+          <response-container>
+            <message-content>
+              <p>Quick sort, merge sort and heap sort.</p>
+            </message-content>
+            <div class="response-footer">
+              <button data-test-id="copy-button"></button>
+            </div>
+          </response-container>
+        </model-response>
+        <user-query data-turn-visible="true">
+          <query-text>Write a haiku about databases.</query-text>
+        </user-query>
+        <model-response>
+          <response-container>
+            <message-content>
+              <p>Rows drift like tides,</p>
+            </message-content>
+          </response-container>
+        </model-response>
+      </conversation-container>
+      <input-area-container>
+        <rich-textarea>
+          <div class="ql-editor" contenteditable="true" role="textbox" aria-label="Prompt"></div>
+        </rich-textarea>
+        <div class="button-container">
+          <button aria-label="Stop"></button>
+          <button aria-label="Send message"></button>
+        </div>
+      </input-area-container>
+    </chat-window>
+  </body>
+</html>
