@@ -27,6 +27,7 @@ import { registerCitationsNetListener } from './background/citations-net'
 import { registerClipperCommands } from './background/clipper-net'
 import { handleDevtoolsAttachRelay, productionRelayPorts } from './background/devtools-net'
 import { errorLogHandlers, installBackgroundErrorCapture } from './background/error-log-net'
+import { driftPatchHandlers, hydrateDriftOverrides } from './background/drift-net'
 import { installBridgeResilienceMonitor } from './background/resilience-net'
 import {
   isEncryptedEntryFresh,
@@ -342,6 +343,10 @@ const CAPABILITIES = [
   // M170: the DevTools panel's attach relay (the ONE producer is the
   // background; the panel hands the gated report over the M2 wire).
   'devtools.attach',
+  // M188: the signed selector hot-patch channel (status/sync/rollback).
+  'driftPatch.status',
+  'driftPatch.sync',
+  'driftPatch.rollback',
 ]
 
 const handlers: RpcHandlerMap = {
@@ -463,6 +468,12 @@ const handlers: RpcHandlerMap = {
   'errorLog.record': errorLogHandlers['errorLog.record'],
   'errorLog.groups': errorLogHandlers['errorLog.groups'],
   'errorLog.clear': errorLogHandlers['errorLog.clear'],
+  // M188 (milestones/M188.md): the drift channel — the decision table
+  // lives in @vexel/core; the background is the ONLY fetcher and the
+  // ONLY writer of the adapter override seam.
+  'driftPatch.status': driftPatchHandlers['driftPatch.status'],
+  'driftPatch.sync': driftPatchHandlers['driftPatch.sync'],
+  'driftPatch.rollback': driftPatchHandlers['driftPatch.rollback'],
   // M170: the DevTools attach hop — the report was gated and scanned in
   // the panel; this performs the kill-switch-gated broadcast.
   'devtools.attach': async ({ markdown, redacted }: CatalogRequest<'devtools.attach'>) => {
@@ -1816,6 +1827,8 @@ registerClipperCommands()
 // to `self`). Capture is local-only — the share flow is an explicit,
 // reviewed export, and nothing is ever transmitted automatically.
 installBackgroundErrorCapture()
+// M188: install the applied drift hot-patch on the background-side seam.
+void hydrateDriftOverrides()
 
 // M186 (milestones/M186.md): the bridge auto-reconnect monitor — probes the
 // companion health endpoint with capped exponential backoff, resyncs the
