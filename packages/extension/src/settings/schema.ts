@@ -288,6 +288,18 @@ export interface VexelSettings {
     structured: boolean
     /** M137: the reading card — TL;DR/outline/extract (the M6 default kill switch). */
     reading: boolean
+    /**
+     * M170: the DevTools capture panel and its content-side receiver
+     * (the M6 default kill switch). Off = no collectors answer the wire.
+     */
+    devtools: boolean
+    /**
+     * M171: the local error capture (window errors and unhandled
+     * rejections into the grouped, SANITIZED store) and the crash viewer.
+     * Default on — capture is local-only and the share flow is an explicit,
+     * reviewed export; turning it off stops capture and clears nothing.
+     */
+    errorLog: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -477,6 +489,8 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     diagrams: true,
     structured: true,
     reading: true,
+    devtools: true,
+    errorLog: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1389,6 +1403,26 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'Kill switch: the reading card (M137) — one-click TL;DR, outline and extraction of TODOs/commands/links from long answers; the summary rides the on-device AI tier with a bundled heuristic fallback and is always labeled generated, outline rows jump over the block anchors, and extracted commands are display only.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.devtools',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the DevTools capture panel (M170) — collect console errors, failed requests with sensitive headers always redacted, long tasks and an opt-in bounded DOM snapshot into a provenance-stamped report, then attach it to the composer; attach sizes are bounded and the outbound secret scan gates the report.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.errorLog',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the local error capture (M171) — window errors and unhandled rejections are sanitized (paths scrubbed, content-shaped fields dropped) and grouped by signature into the sealed error-log store; the viewer shows the sanitized groups and the share action builds a bundle YOU review and submit manually — nothing is ever transmitted automatically.',
     since: '0.4.0',
     stability: 'experimental',
   },
