@@ -54,6 +54,8 @@ import {
   createGoogleAiModeAdapter,
   detectAiModeFromUrl,
 } from '../../src/adapters/google-ai-mode/index.ts'
+import { createGeminiAdapter } from '../../src/adapters/gemini/index.ts'
+import { createChatGptAdapter } from '../../src/adapters/chatgpt/index.ts'
 import type { AdapterHealth, AdapterTurn, SiteAdapter } from '../../src/adapters/types.ts'
 
 // ---------------------------------------------------------------------------
@@ -341,11 +343,21 @@ describe('M155 — the generated feature matrix', () => {
   it('renders one row per adapter and pins the committed docs section', () => {
     const doc = fixtureDoc(FIXTURE_HTML)
     const real = toV2(createGoogleAiModeAdapter({ doc }))
-    const rows = buildAdapterFeatureMatrix([real])
-    expect(rows.length).toBe(1)
+    // M156/M157 (milestones/M156.md, M157.md) — the gemini and chatgpt
+    // adapters join the matrix ("Feature matrix published." / "Documented
+    // feature matrix."): every bootstrapped adapter renders one row, and
+    // the committed docs section pins all of them.
+    const gemini = toV2(createGeminiAdapter({ doc }))
+    const chatgpt = toV2(createChatGptAdapter({ doc }))
+    const rows = buildAdapterFeatureMatrix([real, gemini, chatgpt])
+    expect(rows.length).toBe(3)
     expect(rows[0]?.id).toBe('google-ai-mode')
+    expect(rows[1]?.id).toBe('gemini')
+    expect(rows[2]?.id).toBe('chatgpt')
     const md = renderMatrixMarkdown(rows)
     expect(md).toContain('google-ai-mode')
+    expect(md).toContain('gemini')
+    expect(md).toContain('chatgpt')
     expect(md).toContain('attachments')
 
     const docsPath = path.resolve(import.meta.dirname, '../../../..', 'docs/adapters.md')
