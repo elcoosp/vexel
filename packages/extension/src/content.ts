@@ -48,15 +48,16 @@ export function shouldBootAiMode(href: string): boolean {
 }
 
 /**
- * M156/M157/M158/M159 (milestones/M156.md, M157.md, M158.md, M159.md) —
- * the multi-site activation gate: the M11 AI-Mode rule plus the
+ * M156/M157/M158/M159/M160 (milestones/M156.md, M157.md, M158.md, M159.md,
+ * M160.md) — the multi-site activation gate: the M11 AI-Mode rule plus the
  * registry's adapter hosts (gemini.google.com, chatgpt.com, claude.ai,
- * perplexity.ai). This is the loader's OWN copy of the host table (a
- * classic script cannot import the registry — the same documented
- * duplication contract as the AI-Mode rule above); the loader-activation
- * suite pins BOTH implementations against the same cases so drift between
- * the loader gate and `detectAdapterFromUrl` fails a test. Exact-host
- * matches only — no substring lookalikes.
+ * perplexity.ai, copilot.microsoft.com, chat.mistral.ai, chat.deepseek.com,
+ * grok.com). This is the loader's OWN copy of the host table (a classic
+ * script cannot import the registry — the same documented duplication
+ * contract as the AI-Mode rule above); the loader-activation suite pins
+ * BOTH implementations against the same cases so drift between the loader
+ * gate and `detectAdapterFromUrl` fails a test. Exact-host matches only —
+ * no substring lookalikes.
  */
 export function shouldBootForSite(href: string): boolean {
   try {
@@ -66,10 +67,76 @@ export function shouldBootForSite(href: string): boolean {
     if (url.hostname === 'chatgpt.com' || url.hostname === 'chat.openai.com') return true
     if (url.hostname === 'claude.ai') return true
     if (url.hostname === 'perplexity.ai') return true
+    if (url.hostname === 'copilot.microsoft.com') return true
+    if (url.hostname === 'chat.mistral.ai') return true
+    if (url.hostname === 'chat.deepseek.com') return true
+    if (url.hostname === 'grok.com') return true
     return shouldBootAiMode(href)
   } catch {
     return false
   }
+}
+
+/**
+ * M160 (milestones/M160.md) — "New origins require explicit permission."
+ * The granted-origin gate: a dynamically registered origin
+ * (`chrome.scripting.registerContentScripts`, wired by the M160
+ * site-access flow) boots only when its host carries an explicit
+ * site-access grant. The hosts arrive as the flat index
+ * (`vexel:site-access-hosts:v1`) the site-access flow maintains; the
+ * check is an EXACT-host match (a grant for `forum.example.org` never
+ * covers `cdn.forum.example.org` — the same no-substring rule as the
+ * adapter host table) and malformed input never boots.
+ */
+export function shouldBootForGrantedOrigin(href: string, grantedHosts: readonly string[]): boolean {
+  try {
+    if (!href || grantedHosts.length === 0) return false
+    const host = new URL(href).hostname.toLowerCase()
+    if (!host) return false
+    return grantedHosts.includes(host)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * The granted-hosts read for the classic script: the flat index under
+ * `vexel:site-access-hosts:v1` (a `string[]` the M160 site-access flow
+ * maintains), validated before trusting it — shape, string hosts, cap.
+ * Answers [] outside extension contexts and on any read failure
+ * (fail-closed dormant; no DOM nodes, no listeners — the M11 diet
+ * contract holds).
+ */
+function readGrantedHostsInline(): Promise<string[]> {
+  return new Promise((resolve) => {
+    try {
+      if (typeof chrome === 'undefined') {
+        resolve([])
+        return
+      }
+      const area = chrome.storage?.local
+      if (!area || typeof area.get !== 'function') {
+        resolve([])
+        return
+      }
+      area.get('vexel:site-access-hosts:v1', (bag: Record<string, unknown>) => {
+        try {
+          const hosts = bag?.['vexel:site-access-hosts:v1']
+          if (!Array.isArray(hosts)) {
+            resolve([])
+            return
+          }
+          resolve(
+            hosts.filter((h): h is string => typeof h === 'string' && h.length > 0).slice(0, 64)
+          )
+        } catch {
+          resolve([])
+        }
+      })
+    } catch {
+      resolve([])
+    }
+  })
 }
 
 /**
@@ -92,10 +159,23 @@ export function resolveBootUrl(): string | null {
 const bootUrl = resolveBootUrl()
 const href = typeof location !== 'undefined' ? location.href : ''
 
-if (bootUrl !== null && shouldBootForSite(href)) {
-  import(bootUrl).catch((err: unknown) => {
+function importBootChunk(): void {
+  import(bootUrl as string).catch((err: unknown) => {
     // The boot chunk failed (extension reload race, corrupted cache): the
     // page stays untouched — a reload re-runs the gate.
     console.warn('vexel: boot chunk failed to load', err)
+  })
+}
+
+if (bootUrl !== null && shouldBootForSite(href)) {
+  importBootChunk()
+} else if (bootUrl !== null) {
+  // M160: the granted-origin path. The known-host table missed; a
+  // dynamically registered origin (the M160 site-access flow) boots only
+  // with an explicit grant — the async chrome.storage read creates
+  // neither DOM nodes nor listeners (the M11 diet contract), and the
+  // bare-environment import-safety contract holds (no chrome → []).
+  void readGrantedHostsInline().then((hosts) => {
+    if (shouldBootForGrantedOrigin(href, hosts)) importBootChunk()
   })
 }
