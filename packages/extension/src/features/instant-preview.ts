@@ -249,7 +249,7 @@ export const initInstantThreadCache = (opts?: { href?: string }): (() => void) =
       '.answer h1,.answer h2,.answer h3,.answer h4{font-size:14px;font-weight:600;margin:10px 0 6px;color:' +
         UI_COLORS.text +
         '}',
-      '.answer ul,.answer ol{margin:4px 0 8px;padding-left:20px}.answer li{margin-bottom:4px}',
+      '.answer ul,.answer ol{margin:4px 0 8px;padding-inline-start:20px}.answer li{margin-bottom:4px}',
       '.answer code{background:' +
         UI_COLORS.surfaceHover +
         ';color:' +
