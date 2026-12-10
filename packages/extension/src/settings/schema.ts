@@ -375,7 +375,31 @@ export interface SettingsField {
  * tsconfig, which has no chrome/lingui types). `LANGUAGE_OPTIONS` must stay
  * in lockstep with `SUPPORTED_LOCALES` — pinned by settings-schema.test.ts.
  */
-export type SettingsLocale = 'en' | 'fr' | 'es' | 'de' | 'pt-BR' | 'ja' | 'zh-CN' | 'zh-TW' | 'ko'
+export type SettingsLocale =
+  | 'en'
+  | 'fr'
+  | 'es'
+  | 'de'
+  | 'pt-BR'
+  | 'ja'
+  | 'zh-CN'
+  | 'zh-TW'
+  | 'ko'
+  | 'it'
+  | 'ru'
+  | 'tr'
+  | 'nl'
+  | 'pl'
+  | 'id'
+  | 'vi'
+  | 'th'
+  | 'ar'
+  | 'he'
+  | 'hi'
+  | 'uk'
+  | 'sv'
+  | 'cs'
+  | 'pt-PT'
 
 export const LANGUAGE_OPTIONS = [
   'auto',
@@ -388,6 +412,21 @@ export const LANGUAGE_OPTIONS = [
   'zh-CN',
   'zh-TW',
   'ko',
+  'it',
+  'ru',
+  'tr',
+  'nl',
+  'pl',
+  'id',
+  'vi',
+  'th',
+  'ar',
+  'he',
+  'hi',
+  'uk',
+  'sv',
+  'cs',
+  'pt-PT',
 ] as const satisfies readonly ('auto' | SettingsLocale)[]
 
 /**
