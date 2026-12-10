@@ -105,22 +105,58 @@ generator (the same discipline as the settings doc and the language matrix).
 | `chatgpt` | yes | yes | yes | yes | no |
 | `claude` | yes | yes | yes | yes | no |
 | `perplexity` | yes | yes | yes | yes | no |
+| `copilot` | yes | no | yes | no | no |
+| `mistral` | yes | no | yes | no | no |
+| `deepseek` | yes | no | yes | no | no |
+| `grok` | yes | no | yes | no | no |
+| `generic` | yes | no | no | no | no |
 
-### The adapter registry (M156/M157/M158/M159)
+The M160 long-tail rows are the milestone's **minimal feature sets**: the
+composer, turns and code-card seams only — the M41 attachments and M49
+response-model seams stay absent, so the v2 inference (and the generic
+adapter's explicit declaration) reads honestly. `generic` declares
+`streaming: no` even though `isStreaming()` exists: without a site's
+completion vocabulary the honest answer is the abstain, not a hope.
+
+### The adapter registry (M156/M157/M158/M159/M160)
 
 `detectAdapterFromUrl(href)` is the ONE host→adapter dispatch rule:
 `gemini.google.com` (the whole app host, `/u/<n>/` account paths included)
 → `gemini`, `chatgpt.com` (plus the legacy `chat.openai.com` redirect host)
-→ `chatgpt`, `claude.ai` → `claude`, `perplexity.ai` → `perplexity`, and
-the AI Mode URL vocabulary (`udm=50` / `atvm=1` on `/search`) →
-`google-ai-mode`. Unknown hosts answer null — dormant, never a guessed
-adapter. `createAdapterForPage(opts)` constructs the registered adapter
-for the page; `boot.ts` registers it as the active adapter, and the M6
-feature `when` predicates follow its `detect()`, so paste / palette /
-repair / export enable on the new sites without per-feature changes. The
-content loader keeps its own copy of the host table (a classic script
-cannot import) and the loader-activation suite pins both implementations
-against the same cases.
+→ `chatgpt`, `claude.ai` → `claude`, `perplexity.ai` → `perplexity`,
+`copilot.microsoft.com` → `copilot`, `chat.mistral.ai` → `mistral`,
+`chat.deepseek.com` → `deepseek`, `grok.com` → `grok`, and the AI Mode URL
+vocabulary (`udm=50` / `atvm=1` on `/search`) → `google-ai-mode`. Unknown
+hosts answer null — dormant, never a guessed adapter. `createAdapterForPage(opts)`
+constructs the registered adapter for the page; `boot.ts` registers it as
+the active adapter, and the M6 feature `when` predicates follow its
+`detect()`, so paste / palette / repair / export enable on the new sites
+without per-feature changes. The content loader keeps its own copy of the
+host table (a classic script cannot import) and the loader-activation
+suite pins both implementations against the same cases.
+
+The M160 generic fallback is the ONE exception to "unknown hosts answer
+null": `createAdapterForPage({ originGranted: true })` dispatches the
+composer-only heuristic adapter for an explicitly granted origin — the
+site-access ledger verdict ("New origins require explicit permission").
+The grant is an exact-host match, so the fallback can never shadow a
+known adapter host (the table is consulted first).
+
+### Site access — the M160 permission flow
+
+Default install stays dormant on every origin the manifest does not
+already match. `optional_host_permissions` (`https://*/*`, `http://*/*`)
+makes any origin REQUESTABLE; `chrome.permissions.request` carries the
+per-origin prompt from the extension pages, a grant persists the ledger
+(`vexel:site-access:v1` + the flat hosts index the classic-script loader
+reads) and dynamically registers the content loader for exactly that
+origin (`chrome.scripting.registerContentScripts`), and revoke unwinds
+all three steps. A denial writes nothing (fail-closed); a lost ledger is
+corroborated by the browser permission state, so the user's grant stands
+until revoked. The pure decision table lives in
+`adapters/origin-permissions.ts` (host normalization, grant/revoke plans,
+64-grant cap, fail-closed parse); the chrome-port orchestration lives in
+`adapters/site-access.ts`.
 
 The canary (M8) dispatches on the fixture sidecars' `adapter` field — a
 sidecar without the field is a google-ai-mode fixture (the whole pre-M156
@@ -179,3 +215,15 @@ onto one `AdapterHealthReport` with the M7 bands: score ≥ 0.9 `healthy`,
   adapter; the chatgpt container rule — one thread item per exchange —
   with the citation tray inside the answer body feeding the shared M49
   citation walk).
+- `packages/extension/src/adapters/copilot/`, `mistral/`, `deepseek/`,
+  `grok/` — the M160 long-tail adapters (the chatgpt container rule each,
+  minimal feature sets; the corpora are GENERATED and every selector
+  stamp reads `pending live canary (M160)` until the first live drill
+  refreshes the provenance).
+- `packages/extension/src/adapters/generic/` — the M160 generic heuristic
+  fallback (composer-only capability set; never dispatches for a known
+  adapter host).
+- `packages/extension/src/adapters/origin-permissions.ts` — the M160
+  pure permission ledger (site-access schema, grant/revoke plans).
+- `packages/extension/src/adapters/site-access.ts` — the M160 permission
+  flow over injected chrome ports (request/revoke/gate).
