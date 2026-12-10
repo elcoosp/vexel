@@ -267,3 +267,5 @@ node examples/protocol-rpc.mts
   with the ≥ 80 % duplicate-reduction acceptance, the retention plan (TTL
   + the store cap), the explicit share gate and the reviewed Markdown
   bundle the user submits manually.
+- `chaos-harness.mts` — M187: the chaos harness without the nightly job — one seeded mutation pass over a fixture (every handle derived from the adapter's anchor table), the hostile-host delivery discipline (event duplication/delay), the companion kill/restart through the M186 reconnect controller, a 60-run invariant session (no data loss, no crash, graceful degradation) and the same-seed ledger replay.
+- `drift-patch.mts` — M188: the signed selector hot-patch channel without the extension — key generation, the declarative patch envelope, canonical bytes, the Ed25519 verify port, the decision table (accept / tamper / replay / kill-switch), the ≤ 6 h bounded drill schedule and the rollback.
