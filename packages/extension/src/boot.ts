@@ -94,110 +94,117 @@ const logger = createLogger({
 /**
  * M6 (milestones/M6.md): the FeatureContext services — `settings`, `log`,
  * `rpc`, `adapter`, `scheduler`, `ui`. The `adapter` slot is filled by the
- * site adapter for THIS page (the M156/M157 registry dispatch — gemini,
- * chatgpt, AI Mode); until one registers, features fall back to generic
- * DOM behavior.
+ * site adapter for THIS page (the M156/M157/M158/M159 registry dispatch —
+ * gemini, chatgpt, claude, perplexity, AI Mode); until one registers,
+ * features fall back to generic DOM behavior.
  */
 // M7 (milestones/M7.md): the site adapter is the ONLY code that knows the
 // site DOM. It backs the feature `when` predicates (site-scoped activation
 // through `ctx.adapter?.detect()`), and the health mirror reads its anchor
-// report. M156/M157: the registry picks the adapter from the page host —
-// the loader gate only boots hosts the registry knows, so the fallback
-// below is a degenerate-environment guard (no window), keeping the M7
-// google-ai-mode default instead of leaving features adapter-less.
+// report. M156/M157/M158/M159: the registry picks the adapter from the page
+// host — the loader gate only boots hosts the registry knows, so the
+// fallback below is a degenerate-environment guard (no window), keeping the
+// M7 google-ai-mode default instead of leaving features adapter-less.
 // M9 (milestones/M9.md): the adapter's turn-state decision log rides the M5
 // logger (debug-level) so false streaming positives are diagnosable from the
 // diagnostics bundle.
-const adapter = createAdapterForPage({ logger }) ?? createGoogleAiModeAdapter({ logger })
-setActiveAdapter(adapter)
+// M158/M159: the claude/perplexity adapters ride the M11 lazy-chunk pattern
+// (registry note), so the dispatch resolves through a promise — the boot
+// flow below moves inside one async IIFE and awaits it (awaiting a sync
+// adapter is free; the google-ai-mode default stays static so the AI-Mode
+// hot path pays no chunk fetch).
+void (async () => {
+  const adapter = (await createAdapterForPage({ logger })) ?? createGoogleAiModeAdapter({ logger })
+  setActiveAdapter(adapter)
 
-const ctx: FeatureContext = {
-  settings: getSettingsController(),
-  log: logger,
-  rpc,
-  adapter,
-  scheduler: scheduleBackground,
-  ui: { notify },
-}
-
-const host = createFeatureHost({
-  features: VEXEL_FEATURES,
-  ctx,
-  url: () => (typeof window !== 'undefined' ? (window.location?.href ?? '') : ''),
-})
-
-/**
- * M11: preload hints for the likely-next chunks (M11.md: "Split chunks per
- * feature ... with preload hints for the likely next one"). The composer-
- * critical chunks — the palette dock mounts on the first `/` / `@` press and
- * the repair scanner runs on the first streamed turn — start fetching here,
- * overlapping the fetch with the settings/locale boot work below. The
- * FeatureHost imports the same chunks through features/registry.ts a tick
- * later; the module cache makes the second import free.
- */
-void import('./features/palette.ts').catch(() => {
-  logger.warn('boot', 'palette chunk preload failed; the registry will retry on boot')
-})
-void import('./features/code-repair.ts').catch(() => {
-  logger.warn('boot', 'repair chunk preload failed; the registry will retry on boot')
-})
-
-/**
- * M2 (milestones/M2.md): on CONTEXT_INVALIDATED the host disposes every
- * booted feature in reverse order (BUG-23: no orphaned content script) and
- * the M5 health mirror stops mirroring.
- */
-let activeHealthMirror: ReturnType<typeof createHealthMirror> | null = null
-
-onContextInvalidated(() => {
-  host.dispose()
-  adapter.dispose()
-  if (activeHealthMirror) {
-    activeHealthMirror.dispose()
-    activeHealthMirror = null
+  const ctx: FeatureContext = {
+    settings: getSettingsController(),
+    log: logger,
+    rpc,
+    adapter,
+    scheduler: scheduleBackground,
+    ui: { notify },
   }
-  showReloadNotice()
-})
 
-if (window === window.top) {
-  initLocaleSync()
-  // M21: one-time purge of the LEGACY page-origin handle databases (the
-  // SEC-10 stop-gap store); the live handle now lives in the extension
-  // origin (fs-host document). Delete-only, best-effort, never wedges boot.
-  void purgePageFsDatabases({
-    getFlag: async () => {
-      const area = getVexelStores().areas.local
-      const raw = (await area.get('vexel:page-fs-purge-done')) as unknown
-      return raw === true
-    },
-    setFlag: async () => {
-      await getVexelStores().areas.local.set('vexel:page-fs-purge-done', true)
-    },
+  const host = createFeatureHost({
+    features: VEXEL_FEATURES,
+    ctx,
+    url: () => (typeof window !== 'undefined' ? (window.location?.href ?? '') : ''),
   })
-  // M4: the settings snapshot must exist before features read it; the async
-  // load applies stored values to subscribers the moment it resolves.
-  initLiveSettings()
-  // M29 (milestones/M29.md): theme engine — preference source is the
-  // settings controller (`general.theme`: system/light/dark/high-contrast),
-  // detection is page luminance + prefers-color-scheme (forced-colors
-  // always answers high-contrast), and every change re-themes live (the
-  // tokens scope off `data-vexel-theme` on <html> — no reload). Page
-  // lifetime: the engine lives as long as the page, no teardown hook.
-  initPageTheme({
-    doc: document,
-    preference: () => getSettingsSnapshot().general.theme,
-    onPreferenceChange: (cb) => getSettingsController().subscribe(() => cb()),
+
+  /**
+   * M11: preload hints for the likely-next chunks (M11.md: "Split chunks per
+   * feature ... with preload hints for the likely next one"). The composer-
+   * critical chunks — the palette dock mounts on the first `/` / `@` press and
+   * the repair scanner runs on the first streamed turn — start fetching here,
+   * overlapping the fetch with the settings/locale boot work below. The
+   * FeatureHost imports the same chunks through features/registry.ts a tick
+   * later; the module cache makes the second import free.
+   */
+  void import('./features/palette.ts').catch(() => {
+    logger.warn('boot', 'palette chunk preload failed; the registry will retry on boot')
   })
-  // M5: publish degraded features + crash counters + the redacted log tail
-  // so the popup can show "N features degraded" and copy diagnostics.
-  activeHealthMirror = createHealthMirror({
-    logger,
-    guard: host.guard,
-    area: getVexelStores().areas.local,
+  void import('./features/code-repair.ts').catch(() => {
+    logger.warn('boot', 'repair chunk preload failed; the registry will retry on boot')
   })
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => host.boot(), { once: true })
-  } else {
-    host.boot()
+
+  /**
+   * M2 (milestones/M2.md): on CONTEXT_INVALIDATED the host disposes every
+   * booted feature in reverse order (BUG-23: no orphaned content script) and
+   * the M5 health mirror stops mirroring.
+   */
+  let activeHealthMirror: ReturnType<typeof createHealthMirror> | null = null
+
+  onContextInvalidated(() => {
+    host.dispose()
+    adapter.dispose()
+    if (activeHealthMirror) {
+      activeHealthMirror.dispose()
+      activeHealthMirror = null
+    }
+    showReloadNotice()
+  })
+
+  if (window === window.top) {
+    initLocaleSync()
+    // M21: one-time purge of the LEGACY page-origin handle databases (the
+    // SEC-10 stop-gap store); the live handle now lives in the extension
+    // origin (fs-host document). Delete-only, best-effort, never wedges boot.
+    void purgePageFsDatabases({
+      getFlag: async () => {
+        const area = getVexelStores().areas.local
+        const raw = (await area.get('vexel:page-fs-purge-done')) as unknown
+        return raw === true
+      },
+      setFlag: async () => {
+        await getVexelStores().areas.local.set('vexel:page-fs-purge-done', true)
+      },
+    })
+    // M4: the settings snapshot must exist before features read it; the async
+    // load applies stored values to subscribers the moment it resolves.
+    initLiveSettings()
+    // M29 (milestones/M29.md): theme engine — preference source is the
+    // settings controller (`general.theme`: system/light/dark/high-contrast),
+    // detection is page luminance + prefers-color-scheme (forced-colors
+    // always answers high-contrast), and every change re-themes live (the
+    // tokens scope off `data-vexel-theme` on <html> — no reload). Page
+    // lifetime: the engine lives as long as the page, no teardown hook.
+    initPageTheme({
+      doc: document,
+      preference: () => getSettingsSnapshot().general.theme,
+      onPreferenceChange: (cb) => getSettingsController().subscribe(() => cb()),
+    })
+    // M5: publish degraded features + crash counters + the redacted log tail
+    // so the popup can show "N features degraded" and copy diagnostics.
+    activeHealthMirror = createHealthMirror({
+      logger,
+      guard: host.guard,
+      area: getVexelStores().areas.local,
+    })
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => host.boot(), { once: true })
+    } else {
+      host.boot()
+    }
   }
-}
+})()
