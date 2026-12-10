@@ -243,7 +243,18 @@ export function buildGitDiffDocument(
       truncated = truncated || capped.truncated
       keptSections.push(capped.body)
     }
-    const joined = keptSections.length > 0 ? keptSections.join('\n') : parts.diffText
+    // The raw-text fallback applies ONLY when the diff carried no sections
+    // at all (an empty diff). When sections existed but every one was
+    // deny-filtered, emitting the raw text would re-include the denied
+    // files — the acceptance "Diff never contains denied files" is a
+    // body-level guarantee, not just a files-list one (caught by the
+    // M19 property suite with the all-denied shrink `path: "."`).
+    const joined =
+      keptSections.length > 0
+        ? keptSections.join('\n')
+        : sections.length === 0
+          ? parts.diffText
+          : ''
     if (joined.length > totalCap) {
       truncated = true
       lines.push(
