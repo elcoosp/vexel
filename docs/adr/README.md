@@ -40,6 +40,11 @@
 | [0047](0047-snippet-library.md) | Snippet library: one sealed envelope, `/snippet` rides the skills rows, all-or-nothing variables (M127) | Accepted |
 | [0048](0048-web-clipper.md) | Web clipper: command-only gesture, one pure seam, the M18 policy at attach (M129) | Accepted |
 | [0049](0049-image-intake-ocr.md) | Image intake OCR: a bundled deterministic engine, the WASM tier stays maintainer-gated, position-aware template matching (M130) | Accepted |
+| [0050](0050-voice-dictation-engine-seam.md) | Voice dictation: the engine seam with the local-first two-layer cloud gate (M131) | Accepted |
+| [0051](0051-diagram-renderer-seam.md) | Diagram rendering: a sanitized SVG renderer seam, PlantUML rides the companion tier (M135) | Accepted |
+| [0052](0052-structured-content-rendering.md) | Structured content rendering without bundle-busting dependencies (M136) | Accepted |
+| [0053](0053-devtools-capture.md) | DevTools capture: an unconditional redaction seam over feature-detected devtools APIs (M170) | Accepted |
+| [0054](0054-error-capture.md) | Local error log: sanitize at capture, seal at rest, share by hand (M171) | Accepted |
 
 ## How to add an ADR
 
