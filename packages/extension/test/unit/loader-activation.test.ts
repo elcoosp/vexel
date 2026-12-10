@@ -134,6 +134,45 @@ describe('M156/M157 — the multi-site activation gate', () => {
     expect(shouldBootForSite('https://example.com/')).toBe(false)
   })
 
+  // M160 (milestones/M160.md) — "Adapters for 4 additional sites": the
+  // named long-tail hosts join the loader's copy of the registry table,
+  // exact-host matches only (the same drift contract as M156/M157).
+  it('activates on the M160 long-tail hosts, exact host only', async () => {
+    const { shouldBootForSite } = await loadLoader()
+    expect(shouldBootForSite('https://copilot.microsoft.com/')).toBe(true)
+    expect(shouldBootForSite('https://copilot.microsoft.com/chats/abc')).toBe(true)
+    expect(shouldBootForSite('https://chat.mistral.ai/chat')).toBe(true)
+    expect(shouldBootForSite('https://chat.deepseek.com/a/chat/s/abc')).toBe(true)
+    expect(shouldBootForSite('https://grok.com/chat/abc')).toBe(true)
+    // Lookalikes stay dormant (no substring host matching).
+    expect(shouldBootForSite('https://not-copilot.microsoft.com/')).toBe(false)
+    expect(shouldBootForSite('https://mistral.ai/')).toBe(false)
+    expect(shouldBootForSite('https://deepseek.com/')).toBe(false)
+    expect(shouldBootForSite('https://x.com/grok')).toBe(false)
+  })
+
+  // M160 (milestones/M160.md) — "New origins require explicit permission."
+  // The granted-origin gate: a dynamically registered origin boots only
+  // when its host carries a site-access grant (the loader reads the ledger
+  // from chrome.storage; the pure gate here pins the decision table).
+  it('boots a granted origin through the M160 site-access gate, and only granted ones', async () => {
+    const { shouldBootForGrantedOrigin } = await loadLoader()
+    expect(
+      shouldBootForGrantedOrigin('https://forum.example.org/thread', ['forum.example.org'])
+    ).toBe(true)
+    expect(
+      shouldBootForGrantedOrigin('https://forum.example.org/thread', ['other.example.net'])
+    ).toBe(false)
+    expect(shouldBootForGrantedOrigin('https://forum.example.org/thread', [])).toBe(false)
+    // Subdomain lookalikes of a granted host stay unbooted (exact match).
+    expect(
+      shouldBootForGrantedOrigin('https://cdn.forum.example.org/thread', ['forum.example.org'])
+    ).toBe(false)
+    // Malformed input never boots.
+    expect(shouldBootForGrantedOrigin('', ['forum.example.org'])).toBe(false)
+    expect(shouldBootForGrantedOrigin('not a url', ['forum.example.org'])).toBe(false)
+  })
+
   it('never throws on malformed input', async () => {
     const { shouldBootForSite } = await loadLoader()
     expect(shouldBootForSite('')).toBe(false)
