@@ -46,6 +46,7 @@
 | [0053](0053-devtools-capture.md) | DevTools capture: an unconditional redaction seam over feature-detected devtools APIs (M170) | Accepted |
 | [0054](0054-error-capture.md) | Local error log: sanitize at capture, seal at rest, share by hand (M171) | Accepted |
 | [0055](0055-multi-adapter-registry.md) | The multi-adapter registry: one host table, id-widened contract, site-owned selectors (M156, M157) | Accepted |
+| [0056](0056-lazy-adapter-dispatch.md) | Lazy-chunk dispatch for new site adapters: the M11 budget edge (M158, M159) | Accepted |
 
 ## How to add an ADR
 
