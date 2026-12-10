@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <body>
+    <main class="thread-container">
+      <article>
+        <div data-testid="user-query">Serialize this payload in Python for me.</div>
+        <div data-testid="ai-response">
+          <div data-testid="response-content">
+            <p>The sorted-keys serializer below keeps the output stable.</p>
+            <div class="code-card">
+              <pre><code class="language-python">import json
+
+def dump(payload):
+    return json.dumps(payload, sort_keys=True)</code></pre>
+            </div>
+          </div>
+        </div>
+        <div data-testid="turn-actions">
+          <button data-testid="copy-action"></button>
+        </div>
+      </article>
+
+      <form>
+        <textarea id="userInput" placeholder="Compose"></textarea>
+        <button data-testid="submit-button"></button>
+      </form>
+    </main>
+  </body>
+</html>
