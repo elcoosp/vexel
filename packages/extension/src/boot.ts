@@ -9,6 +9,7 @@ import { createHealthMirror } from './logging/health'
 import { notify } from './features/notify'
 import { createFeatureHost, type FeatureContext } from './features/host'
 import { VEXEL_FEATURES } from './features/registry'
+import { createAdapterForPage } from './adapters/registry'
 import { createGoogleAiModeAdapter, setActiveAdapter } from './adapters/google-ai-mode/index'
 import { animate } from './features/waapi'
 import { UI_COLORS, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './features/ui-tokens'
@@ -17,10 +18,11 @@ import { purgePageFsDatabases } from './fs-host/page-purge'
 /**
  * M11 (milestones/M11.md): boot.ts is the AI-Mode boot module — the chunk
  * the M11 content loader (`content.ts`) dynamically imports from
- * `chrome.runtime.getURL('boot.js')` once the page is an AI Mode
- * conversation. Everything that used to run unconditionally at
- * `document_start` on every Google search page lives here now; the loader
- * runs nothing but the URL gate.
+ * `chrome.runtime.getURL('boot.js')` once the page passes the activation
+ * gate (an AI Mode conversation; M156/M157 widen the gate to the registry's
+ * adapter hosts — gemini.google.com, chatgpt.com). Everything that used to
+ * run unconditionally at `document_start` on every Google search page
+ * lives here now; the loader runs nothing but the URL gate.
  *
  * The M6 contract still holds: this module builds the FeatureContext
  * services, boots the feature host over the VEXEL_FEATURES registry and
@@ -92,16 +94,21 @@ const logger = createLogger({
 /**
  * M6 (milestones/M6.md): the FeatureContext services — `settings`, `log`,
  * `rpc`, `adapter`, `scheduler`, `ui`. The `adapter` slot is filled by the
- * M7 site adapter (adapters/google-ai-mode); until one registers, features
- * fall back to generic DOM behavior.
+ * site adapter for THIS page (the M156/M157 registry dispatch — gemini,
+ * chatgpt, AI Mode); until one registers, features fall back to generic
+ * DOM behavior.
  */
-// M7 (milestones/M7.md): the google-ai-mode adapter is the ONLY code that
-// knows the site DOM. It backs the feature `when` predicates (AI-Mode-only
-// activation) and the health mirror reads its anchor report.
+// M7 (milestones/M7.md): the site adapter is the ONLY code that knows the
+// site DOM. It backs the feature `when` predicates (site-scoped activation
+// through `ctx.adapter?.detect()`), and the health mirror reads its anchor
+// report. M156/M157: the registry picks the adapter from the page host —
+// the loader gate only boots hosts the registry knows, so the fallback
+// below is a degenerate-environment guard (no window), keeping the M7
+// google-ai-mode default instead of leaving features adapter-less.
 // M9 (milestones/M9.md): the adapter's turn-state decision log rides the M5
 // logger (debug-level) so false streaming positives are diagnosable from the
 // diagnostics bundle.
-const adapter = createGoogleAiModeAdapter({ logger })
+const adapter = createAdapterForPage({ logger }) ?? createGoogleAiModeAdapter({ logger })
 setActiveAdapter(adapter)
 
 const ctx: FeatureContext = {
