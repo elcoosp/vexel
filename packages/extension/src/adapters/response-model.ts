@@ -29,7 +29,7 @@
  * data carrier read.
  */
 import { AI_MODE_ANCHORS as A } from './google-ai-mode/selectors.ts'
-import type { AdapterCodeCard, AdapterTurn } from './types.ts'
+import type { AdapterCodeCard, AdapterId, AdapterTurn } from './types.ts'
 
 export type ResponseBlockKind = 'text' | 'heading' | 'code' | 'table' | 'list' | 'citation'
 
@@ -79,7 +79,7 @@ export interface ResponseCoverage {
 }
 
 export interface ResponseModel {
-  adapter: 'google-ai-mode'
+  adapter: AdapterId
   turns: readonly ResponseTurnModel[]
   coverage: ResponseCoverage
 }
@@ -404,11 +404,19 @@ export function measurePayloadCoverage(turns: readonly ResponseTurnModel[]): Res
   }
 }
 
-/** The full model over every turn (the `adapter.responseModel()` payload). */
-export function buildFullResponseModel(turns: readonly AdapterTurn[]): ResponseModel {
+/**
+ * The full model over every turn (the `adapter.responseModel()` payload).
+ * `adapterId` names the owning adapter (M156/M157 multi-adapter seam);
+ * it defaults to `google-ai-mode` so the pre-M156 call sites keep their
+ * provenance unchanged.
+ */
+export function buildFullResponseModel(
+  turns: readonly AdapterTurn[],
+  adapterId: AdapterId = 'google-ai-mode'
+): ResponseModel {
   const models = turns.map((turn) => buildResponseModel(turn))
   return {
-    adapter: 'google-ai-mode',
+    adapter: adapterId,
     turns: models,
     coverage: measurePayloadCoverage(models),
   }
