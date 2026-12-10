@@ -1,0 +1,63 @@
+name: Chaos nightly
+
+# M187 (milestones/M187.md): acceptance "Invariants hold across 1,000
+# chaos runs." + "Nightly job stable." The job runs `pnpm chaos:nightly`
+# (1,000 seeded runs over the committed corpus, rotating date-derived
+# seed) and, on any invariant violation or consumer crash, uploads the
+# replayable artifacts and files an issue — every artifact names the seed
+# and the exact mutation/fault recipe, so the finding reproduces with
+# `pnpm chaos --runs 1 --seed <seed>` and lands as a regression test.
+# All third-party actions are pinned to full 40-hex commit SHAs (M22
+# supply gate; `pnpm supply:check` enforces it).
+
+on:
+  schedule:
+    - cron: '47 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  chaos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Chaos (1,000-run budget, seeded)
+        id: chaos
+        run: pnpm chaos:nightly
+        continue-on-error: true
+      - name: Upload chaos artifacts
+        if: steps.chaos.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: chaos-artifacts
+          path: .chaos/artifacts
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: File an issue on findings
+        if: steps.chaos.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "chaos: invariant findings from the nightly run ($(date -u +%F))" \
+            --body-file - <<'EOF'
+          The M187 nightly chaos job found an invariant violation or a
+          consumer crash.
+
+          - Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          - Reproduce locally: `pnpm chaos --runs <runs> --seed <seed>` (the artifact JSON under `.chaos/artifacts/` carries the seed, the fixture and the exact mutation/fault recipe)
+          - Next step: replay the artifact's seed, convert the finding into a typed regression test at the right layer, fix, and reference the artifact in the fix PR.
+          EOF
+      - name: Fail the run on findings
+        if: steps.chaos.outcome == 'failure'
+        run: exit 1
