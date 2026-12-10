@@ -56,7 +56,16 @@ export interface FixtureSidecar {
 }
 
 /** The adapter vocabulary the canary dispatches on (see the field doc). */
-export type SidecarAdapterId = 'google-ai-mode' | 'gemini' | 'chatgpt' | 'claude' | 'perplexity'
+export type SidecarAdapterId =
+  | 'google-ai-mode'
+  | 'gemini'
+  | 'chatgpt'
+  | 'claude'
+  | 'perplexity'
+  | 'copilot'
+  | 'mistral'
+  | 'deepseek'
+  | 'grok'
 
 export class SidecarValidationError extends Error {
   constructor(message: string) {
@@ -91,10 +100,14 @@ export function validateSidecar(value: unknown): FixtureSidecar {
     sidecar.adapter !== 'gemini' &&
     sidecar.adapter !== 'chatgpt' &&
     sidecar.adapter !== 'claude' &&
-    sidecar.adapter !== 'perplexity'
+    sidecar.adapter !== 'perplexity' &&
+    sidecar.adapter !== 'copilot' &&
+    sidecar.adapter !== 'mistral' &&
+    sidecar.adapter !== 'deepseek' &&
+    sidecar.adapter !== 'grok'
   ) {
     throw new SidecarValidationError(
-      'sidecar.adapter must be google-ai-mode|gemini|chatgpt|claude|perplexity (M156–M159 multi-adapter canary)'
+      'sidecar.adapter must be google-ai-mode|gemini|chatgpt|claude|perplexity|copilot|mistral|deepseek|grok (M156–M160 multi-adapter canary)'
     )
   }
   const exp = sidecar.expected
