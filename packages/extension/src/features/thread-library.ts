@@ -72,6 +72,15 @@ export interface LibraryThreadV1 {
   /** Serialized turn bytes at capture (the size-cap input). */
   sizeBytes: number
   /**
+   * M161 (milestones/M161.md) — the captured site: the AdapterId
+   * vocabulary (packages/extension/src/adapters/types.ts) the thread came
+   * from ("Site-aware thread schema extension."), or null for an unknown
+   * origin. Undefined means a M108-era record (additive, fail-closed —
+   * the M110 provenance precedent); the panel renders the site badge and
+   * the query/search filters ride the dimension.
+   */
+  siteId?: string | null
+  /**
    * M110 provenance of `title`. Undefined = derived at capture (the M108
    * heuristic); `auto` = machine-generated (refreshable); `edited` = the
    * user wrote it and NO auto label may ever overwrite it.
@@ -186,6 +195,8 @@ export function planCaptureThreads(
     sourceUrl?: string | null
     modelLabel?: string | null
     capturedAt: number
+    /** M161 — the captured site (the AdapterId vocabulary; null = unknown). */
+    siteId?: string | null
   },
   opts: CaptureOptions & { now: number }
 ): CaptureResult | { refused: 'over-turn-cap' } {
@@ -218,6 +229,7 @@ export function planCaptureThreads(
     contentHash,
     turnCount: turns.length,
     sizeBytes: new TextEncoder().encode(serialized).length,
+    siteId: incoming.siteId ?? null,
   }
   return { threads: [...existing, thread], added: [thread], duplicates: [] }
 }
@@ -391,6 +403,11 @@ export interface LibraryQuery {
   tag?: string | null
   collection?: string | null
   view?: LibraryView
+  /**
+   * M161 — the site dimension ("Unified search/filter by site."): an
+   * exact AdapterId match; undefined = every site (the default view).
+   */
+  siteId?: string
 }
 
 /**
@@ -413,6 +430,10 @@ export function queryLibrary(
   }
   if (view === 'collection' && q.collection) {
     pool = pool.filter((t) => t.collection === q.collection)
+  }
+  // M161: the site dimension — exact AdapterId match, undefined = all.
+  if (q.siteId !== undefined) {
+    pool = pool.filter((t) => t.siteId === q.siteId)
   }
   const needle = (q.query ?? '').trim().toLowerCase()
   if (needle !== '') {
@@ -539,6 +560,12 @@ function isLibraryThread(value: unknown): value is LibraryThreadV1 {
   ) {
     return false
   }
+  // M161: the site dimension — optional, but a present value must be a
+  // string or null (fail-closed: a corrupt siteId refuses the payload
+  // like any other field).
+  if (value.siteId !== undefined && value.siteId !== null && typeof value.siteId !== 'string') {
+    return false
+  }
   return true
 }
 
@@ -630,6 +657,8 @@ export interface LibraryThreadSummary {
   summaryProvenance?: LabelProvenance | null
   autoTags?: string[]
   tagsProvenance?: LabelProvenance | null
+  /** M161 — the captured site (the AdapterId vocabulary; null = unknown). */
+  siteId?: string | null
 }
 
 /** The list-route shape: everything except the turn bodies. */
@@ -654,5 +683,6 @@ export function threadSummary(thread: LibraryThreadV1): LibraryThreadSummary {
       : {}),
     ...(thread.autoTags !== undefined ? { autoTags: thread.autoTags } : {}),
     ...(thread.tagsProvenance !== undefined ? { tagsProvenance: thread.tagsProvenance } : {}),
+    ...(thread.siteId !== undefined ? { siteId: thread.siteId } : {}),
   }
 }
