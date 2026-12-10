@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <body>
+    <main class="thread-container">
+      <div data-testid="thread-item">
+        <div data-testid="thread-item-query">Serialize this payload in Python for me.</div>
+        <div data-testid="thread-item-answer">
+          <p>The sorted-keys serializer below keeps the output stable.</p>
+          <div class="code-block-container">
+            <pre><code class="language-python">import json
+
+def dump(payload):
+    return json.dumps(payload, sort_keys=True)</code></pre>
+          </div>
+          <div data-testid="citation-sources" role="list">
+            <div role="listitem">
+              <a href="/source/perplexity-docs">Perplexity docs</a>
+            </div>
+            <div role="listitem">
+              <a href="/source/vite-guide">Vite guide</a>
+            </div>
+            <div role="listitem">
+              <a href="/source/node-releases">Node releases</a>
+            </div>
+            <div role="listitem">
+              <a href="/source/bun-benchmarks">Bun benchmarks</a>
+            </div>
+          </div>
+        </div>
+        <div data-testid="thread-item-actions">
+          <button data-testid="copy-action"></button>
+        </div>
+      </div>
+      <form>
+        <div
+          data-testid="composer-textbox"
+          contenteditable="true"
+          role="textbox"
+          aria-label="Ask anything"
+        ></div>
+        <button data-testid="submit-button"></button>
+      </form>
+    </main>
+  </body>
+</html>
