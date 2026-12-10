@@ -80,10 +80,10 @@ const CARD_CSS = `
 .gauge-fill.high { background: var(--vx-danger, #d93025); }
 .gauge-mark { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--vx-on-surface-muted, #bdc1c6); }
 .range { font-variant-numeric: tabular-nums; color: var(--vx-on-surface-muted, #80868b); font-size: 11.5px; }
-.warning { border: 1px solid var(--vx-border-subtle, #eceff1); border-left-width: 3px; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
-.warning[data-severity='info'] { border-left-color: var(--vx-accent, #1a73e8); }
-.warning[data-severity='warn'] { border-left-color: var(--vx-warning, #b45309); }
-.warning[data-severity='critical'] { border-left-color: var(--vx-danger, #d93025); }
+.warning { border: 1px solid var(--vx-border-subtle, #eceff1); border-inline-start-width: 3px; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.warning[data-severity='info'] { border-inline-start-color: var(--vx-accent, #1a73e8); }
+.warning[data-severity='warn'] { border-inline-start-color: var(--vx-warning, #b45309); }
+.warning[data-severity='critical'] { border-inline-start-color: var(--vx-danger, #d93025); }
 .warning .wtitle { font-weight: 600; }
 .warning .wtext { color: var(--vx-on-surface-muted, #80868b); font-size: 11.5px; }
 .wactions { display: flex; flex-wrap: wrap; gap: 4px; }
