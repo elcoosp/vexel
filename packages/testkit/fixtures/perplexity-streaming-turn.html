@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <body>
+    <main class="thread-container">
+      <div data-testid="thread-item">
+        <div data-testid="thread-item-query">Name three sorting algorithms.</div>
+        <div data-testid="thread-item-answer">
+          <p>Quick sort, merge sort and heap sort.</p>
+          <div data-testid="citation-sources" role="list">
+            <div role="listitem"><a href="/source/algorithms-primer">Algorithms primer</a></div>
+            <div role="listitem"><a href="/source/sorting-notes">Sorting notes</a></div>
+          </div>
+        </div>
+        <div data-testid="thread-item-actions">
+          <button data-testid="copy-action"></button>
+        </div>
+      </div>
+      <div data-testid="thread-item">
+        <div data-testid="thread-item-query">Write a haiku about databases.</div>
+        <div data-testid="thread-item-answer">
+          <p>Rows drift like tides,</p>
+          <div data-testid="citation-sources" role="list">
+            <div role="listitem"><a href="/source/db-poetry">Database poetry</a></div>
+          </div>
+        </div>
+      </div>
+      <form>
+        <div
+          data-testid="composer-textbox"
+          contenteditable="true"
+          role="textbox"
+          aria-label="Ask anything"
+        ></div>
+        <button data-testid="stop-button"></button>
+        <button data-testid="submit-button"></button>
+      </form>
+    </main>
+  </body>
+</html>
