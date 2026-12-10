@@ -1,19 +1,25 @@
 import { i18n } from '@lingui/core'
+import {
+  applyPseudoLocale,
+  isRtlLocale,
+  PSEUDO_LOCALE,
+  RTL_LOCALES,
+  VEXEL_LOCALES,
+  dirForLocale,
+  resolveSupportedLocale,
+} from '@vexel/core'
 import { messages as enMessages } from './locales/en/messages.po'
 
-export const SUPPORTED_LOCALES = [
-  'en',
-  'fr',
-  'es',
-  'de',
-  'pt-BR',
-  'ja',
-  'zh-CN',
-  'zh-TW',
-  'ko',
-] as const
+export const SUPPORTED_LOCALES = VEXEL_LOCALES
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]
 export const LOCALE_STORAGE_KEY = 'vexel:locale'
+export {
+  PSEUDO_LOCALE,
+  VEXEL_LOCALES,
+  RTL_LOCALES,
+  isRtlLocale,
+  dirForLocale as localeDirAttribute,
+}
 
 /**
  * M11 (milestones/M11.md): "Lazy-load only the active locale catalog; keep
@@ -69,27 +75,20 @@ export async function ensureLocale(locale: SupportedLocale): Promise<void> {
 }
 
 /**
- * BUG-32 (M0.3): locale matching follows SCRIPT, not two-letter prefix
- * shortcuts. `zh-TW`/`zh-HK`/`zh-Hant` users were force-fed Simplified
- * Chinese (the wrong script); a full Traditional catalog now exists. `pt-*`
- * falls back by script to pt-BR (same Latin script, same language) until the
- * M173 localization platform adds a dedicated pt-PT catalog.
+ * BUG-32 (M0.3), upgraded by M173: locale matching follows SCRIPT, not
+ * two-letter prefix shortcuts, and the whole chain/variant matrix lives in
+ * `@vexel/core`'s `resolveLocaleChain` so the popup, the settings engine and
+ * the docs generator answer identically. `zh-TW`/`zh-HK`/`zh-Hant` users
+ * never render the Simplified catalog; `pt-PT` is first-class since M173
+ * ships its dedicated catalog; every other `pt-*` variant keeps the
+ * Latin-script pt-BR fallback; `iw` maps onto `he`.
  */
 export function normalizeLocale(raw: string | null | undefined): SupportedLocale | null {
   if (!raw || raw === 'auto') return null
-  const l = raw.toLowerCase().replace('_', '-')
-  if (l.startsWith('fr')) return 'fr'
-  if (l.startsWith('es')) return 'es'
-  if (l.startsWith('de')) return 'de'
-  if (l.startsWith('pt')) return 'pt-BR'
-  if (l.startsWith('ja')) return 'ja'
-  if (l.startsWith('zh')) {
-    if (/-hant|-tw|-hk|-mo\b/.test(l)) return 'zh-TW'
-    return 'zh-CN'
-  }
-  if (l.startsWith('ko')) return 'ko'
-  if (l.startsWith('en')) return 'en'
-  return null
+  const resolved = resolveSupportedLocale(raw)
+  return (SUPPORTED_LOCALES as readonly string[]).includes(resolved ?? '')
+    ? (resolved as SupportedLocale)
+    : null
 }
 
 export function detectBrowserLocale(): SupportedLocale {
@@ -123,6 +122,27 @@ export function setLocale(locale: SupportedLocale): void {
     i18n.activate(locale)
   }
   void ensureLocale(locale)
+  applyDocumentDirection(locale)
+}
+
+/**
+ * M173: `dir` follows the active locale on the extension-owned documents
+ * (popup, options, fs-host window, devtools page — every context whose
+ * origin protocol is `*-extension:`). Content-script contexts share the
+ * HOST page document, which must never be touched (M0 discipline), so they
+ * skip the document flip; Vexel's Shadow-DOM UI takes `dir` per host via
+ * `localeDirAttribute` instead, and the logical properties inside the
+ * shadow roots follow it.
+ */
+function applyDocumentDirection(locale: SupportedLocale): void {
+  try {
+    if (typeof document !== 'undefined' && location.protocol.endsWith('-extension:')) {
+      applyLocaleDirection(locale, document)
+    }
+  } catch {
+    // PAT-04 (M5): exotic contexts without location/document are fine —
+    // the locale itself already activated above.
+  }
 }
 
 export function initLocaleSync(onChange?: (locale: SupportedLocale) => void): void {
@@ -155,4 +175,34 @@ export function initLocaleSync(onChange?: (locale: SupportedLocale) => void): vo
 }
 
 setLocale(detectLocale())
+
+/**
+ * M173 (milestones/M173.md): "RTL layout in all components via logical
+ * properties." The extension-owned documents (popup, options, fs-host
+ * window) get `dir` set from the active locale so RTL locales flip by
+ * construction; Vexel's Shadow-DOM hosts take the attribute through
+ * `localeDirAttribute`. The host PAGE document is never touched — content
+ * UI rides the data-vexel-ui wrapper + shadow boundary (M0 discipline), and
+ * logical properties inside the shadow roots follow the host's `dir`.
+ */
+export function applyLocaleDirection(locale: string, doc: Document): void {
+  try {
+    doc.documentElement.setAttribute('dir', dirForLocale(locale))
+  } catch {
+    // PAT-04 (M5): a detached/absent document must never wedge locale sync.
+  }
+}
+
+/**
+ * Activate the QA pseudo-locale (M173): a runtime transform of the source
+ * catalog — every literal run diacritized, padded and bracket-wrapped, ICU
+ * structure untouched. Hard-coded strings (never wrapped) and cramped
+ * layouts (everything grows ~40%) become visible in every surface. Not part
+ * of SUPPORTED_LOCALES and never persisted — it is a QA tool.
+ */
+export function enablePseudoLocale(): void {
+  i18n.load(PSEUDO_LOCALE, applyPseudoLocale(enMessages as Record<string, string>))
+  i18n.activate(PSEUDO_LOCALE)
+}
+
 export { i18n }
