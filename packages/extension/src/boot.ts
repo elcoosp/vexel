@@ -10,6 +10,7 @@ import { notify } from './features/notify'
 import { createFeatureHost, type FeatureContext } from './features/host'
 import { VEXEL_FEATURES } from './features/registry'
 import { createAdapterForPage } from './adapters/registry'
+import { isCurrentOriginGranted } from './adapters/site-access'
 import { createGoogleAiModeAdapter, setActiveAdapter } from './adapters/google-ai-mode/index'
 import { animate } from './features/waapi'
 import { UI_COLORS, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './features/ui-tokens'
@@ -114,7 +115,14 @@ const logger = createLogger({
 // adapter is free; the google-ai-mode default stays static so the AI-Mode
 // hot path pays no chunk fetch).
 void (async () => {
-  const adapter = (await createAdapterForPage({ logger })) ?? createGoogleAiModeAdapter({ logger })
+  // M160 (milestones/M160.md): the site-access ledger verdict for THIS
+  // origin ("New origins require explicit permission") — only the generic
+  // fallback consults it (unknown host + granted → the composer-only
+  // heuristic adapter; the known-host table never does, the injection
+  // layer already owns whether the page booted at all).
+  const originGranted = await isCurrentOriginGranted()
+  const adapter =
+    (await createAdapterForPage({ logger, originGranted })) ?? createGoogleAiModeAdapter({ logger })
   setActiveAdapter(adapter)
 
   const ctx: FeatureContext = {
