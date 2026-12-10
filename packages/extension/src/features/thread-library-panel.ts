@@ -7,7 +7,7 @@ import { getSettingsSnapshot, subscribeToSettings } from '../settings/store'
 import { getShortcutCenter } from './shortcut-center'
 import { getSharedObserverHub } from './observer-hub'
 import { collectExportSource } from './export-panel'
-import type { SiteAdapter } from '../adapters/types'
+import { ADAPTER_IDS, type SiteAdapter } from '../adapters/types'
 import type { FeatureContext } from './host'
 import type { NotifyFn } from './notify-queue'
 
@@ -86,6 +86,8 @@ const PANEL_CSS = `
 .tag { display: inline-block; border: 1px solid var(--vx-border, #dadce0); border-radius: 999px; padding: 0 8px; font-size: 10.5px; color: var(--vx-on-surface-muted, #80868b); }
 .tag.auto { border-style: dashed; color: var(--vx-accent, #1a73e8); }
 .prov { display: inline-block; margin-inline-start: 6px; border: 1px dashed var(--vx-border, #dadce0); border-radius: 999px; padding: 0 6px; font-size: 9.5px; font-weight: 500; color: var(--vx-on-surface-muted, #80868b); }
+.site-badge { display: inline-block; margin-inline-start: 6px; border: 1px solid var(--vx-border, #dadce0); border-radius: 999px; padding: 0 6px; font-size: 9.5px; font-weight: 600; color: var(--vx-accent, #1a73e8); }
+.site-filter { font: inherit; font-size: 11.5px; padding: 3px 6px; border: 1px solid var(--vx-border, #dadce0); border-radius: 999px; background: var(--vx-surface, #ffffff); color: var(--vx-on-surface, #1f1f1f); }
 .summary { color: var(--vx-on-surface-muted, #80868b); font-size: 11px; line-height: 1.4; }
 .snippet { color: var(--vx-on-surface, #1f1f1f); font-size: 11px; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .snippet mark { background: var(--vx-accent-subtle, #e8f0fe); color: var(--vx-on-surface, #1f1f1f); border-radius: 3px; padding: 0 1px; }
@@ -148,6 +150,9 @@ export async function captureCurrentThread(adapter?: SiteAdapter): Promise<Captu
     turns,
     sourceUrl: document.location?.href ?? '',
     modelLabel: undefined,
+    // M161: the capturing page's adapter id — the site knowledge rides the
+    // ACTIVE adapter (never a guessed host rule), null on unknown origins.
+    siteId: adapter?.id ?? null,
   })
   if (!res.ok) return { ok: false, refused: res.error.code }
   return res.value
@@ -241,6 +246,8 @@ interface QuerySummary {
   summaryProvenance?: 'auto' | 'edited' | null
   autoTags?: string[]
   tagsProvenance?: 'auto' | 'edited' | null
+  // M161: the captured site (the badge input).
+  siteId?: string | null
 }
 
 type LibraryView = 'all' | 'pinned' | 'archived'
@@ -262,6 +269,8 @@ interface SearchHit {
   archived: boolean
   turnCount: number
   codeLanguages: string[]
+  // M161: the captured site (the badge input on the hybrid path).
+  siteId?: string | null
   score: { fts: number; semantic: number; fused: number }
   snippet?: { text: string; ranges: Array<{ start: number; end: number }> }
 }
@@ -397,6 +406,26 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
   codeChip.setAttribute('aria-pressed', 'false')
   searchRow.append(codeChip)
 
+  // M161 (milestones/M161.md): the site filter ("Unified search/filter by
+  // site.") — one select over the ADAPTER_IDS vocabulary, riding the
+  // `library.query` / `library.search` request shapes (undefined = all
+  // sites). The vocabulary is the types.ts list (the ONE source); the
+  // raw adapter ids are stable identifiers, not locale text.
+  const siteFilter = document.createElement('select')
+  siteFilter.className = 'site-filter'
+  siteFilter.setAttribute('aria-label', t`Filter by site`)
+  const allOption = document.createElement('option')
+  allOption.value = ''
+  allOption.textContent = t`All sites`
+  siteFilter.append(allOption)
+  for (const id of ADAPTER_IDS) {
+    const opt = document.createElement('option')
+    opt.value = id
+    opt.textContent = id
+    siteFilter.append(opt)
+  }
+  searchRow.append(siteFilter)
+
   const rows = document.createElement('div')
   rows.className = 'rows'
 
@@ -417,6 +446,8 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
   let clearArmed = false
   let clearTimer: ReturnType<typeof setTimeout> | undefined
   let offSettings: (() => void) | null = null
+  // M161: the site filter state — undefined = all sites.
+  let siteId: string | undefined = undefined
 
   const close = (): void => {
     if (closed) return
@@ -472,6 +503,7 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
         hasCode: hasCodeOnly || undefined,
         capturedFrom: undefined,
         capturedTo: undefined,
+        siteId,
         semantic: undefined,
         limit: 200,
       })
@@ -492,6 +524,7 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
       tag: undefined,
       collection: undefined,
       view,
+      siteId,
       limit: 200,
     })
     if (closed) return
@@ -537,6 +570,15 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
       text.append(pin)
     }
     text.append(document.createTextNode(thread.title === '' ? t`Untitled thread` : thread.title))
+    // M161: the site badge ("site badges") — the captured adapter id is a
+    // stable identifier (not locale text); absent for unknown origins and
+    // M108-era records.
+    if (thread.siteId) {
+      const badge = document.createElement('span')
+      badge.className = 'site-badge'
+      badge.textContent = thread.siteId
+      text.append(badge)
+    }
     // M110: the provenance marker is visible, always — "always editable
     // and attributable" (the chip names the machine label; a user-edited
     // title needs no attribution).
@@ -687,6 +729,13 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
       text.append(pin)
     }
     text.append(document.createTextNode(hit.title === '' ? t`Untitled thread` : hit.title))
+    // M161: the site badge on the hybrid path (the same stable id).
+    if (hit.siteId) {
+      const badge = document.createElement('span')
+      badge.className = 'site-badge'
+      badge.textContent = hit.siteId
+      text.append(badge)
+    }
     const meta = document.createElement('span')
     meta.className = 'meta'
     meta.textContent = formatDate(hit.capturedAt)
@@ -906,6 +955,13 @@ export function openThreadLibraryPanel(deps: ThreadLibraryPanelDeps): ThreadLibr
     hasCodeOnly = !hasCodeOnly
     codeChip.setAttribute('aria-pressed', String(hasCodeOnly))
     codeChip.setAttribute('data-active', String(hasCodeOnly))
+    void refresh()
+  })
+
+  // M161: the site filter — '' means all sites (the query carries no
+  // siteId dimension at all, the same contract the search filters use).
+  siteFilter.addEventListener('change', () => {
+    siteId = siteFilter.value === '' ? undefined : siteFilter.value
     void refresh()
   })
 
