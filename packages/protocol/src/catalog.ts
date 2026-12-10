@@ -1597,6 +1597,58 @@ export const CATALOG = {
     timeoutMs: 8000,
     idempotent: false,
   },
+  // M188 (milestones/M188.md): the signed selector hot-patch channel —
+  // the dashboard state, the bounded channel check and the rollback. The
+  // wire carries the VERDICT and the dashboard, never the raw feed body.
+  'driftPatch.status': {
+    type: 'VEXEL_DRIFT_PATCH_STATUS',
+    request: s.object({}),
+    response: s.object({
+      dashboard: s.object({
+        enabled: s.boolean(),
+        feedUrl: s.string().max(2048),
+        activeRevision: s.optional(s.number()),
+        appliedAt: s.optional(s.number()),
+        expiresAt: s.optional(s.string().max(40)),
+        activeOverrides: s.optional(s.record(s.string().max(512))),
+        lastCheckAt: s.number(),
+        nextCheckInMs: s.number(),
+        verdict: s.optional(
+          s.object({
+            ok: s.boolean(),
+            reason: s.string().max(32),
+            detail: s.string().max(400),
+          })
+        ),
+      }),
+    }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 3000,
+    idempotent: true,
+  },
+  'driftPatch.sync': {
+    type: 'VEXEL_DRIFT_PATCH_SYNC',
+    request: s.object({}),
+    response: s.object({
+      ok: s.boolean(),
+      reason: s.string().max(32),
+      detail: s.string().max(400),
+    }),
+    maxBytes: 8 * 1024,
+    timeoutMs: 15000,
+    idempotent: false,
+  },
+  'driftPatch.rollback': {
+    type: 'VEXEL_DRIFT_PATCH_ROLLBACK',
+    request: s.object({}),
+    response: s.object({
+      ok: s.boolean(),
+      detail: s.string().max(400),
+    }),
+    maxBytes: 8 * 1024,
+    timeoutMs: 3000,
+    idempotent: false,
+  },
 } satisfies Record<string, MethodDef>
 
 export type CatalogName = keyof typeof CATALOG
