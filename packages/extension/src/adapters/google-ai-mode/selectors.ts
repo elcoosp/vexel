@@ -273,3 +273,58 @@ export const AI_MODE_ANCHORS = {
 } as const
 
 export type AiModeAnchors = typeof AI_MODE_ANCHORS
+
+/**
+ * M188 — the bundled table's revision: the floor every hot-patch must
+ * exceed (the decision table's "revision-not-newer" rule). Bumped ONLY
+ * when the bundled table itself changes (a release that ships new
+ * selectors supersedes older patches).
+ */
+export const BUNDLED_ANCHOR_REVISION = 1
+
+/* ------------------------------------------------------------------ */
+/* M188 (milestones/M188.md) — the drift hot-patch seam.               */
+
+/**
+ * M188: the ACTIVE drift hot-patch overrides (module-level so every
+ * adapter created after an applied patch resolves through the patched
+ * selectors; null = the bundled table). Written ONLY by the drift
+ * channel manager (`adapters/drift-updates.ts`) after a signature-
+ * verified decision — the bundled table above stays the source of truth
+ * and the fallback ("Bundled fallback always works.").
+ */
+let activeAnchorOverrides: Readonly<Record<string, string>> | null = null
+
+/** Install (or clear with null) the active drift hot-patch overrides. */
+export function setCurrentAiModeAnchorOverrides(
+  overrides: Readonly<Record<string, string>> | null
+): void {
+  activeAnchorOverrides = overrides
+}
+
+/**
+ * The effective anchor table: the bundled table with the drift patch's
+ * overrides applied ON TOP, restricted to the table's own slots. Unknown
+ * slot keys are ignored here even though the M188 decision table already
+ * vocabulary-checks them — the adapter never trusts a name it does not
+ * own. With no overrides (the default, a rejected patch, a rollback or
+ * the kill switch) this IS the bundled table.
+ */
+export function resolveAiModeAnchors(
+  overrides?: Readonly<Record<string, string>> | null
+): AiModeAnchors {
+  const source = overrides ?? activeAnchorOverrides
+  if (!source) return AI_MODE_ANCHORS
+  let applied = 0
+  const merged = { ...AI_MODE_ANCHORS } as Record<string, unknown>
+  for (const [slot, selector] of Object.entries(source)) {
+    if (slot in merged && typeof selector === 'string' && selector.length > 0) {
+      merged[slot] = selector
+      applied++
+    }
+  }
+  // Nothing applied (unknown slots only): the effective table IS the
+  // bundled one — same reference, not a copy.
+  if (applied === 0) return AI_MODE_ANCHORS
+  return merged as AiModeAnchors
+}
