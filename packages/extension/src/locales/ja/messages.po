@@ -28,7 +28,7 @@ msgstr "{0, plural, other {# 件}}"
 #. placeholder {0}: state.refs.length
 #: src/features/palette/view.ts:300
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
-msgstr "{0, plural, one {# 参照 — {skillTitle}} other {# 参照 — {skillTitle}}}"
+msgstr "{0, plural, other {# 参照 — {skillTitle}}}"
 
 #. placeholder {0}: parts.refCount
 #: src/features/palette/view-rows.ts:55
@@ -82,7 +82,7 @@ msgid "{0} files"
 msgstr "{0} 件のファイル"
 
 #. placeholder {0}: String(groups.length)
-#: src/features/error-viewer-panel.ts:255
+#: src/features/error-viewer-panel.ts:260
 msgid "{0} groups — expand a row for the sanitized sample."
 msgstr "{0} グループ — 行を展開すると消毒済みのサンプルが表示されます。"
 
@@ -520,7 +520,7 @@ msgstr "昇順"
 msgid "Attach anyway"
 msgstr "それでも添付"
 
-#: src/devtools/panel.ts:561
+#: src/devtools/panel.ts:573
 #: src/features/clipper-panel.ts:296
 msgid "Attach blocked — secrets found and the scan mode blocks them."
 msgstr "添付をブロックしました — シークレットが検出され、スキャンモードがブロックします。"
@@ -549,7 +549,7 @@ msgstr "画像を添付"
 msgid "Attach redacted"
 msgstr "マスクして添付"
 
-#: src/devtools/panel.ts:560
+#: src/devtools/panel.ts:572
 msgid "Attach refused — no user gesture."
 msgstr "添付を拒否しました — ユーザー操作がありません。"
 
@@ -561,7 +561,7 @@ msgstr "テキストを添付"
 msgid "Attach the selected entry"
 msgstr "選択した項目を添付"
 
-#: src/devtools/panel.ts:471
+#: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
 msgid "Attach to composer"
 msgstr "コンポーザーに添付"
@@ -769,7 +769,7 @@ msgstr "予算"
 msgid "Budget warn threshold (%)"
 msgstr "予算警告しきい値（%）"
 
-#: src/features/error-viewer-panel.ts:171
+#: src/features/error-viewer-panel.ts:173
 msgid "Build report"
 msgstr "レポートを生成"
 
@@ -916,8 +916,8 @@ msgstr "キャッシュしたスレッドを削除"
 msgid "Clear everything"
 msgstr "すべて消去"
 
-#: src/features/error-viewer-panel.ts:181
-#: src/features/error-viewer-panel.ts:283
+#: src/features/error-viewer-panel.ts:183
+#: src/features/error-viewer-panel.ts:288
 msgid "Clear log"
 msgstr "ログを消去"
 
@@ -988,11 +988,11 @@ msgstr "クリップボードの画像を正規化できませんでした"
 msgid "Clipboard unavailable — copy from the card."
 msgstr "クリップボードを利用できません — カードからコピーしてください。"
 
-#: src/devtools/panel.ts:582
+#: src/devtools/panel.ts:592
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "クリップボードを利用できません — エディターからコピーしてください。"
 
-#: src/features/error-viewer-panel.ts:317
+#: src/features/error-viewer-panel.ts:322
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "クリップボードを利用できません — プレビューからコピーしてください。"
 
@@ -1079,7 +1079,7 @@ msgstr "ソースパネルを閉じる"
 msgid "Close text recognition"
 msgstr "テキスト認識を閉じる"
 
-#: src/features/error-viewer-panel.ts:148
+#: src/features/error-viewer-panel.ts:150
 msgid "Close the error log"
 msgstr "エラーログを閉じる"
 
@@ -1144,24 +1144,24 @@ msgstr "折りたたむ"
 msgid "Collapse outline"
 msgstr "アウトラインを折りたたむ"
 
-#: src/devtools/panel.ts:469
+#: src/devtools/panel.ts:473
 msgid "Collect"
 msgstr "収集"
 
-#: src/devtools/panel.ts:421
+#: src/devtools/panel.ts:425
 msgid "Collect console, network and performance entries from this tab, review, then attach."
 msgstr "このタブのコンソール・ネットワーク・パフォーマンスのエントリを収集し、確認してから添付します。"
 
-#: src/devtools/panel.ts:466
+#: src/devtools/panel.ts:470
 msgid "Collect to preview the report here."
 msgstr "収集するとレポートがここに表示されます。"
 
 #. placeholder {0}: String(collectedEntries)
-#: src/devtools/panel.ts:523
+#: src/devtools/panel.ts:536
 msgid "Collected {0} entries — review, then attach."
 msgstr "{0} 件のエントリを収集しました — 確認してから添付してください。"
 
-#: src/devtools/panel.ts:526
+#: src/devtools/panel.ts:538
 msgid "Collecting failed — the inspected page refused the collector."
 msgstr "収集に失敗しました — 検査中のページがコレクターを拒否しました。"
 
@@ -1258,7 +1258,7 @@ msgstr "接続済み: {0} — このウィンドウを閉じられます。"
 msgid "Connected: {name} (click to switch)"
 msgstr "接続済み: {name}（クリックで切り替え）"
 
-#: src/devtools/panel.ts:441
+#: src/devtools/panel.ts:445
 msgid "Console"
 msgstr "コンソール"
 
@@ -1339,7 +1339,7 @@ msgstr "未検証の構文のままコピーしました"
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "未検証の構文のままコピーしました（{errLine}行目）"
 
-#: src/devtools/panel.ts:473
+#: src/devtools/panel.ts:477
 #: src/features/clipper-panel.ts:207
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
@@ -1436,7 +1436,7 @@ msgstr "パスをコピー"
 msgid "Copy prompt"
 msgstr "プロンプトをコピー"
 
-#: src/features/error-viewer-panel.ts:174
+#: src/features/error-viewer-panel.ts:176
 msgid "Copy report"
 msgstr "レポートをコピー"
 
@@ -1463,7 +1463,7 @@ msgstr "現在の設定から作成"
 msgid "CSV copied"
 msgstr "CSV をコピーしました"
 
-#: src/devtools/panel.ts:410
+#: src/devtools/panel.ts:414
 msgid "Current tab"
 msgstr "現在のタブ"
 
@@ -1502,15 +1502,15 @@ msgstr "降順"
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
 msgstr "明確なトレードオフとデータフローを備えた実用的でスケーラブルなシステム設計を行います。"
 
-#: src/devtools/panel.ts:464
+#: src/devtools/panel.ts:468
 msgid "DevTools report — edit before attaching"
 msgstr "DevTools レポート — 添付前に編集"
 
-#: src/features/devtools-receiver.ts:43
+#: src/features/devtools-receiver.ts:46
 msgid "DevTools report attached to the composer."
 msgstr "DevTools レポートをコンポーザーに添付しました。"
 
-#: src/features/devtools-receiver.ts:44
+#: src/features/devtools-receiver.ts:47
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools レポートをコピーしました — このタブにコンポーザーがありません。"
 
@@ -1601,7 +1601,7 @@ msgstr "リペアデバッグバンドルをダウンロード（メタデータ
 #~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
 #~ msgstr "修復デバッグバンドルをダウンロード（メタデータ + 前後のHTML）"
 
-#: src/features/error-viewer-panel.ts:177
+#: src/features/error-viewer-panel.ts:179
 msgid "Download report"
 msgstr "レポートをダウンロード"
 
@@ -1684,20 +1684,20 @@ msgstr "空のフォルダか一致するファイルがありません。"
 msgid "Engine"
 msgstr "エンジン"
 
-#: src/features/error-viewer-panel.ts:139
-#: src/features/error-viewer-panel.ts:144
+#: src/features/error-viewer-panel.ts:141
+#: src/features/error-viewer-panel.ts:146
 msgid "Error log"
 msgstr "エラーログ"
 
-#: src/features/error-viewer-panel.ts:287
+#: src/features/error-viewer-panel.ts:292
 msgid "Error log cleared."
 msgstr "エラーログを消去しました。"
 
-#: src/devtools/panel.ts:442
+#: src/devtools/panel.ts:446
 msgid "Errors and warnings"
 msgstr "エラーと警告"
 
-#: src/features/error-viewer-panel.ts:154
+#: src/features/error-viewer-panel.ts:156
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "このデバイスで捕捉したエラー — 消毒済み（パスは伏せ字、内容フィールドは除外）、シグネチャでグループ化。あなた自身がレポートを書き出して送信しない限り、何もこのデバイスから出ていきません。"
 
@@ -1723,9 +1723,9 @@ msgstr "推定はデバイス内 M42 トークンカウンタに基づきます�
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "調整できる Vexel のすべての動作と、ワンクリックで戻せる既定値。"
 
-#: src/devtools/panel.ts:443
 #: src/devtools/panel.ts:447
 #: src/devtools/panel.ts:451
+#: src/devtools/panel.ts:455
 msgid "Everything"
 msgstr "すべて"
 
@@ -1821,7 +1821,7 @@ msgstr "抽出"
 msgid "failed"
 msgstr "失敗"
 
-#: src/devtools/panel.ts:446
+#: src/devtools/panel.ts:450
 msgid "Failed requests"
 msgstr "失敗したリクエスト"
 
@@ -2095,8 +2095,8 @@ msgstr "{0} 件のスレッドをインポートしました"
 msgid "Include"
 msgstr "含める"
 
-#: src/devtools/panel.ts:457
-#: src/devtools/panel.ts:458
+#: src/devtools/panel.ts:461
+#: src/devtools/panel.ts:462
 msgid "Include a bounded DOM snapshot"
 msgstr "上限付きの DOM スナップショットを含める"
 
@@ -2332,7 +2332,7 @@ msgstr "ローカルフォルダ接続済み"
 msgid "Local Folder Connected"
 msgstr "ローカルフォルダ接続済み"
 
-#: src/devtools/panel.ts:450
+#: src/devtools/panel.ts:454
 msgid "Long tasks"
 msgstr "長いタスク"
 
@@ -2443,7 +2443,7 @@ msgstr "移動: 矢印 | 選択: Space | 添付: Enter | パック: Shift+Enter"
 msgid "needs re-embed"
 msgstr "再埋め込みが必要"
 
-#: src/devtools/panel.ts:445
+#: src/devtools/panel.ts:449
 msgid "Network"
 msgstr "ネットワーク"
 
@@ -2533,7 +2533,7 @@ msgstr "まだターンがありません — スレッドが伸びると計器�
 msgid "No engine available yet"
 msgstr "利用可能なエンジンはまだありません"
 
-#: src/features/error-viewer-panel.ts:200
+#: src/features/error-viewer-panel.ts:202
 msgid "No errors captured."
 msgstr "捕捉されたエラーはありません。"
 
@@ -2683,7 +2683,7 @@ msgstr "ぼかし領域の外に読み取れるものはありません。"
 msgid "Nothing safe to archive — every path was refused"
 msgstr "アーカイブできる安全なものがありません — すべてのパスが拒否されました"
 
-#: src/devtools/panel.ts:556
+#: src/devtools/panel.ts:568
 msgid "Nothing to attach — collect first."
 msgstr "添付するものがありません — まず収集してください。"
 
@@ -2962,7 +2962,7 @@ msgstr "一時停止中"
 msgid "Per-turn cost"
 msgstr "ターンごとのコスト"
 
-#: src/devtools/panel.ts:449
+#: src/devtools/panel.ts:453
 msgid "Performance"
 msgstr "パフォーマンス"
 
@@ -3277,7 +3277,7 @@ msgstr "準備完了"
 msgid "Ready — {0} blocks"
 msgstr "準備完了 — {0} ブロック"
 
-#: src/features/error-viewer-panel.ts:279
+#: src/features/error-viewer-panel.ts:284
 msgid "Really clear?"
 msgstr "本当に消去しますか？"
 
@@ -3353,7 +3353,7 @@ msgstr "参照「{0}」を追加しました"
 #~ msgstr "参照「{relPath}」を追加しました"
 
 #: src/features/branch-panel.ts:157
-#: src/features/error-viewer-panel.ts:168
+#: src/features/error-viewer-panel.ts:170
 msgid "Refresh"
 msgstr "更新"
 
@@ -3444,27 +3444,27 @@ msgstr "修復済み"
 msgid "Report a bug"
 msgstr "バグを報告"
 
-#: src/devtools/panel.ts:571
+#: src/devtools/panel.ts:581
 msgid "Report attached to the composer."
 msgstr "レポートをコンポーザーに添付しました。"
 
-#: src/devtools/panel.ts:570
+#: src/devtools/panel.ts:581
 msgid "Report attached with redactions."
 msgstr "レポートをマスキング付きで添付しました。"
 
-#: src/features/error-viewer-panel.ts:316
+#: src/features/error-viewer-panel.ts:321
 msgid "Report copied — submit it yourself."
 msgstr "レポートをコピーしました — 自分で送信してください。"
 
-#: src/devtools/panel.ts:581
+#: src/devtools/panel.ts:591
 msgid "Report copied."
 msgstr "レポートをコピーしました。"
 
-#: src/features/error-viewer-panel.ts:321
+#: src/features/error-viewer-panel.ts:326
 msgid "Report downloaded — submit it yourself."
 msgstr "レポートをダウンロードしました — 自分で送信してください。"
 
-#: src/features/error-viewer-panel.ts:161
+#: src/features/error-viewer-panel.ts:163
 msgid "Report preview — review before submitting"
 msgstr "レポートのプレビュー — 送信前に確認"
 
@@ -3544,7 +3544,7 @@ msgstr "レビューに失敗しました"
 msgid "Review skill \"{0}\""
 msgstr "スキル「{0}」をレビュー"
 
-#: src/features/error-viewer-panel.ts:270
+#: src/features/error-viewer-panel.ts:275
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "レポートを確認してからコピーまたはダウンロード — 送信はあなた自身が行います。"
 
@@ -4184,7 +4184,7 @@ msgstr "ブラウザの組み込みモデルとバンドルされたローカル
 msgid "The clip is over the size cap — trim it first."
 msgstr "クリップがサイズ上限を超えています — まず切り詰めてください。"
 
-#: src/devtools/panel.ts:417
+#: src/devtools/panel.ts:421
 msgid "The DevTools capture is disabled in Vexel settings — re-enable it to attach reports."
 msgstr "DevTools 収集は Vexel の設定で無効です — レポートを添付するには再度有効にしてください。"
 
@@ -4196,23 +4196,23 @@ msgstr "下書きに明確な依頼がありません。何をさせたいかを
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "下書きに構成が欠けています。目標・制約・期待する出力を追加してください。"
 
-#: src/features/error-viewer-panel.ts:289
+#: src/features/error-viewer-panel.ts:294
 msgid "The error log refused the clear."
 msgstr "エラーログが消去を拒否しました。"
 
-#: src/features/error-viewer-panel.ts:258
+#: src/features/error-viewer-panel.ts:263
 msgid "The error log refused the read — is the extension context valid?"
 msgstr "エラーログが読み取りを拒否しました — 拡張機能のコンテキストは有効ですか？"
 
-#: src/features/error-viewer-panel.ts:254
+#: src/features/error-viewer-panel.ts:259
 msgid "The log is empty."
 msgstr "ログは空です。"
 
-#: src/devtools/panel.ts:575
+#: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "リレーが添付を拒否しました — このタブで Vexel は有効ですか？"
 
-#: src/devtools/panel.ts:558
+#: src/devtools/panel.ts:570
 msgid "The report is over the attach cap — trim the selection."
 msgstr "レポートが添付上限を超えています — 選択を絞ってください。"
 
@@ -4236,7 +4236,7 @@ msgstr "この内容はサイズ上限を超えています。ファイルとし
 msgid "This device cannot decode the screenshot — attach the image only."
 msgstr "このデバイスはスクリーンショットをデコードできません — 画像だけを添付してください。"
 
-#: src/devtools/panel.ts:419
+#: src/devtools/panel.ts:423
 msgid "This DevTools does not expose the inspected-window APIs Vexel collects through."
 msgstr "この DevTools は Vexel が収集に使う検査ウィンドウ API を公開していません。"
 
@@ -4558,7 +4558,7 @@ msgstr "Vexel — フォルダを接続"
 msgid "Vexel — Skills (/) & Files (@)"
 msgstr "Vexel — スキル (/) & ファイル (@)"
 
-#: src/devtools/panel.ts:409
+#: src/devtools/panel.ts:413
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools 収集"
 
