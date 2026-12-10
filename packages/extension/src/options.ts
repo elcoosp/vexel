@@ -17,6 +17,7 @@ import { loadBridgeAuth, signedBridgeHeaders } from './bridge/auth'
 import { mountDoctor } from './doctor/surface'
 import { openAiManagerPanel } from './features/ai-manager-panel'
 import { openEmbeddingsManagerPanel } from './features/embeddings-manager-panel'
+import { openCrashViewer } from './features/error-viewer-panel'
 
 /**
  * M4 (milestones/M4.md) — the extension options page.
@@ -875,6 +876,26 @@ document.addEventListener('DOMContentLoaded', () => {
     ?.replaceChildren(document.createTextNode(t`Manage embeddings`))
   document.querySelector('#embeddings-manage')?.addEventListener('click', () => {
     openEmbeddingsManagerPanel()
+  })
+
+  // M171 (milestones/M171.md): the crash viewer — the local error log's
+  // grouped, sanitized view over the errorLog.* routes; the share bundle
+  // is built locally and the user submits it manually.
+  document
+    .querySelector('#diagnostics-title')
+    ?.replaceChildren(document.createTextNode(t`Diagnostics`))
+  document
+    .querySelector('#diagnostics-sub')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically.`
+      )
+    )
+  document
+    .querySelector('#error-viewer')
+    ?.replaceChildren(document.createTextNode(t`Open the error log`))
+  document.querySelector('#error-viewer')?.addEventListener('click', () => {
+    openCrashViewer()
   })
 
   // M63: the profiles + per-site overrides section (localized like the rest).
