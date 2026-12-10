@@ -262,7 +262,7 @@ const HTML_CSS = [
   '.tok-type { color: #c18401; }',
   '.tok-decorator { color: #986801; }',
   '.tok-comment { color: #9aa0a6; font-style: italic; }',
-  'blockquote { margin: 0.5rem 0; padding: 0.25rem 0.9rem; border-left: 3px solid #e0e0e0; color: #5f6368; }',
+  'blockquote { margin: 0.5rem 0; padding: 0.25rem 0.9rem; border-inline-start: 3px solid #e0e0e0; color: #5f6368; }',
   // The M61 print stylesheet: the PDF path prints cleanly — no chrome.
   '@media print {',
   '  body { color: #000; font-size: 12px; }',
