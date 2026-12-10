@@ -80,3 +80,48 @@ describe('M11 — loader activation gate', () => {
     expect(resolveBootUrl()).toBe('chrome-extension://vexel-test/boot.js')
   })
 })
+
+// ---------------------------------------------------------------------------
+// M156/M157 (milestones/M156.md, M157.md) — the multi-site activation gate.
+//
+// The loader carries its OWN copy of the registry's host table (a classic
+// script cannot import — the documented duplication contract). These cases
+// pin `shouldBootForSite` against the SAME URL vocabulary the registry's
+// `detectAdapterFromUrl` answers, so gate/registry drift fails a test.
+// The AI-Mode cases are re-run through the new gate (the M11 verdict is
+// unchanged on every pre-M156 page), the gemini/chatgpt cases are the
+// M156/M157 additions, and non-adapter Google hosts stay dormant (the M11
+// acceptance criterion holds: a plain search page still injects nothing).
+// ---------------------------------------------------------------------------
+
+describe('M156/M157 — the multi-site activation gate', () => {
+  it('keeps every M11 verdict on Google search pages', async () => {
+    const { shouldBootForSite } = await loadLoader()
+    expect(shouldBootForSite(googleUrl(URL_PARTS.home))).toBe(false)
+    expect(shouldBootForSite(googleUrl(URL_PARTS.search + '?q=typescript+union'))).toBe(false)
+    expect(shouldBootForSite(googleUrl(URL_PARTS.search + '?q=x&udm=50'))).toBe(true)
+    expect(shouldBootForSite(googleUrl(URL_PARTS.search + '?q=x&atvm=1'))).toBe(true)
+  })
+
+  it('activates on gemini.google.com (any app path), exact host only', async () => {
+    const { shouldBootForSite } = await loadLoader()
+    expect(shouldBootForSite('https://gemini.google.com/app')).toBe(true)
+    expect(shouldBootForSite('https://gemini.google.com/u/1/app')).toBe(true)
+    expect(shouldBootForSite('https://business.gemini.example.com/app')).toBe(false)
+    expect(shouldBootForSite('https://example.com/')).toBe(false)
+  })
+
+  it('activates on chatgpt.com and the legacy chat.openai.com redirect host', async () => {
+    const { shouldBootForSite } = await loadLoader()
+    expect(shouldBootForSite('https://chatgpt.com/')).toBe(true)
+    expect(shouldBootForSite('https://chatgpt.com/c/abc123')).toBe(true)
+    expect(shouldBootForSite('https://chat.openai.com/')).toBe(true)
+  })
+
+  it('never throws on malformed input', async () => {
+    const { shouldBootForSite } = await loadLoader()
+    expect(shouldBootForSite('')).toBe(false)
+    expect(shouldBootForSite('not a url')).toBe(false)
+    expect(shouldBootForSite('chrome://extensions')).toBe(false)
+  })
+})
