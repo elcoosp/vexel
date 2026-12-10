@@ -40,7 +40,11 @@ import type {
   TurnState,
   TurnStateDecisionLog,
 } from '../types.ts'
-import { AI_MODE_ANCHORS as A } from './selectors.ts'
+// The factory resolves the EFFECTIVE anchor table (bundled + the M188
+// drift hot-patch) per creation; AI_MODE_ANCHORS itself is re-exported
+// below for the M8 fixture derivation, which always reads the bundled
+// source of truth.
+import { resolveAiModeAnchors, type AiModeAnchors } from './selectors.ts'
 
 export interface GoogleAiModeAdapterOptions {
   doc?: Document
@@ -48,6 +52,12 @@ export interface GoogleAiModeAdapterOptions {
   quiesceMs?: number
   /** M9 decision-log sink (the M5 logger in production; a spy in tests). */
   logger?: TurnStateDecisionLog
+  /**
+   * M188: explicit anchor overrides for this instance (the drill path in
+   * tests). Production hot-patching rides the module-level overrides the
+   * drift channel manager installs; absent overrides = bundled table.
+   */
+  anchorOverrides?: Readonly<Record<string, string>>
 }
 
 /**
@@ -77,6 +87,8 @@ function currentHref(): string {
 const CONFIDENCE_RANK: Record<AdapterConfidence, number> = { missing: 0, fallback: 1, primary: 2 }
 
 export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): SiteAdapter {
+  // M188: the effective anchor table — bundled + drift hot-patch.
+  const A: AiModeAnchors = resolveAiModeAnchors(opts?.anchorOverrides)
   const doc: Document | undefined =
     opts?.doc ?? (typeof document !== 'undefined' ? document : undefined)
   const tracker: StreamStateTracker | null = doc
