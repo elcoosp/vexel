@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <body>
+    <main class="chat-thread">
+      <article data-testid="conversation-turn-1">
+        <div data-message-author-role="user" data-message-id="m-1">
+          <div class="whitespace-pre-wrap">Name three sorting algorithms.</div>
+        </div>
+        <div data-message-author-role="assistant" data-message-id="m-2">
+          <div class="markdown">
+            <p>Quick sort, merge sort and heap sort.</p>
+          </div>
+        </div>
+        <div class="conversation-actions">
+          <button data-testid="copy-turn-action-button"></button>
+        </div>
+      </article>
+      <article data-testid="conversation-turn-2">
+        <div data-message-author-role="user" data-message-id="m-3">
+          <div class="whitespace-pre-wrap">Write a haiku about databases.</div>
+        </div>
+        <div data-message-author-role="assistant" data-message-id="m-4">
+          <div class="markdown">
+            <p>Rows drift like tides,</p>
+          </div>
+        </div>
+      </article>
+      <form>
+        <div
+          id="prompt-textarea"
+          contenteditable="true"
+          role="textbox"
+          aria-label="Ask anything"
+        ></div>
+        <button data-testid="stop-button"></button>
+        <button data-testid="send-button"></button>
+      </form>
+    </main>
+  </body>
+</html>
