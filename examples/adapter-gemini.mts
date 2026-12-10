@@ -62,10 +62,12 @@ const GEMINI_PAGE = `<!doctype html><html><body>
 const href = 'https://gemini.google.com/app'
 console.log('registry dispatch:', detectAdapterFromUrl(href), '/', detectGeminiFromUrl(href))
 const doc = parseHTML(GEMINI_PAGE).document
-const adapter = createAdapterForPage({ href, doc })
-console.log('constructed adapter:', adapter?.id)
+// M158/M159: await normalizes the lazy-chunk dispatch (sync adapters await free).
+const resolved = await createAdapterForPage({ href, doc })
+console.log('constructed adapter:', resolved?.id)
 
-if (!adapter) throw new Error('registry did not construct the gemini adapter')
+if (!resolved) throw new Error('registry did not construct the gemini adapter')
+const adapter = resolved
 
 // 2. Detection: URL rule first, structural probe second (fixtures carry
 //    no URL context, so the structural answer works everywhere).
