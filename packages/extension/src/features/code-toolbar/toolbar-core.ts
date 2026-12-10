@@ -67,7 +67,7 @@ const TOOLBAR_CSS = `
   display: none; overflow: hidden; flex: none;
   padding: 8px 6px 8px 0; text-align: right;
   background: var(--vx-surface-subtle, #f8f9fa);
-  border-left: 1px solid var(--vx-border, #dadce0);
+  border-inline-start: 1px solid var(--vx-border, #dadce0);
   color: var(--vx-on-surface-subtle, #80868b);
   font-family: var(--vx-font-mono, ui-monospace, monospace);
   font-size: 12px; line-height: 1.5;
