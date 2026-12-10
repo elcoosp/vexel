@@ -8,7 +8,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
-
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (восстановленный ход)"
@@ -21,116 +20,156 @@ msgstr "(только ответ)"
 msgid "(detached — text from the index)"
 msgstr "(отсоединено — текст из индекса)"
 
+#. placeholder {0}: fileItems(state).length
 #: src/features/palette/view.ts:315
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# элемент} few {# элемента} many {# элементов} other {# элемента}}"
 
+#. placeholder {0}: state.refs.length
 #: src/features/palette/view.ts:300
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# ссылка — {skillTitle}} few {# ссылки — {skillTitle}} many {# ссылок — {skillTitle}} other {# ссылки — {skillTitle}}}"
 
+#. placeholder {0}: parts.refCount
 #: src/features/palette/view-rows.ts:55
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, one {# ссылка} few {# ссылки} many {# ссылок} other {# ссылки}}"
 
+#. placeholder {0}: String(entry.attachments.length)
 #: src/features/prompt-history-panel.ts:419
 msgid "{0} attachments"
 msgstr "{0} вложений"
 
+#. placeholder {0}: ledger.totals.count
+#. placeholder {1}: ledger.totals.tokens
 #: src/features/attachment-panel.ts:357
 msgid "{0} attachments, {1} tokens"
 msgstr "{0} вложений, {1} токенов"
 
+#. placeholder {0}: String(bytes)
 #: src/features/ai-manager-panel.ts:92
 msgid "{0} B"
 msgstr "{0} Б"
 
+#. placeholder {0}: String(bytes)
 #: src/features/embeddings-manager-panel.ts:85
 msgid "{0} B of vectors"
 msgstr "{0} Б векторов"
 
+#. placeholder {0}: String(node.childCount)
 #: src/features/branch-panel.ts:314
 msgid "{0} branches"
 msgstr "{0} веток"
 
+#. placeholder {0}: String(res.value.duplicates)
 #: src/features/snippet-panel.ts:523
 msgid "{0} duplicate(s) flagged"
 msgstr "{0} дубликатов помечено"
 
+#. placeholder {0}: String(res.value.duplicates)
 #: src/features/thread-library-panel.ts:854
 msgid "{0} duplicate(s) skipped"
 msgstr "{0} дубликатов пропущено"
 
+#. placeholder {0}: degraded.length
 #: src/popup.ts:144
 msgid "{0} features degraded"
 msgstr "{0} функций понижено"
 
+#. placeholder {0}: files.length
 #: src/features/multi-file.ts:126
 msgid "{0} files"
 msgstr "{0} файлов"
 
+#. placeholder {0}: String(groups.length)
 #: src/features/error-viewer-panel.ts:260
 msgid "{0} groups — expand a row for the sanitized sample."
 msgstr "{0} групп — разверните строку для очищенного примера."
 
+#. placeholder {0}: parts.installs
 #: src/features/palette/view-rows.ts:57
 msgid "{0} installs"
 msgstr "{0} установок"
 
+#. placeholder {0}: String(Math.round(bytes / 1024))
 #: src/features/ai-manager-panel.ts:93
 msgid "{0} kB"
 msgstr "{0} кБ"
 
+#. placeholder {0}: String(Math.round(bytes / 1024))
 #: src/features/embeddings-manager-panel.ts:86
 msgid "{0} kB of vectors"
 msgstr "{0} кБ векторов"
 
+#. placeholder {0}: String((bytes / (1024 * 1024)).toFixed(1))
 #: src/features/ai-manager-panel.ts:94
 msgid "{0} MB"
 msgstr "{0} МБ"
 
+#. placeholder {0}: String((bytes / (1024 * 1024)).toFixed(1))
 #: src/features/embeddings-manager-panel.ts:87
 msgid "{0} MB of vectors"
 msgstr "{0} МБ векторов"
 
+#. placeholder {0}: ledger.totals.tokens
+#. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
 msgid "{0} of {1} tokens — near budget"
 msgstr "{0} из {1} токенов — близко к лимиту"
 
+#. placeholder {0}: ledger.totals.tokens
+#. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:274
 msgid "{0} of {1} tokens — over budget"
 msgstr "{0} из {1} токенов — превышен лимит"
 
+#. placeholder {0}: ledger.totals.tokens
+#. placeholder {1}: ledger.totals.tokenBudget
+#. placeholder {2}: formatBytes(ledger.totals.bytes)
 #: src/features/attachment-panel.ts:277
 msgid "{0} of {1} tokens · {2}"
 msgstr "{0} из {1} ходов · {2}"
 
+#. placeholder {0}: String(selected)
+#. placeholder {1}: String(allTurns.length)
 #: src/features/export-dialog.ts:233
 msgid "{0} of {1} turns selected"
 msgstr "{0} из {1} ходов выбрано"
 
+#. placeholder {0}: preview.scanCount
 #: src/features/palette/view.ts:287
 msgid "{0} possible secrets"
 msgstr "{0} возможных секретов"
 
+#. placeholder {0}: String(status.entries)
+#. placeholder {1}: status.model
 #: src/features/embeddings-manager-panel.ts:257
 msgid "{0} thread indexed · model {1}"
 msgstr "{0} тред проиндексирован · модель {1}"
 
+#. placeholder {0}: String(status.entries)
+#. placeholder {1}: status.model
 #: src/features/embeddings-manager-panel.ts:258
 msgid "{0} threads indexed · model {1}"
 msgstr "{0} тредов проиндексировано · модель {1}"
 
+#. placeholder {0}: String(titled)
+#. placeholder {1}: String(summarized)
+#. placeholder {2}: String(tagged)
 #: src/features/thread-library-panel.ts:908
 msgid "{0} titles · {1} summaries · {2} tag sets"
 msgstr "{0} заголовков · {1} резюме · {2} наборов тегов"
 
+#. placeholder {0}: String(hit.turnCount)
+#. placeholder {0}: String(node.turnCount)
+#. placeholder {0}: String(thread.turnCount)
 #: src/features/branch-panel.ts:313
 #: src/features/thread-library-panel.ts:607
 #: src/features/thread-library-panel.ts:750
 msgid "{0} turns"
 msgstr "{0} ходов"
 
+#. placeholder {0}: String(entry.versions.length)
 #: src/features/prompt-history-panel.ts:418
 msgid "{0} versions"
 msgstr "{0} версий"
@@ -207,18 +246,24 @@ msgstr "↑/↓ узлы · →/← вход/выход · Enter переход 
 msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ строки · n/p изменено · c различия кода · e копировать · Esc закрыть"
 
+#. placeholder {0}: String(pending)
 #: src/features/budget-panel.ts:327
 msgid "+{0} pending attachments"
 msgstr "+{0} ожидающих вложений"
 
+#. placeholder {0}: String(warning.tokens)
 #: src/features/budget-panel.ts:367
 msgid "~ {0} tokens"
 msgstr "~ {0} токенов"
 
+#. placeholder {0}: String(model.totalTokens)
+#. placeholder {1}: String(model.assumedContextTokens)
+#. placeholder {2}: String(pct)
 #: src/features/budget-panel.ts:326
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} токенов из {1} ({2}%)"
 
+#. placeholder {0}: preview.tokensEst
 #: src/features/palette/view.ts:289
 msgid "~{0} tok · {scan}"
 msgstr "~{0} ток · {scan}"
@@ -227,6 +272,7 @@ msgstr "~{0} ток · {scan}"
 msgid "~{tokens} tokens"
 msgstr "~{tokens} токенов"
 
+#. placeholder {0}: item.findingsCount
 #: src/features/attachment-panel.ts:321
 msgid "⚠ secrets: {0}"
 msgstr "⚠ секреты: {0}"
@@ -236,10 +282,12 @@ msgstr "⚠ секреты: {0}"
 msgid "✓ Done"
 msgstr "✓ Готово"
 
+#. placeholder {0}: skillNameById(skillId)
 #: src/features/palette/effects.ts:84
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Навык \"{0}\" удален!"
 
+#. placeholder {0}: model.name
 #: src/features/palette/review.ts:53
 msgid "✓ Skill \"{0}\" trusted and enabled"
 msgstr "✓ Навык \"{0}\" доверен и включен"
@@ -248,6 +296,8 @@ msgstr "✓ Навык \"{0}\" доверен и включен"
 msgid "A credential-shaped value is about to leave the machine."
 msgstr "Значение, похожее на учетные данные, покидает этот компьютер."
 
+#. placeholder {0}: String(pair.aIndex + 1)
+#. placeholder {1}: String(pair.bIndex + 1)
 #: src/features/compare-panel.ts:476
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
@@ -256,7 +306,12 @@ msgstr "A{0} vs B{1}"
 msgid "Accept"
 msgstr "Принять"
 
-#: src/options.ts:963
+#. placeholder {0}: String(d.activeRevision)
+#: src/adapters/drift-surface.ts:43
+msgid "active patch revision {0}"
+msgstr "ктивная ревизия исправления {0}"
+
+#: src/options.ts:980
 msgid "Active profile"
 msgstr "Активный профиль"
 
@@ -280,7 +335,7 @@ msgstr "Добавить тег к этому обсуждению"
 msgid "Add tag…"
 msgstr "Добавить тег…"
 
-#: src/options.ts:52
+#: src/options.ts:53
 msgid "Advanced"
 msgstr "Дополнительно"
 
@@ -322,7 +377,7 @@ msgstr "Все сайты"
 msgid "All systems normal"
 msgstr "Все системы в норме"
 
-#: src/options.ts:83
+#: src/options.ts:87
 msgid "Allow cloud speech engines"
 msgstr "Разрешить облачные движки распознавания речи"
 
@@ -350,6 +405,9 @@ msgstr "Аннотировать выбранную ветку…"
 msgid "Answer"
 msgstr "Ответ"
 
+#. placeholder {0}: String(candidate.ordinal + 1)
+#. placeholder {0}: String(ordinal + 1)
+#. placeholder {0}: String(turn.ordinal + 1)
 #: src/features/compare-panel.ts:102
 #: src/features/compare-panel.ts:352
 #: src/features/reading-panel.ts:312
@@ -361,6 +419,7 @@ msgstr "Ответ {0}"
 msgid "Answer to read"
 msgstr "Ответ для чтения"
 
+#. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
 msgstr "Применено {0} файлов"
@@ -375,6 +434,7 @@ msgstr "Применить"
 msgid "Apply all"
 msgstr "Применить все"
 
+#. placeholder {0}: plan.refusals.map((r) => r.relPath).join(', ')
 #: src/features/multi-file.ts:394
 msgid "Apply all blocked by policy: {0}"
 msgstr "Применение заблокировано политикой: {0}"
@@ -383,7 +443,7 @@ msgstr "Применение заблокировано политикой: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Применить все файлы ответа как одну атомарную группу"
 
-#: src/options.ts:795
+#: src/options.ts:799
 msgid "Apply import"
 msgstr "Применить импорт"
 
@@ -401,6 +461,7 @@ msgstr "Применить патч"
 msgid "Apply update"
 msgstr "Применить обновление"
 
+#. placeholder {0}: plan.writes.length
 #: src/features/multi-file.ts:401
 msgid "Applying {0} files…"
 msgstr "Применение {0} файлов…"
@@ -495,7 +556,7 @@ msgstr "Прикреплённый файл: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "Не удалось удалить вложение"
 
-#: src/options.ts:99
+#: src/options.ts:103
 msgid "Attachment manager panel"
 msgstr "Панель управления вложениями"
 
@@ -529,7 +590,7 @@ msgid "Attachments"
 msgstr "Вложения"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:244
+#: src/options.ts:248
 msgid "Auto"
 msgstr "Авто"
 
@@ -537,7 +598,7 @@ msgstr "Авто"
 msgid "Auto ({code})"
 msgstr "Авто ({code})"
 
-#: src/options.ts:76
+#: src/options.ts:78
 msgid "Auto-format repaired code"
 msgstr "Автоформатирование исправленного кода"
 
@@ -573,6 +634,8 @@ msgstr "Назад"
 msgid "Back to skills"
 msgstr "К навыкам"
 
+#. placeholder {0}: outcome.failed.relPath
+#. placeholder {1}: outcome.undone.length
 #: src/features/multi-file.ts:408
 msgid "Batch failed at {0} — rolled back {1} files"
 msgstr "Пакная обработка завершилась ошибкой на {0} — отменены изменения в {1} файлах"
@@ -601,11 +664,11 @@ msgstr "Точка ветвления"
 msgid "Branches"
 msgstr "Ветки"
 
-#: src/options.ts:51
+#: src/options.ts:52
 msgid "Bridge"
 msgstr "Мост"
 
-#: src/options.ts:749
+#: src/options.ts:753
 msgid "Bridge journal purged"
 msgstr "Журнал моста очищен"
 
@@ -635,7 +698,7 @@ msgstr "Мост связан"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Мост связан — включены подписанные запросы"
 
-#: src/options.ts:106
+#: src/options.ts:110
 msgid "Bridge pairing"
 msgstr "Связывание моста"
 
@@ -647,7 +710,7 @@ msgstr "Срок действия связывания моста истёк —
 msgid "Bridge running"
 msgstr "Мост запущен"
 
-#: src/options.ts:750
+#: src/options.ts:754
 msgid "Bridge unreachable — journal kept"
 msgstr "Мост недоступен — журнал сохранён"
 
@@ -675,7 +738,7 @@ msgstr "Браузер не поддерживается"
 msgid "Budget"
 msgstr "Бюджет"
 
-#: src/options.ts:73
+#: src/options.ts:75
 msgid "Budget warn threshold (%)"
 msgstr "Порог предупреждения по бюджету (%)"
 
@@ -707,19 +770,25 @@ msgstr "Встроен в пакет расширения — не требуе�
 msgid "Bundled local engine"
 msgstr "Встроенный локальный движок"
 
-#: src/options.ts:95
+#: src/adapters/drift-surface.ts:44
+msgid "bundled selectors (no patch applied)"
+msgstr "строенные селекторы (исправление не применено)"
+
+#: src/options.ts:99
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "Кэшировать ответы на этом устройстве"
 
-#: src/options.ts:96
+#: src/options.ts:100
 msgid "Cached answers expire after (days)"
 msgstr "Срок действия кэшированных ответов истекает через (дней)"
 
+#. placeholder {0}: snap.turnCount
 #: src/features/instant-preview.ts:304
 msgid "Cached last exchange ({0} turns)"
 msgstr "Кэширован последний обмен ({0} реплик)"
 
+#. placeholder {0}: snap.turnCount
 #: src/features/instant-preview.ts:334
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Кэширован последний обмен ({0} реплик) • Чтение"
@@ -732,8 +801,8 @@ msgstr "Кэширован последний обмен ({0} реплик) • 
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:794
-#: src/options.ts:825
+#: src/options.ts:798
+#: src/options.ts:829
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -753,8 +822,8 @@ msgstr "Захваченный скриншот"
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "Скопировано для переноса — вставьте в новом треде."
 
-#: src/options.ts:175
-#: src/options.ts:206
+#: src/options.ts:179
+#: src/options.ts:210
 msgid "Change"
 msgstr "Изменить"
 
@@ -764,6 +833,11 @@ msgstr "Изменить"
 msgid "changed"
 msgstr "изменен"
 
+#: src/adapters/drift-surface.ts:40
+msgid "Channel {state} (opt-in)"
+msgstr "анал {state} (по согласию)"
+
+#: src/adapters/drift-surface.ts:57
 #: src/features/skill-review.ts:299
 msgid "Check for updates"
 msgstr "Проверить обновления"
@@ -807,11 +881,11 @@ msgstr "Очистить"
 msgid "Clear all"
 msgstr "Очистить всё"
 
-#: src/options.ts:821
+#: src/options.ts:825
 msgid "Clear all Vexel data"
 msgstr "Очистить все данные Vexel"
 
-#: src/options.ts:824
+#: src/options.ts:828
 msgid "Clear all Vexel data?"
 msgstr "Очистить все данные Vexel?"
 
@@ -820,7 +894,7 @@ msgstr "Очистить все данные Vexel?"
 msgid "Clear cached threads"
 msgstr "Очистить кэшированные треды"
 
-#: src/options.ts:828
+#: src/options.ts:832
 msgid "Clear everything"
 msgstr "Очистить всё"
 
@@ -837,7 +911,8 @@ msgstr "Очистить поиск"
 msgid "Clear vectors"
 msgstr "Очистить векторы"
 
-#: src/options.ts:751
+#. placeholder {0}: report.localKeysRemoved
+#: src/options.ts:755
 msgid "Cleared {0} storage entries"
 msgstr "Очищено записей в хранилище: {0}"
 
@@ -1024,6 +1099,7 @@ msgstr "Действия с блоками кода"
 msgid "Code blocks"
 msgstr "Блоки кода"
 
+#. placeholder {0}: String(index + 1)
 #: src/features/compare-panel.ts:468
 msgid "Code diff {0}"
 msgstr "Сравнение кода {0}"
@@ -1033,11 +1109,11 @@ msgid "Code only"
 msgstr "Только код"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:88
+#: src/options.ts:92
 msgid "Code reading"
 msgstr "Чтение кода"
 
-#: src/options.ts:75
+#: src/options.ts:77
 msgid "Code repair"
 msgstr "Восстановление кода"
 
@@ -1062,6 +1138,7 @@ msgstr "Собрать записи консоли, сети и производ
 msgid "Collect to preview the report here."
 msgstr "Собрать для просмотра отчёта здесь."
 
+#. placeholder {0}: String(collectedEntries)
 #: src/devtools/panel.ts:536
 msgid "Collected {0} entries — review, then attach."
 msgstr "Собрано {0} записей — просмотрите и прикрепите."
@@ -1075,7 +1152,7 @@ msgstr "Сбор не удался — проверяемая страница �
 msgid "Command"
 msgstr "Команда"
 
-#: src/options.ts:100
+#: src/options.ts:104
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "Палитра команд"
@@ -1129,6 +1206,9 @@ msgstr "Подключить папку проекта"
 msgid "Connect a Project Folder"
 msgstr "Подключить папку проекта"
 
+#. placeholder {0}: h.name
+#. placeholder {0}: handle.name
+#. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:208
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:376
@@ -1139,6 +1219,7 @@ msgstr "Подключенная папка: {0}"
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Подключенная папка: {localFolderRoot}"
 
+#. placeholder {0}: result.name ?? ''
 #: src/fs-host/main.ts:312
 msgid "Connected: {0} — you can close this window."
 msgstr "Подключено: {0} — вы можете закрыть это окно."
@@ -1151,7 +1232,7 @@ msgstr "Подключено: {name} (нажмите для переключен
 msgid "Console"
 msgstr "Консоль"
 
-#: src/options.ts:44
+#: src/options.ts:45
 msgid "Context"
 msgstr "Контекст"
 
@@ -1164,7 +1245,7 @@ msgstr "Бюджет контекста"
 msgid "Context budget opened"
 msgstr "Бюджет контекста открыт"
 
-#: src/options.ts:72
+#: src/options.ts:74
 msgid "Context token budget"
 msgstr "Бюджет токенов контекста"
 
@@ -1211,6 +1292,7 @@ msgstr "Скопировано {kb} КБ — большой объём данн�
 msgid "Copied ✓"
 msgstr "Скопировано ✓"
 
+#. placeholder {0}: record.engine
 #: src/features/code-repair.ts:1401
 msgid "Copied repaired & formatted code ({0})"
 msgstr "Скопирован исправленный и отформатированный код ({0})"
@@ -1343,7 +1425,7 @@ msgstr "Копировать с путём"
 msgid "Could not load skill content"
 msgstr "Не удалось загрузить содержимое навыка"
 
-#: src/options.ts:969
+#: src/options.ts:986
 msgid "Create from current settings"
 msgstr "Создать из текущих настроек"
 
@@ -1355,7 +1437,7 @@ msgstr "CSV скопирован"
 msgid "Current tab"
 msgstr "Текущая вкладка"
 
-#: src/options.ts:107
+#: src/options.ts:111
 msgid "Debug logging"
 msgstr "Отладка"
 
@@ -1370,7 +1452,7 @@ msgstr "Голос по умолчанию"
 msgid "Delete"
 msgstr "Удалить"
 
-#: src/options.ts:972
+#: src/options.ts:989
 msgid "Delete active profile"
 msgstr "Удалить активный профиль"
 
@@ -1402,7 +1484,7 @@ msgstr "Отчет DevTools прикреплен к композеру."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "Отчет DevTools скопирован — композер на этой вкладке не найден."
 
-#: src/options.ts:888
+#: src/options.ts:892
 msgid "Diagnostics"
 msgstr "Диагностика"
 
@@ -1428,11 +1510,11 @@ msgstr "Диктовка в режиме ожидания"
 msgid "Dictation is off — enable it in settings first."
 msgstr "Диктовка выключена — сначала включите ее в настройках."
 
-#: src/options.ts:81
+#: src/options.ts:83
 msgid "Dictation language"
 msgstr "Язык диктовки"
 
-#: src/options.ts:80
+#: src/options.ts:82
 msgid "Dictation mode"
 msgstr "Режим диктовки"
 
@@ -1456,10 +1538,12 @@ msgstr "Транскрипция диктовки"
 msgid "Diff"
 msgstr "Diff"
 
+#. placeholder {0}: file.relPath
 #: src/features/multi-file.ts:265
 msgid "Diff preview: {0}"
 msgstr "Предпросмотр diff: {0}"
 
+#. placeholder {0}: String(status.engine.dim)
 #: src/features/embeddings-manager-panel.ts:226
 msgid "Dimension {0} · hashed word and character features"
 msgstr "Размерность {0} · хэшированные слова и признаки символов"
@@ -1468,7 +1552,7 @@ msgstr "Размерность {0} · хэшированные слова и п�
 msgid "Dismiss"
 msgstr "Доктор"
 
-#: src/options.ts:848
+#: src/options.ts:852
 msgid "Doctor"
 msgstr "Скачать"
 
@@ -1524,6 +1608,7 @@ msgstr "Перетащите файлы, папки или изображени�
 msgid "Drop files, folders or images to attach"
 msgstr "Перетащите файлы, папки или изображения для прикрепления"
 
+#. placeholder {0}: rejected.length
 #: src/features/intake-drop.ts:492
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "План загрузки: {acceptedCount} прикреплено, {0} пропущено · {tokens} из {budget} токенов"
@@ -1532,6 +1617,7 @@ msgstr "План загрузки: {acceptedCount} прикреплено, {0} �
 msgid "Duplicate snippet — already stored"
 msgstr "Дубликат фрагмента — уже сохранен"
 
+#. placeholder {0}: String(existingId)
 #: src/features/snippet-panel.ts:270
 msgid "Duplicate snippet — already stored ({0})"
 msgstr "Дубликат фрагмента — уже сохранен ({0})"
@@ -1590,7 +1676,7 @@ msgstr "Ошибки и предупреждения"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Ошибки, зафиксированные на этом устройстве — очищены (пути удалены, поля контента удалены), сгруппированы по сигнатуре. Ничего не покидает устройство, если вы не экспортируете и не отправите отчет самостоятельно."
 
-#: src/options.ts:893
+#: src/options.ts:897
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Ошибки, зафиксированные на этом устройстве, сгруппированы и очищены. Отчеты создаются локально, и вы отправляете их самостоятельно — ничего не отправляется автоматически."
 
@@ -1602,7 +1688,7 @@ msgstr "оценка, не измерялось"
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "Оценки основаны на встроенном счетчике токенов M42 на устройстве (+/-20% калибровка p95). Ничего не покидает устройство."
 
-#: src/options.ts:778
+#: src/options.ts:782
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Все параметры Vexel, которые можно настроить, с одним кликом для возврата к настройкам по умолчанию."
 
@@ -1622,6 +1708,7 @@ msgstr "расширение — все или ничего."
 msgid "Export"
 msgstr "Экспорт"
 
+#. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/export-dialog.ts:333
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
@@ -1653,13 +1740,14 @@ msgstr "Экспорт в Markdown"
 msgid "Export PNG"
 msgstr "Экспорт в PNG"
 
+#. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/export-dialog.ts:356
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
 msgstr "Экспорт с удалением: {0}"
 
-#: src/options.ts:789
+#: src/options.ts:793
 msgid "Export settings"
 msgstr "Настройки экспорта"
 
@@ -1678,10 +1766,12 @@ msgstr "Экспорт ветки"
 msgid "Export…"
 msgstr "Экспорт…"
 
+#. placeholder {0}: String(doc.turns.length)
 #: src/features/export-panel.ts:413
 msgid "Exported {0} turns"
 msgstr "Экспортировано {0} поворотов"
 
+#. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/export-dialog.ts:362
 msgid "Exported with possible secrets: {0}"
 msgstr "Экспортировано с возможными секретами: {0}"
@@ -1724,7 +1814,7 @@ msgstr "Избранное"
 msgid "Favorites apply to a branch leaf."
 msgstr "Избранное применяется к конечной ветке."
 
-#: src/options.ts:50
+#: src/options.ts:51
 #: src/popup.ts:346
 msgid "Features"
 msgstr "Функции"
@@ -1755,6 +1845,7 @@ msgstr "Файл существует — просмотрите diff, зате�
 msgid "Files"
 msgstr "Файлы"
 
+#. placeholder {0}: model.files.length
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "Файлы ({0})"
@@ -1784,7 +1875,7 @@ msgstr "Фильтр этой папки или поиск файлов..."
 msgid "Finished reading"
 msgstr "Чтение завершено"
 
-#: src/options.ts:104
+#: src/options.ts:108
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "Первый запуск"
@@ -1805,6 +1896,9 @@ msgstr "Исправление отменено"
 msgid "Folder"
 msgstr "Папка"
 
+#. placeholder {0}: bundle.included.length
+#. placeholder {1}: plan.skipped.length
+#. placeholder {2}: bundle.totalTokens
 #: src/features/intake-drop.ts:591
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Контекст папки из {folderName}: {0} файлов, {1} пропущено · {2} токенов"
@@ -1851,7 +1945,7 @@ msgstr "Создан fork нового запроса."
 msgid "Format"
 msgstr "Формат"
 
-#: src/options.ts:41
+#: src/options.ts:42
 msgid "General"
 msgstr "Общие"
 
@@ -1922,6 +2016,7 @@ msgstr "Ошибка вложения изображения — композе�
 msgid "Image attached from clipboard"
 msgstr "Изображение вставлено из буфера обмена"
 
+#. placeholder {0}: file.name
 #: src/features/intake-drop.ts:449
 msgid "Image attached: {0}"
 msgstr "Вложено изображение: {0}"
@@ -1946,15 +2041,17 @@ msgstr "Импорт отклонён"
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "Импорт отклонён — неизвестный или повреждённый пакет"
 
-#: src/options.ts:786
-#: src/options.ts:793
+#: src/options.ts:790
+#: src/options.ts:797
 msgid "Import settings"
 msgstr "Импорт настроек"
 
+#. placeholder {0}: String(res.value.added)
 #: src/features/snippet-panel.ts:521
 msgid "Imported {0} snippet(s)"
 msgstr "Импортировано {0} фрагментов(а)"
 
+#. placeholder {0}: String(res.value.added)
 #: src/features/thread-library-panel.ts:852
 msgid "Imported {0} thread(s)"
 msgstr "Импортировано {0} тем(ы)"
@@ -1984,7 +2081,7 @@ msgstr "Включить блоки кода"
 msgid "Inject staged + unstaged repository changes"
 msgstr "Внедрить изменения в репозитории (стейдж + анстейдж)"
 
-#: src/options.ts:42
+#: src/options.ts:43
 msgid "Input"
 msgstr "Ввод"
 
@@ -2013,7 +2110,7 @@ msgstr "ошибка установки"
 msgid "Install failed: {errMsg}"
 msgstr "Ошибка установки: {errMsg}"
 
-#: src/options.ts:103
+#: src/options.ts:107
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Кеш мгновенного предпросмотра"
@@ -2022,7 +2119,7 @@ msgstr "Кеш мгновенного предпросмотра"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Интерактивный тур приветствия & настройка локальной папки"
 
-#: src/options.ts:578
+#: src/options.ts:582
 msgid "Invalid JSON — nothing applied"
 msgstr "Неверный JSON — ничего не применено"
 
@@ -2085,7 +2182,7 @@ msgstr "Сохранить текущий файл"
 msgid "Keyboard shortcuts"
 msgstr "Сочетания клавиш"
 
-#: src/options.ts:56
+#: src/options.ts:58
 msgid "Language"
 msgstr "Язык"
 
@@ -2097,13 +2194,23 @@ msgstr "Большой фрагмент вставлен как текст в р
 msgid "Large paste restored partially as text"
 msgstr "Большой фрагмент частично восстановлен как текст"
 
-#: src/options.ts:58
+#: src/options.ts:60
 msgid "Large paste threshold"
 msgstr "Порог для больших фрагментов"
+
+#. placeholder {0}: verdict.reason
+#: src/adapters/drift-surface.ts:47
+msgid "last check: {0}"
+msgstr "оследняя проверка: {0}"
 
 #: src/popup.ts:260
 msgid "Last prompt"
 msgstr "Последний промпт"
+
+#. placeholder {0}: verdict.reason
+#: src/adapters/drift-surface.ts:47
+msgid "last verdict: {0}"
+msgstr "оследний вердикт: {0}"
 
 #: src/popup.ts:226
 msgid "Legacy token paired — pair again to upgrade"
@@ -2125,10 +2232,13 @@ msgstr "Библиотека очищена — всё удалено"
 msgid "Library thread vectors"
 msgstr "Векторы тредов библиотеки"
 
+#. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
 msgstr "Похоже на схему — распознаны метки: {0}"
 
+#. placeholder {0}: finding.line
+#. placeholder {1}: finding.col
 #: src/features/secrets-dialog.ts:119
 msgid "line {0}:{1}"
 msgstr "строка {0}:{1}"
@@ -2170,7 +2280,7 @@ msgstr "Локальный мост подключен"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr "Локальные эмбеддинги — опциональная функция; включите их в настройках ниже"
 
-#: src/options.ts:82
+#: src/options.ts:84
 msgid "Local engines only"
 msgstr "Только локальные движки"
 
@@ -2190,11 +2300,11 @@ msgstr "Длительные задачи"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Длинный тред — модель может опустить ранние детали"
 
-#: src/options.ts:870
+#: src/options.ts:874
 msgid "Manage AI models"
 msgstr "Управление ИИ-моделями"
 
-#: src/options.ts:878
+#: src/options.ts:882
 msgid "Manage embeddings"
 msgstr "Управление эмбеддингами"
 
@@ -2239,6 +2349,7 @@ msgstr "Доступ к микрофону отклонён — разрешит
 msgid "Missing context"
 msgstr "Отсутствует контекст"
 
+#. placeholder {0}: String(res.missing.join(', '))
 #: src/features/snippet-panel.ts:376
 msgid "Missing variables: {0}"
 msgstr "Отсутствуют переменные: {0}"
@@ -2251,10 +2362,12 @@ msgstr "Модель готова"
 msgid "Models and engines"
 msgstr "Модели и движки"
 
+#. placeholder {0}: item.name
 #: src/features/attachment-panel.ts:347
 msgid "Move {0} down"
 msgstr "Переместить {0} вниз"
 
+#. placeholder {0}: item.name
 #: src/features/attachment-panel.ts:345
 msgid "Move {0} up"
 msgstr "Переместить {0} вверх"
@@ -2271,7 +2384,7 @@ msgstr "Переместить выделение вверх"
 msgid "Multi-file answer"
 msgstr "Многофайловый ответ"
 
-#: src/options.ts:524
+#: src/options.ts:528
 msgid "Name the profile first"
 msgstr "Сначала назовите профиль"
 
@@ -2307,10 +2420,11 @@ msgstr "новая папка"
 msgid "New folder on save"
 msgstr "Новая папка при сохранении"
 
-#: src/options.ts:966
+#: src/options.ts:983
 msgid "New profile name"
 msgstr "Новое имя профиля"
 
+#. placeholder {0}: String(snippet.title)
 #: src/features/snippet-panel.ts:416
 msgid "New tag for {0}"
 msgstr "Новый тег для {0}"
@@ -2323,7 +2437,12 @@ msgstr "Новый поток с переносом"
 msgid "Next block"
 msgstr "Следующий блок"
 
-#: src/options.ts:67
+#. placeholder {0}: delayLabel(d.nextCheckInMs)
+#: src/adapters/drift-surface.ts:49
+msgid "next check: {0}"
+msgstr "ледующая проверка: {0}"
+
+#: src/options.ts:69
 msgid "Next code block"
 msgstr "Следующий кодовый блок"
 
@@ -2331,7 +2450,7 @@ msgstr "Следующий кодовый блок"
 msgid "Next error"
 msgstr "Следующая ошибка"
 
-#: src/options.ts:65
+#: src/options.ts:67
 msgid "Next prompt"
 msgstr "Следующий запрос"
 
@@ -2339,7 +2458,7 @@ msgstr "Следующий запрос"
 msgid "No answers yet — ask something first."
 msgstr "Пока нет ответов — сначала задайте вопрос."
 
-#: src/options.ts:596
+#: src/options.ts:600
 msgid "No changes"
 msgstr "Нет изменений"
 
@@ -2439,11 +2558,11 @@ msgstr "Уведомлений пока нет"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Нет структуры — в этом ответе нет заголовков, списков или кода."
 
-#: src/options.ts:439
+#: src/options.ts:443
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Переопределений для сайтов пока нет — прикрепите профиль к сайту ниже."
 
-#: src/options.ts:393
+#: src/options.ts:397
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "Нет профиля"
@@ -2564,7 +2683,7 @@ msgstr "Нечего суммировать — в этом ответе нет 
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Пока нечего суммировать — ветка пуста."
 
-#: src/options.ts:69
+#: src/options.ts:71
 msgid "Notification history"
 msgstr "История уведомлений"
 
@@ -2573,15 +2692,20 @@ msgstr "История уведомлений"
 msgid "Notifications"
 msgstr "Уведомления"
 
+#: src/adapters/drift-surface.ts:39
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "выкл."
+
+#: src/adapters/drift-surface.ts:39
+msgid "on"
+msgstr "ключён"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
 msgstr "На странице (не во время печати)"
 
-#: src/options.ts:860
+#: src/options.ts:864
 msgid "On-device AI"
 msgstr "ИИ на устройстве"
 
@@ -2589,7 +2713,7 @@ msgstr "ИИ на устройстве"
 msgid "on-device model"
 msgstr "модель на устройстве"
 
-#: src/options.ts:89
+#: src/options.ts:93
 msgid "On-device voices only"
 msgstr "Только голоса на устройстве"
 
@@ -2602,6 +2726,7 @@ msgstr "Доступны только облачные движки распоз
 msgid "only in A"
 msgstr "только в A"
 
+#. placeholder {0}: String(pair.aIndex + 1)
 #: src/features/compare-panel.ts:478
 msgid "only in A{0}"
 msgstr "только в A{0}"
@@ -2611,6 +2736,7 @@ msgstr "только в A{0}"
 msgid "only in B"
 msgstr "только в B"
 
+#. placeholder {0}: String((pair.bIndex ?? 0) + 1)
 #: src/features/compare-panel.ts:479
 msgid "only in B{0}"
 msgstr "только в B{0}"
@@ -2639,7 +2765,7 @@ msgstr "Откройте менеджер вложений, чтобы удал�
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
 msgstr "Откройте шпаргалку один раз, чтобы завершить шаг — все действия не будут мешать, пока они не понадобятся."
 
-#: src/options.ts:898
+#: src/options.ts:902
 msgid "Open the error log"
 msgstr "Открыть журнал ошибок"
 
@@ -2672,11 +2798,12 @@ msgstr "Оптимизация медленных SQL-запросов, сост
 msgid "Outline"
 msgstr "Структура"
 
+#. placeholder {0}: String(outline.entries.length)
 #: src/features/reading-panel.ts:495
 msgid "Outline truncated at {0} entries."
 msgstr "Структура усечена после {0} записей."
 
-#: src/options.ts:513
+#: src/options.ts:517
 msgid "Override saved"
 msgstr "Переопределение сохранено"
 
@@ -2744,7 +2871,7 @@ msgstr "Не удалось вставить — скопируйте занов
 msgid "Paste inline"
 msgstr "Вставить встроенным"
 
-#: src/options.ts:98
+#: src/options.ts:102
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "Перехват вставки"
@@ -2763,6 +2890,10 @@ msgstr "Вставлено встроенным — вложение удале�
 msgid "Patch failed: {relPath}"
 msgstr "Патч не применён: {relPath}"
 
+#: src/options.ts:86
+msgid "Patch feed URL"
+msgstr "RL канала исправлений"
+
 #: src/features/apply-patch.ts:50
 msgid "Patch hunks"
 msgstr "Фрагменты патча"
@@ -2771,6 +2902,7 @@ msgstr "Фрагменты патча"
 msgid "Patch hunks ready for review"
 msgstr "Фрагменты патча готовы к проверке"
 
+#. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "Патч применён к {0}"
@@ -2784,7 +2916,7 @@ msgstr "Путь скопирован"
 msgid "Pause"
 msgstr "Пауза"
 
-#: src/options.ts:87
+#: src/options.ts:91
 msgid "Pause between blocks (ms)"
 msgstr "Пауза между блоками (мс)"
 
@@ -2834,7 +2966,7 @@ msgstr "Выбрать папку"
 msgid "Pin"
 msgstr "Закрепить"
 
-#: src/options.ts:979
+#: src/options.ts:996
 msgid "Pin override"
 msgstr "Перекрыть закрепление"
 
@@ -2843,7 +2975,7 @@ msgstr "Перекрыть закрепление"
 msgid "Pinned"
 msgstr "Закреплён"
 
-#: src/options.ts:311
+#: src/options.ts:315
 msgid "Pinned by policy"
 msgstr "Закреплён по политике"
 
@@ -2863,20 +2995,22 @@ msgstr "Политика запрещает"
 msgid "Possible secrets detected"
 msgstr "Обнаружены возможные секреты"
 
+#. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:574
 #: src/features/palette/outbound-guard.ts:61
 msgid "Possible secrets detected: {0}"
 msgstr "Обнаружены возможные секреты: {0}"
 
+#. placeholder {0}: findingsSummary(findings)
 #: src/features/paste-chip.ts:222
 msgid "Possible secrets: {0}"
 msgstr "Возможные секреты: {0}"
 
-#: src/options.ts:90
+#: src/options.ts:94
 msgid "Preferred voice"
 msgstr "Предпочитаемый голос"
 
-#: src/options.ts:183
+#: src/options.ts:187
 msgid "Press keys…"
 msgstr "Нажмите клавиши…"
 
@@ -2892,7 +3026,7 @@ msgstr "Предпросмотр выбранного файла"
 msgid "Previous block"
 msgstr "Предыдущий блок"
 
-#: src/options.ts:68
+#: src/options.ts:70
 msgid "Previous code block"
 msgstr "Предыдущий блок кода"
 
@@ -2900,32 +3034,32 @@ msgstr "Предыдущий блок кода"
 msgid "Previous error"
 msgstr "Предыдущая ошибка"
 
-#: src/options.ts:66
+#: src/options.ts:68
 msgid "Previous prompt"
 msgstr "Предыдущий запрос"
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Privacy"
 msgstr "Конфиденциальность"
 
-#: src/options.ts:978
+#: src/options.ts:995
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Профиль"
 
-#: src/options.ts:475
+#: src/options.ts:479
 msgid "Profile applied"
 msgstr "Профиль применён"
 
-#: src/options.ts:533
+#: src/options.ts:537
 msgid "Profile created from current settings"
 msgstr "Профиль создан из текущих настроек"
 
-#: src/options.ts:495
+#: src/options.ts:499
 msgid "Profile deleted"
 msgstr "Профиль удалён"
 
-#: src/options.ts:953
+#: src/options.ts:970
 msgid "Profiles & per-site settings"
 msgstr "Профили и настройки для сайтов"
 
@@ -2995,10 +3129,14 @@ msgstr "На карантине — выберите для проверки"
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "На карантине — этот навык нельзя вставлять в запросы, пока вы его не проверите."
 
+#. placeholder {0}: String(warning.range.lo)
+#. placeholder {1}: String(warning.range.hi)
 #: src/features/budget-panel.ts:369
 msgid "range {0}–{1}"
 msgstr "диапазон {0}–{1}"
 
+#. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
+#. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
 #: src/features/budget-panel.ts:341
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "диапазон {0}–{1} токенов (предполагаемое окно)"
@@ -3016,6 +3154,9 @@ msgstr "Повторное встраивание приостановлено"
 msgid "Re-embed refused"
 msgstr "Повторное встраивание отклонено"
 
+#. placeholder {0}: String(value.done)
+#. placeholder {1}: String(value.total)
+#. placeholder {2}: String(percent)
 #: src/features/embeddings-manager-panel.ts:310
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Повторное встраивание {0} из {1} ({2}%)"
@@ -3030,12 +3171,12 @@ msgstr "Читать"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:48
-#: src/options.ts:92
+#: src/options.ts:49
+#: src/options.ts:96
 msgid "Read aloud"
 msgstr "Читать вслух"
 
-#: src/options.ts:91
+#: src/options.ts:95
 msgid "Read aloud card"
 msgstr "Карточка чтения вслух"
 
@@ -3071,6 +3212,8 @@ msgstr "Режим чтения"
 msgid "Reading actions"
 msgstr "Действия чтения"
 
+#. placeholder {0}: String(at + 1)
+#. placeholder {1}: String(script.length)
 #: src/features/read-aloud-panel.ts:352
 msgid "Reading block {0} of {1}"
 msgstr "Чтение блока {0} из {1}"
@@ -3096,6 +3239,7 @@ msgstr "Режим чтения включен"
 msgid "ready"
 msgstr "готово"
 
+#. placeholder {0}: String(script.length)
 #: src/features/read-aloud-panel.ts:353
 msgid "Ready — {0} blocks"
 msgstr "Готово — {0} блоков"
@@ -3112,7 +3256,7 @@ msgstr "Собрано и проверено с помощью {engineLabel} ({d
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Собрано из разделенных блоков (проверка синтакса недоступна)"
 
-#: src/options.ts:105
+#: src/options.ts:109
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "Кэш недавних файлов"
@@ -3165,6 +3309,8 @@ msgstr "Зачеркнуть секреты"
 msgid "Redact this finding"
 msgstr "Зачеркнуть этот результат"
 
+#. placeholder {0}: label.relPath
+#. placeholder {0}: ref.relPath
 #: src/features/palette/effects.ts:65
 #: src/features/palette/effects.ts:224
 msgid "Reference \"{0}\" added"
@@ -3183,6 +3329,12 @@ msgstr "Отклонить"
 msgid "Reject & remove"
 msgstr "Отклонить и удалить"
 
+#. placeholder {0}: res.reason
+#. placeholder {1}: res.detail
+#: src/adapters/drift-surface.ts:62
+msgid "Rejected: {0} — {1}"
+msgstr "тклонено: {0} — {1}"
+
 #: src/features/voice-dictation-panel.ts:362
 msgid "Release to stop"
 msgstr "Отпустите для остановки"
@@ -3193,14 +3345,16 @@ msgstr "Переназначьте сочетания клавиш на стра
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:428
+#: src/options.ts:432
 msgid "Remove"
 msgstr "Удалить"
 
+#. placeholder {0}: item.name
 #: src/features/attachment-panel.ts:349
 msgid "Remove {0}"
 msgstr "Удалить {0}"
 
+#. placeholder {0}: chip.label
 #: src/features/palette/chips-view.ts:70
 msgid "Remove {0} from attached context"
 msgstr "Удалить {0} из прикрепленного контекста"
@@ -3222,7 +3376,8 @@ msgstr "Удалить большие вложения"
 msgid "Remove record"
 msgstr "Удалить запись"
 
-#: src/options.ts:429
+#. placeholder {0}: override.pattern
+#: src/options.ts:433
 msgid "Remove the override for {0}"
 msgstr "Удалить переопределение для {0}"
 
@@ -3239,11 +3394,11 @@ msgstr "Удаляется..."
 msgid "Rename"
 msgstr "Переименовать"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "Repair"
 msgstr "Ремонт"
 
-#: src/options.ts:77
+#: src/options.ts:79
 msgid "Repair scan interval (ms)"
 msgstr "Интервал сканирования для ремонта (мс)"
 
@@ -3284,19 +3439,20 @@ msgstr "Предпросмотр отчёта — проверьте перед 
 msgid "Requesting microphone…"
 msgstr "Запрос доступа к микрофону…"
 
-#: src/options.ts:319
+#: src/options.ts:323
 msgid "Reset"
 msgstr "Сброс"
 
-#: src/options.ts:320
+#. placeholder {0}: fieldLabel(field)
+#: src/options.ts:324
 msgid "Reset {0} to its default"
 msgstr "Сбросить {0} по умолчанию"
 
-#: src/options.ts:790
+#: src/options.ts:794
 msgid "Reset all"
 msgstr "Сбросить всё"
 
-#: src/options.ts:142
+#: src/options.ts:146
 msgid "Reset undone"
 msgstr "Сброс отменён"
 
@@ -3304,11 +3460,11 @@ msgstr "Сброс отменён"
 msgid "Reset view"
 msgstr "Сбросить вид"
 
-#: src/options.ts:71
+#: src/options.ts:73
 msgid "Respect ignore rules"
 msgstr "Учитывать правила игнорирования"
 
-#: src/options.ts:132
+#: src/options.ts:136
 msgid "Restore the settings from before the reset"
 msgstr "Восстановить настройки из состояния до сброса"
 
@@ -3350,6 +3506,7 @@ msgstr "Проверьте и примените этот патч по част
 msgid "Review failed"
 msgstr "Проверка не удалась"
 
+#. placeholder {0}: model.name
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "Проверить навык «{0}»"
@@ -3366,6 +3523,7 @@ msgstr "проверьте правила сканирования перед о
 msgid "Revoke"
 msgstr "Отозвать"
 
+#. placeholder {0}: grant.host
 #: src/adapters/site-access-surface.ts:126
 msgid "Revoke access for {0}"
 msgstr "Отозвать доступ для {0}"
@@ -3411,15 +3569,29 @@ msgstr "Переписка отклонена"
 msgid "Rewrite rejected — your draft is unchanged."
 msgstr "Переписка отклонена — ваш черновик не изменён"
 
+#: src/adapters/drift-surface.ts:71
+msgid "Roll back"
+msgstr "ткатить"
+
+#. placeholder {0}: res.detail
+#: src/adapters/drift-surface.ts:76
+msgid "Rollback refused: {0}"
+msgstr "ткат отклонён: {0}"
+
+#. placeholder {0}: res.detail
+#: src/adapters/drift-surface.ts:76
+msgid "Rolled back — {0}"
+msgstr "ткачено — {0}"
+
 #: src/features/structured-panel.ts:481
 msgid "rows match"
 msgstr "строк совпадает"
 
-#: src/options.ts:856
+#: src/options.ts:860
 msgid "Run checks"
 msgstr "Запустить проверку"
 
-#: src/options.ts:853
+#: src/options.ts:857
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Запустить проверку соединения и хранилища — каждая найденная проблема содержит решение"
 
@@ -3447,11 +3619,13 @@ msgstr "Сохранить"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Сохранить блок кода в локальный файл через Vexel Bridge"
 
-#: src/options.ts:101
+#: src/options.ts:105
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "Сохранить код в файл"
 
+#. placeholder {0}: bridgeData.message ?? ''
+#. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
 #: src/features/code-save.ts:612
 #: src/features/code-save.ts:745
@@ -3464,7 +3638,7 @@ msgstr "Сохранение запрещено политикой рабоче�
 msgid "Save snippet"
 msgstr "Сохранить фрагмент"
 
-#: src/options.ts:958
+#: src/options.ts:975
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Сохранить текущие настройки как именованный профиль, переключать профили и закреплять один для сайта"
 
@@ -3477,7 +3651,7 @@ msgstr "Сохранить блоки кода из этого диалога"
 msgid "Save to file"
 msgstr "Сохранить в файл"
 
-#: src/options.ts:280
+#: src/options.ts:284
 msgid "Saved"
 msgstr "Сохранено"
 
@@ -3506,6 +3680,7 @@ msgstr "Сохранение..."
 msgid "Screenshot"
 msgstr "Снимок экрана"
 
+#. placeholder {0}: String(elapsed)
 #: src/features/intake-drop.ts:910
 msgid "Screenshot attached ({0} ms)"
 msgstr "Снимок экрана прикреплён ({0} мс)"
@@ -3527,7 +3702,7 @@ msgstr "Обрезка снимка экрана не удалась на это
 msgid "Screenshot text recognition"
 msgstr "Распознавание текста на снимке"
 
-#: src/options.ts:64
+#: src/options.ts:66
 msgid "Scroll to last prompt"
 msgstr "Прокрутить к последнему запросу"
 
@@ -3555,7 +3730,7 @@ msgstr "Поиск запросов"
 msgid "Search prompts…"
 msgstr "Поиск запросов…"
 
-#: src/options.ts:783
+#: src/options.ts:787
 msgid "Search settings"
 msgstr "Поиск настроек"
 
@@ -3579,6 +3754,7 @@ msgstr "Поиск тредов…"
 msgid "Searching skills.sh..."
 msgstr "Поиск skills.sh..."
 
+#. placeholder {0}: String(findings.length)
 #: src/features/clipper-panel.ts:269
 msgid "Secret findings attached ({0})"
 msgstr "Найденные секреты прикреплены ({0})"
@@ -3611,6 +3787,11 @@ msgstr "Выбрать все"
 msgid "Select none"
 msgstr "Снять выделение"
 
+#: src/options.ts:54
+#: src/options.ts:910
+msgid "Selector hot-patches"
+msgstr "ыстрые исправления селекторов"
+
 #: src/features/prompt-lint-card.ts:370
 msgid "Send allowed for this draft"
 msgstr "Отправка разрешена для этого черновика"
@@ -3619,6 +3800,7 @@ msgstr "Отправка разрешена для этого черновика
 msgid "Send anyway"
 msgstr "Отправить в любом случае"
 
+#. placeholder {0}: findingsSummary(decision.findings)
 #: src/features/file-upload.ts:554
 #: src/features/file-upload.ts:655
 #: src/features/palette/outbound-guard.ts:54
@@ -3629,23 +3811,23 @@ msgstr "Отправка заблокирована — возможные се�
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Старший код-ревью с фокусом на ошибки, крайние случаи безопасности, условия гонки и поддерживаемость."
 
-#: src/options.ts:642
+#: src/options.ts:646
 msgid "Settings exported"
 msgstr "Настройки экспортированы"
 
-#: src/options.ts:629
+#: src/options.ts:633
 msgid "Settings imported"
 msgstr "Настройки импортированы"
 
-#: src/options.ts:806
+#: src/options.ts:810
 msgid "Settings reset — defaults restored"
 msgstr "Настройки сброшены — восстановлены значения по умолчанию"
 
-#: src/options.ts:70
+#: src/options.ts:72
 msgid "Shortcut cheat sheet"
 msgstr "Шпаргалка по горячим клавишам"
 
-#: src/options.ts:43
+#: src/options.ts:44
 msgid "Shortcuts"
 msgstr "Горячие клавиши"
 
@@ -3680,19 +3862,27 @@ msgstr "Сторона Б"
 msgid "Side B answer"
 msgstr "Ответ стороны Б"
 
+#: src/options.ts:85
+msgid "Signed selector hot-patches"
+msgstr "одписанные исправления селекторов"
+
+#: src/options.ts:915
+msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
+msgstr "одписанные обновления селекторов (только данные) на случай дрейфа сайта — по умолчанию выключены, проверяются по закреплённому ключу; встроенные селекторы работают всегда."
+
 #: src/features/builtin-skills.ts:63
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Упростить сложные функции, удалить мёртвый код и улучшить безопасность типов без изменения поведения."
 
-#: src/options.ts:975
+#: src/options.ts:992
 msgid "Site (host or *.suffix)"
 msgstr "Сайт (хост или *.суффикс)"
 
-#: src/options.ts:910
+#: src/options.ts:927
 msgid "Site access"
 msgstr "Доступ к сайту"
 
-#: src/options.ts:934
+#: src/options.ts:951
 msgid "Site capability matrix"
 msgstr "Матрица возможностей сайта"
 
@@ -3700,11 +3890,14 @@ msgstr "Матрица возможностей сайта"
 msgid "Site origin to enable"
 msgstr "Происхождение сайта для включения"
 
+#. placeholder {0}: label.name
+#. placeholder {0}: skillNameById(effect.skillId)
 #: src/features/palette/effects.ts:64
 #: src/features/palette/effects.ts:187
 msgid "Skill \"{0}\" added"
 msgstr "Навык \"{0}\" добавлен"
 
+#. placeholder {0}: model.name
 #: src/features/palette/review.ts:54
 msgid "Skill \"{0}\" rejected and moved to trash"
 msgstr "Навык \"{0}\" отклонён и перемещён в корзину"
@@ -3754,6 +3947,8 @@ msgstr "Пропустить код"
 msgid "Skip turn navigation"
 msgstr "Пропустить навигацию по шагам"
 
+#. placeholder {0}: zip.refused.length
+#. placeholder {1}: zip.refused .map((r) => r.relPath) .join(', ')
 #: src/features/multi-file.ts:465
 msgid "Skipped {0} unsafe path(s): {1}"
 msgstr "Пропущено {0} небезопасных путей: {1}"
@@ -3762,7 +3957,7 @@ msgstr "Пропущено {0} небезопасных путей: {1}"
 msgid "Smart paste attachment"
 msgstr "Умное вставление вложения"
 
-#: src/options.ts:60
+#: src/options.ts:62
 msgid "Smart paste confidence (%)"
 msgstr "Уверенность в умном вставлении (%)"
 
@@ -3842,7 +4037,7 @@ msgid "Sources copied as Markdown."
 msgstr "Источники скопированы как Markdown."
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:86
+#: src/options.ts:90
 msgid "Speech rate"
 msgstr "Скорость речи"
 
@@ -3883,7 +4078,7 @@ msgstr "Стоп"
 msgid "Storage quota tight"
 msgstr "Квота хранения на исходе"
 
-#: src/options.ts:669
+#: src/options.ts:673
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Хранилище недоступно — ничего не очищено"
 
@@ -3891,6 +4086,8 @@ msgstr "Хранилище недоступно — ничего не очище
 msgid "Storage usage healthy"
 msgstr "Использование хранилища в норме"
 
+#. placeholder {0}: String(mb(usage.usage))
+#. placeholder {1}: String(mb(usage.quota))
 #: src/features/ai-manager-panel.ts:358
 msgid "Storage used {0} MB of {1} MB"
 msgstr "Использовано {0} МБ из {1} МБ"
@@ -3987,9 +4184,13 @@ msgstr "Дерево ветвей требует библиотеку поток
 msgid "The browser refused the request — nothing was changed."
 msgstr "Браузер отклонил запрос — ничего не изменено."
 
-#: src/options.ts:865
+#: src/options.ts:869
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Встроенные браузерные модели и связанный локальный движок — всё работает на этом устройстве."
+
+#: src/adapters/drift-surface.ts:65
+msgid "The channel check failed — bundled selectors stay active."
+msgstr "роверка канала не удалась — встроенные селекторы остаются активными."
 
 #: src/features/clipper-panel.ts:292
 msgid "The clip is over the size cap — trim it first."
@@ -4006,6 +4207,10 @@ msgstr "В черновике нет явного запроса — укажи�
 #: src/features/prompt-lint-card.ts:180
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "В черновике отсутствует структура — цель, ограничения или ожидаемый результат."
+
+#: src/adapters/drift-surface.ts:52
+msgid "The drift channel status is unavailable in this context."
+msgstr "остояние канала исправлений недоступно в этом контексте."
 
 #: src/features/error-viewer-panel.ts:294
 msgid "The error log refused the clear."
@@ -4027,11 +4232,15 @@ msgstr "Релей отклонил прикрепление — включён 
 msgid "The report is over the attach cap — trim the selection."
 msgstr "Отчёт превышает лимит прикрепления — обрежьте выделение."
 
+#: src/adapters/drift-surface.ts:78
+msgid "The rollback failed — the applied patch stays recorded."
+msgstr "ткат не удался — применённое исправление остаётся в записи."
+
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "Речевой движок не сработал (сеть)."
 
-#: src/options.ts:57
+#: src/options.ts:59
 msgid "Theme"
 msgstr "Тема"
 
@@ -4071,7 +4280,7 @@ msgstr "Эта страница похожа на портал здравоох�
 msgid "This page looks like an email inbox."
 msgstr "Эта страница похожа на почтовый ящик."
 
-#: src/options.ts:833
+#: src/options.ts:837
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Это навсегда удалит все записи хранилища Vexel, зашифрованный кэш ответов и его ключ, учётные данные подключённой папки, кэшированные файлы и ключ связывания моста на этом устройстве. Настройки вернутся к значениям по умолчанию. Это действие необратимо."
 
@@ -4087,7 +4296,7 @@ msgstr "Этот поток"
 msgid "Thread captured"
 msgstr "Поток захвачен"
 
-#: src/options.ts:102
+#: src/options.ts:106
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "Экспорт потока & ОГл"
@@ -4148,7 +4357,7 @@ msgstr "СДЕЛАТЬ"
 msgid "Toggle multi-select on the selected rows"
 msgstr "Переключить множественный выбор для выделенных строк"
 
-#: src/options.ts:74
+#: src/options.ts:76
 msgid "Token calibration (%)"
 msgstr "Калибровка токенов (%)"
 
@@ -4164,11 +4373,11 @@ msgstr "Транскрипт вставлен"
 msgid "Tree truncated to fit the render budget"
 msgstr "Дерево обрезано для соответствия бюджету рендеринга"
 
-#: src/options.ts:61
+#: src/options.ts:63
 msgid "Trigger characters"
 msgstr "Триггерные символы"
 
-#: src/options.ts:62
+#: src/options.ts:64
 msgid "Trigger mode"
 msgstr "Режим триггера"
 
@@ -4184,10 +4393,13 @@ msgstr "Доверено — проверено вами на этом устр�
 msgid "Try it in the sandbox below — the step completes when you invoke a real built-in skill."
 msgstr "Попробуйте в песочнице ниже — шаг завершится при вызове реального встроенного навыка."
 
+#. placeholder {0}: String(turn.ordinal + 1)
 #: src/features/export-dialog.ts:217
 msgid "Turn {0}"
 msgstr "Включить {0}"
 
+#. placeholder {0}: String(turn.ordinal + 1)
+#. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
 #: src/features/budget-panel.ts:396
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "Ход {0}: ~ {1} токенов"
@@ -4197,7 +4409,7 @@ msgstr "Ход {0}: ~ {1} токенов"
 msgid "Turns"
 msgstr "Ходы"
 
-#: src/options.ts:94
+#: src/options.ts:98
 msgid "Turns to keep rendered"
 msgstr "Сохраняемые ходы"
 
@@ -4221,6 +4433,7 @@ msgstr "Сначала введите аннотацию."
 msgid "Unable to pack folder"
 msgstr "Не удалось упаковать папку"
 
+#. placeholder {0}: effect.entry.relPath
 #: src/features/palette/effects.ts:247
 msgid "Unable to read {0}"
 msgstr "Не удалось прочитать {0}"
@@ -4257,7 +4470,7 @@ msgstr "Отмена не удалась для некоторых файлов"
 msgid "Undo fix"
 msgstr "Отменить исправление"
 
-#: src/options.ts:131
+#: src/options.ts:135
 msgid "Undo reset"
 msgstr "Сброс отмены"
 
@@ -4274,6 +4487,8 @@ msgstr "Убрано из избранного"
 msgid "Uninstall skill"
 msgstr "Удалить скилл"
 
+#. placeholder {0}: String(unique.a.length)
+#. placeholder {1}: String(unique.b.length)
 #: src/features/compare-panel.ts:532
 msgid "unique: {0} in A, {1} in B"
 msgstr "уникально: {0} в A, {1} в B"
@@ -4298,6 +4513,11 @@ msgstr "Безымянный тред"
 msgid "up to date"
 msgstr "актуально"
 
+#. placeholder {0}: res.reason
+#: src/adapters/drift-surface.ts:62
+msgid "Update applied: {0}"
+msgstr "бновление применено: {0}"
+
 #: src/features/skill-review.ts:263
 #: src/features/skill-review.ts:312
 msgid "Update diff (pinned → latest)"
@@ -4307,10 +4527,12 @@ msgstr "Обновить diff (закреплённый → последний)"
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Обновите браузер до последней версии и повторите проверку"
 
+#. placeholder {0}: String(entry.useCount)
 #: src/features/prompt-history-panel.ts:417
 msgid "used {0} times"
 msgstr "использовано {0} раз"
 
+#. placeholder {0}: String(name)
 #: src/features/snippet-panel.ts:361
 msgid "Value for {0}"
 msgstr "Значение для {0}"
@@ -4335,6 +4557,7 @@ msgstr "Векторы очищены"
 msgid "Vectors up to date"
 msgstr "Векторы актуальны"
 
+#. placeholder {0}: String(value.done)
 #: src/features/embeddings-manager-panel.ts:313
 msgid "Vectors up to date ({0} threads)."
 msgstr "Векторы актуальны ({0} тредов)."
@@ -4359,11 +4582,11 @@ msgstr "Захват Vexel DevTools"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel считывает файлы, которые вы прикрепляете, и записывает файлы, которые вы сохраняете — только внутри папки, которую вы выбираете здесь. Папка запоминается расширением, а не веб-страницей."
 
-#: src/options.ts:773
+#: src/options.ts:777
 msgid "Vexel settings"
 msgstr "Настройки Vexel"
 
-#: src/options.ts:915
+#: src/options.ts:932
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel не активен на источниках, которым вы не предоставили доступ — включение сайта требует явного запроса разрешения для каждого источника и может быть отозвано в любое время."
 
@@ -4371,11 +4594,11 @@ msgstr "Vexel не активен на источниках, которым вы
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel был обновлён — перезагрузите страницу, чтобы его включить."
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Virtualization"
 msgstr "Виртуализация"
 
-#: src/options.ts:93
+#: src/options.ts:97
 msgid "Virtualize long threads"
 msgstr "Виртуализировать длинные треды"
 
@@ -4385,9 +4608,9 @@ msgstr "Голос"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:47
-#: src/options.ts:79
-#: src/options.ts:84
+#: src/options.ts:48
+#: src/options.ts:81
+#: src/options.ts:88
 msgid "Voice dictation"
 msgstr "Голосовой ввод"
 
@@ -4395,10 +4618,12 @@ msgstr "Голосовой ввод"
 msgid "Voice dictation is off — enable it in settings first."
 msgstr "Голосовой ввод выключен — сначала включите его в настройках."
 
+#. placeholder {0}: model.warnings.length
 #: src/features/skill-review.ts:206
 msgid "Warnings ({0}, {criticals} critical)"
 msgstr "Предупреждения ({0}, {criticals} критичных)"
 
+#. placeholder {0}: model.warnings.length
 #: src/features/skill-review.ts:207
 msgid "Warnings ({0})"
 msgstr "Предупреждения ({0})"
@@ -4413,7 +4638,7 @@ msgstr "Веб-клиппер"
 msgid "Welcome to Vexel"
 msgstr "Добро пожаловать в Vexel"
 
-#: src/options.ts:939
+#: src/options.ts:956
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Что разрешено для каждого поддерживаемого сайта, основано на зарегистрированных адаптерах."
 
@@ -4441,10 +4666,12 @@ msgstr "Ваш черновик композера пуст — сначала �
 msgid "Zero-Server Mode Ready"
 msgstr "Режим \"Ноль серверов\" готов"
 
+#. placeholder {0}: zip.entries.length
 #: src/features/multi-file.ts:480
 msgid "Zip downloaded ({0} files)"
 msgstr "Zip загружен ({0} файлов)"
 
+#. placeholder {0}: findingsSummary(findings)
 #: src/features/multi-file.ts:454
 msgid "Zip may contain secrets: {0}"
 msgstr "Zip может содержать секреты: {0}"
