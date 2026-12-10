@@ -195,8 +195,10 @@ describe('M157 — the registry dispatches chatgpt.com to the chatgpt adapter', 
     expect(detectAdapterFromUrl('https://example.com/chat')).toBe(null)
   })
 
-  it('constructs the right adapter per host', () => {
-    const chatgpt = createAdapterForPage({
+  it('constructs the right adapter per host', async () => {
+    // M158/M159: the lazy-chunk adapters make the dispatch answer
+    // `SiteAdapter | Promise<SiteAdapter>`; await normalizes both.
+    const chatgpt = await createAdapterForPage({
       href: 'https://chatgpt.com/c/abc123',
       doc: fixtureDoc('chatgpt-basic-2-turn.html'),
     })
