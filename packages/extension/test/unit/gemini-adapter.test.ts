@@ -174,19 +174,21 @@ describe('M156 — the adapter registry dispatches gemini.google.com to the gemi
     expect(detectAdapterFromUrl('https://example.com/chat')).toBe(null)
   })
 
-  it('constructs the right adapter per host', () => {
-    const gemini = createAdapterForPage({
+  it('constructs the right adapter per host', async () => {
+    // M158/M159: the lazy-chunk adapters make the dispatch answer
+    // `SiteAdapter | Promise<SiteAdapter>`; await normalizes both.
+    const gemini = await createAdapterForPage({
       href: 'https://gemini.google.com/app',
       doc: fixtureDoc('gemini-basic-2-turn.html'),
     })
     expect(gemini?.id).toBe('gemini')
     gemini?.dispose()
-    const aiMode = createAdapterForPage({
+    const aiMode = await createAdapterForPage({
       href: 'https://www.google.com/search?udm=50&q=pack',
       doc: fixtureDoc('gemini-basic-2-turn.html'),
     })
     expect(aiMode?.id).toBe('google-ai-mode')
     aiMode?.dispose()
-    expect(createAdapterForPage({ href: 'https://example.com', doc: undefined })).toBe(null)
+    expect(await createAdapterForPage({ href: 'https://example.com', doc: undefined })).toBe(null)
   })
 })
