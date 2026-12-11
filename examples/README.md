@@ -278,3 +278,10 @@ node examples/protocol-rpc.mts
 - `mobile-responsive.mts` — M154: the responsive + touch engine without a device — the viewport tiers (the 360 px floor lands compact, a wide touch device keeps the 44 px density), the touch audit over the designed desktop sizes (passing at the 24 px pointer floor, flagged under the 44 px touch floor the `max(<design>, var(--vx-touch-min))` CSS form lifts), the rail edge-swipe and palette long-press decision tables (vertical drags stay scrolls, desktop pointers stay inert), and the keyboard inset with its clamp, jitter hysteresis and the visualViewport gate.
 - `safari-port.mts` — M152: the Safari port without a Mac — the one-source derivation for the fourth store target (the `browser_specific_settings.safari` block with the MDN-pinned 16.4 floor, the service worker passing through verbatim), the documented limitations the Safari column carries (no File System Access pickers, no chrome.offscreen, host permissions via the toolbar access popover, native messaging routed to the containing app's SafariWebExtensionHandler) with every gap line pinned against docs/parity.md, the macOS/iOS probe profile shapes into the Doctor platform.compat input, and the App Store facts the checklist verifies.
 - `chromium-family.mts` — M153: the chromium-family install channels without a store account — the five-browser vocabulary (Edge, Brave, Arc, Opera, Vivaldi) over the two shipped artifacts, the fail-closed channel build (unknown artifact, dropped browser and unknown browser all refused), the install table docs/chromium-family.md pins line-wise, and the QA posture that keeps the manual matrix and the store submissions maintainer-executed.
+
+- `companion-daemon.mts` — M66: the companion runtime end to end without a
+  browser — the daemon booted over a real per-OS socket with the
+  single-instance lock, the M65 handshake with capability negotiation, the
+  M17 write pipeline (allow → needs-confirm → confirm → undo), the M18
+  outbound secret-scan warn attach, stable error codes over the wire, and
+  the clean stop that releases the lock.
