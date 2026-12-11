@@ -53,6 +53,7 @@
 | [0060](0060-support-tooling.md) | Support tooling: the repro bundle format and the triage seam (M193) | Accepted |
 | [0061](0061-community-governance.md) | Community governance: the RFC lifecycle as data, the ladder as a decision table (M192) | Accepted |
 | [0062](0062-maintenance-plan.md) | The maintenance plan: relative support windows, a real-only deprecation registry, and a tested rotation (M196) | Accepted |
+| [0063](0063-firefox-parity.md) | Firefox parity: one-source manifest derivation and a code-enforced gap matrix (M151) | Accepted |
 
 ## How to add an ADR
 
