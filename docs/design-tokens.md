@@ -182,3 +182,14 @@ The six inventoried animation presets (`packages/ui/src/motion.ts`); tween durat
 | `exit` | tween | 150 ms | `cubic-bezier(0.4, 0, 1, 1)` | surface dismissal (overlay, drawer close) |
 | `slide` | spring | 271 ms | `stiffness 500, damping 36, mass 0.75` | positional moves (rail pill, row highlight) |
 | `shake` | tween | 240 ms | `cubic-bezier(0, 0, 0.58, 1)` | invalid-input horizontal shake |
+
+## Layout & touch (M154)
+
+The viewport engine (`packages/ui/src/apply.ts`, decisions in `packages/ui/src/responsive.ts`) publishes `data-vexel-tier` (compact ≤ 600px, regular ≤ 1024px, wide), `data-vexel-density` (touch on coarse pointers) and `--vx-keyboard-inset` on `documentElement` — custom properties inherit across shadow boundaries, so one attribute set re-lays every surface. The interactive primitives raise their hit areas with `max(<design>, var(--vx-touch-min))`: desktop keeps the designed size, touch density enforces the 44 px floor (the touch audit — `auditTouchTargets` — pins it).
+
+| Token | Value |
+|---|---|
+| `--vx-touch-min` | `0px` (pointer) / `44px` under `[data-vexel-density='touch']` |
+| `--vx-touch-target-min` | `44px` |
+| `--vx-viewport-compact-max` | `600px` |
+| `--vx-viewport-regular-max` | `1024px` |
