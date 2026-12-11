@@ -84,7 +84,7 @@ async function startStack(
 
 function connect(
   socketPath: string,
-  caps: CompanionCapability[] = ['fs.read', 'fs.write', 'exec', 'git', 'index']
+  caps: CompanionCapability[] = ['fs.read', 'fs.write', 'exec', 'git', 'index', 'workspace']
 ) {
   const socket = net.createConnection(socketPath)
   const transport: CompanionTransport = socketTransport(socket)
@@ -117,11 +117,23 @@ describe('M66 daemon over a real socket', () => {
     const ready = await first.ready
     expect(ready.ok).toBe(true)
 
-    const created = await first.request('fs.write', {
+    // M70: the daemon mounts a trust ledger, so the first write rides the
+    // trust gate — an untrusted workspace answers E_TRUST; trust the
+    // fixture workspace and retry.
+    let created = await first.request('fs.write', {
       ws: 'ws-test',
       relPath: 'src/daemon-made.ts',
       content: 'export const viaDaemon = true\n',
     })
+    if (!created.ok) {
+      const trust = await first.request('workspace.trust', { ws: 'ws-test', decision: 'trust' })
+      expect(trust.ok).toBe(true)
+      created = await first.request('fs.write', {
+        ws: 'ws-test',
+        relPath: 'src/daemon-made.ts',
+        content: 'export const viaDaemon = true\n',
+      })
+    }
     expect(created.ok).toBe(true)
 
     const read = await first.request('fs.read', { ws: 'ws-test', path: 'src/daemon-made.ts' })
@@ -286,6 +298,10 @@ describe('M66 parity against the live HTTP bridge (same engine calls)', () => {
 
     // fs.write (create) — same shape; paths and journal ids differ per
     // transport (each write creates its own file + journal entry).
+    // M70: the companion mounts a trust ledger — trust the workspace first
+    // (the HTTP bridge has no trust gate; only the companion write is gated).
+    const trustRes = await compCall('workspace.trust', { ws: 'ws-test', decision: 'trust' })
+    expect(trustRes['ok']).toBe(true)
     const httpWrite = await httpCall(
       'POST',
       '/v1/fs/write',
