@@ -230,7 +230,7 @@ msgstr "{name}: unknown file type — attach text, code or images"
 msgid "{pct}% match"
 msgstr "{pct}% match"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} issues found — every one has a fix"
 
@@ -357,11 +357,11 @@ msgstr "AI models"
 msgid "All"
 msgstr "All"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "All checks passed"
 msgstr "All checks passed"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "All features healthy"
 msgstr "All features healthy"
 
@@ -668,7 +668,7 @@ msgstr "gałąź"
 msgid "Branch point"
 msgstr "Punkt gałęzi"
 
-#: src/features/thread-rail.ts:311
+#: src/features/thread-rail.ts:313
 msgid "Branches"
 msgstr "Gałęzie"
 
@@ -680,11 +680,11 @@ msgstr "Most"
 msgid "Bridge journal purged"
 msgstr "Dziennik mostu wyczyszczony"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 msgid "Bridge not paired"
 msgstr "Most nie sparowany"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge not reachable"
 msgstr "Most nieosiągalny"
 
@@ -692,11 +692,11 @@ msgstr "Most nieosiągalny"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Most opcjonalny — sparuj go później z wyskakującego okna"
 
-#: src/doctor/surface.ts:135
+#: src/doctor/surface.ts:138
 msgid "Bridge outdated"
 msgstr "Most nieaktualny"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -714,7 +714,7 @@ msgstr "Parowanie mostu"
 msgid "Bridge pairing expired — pair again"
 msgstr "Parowanie mostu wygasło — sparuj ponownie"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge running"
 msgstr "Most działa"
 
@@ -734,15 +734,15 @@ msgstr "Bridge version: {bridgeRoot}"
 msgid "Browse"
 msgstr "Browse"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser supported"
 msgstr "Browser supported"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser unsupported"
 msgstr "Browser unsupported"
 
-#: src/features/thread-rail.ts:320
+#: src/features/thread-rail.ts:322
 msgid "Budget"
 msgstr "Budget"
 
@@ -1137,8 +1137,8 @@ msgstr "Naprawa kodu"
 msgid "Collapse"
 msgstr "Zwiń"
 
-#: src/features/thread-rail.ts:345
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:347
+#: src/features/thread-rail.ts:733
 msgid "Collapse outline"
 msgstr "Zwiń konspekt"
 
@@ -1177,7 +1177,15 @@ msgstr "Paleta poleceń"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Polecenia są tylko do wyświetlania — Vexel nigdy ich nie wykonuje."
 
-#: src/features/thread-rail.ts:302
+#: src/doctor/surface.ts:154
+msgid "Companion not registered"
+msgstr "Companion niezarejestrowany"
+
+#: src/doctor/surface.ts:154
+msgid "Companion registered"
+msgstr "Companion zarejestrowany"
+
+#: src/features/thread-rail.ts:304
 msgid "Compare"
 msgstr "Porównaj"
 
@@ -1229,7 +1237,7 @@ msgstr "Podłącz Folder Projektu"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:221
+#: src/doctor/surface.ts:226
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
@@ -1300,7 +1308,8 @@ msgstr "Eksportowano rozmowę ({kb} KB)"
 msgid "Copied"
 msgstr "Skopiowano"
 
-#: src/doctor/surface.ts:195
+#: src/doctor/surface.ts:200
+#: src/doctor/surface.ts:243
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Skopiowano — uruchom w terminalu i ponownie uruchom sprawdzenia"
 
@@ -1336,7 +1345,7 @@ msgstr "Skopiowano z niezweryfikowanym składnią (Wiersz {errLine})"
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
 #: src/features/snippet-panel.ts:405
-#: src/features/thread-rail.ts:471
+#: src/features/thread-rail.ts:473
 #: src/popup.ts:252
 #: src/popup.ts:598
 msgid "Copy"
@@ -1346,11 +1355,11 @@ msgstr "Kopiuj"
 msgid "Copy actions"
 msgstr "Akcje kopiowania"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this code block"
 msgstr "Akcje kopiowania dla tego bloku kodu"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this turn"
 msgstr "Akcje kopiowania dla tej tury"
 
@@ -1397,11 +1406,15 @@ msgstr "Kopiuj podsumowanie jako Markdown"
 #: src/features/structured-panel.ts:222
 #: src/features/structured-panel.ts:406
 msgid "Copy failed"
-msgstr "Kopiowanie nie powiodło się"
+msgstr "Copy failed"
 
-#: src/doctor/surface.ts:196
+#: src/doctor/surface.ts:201
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
-msgstr "Kopiowanie nieudane — polecenie to: {BRIDGE_START_COMMAND}"
+msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
+
+#: src/doctor/surface.ts:244
+msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1791,7 +1804,7 @@ msgid "Export thread"
 msgstr "Eksportuj wątek"
 
 #: src/features/palette/view.ts:86
-#: src/features/thread-rail.ts:280
+#: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Eksportuj…"
 
@@ -1848,7 +1861,7 @@ msgstr "Ulubione dotyczą gałęzi."
 msgid "Features"
 msgstr "Funkcje"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "Features degraded"
 msgstr "Funkcje wyłączone"
 
@@ -1917,7 +1930,7 @@ msgstr "Zakończono czytanie"
 msgid "First-run onboarding"
 msgstr "Pierwsze uruchomienie i wprowadzenie"
 
-#: src/doctor/surface.ts:261
+#: src/doctor/surface.ts:276
 msgid "Fix"
 msgstr "Napraw"
 
@@ -1940,11 +1953,11 @@ msgstr "Folder"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Kontekst folderu z {folderName}: {0} plików, {1} pominiętych · {2} tokenów"
 
-#: src/doctor/surface.ts:224
+#: src/doctor/surface.ts:229
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Folder niepołączony — wybierz jeden z wyskakującego okna lub palety"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:146
 msgid "Folder permission lost"
 msgstr "Utracono uprawnienia do folderu"
 
@@ -2334,7 +2347,7 @@ msgstr "Osadzenia lokalne są opcjonalne — włącz je w ustawieniach poniżej.
 msgid "Local engines only"
 msgstr "Tylko lokalne silniki"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "Local folder connected"
 msgstr "Połączono z lokalnym folderem"
 
@@ -2530,8 +2543,8 @@ msgstr "No constraints found — add the language, versions, or what must not ch
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:678
-#: src/features/thread-rail.ts:690
+#: src/features/thread-rail.ts:680
+#: src/features/thread-rail.ts:692
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -2561,11 +2574,11 @@ msgstr "No fix available for this finding."
 msgid "No git repository found here"
 msgstr "No git repository found here"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "No local folder connected"
 msgstr "No local folder connected"
 
-#: src/features/thread-rail.ts:512
+#: src/features/thread-rail.ts:514
 msgid "No matches"
 msgstr "No matches"
 
@@ -2848,8 +2861,8 @@ msgstr "Otwórz kartę skrótów"
 msgid "Open the thread library panel"
 msgstr "Otwórz panel biblioteki wątków"
 
-#: src/doctor/surface.ts:210
-#: src/doctor/surface.ts:213
+#: src/doctor/surface.ts:215
+#: src/doctor/surface.ts:218
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Otwórz wyskakujące okienko Vexel, aby sparować most"
 
@@ -2918,7 +2931,7 @@ msgstr "Sparuj most"
 msgid "Paired ✓"
 msgstr " sparowane ✓"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:142
 msgid "Pairing key expired"
 msgstr "Klucz parowania wygasł"
 
@@ -3050,11 +3063,11 @@ msgstr "Przypięte zgodnie z zasadami"
 msgid "Pinned to favorites."
 msgstr "Przypięte do ulubionych."
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
 msgstr "Możliwości platformy kompletne"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform limits detected"
 msgstr "Wykryto ograniczenia platformy"
 
@@ -3248,7 +3261,7 @@ msgstr "Ponowne osadzanie {0} z {1} ({2}%)"
 msgid "Re-run"
 msgstr "Uruchom ponownie"
 
-#: src/features/thread-rail.ts:338
+#: src/features/thread-rail.ts:340
 msgid "Read"
 msgstr "Czytaj"
 
@@ -3837,7 +3850,7 @@ msgstr "Szukaj ustawień"
 msgid "Search snippets"
 msgstr "Szukaj fragmentów kodu"
 
-#: src/features/thread-rail.ts:287
+#: src/features/thread-rail.ts:289
 msgid "Search the thread outline"
 msgstr "Szukaj konspektu wątku"
 
@@ -3930,8 +3943,8 @@ msgstr "Skrót klawiszowy"
 msgid "Shortcuts"
 msgstr "Skróty"
 
-#: src/features/thread-rail.ts:273
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:275
+#: src/features/thread-rail.ts:733
 msgid "Show outline"
 msgstr "Pokaż konspekt"
 
@@ -4042,7 +4055,7 @@ msgstr "Pomiń"
 msgid "Skip code"
 msgstr "Pomiń kod"
 
-#: src/features/thread-rail.ts:264
+#: src/features/thread-rail.ts:266
 msgid "Skip turn navigation"
 msgstr "Pomiń nawigację po turach"
 
@@ -4097,7 +4110,7 @@ msgstr "Zapisano fragment w bibliotece"
 msgid "Snippet saved to the library."
 msgstr "Zapisano fragment w bibliotece."
 
-#: src/features/thread-rail.ts:329
+#: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "Fragmenty"
 
@@ -4123,7 +4136,7 @@ msgstr "Sortuj według"
 
 #: src/features/citations-panel.ts:175
 #: src/features/citations-panel.ts:180
-#: src/features/thread-rail.ts:293
+#: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "Źródła"
 
@@ -4187,7 +4200,7 @@ msgstr "Krok 3 z 3 · Przepływ i szybkość"
 msgid "Stop"
 msgstr "Zatrzymaj"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage quota tight"
 msgstr "Miejsce w pamięci prawie pełne"
 
@@ -4195,7 +4208,7 @@ msgstr "Miejsce w pamięci prawie pełne"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Pamięć niedostępna — nic nie zostało usunięte"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage usage healthy"
 msgstr "Użycie pamięci w normie"
 
@@ -4444,7 +4457,7 @@ msgstr "Biblioteka wątków niedostępna"
 msgid "Thread library opened"
 msgstr "Biblioteka wątków otwarta"
 
-#: src/features/thread-rail.ts:363
+#: src/features/thread-rail.ts:365
 msgid "Thread outline"
 msgstr "Zarys wątku"
 
@@ -4656,7 +4669,7 @@ msgstr "ktualizacja zastosowana: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Zaktualizuj diff (przypięte → najnowsze)"
 
-#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:250
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Zaktualizuj przeglądarkę do najnowszej wersji i uruchom ponownie sprawdzenia"
 
@@ -4728,7 +4741,7 @@ msgstr "Vexel pozostaje nieaktywny na pochodzeniach, których nie przyznano — 
 #~ msgid "Vexel tutorials"
 #~ msgstr "Samouczki Vexel"
 
-#: src/boot.ts:48
+#: src/boot.ts:49
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel został zaktualizowany — przeładuj stronę, aby go ponownie włączyć."
 
