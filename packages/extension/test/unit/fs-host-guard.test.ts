@@ -81,7 +81,12 @@ describe('M21 — no IndexedDB / no picker / no snapshot in content scripts', ()
     for (const file of listSourceFiles(SRC_ROOT)) {
       const rel = path.relative(SRC_ROOT, file)
       const text = stripComments(fs.readFileSync(file, 'utf8'))
-      if (/showDirectoryPicker/.test(text) && !rel.startsWith('fs-host')) {
+      // M151 exception: features/browser-compat.ts is the parity PROBE
+      // module — it answers typeof showDirectoryPicker === 'function'
+      // (detection, never invocation) so the Doctor can name the platform
+      // limit. Any other non-fs-host reference is still an offender.
+      const probeModule = rel === path.join('features', 'browser-compat.ts')
+      if (/showDirectoryPicker/.test(text) && !rel.startsWith('fs-host') && !probeModule) {
         offenders.push(rel)
       }
     }
