@@ -128,3 +128,36 @@ p95, envelope validation 0.005 ms p95, in-memory echo round trip 0.026 ms p95,
 5 MB reassembly 241 ms p95, and a real stdio echo RTT of 0.045 ms median /
 0.45 ms p95 over 300 requests (full numbers and the transport comparison in
 ADR 0033). The three-OS matrix rides the M28 CI matrix.
+
+## 9. Service vocabulary (M66)
+
+The daemon mounts the bridge's v1 capability set (fs guard, git runner,
+formatter, skills) behind the protocol. Each wire method mirrors one v2
+HTTP route handler (same engine call, same M16 workspace confinement, same
+M18 outbound secret scan, same stable error codes — parity pinned by
+`packages/companion/test/daemon.unit.test.ts` against the live HTTP
+bridge). Params are JSON; GET-derived routes take them as fields.
+
+| Method | Capability | Mirrors |
+|---|---|---|
+| `health.ping` | public | `GET /v1/health` (adds `transport: "companion"`) |
+| `fs.read` | `fs.read` | `GET /v1/fs/file` |
+| `fs.readBytes` | `fs.read` | byte-transfer twin of `fs.read` (§5 streaming) |
+| `fs.browse` | `fs.read` | `GET /v1/fs/browse` |
+| `fs.pack` | `fs.read` | `GET /v1/fs/pack` |
+| `fs.write` | `fs.write` | `POST /v1/fs/write` (M17 plan/allow/needs-confirm) |
+| `fs.writeConfirm` | `fs.write` | `POST /v1/fs/write/confirm` |
+| `fs.undo` | `fs.write` | `POST /v1/fs/undo` |
+| `git.diff` | `git` | `GET /v1/git/diff` |
+| `git.context` | `git` | `POST /v1/git/context` |
+| `format.code` | `exec` | `POST /v1/format` |
+| `skills.list` / `skills.get` / `skills.ref` / `skills.search` | `index` | `GET /v1/skills…` |
+| `skills.install` / `skills.review` / `skills.updateCheck` / `skills.update` / `skills.remove` | `index` | `POST /v1/skills…` (M23 quarantine flow) |
+| `secrets.allow` | `fs.write` | `POST /v1/secrets/allow` |
+| `privacy.forget` | `fs.write` | `POST /v1/privacy/forget` |
+
+The service host answers a capability miss with the typed `CAPABILITY`
+error (§5) and an unknown method with `E_INVALID`. The M66 daemon skeleton
+deliberately does not mount the pairing/auth routes: authentication is the
+negotiated capability set of the Native-Messaging channel itself (§4); the
+HTTP bridge keeps serving the loopback pairing flow until M104 retires it.
