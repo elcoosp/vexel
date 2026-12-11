@@ -46,7 +46,9 @@ describe('M66 host handshake', () => {
     const ready = await client.ready
     expect(ready.ok).toBe(true)
     if (!ready.ok) return
-    expect(ready.value.proto).toEqual({ major: 1, minor: 0 })
+    // M70: the protocol minor is 1 (the event envelope addition); a default
+    // client and host negotiate min(1, 1).
+    expect(ready.value.proto).toEqual({ major: 1, minor: 1 })
     expect([...ready.value.caps]).toEqual([...ALL_CAPS])
     client.close()
   })
@@ -77,7 +79,11 @@ describe('M66 host handshake', () => {
       capabilityFor: () => null,
       services: {},
     })
-    const client = createCompanionSession(clientSide, { caps: [...ALL_CAPS] }).session
+    // A v1.0 client (below the M70 event floor) is refused.
+    const client = createCompanionSession(clientSide, {
+      caps: [...ALL_CAPS],
+      proto: { major: 1, minor: 0 },
+    }).session
     const ready = await client.ready
     expect(ready.ok).toBe(false)
     if (ready.ok) return
@@ -97,7 +103,7 @@ describe('M66 host handshake', () => {
     const ready = await client.ready
     expect(ready.ok).toBe(true)
     if (!ready.ok) return
-    expect(ready.value.proto).toEqual({ major: 1, minor: 0 })
+    expect(ready.value.proto).toEqual({ major: 1, minor: 1 })
     client.close()
     await done
   })
