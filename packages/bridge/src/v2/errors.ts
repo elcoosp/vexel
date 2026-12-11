@@ -10,6 +10,11 @@
  * into E_DENIED; malformed requests fold into E_INVALID. The legacy v1
  * adapters translate back via `legacyCode` so the M0 curl probe and the
  * M13 harness keep passing unchanged during the one-minor shim window.
+ *
+ * M70 adds `E_TRUST` (403): the workspace trust gate — "Untrusted
+ * workspaces cannot run commands or write until trusted"
+ * (milestones/M70.md) answers a specific code, never a generic E_DENIED,
+ * so the client can render the trust prompt as the fix.
  */
 export type BridgeErrorCodeV2 =
   | 'E_AUTH'
@@ -20,6 +25,7 @@ export type BridgeErrorCodeV2 =
   | 'E_TOO_LARGE'
   | 'E_INVALID'
   | 'E_INTERNAL'
+  | 'E_TRUST'
 
 const STATUS_BY_CODE: Record<BridgeErrorCodeV2, number> = {
   E_AUTH: 401,
@@ -30,6 +36,7 @@ const STATUS_BY_CODE: Record<BridgeErrorCodeV2, number> = {
   E_TOO_LARGE: 413,
   E_INVALID: 400,
   E_INTERNAL: 500,
+  E_TRUST: 403,
 }
 
 /** A route failure with its v2 wire code, HTTP status and optional detail. */
