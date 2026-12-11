@@ -279,6 +279,8 @@ msgstr "⚠ rahasia: {0}"
 
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "✓ Done"
 msgstr "✓ Selesai"
 
@@ -311,7 +313,7 @@ msgstr "Terima"
 msgid "active patch revision {0}"
 msgstr "evisi patch aktif {0}"
 
-#: src/options.ts:982
+#: src/options.ts:983
 msgid "Active profile"
 msgstr "Profil aktif"
 
@@ -443,7 +445,7 @@ msgstr "Penerapan semua diblokir kebijakan: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Terapkan setiap berkas dari jawaban ini sebagai satu batch atomik"
 
-#: src/options.ts:799
+#: src/options.ts:800
 msgid "Apply import"
 msgstr "Terapkan impor"
 
@@ -491,6 +493,14 @@ msgstr "Panah"
 #: src/features/structured-panel.ts:440
 msgid "Ascending"
 msgstr "Naik"
+
+#: src/features/tutorial-panel.ts:335
+msgid "Ask for an extraction or a rename in the sandbox composer — the step completes when you invoke it."
+msgstr "Minta ekstraksi atau penggantian nama di penyusun sandbox — langkah selesai saat dipanggil."
+
+#: src/features/tutorial-panel.ts:346
+msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
+msgstr "Minta pengujian untuk unit kecil di penyusun sandbox — langkah selesai saat dipanggil."
 
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
@@ -590,7 +600,7 @@ msgid "Attachments"
 msgstr "Lampiran"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:248
+#: src/options.ts:249
 msgid "Auto"
 msgstr "Otomatis"
 
@@ -627,6 +637,7 @@ msgid "Available on skills.sh"
 msgstr "Tersedia di skills.sh"
 
 #: src/features/onboarding.ts:194
+#: src/features/tutorial-panel.ts:175
 msgid "Back"
 msgstr "Kembali"
 
@@ -668,7 +679,7 @@ msgstr "Cabang"
 msgid "Bridge"
 msgstr "Jembatan"
 
-#: src/options.ts:753
+#: src/options.ts:754
 msgid "Bridge journal purged"
 msgstr "Jurnal jembatan dibersihkan"
 
@@ -690,7 +701,7 @@ msgstr "Jembatan usang"
 
 #: src/doctor/surface.ts:126
 #: src/popup.ts:227
-#: src/popup.ts:601
+#: src/popup.ts:622
 msgid "Bridge paired"
 msgstr "Jembatan dipasangkan"
 
@@ -698,7 +709,7 @@ msgstr "Jembatan dipasangkan"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Jembatan dipasangkan — permintaan tanda tangan diaktifkan"
 
-#: src/options.ts:110
+#: src/options.ts:111
 msgid "Bridge pairing"
 msgstr "Pemasantian jembatan"
 
@@ -710,11 +721,11 @@ msgstr "Pemasantian jembatan kedaluwarsa — pasangkan lagi"
 msgid "Bridge running"
 msgstr "Jembatan berjalan"
 
-#: src/options.ts:754
+#: src/options.ts:755
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge tidak dapat dijangkau — jurnal tersimpan"
 
-#: src/popup.ts:609
+#: src/popup.ts:630
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge tidak dapat dijangkau — jalankan dan coba lagi"
 
@@ -805,8 +816,8 @@ msgstr "Cache tukaran terakhir ({0} giliran) • Membaca"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:798
-#: src/options.ts:829
+#: src/options.ts:799
+#: src/options.ts:830
 msgid "Cancel"
 msgstr "Batal"
 
@@ -826,8 +837,8 @@ msgstr "Screenshot terambil"
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "Tersalin ke clipboard — tempel di thread baru."
 
-#: src/options.ts:179
-#: src/options.ts:210
+#: src/options.ts:180
+#: src/options.ts:211
 msgid "Change"
 msgstr "Ubah"
 
@@ -875,6 +886,10 @@ msgstr "Kutipan"
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "Thread dibersihkan disalin ke clipboard ({kb} KB)"
 
+#: src/features/tutorial-panel.ts:334
+msgid "Clean up code with /refactor-clean"
+msgstr "Rapikan kode dengan /refactor-clean"
+
 #: src/features/palette/view-rows.ts:225
 msgid "Clear"
 msgstr "Bersihkan"
@@ -885,25 +900,25 @@ msgstr "Bersihkan"
 msgid "Clear all"
 msgstr "Bersihkan semua"
 
-#: src/options.ts:825
+#: src/options.ts:826
 msgid "Clear all Vexel data"
 msgstr "Bersihkan semua data Vexel"
 
-#: src/options.ts:828
+#: src/options.ts:829
 msgid "Clear all Vexel data?"
 msgstr "Bersihkan semua data Vexel?"
 
 #: src/popup.ts:274
-#: src/popup.ts:562
+#: src/popup.ts:583
 msgid "Clear cached threads"
 msgstr "Bersihkan thread tercache"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear everything"
 msgstr "Bersihkan semua"
 
 #: src/features/error-viewer-panel.ts:216
-#: src/features/error-viewer-panel.ts:420
+#: src/features/error-viewer-panel.ts:418
 msgid "Clear log"
 msgstr "Bersihkan log"
 
@@ -916,12 +931,12 @@ msgid "Clear vectors"
 msgstr "Bersihkan vektor"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:755
+#: src/options.ts:756
 msgid "Cleared {0} storage entries"
 msgstr "Dibersihkan {0} entri penyimpanan"
 
 #: src/popup.ts:273
-#: src/popup.ts:559
+#: src/popup.ts:580
 msgid "Cleared ✓"
 msgstr "Dibersihkan ✓"
 
@@ -978,7 +993,7 @@ msgstr "Clipboard tidak tersedia — salin dari kartu."
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "Clipboard tidak tersedia — salin dari editor."
 
-#: src/features/error-viewer-panel.ts:455
+#: src/features/error-viewer-panel.ts:453
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Clipboard tidak tersedia — salin dari pratinjau."
 
@@ -1002,6 +1017,7 @@ msgstr "Penulisan clipboard diblokir"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
+#: src/features/tutorial-panel.ts:159
 msgid "Close"
 msgstr "Tutup"
 
@@ -1190,6 +1206,10 @@ msgstr "Comparison rows"
 msgid "Comparison source"
 msgstr "Comparison source"
 
+#: src/features/tutorial-panel.ts:111
+msgid "Completed — run it again anytime"
+msgstr "Selesai — jalankan lagi kapan saja"
+
 #: src/features/clipper-panel.ts:288
 msgid "Confirm the sensitive-page warning first."
 msgstr "Confirm the sensitive-page warning first."
@@ -1258,6 +1278,8 @@ msgid "Context window nearly full"
 msgstr "Context window nearly full"
 
 #: src/features/onboarding.ts:461
+#: src/features/tutorial-panel.ts:185
+#: src/features/tutorial-panel.ts:425
 msgid "Continue"
 msgstr "Continue"
 
@@ -1280,7 +1302,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Conversation exported ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:575
+#: src/popup.ts:596
 msgid "Copied"
 msgstr "Copied"
 
@@ -1292,7 +1314,7 @@ msgstr "Copied — run it in a terminal and re-run the checks"
 msgid "Copied {kb} KB — a large copy"
 msgstr "Copied {kb} KB — a large copy"
 
-#: src/popup.ts:546
+#: src/popup.ts:567
 msgid "Copied ✓"
 msgstr "Copied ✓"
 
@@ -1322,7 +1344,7 @@ msgstr "Copied with unverified syntax (Line {errLine})"
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:471
 #: src/popup.ts:252
-#: src/popup.ts:577
+#: src/popup.ts:598
 msgid "Copy"
 msgstr "Copy"
 
@@ -1370,7 +1392,7 @@ msgstr "Copy comparison as Markdown"
 msgid "Copy CSV"
 msgstr "Copy CSV"
 
-#: src/popup.ts:549
+#: src/popup.ts:570
 msgid "Copy diagnostics"
 msgstr "Copy diagnostics"
 
@@ -1429,7 +1451,7 @@ msgstr "Copy with path"
 msgid "Could not load skill content"
 msgstr "Could not load skill content"
 
-#: src/options.ts:988
+#: src/options.ts:989
 msgid "Create from current settings"
 msgstr "Create from current settings"
 
@@ -1441,7 +1463,11 @@ msgstr "CSV copied"
 msgid "Current tab"
 msgstr "Current tab"
 
-#: src/options.ts:111
+#: src/features/tutorial-panel.ts:100
+msgid "Debug and test, end to end"
+msgstr "Debug dan uji, dari awal hingga akhir"
+
+#: src/options.ts:112
 msgid "Debug logging"
 msgstr "Debug logging"
 
@@ -1456,7 +1482,7 @@ msgstr "Default voice"
 msgid "Delete"
 msgstr "Delete"
 
-#: src/options.ts:991
+#: src/options.ts:992
 msgid "Delete active profile"
 msgstr "Delete active profile"
 
@@ -1488,7 +1514,7 @@ msgstr "DevTools report attached to the composer."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools report copied — no composer found on this tab."
 
-#: src/options.ts:892
+#: src/options.ts:893
 msgid "Diagnostics"
 msgstr "Diagnostics"
 
@@ -1557,7 +1583,7 @@ msgid "Dismiss"
 msgstr "Dismiss"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:852
+#: src/options.ts:853
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -1669,7 +1695,7 @@ msgstr "Engine"
 msgid "Error log"
 msgstr "Error log"
 
-#: src/features/error-viewer-panel.ts:424
+#: src/features/error-viewer-panel.ts:422
 msgid "Error log cleared."
 msgstr "Error log cleared."
 
@@ -1681,7 +1707,7 @@ msgstr "Errors and warnings"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 
-#: src/options.ts:897
+#: src/options.ts:898
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 
@@ -1693,7 +1719,11 @@ msgstr "estimated, never measured"
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 
-#: src/options.ts:782
+#: src/features/tutorial-panel.ts:323
+msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
+msgstr "Setiap aksi tetap di luar jalan hingga Anda membutuhkannya — buka lembar sekali untuk menyelesaikan langkah ini."
+
+#: src/options.ts:783
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Every Vexel behavior you can tune, with its default one click away."
 
@@ -1752,7 +1782,7 @@ msgstr "Ekspor PNG"
 msgid "Export redacted: {0}"
 msgstr "Ekspor diedit: {0}"
 
-#: src/options.ts:793
+#: src/options.ts:794
 msgid "Export settings"
 msgstr "Pengaturan ekspor"
 
@@ -1876,6 +1906,14 @@ msgstr "Filter keterampilan..."
 msgid "Filter this folder or search files..."
 msgstr "Filter folder ini atau cari file..."
 
+#: src/features/tutorial-panel.ts:340
+msgid "Find root causes with /debug-root-cause"
+msgstr "Temukan akar masalah dengan /debug-root-cause"
+
+#: src/features/tutorial-panel.ts:425
+msgid "Finish tutorial"
+msgstr "Selesaikan tutorial"
+
 #: src/features/read-aloud-panel.ts:379
 msgid "Finished reading"
 msgstr "Selesai membaca"
@@ -1928,7 +1966,7 @@ msgstr "Tindak lanjutan disisipkan"
 msgid "Forget bridge"
 msgstr "Lupakan bridge"
 
-#: src/popup.ts:621
+#: src/popup.ts:642
 msgid "Forgotten ✓"
 msgstr "Dilupakan ✓"
 
@@ -2046,8 +2084,8 @@ msgstr "Impor ditolak"
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "Impor ditolak — bundel tidak dikenal atau rusak."
 
-#: src/options.ts:790
-#: src/options.ts:797
+#: src/options.ts:791
+#: src/options.ts:798
 msgid "Import settings"
 msgstr "Impor pengaturan"
 
@@ -2060,6 +2098,15 @@ msgstr "Snippet {0} diimpor"
 #: src/features/thread-library-panel.ts:852
 msgid "Imported {0} thread(s)"
 msgstr "Thread {0} diimpor"
+
+#. placeholder {0}: def.steps.length
+#: src/features/tutorial-panel.ts:111
+#~ msgid "In progress — step {verified} of {0}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:118
+msgid "In progress — step {verified} of {total}"
+msgstr "Sedang berjalan — langkah {verified} dari {total}"
 
 #: src/features/export-dialog.ts:252
 msgid "Include"
@@ -2120,11 +2167,15 @@ msgstr "Instalasi gagal: {errMsg}"
 msgid "Instant preview cache"
 msgstr "Cache pratinjau instan"
 
+#: src/options.ts:110
+msgid "Interactive tutorials"
+msgstr "Tutorial interaktif"
+
 #: src/features/palette/view.ts:90
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Tur sambutan interaktif & pengaturan folder lokal"
 
-#: src/options.ts:582
+#: src/options.ts:583
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON tidak valid — tidak ada yang diterapkan"
 
@@ -2305,11 +2356,11 @@ msgstr "Tugas panjang"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Thread panjang — model mungkin mengabaikan detail sebelumnya"
 
-#: src/options.ts:874
+#: src/options.ts:875
 msgid "Manage AI models"
 msgstr "Kelola model AI"
 
-#: src/options.ts:882
+#: src/options.ts:883
 msgid "Manage embeddings"
 msgstr "Kelola embedding"
 
@@ -2389,7 +2440,7 @@ msgstr "Pindahkan pilihan ke atas"
 msgid "Multi-file answer"
 msgstr "Jawaban multi-file"
 
-#: src/options.ts:528
+#: src/options.ts:529
 msgid "Name the profile first"
 msgstr "Berikan nama profil terlebih dahulu"
 
@@ -2425,7 +2476,7 @@ msgstr "folder baru"
 msgid "New folder on save"
 msgstr "Folder baru saat simpan"
 
-#: src/options.ts:985
+#: src/options.ts:986
 msgid "New profile name"
 msgstr "Nama profil baru"
 
@@ -2463,7 +2514,7 @@ msgstr "Prompt berikutnya"
 msgid "No answers yet — ask something first."
 msgstr "Belum ada jawaban — tanyakan sesuatu dulu."
 
-#: src/options.ts:600
+#: src/options.ts:601
 msgid "No changes"
 msgstr "Tidak ada perubahan"
 
@@ -2563,11 +2614,11 @@ msgstr "Belum ada notifikasi"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Tidak ada kerangka — jawaban ini tidak memiliki heading, daftar, atau kode."
 
-#: src/options.ts:443
+#: src/options.ts:444
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Belum ada override per-site — pin profil ke situs di bawah."
 
-#: src/options.ts:397
+#: src/options.ts:398
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "Tidak ada profil"
@@ -2613,11 +2664,19 @@ msgid "not downloaded"
 msgstr "tidak diunduh"
 
 #: src/features/onboarding.ts:200
+#: src/features/tutorial-panel.ts:180
 msgid "Not now"
 msgstr "Sekarang bukan waktu"
 
+#: src/features/tutorial-panel.ts:112
+#: src/features/tutorial-panel.ts:116
+msgid "Not started"
+msgstr "Belum dimulai"
+
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "Not verified yet"
 msgstr "Belum diverifikasi"
 
@@ -2710,7 +2769,7 @@ msgstr "ktif"
 msgid "On the page (never while typing)"
 msgstr "Di halaman (tidak saat mengetik)"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "On-device AI"
 msgstr "AI perangkat"
 
@@ -2750,6 +2809,10 @@ msgstr "hanya di B{0}"
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Buka tab Google AI Mode untuk menjalani tur ulang"
 
+#: src/popup.ts:500
+msgid "Open a Google AI Mode tab to run the tutorials"
+msgstr "Buka tab Google AI Mode untuk menjalankan tutorial"
+
 #: src/popup.ts:254
 msgid "Open Google AI Mode"
 msgstr "Buka Google AI Mode"
@@ -2774,7 +2837,7 @@ msgstr "Buka log error"
 msgid "Open the Doctor page"
 msgstr "Buka halaman Doctor"
 
-#: src/options.ts:902
+#: src/options.ts:903
 msgid "Open the error log"
 msgstr "Buka laci riwayat notifikasi"
 
@@ -2787,6 +2850,8 @@ msgid "Open the prompt history panel"
 msgstr "Buka cheat sheet shortcut"
 
 #: src/features/onboarding.ts:415
+#: src/features/tutorial-panel.ts:322
+#: src/features/tutorial-panel.ts:392
 msgid "Open the shortcut cheat sheet"
 msgstr "Buka panel library thread"
 
@@ -2812,7 +2877,7 @@ msgstr "Outline"
 msgid "Outline truncated at {0} entries."
 msgstr "Outline terpotong pada {0} entri."
 
-#: src/options.ts:517
+#: src/options.ts:518
 msgid "Override saved"
 msgstr "Timpa yang tersimpan"
 
@@ -2852,7 +2917,7 @@ msgstr "Mengemas Git diff..."
 msgid "Page clipped — review before attaching"
 msgstr "Halaman dipotong — tinjau sebelum melampirkan"
 
-#: src/popup.ts:604
+#: src/popup.ts:625
 msgid "Pair"
 msgstr "Pasangkan"
 
@@ -2860,13 +2925,17 @@ msgstr "Pasangkan"
 msgid "Pair bridge"
 msgstr "Pasangkan bridge"
 
-#: src/popup.ts:600
+#: src/popup.ts:621
 msgid "Paired ✓"
 msgstr "Tersambung ✓"
 
 #: src/doctor/surface.ts:128
 msgid "Pairing key expired"
 msgstr "Kunci pasangan kedaluwarsa"
+
+#: src/features/tutorial-panel.ts:341
+msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
+msgstr "Tempel gejala kegagalan di penyusun sandbox — langkah selesai saat dipanggil."
 
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
@@ -2975,7 +3044,7 @@ msgstr "Pilih folder"
 msgid "Pin"
 msgstr "Sematkan"
 
-#: src/options.ts:998
+#: src/options.ts:999
 msgid "Pin override"
 msgstr "Timpa sematan"
 
@@ -2984,7 +3053,7 @@ msgstr "Timpa sematan"
 msgid "Pinned"
 msgstr "Disematkan"
 
-#: src/options.ts:315
+#: src/options.ts:316
 msgid "Pinned by policy"
 msgstr "Disematkan oleh kebijakan"
 
@@ -3015,11 +3084,15 @@ msgstr "Kemungkinan rahasia terdeteksi: {0}"
 msgid "Possible secrets: {0}"
 msgstr "Kemungkinan rahasia: {0}"
 
+#: src/features/tutorial-panel.ts:101
+msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
+msgstr "Latih keterampilan akar masalah dan penulisan pengujian pada contoh yang sudah dikerjakan, lalu periksa pintasan."
+
 #: src/options.ts:94
 msgid "Preferred voice"
 msgstr "Suara yang diinginkan"
 
-#: src/options.ts:187
+#: src/options.ts:188
 msgid "Press keys…"
 msgstr "Tekan tombol…"
 
@@ -3051,24 +3124,24 @@ msgstr "Prompt sebelumnya"
 msgid "Privacy"
 msgstr "Privasi"
 
-#: src/options.ts:997
+#: src/options.ts:998
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Profil"
 
-#: src/options.ts:479
+#: src/options.ts:480
 msgid "Profile applied"
 msgstr "Profil diterapkan"
 
-#: src/options.ts:537
+#: src/options.ts:538
 msgid "Profile created from current settings"
 msgstr "Profil dibuat dari pengaturan saat ini"
 
-#: src/options.ts:499
+#: src/options.ts:500
 msgid "Profile deleted"
 msgstr "Profil dihapus"
 
-#: src/options.ts:972
+#: src/options.ts:973
 msgid "Profiles & per-site settings"
 msgstr "Profil & pengaturan per-situs"
 
@@ -3117,6 +3190,10 @@ msgstr "Prompt lint bersih — diperbarui."
 #: src/features/prompt-lint-card.ts:436
 msgid "Prompt lint: "
 msgstr "Prompt lint: "
+
+#: src/features/tutorial-panel.ts:95
+msgid "Prompt skills, hands on"
+msgstr "Keterampilan prompt, langsung praktik"
 
 #: src/features/snippet-panel.ts:210
 msgid "Prompts"
@@ -3253,7 +3330,7 @@ msgstr "siap"
 msgid "Ready — {0} blocks"
 msgstr "Siap — {0} blok"
 
-#: src/features/error-viewer-panel.ts:416
+#: src/features/error-viewer-panel.ts:414
 msgid "Really clear?"
 msgstr "Benar-benar menghapus?"
 
@@ -3354,7 +3431,7 @@ msgstr "Petakan pintas halaman di halaman opsi; pintas tingkat browser dikelola 
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:432
+#: src/options.ts:433
 msgid "Remove"
 msgstr "Hapus"
 
@@ -3386,7 +3463,7 @@ msgid "Remove record"
 msgstr "Hapus catatan"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:433
+#: src/options.ts:434
 msgid "Remove the override for {0}"
 msgstr "Hapus override untuk {0}"
 
@@ -3428,7 +3505,7 @@ msgstr "Laporan terlampir ke komposer."
 msgid "Report attached with redactions."
 msgstr "Laporan terlampir dengan redaksi."
 
-#: src/features/error-viewer-panel.ts:454
+#: src/features/error-viewer-panel.ts:452
 msgid "Report copied — submit it yourself."
 msgstr "Laporan disalin — kirimkan sendiri."
 
@@ -3436,7 +3513,7 @@ msgstr "Laporan disalin — kirimkan sendiri."
 msgid "Report copied."
 msgstr "Laporan disalin."
 
-#: src/features/error-viewer-panel.ts:462
+#: src/features/error-viewer-panel.ts:460
 msgid "Report downloaded — submit it yourself."
 msgstr "Laporan diunduh — kirimkan sendiri."
 
@@ -3444,7 +3521,7 @@ msgstr "Laporan diunduh — kirimkan sendiri."
 msgid "Report preview — review before submitting"
 msgstr "Pratinjau laporan — tinjau sebelum mengirimkan"
 
-#: src/features/error-viewer-panel.ts:407
+#: src/features/error-viewer-panel.ts:405
 msgid "Repro bundle built — review the preview, then copy or download it."
 msgstr "Paket repro dibuat — tinjau pratinjau, lalu salin atau unduh."
 
@@ -3452,20 +3529,20 @@ msgstr "Paket repro dibuat — tinjau pratinjau, lalu salin atau unduh."
 msgid "Requesting microphone…"
 msgstr "Meminta mikrofon…"
 
-#: src/options.ts:323
+#: src/options.ts:324
 msgid "Reset"
 msgstr "Atur ulang"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:324
+#: src/options.ts:325
 msgid "Reset {0} to its default"
 msgstr "Atur ulang {0} ke default"
 
-#: src/options.ts:794
+#: src/options.ts:795
 msgid "Reset all"
 msgstr "Atur ulang semua"
 
-#: src/options.ts:146
+#: src/options.ts:147
 msgid "Reset undone"
 msgstr "Pengaturan ulang dibatalkan"
 
@@ -3477,7 +3554,7 @@ msgstr "Atur ulang tampilan"
 msgid "Respect ignore rules"
 msgstr "Hormati aturan abaikan"
 
-#: src/options.ts:136
+#: src/options.ts:137
 msgid "Restore the settings from before the reset"
 msgstr "Pulihkan pengaturan dari sebelum pengaturan ulang"
 
@@ -3495,6 +3572,7 @@ msgid "restored turn (no highlight)"
 msgstr "putaran dipulihkan (tanpa sorotan)"
 
 #: src/features/read-aloud-panel.ts:342
+#: src/features/tutorial-panel.ts:294
 msgid "Resume"
 msgstr "Lanjutkan"
 
@@ -3510,6 +3588,10 @@ msgstr "{relPath} dikembalikan"
 #: src/features/prompt-lint-card.ts:439
 msgid "Review"
 msgstr "Tinjau"
+
+#: src/features/tutorial-panel.ts:328
+msgid "Review a diff with /review-pr"
+msgstr "Tinjau diff dengan /review-pr"
 
 #: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
@@ -3600,13 +3682,17 @@ msgstr "ikembalikan — {0}"
 msgid "rows match"
 msgstr "baris cocok"
 
-#: src/options.ts:860
+#: src/options.ts:861
 msgid "Run checks"
 msgstr "Jalankan pemeriksaan"
 
-#: src/options.ts:857
+#: src/options.ts:858
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Jalankan pemeriksaan koneksi dan penyimpanan — setiap masalah yang ditemukan datang dengan perbaikan."
+
+#: src/features/tutorial-panel.ts:96
+msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
+msgstr "Jalankan dua keterampilan bawaan nyata di penyusun sandbox dan pelajari peta papan tuts."
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -3617,6 +3703,10 @@ msgstr "Berjalan hanya di perangkat ini — apa pun yang Anda kirim tidak diungg
 #: src/features/compare-panel.ts:553
 msgid "same"
 msgstr "sama"
+
+#: src/features/tutorial-panel.ts:374
+msgid "Sandbox composer — practice the skill here"
+msgstr "Penyusun sandbox — berlatih keterampilan di sini"
 
 #: src/features/onboarding.ts:310
 msgid "Sandbox composer — try a slash skill here"
@@ -3651,7 +3741,7 @@ msgstr "Penyimpanan ditolak oleh kebijakan ruang kerja: {0}"
 msgid "Save snippet"
 msgstr "Simpan cuplikan"
 
-#: src/options.ts:977
+#: src/options.ts:978
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Simpan pengaturan saat ini sebagai profil bernama, beralih antar profil, dan sematkan satu ke situs."
 
@@ -3664,7 +3754,7 @@ msgstr "Simpan blok kode dari percakapan ini"
 msgid "Save to file"
 msgstr "Simpan ke file"
 
-#: src/options.ts:284
+#: src/options.ts:285
 msgid "Saved"
 msgstr "Disimpan"
 
@@ -3743,7 +3833,7 @@ msgstr "Cari prompt"
 msgid "Search prompts…"
 msgstr "Cari prompt…"
 
-#: src/options.ts:787
+#: src/options.ts:788
 msgid "Search settings"
 msgstr "Cari pengaturan"
 
@@ -3801,7 +3891,7 @@ msgid "Select none"
 msgstr "Batalkan pemilihan"
 
 #: src/options.ts:54
-#: src/options.ts:912
+#: src/options.ts:913
 msgid "Selector hot-patches"
 msgstr "ot-patch selektor"
 
@@ -3824,15 +3914,15 @@ msgstr "Pengiriman diblokir — kemungkinan rahasia: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Tinjauan kode senior dengan fokus pada bug, kasus edge case keamanan, kondisi race, dan maintainabilitas."
 
-#: src/options.ts:646
+#: src/options.ts:647
 msgid "Settings exported"
 msgstr "Pengaturan diekspor"
 
-#: src/options.ts:633
+#: src/options.ts:634
 msgid "Settings imported"
 msgstr "Pengaturan diimpor"
 
-#: src/options.ts:810
+#: src/options.ts:811
 msgid "Settings reset — defaults restored"
 msgstr "Pengaturan direset — pengaturan default dipulihkan"
 
@@ -3879,7 +3969,7 @@ msgstr "Jawaban Sisi B"
 msgid "Signed selector hot-patches"
 msgstr "ot-patch selektor bertanda tangan"
 
-#: src/options.ts:917
+#: src/options.ts:918
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "embaruan selektor bertanda tangan, hanya data, untuk drift situs — mati secara bawaan, diverifikasi terhadap kunci yang dipinkan, dan selektor bawaan selalu berfungsi."
 
@@ -3887,15 +3977,15 @@ msgstr "embaruan selektor bertanda tangan, hanya data, untuk drift situs — mat
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Sederhanakan fungsi kompleks, hapus kode mati, dan tingkatkan keamanan tipe tanpa perubahan perilaku."
 
-#: src/options.ts:994
+#: src/options.ts:995
 msgid "Site (host or *.suffix)"
 msgstr "Situs (host atau *.suffix)"
 
-#: src/options.ts:929
+#: src/options.ts:930
 msgid "Site access"
 msgstr "Akses situs"
 
-#: src/options.ts:953
+#: src/options.ts:954
 msgid "Site capability matrix"
 msgstr "Matriks kemampuan situs"
 
@@ -4066,9 +4156,23 @@ msgstr "Bintangi di GitHub"
 msgid "Start dictating"
 msgstr "Mulai mengetik"
 
+#: src/features/tutorial-panel.ts:294
+msgid "Start tutorial"
+msgstr "Mulai tutorial"
+
 #: src/features/onboarding.ts:461
 msgid "Start using Vexel"
 msgstr "Mulai menggunakan Vexel"
+
+#. placeholder {0}: machine.stepIndex + 1
+#. placeholder {1}: def.steps.length
+#: src/features/tutorial-panel.ts:350
+#~ msgid "Step {0} of {1}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:359
+msgid "Step {stepNo} of {total}"
+msgstr "Langkah {stepNo} dari {total}"
 
 #: src/features/onboarding.ts:436
 msgid "Step 1 of 3 · Instant Prompts"
@@ -4091,7 +4195,7 @@ msgstr "Hentikan"
 msgid "Storage quota tight"
 msgstr "Kuota penyimpanan menipis"
 
-#: src/options.ts:673
+#: src/options.ts:674
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Penyimpanan tidak tersedia — tidak ada yang dihapus"
 
@@ -4205,7 +4309,7 @@ msgstr "Pohon cabang memerlukan pustaka thread — aktifkan di pengaturan terleb
 msgid "The browser refused the request — nothing was changed."
 msgstr "Browser menolak permintaan — tidak ada yang diubah."
 
-#: src/options.ts:869
+#: src/options.ts:870
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Model browser bawaan dan mesin lokal terbundel — semuanya berjalan di perangkat ini."
 
@@ -4233,7 +4337,7 @@ msgstr "Draf kehilangan struktur — tujuan, batasan, atau output yang diharapka
 msgid "The drift channel status is unavailable in this context."
 msgstr "tatus kanal drift tidak tersedia dalam konteks ini."
 
-#: src/features/error-viewer-panel.ts:426
+#: src/features/error-viewer-panel.ts:424
 msgid "The error log refused the clear."
 msgstr "Log error menolak penghapusan."
 
@@ -4253,7 +4357,7 @@ msgstr "Relay menolak lampiran — apakah Vexel diaktifkan di tab?"
 msgid "The report is over the attach cap — trim the selection."
 msgstr "Laporan melebihi batas lampiran — potong pilihan Anda."
 
-#: src/features/error-viewer-panel.ts:401
+#: src/features/error-viewer-panel.ts:399
 msgid "The repro bundle is too large to export."
 msgstr "Paket repro terlalu besar untuk diekspor."
 
@@ -4305,7 +4409,7 @@ msgstr "Halaman ini terlihat seperti portal kesehatan atau medis."
 msgid "This page looks like an email inbox."
 msgstr "Halaman ini terlihat seperti kotak masuk email."
 
-#: src/options.ts:837
+#: src/options.ts:838
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Ini menghapus secara permanen setiap entri penyimpanan Vexel, cache jawaban terenkripsi dan kuncinya, kredensial folder terhubung, file yang di-cache, dan kunci pasangan bridge di perangkat ini. Pengaturan kembali ke default. Ini tidak dapat dibatalkan."
 
@@ -4386,7 +4490,7 @@ msgstr "Aktifkan multi-pilih pada baris yang dipilih"
 msgid "Token calibration (%)"
 msgstr "Kalibrasi token (%)"
 
-#: src/popup.ts:611
+#: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Terlalu banyak percobaan — buat kode baru di jembatan"
 
@@ -4438,6 +4542,10 @@ msgstr "Putaran"
 msgid "Turns to keep rendered"
 msgstr "Putaran yang akan ditampilkan"
 
+#: src/features/tutorial-panel.ts:451
+msgid "Tutorial completed — progress saved locally"
+msgstr "Tutorial selesai — progres disimpan secara lokal"
+
 #: src/popup.ts:247
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Ketik @ di Mode Google AI untuk memilih folder lokal, atau mulai jembatan CLI opsional:"
@@ -4447,12 +4555,17 @@ msgid "Type / anywhere to summon reusable skills"
 msgstr "Ketik / di mana saja untuk memanggil kemampuan yang dapat digunakan kembali"
 
 #: src/features/onboarding.ts:311
+#: src/features/tutorial-panel.ts:375
 msgid "Type / here to try a skill…"
 msgstr "Ketik / di sini untuk mencoba kemampuan…"
 
 #: src/features/branch-panel.ts:393
 msgid "Type an annotation first."
 msgstr "Ketik anotasi terlebih dahulu."
+
+#: src/features/tutorial-panel.ts:329
+msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
+msgstr "Ketik keterampilan di penyusun sandbox di bawah — langkah selesai saat dipanggil."
 
 #: src/features/palette/effects.ts:281
 msgid "Unable to pack folder"
@@ -4495,7 +4608,7 @@ msgstr "Pembatalan gagal untuk beberapa file"
 msgid "Undo fix"
 msgstr "Urungkan perbaikan"
 
-#: src/options.ts:135
+#: src/options.ts:136
 msgid "Undo reset"
 msgstr "Urungkan atur ulang"
 
@@ -4607,13 +4720,18 @@ msgstr "Tangkap Vexel DevTools"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel membaca file yang Anda lampirkan dan menulis file yang Anda simpan — hanya di dalam folder yang Anda pilih di sini. Folder diingat oleh ekstensi itu sendiri, bukan oleh halaman web."
 
-#: src/options.ts:777
+#: src/options.ts:778
 msgid "Vexel settings"
 msgstr "Pengaturan Vexel"
 
-#: src/options.ts:934
+#: src/options.ts:935
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel tetap tidak aktif di asal yang belum Anda berikan — mengaktifkan situs membawa prompt permissan eksplisit per-asal dan dapat dibatalkan kapan saja."
+
+#: src/features/tutorial-panel.ts:145
+#: src/features/tutorial-panel.ts:153
+msgid "Vexel tutorials"
+msgstr "Tutorial Vexel"
 
 #: src/boot.ts:48
 msgid "Vexel was updated — reload the page to re-enable it."
@@ -4663,7 +4781,7 @@ msgstr "Pengintip web"
 msgid "Welcome to Vexel"
 msgstr "Selamat datang di Vexel"
 
-#: src/options.ts:958
+#: src/options.ts:959
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Apa yang diaktifkan oleh setiap situk yang didukung, dihasilkan dari adaptor terdaftar."
 
@@ -4675,7 +4793,11 @@ msgstr "Saat palet terbuka"
 msgid "Wrap lines"
 msgstr "Lipat baris"
 
-#: src/popup.ts:613
+#: src/features/tutorial-panel.ts:345
+msgid "Write tests with /test-suite"
+msgstr "Tulis pengujian dengan /test-suite"
+
+#: src/popup.ts:634
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Kode pasangan salah — periksa jendela jembatan"
 
