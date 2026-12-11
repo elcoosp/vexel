@@ -230,7 +230,7 @@ msgstr "{name}: סוג קובץ לא מוכר — צרפו טקסט, קוד או
 msgid "{pct}% match"
 msgstr "{pct}% התאמה"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} בעיות נמצאו — לכל אחת יש תיקון"
 
@@ -357,11 +357,11 @@ msgstr "מודלי AI"
 msgid "All"
 msgstr "הכול"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "All checks passed"
 msgstr "כל הבדיקות עברו"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "All features healthy"
 msgstr "כל התכונות תקינות"
 
@@ -668,7 +668,7 @@ msgstr "ענף"
 msgid "Branch point"
 msgstr "נקודת ענף"
 
-#: src/features/thread-rail.ts:311
+#: src/features/thread-rail.ts:313
 msgid "Branches"
 msgstr "ענפים"
 
@@ -680,11 +680,11 @@ msgstr "Bridge"
 msgid "Bridge journal purged"
 msgstr "יומן ה-Bridge רוקן"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 msgid "Bridge not paired"
 msgstr "Bridge לא משודך"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge not reachable"
 msgstr "Bridge לא נגיש"
 
@@ -692,11 +692,11 @@ msgstr "Bridge לא נגיש"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Bridge אופציונלי — שדכו מאוחר יותר מהפופאפ"
 
-#: src/doctor/surface.ts:135
+#: src/doctor/surface.ts:138
 msgid "Bridge outdated"
 msgstr "Bridge מיושן"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -714,7 +714,7 @@ msgstr "שידוך Bridge"
 msgid "Bridge pairing expired — pair again"
 msgstr "שידוך ה-Bridge פג — שדכו שוב"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge running"
 msgstr "Bridge רץ"
 
@@ -734,15 +734,15 @@ msgstr "גרסת Bridge: {bridgeRoot}"
 msgid "Browse"
 msgstr "עיון"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser supported"
 msgstr "דפדפן נתמך"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser unsupported"
 msgstr "דפדפן לא נתמך"
 
-#: src/features/thread-rail.ts:320
+#: src/features/thread-rail.ts:322
 msgid "Budget"
 msgstr "תקציב"
 
@@ -1137,8 +1137,8 @@ msgstr "תיקון קוד"
 msgid "Collapse"
 msgstr "כיווץ"
 
-#: src/features/thread-rail.ts:345
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:347
+#: src/features/thread-rail.ts:733
 msgid "Collapse outline"
 msgstr "כיווץ המתאר"
 
@@ -1177,7 +1177,15 @@ msgstr "פלטת פקודות"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "פקודות לתצוגה בלבד — Vexel אף פעם לא מריץ אותן."
 
-#: src/features/thread-rail.ts:302
+#: src/doctor/surface.ts:154
+msgid "Companion not registered"
+msgstr "Companion לא רשום"
+
+#: src/doctor/surface.ts:154
+msgid "Companion registered"
+msgstr "Companion רשום"
+
+#: src/features/thread-rail.ts:304
 msgid "Compare"
 msgstr "השוואה"
 
@@ -1229,7 +1237,7 @@ msgstr "חיבור תיקיית פרויקט"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:221
+#: src/doctor/surface.ts:226
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
@@ -1300,7 +1308,8 @@ msgstr "השיחה יוצאה ({kb} KB)"
 msgid "Copied"
 msgstr "הועתק"
 
-#: src/doctor/surface.ts:195
+#: src/doctor/surface.ts:200
+#: src/doctor/surface.ts:243
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "הועתק — הריצו במסוף והריצו את הבדיקות שוב"
 
@@ -1336,7 +1345,7 @@ msgstr "הועתק עם תחביר לא מאומת (שורה {errLine})"
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
 #: src/features/snippet-panel.ts:405
-#: src/features/thread-rail.ts:471
+#: src/features/thread-rail.ts:473
 #: src/popup.ts:252
 #: src/popup.ts:598
 msgid "Copy"
@@ -1346,11 +1355,11 @@ msgstr "העתקה"
 msgid "Copy actions"
 msgstr "פעולות העתקה"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this code block"
 msgstr "פעולות העתקה לבלוק קוד זה"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this turn"
 msgstr "פעולות העתקה לתור זה"
 
@@ -1397,11 +1406,15 @@ msgstr "העתקת התמצית כ-Markdown"
 #: src/features/structured-panel.ts:222
 #: src/features/structured-panel.ts:406
 msgid "Copy failed"
-msgstr "ההעתקה נכשלה"
+msgstr "Copy failed"
 
-#: src/doctor/surface.ts:196
+#: src/doctor/surface.ts:201
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
-msgstr "ההעתקה נכשלה — הפקודה היא: {BRIDGE_START_COMMAND}"
+msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
+
+#: src/doctor/surface.ts:244
+msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1791,7 +1804,7 @@ msgid "Export thread"
 msgstr "ייצוא אשכול"
 
 #: src/features/palette/view.ts:86
-#: src/features/thread-rail.ts:280
+#: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "ייצוא…"
 
@@ -1848,7 +1861,7 @@ msgstr "מועדפים חלים על עלה של ענף."
 msgid "Features"
 msgstr "תכונות"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "Features degraded"
 msgstr "תכונות במצב מופחת"
 
@@ -1917,7 +1930,7 @@ msgstr "הקריאה הושלמה"
 msgid "First-run onboarding"
 msgstr "אונבורדינג לראשונה"
 
-#: src/doctor/surface.ts:261
+#: src/doctor/surface.ts:276
 msgid "Fix"
 msgstr "תיקון"
 
@@ -1940,11 +1953,11 @@ msgstr "תיקייה"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "הקשר תיקייה מ-{folderName}: {0} קבצים, {1} דולגו · {2} אסימונים"
 
-#: src/doctor/surface.ts:224
+#: src/doctor/surface.ts:229
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "תיקייה לא מחוברת — בחרו אחת מהפופאפ או מהפלטה"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:146
 msgid "Folder permission lost"
 msgstr "ההרשאה לתיקייה אבדה"
 
@@ -2334,7 +2347,7 @@ msgstr " Embedding מקומי הוא opt-in — הפעילו אותו בהגדר
 msgid "Local engines only"
 msgstr "מנועים מקומיים בלבד"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "Local folder connected"
 msgstr "תיקייה מקומית מחוברת"
 
@@ -2530,8 +2543,8 @@ msgstr "לא נמצאו אילוצים — הוסיפו את השפה, הגרס�
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:678
-#: src/features/thread-rail.ts:690
+#: src/features/thread-rail.ts:680
+#: src/features/thread-rail.ts:692
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -2561,11 +2574,11 @@ msgstr "אין תיקון זמין לממצא הזה."
 msgid "No git repository found here"
 msgstr "לא נמצא כאן מאגר git"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "No local folder connected"
 msgstr "אין תיקייה מקומית מחוברת"
 
-#: src/features/thread-rail.ts:512
+#: src/features/thread-rail.ts:514
 msgid "No matches"
 msgstr "אין התאמות"
 
@@ -2848,8 +2861,8 @@ msgstr "פתיחת דף צ'יט של קיצורים"
 msgid "Open the thread library panel"
 msgstr "פתיחת פאנל ספריית האשכולות"
 
-#: src/doctor/surface.ts:210
-#: src/doctor/surface.ts:213
+#: src/doctor/surface.ts:215
+#: src/doctor/surface.ts:218
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "פתחו את הפופאפ של Vexel לשידוך ה-Bridge"
 
@@ -2918,7 +2931,7 @@ msgstr "שידוך Bridge"
 msgid "Paired ✓"
 msgstr "שודך ✓"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:142
 msgid "Pairing key expired"
 msgstr "מפתח השידוך פג"
 
@@ -3050,11 +3063,11 @@ msgstr "נעוץ על ידי מדיניות"
 msgid "Pinned to favorites."
 msgstr "נעוץ במועדפים."
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
 msgstr "יכולות הפלטפורמה מלאות"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform limits detected"
 msgstr "זוהו מגבלות פלטפורמה"
 
@@ -3248,7 +3261,7 @@ msgstr "Re-embed של {0} מתוך {1} ({2}%)"
 msgid "Re-run"
 msgstr "הרצה מחדש"
 
-#: src/features/thread-rail.ts:338
+#: src/features/thread-rail.ts:340
 msgid "Read"
 msgstr "קריאה"
 
@@ -3837,7 +3850,7 @@ msgstr "חיפוש בהגדרות"
 msgid "Search snippets"
 msgstr "חיפוש סניפטים"
 
-#: src/features/thread-rail.ts:287
+#: src/features/thread-rail.ts:289
 msgid "Search the thread outline"
 msgstr "חיפוש במתאר האשכול"
 
@@ -3930,8 +3943,8 @@ msgstr "דף צ'יט של קיצורים"
 msgid "Shortcuts"
 msgstr "קיצורים"
 
-#: src/features/thread-rail.ts:273
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:275
+#: src/features/thread-rail.ts:733
 msgid "Show outline"
 msgstr "הצגת מתאר"
 
@@ -4042,7 +4055,7 @@ msgstr "דילוג"
 msgid "Skip code"
 msgstr "דילוג קוד"
 
-#: src/features/thread-rail.ts:264
+#: src/features/thread-rail.ts:266
 msgid "Skip turn navigation"
 msgstr "דילוג ניווט תורות"
 
@@ -4097,7 +4110,7 @@ msgstr "הסניפט נשמר לספרייה"
 msgid "Snippet saved to the library."
 msgstr "הסניפט נשמר לספרייה."
 
-#: src/features/thread-rail.ts:329
+#: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "סניפטים"
 
@@ -4123,7 +4136,7 @@ msgstr "ממוין לפי"
 
 #: src/features/citations-panel.ts:175
 #: src/features/citations-panel.ts:180
-#: src/features/thread-rail.ts:293
+#: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "מקורות"
 
@@ -4187,7 +4200,7 @@ msgstr "שלב 3 מתוך 3 · זרימה ומהירות"
 msgid "Stop"
 msgstr "עצירה"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage quota tight"
 msgstr "מיכסת האחסון צפופה"
 
@@ -4195,7 +4208,7 @@ msgstr "מיכסת האחסון צפופה"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "האחסון אינו זמין — כלום לא נוקה"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage usage healthy"
 msgstr "שימוש באחסון תקין"
 
@@ -4444,7 +4457,7 @@ msgstr "ספריית האשכולות אינה זמינה"
 msgid "Thread library opened"
 msgstr "ספריית האשכולות נפתחה"
 
-#: src/features/thread-rail.ts:363
+#: src/features/thread-rail.ts:365
 msgid "Thread outline"
 msgstr "מתאר האשכול"
 
@@ -4656,7 +4669,7 @@ msgstr "עדכון הוחל: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "דיפ עדכון (נעוץ → עדכני)"
 
-#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:250
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "עדכנו את הדפדפן לגרסה העדכנית והריצו את הבדיקות שוב"
 
@@ -4728,7 +4741,7 @@ msgstr "Vexel שוהה במנוחה ב-origin שלא אישרתם — הפעלת
 #~ msgid "Vexel tutorials"
 #~ msgstr "מדריכי Vexel"
 
-#: src/boot.ts:48
+#: src/boot.ts:49
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel עודכן — טענו את העמוד מחדש כדי להפעילו שוב."
 
