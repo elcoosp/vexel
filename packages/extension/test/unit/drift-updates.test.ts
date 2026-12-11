@@ -62,7 +62,10 @@ async function makePorts(
     tamper?: boolean
   } = {}
 ): Promise<DriftUpdatesPorts & { fetches: string[] }> {
-  const pair = await globalThis.crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])
+  const pair = await globalThis.crypto.subtle.generateKey({ name: 'Ed25519' }, true, [
+    'sign',
+    'verify',
+  ])
   const keyId = opts.keyId ?? 'drill-key'
   const patch = opts.patch ?? makePatch()
   const signature = Buffer.from(
