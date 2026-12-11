@@ -67,6 +67,18 @@ chromeStorage:
       userControl: >-
         'Options page → Selector hot-patches → Roll back, or turn the
         channel off; removing the extension clears it'
+    - key: vexel:tutorials:v1
+      purpose: >-
+        Your tutorial progress (M194): per-tutorial step states (pending /
+        verified / skipped), the resume cursor and timestamps for the
+        interactive tutorials — education bookkeeping only, never prompts,
+        answers, page content or file data. Local only: the record never
+        leaves the device (the local storage area, never sync)
+      location: chrome.storage.local (extension origin)
+      retention: Until you clear it or remove the extension
+      userControl: >-
+        'Options page → Features → Interactive tutorials (kill switch);
+        removing the extension clears it'
     - key: vexel:settings
       purpose: >-
         Your Vexel settings (M4): thresholds, triggers, repair, virtualization,
