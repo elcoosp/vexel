@@ -60,7 +60,10 @@ async function makeVerifyPort(): Promise<{
   sign: (bytes: Uint8Array) => Promise<string>
   keyId: string
 }> {
-  const pair = await globalThis.crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])
+  const pair = await globalThis.crypto.subtle.generateKey({ name: 'Ed25519' }, true, [
+    'sign',
+    'verify',
+  ])
   const keyId = 'test-ed25519-2026'
   const sign = async (bytes: Uint8Array): Promise<string> => {
     const sig = await globalThis.crypto.subtle.sign(
