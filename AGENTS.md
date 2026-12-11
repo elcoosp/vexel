@@ -168,6 +168,8 @@ vexel/
 ├── scripts/repair-accuracy-report.ts # M51 accuracy gate: replays the corpus through planRepair, regenerates docs/repair-accuracy.md, fails CI below 99% accuracy or on any false positive (pnpm repair:report)
 ├── scripts/check-size-budgets.mjs  # M11 bundle budget gate (loader ≤ 3 kB gz, boot ≤ 60 kB gz, chunk ≤ 25 kB gz) + docs/bundle-budgets.md generator
 ├── scripts/check-supply-chain.ts   # M22 supply-chain gate: workflow action pinning + `pnpm audit --prod` (high/critical) + SPDX license allowlist, fail-closed
+├── scripts/transparency-dashboard.ts # M195 dashboard CLI: reads the committed artifacts (accuracy/perf-lab + the bundle-budgets table), builds the fail-closed snapshot, annotates trends and writes docs/benchmarks.md + docs/benchmarks/index.html + docs/benchmarks/history.json (pnpm benchmarks:report)
+├── scripts/capture-tutorials.ts    # M194 tutorial video CLI: the Playwright recordVideo recorder port over the built extension, writing the vexel.tutorial-videos/v1 manifest (pnpm tutorials:video)
 ├── scripts/triage-report.ts        # M193 triage digest CLI: reads an issues JSON export, prints the deterministic labeled/deduped/SLA-stamped dashboard (node scripts/triage-report.ts <issues.json> [--now ISO])
 ├── scripts/generate-sbom.ts        # M22 CycloneDX 1.5 SBOM from the pnpm lock (prod-reachable graph), byte-deterministic output
 ├── scripts/verify-reproducible.ts  # M22 byte-identity gate for the store archives (--full: two pnpm builds)
