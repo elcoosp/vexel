@@ -32,8 +32,13 @@ export interface ProtoVersion {
   minor: number
 }
 
-/** The protocol version this module speaks. Major = incompatible change. */
-export const COMPANION_PROTO: ProtoVersion = { major: 1, minor: 0 }
+/**
+ * The protocol version this module speaks. Major = incompatible change.
+ * M70: minor 1 adds the host→client `event` envelope and the `workspace`
+ * capability (backward-compatible additions — a v1.0 session never receives
+ * an `event` frame, the host gates emission on the negotiated minor).
+ */
+export const COMPANION_PROTO: ProtoVersion = { major: 1, minor: 1 }
 
 /** The capability vocabulary of M65, negotiated at connect. */
 export const COMPANION_CAPABILITIES = [
@@ -43,6 +48,7 @@ export const COMPANION_CAPABILITIES = [
   'git',
   'index',
   'mcp',
+  'workspace',
 ] as const
 
 export type CompanionCapability = (typeof COMPANION_CAPABILITIES)[number]
@@ -200,6 +206,17 @@ export interface CancelEnvelope {
   reason?: string
 }
 
+/**
+ * M70: one host→client event (`workspace.changed` batches). Only sent to
+ * sessions that negotiated minor >= 1 AND the `workspace` capability —
+ * a v1.0 client must never receive one (§2 forward-compatibility rule).
+ */
+export interface EventEnvelope {
+  type: 'event'
+  name: string
+  payload: unknown
+}
+
 export type CompanionEnvelope =
   | HelloEnvelope
   | ReadyEnvelope
@@ -210,6 +227,7 @@ export type CompanionEnvelope =
   | StreamEnvelope
   | StreamEndEnvelope
   | CancelEnvelope
+  | EventEnvelope
 
 /**
  * The envelope grammar, one validated shape per spec row. The session tries
@@ -239,6 +257,7 @@ const envelopeShapes: Array<Schema<CompanionEnvelope>> = [
   s.object({ type: s.literal('stream'), id: s.string(), seq: s.number(), data: s.string() }),
   s.object({ type: s.literal('stream-end'), id: s.string(), totalBytes: s.number() }),
   s.object({ type: s.literal('cancel'), id: s.string(), reason: s.optional(s.string()) }),
+  s.object({ type: s.literal('event'), name: s.string(), payload: s.unknown() }),
 ] as unknown as Array<Schema<CompanionEnvelope>>
 
 /**
@@ -294,6 +313,12 @@ export interface SessionOptions {
   proto?: ProtoVersion
   handshakeTimeoutMs?: number
   defaultTimeoutMs?: number
+  /**
+   * M70: host→client events (`workspace.changed`). Only delivered after the
+   * handshake succeeds — pin `minMinor: 1` when the session depends on
+   * events, so a v1.0 host refuses the handshake instead of staying silent.
+   */
+  onEvent?: (name: string, payload: unknown) => void
 }
 
 interface PendingRequest {
@@ -591,6 +616,11 @@ export function createCompanionSession(
             ok: false,
             error: new CompanionProtocolError('CANCELLED', env.reason ?? 'peer cancelled'),
           })
+          continue
+        }
+        if (env.type === 'event') {
+          // M70: host→client events ride outside the request table.
+          opts.onEvent?.(env.name, env.payload)
           continue
         }
         // hello/req from a peer are not client-session frames: ignored.
