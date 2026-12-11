@@ -1,0 +1,17 @@
+{
+  "name": "@vexel/companion",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "build": "../extension/node_modules/.bin/tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@vexel/bridge": "workspace:*",
+    "@vexel/core": "workspace:*",
+    "@vexel/protocol": "workspace:*"
+  }
+}

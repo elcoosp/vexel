@@ -1,0 +1,726 @@
+/**
+ * M66 (milestones/M66.md) — "Service host with capability checks and
+ * cancellation tokens. Port existing services (fs guard, git runner,
+ * formatter, skills) behind the protocol."
+ *
+ * Each service mirrors its v2 HTTP route handler in packages/bridge — the
+ * same engine call (PAT-09 single-source), the same M16 workspace
+ * confinement, the same M18 outbound secret scan and the same stable
+ * error codes — mounted on the M65 capability vocabulary (fs.read,
+ * fs.write, exec, git, index) instead of HTTP middleware. The parity
+ * between the two transports is pinned by `daemon.unit.test.ts` against a
+ * live HTTP bridge.
+ *
+ * Wire vocabulary (docs/companion-protocol.md §Service vocabulary, M66):
+ *   health.ping (public) · fs.read · fs.readBytes · fs.browse · fs.pack ·
+ *   fs.write · fs.writeConfirm · fs.undo · git.diff · git.context ·
+ *   format.code · skills.{list,get,ref,search,install,review,updateCheck,
+ *   update,remove} · secrets.allow · privacy.forget
+ */
+import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+import { ALLOWED_CODE_EXT, GitContextRequestError, type WorkspaceRecord } from '@vexel/core'
+import {
+  GitRepoError,
+  bridgeVersion,
+  buildGitContextDoc,
+  buildGitDiffDoc,
+  getErrorMessage,
+  HOME_DIR,
+  listDirectoryEntries,
+  packFolderContents,
+  searchEntries,
+} from '@vexel/bridge/src/engine.ts'
+import { getSharedFormatterService } from '@vexel/bridge/src/formatter-service.ts'
+import {
+  getSkillContent,
+  getSkillRef,
+  listSkillSummaries,
+  refreshSkillIndex,
+} from '@vexel/bridge/src/skill-index.ts'
+import {
+  checkSkillUpdate,
+  installRemoteSkill,
+  reviewRemoteSkill,
+  updateRemoteSkill,
+} from '@vexel/bridge/src/skill-installer.ts'
+import { removeLocalSkill, searchRemoteSkills } from '@vexel/bridge/src/skills-registry.ts'
+import { sanitizeErrorText } from '@vexel/bridge/src/security.ts'
+import {
+  SecretsPolicy,
+  type SecretsPolicyOptions,
+  type SecretsWireReport,
+} from '@vexel/bridge/src/v2/secrets.ts'
+import { BridgeError } from '@vexel/bridge/src/v2/errors.ts'
+import { FsGuard, type GuardResult } from '@vexel/bridge/src/v2/workspaces.ts'
+import { WritePipeline } from '@vexel/bridge/src/v2/write-pipeline.ts'
+import {
+  StreamedBytes,
+  type CompanionService,
+  type CompanionServiceRequest,
+} from '../host-session.ts'
+
+export interface ServiceHostDeps {
+  /** M16: explicitly registered workspaces (the unit of trust). */
+  workspaces: readonly WorkspaceRecord[]
+  /** The managed skills root; defaults to the bridge's defaultSkillsDir(). */
+  skillsDir?: string
+  /** M18: the outbound secret-scan policy; defaults to warn. */
+  secrets?: SecretsPolicyOptions
+}
+
+export interface ServiceCallContext {
+  method: string
+  params: unknown
+  /** The negotiated capability set of the calling session. */
+  caps: readonly string[]
+  signal: AbortSignal
+}
+
+export interface ServiceHost {
+  /** Capability gate + method dispatch + error normalization. */
+  dispatch(ctx: ServiceCallContext): Promise<unknown>
+  /** The capability a method requires; null = public. */
+  capabilityFor(method: string): string | null
+  /** The raw method table (serveCompanionSession wiring). */
+  services: Record<string, CompanionService>
+}
+
+/** Guard denial → 403 E_DENIED (the M16 wire contract). */
+function deniedGuard(res: GuardResult): BridgeError {
+  if (res.ok) throw new Error('deniedGuard called on an ok resolution')
+  return new BridgeError('E_DENIED', 403, res.detail)
+}
+
+interface HostParams {
+  params: unknown
+  signal: AbortSignal
+  guard: FsGuard
+  pipeline: WritePipeline
+  secrets: SecretsPolicy
+  workspaces: readonly WorkspaceRecord[]
+  skillsDir: string
+  sanitizeRoots: readonly string[]
+}
+
+function body(p: HostParams): Record<string, unknown> {
+  return (
+    p.params && typeof p.params === 'object' && !Array.isArray(p.params) ? p.params : {}
+  ) as Record<string, unknown>
+}
+function str(value: unknown): string {
+  return typeof value === 'string' ? value : ''
+}
+function strArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []
+}
+function num(value: unknown, min: number, max: number, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.max(min, Math.min(max, Math.floor(value)))
+    : fallback
+}
+
+/** M18: the outbound document scan (warn attaches, redact rewrites, block 403s). */
+function scanOutbound(
+  p: HostParams,
+  content: string,
+  relPath: string
+): { content: string; secrets?: SecretsWireReport } {
+  const outcome = p.secrets.outbound(content, { relPath })
+  if (outcome.action === 'blocked') {
+    const count = outcome.report?.findings.length ?? 0
+    throw new BridgeError(
+      'E_DENIED',
+      403,
+      'Secret scan blocked the outbound document (' + count + ' finding(s))'
+    )
+  }
+  if (outcome.action === 'pass') return { content }
+  return { content: outcome.content ?? content, secrets: outcome.report ?? undefined }
+}
+
+const READ_LIMIT = 512 * 1024
+
+type Handler = (p: HostParams) => Promise<unknown>
+
+/**
+ * The method table — every entry mirrors one v2 route handler
+ * (packages/bridge/src/v2/routes.ts, v2 mode) over the same engine calls.
+ */
+function buildMethods(): Record<string, { cap: string | null; handle: Handler }> {
+  return {
+    'health.ping': {
+      cap: null,
+      handle: async () => ({
+        ok: true,
+        version: bridgeVersion(),
+        api: 'v1',
+        transport: 'companion',
+      }),
+    },
+
+    'fs.read': {
+      cap: 'fs.read',
+      handle: async (p) => {
+        const params = body(p)
+        const relPath = str(params['path'])
+        const resolved = await p.guard.resolve(str(params['ws']), relPath, 'read')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        if (resolved.abs === resolved.workspace.path) {
+          throw new BridgeError('E_DENIED', 403, 'Path traversal forbidden', 'E_PATH')
+        }
+        const ext = path.extname(resolved.abs).toLowerCase()
+        if (!ALLOWED_CODE_EXT.has(ext)) {
+          throw new BridgeError(
+            'E_DENIED',
+            403,
+            'File extension is not readable by the bridge',
+            'E_PATH'
+          )
+        }
+        const stat = await fs.stat(resolved.abs)
+        if (stat.size > READ_LIMIT) {
+          throw new BridgeError('E_TOO_LARGE', 413, 'File too large (> 512 KB)')
+        }
+        const content = await fs.readFile(resolved.abs, 'utf8')
+        const scanned = scanOutbound(p, content, relPath)
+        return {
+          relPath,
+          name: path.basename(resolved.abs),
+          content: scanned.content,
+          length: scanned.content.length,
+          ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+        }
+      },
+    },
+
+    // §5 byte-transfer twin of fs.read — raw bytes stream in CHUNK_SIZE
+    // frames instead of a base64-in-JSON string (the M65 spec names file
+    // reads as the streaming use case). Same guard, allowlist and cap.
+    'fs.readBytes': {
+      cap: 'fs.read',
+      handle: async (p) => {
+        const params = body(p)
+        const relPath = str(params['path'])
+        const resolved = await p.guard.resolve(str(params['ws']), relPath, 'read')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        if (resolved.abs === resolved.workspace.path) {
+          throw new BridgeError('E_DENIED', 403, 'Path traversal forbidden', 'E_PATH')
+        }
+        const ext = path.extname(resolved.abs).toLowerCase()
+        if (!ALLOWED_CODE_EXT.has(ext)) {
+          throw new BridgeError(
+            'E_DENIED',
+            403,
+            'File extension is not readable by the bridge',
+            'E_PATH'
+          )
+        }
+        const stat = await fs.stat(resolved.abs)
+        if (stat.size > READ_LIMIT) {
+          throw new BridgeError('E_TOO_LARGE', 413, 'File too large (> 512 KB)')
+        }
+        return new StreamedBytes(new Uint8Array(await fs.readFile(resolved.abs)))
+      },
+    },
+
+    'fs.browse': {
+      cap: 'fs.read',
+      handle: async (p) => {
+        const params = body(p)
+        const dirParam = str(params['dir'])
+        const q = str(params['q']).toLowerCase().trim()
+        try {
+          const resolved = await p.guard.resolve(str(params['ws']), dirParam, 'dir')
+          if (!resolved.ok) throw deniedGuard(resolved)
+          const wsRoot = resolved.workspace.path
+          const relDir = path.relative(wsRoot, resolved.abs)
+          const page = q
+            ? await searchEntries(resolved.abs, wsRoot, q, { isAborted: () => p.signal.aborted })
+            : await listDirectoryEntries(resolved.abs, wsRoot)
+          return {
+            rootLabel: resolved.workspace.name,
+            dir: relDir,
+            entries: page.entries,
+            truncated: page.truncated,
+          }
+        } catch (err: unknown) {
+          if (err instanceof BridgeError) throw err
+          const code = (err as NodeJS.ErrnoException)?.code
+          if (code === 'ENOENT' || code === 'ENOTDIR') {
+            return {
+              rootLabel: p.workspaces[0]?.name ?? '',
+              dir: '',
+              entries: [],
+              truncated: false,
+              missingDir: true,
+            }
+          }
+          throw err
+        }
+      },
+    },
+
+    'fs.pack': {
+      cap: 'fs.read',
+      handle: async (p) => {
+        const params = body(p)
+        const relDir = str(params['path'])
+        const resolved = await p.guard.resolve(str(params['ws']), relDir, 'dir')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        if (resolved.abs === resolved.workspace.path) {
+          throw new BridgeError(
+            'E_DENIED',
+            403,
+            'Cannot pack the workspace root directly',
+            'E_PATH'
+          )
+        }
+        const packed = await packFolderContents(resolved.abs, relDir)
+        const scanned = scanOutbound(p, packed.content, relDir)
+        return {
+          ok: true,
+          ...packed,
+          content: scanned.content,
+          tokensEst: Math.max(1, Math.round(scanned.content.length / 4)),
+          ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+        }
+      },
+    },
+
+    'fs.write': {
+      cap: 'fs.write',
+      handle: async (p) => {
+        const params = body(p)
+        const relPath = str(params['relPath']).trim()
+        const content = str(params['content'])
+        if (Buffer.byteLength(content, 'utf8') > READ_LIMIT) {
+          throw new BridgeError('E_TOO_LARGE', 413, 'Content exceeds 512 KB limit')
+        }
+        const invalid = invalidWriteRelPath(relPath)
+        const outcome = await p.pipeline.plan(str(params['ws']), relPath, content)
+        if (outcome.verdict === 'deny') {
+          throw new BridgeError('E_DENIED', 403, outcome.reasons.join('; '))
+        }
+        if (outcome.verdict === 'needs-confirm') {
+          if (invalid) throw invalid
+          return {
+            status: 'needs-confirm',
+            planId: outcome.planId,
+            relPath: outcome.relPath,
+            mode: outcome.mode,
+            diff: outcome.diff,
+            bytes: outcome.bytes,
+          }
+        }
+        if (invalid) {
+          // The create already landed; roll it back with its own journal
+          // entry so a 400 never leaves a half-accepted write behind.
+          await p.pipeline.undo(str(params['ws']), outcome.journalId)
+          throw invalid
+        }
+        return {
+          ok: true,
+          relPath: outcome.relPath,
+          bytes: outcome.bytes,
+          journalId: outcome.journalId,
+        }
+      },
+    },
+
+    'fs.writeConfirm': {
+      cap: 'fs.write',
+      handle: async (p) => {
+        const planId = str(body(p)['planId']).trim()
+        const confirmed = await p.pipeline.confirm(planId)
+        if (!confirmed.ok) {
+          throw new BridgeError('E_NOT_FOUND', 404, confirmed.reason)
+        }
+        return {
+          ok: true,
+          relPath: confirmed.relPath,
+          bytes: confirmed.bytes,
+          journalId: confirmed.journalId,
+        }
+      },
+    },
+
+    'fs.undo': {
+      cap: 'fs.write',
+      handle: async (p) => {
+        const params = body(p)
+        const journalId = str(params['journalId']).trim()
+        const undone = await p.pipeline.undo(str(params['ws']), journalId)
+        if (!undone.ok) {
+          throw new BridgeError('E_NOT_FOUND', 404, undone.reason)
+        }
+        return { ok: true, relPath: undone.relPath, restored: undone.restored, journalId }
+      },
+    },
+
+    'git.diff': {
+      cap: 'git',
+      handle: async (p) => {
+        const params = body(p)
+        const relDir = str(params['dir'])
+        const resolved = await p.guard.resolve(str(params['ws']), relDir, 'dir')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        let doc
+        try {
+          doc = await buildGitDiffDoc(resolved.abs, relDir)
+        } catch (err: unknown) {
+          if (err instanceof GitRepoError) {
+            throw new BridgeError('E_NOT_FOUND', 404, getErrorMessage(err))
+          }
+          throw new BridgeError('E_INTERNAL', 500)
+        }
+        const scanned = scanOutbound(p, doc.content, relDir)
+        return {
+          ok: true,
+          ...doc,
+          content: scanned.content,
+          tokensEst: Math.max(1, Math.round(scanned.content.length / 4)),
+          ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+        }
+      },
+    },
+
+    'git.context': {
+      cap: 'git',
+      handle: async (p) => {
+        const params = body(p)
+        const dir = str(params['dir'])
+        const contextMode = params['mode']
+        if (typeof contextMode !== 'string') {
+          throw new BridgeError(
+            'E_INVALID',
+            400,
+            'mode is required (staged|worktree|branch|range|commit)'
+          )
+        }
+        const paths = strArray(params['paths'])
+        const request = {
+          mode: contextMode as 'staged' | 'worktree' | 'branch' | 'range' | 'commit',
+          ...(typeof params['base'] === 'string' && params['base'] !== ''
+            ? { base: params['base'] }
+            : {}),
+          ...(typeof params['from'] === 'string' && params['from'] !== ''
+            ? { from: params['from'] }
+            : {}),
+          ...(typeof params['to'] === 'string' && params['to'] !== '' ? { to: params['to'] } : {}),
+          ...(typeof params['sha'] === 'string' && params['sha'] !== ''
+            ? { sha: params['sha'] }
+            : {}),
+          ...(paths.length > 0 ? { paths } : {}),
+          includeCommitMessages: params['includeCommitMessages'] === true,
+          includeBranch: params['includeBranch'] === true,
+          perFileCap: num(params['perFileCap'], 200, 64 * 1024, 16_000),
+          totalCap: num(params['totalCap'], 2000, 480_000, 120_000),
+          statOnlyOverChars: num(params['statOnlyOverChars'], 500, 200_000, 48_000),
+        } as const
+        const resolved = await p.guard.resolve(str(params['ws']), dir, 'dir')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        let doc
+        try {
+          doc = await buildGitContextDoc(resolved.abs, dir, request)
+        } catch (err: unknown) {
+          if (err instanceof GitContextRequestError) {
+            throw new BridgeError('E_INVALID', 400, getErrorMessage(err))
+          }
+          if (err instanceof GitRepoError) {
+            throw new BridgeError('E_NOT_FOUND', 404, getErrorMessage(err))
+          }
+          throw err
+        }
+        const scanned = scanOutbound(p, doc.content, dir || '.')
+        return {
+          ok: true,
+          mode: doc.mode,
+          changedFiles: doc.changedFiles,
+          dirtySummary: doc.dirtySummary,
+          truncated: doc.truncated,
+          untracked: doc.untrackedPaths,
+          conflicts: doc.conflictPaths,
+          submodules: doc.submodulePaths,
+          statOnly: doc.statOnlyPaths,
+          tokensEst: Math.max(1, Math.round(scanned.content.length / 4)),
+          ...(doc.commits !== undefined ? { commits: doc.commits } : {}),
+          content: scanned.content,
+          ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+        }
+      },
+    },
+
+    'format.code': {
+      cap: 'exec',
+      handle: async (p) => {
+        const params = body(p)
+        const code = str(params['code'])
+        const lang = (str(params['lang']) || 'txt').trim()
+        const filename = str(params['filename']).trim() || undefined
+        if (!code.trim()) {
+          return { ok: true, status: 'empty', formatted: code, engine: 'empty' }
+        }
+        return await getSharedFormatterService().format({ code, lang, filenameHint: filename })
+      },
+    },
+
+    'skills.list': {
+      cap: 'index',
+      handle: async (p) => {
+        const skills = await listSkillSummaries(p.skillsDir, { signal: p.signal })
+        return { count: skills.length, skills }
+      },
+    },
+
+    'skills.get': {
+      cap: 'index',
+      handle: async (p) => {
+        const id = str(body(p)['id'])
+        // The HTTP server keeps the persistent index warm with a watcher;
+        // the on-demand reads refresh it instead (same M24 freshness).
+        await refreshSkillIndex(p.skillsDir, { signal: p.signal })
+        const res = await getSkillContent(p.skillsDir, id)
+        if (!res.ok) {
+          throw new BridgeError(
+            'E_NOT_FOUND',
+            404,
+            res.code === 'E_PATH' ? 'Malformed skill id' : 'No such skill'
+          )
+        }
+        return { skill: res.skill }
+      },
+    },
+
+    'skills.ref': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        await refreshSkillIndex(p.skillsDir, { signal: p.signal })
+        const res = await getSkillRef(p.skillsDir, str(params['id']), str(params['refPath']))
+        if (!res.ok) {
+          throw new BridgeError(
+            res.code === 'E_PATH' ? 'E_DENIED' : 'E_NOT_FOUND',
+            res.code === 'E_PATH' ? 403 : 404,
+            res.code === 'E_PATH' ? 'Path traversal forbidden' : 'No such skill reference',
+            res.code
+          )
+        }
+        return { ref: res.ref }
+      },
+    },
+
+    'skills.search': {
+      cap: 'index',
+      handle: async (p) => {
+        const q = str(body(p)['q'])
+        const remote = await searchRemoteSkills(q).catch(() => [])
+        return { skills: remote }
+      },
+    },
+
+    'skills.install': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        const repo = str(params['repo'])
+        const name = str(params['name']) || undefined
+        // M23: the install is born quarantined — the response carries the
+        // review payload the review dialog renders before an explicit trust.
+        return await installRemoteSkill(repo, name)
+      },
+    },
+
+    'skills.review': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        const id = str(params['id'])
+        const dir = str(params['dir']) || undefined
+        const decision =
+          params['decision'] === 'reject' ? 'reject' : params['decision'] === 'trust' ? 'trust' : ''
+        if (!decision) {
+          throw new BridgeError('E_INVALID', 400, "decision must be 'trust' or 'reject'")
+        }
+        return await reviewRemoteSkill(id, { dir, decision })
+      },
+    },
+
+    'skills.updateCheck': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        return await checkSkillUpdate(str(params['id']), { dir: str(params['dir']) || undefined })
+      },
+    },
+
+    'skills.update': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        return await updateRemoteSkill(str(params['id']), { dir: str(params['dir']) || undefined })
+      },
+    },
+
+    'skills.remove': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        const result = await removeLocalSkill(str(params['id']), str(params['dir']) || undefined)
+        // BUG-24: a removal that matched nothing is a real 404, not a 200
+        // the UI has to guess at.
+        if (result.removed.length === 0) {
+          throw new BridgeError(
+            'E_NOT_FOUND',
+            404,
+            'No managed skill directory matched the request'
+          )
+        }
+        return result
+      },
+    },
+
+    'secrets.allow': {
+      cap: 'fs.write',
+      handle: async (p) => {
+        const params = body(p)
+        const pathGlob = str(params['path']).trim()
+        const justification = str(params['justification']).trim()
+        const rules = strArray(params['rules'])
+        const ttlRaw = typeof params['ttlDays'] === 'number' ? Math.floor(params['ttlDays']) : 30
+        if (!pathGlob || pathGlob.includes('..')) {
+          throw new BridgeError('E_INVALID', 400, 'path must be a non-empty relative glob')
+        }
+        if (!justification) {
+          throw new BridgeError(
+            'E_INVALID',
+            400,
+            'justification is required for a secret-scan allowlist entry'
+          )
+        }
+        if (!Number.isFinite(ttlRaw) || ttlRaw < 1 || ttlRaw > 365) {
+          throw new BridgeError('E_INVALID', 400, 'ttlDays must be between 1 and 365')
+        }
+        return {
+          ok: true,
+          entry: p.secrets.addAllowlistEntry({
+            pathGlob,
+            rules: rules.length > 0 ? rules : undefined,
+            justification,
+            ttlDays: ttlRaw,
+          }),
+        }
+      },
+    },
+
+    'privacy.forget': {
+      cap: 'fs.write',
+      handle: async (p) => {
+        const purged: string[] = []
+        for (const ws of p.workspaces) {
+          try {
+            await p.pipeline.purgeJournal(ws.path)
+            purged.push(ws.id)
+          } catch {
+            // A journal that cannot be removed is reported, not fatal — the
+            // extension-side wipe still completes (M20 contract).
+          }
+        }
+        p.secrets.resetAllowlist()
+        return { ok: true, journalsPurged: purged, allowlistCleared: true }
+      },
+    },
+  }
+
+  /** The bridge wire rule: saved files carry an extension (400 otherwise). */
+  function invalidWriteRelPath(relPath: string): BridgeError | null {
+    if (!relPath || relPath.endsWith('/') || !path.extname(path.basename(relPath))) {
+      return new BridgeError(
+        'E_INVALID',
+        400,
+        'File path must include a file extension (e.g. .ts, .py)',
+        'E_BAD_REQUEST'
+      )
+    }
+    return null
+  }
+}
+
+const METHODS = buildMethods()
+
+export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
+  if (deps.workspaces.length === 0) {
+    // M0.1 SEC-06 discipline: the companion never assumes a root either.
+    throw new Error(
+      'No workspace registered (M0.1 SEC-06): start the companion with a registered workspace. $HOME is never assumed.'
+    )
+  }
+  const guard = new FsGuard({ workspaces: deps.workspaces })
+  const pipeline = new WritePipeline({ guard })
+  const secrets = new SecretsPolicy(deps.secrets)
+  const skillsDir = deps.skillsDir ?? ''
+  // SEC-17 discipline, same roots the HTTP router sanitizes: registered
+  // workspace paths, the operator's home and the tmp dir.
+  const sanitizeRoots: string[] = [
+    ...deps.workspaces.map((ws) => ws.path),
+    HOME_DIR,
+    os.tmpdir(),
+  ].filter((root) => root !== '')
+
+  const hostParams = (ctx: ServiceCallContext): HostParams => ({
+    params: ctx.params,
+    signal: ctx.signal,
+    guard,
+    pipeline,
+    secrets,
+    workspaces: deps.workspaces,
+    skillsDir,
+    sanitizeRoots,
+  })
+
+  const services: Record<string, CompanionService> = {}
+  for (const [method, entry] of Object.entries(METHODS)) {
+    services[method] = {
+      call: async (req: CompanionServiceRequest) => {
+        try {
+          return await entry.handle(hostParams({ ...req, caps: [] }))
+        } catch (err: unknown) {
+          if (err instanceof BridgeError) throw err
+          // Stable-code mapping for engine errors that carry a code
+          // (ENOENT family → E_NOT_FOUND, everything else → E_INTERNAL).
+          const code = (err as NodeJS.ErrnoException)?.code
+          if (code === 'ENOENT' || code === 'ENOTDIR') {
+            throw new BridgeError('E_NOT_FOUND', 404)
+          }
+          throw new BridgeError(
+            'E_INTERNAL',
+            500,
+            sanitizeErrorText(getErrorMessage(err), sanitizeRoots)
+          )
+        }
+      },
+    }
+  }
+
+  return {
+    dispatch: async (ctx: ServiceCallContext) => {
+      const entry = METHODS[ctx.method]
+      if (!entry) {
+        throw new BridgeError('E_INVALID', 400, 'unknown method: ' + ctx.method)
+      }
+      if (entry.cap !== null && !ctx.caps.includes(entry.cap)) {
+        const err = new Error('method ' + ctx.method + ' requires the ' + entry.cap + ' capability')
+        ;(err as unknown as { code: string }).code = 'CAPABILITY'
+        throw err
+      }
+      return await services[ctx.method]!.call({
+        method: ctx.method,
+        params: ctx.params,
+        signal: ctx.signal,
+      })
+    },
+    capabilityFor: (method: string) => METHODS[method]?.cap ?? null,
+    services,
+  }
+}
