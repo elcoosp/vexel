@@ -87,7 +87,8 @@ const renderSamples: number[] = []
 for (let i = 0; i < 200; i++) {
   const t0 = process.hrtime.bigint()
   const md = renderParityMatrix(rows)
-  if (!md.includes('| Feature | Chrome | Edge | Firefox | Documented gap |')) {
+  // M152 added the safari column to the generated header.
+  if (!md.includes('| Feature | Chrome | Edge | Firefox | Safari | Documented gap |')) {
     throw new Error('render regression')
   }
   renderSamples.push(Number(process.hrtime.bigint() - t0) / 1e6)
