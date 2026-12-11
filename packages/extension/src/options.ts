@@ -107,6 +107,7 @@ const fieldLabels: Record<string, () => string> = {
   'features.preview': () => t`Instant preview cache`,
   'features.onboarding': () => t`First-run onboarding`,
   'features.recents': () => t`Recent files cache`,
+  'features.tutorials': () => t`Interactive tutorials`,
   'bridge.pairingStatus': () => t`Bridge pairing`,
   'advanced.debugLogging': () => t`Debug logging`,
 }
