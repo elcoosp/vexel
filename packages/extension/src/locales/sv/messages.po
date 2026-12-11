@@ -230,7 +230,7 @@ msgstr "{name}: okänd filtyp — bifoga text, kod eller bilder"
 msgid "{pct}% match"
 msgstr "{pct}% träff"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} problem hittades — varje ett har en åtgärd"
 
@@ -357,11 +357,11 @@ msgstr "AI-modeller"
 msgid "All"
 msgstr "Alla"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "All checks passed"
 msgstr "Alla kontroller godkända"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "All features healthy"
 msgstr "Alla funktioner friska"
 
@@ -668,7 +668,7 @@ msgstr "gren"
 msgid "Branch point"
 msgstr "Förgreningspunkt"
 
-#: src/features/thread-rail.ts:311
+#: src/features/thread-rail.ts:313
 msgid "Branches"
 msgstr "Grenar"
 
@@ -680,11 +680,11 @@ msgstr "Bridge"
 msgid "Bridge journal purged"
 msgstr "Bridgejournal rensad"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 msgid "Bridge not paired"
 msgstr "Bridge inte parade"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge not reachable"
 msgstr "Bridge onåbar"
 
@@ -692,11 +692,11 @@ msgstr "Bridge onåbar"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Bridge valfri — para den senare från popupen"
 
-#: src/doctor/surface.ts:135
+#: src/doctor/surface.ts:138
 msgid "Bridge outdated"
 msgstr "Bridge föråldrad"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -714,7 +714,7 @@ msgstr "Bridge-parning"
 msgid "Bridge pairing expired — pair again"
 msgstr "Bridge-parning utgången — para igen"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge running"
 msgstr "Bridge kör"
 
@@ -734,15 +734,15 @@ msgstr "Bridgeversion: {bridgeRoot}"
 msgid "Browse"
 msgstr "Bläddra"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser supported"
 msgstr "Webbläsare stödd"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser unsupported"
 msgstr "Webbläsare stöds inte"
 
-#: src/features/thread-rail.ts:320
+#: src/features/thread-rail.ts:322
 msgid "Budget"
 msgstr "Budget"
 
@@ -1137,8 +1137,8 @@ msgstr "Kodreparation"
 msgid "Collapse"
 msgstr "Fäll ihop"
 
-#: src/features/thread-rail.ts:345
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:347
+#: src/features/thread-rail.ts:733
 msgid "Collapse outline"
 msgstr "Fäll ihop översikt"
 
@@ -1177,7 +1177,15 @@ msgstr "Kommandopalett"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Kommandon är endast visning — Vexel kör dem aldrig."
 
-#: src/features/thread-rail.ts:302
+#: src/doctor/surface.ts:154
+msgid "Companion not registered"
+msgstr "Companion inte registrerad"
+
+#: src/doctor/surface.ts:154
+msgid "Companion registered"
+msgstr "Companion registrerad"
+
+#: src/features/thread-rail.ts:304
 msgid "Compare"
 msgstr "Jämför"
 
@@ -1229,7 +1237,7 @@ msgstr "Anslut en projektmapp"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:221
+#: src/doctor/surface.ts:226
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
@@ -1300,7 +1308,8 @@ msgstr "Konversation exporterad ({kb} kB)"
 msgid "Copied"
 msgstr "Kopierat"
 
-#: src/doctor/surface.ts:195
+#: src/doctor/surface.ts:200
+#: src/doctor/surface.ts:243
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Kopierat — kör det i en terminal och kör kontrollerna igen"
 
@@ -1336,7 +1345,7 @@ msgstr "Kopierat med overifierad syntax (rad {errLine})"
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
 #: src/features/snippet-panel.ts:405
-#: src/features/thread-rail.ts:471
+#: src/features/thread-rail.ts:473
 #: src/popup.ts:252
 #: src/popup.ts:598
 msgid "Copy"
@@ -1346,11 +1355,11 @@ msgstr "Kopiera"
 msgid "Copy actions"
 msgstr "Kopieringsåtgärder"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this code block"
 msgstr "Kopieringsåtgärder för detta kodblock"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this turn"
 msgstr "Kopieringsåtgärder för denna tur"
 
@@ -1397,11 +1406,15 @@ msgstr "Kopiera digest som Markdown"
 #: src/features/structured-panel.ts:222
 #: src/features/structured-panel.ts:406
 msgid "Copy failed"
-msgstr "Kopiering misslyckades"
+msgstr "Copy failed"
 
-#: src/doctor/surface.ts:196
+#: src/doctor/surface.ts:201
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
-msgstr "Kopiering misslyckades — kommandot är: {BRIDGE_START_COMMAND}"
+msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
+
+#: src/doctor/surface.ts:244
+msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1791,7 +1804,7 @@ msgid "Export thread"
 msgstr "Exportera tråd"
 
 #: src/features/palette/view.ts:86
-#: src/features/thread-rail.ts:280
+#: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Exportera…"
 
@@ -1848,7 +1861,7 @@ msgstr "Favoriter gäller ett grenblad."
 msgid "Features"
 msgstr "Funktioner"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "Features degraded"
 msgstr "Funktioner degraderade"
 
@@ -1917,7 +1930,7 @@ msgstr "Klar med läsning"
 msgid "First-run onboarding"
 msgstr "Första-gång-onboarding"
 
-#: src/doctor/surface.ts:261
+#: src/doctor/surface.ts:276
 msgid "Fix"
 msgstr "Fixa"
 
@@ -1940,11 +1953,11 @@ msgstr "Mapp"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Mappkontext från {folderName}: {0} filer, {1} hoppade över · {2} tokens"
 
-#: src/doctor/surface.ts:224
+#: src/doctor/surface.ts:229
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Mapp inte ansluten — välj en från popupen eller paletten"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:146
 msgid "Folder permission lost"
 msgstr "Mappbehörighet förlorad"
 
@@ -2334,7 +2347,7 @@ msgstr " Lokala embeddings är opt-in — aktivera dem i inställningarna nedan.
 msgid "Local engines only"
 msgstr "Endast lokala motorer"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "Local folder connected"
 msgstr "Lokal mapp ansluten"
 
@@ -2530,8 +2543,8 @@ msgstr "Inga begränsningar hittade — lägg till språk, versioner eller vad s
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:678
-#: src/features/thread-rail.ts:690
+#: src/features/thread-rail.ts:680
+#: src/features/thread-rail.ts:692
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -2561,11 +2574,11 @@ msgstr "Ingen fix tillgänglig för detta fynd."
 msgid "No git repository found here"
 msgstr "Inget git-repo hittades här"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "No local folder connected"
 msgstr "Ingen lokal mapp ansluten"
 
-#: src/features/thread-rail.ts:512
+#: src/features/thread-rail.ts:514
 msgid "No matches"
 msgstr "Inga träffar"
 
@@ -2848,8 +2861,8 @@ msgstr "Öppna genvägsfusklappen"
 msgid "Open the thread library panel"
 msgstr "Öppna trådbibliotekspanelen"
 
-#: src/doctor/surface.ts:210
-#: src/doctor/surface.ts:213
+#: src/doctor/surface.ts:215
+#: src/doctor/surface.ts:218
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Öppna Vexelpoppen för att para bridgeen"
 
@@ -2918,7 +2931,7 @@ msgstr "Para bridge"
 msgid "Paired ✓"
 msgstr "Parat ✓"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:142
 msgid "Pairing key expired"
 msgstr "Parningsnyckel utgången"
 
@@ -3050,11 +3063,11 @@ msgstr "Fäst av policy"
 msgid "Pinned to favorites."
 msgstr "Fäst i favoriter."
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
 msgstr "Plattformfunktionerna är kompletta"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform limits detected"
 msgstr "Plattformbegränsningar upptäckta"
 
@@ -3248,7 +3261,7 @@ msgstr "Re-embeddar {0} av {1} ({2}%)"
 msgid "Re-run"
 msgstr "Kör igen"
 
-#: src/features/thread-rail.ts:338
+#: src/features/thread-rail.ts:340
 msgid "Read"
 msgstr "Läs"
 
@@ -3837,7 +3850,7 @@ msgstr "Sök i inställningar"
 msgid "Search snippets"
 msgstr "Sök snippets"
 
-#: src/features/thread-rail.ts:287
+#: src/features/thread-rail.ts:289
 msgid "Search the thread outline"
 msgstr "Sök i trådöversikten"
 
@@ -3930,8 +3943,8 @@ msgstr "Genvägsfusklapp"
 msgid "Shortcuts"
 msgstr "Genvägar"
 
-#: src/features/thread-rail.ts:273
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:275
+#: src/features/thread-rail.ts:733
 msgid "Show outline"
 msgstr "Visa översikt"
 
@@ -4042,7 +4055,7 @@ msgstr "Hoppa över"
 msgid "Skip code"
 msgstr "Hoppa över kod"
 
-#: src/features/thread-rail.ts:264
+#: src/features/thread-rail.ts:266
 msgid "Skip turn navigation"
 msgstr "Hoppa över turnavigation"
 
@@ -4097,7 +4110,7 @@ msgstr "Snippet sparat i biblioteket"
 msgid "Snippet saved to the library."
 msgstr "Snippet sparat i biblioteket."
 
-#: src/features/thread-rail.ts:329
+#: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "Snippets"
 
@@ -4123,7 +4136,7 @@ msgstr "Sorterad efter"
 
 #: src/features/citations-panel.ts:175
 #: src/features/citations-panel.ts:180
-#: src/features/thread-rail.ts:293
+#: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "Källor"
 
@@ -4187,7 +4200,7 @@ msgstr "Steg 3 av 3 · Flöde & hastighet"
 msgid "Stop"
 msgstr "Stoppa"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage quota tight"
 msgstr "Lagringskvot trång"
 
@@ -4195,7 +4208,7 @@ msgstr "Lagringskvot trång"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Lagring otillgänglig — inget rensades"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage usage healthy"
 msgstr "Lagringsanvändning frisk"
 
@@ -4444,7 +4457,7 @@ msgstr "Trådbiblioteket otillgängligt"
 msgid "Thread library opened"
 msgstr "Trådbiblioteket öppnat"
 
-#: src/features/thread-rail.ts:363
+#: src/features/thread-rail.ts:365
 msgid "Thread outline"
 msgstr "Trådöversikt"
 
@@ -4656,7 +4669,7 @@ msgstr "ppdatering tillämpad: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Uppdateringsdiff (fäst → senaste)"
 
-#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:250
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Uppdatera din webbläsare till senaste versionen och kör kontrollerna igen"
 
@@ -4728,7 +4741,7 @@ msgstr "Vexel vilar på origo du inte beviljat — att aktivera en webbplats inn
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel-guiderna"
 
-#: src/boot.ts:48
+#: src/boot.ts:49
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel uppdaterades — ladda om sidan för att återaktivera det."
 
