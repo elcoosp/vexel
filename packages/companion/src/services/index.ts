@@ -16,11 +16,27 @@
  *   fs.write · fs.writeConfirm · fs.undo · git.diff · git.context ·
  *   format.code · skills.{list,get,ref,search,install,review,updateCheck,
  *   update,remove} · secrets.allow · privacy.forget
+ *
+ * M70 (milestones/M70.md) adds the workspace-management surface and the
+ * trust gate: workspace.{list,trust,policy,watch} behind the `workspace`
+ * capability, and `fs.write` refuses an untrusted workspace with the
+ * specific `E_TRUST` code — "Untrusted workspaces cannot run commands or
+ * write until trusted". The gate is armed when the host mounts a trust
+ * store; a host without one keeps the M66 behavior. Reads are never gated
+ * (the registry stays visible so the client can render the prompt).
  */
 import fs from 'node:fs/promises'
+import fsSync from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { ALLOWED_CODE_EXT, GitContextRequestError, type WorkspaceRecord } from '@vexel/core'
+import {
+  ALLOWED_CODE_EXT,
+  GitContextRequestError,
+  selectWorkspace,
+  trustAllows,
+  type WorkspaceConfig,
+  type WorkspaceRecord,
+} from '@vexel/core'
 import {
   GitRepoError,
   bridgeVersion,
@@ -60,6 +76,27 @@ import {
   type CompanionService,
   type CompanionServiceRequest,
 } from '../host-session.ts'
+import type { WorkspaceTrustStore } from '../trust.ts'
+import { loadWorkspaceConfig } from '../workspace-config.ts'
+import { scanWorkspace } from '../index/scan.ts'
+import type { WorkspaceIndex } from '../index/workspace-index.ts'
+
+/** M70: the daemon-mounted watcher seam (`workspace.watch` rides it). */
+export interface WorkspaceWatcherHost {
+  start(record: WorkspaceRecord): Promise<void> | void
+  stop(id: string): boolean
+  watching(): string[]
+}
+
+/**
+ * M71: the per-workspace index store. The daemon mounts one; `open`
+ * lazily creates/attaches the per-workspace SQLite index and
+ * `applyChange` is the watcher's incremental feed.
+ */
+export interface WorkspaceIndexHost {
+  open(ws: WorkspaceRecord): Promise<WorkspaceIndex>
+  applyChange(wsId: string, relPath: string): Promise<void>
+}
 
 export interface ServiceHostDeps {
   /** M16: explicitly registered workspaces (the unit of trust). */
@@ -68,6 +105,17 @@ export interface ServiceHostDeps {
   skillsDir?: string
   /** M18: the outbound secret-scan policy; defaults to warn. */
   secrets?: SecretsPolicyOptions
+  /**
+   * M70: the persisted trust ledger. When mounted, `fs.write` refuses an
+   * untrusted workspace with `E_TRUST`; absent, the M66 behavior stands.
+   */
+  trust?: WorkspaceTrustStore
+  /** M70: per-workspace config loader; defaults to the .vexel disk read. */
+  loadConfig?: (ws: WorkspaceRecord) => WorkspaceConfig
+  /** M70: the watcher host (started by the daemon when opts.watch). */
+  watcher?: WorkspaceWatcherHost
+  /** M71: the per-workspace index store (the index.* wire methods). */
+  indexes?: WorkspaceIndexHost
 }
 
 export interface ServiceCallContext {
@@ -102,6 +150,33 @@ interface HostParams {
   workspaces: readonly WorkspaceRecord[]
   skillsDir: string
   sanitizeRoots: readonly string[]
+  /** M70 trust gate + config + watcher wiring (optional by design). */
+  trust: WorkspaceTrustStore | null
+  loadConfig: (ws: WorkspaceRecord) => WorkspaceConfig
+  watcher: WorkspaceWatcherHost | null
+  /** M71 index store (optional; the daemon mounts one when opts.index). */
+  indexes: WorkspaceIndexHost | null
+}
+
+/**
+ * M70: the trust gate — "Untrusted workspaces cannot run commands or write
+ * until trusted" (milestones/M70.md). Writes answer the specific `E_TRUST`
+ * code so the client renders the trust prompt as the fix; reads are never
+ * gated. The gate is armed only when the host mounted a trust store.
+ */
+function requireTrustedWorkspace(p: HostParams, selector: string): WorkspaceRecord {
+  const ws = selectWorkspace(p.workspaces, selector)
+  if (!ws) {
+    throw new BridgeError('E_DENIED', 403, 'Unknown workspace')
+  }
+  if (p.trust && !trustAllows(p.trust.state(ws.id), 'write')) {
+    throw new BridgeError(
+      'E_TRUST',
+      403,
+      "Workspace '" + ws.name + "' is not trusted — approve it with workspace.trust before writes"
+    )
+  }
+  return ws
 }
 
 function body(p: HostParams): Record<string, unknown> {
@@ -298,6 +373,9 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         if (Buffer.byteLength(content, 'utf8') > READ_LIMIT) {
           throw new BridgeError('E_TOO_LARGE', 413, 'Content exceeds 512 KB limit')
         }
+        // M70: the trust gate runs before any pipeline work — a denied
+        // write never creates a plan or a journal entry.
+        requireTrustedWorkspace(p, str(params['ws']))
         const invalid = invalidWriteRelPath(relPath)
         const outcome = await p.pipeline.plan(str(params['ws']), relPath, content)
         if (outcome.verdict === 'deny') {
@@ -631,6 +709,153 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         return { ok: true, journalsPurged: purged, allowlistCleared: true }
       },
     },
+
+    // -- M70 workspace management --------------------------------------------
+
+    'workspace.list': {
+      cap: 'workspace',
+      handle: async (p) => {
+        const workspaces = p.workspaces.map((ws) => ({
+          id: ws.id,
+          name: ws.name,
+          trust: p.trust?.state(ws.id) ?? 'untrusted',
+          readonly: ws.readonly === true,
+        }))
+        return { count: workspaces.length, workspaces }
+      },
+    },
+
+    'workspace.trust': {
+      cap: 'workspace',
+      handle: async (p) => {
+        const params = body(p)
+        const decision = str(params['decision'])
+        if (decision !== 'trust' && decision !== 'revoke') {
+          throw new BridgeError('E_INVALID', 400, "decision must be 'trust' or 'revoke'")
+        }
+        const ws = selectWorkspace(p.workspaces, str(params['ws']))
+        if (!ws) {
+          throw new BridgeError('E_DENIED', 403, 'Unknown workspace')
+        }
+        if (!p.trust) {
+          throw new BridgeError('E_INVALID', 400, 'trust store not mounted')
+        }
+        const state = decision === 'trust' ? 'trusted' : 'untrusted'
+        p.trust.set(ws.id, state)
+        return { ok: true, ws: ws.id, trust: state }
+      },
+    },
+
+    'workspace.policy': {
+      cap: 'workspace',
+      handle: async (p) => {
+        const ws = selectWorkspace(p.workspaces, str(body(p)['ws']))
+        if (!ws) {
+          throw new BridgeError('E_DENIED', 403, 'Unknown workspace')
+        }
+        let config: WorkspaceConfig
+        try {
+          config = p.loadConfig(ws)
+        } catch (err: unknown) {
+          // Fail closed: a malformed config.toml / policy.toml is a 400 with
+          // the parser's file:line detail, never a silent default.
+          throw new BridgeError('E_INVALID', 400, err instanceof Error ? err.message : String(err))
+        }
+        return { ok: true, ws: ws.id, config }
+      },
+    },
+
+    'workspace.watch': {
+      cap: 'workspace',
+      handle: async (p) => {
+        const ws = selectWorkspace(p.workspaces, str(body(p)['ws']))
+        if (!ws) {
+          throw new BridgeError('E_DENIED', 403, 'Unknown workspace')
+        }
+        if (!p.watcher) {
+          throw new BridgeError('E_INVALID', 400, 'watcher not mounted')
+        }
+        await p.watcher.start(ws)
+        return { ok: true, ws: ws.id, watching: true }
+      },
+    },
+
+    // -- M71 persistent workspace index ----------------------------------
+
+    'index.files': {
+      cap: 'index',
+      handle: async (p) => {
+        const idx = await requireIndex(p, str(body(p)['ws']))
+        const hits = idx.searchPaths(str(body(p)['q']), num(body(p)['limit'], 1, 100, 20))
+        return { hits }
+      },
+    },
+
+    'index.symbols': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        const idx = await requireIndex(p, str(params['ws']))
+        const kindRaw = str(params['kind'])
+        const hits = idx.searchSymbols(
+          str(params['q']),
+          kindRaw !== '' ? kindRaw : undefined,
+          num(params['limit'], 1, 100, 20)
+        )
+        return { hits }
+      },
+    },
+
+    'index.text': {
+      cap: 'index',
+      handle: async (p) => {
+        const idx = await requireIndex(p, str(body(p)['ws']))
+        const hits = idx.searchText(str(body(p)['q']), num(body(p)['limit'], 1, 100, 20))
+        return { hits }
+      },
+    },
+
+    'index.health': {
+      cap: 'index',
+      handle: async (p) => {
+        const idx = await requireIndex(p, str(body(p)['ws']))
+        return { ok: true, health: idx.health() }
+      },
+    },
+
+    'index.rebuild': {
+      cap: 'index',
+      handle: async (p) => {
+        const ws = await requireWorkspace(p, str(body(p)['ws']))
+        const idx = await requireIndex(p, ws.id)
+        // The rebuild scans the workspace through the ignore integration;
+        // content stays on disk — the index reads then hashes per file.
+        const scanned = scanWorkspace(ws.path, { denyGlobs: p.loadConfig(ws).denyGlobs })
+        const entries = scanned.map((e) => ({
+          relPath: e.relPath,
+          content: fsSync.readFileSync(path.join(ws.path, e.relPath), 'utf8'),
+        }))
+        const report = idx.rebuild(entries)
+        return { ok: true, report }
+      },
+    },
+  }
+
+  /** M71: resolve the index for a workspace selector (E_INVALID when absent). */
+  async function requireIndex(p: HostParams, selector: string): Promise<WorkspaceIndex> {
+    const ws = await requireWorkspace(p, selector)
+    if (!p.indexes) {
+      throw new BridgeError('E_INVALID', 400, 'index store not mounted')
+    }
+    return p.indexes.open(ws)
+  }
+
+  async function requireWorkspace(p: HostParams, selector: string): Promise<WorkspaceRecord> {
+    const ws = selectWorkspace(p.workspaces, selector)
+    if (!ws) {
+      throw new BridgeError('E_DENIED', 403, 'Unknown workspace')
+    }
+    return ws
   }
 
   /** The bridge wire rule: saved files carry an extension (400 otherwise). */
@@ -677,6 +902,10 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     workspaces: deps.workspaces,
     skillsDir,
     sanitizeRoots,
+    trust: deps.trust ?? null,
+    loadConfig: deps.loadConfig ?? ((ws: WorkspaceRecord) => loadWorkspaceConfig(ws.path)),
+    watcher: deps.watcher ?? null,
+    indexes: deps.indexes ?? null,
   })
 
   const services: Record<string, CompanionService> = {}
