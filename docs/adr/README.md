@@ -47,6 +47,12 @@
 | [0054](0054-error-capture.md) | Local error log: sanitize at capture, seal at rest, share by hand (M171) | Accepted |
 | [0055](0055-multi-adapter-registry.md) | The multi-adapter registry: one host table, id-widened contract, site-owned selectors (M156, M157) | Accepted |
 | [0056](0056-lazy-adapter-dispatch.md) | Lazy-chunk dispatch for new site adapters: the M11 budget edge (M158, M159) | Accepted |
+| [0057](0057-drift-patch-channel.md) | DOM drift defense: the signed declarative selector hot-patch channel (M188) | Accepted |
+| [0058](0058-docs-platform-v2.md) | Docs platform v2: the site built from the live registries, docs-match-code (M175) | Accepted |
+| [0059](0059-data-portability-format.md) | Data portability: the open-format archive and the migration matrix (M197) | Accepted |
+| [0060](0060-support-tooling.md) | Support tooling: the repro bundle format and the triage seam (M193) | Accepted |
+| [0061](0061-community-governance.md) | Community governance: the RFC lifecycle as data, the ladder as a decision table (M192) | Accepted |
+| [0062](0062-maintenance-plan.md) | The maintenance plan: relative support windows, a real-only deprecation registry, and a tested rotation (M196) | Accepted |
 
 ## How to add an ADR
 
