@@ -524,6 +524,47 @@ const clash = findConflicts([{ id: 'a', combo: 'Alt+J', when: 'global', remappab
 </ul>
 <pre><code>
 const schedule = createBackoffSchedule({ baseMs: 1000, factor: 2, maxMs: 60000, jitterRatio: 0 })
+</code></pre>
+<h2 id="workflows">workflows</h2>
+<h3 id="plan-context-first-then-capture-the-prompt-for-reuse">Plan context first, then capture the prompt for reuse</h3>
+<p>The plan → attach → capture loop: planContext assembles the budgeted bundle, its doc becomes the prompt body, and planCapture records the prompt into the M94 history so the next session can re-run it.</p>
+<ul>
+<li>Plan the bundle with planContext (ordering, budget, reasons).</li>
+<li>Compose the prompt around bundle.doc.</li>
+<li>Capture it with planCapture and find it again with searchHistory.</li>
+</ul>
+<pre><code>
+const bundle = await planContext(paths, plan, io); const { entries } = planCapture([], { text: 'Review ' + bundle.doc.slice(0, 40), now })
+</code></pre>
+<h3 id="templated-prompts-save-once-expand-per-target">Templated prompts: save once, expand per target</h3>
+<p>A reusable prompt lives as an M127 snippet with {{name}} variables; expandSnippet fills them all-or-nothing, and the expanded text is what gets captured — the stored bytes are never rewritten.</p>
+<ul>
+<li>Save the template as a snippet with {{name}} variables.</li>
+<li>Expand it with the concrete values.</li>
+<li>Capture the expanded prompt into the history.</li>
+</ul>
+<pre><code>
+const expansion = expandSnippet('{{name}}: summarize', { name: 'api.ts' }); planCapture([], { text: expansion.text, now })
+</code></pre>
+<h3 id="scan-secrets-before-anything-is-attached">Scan secrets before anything is attached</h3>
+<p>The M18 gate runs BEFORE the attach step: scanSecrets finds live credentials, applySecretPolicy redacts them under the configured mode, and only the redacted bytes continue down the workflow.</p>
+<ul>
+<li>Scan the payload with scanSecrets.</li>
+<li>Apply applySecretPolicy (redact) to the flagged ranges.</li>
+<li>Assert the redacted payload no longer carries the secret.</li>
+</ul>
+<pre><code>
+const { findings } = scanSecrets(payload); const out = applySecretPolicy(payload, 'redact')
+</code></pre>
+<h3 id="re-run-version-and-diff-a-review-prompt">Re-run, version and diff a review prompt</h3>
+<p>The repeatable review loop: the same prompt re-run against a new diff is CAPTURED as a new version (planCapture reRunOfId), and diffPromptVersions shows exactly what changed between runs.</p>
+<ul>
+<li>Capture the first review prompt.</li>
+<li>Re-run it with reRunOfId so it versions instead of duplicating.</li>
+<li>Diff the two versions with diffPromptVersions.</li>
+</ul>
+<pre><code>
+const a = planCapture([], { text: v1, now }); const b = planCapture(a.entries, { text: v2, now, reRunOfId: a.capture.id })
 </code></pre></main><footer><p>Generated 2026-12-10T00:00:00.000Z · local-first, zero telemetry.</p></footer><script>
 (function () {
   var INDEX = null;
