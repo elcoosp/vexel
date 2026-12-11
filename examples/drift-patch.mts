@@ -18,7 +18,10 @@ import {
 
 // ---------------------------------------------------------------------------
 // 1. The maintainer's keypair (the pinned public key half in production).
-const pair = await globalThis.crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])
+const pair = await globalThis.crypto.subtle.generateKey({ name: 'Ed25519' }, true, [
+  'sign',
+  'verify',
+])
 const keyId = 'drill-ed25519'
 const sign = async (bytes: Uint8Array): Promise<string> =>
   Buffer.from(
