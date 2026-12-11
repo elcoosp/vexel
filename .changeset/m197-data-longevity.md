@@ -1,0 +1,5 @@
+---
+'@vexel/core': minor
+---
+
+M197: data longevity — the `vexel.data-export/v1` open-format archive engine (ADR 0059) in `@vexel/core`: canonical-JSON sections with per-section schema ids, a SHA-256 checksum over the canonical bytes (flipped bytes fail `verifyDataExport` closed), import planning with the `overwrite`/`skip` conflict policy where unknown section schemas are skipped never applied, and `salvageDataExport` quarantining corrupt sections while keeping the sound ones. The extension gatherer/restore rides the `VexelStores` registry — sealed stores decrypt through the offscreen vault port, caches/secret-refs/session are excluded by the M20 discipline, and the user previews the skipped list before sharing. The migration matrix harness runs the REAL `defineStore` chains over historical fixtures for every released schema version (the M3 legacy raw shapes, the thread-cache v1→v2 discard, the settings v4→v5 backfill) and is pinned by tests; `docs/data-longevity.md` is generated from `SECTION_SCHEMAS` and docs-match-pinned; `pnpm bench` gains the archive round-trip gate.
