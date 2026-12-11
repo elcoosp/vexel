@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro'
 import { initLocaleSync } from './i18n'
 import { onContextInvalidated, rpc } from '@vexel/protocol'
 import { initPageTheme } from '@vexel/ui'
+import { bindKeyboardInset, initViewport } from './features/viewport'
 import { getSettingsController, getSettingsSnapshot, initLiveSettings } from './settings/store'
 import { getVexelStores } from './storage/namespaces'
 import { createLogger } from './logging/logger'
@@ -202,6 +203,13 @@ void (async () => {
       preference: () => getSettingsSnapshot().general.theme,
       onPreferenceChange: (cb) => getSettingsController().subscribe(() => cb()),
     })
+    // M154 (milestones/M154.md): the viewport engine — tier/density/motion
+    // published on <html> (one attribute set re-lays every surface) and the
+    // virtual-keyboard inset on the visualViewport resize stream (no-op
+    // without visualViewport — the M154 API gate). Page lifetime, like the
+    // theme engine.
+    initViewport()
+    bindKeyboardInset()
     // M5: publish degraded features + crash counters + the redacted log tail
     // so the popup can show "N features degraded" and copy diagnostics.
     activeHealthMirror = createHealthMirror({
