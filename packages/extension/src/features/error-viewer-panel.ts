@@ -1,9 +1,13 @@
 /**
- * error-viewer-panel — the M171 crash viewer (the options-page dialog).
+ * error-viewer-panel — the M171 crash viewer (the options-page dialog),
+ * extended by M193 with the repro bundle and the FAQ suggestions.
  *
  *   M171 (milestones/M171.md): "Viewer with sanitized stack traces and
  *   context." / "Share action producing a bundle the user reviews and
  *   submits to GitHub manually."
+ *   M193 (milestones/M193.md): "Repro bundle v3 (sanitized DOM, logs,
+ *   settings) with preview and corpus integration." / "FAQ with search
+ *   and Doctor links."
  *
  * The viewer reads the GROUPED view over the `errorLog.groups` wire (never
  * the raw records — the wire stays bounded) and renders the sanitized
@@ -16,6 +20,14 @@
  * GitHub themselves. Nothing is transmitted automatically (the PRIV-04
  * guard scans every `src/features/` module for network primitives).
  *
+ * M193 adds two blocks to the same reviewed flow: the suggestion block
+ * ranks the local FAQ for the loudest group (each hit carrying its real
+ * `doctor.ts` check id as an in-page Doctor link) and the "Build repro
+ * bundle" action assembles the `vexel-repro@1` envelope — sanitized DOM
+ * outline, grouped errors, settings digest, bridge reachability — into
+ * the SAME preview-first, explicit-export pipeline (the fingerprint
+ * rides the envelope as the triage corpus key).
+ *
  * Kill switch: the capture gate is `features.errorLog` (default on —
  * capture is local-only); a disabled capture still shows what exists
  * until cleared, and Clear is an armed double-press (the M123 pattern).
@@ -25,6 +37,8 @@ import '../i18n'
 import { rpc } from '@vexel/protocol'
 import { saveFocus } from '@vexel/ui'
 import { buildErrorBundle, type ErrorGroup } from './error-capture.ts'
+import { buildReproBundle, planReproShare, serializeReproBundle } from './repro-bundle.ts'
+import { faqForGroup } from './support-faq.ts'
 
 // ---------------------------------------------------------------------------
 // The ports (tests pass fakes; production wires the rpc + navigator)
@@ -38,6 +52,15 @@ export interface ErrorViewerDeps {
   /** The bundle meta overrides (tests pin the environment block). */
   meta?: Partial<Parameters<typeof buildErrorBundle>[1]>
   doc?: Document
+  /**
+   * The raw settings object for the repro digest (production: the
+   * settings wire); null or absence degrades the digest to empty.
+   */
+  settings?: () => Promise<Record<string, unknown> | null>
+  /** The bridge health for the repro envelope (production: bridge.health). */
+  bridgeReachable?: () => Promise<boolean | null>
+  /** The raw page outline for the repro DOM section (null when absent). */
+  domOutline?: () => string | null
 }
 
 export interface ErrorViewerHandle {
@@ -77,6 +100,13 @@ const PANEL_CSS = `
 .actions .note { color: var(--vx-on-surface-muted, #80868b); font-size: 10px; }
 .bundle { flex: 1; min-height: 160px; margin: 0 14px 8px; padding: 8px 10px; border: 1px solid var(--vx-border, #dadce0); border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.45; resize: vertical; display: none; }
 .bundle.visible { display: block; }
+.suggestions { margin: 0 14px 8px; padding: 8px 10px; border: 1px dashed var(--vx-border-subtle, #eceff1); border-radius: 10px; display: none; }
+.suggestions.visible { display: block; }
+.suggestions-title { font-weight: 600; margin-bottom: 4px; }
+.suggestion { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+.suggestion-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doctor-chip { appearance: none; border: 1px solid var(--vx-border, #dadce0); background: var(--vx-surface, #fff); color: var(--vx-accent, #1a73e8); font: inherit; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.doctor-chip:hover { background: var(--vx-surface-hover, #f1f3f4); }
 .empty { color: var(--vx-on-surface-muted, #80868b); padding: 12px 2px; }
 `
 
@@ -171,6 +201,9 @@ export function openErrorViewerPanel(deps: ErrorViewerDeps): ErrorViewerHandle {
   const shareBtn = doc.createElement('button')
   shareBtn.type = 'button'
   shareBtn.textContent = t`Build report`
+  const reproBtn = doc.createElement('button')
+  reproBtn.type = 'button'
+  reproBtn.textContent = t`Build repro bundle`
   const copyBtn = doc.createElement('button')
   copyBtn.type = 'button'
   copyBtn.textContent = t`Copy report`
@@ -185,7 +218,7 @@ export function openErrorViewerPanel(deps: ErrorViewerDeps): ErrorViewerHandle {
   spacer.className = 'spacer'
   const note = doc.createElement('span')
   note.className = 'note'
-  actions.append(refreshBtn, shareBtn, copyBtn, downloadBtn, clearBtn, spacer, note)
+  actions.append(refreshBtn, shareBtn, reproBtn, copyBtn, downloadBtn, clearBtn, spacer, note)
 
   const setStatus = (text: string): void => {
     note.textContent = text
@@ -193,6 +226,8 @@ export function openErrorViewerPanel(deps: ErrorViewerDeps): ErrorViewerHandle {
 
   let groups: ErrorGroup[] = []
   let closed = false
+  /** What the preview textarea currently holds — the export filename follows it. */
+  let exportKind: 'error-report' | 'repro-bundle' = 'error-report'
 
   const renderGroups = (): void => {
     body.replaceChildren()
@@ -254,6 +289,7 @@ export function openErrorViewerPanel(deps: ErrorViewerDeps): ErrorViewerHandle {
     try {
       groups = await deps.fetchGroups()
       renderGroups()
+      renderSuggestions()
       setStatus(
         groups.length === 0
           ? t`The log is empty.`
@@ -270,9 +306,103 @@ export function openErrorViewerPanel(deps: ErrorViewerDeps): ErrorViewerHandle {
 
   const share = (): void => {
     const text = buildReport()
+    exportKind = 'error-report'
     bundle.value = text
     bundle.classList.add('visible')
     setStatus(t`Review the report, then copy or download it — you submit it yourself.`)
+  }
+
+  // -- M193: the FAQ suggestion block (the loudest group drives it) --------
+
+  const suggestions = doc.createElement('div')
+  suggestions.className = 'suggestions'
+  suggestions.setAttribute('aria-label', t`Suggested fixes from the local FAQ`)
+
+  const renderSuggestions = (): void => {
+    suggestions.replaceChildren()
+    const loudest = groups[0]
+    if (loudest === undefined) {
+      suggestions.classList.remove('visible')
+      return
+    }
+    const hits = faqForGroup(loudest)
+    if (hits.length === 0) {
+      suggestions.classList.remove('visible')
+      return
+    }
+    const title = doc.createElement('div')
+    title.className = 'suggestions-title'
+    title.textContent = t`Suggested fixes`
+    suggestions.append(title)
+    for (const hit of hits) {
+      const row = doc.createElement('div')
+      row.className = 'suggestion'
+      const name = doc.createElement('span')
+      name.className = 'suggestion-title'
+      name.textContent = hit.entry.title
+      row.append(name)
+      if (hit.entry.doctorCheck !== undefined) {
+        const chip = doc.createElement('button')
+        chip.type = 'button'
+        chip.className = 'doctor-chip'
+        chip.dataset.doctorCheck = hit.entry.doctorCheck
+        chip.setAttribute('aria-label', t`Open the Doctor page` + ' — ' + hit.entry.doctorCheck)
+        chip.textContent = t`Doctor` + ' · ' + hit.entry.doctorCheck
+        chip.addEventListener('click', () => {
+          // The viewer lives on the options page — the Doctor section is
+          // an in-page anchor. Guarded: a foreign document answers nothing.
+          const section = doc.querySelector('#doctor-section')
+          const run = doc.querySelector('#doctor-run')
+          if (section !== null && typeof section.scrollIntoView === 'function') {
+            section.scrollIntoView({ block: 'start' })
+          }
+          if (run !== null && typeof (run as HTMLElement).focus === 'function') {
+            ;(run as HTMLElement).focus()
+          }
+        })
+        row.append(chip)
+      }
+      suggestions.append(row)
+    }
+    suggestions.classList.add('visible')
+  }
+
+  // -- M193: the repro bundle (the reviewed vexel-repro@1 envelope) ---------
+
+  const buildRepro = async (): Promise<void> => {
+    let rawSettings: Record<string, unknown> | null = null
+    let reachable: boolean | null = null
+    try {
+      rawSettings = (await deps.settings?.()) ?? null
+    } catch {
+      rawSettings = null
+    }
+    try {
+      reachable = (await deps.bridgeReachable?.()) ?? null
+    } catch {
+      reachable = null
+    }
+    const repro = buildReproBundle({
+      environment: {
+        extensionVersion: deps.meta?.extensionVersion ?? bundleMeta().extensionVersion,
+        userAgent: deps.meta?.userAgent ?? bundleMeta().userAgent,
+        platform: deps.meta?.platform ?? bundleMeta().platform,
+        locale: deps.meta?.locale ?? bundleMeta().locale,
+      },
+      domOutline: deps.domOutline?.() ?? null,
+      errors: groups,
+      settings: rawSettings ?? {},
+      bridgeReachable: reachable,
+    })
+    const gate = planReproShare({ confirmed: true, byteSize: repro.byteSize })
+    if (!gate.ok) {
+      setStatus(t`The repro bundle is too large to export.`)
+      return
+    }
+    exportKind = 'repro-bundle'
+    bundle.value = serializeReproBundle(repro)
+    bundle.classList.add('visible')
+    setStatus(t`Repro bundle built — review the preview, then copy or download it.`)
   }
 
   // Clear is armed: the first click arms (the M123 double-press), the
@@ -295,7 +425,7 @@ export function openErrorViewerPanel(deps: ErrorViewerDeps): ErrorViewerHandle {
     }
   }
 
-  panel.append(head, sub, body, bundle, actions)
+  panel.append(head, sub, body, suggestions, bundle, actions)
   shadow.append(style, panel)
   doc.body.append(host)
 
@@ -316,13 +446,17 @@ export function openErrorViewerPanel(deps: ErrorViewerDeps): ErrorViewerHandle {
   })
   refreshBtn.addEventListener('click', () => void refresh())
   shareBtn.addEventListener('click', share)
+  reproBtn.addEventListener('click', () => void buildRepro())
   copyBtn.addEventListener('click', () => {
     void Promise.resolve(clipboard.writeText(bundle.value || buildReport()))
       .then(() => setStatus(t`Report copied — submit it yourself.`))
       .catch(() => setStatus(t`Clipboard unavailable — copy from the preview.`))
   })
   downloadBtn.addEventListener('click', () => {
-    download('vexel-error-report.md', bundle.value || buildReport())
+    download(
+      exportKind === 'repro-bundle' ? 'vexel-repro-bundle.json' : 'vexel-error-report.md',
+      bundle.value || buildReport()
+    )
     setStatus(t`Report downloaded — submit it yourself.`)
   })
   clearBtn.addEventListener('click', () => void clear())
@@ -341,6 +475,22 @@ export function openCrashViewer(): ErrorViewerHandle {
     },
     clear: async () => {
       await rpc('errorLog.clear', {})
+    },
+    // M193 repro ports: the settings wire (sanitized by the bundle
+    // builder) and the bridge health; the page outline stays null here —
+    // the options page never touches the AI-chat page's DOM.
+    settings: async () => {
+      const res = await rpc('settings.get', { keys: undefined })
+      if (!res.ok) return null
+      const first = res.value.values[0]
+      return first !== undefined && typeof first === 'object'
+        ? (first as Record<string, unknown>)
+        : null
+    },
+    bridgeReachable: async () => {
+      const res = await rpc('bridge.health', {})
+      if (!res.ok) return null
+      return Boolean(res.value.ok)
     },
   })
 }
