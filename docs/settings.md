@@ -152,6 +152,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `features.reading` | boolean | `true` | Kill switch: the reading card (M137) — one-click TL;DR, outline and extraction of TODOs/commands/links from long answers; the summary rides the on-device AI tier with a bundled heuristic fallback and is always labeled generated, outline rows jump over the block anchors, and extracted commands are display only. | 0.4.0 | experimental |
 | `features.devtools` | boolean | `true` | Kill switch: the DevTools capture panel (M170) — collect console errors, failed requests with sensitive headers always redacted, long tasks and an opt-in bounded DOM snapshot into a provenance-stamped report, then attach it to the composer; attach sizes are bounded and the outbound secret scan gates the report. | 0.4.0 | experimental |
 | `features.errorLog` | boolean | `true` | Kill switch: the local error capture (M171) — window errors and unhandled rejections are sanitized (paths scrubbed, content-shaped fields dropped) and grouped by signature into the sealed error-log store; the viewer shows the sanitized groups and the share action builds a bundle YOU review and submit manually — nothing is ever transmitted automatically. | 0.4.0 | experimental |
+| `features.tutorials` | boolean | `true` | Kill switch: the interactive tutorials (M194) — step-by-step walkthroughs verified through the sandbox composer, with progress stored locally (step states only, never prompt or answer content). The panel is user-invoked from the popup. | 0.4.0 | stable |
 
 ## bridge
 
