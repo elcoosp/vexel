@@ -27,7 +27,7 @@ button {
   font-family: var(--vx-font-sans, "Google Sans", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif);
   letter-spacing: -0.01em;
   white-space: nowrap;
-  height: 34px;
+  height: max(34px, var(--vx-touch-min, 0px));
   padding: 0 16px;
   border-radius: var(--vx-radius-pill, 999px);
   font-size: 12.5px;
@@ -66,7 +66,7 @@ button {
   border-color: var(--vx-accent-border-strong, #4285f4);
 }
 :host([variant='primary']) button:hover { background: var(--vx-accent-hover, #1557b0); }
-:host([size='sm']) button { height: 28px; padding: 0 11px; font-size: 12px; }
+:host([size='sm']) button { height: max(28px, var(--vx-touch-min, 0px)); padding: 0 11px; font-size: 12px; }
 :host([shape='square']) button { border-radius: var(--vx-radius-chip, 8px); }
 button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--vx-focus-ring, rgba(26, 115, 232, 0.3)); }
 button:active { transform: scale(0.985); }
@@ -157,8 +157,8 @@ button {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  width: 34px;
-  height: 34px;
+  width: max(34px, var(--vx-touch-min, 0px));
+  height: max(34px, var(--vx-touch-min, 0px));
   border-radius: var(--vx-radius-pill, 999px);
   background: transparent;
   color: var(--vx-on-surface-muted, #5f6368);
@@ -177,7 +177,7 @@ button {
   background: var(--vx-surface-hover, #f1f3f4);
   color: var(--vx-on-surface, #1f1f1f);
 }
-:host([size='sm']) button { width: 28px; height: 28px; }
+:host([size='sm']) button { width: max(28px, var(--vx-touch-min, 0px)); height: max(28px, var(--vx-touch-min, 0px)); }
 button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--vx-focus-ring, rgba(26, 115, 232, 0.3)); }
 button:active { transform: scale(0.96); }
 button[disabled] { cursor: default; opacity: 0.55; }
