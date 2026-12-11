@@ -16,8 +16,8 @@ button {
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  width: 38px;
-  height: 22px;
+  width: max(38px, var(--vx-touch-min, 0px));
+  height: max(22px, var(--vx-touch-min, 0px));
   padding: 2px;
   border-radius: var(--vx-radius-pill, 999px);
   background: var(--vx-surface-hover, #f1f3f4);
