@@ -22,6 +22,7 @@ import { t } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
 import { isBridgeAuthExpired, loadBridgeAuth } from '../bridge/auth'
+import { platformDoctorSupport } from '../features/browser-compat'
 import { readHealthReport } from '../logging/health'
 import { getVexelStores } from '../storage/namespaces'
 import { doctorSummary, runDoctorChecks, type DoctorFinding, type DoctorPorts } from './doctor'
@@ -95,6 +96,16 @@ export function createDoctorPorts(): DoctorPorts {
       }
     },
     degradedFeatures: () => [],
+    // M151: the platform.compat check rides the parity probes (detection
+    // only, no API is invoked). Null in a non-extension context keeps the
+    // finding off the page instead of guessing.
+    platformSupport: () => {
+      try {
+        return platformDoctorSupport()
+      } catch {
+        return null
+      }
+    },
   }
 }
 
@@ -134,6 +145,8 @@ function findingTitle(finding: DoctorFinding): string {
       return ok ? t`Storage usage healthy` : t`Storage quota tight`
     case 'browser.support':
       return ok ? t`Browser supported` : t`Browser unsupported`
+    case 'platform.compat':
+      return ok ? t`Platform capabilities complete` : t`Platform limits detected`
     case 'features.healthy':
       return ok ? t`All features healthy` : t`Features degraded`
     default:
