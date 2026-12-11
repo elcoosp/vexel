@@ -285,3 +285,19 @@ node examples/protocol-rpc.mts
   M17 write pipeline (allow → needs-confirm → confirm → undo), the M18
   outbound secret-scan warn attach, stable error codes over the wire, and
   the clean stop that releases the lock.
+
+- `workspace-watch.mts` — M70: the workspace manager without a browser —
+  the registry with trust states (default untrusted), the `E_TRUST` write
+  gate that lifts on an explicit `workspace.trust`, the merged
+  `.vexel/config.toml` policy surface (deny globs, size caps, command
+  allowlist, formatter) over the M16 policy file, and the cross-platform
+  watcher delivering a `workspace.changed` batch through the event broker
+  inside the 300 ms acceptance window.
+
+- `workspace-index.mts` — M71: the persistent workspace index without a
+  browser — the WAL SQLite schema with interned path keys, the content-hash
+  deduped incremental updates, the three query surfaces (path fuzzy,
+  symbols over the M44 outline seam, trigram text scored by containment —
+  paths and scores only, never content), the health/status surface, and
+  the corruption recovery that quarantines a hostile database file and
+  rebuilds fresh.
