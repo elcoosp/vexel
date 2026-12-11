@@ -48,10 +48,31 @@ export {
 export {
   initPageTheme,
   adoptVexelTheme,
+  initPageViewport,
   type ThemeEngine,
   type ThemeEngineDeps,
   type ThemeMediaQuery,
+  type ViewportEngine,
+  type ViewportEngineDeps,
 } from './apply.ts'
+export {
+  COMPACT_MAX_WIDTH,
+  REGULAR_MAX_WIDTH,
+  TOUCH_TARGET_MIN_PX,
+  auditTouchTargets,
+  paletteTriggerAt,
+  planKeyboardInset,
+  planRailGesture,
+  resolveViewportPlan,
+  type GestureSample,
+  type KeyboardViewport,
+  type RailGestureDecision,
+  type TouchTargetSnapshot,
+  type TouchViolation,
+  type ViewportInputs,
+  type ViewportTier,
+  type ViewportPlan,
+} from './responsive.ts'
 export {
   VxElement,
   defineVxElement,
