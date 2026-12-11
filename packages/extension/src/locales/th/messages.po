@@ -82,7 +82,7 @@ msgid "{0} files"
 msgstr "{0} ไฟล์"
 
 #. placeholder {0}: String(groups.length)
-#: src/features/error-viewer-panel.ts:260
+#: src/features/error-viewer-panel.ts:296
 msgid "{0} groups — expand a row for the sanitized sample."
 msgstr "{0} groups — expand a row for the sanitized sample."
 
@@ -307,11 +307,11 @@ msgid "Accept"
 msgstr "Accept"
 
 #. placeholder {0}: String(d.activeRevision)
-#: src/adapters/drift-surface.ts:43
+#: src/adapters/drift-surface.ts:44
 msgid "active patch revision {0}"
 msgstr "ีวิชันแพตช์ที่ใช้งาน {0}"
 
-#: src/options.ts:980
+#: src/options.ts:982
 msgid "Active profile"
 msgstr "Active profile"
 
@@ -742,9 +742,13 @@ msgstr "Budget"
 msgid "Budget warn threshold (%)"
 msgstr "Budget warn threshold (%)"
 
-#: src/features/error-viewer-panel.ts:173
+#: src/features/error-viewer-panel.ts:203
 msgid "Build report"
 msgstr "Build report"
+
+#: src/features/error-viewer-panel.ts:206
+msgid "Build repro bundle"
+msgstr "สร้างแพ็กเกจ repro"
 
 #: src/features/onboarding.ts:450
 msgid "Built for effortless keyboard flow"
@@ -770,7 +774,7 @@ msgstr "Bundled in the extension package — no download."
 msgid "Bundled local engine"
 msgstr "Bundled local engine"
 
-#: src/adapters/drift-surface.ts:44
+#: src/adapters/drift-surface.ts:45
 msgid "bundled selectors (no patch applied)"
 msgstr "ัวเลือกในตัว (ไม่มีแพตช์ที่ใช้งาน)"
 
@@ -833,11 +837,11 @@ msgstr "Change"
 msgid "changed"
 msgstr "changed"
 
-#: src/adapters/drift-surface.ts:40
+#: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "่องทาง {state} (สมัครเข้าใช้)"
 
-#: src/adapters/drift-surface.ts:57
+#: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
 msgid "Check for updates"
 msgstr "Check for updates"
@@ -898,8 +902,8 @@ msgstr "Clear cached threads"
 msgid "Clear everything"
 msgstr "Clear everything"
 
-#: src/features/error-viewer-panel.ts:183
-#: src/features/error-viewer-panel.ts:288
+#: src/features/error-viewer-panel.ts:216
+#: src/features/error-viewer-panel.ts:420
 msgid "Clear log"
 msgstr "Clear log"
 
@@ -974,7 +978,7 @@ msgstr "Clipboard unavailable — copy from the card."
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "Clipboard unavailable — copy from the editor."
 
-#: src/features/error-viewer-panel.ts:322
+#: src/features/error-viewer-panel.ts:455
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Clipboard unavailable — copy from the preview."
 
@@ -1061,7 +1065,7 @@ msgstr "ปิดแผงแหล่งที่มา"
 msgid "Close text recognition"
 msgstr "ปิดการรับรู้ข้อความ"
 
-#: src/features/error-viewer-panel.ts:150
+#: src/features/error-viewer-panel.ts:180
 msgid "Close the error log"
 msgstr "ปิดบันทึกข้อผิดพลาด"
 
@@ -1406,7 +1410,7 @@ msgstr "คัดลอกเส้นทาง"
 msgid "Copy prompt"
 msgstr "คัดลอกคำสั่ง"
 
-#: src/features/error-viewer-panel.ts:176
+#: src/features/error-viewer-panel.ts:209
 msgid "Copy report"
 msgstr "คัดลอกรายงาน"
 
@@ -1425,7 +1429,7 @@ msgstr "คัดลอกพร้อมเส้นทาง"
 msgid "Could not load skill content"
 msgstr "ไม่สามารถโหลดเนื้อหาทักษะ"
 
-#: src/options.ts:986
+#: src/options.ts:988
 msgid "Create from current settings"
 msgstr "สร้างจากการตั้งค่าปัจจุบัน"
 
@@ -1452,7 +1456,7 @@ msgstr "เสียงพื้นฐาน"
 msgid "Delete"
 msgstr "ลบ"
 
-#: src/options.ts:989
+#: src/options.ts:991
 msgid "Delete active profile"
 msgstr "ลบโปรไฟล์ที่ใช้งานอยู่"
 
@@ -1552,6 +1556,7 @@ msgstr "มิติ {0} · คุณลักษณะของคำและ�
 msgid "Dismiss"
 msgstr "ปิด"
 
+#: src/features/error-viewer-panel.ts:350
 #: src/options.ts:852
 msgid "Doctor"
 msgstr "Doctor"
@@ -1568,7 +1573,7 @@ msgstr "ปฏิเสธการดาวน์โหลด"
 msgid "Download repair debug bundle (metadata + code)"
 msgstr "ดาวน์โหลดแพ็กเกจดีบักการซ่อมแซม (เมตาดาต้า + โค้ด)"
 
-#: src/features/error-viewer-panel.ts:179
+#: src/features/error-viewer-panel.ts:212
 msgid "Download report"
 msgstr "ดาวน์โหลดรายงาน"
 
@@ -1659,12 +1664,12 @@ msgstr "เปิดใช้งานแล้ว — รีโหลดเว�
 msgid "Engine"
 msgstr "เอนจิ้น"
 
-#: src/features/error-viewer-panel.ts:141
-#: src/features/error-viewer-panel.ts:146
+#: src/features/error-viewer-panel.ts:171
+#: src/features/error-viewer-panel.ts:176
 msgid "Error log"
 msgstr "บันทึกข้อผิดพลาด"
 
-#: src/features/error-viewer-panel.ts:292
+#: src/features/error-viewer-panel.ts:424
 msgid "Error log cleared."
 msgstr "ลบบันทึกข้อผิดพลาดแล้ว"
 
@@ -1672,7 +1677,7 @@ msgstr "ลบบันทึกข้อผิดพลาดแล้ว"
 msgid "Errors and warnings"
 msgstr "ข้อผิดพลาดและคำเตือน"
 
-#: src/features/error-viewer-panel.ts:156
+#: src/features/error-viewer-panel.ts:186
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "จับข้อผิดพลาดบนอุปกรณ์นี้ — ทำความสะอาด (ลบเส้นทาง, ลบฟิลด์เนื้อหา) แล้วจัดกลุ่มตามลายเซ็น ไม่มีอะไรออกจากอุปกรณ์หากคุณไม่ส่งรายงานด้วยตัวเอง"
 
@@ -2199,7 +2204,7 @@ msgid "Large paste threshold"
 msgstr "Large paste threshold"
 
 #. placeholder {0}: verdict.reason
-#: src/adapters/drift-surface.ts:47
+#: src/adapters/drift-surface.ts:49
 msgid "last check: {0}"
 msgstr "รวจสอบล่าสุด: {0}"
 
@@ -2208,7 +2213,7 @@ msgid "Last prompt"
 msgstr "Last prompt"
 
 #. placeholder {0}: verdict.reason
-#: src/adapters/drift-surface.ts:47
+#: src/adapters/drift-surface.ts:49
 msgid "last verdict: {0}"
 msgstr "ลการตัดสินล่าสุด: {0}"
 
@@ -2420,7 +2425,7 @@ msgstr "new folder"
 msgid "New folder on save"
 msgstr "New folder on save"
 
-#: src/options.ts:983
+#: src/options.ts:985
 msgid "New profile name"
 msgstr "New profile name"
 
@@ -2438,7 +2443,7 @@ msgid "Next block"
 msgstr "Next block"
 
 #. placeholder {0}: delayLabel(d.nextCheckInMs)
-#: src/adapters/drift-surface.ts:49
+#: src/adapters/drift-surface.ts:52
 msgid "next check: {0}"
 msgstr "รวจสอบครั้งถัดไป: {0}"
 
@@ -2495,7 +2500,7 @@ msgstr "No conversation turns yet — the meter fills as the thread grows."
 msgid "No engine available yet"
 msgstr "No engine available yet"
 
-#: src/features/error-viewer-panel.ts:202
+#: src/features/error-viewer-panel.ts:237
 msgid "No errors captured."
 msgstr "No errors captured."
 
@@ -2692,12 +2697,12 @@ msgstr "ประวัติการแจ้งเตือน"
 msgid "Notifications"
 msgstr "การแจ้งเตือน"
 
-#: src/adapters/drift-surface.ts:39
+#: src/adapters/drift-surface.ts:40
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "ปิด"
 
-#: src/adapters/drift-surface.ts:39
+#: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "ปิด"
 
@@ -2764,6 +2769,10 @@ msgstr "เปิดตัวจัดการไฟล์แนบเพื่
 #: src/features/onboarding.ts:451
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
 msgstr "เปิดแผ่นอ้างอิงคีย์บอร์ดครั้งเดียวเพื่อทำขั้นตอนนี้ — การกระทำทุกอย่างจะไม่กีดขวางจนกว่าคุณจะต้องการ"
+
+#: src/features/error-viewer-panel.ts:349
+msgid "Open the Doctor page"
+msgstr "เปิดหน้า Doctor"
 
 #: src/options.ts:902
 msgid "Open the error log"
@@ -2966,7 +2975,7 @@ msgstr "เลือกโฟลเดอร์"
 msgid "Pin"
 msgstr "ติดหมุด"
 
-#: src/options.ts:996
+#: src/options.ts:998
 msgid "Pin override"
 msgstr "ติดหมุดแทนที่"
 
@@ -3042,7 +3051,7 @@ msgstr "คำสั่งก่อนหน้า"
 msgid "Privacy"
 msgstr "ความเป็นส่วนตัว"
 
-#: src/options.ts:995
+#: src/options.ts:997
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "โปรไฟล์"
@@ -3059,7 +3068,7 @@ msgstr "สร้างโปรไฟล์จากการตั้งค่
 msgid "Profile deleted"
 msgstr "ลบโปรไฟล์แล้ว"
 
-#: src/options.ts:970
+#: src/options.ts:972
 msgid "Profiles & per-site settings"
 msgstr "โปรไฟล์ & การตั้งค่าต่อไซต์"
 
@@ -3244,7 +3253,7 @@ msgstr "พร้อม"
 msgid "Ready — {0} blocks"
 msgstr "พร้อม — {0} บล็อก"
 
-#: src/features/error-viewer-panel.ts:284
+#: src/features/error-viewer-panel.ts:416
 msgid "Really clear?"
 msgstr "ยืนยันการล้างหรือไม่?"
 
@@ -3317,7 +3326,7 @@ msgid "Reference \"{0}\" added"
 msgstr "เพิ่มอ้างอิง \"{0}\" แล้ว"
 
 #: src/features/branch-panel.ts:157
-#: src/features/error-viewer-panel.ts:170
+#: src/features/error-viewer-panel.ts:200
 msgid "Refresh"
 msgstr "รีเฟรช"
 
@@ -3329,9 +3338,9 @@ msgstr "ปฏิเสธ"
 msgid "Reject & remove"
 msgstr "ปฏิเสธและลบ"
 
-#. placeholder {0}: res.reason
-#. placeholder {1}: res.detail
-#: src/adapters/drift-surface.ts:62
+#. placeholder {0}: res.value.reason
+#. placeholder {1}: res.value.detail
+#: src/adapters/drift-surface.ts:68
 msgid "Rejected: {0} — {1}"
 msgstr "ฏิเสธ: {0} — {1}"
 
@@ -3419,7 +3428,7 @@ msgstr "รายงานถูกแนบไปยังตัวสร้า
 msgid "Report attached with redactions."
 msgstr "รายงานถูกแนบพร้อมการปิดบังข้อมูล"
 
-#: src/features/error-viewer-panel.ts:321
+#: src/features/error-viewer-panel.ts:454
 msgid "Report copied — submit it yourself."
 msgstr "รายงานถูกคัดลอก — ส่งด้วยตัวเอง"
 
@@ -3427,13 +3436,17 @@ msgstr "รายงานถูกคัดลอก — ส่งด้วย�
 msgid "Report copied."
 msgstr "รายงานถูกคัดลอก"
 
-#: src/features/error-viewer-panel.ts:326
+#: src/features/error-viewer-panel.ts:462
 msgid "Report downloaded — submit it yourself."
 msgstr "รายงานถูกดาวน์โหลด — ส่งด้วยตัวเอง"
 
-#: src/features/error-viewer-panel.ts:163
+#: src/features/error-viewer-panel.ts:193
 msgid "Report preview — review before submitting"
 msgstr "ดูตัวอย่างรายงาน — ตรวจสอบก่อนส่ง"
+
+#: src/features/error-viewer-panel.ts:407
+msgid "Repro bundle built — review the preview, then copy or download it."
+msgstr "สร้างแพ็กเกจ repro แล้ว — ตรวจสอบตัวอย่างก่อน แล้วจึงคัดลอกหรือดาวน์โหลด"
 
 #: src/features/voice-dictation-panel.ts:355
 msgid "Requesting microphone…"
@@ -3511,7 +3524,7 @@ msgstr "ตรวจสอบไม่สำเร็จ"
 msgid "Review skill \"{0}\""
 msgstr "ตรวจสอบทักษะ \"{0}\""
 
-#: src/features/error-viewer-panel.ts:275
+#: src/features/error-viewer-panel.ts:312
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "ตรวจสอบรายงาน แล้วคัดลอกหรือดาวน์โหลด — ส่งด้วยตัวเอง"
 
@@ -3569,17 +3582,17 @@ msgstr "ปฏิเสธการเขียนใหม่"
 msgid "Rewrite rejected — your draft is unchanged."
 msgstr "ปฏิเสธการเขียนใหม่ — ร่างของคุณไม่เปลี่ยนแปลง"
 
-#: src/adapters/drift-surface.ts:71
+#: src/adapters/drift-surface.ts:79
 msgid "Roll back"
 msgstr "้อนกลับ"
 
-#. placeholder {0}: res.detail
-#: src/adapters/drift-surface.ts:76
+#. placeholder {0}: res.value.detail
+#: src/adapters/drift-surface.ts:89
 msgid "Rollback refused: {0}"
 msgstr "ารย้อนกลับถูกปฏิเสธ: {0}"
 
-#. placeholder {0}: res.detail
-#: src/adapters/drift-surface.ts:76
+#. placeholder {0}: res.value.detail
+#: src/adapters/drift-surface.ts:88
 msgid "Rolled back — {0}"
 msgstr "้อนกลับแล้ว — {0}"
 
@@ -3638,7 +3651,7 @@ msgstr "บันทึกถูกปฏิเสธโดยนโยบาย
 msgid "Save snippet"
 msgstr "บันทึกส่วนย่อย"
 
-#: src/options.ts:975
+#: src/options.ts:977
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "บันทึกการตั้งค่าปัจจุบันเป็นโปรไฟล์ที่มีชื่อ เปลี่ยนโปรไฟล์ และปักหมุดหนึ่งไว้ที่เว็บไซต์"
 
@@ -3788,7 +3801,7 @@ msgid "Select none"
 msgstr "ไม่เลือก"
 
 #: src/options.ts:54
-#: src/options.ts:910
+#: src/options.ts:912
 msgid "Selector hot-patches"
 msgstr "พตช์ด่วนของตัวเลือก"
 
@@ -3866,7 +3879,7 @@ msgstr "คำตอบด้าน B"
 msgid "Signed selector hot-patches"
 msgstr "พตช์ด่วนของตัวเลือกที่ลงนาม"
 
-#: src/options.ts:915
+#: src/options.ts:917
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ัปเดตตัวเลือกแบบลงนามและเป็นข้อมูลเท่านั้นสำหรับการเปลี่ยนแปลงของไซต์ — ปิดอยู่ตามค่าเริ่มต้น ตรวจสอบด้วยคีย์ที่ปักหมุด และตัวเลือกในตัวใช้งานได้เสมอ"
 
@@ -3874,15 +3887,15 @@ msgstr "ัปเดตตัวเลือกแบบลงนามและ
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "ลดความซับซ้อนของฟังก์ชัน ลบโค้ดที่ไม่ได้ใช้ และปรับปรุงความปลอดภัยของประเภทโดยไม่เปลี่ยนพฤติกรรม"
 
-#: src/options.ts:992
+#: src/options.ts:994
 msgid "Site (host or *.suffix)"
 msgstr "ไซต์ (โฮสต์หรือ *.นามสกุล)"
 
-#: src/options.ts:927
+#: src/options.ts:929
 msgid "Site access"
 msgstr "การเข้าถึงไซต์"
 
-#: src/options.ts:951
+#: src/options.ts:953
 msgid "Site capability matrix"
 msgstr "เมทริกซ์ความสามารถของไซต์"
 
@@ -4096,6 +4109,14 @@ msgstr "ใช้พื้นที่เก็บข้อมูล {0} MB จ�
 msgid "Stored sealed on this device only."
 msgstr "เก็บข้อมูลถูกปิดล็อกไว้บนอุปกรณ์นี้เท่านั้น"
 
+#: src/features/error-viewer-panel.ts:335
+msgid "Suggested fixes"
+msgstr "วิธีแก้ที่แนะนำ"
+
+#: src/features/error-viewer-panel.ts:319
+msgid "Suggested fixes from the local FAQ"
+msgstr "วิธีแก้ที่แนะนำจาก FAQ ในเครื่อง"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "การเปลี่ยนแปลงที่แนะนำ"
@@ -4188,7 +4209,7 @@ msgstr "เบราว์เซอร์ปฏิเสธคำขอ — ไ�
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "โมเดลเบราว์เซอร์แบบฝังและเอ็นจินที่รวมอยู่แบบ local — ทุกอย่างทำงานบนอุปกรณ์นี้"
 
-#: src/adapters/drift-surface.ts:65
+#: src/adapters/drift-surface.ts:72
 msgid "The channel check failed — bundled selectors stay active."
 msgstr "ารตรวจสอบช่องทางล้มเหลว — ตัวเลือกในตัวยังคงทำงาน"
 
@@ -4208,19 +4229,19 @@ msgstr "ฉบับร่างไม่มีคำขอชัดเจน �
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "ฉบับร่างขาดโครงสร้าง — เป้าหมาย, ข้อจำกัด หรือผลลัพธ์ที่คาดหวัง"
 
-#: src/adapters/drift-surface.ts:52
+#: src/adapters/drift-surface.ts:55
 msgid "The drift channel status is unavailable in this context."
 msgstr "ถานะช่องทางแพตช์ไม่พร้อมใช้งานในบริบทนี้"
 
-#: src/features/error-viewer-panel.ts:294
+#: src/features/error-viewer-panel.ts:426
 msgid "The error log refused the clear."
 msgstr "บันทึกข้อผิดพลาดถูกปฏิเสธการลบ"
 
-#: src/features/error-viewer-panel.ts:263
+#: src/features/error-viewer-panel.ts:299
 msgid "The error log refused the read — is the extension context valid?"
 msgstr "บันทึกข้อผิดพลาดถูกปฏิเสธการอ่าน — บริบทของเอกสารเป็นไปอย่างถูกต้องหรือไม่"
 
-#: src/features/error-viewer-panel.ts:259
+#: src/features/error-viewer-panel.ts:295
 msgid "The log is empty."
 msgstr "บันทึกว่างเปล่า"
 
@@ -4232,7 +4253,11 @@ msgstr "ระบบส่งถูกปฏิเสธการแนบ — V
 msgid "The report is over the attach cap — trim the selection."
 msgstr "รายงานเกินขนาดที่แนบได้ — ตัดส่วนที่เลือกให้สั้นลง"
 
-#: src/adapters/drift-surface.ts:78
+#: src/features/error-viewer-panel.ts:401
+msgid "The repro bundle is too large to export."
+msgstr "แพ็กเกจ repro ใหญ่เกินกว่าจะส่งออก"
+
+#: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "ารย้อนกลับล้มเหลว — แพตช์ที่ใช้งานยังคงถูกบันทึก"
 
@@ -4513,8 +4538,8 @@ msgstr "Thread โดยไม่มีชื่อ"
 msgid "up to date"
 msgstr "อัปเดตแล้ว"
 
-#. placeholder {0}: res.reason
-#: src/adapters/drift-surface.ts:62
+#. placeholder {0}: res.value.reason
+#: src/adapters/drift-surface.ts:67
 msgid "Update applied: {0}"
 msgstr "ช้การอัปเดตแล้ว: {0}"
 
@@ -4586,7 +4611,7 @@ msgstr "Vexel อ่านไฟล์ที่คุณแนบเข้าม
 msgid "Vexel settings"
 msgstr "Vexel การตั้งค่า"
 
-#: src/options.ts:932
+#: src/options.ts:934
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel จะอยู่ในสถานะไม่ทำงานบน origins ที่คุณไม่ได้ให้สิทธิ์ — เมื่อเปิดใช้ site จะมี prompt การให้สิทธิ์ต่อ origin และสามารถถอนสิทธิ์ได้ทุกเมื่อ"
 
@@ -4638,7 +4663,7 @@ msgstr "Web clipper"
 msgid "Welcome to Vexel"
 msgstr "ยินดีต้อนรับสู่ Vexel"
 
-#: src/options.ts:956
+#: src/options.ts:958
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "สิ่งที่แต่ละ site ที่รองรับเปิดใช้ได้ สร้างจาก adapters ที่ลงทะเบียน"
 
