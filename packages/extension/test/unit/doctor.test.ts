@@ -141,6 +141,40 @@ describe('M38 — doctor: the 10 common failure modes', () => {
   })
 })
 
+describe('M151 — doctor: the platform.compat check', () => {
+  it('all probes native → ok with no fix action', async () => {
+    const findings = await run((p) => {
+      p.platformSupport = () => ({ degraded: [], missing: [] })
+    })
+    const f = finding(findings, 'platform.compat')
+    expect(f.status).toBe('ok')
+    expect(f.fix).toBe('none')
+  })
+
+  it('degraded/missing features → warn naming them and the parity doc', async () => {
+    const findings = await run((p) => {
+      p.platformSupport = () => ({
+        degraded: ['optional-host-permissions'],
+        missing: ['file-system-access', 'offscreen-documents'],
+      })
+    })
+    const f = finding(findings, 'platform.compat')
+    expect(f.status).toBe('warn')
+    // Documented gaps carry no fix affordance — the canonical answer is the
+    // parity doc, which the reason points at (log/report copy, not UI text).
+    expect(f.fix).toBe('none')
+    expect(f.reason).toContain('file-system-access')
+    expect(f.reason).toContain('offscreen-documents')
+    expect(f.reason).toContain('optional-host-permissions')
+    expect(f.reason).toContain('docs/parity.md')
+  })
+
+  it('the port is optional — absent probes add no finding (older hosts)', async () => {
+    const findings = await run(() => {})
+    expect(findings.find((f) => f.id === 'platform.compat')).toBeUndefined()
+  })
+})
+
 describe('M38 — doctor: the healthy profile is all ok with no fixes', () => {
   it('every check reports ok and no fix action', async () => {
     const findings = await runDoctorChecks(okPorts())
