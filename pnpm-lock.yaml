@@ -221,6 +221,18 @@ importers:
         specifier: 0.24.7
         version: 0.24.7
 
+  packages/companion:
+    dependencies:
+      '@vexel/bridge':
+        specifier: workspace:*
+        version: link:../bridge
+      '@vexel/core':
+        specifier: workspace:*
+        version: link:../core
+      '@vexel/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+
   packages/core:
     devDependencies:
       '@stryker-mutator/core':
@@ -235,6 +247,9 @@ importers:
       '@lingui/core':
         specifier: ^6.12.0
         version: 6.12.0(@babel/core@7.29.13(supports-color@7.2.0))
+      '@vexel/companion':
+        specifier: workspace:*
+        version: link:../companion
       '@vexel/core':
         specifier: workspace:*
         version: link:../core
