@@ -83,6 +83,25 @@ export interface DoctorPorts {
   browserSupport(): { supported: boolean }
   /** The M5 health mirror's degraded-feature list (empty = healthy). */
   degradedFeatures(): string[]
+  /**
+   * M151: the runtime parity probe summary (features/browser-compat.ts
+   * binds the real detections over @vexel/core's PARITY_FEATURES). The
+   * port is optional — hosts without the probes keep the 10 M38 checks
+   * exactly, and the platform.compat finding is simply not emitted.
+   */
+  platformSupport?(): PlatformSupport | null
+}
+
+/**
+ * M151: which parity features degrade on this browser. Structural subset
+ * of @vexel/core's ProbeSummary — the doctor stays decoupled from the
+ * feature vocabulary and renders whatever ids the probes answered.
+ */
+export interface PlatformSupport {
+  /** Features present but restricted on this browser. */
+  degraded: readonly string[]
+  /** Features absent on this browser. */
+  missing: readonly string[]
 }
 
 /** Storage is treated as tight from this ratio on (M38: quota check). */
@@ -240,6 +259,34 @@ export async function runDoctorChecks(ports: DoctorPorts): Promise<DoctorFinding
       reason: 'features degraded after crashes: ' + degraded.join(', '),
       fix: 'reload',
     })
+  }
+
+  // 11 — platform parity (M151): the browser's documented capability gaps.
+  // Optional port: hosts without the probes keep the 10 M38 checks. A
+  // degraded/missing feature is not a failure to fix — the canonical answer
+  // is the parity doc (the acceptance criterion "Parity matrix shows
+  // documented gaps only"), so the warn carries no fix affordance.
+  const platform = ports.platformSupport?.() ?? null
+  if (platform) {
+    const limited = [...platform.degraded, ...platform.missing]
+    if (limited.length === 0) {
+      findings.push({
+        id: 'platform.compat',
+        status: 'ok',
+        reason: 'every probed platform capability is native on this browser',
+        fix: 'none',
+      })
+    } else {
+      findings.push({
+        id: 'platform.compat',
+        status: 'warn',
+        reason:
+          'documented platform limits on this browser: ' +
+          limited.join(', ') +
+          ' (what degrades and which seam owns it — docs/parity.md)',
+        fix: 'none',
+      })
+    }
   }
 
   return findings
