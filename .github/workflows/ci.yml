@@ -149,12 +149,13 @@ jobs:
   # (+ Edge channel on Windows)" with the milestone's own risk mitigation
   # ("full matrix on main/release only") — PRs stay on the linux job above.
   # The Firefox legs run the platform-portable suites (build, unit, dom,
-  # budgets): Playwright cannot load MV3 extensions into Firefox, so the
-  # extension E2E stays Chromium-based until M151 (Firefox parity) revisits
-  # the extension-loading path. The Windows Edge leg proves the acceptance
-  # criterion "Windows CI green including bridge tests" against a real
-  # channel; scripts are cross-env portable and the FsGuard Windows rules
-  # are pinned by unit tests on every OS.
+  # ui-dom, contracts, budgets): Playwright cannot load MV3 extensions into
+  # Firefox, so the extension E2E stays Chromium-based — the M151 parity
+  # matrix (docs/parity.md) carries that as a documented gap until a
+  # web-ext/GeckoDriver runner replaces it. The Windows Edge leg proves the
+  # acceptance criterion "Windows CI green including bridge tests" against a
+  # real channel; scripts are cross-env portable and the FsGuard Windows
+  # rules are pinned by unit tests on every OS.
   ci-matrix:
     if: github.event_name == 'push'
     needs: [test]
@@ -180,6 +181,11 @@ jobs:
       - run: pnpm lint
       - run: pnpm test:unit
       - run: pnpm test:dom
+      # M151 (milestones/M151.md): the realm-agnostic suites run on every
+      # browser leg, so the Firefox legs exercise the full portable surface
+      # (core/protocol/bridge/extension/testkit + the @vexel/ui components).
+      - run: pnpm test:ui-dom
+      - run: pnpm test:contracts
       - name: Build extension (portable — cross-env, no POSIX-only shell syntax)
         run: pnpm build
       - name: Bundle budgets
