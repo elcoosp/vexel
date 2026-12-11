@@ -230,7 +230,7 @@ msgstr "{name}: neznámý typ souboru — přikládejte text, kód nebo obrázky
 msgid "{pct}% match"
 msgstr "{pct}% shody"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} problémů nalezeno — každý má řešení"
 
@@ -357,11 +357,11 @@ msgstr "Modely AI"
 msgid "All"
 msgstr "Vše"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "All checks passed"
 msgstr "Všechny kontroly prošly"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "All features healthy"
 msgstr "Všechny funkce zdravé"
 
@@ -668,7 +668,7 @@ msgstr "větev"
 msgid "Branch point"
 msgstr "Bod větvení"
 
-#: src/features/thread-rail.ts:311
+#: src/features/thread-rail.ts:313
 msgid "Branches"
 msgstr "Větve"
 
@@ -680,11 +680,11 @@ msgstr "Bridge"
 msgid "Bridge journal purged"
 msgstr "Žurnál bridgeu vymazán"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 msgid "Bridge not paired"
 msgstr "Bridge nespárovaný"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge not reachable"
 msgstr "Bridge nedostupný"
 
@@ -692,11 +692,11 @@ msgstr "Bridge nedostupný"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Bridge nepovinný — spárujte jej později z popupu"
 
-#: src/doctor/surface.ts:135
+#: src/doctor/surface.ts:138
 msgid "Bridge outdated"
 msgstr "Bridge zastaralý"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -714,7 +714,7 @@ msgstr "Párování bridgeu"
 msgid "Bridge pairing expired — pair again"
 msgstr "Párování bridgeu vypršelo — párujte znovu"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge running"
 msgstr "Bridge běží"
 
@@ -734,15 +734,15 @@ msgstr "Verze bridgeu: {bridgeRoot}"
 msgid "Browse"
 msgstr "Procházet"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser supported"
 msgstr "Prohlížeč podporován"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser unsupported"
 msgstr "Prohlížeč nepodporován"
 
-#: src/features/thread-rail.ts:320
+#: src/features/thread-rail.ts:322
 msgid "Budget"
 msgstr "Rozpočet"
 
@@ -1137,8 +1137,8 @@ msgstr "Oprava kódu"
 msgid "Collapse"
 msgstr "Sbalit"
 
-#: src/features/thread-rail.ts:345
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:347
+#: src/features/thread-rail.ts:733
 msgid "Collapse outline"
 msgstr "Sbalit osnovu"
 
@@ -1177,7 +1177,15 @@ msgstr "Paleta příkazů"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Příkazy jsou jen pro zobrazení — Vexel je nikdy nespustí."
 
-#: src/features/thread-rail.ts:302
+#: src/doctor/surface.ts:154
+msgid "Companion not registered"
+msgstr "Companion nezaregistrován"
+
+#: src/doctor/surface.ts:154
+msgid "Companion registered"
+msgstr "Companion zaregistrován"
+
+#: src/features/thread-rail.ts:304
 msgid "Compare"
 msgstr "Porovnat"
 
@@ -1229,7 +1237,7 @@ msgstr "Připojit složku projektu"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:221
+#: src/doctor/surface.ts:226
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
@@ -1300,7 +1308,8 @@ msgstr "Konverzace exportována ({kb} KB)"
 msgid "Copied"
 msgstr "Zkopírováno"
 
-#: src/doctor/surface.ts:195
+#: src/doctor/surface.ts:200
+#: src/doctor/surface.ts:243
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Zkopírováno — spusťte jej v terminálu a znovu spusťte kontroly"
 
@@ -1336,7 +1345,7 @@ msgstr "Zkopírováno s neověřenou syntaxí (řádek {errLine})"
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
 #: src/features/snippet-panel.ts:405
-#: src/features/thread-rail.ts:471
+#: src/features/thread-rail.ts:473
 #: src/popup.ts:252
 #: src/popup.ts:598
 msgid "Copy"
@@ -1346,11 +1355,11 @@ msgstr "Kopírovat"
 msgid "Copy actions"
 msgstr "Kopírovací akce"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this code block"
 msgstr "Kopírovací akce pro tento blok kódu"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this turn"
 msgstr "Kopírovací akce pro tento tah"
 
@@ -1397,11 +1406,15 @@ msgstr "Kopírovat digest jako Markdown"
 #: src/features/structured-panel.ts:222
 #: src/features/structured-panel.ts:406
 msgid "Copy failed"
-msgstr "Kopírování selhalo"
+msgstr "Copy failed"
 
-#: src/doctor/surface.ts:196
+#: src/doctor/surface.ts:201
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
-msgstr "Kopírování selhalo — příkaz je: {BRIDGE_START_COMMAND}"
+msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
+
+#: src/doctor/surface.ts:244
+msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1791,7 +1804,7 @@ msgid "Export thread"
 msgstr "Exportovat vlákno"
 
 #: src/features/palette/view.ts:86
-#: src/features/thread-rail.ts:280
+#: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Exportovat…"
 
@@ -1848,7 +1861,7 @@ msgstr "Oblíbené se vztahují na list větve."
 msgid "Features"
 msgstr "Funkce"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "Features degraded"
 msgstr "Funkce degradovány"
 
@@ -1917,7 +1930,7 @@ msgstr "Čtení dokončeno"
 msgid "First-run onboarding"
 msgstr "Onboarding při prvním spuštění"
 
-#: src/doctor/surface.ts:261
+#: src/doctor/surface.ts:276
 msgid "Fix"
 msgstr "Opravit"
 
@@ -1940,11 +1953,11 @@ msgstr "Složka"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Kontext složky z {folderName}: {0} souborů, {1} přeskočeno · {2} tokenů"
 
-#: src/doctor/surface.ts:224
+#: src/doctor/surface.ts:229
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Složka nepřipojena — vyberte ji v popupu nebo v paletě"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:146
 msgid "Folder permission lost"
 msgstr "Oprávnění ke složce ztraceno"
 
@@ -2334,7 +2347,7 @@ msgstr " Lokální embeddingy jsou opt-in — povolte je v nastaveních níže."
 msgid "Local engines only"
 msgstr "Pouze lokální enginy"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "Local folder connected"
 msgstr "Lokální složka připojena"
 
@@ -2530,8 +2543,8 @@ msgstr "Žádná omezení nenalezena — přidejte jazyk, verze nebo co se nesm�
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:678
-#: src/features/thread-rail.ts:690
+#: src/features/thread-rail.ts:680
+#: src/features/thread-rail.ts:692
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -2561,11 +2574,11 @@ msgstr "Pro tento nález není dostupná žádná oprava."
 msgid "No git repository found here"
 msgstr "Zde není nalezen žádný git repozitář"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "No local folder connected"
 msgstr "Žádná lokální složka nepřipojena"
 
-#: src/features/thread-rail.ts:512
+#: src/features/thread-rail.ts:514
 msgid "No matches"
 msgstr "Žádné shody"
 
@@ -2848,8 +2861,8 @@ msgstr "Otevřít tahák zkratok"
 msgid "Open the thread library panel"
 msgstr "Otevřít panel knihovny vláken"
 
-#: src/doctor/surface.ts:210
-#: src/doctor/surface.ts:213
+#: src/doctor/surface.ts:215
+#: src/doctor/surface.ts:218
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Otevřete popup Vexelu k spárování bridgeu"
 
@@ -2918,7 +2931,7 @@ msgstr "Párovat bridge"
 msgid "Paired ✓"
 msgstr "Párováno ✓"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:142
 msgid "Pairing key expired"
 msgstr "Párovací klíč vypršel"
 
@@ -3050,11 +3063,11 @@ msgstr "Připíchnuto politikou"
 msgid "Pinned to favorites."
 msgstr "Připíchnuto k oblíbeným."
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
 msgstr "Možnosti platformy jsou kompletní"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform limits detected"
 msgstr "Zjištěna omezení platformy"
 
@@ -3248,7 +3261,7 @@ msgstr "Re-embeduje se {0} z {1} ({2}%)"
 msgid "Re-run"
 msgstr "Spustit znovu"
 
-#: src/features/thread-rail.ts:338
+#: src/features/thread-rail.ts:340
 msgid "Read"
 msgstr "Číst"
 
@@ -3837,7 +3850,7 @@ msgstr "Hledat v nastaveních"
 msgid "Search snippets"
 msgstr "Hledat snippety"
 
-#: src/features/thread-rail.ts:287
+#: src/features/thread-rail.ts:289
 msgid "Search the thread outline"
 msgstr "Hledat v osnově vlákna"
 
@@ -3930,8 +3943,8 @@ msgstr "Tahák zkratok"
 msgid "Shortcuts"
 msgstr "Zkratky"
 
-#: src/features/thread-rail.ts:273
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:275
+#: src/features/thread-rail.ts:733
 msgid "Show outline"
 msgstr "Zobrazit osnovu"
 
@@ -4042,7 +4055,7 @@ msgstr "Přeskočit"
 msgid "Skip code"
 msgstr "Přeskočit kód"
 
-#: src/features/thread-rail.ts:264
+#: src/features/thread-rail.ts:266
 msgid "Skip turn navigation"
 msgstr "Přeskočit navigaci tahů"
 
@@ -4097,7 +4110,7 @@ msgstr "Snippet uložen do knihovny"
 msgid "Snippet saved to the library."
 msgstr "Snippet uložen do knihovny."
 
-#: src/features/thread-rail.ts:329
+#: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "Snippety"
 
@@ -4123,7 +4136,7 @@ msgstr "Seřazeno podle"
 
 #: src/features/citations-panel.ts:175
 #: src/features/citations-panel.ts:180
-#: src/features/thread-rail.ts:293
+#: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "Zdroje"
 
@@ -4187,7 +4200,7 @@ msgstr "Krok 3 ze 3 · Tok a rychlost"
 msgid "Stop"
 msgstr "Zastavit"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage quota tight"
 msgstr "Kvóta úložiště napjatá"
 
@@ -4195,7 +4208,7 @@ msgstr "Kvóta úložiště napjatá"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Úložiště nedostupné — nic nebylo vymazáno"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage usage healthy"
 msgstr "Využití úložiště zdravé"
 
@@ -4444,7 +4457,7 @@ msgstr "Knihovna vláken není dostupná"
 msgid "Thread library opened"
 msgstr "Knihovna vláken otevřena"
 
-#: src/features/thread-rail.ts:363
+#: src/features/thread-rail.ts:365
 msgid "Thread outline"
 msgstr "Osnova vlákna"
 
@@ -4656,7 +4669,7 @@ msgstr "ktualizace použita: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Diff aktualizace (připíchnuté → poslední)"
 
-#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:250
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Aktualizujte prohlížeč na nejnovější verzi a znovu spusťte kontroly"
 
@@ -4728,7 +4741,7 @@ msgstr "Vexel zůstává nečinný na originech, které jste neschválili — po
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel tutoriály"
 
-#: src/boot.ts:48
+#: src/boot.ts:49
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel byl aktualizován — znovu načtěte stránku, abyste jej znovu povolili."
 
