@@ -24,7 +24,7 @@ label[data-empty] { display: none; }
   align-items: center;
   gap: 7px;
   box-sizing: border-box;
-  height: 32px;
+  height: max(32px, var(--vx-touch-min, 0px));
   padding: 0 10px;
   border-radius: var(--vx-radius-chip, 10px);
   background: var(--vx-surface-subtle, #f8f9fa);
