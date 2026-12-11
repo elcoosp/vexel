@@ -279,6 +279,8 @@ msgstr "⚠ סודות: {0}"
 
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "✓ Done"
 msgstr "✓ בוצע"
 
@@ -311,7 +313,7 @@ msgstr "אישור"
 msgid "active patch revision {0}"
 msgstr "הדורת התיקון הפעילה {0}"
 
-#: src/options.ts:982
+#: src/options.ts:983
 msgid "Active profile"
 msgstr "פרופיל פעיל"
 
@@ -443,7 +445,7 @@ msgstr "החלת הכול נחסמה על ידי מדיניות: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "החלת כל קבצי התשובה הזו כאצווה אטומית אחת"
 
-#: src/options.ts:799
+#: src/options.ts:800
 msgid "Apply import"
 msgstr "החלת יבוא"
 
@@ -491,6 +493,14 @@ msgstr "חץ"
 #: src/features/structured-panel.ts:440
 msgid "Ascending"
 msgstr "סדר עולה"
+
+#: src/features/tutorial-panel.ts:335
+msgid "Ask for an extraction or a rename in the sandbox composer — the step completes when you invoke it."
+msgstr "בקשו חילוץ או שינוי שם במלחין הארגז — השלב מושלם כשמפעילים אותו."
+
+#: src/features/tutorial-panel.ts:346
+msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
+msgstr "בקשו בדיקות ליחידה קטנה במלחין הארגז — השלב מושלם כשמפעילים אותו."
 
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
@@ -590,7 +600,7 @@ msgid "Attachments"
 msgstr "קבצים מצורפים"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:248
+#: src/options.ts:249
 msgid "Auto"
 msgstr "אוטומטי"
 
@@ -627,6 +637,7 @@ msgid "Available on skills.sh"
 msgstr "זמין ב-skills.sh"
 
 #: src/features/onboarding.ts:194
+#: src/features/tutorial-panel.ts:175
 msgid "Back"
 msgstr "חזרה"
 
@@ -668,7 +679,7 @@ msgstr "ענפים"
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:753
+#: src/options.ts:754
 msgid "Bridge journal purged"
 msgstr "יומן ה-Bridge רוקן"
 
@@ -690,7 +701,7 @@ msgstr "Bridge מיושן"
 
 #: src/doctor/surface.ts:126
 #: src/popup.ts:227
-#: src/popup.ts:601
+#: src/popup.ts:622
 msgid "Bridge paired"
 msgstr "Bridge משודך"
 
@@ -698,7 +709,7 @@ msgstr "Bridge משודך"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Bridge משודך — בקשות חתומות הופעלו"
 
-#: src/options.ts:110
+#: src/options.ts:111
 msgid "Bridge pairing"
 msgstr "שידוך Bridge"
 
@@ -710,11 +721,11 @@ msgstr "שידוך ה-Bridge פג — שדכו שוב"
 msgid "Bridge running"
 msgstr "Bridge רץ"
 
-#: src/options.ts:754
+#: src/options.ts:755
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge לא נגיש — היומן נשמר"
 
-#: src/popup.ts:609
+#: src/popup.ts:630
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge לא נגיש — הפעילו אותו ונסו שוב"
 
@@ -805,8 +816,8 @@ msgstr "החליפין האחרונים במטמון ({0} תורות) • קור
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:798
-#: src/options.ts:829
+#: src/options.ts:799
+#: src/options.ts:830
 msgid "Cancel"
 msgstr "ביטול"
 
@@ -826,8 +837,8 @@ msgstr "צילום מסך נלכד"
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "Carry-over הועתק — הדביקו אותו באשכול החדש."
 
-#: src/options.ts:179
-#: src/options.ts:210
+#: src/options.ts:180
+#: src/options.ts:211
 msgid "Change"
 msgstr "שינוי"
 
@@ -875,6 +886,10 @@ msgstr "ציטוטים"
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "אשכול נקי הועתק ללוח ({kb} KB)"
 
+#: src/features/tutorial-panel.ts:334
+msgid "Clean up code with /refactor-clean"
+msgstr "נקו קוד באמצעות /refactor-clean"
+
 #: src/features/palette/view-rows.ts:225
 msgid "Clear"
 msgstr "ניקוי"
@@ -885,25 +900,25 @@ msgstr "ניקוי"
 msgid "Clear all"
 msgstr "נקה הכול"
 
-#: src/options.ts:825
+#: src/options.ts:826
 msgid "Clear all Vexel data"
 msgstr "נקה את כל נתוני Vexel"
 
-#: src/options.ts:828
+#: src/options.ts:829
 msgid "Clear all Vexel data?"
 msgstr "לנקות את כל נתוני Vexel?"
 
 #: src/popup.ts:274
-#: src/popup.ts:562
+#: src/popup.ts:583
 msgid "Clear cached threads"
 msgstr "נקה אשכולות במטמון"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear everything"
 msgstr "נקה הכול"
 
 #: src/features/error-viewer-panel.ts:216
-#: src/features/error-viewer-panel.ts:420
+#: src/features/error-viewer-panel.ts:418
 msgid "Clear log"
 msgstr "נקה יומן"
 
@@ -916,12 +931,12 @@ msgid "Clear vectors"
 msgstr "נקה וקטורים"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:755
+#: src/options.ts:756
 msgid "Cleared {0} storage entries"
 msgstr "{0} רשומות אחסון נוקו"
 
 #: src/popup.ts:273
-#: src/popup.ts:559
+#: src/popup.ts:580
 msgid "Cleared ✓"
 msgstr "נוקה ✓"
 
@@ -978,7 +993,7 @@ msgstr "הלוח אינו זמין — העתיקו מהכרטיס."
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "הלוח אינו זמין — העתיקו מהעורך."
 
-#: src/features/error-viewer-panel.ts:455
+#: src/features/error-viewer-panel.ts:453
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "הלוח אינו זמין — העתיקו מהתצוגה המקדימה."
 
@@ -1002,6 +1017,7 @@ msgstr "כתיבה ללוח נחסמה"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
+#: src/features/tutorial-panel.ts:159
 msgid "Close"
 msgstr "סגירה"
 
@@ -1190,6 +1206,10 @@ msgstr "שורות השוואה"
 msgid "Comparison source"
 msgstr "מקור ההשוואה"
 
+#: src/features/tutorial-panel.ts:111
+msgid "Completed — run it again anytime"
+msgstr "הושלם — אפשר להריץ שוב בכל עת"
+
 #: src/features/clipper-panel.ts:288
 msgid "Confirm the sensitive-page warning first."
 msgstr "אשרו קודם את אזהרת העמוד הרגיש."
@@ -1258,6 +1278,8 @@ msgid "Context window nearly full"
 msgstr "חלון ההקשר כמעט מלא"
 
 #: src/features/onboarding.ts:461
+#: src/features/tutorial-panel.ts:185
+#: src/features/tutorial-panel.ts:425
 msgid "Continue"
 msgstr "המשך"
 
@@ -1280,7 +1302,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "השיחה יוצאה ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:575
+#: src/popup.ts:596
 msgid "Copied"
 msgstr "הועתק"
 
@@ -1292,7 +1314,7 @@ msgstr "הועתק — הריצו במסוף והריצו את הבדיקות ש
 msgid "Copied {kb} KB — a large copy"
 msgstr "{kb} KB הועתקו — עותק גדול"
 
-#: src/popup.ts:546
+#: src/popup.ts:567
 msgid "Copied ✓"
 msgstr "הועתק ✓"
 
@@ -1322,7 +1344,7 @@ msgstr "הועתק עם תחביר לא מאומת (שורה {errLine})"
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:471
 #: src/popup.ts:252
-#: src/popup.ts:577
+#: src/popup.ts:598
 msgid "Copy"
 msgstr "העתקה"
 
@@ -1370,7 +1392,7 @@ msgstr "העתקת השוואה כ-Markdown"
 msgid "Copy CSV"
 msgstr "העתקת CSV"
 
-#: src/popup.ts:549
+#: src/popup.ts:570
 msgid "Copy diagnostics"
 msgstr "העתקת אבחון"
 
@@ -1429,7 +1451,7 @@ msgstr "העתקה עם נתיב"
 msgid "Could not load skill content"
 msgstr "לא היה ניתן לטעון את תוכן ה-Skill"
 
-#: src/options.ts:988
+#: src/options.ts:989
 msgid "Create from current settings"
 msgstr "יצירה מההגדרות הנוכחיות"
 
@@ -1441,7 +1463,11 @@ msgstr "ה-CSV הועתק"
 msgid "Current tab"
 msgstr "הכרטיסייה הנוכחית"
 
-#: src/options.ts:111
+#: src/features/tutorial-panel.ts:100
+msgid "Debug and test, end to end"
+msgstr "דיבוג ובדיקות מקצה לקצה"
+
+#: src/options.ts:112
 msgid "Debug logging"
 msgstr "רישום ניפוי שגיאות"
 
@@ -1456,7 +1482,7 @@ msgstr "קול ברירת מחדל"
 msgid "Delete"
 msgstr "מחיקה"
 
-#: src/options.ts:991
+#: src/options.ts:992
 msgid "Delete active profile"
 msgstr "מחיקת הפרופיל הפעיל"
 
@@ -1488,7 +1514,7 @@ msgstr "דוח DevTools צורף למחברת."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "דוח DevTools הועתק — לא נמצאה מחברת בכרטיסייה זו."
 
-#: src/options.ts:892
+#: src/options.ts:893
 msgid "Diagnostics"
 msgstr "אבחון"
 
@@ -1557,7 +1583,7 @@ msgid "Dismiss"
 msgstr "סגירה"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:852
+#: src/options.ts:853
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -1669,7 +1695,7 @@ msgstr "מנוע"
 msgid "Error log"
 msgstr "יומן שגיאות"
 
-#: src/features/error-viewer-panel.ts:424
+#: src/features/error-viewer-panel.ts:422
 msgid "Error log cleared."
 msgstr "יומן השגיאות רוקן."
 
@@ -1681,7 +1707,7 @@ msgstr "שגיאות ואזהרות"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "שגיאות שנלכדו במכשיר הזה — מטוהרות (נתיבים נמחקו, שדות תוכן הושמטו), מקובצות לפי חתימה. כלום לא עוזב את המכשיר הזה אלא אם תייצאו ותשלחו דוח בעצמכם."
 
-#: src/options.ts:897
+#: src/options.ts:898
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "שגיאות שנלכדו במכשיר הזה, מקובצות ומטוהרות. הדוחות נבנים מקומית ואתם מגישים אותם בעצמכם — כלום לא נשלח אוטומטית."
 
@@ -1693,7 +1719,11 @@ msgstr "מוערך, לעולם לא נמדד"
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "ההערכות משתמשות במונה האסימונים M42 במכשיר (כיול ±20% p95). כלום לא עוזב את המכשיר."
 
-#: src/options.ts:782
+#: src/features/tutorial-panel.ts:323
+msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
+msgstr "כל פעולה נשארת מחוץ לדרכך עד שצריך אותה — פתחו את הגיליון פעם אחת כדי להשלים את השלב."
+
+#: src/options.ts:783
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "כל התנהגות Vexel שאפשר לכוון, עם ברירת המחדל בלחיצה אחת."
 
@@ -1752,7 +1782,7 @@ msgstr "ייצוא PNG"
 msgid "Export redacted: {0}"
 msgstr "ייצוא מושחר: {0}"
 
-#: src/options.ts:793
+#: src/options.ts:794
 msgid "Export settings"
 msgstr "ייצוא הגדרות"
 
@@ -1876,6 +1906,14 @@ msgstr "סינון skills..."
 msgid "Filter this folder or search files..."
 msgstr "סננו תיקייה זו או חפשו קבצים..."
 
+#: src/features/tutorial-panel.ts:340
+msgid "Find root causes with /debug-root-cause"
+msgstr "מצאו שורש הבעיה באמצעות /debug-root-cause"
+
+#: src/features/tutorial-panel.ts:425
+msgid "Finish tutorial"
+msgstr "סיימו את המדריך"
+
 #: src/features/read-aloud-panel.ts:379
 msgid "Finished reading"
 msgstr "הקריאה הושלמה"
@@ -1928,7 +1966,7 @@ msgstr "ההמשך הוכנס"
 msgid "Forget bridge"
 msgstr "התעלמות מה-Bridge"
 
-#: src/popup.ts:621
+#: src/popup.ts:642
 msgid "Forgotten ✓"
 msgstr "נשכח ✓"
 
@@ -2046,8 +2084,8 @@ msgstr "הייבוא נדחה"
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "הייבוא נדחה — חבילה לא מוכרת או פגומה."
 
-#: src/options.ts:790
-#: src/options.ts:797
+#: src/options.ts:791
+#: src/options.ts:798
 msgid "Import settings"
 msgstr "ייבוא הגדרות"
 
@@ -2060,6 +2098,15 @@ msgstr "{0} סניפטים יובאו"
 #: src/features/thread-library-panel.ts:852
 msgid "Imported {0} thread(s)"
 msgstr "{0} אשכולות יובאו"
+
+#. placeholder {0}: def.steps.length
+#: src/features/tutorial-panel.ts:111
+#~ msgid "In progress — step {verified} of {0}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:118
+msgid "In progress — step {verified} of {total}"
+msgstr "בתהליך — שלב {verified} מתוך {total}"
 
 #: src/features/export-dialog.ts:252
 msgid "Include"
@@ -2120,11 +2167,15 @@ msgstr "ההתקנה נכשלה: {errMsg}"
 msgid "Instant preview cache"
 msgstr "מטמון תצוגה מקדימה מיידית"
 
+#: src/options.ts:110
+msgid "Interactive tutorials"
+msgstr "מדריכים אינטראקטיביים"
+
 #: src/features/palette/view.ts:90
 msgid "Interactive welcome tour & local folder setup"
 msgstr "סיור פתיחה אינטראקטיבי והגדרת תיקייה מקומית"
 
-#: src/options.ts:582
+#: src/options.ts:583
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON לא תקין — כלום לא הוחל"
 
@@ -2305,11 +2356,11 @@ msgstr "משימות ארוכות"
 msgid "Long thread — the model may drop earlier details"
 msgstr "אשכול ארוך — המודל עשוי לוותר על פרטים מוקדמים"
 
-#: src/options.ts:874
+#: src/options.ts:875
 msgid "Manage AI models"
 msgstr "ניהול מודלי AI"
 
-#: src/options.ts:882
+#: src/options.ts:883
 msgid "Manage embeddings"
 msgstr "ניהול embedding"
 
@@ -2389,7 +2440,7 @@ msgstr "הזזת הבחירה למעלה"
 msgid "Multi-file answer"
 msgstr "תשובה מרובת קבצים"
 
-#: src/options.ts:528
+#: src/options.ts:529
 msgid "Name the profile first"
 msgstr "תנו קודם שם לפרופיל"
 
@@ -2425,7 +2476,7 @@ msgstr "תיקייה חדשה"
 msgid "New folder on save"
 msgstr "תיקייה חדשה בשמירה"
 
-#: src/options.ts:985
+#: src/options.ts:986
 msgid "New profile name"
 msgstr "שם הפרופיל החדש"
 
@@ -2463,7 +2514,7 @@ msgstr "הפרומפט הבא"
 msgid "No answers yet — ask something first."
 msgstr "אין עדיין תשובות — שאלו משהו קודם."
 
-#: src/options.ts:600
+#: src/options.ts:601
 msgid "No changes"
 msgstr "אין שינויים"
 
@@ -2563,11 +2614,11 @@ msgstr "אין עדיין התראות"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "אין מתאר — לתשובה הזו אין כותרות, רשימות או קוד."
 
-#: src/options.ts:443
+#: src/options.ts:444
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "אין עדיין עקיפות פר-אתר — קבעו פרופיל לאתר למטה."
 
-#: src/options.ts:397
+#: src/options.ts:398
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "אין פרופיל"
@@ -2613,11 +2664,19 @@ msgid "not downloaded"
 msgstr "לא הורד"
 
 #: src/features/onboarding.ts:200
+#: src/features/tutorial-panel.ts:180
 msgid "Not now"
 msgstr "לא עכשיו"
 
+#: src/features/tutorial-panel.ts:112
+#: src/features/tutorial-panel.ts:116
+msgid "Not started"
+msgstr "לא התחיל"
+
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "Not verified yet"
 msgstr "עדיין לא אומת"
 
@@ -2710,7 +2769,7 @@ msgstr "עיל"
 msgid "On the page (never while typing)"
 msgstr "בעמוד (לעולם לא בזמן הקלדה)"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "On-device AI"
 msgstr "AI במכשיר"
 
@@ -2750,6 +2809,10 @@ msgstr "רק ב-B{0}"
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "פתחו כרטיסיית Google AI Mode כדי להריץ את הסיור שוב"
 
+#: src/popup.ts:500
+msgid "Open a Google AI Mode tab to run the tutorials"
+msgstr "פתחו כרטיסיית Google AI Mode כדי להריץ את המדריכים"
+
 #: src/popup.ts:254
 msgid "Open Google AI Mode"
 msgstr "פתח את Google AI Mode"
@@ -2774,7 +2837,7 @@ msgstr "פתחו פעם אחת את דף הצ'יט כדי להשלים את הש
 msgid "Open the Doctor page"
 msgstr "פתח את עמוד Doctor"
 
-#: src/options.ts:902
+#: src/options.ts:903
 msgid "Open the error log"
 msgstr "פתיחת יומן השגיאות"
 
@@ -2787,6 +2850,8 @@ msgid "Open the prompt history panel"
 msgstr "פתיחת פאנל היסטוריית הפרומפטים"
 
 #: src/features/onboarding.ts:415
+#: src/features/tutorial-panel.ts:322
+#: src/features/tutorial-panel.ts:392
 msgid "Open the shortcut cheat sheet"
 msgstr "פתיחת דף צ'יט של קיצורים"
 
@@ -2812,7 +2877,7 @@ msgstr "מתאר"
 msgid "Outline truncated at {0} entries."
 msgstr "המתאר קוצר ל-{0} רשומות."
 
-#: src/options.ts:517
+#: src/options.ts:518
 msgid "Override saved"
 msgstr "העקיפה נשמרה"
 
@@ -2852,7 +2917,7 @@ msgstr "אורז דיפ Git..."
 msgid "Page clipped — review before attaching"
 msgstr "העמוד נחתך — עיינו לפני צירוף"
 
-#: src/popup.ts:604
+#: src/popup.ts:625
 msgid "Pair"
 msgstr "שידוך"
 
@@ -2860,13 +2925,17 @@ msgstr "שידוך"
 msgid "Pair bridge"
 msgstr "שידוך Bridge"
 
-#: src/popup.ts:600
+#: src/popup.ts:621
 msgid "Paired ✓"
 msgstr "שודך ✓"
 
 #: src/doctor/surface.ts:128
 msgid "Pairing key expired"
 msgstr "מפתח השידוך פג"
+
+#: src/features/tutorial-panel.ts:341
+msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
+msgstr "הדביקו תסמין כשל במלחין הארגז — השלב מושלם כשמפעילים אותו."
 
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
@@ -2975,7 +3044,7 @@ msgstr "בחירת תיקייה"
 msgid "Pin"
 msgstr "נעיצה"
 
-#: src/options.ts:998
+#: src/options.ts:999
 msgid "Pin override"
 msgstr "נעיצת עקיפה"
 
@@ -2984,7 +3053,7 @@ msgstr "נעיצת עקיפה"
 msgid "Pinned"
 msgstr "נעוץ"
 
-#: src/options.ts:315
+#: src/options.ts:316
 msgid "Pinned by policy"
 msgstr "נעוץ על ידי מדיניות"
 
@@ -3015,11 +3084,15 @@ msgstr "זוהו סודות אפשריים: {0}"
 msgid "Possible secrets: {0}"
 msgstr "סודות אפשריים: {0}"
 
+#: src/features/tutorial-panel.ts:101
+msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
+msgstr "תתאמנו על דוגמה פתורה בזיהוי שורש הבעיה וכתיבת בדיקות, ואז בדקו את קיצורי המקלדת."
+
 #: src/options.ts:94
 msgid "Preferred voice"
 msgstr "הקול המועדף"
 
-#: src/options.ts:187
+#: src/options.ts:188
 msgid "Press keys…"
 msgstr "הקישו מקשים…"
 
@@ -3051,24 +3124,24 @@ msgstr "הפרומפט הקודם"
 msgid "Privacy"
 msgstr "פרטיות"
 
-#: src/options.ts:997
+#: src/options.ts:998
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "פרופיל"
 
-#: src/options.ts:479
+#: src/options.ts:480
 msgid "Profile applied"
 msgstr "הפרופיל הוחל"
 
-#: src/options.ts:537
+#: src/options.ts:538
 msgid "Profile created from current settings"
 msgstr "הפרופיל נוצר מההגדרות הנוכחיות"
 
-#: src/options.ts:499
+#: src/options.ts:500
 msgid "Profile deleted"
 msgstr "הפרופיל נמחק"
 
-#: src/options.ts:972
+#: src/options.ts:973
 msgid "Profiles & per-site settings"
 msgstr "פרופילים והגדרות פר-אתר"
 
@@ -3117,6 +3190,10 @@ msgstr "lint של פרומפטים נקי — הטיוטה עודכנה."
 #: src/features/prompt-lint-card.ts:436
 msgid "Prompt lint: "
 msgstr "lint של פרומפטים: "
+
+#: src/features/tutorial-panel.ts:95
+msgid "Prompt skills, hands on"
+msgstr "כישורי פרומפטים בפועל"
 
 #: src/features/snippet-panel.ts:210
 msgid "Prompts"
@@ -3253,7 +3330,7 @@ msgstr "מוכן"
 msgid "Ready — {0} blocks"
 msgstr "מוכן — {0} בלוקים"
 
-#: src/features/error-viewer-panel.ts:416
+#: src/features/error-viewer-panel.ts:414
 msgid "Really clear?"
 msgstr "לנקות באמת?"
 
@@ -3354,7 +3431,7 @@ msgstr "מפו מחדש את קיצורי העמוד בעמוד האפשרויו
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:432
+#: src/options.ts:433
 msgid "Remove"
 msgstr "הסרה"
 
@@ -3386,7 +3463,7 @@ msgid "Remove record"
 msgstr "הסרת רשומה"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:433
+#: src/options.ts:434
 msgid "Remove the override for {0}"
 msgstr "הסרת העקיפה של {0}"
 
@@ -3428,7 +3505,7 @@ msgstr "הדוח צורף למחברת."
 msgid "Report attached with redactions."
 msgstr "הדוח צורף עם השחרות."
 
-#: src/features/error-viewer-panel.ts:454
+#: src/features/error-viewer-panel.ts:452
 msgid "Report copied — submit it yourself."
 msgstr "הדוח הועתק — הגישו אותו בעצמכם."
 
@@ -3436,7 +3513,7 @@ msgstr "הדוח הועתק — הגישו אותו בעצמכם."
 msgid "Report copied."
 msgstr "הדוח הועתק."
 
-#: src/features/error-viewer-panel.ts:462
+#: src/features/error-viewer-panel.ts:460
 msgid "Report downloaded — submit it yourself."
 msgstr "הדוח הורד — הגישו אותו בעצמכם."
 
@@ -3444,7 +3521,7 @@ msgstr "הדוח הורד — הגישו אותו בעצמכם."
 msgid "Report preview — review before submitting"
 msgstr "תצוגה מקדימה של הדוח — עיינו לפני הגשה"
 
-#: src/features/error-viewer-panel.ts:407
+#: src/features/error-viewer-panel.ts:405
 msgid "Repro bundle built — review the preview, then copy or download it."
 msgstr "חבילת repro נוצרה — סקור את התצוגה המקדימה ואז העתק או הורד."
 
@@ -3452,20 +3529,20 @@ msgstr "חבילת repro נוצרה — סקור את התצוגה המקדימ�
 msgid "Requesting microphone…"
 msgstr "מבקש מיקרופון…"
 
-#: src/options.ts:323
+#: src/options.ts:324
 msgid "Reset"
 msgstr "איפוס"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:324
+#: src/options.ts:325
 msgid "Reset {0} to its default"
 msgstr "איפוס {0} לברירת המחדל"
 
-#: src/options.ts:794
+#: src/options.ts:795
 msgid "Reset all"
 msgstr "איפוס הכול"
 
-#: src/options.ts:146
+#: src/options.ts:147
 msgid "Reset undone"
 msgstr "האיפוס התהפך"
 
@@ -3477,7 +3554,7 @@ msgstr "איפוס התצוגה"
 msgid "Respect ignore rules"
 msgstr "לכבד כללי ignore"
 
-#: src/options.ts:136
+#: src/options.ts:137
 msgid "Restore the settings from before the reset"
 msgstr "שחזור ההגדרות מלפני האיפוס"
 
@@ -3495,6 +3572,7 @@ msgid "restored turn (no highlight)"
 msgstr "תור משוחזר (ללא הדגשה)"
 
 #: src/features/read-aloud-panel.ts:342
+#: src/features/tutorial-panel.ts:294
 msgid "Resume"
 msgstr "המשך"
 
@@ -3510,6 +3588,10 @@ msgstr "{relPath} התהפך"
 #: src/features/prompt-lint-card.ts:439
 msgid "Review"
 msgstr "סקירה"
+
+#: src/features/tutorial-panel.ts:328
+msgid "Review a diff with /review-pr"
+msgstr "סקרו diff באמצעות /review-pr"
 
 #: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
@@ -3600,13 +3682,17 @@ msgstr "וחזר לאחור — {0}"
 msgid "rows match"
 msgstr "שורות תואמות"
 
-#: src/options.ts:860
+#: src/options.ts:861
 msgid "Run checks"
 msgstr "הרצת בדיקות"
 
-#: src/options.ts:857
+#: src/options.ts:858
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "הריצו את בדיקות החיבור והאחסון — כל בעיה שהיא מוצאת מגיעה עם תיקון."
+
+#: src/features/tutorial-panel.ts:96
+msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
+msgstr "הפעילו שתי כישורי מובנה אמיתיים במלחין ארגז ולמדו את מפת המקלדת."
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -3617,6 +3703,10 @@ msgstr "רץ במכשיר הזה בלבד — כלום ממה שאתם שולח�
 #: src/features/compare-panel.ts:553
 msgid "same"
 msgstr "זהה"
+
+#: src/features/tutorial-panel.ts:374
+msgid "Sandbox composer — practice the skill here"
+msgstr "מלחין הארגז — תתאמנו בכישור כאן"
 
 #: src/features/onboarding.ts:310
 msgid "Sandbox composer — try a slash skill here"
@@ -3651,7 +3741,7 @@ msgstr "השמירה נדחתה על ידי מדיניות ה-workspace: {0}"
 msgid "Save snippet"
 msgstr "שמירת סניפט"
 
-#: src/options.ts:977
+#: src/options.ts:978
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "שמרו את ההגדרות הנוכחיות כפרופיל בעל שם, החליפו פרופילים וקבעו אחד לאתר."
 
@@ -3664,7 +3754,7 @@ msgstr "שמירת בלוקי הקוד של האשכול הזה"
 msgid "Save to file"
 msgstr "שמירה לקובץ"
 
-#: src/options.ts:284
+#: src/options.ts:285
 msgid "Saved"
 msgstr "נשמר"
 
@@ -3743,7 +3833,7 @@ msgstr "חיפוש פרומפטים"
 msgid "Search prompts…"
 msgstr "חיפוש פרומפטים…"
 
-#: src/options.ts:787
+#: src/options.ts:788
 msgid "Search settings"
 msgstr "חיפוש בהגדרות"
 
@@ -3801,7 +3891,7 @@ msgid "Select none"
 msgstr "אל תבחר כלום"
 
 #: src/options.ts:54
-#: src/options.ts:912
+#: src/options.ts:913
 msgid "Selector hot-patches"
 msgstr "יקונים מהירים לבוררים"
 
@@ -3824,15 +3914,15 @@ msgstr "השליחה נחסמה — סודות אפשריים: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "סקירת קוד בכירה המתמקדת בבאגים, קצוות אבטחה, מצבי מירוץ ותחזוקתיות."
 
-#: src/options.ts:646
+#: src/options.ts:647
 msgid "Settings exported"
 msgstr "ההגדרות יוצאו"
 
-#: src/options.ts:633
+#: src/options.ts:634
 msgid "Settings imported"
 msgstr "ההגדרות יובאו"
 
-#: src/options.ts:810
+#: src/options.ts:811
 msgid "Settings reset — defaults restored"
 msgstr "ההגדרות אופסו — ברירות המחדל שוחזרו"
 
@@ -3879,7 +3969,7 @@ msgstr "תשובת צד B"
 msgid "Signed selector hot-patches"
 msgstr "יקונים מהירים חתומים לבוררים"
 
-#: src/options.ts:917
+#: src/options.ts:918
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "דכוני בוררים חתומים, נתונים בלבד, נגד שינויי אתר — כבוי כברירת מחדל, מאומתים מול מפתח צבור, והבוררים המובנים תמיד עובדים."
 
@@ -3887,15 +3977,15 @@ msgstr "דכוני בוררים חתומים, נתונים בלבד, נגד שי
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "פשטו פונקציות מורכבות, הסירו קוד מת ושפרו בטיחות טיפוסים בלי לשנות התנהגות."
 
-#: src/options.ts:994
+#: src/options.ts:995
 msgid "Site (host or *.suffix)"
 msgstr "אתר (מארח או *.סיומת)"
 
-#: src/options.ts:929
+#: src/options.ts:930
 msgid "Site access"
 msgstr "גישה לאתרים"
 
-#: src/options.ts:953
+#: src/options.ts:954
 msgid "Site capability matrix"
 msgstr "מטריצת יכולות אתרים"
 
@@ -4066,9 +4156,23 @@ msgstr "כוכב ב-GitHub"
 msgid "Start dictating"
 msgstr "התחלת הכתבה"
 
+#: src/features/tutorial-panel.ts:294
+msgid "Start tutorial"
+msgstr "התחילו את המדריך"
+
 #: src/features/onboarding.ts:461
 msgid "Start using Vexel"
 msgstr "התחלת השימוש ב-Vexel"
+
+#. placeholder {0}: machine.stepIndex + 1
+#. placeholder {1}: def.steps.length
+#: src/features/tutorial-panel.ts:350
+#~ msgid "Step {0} of {1}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:359
+msgid "Step {stepNo} of {total}"
+msgstr "שלב {stepNo} מתוך {total}"
 
 #: src/features/onboarding.ts:436
 msgid "Step 1 of 3 · Instant Prompts"
@@ -4091,7 +4195,7 @@ msgstr "עצירה"
 msgid "Storage quota tight"
 msgstr "מיכסת האחסון צפופה"
 
-#: src/options.ts:673
+#: src/options.ts:674
 msgid "Storage unavailable — nothing was cleared"
 msgstr "האחסון אינו זמין — כלום לא נוקה"
 
@@ -4205,7 +4309,7 @@ msgstr "עץ הענפים זקוק לספריית האשכולות — הפעי�
 msgid "The browser refused the request — nothing was changed."
 msgstr "הדפדפן סירב לבקשה — כלום לא שונה."
 
-#: src/options.ts:869
+#: src/options.ts:870
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "המודלים המובנים של הדפדפן והמנוע המקומי המובנה — הכול רץ במכשיר הזה."
 
@@ -4233,7 +4337,7 @@ msgstr "לטיוטה חסר מבנה — מטרה, אילוצים או פלט מ
 msgid "The drift channel status is unavailable in this context."
 msgstr "צב ערוץ התיקונים אינו זמין בהקשר זה."
 
-#: src/features/error-viewer-panel.ts:426
+#: src/features/error-viewer-panel.ts:424
 msgid "The error log refused the clear."
 msgstr "יומן השגיאות סירב לניקוי."
 
@@ -4253,7 +4357,7 @@ msgstr "הרליי סירב לצירוף — האם Vexel מופעל בכרטי�
 msgid "The report is over the attach cap — trim the selection."
 msgstr "הדוח חורג ממגבלת הצירוף — צמצמו את הבחירה."
 
-#: src/features/error-viewer-panel.ts:401
+#: src/features/error-viewer-panel.ts:399
 msgid "The repro bundle is too large to export."
 msgstr "חבילת repro גדולה מכדי לייצא."
 
@@ -4305,7 +4409,7 @@ msgstr "העמוד הזה נראה כמו פורטל בריאות או רפוא�
 msgid "This page looks like an email inbox."
 msgstr "העמוד הזה נראה כמו תיבת דואר נכנס של אימייל."
 
-#: src/options.ts:837
+#: src/options.ts:838
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "זה מסיר לצמיתות את כל רשומות האחסון של Vexel, את מטמון התשובות המוצפן ואת מפתחו, את אישורי התיקייה המחוברת, את הקבצים במטמון ואת מפתח השידוך של ה-Bridge במכשיר הזה. ההגדרות חוזרות לברירות המחדל. זה לא ניתן לשחזור."
 
@@ -4386,7 +4490,7 @@ msgstr "החלפת בחירה מרובה בשורות הנבחרות"
 msgid "Token calibration (%)"
 msgstr "כיול אסימונים (%)"
 
-#: src/popup.ts:611
+#: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "יותר מדי ניסיונות — צרו קוד חדש ב-Bridge"
 
@@ -4438,6 +4542,10 @@ msgstr "תורות"
 msgid "Turns to keep rendered"
 msgstr "תורות לשמירה על רינדור"
 
+#: src/features/tutorial-panel.ts:451
+msgid "Tutorial completed — progress saved locally"
+msgstr "המדריך הושלם — ההתקדמות נשמרה מקומית"
+
 #: src/popup.ts:247
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "הקלידו @ ב-Google AI Mode לבחירת תיקייה מקומית, או הפעילו את ה-Bridge CLI האופציונלי:"
@@ -4447,12 +4555,17 @@ msgid "Type / anywhere to summon reusable skills"
 msgstr "הקלידו / בכל מקום כדי לזמן skills לשימוש חוזר"
 
 #: src/features/onboarding.ts:311
+#: src/features/tutorial-panel.ts:375
 msgid "Type / here to try a skill…"
 msgstr "הקלידו / כאן כדי לנסות skill…"
 
 #: src/features/branch-panel.ts:393
 msgid "Type an annotation first."
 msgstr "כתבו קודם הערה."
+
+#: src/features/tutorial-panel.ts:329
+msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
+msgstr "הקלידו את הכישור במלחין הארגז למטה — השלב מושלם כשמפעילים אותו."
 
 #: src/features/palette/effects.ts:281
 msgid "Unable to pack folder"
@@ -4495,7 +4608,7 @@ msgstr "ההתהפכות נכשלה לחלק מהקבצים"
 msgid "Undo fix"
 msgstr "התהפכות התיקון"
 
-#: src/options.ts:135
+#: src/options.ts:136
 msgid "Undo reset"
 msgstr "התהפכות האיפוס"
 
@@ -4607,13 +4720,18 @@ msgstr "לכידת Vexel DevTools"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel קורא קבצים שאתם מצרפים וכותב קבצים שאתם שומרים — רק בתוך התיקייה שבחרתם כאן. את התיקייה זוכרת התוסף עצמו, לעולם לא עמוד האינטרנט."
 
-#: src/options.ts:777
+#: src/options.ts:778
 msgid "Vexel settings"
 msgstr "הגדרות Vexel"
 
-#: src/options.ts:934
+#: src/options.ts:935
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel שוהה במנוחה ב-origin שלא אישרתם — הפעלת אתר כרוכה בבקשת הרשאה מפורשת ל-origin ואפשר לשלול אותה בכל עת."
+
+#: src/features/tutorial-panel.ts:145
+#: src/features/tutorial-panel.ts:153
+msgid "Vexel tutorials"
+msgstr "מדריכי Vexel"
 
 #: src/boot.ts:48
 msgid "Vexel was updated — reload the page to re-enable it."
@@ -4663,7 +4781,7 @@ msgstr "Web clipper"
 msgid "Welcome to Vexel"
 msgstr "ברוכים הבאים ל-Vexel"
 
-#: src/options.ts:958
+#: src/options.ts:959
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "מה כל אתר נתמך מפעיל — נוצר מהמתאמים הרשומים."
 
@@ -4675,7 +4793,11 @@ msgstr "כשהפלטה פתוחה"
 msgid "Wrap lines"
 msgstr "גלישת שורות"
 
-#: src/popup.ts:613
+#: src/features/tutorial-panel.ts:345
+msgid "Write tests with /test-suite"
+msgstr "כתבו בדיקות באמצעות /test-suite"
+
+#: src/popup.ts:634
 msgid "Wrong pairing code — check the bridge window"
 msgstr "קוד שידוך שגוי — בדקו את חלון ה-Bridge"
 
