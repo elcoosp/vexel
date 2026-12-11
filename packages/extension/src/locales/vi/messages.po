@@ -279,6 +279,8 @@ msgstr "⚠ bí mật: {0}"
 
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "✓ Done"
 msgstr "✓ Hoàn thành"
 
@@ -311,7 +313,7 @@ msgstr "Chấp nhận"
 msgid "active patch revision {0}"
 msgstr "ản vá đang hoạt động bản sửa đổi {0}"
 
-#: src/options.ts:982
+#: src/options.ts:983
 msgid "Active profile"
 msgstr "Hồ sơ hoạt động"
 
@@ -443,7 +445,7 @@ msgstr "Không thể áp dụng tất cả do chính sách: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Áp dụng mọi tệp của câu trả lời này như một lô duy nhất"
 
-#: src/options.ts:799
+#: src/options.ts:800
 msgid "Apply import"
 msgstr "Áp dụng nhập khẩu"
 
@@ -491,6 +493,14 @@ msgstr "Mũi tên"
 #: src/features/structured-panel.ts:440
 msgid "Ascending"
 msgstr "Tăng dần"
+
+#: src/features/tutorial-panel.ts:335
+msgid "Ask for an extraction or a rename in the sandbox composer — the step completes when you invoke it."
+msgstr "Yêu cầu tách nhỏ hoặc đổi tên trong bộ soạn sandbox — bước hoàn tất khi bạn gọi nó."
+
+#: src/features/tutorial-panel.ts:346
+msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
+msgstr "Yêu cầu kiểm thử cho một đơn vị nhỏ trong bộ soạn sandbox — bước hoàn tất khi bạn gọi nó."
 
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
@@ -590,7 +600,7 @@ msgid "Attachments"
 msgstr "Tệp đính kèm"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:248
+#: src/options.ts:249
 msgid "Auto"
 msgstr "Tự động"
 
@@ -627,6 +637,7 @@ msgid "Available on skills.sh"
 msgstr "Có sẵn trên skills.sh"
 
 #: src/features/onboarding.ts:194
+#: src/features/tutorial-panel.ts:175
 msgid "Back"
 msgstr "Quay lại"
 
@@ -668,7 +679,7 @@ msgstr "Các nhánh"
 msgid "Bridge"
 msgstr "Cầu nối"
 
-#: src/options.ts:753
+#: src/options.ts:754
 msgid "Bridge journal purged"
 msgstr "Nhật ký cầu nối đã được xóa"
 
@@ -690,7 +701,7 @@ msgstr "Cầu nối đã lỗi thời"
 
 #: src/doctor/surface.ts:126
 #: src/popup.ts:227
-#: src/popup.ts:601
+#: src/popup.ts:622
 msgid "Bridge paired"
 msgstr "Cầu nối đã được ghép cặp"
 
@@ -698,7 +709,7 @@ msgstr "Cầu nối đã được ghép cặp"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Cầu nối đã được ghép cặp — yêu cầu đã được bật"
 
-#: src/options.ts:110
+#: src/options.ts:111
 msgid "Bridge pairing"
 msgstr "Đang ghép cặp cầu nối"
 
@@ -710,11 +721,11 @@ msgstr "Thời gian ghép cặp cầu nối đã hết — ghép lại"
 msgid "Bridge running"
 msgstr "Cầu nối đang chạy"
 
-#: src/options.ts:754
+#: src/options.ts:755
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge không thể truy cập — nhật ký được lưu"
 
-#: src/popup.ts:609
+#: src/popup.ts:630
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge không thể truy cập — khởi động lại và thử lại"
 
@@ -805,8 +816,8 @@ msgstr "Đã lưu trữ trao đổi cuối ({0} lượt) • Đang đọc"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:798
-#: src/options.ts:829
+#: src/options.ts:799
+#: src/options.ts:830
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -826,8 +837,8 @@ msgstr "Đã chụp ảnh màn hình"
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "Đã sao chép nội dung chuyển tiếp — dán vào cuộc hội thoại mới."
 
-#: src/options.ts:179
-#: src/options.ts:210
+#: src/options.ts:180
+#: src/options.ts:211
 msgid "Change"
 msgstr "Thay đổi"
 
@@ -875,6 +886,10 @@ msgstr "Trích dẫn"
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "Đã sao chép cuộc hội thoại đã làm sạch vào clipboard ({kb} KB)"
 
+#: src/features/tutorial-panel.ts:334
+msgid "Clean up code with /refactor-clean"
+msgstr "Dọn dẹp mã bằng /refactor-clean"
+
 #: src/features/palette/view-rows.ts:225
 msgid "Clear"
 msgstr "Xóa"
@@ -885,25 +900,25 @@ msgstr "Xóa"
 msgid "Clear all"
 msgstr "Xóa tất cả"
 
-#: src/options.ts:825
+#: src/options.ts:826
 msgid "Clear all Vexel data"
 msgstr "Xóa tất cả dữ liệu Vexel"
 
-#: src/options.ts:828
+#: src/options.ts:829
 msgid "Clear all Vexel data?"
 msgstr "Xóa tất cả dữ liệu Vexel?"
 
 #: src/popup.ts:274
-#: src/popup.ts:562
+#: src/popup.ts:583
 msgid "Clear cached threads"
 msgstr "Xóa các cuộc hội thoại đã lưu"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear everything"
 msgstr "Xóa mọi thứ"
 
 #: src/features/error-viewer-panel.ts:216
-#: src/features/error-viewer-panel.ts:420
+#: src/features/error-viewer-panel.ts:418
 msgid "Clear log"
 msgstr "Xóa nhật ký"
 
@@ -916,12 +931,12 @@ msgid "Clear vectors"
 msgstr "Xóa vector"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:755
+#: src/options.ts:756
 msgid "Cleared {0} storage entries"
 msgstr "Đã xóa {0} mục lưu trữ"
 
 #: src/popup.ts:273
-#: src/popup.ts:559
+#: src/popup.ts:580
 msgid "Cleared ✓"
 msgstr "Đã xóa ✓"
 
@@ -978,7 +993,7 @@ msgstr "Clipboard không sẵn có — sao chép từ thẻ."
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "Clipboard không sẵn có — sao chép từ trình chỉnh sửa."
 
-#: src/features/error-viewer-panel.ts:455
+#: src/features/error-viewer-panel.ts:453
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Clipboard không sẵn có — sao chép từ xem trước."
 
@@ -1002,6 +1017,7 @@ msgstr "Ghi vào clipboard bị chặn"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
+#: src/features/tutorial-panel.ts:159
 msgid "Close"
 msgstr "Đóng"
 
@@ -1190,6 +1206,10 @@ msgstr "Hàng so sánh"
 msgid "Comparison source"
 msgstr "Nguồn so sánh"
 
+#: src/features/tutorial-panel.ts:111
+msgid "Completed — run it again anytime"
+msgstr "Đã hoàn thành — chạy lại bất cứ lúc nào"
+
 #: src/features/clipper-panel.ts:288
 msgid "Confirm the sensitive-page warning first."
 msgstr "Xác nhận cảnh báo trang nhạy cảm trước."
@@ -1258,6 +1278,8 @@ msgid "Context window nearly full"
 msgstr "Cửa sổ ngữ cảnh gần đầy"
 
 #: src/features/onboarding.ts:461
+#: src/features/tutorial-panel.ts:185
+#: src/features/tutorial-panel.ts:425
 msgid "Continue"
 msgstr "Tiếp tục"
 
@@ -1280,7 +1302,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Đã xuất hội thoại ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:575
+#: src/popup.ts:596
 msgid "Copied"
 msgstr "Đã sao chép"
 
@@ -1292,7 +1314,7 @@ msgstr "Đã sao chép — chạy trong terminal và chạy lại các kiểm tr
 msgid "Copied {kb} KB — a large copy"
 msgstr "Đã sao chép {kb} KB — bản sao lớn"
 
-#: src/popup.ts:546
+#: src/popup.ts:567
 msgid "Copied ✓"
 msgstr "Đã sao chép ✓"
 
@@ -1322,7 +1344,7 @@ msgstr "Đã sao chép với cú pháp chưa được xác minh (Dòng {errLine}
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:471
 #: src/popup.ts:252
-#: src/popup.ts:577
+#: src/popup.ts:598
 msgid "Copy"
 msgstr "Sao chép"
 
@@ -1370,7 +1392,7 @@ msgstr "Sao chép so sánh dưới dạng Markdown"
 msgid "Copy CSV"
 msgstr "Sao chép CSV"
 
-#: src/popup.ts:549
+#: src/popup.ts:570
 msgid "Copy diagnostics"
 msgstr "Sao chép chẩn đoán"
 
@@ -1429,7 +1451,7 @@ msgstr "Sao chép kèm đường dẫn"
 msgid "Could not load skill content"
 msgstr "Không thể tải nội dung kỹ năng"
 
-#: src/options.ts:988
+#: src/options.ts:989
 msgid "Create from current settings"
 msgstr "Tạo từ cài đặt hiện tại"
 
@@ -1441,7 +1463,11 @@ msgstr "Đã sao chép CSV"
 msgid "Current tab"
 msgstr "Tab hiện tại"
 
-#: src/options.ts:111
+#: src/features/tutorial-panel.ts:100
+msgid "Debug and test, end to end"
+msgstr "Gỡ lỗi và kiểm thử trọn vẹn từ đầu đến cuối"
+
+#: src/options.ts:112
 msgid "Debug logging"
 msgstr "Ghi log gỡ lỗi"
 
@@ -1456,7 +1482,7 @@ msgstr "Giọng nói mặc định"
 msgid "Delete"
 msgstr "Xóa"
 
-#: src/options.ts:991
+#: src/options.ts:992
 msgid "Delete active profile"
 msgstr "Xóa hồ sơ đang hoạt động"
 
@@ -1488,7 +1514,7 @@ msgstr "Báo cáo DevTools đã được đính kèm vào trình soạn thảo."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "Đã sao chép báo cáo DevTools — không tìm thấy trình soạn thảo trên tab này."
 
-#: src/options.ts:892
+#: src/options.ts:893
 msgid "Diagnostics"
 msgstr "Chẩn đoán"
 
@@ -1557,7 +1583,7 @@ msgid "Dismiss"
 msgstr "Bỏ qua"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:852
+#: src/options.ts:853
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -1669,7 +1695,7 @@ msgstr "Động cơ"
 msgid "Error log"
 msgstr "Nhật ký lỗi"
 
-#: src/features/error-viewer-panel.ts:424
+#: src/features/error-viewer-panel.ts:422
 msgid "Error log cleared."
 msgstr "Đã xóa nhật ký lỗi."
 
@@ -1681,7 +1707,7 @@ msgstr "Lỗi và cảnh báo"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Lỗi được ghi lại trên thiết bị này — đã được làm sạch (đường dẫn đã được xóa, các trường nội dung đã bị bỏ qua), được nhóm theo chữ ký. Không có gì rời khỏi thiết bị này trừ khi bạn xuất và gửi báo cáo của riêng mình."
 
-#: src/options.ts:897
+#: src/options.ts:898
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Lỗi được ghi lại trên thiết bị này, được nhóm và làm sạch. Báo cáo được xây dựng cục bộ và bạn tự gửi chúng — không có gì được gửi tự động."
 
@@ -1693,7 +1719,11 @@ msgstr "được ước tính, chưa được đo"
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "Ước tính dựa trên bộ đếm token M42 trên thiết bị (+/-20% p95 hiệu chuẩn). Không có gì rời khỏi thiết bị."
 
-#: src/options.ts:782
+#: src/features/tutorial-panel.ts:323
+msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
+msgstr "Mọi thao tác đều không làm phiền cho đến khi bạn cần — mở bảng tóm tắt một lần để hoàn tất bước này."
+
+#: src/options.ts:783
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Mọi hành vi Vexel bạn có thể điều chỉnh, với cài đặt mặc định chỉ một cú nhấp chuột."
 
@@ -1752,7 +1782,7 @@ msgstr "Export PNG"
 msgid "Export redacted: {0}"
 msgstr "Export redacted: {0}"
 
-#: src/options.ts:793
+#: src/options.ts:794
 msgid "Export settings"
 msgstr "Export settings"
 
@@ -1876,6 +1906,14 @@ msgstr "Filter skills..."
 msgid "Filter this folder or search files..."
 msgstr "Filter this folder or search files..."
 
+#: src/features/tutorial-panel.ts:340
+msgid "Find root causes with /debug-root-cause"
+msgstr "Tìm nguyên nhân gốc bằng /debug-root-cause"
+
+#: src/features/tutorial-panel.ts:425
+msgid "Finish tutorial"
+msgstr "Kết thúc hướng dẫn"
+
 #: src/features/read-aloud-panel.ts:379
 msgid "Finished reading"
 msgstr "Finished reading"
@@ -1928,7 +1966,7 @@ msgstr "Follow-up inserted"
 msgid "Forget bridge"
 msgstr "Forget bridge"
 
-#: src/popup.ts:621
+#: src/popup.ts:642
 msgid "Forgotten ✓"
 msgstr "Forgotten ✓"
 
@@ -2046,8 +2084,8 @@ msgstr "Từ chối nhập"
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "Từ chối nhập — gói không xác định hoặc bị hỏng."
 
-#: src/options.ts:790
-#: src/options.ts:797
+#: src/options.ts:791
+#: src/options.ts:798
 msgid "Import settings"
 msgstr "Nhập cài đặt"
 
@@ -2060,6 +2098,15 @@ msgstr "Đã nhập {0} đoạn mã"
 #: src/features/thread-library-panel.ts:852
 msgid "Imported {0} thread(s)"
 msgstr "Đã nhập {0} chuỗi hội thoại"
+
+#. placeholder {0}: def.steps.length
+#: src/features/tutorial-panel.ts:111
+#~ msgid "In progress — step {verified} of {0}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:118
+msgid "In progress — step {verified} of {total}"
+msgstr "Đang thực hiện — bước {verified} trên {total}"
 
 #: src/features/export-dialog.ts:252
 msgid "Include"
@@ -2120,11 +2167,15 @@ msgstr "Cài đặt thất bại: {errMsg}"
 msgid "Instant preview cache"
 msgstr "Bộ đệm xem trước tức thì"
 
+#: src/options.ts:110
+msgid "Interactive tutorials"
+msgstr "Hướng dẫn tương tác"
+
 #: src/features/palette/view.ts:90
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Hướng dẫn chào mừng tương tác & thiết lập thư mục cục bộ"
 
-#: src/options.ts:582
+#: src/options.ts:583
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON không hợp lệ — không áp dụng gì"
 
@@ -2305,11 +2356,11 @@ msgstr "Nhiệm vụ dài"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Chuỗi hội thoại dài — mô hình có thể bỏ qua chi tiết sớm hơn"
 
-#: src/options.ts:874
+#: src/options.ts:875
 msgid "Manage AI models"
 msgstr "Quản lý mô hình AI"
 
-#: src/options.ts:882
+#: src/options.ts:883
 msgid "Manage embeddings"
 msgstr "Quản lý nhúng"
 
@@ -2389,7 +2440,7 @@ msgstr "Di chuyển lựa chọn lên"
 msgid "Multi-file answer"
 msgstr "Trả lời đa tệp"
 
-#: src/options.ts:528
+#: src/options.ts:529
 msgid "Name the profile first"
 msgstr "Đặt tên hồ sơ trước"
 
@@ -2425,7 +2476,7 @@ msgstr "thư mục mới"
 msgid "New folder on save"
 msgstr "Thư mục mới khi lưu"
 
-#: src/options.ts:985
+#: src/options.ts:986
 msgid "New profile name"
 msgstr "Tên hồ sơ mới"
 
@@ -2463,7 +2514,7 @@ msgstr "Yêu cầu tiếp"
 msgid "No answers yet — ask something first."
 msgstr "Chưa có câu trả lời — hãy hỏi điều gì đó trước."
 
-#: src/options.ts:600
+#: src/options.ts:601
 msgid "No changes"
 msgstr "Không có thay đổi"
 
@@ -2563,11 +2614,11 @@ msgstr "Chưa có thông báo nào"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Không có dàn ý — câu trả lời này không có tiêu đề, danh sách hoặc mã."
 
-#: src/options.ts:443
+#: src/options.ts:444
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Chưa có ghi đè theo trang nào — ghim hồ sơ vào một trang bên dưới."
 
-#: src/options.ts:397
+#: src/options.ts:398
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "Không có hồ sơ"
@@ -2613,11 +2664,19 @@ msgid "not downloaded"
 msgstr "chưa tải xuống"
 
 #: src/features/onboarding.ts:200
+#: src/features/tutorial-panel.ts:180
 msgid "Not now"
 msgstr "Không phải bây giờ"
 
+#: src/features/tutorial-panel.ts:112
+#: src/features/tutorial-panel.ts:116
+msgid "Not started"
+msgstr "Chưa bắt đầu"
+
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "Not verified yet"
 msgstr "Chưa được xác minh"
 
@@ -2710,7 +2769,7 @@ msgstr "ật"
 msgid "On the page (never while typing)"
 msgstr "Trang (không bao giờ khi gõ)"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "On-device AI"
 msgstr "AI trên thiết bị"
 
@@ -2750,6 +2809,10 @@ msgstr "chỉ trong B{0}"
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Mở tab Chế độ AI của Google để chạy lại hướng dẫn"
 
+#: src/popup.ts:500
+msgid "Open a Google AI Mode tab to run the tutorials"
+msgstr "Mở thẻ Google AI Mode để chạy các hướng dẫn"
+
 #: src/popup.ts:254
 msgid "Open Google AI Mode"
 msgstr "Mở Chế độ AI của Google"
@@ -2774,7 +2837,7 @@ msgstr "Mở bảng ghi lỗi"
 msgid "Open the Doctor page"
 msgstr "Mở trang Doctor"
 
-#: src/options.ts:902
+#: src/options.ts:903
 msgid "Open the error log"
 msgstr "Mở ngăn lịch sử thông báo"
 
@@ -2787,6 +2850,8 @@ msgid "Open the prompt history panel"
 msgstr "Mở bảng tóm tắt phím tắt"
 
 #: src/features/onboarding.ts:415
+#: src/features/tutorial-panel.ts:322
+#: src/features/tutorial-panel.ts:392
 msgid "Open the shortcut cheat sheet"
 msgstr "Mở bảng thư viện chuỗi"
 
@@ -2812,7 +2877,7 @@ msgstr "Dàn ý"
 msgid "Outline truncated at {0} entries."
 msgstr "Đã cắt dàn ý tại {0} mục."
 
-#: src/options.ts:517
+#: src/options.ts:518
 msgid "Override saved"
 msgstr "Quá kích thước"
 
@@ -2852,7 +2917,7 @@ msgstr "Trang đã được cắt — xem xét trước khi đính kèm"
 msgid "Page clipped — review before attaching"
 msgstr "Ghép nối"
 
-#: src/popup.ts:604
+#: src/popup.ts:625
 msgid "Pair"
 msgstr "Ghép nối cầu nối"
 
@@ -2860,13 +2925,17 @@ msgstr "Ghép nối cầu nối"
 msgid "Pair bridge"
 msgstr "Đã ghép nối ✓"
 
-#: src/popup.ts:600
+#: src/popup.ts:621
 msgid "Paired ✓"
 msgstr "Khóa ghép nối đã hết hạn"
 
 #: src/doctor/surface.ts:128
 msgid "Pairing key expired"
 msgstr "Đã sao chép vào clipboard — trình soạn thảo không chấp nhận"
+
+#: src/features/tutorial-panel.ts:341
+msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
+msgstr "Dán triệu chứng lỗi vào bộ soạn sandbox — bước hoàn tất khi bạn gọi nó."
 
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
@@ -2975,7 +3044,7 @@ msgstr "Ghim"
 msgid "Pin"
 msgstr "Ghi đè ghim"
 
-#: src/options.ts:998
+#: src/options.ts:999
 msgid "Pin override"
 msgstr "Đã ghim"
 
@@ -2984,7 +3053,7 @@ msgstr "Đã ghim"
 msgid "Pinned"
 msgstr "Được ghim theo chính sách"
 
-#: src/options.ts:315
+#: src/options.ts:316
 msgid "Pinned by policy"
 msgstr "Đã ghim vào mục ưa thích."
 
@@ -3015,11 +3084,15 @@ msgstr "Bí mật có thể có: {0}"
 msgid "Possible secrets: {0}"
 msgstr "Có thể chứa bí mật: {0}"
 
+#: src/features/tutorial-panel.ts:101
+msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
+msgstr "Luyện kỹ năng tìm nguyên nhân gốc và viết kiểm thử trên ví dụ đã làm sẵn, rồi xem lại phím tắt."
+
 #: src/options.ts:94
 msgid "Preferred voice"
 msgstr "Giọng nói ưa thích"
 
-#: src/options.ts:187
+#: src/options.ts:188
 msgid "Press keys…"
 msgstr "Nhấn phím..."
 
@@ -3051,24 +3124,24 @@ msgstr "Lời nhắc trước"
 msgid "Privacy"
 msgstr "Quyền riêng tư"
 
-#: src/options.ts:997
+#: src/options.ts:998
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Hồ sơ"
 
-#: src/options.ts:479
+#: src/options.ts:480
 msgid "Profile applied"
 msgstr "Hồ sơ đã áp dụng"
 
-#: src/options.ts:537
+#: src/options.ts:538
 msgid "Profile created from current settings"
 msgstr "Hồ sơ đã tạo từ cài đặt hiện tại"
 
-#: src/options.ts:499
+#: src/options.ts:500
 msgid "Profile deleted"
 msgstr "Hồ sơ đã xóa"
 
-#: src/options.ts:972
+#: src/options.ts:973
 msgid "Profiles & per-site settings"
 msgstr "Hồ sơ & cài đặt theo trang"
 
@@ -3117,6 +3190,10 @@ msgstr "Kiểm tra lời nhắc sạch — bản nháp đã cập nhật."
 #: src/features/prompt-lint-card.ts:436
 msgid "Prompt lint: "
 msgstr "Kiểm tra lời nhắc: "
+
+#: src/features/tutorial-panel.ts:95
+msgid "Prompt skills, hands on"
+msgstr "Kỹ năng prompt thực hành"
 
 #: src/features/snippet-panel.ts:210
 msgid "Prompts"
@@ -3253,7 +3330,7 @@ msgstr "sẵn sàng"
 msgid "Ready — {0} blocks"
 msgstr "Sẵn sàng — {0} khối"
 
-#: src/features/error-viewer-panel.ts:416
+#: src/features/error-viewer-panel.ts:414
 msgid "Really clear?"
 msgstr "Xác nhận xóa?"
 
@@ -3354,7 +3431,7 @@ msgstr "Sắp xếp lại phím tắt trang trong trang tùy chọn; phím tắt
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:432
+#: src/options.ts:433
 msgid "Remove"
 msgstr "Xóa"
 
@@ -3386,7 +3463,7 @@ msgid "Remove record"
 msgstr "Xóa bản ghi"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:433
+#: src/options.ts:434
 msgid "Remove the override for {0}"
 msgstr "Xóa ghi đè cho {0}"
 
@@ -3428,7 +3505,7 @@ msgstr "Báo cáo đã đính kèm vào trình soạn thảo."
 msgid "Report attached with redactions."
 msgstr "Báo cáo đã đính kèm với các phần bị xóa."
 
-#: src/features/error-viewer-panel.ts:454
+#: src/features/error-viewer-panel.ts:452
 msgid "Report copied — submit it yourself."
 msgstr "Báo cáo đã sao chép — bạn tự gửi đi."
 
@@ -3436,7 +3513,7 @@ msgstr "Báo cáo đã sao chép — bạn tự gửi đi."
 msgid "Report copied."
 msgstr "Báo cáo đã sao chép."
 
-#: src/features/error-viewer-panel.ts:462
+#: src/features/error-viewer-panel.ts:460
 msgid "Report downloaded — submit it yourself."
 msgstr "Báo cáo đã tải xuống — bạn tự gửi đi."
 
@@ -3444,7 +3521,7 @@ msgstr "Báo cáo đã tải xuống — bạn tự gửi đi."
 msgid "Report preview — review before submitting"
 msgstr "Xem trước báo cáo — kiểm tra trước khi gửi"
 
-#: src/features/error-viewer-panel.ts:407
+#: src/features/error-viewer-panel.ts:405
 msgid "Repro bundle built — review the preview, then copy or download it."
 msgstr "Đã tạo gói repro — xem lại bản xem trước, rồi sao chép hoặc tải xuống."
 
@@ -3452,20 +3529,20 @@ msgstr "Đã tạo gói repro — xem lại bản xem trước, rồi sao chép 
 msgid "Requesting microphone…"
 msgstr "Đang yêu cầu microphone…"
 
-#: src/options.ts:323
+#: src/options.ts:324
 msgid "Reset"
 msgstr "Đặt lại"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:324
+#: src/options.ts:325
 msgid "Reset {0} to its default"
 msgstr "Đặt lại {0} về mặc định"
 
-#: src/options.ts:794
+#: src/options.ts:795
 msgid "Reset all"
 msgstr "Đặt lại tất cả"
 
-#: src/options.ts:146
+#: src/options.ts:147
 msgid "Reset undone"
 msgstr "Đặt lại không thành công"
 
@@ -3477,7 +3554,7 @@ msgstr "Đặt lại chế độ xem"
 msgid "Respect ignore rules"
 msgstr "Tôn trọng quy tắc bỏ qua"
 
-#: src/options.ts:136
+#: src/options.ts:137
 msgid "Restore the settings from before the reset"
 msgstr "Khôi phục cài đặt từ trước khi đặt lại"
 
@@ -3495,6 +3572,7 @@ msgid "restored turn (no highlight)"
 msgstr "đã khôi phục lượt (không có điểm nhấn)"
 
 #: src/features/read-aloud-panel.ts:342
+#: src/features/tutorial-panel.ts:294
 msgid "Resume"
 msgstr "Tiếp tục"
 
@@ -3510,6 +3588,10 @@ msgstr "Đã hoàn tác {relPath}"
 #: src/features/prompt-lint-card.ts:439
 msgid "Review"
 msgstr "Xem xét"
+
+#: src/features/tutorial-panel.ts:328
+msgid "Review a diff with /review-pr"
+msgstr "Xem lại diff bằng /review-pr"
 
 #: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
@@ -3600,13 +3682,17 @@ msgstr "ã hoàn tác — {0}"
 msgid "rows match"
 msgstr "hàng khớp"
 
-#: src/options.ts:860
+#: src/options.ts:861
 msgid "Run checks"
 msgstr "Chạy kiểm tra"
 
-#: src/options.ts:857
+#: src/options.ts:858
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Chạy kiểm tra kết nối và lưu trữ — mọi vấn đề nó tìm thấy đều có cách khắc phục."
+
+#: src/features/tutorial-panel.ts:96
+msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
+msgstr "Chạy hai kỹ năng dựng sẵn có thật trong bộ soạn sandbox và học sơ đồ bàn phím."
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -3617,6 +3703,10 @@ msgstr "Chỉ chạy trên thiết bị này — không có gì bạn gửi đư
 #: src/features/compare-panel.ts:553
 msgid "same"
 msgstr "giống nhau"
+
+#: src/features/tutorial-panel.ts:374
+msgid "Sandbox composer — practice the skill here"
+msgstr "Bộ soạn sandbox — luyện kỹ năng tại đây"
 
 #: src/features/onboarding.ts:310
 msgid "Sandbox composer — try a slash skill here"
@@ -3651,7 +3741,7 @@ msgstr "Lưu bị từ chối bởi chính sách không gian làm việc: {0}"
 msgid "Save snippet"
 msgstr "Lưu đoạn mã"
 
-#: src/options.ts:977
+#: src/options.ts:978
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Lưu cài đặt hiện tại dưới dạng hồ sơ có tên, chuyển đổi hồ sơ, và ghim một hồ sơ vào một trang."
 
@@ -3664,7 +3754,7 @@ msgstr "Lưu các khối mã của cuộc trò chuyện này"
 msgid "Save to file"
 msgstr "Lưu vào tệp"
 
-#: src/options.ts:284
+#: src/options.ts:285
 msgid "Saved"
 msgstr "Đã lưu"
 
@@ -3743,7 +3833,7 @@ msgstr "Tìm kiếm prompt"
 msgid "Search prompts…"
 msgstr "Tìm kiếm prompt…"
 
-#: src/options.ts:787
+#: src/options.ts:788
 msgid "Search settings"
 msgstr "Tìm kiếm cài đặt"
 
@@ -3801,7 +3891,7 @@ msgid "Select none"
 msgstr "Bỏ chọn tất cả"
 
 #: src/options.ts:54
-#: src/options.ts:912
+#: src/options.ts:913
 msgid "Selector hot-patches"
 msgstr "ản vá nhanh bộ chọn"
 
@@ -3824,15 +3914,15 @@ msgstr "Gửi bị chặn — có thể chứa bí mật: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Code review tập trung vào lỗi, trường hợp cạnh tranh bảo mật, điều kiện cạnh tranh và khả năng bảo trì."
 
-#: src/options.ts:646
+#: src/options.ts:647
 msgid "Settings exported"
 msgstr "Cài đặt đã được xuất"
 
-#: src/options.ts:633
+#: src/options.ts:634
 msgid "Settings imported"
 msgstr "Cài đặt đã được nhập"
 
-#: src/options.ts:810
+#: src/options.ts:811
 msgid "Settings reset — defaults restored"
 msgstr "Cài đặt đã được đặt lại — khôi phục về mặc định"
 
@@ -3879,7 +3969,7 @@ msgstr "Câu trả lời Mặt B"
 msgid "Signed selector hot-patches"
 msgstr "ản vá nhanh bộ chọn đã ký"
 
-#: src/options.ts:917
+#: src/options.ts:918
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ập nhật bộ chọn đã ký, chỉ gồm dữ liệu, cho trôi trang web — tắt theo mặc định, được xác minh bằng khóa ghim, và bộ chọn tích hợp luôn hoạt động."
 
@@ -3887,15 +3977,15 @@ msgstr "ập nhật bộ chọn đã ký, chỉ gồm dữ liệu, cho trôi tra
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Đơn giản hóa hàm phức tạp, loại bỏ mã chết và cải thiện an toàn kiểu dữ liệu mà không thay đổi hành vi."
 
-#: src/options.ts:994
+#: src/options.ts:995
 msgid "Site (host or *.suffix)"
 msgstr "Trang web (chủ hoặc *.tên miền)"
 
-#: src/options.ts:929
+#: src/options.ts:930
 msgid "Site access"
 msgstr "Truy cập trang web"
 
-#: src/options.ts:953
+#: src/options.ts:954
 msgid "Site capability matrix"
 msgstr "Ma trận năng lực trang web"
 
@@ -4066,9 +4156,23 @@ msgstr "Sao lưu trên GitHub"
 msgid "Start dictating"
 msgstr "Bắt đầu nói"
 
+#: src/features/tutorial-panel.ts:294
+msgid "Start tutorial"
+msgstr "Bắt đầu hướng dẫn"
+
 #: src/features/onboarding.ts:461
 msgid "Start using Vexel"
 msgstr "Bắt đầu sử dụng Vexel"
+
+#. placeholder {0}: machine.stepIndex + 1
+#. placeholder {1}: def.steps.length
+#: src/features/tutorial-panel.ts:350
+#~ msgid "Step {0} of {1}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:359
+msgid "Step {stepNo} of {total}"
+msgstr "Bước {stepNo} trên {total}"
 
 #: src/features/onboarding.ts:436
 msgid "Step 1 of 3 · Instant Prompts"
@@ -4091,7 +4195,7 @@ msgstr "Dừng"
 msgid "Storage quota tight"
 msgstr "Hạn mức lưu trữ gần đầy"
 
-#: src/options.ts:673
+#: src/options.ts:674
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Lưu trữ không khả dụng — không có gì được xóa"
 
@@ -4205,7 +4309,7 @@ msgstr "Cây nhánh cần thư viện luồng — hãy bật nó trong cài đ�
 msgid "The browser refused the request — nothing was changed."
 msgstr "Trình duyệt đã từ chối yêu cầu — không có gì thay đổi."
 
-#: src/options.ts:869
+#: src/options.ts:870
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Các mô hình trình duyệt tích hợp và trình cục bộ bundled — mọi thứ chạy trên thiết bị này."
 
@@ -4233,7 +4337,7 @@ msgstr "Bản nháp thiếu cấu trúc — mục tiêu, ràng buộc hoặc đ�
 msgid "The drift channel status is unavailable in this context."
 msgstr "rạng thái kênh vá không khả dụng trong ngữ cảnh này."
 
-#: src/features/error-viewer-panel.ts:426
+#: src/features/error-viewer-panel.ts:424
 msgid "The error log refused the clear."
 msgstr "Nhật ký lỗi đã từ chối việc xóa."
 
@@ -4253,7 +4357,7 @@ msgstr "Trình chuyển tiếp đã từ chối việc đính kèm — Vexel đ�
 msgid "The report is over the attach cap — trim the selection."
 msgstr "Báo cáo vượt quá giới hạn đính kèm — hãy chọn lựa chọn."
 
-#: src/features/error-viewer-panel.ts:401
+#: src/features/error-viewer-panel.ts:399
 msgid "The repro bundle is too large to export."
 msgstr "Gói repro quá lớn để xuất."
 
@@ -4305,7 +4409,7 @@ msgstr "Trang này trông giống một cổng thông tin sức khỏe hoặc y 
 msgid "This page looks like an email inbox."
 msgstr "Trang này trông giống một hộp thư đến email."
 
-#: src/options.ts:837
+#: src/options.ts:838
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Điều này sẽ vĩnh viễn xóa mọi mục nhập lưu trữ Vexel, bộ nhớ cache câu trả lời được mã hóa và khóa của nó, thông tin xác thực thư mục đã kết nối, tệp đã lưu trong bộ nhớ đệm và khóa ghép nối cầu trên thiết bị này. Cài đặt trở về mặc định. Điều này không thể được hoàn tác."
 
@@ -4386,7 +4490,7 @@ msgstr "Bật/tắt chọn nhiều trên các hàng đã chọn"
 msgid "Token calibration (%)"
 msgstr "Điều chỉnh token (%)"
 
-#: src/popup.ts:611
+#: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Quá nhiều lần thử — tạo mã mới trên cầu nối"
 
@@ -4438,6 +4542,10 @@ msgstr "Lượt"
 msgid "Turns to keep rendered"
 msgstr "Số lượt cần giữ để kết xuất"
 
+#: src/features/tutorial-panel.ts:451
+msgid "Tutorial completed — progress saved locally"
+msgstr "Đã hoàn thành hướng dẫn — tiến trình được lưu cục bộ"
+
 #: src/popup.ts:247
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Gõ @ trong Chế độ Google AI để chọn thưục cục bộ, hoặc khởi động CLI bridge tùy chọn:"
@@ -4447,12 +4555,17 @@ msgid "Type / anywhere to summon reusable skills"
 msgstr "Gõ / ở bất kỳ đâu để gọi các kỹ năng có thể tái sử dụng"
 
 #: src/features/onboarding.ts:311
+#: src/features/tutorial-panel.ts:375
 msgid "Type / here to try a skill…"
 msgstr "Gõ / ở đây để thử một kỹ năng…"
 
 #: src/features/branch-panel.ts:393
 msgid "Type an annotation first."
 msgstr "Hãy nhập chú thích trước."
+
+#: src/features/tutorial-panel.ts:329
+msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
+msgstr "Nhập kỹ năng vào bộ soạn sandbox bên dưới — bước hoàn tất khi bạn gọi nó."
 
 #: src/features/palette/effects.ts:281
 msgid "Unable to pack folder"
@@ -4495,7 +4608,7 @@ msgstr "Hoàn tác thất bại với một số tệp"
 msgid "Undo fix"
 msgstr "Hoàn tác sửa"
 
-#: src/options.ts:135
+#: src/options.ts:136
 msgid "Undo reset"
 msgstr "Hoàn tác đặt lại"
 
@@ -4607,13 +4720,18 @@ msgstr "Bắt Vexel DevTools"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel đọc các tệp bạn đính kèm và ghi các tệp bạn lưu — chỉ bên trong thư mục bạn chọn ở đây. Thư mục được tự động ghi nhớ bởi tiện ích mở rộng, không phải bởi trang web."
 
-#: src/options.ts:777
+#: src/options.ts:778
 msgid "Vexel settings"
 msgstr "Cài đặt Vexel"
 
-#: src/options.ts:934
+#: src/options.ts:935
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel ở trạng thái không hoạt động trên các nguồn gốc bạn chưa cấp quyền — kích hoạt một trang web sẽ hiển thị lời nhắc cấp quyền theo nguồn gốc rõ ràng và có thể bị thu hồi bất kỳ lúc nào."
+
+#: src/features/tutorial-panel.ts:145
+#: src/features/tutorial-panel.ts:153
+msgid "Vexel tutorials"
+msgstr "Hướng dẫn Vexel"
 
 #: src/boot.ts:48
 msgid "Vexel was updated — reload the page to re-enable it."
@@ -4663,7 +4781,7 @@ msgstr "Trình cắt web"
 msgid "Welcome to Vexel"
 msgstr "Chào mừng đến với Vexel"
 
-#: src/options.ts:958
+#: src/options.ts:959
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Mỗi trang web được hỗ trợ cho phép gì, được tạo từ các bộ điều hợp đã đăng ký."
 
@@ -4675,7 +4793,11 @@ msgstr "Trong khi bảng màu đang mở"
 msgid "Wrap lines"
 msgstr "Xoay dòng"
 
-#: src/popup.ts:613
+#: src/features/tutorial-panel.ts:345
+msgid "Write tests with /test-suite"
+msgstr "Viết kiểm thử bằng /test-suite"
+
+#: src/popup.ts:634
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Mã ghép cặp không đúng — kiểm tra cửa sổ cầu nối"
 
