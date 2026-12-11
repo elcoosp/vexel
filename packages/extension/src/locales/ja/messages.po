@@ -233,7 +233,7 @@ msgstr "{name}: 不明なファイル形式 — テキスト・コード・画�
 msgid "{pct}% match"
 msgstr "一致度 {pct}%"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} 件の問題が見つかりました — すべて修正手段があります"
 
@@ -390,11 +390,11 @@ msgstr "AIモデル"
 msgid "All"
 msgstr "すべて"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "All checks passed"
 msgstr "すべてのチェックに合格しました"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "All features healthy"
 msgstr "すべての機能は正常です"
 
@@ -704,7 +704,7 @@ msgstr "ブランチ"
 msgid "Branch point"
 msgstr "分岐点"
 
-#: src/features/thread-rail.ts:311
+#: src/features/thread-rail.ts:313
 msgid "Branches"
 msgstr "ブランチ"
 
@@ -716,11 +716,11 @@ msgstr "ブリッジ"
 msgid "Bridge journal purged"
 msgstr "ブリッジのジャーナルを消去しました"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 msgid "Bridge not paired"
 msgstr "ブリッジ未ペアリング"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge not reachable"
 msgstr "ブリッジに接続できません"
 
@@ -728,11 +728,11 @@ msgstr "ブリッジに接続できません"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "ブリッジは任意 — ポップアップから後でペアリングできます"
 
-#: src/doctor/surface.ts:135
+#: src/doctor/surface.ts:138
 msgid "Bridge outdated"
 msgstr "ブリッジが古いバージョンです"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -750,7 +750,7 @@ msgstr "ブリッジのペアリング"
 msgid "Bridge pairing expired — pair again"
 msgstr "ブリッジのペアリングが期限切れです — 再ペアリングしてください"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge running"
 msgstr "ブリッジ実行中"
 
@@ -770,15 +770,15 @@ msgstr "ブリッジバージョン: {bridgeRoot}"
 msgid "Browse"
 msgstr "参照"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser supported"
 msgstr "ブラウザ対応済み"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser unsupported"
 msgstr "ブラウザ非対応"
 
-#: src/features/thread-rail.ts:320
+#: src/features/thread-rail.ts:322
 msgid "Budget"
 msgstr "予算"
 
@@ -1173,8 +1173,8 @@ msgstr "コード修復"
 msgid "Collapse"
 msgstr "折りたたむ"
 
-#: src/features/thread-rail.ts:345
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:347
+#: src/features/thread-rail.ts:733
 msgid "Collapse outline"
 msgstr "アウトラインを折りたたむ"
 
@@ -1213,7 +1213,15 @@ msgstr "コマンドパレット"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "コマンドは表示専用です — Vexel が実行することはありません。"
 
-#: src/features/thread-rail.ts:302
+#: src/doctor/surface.ts:154
+msgid "Companion not registered"
+msgstr "コンパニオン未登録"
+
+#: src/doctor/surface.ts:154
+msgid "Companion registered"
+msgstr "コンパニオン登録済み"
+
+#: src/features/thread-rail.ts:304
 msgid "Compare"
 msgstr "比較"
 
@@ -1271,7 +1279,7 @@ msgstr "プロジェクトフォルダを接続"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:221
+#: src/doctor/surface.ts:226
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
@@ -1348,7 +1356,8 @@ msgstr "会話をエクスポートしました（{kb} KB）"
 msgid "Copied"
 msgstr "コピー済み"
 
-#: src/doctor/surface.ts:195
+#: src/doctor/surface.ts:200
+#: src/doctor/surface.ts:243
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "コピーしました — ターミナルで実行してからチェックを再実行してください"
 
@@ -1384,7 +1393,7 @@ msgstr "未検証の構文のままコピーしました（{errLine}行目）"
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
 #: src/features/snippet-panel.ts:405
-#: src/features/thread-rail.ts:471
+#: src/features/thread-rail.ts:473
 #: src/popup.ts:252
 #: src/popup.ts:598
 msgid "Copy"
@@ -1394,11 +1403,11 @@ msgstr "コピー"
 msgid "Copy actions"
 msgstr "コピー操作"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this code block"
 msgstr "このコードブロックのコピー操作"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this turn"
 msgstr "このターンのコピー操作"
 
@@ -1445,11 +1454,15 @@ msgstr "ダイジェストを Markdown としてコピー"
 #: src/features/structured-panel.ts:222
 #: src/features/structured-panel.ts:406
 msgid "Copy failed"
-msgstr "コピーに失敗しました"
+msgstr "Copy failed"
 
-#: src/doctor/surface.ts:196
+#: src/doctor/surface.ts:201
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
-msgstr "コピーに失敗しました — コマンド: {BRIDGE_START_COMMAND}"
+msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
+
+#: src/doctor/surface.ts:244
+msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1851,7 +1864,7 @@ msgid "Export thread"
 msgstr "スレッドをエクスポート"
 
 #: src/features/palette/view.ts:86
-#: src/features/thread-rail.ts:280
+#: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "エクスポート…"
 
@@ -1911,7 +1924,7 @@ msgstr "お気に入りはリーフ ブランチにのみ適用されます。"
 msgid "Features"
 msgstr "機能"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "Features degraded"
 msgstr "機能が劣化しています"
 
@@ -1986,7 +1999,7 @@ msgstr "読み上げが完了しました"
 msgid "First-run onboarding"
 msgstr "初回オンボーディング"
 
-#: src/doctor/surface.ts:261
+#: src/doctor/surface.ts:276
 msgid "Fix"
 msgstr "修正"
 
@@ -2009,11 +2022,11 @@ msgstr "フォルダ"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "{folderName} のフォルダコンテキスト: {0} ファイル、{1} 件スキップ · {2} トークン"
 
-#: src/doctor/surface.ts:224
+#: src/doctor/surface.ts:229
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "フォルダ未接続 — ポップアップまたはパレットから選択してください"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:146
 msgid "Folder permission lost"
 msgstr "フォルダの権限が失われました"
 
@@ -2418,7 +2431,7 @@ msgstr "ローカル埋め込みはオプトインです — 下の設定で有�
 msgid "Local engines only"
 msgstr "ローカルエンジンのみ"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "Local folder connected"
 msgstr "ローカルフォルダ接続済み"
 
@@ -2617,8 +2630,8 @@ msgstr "制約が見つかりません。言語、バージョン、変更して
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:678
-#: src/features/thread-rail.ts:690
+#: src/features/thread-rail.ts:680
+#: src/features/thread-rail.ts:692
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -2648,11 +2661,11 @@ msgstr "この指摘に利用できる修正はありません。"
 msgid "No git repository found here"
 msgstr "Git リポジトリが見つかりません"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "No local folder connected"
 msgstr "ローカルフォルダ未接続"
 
-#: src/features/thread-rail.ts:512
+#: src/features/thread-rail.ts:514
 msgid "No matches"
 msgstr "一致する項目はありません"
 
@@ -2938,8 +2951,8 @@ msgstr "ショートカットチートシートを開く"
 msgid "Open the thread library panel"
 msgstr "スレッドライブラリを開く"
 
-#: src/doctor/surface.ts:210
-#: src/doctor/surface.ts:213
+#: src/doctor/surface.ts:215
+#: src/doctor/surface.ts:218
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "ブリッジをペアリングするには Vexel のポップアップを開いてください"
 
@@ -3008,7 +3021,7 @@ msgstr "ブリッジをペアリング"
 msgid "Paired ✓"
 msgstr "ペアリング済み ✓"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:142
 msgid "Pairing key expired"
 msgstr "ペアリング鍵の有効期限が切れています"
 
@@ -3146,11 +3159,11 @@ msgstr "ポリシーにより固定"
 msgid "Pinned to favorites."
 msgstr "お気に入りに固定しました。"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
 msgstr "プラットフォーム機能は完全です"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform limits detected"
 msgstr "プラットフォームの制限を検出しました"
 
@@ -3347,7 +3360,7 @@ msgstr "再埋め込み中 {0}/{1}（{2}%）"
 msgid "Re-run"
 msgstr "再実行"
 
-#: src/features/thread-rail.ts:338
+#: src/features/thread-rail.ts:340
 msgid "Read"
 msgstr "読む"
 
@@ -3948,7 +3961,7 @@ msgstr "設定を検索"
 msgid "Search snippets"
 msgstr "スニペットを検索"
 
-#: src/features/thread-rail.ts:287
+#: src/features/thread-rail.ts:289
 msgid "Search the thread outline"
 msgstr "スレッドのアウトラインを検索"
 
@@ -4041,8 +4054,8 @@ msgstr "ショートカット一覧"
 msgid "Shortcuts"
 msgstr "ショートカット"
 
-#: src/features/thread-rail.ts:273
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:275
+#: src/features/thread-rail.ts:733
 msgid "Show outline"
 msgstr "アウトラインを表示"
 
@@ -4162,7 +4175,7 @@ msgstr "スキップ"
 msgid "Skip code"
 msgstr "コードをスキップ"
 
-#: src/features/thread-rail.ts:264
+#: src/features/thread-rail.ts:266
 msgid "Skip turn navigation"
 msgstr "ターン移動をスキップ"
 
@@ -4217,7 +4230,7 @@ msgstr "スニペットをライブラリに保存しました"
 msgid "Snippet saved to the library."
 msgstr "スニペットをライブラリに保存しました。"
 
-#: src/features/thread-rail.ts:329
+#: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "スニペット"
 
@@ -4243,7 +4256,7 @@ msgstr "並べ替え基準"
 
 #: src/features/citations-panel.ts:175
 #: src/features/citations-panel.ts:180
-#: src/features/thread-rail.ts:293
+#: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "ソース"
 
@@ -4307,7 +4320,7 @@ msgstr "ステップ 3 / 3 · フロー＆スピード"
 msgid "Stop"
 msgstr "停止"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage quota tight"
 msgstr "ストレージの空きが少なくなっています"
 
@@ -4315,7 +4328,7 @@ msgstr "ストレージの空きが少なくなっています"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "ストレージを利用できません — 何も消去されていません"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage usage healthy"
 msgstr "ストレージ使用量は正常"
 
@@ -4564,7 +4577,7 @@ msgstr "スレッドライブラリを利用できません"
 msgid "Thread library opened"
 msgstr "スレッドライブラリを開きました"
 
-#: src/features/thread-rail.ts:363
+#: src/features/thread-rail.ts:365
 msgid "Thread outline"
 msgstr "スレッドのアウトライン"
 
@@ -4785,7 +4798,7 @@ msgstr "新を適用しました: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "更新差分（ピン留め → 最新）"
 
-#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:250
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "ブラウザを最新版に更新してから、チェックを再実行してください"
 
@@ -4857,7 +4870,7 @@ msgstr "許可していないオリジンでは Vexel は起動しません — 
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexelチュートリアル"
 
-#: src/boot.ts:48
+#: src/boot.ts:49
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel が更新されました。再度有効にするにはページを再読み込みしてください。"
 
