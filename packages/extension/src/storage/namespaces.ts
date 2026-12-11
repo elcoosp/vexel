@@ -21,6 +21,41 @@
  */
 import { defaultLockRunner, defineStore, memoryAreaPort, promisifyChromeArea } from './store.ts'
 export type { VersionedStore } from './store.ts'
+// M194: the progress TYPE rides the pure tutorial machine (a type-only
+// import is erased at runtime, so the docs-site generator chain that walks
+// this module never enters the feature graph). The STRUCTURAL validator
+// stays local like every M3 envelope validator; the registry-anchored one
+// (known tutorials, real step ids) lives in `features/tutorial-steps.ts`
+// and is pinned by its unit tests.
+import type { TutorialProgressV1 } from '../features/tutorial-steps.ts'
+
+/** Structural M3-level validator for the tutorial progress envelope. */
+const isTutorialProgressEnvelope = (raw: unknown): raw is TutorialProgressV1 => {
+  if (raw === null || typeof raw !== 'object') return false
+  const candidate = raw as { version?: unknown; tutorials?: unknown }
+  if (candidate.version !== 1) return false
+  if (candidate.tutorials === null || typeof candidate.tutorials !== 'object') return false
+  const STEP_STATES = ['pending', 'verified', 'skipped']
+  for (const entry of Object.values(candidate.tutorials as Record<string, unknown>)) {
+    if (entry === null || typeof entry !== 'object') return false
+    const value = entry as {
+      states?: unknown
+      stepIndex?: unknown
+      updatedAt?: unknown
+      completedAt?: unknown
+    }
+    if (value.states === null || typeof value.states !== 'object') return false
+    for (const state of Object.values(value.states as Record<string, unknown>)) {
+      if (!(typeof state === 'string' && STEP_STATES.includes(state))) return false
+    }
+    if (typeof value.stepIndex !== 'number' || value.stepIndex < 0) return false
+    if (typeof value.updatedAt !== 'number' || value.updatedAt < 0) return false
+    if (typeof value.completedAt !== 'number' || value.completedAt < 0) return false
+  }
+  return true
+}
+
+const emptyTutorialProgressEnvelope = (): TutorialProgressV1 => ({ version: 1, tutorials: {} })
 import type {
   KeyLockRunner,
   StorageAreaLike,
@@ -78,6 +113,10 @@ export const STORAGE_KEYS = {
   // verify verdict) — maintainer-signed config data, not user content, so
   // it rides a plain versioned envelope like the M105 model records.
   driftPatch: 'vexel:drift-patch:v1',
+  // M194: the tutorial framework's progress records (per-tutorial step
+  // states + the resume cursor) — education bookkeeping, not user content,
+  // so it rides a plain versioned envelope like the M188 record.
+  tutorials: 'vexel:tutorials:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -113,6 +152,10 @@ export const NAMESPACE_BUDGETS = {
   // codes + booleans — a few KB at the cap; the budget refuses pathological
   // stores; the ledger is the accept/reject tuning signal, never content).
   rewriteFeedback: 16 * 1024,
+  // M194: the tutorial progress records (two tutorials × a handful of step
+  // states + cursors — a few hundred bytes; the budget refuses pathological
+  // stores; the record is education bookkeeping, never user content).
+  tutorials: 16 * 1024,
   session: 128 * 1024,
 } as const
 
@@ -520,6 +563,21 @@ export const SKILL_INDEX_STORE_DEF: StoreDef<SkillIndexCacheV1> = {
   maxBytes: NAMESPACE_BUDGETS.cache,
 }
 
+/**
+ * M194: the tutorial progress records — per-tutorial step states + the
+ * resume cursor (education bookkeeping, never user content). The
+ * structural validator keeps the envelope shape; the registry-anchored
+ * deep check rides the feature module's unit tests.
+ */
+export const TUTORIAL_PROGRESS_STORE_DEF: StoreDef<TutorialProgressV1> = {
+  key: STORAGE_KEYS.tutorials,
+  version: 1,
+  validate: isTutorialProgressEnvelope,
+  migrations: { 0: () => emptyTutorialProgressEnvelope() },
+  fallback: emptyTutorialProgressEnvelope(),
+  maxBytes: NAMESPACE_BUDGETS.tutorials,
+}
+
 export interface VexelStores {
   /** Port handles per area (for exportBundle and M4's settings UI). */
   areas: { local: StorageAreaPort; sync: StorageAreaPort; session: StorageAreaPort }
@@ -569,6 +627,10 @@ export interface VexelStores {
   /** `local` area — references only, never secret material itself. */
   secretsRef: {
     bridgeToken: VersionedStore<string>
+  }
+  /** `local` area — the M194 tutorial progress (plain envelope: states only). */
+  tutorials: {
+    progress: VersionedStore<TutorialProgressV1>
   }
   /** `session` area — cleared when the browser session ends. */
   session: {
@@ -647,6 +709,10 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     },
     secretsRef: {
       bridgeToken: defineStore(BRIDGE_TOKEN_STORE_DEF, { area: local, ...ports }),
+    },
+    tutorials: {
+      /** M194: the tutorial progress records (plain envelope: states only). */
+      progress: defineStore(TUTORIAL_PROGRESS_STORE_DEF, { area: local, ...ports }),
     },
     session: {
       session: defineStore(SESSION_STORE_DEF, { area: session, ...ports }),
