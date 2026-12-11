@@ -219,3 +219,41 @@ describe('M38 — doctor: the healthy profile is all ok with no fixes', () => {
     }
   })
 })
+
+describe('M67 companion registration check', () => {
+  it('maps the probe onto the finding vocabulary', async () => {
+    const findings = await runDoctorChecks({
+      ...okPorts(),
+      companionRegistration: async () => ({ probed: true, registered: true, healthy: true }),
+    })
+    const f = findings.find((x) => x.id === 'companion.registration')
+    expect(f).toBeDefined()
+    expect(f?.status).toBe('ok')
+  })
+  it('warns with the install fix when nothing is registered', async () => {
+    const findings = await runDoctorChecks({
+      ...okPorts(),
+      companionRegistration: async () => ({ probed: true, registered: false, healthy: false }),
+    })
+    const f = findings.find((x) => x.id === 'companion.registration')
+    expect(f).toBeDefined()
+    expect(f?.status).toBe('warn')
+  })
+  it('warns with the repair reason when the host cannot start', async () => {
+    const findings = await runDoctorChecks({
+      ...okPorts(),
+      companionRegistration: async () => ({ probed: true, registered: true, healthy: false }),
+    })
+    const f = findings.find((x) => x.id === 'companion.registration')
+    expect(f).toBeDefined()
+    expect(f?.status).toBe('warn')
+    expect(f?.reason).toContain('repair')
+  })
+  it('emits nothing when the host cannot probe', async () => {
+    const findings = await runDoctorChecks({
+      ...okPorts(),
+      companionRegistration: async () => ({ probed: false, registered: false, healthy: false }),
+    })
+    expect(findings.find((x) => x.id === 'companion.registration')).toBeUndefined()
+  })
+})
