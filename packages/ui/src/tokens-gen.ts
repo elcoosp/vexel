@@ -27,6 +27,7 @@ import {
   presetDurationMs,
   type MotionPresetName,
 } from './motion.ts'
+import { COMPACT_MAX_WIDTH, REGULAR_MAX_WIDTH, TOUCH_TARGET_MIN_PX } from './responsive.ts'
 
 const ROLE_TO_CSS_VAR: Record<keyof ColorPalette, string> = {
   accent: '--vx-accent',
@@ -90,6 +91,25 @@ export function generateTokensCss(): string {
       '/* M32: motion presets — durations/easings as tokens (source: src/motion.ts). */',
       ':root {',
       motionPresetCssVars(),
+      '}',
+    ].join('\n')
+  )
+  blocks.push(
+    [
+      '/* M154 (milestones/M154.md): layout + touch tokens. The interactive',
+      ' * primitives raise their hit areas with max(<design>, var(--vx-touch-min)) —',
+      ' * desktop keeps the designed size (0px default), the touch density the',
+      ' * viewport engine publishes on [data-vexel-density=touch] enforces the',
+      ' * 44 px floor ("Touch targets ≥ 44 px"). Tier breakpoints mirror',
+      ' * src/responsive.ts (compact ≤ 600px, regular ≤ 1024px, wide above). */',
+      ':root {',
+      '  --vx-touch-min: 0px;',
+      '  --vx-touch-target-min: ' + String(TOUCH_TARGET_MIN_PX) + 'px;',
+      '  --vx-viewport-compact-max: ' + String(COMPACT_MAX_WIDTH) + 'px;',
+      '  --vx-viewport-regular-max: ' + String(REGULAR_MAX_WIDTH) + 'px;',
+      '}',
+      "[data-vexel-density='touch'] {",
+      '  --vx-touch-min: ' + String(TOUCH_TARGET_MIN_PX) + 'px;',
       '}',
     ].join('\n')
   )
@@ -199,6 +219,27 @@ export function generateTokensDoc(): string {
         ' |'
     )
   }
+  out.push('')
+  out.push('## Layout & touch (M154)')
+  out.push('')
+  out.push(
+    'The viewport engine (`packages/ui/src/apply.ts`, decisions in `packages/ui/src/responsive.ts`) publishes `data-vexel-tier` (compact ≤ ' +
+      String(COMPACT_MAX_WIDTH) +
+      'px, regular ≤ ' +
+      String(REGULAR_MAX_WIDTH) +
+      'px, wide), `data-vexel-density` (touch on coarse pointers) and `--vx-keyboard-inset` on `documentElement` — custom properties inherit across shadow boundaries, so one attribute set re-lays every surface. The interactive primitives raise their hit areas with `max(<design>, var(--vx-touch-min))`: desktop keeps the designed size, touch density enforces the 44 px floor (the touch audit — `auditTouchTargets` — pins it).'
+  )
+  out.push('')
+  out.push('| Token | Value |')
+  out.push('|---|---|')
+  out.push(
+    '| `--vx-touch-min` | `0px` (pointer) / `' +
+      String(TOUCH_TARGET_MIN_PX) +
+      "px` under `[data-vexel-density='touch']` |"
+  )
+  out.push('| `--vx-touch-target-min` | `' + String(TOUCH_TARGET_MIN_PX) + 'px` |')
+  out.push('| `--vx-viewport-compact-max` | `' + String(COMPACT_MAX_WIDTH) + 'px` |')
+  out.push('| `--vx-viewport-regular-max` | `' + String(REGULAR_MAX_WIDTH) + 'px` |')
   return out.join('\n')
 }
 
