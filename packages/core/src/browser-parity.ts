@@ -1,0 +1,306 @@
+/**
+ * browser-parity — the M151 one-source manifest derivation and parity matrix.
+ *
+ * M151.md scope lines pinned here (quoted verbatim):
+ *   - "Manifest generation per browser from one source with tests."
+ *   - "Parity matrix doc with automated feature probes."
+ *   - "Handle optional host permissions with onboarding."
+ *   - "Native Messaging registration for Firefox and fallback."
+ *   - "Replace File System Access dependency with companion-based flows
+ *      where unsupported."
+ *   - "AMO review checklist and source archive reproducibility."
+ * M151.md acceptance criterion pinned here (quoted verbatim):
+ *   - "Parity matrix shows documented gaps only."
+ *
+ * Design:
+ * - PURE engine (no chrome.*, no DOM, no fs): the committed Chromium
+ *   manifest stays the single source; `deriveBrowserManifest` derives the
+ *   per-browser package manifest in memory and `buildFirefoxZipFromDist`
+ *   (@vexel/testkit) consumes it, so the M22 in-memory patch and the build
+ *   can never drift apart. Chrome and Edge are derived verbatim.
+ * - The Firefox transforms are MDN-pinned facts (manifest.json/background):
+ *   Firefox MV3 does not support `background.service_worker` (bug 1573659)
+ *   — non-persistent `background.scripts` (event pages) are the supported
+ *   form; `background.type: 'module'` is supported from Firefox 112, under
+ *   the manifest's `strict_min_version` floor (121.0). Nothing else moves.
+ * - `PARITY_FEATURES` is the automated feature-probe vocabulary: every row
+ *   names what degrades on which browser and the codebase seam that owns
+ *   the degradation (fs-host picker.supported(), vault-client's null-seal
+ *   no-op, voice-dictation's typed refusals, site-access onboarding). The
+ *   builder refuses a degraded row without both texts — "documented gaps
+ *   only" is enforced in code.
+ * - `summarizeProbes` turns runtime probe results (the extension binds the
+ *   real detections in features/browser-compat.ts) into the doctor
+ *   `platform.compat` input: partial = degraded, unavailable = missing.
+ * - Native Messaging: Firefox supports it, but the registering companion
+ *   is the M66/M67 runtime — the loopback+HMAC bridge (ADR 0033) is the
+ *   active transport on every browser, which the parity row documents.
+ */
+
+export const BROWSER_TARGETS = ['chrome', 'edge', 'firefox'] as const
+export type BrowserTarget = (typeof BROWSER_TARGETS)[number]
+
+/** AMO identity for the derived Firefox package (M22 established the id). */
+export const FIREFOX_GECKO_ID = 'vexel@elcoosp.dev'
+/** AMO floor: Firefox 121 starts the background page reliably (MDN). */
+export const FIREFOX_STRICT_MIN_VERSION = '121.0'
+
+export interface FirefoxGeckoSettings {
+  id: string
+  strict_min_version: string
+  data_collection_permissions: { required: string[] }
+}
+
+/** The shape of the committed Chromium manifest the engine derives from. */
+export interface BrowserManifest {
+  manifest_version?: number
+  name?: string
+  version?: string
+  background?: { service_worker?: string; scripts?: string[]; type?: string }
+  browser_specific_settings?: { gecko?: FirefoxGeckoSettings }
+  [key: string]: unknown
+}
+
+/** What the derivation changed, in stable key order (empty for chrome/edge). */
+export type ManifestChange = 'browser_specific_settings.gecko' | 'background'
+
+export type ManifestDeriveResult =
+  | { ok: true; manifest: BrowserManifest; changed: readonly ManifestChange[] }
+  | { ok: false; reason: string }
+
+/**
+ * Derive the per-browser manifest from the one committed base. Chrome and
+ * Edge are verbatim (structural clone); Firefox gets the gecko block and
+ * the background.scripts swap. Unknown targets are refused fail-closed and
+ * the base object is never mutated.
+ */
+export function deriveBrowserManifest(
+  base: BrowserManifest,
+  target: BrowserTarget
+): ManifestDeriveResult {
+  if (!BROWSER_TARGETS.includes(target)) {
+    return {
+      ok: false,
+      reason:
+        'browser-parity: unknown browser target "' +
+        String(target) +
+        '" — expected one of ' +
+        BROWSER_TARGETS.join(', '),
+    }
+  }
+  if (target !== 'firefox') {
+    return { ok: true, manifest: structuredClone(base), changed: [] }
+  }
+  const manifest: BrowserManifest = structuredClone(base)
+  const changed: ManifestChange[] = ['browser_specific_settings.gecko']
+  manifest.browser_specific_settings = {
+    gecko: {
+      id: FIREFOX_GECKO_ID,
+      strict_min_version: FIREFOX_STRICT_MIN_VERSION,
+      data_collection_permissions: { required: ['none'] },
+    },
+  }
+  // MDN: Firefox MV3 supports non-persistent background scripts; the
+  // service worker key must not reach the Firefox package. A base without
+  // a background key passes through untouched (never invent one).
+  const worker = manifest.background?.service_worker
+  if (worker) {
+    manifest.background = { scripts: [worker], type: manifest.background?.type ?? 'module' }
+    changed.push('background')
+  }
+  return { ok: true, manifest, changed }
+}
+
+export type ParityStatus = 'native' | 'partial' | 'unavailable'
+
+export type ParityFeatureId =
+  | 'background.service-worker'
+  | 'file-system-access'
+  | 'speech-recognition'
+  | 'offscreen-documents'
+  | 'optional-host-permissions'
+  | 'native-messaging'
+  | 'scripting.register-content-scripts'
+  | 'web-accessible-resources'
+  | 'visual-viewport'
+
+export interface ParityFeature {
+  id: ParityFeatureId
+  /** Human label used as the matrix row name (docs/parity.md). */
+  label: string
+  status: Record<BrowserTarget, ParityStatus>
+  /** What degrades on a non-native browser (required whenever one exists). */
+  gap: string
+  /** The codebase seam that owns the degradation (required alongside gap). */
+  seam: string
+}
+
+/**
+ * The shipped platform-probe vocabulary. Facts (MDN, opened for this
+ * table): Firefox MV3 has no background.service_worker and no
+ * File System Access pickers; SpeechRecognition is not implemented;
+ * chrome.offscreen does not exist (vault-client.ts answers null and the
+ * opt-in cache degrades to no-op); MV3 host permissions are granted at
+ * runtime from the Firefox extensions panel; scripting.registerContent-
+ * Scripts is supported from Firefox 102 (the 121 floor covers it);
+ * Native Messaging is supported but its registering companion is the
+ * M66/M67 runtime — the loopback bridge (ADR 0033) is the transport.
+ */
+export const PARITY_FEATURES: readonly ParityFeature[] = [
+  {
+    id: 'background.service-worker',
+    label: 'Background service worker',
+    status: { chrome: 'native', edge: 'native', firefox: 'unavailable' },
+    gap: 'Firefox MV3 runs non-persistent background scripts; the Firefox manifest swaps the service worker for background.scripts (event page).',
+    seam: 'packages/core/src/browser-parity.ts (deriveBrowserManifest) via @vexel/testkit store-zips',
+  },
+  {
+    id: 'file-system-access',
+    label: 'File System Access pickers',
+    status: { chrome: 'native', edge: 'native', firefox: 'unavailable' },
+    gap: 'showDirectoryPicker/showSaveFilePicker do not exist on Firefox; folder connect answers supported=false and the bridge write pipeline (preview, confirm, undo) stays available.',
+    seam: 'packages/extension/src/fs-host/core.ts (picker.supported port, unsupported pick result)',
+  },
+  {
+    id: 'speech-recognition',
+    label: 'Page-world SpeechRecognition',
+    status: { chrome: 'native', edge: 'native', firefox: 'unavailable' },
+    gap: 'the dictation relay has no SpeechRecognition engine; dictation refuses with its typed verdicts instead of a dead session.',
+    seam: 'packages/extension/src/features/voice-dictation.ts (refusal reasons) + voice-dictation-panel.ts',
+  },
+  {
+    id: 'offscreen-documents',
+    label: 'Offscreen documents (privacy vault)',
+    status: { chrome: 'native', edge: 'native', firefox: 'unavailable' },
+    gap: 'chrome.offscreen does not exist on Firefox; vault ops answer null and the opt-in answer cache degrades to no-op — there is deliberately no plaintext fallback (ADR 0013).',
+    seam: 'packages/extension/src/privacy/vault-client.ts',
+  },
+  {
+    id: 'optional-host-permissions',
+    label: 'Optional host permissions',
+    status: { chrome: 'native', edge: 'native', firefox: 'partial' },
+    gap: 'Firefox grants MV3 host permissions at runtime from the extensions panel instead of at install; the onboarding/doctor flow must verify the grant before site access is offered.',
+    seam: 'packages/extension/src/adapters/site-access.ts + doctor platform.compat check',
+  },
+  {
+    id: 'native-messaging',
+    label: 'Native Messaging',
+    status: { chrome: 'native', edge: 'native', firefox: 'native' },
+    gap: '',
+    seam: 'the loopback+HMAC bridge (ADR 0033) is the active transport; the Native Messaging host registers with the companion runtime (M66/M67)',
+  },
+  {
+    id: 'scripting.register-content-scripts',
+    label: 'scripting.registerContentScripts',
+    status: { chrome: 'native', edge: 'native', firefox: 'native' },
+    gap: '',
+    seam: 'packages/extension/src/adapters/site-access.ts (granted-origin content script registration)',
+  },
+  {
+    id: 'web-accessible-resources',
+    label: 'web_accessible_resources (MV3 object form)',
+    status: { chrome: 'native', edge: 'native', firefox: 'native' },
+    gap: '',
+    seam: 'packages/extension/public/manifest.json (the one source)',
+  },
+  {
+    id: 'visual-viewport',
+    label: 'visualViewport (keyboard tracking)',
+    status: { chrome: 'native', edge: 'native', firefox: 'native' },
+    gap: '',
+    seam: 'packages/ui/src/apply.ts (the M154 viewport engine publishes the keyboard inset)',
+  },
+]
+
+export interface ParityRow {
+  id: ParityFeatureId
+  label: string
+  status: Record<BrowserTarget, ParityStatus>
+  gap: string
+  seam: string
+}
+
+/**
+ * Validate the gap discipline: a row that is not 'native' on every browser
+ * must carry non-empty gap and seam texts. Throws naming every offending
+ * id — the acceptance criterion "Parity matrix shows documented gaps only"
+ * is a checked property, not an intention.
+ */
+export function buildParityMatrix(
+  features: readonly ParityFeature[] = PARITY_FEATURES
+): ParityRow[] {
+  const rows: ParityRow[] = []
+  const undocumented: string[] = []
+  const seen = new Set<string>()
+  for (const feature of features) {
+    if (seen.has(feature.id)) {
+      throw new Error('browser-parity: duplicate feature id "' + feature.id + '"')
+    }
+    seen.add(feature.id)
+    const degraded = BROWSER_TARGETS.some((b) => feature.status[b] !== 'native')
+    if (degraded && (feature.gap.trim().length === 0 || feature.seam.trim().length === 0)) {
+      undocumented.push(feature.id)
+      continue
+    }
+    rows.push({ ...feature })
+  }
+  if (undocumented.length > 0) {
+    throw new Error(
+      'browser-parity: degraded rows without a documented gap/seam: ' + undocumented.join(', ')
+    )
+  }
+  return rows
+}
+
+/** Render the docs/parity.md matrix (docs-match-code pinned line-wise). */
+export function renderParityMatrix(rows: readonly ParityRow[]): string {
+  const lines = ['| Feature | Chrome | Edge | Firefox | Documented gap |', '|---|---|---|---|---|']
+  for (const row of rows) {
+    const gap = row.gap.length > 0 ? row.gap : '—'
+    lines.push(
+      '| ' +
+        row.label +
+        ' | ' +
+        row.status.chrome +
+        ' | ' +
+        row.status.edge +
+        ' | ' +
+        row.status.firefox +
+        ' | ' +
+        gap +
+        ' |'
+    )
+  }
+  return lines.join('\n')
+}
+
+export interface ProbeSummary {
+  /** Features present but restricted on this browser ('partial'). */
+  degraded: ParityFeatureId[]
+  /** Features absent on this browser ('unavailable'). */
+  missing: ParityFeatureId[]
+}
+
+/**
+ * Turn runtime probe results into the doctor `platform.compat` input.
+ * Unknown feature ids are refused fail-closed — a probe that answers for
+ * a feature the table does not know is a wiring bug, not a verdict.
+ */
+export function summarizeProbes(
+  results: Readonly<Record<ParityFeatureId | string, ParityStatus>>
+): ProbeSummary {
+  const known = new Set(PARITY_FEATURES.map((f) => f.id as string))
+  for (const id of Object.keys(results)) {
+    if (!known.has(id)) {
+      throw new Error('browser-parity: probe result for unknown feature id "' + id + '"')
+    }
+  }
+  const degraded: ParityFeatureId[] = []
+  const missing: ParityFeatureId[] = []
+  for (const feature of PARITY_FEATURES) {
+    const status = results[feature.id]
+    if (status === 'partial') degraded.push(feature.id)
+    if (status === 'unavailable') missing.push(feature.id)
+  }
+  return { degraded, missing }
+}
