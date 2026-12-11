@@ -41,6 +41,8 @@ jobs:
       - name: Performance lab gate (M27 budgets + baselines)
         run: pnpm perf:gate
 
+      - name: Benchmarks transparency report (M195)
+        run: pnpm benchmarks:report
       - name: Security harness (M0.1 probe replay + threat registry check)
         run: pnpm security
 
