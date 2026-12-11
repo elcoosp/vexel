@@ -1,0 +1,6 @@
+---
+'@vexel/extension': minor
+'@vexel/testkit': minor
+---
+
+M196: the maintenance plan — LTS windows, the deprecation policy, runbook drills and the tested key rotation as machine-checked data (ADR 0062). `@vexel/testkit` gains the `maintenance` engine: relative support tiers (stable 6 months / lts 12 months, security-only after EOL, the 30-day eol-soon warning) computed from each line's release date — no invented calendar; the 90-day minimum deprecation notice floor (the SECURITY.md disclosure window) enforced over a real-only registry (the scheduled legacy-bridge retirement citing M104 and never `dueForRemoval`, the deprecated `ui-tokens.ts` constants); the runbook registry over real seams (dom-drift / supply-chain-alert / key-rotation) with recorded drills and a freshness check that answers typed `missing-drill`/`stale-drill` violations; the drift-patch signing-key rotation as a five-step procedure with verification + rollback per step, executed by `simulateRotation` over injected ports to a retired old key with the 14-day dual-verify window held; and the honest bus-factor table. `docs/maintenance.md` plus the supply-chain and key-rotation runbook pages are docs-match-code pinned; `pnpm bench` gains the maintenance gate.
