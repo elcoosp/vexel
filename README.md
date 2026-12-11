@@ -86,6 +86,20 @@ Google AI Mode truncates long clipboard pastes and slows down as conversations g
 - **Cross-domain**: works on both `google.com` and `google.fr`.
 - **Zero-config skills**: drop a playbook into `~/.agents/skills/` and it appears in the palette.
 
+
+## Benchmarks and transparency
+
+Headline numbers are reproducible, not aspirational (M195): repair
+accuracy on the public corpus, bundle budgets and perf-lab scenarios all
+carry their reproduction command, methodology note and committed
+artifact. The full tables — historical trends and regressions included —
+live in [docs/benchmarks.md](docs/benchmarks.md) with a static page at
+[docs/benchmarks/index.html](docs/benchmarks/index.html); regenerate
+them per release with `pnpm benchmarks:report`. The methodology and the
+reproduction scripts are documented in
+[docs/benchmarks-methodology.md](docs/benchmarks-methodology.md), and
+every eval corpus is versioned and licensed there.
+
 ## How it works
 
 Vexel is a pnpm monorepo with two packages:
