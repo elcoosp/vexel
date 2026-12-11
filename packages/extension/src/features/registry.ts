@@ -371,6 +371,16 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       ),
   },
   {
+    // M194: the tutorial framework — interactive in-product tutorials over
+    // the sandbox composer with local-only progress. User-invoked: the
+    // panel mounts only through the `tutorials-open` tab message, nothing
+    // auto-opens; the kill switch stays the M6 default (`features.tutorials`).
+    when: aiModeOnly,
+    id: 'tutorials',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./tutorial-panel.ts'), (m) => m.initTutorials(ctx.ui.notify)),
+  },
+  {
     when: aiModeOnly,
     id: 'cheatSheet',
     init: (ctx) =>
