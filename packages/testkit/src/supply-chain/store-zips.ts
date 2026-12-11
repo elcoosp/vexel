@@ -11,21 +11,15 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import {
+  deriveBrowserManifest,
+  FIREFOX_GECKO_ID,
+  type BrowserManifest,
+  type ManifestDeriveResult,
+} from '@vexel/core'
 import { buildDeterministicZip, type ZipEntrySpec } from './deterministic-zip.ts'
 
-/** Firefox AMO manifest additions (gecko id, background.scripts swap). */
-interface FirefoxManifestPatch {
-  browser_specific_settings?: {
-    gecko: {
-      id: string
-      strict_min_version: string
-      data_collection_permissions: { required: string[] }
-    }
-  }
-  background?: { service_worker?: string; scripts?: string[]; type?: string }
-}
-
-export const FIREFOX_GECKO_ID = 'vexel@elcoosp.dev'
+export { FIREFOX_GECKO_ID }
 
 function collectFiles(
   root: string,
@@ -69,27 +63,21 @@ export function buildChromeZipFromDist(distDir: string): Uint8Array {
   return buildDeterministicZip(collectFiles(distDir))
 }
 
-/** Firefox AMO package: dist + in-memory manifest patch (gecko + background.scripts). */
+/**
+ * Firefox AMO package: dist + the M151 one-source manifest derivation
+ * (browser-parity.ts via @vexel/core) applied in memory. The derivation
+ * is the same code the parity matrix documents, so the shipped manifest
+ * and the documented gaps can never drift apart. A failed derivation is
+ * fail-closed: the archive is not assembled.
+ */
 export function buildFirefoxZipFromDist(distDir: string): Uint8Array {
   const raw = requireManifest(distDir)
-  const manifest = JSON.parse(raw) as FirefoxManifestPatch
-  manifest.browser_specific_settings = {
-    gecko: {
-      id: FIREFOX_GECKO_ID,
-      strict_min_version: '121.0',
-      data_collection_permissions: {
-        required: ['none'],
-      },
-    },
+  const base = JSON.parse(raw) as BrowserManifest
+  const derived: ManifestDeriveResult = deriveBrowserManifest(base, 'firefox')
+  if (!derived.ok) {
+    throw new Error('store-zips: firefox manifest derivation refused — ' + derived.reason)
   }
-  if (manifest.background?.service_worker) {
-    const sw = manifest.background.service_worker
-    manifest.background = {
-      scripts: [sw],
-      type: manifest.background.type || 'module',
-    }
-  }
-  const patched = JSON.stringify(manifest, null, 2) + '\n'
+  const patched = JSON.stringify(derived.manifest, null, 2) + '\n'
   const files = collectFiles(distDir).filter((e) => e.name !== 'manifest.json')
   files.push({ name: 'manifest.json', data: new TextEncoder().encode(patched) })
   return buildDeterministicZip(files)
