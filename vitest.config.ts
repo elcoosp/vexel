@@ -13,6 +13,9 @@ export default defineConfig({
             'packages/core/test/**/*.test.{js,mjs,ts}',
             'packages/protocol/test/**/*.test.{js,mjs,ts}',
             'packages/bridge/test/**/*.test.{js,mjs,ts}',
+            // M66 (milestones/M66.md): the companion daemon joins the unit
+            // project — real sockets and child processes, node environment.
+            'packages/companion/test/**/*.test.{js,mjs,ts}',
             'packages/extension/test/unit/**/*.test.{js,mjs,ts}',
             'packages/testkit/test/**/*.test.{js,mjs,ts}',
             'packages/ui/test/**/*.test.{js,mjs,ts}',
