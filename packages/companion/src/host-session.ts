@@ -15,6 +15,7 @@
  */
 import {
   CHUNK_SIZE,
+  COMPANION_PROTO,
   FrameDecoder,
   encodeFrame,
   uint8ToBase64,
@@ -24,6 +25,7 @@ import {
   type ProtoVersion,
 } from '@vexel/protocol'
 import { sanitizeErrorText } from '@vexel/bridge/src/security.ts'
+import type { CompanionEventBroker } from './events.ts'
 
 export interface CompanionServiceRequest {
   method: string
@@ -55,6 +57,13 @@ export interface CompanionHostOptions {
   capabilityFor(method: string): string | null
   /** Wire methods → services. Unknown methods answer E_INVALID. */
   services: Record<string, CompanionService>
+  /**
+   * M70: the daemon event broker. A session that negotiated minor >= 1 AND
+   * the `workspace` capability is subscribed for the session's lifetime —
+   * broker emissions forward as `event` frames. A v1.0 session never
+   * subscribes, so it never receives an envelope it cannot validate.
+   */
+  events?: CompanionEventBroker
   /** Roots kept out of error detail text (SEC-17 discipline). */
   sanitizeRoots?: readonly string[]
   log?: (line: string) => void
@@ -91,7 +100,7 @@ export function serveCompanionSession(
   transport: CompanionTransport,
   opts: CompanionHostOptions
 ): Promise<void> {
-  const hostProto = opts.proto ?? { major: 1, minor: 0 }
+  const hostProto = opts.proto ?? COMPANION_PROTO
   const minSupportedMinor = opts.minSupportedMinor ?? 0
   const hostCaps = opts.caps ?? []
   const sanitizeRoots = opts.sanitizeRoots ?? []
@@ -102,11 +111,16 @@ export function serveCompanionSession(
   return new Promise<void>((resolveSession) => {
     let settled = false
     let negotiatedCaps: string[] = []
+    let unsubscribeEvents: (() => void) | null = null
     const inflight = new Map<string, { controller: AbortController; cancelled: boolean }>()
 
     const finish = (): void => {
       if (settled) return
       settled = true
+      if (unsubscribeEvents !== null) {
+        unsubscribeEvents()
+        unsubscribeEvents = null
+      }
       for (const entry of inflight.values()) entry.controller.abort()
       inflight.clear()
       transport.close()
@@ -156,6 +170,21 @@ export function serveCompanionSession(
           negotiatedCaps = []
           for (const cap of env.caps) {
             if (hostCaps.includes(cap) && !negotiatedCaps.includes(cap)) negotiatedCaps.push(cap)
+          }
+          // M70: subscribe this session to the broker only when it can
+          // understand `event` frames (minor >= 1) and asked for the
+          // `workspace` capability — the backward-compatibility gate.
+          if (opts.events && negotiatedCaps.includes('workspace')) {
+            const negotiatedMinor = Math.min(env.proto.minor, hostProto.minor)
+            if (negotiatedMinor >= 1) {
+              unsubscribeEvents = opts.events.subscribe((name, payload) => {
+                try {
+                  sendEnvelope({ type: 'event', name, payload })
+                } catch {
+                  // A closed transport must not crash the broker fan-out.
+                }
+              })
+            }
           }
           sendEnvelope({
             type: 'ready',
