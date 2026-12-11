@@ -191,8 +191,9 @@ export function initCommandPalette(notify: NotifyFn): () => void {
     if (tokenLen === 0) view.filterInput.focus()
     positionSoon()
   }
+  // M154: long-press opens the palette.
+  document.addEventListener('vexel-palette-open', () => openPanel('skills', '', 0))
 
-  // --- Composer-side input plumbing (trigger handshake, BUG-19 / M4) ---
 
   let activeInput: HTMLElement | null = null
   let escSuppressed = false
