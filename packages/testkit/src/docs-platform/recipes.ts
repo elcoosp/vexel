@@ -12,6 +12,14 @@ import { strict as assert } from 'node:assert'
 import * as core from '../../../core/src/index.ts'
 import { CATALOG } from '../../../protocol/src/catalog.ts'
 import { s } from '../../../protocol/src/schema.ts'
+// M194: the workflow recipes compose the M94 prompt history and the M127
+// snippet templates with the context/secrets seams already imported below.
+import {
+  diffPromptVersions,
+  planCapture,
+  searchHistory,
+} from '../../../extension/src/features/prompt-history.ts'
+import { expandSnippet } from '../../../extension/src/features/snippet-library.ts'
 import {
   FrameDecoder,
   MAX_FRAME_BYTES,
@@ -1305,6 +1313,120 @@ export const COOKBOOK: readonly CookbookRecipe[] = [
         schedule,
       })
       assert.ok(typeof controller === 'object')
+    },
+  },
+  {
+    id: 'workflow-context-first-prompt',
+    category: 'workflows',
+    title: 'Plan context first, then capture the prompt for reuse',
+    summary:
+      'The plan → attach → capture loop: planContext assembles the budgeted bundle, its doc becomes the prompt body, and planCapture records the prompt into the M94 history so the next session can re-run it.',
+    steps: [
+      'Plan the bundle with planContext (ordering, budget, reasons).',
+      'Compose the prompt around bundle.doc.',
+      'Capture it with planCapture and find it again with searchHistory.',
+    ],
+    code: "const bundle = await planContext(paths, plan, io); const { entries } = planCapture([], { text: 'Review ' + bundle.doc.slice(0, 40), now })",
+    run: async () => {
+      const bundle = await core.planContext(
+        Object.keys(FILES),
+        {
+          selections: ['src/app.ts'],
+          includeGlobs: [],
+          excludeGlobs: [],
+          budgetTokens: 600,
+          maxFileBytes: 64 * 1024,
+          recentPaths: [],
+          label: 'demo-workspace',
+        },
+        packIo
+      )
+      assert.ok(bundle.doc.includes('greet'), 'the context step produced a bundle')
+      const now = Date.UTC(2029, 5, 1)
+      const captured = planCapture([], {
+        text: 'Review this workspace:\n' + bundle.doc,
+        now,
+      })
+      assert.equal(captured.capture.kind, 'created', 'the prompt entered the history')
+      const hits = searchHistory(captured.entries, 'Review this workspace', 'all')
+      assert.equal(hits.length, 1, 'searchHistory finds the captured workflow prompt')
+    },
+  },
+  {
+    id: 'workflow-snippet-variable-prompt',
+    category: 'workflows',
+    title: 'Templated prompts: save once, expand per target',
+    summary:
+      'A reusable prompt lives as an M127 snippet with {{name}} variables; expandSnippet fills them all-or-nothing, and the expanded text is what gets captured — the stored bytes are never rewritten.',
+    steps: [
+      'Save the template as a snippet with {{name}} variables.',
+      'Expand it with the concrete values.',
+      'Capture the expanded prompt into the history.',
+    ],
+    code: "const expansion = expandSnippet('{{name}}: summarize', { name: 'api.ts' }); planCapture([], { text: expansion.text, now })",
+    run: () => {
+      const expansion = expandSnippet('Review {{name}} for race conditions.', {
+        name: 'src/scheduler.ts',
+      })
+      assert.ok(expansion.ok, 'all variables were provided')
+      assert.equal(expansion.text, 'Review src/scheduler.ts for race conditions.')
+      const now = Date.UTC(2029, 5, 2)
+      const captured = planCapture([], { text: expansion.text, now })
+      assert.equal(captured.capture.kind, 'created', 'the expanded prompt was captured')
+    },
+  },
+  {
+    id: 'workflow-secret-guarded-attach',
+    category: 'workflows',
+    title: 'Scan secrets before anything is attached',
+    summary:
+      'The M18 gate runs BEFORE the attach step: scanSecrets finds live credentials, applySecretPolicy redacts them under the configured mode, and only the redacted bytes continue down the workflow.',
+    steps: [
+      'Scan the payload with scanSecrets.',
+      'Apply applySecretPolicy (redact) to the flagged ranges.',
+      'Assert the redacted payload no longer carries the secret.',
+    ],
+    code: "const { findings } = scanSecrets(payload); const out = applySecretPolicy(payload, 'redact')",
+    run: () => {
+      // Assembled from atomic tokens (AGENTS.md §6: no literal URLs/creds).
+      const payload =
+        'GITHUB_TOKEN=' + ['ghp_', 'RqStUvWxYz0123456789AbCdEfGhIjKlMnOp'].join('') + '\n'
+      const scanned = core.scanSecrets(payload)
+      assert.ok(scanned.findings.length > 0, 'the live token was found')
+      const outcome = core.applySecretPolicy(payload, 'redact')
+      assert.equal(outcome.action, 'redacted', 'the redact mode engaged')
+      assert.ok(!outcome.content.includes('ghp_'), 'the secret is gone from the attach payload')
+      assert.ok(
+        outcome.content.includes('GITHUB_TOKEN'),
+        'the surrounding line survived the redaction'
+      )
+    },
+  },
+  {
+    id: 'workflow-review-rerun-loop',
+    category: 'workflows',
+    title: 'Re-run, version and diff a review prompt',
+    summary:
+      'The repeatable review loop: the same prompt re-run against a new diff is CAPTURED as a new version (planCapture reRunOfId), and diffPromptVersions shows exactly what changed between runs.',
+    steps: [
+      'Capture the first review prompt.',
+      'Re-run it with reRunOfId so it versions instead of duplicating.',
+      'Diff the two versions with diffPromptVersions.',
+    ],
+    code: 'const a = planCapture([], { text: v1, now }); const b = planCapture(a.entries, { text: v2, now, reRunOfId: a.capture.id })',
+    run: () => {
+      const now = Date.UTC(2029, 5, 3)
+      const first = planCapture([], { text: 'Review PR #1: the parser module.', now })
+      const second = planCapture(first.entries, {
+        text: 'Review PR #2: the parser module + tests.',
+        now: now + 1000,
+        reRunOfId: first.capture.id,
+      })
+      assert.equal(second.capture.kind, 'versioned', 'the re-run versioned the same entry')
+      const entry = second.entries.find((e) => e.id === first.capture.id)
+      assert.equal(entry?.versions.length, 2, 'both prompt versions are kept')
+      const diff = diffPromptVersions(entry!.versions[0]!.text, entry!.versions[1]!.text)
+      assert.ok(diff.length > 0, 'the LCS diff answers lines')
     },
   },
 ]
