@@ -233,7 +233,7 @@ msgstr "{name}：未知文件类型——请附加文本、代码或图片"
 msgid "{pct}% match"
 msgstr "{pct}% 匹配"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "{problems} issues found — every one has a fix"
 msgstr "发现 {problems} 个问题 — 每个都有修复方法"
 
@@ -390,11 +390,11 @@ msgstr "AI 模型"
 msgid "All"
 msgstr "全部"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "All checks passed"
 msgstr "全部检查通过"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "All features healthy"
 msgstr "所有功能正常"
 
@@ -704,7 +704,7 @@ msgstr "分支"
 msgid "Branch point"
 msgstr "分支点"
 
-#: src/features/thread-rail.ts:311
+#: src/features/thread-rail.ts:313
 msgid "Branches"
 msgstr "分支"
 
@@ -716,11 +716,11 @@ msgstr "桥接"
 msgid "Bridge journal purged"
 msgstr "桥接日志已清除"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 msgid "Bridge not paired"
 msgstr "桥接未配对"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge not reachable"
 msgstr "无法连接桥接"
 
@@ -728,11 +728,11 @@ msgstr "无法连接桥接"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "桥接为可选项 — 稍后可在弹窗中配对"
 
-#: src/doctor/surface.ts:135
+#: src/doctor/surface.ts:138
 msgid "Bridge outdated"
 msgstr "桥接版本过旧"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -750,7 +750,7 @@ msgstr "桥接配对"
 msgid "Bridge pairing expired — pair again"
 msgstr "桥接配对已过期 — 请重新配对"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge running"
 msgstr "桥接运行中"
 
@@ -770,15 +770,15 @@ msgstr "桥接版本：{bridgeRoot}"
 msgid "Browse"
 msgstr "浏览"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser supported"
 msgstr "浏览器受支持"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser unsupported"
 msgstr "浏览器不受支持"
 
-#: src/features/thread-rail.ts:320
+#: src/features/thread-rail.ts:322
 msgid "Budget"
 msgstr "预算"
 
@@ -1173,8 +1173,8 @@ msgstr "代码修复"
 msgid "Collapse"
 msgstr "折叠"
 
-#: src/features/thread-rail.ts:345
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:347
+#: src/features/thread-rail.ts:733
 msgid "Collapse outline"
 msgstr "折叠大纲"
 
@@ -1213,7 +1213,15 @@ msgstr "命令面板"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "命令仅作展示 — Vexel 绝不执行。"
 
-#: src/features/thread-rail.ts:302
+#: src/doctor/surface.ts:154
+msgid "Companion not registered"
+msgstr "Companion 未注册"
+
+#: src/doctor/surface.ts:154
+msgid "Companion registered"
+msgstr "Companion 已注册"
+
+#: src/features/thread-rail.ts:304
 msgid "Compare"
 msgstr "比较"
 
@@ -1271,7 +1279,7 @@ msgstr "连接项目文件夹"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:221
+#: src/doctor/surface.ts:226
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
@@ -1348,7 +1356,8 @@ msgstr "对话已导出（{kb} KB）"
 msgid "Copied"
 msgstr "已复制"
 
-#: src/doctor/surface.ts:195
+#: src/doctor/surface.ts:200
+#: src/doctor/surface.ts:243
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "已复制 — 在终端中运行后再重新检查"
 
@@ -1384,7 +1393,7 @@ msgstr "已复制（语法未验证，第 {errLine} 行）"
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
 #: src/features/snippet-panel.ts:405
-#: src/features/thread-rail.ts:471
+#: src/features/thread-rail.ts:473
 #: src/popup.ts:252
 #: src/popup.ts:598
 msgid "Copy"
@@ -1394,11 +1403,11 @@ msgstr "复制"
 msgid "Copy actions"
 msgstr "复制操作"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this code block"
 msgstr "此代码块的复制操作"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this turn"
 msgstr "此轮的复制操作"
 
@@ -1445,11 +1454,15 @@ msgstr "复制摘要为 Markdown"
 #: src/features/structured-panel.ts:222
 #: src/features/structured-panel.ts:406
 msgid "Copy failed"
-msgstr "复制失败"
+msgstr "Copy failed"
 
-#: src/doctor/surface.ts:196
+#: src/doctor/surface.ts:201
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
-msgstr "复制失败 — 命令为：{BRIDGE_START_COMMAND}"
+msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
+
+#: src/doctor/surface.ts:244
+msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1851,7 +1864,7 @@ msgid "Export thread"
 msgstr "导出对话"
 
 #: src/features/palette/view.ts:86
-#: src/features/thread-rail.ts:280
+#: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "导出…"
 
@@ -1911,7 +1924,7 @@ msgstr "收藏仅适用于叶子分支。"
 msgid "Features"
 msgstr "功能"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "Features degraded"
 msgstr "功能已降级"
 
@@ -1986,7 +1999,7 @@ msgstr "朗读完成"
 msgid "First-run onboarding"
 msgstr "首次使用引导"
 
-#: src/doctor/surface.ts:261
+#: src/doctor/surface.ts:276
 msgid "Fix"
 msgstr "修复"
 
@@ -2009,11 +2022,11 @@ msgstr "文件夹"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "来自 {folderName} 的文件夹上下文：{0} 个文件，跳过 {1} 个 · {2} token"
 
-#: src/doctor/surface.ts:224
+#: src/doctor/surface.ts:229
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "未连接文件夹 — 请从弹窗或面板中选择"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:146
 msgid "Folder permission lost"
 msgstr "文件夹权限已丢失"
 
@@ -2418,7 +2431,7 @@ msgstr "本地嵌入需手动启用 — 请在下方设置中开启。"
 msgid "Local engines only"
 msgstr "仅本地引擎"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "Local folder connected"
 msgstr "本地文件夹已连接"
 
@@ -2617,8 +2630,8 @@ msgstr "未找到约束——请补充语言、版本或不可更改的内容。
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:678
-#: src/features/thread-rail.ts:690
+#: src/features/thread-rail.ts:680
+#: src/features/thread-rail.ts:692
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -2648,11 +2661,11 @@ msgstr "该发现没有可用的修复。"
 msgid "No git repository found here"
 msgstr "此处未找到 Git 仓库"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "No local folder connected"
 msgstr "未连接本地文件夹"
 
-#: src/features/thread-rail.ts:512
+#: src/features/thread-rail.ts:514
 msgid "No matches"
 msgstr "无匹配项"
 
@@ -2938,8 +2951,8 @@ msgstr "打开快捷键速查表"
 msgid "Open the thread library panel"
 msgstr "打开会话库面板"
 
-#: src/doctor/surface.ts:210
-#: src/doctor/surface.ts:213
+#: src/doctor/surface.ts:215
+#: src/doctor/surface.ts:218
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "打开 Vexel 弹窗以配对桥接"
 
@@ -3008,7 +3021,7 @@ msgstr "配对桥接"
 msgid "Paired ✓"
 msgstr "已配对 ✓"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:142
 msgid "Pairing key expired"
 msgstr "配对密钥已过期"
 
@@ -3146,11 +3159,11 @@ msgstr "由策略锁定"
 msgid "Pinned to favorites."
 msgstr "已固定到收藏。"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
 msgstr "平台能力完整"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform limits detected"
 msgstr "检测到平台限制"
 
@@ -3347,7 +3360,7 @@ msgstr "正在重新嵌入 {0}/{1}（{2}%）"
 msgid "Re-run"
 msgstr "重新运行"
 
-#: src/features/thread-rail.ts:338
+#: src/features/thread-rail.ts:340
 msgid "Read"
 msgstr "阅读"
 
@@ -3948,7 +3961,7 @@ msgstr "搜索设置"
 msgid "Search snippets"
 msgstr "搜索代码片段"
 
-#: src/features/thread-rail.ts:287
+#: src/features/thread-rail.ts:289
 msgid "Search the thread outline"
 msgstr "搜索对话大纲"
 
@@ -4041,8 +4054,8 @@ msgstr "快捷键速查表"
 msgid "Shortcuts"
 msgstr "快捷键"
 
-#: src/features/thread-rail.ts:273
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:275
+#: src/features/thread-rail.ts:733
 msgid "Show outline"
 msgstr "显示大纲"
 
@@ -4162,7 +4175,7 @@ msgstr "跳过"
 msgid "Skip code"
 msgstr "跳过代码"
 
-#: src/features/thread-rail.ts:264
+#: src/features/thread-rail.ts:266
 msgid "Skip turn navigation"
 msgstr "跳过回合导航"
 
@@ -4217,7 +4230,7 @@ msgstr "代码片段已保存到库中"
 msgid "Snippet saved to the library."
 msgstr "代码片段已保存到库中。"
 
-#: src/features/thread-rail.ts:329
+#: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "片段"
 
@@ -4243,7 +4256,7 @@ msgstr "排序依据"
 
 #: src/features/citations-panel.ts:175
 #: src/features/citations-panel.ts:180
-#: src/features/thread-rail.ts:293
+#: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "来源"
 
@@ -4307,7 +4320,7 @@ msgstr "第 3 步，共 3 步 · 流畅与速度"
 msgid "Stop"
 msgstr "停止"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage quota tight"
 msgstr "存储配额紧张"
 
@@ -4315,7 +4328,7 @@ msgstr "存储配额紧张"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "存储不可用 — 未清除任何内容"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage usage healthy"
 msgstr "存储使用正常"
 
@@ -4564,7 +4577,7 @@ msgstr "会话库不可用"
 msgid "Thread library opened"
 msgstr "会话库已打开"
 
-#: src/features/thread-rail.ts:363
+#: src/features/thread-rail.ts:365
 msgid "Thread outline"
 msgstr "对话大纲"
 
@@ -4785,7 +4798,7 @@ msgstr "应用更新：{0}"
 msgid "Update diff (pinned → latest)"
 msgstr "更新差异（固定 → 最新）"
 
-#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:250
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "请将浏览器更新到最新版本后重新运行检查"
 
@@ -4857,7 +4870,7 @@ msgstr "Vexel 在未授权的来源上保持休眠 — 启用一个网站会弹�
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel 教程"
 
-#: src/boot.ts:48
+#: src/boot.ts:49
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel 已更新——请刷新页面以重新启用。"
 
