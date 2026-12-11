@@ -25,7 +25,7 @@ const OPTION_CSS = `
   font-size: 13px;
   color: var(--vx-on-surface, #1f1f1f);
   cursor: pointer;
-  min-height: 36px;
+  min-height: max(36px, var(--vx-touch-min, 0px));
   overflow: hidden;
 }
 .wrap:focus-visible { outline: none; background: var(--vx-surface-hover, #f1f3f4); }
