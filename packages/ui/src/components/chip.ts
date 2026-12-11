@@ -18,7 +18,7 @@ button.chip {
   align-items: center;
   gap: 6px;
   padding: 2px 10px;
-  height: 24px;
+  height: max(24px, var(--vx-touch-min, 0px));
   border-radius: var(--vx-radius-pill, 999px);
   border: 1px solid var(--vx-accent-border, #d2e3fc);
   background: var(--vx-accent-tint, #f0f6ff);
