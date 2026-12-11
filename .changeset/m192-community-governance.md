@@ -1,0 +1,6 @@
+---
+'@vexel/extension': minor
+'@vexel/testkit': minor
+---
+
+M192: community governance — the RFC process, the contribution ladder and the curation checklist as machine-checked data (ADR 0061). `@vexel/testkit` gains the `governance` engine: the six-status RFC lifecycle with its transition table and published timeline floors (≥ 7 full review days, ≥ 5 full last-call days), a never-throw `validateRfc` replaying id/shape/transition/timeline/decision-authority rules into typed violation rows, a dependency-free frontmatter parser that turns a committed `docs/governance/rfc/rfc-NNNN-*.md` record into a validated audit trail (the dry-run RFC-0001 — the completed first RFC — passes through the same engine), the five-rung `LADDER` with cumulative grants and a fail-closed `canPerform` decision table (merge / rfc-accept / release need a maintainer, governance changes the lead), the `validateGoodFirstIssue` curation checklist over the M193 triage scope vocabulary with the ≤ 1-day estimate bar, and the `ONBOARDING_STEPS` contributor trial whose every step names a doc pinned to exist. `GOVERNANCE.md` and the `docs/governance/` pages (process, template, ladder, code of conduct, good-first-issues, maintainer onboarding) are docs-match-code pinned; `pnpm bench` gains the governance gate.
