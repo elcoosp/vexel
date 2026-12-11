@@ -279,6 +279,8 @@ msgstr "⚠ secrets: {0}"
 
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "✓ Done"
 msgstr "✓ Done"
 
@@ -311,7 +313,7 @@ msgstr "Accept"
 msgid "active patch revision {0}"
 msgstr "ีวิชันแพตช์ที่ใช้งาน {0}"
 
-#: src/options.ts:982
+#: src/options.ts:983
 msgid "Active profile"
 msgstr "Active profile"
 
@@ -443,7 +445,7 @@ msgstr "ไม่สามารถนำไปใช้ทั้งหมดไ
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "นำไปใช้ไฟล์ทั้งหมดของคำตอบนี้เป็นกลุ่มเดียว"
 
-#: src/options.ts:799
+#: src/options.ts:800
 msgid "Apply import"
 msgstr "นำการนำเข้าไปใช้"
 
@@ -491,6 +493,14 @@ msgstr "ลูกศร"
 #: src/features/structured-panel.ts:440
 msgid "Ascending"
 msgstr "จากน้อยไปหามาก"
+
+#: src/features/tutorial-panel.ts:335
+msgid "Ask for an extraction or a rename in the sandbox composer — the step completes when you invoke it."
+msgstr "ขอการแยกส่วนหรือเปลี่ยนชื่อในคอมโพเซอร์แซนด์บ็อกซ์ — ขั้นตอนจะเสร็จเมื่อเรียกใช้"
+
+#: src/features/tutorial-panel.ts:346
+msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
+msgstr "ขอการทดสอบหน่วยย่อยในคอมโพเซอร์แซนด์บ็อกซ์ — ขั้นตอนจะเสร็จเมื่อเรียกใช้"
 
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
@@ -590,7 +600,7 @@ msgid "Attachments"
 msgstr "ไฟล์แนบ"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:248
+#: src/options.ts:249
 msgid "Auto"
 msgstr "อัตโนมัติ"
 
@@ -627,6 +637,7 @@ msgid "Available on skills.sh"
 msgstr "พร้อมใช้งานบน skills.sh"
 
 #: src/features/onboarding.ts:194
+#: src/features/tutorial-panel.ts:175
 msgid "Back"
 msgstr "ย้อนกลับ"
 
@@ -668,7 +679,7 @@ msgstr "Branches"
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:753
+#: src/options.ts:754
 msgid "Bridge journal purged"
 msgstr "ลบบันทึก Bridge แล้ว"
 
@@ -690,7 +701,7 @@ msgstr "Bridge ล้าสมัย"
 
 #: src/doctor/surface.ts:126
 #: src/popup.ts:227
-#: src/popup.ts:601
+#: src/popup.ts:622
 msgid "Bridge paired"
 msgstr "Bridge ถูก pair แล้ว"
 
@@ -698,7 +709,7 @@ msgstr "Bridge ถูก pair แล้ว"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Bridge ถูก pair แล้ว — เปิดใช้งานการร้องขอที่ลงนาม"
 
-#: src/options.ts:110
+#: src/options.ts:111
 msgid "Bridge pairing"
 msgstr "การ pair Bridge"
 
@@ -710,11 +721,11 @@ msgstr "การ pair Bridge หมดอายุ — pair ใหม่"
 msgid "Bridge running"
 msgstr "Bridge กำลังทำงาน"
 
-#: src/options.ts:754
+#: src/options.ts:755
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge unreachable — journal kept"
 
-#: src/popup.ts:609
+#: src/popup.ts:630
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge unreachable — start it and try again"
 
@@ -805,8 +816,8 @@ msgstr "Cached last exchange ({0} turns) • Reading"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:798
-#: src/options.ts:829
+#: src/options.ts:799
+#: src/options.ts:830
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -826,8 +837,8 @@ msgstr "Captured screenshot"
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "Carry-over copied — paste it in the new thread."
 
-#: src/options.ts:179
-#: src/options.ts:210
+#: src/options.ts:180
+#: src/options.ts:211
 msgid "Change"
 msgstr "Change"
 
@@ -875,6 +886,10 @@ msgstr "Citations"
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "Clean thread copied to clipboard ({kb} KB)"
 
+#: src/features/tutorial-panel.ts:334
+msgid "Clean up code with /refactor-clean"
+msgstr "จัดระเบียบโค้ดด้วย /refactor-clean"
+
 #: src/features/palette/view-rows.ts:225
 msgid "Clear"
 msgstr "Clear"
@@ -885,25 +900,25 @@ msgstr "Clear"
 msgid "Clear all"
 msgstr "Clear all"
 
-#: src/options.ts:825
+#: src/options.ts:826
 msgid "Clear all Vexel data"
 msgstr "Clear all Vexel data"
 
-#: src/options.ts:828
+#: src/options.ts:829
 msgid "Clear all Vexel data?"
 msgstr "Clear all Vexel data?"
 
 #: src/popup.ts:274
-#: src/popup.ts:562
+#: src/popup.ts:583
 msgid "Clear cached threads"
 msgstr "Clear cached threads"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear everything"
 msgstr "Clear everything"
 
 #: src/features/error-viewer-panel.ts:216
-#: src/features/error-viewer-panel.ts:420
+#: src/features/error-viewer-panel.ts:418
 msgid "Clear log"
 msgstr "Clear log"
 
@@ -916,12 +931,12 @@ msgid "Clear vectors"
 msgstr "Clear vectors"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:755
+#: src/options.ts:756
 msgid "Cleared {0} storage entries"
 msgstr "Cleared {0} storage entries"
 
 #: src/popup.ts:273
-#: src/popup.ts:559
+#: src/popup.ts:580
 msgid "Cleared ✓"
 msgstr "Cleared ✓"
 
@@ -978,7 +993,7 @@ msgstr "Clipboard unavailable — copy from the card."
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "Clipboard unavailable — copy from the editor."
 
-#: src/features/error-viewer-panel.ts:455
+#: src/features/error-viewer-panel.ts:453
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Clipboard unavailable — copy from the preview."
 
@@ -1002,6 +1017,7 @@ msgstr "Clipboard write blocked"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
+#: src/features/tutorial-panel.ts:159
 msgid "Close"
 msgstr "Close"
 
@@ -1190,6 +1206,10 @@ msgstr "แถวการเปรียบเทียบ"
 msgid "Comparison source"
 msgstr "แหล่งที่มาของการเปรียบเทียบ"
 
+#: src/features/tutorial-panel.ts:111
+msgid "Completed — run it again anytime"
+msgstr "เสร็จสมบูรณ์ — เรียกใช้อีกครั้งได้ทุกเมื่อ"
+
 #: src/features/clipper-panel.ts:288
 msgid "Confirm the sensitive-page warning first."
 msgstr "ยืนยันคำเตือนหน้าที่ละเอียดอ่อนก่อน"
@@ -1258,6 +1278,8 @@ msgid "Context window nearly full"
 msgstr "หน้าต่างบริบทเกือดเต็มแล้ว"
 
 #: src/features/onboarding.ts:461
+#: src/features/tutorial-panel.ts:185
+#: src/features/tutorial-panel.ts:425
 msgid "Continue"
 msgstr "ดำเนินการต่อ"
 
@@ -1280,7 +1302,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "ส่งออกบทสนทนาแล้ว ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:575
+#: src/popup.ts:596
 msgid "Copied"
 msgstr "คัดลอกแล้ว"
 
@@ -1292,7 +1314,7 @@ msgstr "คัดลอกแล้ว — รันในเทอมินั�
 msgid "Copied {kb} KB — a large copy"
 msgstr "คัดลอกแล้ว ({kb} KB) — การคัดลอกที่ใหญ่"
 
-#: src/popup.ts:546
+#: src/popup.ts:567
 msgid "Copied ✓"
 msgstr "คัดลอก ✓"
 
@@ -1322,7 +1344,7 @@ msgstr "คัดลอกพร้อมไวยากรณ์ที่ยั
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:471
 #: src/popup.ts:252
-#: src/popup.ts:577
+#: src/popup.ts:598
 msgid "Copy"
 msgstr "คัดลอก"
 
@@ -1370,7 +1392,7 @@ msgstr "คัดลอกการเปรียบเทียบเป็น
 msgid "Copy CSV"
 msgstr "คัดลอก CSV"
 
-#: src/popup.ts:549
+#: src/popup.ts:570
 msgid "Copy diagnostics"
 msgstr "คัดลอกการวินิจฉัย"
 
@@ -1429,7 +1451,7 @@ msgstr "คัดลอกพร้อมเส้นทาง"
 msgid "Could not load skill content"
 msgstr "ไม่สามารถโหลดเนื้อหาทักษะ"
 
-#: src/options.ts:988
+#: src/options.ts:989
 msgid "Create from current settings"
 msgstr "สร้างจากการตั้งค่าปัจจุบัน"
 
@@ -1441,7 +1463,11 @@ msgstr "คัดลอก CSV แล้ว"
 msgid "Current tab"
 msgstr "แท็บปัจจุบัน"
 
-#: src/options.ts:111
+#: src/features/tutorial-panel.ts:100
+msgid "Debug and test, end to end"
+msgstr "ดีบักและทดสอบครบทั้งกระบวนการ"
+
+#: src/options.ts:112
 msgid "Debug logging"
 msgstr "การบันทึกการดีบัก"
 
@@ -1456,7 +1482,7 @@ msgstr "เสียงพื้นฐาน"
 msgid "Delete"
 msgstr "ลบ"
 
-#: src/options.ts:991
+#: src/options.ts:992
 msgid "Delete active profile"
 msgstr "ลบโปรไฟล์ที่ใช้งานอยู่"
 
@@ -1488,7 +1514,7 @@ msgstr "แนบรายงาน DevTools ไปยังตัวแก้�
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "คัดลอกรายงาน DevTools — ไม่พบตัวแก้ไขในแท็บนี้"
 
-#: src/options.ts:892
+#: src/options.ts:893
 msgid "Diagnostics"
 msgstr "การวินิจฉัย"
 
@@ -1557,7 +1583,7 @@ msgid "Dismiss"
 msgstr "ปิด"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:852
+#: src/options.ts:853
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -1669,7 +1695,7 @@ msgstr "เอนจิ้น"
 msgid "Error log"
 msgstr "บันทึกข้อผิดพลาด"
 
-#: src/features/error-viewer-panel.ts:424
+#: src/features/error-viewer-panel.ts:422
 msgid "Error log cleared."
 msgstr "ลบบันทึกข้อผิดพลาดแล้ว"
 
@@ -1681,7 +1707,7 @@ msgstr "ข้อผิดพลาดและคำเตือน"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "จับข้อผิดพลาดบนอุปกรณ์นี้ — ทำความสะอาด (ลบเส้นทาง, ลบฟิลด์เนื้อหา) แล้วจัดกลุ่มตามลายเซ็น ไม่มีอะไรออกจากอุปกรณ์หากคุณไม่ส่งรายงานด้วยตัวเอง"
 
-#: src/options.ts:897
+#: src/options.ts:898
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "จับข้อผิดพลาดบนอุปกรณ์นี้ จัดกลุ่มและทำความสะอาดแล้ว สร้างรายงานที่เครื่องแล้วคุณส่งด้วยตัวเอง — ไม่มีอะไรถูกส่งอัตโนมัติ"
 
@@ -1693,7 +1719,11 @@ msgstr "ประมาณการ ไม่เคยวัดจริง"
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "การประมาณการใช้ตัวนับโทเคน M42 บนอุปกรณ์ (+/-20% p95 การปรับแบบ) ไม่มีอะไรออกจากอุปกรณ์"
 
-#: src/options.ts:782
+#: src/features/tutorial-panel.ts:323
+msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
+msgstr "ทุกการกระทำจะไม่รบกวนจนกว่าคุณจะต้องใช้ — เปิดสรุปปุ่มลัดหนึ่งครั้งเพื่อทำขั้นตอนนี้ให้เสร็จ"
+
+#: src/options.ts:783
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "ทุกพฤติกรรมของ Vexel ที่คุณปรับแต่งได้ พร้อมค่าเริ่มต้นหนึ่งคลิกห่างออกไป"
 
@@ -1752,7 +1782,7 @@ msgstr "ส่งออก PNG"
 msgid "Export redacted: {0}"
 msgstr "ส่งออกแล้ว (เซ็นเซอร์): {0}"
 
-#: src/options.ts:793
+#: src/options.ts:794
 msgid "Export settings"
 msgstr "การตั้งค่าการส่งออก"
 
@@ -1876,6 +1906,14 @@ msgstr "กรองทักษะ..."
 msgid "Filter this folder or search files..."
 msgstr "กรองโฟลเดอร์นี้หรือค้นหาไฟล์..."
 
+#: src/features/tutorial-panel.ts:340
+msgid "Find root causes with /debug-root-cause"
+msgstr "หาสาเหตุที่แท้จริงด้วย /debug-root-cause"
+
+#: src/features/tutorial-panel.ts:425
+msgid "Finish tutorial"
+msgstr "จบบทเรียน"
+
 #: src/features/read-aloud-panel.ts:379
 msgid "Finished reading"
 msgstr "อ่านเสร็จแล้ว"
@@ -1928,7 +1966,7 @@ msgstr "แทรกคำตอบต่อไป"
 msgid "Forget bridge"
 msgstr "ลืมบริดจ์"
 
-#: src/popup.ts:621
+#: src/popup.ts:642
 msgid "Forgotten ✓"
 msgstr "ถูกลืม ✓"
 
@@ -2046,8 +2084,8 @@ msgstr "Import refused"
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "Import refused — unknown or corrupt bundle."
 
-#: src/options.ts:790
-#: src/options.ts:797
+#: src/options.ts:791
+#: src/options.ts:798
 msgid "Import settings"
 msgstr "Import settings"
 
@@ -2060,6 +2098,15 @@ msgstr "Imported {0} snippet(s)"
 #: src/features/thread-library-panel.ts:852
 msgid "Imported {0} thread(s)"
 msgstr "Imported {0} thread(s)"
+
+#. placeholder {0}: def.steps.length
+#: src/features/tutorial-panel.ts:111
+#~ msgid "In progress — step {verified} of {0}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:118
+msgid "In progress — step {verified} of {total}"
+msgstr "กำลังดำเนินการ — ขั้นตอนที่ {verified} จาก {total}"
 
 #: src/features/export-dialog.ts:252
 msgid "Include"
@@ -2120,11 +2167,15 @@ msgstr "Install failed: {errMsg}"
 msgid "Instant preview cache"
 msgstr "Instant preview cache"
 
+#: src/options.ts:110
+msgid "Interactive tutorials"
+msgstr "บทเรียนแบบโต้ตอบ"
+
 #: src/features/palette/view.ts:90
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Interactive welcome tour & local folder setup"
 
-#: src/options.ts:582
+#: src/options.ts:583
 msgid "Invalid JSON — nothing applied"
 msgstr "Invalid JSON — nothing applied"
 
@@ -2305,11 +2356,11 @@ msgstr "Long tasks"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Long thread — the model may drop earlier details"
 
-#: src/options.ts:874
+#: src/options.ts:875
 msgid "Manage AI models"
 msgstr "Manage AI models"
 
-#: src/options.ts:882
+#: src/options.ts:883
 msgid "Manage embeddings"
 msgstr "Manage embeddings"
 
@@ -2389,7 +2440,7 @@ msgstr "Move the selection up"
 msgid "Multi-file answer"
 msgstr "Multi-file answer"
 
-#: src/options.ts:528
+#: src/options.ts:529
 msgid "Name the profile first"
 msgstr "Name the profile first"
 
@@ -2425,7 +2476,7 @@ msgstr "new folder"
 msgid "New folder on save"
 msgstr "New folder on save"
 
-#: src/options.ts:985
+#: src/options.ts:986
 msgid "New profile name"
 msgstr "New profile name"
 
@@ -2463,7 +2514,7 @@ msgstr "Next prompt"
 msgid "No answers yet — ask something first."
 msgstr "No answers yet — ask something first."
 
-#: src/options.ts:600
+#: src/options.ts:601
 msgid "No changes"
 msgstr "No changes"
 
@@ -2563,11 +2614,11 @@ msgstr "No notifications yet"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "No outline — this answer has no headings, lists or code."
 
-#: src/options.ts:443
+#: src/options.ts:444
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "No per-site overrides yet — pin a profile to a site below."
 
-#: src/options.ts:397
+#: src/options.ts:398
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "No profile"
@@ -2613,11 +2664,19 @@ msgid "not downloaded"
 msgstr "not downloaded"
 
 #: src/features/onboarding.ts:200
+#: src/features/tutorial-panel.ts:180
 msgid "Not now"
 msgstr "Not now"
 
+#: src/features/tutorial-panel.ts:112
+#: src/features/tutorial-panel.ts:116
+msgid "Not started"
+msgstr "ยังไม่เริ่ม"
+
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "Not verified yet"
 msgstr "Not verified yet"
 
@@ -2710,7 +2769,7 @@ msgstr "ปิด"
 msgid "On the page (never while typing)"
 msgstr "บนหน้าเว็บ (ไม่ระหว่างพิมพ์)"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "On-device AI"
 msgstr "AI บนเครื่อง"
 
@@ -2750,6 +2809,10 @@ msgstr "เฉพาะใน B{0}"
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "เปิดแท็บ Google AI Mode เพื่อเรียกทัวร์ใหม่"
 
+#: src/popup.ts:500
+msgid "Open a Google AI Mode tab to run the tutorials"
+msgstr "เปิดแท็บ Google AI Mode เพื่อเรียกใช้บทเรียน"
+
 #: src/popup.ts:254
 msgid "Open Google AI Mode"
 msgstr "เปิด Google AI Mode"
@@ -2774,7 +2837,7 @@ msgstr "เปิดแผ่นอ้างอิงคีย์บอร์ด
 msgid "Open the Doctor page"
 msgstr "เปิดหน้า Doctor"
 
-#: src/options.ts:902
+#: src/options.ts:903
 msgid "Open the error log"
 msgstr "เปิดบันทึกข้อผิดพลาด"
 
@@ -2787,6 +2850,8 @@ msgid "Open the prompt history panel"
 msgstr "เปิดแผงประวัติคำสั่ง"
 
 #: src/features/onboarding.ts:415
+#: src/features/tutorial-panel.ts:322
+#: src/features/tutorial-panel.ts:392
 msgid "Open the shortcut cheat sheet"
 msgstr "เปิดแผงอ้างอิงคีย์บอร์ดลัด"
 
@@ -2812,7 +2877,7 @@ msgstr "โครงสร้าง"
 msgid "Outline truncated at {0} entries."
 msgstr "ตัดโครงสร้างที่ {0} รายการ"
 
-#: src/options.ts:517
+#: src/options.ts:518
 msgid "Override saved"
 msgstr "แทนที่ที่บันทึกไว้แล้ว"
 
@@ -2852,7 +2917,7 @@ msgstr "กำลังบีบอัด Git diff..."
 msgid "Page clipped — review before attaching"
 msgstr "คลิปหน้าเว็บแล้ว — ตรวจสอบก่อนแนบ"
 
-#: src/popup.ts:604
+#: src/popup.ts:625
 msgid "Pair"
 msgstr "จับคู่"
 
@@ -2860,13 +2925,17 @@ msgstr "จับคู่"
 msgid "Pair bridge"
 msgstr "จับคู่บริดจ์"
 
-#: src/popup.ts:600
+#: src/popup.ts:621
 msgid "Paired ✓"
 msgstr "จับคู่แล้ว ✓"
 
 #: src/doctor/surface.ts:128
 msgid "Pairing key expired"
 msgstr "คีย์สำหรับจับคู่หมดอายุแล้ว"
+
+#: src/features/tutorial-panel.ts:341
+msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
+msgstr "วางอาการข้อผิดพลาดในคอมโพเซอร์แซนด์บ็อกซ์ — ขั้นตอนจะเสร็จเมื่อเรียกใช้"
 
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
@@ -2975,7 +3044,7 @@ msgstr "เลือกโฟลเดอร์"
 msgid "Pin"
 msgstr "ติดหมุด"
 
-#: src/options.ts:998
+#: src/options.ts:999
 msgid "Pin override"
 msgstr "ติดหมุดแทนที่"
 
@@ -2984,7 +3053,7 @@ msgstr "ติดหมุดแทนที่"
 msgid "Pinned"
 msgstr "ติดหมุดแล้ว"
 
-#: src/options.ts:315
+#: src/options.ts:316
 msgid "Pinned by policy"
 msgstr "ติดหมุดตามนโยบาย"
 
@@ -3015,11 +3084,15 @@ msgstr "ตรวจพบข้อมูลลับที่เป็นไป
 msgid "Possible secrets: {0}"
 msgstr "ข้อมูลลับที่เป็นไปได้: {0}"
 
+#: src/features/tutorial-panel.ts:101
+msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
+msgstr "ฝึกทักษะหาสาเหตุและเขียนการทดสอบจากตัวอย่างที่ทำเสร็จแล้ว แล้วไปดูปุ่มลัด"
+
 #: src/options.ts:94
 msgid "Preferred voice"
 msgstr "เสียงโปรด"
 
-#: src/options.ts:187
+#: src/options.ts:188
 msgid "Press keys…"
 msgstr "กดปุ่ม…"
 
@@ -3051,24 +3124,24 @@ msgstr "คำสั่งก่อนหน้า"
 msgid "Privacy"
 msgstr "ความเป็นส่วนตัว"
 
-#: src/options.ts:997
+#: src/options.ts:998
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "โปรไฟล์"
 
-#: src/options.ts:479
+#: src/options.ts:480
 msgid "Profile applied"
 msgstr "นำโปรไฟล์ไปใช้แล้ว"
 
-#: src/options.ts:537
+#: src/options.ts:538
 msgid "Profile created from current settings"
 msgstr "สร้างโปรไฟล์จากการตั้งค่าปัจจุบัน"
 
-#: src/options.ts:499
+#: src/options.ts:500
 msgid "Profile deleted"
 msgstr "ลบโปรไฟล์แล้ว"
 
-#: src/options.ts:972
+#: src/options.ts:973
 msgid "Profiles & per-site settings"
 msgstr "โปรไฟล์ & การตั้งค่าต่อไซต์"
 
@@ -3117,6 +3190,10 @@ msgstr "อัปเดตร่างคำสั่งแล้ว"
 #: src/features/prompt-lint-card.ts:436
 msgid "Prompt lint: "
 msgstr "ตรวจสอบคำสั่ง: "
+
+#: src/features/tutorial-panel.ts:95
+msgid "Prompt skills, hands on"
+msgstr "ทักษะพรอมต์แบบลงมือทำ"
 
 #: src/features/snippet-panel.ts:210
 msgid "Prompts"
@@ -3253,7 +3330,7 @@ msgstr "พร้อม"
 msgid "Ready — {0} blocks"
 msgstr "พร้อม — {0} บล็อก"
 
-#: src/features/error-viewer-panel.ts:416
+#: src/features/error-viewer-panel.ts:414
 msgid "Really clear?"
 msgstr "ยืนยันการล้างหรือไม่?"
 
@@ -3354,7 +3431,7 @@ msgstr "แม็ปลัดคีย์หน้าในหน้าตั้
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:432
+#: src/options.ts:433
 msgid "Remove"
 msgstr "ลบ"
 
@@ -3386,7 +3463,7 @@ msgid "Remove record"
 msgstr "ลบรายการ"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:433
+#: src/options.ts:434
 msgid "Remove the override for {0}"
 msgstr "ลบการแทนที่สำหรับ {0}"
 
@@ -3428,7 +3505,7 @@ msgstr "รายงานถูกแนบไปยังตัวสร้า
 msgid "Report attached with redactions."
 msgstr "รายงานถูกแนบพร้อมการปิดบังข้อมูล"
 
-#: src/features/error-viewer-panel.ts:454
+#: src/features/error-viewer-panel.ts:452
 msgid "Report copied — submit it yourself."
 msgstr "รายงานถูกคัดลอก — ส่งด้วยตัวเอง"
 
@@ -3436,7 +3513,7 @@ msgstr "รายงานถูกคัดลอก — ส่งด้วย�
 msgid "Report copied."
 msgstr "รายงานถูกคัดลอก"
 
-#: src/features/error-viewer-panel.ts:462
+#: src/features/error-viewer-panel.ts:460
 msgid "Report downloaded — submit it yourself."
 msgstr "รายงานถูกดาวน์โหลด — ส่งด้วยตัวเอง"
 
@@ -3444,7 +3521,7 @@ msgstr "รายงานถูกดาวน์โหลด — ส่งด�
 msgid "Report preview — review before submitting"
 msgstr "ดูตัวอย่างรายงาน — ตรวจสอบก่อนส่ง"
 
-#: src/features/error-viewer-panel.ts:407
+#: src/features/error-viewer-panel.ts:405
 msgid "Repro bundle built — review the preview, then copy or download it."
 msgstr "สร้างแพ็กเกจ repro แล้ว — ตรวจสอบตัวอย่างก่อน แล้วจึงคัดลอกหรือดาวน์โหลด"
 
@@ -3452,20 +3529,20 @@ msgstr "สร้างแพ็กเกจ repro แล้ว — ตรวจ
 msgid "Requesting microphone…"
 msgstr "กำลังขอไมค์..."
 
-#: src/options.ts:323
+#: src/options.ts:324
 msgid "Reset"
 msgstr "รีเซ็ต"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:324
+#: src/options.ts:325
 msgid "Reset {0} to its default"
 msgstr "รีเซ็ต {0} ไปยังค่าเริ่มต้น"
 
-#: src/options.ts:794
+#: src/options.ts:795
 msgid "Reset all"
 msgstr "รีเซ็ตทั้งหมด"
 
-#: src/options.ts:146
+#: src/options.ts:147
 msgid "Reset undone"
 msgstr "การรีเซ็ตถูกยกเลิก"
 
@@ -3477,7 +3554,7 @@ msgstr "รีเซ็ตมุมมอง"
 msgid "Respect ignore rules"
 msgstr "เคาระกกฎการละเว้น"
 
-#: src/options.ts:136
+#: src/options.ts:137
 msgid "Restore the settings from before the reset"
 msgstr "กู้คืนการตั้งค่าจากก่อนการรีเซ็ต"
 
@@ -3495,6 +3572,7 @@ msgid "restored turn (no highlight)"
 msgstr "กู้คืนตามลำดับ (ไม่มีการเน้น)"
 
 #: src/features/read-aloud-panel.ts:342
+#: src/features/tutorial-panel.ts:294
 msgid "Resume"
 msgstr "ดำเนินการต่อ"
 
@@ -3510,6 +3588,10 @@ msgstr "ย้อนกลับ {relPath}"
 #: src/features/prompt-lint-card.ts:439
 msgid "Review"
 msgstr "ตรวจสอบ"
+
+#: src/features/tutorial-panel.ts:328
+msgid "Review a diff with /review-pr"
+msgstr "รีวิว diff ด้วย /review-pr"
 
 #: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
@@ -3600,13 +3682,17 @@ msgstr "้อนกลับแล้ว — {0}"
 msgid "rows match"
 msgstr "แถวตรงกัน"
 
-#: src/options.ts:860
+#: src/options.ts:861
 msgid "Run checks"
 msgstr "เรียกใช้การตรวจสอบ"
 
-#: src/options.ts:857
+#: src/options.ts:858
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "เรียกใช้การตรวจสอบการเชื่อมต่อและการจัดเก็บข้อมูล — ทุกปัญหาที่พบจะมีวิธีแก้ไข"
+
+#: src/features/tutorial-panel.ts:96
+msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
+msgstr "เรียกใช้ทักษะในตัวจริงสองรายการในคอมโพเซอร์แซนด์บ็อกซ์ แล้วเรียนรู้ผังคีย์บอร์ด"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -3617,6 +3703,10 @@ msgstr "ทำงานบนอุปกรณ์นี้เท่านั้
 #: src/features/compare-panel.ts:553
 msgid "same"
 msgstr "เดิม"
+
+#: src/features/tutorial-panel.ts:374
+msgid "Sandbox composer — practice the skill here"
+msgstr "คอมโพเซอร์แซนด์บ็อกซ์ — ฝึกทักษะที่นี่"
 
 #: src/features/onboarding.ts:310
 msgid "Sandbox composer — try a slash skill here"
@@ -3651,7 +3741,7 @@ msgstr "บันทึกถูกปฏิเสธโดยนโยบาย
 msgid "Save snippet"
 msgstr "บันทึกส่วนย่อย"
 
-#: src/options.ts:977
+#: src/options.ts:978
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "บันทึกการตั้งค่าปัจจุบันเป็นโปรไฟล์ที่มีชื่อ เปลี่ยนโปรไฟล์ และปักหมุดหนึ่งไว้ที่เว็บไซต์"
 
@@ -3664,7 +3754,7 @@ msgstr "บันทึกบล็อกโค้ดของสายนี้
 msgid "Save to file"
 msgstr "บันทึกลงไฟล์"
 
-#: src/options.ts:284
+#: src/options.ts:285
 msgid "Saved"
 msgstr "บันทึกแล้ว"
 
@@ -3743,7 +3833,7 @@ msgstr "ค้นหาคำถาม"
 msgid "Search prompts…"
 msgstr "ค้นหาคำถาม…"
 
-#: src/options.ts:787
+#: src/options.ts:788
 msgid "Search settings"
 msgstr "ค้นหาการตั้งค่า"
 
@@ -3801,7 +3891,7 @@ msgid "Select none"
 msgstr "ไม่เลือก"
 
 #: src/options.ts:54
-#: src/options.ts:912
+#: src/options.ts:913
 msgid "Selector hot-patches"
 msgstr "พตช์ด่วนของตัวเลือก"
 
@@ -3824,15 +3914,15 @@ msgstr "การส่งถูกบล็อก — อาจมีข้อ�
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "รีวิวโค้ดระดับผู้เชี่ยวชาญ โดยมุ่งเน้นไปที่บั๊ก กรณีขอบด้านความปลอดภัย เงื่อนไขการแข่งขัน และความสามารถในการบำรุงรักษา"
 
-#: src/options.ts:646
+#: src/options.ts:647
 msgid "Settings exported"
 msgstr "การตั้งค่าถูกส่งออกแล้ว"
 
-#: src/options.ts:633
+#: src/options.ts:634
 msgid "Settings imported"
 msgstr "การตั้งค่าถูกนำเข้าแล้ว"
 
-#: src/options.ts:810
+#: src/options.ts:811
 msgid "Settings reset — defaults restored"
 msgstr "การตั้งค่าถูกรีเซ็ต — ค่าเริ่มต้นถูกคืนคืน"
 
@@ -3879,7 +3969,7 @@ msgstr "คำตอบด้าน B"
 msgid "Signed selector hot-patches"
 msgstr "พตช์ด่วนของตัวเลือกที่ลงนาม"
 
-#: src/options.ts:917
+#: src/options.ts:918
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ัปเดตตัวเลือกแบบลงนามและเป็นข้อมูลเท่านั้นสำหรับการเปลี่ยนแปลงของไซต์ — ปิดอยู่ตามค่าเริ่มต้น ตรวจสอบด้วยคีย์ที่ปักหมุด และตัวเลือกในตัวใช้งานได้เสมอ"
 
@@ -3887,15 +3977,15 @@ msgstr "ัปเดตตัวเลือกแบบลงนามและ
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "ลดความซับซ้อนของฟังก์ชัน ลบโค้ดที่ไม่ได้ใช้ และปรับปรุงความปลอดภัยของประเภทโดยไม่เปลี่ยนพฤติกรรม"
 
-#: src/options.ts:994
+#: src/options.ts:995
 msgid "Site (host or *.suffix)"
 msgstr "ไซต์ (โฮสต์หรือ *.นามสกุล)"
 
-#: src/options.ts:929
+#: src/options.ts:930
 msgid "Site access"
 msgstr "การเข้าถึงไซต์"
 
-#: src/options.ts:953
+#: src/options.ts:954
 msgid "Site capability matrix"
 msgstr "เมทริกซ์ความสามารถของไซต์"
 
@@ -4066,9 +4156,23 @@ msgstr "Star on GitHub"
 msgid "Start dictating"
 msgstr "เริ่มพูดคำสั่ง"
 
+#: src/features/tutorial-panel.ts:294
+msgid "Start tutorial"
+msgstr "เริ่มบทเรียน"
+
 #: src/features/onboarding.ts:461
 msgid "Start using Vexel"
 msgstr "เริ่มใช้ Vexel"
+
+#. placeholder {0}: machine.stepIndex + 1
+#. placeholder {1}: def.steps.length
+#: src/features/tutorial-panel.ts:350
+#~ msgid "Step {0} of {1}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:359
+msgid "Step {stepNo} of {total}"
+msgstr "ขั้นตอนที่ {stepNo} จาก {total}"
 
 #: src/features/onboarding.ts:436
 msgid "Step 1 of 3 · Instant Prompts"
@@ -4091,7 +4195,7 @@ msgstr "หยุด"
 msgid "Storage quota tight"
 msgstr "พื้นที่เก็บข้อมูลใกล้เต็ม"
 
-#: src/options.ts:673
+#: src/options.ts:674
 msgid "Storage unavailable — nothing was cleared"
 msgstr "พื้นที่เก็บข้อมูลไม่พร้อมใช้งาน — ไม่มีอะไรถูกลบ"
 
@@ -4205,7 +4309,7 @@ msgstr "ต้นไม้สาขาต้องการไลบรารี
 msgid "The browser refused the request — nothing was changed."
 msgstr "เบราว์เซอร์ปฏิเสธคำขอ — ไม่มีอะไรเปลี่ยนแปลง"
 
-#: src/options.ts:869
+#: src/options.ts:870
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "โมเดลเบราว์เซอร์แบบฝังและเอ็นจินที่รวมอยู่แบบ local — ทุกอย่างทำงานบนอุปกรณ์นี้"
 
@@ -4233,7 +4337,7 @@ msgstr "ฉบับร่างขาดโครงสร้าง — เป�
 msgid "The drift channel status is unavailable in this context."
 msgstr "ถานะช่องทางแพตช์ไม่พร้อมใช้งานในบริบทนี้"
 
-#: src/features/error-viewer-panel.ts:426
+#: src/features/error-viewer-panel.ts:424
 msgid "The error log refused the clear."
 msgstr "บันทึกข้อผิดพลาดถูกปฏิเสธการลบ"
 
@@ -4253,7 +4357,7 @@ msgstr "ระบบส่งถูกปฏิเสธการแนบ — V
 msgid "The report is over the attach cap — trim the selection."
 msgstr "รายงานเกินขนาดที่แนบได้ — ตัดส่วนที่เลือกให้สั้นลง"
 
-#: src/features/error-viewer-panel.ts:401
+#: src/features/error-viewer-panel.ts:399
 msgid "The repro bundle is too large to export."
 msgstr "แพ็กเกจ repro ใหญ่เกินกว่าจะส่งออก"
 
@@ -4305,7 +4409,7 @@ msgstr "หน้านี้ดูเหมือนพอร์ทัลสุ
 msgid "This page looks like an email inbox."
 msgstr "หน้านี้ดูเหมือนกล่องขาอีเมล"
 
-#: src/options.ts:837
+#: src/options.ts:838
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "การดำเนินการนี้จะลบทุกรายการเก็บข้อมูลของ Vexel, แคชคำตอบที่เข้ารหัส, คีย์แคช, ข้อมูลเข้าสู่ระบบของโฟลเดอร์ที่เชื่อมต่อ, ไฟล์แคช, และคีย์การจับคู่บนอุปกรณ์นี้ การตั้งค่าจะกลับเป็นค่าเริ่มต้น การดำเนินการนี้ไม่สามารถยกเลิกได้"
 
@@ -4386,7 +4490,7 @@ msgstr "เปิด/ปิด การเลือกหลายรายก�
 msgid "Token calibration (%)"
 msgstr "การปรับ Token (%)"
 
-#: src/popup.ts:611
+#: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "พยายามมากเกินไป — สร้าง code ใหม่บน bridge"
 
@@ -4438,6 +4542,10 @@ msgstr "จำนวนครั้ง"
 msgid "Turns to keep rendered"
 msgstr "จำนวนครั้งที่จะเก็บไว้"
 
+#: src/features/tutorial-panel.ts:451
+msgid "Tutorial completed — progress saved locally"
+msgstr "บทเรียนเสร็จสมบูรณ์ — บันทึกความคืบหน้าไว้ในเครื่องแล้ว"
+
 #: src/popup.ts:247
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "พิมพ์ @ ใน Google AI Mode เพื่อเลือก folder ในเครื่อง หรือเริ่มต้น CLI bridge (ไม่บังคับ):"
@@ -4447,12 +4555,17 @@ msgid "Type / anywhere to summon reusable skills"
 msgstr "พิมพ์ / ที่ไหนก็ได้เพื่อเรียกใช้ skills ที่ใช้ซ้ำได้"
 
 #: src/features/onboarding.ts:311
+#: src/features/tutorial-panel.ts:375
 msgid "Type / here to try a skill…"
 msgstr "พิมพ์ / ที่นี่เพื่อลองใช้ skill…"
 
 #: src/features/branch-panel.ts:393
 msgid "Type an annotation first."
 msgstr "พิมพ์ annotation ก่อน"
+
+#: src/features/tutorial-panel.ts:329
+msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
+msgstr "พิมพ์ทักษะในคอมโพเซอร์แซนด์บ็อกซ์ด้านล่าง — ขั้นตอนจะเสร็จเมื่อเรียกใช้"
 
 #: src/features/palette/effects.ts:281
 msgid "Unable to pack folder"
@@ -4495,7 +4608,7 @@ msgstr "การยกเลิกล้มเหลวสำหรับบา
 msgid "Undo fix"
 msgstr "ยกเลิกการแก้ไข"
 
-#: src/options.ts:135
+#: src/options.ts:136
 msgid "Undo reset"
 msgstr "ยกเลิกการรีเซ็ต"
 
@@ -4607,13 +4720,18 @@ msgstr "Vexel DevTools capture"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel อ่านไฟล์ที่คุณแนบเข้ามาและเขียนไฟล์ที่คุณบันทึก — เฉพาะภายใน folder ที่คุณเลือกที่นี่. Folder จะถูกจดจำโดย extension เอง ไม่ใช่โดยเว็บเพจ"
 
-#: src/options.ts:777
+#: src/options.ts:778
 msgid "Vexel settings"
 msgstr "Vexel การตั้งค่า"
 
-#: src/options.ts:934
+#: src/options.ts:935
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel จะอยู่ในสถานะไม่ทำงานบน origins ที่คุณไม่ได้ให้สิทธิ์ — เมื่อเปิดใช้ site จะมี prompt การให้สิทธิ์ต่อ origin และสามารถถอนสิทธิ์ได้ทุกเมื่อ"
+
+#: src/features/tutorial-panel.ts:145
+#: src/features/tutorial-panel.ts:153
+msgid "Vexel tutorials"
+msgstr "บทเรียน Vexel"
 
 #: src/boot.ts:48
 msgid "Vexel was updated — reload the page to re-enable it."
@@ -4663,7 +4781,7 @@ msgstr "Web clipper"
 msgid "Welcome to Vexel"
 msgstr "ยินดีต้อนรับสู่ Vexel"
 
-#: src/options.ts:958
+#: src/options.ts:959
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "สิ่งที่แต่ละ site ที่รองรับเปิดใช้ได้ สร้างจาก adapters ที่ลงทะเบียน"
 
@@ -4675,7 +4793,11 @@ msgstr "ขณะที่ palette กำลังเปิดอยู่"
 msgid "Wrap lines"
 msgstr "ตัดบรรทัด"
 
-#: src/popup.ts:613
+#: src/features/tutorial-panel.ts:345
+msgid "Write tests with /test-suite"
+msgstr "เขียนการทดสอบด้วย /test-suite"
+
+#: src/popup.ts:634
 msgid "Wrong pairing code — check the bridge window"
 msgstr "รหัสคู่ไม่ถูกต้อง — ตรวจสอบหน้าต่าง bridge"
 
