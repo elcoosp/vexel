@@ -1,0 +1,68 @@
+name: Bug report
+description: Report a problem with Vexel — repro bundles make these triageable in hours, not days.
+labels: ['needs-triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug. **Nothing is sent automatically** — you
+        decide what to share. A reviewed [repro bundle](../blob/main/docs/support.md)
+        (`Build repro bundle` in the error log on the options page) is the fastest way to
+        get a fix: it carries the sanitized page outline, the grouped errors and a settings
+        digest — never prompt or file content (canary-tested).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: One or two sentences. The exact error text, if any, is gold.
+      placeholder: The composer refuses the paste and the error log shows RangeError …
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you did, what you expected, what happened instead.
+      placeholder: |
+        1. Attach a folder
+        2. Paste 400 lines into the composer
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Where does the problem live? (The triage engine labels from this + the report text.)
+      options:
+        - repair (code blocks, highlighting)
+        - paste (clipboard, attachments)
+        - adapter (page detection, drift)
+        - bridge (local companion process)
+        - fs (folders, workspace, files)
+        - storage (quotas, persistence)
+        - skills (/ commands)
+        - palette
+        - export
+        - ai (on-device features)
+        - i18n (locale, RTL)
+        - a11y (keyboard, screen reader)
+        - perf (slow, laggy, leaky)
+        - privacy (egress, secrets)
+        - security
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: repro-bundle
+    attributes:
+      label: Repro bundle (optional, reviewed by you)
+      description: Paste or attach the `vexel-repro-bundle.json` you built and reviewed in the error log. It contains no content — see docs/support.md for exactly what it carries.
+      placeholder: '{ "format": "vexel-repro@1", … }'
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Review checklist
+      options:
+        - label: I reviewed the bundle preview before exporting it
+        - label: I confirm the report contains no prompt or file content
