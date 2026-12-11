@@ -483,6 +483,27 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => undefined)
   })
 
+  // M194 (milestones/M194.md): open the interactive tutorials on the
+  // active tab — the same tab-message bridge; the content-side panel
+  // self-gates on AI Mode and dedupes the overlay.
+  document.querySelector('#tutorials-open')?.addEventListener('click', () => {
+    void chrome.tabs
+      .query({ active: true, currentWindow: true })
+      .then((tabs) => {
+        const tab = tabs[0]
+        if (tab?.id === undefined) return undefined
+        const message = { type: 'tutorials-open' }
+        // One-line call shape: the M2 wire-discipline guard strips the
+        // documented chrome.tabs.sendMessage carve-out on a single line.
+        return chrome.tabs.sendMessage(tab.id, message).catch(() => {
+          const status = document.querySelector('#pair-status')
+          if (status) status.textContent = t`Open a Google AI Mode tab to run the tutorials`
+          return undefined
+        })
+      })
+      .catch(() => undefined)
+  })
+
   void probeConnections()
 
   document.querySelector<HTMLSelectElement>('#lang-select')?.addEventListener('change', (ev) => {
