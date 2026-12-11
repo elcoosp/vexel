@@ -20,6 +20,9 @@ export type CookbookCategory =
   | 'skills'
   | 'ai'
   | 'quality'
+  // M194: multi-step practice sequences that compose existing capabilities
+  // (context → attach → capture → re-run) — the workflow cookbook layer.
+  | 'workflows'
 
 export const COOKBOOK_CATEGORIES: readonly CookbookCategory[] = [
   'context',
@@ -31,6 +34,7 @@ export const COOKBOOK_CATEGORIES: readonly CookbookCategory[] = [
   'skills',
   'ai',
   'quality',
+  'workflows',
 ]
 
 export interface CookbookRecipe {
