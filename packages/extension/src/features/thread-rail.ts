@@ -32,6 +32,8 @@ import '../i18n'
 import { getSharedObserverHub } from './observer-hub'
 import type { NotifyFn } from './notify'
 import { openExportPanel } from './export-panel'
+import { bindTouchGestures } from './touch-gestures'
+import { currentViewportPlan } from './viewport'
 import { prefersReducedMotion } from './waapi'
 import { getActiveTurnIndex, turnTextAt } from './turn-index'
 // M124: the context-budget meter — per-turn cost bars ride the pure model.
@@ -733,6 +735,17 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
   }
   collapseBtn.addEventListener('click', () => setCollapsed(!rail.classList.contains('collapsed')))
   showBtn.addEventListener('click', () => setCollapsed(false))
+  // M154 (milestones/M154.md): "gestures for rail and palette" — the rail
+  // answers the compact+coarse edge swipe (open from the left edge zone,
+  // dismiss with a leftward swipe). The decision tables live in @vexel/ui;
+  // this is the surface wiring, gated by the live viewport plan.
+  bindTouchGestures(document, {
+    plan: currentViewportPlan,
+    railOpen: () => !rail.classList.contains('collapsed'),
+    onRailOpen: () => setCollapsed(false),
+    onRailDismiss: () => setCollapsed(true),
+    onPaletteTrigger: () => {},
+  })
 
   // --- keyboard model ------------------------------------------------------
   const isEditableTarget = (target: EventTarget | null): boolean =>
