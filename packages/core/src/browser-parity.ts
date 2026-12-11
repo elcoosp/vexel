@@ -35,20 +35,47 @@
  * - Native Messaging: Firefox supports it, but the registering companion
  *   is the M66/M67 runtime — the loopback+HMAC bridge (ADR 0033) is the
  *   active transport on every browser, which the parity row documents.
+ *
+ * M152 (milestones/M152.md) adds the fourth store target: Safari. The
+ * Safari facts are MDN-pinned (mdn/browser-compat-data, Safari column):
+ * `background.service_worker` from 15.4 ("Manifest V2 or later") — Safari
+ * consumes the base's service worker verbatim, no event-page swap; MV3
+ * itself from 15.4; `background.type` from 16.4, which is the
+ * strict_min_version floor the base manifest (it ships `type: 'module'`)
+ * needs; `browser_specific_settings.safari` supports ONLY
+ * strict_min_version/strict_max_version. The Xcode wrapper, TestFlight
+ * and the App Store listing are maintainer actions (ADR 0064), exactly
+ * like the AMO submission M151 kept maintainer-facing.
  */
 
-export const BROWSER_TARGETS = ['chrome', 'edge', 'firefox'] as const
+export const BROWSER_TARGETS = ['chrome', 'edge', 'firefox', 'safari'] as const
 export type BrowserTarget = (typeof BROWSER_TARGETS)[number]
 
 /** AMO identity for the derived Firefox package (M22 established the id). */
 export const FIREFOX_GECKO_ID = 'vexel@elcoosp.dev'
 /** AMO floor: Firefox 121 starts the background page reliably (MDN). */
 export const FIREFOX_STRICT_MIN_VERSION = '121.0'
+/**
+ * Safari floor for the base manifest: `background.type` ('module') is
+ * supported from Safari 16.4 — the strictest manifest key the base uses,
+ * above MV3/service_worker (15.4) and optional_host_permissions (15.5).
+ */
+export const SAFARI_STRICT_MIN_VERSION = '16.4'
 
 export interface FirefoxGeckoSettings {
   id: string
   strict_min_version: string
   data_collection_permissions: { required: string[] }
+}
+
+/**
+ * MDN (browser_specific_settings): the safari sub-key supports exactly
+ * `strict_min_version` and `strict_max_version` — no id, no data-
+ * collection vocabulary.
+ */
+export interface SafariSettings {
+  strict_min_version: string
+  strict_max_version?: string
 }
 
 /** The shape of the committed Chromium manifest the engine derives from. */
@@ -57,12 +84,15 @@ export interface BrowserManifest {
   name?: string
   version?: string
   background?: { service_worker?: string; scripts?: string[]; type?: string }
-  browser_specific_settings?: { gecko?: FirefoxGeckoSettings }
+  browser_specific_settings?: { gecko?: FirefoxGeckoSettings; safari?: SafariSettings }
   [key: string]: unknown
 }
 
 /** What the derivation changed, in stable key order (empty for chrome/edge). */
-export type ManifestChange = 'browser_specific_settings.gecko' | 'background'
+export type ManifestChange =
+  | 'browser_specific_settings.gecko'
+  | 'browser_specific_settings.safari'
+  | 'background'
 
 export type ManifestDeriveResult =
   | { ok: true; manifest: BrowserManifest; changed: readonly ManifestChange[] }
@@ -71,8 +101,9 @@ export type ManifestDeriveResult =
 /**
  * Derive the per-browser manifest from the one committed base. Chrome and
  * Edge are verbatim (structural clone); Firefox gets the gecko block and
- * the background.scripts swap. Unknown targets are refused fail-closed and
- * the base object is never mutated.
+ * the background.scripts swap; Safari gets the safari settings block (the
+ * service worker passes through — Safari 15.4+ runs it). Unknown targets
+ * are refused fail-closed and the base object is never mutated.
  */
 export function deriveBrowserManifest(
   base: BrowserManifest,
@@ -87,6 +118,14 @@ export function deriveBrowserManifest(
         '" — expected one of ' +
         BROWSER_TARGETS.join(', '),
     }
+  }
+  if (target === 'safari') {
+    const manifest: BrowserManifest = structuredClone(base)
+    manifest.browser_specific_settings = {
+      ...manifest.browser_specific_settings,
+      safari: { strict_min_version: SAFARI_STRICT_MIN_VERSION },
+    }
+    return { ok: true, manifest, changed: ['browser_specific_settings.safari'] }
   }
   if (target !== 'firefox') {
     return { ok: true, manifest: structuredClone(base), changed: [] }
@@ -145,68 +184,78 @@ export interface ParityFeature {
  * Scripts is supported from Firefox 102 (the 121 floor covers it);
  * Native Messaging is supported but its registering companion is the
  * M66/M67 runtime — the loopback bridge (ADR 0033) is the transport.
+ *
+ * Safari column (M152, MDN compat data): service_worker 15.4 and MV3
+ * 15.4, so the background runs native; no File System Access pickers;
+ * webkitSpeechRecognition since 14.1; no chrome.offscreen (Chromium-
+ * only); host permissions prompt via the toolbar access popover
+ * (permissions.request 14, optional_host_permissions 15.5) — partial;
+ * connectNative/sendNativeMessage exist since 14 but route to the
+ * containing app's SafariWebExtensionHandler (app-extension messaging)
+ * — partial; scripting.registerContentScripts 16.4; MV3
+ * web_accessible_resources 14; VisualViewport 13.
  */
 export const PARITY_FEATURES: readonly ParityFeature[] = [
   {
     id: 'background.service-worker',
     label: 'Background service worker',
-    status: { chrome: 'native', edge: 'native', firefox: 'unavailable' },
+    status: { chrome: 'native', edge: 'native', firefox: 'unavailable', safari: 'native' },
     gap: 'Firefox MV3 runs non-persistent background scripts; the Firefox manifest swaps the service worker for background.scripts (event page).',
     seam: 'packages/core/src/browser-parity.ts (deriveBrowserManifest) via @vexel/testkit store-zips',
   },
   {
     id: 'file-system-access',
     label: 'File System Access pickers',
-    status: { chrome: 'native', edge: 'native', firefox: 'unavailable' },
-    gap: 'showDirectoryPicker/showSaveFilePicker do not exist on Firefox; folder connect answers supported=false and the bridge write pipeline (preview, confirm, undo) stays available.',
+    status: { chrome: 'native', edge: 'native', firefox: 'unavailable', safari: 'unavailable' },
+    gap: 'showDirectoryPicker/showSaveFilePicker do not exist on Firefox or Safari; folder connect answers supported=false and the bridge write pipeline (preview, confirm, undo) stays available.',
     seam: 'packages/extension/src/fs-host/core.ts (picker.supported port, unsupported pick result)',
   },
   {
     id: 'speech-recognition',
     label: 'Page-world SpeechRecognition',
-    status: { chrome: 'native', edge: 'native', firefox: 'unavailable' },
-    gap: 'the dictation relay has no SpeechRecognition engine; dictation refuses with its typed verdicts instead of a dead session.',
+    status: { chrome: 'native', edge: 'native', firefox: 'unavailable', safari: 'native' },
+    gap: 'the Firefox dictation relay has no SpeechRecognition engine (Safari ships the webkit-prefixed one since 14.1); dictation refuses with its typed verdicts instead of a dead session.',
     seam: 'packages/extension/src/features/voice-dictation.ts (refusal reasons) + voice-dictation-panel.ts',
   },
   {
     id: 'offscreen-documents',
     label: 'Offscreen documents (privacy vault)',
-    status: { chrome: 'native', edge: 'native', firefox: 'unavailable' },
-    gap: 'chrome.offscreen does not exist on Firefox; vault ops answer null and the opt-in answer cache degrades to no-op — there is deliberately no plaintext fallback (ADR 0013).',
+    status: { chrome: 'native', edge: 'native', firefox: 'unavailable', safari: 'unavailable' },
+    gap: 'chrome.offscreen is Chromium-only — absent on Firefox and Safari; vault ops answer null and the opt-in answer cache degrades to no-op — there is deliberately no plaintext fallback (ADR 0013).',
     seam: 'packages/extension/src/privacy/vault-client.ts',
   },
   {
     id: 'optional-host-permissions',
     label: 'Optional host permissions',
-    status: { chrome: 'native', edge: 'native', firefox: 'partial' },
-    gap: 'Firefox grants MV3 host permissions at runtime from the extensions panel instead of at install; the onboarding/doctor flow must verify the grant before site access is offered.',
+    status: { chrome: 'native', edge: 'native', firefox: 'partial', safari: 'partial' },
+    gap: 'Firefox grants MV3 host permissions at runtime from the extensions panel; Safari prompts per-site via the toolbar access popover and the App settings (permissions.request since 14, optional_host_permissions since 15.5) — the onboarding/doctor flow must verify the grant before site access is offered on either.',
     seam: 'packages/extension/src/adapters/site-access.ts + doctor platform.compat check',
   },
   {
     id: 'native-messaging',
     label: 'Native Messaging',
-    status: { chrome: 'native', edge: 'native', firefox: 'native' },
-    gap: '',
-    seam: 'the loopback+HMAC bridge (ADR 0033) is the active transport; the Native Messaging host registers with the companion runtime (M66/M67)',
+    status: { chrome: 'native', edge: 'native', firefox: 'native', safari: 'partial' },
+    gap: "on Safari, runtime.connectNative/sendNativeMessage (14+) route to the containing app's SafariWebExtensionHandler (app-extension messaging) instead of a registered native-host binary; the loopback+HMAC bridge (ADR 0033) is the active transport on every browser and the registering companion stays the M66/M67 runtime.",
+    seam: 'packages/core/src/browser-parity.ts (the ADR 0033 transport row) + ADR 0064',
   },
   {
     id: 'scripting.register-content-scripts',
     label: 'scripting.registerContentScripts',
-    status: { chrome: 'native', edge: 'native', firefox: 'native' },
+    status: { chrome: 'native', edge: 'native', firefox: 'native', safari: 'native' },
     gap: '',
     seam: 'packages/extension/src/adapters/site-access.ts (granted-origin content script registration)',
   },
   {
     id: 'web-accessible-resources',
     label: 'web_accessible_resources (MV3 object form)',
-    status: { chrome: 'native', edge: 'native', firefox: 'native' },
+    status: { chrome: 'native', edge: 'native', firefox: 'native', safari: 'native' },
     gap: '',
     seam: 'packages/extension/public/manifest.json (the one source)',
   },
   {
     id: 'visual-viewport',
     label: 'visualViewport (keyboard tracking)',
-    status: { chrome: 'native', edge: 'native', firefox: 'native' },
+    status: { chrome: 'native', edge: 'native', firefox: 'native', safari: 'native' },
     gap: '',
     seam: 'packages/ui/src/apply.ts (the M154 viewport engine publishes the keyboard inset)',
   },
@@ -254,7 +303,10 @@ export function buildParityMatrix(
 
 /** Render the docs/parity.md matrix (docs-match-code pinned line-wise). */
 export function renderParityMatrix(rows: readonly ParityRow[]): string {
-  const lines = ['| Feature | Chrome | Edge | Firefox | Documented gap |', '|---|---|---|---|---|']
+  const lines = [
+    '| Feature | Chrome | Edge | Firefox | Safari | Documented gap |',
+    '|---|---|---|---|---|---|',
+  ]
   for (const row of rows) {
     const gap = row.gap.length > 0 ? row.gap : '—'
     lines.push(
@@ -266,6 +318,8 @@ export function renderParityMatrix(rows: readonly ParityRow[]): string {
         row.status.edge +
         ' | ' +
         row.status.firefox +
+        ' | ' +
+        row.status.safari +
         ' | ' +
         gap +
         ' |'
