@@ -68,9 +68,9 @@ for (const target of ['chrome', 'edge', 'firefox'] as const) {
       JSON.stringify(bg)
   )
 }
-const refused = deriveBrowserManifest(base, 'safari' as never)
+const refused = deriveBrowserManifest(base, 'opera' as never)
 if (refused.ok) throw new Error('unknown target was not refused')
-console.log('   safari   refused fail-closed: ' + refused.reason)
+console.log('   opera    refused fail-closed: ' + refused.reason)
 
 // 2. The parity matrix — validated, then rendered exactly as docs pin it.
 const rows = buildParityMatrix(PARITY_FEATURES)
