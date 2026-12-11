@@ -279,6 +279,8 @@ msgstr "⚠ gizli bilgiler: {0}"
 
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "✓ Done"
 msgstr "✓ Tamam"
 
@@ -311,7 +313,7 @@ msgstr "Kabul et"
 msgid "active patch revision {0}"
 msgstr "tkin yama revizyonu {0}"
 
-#: src/options.ts:982
+#: src/options.ts:983
 msgid "Active profile"
 msgstr "Aktif profil"
 
@@ -443,7 +445,7 @@ msgstr "Tümü, politikalar tarafından engellendi: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Bu cevabın tüm dosyalarını tek atomik toplu olarak uygula"
 
-#: src/options.ts:799
+#: src/options.ts:800
 msgid "Apply import"
 msgstr "İçe aktarmayı uygula"
 
@@ -491,6 +493,14 @@ msgstr "Ok"
 #: src/features/structured-panel.ts:440
 msgid "Ascending"
 msgstr "Artan"
+
+#: src/features/tutorial-panel.ts:335
+msgid "Ask for an extraction or a rename in the sandbox composer — the step completes when you invoke it."
+msgstr "Kum havuzu düzenleyicisinde çıkarma veya yeniden adlandırma isteyin — çağırdığınızda adım tamamlanır."
+
+#: src/features/tutorial-panel.ts:346
+msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
+msgstr "Kum havuzu düzenleyicisinde küçük bir birim için test isteyin — çağırdığınızda adım tamamlanır."
 
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
@@ -590,7 +600,7 @@ msgid "Attachments"
 msgstr "Ekler"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:248
+#: src/options.ts:249
 msgid "Auto"
 msgstr "Otomatik"
 
@@ -627,6 +637,7 @@ msgid "Available on skills.sh"
 msgstr "skills.sh üzerinde mevcut"
 
 #: src/features/onboarding.ts:194
+#: src/features/tutorial-panel.ts:175
 msgid "Back"
 msgstr "Geri"
 
@@ -668,7 +679,7 @@ msgstr "Dal(lar)"
 msgid "Bridge"
 msgstr "Köprü"
 
-#: src/options.ts:753
+#: src/options.ts:754
 msgid "Bridge journal purged"
 msgstr "Köprü günlüğü temizlendi"
 
@@ -690,7 +701,7 @@ msgstr "Köprü güncel değil"
 
 #: src/doctor/surface.ts:126
 #: src/popup.ts:227
-#: src/popup.ts:601
+#: src/popup.ts:622
 msgid "Bridge paired"
 msgstr "Köprü eşleştirildi"
 
@@ -698,7 +709,7 @@ msgstr "Köprü eşleştirildi"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Köprü eşleştirildi — imzalı istekler etkin"
 
-#: src/options.ts:110
+#: src/options.ts:111
 msgid "Bridge pairing"
 msgstr "Köprü eşleştirme"
 
@@ -710,11 +721,11 @@ msgstr "Köprü eşleştirme süresi doldu — yeniden eşleştirin"
 msgid "Bridge running"
 msgstr "Köprü çalışıyor"
 
-#: src/options.ts:754
+#: src/options.ts:755
 msgid "Bridge unreachable — journal kept"
 msgstr "Köprü ulaşılamaz — günlük tutuldu"
 
-#: src/popup.ts:609
+#: src/popup.ts:630
 msgid "Bridge unreachable — start it and try again"
 msgstr "Köprü ulaşılamaz — başlatıp tekrar deneyin"
 
@@ -805,8 +816,8 @@ msgstr "Son değişiklik önbelleğe alındı ({0} tur) • Okunuyor"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:798
-#: src/options.ts:829
+#: src/options.ts:799
+#: src/options.ts:830
 msgid "Cancel"
 msgstr "İptal"
 
@@ -826,8 +837,8 @@ msgstr "Ekran görüntüsü yakalandı"
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "Taşınan kopyalandı — yeni tartışmaya yapıştırın."
 
-#: src/options.ts:179
-#: src/options.ts:210
+#: src/options.ts:180
+#: src/options.ts:211
 msgid "Change"
 msgstr "Değiştir"
 
@@ -875,6 +886,10 @@ msgstr "Alıntılar"
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "Temiz tartışma panoya kopyalandı ({kb} KB)"
 
+#: src/features/tutorial-panel.ts:334
+msgid "Clean up code with /refactor-clean"
+msgstr "/refactor-clean ile kodu temizle"
+
 #: src/features/palette/view-rows.ts:225
 msgid "Clear"
 msgstr "Temizle"
@@ -885,25 +900,25 @@ msgstr "Temizle"
 msgid "Clear all"
 msgstr "Tümünü temizle"
 
-#: src/options.ts:825
+#: src/options.ts:826
 msgid "Clear all Vexel data"
 msgstr "Tüm Vexel verilerini temizle"
 
-#: src/options.ts:828
+#: src/options.ts:829
 msgid "Clear all Vexel data?"
 msgstr "Tüm Vexel verilerini temizle?"
 
 #: src/popup.ts:274
-#: src/popup.ts:562
+#: src/popup.ts:583
 msgid "Clear cached threads"
 msgstr "Önbelleğe alınmış tartışmaları temizle"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear everything"
 msgstr "Tümünü temizle"
 
 #: src/features/error-viewer-panel.ts:216
-#: src/features/error-viewer-panel.ts:420
+#: src/features/error-viewer-panel.ts:418
 msgid "Clear log"
 msgstr "Günlüğü temizle"
 
@@ -916,12 +931,12 @@ msgid "Clear vectors"
 msgstr "Vektörleri temizle"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:755
+#: src/options.ts:756
 msgid "Cleared {0} storage entries"
 msgstr "{0} depo girdisi temizlendi"
 
 #: src/popup.ts:273
-#: src/popup.ts:559
+#: src/popup.ts:580
 msgid "Cleared ✓"
 msgstr "Temizlendi ✓"
 
@@ -978,7 +993,7 @@ msgstr "Pano kullanılamaz — karttan kopyala."
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "Pano kullanılamaz — editörden kopyala."
 
-#: src/features/error-viewer-panel.ts:455
+#: src/features/error-viewer-panel.ts:453
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Pano kullanılamaz — önizlemeden kopyala."
 
@@ -1002,6 +1017,7 @@ msgstr "Pano yazma engellendi"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
+#: src/features/tutorial-panel.ts:159
 msgid "Close"
 msgstr "Kapat"
 
@@ -1190,6 +1206,10 @@ msgstr "Karşılaştırma satırları"
 msgid "Comparison source"
 msgstr "Karşılaştırma kaynağı"
 
+#: src/features/tutorial-panel.ts:111
+msgid "Completed — run it again anytime"
+msgstr "Tamamlandı — dilediğiniz an yeniden çalıştırın"
+
 #: src/features/clipper-panel.ts:288
 msgid "Confirm the sensitive-page warning first."
 msgstr "Önce hassas sayı uyarısını onaylayın."
@@ -1258,6 +1278,8 @@ msgid "Context window nearly full"
 msgstr "Bağlam penceresi neredeyse dolu"
 
 #: src/features/onboarding.ts:461
+#: src/features/tutorial-panel.ts:185
+#: src/features/tutorial-panel.ts:425
 msgid "Continue"
 msgstr "Devam et"
 
@@ -1280,7 +1302,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Konuşma dışarıya aktarıldı ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:575
+#: src/popup.ts:596
 msgid "Copied"
 msgstr "Kopyalandı"
 
@@ -1292,7 +1314,7 @@ msgstr "Kopyalandı — bir terminalde çalıştırın ve kontrolleri yeniden ç
 msgid "Copied {kb} KB — a large copy"
 msgstr "{kb} KB kopyalandı — büyük bir kopya"
 
-#: src/popup.ts:546
+#: src/popup.ts:567
 msgid "Copied ✓"
 msgstr "Kopyalandı ✓"
 
@@ -1322,7 +1344,7 @@ msgstr "Doğrulanmamış sözdizimi ile kopyalandı (Satır {errLine})"
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:471
 #: src/popup.ts:252
-#: src/popup.ts:577
+#: src/popup.ts:598
 msgid "Copy"
 msgstr "Kopyala"
 
@@ -1370,7 +1392,7 @@ msgstr "Karşılaştırmayı Markdown olarak kopyala"
 msgid "Copy CSV"
 msgstr "CSV'yi kopyala"
 
-#: src/popup.ts:549
+#: src/popup.ts:570
 msgid "Copy diagnostics"
 msgstr "Tanılama bilgilerini kopyala"
 
@@ -1429,7 +1451,7 @@ msgstr "Yol ile kopyala"
 msgid "Could not load skill content"
 msgstr "Beceri içeriği yüklenemedi"
 
-#: src/options.ts:988
+#: src/options.ts:989
 msgid "Create from current settings"
 msgstr "Mevcut ayarlardan oluştur"
 
@@ -1441,7 +1463,11 @@ msgstr "CSV kopyalandı"
 msgid "Current tab"
 msgstr "Mevsek sekme"
 
-#: src/options.ts:111
+#: src/features/tutorial-panel.ts:100
+msgid "Debug and test, end to end"
+msgstr "Uçtan uca hata ayıklama ve test"
+
+#: src/options.ts:112
 msgid "Debug logging"
 msgstr "Hata ayıklama günlüğü"
 
@@ -1456,7 +1482,7 @@ msgstr "Varsayılan ses"
 msgid "Delete"
 msgstr "Sil"
 
-#: src/options.ts:991
+#: src/options.ts:992
 msgid "Delete active profile"
 msgstr "Etkin profili sil"
 
@@ -1488,7 +1514,7 @@ msgstr "DevTools raporu, besteciye eklendi."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools raporu kopyalandı — bu sekmede besteci bulunamadı."
 
-#: src/options.ts:892
+#: src/options.ts:893
 msgid "Diagnostics"
 msgstr "Tanılama"
 
@@ -1557,7 +1583,7 @@ msgid "Dismiss"
 msgstr "Dismiss"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:852
+#: src/options.ts:853
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -1669,7 +1695,7 @@ msgstr "Motor"
 msgid "Error log"
 msgstr "Hata günlüğü"
 
-#: src/features/error-viewer-panel.ts:424
+#: src/features/error-viewer-panel.ts:422
 msgid "Error log cleared."
 msgstr "Hata günlüğü temizlendi."
 
@@ -1681,7 +1707,7 @@ msgstr "Hatalar ve uyarılar"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Bu cihazda yakalanan hatalar — temizlenmiş (yollar silinmiş, içerik alanları kaldırılmış), imzaya göre gruplandırılmış. Raporu kendiniz dışa aktarmadan ve göndermedikçe hiçbir şey bu cihızdan ayrılmaz."
 
-#: src/options.ts:897
+#: src/options.ts:898
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Bu cihazda yakalanan hatalar, gruplandırılmış ve temizlenmiş. Raporlar yerel olarak oluşturulur ve siz kendiniz gönderirsiniz — hiçbir şey otomatik olarak gönderilmez."
 
@@ -1693,7 +1719,11 @@ msgstr "tahmini, hiç ölçülmedi"
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "Tahminler cihaz üzerindeki M42 token sayaç dayanır (yaklaşık +/-%20 p95 kalibrasyon). Hiçbir şey cihazdan ayrılmaz."
 
-#: src/options.ts:782
+#: src/features/tutorial-panel.ts:323
+msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
+msgstr "Her eylem ihtiyacınız olana kadar yolunuzdan çekilir — bu adımı tamamlamak için kılavuzu bir kez açın."
+
+#: src/options.ts:783
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel'in tüm ayarlanabilir davranışları, varsayılan değerleri bir tık uzakta."
 
@@ -1752,7 +1782,7 @@ msgstr "PNG olarak dışa aktar"
 msgid "Export redacted: {0}"
 msgstr "Kırmızıyla işaretlenmiş olarak dışa aktarıldı: {0}"
 
-#: src/options.ts:793
+#: src/options.ts:794
 msgid "Export settings"
 msgstr "Dışa aktar ayarları"
 
@@ -1876,6 +1906,14 @@ msgstr "Becerileri filtrele..."
 msgid "Filter this folder or search files..."
 msgstr "Bu klasörü filtrele veya dosyaları ara..."
 
+#: src/features/tutorial-panel.ts:340
+msgid "Find root causes with /debug-root-cause"
+msgstr "/debug-root-cause ile kök nedenleri bul"
+
+#: src/features/tutorial-panel.ts:425
+msgid "Finish tutorial"
+msgstr "Eğitimi bitir"
+
 #: src/features/read-aloud-panel.ts:379
 msgid "Finished reading"
 msgstr "Okuma tamamlandı"
@@ -1928,7 +1966,7 @@ msgstr "Takip mesajı eklendi"
 msgid "Forget bridge"
 msgstr "Köprüyü unut"
 
-#: src/popup.ts:621
+#: src/popup.ts:642
 msgid "Forgotten ✓"
 msgstr "Unutuldu ✓"
 
@@ -2046,8 +2084,8 @@ msgstr "İçe aktarma reddedildi"
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "İçe aktarma reddedildi — bilinmeyen veya bozuk paket."
 
-#: src/options.ts:790
-#: src/options.ts:797
+#: src/options.ts:791
+#: src/options.ts:798
 msgid "Import settings"
 msgstr "Ayarları içe aktar"
 
@@ -2060,6 +2098,15 @@ msgstr "{0} kod parçası içe aktarıldı"
 #: src/features/thread-library-panel.ts:852
 msgid "Imported {0} thread(s)"
 msgstr "{0} konu içe aktarıldı"
+
+#. placeholder {0}: def.steps.length
+#: src/features/tutorial-panel.ts:111
+#~ msgid "In progress — step {verified} of {0}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:118
+msgid "In progress — step {verified} of {total}"
+msgstr "Devam ediyor — adım {verified}/{total}"
 
 #: src/features/export-dialog.ts:252
 msgid "Include"
@@ -2120,11 +2167,15 @@ msgstr "Yükleme başarısız: {errMsg}"
 msgid "Instant preview cache"
 msgstr "Anlık önizleme önbelleği"
 
+#: src/options.ts:110
+msgid "Interactive tutorials"
+msgstr "Etkileşimli eğitimler"
+
 #: src/features/palette/view.ts:90
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Etkileşimli karşılama turu & yerel klasör kurulumu"
 
-#: src/options.ts:582
+#: src/options.ts:583
 msgid "Invalid JSON — nothing applied"
 msgstr "Geçersiz JSON — hiçbir şey uygulanmadı"
 
@@ -2305,11 +2356,11 @@ msgstr "Uzun görevler"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Uzun konu — model daha önceki detayları atlayabilir"
 
-#: src/options.ts:874
+#: src/options.ts:875
 msgid "Manage AI models"
 msgstr "AI modellerini yönet"
 
-#: src/options.ts:882
+#: src/options.ts:883
 msgid "Manage embeddings"
 msgstr "Gömme yönetimi"
 
@@ -2389,7 +2440,7 @@ msgstr "Seçimi yukarı taşı"
 msgid "Multi-file answer"
 msgstr "Çok dosyalı yanıt"
 
-#: src/options.ts:528
+#: src/options.ts:529
 msgid "Name the profile first"
 msgstr "Önce profili adlandırın"
 
@@ -2425,7 +2476,7 @@ msgstr "yeni klasör"
 msgid "New folder on save"
 msgstr "Kaydetmede yeni klasör"
 
-#: src/options.ts:985
+#: src/options.ts:986
 msgid "New profile name"
 msgstr "Yeni profil adı"
 
@@ -2463,7 +2514,7 @@ msgstr "Sonraki istem"
 msgid "No answers yet — ask something first."
 msgstr "Henüz yanıt yok — önce bir şey sorun."
 
-#: src/options.ts:600
+#: src/options.ts:601
 msgid "No changes"
 msgstr "Değişiklik yok"
 
@@ -2563,11 +2614,11 @@ msgstr "Henüz bildirim yok"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Özet yok — bu cevabın başlıkları, listeleri veya kodu yok."
 
-#: src/options.ts:443
+#: src/options.ts:444
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Henüz site başına geçersizlik yok — aşağıda bir profili siteye sabitleyin."
 
-#: src/options.ts:397
+#: src/options.ts:398
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "Profil yok"
@@ -2613,11 +2664,19 @@ msgid "not downloaded"
 msgstr "indirilmedi"
 
 #: src/features/onboarding.ts:200
+#: src/features/tutorial-panel.ts:180
 msgid "Not now"
 msgstr "Şimdi değil"
 
+#: src/features/tutorial-panel.ts:112
+#: src/features/tutorial-panel.ts:116
+msgid "Not started"
+msgstr "Başlanmadı"
+
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "Not verified yet"
 msgstr "Henüz doğrulanmadı"
 
@@ -2710,7 +2769,7 @@ msgstr "çık"
 msgid "On the page (never while typing)"
 msgstr "Sayfada (yazarken asla)"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "On-device AI"
 msgstr "Cihaz üzerinde AI"
 
@@ -2750,6 +2809,10 @@ msgstr "yalnızca B{0}'da"
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Turu yeniden çalıştırmak için bir Google AI Modu sekmesi açın"
 
+#: src/popup.ts:500
+msgid "Open a Google AI Mode tab to run the tutorials"
+msgstr "Eğitimleri çalıştırmak için bir Google AI Mode sekmesi açın"
+
 #: src/popup.ts:254
 msgid "Open Google AI Mode"
 msgstr "Google AI Modunu Aç"
@@ -2774,7 +2837,7 @@ msgstr "Adımı tamamlamak için hile sayfasını bir kez açın — her eylem i
 msgid "Open the Doctor page"
 msgstr "Doctor sayfasını aç"
 
-#: src/options.ts:902
+#: src/options.ts:903
 msgid "Open the error log"
 msgstr "Hata günlüğünü aç"
 
@@ -2787,6 +2850,8 @@ msgid "Open the prompt history panel"
 msgstr "Geçmiş istem panelini aç"
 
 #: src/features/onboarding.ts:415
+#: src/features/tutorial-panel.ts:322
+#: src/features/tutorial-panel.ts:392
 msgid "Open the shortcut cheat sheet"
 msgstr "Kısayol hile sayfasını aç"
 
@@ -2812,7 +2877,7 @@ msgstr "Ana hatlar"
 msgid "Outline truncated at {0} entries."
 msgstr "Ana hatlar {0} girdide kesildi."
 
-#: src/options.ts:517
+#: src/options.ts:518
 msgid "Override saved"
 msgstr "Geçersiz kılma kaydedildi"
 
@@ -2852,7 +2917,7 @@ msgstr "Git diff paketleniyor..."
 msgid "Page clipped — review before attaching"
 msgstr "Sayfa kırpıldı — eklemeden önce gözden geçirin"
 
-#: src/popup.ts:604
+#: src/popup.ts:625
 msgid "Pair"
 msgstr "Eşleştir"
 
@@ -2860,13 +2925,17 @@ msgstr "Eşleştir"
 msgid "Pair bridge"
 msgstr "Köprüyü eşleştir"
 
-#: src/popup.ts:600
+#: src/popup.ts:621
 msgid "Paired ✓"
 msgstr "Eşleşti ✓"
 
 #: src/doctor/surface.ts:128
 msgid "Pairing key expired"
 msgstr "Eşleştirme anahtar süresi doldu"
+
+#: src/features/tutorial-panel.ts:341
+msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
+msgstr "Kum havuzu düzenleyicisine hata belirtisini yapıştırın — çağırdığınızda adım tamamlanır."
 
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
@@ -2975,7 +3044,7 @@ msgstr "Klasör seç"
 msgid "Pin"
 msgstr "Sabitle"
 
-#: src/options.ts:998
+#: src/options.ts:999
 msgid "Pin override"
 msgstr "Sabitleme geçersiz kildi"
 
@@ -2984,7 +3053,7 @@ msgstr "Sabitleme geçersiz kildi"
 msgid "Pinned"
 msgstr "Sabitlendi"
 
-#: src/options.ts:315
+#: src/options.ts:316
 msgid "Pinned by policy"
 msgstr "İlke tarafından sabitlendi"
 
@@ -3015,11 +3084,15 @@ msgstr "Olası gizli bilgiler tespit edildi: {0}"
 msgid "Possible secrets: {0}"
 msgstr "Olası gizli bilgiler: {0}"
 
+#: src/features/tutorial-panel.ts:101
+msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
+msgstr "Çözülmüş bir örnek üzerinde kök neden ve test yazma becerilerini çalışın, sonra kısayollara göz atın."
+
 #: src/options.ts:94
 msgid "Preferred voice"
 msgstr "Tercih edilen ses"
 
-#: src/options.ts:187
+#: src/options.ts:188
 msgid "Press keys…"
 msgstr "Tuşlara basın…"
 
@@ -3051,24 +3124,24 @@ msgstr "Önceki istem"
 msgid "Privacy"
 msgstr "Gizlilik"
 
-#: src/options.ts:997
+#: src/options.ts:998
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Profil"
 
-#: src/options.ts:479
+#: src/options.ts:480
 msgid "Profile applied"
 msgstr "Profil uygulandı"
 
-#: src/options.ts:537
+#: src/options.ts:538
 msgid "Profile created from current settings"
 msgstr "Profil geçerli ayarlardan oluşturuldu"
 
-#: src/options.ts:499
+#: src/options.ts:500
 msgid "Profile deleted"
 msgstr "Profil silindi"
 
-#: src/options.ts:972
+#: src/options.ts:973
 msgid "Profiles & per-site settings"
 msgstr "Profiller & site başına ayarlar"
 
@@ -3117,6 +3190,10 @@ msgstr "İstem kontrolü temizlendi — taslak güncellendi."
 #: src/features/prompt-lint-card.ts:436
 msgid "Prompt lint: "
 msgstr "İstem kontrolü: "
+
+#: src/features/tutorial-panel.ts:95
+msgid "Prompt skills, hands on"
+msgstr "Prompt becerileri, uygulamalı"
 
 #: src/features/snippet-panel.ts:210
 msgid "Prompts"
@@ -3253,7 +3330,7 @@ msgstr "hazır"
 msgid "Ready — {0} blocks"
 msgstr "Hazır — {0} blok"
 
-#: src/features/error-viewer-panel.ts:416
+#: src/features/error-viewer-panel.ts:414
 msgid "Really clear?"
 msgstr "Gerçekten temizle?"
 
@@ -3354,7 +3431,7 @@ msgstr "Sayfa kısayolları seçenekler sayfasında yeniden eşleştirilsin; tar
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:432
+#: src/options.ts:433
 msgid "Remove"
 msgstr "Kaldır"
 
@@ -3386,7 +3463,7 @@ msgid "Remove record"
 msgstr "Kaydı kaldır"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:433
+#: src/options.ts:434
 msgid "Remove the override for {0}"
 msgstr "{0} için geçersiz kılmayı kaldır"
 
@@ -3428,7 +3505,7 @@ msgstr "Rapor, besteciye eklendi."
 msgid "Report attached with redactions."
 msgstr "Rapor, sansürlemelerle eklendi."
 
-#: src/features/error-viewer-panel.ts:454
+#: src/features/error-viewer-panel.ts:452
 msgid "Report copied — submit it yourself."
 msgstr "Rapor kopyalandı — kendiniz gönderin."
 
@@ -3436,7 +3513,7 @@ msgstr "Rapor kopyalandı — kendiniz gönderin."
 msgid "Report copied."
 msgstr "Rapor kopyalandı."
 
-#: src/features/error-viewer-panel.ts:462
+#: src/features/error-viewer-panel.ts:460
 msgid "Report downloaded — submit it yourself."
 msgstr "Rapor indirildi — kendiniz gönderin."
 
@@ -3444,7 +3521,7 @@ msgstr "Rapor indirildi — kendiniz gönderin."
 msgid "Report preview — review before submitting"
 msgstr "R önizlemesi — göndermeden önce gözden geçirin"
 
-#: src/features/error-viewer-panel.ts:407
+#: src/features/error-viewer-panel.ts:405
 msgid "Repro bundle built — review the preview, then copy or download it."
 msgstr "Repro paketi oluşturuldu — önizlemeyi gözden geçirin, sonra kopyalayın veya indirin."
 
@@ -3452,20 +3529,20 @@ msgstr "Repro paketi oluşturuldu — önizlemeyi gözden geçirin, sonra kopyal
 msgid "Requesting microphone…"
 msgstr "Mikrofon isteniyor..."
 
-#: src/options.ts:323
+#: src/options.ts:324
 msgid "Reset"
 msgstr "Sıfırla"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:324
+#: src/options.ts:325
 msgid "Reset {0} to its default"
 msgstr "{0} varsayılan değerine sıfırla"
 
-#: src/options.ts:794
+#: src/options.ts:795
 msgid "Reset all"
 msgstr "Tümünü sıfırla"
 
-#: src/options.ts:146
+#: src/options.ts:147
 msgid "Reset undone"
 msgstr "Sıfırlama geri alındı"
 
@@ -3477,7 +3554,7 @@ msgstr "Görünümü sıfırla"
 msgid "Respect ignore rules"
 msgstr "Yok sayma kurallarına saygı duy"
 
-#: src/options.ts:136
+#: src/options.ts:137
 msgid "Restore the settings from before the reset"
 msgstr "Sıfırlamadan önceki ayarları geri yükle"
 
@@ -3495,6 +3572,7 @@ msgid "restored turn (no highlight)"
 msgstr "sıra geri yüklendi (vurgu yok)"
 
 #: src/features/read-aloud-panel.ts:342
+#: src/features/tutorial-panel.ts:294
 msgid "Resume"
 msgstr "Sürdür"
 
@@ -3510,6 +3588,10 @@ msgstr "{relPath} geri alındı"
 #: src/features/prompt-lint-card.ts:439
 msgid "Review"
 msgstr "İncele"
+
+#: src/features/tutorial-panel.ts:328
+msgid "Review a diff with /review-pr"
+msgstr "/review-pr ile diff inceleyin"
 
 #: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
@@ -3600,13 +3682,17 @@ msgstr "eri alındı — {0}"
 msgid "rows match"
 msgstr "satır eşleşiyor"
 
-#: src/options.ts:860
+#: src/options.ts:861
 msgid "Run checks"
 msgstr "Kontrolleri çalıştır"
 
-#: src/options.ts:857
+#: src/options.ts:858
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Bağlantı ve depolama kontrollerini çalıştırın — bulduğu her sorunla birlikte bir düzeltme gelir."
+
+#: src/features/tutorial-panel.ts:96
+msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
+msgstr "Kum havuzu düzenleyicisinde iki gerçek yerleşik beceri çalıştırın ve klavye haritasını öğrenin."
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -3617,6 +3703,10 @@ msgstr "Sadece bu cihazda çalışır — Vexel'in gönderdiğiniz hiçbir şey 
 #: src/features/compare-panel.ts:553
 msgid "same"
 msgstr "aynı"
+
+#: src/features/tutorial-panel.ts:374
+msgid "Sandbox composer — practice the skill here"
+msgstr "Kum havuzu düzenleyicisi — beceriyi burada pratik yapın"
 
 #: src/features/onboarding.ts:310
 msgid "Sandbox composer — try a slash skill here"
@@ -3651,7 +3741,7 @@ msgstr "Kaydetme, çalışma alanı ilkesi tarafından engellendi: {0}"
 msgid "Save snippet"
 msgstr "Kod parçacığını kaydet"
 
-#: src/options.ts:977
+#: src/options.ts:978
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Mevcut ayarları adlandırılmış bir profil olarak kaydedin, profiller arasında geçiş yapın ve birini siteye sabitleyin."
 
@@ -3664,7 +3754,7 @@ msgstr "Bu konuşmanın kod bloklarını kaydet"
 msgid "Save to file"
 msgstr "Dosyaya kaydet"
 
-#: src/options.ts:284
+#: src/options.ts:285
 msgid "Saved"
 msgstr "Kaydedildi"
 
@@ -3743,7 +3833,7 @@ msgstr "Promptları arayın"
 msgid "Search prompts…"
 msgstr "Promptları arayın…"
 
-#: src/options.ts:787
+#: src/options.ts:788
 msgid "Search settings"
 msgstr "Ayarları arayın"
 
@@ -3801,7 +3891,7 @@ msgid "Select none"
 msgstr "Hiçbirini seçme"
 
 #: src/options.ts:54
-#: src/options.ts:912
+#: src/options.ts:913
 msgid "Selector hot-patches"
 msgstr "eçici hızlı yamaları"
 
@@ -3824,15 +3914,15 @@ msgstr "Gönderim engellendi — olası gizliler: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Hatalar, güvenlik durumu durumları, yarış koşulları ve sürdürülebilirlik odaklı üst düzey kod incelemesi."
 
-#: src/options.ts:646
+#: src/options.ts:647
 msgid "Settings exported"
 msgstr "Ayarlar dışa aktarıldı"
 
-#: src/options.ts:633
+#: src/options.ts:634
 msgid "Settings imported"
 msgstr "Ayarlar içe aktarıldı"
 
-#: src/options.ts:810
+#: src/options.ts:811
 msgid "Settings reset — defaults restored"
 msgstr "Ayarlar sıfırlandı — varsayılanlar geri yüklendi"
 
@@ -3879,7 +3969,7 @@ msgstr "Taraf B yanıtı"
 msgid "Signed selector hot-patches"
 msgstr "mzalı seçici hızlı yamaları"
 
-#: src/options.ts:917
+#: src/options.ts:918
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ite kaymasına karşı imzalı, yalnızca veri içeren seçici güncellemeleri — varsayılan olarak kapalı, sabitlenmiş bir anahtarla doğrulanır; paketlenmiş seçiciler her zaman çalışır."
 
@@ -3887,15 +3977,15 @@ msgstr "ite kaymasına karşı imzalı, yalnızca veri içeren seçici güncelle
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Karmaşık fonksiyonları basitleştirin, ölü kodları kaldırın ve davranış değişikliği olmadan tip güvenliğini artırın."
 
-#: src/options.ts:994
+#: src/options.ts:995
 msgid "Site (host or *.suffix)"
 msgstr "Site (ana bilgisayar veya *.uzantı)"
 
-#: src/options.ts:929
+#: src/options.ts:930
 msgid "Site access"
 msgstr "Site erişimi"
 
-#: src/options.ts:953
+#: src/options.ts:954
 msgid "Site capability matrix"
 msgstr "Site yetenek matrisi"
 
@@ -4066,9 +4156,23 @@ msgstr "GitHub'da yıldızla"
 msgid "Start dictating"
 msgstr "Dikte etmeye başla"
 
+#: src/features/tutorial-panel.ts:294
+msgid "Start tutorial"
+msgstr "Eğitime başla"
+
 #: src/features/onboarding.ts:461
 msgid "Start using Vexel"
 msgstr "Vexel kullanmaya başla"
+
+#. placeholder {0}: machine.stepIndex + 1
+#. placeholder {1}: def.steps.length
+#: src/features/tutorial-panel.ts:350
+#~ msgid "Step {0} of {1}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:359
+msgid "Step {stepNo} of {total}"
+msgstr "Adım {stepNo}/{total}"
 
 #: src/features/onboarding.ts:436
 msgid "Step 1 of 3 · Instant Prompts"
@@ -4091,7 +4195,7 @@ msgstr "Durdur"
 msgid "Storage quota tight"
 msgstr "Depolama kotası dolmak üzere"
 
-#: src/options.ts:673
+#: src/options.ts:674
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Depolama kullanılamıyor — hiçbir şey silinmedi"
 
@@ -4205,7 +4309,7 @@ msgstr "Dal ağacı thread kütüphanesini gerektiriyor — önce ayarlardan etk
 msgid "The browser refused the request — nothing was changed."
 msgstr "Tarayıcı isteği reddetti — hiçbir şey değiştirilmedi."
 
-#: src/options.ts:869
+#: src/options.ts:870
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Yerleşik tarayıcı modelleri ve paketlenmiş yerel motor — her şey bu cihazda çalışır."
 
@@ -4233,7 +4337,7 @@ msgstr "Taslak yapı eksik — hedef, kısıtlama veya beklenen çıktı."
 msgid "The drift channel status is unavailable in this context."
 msgstr "ayma kanalının durumu bu bağlamda kullanılamıyor."
 
-#: src/features/error-viewer-panel.ts:426
+#: src/features/error-viewer-panel.ts:424
 msgid "The error log refused the clear."
 msgstr "Hata günlüğü silinmeyi reddetti."
 
@@ -4253,7 +4357,7 @@ msgstr "Aktarım eklenmeyi reddetti — Vexel sekmede etkin mi?"
 msgid "The report is over the attach cap — trim the selection."
 msgstr "Rapor eklenme sınırını aşıyor — seçimi kırpın."
 
-#: src/features/error-viewer-panel.ts:401
+#: src/features/error-viewer-panel.ts:399
 msgid "The repro bundle is too large to export."
 msgstr "Repro paketi dışa aktarmak için çok büyük."
 
@@ -4305,7 +4409,7 @@ msgstr "Bu sayfa sağlık veya tıbbi portal gibi görünüyor."
 msgid "This page looks like an email inbox."
 msgstr "Bu sayfa e-posta gelen kutusu gibi görünüyor."
 
-#: src/options.ts:837
+#: src/options.ts:838
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Bu işlem, her Vexel depolama girdisini, şifrelenmiş yanıt önbelleğini ve anahtarını, bağlı klasör kimlik bilgisini, önbelleğe alınmış dosyaları ve bu cihazdaki köprü eşleştirme anahtarını kalıcı olarak kaldırır. Ayarlar varsayılana döner. Bu işlem geri alınamaz."
 
@@ -4386,7 +4490,7 @@ msgstr "Seçili satırlarda çoklu seçmeyi değiştir"
 msgid "Token calibration (%)"
 msgstr "Token kalibrasyonu (%)"
 
-#: src/popup.ts:611
+#: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Çok fazla deneme — köprüde yeni bir kod oluştur"
 
@@ -4438,6 +4542,10 @@ msgstr "Dönüşler"
 msgid "Turns to keep rendered"
 msgstr "Render edilecek dönüş sayısı"
 
+#: src/features/tutorial-panel.ts:451
+msgid "Tutorial completed — progress saved locally"
+msgstr "Eğitim tamamlandı — ilerleme yerel olarak kaydedildi"
+
 #: src/popup.ts:247
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Google AI Modu'nda bir yerel klasör seçmek için @ yazın veya isteğe bağlı CLI köprüsünü başlatın:"
@@ -4447,12 +4555,17 @@ msgid "Type / anywhere to summon reusable skills"
 msgstr "/ yazarak yeniden kullanılabilir becerileri çağırın"
 
 #: src/features/onboarding.ts:311
+#: src/features/tutorial-panel.ts:375
 msgid "Type / here to try a skill…"
 msgstr "Beceri denemek için buraya / yazın…"
 
 #: src/features/branch-panel.ts:393
 msgid "Type an annotation first."
 msgstr "Önce bir ek açıklama yazın."
+
+#: src/features/tutorial-panel.ts:329
+msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
+msgstr "Aşağıdaki kum havuzu düzenleyicisine beceriyi yazın — çağırdığınızda adım tamamlanır."
 
 #: src/features/palette/effects.ts:281
 msgid "Unable to pack folder"
@@ -4495,7 +4608,7 @@ msgstr "Bazı dosyalar için geri alınamadı"
 msgid "Undo fix"
 msgstr "Düzeltmeyi geri al"
 
-#: src/options.ts:135
+#: src/options.ts:136
 msgid "Undo reset"
 msgstr "Sıfırlamayı geri al"
 
@@ -4607,13 +4720,18 @@ msgstr "Vexel Geliştirici Araçları yakalama"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel, eklediğiniz dosyaları okur ve kaydettiğiniz dosyaları yazar — sadece burada seçtiğiniz klasör içinde. Klasör, uzantı tarafından kendisi hatırlanır, asla web sayfası tarafından."
 
-#: src/options.ts:777
+#: src/options.ts:778
 msgid "Vexel settings"
 msgstr "Vexel ayarları"
 
-#: src/options.ts:934
+#: src/options.ts:935
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel, vermediğiniz kökenlerde bekleme halinde kalır — bir siteyi etkinleştirmek, açık bir köken başına izin istemini beraberinde getirir ve her zaman iptal edilebilir."
+
+#: src/features/tutorial-panel.ts:145
+#: src/features/tutorial-panel.ts:153
+msgid "Vexel tutorials"
+msgstr "Vexel eğitimleri"
 
 #: src/boot.ts:48
 msgid "Vexel was updated — reload the page to re-enable it."
@@ -4663,7 +4781,7 @@ msgstr "Web kesici"
 msgid "Welcome to Vexel"
 msgstr "Vexel'e hoş geldiniz"
 
-#: src/options.ts:958
+#: src/options.ts:959
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Desteklenen her sitenin ne etkinleştirdiği, kayıtlı adaptörlerden oluşturuldu."
 
@@ -4675,7 +4793,11 @@ msgstr "Palet açıkken"
 msgid "Wrap lines"
 msgstr "Satırları sar"
 
-#: src/popup.ts:613
+#: src/features/tutorial-panel.ts:345
+msgid "Write tests with /test-suite"
+msgstr "/test-suite ile test yazın"
+
+#: src/popup.ts:634
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Yanlış eşleştirme kodu — köprü penceresini kontrol et"
 
