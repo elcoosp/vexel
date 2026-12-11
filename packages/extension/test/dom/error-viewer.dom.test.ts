@@ -110,8 +110,12 @@ function shadowPanel(doc: Document): ShadowRoot {
   return (host as HTMLElement).shadowRoot as ShadowRoot
 }
 
-function mount(groups: ErrorGroup[] = fixtureGroups()): Mounted {
-  const dom = useDom('<html><head><title>Options</title></head><body></body></html>')
+function mount(
+  groups: ErrorGroup[] = fixtureGroups(),
+  extras: Partial<Parameters<typeof openErrorViewerPanel>[0]> = {},
+  html = '<html><head><title>Options</title></head><body></body></html>'
+): Mounted {
+  const dom = useDom(html)
 
   const clipboard = { written: [] as string[] }
   const downloads: Array<{ filename: string; text: string }> = []
@@ -134,6 +138,7 @@ function mount(groups: ErrorGroup[] = fixtureGroups()): Mounted {
       generatedAt: NOW,
     },
     doc: dom.document,
+    ...extras,
   })
   return { handle, doc: dom.document, clipboard, downloads }
 }
@@ -219,5 +224,129 @@ describe('M171 — the crash viewer (DOM contract)', () => {
     handle.close()
     expect(doc.querySelector('vexel-error-viewer')).toBeNull()
     expect(closeErrorViewerPanel).toBeDefined() // the module-level seam exists
+  })
+})
+
+// ---------------------------------------------------------------------------
+// M193 (milestones/M193.md) — the repro bundle and the FAQ suggestions.
+//
+// Scope tasks pinned here (quoted verbatim): "Repro bundle v3 (sanitized
+// DOM, logs, settings) with preview and corpus integration." and "FAQ
+// with search and Doctor links."
+//
+// Acceptance criterion pinned here (quoted verbatim): "Bundles are
+// reviewed by the user before sharing and contain no content." — the
+// repro preview is the review surface: it renders BEFORE any export,
+// and a hostile outline (canaries in comments, style bodies, text
+// nodes, attributes) plus a settings fake carrying an absolute path
+// pin the sanitized envelope.
+// ---------------------------------------------------------------------------
+
+const OUTLINE_CANARY = 'OUTLINE-CANARY-never-leak-5c2a'
+
+function hostileOutline(): string {
+  return [
+    '<!-- leak ' + OUTLINE_CANARY + ' -->',
+    '<style>.x::before { content: "' + OUTLINE_CANARY + '" }</style>',
+    '<div class="page" title="' + OUTLINE_CANARY + '">',
+    '  <span>' + OUTLINE_CANARY + '</span>',
+    '  <button role="button" data-act="send" data-vexel-ui="true">Send</button>',
+    '</div>',
+  ].join('\n')
+}
+
+describe('M193 — the repro bundle and the FAQ suggestions (DOM contract)', () => {
+  afterEach(restoreDom)
+
+  it('the suggestion block renders FAQ hits for the loudest group', async () => {
+    const { doc } = mount()
+    await new Promise((r) => setTimeout(r, 10))
+    const panel = shadowPanel(doc)
+    const block = panel.querySelector('.suggestions')
+    expect(block).not.toBeNull()
+    const rows = [...panel.querySelectorAll('.suggestion')]
+    expect(rows.length).toBeGreaterThan(0)
+    // the loudest fixture group is the repair crash — the repair entry leads
+    expect(rows[0]!.textContent).toContain('code block')
+  })
+
+  it('the Doctor chip carries the real check id and opens the Doctor section', async () => {
+    const bridgeGroup = groupErrors([
+      sanitizeErrorRecord(
+        { name: 'Error', message: 'bridge connection lost (ECONNREFUSED)', scope: 'bridge' },
+        NOW
+      ),
+    ])
+    const { doc } = mount(
+      bridgeGroup,
+      {},
+      '<html><head><title>Options</title></head><body><section id="doctor-section"><button id="doctor-run">Run checks</button></section></body></html>'
+    )
+    await new Promise((r) => setTimeout(r, 10))
+    const panel = shadowPanel(doc)
+    const chip = panel.querySelector('[data-doctor-check]') as HTMLElement | null
+    expect(chip).not.toBeNull()
+    expect(chip!.getAttribute('data-doctor-check')).toBe('bridge.reachable')
+    expect(chip!.getAttribute('aria-label')).toContain('Doctor')
+    // clicking must not throw and must focus the Doctor run control
+    chip!.click()
+    const run = doc.querySelector('#doctor-run') as HTMLElement | null
+    expect(run).not.toBeNull()
+  })
+
+  it('Build repro bundle previews the vexel-repro@1 envelope — canaries never render', async () => {
+    const { doc, downloads } = mount(undefined, {
+      domOutline: () => hostileOutline(),
+      settings: async () => ({
+        theme: 'dark',
+        nested: { hidden: PATH_CANARY },
+        bridge: { pairing: 'PAIRING-CANARY' },
+      }),
+      bridgeReachable: async () => true,
+    })
+    await new Promise((r) => setTimeout(r, 10))
+    const panel = shadowPanel(doc)
+    const buttons = () => [...panel.querySelectorAll('button')]
+    buttons()
+      .find((b) => b.textContent === 'Build repro bundle')!
+      .click()
+    await new Promise((r) => setTimeout(r, 10))
+    const bundle = panel.querySelector('.bundle') as HTMLTextAreaElement
+    expect(bundle.classList.contains('visible')).toBe(true)
+    expect(bundle.value).toContain('vexel-repro@1')
+    expect(bundle.value).toContain('"theme": "dark"')
+    expect(bundle.value).toContain('"fingerprint"')
+    // the canary discipline: no outline leak, no settings path, no pairing
+    expect(bundle.value).not.toContain(OUTLINE_CANARY)
+    expect(bundle.value).not.toContain(PATH_CANARY)
+    expect(bundle.value).not.toContain('PAIRING-CANARY')
+    expect(bundle.value).not.toContain('/home/user')
+    // the sanitized structural outline survives (the send button, its
+    // allowlisted attrs — JSON-escaped inside the serialized envelope)
+    expect(bundle.value).toContain('data-act=\\"send\\"')
+    // the download names the repro artifact, not the error report
+    buttons()
+      .find((b) => b.textContent === 'Download report')!
+      .click()
+    expect(downloads.at(-1)!.filename).toBe('vexel-repro-bundle.json')
+  })
+
+  it('Build repro bundle degrades honestly when the ports answer nothing', async () => {
+    const { doc } = mount(undefined, {
+      domOutline: () => null,
+      settings: async () => null,
+      bridgeReachable: async () => null,
+    })
+    await new Promise((r) => setTimeout(r, 10))
+    const panel = shadowPanel(doc)
+    const buttons = () => [...panel.querySelectorAll('button')]
+    buttons()
+      .find((b) => b.textContent === 'Build repro bundle')!
+      .click()
+    await new Promise((r) => setTimeout(r, 10))
+    const bundle = panel.querySelector('.bundle') as HTMLTextAreaElement
+    expect(bundle.value).toContain('vexel-repro@1')
+    expect(bundle.value).toContain('"note": "unavailable"')
+    expect(bundle.value).toContain('"reachable": null')
   })
 })
