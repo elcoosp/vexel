@@ -25,6 +25,42 @@ import { createServiceHost, type ServiceHostDeps } from './services/index.ts'
 import { acquireDaemonLock } from './lock.ts'
 import { companionDirs, liveCompanionEnv, type CompanionDirs } from './config.ts'
 import { sanitizeErrorText } from '@vexel/bridge/src/security.ts'
+import { createEventBroker } from './events.ts'
+import { createTrustStore, type WorkspaceTrustStore } from './trust.ts'
+import { WorkspaceWatcher } from './watch/workspace-watch.ts'
+import { WorkspaceIndexStore, type WorkspaceIndexStoreOptions } from './index/store.ts'
+
+export interface DaemonOptions extends ServiceHostDeps {
+  /** Directory bundle; defaults to the live per-OS derivation. */
+  dirs?: CompanionDirs
+  /** The host's advertised capability vocabulary (default: the M65 set). */
+  caps?: readonly string[]
+  proto?: ProtoVersion
+  /** Additional wire methods (tests inject faults through this seam). */
+  extraServices?: Record<string, CompanionService>
+  /**
+   * M70: mount the workspace watcher + event broker. When false (default)
+   * the daemon answers workspace.list/trust/policy but no
+   * `workspace.changed` events flow and `workspace.watch` answers
+   * E_INVALID.
+   */
+  watch?: boolean
+  /** M70: the trust ledger path; defaults to `<stateDir>/trust.json`. */
+  trustPath?: string
+  /** M70: an explicit trust store (tests); overrides trustPath. */
+  trustStore?: WorkspaceTrustStore
+  /** M70: the watcher debounce window (default 25 ms). */
+  debounceMs?: number
+  /**
+   * M71: mount the per-workspace index store (index.* wire methods). With
+   * `watch` enabled the watcher batches also feed the index incrementally
+   * ("Incremental updates driven by the watcher").
+   */
+  index?: boolean
+  /** M71: index construction overrides (caps — tests). */
+  indexOptions?: WorkspaceIndexStoreOptions['indexOptions']
+  log?: (line: string) => void
+}
 
 /** Wrap a net.Socket as the M65 byte transport (both daemon and client use it). */
 export function socketTransport(socket: net.Socket): CompanionTransport {
@@ -137,10 +173,72 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     await fs.rm(socketPath, { force: true }).catch(() => {})
   }
 
+  // M70: the daemon owns one event broker and (when watch is enabled) one
+  // watcher over the registered workspaces; watcher batches become
+  // `workspace.changed` events that subscribed sessions receive as `event`
+  // frames (host-session gates on the negotiated minor + capability).
+  // M71: with index enabled the same batches feed the per-workspace
+  // SQLite index incrementally — one event source, two consumers.
+  const broker = createEventBroker()
+  const indexStore =
+    opts.index === true
+      ? new WorkspaceIndexStore(
+          opts.indexOptions !== undefined ? { indexOptions: opts.indexOptions } : {}
+        )
+      : null
+  const watcher =
+    opts.watch === true
+      ? new WorkspaceWatcher({
+          ...(opts.debounceMs !== undefined ? { debounceMs: opts.debounceMs } : {}),
+          onBatch: (batch) => {
+            broker.emit('workspace.changed', batch)
+            if (indexStore !== null) {
+              const ws = opts.workspaces.find((w) => w.id === batch.wsId)
+              if (ws) {
+                for (const relPath of batch.paths) indexStore.applyChange(ws, relPath)
+              }
+            }
+          },
+        })
+      : null
+  const watcherHost = watcher
+    ? {
+        start: (record: Parameters<WorkspaceWatcher['watch']>[0]): Promise<void> =>
+          watcher.watch(record),
+        stop: (id: string): boolean => watcher.unwatch(id),
+        watching: (): string[] => watcher.watching(),
+      }
+    : undefined
+
+  // M71: the index feed depends on the watcher running — when the daemon
+  // mounts both, every registered workspace is watched from startup (the
+  // workspace.watch method stays available for sessions that want to
+  // ensure a watch before subscribing to the events).
+  if (watcher !== null && indexStore !== null) {
+    for (const ws of opts.workspaces) void watcher.watch(ws)
+  }
+
   const serviceHost = createServiceHost({
     workspaces: opts.workspaces,
     ...(opts.skillsDir !== undefined ? { skillsDir: opts.skillsDir } : {}),
     ...(opts.secrets !== undefined ? { secrets: opts.secrets } : {}),
+    ...(opts.trustStore !== undefined
+      ? { trust: opts.trustStore }
+      : { trust: createTrustStore(opts.trustPath ?? path.join(dirs.stateDir, 'trust.json')) }),
+    ...(watcherHost !== undefined ? { watcher: watcherHost } : {}),
+    ...(indexStore !== undefined && indexStore !== null
+      ? {
+          indexes: {
+            open: (ws: Parameters<WorkspaceIndexStore['open']>[0]) =>
+              Promise.resolve(indexStore.open(ws)),
+            applyChange: (wsId: string, relPath: string) => {
+              const ws = opts.workspaces.find((w) => w.id === wsId)
+              if (ws) indexStore.applyChange(ws, relPath)
+              return Promise.resolve()
+            },
+          },
+        }
+      : {}),
   })
 
   const connections = new Set<net.Socket>()
@@ -149,11 +247,12 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     socket.on('close', () => connections.delete(socket))
     void serveCompanionSession(socketTransport(socket), {
       ...(opts.proto !== undefined ? { proto: opts.proto } : {}),
-      caps: opts.caps ?? ['fs.read', 'fs.write', 'exec', 'git', 'index', 'mcp'],
+      caps: opts.caps ?? ['fs.read', 'fs.write', 'exec', 'git', 'index', 'workspace', 'mcp'],
       capabilityFor: (method) => serviceHost.capabilityFor(method),
       services: opts.extraServices
         ? { ...serviceHost.services, ...opts.extraServices }
         : serviceHost.services,
+      events: broker,
       sanitizeRoots: [...opts.workspaces.map((ws) => ws.path), os.homedir(), os.tmpdir()],
       log: opts.log,
     }).catch(() => {
@@ -175,6 +274,8 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     crashLogPath,
     async stop(): Promise<void> {
       activeCrashLogs.delete(crashLogPath)
+      if (watcher !== null) await watcher.close()
+      if (indexStore !== null) indexStore.close()
       await new Promise<void>((resolve) => {
         server.close(() => resolve())
         // net.Server (unlike http.Server) has no closeAllConnections —
