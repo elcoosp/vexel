@@ -24,7 +24,7 @@ const MENU_ITEM_CSS = `
   font-weight: 500;
   color: var(--vx-on-surface, #1f1f1f);
   cursor: pointer;
-  min-height: 32px;
+  min-height: max(32px, var(--vx-touch-min, 0px));
   overflow: hidden;
 }
 .wrap:hover { background: var(--vx-surface-hover, #f1f3f4); }
