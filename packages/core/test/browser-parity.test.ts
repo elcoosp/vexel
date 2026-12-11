@@ -25,6 +25,13 @@
  * carry a non-empty `gap` (what degrades) and `seam` (the codebase module
  * that owns the degradation). The builder refuses undocumented rows —
  * "documented gaps only" is enforced by code, not by review.
+ *
+ * M152 adds the fourth store target: Safari. milestones/M152.md scope
+ * pinned here (quoted verbatim): "Convert and adapt manifest/APIs" +
+ * "Document unsupported features"; acceptance criterion pinned here:
+ * "Documented limitations." The Safari facts are MDN-pinned (see the
+ * M152 describe below) and the Xcode wrapper/TestFlight/App Store steps
+ * stay maintainer actions per ADR 0064.
  */
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
@@ -35,6 +42,7 @@ import {
   FIREFOX_GECKO_ID,
   FIREFOX_STRICT_MIN_VERSION,
   PARITY_FEATURES,
+  SAFARI_STRICT_MIN_VERSION,
   buildParityMatrix,
   deriveBrowserManifest,
   renderParityMatrix,
@@ -55,10 +63,12 @@ const BASE_MANIFEST: BrowserManifest = {
 
 describe('M151 — deriveBrowserManifest (one source, per browser)', () => {
   it('refuses an unknown target (fail-closed vocabulary)', () => {
-    // The vocabulary is exactly the three store targets the repo ships.
-    const result = deriveBrowserManifest(BASE_MANIFEST, 'safari' as never)
+    // The vocabulary is exactly the four store targets the repo ships;
+    // 'safari' joined it at M152, so the unknown-target demo uses an
+    // unshipped name.
+    const result = deriveBrowserManifest(BASE_MANIFEST, 'opera' as never)
     expect(result.ok).toBe(false)
-    if (!result.ok) expect(result.reason).toContain('safari')
+    if (!result.ok) expect(result.reason).toContain('opera')
   })
 
   it('derives Chrome and Edge verbatim — no gecko block, no mutation of the base', () => {
@@ -112,8 +122,8 @@ describe('M151 — deriveBrowserManifest (one source, per browser)', () => {
     expect(result.manifest.background).toBeUndefined()
   })
 
-  it('exposes exactly the three store targets', () => {
-    expect([...BROWSER_TARGETS]).toEqual(['chrome', 'edge', 'firefox'])
+  it('exposes exactly the four store targets (M152 added safari)', () => {
+    expect([...BROWSER_TARGETS]).toEqual(['chrome', 'edge', 'firefox', 'safari'])
   })
 })
 
@@ -165,7 +175,7 @@ describe('M151 — parity matrix (documented gaps only)', () => {
   it('renders the markdown matrix with the gap column populated for degraded rows', () => {
     const rows = buildParityMatrix(PARITY_FEATURES)
     const md = renderParityMatrix(rows)
-    expect(md).toContain('| Feature | Chrome | Edge | Firefox | Documented gap |')
+    expect(md).toContain('| Feature | Chrome | Edge | Firefox | Safari | Documented gap |')
     for (const row of rows) {
       expect(md).toContain(row.label)
       const degraded = (['chrome', 'edge', 'firefox'] as const).some(
@@ -188,6 +198,10 @@ describe('M151 — parity matrix (documented gaps only)', () => {
     // The doc also states the derived-manifest facts the engine owns.
     expect(docs).toContain(FIREFOX_GECKO_ID)
     expect(docs).toContain(FIREFOX_STRICT_MIN_VERSION)
+    // M152: the Safari floor and the app-extension-messaging fact the
+    // native-messaging row documents.
+    expect(docs).toContain(SAFARI_STRICT_MIN_VERSION)
+    expect(docs).toContain('SafariWebExtensionHandler')
   })
 })
 
@@ -220,3 +234,119 @@ describe('M151 — summarizeProbes (the doctor platform.compat input)', () => {
     )
   })
 })
+
+describe('M152 — the safari target (manifest conversion + documented limitations)', () => {
+  // ROADMAP.md §14 pins the milestone: "[M152] Safari Web Extension port —
+  // SITE, L, Depends on M151." The code-facing scope (milestones/M152.md,
+  // quoted verbatim): "Convert and adapt manifest/APIs" and "Document
+  // unsupported features"; the acceptance criterion this file pins:
+  // "Documented limitations." The Xcode wrapper, the TestFlight beta and
+  // the App Store listing are maintainer actions (ADR 0064), exactly like
+  // the AMO submission M151 kept maintainer-facing.
+  //
+  // Every Safari fact below is MDN-pinned (mdn/browser-compat-data,
+  // Safari column):
+  //   - background.service_worker: 15.4 ("Manifest V2 or later") — Safari
+  //     consumes the base's service_worker verbatim; no event-page swap.
+  //   - background.type: 16.4 → the strict_min_version floor of the base
+  //     manifest, which ships `type: 'module'`.
+  //   - browser_specific_settings.safari: 14 — supports strict_min_version
+  //     and strict_max_version ONLY (no id, no data_collection_permissions).
+  //   - showDirectoryPicker/showSaveFilePicker: false → file-system-access
+  //     unavailable.
+  //   - SpeechRecognition: webkit-prefixed 14.1 → native (the probe checks
+  //     webkitSpeechRecognition).
+  //   - chrome.offscreen: Chromium-only, absent from the MDN-tracked
+  //     cross-browser surface → offscreen-documents unavailable.
+  //   - optional_host_permissions: 15.5; permissions.request prompts via
+  //     the toolbar access popover / App settings → partial.
+  //   - runtime.connectNative/sendNativeMessage: 14, but they route to the
+  //     containing app's SafariWebExtensionHandler (app-extension
+  //     messaging, Apple's documented alternative to a registered native
+  //     host) → native-messaging partial.
+  //   - scripting.registerContentScripts: 16.4; web_accessible_resources:
+  //     14; VisualViewport: 13 → native.
+
+  it('derives Safari with the safari settings block and a verbatim background', () => {
+    const result = deriveBrowserManifest(BASE_MANIFEST, 'safari')
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    // The safari sub-key carries ONLY the version bounds (MDN) — no id,
+    // no data_collection_permissions, nothing invented.
+    expect(result.manifest.browser_specific_settings?.safari).toEqual({
+      strict_min_version: SAFARI_STRICT_MIN_VERSION,
+    })
+    // MDN: Safari supports background.service_worker from 15.4 — the base
+    // service worker passes through untouched (no Firefox-style swap).
+    expect(result.manifest.background).toEqual(BASE_MANIFEST.background)
+    // Everything else is byte-identical to the base (the one-source rule).
+    expect(result.manifest.name).toBe(BASE_MANIFEST.name)
+    expect(result.manifest.version).toBe(BASE_MANIFEST.version)
+    expect(result.manifest.optional_host_permissions).toEqual(
+      BASE_MANIFEST.optional_host_permissions
+    )
+    expect(result.changed).toEqual(['browser_specific_settings.safari'])
+  })
+
+  it('never mutates the base when deriving the Safari package', () => {
+    const base: BrowserManifest = JSON.parse(JSON.stringify(BASE_MANIFEST)) as BrowserManifest
+    const result = deriveBrowserManifest(base, 'safari')
+    expect(result.ok).toBe(true)
+    expect(base.browser_specific_settings).toBeUndefined()
+    expect(base.background?.service_worker).toBe('background.js')
+  })
+
+  it('pins the Safari floor to the strictest key the base manifest uses', () => {
+    // The base manifest ships background.type 'module' — MDN puts Safari
+    // support for that key at 16.4, above service_worker (15.4), MV3
+    // (15.4) and optional_host_permissions (15.5).
+    expect(SAFARI_STRICT_MIN_VERSION).toBe('16.4')
+  })
+
+  it('keeps the Safari base untouched when the background key is absent', () => {
+    const base: BrowserManifest = { ...BASE_MANIFEST, background: undefined }
+    const result = deriveBrowserManifest(base, 'safari')
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.manifest.background).toBeUndefined()
+    expect(result.changed).toEqual(['browser_specific_settings.safari'])
+  })
+
+  it('carries the Safari verdicts the compat data documents', () => {
+    const byId = new Map(PARITY_FEATURES.map((f) => [f.id, f]))
+    const degradedOrMissing: ReadonlyArray<[ParityFeatureLike, 'partial' | 'unavailable']> = [
+      ['file-system-access', 'unavailable'],
+      ['offscreen-documents', 'unavailable'],
+      ['optional-host-permissions', 'partial'],
+      ['native-messaging', 'partial'],
+    ]
+    for (const [id, verdict] of degradedOrMissing) {
+      expect(byId.get(id)?.status.safari, id).toBe(verdict)
+    }
+    for (const id of [
+      'background.service-worker',
+      'speech-recognition',
+      'scripting.register-content-scripts',
+      'web-accessible-resources',
+      'visual-viewport',
+    ] as const) {
+      expect(byId.get(id)?.status.safari, id).toBe('native')
+    }
+  })
+
+  it('renders the Safari column into the matrix header', () => {
+    const md = renderParityMatrix(buildParityMatrix(PARITY_FEATURES))
+    expect(md.split('\n')[0]).toBe(
+      '| Feature | Chrome | Edge | Firefox | Safari | Documented gap |'
+    )
+  })
+
+  it('still refuses unshipped targets after the vocabulary grew', () => {
+    for (const unknown of ['opera', 'brave', 'arc', 'vivaldi', 'safariweb'] as const) {
+      const result = deriveBrowserManifest(BASE_MANIFEST, unknown as never)
+      expect(result.ok, unknown).toBe(false)
+    }
+  })
+})
+
+type ParityFeatureLike = (typeof PARITY_FEATURES)[number]['id']
