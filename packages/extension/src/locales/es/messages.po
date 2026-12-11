@@ -82,7 +82,7 @@ msgid "{0} files"
 msgstr "{0} archivos"
 
 #. placeholder {0}: String(groups.length)
-#: src/features/error-viewer-panel.ts:260
+#: src/features/error-viewer-panel.ts:296
 msgid "{0} groups — expand a row for the sanitized sample."
 msgstr "{0} grupos: expande una fila para la muestra saneada."
 
@@ -340,11 +340,11 @@ msgid "Accept"
 msgstr "Aceptar"
 
 #. placeholder {0}: String(d.activeRevision)
-#: src/adapters/drift-surface.ts:43
+#: src/adapters/drift-surface.ts:44
 msgid "active patch revision {0}"
 msgstr "evisión del parche activo {0}"
 
-#: src/options.ts:980
+#: src/options.ts:982
 msgid "Active profile"
 msgstr "Perfil activo"
 
@@ -778,9 +778,13 @@ msgstr "Presupuesto"
 msgid "Budget warn threshold (%)"
 msgstr "Umbral de aviso del presupuesto (%)"
 
-#: src/features/error-viewer-panel.ts:173
+#: src/features/error-viewer-panel.ts:203
 msgid "Build report"
 msgstr "Generar informe"
+
+#: src/features/error-viewer-panel.ts:206
+msgid "Build repro bundle"
+msgstr "Crear paquete de repro"
 
 #: src/features/onboarding.ts:450
 msgid "Built for effortless keyboard flow"
@@ -806,7 +810,7 @@ msgstr "Incluido en la extensión — sin descarga."
 msgid "Bundled local engine"
 msgstr "Motor local incluido"
 
-#: src/adapters/drift-surface.ts:44
+#: src/adapters/drift-surface.ts:45
 msgid "bundled selectors (no patch applied)"
 msgstr "electores integrados (sin parche aplicado)"
 
@@ -869,11 +873,11 @@ msgstr "Cambiar"
 msgid "changed"
 msgstr "modificado"
 
-#: src/adapters/drift-surface.ts:40
+#: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "anal {state} (opcional)"
 
-#: src/adapters/drift-surface.ts:57
+#: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
 msgid "Check for updates"
 msgstr "Buscar actualizaciones"
@@ -934,8 +938,8 @@ msgstr "Borrar hilos guardados"
 msgid "Clear everything"
 msgstr "Borrar todo"
 
-#: src/features/error-viewer-panel.ts:183
-#: src/features/error-viewer-panel.ts:288
+#: src/features/error-viewer-panel.ts:216
+#: src/features/error-viewer-panel.ts:420
 msgid "Clear log"
 msgstr "Vaciar registro"
 
@@ -1010,7 +1014,7 @@ msgstr "Portapapeles no disponible: copie desde la tarjeta."
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "Portapapeles no disponible: copia desde el editor."
 
-#: src/features/error-viewer-panel.ts:322
+#: src/features/error-viewer-panel.ts:455
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Portapapeles no disponible: copia desde la vista previa."
 
@@ -1097,7 +1101,7 @@ msgstr "Cerrar panel de fuentes"
 msgid "Close text recognition"
 msgstr "Cerrar el reconocimiento de texto"
 
-#: src/features/error-viewer-panel.ts:150
+#: src/features/error-viewer-panel.ts:180
 msgid "Close the error log"
 msgstr "Cerrar el registro de errores"
 
@@ -1454,7 +1458,7 @@ msgstr "Copiar ruta"
 msgid "Copy prompt"
 msgstr "Copiar prompt"
 
-#: src/features/error-viewer-panel.ts:176
+#: src/features/error-viewer-panel.ts:209
 msgid "Copy report"
 msgstr "Copiar informe"
 
@@ -1473,7 +1477,7 @@ msgstr "Copiar con ruta"
 msgid "Could not load skill content"
 msgstr "No se pudo cargar el contenido del skill"
 
-#: src/options.ts:986
+#: src/options.ts:988
 msgid "Create from current settings"
 msgstr "Crear desde los ajustes actuales"
 
@@ -1500,7 +1504,7 @@ msgstr "Voz predeterminada"
 msgid "Delete"
 msgstr "Eliminar"
 
-#: src/options.ts:989
+#: src/options.ts:991
 msgid "Delete active profile"
 msgstr "Eliminar el perfil activo"
 
@@ -1600,6 +1604,7 @@ msgstr "Dimensión {0} · características hash de palabras y caracteres"
 msgid "Dismiss"
 msgstr "Descartar"
 
+#: src/features/error-viewer-panel.ts:350
 #: src/options.ts:852
 msgid "Doctor"
 msgstr "Doctor"
@@ -1619,7 +1624,7 @@ msgstr "Descargar paquete de depuración de reparación (metadatos + código)"
 #~ msgid "Download repair debug bundle (metadata + pre/post HTML)"
 #~ msgstr "Descargar paquete de depuración (metadatos + HTML antes/después)"
 
-#: src/features/error-viewer-panel.ts:179
+#: src/features/error-viewer-panel.ts:212
 msgid "Download report"
 msgstr "Descargar informe"
 
@@ -1710,12 +1715,12 @@ msgstr "Activado — recarga el sitio una vez para iniciar Vexel allí."
 msgid "Engine"
 msgstr "Motor"
 
-#: src/features/error-viewer-panel.ts:141
-#: src/features/error-viewer-panel.ts:146
+#: src/features/error-viewer-panel.ts:171
+#: src/features/error-viewer-panel.ts:176
 msgid "Error log"
 msgstr "Registro de errores"
 
-#: src/features/error-viewer-panel.ts:292
+#: src/features/error-viewer-panel.ts:424
 msgid "Error log cleared."
 msgstr "Registro de errores vaciado."
 
@@ -1723,7 +1728,7 @@ msgstr "Registro de errores vaciado."
 msgid "Errors and warnings"
 msgstr "Errores y advertencias"
 
-#: src/features/error-viewer-panel.ts:156
+#: src/features/error-viewer-panel.ts:186
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Errores capturados en este dispositivo: saneados (rutas eliminadas, campos de contenido omitidos), agrupados por firma. Nada sale de este dispositivo a menos que exportes y envíes un informe tú mismo."
 
@@ -2280,7 +2285,7 @@ msgid "Large paste threshold"
 msgstr "Umbral de pegado grande"
 
 #. placeholder {0}: verdict.reason
-#: src/adapters/drift-surface.ts:47
+#: src/adapters/drift-surface.ts:49
 msgid "last check: {0}"
 msgstr "ltima comprobación: {0}"
 
@@ -2289,7 +2294,7 @@ msgid "Last prompt"
 msgstr "Último prompt"
 
 #. placeholder {0}: verdict.reason
-#: src/adapters/drift-surface.ts:47
+#: src/adapters/drift-surface.ts:49
 msgid "last verdict: {0}"
 msgstr "ltimo veredicto: {0}"
 
@@ -2507,7 +2512,7 @@ msgstr "nueva carpeta"
 msgid "New folder on save"
 msgstr "Nueva carpeta al guardar"
 
-#: src/options.ts:983
+#: src/options.ts:985
 msgid "New profile name"
 msgstr "Nombre del nuevo perfil"
 
@@ -2525,7 +2530,7 @@ msgid "Next block"
 msgstr "Bloque siguiente"
 
 #. placeholder {0}: delayLabel(d.nextCheckInMs)
-#: src/adapters/drift-surface.ts:49
+#: src/adapters/drift-surface.ts:52
 msgid "next check: {0}"
 msgstr "róxima comprobación: {0}"
 
@@ -2582,7 +2587,7 @@ msgstr "Aún no hay turnos — el medidor se llena a medida que crece el hilo."
 msgid "No engine available yet"
 msgstr "Aún no hay motor disponible"
 
-#: src/features/error-viewer-panel.ts:202
+#: src/features/error-viewer-panel.ts:237
 msgid "No errors captured."
 msgstr "No se capturaron errores."
 
@@ -2782,12 +2787,12 @@ msgstr "Notificaciones"
 #~ msgid "npx error"
 #~ msgstr "error de npx"
 
-#: src/adapters/drift-surface.ts:39
+#: src/adapters/drift-surface.ts:40
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "apagado"
 
-#: src/adapters/drift-surface.ts:39
+#: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "ctivado"
 
@@ -2854,6 +2859,10 @@ msgstr "Abre el gestor de adjuntos para quitar los adjuntos grandes."
 #: src/features/onboarding.ts:451
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
 msgstr "Abre la guía de atajos una vez para completar el paso — cada acción se aparta hasta que la necesitas."
+
+#: src/features/error-viewer-panel.ts:349
+msgid "Open the Doctor page"
+msgstr "Abrir la página Doctor"
 
 #: src/options.ts:902
 msgid "Open the error log"
@@ -3062,7 +3071,7 @@ msgstr "Elegir carpeta"
 msgid "Pin"
 msgstr "Fijar"
 
-#: src/options.ts:996
+#: src/options.ts:998
 msgid "Pin override"
 msgstr "Fijar override"
 
@@ -3138,7 +3147,7 @@ msgstr "Prompt anterior"
 msgid "Privacy"
 msgstr "Privacidad"
 
-#: src/options.ts:995
+#: src/options.ts:997
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Perfil"
@@ -3155,7 +3164,7 @@ msgstr "Perfil creado a partir de los ajustes actuales"
 msgid "Profile deleted"
 msgstr "Perfil eliminado"
 
-#: src/options.ts:970
+#: src/options.ts:972
 msgid "Profiles & per-site settings"
 msgstr "Perfiles y ajustes por sitio"
 
@@ -3343,7 +3352,7 @@ msgstr "listo"
 msgid "Ready — {0} blocks"
 msgstr "Listo — {0} bloques"
 
-#: src/features/error-viewer-panel.ts:284
+#: src/features/error-viewer-panel.ts:416
 msgid "Really clear?"
 msgstr "¿Vaciar de verdad?"
 
@@ -3419,7 +3428,7 @@ msgstr "Referencia \"{0}\" añadida"
 #~ msgstr "Referencia \\\"{relPath}\\\" añadida"
 
 #: src/features/branch-panel.ts:157
-#: src/features/error-viewer-panel.ts:170
+#: src/features/error-viewer-panel.ts:200
 msgid "Refresh"
 msgstr "Actualizar"
 
@@ -3431,9 +3440,9 @@ msgstr "Rechazar"
 msgid "Reject & remove"
 msgstr "Rechazar y eliminar"
 
-#. placeholder {0}: res.reason
-#. placeholder {1}: res.detail
-#: src/adapters/drift-surface.ts:62
+#. placeholder {0}: res.value.reason
+#. placeholder {1}: res.value.detail
+#: src/adapters/drift-surface.ts:68
 msgid "Rejected: {0} — {1}"
 msgstr "echazado: {0} — {1}"
 
@@ -3524,7 +3533,7 @@ msgstr "Informe adjunto al compositor."
 msgid "Report attached with redactions."
 msgstr "Informe adjunto con censuras."
 
-#: src/features/error-viewer-panel.ts:321
+#: src/features/error-viewer-panel.ts:454
 msgid "Report copied — submit it yourself."
 msgstr "Informe copiado: lo envías tú."
 
@@ -3532,13 +3541,17 @@ msgstr "Informe copiado: lo envías tú."
 msgid "Report copied."
 msgstr "Informe copiado."
 
-#: src/features/error-viewer-panel.ts:326
+#: src/features/error-viewer-panel.ts:462
 msgid "Report downloaded — submit it yourself."
 msgstr "Informe descargado: lo envías tú."
 
-#: src/features/error-viewer-panel.ts:163
+#: src/features/error-viewer-panel.ts:193
 msgid "Report preview — review before submitting"
 msgstr "Vista previa del informe: revisa antes de enviar"
+
+#: src/features/error-viewer-panel.ts:407
+msgid "Repro bundle built — review the preview, then copy or download it."
+msgstr "Paquete de repro creado — revisa la vista previa y luego cópialo o descárgalo."
 
 #: src/features/voice-dictation-panel.ts:355
 msgid "Requesting microphone…"
@@ -3616,7 +3629,7 @@ msgstr "La revisión falló"
 msgid "Review skill \"{0}\""
 msgstr "Revisar el skill \"{0}\""
 
-#: src/features/error-viewer-panel.ts:275
+#: src/features/error-viewer-panel.ts:312
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "Revisa el informe, luego cópialo o descárgalo: lo envías tú."
 
@@ -3674,17 +3687,17 @@ msgstr "Reescritura rechazada"
 msgid "Rewrite rejected — your draft is unchanged."
 msgstr "Reescritura rechazada: tu borrador no ha cambiado."
 
-#: src/adapters/drift-surface.ts:71
+#: src/adapters/drift-surface.ts:79
 msgid "Roll back"
 msgstr "evertir"
 
-#. placeholder {0}: res.detail
-#: src/adapters/drift-surface.ts:76
+#. placeholder {0}: res.value.detail
+#: src/adapters/drift-surface.ts:89
 msgid "Rollback refused: {0}"
 msgstr "eversión rechazada: {0}"
 
-#. placeholder {0}: res.detail
-#: src/adapters/drift-surface.ts:76
+#. placeholder {0}: res.value.detail
+#: src/adapters/drift-surface.ts:88
 msgid "Rolled back — {0}"
 msgstr "evertido — {0}"
 
@@ -3743,7 +3756,7 @@ msgstr "Guardado denegado por la política del workspace: {0}"
 msgid "Save snippet"
 msgstr "Guardar snippet"
 
-#: src/options.ts:975
+#: src/options.ts:977
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Guarda los ajustes actuales como un perfil con nombre, cambia de perfil y fija uno a un sitio."
 
@@ -3899,7 +3912,7 @@ msgid "Select none"
 msgstr "No seleccionar nada"
 
 #: src/options.ts:54
-#: src/options.ts:910
+#: src/options.ts:912
 msgid "Selector hot-patches"
 msgstr "arches rápidos de selectores"
 
@@ -3977,7 +3990,7 @@ msgstr "Respuesta del lado B"
 msgid "Signed selector hot-patches"
 msgstr "arches rápidos de selectores firmados"
 
-#: src/options.ts:915
+#: src/options.ts:917
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ctualizaciones firmadas y solo de datos para los selectores ante cambios del sitio — desactivadas por defecto, verificadas con una clave fija; los selectores integrados siempre funcionan."
 
@@ -3985,15 +3998,15 @@ msgstr "ctualizaciones firmadas y solo de datos para los selectores ante cambios
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Simplificar funciones complejas, eliminar código muerto y mejorar la seguridad de tipos sin cambiar el comportamiento."
 
-#: src/options.ts:992
+#: src/options.ts:994
 msgid "Site (host or *.suffix)"
 msgstr "Sitio (host o *.sufijo)"
 
-#: src/options.ts:927
+#: src/options.ts:929
 msgid "Site access"
 msgstr "Acceso a sitios"
 
-#: src/options.ts:951
+#: src/options.ts:953
 msgid "Site capability matrix"
 msgstr "Matriz de capacidades por sitio"
 
@@ -4216,6 +4229,14 @@ msgstr "{0} MB de {1} MB de almacenamiento usados"
 msgid "Stored sealed on this device only."
 msgstr "Almacenado cifrado solo en este dispositivo."
 
+#: src/features/error-viewer-panel.ts:335
+msgid "Suggested fixes"
+msgstr "Correcciones sugeridas"
+
+#: src/features/error-viewer-panel.ts:319
+msgid "Suggested fixes from the local FAQ"
+msgstr "Correcciones sugeridas de las FAQ locales"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "Diff de la reescritura sugerida"
@@ -4308,7 +4329,7 @@ msgstr "El navegador rechazó la solicitud — no se cambió nada."
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Los modelos integrados del navegador y el motor local incluido — todo se ejecuta en este dispositivo."
 
-#: src/adapters/drift-surface.ts:65
+#: src/adapters/drift-surface.ts:72
 msgid "The channel check failed — bundled selectors stay active."
 msgstr "a comprobación del canal falló — los selectores integrados siguen activos."
 
@@ -4328,19 +4349,19 @@ msgstr "El borrador no tiene una petición explícita: indique qué quiere que s
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "Al borrador le falta estructura: objetivo, restricciones o salida esperada."
 
-#: src/adapters/drift-surface.ts:52
+#: src/adapters/drift-surface.ts:55
 msgid "The drift channel status is unavailable in this context."
 msgstr "l estado del canal de parches no está disponible en este contexto."
 
-#: src/features/error-viewer-panel.ts:294
+#: src/features/error-viewer-panel.ts:426
 msgid "The error log refused the clear."
 msgstr "El registro de errores rechazó el vaciado."
 
-#: src/features/error-viewer-panel.ts:263
+#: src/features/error-viewer-panel.ts:299
 msgid "The error log refused the read — is the extension context valid?"
 msgstr "El registro de errores rechazó la lectura: ¿es válido el contexto de la extensión?"
 
-#: src/features/error-viewer-panel.ts:259
+#: src/features/error-viewer-panel.ts:295
 msgid "The log is empty."
 msgstr "El registro está vacío."
 
@@ -4352,7 +4373,11 @@ msgstr "El relé rechazó el adjuntado: ¿está Vexel activado en la pestaña?"
 msgid "The report is over the attach cap — trim the selection."
 msgstr "El informe supera el límite de adjuntado: recorta la selección."
 
-#: src/adapters/drift-surface.ts:78
+#: src/features/error-viewer-panel.ts:401
+msgid "The repro bundle is too large to export."
+msgstr "El paquete de repro es demasiado grande para exportarlo."
+
+#: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "a reversión falló — el parche aplicado sigue registrado."
 
@@ -4642,8 +4667,8 @@ msgstr "Conversación sin título"
 msgid "up to date"
 msgstr "al día"
 
-#. placeholder {0}: res.reason
-#: src/adapters/drift-surface.ts:62
+#. placeholder {0}: res.value.reason
+#: src/adapters/drift-surface.ts:67
 msgid "Update applied: {0}"
 msgstr "ctualización aplicada: {0}"
 
@@ -4715,7 +4740,7 @@ msgstr "Vexel lee los archivos que adjuntas y escribe los archivos que guardas �
 msgid "Vexel settings"
 msgstr "Ajustes de Vexel"
 
-#: src/options.ts:932
+#: src/options.ts:934
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel permanece inactivo en los orígenes que no hayas autorizado — activar un sitio muestra una solicitud de permiso explícita por origen y puede revocarse en cualquier momento."
 
@@ -4770,7 +4795,7 @@ msgstr "Recortador web"
 msgid "Welcome to Vexel"
 msgstr "Bienvenido a Vexel"
 
-#: src/options.ts:956
+#: src/options.ts:958
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Lo que activa cada sitio compatible, generado a partir de los adaptadores registrados."
 
