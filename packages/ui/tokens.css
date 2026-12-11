@@ -94,6 +94,22 @@
   --vx-motion-shake-ease: cubic-bezier(0, 0, 0.58, 1);
 }
 
+/* M154 (milestones/M154.md): layout + touch tokens. The interactive
+ * primitives raise their hit areas with max(<design>, var(--vx-touch-min)) —
+ * desktop keeps the designed size (0px default), the touch density the
+ * viewport engine publishes on [data-vexel-density=touch] enforces the
+ * 44 px floor ("Touch targets ≥ 44 px"). Tier breakpoints mirror
+ * src/responsive.ts (compact ≤ 600px, regular ≤ 1024px, wide above). */
+:root {
+  --vx-touch-min: 0px;
+  --vx-touch-target-min: 44px;
+  --vx-viewport-compact-max: 600px;
+  --vx-viewport-regular-max: 1024px;
+}
+[data-vexel-density='touch'] {
+  --vx-touch-min: 44px;
+}
+
 /* M29: forced-colors users get the user agent palette, not ours. */
 @media (forced-colors: active) {
   :root,
