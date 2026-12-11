@@ -29,6 +29,7 @@ import process from 'node:process'
 const DIST = path.resolve('packages/extension/dist')
 const README = path.resolve('README.md')
 const DOC = path.resolve('docs/bundle-budgets.md')
+const DOC_JSON = path.resolve('docs/bundle-budgets.json')
 
 const LOADER_MAX = 3 * 1024 // M11: "loader ≤ 3 kB"
 const INITIAL_MAX = 60 * 1024 // M11: "Initial ≤ 60 kB gz"
