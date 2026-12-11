@@ -28,6 +28,18 @@
 
 export type DoctorStatus = 'ok' | 'warn' | 'fail'
 
+/**
+ * M67 (milestones/M67.md): the native-messaging registration probe. The
+ * surface binds it to a `chrome.runtime.connectNative('vexel_companion')`
+ * attempt; the engine stays pure over the injected answer.
+ */
+export interface CompanionRegistrationProbe {
+  /** False when the host cannot probe (no connectNative) — no finding. */
+  probed: boolean
+  registered: boolean
+  healthy: boolean
+}
+
 export type DoctorFix =
   | 'none'
   | 'start-bridge'
@@ -38,6 +50,7 @@ export type DoctorFix =
   | 'reconnect-folder'
   | 'forget-data'
   | 'update-browser'
+  | 'install-companion'
   | 'reload'
 
 export interface DoctorFinding {
@@ -90,6 +103,13 @@ export interface DoctorPorts {
    * exactly, and the platform.compat finding is simply not emitted.
    */
   platformSupport?(): PlatformSupport | null
+  /**
+   * M67: the native-messaging registration probe — an injected
+   * `chrome.runtime.connectNative('vexel_companion')` attempt. Optional:
+   * hosts without the probe keep the M38 checks exactly, like the M151
+   * platform port.
+   */
+  companionRegistration?(): Promise<CompanionRegistrationProbe | null>
 }
 
 /**
@@ -285,6 +305,37 @@ export async function runDoctorChecks(ports: DoctorPorts): Promise<DoctorFinding
           limited.join(', ') +
           ' (what degrades and which seam owns it — docs/parity.md)',
         fix: 'none',
+      })
+    }
+  }
+
+  // 12 — companion registration (M67): "detect missing or wrong
+  // registration and show the fix." Optional port, same discipline as the
+  // M151 check; the mapping stays pure over the injected probe answer.
+  const registration =
+    (ports.companionRegistration ? await ports.companionRegistration() : null) ?? null
+  if (registration && registration.probed) {
+    if (registration.registered && registration.healthy) {
+      findings.push({
+        id: 'companion.registration',
+        status: 'ok',
+        reason: 'the native host manifest is registered and the companion answers',
+        fix: 'none',
+      })
+    } else if (registration.registered) {
+      findings.push({
+        id: 'companion.registration',
+        status: 'warn',
+        reason:
+          'the registration points at a missing or broken companion binary — run `vexel-companion repair`',
+        fix: 'install-companion',
+      })
+    } else {
+      findings.push({
+        id: 'companion.registration',
+        status: 'warn',
+        reason: 'no native host registration found — run `vexel-companion install`',
+        fix: 'install-companion',
       })
     }
   }
