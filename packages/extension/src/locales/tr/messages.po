@@ -82,7 +82,7 @@ msgid "{0} files"
 msgstr "{0} dosya"
 
 #. placeholder {0}: String(groups.length)
-#: src/features/error-viewer-panel.ts:260
+#: src/features/error-viewer-panel.ts:296
 msgid "{0} groups — expand a row for the sanitized sample."
 msgstr "{0} grup — satırı genişletilmiş temiz örnek için."
 
@@ -307,11 +307,11 @@ msgid "Accept"
 msgstr "Kabul et"
 
 #. placeholder {0}: String(d.activeRevision)
-#: src/adapters/drift-surface.ts:43
+#: src/adapters/drift-surface.ts:44
 msgid "active patch revision {0}"
 msgstr "tkin yama revizyonu {0}"
 
-#: src/options.ts:980
+#: src/options.ts:982
 msgid "Active profile"
 msgstr "Aktif profil"
 
@@ -742,9 +742,13 @@ msgstr "Bütçe"
 msgid "Budget warn threshold (%)"
 msgstr "Bütçe uyarı eşiği (%)"
 
-#: src/features/error-viewer-panel.ts:173
+#: src/features/error-viewer-panel.ts:203
 msgid "Build report"
 msgstr "Rapor oluştur"
+
+#: src/features/error-viewer-panel.ts:206
+msgid "Build repro bundle"
+msgstr "Repro paketi oluştur"
 
 #: src/features/onboarding.ts:450
 msgid "Built for effortless keyboard flow"
@@ -770,7 +774,7 @@ msgstr "Uzantı paketine dahil — indirme gerekmez."
 msgid "Bundled local engine"
 msgstr "Paketlenmiş yerel motor"
 
-#: src/adapters/drift-surface.ts:44
+#: src/adapters/drift-surface.ts:45
 msgid "bundled selectors (no patch applied)"
 msgstr "aketlenmiş seçiciler (uygulanmış yama yok)"
 
@@ -833,11 +837,11 @@ msgstr "Değiştir"
 msgid "changed"
 msgstr "değiştirildi"
 
-#: src/adapters/drift-surface.ts:40
+#: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "anal {state} (opt-in)"
 
-#: src/adapters/drift-surface.ts:57
+#: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
 msgid "Check for updates"
 msgstr "Güncellemeleri kontrol et"
@@ -898,8 +902,8 @@ msgstr "Önbelleğe alınmış tartışmaları temizle"
 msgid "Clear everything"
 msgstr "Tümünü temizle"
 
-#: src/features/error-viewer-panel.ts:183
-#: src/features/error-viewer-panel.ts:288
+#: src/features/error-viewer-panel.ts:216
+#: src/features/error-viewer-panel.ts:420
 msgid "Clear log"
 msgstr "Günlüğü temizle"
 
@@ -974,7 +978,7 @@ msgstr "Pano kullanılamaz — karttan kopyala."
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "Pano kullanılamaz — editörden kopyala."
 
-#: src/features/error-viewer-panel.ts:322
+#: src/features/error-viewer-panel.ts:455
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Pano kullanılamaz — önizlemeden kopyala."
 
@@ -1061,7 +1065,7 @@ msgstr "Kaynaklar panelini kapat"
 msgid "Close text recognition"
 msgstr "Metin tanımayı kapat"
 
-#: src/features/error-viewer-panel.ts:150
+#: src/features/error-viewer-panel.ts:180
 msgid "Close the error log"
 msgstr "Hata günlüğünü kapat"
 
@@ -1406,7 +1410,7 @@ msgstr "Yolu kopyala"
 msgid "Copy prompt"
 msgstr "İstemeyi kopyala"
 
-#: src/features/error-viewer-panel.ts:176
+#: src/features/error-viewer-panel.ts:209
 msgid "Copy report"
 msgstr "Raporu kopyala"
 
@@ -1425,7 +1429,7 @@ msgstr "Yol ile kopyala"
 msgid "Could not load skill content"
 msgstr "Beceri içeriği yüklenemedi"
 
-#: src/options.ts:986
+#: src/options.ts:988
 msgid "Create from current settings"
 msgstr "Mevcut ayarlardan oluştur"
 
@@ -1452,7 +1456,7 @@ msgstr "Varsayılan ses"
 msgid "Delete"
 msgstr "Sil"
 
-#: src/options.ts:989
+#: src/options.ts:991
 msgid "Delete active profile"
 msgstr "Etkin profili sil"
 
@@ -1552,6 +1556,7 @@ msgstr "Boyut {0} · hashlenmiş kelime ve karakter özellikleri"
 msgid "Dismiss"
 msgstr "Dismiss"
 
+#: src/features/error-viewer-panel.ts:350
 #: src/options.ts:852
 msgid "Doctor"
 msgstr "Doctor"
@@ -1568,7 +1573,7 @@ msgstr "İndirme reddedildi"
 msgid "Download repair debug bundle (metadata + code)"
 msgstr "Onarım hata ayıklama paketini indir (metaveri + kod)"
 
-#: src/features/error-viewer-panel.ts:179
+#: src/features/error-viewer-panel.ts:212
 msgid "Download report"
 msgstr "Raporu indir"
 
@@ -1659,12 +1664,12 @@ msgstr "Etkinleştirildi — Vexel'i başlatmak için siteyi yeniden yükleyin."
 msgid "Engine"
 msgstr "Motor"
 
-#: src/features/error-viewer-panel.ts:141
-#: src/features/error-viewer-panel.ts:146
+#: src/features/error-viewer-panel.ts:171
+#: src/features/error-viewer-panel.ts:176
 msgid "Error log"
 msgstr "Hata günlüğü"
 
-#: src/features/error-viewer-panel.ts:292
+#: src/features/error-viewer-panel.ts:424
 msgid "Error log cleared."
 msgstr "Hata günlüğü temizlendi."
 
@@ -1672,7 +1677,7 @@ msgstr "Hata günlüğü temizlendi."
 msgid "Errors and warnings"
 msgstr "Hatalar ve uyarılar"
 
-#: src/features/error-viewer-panel.ts:156
+#: src/features/error-viewer-panel.ts:186
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Bu cihazda yakalanan hatalar — temizlenmiş (yollar silinmiş, içerik alanları kaldırılmış), imzaya göre gruplandırılmış. Raporu kendiniz dışa aktarmadan ve göndermedikçe hiçbir şey bu cihızdan ayrılmaz."
 
@@ -2199,7 +2204,7 @@ msgid "Large paste threshold"
 msgstr "Büyük yapıştırma eşiği"
 
 #. placeholder {0}: verdict.reason
-#: src/adapters/drift-surface.ts:47
+#: src/adapters/drift-surface.ts:49
 msgid "last check: {0}"
 msgstr "on denetim: {0}"
 
@@ -2208,7 +2213,7 @@ msgid "Last prompt"
 msgstr "Son komut"
 
 #. placeholder {0}: verdict.reason
-#: src/adapters/drift-surface.ts:47
+#: src/adapters/drift-surface.ts:49
 msgid "last verdict: {0}"
 msgstr "on karar: {0}"
 
@@ -2420,7 +2425,7 @@ msgstr "yeni klasör"
 msgid "New folder on save"
 msgstr "Kaydetmede yeni klasör"
 
-#: src/options.ts:983
+#: src/options.ts:985
 msgid "New profile name"
 msgstr "Yeni profil adı"
 
@@ -2438,7 +2443,7 @@ msgid "Next block"
 msgstr "Sonraki blok"
 
 #. placeholder {0}: delayLabel(d.nextCheckInMs)
-#: src/adapters/drift-surface.ts:49
+#: src/adapters/drift-surface.ts:52
 msgid "next check: {0}"
 msgstr "onraki denetim: {0}"
 
@@ -2495,7 +2500,7 @@ msgstr "Henüz konuşma dönüşü yok — metin konuşma büyüdükçe doluyor.
 msgid "No engine available yet"
 msgstr "Henüz mevcut motor yok"
 
-#: src/features/error-viewer-panel.ts:202
+#: src/features/error-viewer-panel.ts:237
 msgid "No errors captured."
 msgstr "Hata yakalanmadı."
 
@@ -2692,12 +2697,12 @@ msgstr "Bildirim geçmişi"
 msgid "Notifications"
 msgstr "Bildirimler"
 
-#: src/adapters/drift-surface.ts:39
+#: src/adapters/drift-surface.ts:40
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "kapalı"
 
-#: src/adapters/drift-surface.ts:39
+#: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "çık"
 
@@ -2764,6 +2769,10 @@ msgstr "Büyük eklemeleri kaldırmak için ek yöneticisini açın."
 #: src/features/onboarding.ts:451
 msgid "Open the cheat sheet once to complete the step — every action stays out of your way until you need it."
 msgstr "Adımı tamamlamak için hile sayfasını bir kez açın — her eylem ihtiyacınız olana kadar yolunuzdan çekilir."
+
+#: src/features/error-viewer-panel.ts:349
+msgid "Open the Doctor page"
+msgstr "Doctor sayfasını aç"
 
 #: src/options.ts:902
 msgid "Open the error log"
@@ -2966,7 +2975,7 @@ msgstr "Klasör seç"
 msgid "Pin"
 msgstr "Sabitle"
 
-#: src/options.ts:996
+#: src/options.ts:998
 msgid "Pin override"
 msgstr "Sabitleme geçersiz kildi"
 
@@ -3042,7 +3051,7 @@ msgstr "Önceki istem"
 msgid "Privacy"
 msgstr "Gizlilik"
 
-#: src/options.ts:995
+#: src/options.ts:997
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Profil"
@@ -3059,7 +3068,7 @@ msgstr "Profil geçerli ayarlardan oluşturuldu"
 msgid "Profile deleted"
 msgstr "Profil silindi"
 
-#: src/options.ts:970
+#: src/options.ts:972
 msgid "Profiles & per-site settings"
 msgstr "Profiller & site başına ayarlar"
 
@@ -3244,7 +3253,7 @@ msgstr "hazır"
 msgid "Ready — {0} blocks"
 msgstr "Hazır — {0} blok"
 
-#: src/features/error-viewer-panel.ts:284
+#: src/features/error-viewer-panel.ts:416
 msgid "Really clear?"
 msgstr "Gerçekten temizle?"
 
@@ -3317,7 +3326,7 @@ msgid "Reference \"{0}\" added"
 msgstr "\"{0}\" referansı eklendi"
 
 #: src/features/branch-panel.ts:157
-#: src/features/error-viewer-panel.ts:170
+#: src/features/error-viewer-panel.ts:200
 msgid "Refresh"
 msgstr "Yenile"
 
@@ -3329,9 +3338,9 @@ msgstr "Reddet"
 msgid "Reject & remove"
 msgstr "Reddet & kaldır"
 
-#. placeholder {0}: res.reason
-#. placeholder {1}: res.detail
-#: src/adapters/drift-surface.ts:62
+#. placeholder {0}: res.value.reason
+#. placeholder {1}: res.value.detail
+#: src/adapters/drift-surface.ts:68
 msgid "Rejected: {0} — {1}"
 msgstr "eddedildi: {0} — {1}"
 
@@ -3419,7 +3428,7 @@ msgstr "Rapor, besteciye eklendi."
 msgid "Report attached with redactions."
 msgstr "Rapor, sansürlemelerle eklendi."
 
-#: src/features/error-viewer-panel.ts:321
+#: src/features/error-viewer-panel.ts:454
 msgid "Report copied — submit it yourself."
 msgstr "Rapor kopyalandı — kendiniz gönderin."
 
@@ -3427,13 +3436,17 @@ msgstr "Rapor kopyalandı — kendiniz gönderin."
 msgid "Report copied."
 msgstr "Rapor kopyalandı."
 
-#: src/features/error-viewer-panel.ts:326
+#: src/features/error-viewer-panel.ts:462
 msgid "Report downloaded — submit it yourself."
 msgstr "Rapor indirildi — kendiniz gönderin."
 
-#: src/features/error-viewer-panel.ts:163
+#: src/features/error-viewer-panel.ts:193
 msgid "Report preview — review before submitting"
 msgstr "R önizlemesi — göndermeden önce gözden geçirin"
+
+#: src/features/error-viewer-panel.ts:407
+msgid "Repro bundle built — review the preview, then copy or download it."
+msgstr "Repro paketi oluşturuldu — önizlemeyi gözden geçirin, sonra kopyalayın veya indirin."
 
 #: src/features/voice-dictation-panel.ts:355
 msgid "Requesting microphone…"
@@ -3511,7 +3524,7 @@ msgstr "İnceleme başarısız"
 msgid "Review skill \"{0}\""
 msgstr "\"{0}\" becerisini incele"
 
-#: src/features/error-viewer-panel.ts:275
+#: src/features/error-viewer-panel.ts:312
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "Raporu inceleyin, ardından kopyalayın veya indirin — siz gönderirsiniz."
 
@@ -3569,17 +3582,17 @@ msgstr "Yazım reddedildi"
 msgid "Rewrite rejected — your draft is unchanged."
 msgstr "Yazım reddedildi — taslağınız değişmedi."
 
-#: src/adapters/drift-surface.ts:71
+#: src/adapters/drift-surface.ts:79
 msgid "Roll back"
 msgstr "eri al"
 
-#. placeholder {0}: res.detail
-#: src/adapters/drift-surface.ts:76
+#. placeholder {0}: res.value.detail
+#: src/adapters/drift-surface.ts:89
 msgid "Rollback refused: {0}"
 msgstr "eri alma reddedildi: {0}"
 
-#. placeholder {0}: res.detail
-#: src/adapters/drift-surface.ts:76
+#. placeholder {0}: res.value.detail
+#: src/adapters/drift-surface.ts:88
 msgid "Rolled back — {0}"
 msgstr "eri alındı — {0}"
 
@@ -3638,7 +3651,7 @@ msgstr "Kaydetme, çalışma alanı ilkesi tarafından engellendi: {0}"
 msgid "Save snippet"
 msgstr "Kod parçacığını kaydet"
 
-#: src/options.ts:975
+#: src/options.ts:977
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Mevcut ayarları adlandırılmış bir profil olarak kaydedin, profiller arasında geçiş yapın ve birini siteye sabitleyin."
 
@@ -3788,7 +3801,7 @@ msgid "Select none"
 msgstr "Hiçbirini seçme"
 
 #: src/options.ts:54
-#: src/options.ts:910
+#: src/options.ts:912
 msgid "Selector hot-patches"
 msgstr "eçici hızlı yamaları"
 
@@ -3866,7 +3879,7 @@ msgstr "Taraf B yanıtı"
 msgid "Signed selector hot-patches"
 msgstr "mzalı seçici hızlı yamaları"
 
-#: src/options.ts:915
+#: src/options.ts:917
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ite kaymasına karşı imzalı, yalnızca veri içeren seçici güncellemeleri — varsayılan olarak kapalı, sabitlenmiş bir anahtarla doğrulanır; paketlenmiş seçiciler her zaman çalışır."
 
@@ -3874,15 +3887,15 @@ msgstr "ite kaymasına karşı imzalı, yalnızca veri içeren seçici güncelle
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Karmaşık fonksiyonları basitleştirin, ölü kodları kaldırın ve davranış değişikliği olmadan tip güvenliğini artırın."
 
-#: src/options.ts:992
+#: src/options.ts:994
 msgid "Site (host or *.suffix)"
 msgstr "Site (ana bilgisayar veya *.uzantı)"
 
-#: src/options.ts:927
+#: src/options.ts:929
 msgid "Site access"
 msgstr "Site erişimi"
 
-#: src/options.ts:951
+#: src/options.ts:953
 msgid "Site capability matrix"
 msgstr "Site yetenek matrisi"
 
@@ -4096,6 +4109,14 @@ msgstr "{0} MB / {1} MB depolama kullanıldı"
 msgid "Stored sealed on this device only."
 msgstr "Sadece bu cihazda mühürlü olarak saklandı."
 
+#: src/features/error-viewer-panel.ts:335
+msgid "Suggested fixes"
+msgstr "Önerilen düzeltmeler"
+
+#: src/features/error-viewer-panel.ts:319
+msgid "Suggested fixes from the local FAQ"
+msgstr "Yerel SSS’den önerilen düzeltmeler"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "Önerilen yeniden yazma farkı"
@@ -4188,7 +4209,7 @@ msgstr "Tarayıcı isteği reddetti — hiçbir şey değiştirilmedi."
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Yerleşik tarayıcı modelleri ve paketlenmiş yerel motor — her şey bu cihazda çalışır."
 
-#: src/adapters/drift-surface.ts:65
+#: src/adapters/drift-surface.ts:72
 msgid "The channel check failed — bundled selectors stay active."
 msgstr "anal denetimi başarısız oldu — paketlenmiş seçiciler etkin kalır."
 
@@ -4208,19 +4229,19 @@ msgstr "Taslağın açık bir isteği yok — ne yapılacağını belirtin."
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "Taslak yapı eksik — hedef, kısıtlama veya beklenen çıktı."
 
-#: src/adapters/drift-surface.ts:52
+#: src/adapters/drift-surface.ts:55
 msgid "The drift channel status is unavailable in this context."
 msgstr "ayma kanalının durumu bu bağlamda kullanılamıyor."
 
-#: src/features/error-viewer-panel.ts:294
+#: src/features/error-viewer-panel.ts:426
 msgid "The error log refused the clear."
 msgstr "Hata günlüğü silinmeyi reddetti."
 
-#: src/features/error-viewer-panel.ts:263
+#: src/features/error-viewer-panel.ts:299
 msgid "The error log refused the read — is the extension context valid?"
 msgstr "Hata günlüğü okunmayı reddetti — uzantı bağlamı geçerli mi?"
 
-#: src/features/error-viewer-panel.ts:259
+#: src/features/error-viewer-panel.ts:295
 msgid "The log is empty."
 msgstr "Günlük boş."
 
@@ -4232,7 +4253,11 @@ msgstr "Aktarım eklenmeyi reddetti — Vexel sekmede etkin mi?"
 msgid "The report is over the attach cap — trim the selection."
 msgstr "Rapor eklenme sınırını aşıyor — seçimi kırpın."
 
-#: src/adapters/drift-surface.ts:78
+#: src/features/error-viewer-panel.ts:401
+msgid "The repro bundle is too large to export."
+msgstr "Repro paketi dışa aktarmak için çok büyük."
+
+#: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "eri alma başarısız oldu — uygulanan yama kayıtlı kalır."
 
@@ -4513,8 +4538,8 @@ msgstr "Başlıksız konuşma"
 msgid "up to date"
 msgstr "güncel"
 
-#. placeholder {0}: res.reason
-#: src/adapters/drift-surface.ts:62
+#. placeholder {0}: res.value.reason
+#: src/adapters/drift-surface.ts:67
 msgid "Update applied: {0}"
 msgstr "üncelleme uygulandı: {0}"
 
@@ -4586,7 +4611,7 @@ msgstr "Vexel, eklediğiniz dosyaları okur ve kaydettiğiniz dosyaları yazar �
 msgid "Vexel settings"
 msgstr "Vexel ayarları"
 
-#: src/options.ts:932
+#: src/options.ts:934
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel, vermediğiniz kökenlerde bekleme halinde kalır — bir siteyi etkinleştirmek, açık bir köken başına izin istemini beraberinde getirir ve her zaman iptal edilebilir."
 
@@ -4638,7 +4663,7 @@ msgstr "Web kesici"
 msgid "Welcome to Vexel"
 msgstr "Vexel'e hoş geldiniz"
 
-#: src/options.ts:956
+#: src/options.ts:958
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Desteklenen her sitenin ne etkinleştirdiği, kayıtlı adaptörlerden oluşturuldu."
 
