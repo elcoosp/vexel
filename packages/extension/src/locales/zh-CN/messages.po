@@ -303,6 +303,8 @@ msgstr "⚠ 疑似密钥：{0}"
 
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "✓ Done"
 msgstr "✓ 完成"
 
@@ -344,7 +346,7 @@ msgstr "接受"
 msgid "active patch revision {0}"
 msgstr "跃补丁版本 {0}"
 
-#: src/options.ts:982
+#: src/options.ts:983
 msgid "Active profile"
 msgstr "当前配置档案"
 
@@ -476,7 +478,7 @@ msgstr "策略已阻止全部应用：{0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "将此回答的所有文件作为一个原子批次应用"
 
-#: src/options.ts:799
+#: src/options.ts:800
 msgid "Apply import"
 msgstr "应用导入"
 
@@ -524,6 +526,14 @@ msgstr "箭头"
 #: src/features/structured-panel.ts:440
 msgid "Ascending"
 msgstr "升序"
+
+#: src/features/tutorial-panel.ts:335
+msgid "Ask for an extraction or a rename in the sandbox composer — the step completes when you invoke it."
+msgstr "在沙盒编辑器里请求提取或重命名——调用后该步骤即完成。"
+
+#: src/features/tutorial-panel.ts:346
+msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
+msgstr "在沙盒编辑器里请求为小单元编写测试——调用后该步骤即完成。"
 
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
@@ -626,7 +636,7 @@ msgid "Attachments"
 msgstr "附件"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:248
+#: src/options.ts:249
 msgid "Auto"
 msgstr "自动"
 
@@ -663,6 +673,7 @@ msgid "Available on skills.sh"
 msgstr "可在 skills.sh 获取"
 
 #: src/features/onboarding.ts:194
+#: src/features/tutorial-panel.ts:175
 msgid "Back"
 msgstr "返回"
 
@@ -704,7 +715,7 @@ msgstr "分支"
 msgid "Bridge"
 msgstr "桥接"
 
-#: src/options.ts:753
+#: src/options.ts:754
 msgid "Bridge journal purged"
 msgstr "桥接日志已清除"
 
@@ -726,7 +737,7 @@ msgstr "桥接版本过旧"
 
 #: src/doctor/surface.ts:126
 #: src/popup.ts:227
-#: src/popup.ts:601
+#: src/popup.ts:622
 msgid "Bridge paired"
 msgstr "已与桥接配对"
 
@@ -734,7 +745,7 @@ msgstr "已与桥接配对"
 msgid "Bridge paired — signed requests enabled"
 msgstr "桥接已配对 — 已启用签名请求"
 
-#: src/options.ts:110
+#: src/options.ts:111
 msgid "Bridge pairing"
 msgstr "桥接配对"
 
@@ -746,11 +757,11 @@ msgstr "桥接配对已过期 — 请重新配对"
 msgid "Bridge running"
 msgstr "桥接运行中"
 
-#: src/options.ts:754
+#: src/options.ts:755
 msgid "Bridge unreachable — journal kept"
 msgstr "无法连接桥接 — 已保留日志"
 
-#: src/popup.ts:609
+#: src/popup.ts:630
 msgid "Bridge unreachable — start it and try again"
 msgstr "无法连接桥接 — 请先启动再试"
 
@@ -841,8 +852,8 @@ msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:798
-#: src/options.ts:829
+#: src/options.ts:799
+#: src/options.ts:830
 msgid "Cancel"
 msgstr "取消"
 
@@ -862,8 +873,8 @@ msgstr "已捕获的截图"
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "已复制衔接内容 — 请粘贴到新会话中。"
 
-#: src/options.ts:179
-#: src/options.ts:210
+#: src/options.ts:180
+#: src/options.ts:211
 msgid "Change"
 msgstr "更改"
 
@@ -911,6 +922,10 @@ msgstr "引用来源"
 msgid "Clean thread copied to clipboard ({kb} KB)"
 msgstr "已将整洁对话复制到剪贴板（{kb} KB）"
 
+#: src/features/tutorial-panel.ts:334
+msgid "Clean up code with /refactor-clean"
+msgstr "用 /refactor-clean 清理代码"
+
 #: src/features/palette/view-rows.ts:225
 msgid "Clear"
 msgstr "清除"
@@ -921,25 +936,25 @@ msgstr "清除"
 msgid "Clear all"
 msgstr "全部清除"
 
-#: src/options.ts:825
+#: src/options.ts:826
 msgid "Clear all Vexel data"
 msgstr "清除所有 Vexel 数据"
 
-#: src/options.ts:828
+#: src/options.ts:829
 msgid "Clear all Vexel data?"
 msgstr "清除所有 Vexel 数据？"
 
 #: src/popup.ts:274
-#: src/popup.ts:562
+#: src/popup.ts:583
 msgid "Clear cached threads"
 msgstr "清除已缓存的对话"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear everything"
 msgstr "全部清除"
 
 #: src/features/error-viewer-panel.ts:216
-#: src/features/error-viewer-panel.ts:420
+#: src/features/error-viewer-panel.ts:418
 msgid "Clear log"
 msgstr "清空日志"
 
@@ -952,12 +967,12 @@ msgid "Clear vectors"
 msgstr "清除向量"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:755
+#: src/options.ts:756
 msgid "Cleared {0} storage entries"
 msgstr "已清除 {0} 个存储条目"
 
 #: src/popup.ts:273
-#: src/popup.ts:559
+#: src/popup.ts:580
 msgid "Cleared ✓"
 msgstr "已清除 ✓"
 
@@ -1014,7 +1029,7 @@ msgstr "剪贴板不可用 — 请从卡片中复制。"
 msgid "Clipboard unavailable — copy from the editor."
 msgstr "剪贴板不可用 — 请从编辑器中复制。"
 
-#: src/features/error-viewer-panel.ts:455
+#: src/features/error-viewer-panel.ts:453
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "剪贴板不可用 — 请从预览中复制。"
 
@@ -1038,6 +1053,7 @@ msgstr "剪贴板写入被阻止"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
+#: src/features/tutorial-panel.ts:159
 msgid "Close"
 msgstr "关闭"
 
@@ -1226,6 +1242,10 @@ msgstr "比较行"
 msgid "Comparison source"
 msgstr "比较来源"
 
+#: src/features/tutorial-panel.ts:111
+msgid "Completed — run it again anytime"
+msgstr "已完成——随时可以重新运行"
+
 #: src/features/clipper-panel.ts:288
 msgid "Confirm the sensitive-page warning first."
 msgstr "请先确认敏感页面警告。"
@@ -1306,6 +1326,8 @@ msgid "Context window nearly full"
 msgstr "上下文窗口即将用满"
 
 #: src/features/onboarding.ts:461
+#: src/features/tutorial-panel.ts:185
+#: src/features/tutorial-panel.ts:425
 msgid "Continue"
 msgstr "继续"
 
@@ -1328,7 +1350,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "对话已导出（{kb} KB）"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:575
+#: src/popup.ts:596
 msgid "Copied"
 msgstr "已复制"
 
@@ -1340,7 +1362,7 @@ msgstr "已复制 — 在终端中运行后再重新检查"
 msgid "Copied {kb} KB — a large copy"
 msgstr "已复制 {kb} KB — 内容较大"
 
-#: src/popup.ts:546
+#: src/popup.ts:567
 msgid "Copied ✓"
 msgstr "已复制 ✓"
 
@@ -1370,7 +1392,7 @@ msgstr "已复制（语法未验证，第 {errLine} 行）"
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:471
 #: src/popup.ts:252
-#: src/popup.ts:577
+#: src/popup.ts:598
 msgid "Copy"
 msgstr "复制"
 
@@ -1418,7 +1440,7 @@ msgstr "将比较复制为 Markdown"
 msgid "Copy CSV"
 msgstr "复制 CSV"
 
-#: src/popup.ts:549
+#: src/popup.ts:570
 msgid "Copy diagnostics"
 msgstr "复制诊断信息"
 
@@ -1477,7 +1499,7 @@ msgstr "含路径复制"
 msgid "Could not load skill content"
 msgstr "无法加载技能内容"
 
-#: src/options.ts:988
+#: src/options.ts:989
 msgid "Create from current settings"
 msgstr "从当前设置创建"
 
@@ -1489,7 +1511,11 @@ msgstr "CSV 已复制"
 msgid "Current tab"
 msgstr "当前标签页"
 
-#: src/options.ts:111
+#: src/features/tutorial-panel.ts:100
+msgid "Debug and test, end to end"
+msgstr "调试与测试，端到端上手"
+
+#: src/options.ts:112
 msgid "Debug logging"
 msgstr "调试日志"
 
@@ -1504,7 +1530,7 @@ msgstr "默认语音"
 msgid "Delete"
 msgstr "删除"
 
-#: src/options.ts:991
+#: src/options.ts:992
 msgid "Delete active profile"
 msgstr "删除当前配置档案"
 
@@ -1536,7 +1562,7 @@ msgstr "DevTools 报告已附加到输入框。"
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools 报告已复制 — 此标签页未找到输入框。"
 
-#: src/options.ts:892
+#: src/options.ts:893
 msgid "Diagnostics"
 msgstr "诊断"
 
@@ -1605,7 +1631,7 @@ msgid "Dismiss"
 msgstr "忽略"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:852
+#: src/options.ts:853
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -1720,7 +1746,7 @@ msgstr "引擎"
 msgid "Error log"
 msgstr "错误日志"
 
-#: src/features/error-viewer-panel.ts:424
+#: src/features/error-viewer-panel.ts:422
 msgid "Error log cleared."
 msgstr "错误日志已清空。"
 
@@ -1732,7 +1758,7 @@ msgstr "错误和警告"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "在此设备上捕获的错误 — 已消毒（路径已抹除、内容字段已丢弃），按签名分组。除非您亲自导出并提交报告，否则任何内容都不会离开此设备。"
 
-#: src/options.ts:897
+#: src/options.ts:898
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "在此设备上捕获、分组并消毒的错误。报告在本地生成并由您亲自提交 — 不会自动发送任何内容。"
 
@@ -1750,7 +1776,11 @@ msgstr "估算基于设备端的 M42 token 计数器（p95 校准误差 ±20%）
 #~ msgid "Every action is designed to stay out of your way until the exact millisecond you need it."
 #~ msgstr "每个操作都在你需要的那一毫秒之前保持隐身，绝不打扰。"
 
-#: src/options.ts:782
+#: src/features/tutorial-panel.ts:323
+msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
+msgstr "所有操作在你需要前都不会打扰你——打开一次速查表即可完成本步骤。"
+
+#: src/options.ts:783
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Vexel 的每一项可调行为，一键即可恢复默认。"
 
@@ -1812,7 +1842,7 @@ msgstr "导出 PNG"
 msgid "Export redacted: {0}"
 msgstr "脱敏后导出：{0}"
 
-#: src/options.ts:793
+#: src/options.ts:794
 msgid "Export settings"
 msgstr "导出设置"
 
@@ -1945,6 +1975,14 @@ msgstr "筛选技能..."
 msgid "Filter this folder or search files..."
 msgstr "筛选此文件夹或搜索文件..."
 
+#: src/features/tutorial-panel.ts:340
+msgid "Find root causes with /debug-root-cause"
+msgstr "用 /debug-root-cause 找出根本原因"
+
+#: src/features/tutorial-panel.ts:425
+msgid "Finish tutorial"
+msgstr "完成教程"
+
 #: src/features/read-aloud-panel.ts:379
 msgid "Finished reading"
 msgstr "朗读完成"
@@ -1997,7 +2035,7 @@ msgstr "已插入跟进提示"
 msgid "Forget bridge"
 msgstr "取消配对"
 
-#: src/popup.ts:621
+#: src/popup.ts:642
 msgid "Forgotten ✓"
 msgstr "已取消配对 ✓"
 
@@ -2115,8 +2153,8 @@ msgstr "导入被拒绝"
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "导入被拒绝 — 未知或损坏的包。"
 
-#: src/options.ts:790
-#: src/options.ts:797
+#: src/options.ts:791
+#: src/options.ts:798
 msgid "Import settings"
 msgstr "导入设置"
 
@@ -2129,6 +2167,15 @@ msgstr "已导入 {0} 个代码片段"
 #: src/features/thread-library-panel.ts:852
 msgid "Imported {0} thread(s)"
 msgstr "已导入 {0} 个会话"
+
+#. placeholder {0}: def.steps.length
+#: src/features/tutorial-panel.ts:111
+#~ msgid "In progress — step {verified} of {0}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:118
+msgid "In progress — step {verified} of {total}"
+msgstr "进行中——第 {verified} 步，共 {total} 步"
 
 #: src/features/export-dialog.ts:252
 msgid "Include"
@@ -2198,11 +2245,15 @@ msgstr "安装失败：{errMsg}"
 msgid "Instant preview cache"
 msgstr "即时预览缓存"
 
+#: src/options.ts:110
+msgid "Interactive tutorials"
+msgstr "交互式教程"
+
 #: src/features/palette/view.ts:90
 msgid "Interactive welcome tour & local folder setup"
 msgstr "交互式欢迎导览与本地文件夹设置"
 
-#: src/options.ts:582
+#: src/options.ts:583
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON 无效 — 未应用任何更改"
 
@@ -2389,11 +2440,11 @@ msgstr "长任务"
 msgid "Long thread — the model may drop earlier details"
 msgstr "会话较长 — 模型可能丢失较早的细节"
 
-#: src/options.ts:874
+#: src/options.ts:875
 msgid "Manage AI models"
 msgstr "管理 AI 模型"
 
-#: src/options.ts:882
+#: src/options.ts:883
 msgid "Manage embeddings"
 msgstr "管理嵌入"
 
@@ -2476,7 +2527,7 @@ msgstr "上移选择"
 msgid "Multi-file answer"
 msgstr "多文件回答"
 
-#: src/options.ts:528
+#: src/options.ts:529
 msgid "Name the profile first"
 msgstr "请先为配置档案命名"
 
@@ -2512,7 +2563,7 @@ msgstr "新建文件夹"
 msgid "New folder on save"
 msgstr "保存时新建文件夹"
 
-#: src/options.ts:985
+#: src/options.ts:986
 msgid "New profile name"
 msgstr "新配置档案名称"
 
@@ -2550,7 +2601,7 @@ msgstr "下一个提示词"
 msgid "No answers yet — ask something first."
 msgstr "还没有回答 — 先提问吧。"
 
-#: src/options.ts:600
+#: src/options.ts:601
 msgid "No changes"
 msgstr "无更改"
 
@@ -2650,11 +2701,11 @@ msgstr "暂无通知"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "无大纲 — 此回答没有标题、列表或代码。"
 
-#: src/options.ts:443
+#: src/options.ts:444
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "还没有按站点的覆盖 — 在下方把配置档案固定到某个站点。"
 
-#: src/options.ts:397
+#: src/options.ts:398
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "无配置档案"
@@ -2700,11 +2751,19 @@ msgid "not downloaded"
 msgstr "未下载"
 
 #: src/features/onboarding.ts:200
+#: src/features/tutorial-panel.ts:180
 msgid "Not now"
 msgstr "暂不"
 
+#: src/features/tutorial-panel.ts:112
+#: src/features/tutorial-panel.ts:116
+msgid "Not started"
+msgstr "未开始"
+
 #: src/features/onboarding.ts:251
 #: src/features/onboarding.ts:269
+#: src/features/tutorial-panel.ts:241
+#: src/features/tutorial-panel.ts:261
 msgid "Not verified yet"
 msgstr "尚未验证"
 
@@ -2800,7 +2859,7 @@ msgstr "启"
 msgid "On the page (never while typing)"
 msgstr "在页面上（输入时永不触发）"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "On-device AI"
 msgstr "设备端 AI"
 
@@ -2840,6 +2899,10 @@ msgstr "仅 B{0} 有"
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "打开一个 Google AI Mode 标签页即可重新运行引导"
 
+#: src/popup.ts:500
+msgid "Open a Google AI Mode tab to run the tutorials"
+msgstr "打开 Google AI Mode 标签页以运行教程"
+
 #: src/popup.ts:254
 msgid "Open Google AI Mode"
 msgstr "打开 Google AI 模式"
@@ -2864,7 +2927,7 @@ msgstr "打开一次快捷键速查表即可完成本步骤 — 每个功能都�
 msgid "Open the Doctor page"
 msgstr "打开 Doctor 页面"
 
-#: src/options.ts:902
+#: src/options.ts:903
 msgid "Open the error log"
 msgstr "打开错误日志"
 
@@ -2877,6 +2940,8 @@ msgid "Open the prompt history panel"
 msgstr "打开提示词历史面板"
 
 #: src/features/onboarding.ts:415
+#: src/features/tutorial-panel.ts:322
+#: src/features/tutorial-panel.ts:392
 msgid "Open the shortcut cheat sheet"
 msgstr "打开快捷键速查表"
 
@@ -2902,7 +2967,7 @@ msgstr "大纲"
 msgid "Outline truncated at {0} entries."
 msgstr "大纲已在 {0} 条处截断。"
 
-#: src/options.ts:517
+#: src/options.ts:518
 msgid "Override saved"
 msgstr "覆盖已保存"
 
@@ -2942,7 +3007,7 @@ msgstr "正在打包 Git diff..."
 msgid "Page clipped — review before attaching"
 msgstr "已剪藏页面 — 附加前请检查"
 
-#: src/popup.ts:604
+#: src/popup.ts:625
 msgid "Pair"
 msgstr "配对"
 
@@ -2950,13 +3015,17 @@ msgstr "配对"
 msgid "Pair bridge"
 msgstr "配对桥接"
 
-#: src/popup.ts:600
+#: src/popup.ts:621
 msgid "Paired ✓"
 msgstr "已配对 ✓"
 
 #: src/doctor/surface.ts:128
 msgid "Pairing key expired"
 msgstr "配对密钥已过期"
+
+#: src/features/tutorial-panel.ts:341
+msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
+msgstr "把失败症状粘贴到沙盒编辑器——调用后该步骤即完成。"
 
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
@@ -3071,7 +3140,7 @@ msgstr "选择文件夹"
 msgid "Pin"
 msgstr "置顶"
 
-#: src/options.ts:998
+#: src/options.ts:999
 msgid "Pin override"
 msgstr "固定覆盖"
 
@@ -3080,7 +3149,7 @@ msgstr "固定覆盖"
 msgid "Pinned"
 msgstr "已固定"
 
-#: src/options.ts:315
+#: src/options.ts:316
 msgid "Pinned by policy"
 msgstr "由策略锁定"
 
@@ -3111,11 +3180,15 @@ msgstr "检测到疑似机密信息：{0}"
 msgid "Possible secrets: {0}"
 msgstr "疑似密钥：{0}"
 
+#: src/features/tutorial-panel.ts:101
+msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
+msgstr "在示例上练习根因分析与测试编写技能，然后熟悉快捷键。"
+
 #: src/options.ts:94
 msgid "Preferred voice"
 msgstr "首选语音"
 
-#: src/options.ts:187
+#: src/options.ts:188
 msgid "Press keys…"
 msgstr "请按键…"
 
@@ -3147,24 +3220,24 @@ msgstr "上一个提示词"
 msgid "Privacy"
 msgstr "隐私"
 
-#: src/options.ts:997
+#: src/options.ts:998
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "配置档案"
 
-#: src/options.ts:479
+#: src/options.ts:480
 msgid "Profile applied"
 msgstr "配置档案已应用"
 
-#: src/options.ts:537
+#: src/options.ts:538
 msgid "Profile created from current settings"
 msgstr "已从当前设置创建配置档案"
 
-#: src/options.ts:499
+#: src/options.ts:500
 msgid "Profile deleted"
 msgstr "配置档案已删除"
 
-#: src/options.ts:972
+#: src/options.ts:973
 msgid "Profiles & per-site settings"
 msgstr "配置档案与按站点设置"
 
@@ -3213,6 +3286,10 @@ msgstr "提示词检查通过——草稿已更新。"
 #: src/features/prompt-lint-card.ts:436
 msgid "Prompt lint: "
 msgstr "提示词检查："
+
+#: src/features/tutorial-panel.ts:95
+msgid "Prompt skills, hands on"
+msgstr "提示技能，动手实操"
 
 #: src/features/snippet-panel.ts:210
 msgid "Prompts"
@@ -3352,7 +3429,7 @@ msgstr "就绪"
 msgid "Ready — {0} blocks"
 msgstr "就绪 — {0} 个块"
 
-#: src/features/error-viewer-panel.ts:416
+#: src/features/error-viewer-panel.ts:414
 msgid "Really clear?"
 msgstr "确定要清空吗？"
 
@@ -3456,7 +3533,7 @@ msgstr "在选项页中重新映射页面快捷键；浏览器级快捷键在扩
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:432
+#: src/options.ts:433
 msgid "Remove"
 msgstr "移除"
 
@@ -3488,7 +3565,7 @@ msgid "Remove record"
 msgstr "删除记录"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:433
+#: src/options.ts:434
 msgid "Remove the override for {0}"
 msgstr "移除 {0} 的覆盖"
 
@@ -3533,7 +3610,7 @@ msgstr "报告已附加到输入框。"
 msgid "Report attached with redactions."
 msgstr "报告已带遮蔽附加。"
 
-#: src/features/error-viewer-panel.ts:454
+#: src/features/error-viewer-panel.ts:452
 msgid "Report copied — submit it yourself."
 msgstr "报告已复制 — 请自行提交。"
 
@@ -3541,7 +3618,7 @@ msgstr "报告已复制 — 请自行提交。"
 msgid "Report copied."
 msgstr "报告已复制。"
 
-#: src/features/error-viewer-panel.ts:462
+#: src/features/error-viewer-panel.ts:460
 msgid "Report downloaded — submit it yourself."
 msgstr "报告已下载 — 请自行提交。"
 
@@ -3549,7 +3626,7 @@ msgstr "报告已下载 — 请自行提交。"
 msgid "Report preview — review before submitting"
 msgstr "报告预览 — 提交前请检查"
 
-#: src/features/error-viewer-panel.ts:407
+#: src/features/error-viewer-panel.ts:405
 msgid "Repro bundle built — review the preview, then copy or download it."
 msgstr "复现包已创建 — 请先检查预览，然后复制或下载。"
 
@@ -3557,20 +3634,20 @@ msgstr "复现包已创建 — 请先检查预览，然后复制或下载。"
 msgid "Requesting microphone…"
 msgstr "正在请求麦克风…"
 
-#: src/options.ts:323
+#: src/options.ts:324
 msgid "Reset"
 msgstr "重置"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:324
+#: src/options.ts:325
 msgid "Reset {0} to its default"
 msgstr "将 {0} 重置为默认值"
 
-#: src/options.ts:794
+#: src/options.ts:795
 msgid "Reset all"
 msgstr "全部重置"
 
-#: src/options.ts:146
+#: src/options.ts:147
 msgid "Reset undone"
 msgstr "已撤销重置"
 
@@ -3582,7 +3659,7 @@ msgstr "重置视图"
 msgid "Respect ignore rules"
 msgstr "遵循忽略规则"
 
-#: src/options.ts:136
+#: src/options.ts:137
 msgid "Restore the settings from before the reset"
 msgstr "恢复重置之前的设置"
 
@@ -3600,6 +3677,7 @@ msgid "restored turn (no highlight)"
 msgstr "已恢复的回合（无高亮）"
 
 #: src/features/read-aloud-panel.ts:342
+#: src/features/tutorial-panel.ts:294
 msgid "Resume"
 msgstr "继续"
 
@@ -3615,6 +3693,10 @@ msgstr "已回退 {relPath}"
 #: src/features/prompt-lint-card.ts:439
 msgid "Review"
 msgstr "查看"
+
+#: src/features/tutorial-panel.ts:328
+msgid "Review a diff with /review-pr"
+msgstr "用 /review-pr 审查 diff"
 
 #: src/features/code-save.ts:467
 msgid "Review and apply this patch hunk by hunk"
@@ -3705,13 +3787,17 @@ msgstr "回滚 — {0}"
 msgid "rows match"
 msgstr "行匹配"
 
-#: src/options.ts:860
+#: src/options.ts:861
 msgid "Run checks"
 msgstr "运行检查"
 
-#: src/options.ts:857
+#: src/options.ts:858
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "运行连接与存储检查 — 发现的每个问题都附带修复方法。"
+
+#: src/features/tutorial-panel.ts:96
+msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
+msgstr "在沙盒编辑器里运行两个真实的内置技能，并熟悉键盘布局。"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -3722,6 +3808,10 @@ msgstr "仅在此设备上运行 — 您发送的任何内容都不会被 Vexel 
 #: src/features/compare-panel.ts:553
 msgid "same"
 msgstr "相同"
+
+#: src/features/tutorial-panel.ts:374
+msgid "Sandbox composer — practice the skill here"
+msgstr "沙盒编辑器——在这里练习技能"
 
 #: src/features/onboarding.ts:310
 msgid "Sandbox composer — try a slash skill here"
@@ -3756,7 +3846,7 @@ msgstr "保存被工作区策略拒绝：{0}"
 msgid "Save snippet"
 msgstr "保存代码片段"
 
-#: src/options.ts:977
+#: src/options.ts:978
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "把当前设置保存为命名配置档案，切换配置档案，并固定到某个站点。"
 
@@ -3769,7 +3859,7 @@ msgstr "保存本会话的代码块"
 msgid "Save to file"
 msgstr "保存到文件"
 
-#: src/options.ts:284
+#: src/options.ts:285
 msgid "Saved"
 msgstr "已保存"
 
@@ -3854,7 +3944,7 @@ msgstr "搜索提示词"
 msgid "Search prompts…"
 msgstr "搜索提示词…"
 
-#: src/options.ts:787
+#: src/options.ts:788
 msgid "Search settings"
 msgstr "搜索设置"
 
@@ -3912,7 +4002,7 @@ msgid "Select none"
 msgstr "全不选"
 
 #: src/options.ts:54
-#: src/options.ts:912
+#: src/options.ts:913
 msgid "Selector hot-patches"
 msgstr "择器热修补"
 
@@ -3935,15 +4025,15 @@ msgstr "发送已阻止 — 疑似机密信息：{0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "资深代码审查，聚焦 Bug、安全边界、竞态条件与可维护性。"
 
-#: src/options.ts:646
+#: src/options.ts:647
 msgid "Settings exported"
 msgstr "设置已导出"
 
-#: src/options.ts:633
+#: src/options.ts:634
 msgid "Settings imported"
 msgstr "设置已导入"
 
-#: src/options.ts:810
+#: src/options.ts:811
 msgid "Settings reset — defaults restored"
 msgstr "设置已重置 — 已恢复默认值"
 
@@ -3990,7 +4080,7 @@ msgstr "B 侧回答"
 msgid "Signed selector hot-patches"
 msgstr "签名的选择器热修补"
 
-#: src/options.ts:917
+#: src/options.ts:918
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "对站点漂移的已签名、纯数据选择器更新 — 默认关闭，使用固定密钥验证，内置选择器始终有效。"
 
@@ -3998,15 +4088,15 @@ msgstr "对站点漂移的已签名、纯数据选择器更新 — 默认关闭�
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "在不改变行为的前提下，将复杂函数重构为整洁、地道且易于测试的模块。"
 
-#: src/options.ts:994
+#: src/options.ts:995
 msgid "Site (host or *.suffix)"
 msgstr "站点（主机名或 *.后缀）"
 
-#: src/options.ts:929
+#: src/options.ts:930
 msgid "Site access"
 msgstr "网站访问权限"
 
-#: src/options.ts:953
+#: src/options.ts:954
 msgid "Site capability matrix"
 msgstr "网站功能矩阵"
 
@@ -4186,9 +4276,23 @@ msgstr "在 GitHub 点星"
 msgid "Start dictating"
 msgstr "开始听写"
 
+#: src/features/tutorial-panel.ts:294
+msgid "Start tutorial"
+msgstr "开始教程"
+
 #: src/features/onboarding.ts:461
 msgid "Start using Vexel"
 msgstr "开始使用 Vexel"
+
+#. placeholder {0}: machine.stepIndex + 1
+#. placeholder {1}: def.steps.length
+#: src/features/tutorial-panel.ts:350
+#~ msgid "Step {0} of {1}"
+#~ msgstr ""
+
+#: src/features/tutorial-panel.ts:359
+msgid "Step {stepNo} of {total}"
+msgstr "第 {stepNo} 步，共 {total} 步"
 
 #: src/features/onboarding.ts:436
 msgid "Step 1 of 3 · Instant Prompts"
@@ -4211,7 +4315,7 @@ msgstr "停止"
 msgid "Storage quota tight"
 msgstr "存储配额紧张"
 
-#: src/options.ts:673
+#: src/options.ts:674
 msgid "Storage unavailable — nothing was cleared"
 msgstr "存储不可用 — 未清除任何内容"
 
@@ -4325,7 +4429,7 @@ msgstr "分支树需要会话资料库 — 请先在设置中启用。"
 msgid "The browser refused the request — nothing was changed."
 msgstr "浏览器拒绝了请求 — 未做任何更改。"
 
-#: src/options.ts:869
+#: src/options.ts:870
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "浏览器的内置模型与内置本地引擎 — 一切都在此设备上运行。"
 
@@ -4353,7 +4457,7 @@ msgstr "草稿缺少结构——目标、约束或期望输出。"
 msgid "The drift channel status is unavailable in this context."
 msgstr "前上下文中无法获取修补渠道的状态。"
 
-#: src/features/error-viewer-panel.ts:426
+#: src/features/error-viewer-panel.ts:424
 msgid "The error log refused the clear."
 msgstr "错误日志拒绝了清空。"
 
@@ -4373,7 +4477,7 @@ msgstr "中继拒绝了附加 — 此标签页上的 Vexel 是否已启用？"
 msgid "The report is over the attach cap — trim the selection."
 msgstr "报告超过附加上限 — 请缩减所选内容。"
 
-#: src/features/error-viewer-panel.ts:401
+#: src/features/error-viewer-panel.ts:399
 msgid "The repro bundle is too large to export."
 msgstr "复现包过大，无法导出。"
 
@@ -4425,7 +4529,7 @@ msgstr "此页面看起来像是健康或医疗门户。"
 msgid "This page looks like an email inbox."
 msgstr "此页面看起来像是电子邮件收件箱。"
 
-#: src/options.ts:837
+#: src/options.ts:838
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "此操作将永久删除此设备上的所有 Vexel 存储条目、加密的回答缓存及其密钥、已连接文件夹的凭据、缓存的文件以及桥接配对密钥。设置将恢复为默认值。此操作无法撤销。"
 
@@ -4506,7 +4610,7 @@ msgstr "切换所选行的多选"
 msgid "Token calibration (%)"
 msgstr "令牌校准（%）"
 
-#: src/popup.ts:611
+#: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "尝试次数过多 — 请在桥接端生成新配对码"
 
@@ -4564,6 +4668,10 @@ msgstr "回合"
 msgid "Turns to keep rendered"
 msgstr "保持渲染的轮数"
 
+#: src/features/tutorial-panel.ts:451
+msgid "Tutorial completed — progress saved locally"
+msgstr "教程完成——进度已保存在本地"
+
 #: src/popup.ts:247
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "在 Google AI 模式中输入 @ 选择本地文件夹，或启动可选的 CLI 桥接器："
@@ -4573,12 +4681,17 @@ msgid "Type / anywhere to summon reusable skills"
 msgstr "在任意位置输入 / 即可调用可复用技能"
 
 #: src/features/onboarding.ts:311
+#: src/features/tutorial-panel.ts:375
 msgid "Type / here to try a skill…"
 msgstr "在此输入 / 试用技能…"
 
 #: src/features/branch-panel.ts:393
 msgid "Type an annotation first."
 msgstr "请先输入批注。"
+
+#: src/features/tutorial-panel.ts:329
+msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
+msgstr "在下方沙盒编辑器里输入技能——调用后该步骤即完成。"
 
 #: src/features/palette/effects.ts:281
 msgid "Unable to pack folder"
@@ -4624,7 +4737,7 @@ msgstr "部分文件撤销失败"
 msgid "Undo fix"
 msgstr "撤销修复"
 
-#: src/options.ts:135
+#: src/options.ts:136
 msgid "Undo reset"
 msgstr "撤销重置"
 
@@ -4736,13 +4849,18 @@ msgstr "Vexel DevTools 收集"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel 读取你附加的文件，并写入你保存的文件 — 仅限你在此选择的文件夹内。文件夹由扩展程序自身记住，网页绝不会记住。"
 
-#: src/options.ts:777
+#: src/options.ts:778
 msgid "Vexel settings"
 msgstr "Vexel 设置"
 
-#: src/options.ts:934
+#: src/options.ts:935
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel 在未授权的来源上保持休眠 — 启用一个网站会弹出明确的按来源权限提示，且可随时撤销。"
+
+#: src/features/tutorial-panel.ts:145
+#: src/features/tutorial-panel.ts:153
+msgid "Vexel tutorials"
+msgstr "Vexel 教程"
 
 #: src/boot.ts:48
 msgid "Vexel was updated — reload the page to re-enable it."
@@ -4795,7 +4913,7 @@ msgstr "网页剪藏"
 msgid "Welcome to Vexel"
 msgstr "欢迎使用 Vexel"
 
-#: src/options.ts:958
+#: src/options.ts:959
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "每个受支持网站启用的功能，由已注册的适配器生成。"
 
@@ -4810,7 +4928,11 @@ msgstr "面板打开时"
 msgid "Wrap lines"
 msgstr "自动换行"
 
-#: src/popup.ts:613
+#: src/features/tutorial-panel.ts:345
+msgid "Write tests with /test-suite"
+msgstr "用 /test-suite 编写测试"
+
+#: src/popup.ts:634
 msgid "Wrong pairing code — check the bridge window"
 msgstr "配对码错误 — 请检查桥接窗口"
 
