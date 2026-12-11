@@ -44,10 +44,14 @@ Every payload is exactly one JSON object, validated by the M2 schema DSL
 | `stream` | host → client | `id`, `seq`, `data` (base64) | One chunk of a streamed response |
 | `stream-end` | host → client | `id`, `totalBytes` | Close a stream; the byte count must match |
 | `cancel` | client → host (and host → client) | `id`, `reason?` | Cancel a pending request/transfer |
+| `event` | host → client | `name`, `payload` | M70 (`workspace.changed` batches); only to sessions that negotiated minor ≥ 1 **and** the `workspace` capability |
 
 Unknown envelope types and unknown capability strings are tolerated by the
 validator (forward compatibility) but ignored by the v1 session — a session
-never acts on an envelope it does not know.
+never acts on an envelope it does not know. An `event` frame is exactly the
+backward-compatible case: a v1.0 session must never receive one (the host
+gates emission on the negotiated minor), so the tolerance rule above never
+has to fire for it.
 
 ## 3. Message size limits and chunking
 
@@ -74,7 +78,8 @@ newer minor pins `minMinor`; a host below it is refused with `VERSION`. A
 major mismatch is always refused with `VERSION` (incompatible change).
 
 **Capability rule.** The vocabulary is `fs.read`, `fs.write`, `exec`, `git`,
-`index`, `mcp` (`COMPANION_CAPABILITIES`). The negotiated set is the
+`index`, `mcp`, `workspace` (`COMPANION_CAPABILITIES`; M70 adds
+`workspace` for the registry/trust/watch surface). The negotiated set is the
 intersection of what the client requested and what the host provided. The
 host enforces capabilities per workspace at request time (M66/M74); the
 handshake intersection is the client's honest view of what it may call.
@@ -155,9 +160,76 @@ bridge). Params are JSON; GET-derived routes take them as fields.
 | `skills.install` / `skills.review` / `skills.updateCheck` / `skills.update` / `skills.remove` | `index` | `POST /v1/skills…` (M23 quarantine flow) |
 | `secrets.allow` | `fs.write` | `POST /v1/secrets/allow` |
 | `privacy.forget` | `fs.write` | `POST /v1/privacy/forget` |
+| `workspace.list` | `workspace` | M70 registry listing with trust states |
+| `workspace.trust` | `workspace` | M70 trust prompt decision (`trust`/`revoke`) |
+| `workspace.policy` | `workspace` | M70 merged `.vexel/config.toml` + `.vexel/policy.toml` policy |
+| `workspace.watch` | `workspace` | M70 mount the workspace watcher (events via §10) |
+| `index.files` / `index.symbols` / `index.text` | `index` | M71 per-workspace index queries (path fuzzy / symbols / trigram text) |
+| `index.health` / `index.rebuild` | `index` | M71 index status (counts, size, cap state) and full rebuild |
 
 The service host answers a capability miss with the typed `CAPABILITY`
-error (§5) and an unknown method with `E_INVALID`. The M66 daemon skeleton
+error (§5) and an unknown method with `E_INVALID`. The M70 trust gate
+answers `E_TRUST` (403): `fs.write` on a workspace whose ledger state is
+not `trusted` is refused with the specific code so the client renders the
+trust prompt as the fix — "Untrusted workspaces cannot run commands or
+write until trusted" (milestones/M70.md). Reads are never gated. The M66
+daemon skeleton
 deliberately does not mount the pairing/auth routes: authentication is the
 negotiated capability set of the Native-Messaging channel itself (§4); the
 HTTP bridge keeps serving the loopback pairing flow until M104 retires it.
+
+## 10. Events (M70)
+
+The daemon owns one event broker; the workspace watcher emits
+`workspace.changed` batches through it:
+
+```json
+{ "type": "event", "name": "workspace.changed", "payload": { "wsId": "w-demo", "paths": ["src/a.ts"], "overflow": false } }
+```
+
+- `paths` are POSIX-normalized workspace-relative paths, deduped and
+  sorted; the batch is the debounce window's coalescence (default 25 ms,
+  acceptance ceiling 300 ms).
+- Ignored by construction: core's ignored dir names, the shared
+  `DEFAULT_WORKSPACE_DENY_GLOBS`, the workspace's own `deny_globs` and the
+  internal `.vexel/**` infrastructure directory (the M71 index must not
+  index its own database).
+- `overflow: true` means events were dropped to keep the pending queue
+  bounded (the 100k-file-tree memory budget); the client should resync.
+- Emission is gated: only sessions that negotiated **minor ≥ 1** and the
+  `workspace` capability are subscribed (a v1.0 session never receives an
+  `event` frame). The watcher degrades to a bounded polling resync when
+  native events are unavailable (watch exhaustion, `ENOSPC`), with the
+  Linux inotify limit guidance produced by `detectWatchLimits`.
+
+## 11. Workspace index (M71)
+
+The daemon maintains a persistent per-workspace index
+(`<workspace>/.vexel/index.sqlite3`, SQLite in WAL mode — the M45 packs
+precedent keeps the data local to the project):
+
+- **Schema**: `files` (interned integer key, path, size, FNV-1a content
+  hash, exclusion state), `symbols` (the M44 `OutlineExtractor` rows),
+  `trigrams` (per-path gram rows), versioned through `PRAGMA user_version`
+  migrations; `node:sqlite` is built into the runtime (zero new
+  dependencies).
+- **Updates are incremental and content-hash deduped**: the M70 watcher's
+  `workspace.changed` batches become one `updateFile` per path — unchanged
+  content is a no-op, a changed file rebuilds only its derived rows, a
+  removal cascades.
+- **Queries** never answer content bytes: `index.files` (SQL LIKE
+  prefilter + the M36 fuzzy rank), `index.symbols`, and `index.text`
+  (bounded gram probes scored by query containment — the candidate pool is
+  capped at 32 grams × 512 paths so a 100k-file tree stays inside the 100
+  ms p95 budget even for common tokens).
+- **Privacy**: the shared deny globs, the workspace's own `deny_globs`,
+  oversized files and the internal `.vexel/**` directory carry metadata
+  only (no symbols, no grams); binary extensions never enter the index.
+- **Budgets (measured, 100k-file synthetic tree)**: initial index 42.96 s
+  (< 90 s), incremental update p95 2.37 ms/file (< 100 ms), path query p95
+  8.62 ms (< 10 ms), text query p95 4.48 ms (< 100 ms), database 288.6 MB
+  (≤ 400 MB cap), RSS during build 174 MB (< 200 MB) —
+  `node packages/companion/bench/workspace-index.bench.ts --full`.
+- **Corruption recovery**: a database that fails to open or probe is
+  quarantined (`*.corrupt-<ts>` next to the original) and rebuilt fresh —
+  never failing open with partial state.
