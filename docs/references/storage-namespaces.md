@@ -22,5 +22,6 @@ docs-match-code test fails when this file drifts from the registry.
 | `vexel:embeddings:v1` | namespace | `chrome.storage key "vexel:embeddings:v1"` | M106 int8-quantized embedding vectors for library threads (sealed envelope). |
 | `vexel:rewrite-feedback:v1` | namespace | `chrome.storage key "vexel:rewrite-feedback:v1"` | M113 accept/reject feedback ledger: finding codes only, never prompt text. |
 | `vexel:drift-patch:v1` | namespace | `chrome.storage key "vexel:drift-patch:v1"` | M188 applied drift hot-patch record: revision, overrides, verify verdict. |
+| `vexel:tutorials:v1` | namespace | `chrome.storage key "vexel:tutorials:v1"` | Storage key managed by the versioned storage facade. |
 | `bridgeToken` | namespace | `chrome.storage key "bridgeToken"` | Legacy bridge pairing token (loopback HMAC fallback, M15). |
 | `vexel:session` | namespace | `chrome.storage key "vexel:session"` | M3 session namespace scratch state (cleared with the browsing session). |
