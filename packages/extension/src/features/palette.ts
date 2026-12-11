@@ -194,7 +194,6 @@ export function initCommandPalette(notify: NotifyFn): () => void {
   // M154: long-press opens the palette.
   document.addEventListener('vexel-palette-open', () => openPanel('skills', '', 0))
 
-
   let activeInput: HTMLElement | null = null
   let escSuppressed = false
 
