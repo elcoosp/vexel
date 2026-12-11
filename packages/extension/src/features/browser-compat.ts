@@ -9,12 +9,19 @@
  * this module binds the real runtime detections to that vocabulary:
  * - PURE: `probeParityFeatures(env)` answers the per-feature status over an
  *   injected environment, so the unit suite drives every browser shape
- *   (Chrome, Edge, Firefox, reduced API sets) without any global reads.
+ *   (Chrome, Edge, Firefox, Safari, reduced API sets) without any global
+ *   reads.
  * - `createParityProbeEnv()` is the only DOM-touching piece (feature
  *   detection, never construction) and feeds the doctor's optional
  *   platformSupport port — the `platform.compat` check surfaces the
  *   documented limits on the Doctor page instead of letting them fail
  *   silently at pick/vault/dictation time.
+ *
+ * M152 adds the Safari profile: the UA detector (Chromium UAs carry a
+ * "Safari/" token, so they must be excluded) and the two Safari verdicts
+ * the capability probes cannot see — native messaging routes to the
+ * containing app (partial, not a registered host) and host permissions
+ * prompt via the toolbar access popover (partial).
  */
 import {
   summarizeProbes,
@@ -42,13 +49,33 @@ export function isFirefox(userAgent: string): boolean {
 }
 
 /**
- * Map the environment onto the parity vocabulary. The Firefox verdicts
- * mirror PARITY_FEATURES' documented facts (no service worker, no File
- * System Access pickers, no SpeechRecognition, no chrome.offscreen; host
- * permissions granted at runtime from the extensions panel = partial).
+ * Safari identifies itself with the "Safari/" UA token — which every
+ * Chromium UA also carries for compatibility. A real Safari UA has none
+ * of the Chromium/Chrome/Edge tokens (mobile Safari keeps the Mobile/
+ * Safari tokens instead).
+ */
+export function isSafari(userAgent: string): boolean {
+  return (
+    userAgent.includes('Safari/') &&
+    !userAgent.includes('Chrome/') &&
+    !userAgent.includes('Chromium/') &&
+    !userAgent.includes('Edg/')
+  )
+}
+
+/**
+ * Map the environment onto the parity vocabulary. The Firefox and Safari
+ * verdicts mirror PARITY_FEATURES' documented facts: Firefox has no
+ * service worker, no File System Access pickers, no SpeechRecognition, no
+ * chrome.offscreen, and runtime host-permission grants (partial); Safari
+ * runs the service worker and the webkit-prefixed SpeechRecognition, has
+ * no pickers and no chrome.offscreen, prompts host permissions via the
+ * toolbar access popover (partial) and routes connectNative to the
+ * containing app's SafariWebExtensionHandler (partial).
  */
 export function probeParityFeatures(env: ParityProbeEnv): Record<ParityFeatureId, ParityStatus> {
   const firefox = isFirefox(env.userAgent)
+  const safari = isSafari(env.userAgent)
   const results = {
     'background.service-worker': firefox ? ('unavailable' as const) : ('native' as const),
     'file-system-access': env.hasShowDirectoryPicker
@@ -57,11 +84,16 @@ export function probeParityFeatures(env: ParityProbeEnv): Record<ParityFeatureId
     'speech-recognition': env.hasSpeechRecognition ? ('native' as const) : ('unavailable' as const),
     'offscreen-documents': env.hasOffscreen ? ('native' as const) : ('unavailable' as const),
     'optional-host-permissions': env.hasPermissionsRequest
-      ? firefox
+      ? firefox || safari
         ? ('partial' as const)
         : ('native' as const)
       : ('unavailable' as const),
-    'native-messaging': env.hasConnectNative ? ('native' as const) : ('unavailable' as const),
+    'native-messaging':
+      env.hasConnectNative && safari
+        ? ('partial' as const)
+        : env.hasConnectNative
+          ? ('native' as const)
+          : ('unavailable' as const),
     'scripting.register-content-scripts': env.hasRegisterContentScripts
       ? ('native' as const)
       : ('unavailable' as const),
