@@ -22,6 +22,8 @@ import {
   type ResolvedTheme,
   type ThemePreference,
 } from './theme.ts'
+import { planKeyboardInset, resolveViewportPlan, type ViewportPlan } from './responsive.ts'
+export type { ViewportPlan }
 import { generateTokensCss } from './tokens-gen.ts'
 
 /** Subset of MediaQueryList the engine uses (injection-friendly). */
@@ -234,6 +236,141 @@ export function initPageTheme(deps: ThemeEngineDeps): ThemeEngine {
     refresh,
     adopt(shadowRoot: ShadowRoot): void {
       sheet.adoptInto(shadowRoot)
+    },
+    dispose(): void {
+      for (const unsub of unsubs) unsub()
+      unsubs.length = 0
+    },
+  }
+}
+
+/**
+ * M154 (milestones/M154.md) — the viewport engine, DOM half of
+ * `responsive.ts`.
+ *
+ * "Responsive layout rules and breakpoints in the component library" and
+ * "Virtual keyboard handling": the tier/density/gesture/keyboard
+ * DECISIONS are pure (`./responsive.ts`); this controller binds the real
+ * inputs (matchMedia for the coarse pointer and reduced-motion, the
+ * layout viewport width from visualViewport or innerWidth, the
+ * visualViewport presence gate) and publishes the plan on
+ * `documentElement` — `data-vexel-tier`, `data-vexel-density` and
+ * `data-vexel-motion`, plus `--vx-keyboard-inset` while the software
+ * keyboard is up. Custom properties inherit across shadow boundaries, so
+ * one attribute set re-lays every Vexel surface without reload, exactly
+ * like `data-vexel-theme` re-themes them.
+ */
+export interface ViewportSizeSource {
+  width: () => number
+  /** Subscribe to size changes; returns the unsubscribe fn. */
+  onResize?: (cb: () => void) => () => void
+  /** visualViewport presence — the M154 API gate. */
+  hasVisualViewport: boolean
+}
+
+export interface ViewportEngineDeps {
+  doc: Document
+  /** Defaults to doc.defaultView.matchMedia when available. */
+  matchMedia?: (query: string) => ThemeMediaQuery | undefined
+  /** Defaults to the view's innerWidth (+ visualViewport when present). */
+  size?: ViewportSizeSource
+}
+
+export interface ViewportEngine {
+  /** The plan currently published on the document element. */
+  readonly current: ViewportPlan
+  /** Re-resolve and republish the tier/density/motion attributes. */
+  refresh(): ViewportPlan
+  /**
+   * Feed one keyboard viewport sample; returns the inset (0 = closed) and
+   * publishes `--vx-keyboard-inset` when tracking is available. No-op (0)
+   * without visualViewport — the feature gate.
+   */
+  applyKeyboardViewport(next: { viewportHeight: number; keyboardHeight: number }): number
+  /** Remove listeners (idempotent). */
+  dispose(): void
+}
+
+const TIER_ATTRIBUTE = 'data-vexel-tier'
+const DENSITY_ATTRIBUTE = 'data-vexel-density'
+const MOTION_ATTRIBUTE = 'data-vexel-motion'
+const KEYBOARD_INSET_VAR = '--vx-keyboard-inset'
+
+function defaultViewportSize(doc: Document): ViewportSizeSource {
+  const view = doc.defaultView
+  const vv = (
+    view as unknown as {
+      visualViewport?: {
+        width: number
+        addEventListener(t: 'resize', l: () => void): void
+        removeEventListener(t: 'resize', l: () => void): void
+      }
+    }
+  ).visualViewport
+  if (vv) {
+    return {
+      width: () => vv.width,
+      hasVisualViewport: true,
+      onResize(cb: () => void): () => void {
+        vv.addEventListener('resize', cb)
+        return () => vv.removeEventListener('resize', cb)
+      },
+    }
+  }
+  return {
+    width: () => view?.innerWidth ?? 1024,
+    hasVisualViewport: false,
+    onResize: undefined,
+  }
+}
+
+/** Create the page viewport engine (M154 seam). */
+export function initPageViewport(deps: ViewportEngineDeps): ViewportEngine {
+  const matchMedia = deps.matchMedia ?? defaultMatchMedia(deps.doc)
+  const size = deps.size ?? defaultViewportSize(deps.doc)
+
+  let current: ViewportPlan = resolveViewportPlan({ width: 1024, coarse: false })
+  let keyboardInset = 0
+  const unsubs: (() => void)[] = []
+
+  const refresh = (): ViewportPlan => {
+    current = resolveViewportPlan({
+      width: size.width(),
+      coarse: matchMedia?.('(pointer: coarse)')?.matches === true,
+      reducedMotion: matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true,
+      visualViewport: size.hasVisualViewport,
+    })
+    const root = deps.doc.documentElement
+    root.setAttribute(TIER_ATTRIBUTE, current.tier)
+    root.setAttribute(DENSITY_ATTRIBUTE, current.density)
+    root.setAttribute(MOTION_ATTRIBUTE, current.motion)
+    return current
+  }
+
+  refresh()
+
+  for (const query of ['(pointer: coarse)', '(prefers-reduced-motion: reduce)']) {
+    const mq = matchMedia?.(query)
+    if (mq) {
+      const onChange = (): void => {
+        refresh()
+      }
+      mq.addEventListener('change', onChange)
+      unsubs.push(() => mq.removeEventListener('change', onChange))
+    }
+  }
+  if (size.onResize) unsubs.push(size.onResize(() => refresh()))
+
+  return {
+    get current(): ViewportPlan {
+      return current
+    },
+    refresh,
+    applyKeyboardViewport(next) {
+      if (!current.keyboardTracking) return 0
+      keyboardInset = planKeyboardInset(keyboardInset, next)
+      deps.doc.documentElement.style.setProperty(KEYBOARD_INSET_VAR, keyboardInset + 'px')
+      return keyboardInset
     },
     dispose(): void {
       for (const unsub of unsubs) unsub()
