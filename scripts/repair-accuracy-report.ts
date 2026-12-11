@@ -17,6 +17,9 @@ import { runAccuracyCorpus, type AccuracyReport } from '../packages/testkit/src/
 
 const ACCURACY_FLOOR = 0.99
 
+// M195: the machine-readable twin the transparency dashboard consumes.
+const ACCURACY_JSON = new URL('../docs/repair-accuracy.json', import.meta.url)
+
 function render(report: AccuracyReport): string {
   const lines: string[] = []
   lines.push('# Repair accuracy dashboard')
@@ -105,6 +108,22 @@ const report = runAccuracyCorpus(buildRepairCorpus())
 const doc = render(report)
 const outPath = path.resolve(import.meta.dirname, '../docs/repair-accuracy.md')
 fs.writeFileSync(outPath, doc)
+fs.writeFileSync(
+  ACCURACY_JSON,
+  JSON.stringify(
+    {
+      generatedAt: new Date().toISOString(),
+      entries: report.total,
+      comparable: report.comparable,
+      hits: report.hits,
+      accuracy: report.accuracy,
+      falsePositives: report.falsePositives,
+      divergences: report.divergences,
+    },
+    null,
+    2
+  ) + '\n'
+)
 
 console.log(
   'repair accuracy: ' +
