@@ -230,7 +230,7 @@ msgstr "{name}: tipe berkas tidak dikenal — lampirkan teks, kode atau gambar"
 msgid "{pct}% match"
 msgstr "{pct}% cocok"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} masalah ditemukan — semuanya memiliki perbaikan"
 
@@ -357,11 +357,11 @@ msgstr "Model AI"
 msgid "All"
 msgstr "Semua"
 
-#: src/doctor/surface.ts:287
+#: src/doctor/surface.ts:302
 msgid "All checks passed"
 msgstr "Semua pemeriksaan lulus"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "All features healthy"
 msgstr "Semua fitur sehat"
 
@@ -668,7 +668,7 @@ msgstr "cabang"
 msgid "Branch point"
 msgstr "Titik cabang"
 
-#: src/features/thread-rail.ts:311
+#: src/features/thread-rail.ts:313
 msgid "Branches"
 msgstr "Cabang"
 
@@ -680,11 +680,11 @@ msgstr "Jembatan"
 msgid "Bridge journal purged"
 msgstr "Jurnal jembatan dibersihkan"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 msgid "Bridge not paired"
 msgstr "Jembatan tidak dipasangkan"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge not reachable"
 msgstr "Jembatan tidak dapat dijangkau"
 
@@ -692,11 +692,11 @@ msgstr "Jembatan tidak dapat dijangkau"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Jembatan opsional — pasangkan nanti dari popup"
 
-#: src/doctor/surface.ts:135
+#: src/doctor/surface.ts:138
 msgid "Bridge outdated"
 msgstr "Jembatan usang"
 
-#: src/doctor/surface.ts:137
+#: src/doctor/surface.ts:140
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -714,7 +714,7 @@ msgstr "Pemasantian jembatan"
 msgid "Bridge pairing expired — pair again"
 msgstr "Pemasantian jembatan kedaluwarsa — pasangkan lagi"
 
-#: src/doctor/surface.ts:133
+#: src/doctor/surface.ts:136
 msgid "Bridge running"
 msgstr "Jembatan berjalan"
 
@@ -734,15 +734,15 @@ msgstr "Versi Bridge: {bridgeRoot}"
 msgid "Browse"
 msgstr "Jelajahi"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser supported"
 msgstr "Browser didukung"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:150
 msgid "Browser unsupported"
 msgstr "Browser tidak didukung"
 
-#: src/features/thread-rail.ts:320
+#: src/features/thread-rail.ts:322
 msgid "Budget"
 msgstr "Anggaran"
 
@@ -1137,8 +1137,8 @@ msgstr "Code repair"
 msgid "Collapse"
 msgstr "Collapse"
 
-#: src/features/thread-rail.ts:345
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:347
+#: src/features/thread-rail.ts:733
 msgid "Collapse outline"
 msgstr "Collapse outline"
 
@@ -1177,7 +1177,15 @@ msgstr "Command palette"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Commands are display only — Vexel never executes them."
 
-#: src/features/thread-rail.ts:302
+#: src/doctor/surface.ts:154
+msgid "Companion not registered"
+msgstr "Companion tidak terdaftar"
+
+#: src/doctor/surface.ts:154
+msgid "Companion registered"
+msgstr "Companion terdaftar"
+
+#: src/features/thread-rail.ts:304
 msgid "Compare"
 msgstr "Compare"
 
@@ -1229,7 +1237,7 @@ msgstr "Connect a Project Folder"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:221
+#: src/doctor/surface.ts:226
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:376
 msgid "Connected folder: {0}"
@@ -1300,7 +1308,8 @@ msgstr "Conversation exported ({kb} KB)"
 msgid "Copied"
 msgstr "Copied"
 
-#: src/doctor/surface.ts:195
+#: src/doctor/surface.ts:200
+#: src/doctor/surface.ts:243
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Copied — run it in a terminal and re-run the checks"
 
@@ -1336,7 +1345,7 @@ msgstr "Copied with unverified syntax (Line {errLine})"
 #: src/features/code-toolbar/toolbar.ts:16
 #: src/features/palette/view.ts:85
 #: src/features/snippet-panel.ts:405
-#: src/features/thread-rail.ts:471
+#: src/features/thread-rail.ts:473
 #: src/popup.ts:252
 #: src/popup.ts:598
 msgid "Copy"
@@ -1346,11 +1355,11 @@ msgstr "Copy"
 msgid "Copy actions"
 msgstr "Copy actions"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this code block"
 msgstr "Copy actions for this code block"
 
-#: src/features/thread-rail.ts:475
+#: src/features/thread-rail.ts:477
 msgid "Copy actions for this turn"
 msgstr "Copy actions for this turn"
 
@@ -1399,9 +1408,13 @@ msgstr "Copy digest as Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:196
+#: src/doctor/surface.ts:201
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
+
+#: src/doctor/surface.ts:244
+msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1791,7 +1804,7 @@ msgid "Export thread"
 msgstr "Ekspor percakapan"
 
 #: src/features/palette/view.ts:86
-#: src/features/thread-rail.ts:280
+#: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Ekspor…"
 
@@ -1848,7 +1861,7 @@ msgstr "Favorit berlaku untuk cabang daun."
 msgid "Features"
 msgstr "Fitur"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:156
 msgid "Features degraded"
 msgstr "Fitur terdegradasi"
 
@@ -1917,7 +1930,7 @@ msgstr "Selesai membaca"
 msgid "First-run onboarding"
 msgstr "Pemulaan saat pertama kali"
 
-#: src/doctor/surface.ts:261
+#: src/doctor/surface.ts:276
 msgid "Fix"
 msgstr "Perbaiki"
 
@@ -1940,11 +1953,11 @@ msgstr "Folder"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Konteks folder dari {folderName}: {0} file, {1} dilewati · {2} token"
 
-#: src/doctor/surface.ts:224
+#: src/doctor/surface.ts:229
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Folder tidak terhubung — pilih satu dari popup atau palet"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:146
 msgid "Folder permission lost"
 msgstr "Izin folder hilang"
 
@@ -2334,7 +2347,7 @@ msgstr "Embedding lokal bersifat opsional — aktifkan di pengaturan di bawah."
 msgid "Local engines only"
 msgstr "Hanya mesin lokal"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "Local folder connected"
 msgstr "Folder lokal terhubung"
 
@@ -2530,8 +2543,8 @@ msgstr "Tidak ada batasan yang ditemukan — tambahkan bahasa, versi, atau yang 
 
 #: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:210
-#: src/features/thread-rail.ts:678
-#: src/features/thread-rail.ts:690
+#: src/features/thread-rail.ts:680
+#: src/features/thread-rail.ts:692
 #: src/features/thread-tools.ts:313
 #: src/features/thread-tools.ts:330
 msgid "No conversation turns found"
@@ -2561,11 +2574,11 @@ msgstr "Tidak ada perbaikan untuk temuan ini."
 msgid "No git repository found here"
 msgstr "Tidak ada repositori git yang ditemukan di sini"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:144
 msgid "No local folder connected"
 msgstr "Tidak ada folder lokal yang terhubung"
 
-#: src/features/thread-rail.ts:512
+#: src/features/thread-rail.ts:514
 msgid "No matches"
 msgstr "Tidak ada yang cocok"
 
@@ -2848,8 +2861,8 @@ msgstr "Buka panel library thread"
 msgid "Open the thread library panel"
 msgstr "Buka popup Vexel untuk pasangkan bridge"
 
-#: src/doctor/surface.ts:210
-#: src/doctor/surface.ts:213
+#: src/doctor/surface.ts:215
+#: src/doctor/surface.ts:218
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Optimalkan query SQL lambat, indeks komposit, dan rencana eksekusi."
 
@@ -2918,7 +2931,7 @@ msgstr "Pasangkan bridge"
 msgid "Paired ✓"
 msgstr "Tersambung ✓"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:142
 msgid "Pairing key expired"
 msgstr "Kunci pasangan kedaluwarsa"
 
@@ -3050,11 +3063,11 @@ msgstr "Disematkan oleh kebijakan"
 msgid "Pinned to favorites."
 msgstr "Disematkan ke favorit."
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
 msgstr "Kemampuan platform lengkap"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:152
 msgid "Platform limits detected"
 msgstr "Batasan platform terdeteksi"
 
@@ -3248,7 +3261,7 @@ msgstr "Menyematkan ulang {0} dari {1} ({2}%)"
 msgid "Re-run"
 msgstr "Jalankan ulang"
 
-#: src/features/thread-rail.ts:338
+#: src/features/thread-rail.ts:340
 msgid "Read"
 msgstr "Baca"
 
@@ -3837,7 +3850,7 @@ msgstr "Cari pengaturan"
 msgid "Search snippets"
 msgstr "Cari cuplikan kode"
 
-#: src/features/thread-rail.ts:287
+#: src/features/thread-rail.ts:289
 msgid "Search the thread outline"
 msgstr "Cari kerangka utas"
 
@@ -3930,8 +3943,8 @@ msgstr "Cheat sheet shortcut"
 msgid "Shortcuts"
 msgstr "Shortcut"
 
-#: src/features/thread-rail.ts:273
-#: src/features/thread-rail.ts:731
+#: src/features/thread-rail.ts:275
+#: src/features/thread-rail.ts:733
 msgid "Show outline"
 msgstr "Tampilkan kerangka"
 
@@ -4042,7 +4055,7 @@ msgstr "Lewati"
 msgid "Skip code"
 msgstr "Lewati kode"
 
-#: src/features/thread-rail.ts:264
+#: src/features/thread-rail.ts:266
 msgid "Skip turn navigation"
 msgstr "Lewati navigasi giliran"
 
@@ -4097,7 +4110,7 @@ msgstr "Cuplikan kode disimpan ke perpustakaan"
 msgid "Snippet saved to the library."
 msgstr "Cuplikan kode disimpan ke perpustakaan."
 
-#: src/features/thread-rail.ts:329
+#: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "Cuplikan kode"
 
@@ -4123,7 +4136,7 @@ msgstr "Diurutkan berdasarkan"
 
 #: src/features/citations-panel.ts:175
 #: src/features/citations-panel.ts:180
-#: src/features/thread-rail.ts:293
+#: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "Sumber"
 
@@ -4187,7 +4200,7 @@ msgstr "Langkah 3 dari 3 · Alur & Kecepatan"
 msgid "Stop"
 msgstr "Hentikan"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage quota tight"
 msgstr "Kuota penyimpanan menipis"
 
@@ -4195,7 +4208,7 @@ msgstr "Kuota penyimpanan menipis"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Penyimpanan tidak tersedia — tidak ada yang dihapus"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:148
 msgid "Storage usage healthy"
 msgstr "Penggunaan penyimpanan sehat"
 
@@ -4444,7 +4457,7 @@ msgstr "Pustaka thread tidak tersedia"
 msgid "Thread library opened"
 msgstr "Pustaka thread dibuka"
 
-#: src/features/thread-rail.ts:363
+#: src/features/thread-rail.ts:365
 msgid "Thread outline"
 msgstr "Outline thread"
 
@@ -4656,7 +4669,7 @@ msgstr "embaruan diterapkan: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Perbarui diff (terpin → terbaru)"
 
-#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:250
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Perbarui browser ke versi terbaru dan jalankan kembali pemeriksaan"
 
@@ -4728,7 +4741,7 @@ msgstr "Vexel tetap tidak aktif di asal yang belum Anda berikan — mengaktifkan
 #~ msgid "Vexel tutorials"
 #~ msgstr "Tutorial Vexel"
 
-#: src/boot.ts:48
+#: src/boot.ts:49
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel diperbarui — muat ulang halaman untuk mengaktifkannya kembali."
 
