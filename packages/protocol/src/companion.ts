@@ -37,6 +37,10 @@ export interface ProtoVersion {
  * M70: minor 1 adds the host→client `event` envelope and the `workspace`
  * capability (backward-compatible additions — a v1.0 session never receives
  * an `event` frame, the host gates emission on the negotiated minor).
+ * M72 adds the `search` capability without a minor bump: no new frame
+ * grammar — the capability negotiation alone gates `search.code`, and a
+ * v1.1 session against an older daemon answers the standard CAPABILITY
+ * error.
  */
 export const COMPANION_PROTO: ProtoVersion = { major: 1, minor: 1 }
 
@@ -48,6 +52,7 @@ export const COMPANION_CAPABILITIES = [
   'git',
   'index',
   'mcp',
+  'search',
   'workspace',
 ] as const
 
