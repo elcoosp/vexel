@@ -21,6 +21,12 @@ docs-match-code test fails when this file drifts from the registry.
 | `search.code` | method | `"SEARCH_CODE" · ≤ 4194304 B · 8000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `commands.list` | method | `"LIST_COMMANDS" · ≤ 262144 B · 8000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `commands.run` | method | `"RUN_COMMAND" · ≤ 3145728 B · 620000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `logs.tail` | method | `"TAIL_LOG" · ≤ 524288 B · 10000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `logs.attach` | method | `"ATTACH_LOG_TAIL" · ≤ 524288 B · 10000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `checkpoint.snapshot` | method | `"CHECKPOINT_SNAPSHOT" · ≤ 16384 B · 120000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `checkpoint.list` | method | `"CHECKPOINT_LIST" · ≤ 65536 B · 8000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `checkpoint.restore` | method | `"CHECKPOINT_RESTORE" · ≤ 2097152 B · 120000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `checkpoint.prune` | method | `"CHECKPOINT_PRUNE" · ≤ 65536 B · 120000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.write` | method | `"WRITE_FILE" · ≤ 655360 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.writeConfirm` | method | `"CONFIRM_WRITE" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.undo` | method | `"UNDO_WRITE" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
