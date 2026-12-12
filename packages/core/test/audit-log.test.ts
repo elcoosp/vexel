@@ -180,6 +180,12 @@ describe('M75 — the audited-method table and targets', () => {
       'review.stage',
       'git.branch',
       'git.commit',
+      // M86: the keychain surface — "Audit entries on access"; the target
+      // is the reference (the value never reaches the entry builder).
+      'secret.set',
+      'secret.delete',
+      'secret.list',
+      'secret.test',
     ])
   })
 
