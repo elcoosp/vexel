@@ -81,3 +81,76 @@ export async function runGit(
     return { stdout: (typeof e.stdout === 'string' ? e.stdout : '') || '', truncated: true }
   }
 }
+
+// ---------------------------------------------------------------------------
+// M84 (milestones/M84.md) — the workflow runner: hooks run as the user
+// configured, visible output.
+// ---------------------------------------------------------------------------
+
+/**
+ * The workflow `-c` overrides: the M19 hardening MINUS the hooksPath kill
+ * switch. `git commit` through this runner executes the user's own
+ * pre-commit/commit-msg hooks with their visible output — the M84
+ * acceptance "Hooks run as the user configured (visible output)" — while
+ * fsmonitor, remote helpers and optional locks stay pinned off exactly
+ * like the safe runner. The caller appends neither `--no-verify` nor any
+ * `-c commit.gpgsign`/`--no-gpg-sign` override (core's planCommitArgs
+ * guarantees the argv; signing passthrough means the user's config rules).
+ */
+export const WORKFLOW_GIT_FLAGS: readonly string[] = [
+  '-c',
+  'core.fsmonitor=false',
+  '-c',
+  'protocol.allow=never',
+  '--no-optional-locks',
+]
+
+export interface GitWorkflowRun {
+  ok: boolean
+  stdout: string
+  /** Hook diagnostics and git errors land here — surfaced to the user. */
+  stderr: string
+  /** The child exit code (null when killed by a signal/timeout). */
+  exitCode: number | null
+}
+
+/**
+ * Run a workflow-shape git command (commit is the point) with hooks
+ * ENABLED. Unlike `runGit` (reads and index writes — hooksPath pinned to
+ * /dev/null since M0.1 SEC-07), a commit is the user's own declaration of
+ * consent (`confirm: true` on the wire): their configured hooks run and
+ * their stdout/stderr surface verbatim. A non-zero exit — a failing hook
+ * or a refused commit — is a RESULT ({ok:false, exitCode, stderr}), never
+ * a throw, so the wire answer shows the hook's own words.
+ */
+export async function runGitWithHooks(
+  args: readonly string[],
+  cwd: string,
+  timeoutMs = 30_000,
+  maxBuffer = 4 * 1024 * 1024
+): Promise<GitWorkflowRun> {
+  const argv = [...WORKFLOW_GIT_FLAGS, ...args]
+  try {
+    const { stdout, stderr } = await execFileAsync('git', argv, {
+      cwd,
+      timeout: timeoutMs,
+      maxBuffer,
+      env: {
+        ...process.env,
+        GIT_CONFIG_NOSYSTEM: '1',
+        GIT_TERMINAL_PROMPT: '0',
+        GIT_OPTIONAL_LOCKS: '0',
+      },
+    })
+    return { ok: true, stdout: stdout || '', stderr: stderr || '', exitCode: 0 }
+  } catch (err: unknown) {
+    const e = err as { stdout?: string; stderr?: string; code?: number | string }
+    const exitCode = typeof e.code === 'number' ? e.code : null
+    return {
+      ok: false,
+      stdout: typeof e.stdout === 'string' ? e.stdout : '',
+      stderr: typeof e.stderr === 'string' ? e.stderr : '',
+      exitCode,
+    }
+  }
+}
