@@ -302,9 +302,11 @@ msgstr "क्रेडेंशियल जैसा मान मशीन �
 msgid "A{0} vs B{1}"
 msgstr "A{0} बनाम B{1}"
 
-#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
-msgstr "स्वीकार करें"
+msgstr "स्वीकारें"
+
+msgid "Accepted"
+msgstr "स्वीकृत"
 
 #. placeholder {0}: String(d.activeRevision)
 #: src/adapters/drift-surface.ts:44
@@ -427,6 +429,10 @@ msgstr "उत्तर {0}"
 msgid "Answer to read"
 msgstr "पढ़ने के लिए उत्तर"
 
+#: src/features/patch-pipeline-surface.ts:237
+msgid "applied"
+msgstr "लागू"
+
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
@@ -437,6 +443,10 @@ msgstr "{0} फ़ाइलें लागू कीं"
 #: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "लागू करें"
+
+#: src/features/patch-pipeline-surface.ts:125
+msgid "Apply + format + verify"
+msgstr "लागू करें + फ़ॉर्मेट करें + सत्यापित करें"
 
 #: src/features/multi-file.ts:302
 msgid "Apply all"
@@ -460,6 +470,10 @@ msgstr "इंपोर्ट लागू करें"
 #: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "विलीन लागू करें"
+
+#: src/features/patch-pipeline-surface.ts:126
+msgid "Apply only"
+msgstr "केवल लागू करें"
 
 #: src/features/code-save.ts:467
 msgid "Apply patch"
@@ -533,6 +547,10 @@ msgstr "कमांड आउटपुट संलग्न करें"
 msgid "Attach crop"
 msgstr "क्रॉप अटैच करें"
 
+#: src/features/patch-pipeline-surface.ts:199
+msgid "Attach failure to composer"
+msgstr "विफलता कंपोज़र से जोड़ें"
+
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "फ़ाइल या Pack फ़ोल्डर अटैच करें"
@@ -558,6 +576,7 @@ msgstr "अटैच अस्वीकृत — उपयोगकर्ता
 msgid "Attach selected"
 msgstr "चयनित संलग्न करें"
 
+#: src/features/log-tail-surface.ts:167
 msgid "Attach tail snapshot"
 msgstr "लॉग टेल संलग्न करें"
 
@@ -621,6 +640,7 @@ msgstr "अटैचमेंट का नाम बदलकर {next} कि�
 msgid "Attachments"
 msgstr "अटैचमेंट"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
 msgstr "स्वतः"
 
@@ -912,21 +932,30 @@ msgstr "सिंटैक्स जाँचें"
 msgid "Checking…"
 msgstr "जाँच हो रही है…"
 
+#: src/features/checkpoint-timeline-surface.ts:142
 msgid "Checkpoint created"
 msgstr "चेकपॉइंट बनाया गया"
 
+#: src/features/checkpoint-timeline-surface.ts:138
 msgid "Checkpoint now"
 msgstr "अभी चेकपॉइंट"
 
+#: src/features/checkpoint-timeline-surface.ts:207
+#: src/features/checkpoint-timeline-surface.ts:242
+#: src/features/checkpoint-timeline-surface.ts:276
 msgid "Checkpoint restore failed"
 msgstr "चेकपॉइंट पुनर्स्थापना विफल"
 
+#: src/features/checkpoint-timeline-surface.ts:204
+#: src/features/checkpoint-timeline-surface.ts:238
 msgid "Checkpoint restored"
 msgstr "चेकपॉइंट पुनर्स्थापित"
 
+#: src/features/checkpoint-timeline-surface.ts:62
 msgid "Checkpoints"
 msgstr "चेकपॉइंट"
 
+#: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
 msgstr "चेकपॉइंट साफ़ किए गए"
 
@@ -950,7 +979,7 @@ msgstr "साफ़ थ्रेड क्लिपबोर्ड पर क�
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "/refactor-clean से कोड साफ़ करें"
 
-#: src/features/log-tail-surface.ts:167
+#: src/features/log-tail-surface.ts:163
 #: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "साफ़ करें"
@@ -1241,6 +1270,9 @@ msgstr "कमांड पैलेट"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "कमांड केवल प्रदर्शन के लिए हैं — Vexel उन्हें कभी निष्पादित नहीं करता."
 
+msgid "Commit message copied"
+msgstr "कमिट संदेश कॉपी हुआ"
+
 #: src/doctor/surface.ts:154
 msgid "Companion not registered"
 msgstr "Companion पंजीकृत नहीं"
@@ -1278,6 +1310,7 @@ msgstr "तुलना स्रोत"
 #~ msgid "Completed — run it again anytime"
 #~ msgstr "पूर्ण — कभी भी दोबारा चलाएँ"
 
+#: src/features/checkpoint-timeline-surface.ts:181
 msgid "Confirm restore"
 msgstr "पुनर्स्थापना की पुष्टि करें"
 
@@ -1453,6 +1486,9 @@ msgstr "साफ़ Markdown थ्रेड क्लिपबोर्ड प
 #: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "कोड कॉपी करें"
+
+msgid "Copy commit message"
+msgstr "कमिट संदेश कॉपी करें"
 
 #: src/features/compare-panel.ts:298
 msgid "Copy comparison as Markdown"
@@ -1726,6 +1762,7 @@ msgstr "अटैच करने के लिए फ़ाइलें, फ़
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "ड्रॉप योजना: {acceptedCount} जुड़े, {0} छोड़े · {tokens} / {budget} टोकन"
 
+#: src/features/log-tail-surface.ts:184
 msgid "dropped"
 msgstr "छोड़े गए"
 
@@ -1941,6 +1978,10 @@ msgstr "विफल अनुरोध"
 msgid "Failed to write file"
 msgstr "फ़ाइल लिखना विफल"
 
+#: src/features/patch-pipeline-surface.ts:203
+msgid "Failure context attached"
+msgstr "विफलता संदर्भ जोड़ा गया"
+
 #: src/features/branch-panel.ts:300
 msgid "family"
 msgstr "परिवार"
@@ -1988,6 +2029,8 @@ msgstr "फ़ाइल"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "फ़ाइल मौजूद है — डिफ़ देखें, फिर अध्यारोपित करें:"
 
+#: src/features/checkpoint-timeline-surface.ts:178
+#: src/features/checkpoint-timeline-surface.ts:224
 msgid "files"
 msgstr "फ़ाइलें"
 
@@ -2001,6 +2044,9 @@ msgstr "फ़ाइलें"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "फ़ाइलें ({0})"
+
+msgid "files changed"
+msgstr "बदली गई फ़ाइलें"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2177,6 +2223,9 @@ msgstr "लिखने के लिए किसी भी कोड ब्ल
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
+
+msgid "Hunk reverted"
+msgstr "हंक पुनर्स्थापित"
 
 #: src/features/ai-manager-panel.ts:291
 msgid "I agree"
@@ -2374,6 +2423,10 @@ msgstr "पिछले प्रॉम्प्ट पर जाएँ"
 msgid "Keep"
 msgstr "रखें"
 
+#: src/features/patch-pipeline-surface.ts:144
+msgid "Keep changes"
+msgstr "परिवर्तन रखें"
+
 #: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "वर्तमान फ़ाइल रखें"
@@ -2382,6 +2435,9 @@ msgstr "वर्तमान फ़ाइल रखें"
 #: src/features/cheat-sheet.ts:95
 msgid "Keyboard shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
+
+msgid "Keyboard: j/k move · a accept · r reject"
+msgstr "कीबोर्ड: j/k हिलाएँ · a स्वीकारें · r अस्वीकारें"
 
 #: src/options.ts:61
 msgid "Language"
@@ -2413,6 +2469,7 @@ msgstr "अंतिम प्रॉम्प्ट"
 msgid "last verdict: {0}"
 msgstr "ंतिम निर्णय: {0}"
 
+#: src/features/checkpoint-timeline-surface.ts:252
 msgid "left in place"
 msgstr "यथास्थिति में छोड़ा गया"
 
@@ -2451,6 +2508,7 @@ msgstr "पंक्ति {0}:{1}"
 msgid "Line numbers"
 msgstr "पंक्ति संख्या"
 
+#: src/features/log-tail-surface.ts:183
 msgid "lines"
 msgstr "पंक्तियाँ"
 
@@ -2507,6 +2565,7 @@ msgstr "स्थानीय फ़ोल्डर जुड़ा"
 msgid "Local Folder Connected"
 msgstr "स्थानीय फ़ोल्डर जुड़ा"
 
+#: src/features/log-tail-surface.ts:68
 msgid "Log tail"
 msgstr "लॉग टेल"
 
@@ -2952,12 +3011,17 @@ msgstr "off"
 msgid "Ok"
 msgstr "ठीक"
 
+#: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
 msgstr "विंडो सीमा से पुरानी पंक्तियाँ"
 
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "ालू"
+
+#: src/features/patch-pipeline-surface.ts:141
+msgid "On failure"
+msgstr "विफलता पर"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
@@ -3075,7 +3139,7 @@ msgid "Output attached to composer"
 msgstr "आउटपुट कंपोज़र से संलग्न"
 
 #: src/features/command-attach-surface.ts:85
-#: src/features/log-tail-surface.ts:215
+#: src/features/log-tail-surface.ts:211
 msgid "over budget"
 msgstr "बजट से अधिक"
 
@@ -3139,6 +3203,10 @@ msgstr "पेयरिंग कुंजी समाप्त"
 #~ msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "सैंडबॉक्स कंपोज़र में विफलता का लक्षण पेस्ट करें — इनवोक करते ही चरण पूरा हो जाता है।"
 
+#: src/features/patch-pipeline-surface.ts:228
+msgid "Paste a patch first"
+msgstr "पहले पैच पेस्ट करें"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "पेस्ट क्लिपबोर्ड पर कॉपी — कंपोज़र ने स्वीकार नहीं किया"
@@ -3159,6 +3227,10 @@ msgstr "पेस्ट अवरोधन"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "पेस्ट कंपोज़र में पुनर्स्थापित"
+
+#: src/features/patch-pipeline-surface.ts:106
+msgid "Paste the diff to apply"
+msgstr "लागू करने के लिए diff पेस्ट करें"
 
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
@@ -3182,6 +3254,14 @@ msgstr "पैच हंक"
 msgid "Patch hunks ready for review"
 msgstr "पैच हंक समीक्षा के लिए तैयार"
 
+#: src/features/patch-pipeline-surface.ts:98
+msgid "Patch pipeline"
+msgstr "पैच पाइपलाइन"
+
+#: src/features/patch-pipeline-surface.ts:105
+msgid "Patch text"
+msgstr "पैच टेक्स्ट"
+
 #. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
@@ -3191,8 +3271,8 @@ msgstr "{0} पैच किया"
 msgid "Path copied"
 msgstr "पथ कॉपी हुआ"
 
-#: src/features/log-tail-surface.ts:163
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:159
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 #: src/features/voice-dictation-panel.ts:362
 msgid "Pause"
@@ -3202,6 +3282,7 @@ msgstr "विराम"
 msgid "Pause between blocks (ms)"
 msgstr "ब्लॉकों के बीच विराम (ms)"
 
+#: src/features/log-tail-surface.ts:191
 msgid "paused"
 msgstr "रुका हुआ"
 
@@ -3237,6 +3318,7 @@ msgstr "व्यक्तिगत डेटा"
 msgid "Personal data detected — redact or review before sending."
 msgstr "व्यक्तिगत डेटा मिला — भेजने से पहले रिडैक्ट करें या समीक्षा करें."
 
+#: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "व्यक्तिगत मान हटाए गए"
 
@@ -3258,6 +3340,7 @@ msgstr "पिन करें"
 msgid "Pin override"
 msgstr "अधिरोप पिन करें"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "pinned"
 msgstr "पिन किया गया"
 
@@ -3273,6 +3356,10 @@ msgstr "नीति द्वारा पिन"
 #: src/features/prompt-history-panel.ts:472
 msgid "Pinned to favorites."
 msgstr "पसंदीदा में पिन हुआ."
+
+#: src/features/patch-pipeline-surface.ts:123
+msgid "Pipeline preset"
+msgstr "पाइपलाइन प्रीसेट"
 
 #: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
@@ -3629,13 +3716,15 @@ msgstr "संदर्भ \"{0}\" जोड़ा"
 msgid "Refresh"
 msgstr "ताज़ा करें"
 
-#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
-msgstr "अस्वीकार करें"
+msgstr "अस्वीकारें"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "अस्वीकार करें और हटाएँ"
+
+msgid "Rejected"
+msgstr "अस्वीकृत"
 
 #. placeholder {0}: res.value.reason
 #. placeholder {1}: res.value.detail
@@ -3715,6 +3804,7 @@ msgstr "रिपेयर स्कैन अंतराल (ms)"
 msgid "Repaired"
 msgstr "रिपेयर हुआ"
 
+#: src/features/log-tail-surface.ts:127
 msgid "repeats"
 msgstr "बार दोहराया"
 
@@ -3779,6 +3869,8 @@ msgstr "दृश्य रीसेट करें"
 msgid "Respect ignore rules"
 msgstr "ignore नियमों का सम्मान करें"
 
+#: src/features/checkpoint-timeline-surface.ts:181
+#: src/features/checkpoint-timeline-surface.ts:234
 msgid "Restore"
 msgstr "पुनर्स्थापित करें"
 
@@ -3799,7 +3891,7 @@ msgstr "पुनर्स्थापित टर्न — रूपरेख
 msgid "restored turn (no highlight)"
 msgstr "पुनर्स्थापित टर्न (कोई हाइलाइट नहीं)"
 
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 msgid "Resume"
 msgstr "पुनः आरंभ"
@@ -3807,6 +3899,20 @@ msgstr "पुनः आरंभ"
 #: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "फिर कोशिश करें"
+
+msgid "Revert failed"
+msgstr "पुनर्स्थापना विफल"
+
+msgid "Revert hunk"
+msgstr "हंक पुनर्स्थापित करें"
+
+#: src/features/patch-pipeline-surface.ts:143
+msgid "Revert on failure"
+msgstr "विफलता पर पुनर्स्थापित करें"
+
+#: src/features/patch-pipeline-surface.ts:238
+msgid "reverted"
+msgstr "पुनर्स्थापित"
 
 #: src/features/code-save.ts:736
 #: src/features/code-save.ts:857
@@ -3825,6 +3931,9 @@ msgstr "समीक्षा करें"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "यह पैच हंक-दर-हंक समीक्षा और लागू करें"
 
+msgid "Review changes"
+msgstr "बदलाव समीक्षा"
+
 #: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "समीक्षा विफल"
@@ -3841,6 +3950,9 @@ msgstr "रिपोर्ट समीक्षा करें, फिर क�
 #: src/features/clipper-panel.ts:271
 msgid "review the scan rules before sending."
 msgstr "भेजने से पहले स्कैन नियम समीक्षा करें."
+
+msgid "Review unavailable"
+msgstr "समीक्षा उपलब्ध नहीं"
 
 #: src/adapters/site-access-surface.ts:125
 #: src/policy/policy-surface.ts:138
@@ -3907,6 +4019,7 @@ msgstr "ोल बैक अस्वीकृत: {0}"
 msgid "Rolled back — {0}"
 msgstr "ोल बैक हो गया — {0}"
 
+#: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "रोटेट हुआ — नई फ़ाइल पढ़ी जा रही है"
 
@@ -3931,6 +4044,10 @@ msgstr "जाँचें चलाएँ"
 msgid "Run command"
 msgstr "Run command"
 
+#: src/features/patch-pipeline-surface.ts:247
+msgid "Run pipeline"
+msgstr "पाइपलाइन चलाएँ"
+
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "कनेक्शन और स्टोरेज जाँचें चलाएँ — मिली हर समस्या सुधार के साथ आती है."
@@ -3942,6 +4059,10 @@ msgstr "कनेक्शन और स्टोरेज जाँचें �
 #: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
+
+#: src/features/patch-pipeline-surface.ts:233
+msgid "Running pipeline…"
+msgstr "पाइपलाइन चल रही है…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4125,7 +4246,7 @@ msgid "Secrets"
 msgstr "सीक्रेट"
 
 #: src/features/command-attach-surface.ts:113
-#: src/features/log-tail-surface.ts:190
+#: src/features/log-tail-surface.ts:186
 msgid "secrets redacted"
 msgstr "संपादित रहस्य"
 
@@ -4421,6 +4542,15 @@ msgstr "वाक् दर"
 msgid "Speech synthesis is not available in this context."
 msgstr "इस संदर्भ में स्पीच सिंथेसिस उपलब्ध नहीं."
 
+msgid "Stage selected"
+msgstr "चयनित स्टेज करें"
+
+msgid "Staged to index"
+msgstr "इंडेक्स में स्टेज"
+
+msgid "Staging failed"
+msgstr "स्टेजिंग विफल"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "GitHub पर तारा दें"
@@ -4554,6 +4684,7 @@ msgstr "टैग नाम"
 msgid "Tag…"
 msgstr "टैग…"
 
+#: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "लॉग टेल कंपोज़र से जोड़ा गया"
 
@@ -4807,7 +4938,7 @@ msgid "Token calibration (%)"
 msgstr "टोकन कैलिब्रेशन (%)"
 
 #: src/features/command-attach-surface.ts:84
-#: src/features/log-tail-surface.ts:214
+#: src/features/log-tail-surface.ts:210
 msgid "tokens"
 msgstr "टोकन"
 
@@ -5031,6 +5162,14 @@ msgstr "सत्यापित करें"
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "श्रृंखला सत्यापित करें"
+
+#: src/features/patch-pipeline-surface.ts:136
+msgid "verify command names, comma separated"
+msgstr "सत्यापन कमांड नाम, अल्पविराम से अलग"
+
+#: src/features/patch-pipeline-surface.ts:135
+msgid "Verify commands"
+msgstr "सत्यापन कमांड"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
