@@ -693,8 +693,9 @@ export function renderRejReport(patch: ParsedPatch, results: readonly PatchFileR
 }
 
 // ---------------------------------------------------------------------------
-// M17 policy routing (create/update ride WritePlan; delete/rename wait for
-// the M82 transport seam)
+// M17 policy routing (create/update ride WritePlan; delete/rename stay
+// blocked — the M82 pipeline carries the seam but the M17 journal has no
+// delete-shaped record yet, so they fail closed with an actionable reason)
 // ---------------------------------------------------------------------------
 
 export interface PlannedWrite {
@@ -726,9 +727,9 @@ export interface PlanPatchOptions {
  * Apply every file and route the outcomes through the M17 engine:
  * create/update become validated WritePlans (allow / deny / needs-confirm
  * — an overwrite can never bypass the diff + confirmation); delete/rename
- * pass the same path policy but need a transport operation the bridge does
- * not expose yet (the M82 patch-pipeline seam), so they are reported as
- * blocked instead of silently dropped.
+ * pass the same path policy but are not content writes the M17 journal can
+ * undo (no delete-shaped record; ADR 0073 §4), so the M82 patch pipeline
+ * fails its apply step closed on them instead of silently dropping them.
  */
 export function planPatchWrites(
   patch: ParsedPatch,
@@ -771,7 +772,8 @@ export function planPatchWrites(
       blocked.push({
         path: targetPath,
         op: file.op,
-        reason: 'delete/rename needs a transport operation (M82 patch pipeline v2 seam)',
+        reason:
+          'delete/rename is not a content write (the M17 journal has no delete-shaped record; ADR 0073 §4)',
       })
     }
   }
