@@ -198,6 +198,9 @@ const ENDPOINTS = {
   'format.code': { v1: '/v1/format', legacy: '/format' },
   // M51: the repair verification route is v2-only (new capability).
   'repair.verify': { v1: '/v1/repair/verify', legacy: null },
+  // M72: the code-search route is v2-only (one core engine, also the
+  // companion `search.code` wire method).
+  'search.code': { v1: '/v1/search/code', legacy: null },
 } as const
 
 type BridgeEndpoint = keyof typeof ENDPOINTS
@@ -407,6 +410,13 @@ const handlers: RpcHandlerMap = {
   // M51 (milestones/M51.md): the validity oracle's parser-backed verdict.
   'repair.verify': ({ code, lang, check }: CatalogRequest<'repair.verify'>) =>
     postBridgeData('repair.verify', { code, lang, check }, 4000),
+  /**
+   * M72 (milestones/M72.md): the one search engine behind the palette's
+   * `@search:` / `@symbol:` providers — three result groups (files,
+   * symbols, matches) with snippet windows and the truncation flag.
+   */
+  'search.code': (req: CatalogRequest<'search.code'>) =>
+    postBridgeData('search.code', { ...req }, 8000),
   'bridge.health': () => ({ ok: true, version: PROTOCOL_VERSION, capabilities: CAPABILITIES }),
   /**
    * M4 (milestones/M4.md): the `settings.get/set` handlers deferred by the
