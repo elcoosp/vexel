@@ -287,6 +287,10 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     ...(policyStore !== undefined ? { policy: policyStore } : {}),
     ...(auditStore !== undefined ? { audit: auditStore } : {}),
     ...(watcherHost !== undefined ? { watcher: watcherHost } : {}),
+    // M82: the pipeline's step events ride the same broker the watcher
+    // and the audit store use; delivery stays session-gated (minor >= 1
+    // + the `workspace` capability).
+    events: broker,
     ...(checkpointStore !== null ? { checkpoints: checkpointStore } : {}),
     ...(indexStore !== undefined && indexStore !== null
       ? {
