@@ -18,6 +18,7 @@ docs-match-code test fails when this file drifts from the registry.
 | `skills.update` | method | `"UPDATE_LOCAL_SKILL" · ≤ 2048 B · 70000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.browse` | method | `"BROWSE_DIR" · ≤ 4096 B · 12000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.read` | method | `"FETCH_FILE_CONTENT" · ≤ 2048 B · 12000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `search.code` | method | `"SEARCH_CODE" · ≤ 4194304 B · 8000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.write` | method | `"WRITE_FILE" · ≤ 655360 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.writeConfirm` | method | `"CONFIRM_WRITE" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.undo` | method | `"UNDO_WRITE" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
