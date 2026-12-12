@@ -335,9 +335,11 @@ msgstr "Un valor con forma de credencial está a punto de salir de la máquina."
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
-#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
 msgstr "Aceptar"
+
+msgid "Accepted"
+msgstr "Aceptado"
 
 #. placeholder {0}: String(d.activeRevision)
 #: src/adapters/drift-surface.ts:44
@@ -460,6 +462,10 @@ msgstr "Respuesta {0}"
 msgid "Answer to read"
 msgstr "Respuesta a leer"
 
+#: src/features/patch-pipeline-surface.ts:237
+msgid "applied"
+msgstr "aplicados"
+
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
@@ -470,6 +476,10 @@ msgstr "Se aplicaron {0} archivos"
 #: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "Aplicar"
+
+#: src/features/patch-pipeline-surface.ts:125
+msgid "Apply + format + verify"
+msgstr "Aplicar + formatear + verificar"
 
 #: src/features/multi-file.ts:302
 msgid "Apply all"
@@ -493,6 +503,10 @@ msgstr "Aplicar importación"
 #: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "Aplicar combinado"
+
+#: src/features/patch-pipeline-surface.ts:126
+msgid "Apply only"
+msgstr "Solo aplicar"
 
 #: src/features/code-save.ts:467
 msgid "Apply patch"
@@ -566,6 +580,10 @@ msgstr "Adjuntar salida del comando"
 msgid "Attach crop"
 msgstr "Adjuntar recorte"
 
+#: src/features/patch-pipeline-surface.ts:199
+msgid "Attach failure to composer"
+msgstr "Adjuntar fallo al compositor"
+
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "Adjuntar archivo o empaquetar carpeta"
@@ -591,6 +609,7 @@ msgstr "Adjuntar rechazado: sin gesto del usuario."
 msgid "Attach selected"
 msgstr "Adjuntar selección"
 
+#: src/features/log-tail-surface.ts:167
 msgid "Attach tail snapshot"
 msgstr "Adjuntar cola del registro"
 
@@ -657,6 +676,7 @@ msgstr "Adjunto renombrado a {next}"
 msgid "Attachments"
 msgstr "Adjuntos"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
 msgstr "auto"
 
@@ -948,21 +968,30 @@ msgstr "Revisar sintaxis"
 msgid "Checking…"
 msgstr "Comprobando…"
 
+#: src/features/checkpoint-timeline-surface.ts:142
 msgid "Checkpoint created"
 msgstr "Punto de control creado"
 
+#: src/features/checkpoint-timeline-surface.ts:138
 msgid "Checkpoint now"
 msgstr "Punto de control ahora"
 
+#: src/features/checkpoint-timeline-surface.ts:207
+#: src/features/checkpoint-timeline-surface.ts:242
+#: src/features/checkpoint-timeline-surface.ts:276
 msgid "Checkpoint restore failed"
 msgstr "Error al restaurar el punto de control"
 
+#: src/features/checkpoint-timeline-surface.ts:204
+#: src/features/checkpoint-timeline-surface.ts:238
 msgid "Checkpoint restored"
 msgstr "Punto de control restaurado"
 
+#: src/features/checkpoint-timeline-surface.ts:62
 msgid "Checkpoints"
 msgstr "Puntos de control"
 
+#: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
 msgstr "Puntos de control depurados"
 
@@ -986,7 +1015,7 @@ msgstr "Hilo copiado limpio al portapapeles ({kb} KB)"
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "Limpia código con /refactor-clean"
 
-#: src/features/log-tail-surface.ts:167
+#: src/features/log-tail-surface.ts:163
 #: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "Limpiar"
@@ -1277,6 +1306,9 @@ msgstr "Paleta de comandos"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Los comandos son solo para mostrar — Vexel nunca los ejecuta."
 
+msgid "Commit message copied"
+msgstr "Mensaje de commit copiado"
+
 #: src/doctor/surface.ts:154
 msgid "Companion not registered"
 msgstr "Compañero no registrado"
@@ -1314,6 +1346,7 @@ msgstr "Origen de la comparación"
 #~ msgid "Completed — run it again anytime"
 #~ msgstr "Completado — ejecútalo otra vez cuando quieras"
 
+#: src/features/checkpoint-timeline-surface.ts:181
 msgid "Confirm restore"
 msgstr "Confirmar restauración"
 
@@ -1501,6 +1534,9 @@ msgstr "Copiar hilo Markdown limpio al portapapeles"
 #: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "Copiar código"
+
+msgid "Copy commit message"
+msgstr "Copiar mensaje de commit"
 
 #: src/features/compare-panel.ts:298
 msgid "Copy comparison as Markdown"
@@ -1777,6 +1813,7 @@ msgstr "Suelta archivos, carpetas o imágenes para adjuntarlos"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Plan de lo soltado: {acceptedCount} adjuntos, {0} omitidos · {tokens} de {budget} tokens"
 
+#: src/features/log-tail-surface.ts:184
 msgid "dropped"
 msgstr "descartadas"
 
@@ -2004,6 +2041,10 @@ msgstr "Solicitudes fallidas"
 msgid "Failed to write file"
 msgstr "Error al escribir el archivo"
 
+#: src/features/patch-pipeline-surface.ts:203
+msgid "Failure context attached"
+msgstr "Contexto de fallo adjuntado"
+
 #: src/features/branch-panel.ts:300
 msgid "family"
 msgstr "grupo"
@@ -2057,6 +2098,8 @@ msgstr "archivo"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "El archivo existe — revisa el diff y sobrescribe:"
 
+#: src/features/checkpoint-timeline-surface.ts:178
+#: src/features/checkpoint-timeline-surface.ts:224
 msgid "files"
 msgstr "archivos"
 
@@ -2070,6 +2113,9 @@ msgstr "Archivos"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "Archivos ({0})"
+
+msgid "files changed"
+msgstr "archivos cambiados"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2246,6 +2292,9 @@ msgstr "Pasa el cursor sobre un bloque de código para guardarlo"
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
+
+msgid "Hunk reverted"
+msgstr "Hunk revertido"
 
 #: src/features/ai-manager-panel.ts:291
 msgid "I agree"
@@ -2455,6 +2504,10 @@ msgstr "Saltar al prompt anterior"
 msgid "Keep"
 msgstr "Mantener"
 
+#: src/features/patch-pipeline-surface.ts:144
+msgid "Keep changes"
+msgstr "Mantener cambios"
+
 #: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "Conservar el archivo actual"
@@ -2463,6 +2516,9 @@ msgstr "Conservar el archivo actual"
 #: src/features/cheat-sheet.ts:95
 msgid "Keyboard shortcuts"
 msgstr "Atajos de teclado"
+
+msgid "Keyboard: j/k move · a accept · r reject"
+msgstr "Teclado: j/k mover · a aceptar · r rechazar"
 
 #: src/options.ts:61
 msgid "Language"
@@ -2494,6 +2550,7 @@ msgstr "Último prompt"
 msgid "last verdict: {0}"
 msgstr "ltimo veredicto: {0}"
 
+#: src/features/checkpoint-timeline-surface.ts:252
 msgid "left in place"
 msgstr "dejados en su sitio"
 
@@ -2532,6 +2589,7 @@ msgstr "línea {0}:{1}"
 msgid "Line numbers"
 msgstr "Números de línea"
 
+#: src/features/log-tail-surface.ts:183
 msgid "lines"
 msgstr "líneas"
 
@@ -2591,6 +2649,7 @@ msgstr "Carpeta local conectada"
 msgid "Local Folder Connected"
 msgstr "Carpeta local conectada"
 
+#: src/features/log-tail-surface.ts:68
 msgid "Log tail"
 msgstr "Cola del registro"
 
@@ -3042,12 +3101,17 @@ msgstr "apagado"
 msgid "Ok"
 msgstr "Ok"
 
+#: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
 msgstr "líneas antiguas tras el límite de ventana"
 
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "ctivado"
+
+#: src/features/patch-pipeline-surface.ts:141
+msgid "On failure"
+msgstr "En caso de fallo"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
@@ -3165,7 +3229,7 @@ msgid "Output attached to composer"
 msgstr "Salida adjunta al composer"
 
 #: src/features/command-attach-surface.ts:85
-#: src/features/log-tail-surface.ts:215
+#: src/features/log-tail-surface.ts:211
 msgid "over budget"
 msgstr "fuera de presupuesto"
 
@@ -3229,6 +3293,10 @@ msgstr "Clave de emparejamiento caducada"
 #~ msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "Pega un síntoma de fallo en el compositor de prueba — el paso se completa al invocarlo."
 
+#: src/features/patch-pipeline-surface.ts:228
+msgid "Paste a patch first"
+msgstr "Pega primero un parche"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Pegado copiado al portapapeles — el compositor no lo aceptó"
@@ -3252,6 +3320,10 @@ msgstr "Intercepción de pegados"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "Texto restaurado en el compositor"
+
+#: src/features/patch-pipeline-surface.ts:106
+msgid "Paste the diff to apply"
+msgstr "Pega el diff a aplicar"
 
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
@@ -3278,6 +3350,14 @@ msgstr "Hunks del parche"
 msgid "Patch hunks ready for review"
 msgstr "Hunks del parche listos para revisar"
 
+#: src/features/patch-pipeline-surface.ts:98
+msgid "Patch pipeline"
+msgstr "Pipeline de parches"
+
+#: src/features/patch-pipeline-surface.ts:105
+msgid "Patch text"
+msgstr "Texto del parche"
+
 #. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
@@ -3287,8 +3367,8 @@ msgstr "{0} parcheado"
 msgid "Path copied"
 msgstr "Ruta copiada"
 
-#: src/features/log-tail-surface.ts:163
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:159
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 #: src/features/voice-dictation-panel.ts:362
 msgid "Pause"
@@ -3298,6 +3378,7 @@ msgstr "Pausa"
 msgid "Pause between blocks (ms)"
 msgstr "Pausa entre bloques (ms)"
 
+#: src/features/log-tail-surface.ts:191
 msgid "paused"
 msgstr "en pausa"
 
@@ -3333,6 +3414,7 @@ msgstr "Datos personales"
 msgid "Personal data detected — redact or review before sending."
 msgstr "Se detectaron datos personales: censúrelos o revíselos antes de enviar."
 
+#: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "datos personales censurados"
 
@@ -3354,6 +3436,7 @@ msgstr "Fijar"
 msgid "Pin override"
 msgstr "Fijar override"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "pinned"
 msgstr "fijado"
 
@@ -3369,6 +3452,10 @@ msgstr "Fijado por política"
 #: src/features/prompt-history-panel.ts:472
 msgid "Pinned to favorites."
 msgstr "Fijado en favoritos."
+
+#: src/features/patch-pipeline-surface.ts:123
+msgid "Pipeline preset"
+msgstr "Preajuste del pipeline"
 
 #: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
@@ -3731,13 +3818,15 @@ msgstr "Referencia \"{0}\" añadida"
 msgid "Refresh"
 msgstr "Actualizar"
 
-#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
 msgstr "Rechazar"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "Rechazar y eliminar"
+
+msgid "Rejected"
+msgstr "Rechazado"
 
 #. placeholder {0}: res.value.reason
 #. placeholder {1}: res.value.detail
@@ -3820,6 +3909,7 @@ msgstr "Intervalo de escaneo de reparación (ms)"
 msgid "Repaired"
 msgstr "Reparado"
 
+#: src/features/log-tail-surface.ts:127
 msgid "repeats"
 msgstr "repeticiones"
 
@@ -3884,6 +3974,8 @@ msgstr "Restablecer vista"
 msgid "Respect ignore rules"
 msgstr "Respetar reglas de ignore"
 
+#: src/features/checkpoint-timeline-surface.ts:181
+#: src/features/checkpoint-timeline-surface.ts:234
 msgid "Restore"
 msgstr "Restaurar"
 
@@ -3904,7 +3996,7 @@ msgstr "Turno restaurado — el esquema funciona, pero no hay nada a donde salta
 msgid "restored turn (no highlight)"
 msgstr "turno restaurado (sin resaltado)"
 
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 msgid "Resume"
 msgstr "Reanudar"
@@ -3912,6 +4004,20 @@ msgstr "Reanudar"
 #: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "Reintentar"
+
+msgid "Revert failed"
+msgstr "Error al revertir"
+
+msgid "Revert hunk"
+msgstr "Revertir hunk"
+
+#: src/features/patch-pipeline-surface.ts:143
+msgid "Revert on failure"
+msgstr "Revertir en caso de fallo"
+
+#: src/features/patch-pipeline-surface.ts:238
+msgid "reverted"
+msgstr "revertidos"
 
 #: src/features/code-save.ts:736
 #: src/features/code-save.ts:857
@@ -3930,6 +4036,9 @@ msgstr "Revisar"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Revisar y aplicar este parche hunk por hunk"
 
+msgid "Review changes"
+msgstr "Revisar cambios"
+
 #: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "La revisión falló"
@@ -3946,6 +4055,9 @@ msgstr "Revisa el informe, luego cópialo o descárgalo: lo envías tú."
 #: src/features/clipper-panel.ts:271
 msgid "review the scan rules before sending."
 msgstr "revise las reglas de escaneo antes de enviar."
+
+msgid "Review unavailable"
+msgstr "Revisión no disponible"
 
 #: src/adapters/site-access-surface.ts:125
 #: src/policy/policy-surface.ts:138
@@ -4012,6 +4124,7 @@ msgstr "eversión rechazada: {0}"
 msgid "Rolled back — {0}"
 msgstr "evertido — {0}"
 
+#: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "rotado — leyendo el nuevo archivo"
 
@@ -4036,6 +4149,10 @@ msgstr "Ejecutar comprobaciones"
 msgid "Run command"
 msgstr "Run command"
 
+#: src/features/patch-pipeline-surface.ts:247
+msgid "Run pipeline"
+msgstr "Ejecutar pipeline"
+
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Ejecuta las comprobaciones de conexión y almacenamiento — cada problema encontrado incluye una solución."
@@ -4047,6 +4164,10 @@ msgstr "Ejecuta las comprobaciones de conexión y almacenamiento — cada proble
 #: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
+
+#: src/features/patch-pipeline-surface.ts:233
+msgid "Running pipeline…"
+msgstr "Ejecutando pipeline…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4236,7 +4357,7 @@ msgid "Secrets"
 msgstr "Secretos"
 
 #: src/features/command-attach-surface.ts:113
-#: src/features/log-tail-surface.ts:190
+#: src/features/log-tail-surface.ts:186
 msgid "secrets redacted"
 msgstr "secretos censurados"
 
@@ -4541,6 +4662,15 @@ msgstr "Velocidad de la voz"
 msgid "Speech synthesis is not available in this context."
 msgstr "La síntesis de voz no está disponible en este contexto."
 
+msgid "Stage selected"
+msgstr "Preparar selección"
+
+msgid "Staged to index"
+msgstr "Preparado al índice"
+
+msgid "Staging failed"
+msgstr "Error al preparar"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "Estrella en GitHub"
@@ -4674,6 +4804,7 @@ msgstr "nombre de etiqueta"
 msgid "Tag…"
 msgstr "Etiquetar…"
 
+#: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "Cola del registro adjunta al compositor"
 
@@ -4927,7 +5058,7 @@ msgid "Token calibration (%)"
 msgstr "Calibración de tokens (%)"
 
 #: src/features/command-attach-surface.ts:84
-#: src/features/log-tail-surface.ts:214
+#: src/features/log-tail-surface.ts:210
 msgid "tokens"
 msgstr "tokens"
 
@@ -5160,6 +5291,14 @@ msgstr "Verificar"
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "Verificar cadena"
+
+#: src/features/patch-pipeline-surface.ts:136
+msgid "verify command names, comma separated"
+msgstr "nombres de comandos de verificación, separados por comas"
+
+#: src/features/patch-pipeline-surface.ts:135
+msgid "Verify commands"
+msgstr "Comandos de verificación"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
