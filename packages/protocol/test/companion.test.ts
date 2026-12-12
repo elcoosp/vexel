@@ -148,6 +148,60 @@ describe('companion negotiation (docs/companion-protocol.md §Versioning, §Capa
     session.close()
   })
 
+  // M69 (milestones/M69.md): "Handshake returns {protocol, capabilities,
+  // minExtension}; extension shows actionable messages." The ready frame
+  // MAY advertise the minimum supported client minor; a session surfaces
+  // it on the Negotiation so the extension can render the specific fix.
+  it('surfaces an advertised minExtension on the negotiation', async () => {
+    const { a, b } = wiredPair()
+    b.onData(() => {
+      b.send(
+        encodeFrame(
+          new TextEncoder().encode(
+            JSON.stringify({
+              type: 'ready',
+              proto: { major: 1, minor: 1 },
+              caps: ['fs.read'],
+              minExtension: 1,
+            })
+          )
+        )
+      )
+    })
+    const { session } = createCompanionSession(a, { caps: ['fs.read'] })
+    const ready = await session.ready
+    expect(ready.ok).toBe(true)
+    if (ready.ok) expect(ready.value.minExtension).toBe(1)
+    session.close()
+  })
+
+  it('keeps negotiating with a legacy ready frame without minExtension', async () => {
+    const { a, b } = wiredPair()
+    b.onData(() => {
+      b.send(
+        encodeFrame(
+          new TextEncoder().encode(
+            JSON.stringify({ type: 'ready', proto: { major: 1, minor: 1 }, caps: ['fs.read'] })
+          )
+        )
+      )
+    })
+    const { session } = createCompanionSession(a, { caps: ['fs.read'] })
+    const ready = await session.ready
+    expect(ready.ok).toBe(true)
+    if (ready.ok) expect(ready.value.minExtension).toBeUndefined()
+    session.close()
+  })
+
+  it('refuses a ready frame whose minExtension is not a number', () => {
+    const bad = JSON.parse(
+      JSON.stringify({ type: 'ready', proto: { major: 1, minor: 1 }, caps: [] })
+    ) as Record<string, unknown>
+    bad['minExtension'] = '1'
+    const result = validateEnvelope(bad)
+    expect(result.ok).toBe(false)
+  })
+
   it('refuses a major-version mismatch with a typed VERSION error', async () => {
     const { a, b } = wiredPair()
     b.onData(() => {
