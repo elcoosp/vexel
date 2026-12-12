@@ -32,6 +32,8 @@ import { createAuditStore, type AuditStore } from './audit.ts'
 import { WorkspaceWatcher } from './watch/workspace-watch.ts'
 import { WorkspaceIndexStore, type WorkspaceIndexStoreOptions } from './index/store.ts'
 import { CheckpointStore } from './checkpoints.ts'
+import type { CompanionUpdater } from './update.ts'
+import { planUpdatePoll } from '@vexel/core'
 
 export interface DaemonOptions extends ServiceHostDeps {
   /** Directory bundle; defaults to the live per-OS derivation. */
@@ -91,6 +93,15 @@ export interface DaemonOptions extends ServiceHostDeps {
    * milestone ships; `checkpoints: false` is the kill switch).
    */
   checkpoints?: boolean
+  /**
+   * M69: mount the companion auto-updater. When mounted, the update.*
+   * wire methods answer from it and the daemon runs the bounded
+   * self-update schedule (planUpdatePoll cadence, backoff on failures):
+   * check the channel, apply a verified release, roll back automatically
+   * on a failed health check. The enterprise opt-out lives in the
+   * updater's policy (core UpdatePolicy), never in a daemon flag.
+   */
+  updater?: CompanionUpdater
   log?: (line: string) => void
 }
 
@@ -305,9 +316,56 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
           },
         }
       : {}),
+    ...(opts.updater !== undefined ? { updater: opts.updater } : {}),
   })
 
   const connections = new Set<net.Socket>()
+
+  // M69: the bounded self-update schedule. The poll plan decides WHEN
+  // (immediate first check, backoff on failures, hard 24 h ceiling); the
+  // core decision tables decide WHAT (signature + digest verified or no
+  // swap, automatic rollback on a failed health check). A check/apply
+  // fault is one skipped beat, never a daemon crash.
+  let updateTimer: ReturnType<typeof setTimeout> | null = null
+  let updatesStopped = false
+  let failedChecks = 0
+  const scheduleUpdateTick = (delayMs: number): void => {
+    if (updatesStopped) return
+    updateTimer = setTimeout(() => {
+      void runUpdateTick()
+    }, delayMs)
+    // The unref keeps a pending beat from holding the process open.
+    updateTimer.unref?.()
+  }
+  const runUpdateTick = async (): Promise<void> => {
+    if (updatesStopped || opts.updater === undefined) return
+    try {
+      const decision = await opts.updater.check()
+      if (decision.action === 'install') {
+        const result = await opts.updater.apply()
+        if (result.ok) {
+          failedChecks = 0
+          opts.log?.('companion: updated to ' + result.version)
+        } else {
+          failedChecks += 1
+          opts.log?.('companion: update failed: ' + (result.error ?? 'unknown'))
+        }
+      } else if (decision.action === 'skip') {
+        failedChecks = 0
+      } else {
+        failedChecks += 1
+        opts.log?.('companion: channel rejected the manifest: ' + decision.reason)
+      }
+    } catch {
+      failedChecks += 1
+    }
+    const poll = planUpdatePoll({ now: Date.now(), lastCheckAt: Date.now(), failedChecks })
+    scheduleUpdateTick(Math.max(1_000, poll.nextCheckInMs))
+  }
+  if (opts.updater !== undefined) {
+    scheduleUpdateTick(250)
+  }
+
   const server = net.createServer((socket) => {
     connections.add(socket)
     socket.on('close', () => connections.delete(socket))
@@ -350,6 +408,8 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     crashLogPath,
     async stop(): Promise<void> {
       activeCrashLogs.delete(crashLogPath)
+      updatesStopped = true
+      if (updateTimer !== null) clearTimeout(updateTimer)
       if (watcher !== null) await watcher.close()
       if (indexStore !== null) indexStore.close()
       await new Promise<void>((resolve) => {
