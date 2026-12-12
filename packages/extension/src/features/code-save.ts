@@ -480,10 +480,14 @@ export function initCodeSave(notify: NotifyFn): () => void {
       // drawer — a Run button next to the save controls opens the
       // config-defined command picker and runs it with a progress
       // notification (the apply → test loop closes here, not in a shell).
+      // M78 (milestones/M78.md): a failed run mounts the failure-aware
+      // attach preview in this drawer — trimmed output, snippets, the
+      // token meter and Fix this, previewed before anything is attached.
       const runBtn = mountCommandRunner(drawer, {
         notify,
         closeDrawer,
         announce: (m) => announce(m),
+        previewHost: drawer,
       })
       topRow.insertBefore(runBtn, saveBtn)
       // M56 (milestones/M56.md): when the answer this block belongs to is a
