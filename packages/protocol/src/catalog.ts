@@ -505,6 +505,239 @@ export const CATALOG = {
     timeoutMs: 620_000,
     idempotent: false,
   },
+  'logs.tail': {
+    // M80 (milestones/M80.md): "Tail service with rotation handling and
+    // backpressure" + "Filters: level, regex, time window, dedupe repeated
+    // lines". The window crosses the wire already redacted — the core M80
+    // pass (the M18 engine + basic PII, ADR 0071) runs before the
+    // response leaves the daemon. `cursor` is the byte offset the previous
+    // response reported (0 = the whole file).
+    type: 'TAIL_LOG',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      path: s.string().min(1).max(1024),
+      cursor: s.optional(s.number()),
+      levels: s.optional(s.array(s.string().max(10))),
+      regex: s.optional(s.string().max(500)),
+      sinceMs: s.optional(s.number()),
+      untilMs: s.optional(s.number()),
+      dedupe: s.optional(s.boolean()),
+      maxLines: s.optional(s.number()),
+      maxBytes: s.optional(s.number()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      path: s.optional(s.string()),
+      cursor: s.optional(s.number()),
+      size: s.optional(s.number()),
+      rotated: s.optional(s.boolean()),
+      healedPartial: s.optional(s.boolean()),
+      records: s.optional(
+        s.array(
+          s.object({
+            line: s.number(),
+            tsMs: s.optional(s.number()),
+            level: s.string().max(10),
+            text: s.string().max(16384),
+            count: s.optional(s.number()),
+            lastLine: s.optional(s.number()),
+            lastTsMs: s.optional(s.number()),
+          })
+        )
+      ),
+      dedupedLines: s.optional(s.number()),
+      secretRedactions: s.optional(s.number()),
+      piiRedactions: s.optional(s.number()),
+      truncated: s.optional(s.boolean()),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 512 * 1024,
+    timeoutMs: 10_000,
+    idempotent: false,
+  },
+  'logs.attach': {
+    // M80: "Snapshot attach with summary header (time range, counts)" —
+    // the composed, budget-metered payload (the M78 attach discipline:
+    // redact structurally, meter with the M42 estimator, shrink by
+    // dropping the OLDEST records, honest withinBudget verdict).
+    type: 'ATTACH_LOG_TAIL',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      path: s.string().min(1).max(1024),
+      cursor: s.optional(s.number()),
+      levels: s.optional(s.array(s.string().max(10))),
+      regex: s.optional(s.string().max(500)),
+      sinceMs: s.optional(s.number()),
+      untilMs: s.optional(s.number()),
+      dedupe: s.optional(s.boolean()),
+      maxLines: s.optional(s.number()),
+      budgetTokens: s.optional(s.number()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      path: s.optional(s.string()),
+      payload: s.optional(s.string()),
+      attachTokens: s.optional(s.number()),
+      budgetTokens: s.optional(s.number()),
+      withinBudget: s.optional(s.boolean()),
+      summary: s.optional(
+        s.object({
+          totalLines: s.number(),
+          keptLines: s.number(),
+          firstTsMs: s.optional(s.number()),
+          lastTsMs: s.optional(s.number()),
+          byLevel: s.object({
+            info: s.number(),
+            warn: s.number(),
+            error: s.number(),
+            debug: s.number(),
+            other: s.number(),
+          }),
+          droppedOldest: s.number(),
+          dedupedLines: s.number(),
+          secretRedactions: s.number(),
+          piiRedactions: s.number(),
+        })
+      ),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 512 * 1024,
+    timeoutMs: 10_000,
+    idempotent: true,
+  },
+  'checkpoint.snapshot': {
+    // M81 (milestones/M81.md): "Shadow repo in the companion state dir
+    // using the workspace as work-tree; snapshot only tracked/allowed
+    // files with size caps." Manual checkpoints ride this; the automatic
+    // pre-run/pre-apply checkpoints are the daemon's own call with
+    // `auto: true` (never a wire request).
+    type: 'CHECKPOINT_SNAPSHOT',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      label: s.optional(s.string().max(200)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      entry: s.optional(
+        s.object({
+          id: s.string().max(200),
+          ts: s.number(),
+          files: s.number(),
+          bytes: s.number(),
+          label: s.optional(s.string()),
+          droppedFiles: s.optional(s.number()),
+        })
+      ),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 120_000,
+    idempotent: false,
+  },
+  'checkpoint.list': {
+    type: 'CHECKPOINT_LIST',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      count: s.optional(s.number()),
+      entries: s.optional(
+        s.array(
+          s.object({
+            id: s.string().max(200),
+            ts: s.number(),
+            files: s.number(),
+            bytes: s.number(),
+            label: s.optional(s.string()),
+            auto: s.optional(s.boolean()),
+            pinned: s.optional(s.boolean()),
+          })
+        )
+      ),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'checkpoint.restore': {
+    // M81: "Timeline UI with diff and restore (full or per-file)" — the
+    // dryRun IS the diff preview (the exact file set + byte counts the
+    // restore writes); without dryRun the blobs are written verbatim.
+    type: 'CHECKPOINT_RESTORE',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      id: s.string().min(1).max(200),
+      paths: s.optional(s.array(s.string().max(1024))),
+      dryRun: s.optional(s.boolean()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      plan: s.optional(
+        s.object({
+          id: s.string().max(200),
+          mode: s.union(s.literal('full'), s.literal('files')),
+          totalBytes: s.number(),
+          files: s.array(s.object({ relPath: s.string().max(1024), bytes: s.number() })),
+          requested: s.array(s.string().max(1024)),
+        })
+      ),
+      restored: s.optional(s.number()),
+      bytes: s.optional(s.number()),
+      leftInPlace: s.optional(s.array(s.string().max(1024))),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 2 * 1024 * 1024,
+    timeoutMs: 120_000,
+    idempotent: false,
+  },
+  'checkpoint.prune': {
+    // M81: "Retention policy and pruning" — the core retention budget
+    // (count + age) with pin/unpin riding the same call.
+    type: 'CHECKPOINT_PRUNE',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      maxCount: s.optional(s.number()),
+      maxAgeDays: s.optional(s.number()),
+      pin: s.optional(s.array(s.string().max(200))),
+      unpin: s.optional(s.array(s.string().max(200))),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      kept: s.optional(s.number()),
+      dropped: s.optional(s.number()),
+      entries: s.optional(
+        s.array(
+          s.object({
+            id: s.string().max(200),
+            ts: s.number(),
+            files: s.number(),
+            bytes: s.number(),
+            label: s.optional(s.string()),
+            auto: s.optional(s.boolean()),
+            pinned: s.optional(s.boolean()),
+          })
+        )
+      ),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 120_000,
+    idempotent: false,
+  },
   'fs.write': {
     type: 'WRITE_FILE',
     // The workspace selector rides the BRIDGE wire (`ws` body field, M16);
@@ -535,7 +768,15 @@ export const CATALOG = {
     type: 'CONFIRM_WRITE',
     // M17 (milestones/M17.md): "Overwriting an existing file always shows
     // a diff and requires confirmation." Applies the planned write.
-    request: s.object({ planId: s.string().min(1).max(120) }),
+    // M81: the companion reads an optional `ws` body field for the
+    // automatic pre-apply checkpoint (absent ws = no checkpoint, the
+    // daemon never guesses). It is NOT declared here on purpose: the v1
+    // DSL's optional() infers a required key, which would break the
+    // existing {planId} callers; the field stays a loose legacy body
+    // param like the M16 `ws` selector on the same transport.
+    request: s.object({
+      planId: s.string().min(1).max(120),
+    }),
     response: s.object({
       ok: s.boolean(),
       relPath: s.optional(s.string()),
