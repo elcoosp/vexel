@@ -15,6 +15,8 @@
  *   health.ping (public) · fs.read · fs.readBytes · fs.browse · fs.pack ·
  *   fs.write · fs.writeConfirm · fs.undo · git.diff · git.context ·
  *   git.branch · git.commit (M84 — hooks visible, no push method) ·
+ *   secret.{set,delete,list,test} (M86 — references only, values never
+ *   cross back out) ·
  *   update.{status,check,apply} (M69 — the auto-update surface) ·
  *   format.code · logs.{tail,attach} (M80) · checkpoint.{snapshot,list,restore,prune} (M81) ·
  *   commands.{list,run} (M76) · skills.{list,get,ref,search,install,review,updateCheck,
@@ -83,6 +85,9 @@ import {
   planBranchName,
   planCommitArgs,
   isDestructiveGitArgs,
+  parseSecretRef,
+  planRotationReminder,
+  planSecretRemoval,
   type PatchPipelineRunResult,
   type PatchPipelineStepReport,
   type PipelineAppliedWrite,
@@ -118,6 +123,8 @@ import { detectSandboxTools } from '@vexel/bridge/src/sandbox/detect.ts'
 // repo-local config can never enable fsmonitor/hooks/protocol helpers on
 // the user's own repo.
 import { runGit, runGitWithHooks } from '@vexel/bridge/src/git-runner.ts'
+// M86: the OS keychain backends (core/secret-refs.ts is the pure half).
+import type { KeychainBackend } from '../keychain.ts'
 // M69: the updater mount — the daemon wires createCompanionUpdater; the
 // services render its check/apply/status over the wire.
 import type { CompanionUpdater } from '../update.ts'
@@ -235,6 +242,12 @@ export interface ServiceHostDeps {
    * that has not configured a channel.
    */
   updater?: CompanionUpdater
+  /**
+   * M86: mount the OS keychain (the secret.* wire methods). Absent, the
+   * surface answers "keychain not mounted" — the honest state of a host
+   * that has not configured a backend.
+   */
+  keychain?: KeychainBackend
 }
 
 export interface ServiceCallContext {
@@ -291,6 +304,11 @@ interface HostParams {
    * mounted" instead of pretending the channel is healthy.
    */
   updater: CompanionUpdater | null
+  /**
+   * M86: the OS keychain backend (optional; armed when the daemon
+   * mounts one). Without it secret.* answer "keychain not mounted".
+   */
+  keychain: KeychainBackend | null
 }
 
 /**
@@ -2561,6 +2579,109 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         }
       },
     },
+
+    // -- M86 OS keychain ----------------------------------------------------
+    //
+    // The keychain surface rides the `secrets` capability and (for the
+    // writes) the M74 grant gate (cap `secrets`, target `secret:<ref>`,
+    // high risk — the OS credential store changes) and the M75 audit
+    // chain ("Audit entries on access"). The reference grammar is
+    // core's parseSecretRef; the VALUE rides only secret.set, lands in
+    // the OS store (or the encrypted-file fallback), and NEVER comes
+    // back over the wire — list answers {ref, lastSet} pairs, test
+    // answers reachability. delete demands `confirm: true` and refuses
+    // an unknown-blast-radius delete (the caller names its dependents;
+    // the answer carries the revoke list).
+
+    'secret.set': {
+      cap: 'secrets',
+      handle: async (p) => {
+        if (!p.keychain) throw new BridgeError('E_INVALID', 400, 'keychain not mounted')
+        const params = body(p)
+        requireGrant(p, 'secret.set', params)
+        const parsed = parseSecretRef(str(params['ref']))
+        if (!parsed.ok) {
+          throw new BridgeError('E_INVALID', 400, parsed.reason)
+        }
+        const value = str(params['value'])
+        if (value === '') {
+          throw new BridgeError('E_INVALID', 400, 'the secret value is empty')
+        }
+        const ref = parsed.ref.service + '/' + parsed.ref.account
+        await p.keychain.put('secret://' + ref, value)
+        const rotation = planRotationReminder({ lastRotatedAt: new Date().toISOString() })
+        return { ok: true, ref: 'secret://' + ref, rotation: rotation.action }
+      },
+    },
+
+    'secret.delete': {
+      cap: 'secrets',
+      handle: async (p) => {
+        if (!p.keychain) throw new BridgeError('E_INVALID', 400, 'keychain not mounted')
+        const params = body(p)
+        requireGrant(p, 'secret.delete', params)
+        if (params['confirm'] !== true) {
+          throw new BridgeError(
+            'E_INVALID',
+            400,
+            'secret.delete removes a credential — pass confirm: true'
+          )
+        }
+        const parsed = parseSecretRef(str(params['ref']))
+        if (!parsed.ok) {
+          throw new BridgeError('E_INVALID', 400, parsed.reason)
+        }
+        const dependents = Array.isArray(params['dependents'])
+          ? (params['dependents'] as unknown[]).filter((d): d is string => typeof d === 'string')
+          : []
+        const plan = planSecretRemoval(
+          'secret://' + parsed.ref.service + '/' + parsed.ref.account,
+          dependents
+        )
+        if (!plan.ok) {
+          throw new BridgeError('E_INVALID', 400, plan.reason ?? 'the removal plan refused')
+        }
+        const ref = 'secret://' + parsed.ref.service + '/' + parsed.ref.account
+        const removed = await p.keychain.delete(ref)
+        return {
+          ok: true,
+          ...(removed ? {} : { message: 'the reference was already absent' }),
+          revoked: plan.revoke,
+        }
+      },
+    },
+
+    'secret.list': {
+      cap: 'secrets',
+      handle: async (p) => {
+        if (!p.keychain) throw new BridgeError('E_INVALID', 400, 'keychain not mounted')
+        // References only — the store cannot answer with values because
+        // list() never reads one (the KeychainBackend contract).
+        const refs = await p.keychain.list()
+        return { ok: true, refs, backend: p.keychain.id }
+      },
+    },
+
+    'secret.test': {
+      cap: 'secrets',
+      handle: async (p) => {
+        if (!p.keychain) throw new BridgeError('E_INVALID', 400, 'keychain not mounted')
+        const params = body(p)
+        const parsed = parseSecretRef(str(params['ref']))
+        if (!parsed.ok) {
+          throw new BridgeError('E_INVALID', 400, parsed.reason)
+        }
+        const probe = await p.keychain.test(
+          'secret://' + parsed.ref.service + '/' + parsed.ref.account
+        )
+        return {
+          ok: true,
+          reachable: probe.reachable,
+          backend: p.keychain.id,
+          ...(probe.detail !== undefined ? { reason: probe.detail } : {}),
+        }
+      },
+    },
   }
   /** M71: resolve the index for a workspace selector (E_INVALID when absent). */
   async function requireIndex(p: HostParams, selector: string): Promise<WorkspaceIndex> {
@@ -2642,6 +2763,7 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     events: deps.events ?? null,
     pipelineLedger,
     updater: deps.updater ?? null,
+    keychain: deps.keychain ?? null,
   })
 
   const services: Record<string, CompanionService> = {}
