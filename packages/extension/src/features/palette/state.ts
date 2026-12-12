@@ -8,6 +8,7 @@
  * state (`open:false`), and the data effects a runner executes. Pure types
  * and defaults only — the reducer lives in machine.ts.
  */
+import type { CatalogData } from '@vexel/protocol'
 import type { BrowseEntry, MenuMode, RefRow, RemoteSkill, SkillItem } from '../palette-ui.ts'
 import type { PalettePreview } from './preview.ts'
 
@@ -24,6 +25,13 @@ export const RECENT_FILES_MAX = 5
 
 export type PaletteMode = MenuMode
 export type PaletteStatus = 'loading' | 'ready' | 'error'
+
+/** M72: the wire answer of the one code-search engine (all three groups). */
+export type PaletteSearchResult = CatalogData<'search.code'>
+
+export type SearchQueryParse =
+  | { kind: 'browse' }
+  | { kind: 'search'; mode: 'text' | 'symbol'; term: string }
 
 export interface RecentEntry extends RecentFileEntry {}
 
@@ -54,6 +62,10 @@ export interface PaletteState {
   installing: string[]
   removing: string[]
   confirmDeleteId: string | null
+  /** M72: the live code-search answer for the `@search:`/`@symbol:` providers. */
+  search: PaletteSearchResult | null
+  /** M72: true between a search dispatch and its epoch-verified answer. */
+  searching: boolean
 }
 
 export type PaletteEvent =
@@ -97,6 +109,8 @@ export type PaletteEvent =
       content: string
       findings: PalettePreview['findings']
     }
+  | { type: 'searchLoaded'; result: PaletteSearchResult }
+  | { type: 'searchErrored'; message: string }
 
 export type PaletteEffect =
   | { kind: 'loadSkills' }
@@ -125,6 +139,14 @@ export type PaletteEffect =
   | { kind: 'requestBridgePairing' }
   | { kind: 'previewFile'; relPath: string }
   | { kind: 'attachFiles'; entries: BrowseEntry[]; pack: boolean; charsToStrip: number }
+  | { kind: 'searchCode'; mode: 'text' | 'symbol'; term: string; dir: string }
+  | {
+      kind: 'attachMatches'
+      matches: PaletteSearchResult['matches']
+      query: string
+      truncated: boolean
+      charsToStrip: number
+    }
 
 export interface PaletteTimers {
   set(fn: () => void, ms: number): number
@@ -182,4 +204,6 @@ export const emptyPaletteState: PaletteState = {
   removing: [],
   confirmDeleteId: null,
   preview: null,
+  search: null,
+  searching: false,
 }
