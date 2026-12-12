@@ -356,7 +356,7 @@ msgstr "アクティビティ ログ"
 msgid "Add"
 msgstr "追加"
 
-#: src/features/code-save.ts:777
+#: src/features/code-save.ts:785
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "先にファイル拡張子を追加してください（例: .{suggestedExt}）"
 
@@ -488,9 +488,9 @@ msgstr "この回答のすべてのファイルを 1 つのアトミックなバ
 msgid "Apply import"
 msgstr "インポートを適用"
 
-#: src/features/code-save.ts:693
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:759
+#: src/features/code-save.ts:701
+#: src/features/code-save.ts:757
+#: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "マージを適用"
 
@@ -541,6 +541,10 @@ msgstr "昇順"
 #~ msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "サンドボックスコンポーザーで小さな単位のテストを依頼 — 実行するとステップが完了します。"
 
+#: src/features/command-attach-surface.ts:215
+msgid "Attach"
+msgstr "添付"
+
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "それでも添付"
@@ -553,6 +557,10 @@ msgstr "添付をブロックしました — シークレットが検出され�
 #: src/features/ocr-preview-card.ts:228
 msgid "Attach both"
 msgstr "両方を添付"
+
+#: src/features/command-attach-surface.ts:59
+msgid "Attach command output"
+msgstr "コマンド出力を添付"
 
 #: src/features/intake-drop.ts:748
 msgid "Attach crop"
@@ -577,6 +585,11 @@ msgstr "マスクして添付"
 #: src/devtools/panel.ts:572
 msgid "Attach refused — no user gesture."
 msgstr "添付を拒否しました — ユーザー操作がありません。"
+
+#: src/features/test-summary-surface.ts:134
+#: src/features/test-summary-surface.ts:171
+msgid "Attach selected"
+msgstr "選択項目を添付"
 
 #: src/features/ocr-preview-card.ts:221
 msgid "Attach text"
@@ -1672,7 +1685,7 @@ msgstr "閉じる"
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/command-run-surface.ts:113
+#: src/features/command-run-surface.ts:122
 msgid "Done"
 msgstr "Done"
 
@@ -1785,6 +1798,10 @@ msgstr "エンジン"
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "エラー"
+
+#: src/features/command-attach-surface.ts:107
+msgid "error locations"
+msgstr "エラー箇所"
 
 #: src/features/error-viewer-panel.ts:171
 #: src/features/error-viewer-panel.ts:176
@@ -1937,13 +1954,13 @@ msgid "Extract"
 msgstr "抽出"
 
 #: src/features/ai-manager-panel.ts:136
-#: src/features/command-run-surface.ts:107
-#: src/features/command-run-surface.ts:126
+#: src/features/command-run-surface.ts:116
+#: src/features/command-run-surface.ts:134
 msgid "failed"
 msgstr "失敗"
 
-#: src/features/command-run-surface.ts:106
-#: src/features/command-run-surface.ts:125
+#: src/features/command-run-surface.ts:115
+#: src/features/command-run-surface.ts:133
 msgid "Failed"
 msgstr "Failed"
 
@@ -1951,8 +1968,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "失敗したリクエスト"
 
-#: src/features/code-save.ts:630
-#: src/features/code-save.ts:819
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:827
 msgid "Failed to write file"
 msgstr "ファイルの書き込みに失敗しました"
 
@@ -2005,7 +2022,7 @@ msgstr "取得中…"
 msgid "file"
 msgstr "ファイル"
 
-#: src/features/code-save.ts:565
+#: src/features/code-save.ts:573
 msgid "File exists — review the diff, then overwrite:"
 msgstr "ファイルが存在します — 差分を確認してから上書きしてください："
 
@@ -2032,6 +2049,10 @@ msgstr "結果で絞り込む"
 msgid "Filter by site"
 msgstr "サイトで絞り込む"
 
+#: src/features/test-summary-surface.ts:60
+msgid "Filter failures"
+msgstr "失敗を絞り込み"
+
 #: src/features/palette/view.ts:209
 msgid "Filter references..."
 msgstr "参照を絞り込み…"
@@ -2057,7 +2078,7 @@ msgstr "フォルダ内を絞り込み、またはファイルを検索..."
 #~ msgid "Finish tutorial"
 #~ msgstr "チュートリアルを終了"
 
-#: src/features/command-run-surface.ts:117
+#: src/features/command-run-surface.ts:126
 msgid "finished"
 msgstr "finished"
 
@@ -2077,6 +2098,14 @@ msgstr "修正"
 #: src/features/prompt-lint-card.ts:354
 msgid "Fix applied"
 msgstr "修正を適用しました"
+
+#: src/features/command-attach-surface.ts:203
+msgid "Fix this"
+msgstr "修正する"
+
+#: src/features/command-attach-surface.ts:126
+msgid "Fix this instruction"
+msgstr "修正の指示"
 
 #: src/features/prompt-lint-card.ts:276
 msgid "Fix undone"
@@ -2392,7 +2421,7 @@ msgstr "前のプロンプトへ移動"
 msgid "Keep"
 msgstr "保持"
 
-#: src/features/code-save.ts:599
+#: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "現在のファイルを保持"
 
@@ -2466,6 +2495,10 @@ msgstr "{0} 行 {1} 文字目"
 msgid "Line numbers"
 msgstr "行番号"
 
+#: src/features/command-attach-surface.ts:116
+msgid "lines trimmed"
+msgstr "省略された行"
+
 #: src/features/reading-panel.ts:519
 #: src/features/reading-panel.ts:527
 msgid "Link"
@@ -2479,7 +2512,7 @@ msgstr "リンクをコピーしました。"
 msgid "Listening — speak now"
 msgstr "聴き取り中 — 今お話しください"
 
-#: src/features/command-run-surface.ts:146
+#: src/features/command-run-surface.ts:172
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
@@ -2554,23 +2587,23 @@ msgstr "一致"
 msgid "Math tools"
 msgstr "数式ツール"
 
-#: src/features/code-save.ts:677
+#: src/features/code-save.ts:685
 msgid "Merge"
 msgstr "マージ"
 
-#: src/features/code-save.ts:761
+#: src/features/code-save.ts:769
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "マージに失敗しました — ディスク上のファイルが変更されています。開き直して確認してください"
 
-#: src/features/code-save.ts:694
+#: src/features/code-save.ts:702
 msgid "Merge preview ready"
 msgstr "マージプレビューの準備ができました"
 
-#: src/features/code-save.ts:718
+#: src/features/code-save.ts:726
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath} にマージしました ({mergedBytes} B)"
 
-#: src/features/code-save.ts:688
+#: src/features/code-save.ts:696
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "マージ版（ディスク上の編集 + このブロック）:"
 
@@ -2707,7 +2740,7 @@ msgstr "このスレッドにはまだ引用がありません。"
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "明確さの問題は見つかりませんでした。リライトの必要はありません。"
 
-#: src/features/command-run-surface.ts:171
+#: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
@@ -2743,6 +2776,10 @@ msgstr "捕捉されたエラーはありません。"
 #: src/features/prompt-rewrite-panel.ts:106
 msgid "No expected output found — describe the shape of the answer you want."
 msgstr "期待する出力が見つかりません。欲しい回答の形を書いてください。"
+
+#: src/features/test-summary-surface.ts:154
+msgid "No failing tests match"
+msgstr "一致するテスト失敗はありません"
 
 #: src/features/prompt-lint-card.ts:347
 msgid "No fix available for this finding."
@@ -3076,6 +3113,15 @@ msgstr "アウトライン"
 msgid "Outline truncated at {0} entries."
 msgstr "アウトラインは {0} 項目で打ち切りました。"
 
+#: src/features/command-attach-surface.ts:217
+#: src/features/command-run-surface.ts:148
+msgid "Output attached to composer"
+msgstr "出力をコンポーザーへ添付しました"
+
+#: src/features/command-attach-surface.ts:85
+msgid "over budget"
+msgstr "予算超過"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "オーバーライドを保存しました"
@@ -3085,9 +3131,9 @@ msgid "Oversized"
 msgstr "サイズ超過"
 
 #: src/features/code-save.ts:356
-#: src/features/code-save.ts:594
-#: src/features/code-save.ts:617
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:602
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:637
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "上書き"
@@ -3563,7 +3609,7 @@ msgstr "分割ブロックから再結合済み（ネイティブ構文チェッ
 msgid "Recent files cache"
 msgstr "最近のファイルのキャッシュ"
 
-#: src/features/code-save.ts:514
+#: src/features/code-save.ts:522
 msgid "Recent:"
 msgstr "最近:"
 
@@ -3801,8 +3847,8 @@ msgstr "再開"
 msgid "Retry"
 msgstr "再試行"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:736
+#: src/features/code-save.ts:857
 msgid "Reverted {relPath}"
 msgstr "{relPath} を元に戻しました"
 
@@ -3904,7 +3950,7 @@ msgstr "ールバックしました — {0}"
 msgid "rows match"
 msgstr "行が一致"
 
-#: src/features/command-run-surface.ts:234
+#: src/features/command-run-surface.ts:267
 #: src/features/palette/view.ts:92
 msgid "Run"
 msgstr "Run"
@@ -3917,7 +3963,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run checks"
 msgstr "チェックを実行"
 
-#: src/features/command-run-surface.ts:65
+#: src/features/command-run-surface.ts:74
 msgid "Run command"
 msgstr "Run command"
 
@@ -3929,7 +3975,7 @@ msgstr "接続とストレージのチェックを実行 — 見つかった問�
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "サンドボックスコンポーザーで実在の組み込みスキルを2つ実行し、キーボードマップを覚えましょう。"
 
-#: src/features/command-run-surface.ts:100
+#: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
 
@@ -3952,8 +3998,8 @@ msgid "Sandbox composer — try a slash skill here"
 msgstr "サンドボックス コンポーザ — スラッシュスキルを試す"
 
 #: src/features/code-save.ts:271
-#: src/features/code-save.ts:797
-#: src/features/code-save.ts:814
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:822
 msgid "Save"
 msgstr "保存"
 
@@ -3969,9 +4015,9 @@ msgstr "コードをファイルに保存"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:799
+#: src/features/code-save.ts:627
+#: src/features/code-save.ts:760
+#: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "ワークスペースのポリシーにより保存が拒否されました: {0}"
 
@@ -4000,27 +4046,27 @@ msgstr "保存しました"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:611
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:619
+#: src/features/code-save.ts:848
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} を保存しました（{remoteBytes} B）"
 
-#: src/features/code-save.ts:550
+#: src/features/code-save.ts:558
 msgid "Saved ✓"
 msgstr "保存完了 ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:828
+#: src/features/code-save.ts:646
+#: src/features/code-save.ts:836
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "ローカルに保存しました: {relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:604
-#: src/features/code-save.ts:698
-#: src/features/code-save.ts:783
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:612
+#: src/features/code-save.ts:706
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "保存中..."
 
@@ -4120,6 +4166,10 @@ msgstr "シークレットスキャンはオフです（secrets.scanMode）"
 msgid "Secrets"
 msgstr "シークレット"
 
+#: src/features/command-attach-surface.ts:113
+msgid "secrets redacted"
+msgstr "マスクされたシークレット"
+
 #: src/features/attachment-panel.ts:323
 msgid "secrets: none"
 msgstr "秘密情報: なし"
@@ -4139,6 +4189,10 @@ msgstr "すべて選択"
 #: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "何も選択しない"
+
+#: src/features/test-summary-surface.ts:179
+msgid "selected"
+msgstr "選択中"
 
 #: src/options.ts:57
 #: src/options.ts:916
@@ -4366,6 +4420,10 @@ msgstr "スニペットをライブラリに保存しました"
 msgid "Snippet saved to the library."
 msgstr "スニペットをライブラリに保存しました。"
 
+#: src/features/command-attach-surface.ts:108
+msgid "snippets"
+msgstr "スニペット"
+
 #: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "スニペット"
@@ -4545,6 +4603,14 @@ msgstr "タグ名"
 #: src/features/snippet-panel.ts:412
 msgid "Tag…"
 msgstr "タグ…"
+
+#: src/features/test-summary-surface.ts:45
+msgid "Test failures"
+msgstr "テスト失敗"
+
+#: src/features/test-summary-surface.ts:188
+msgid "Test failures attached to composer"
+msgstr "テスト失敗をコンポーザーへ添付しました"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4787,6 +4853,10 @@ msgstr "選択行の複数選択を切り替え"
 msgid "Token calibration (%)"
 msgstr "トークン較正（%）"
 
+#: src/features/command-attach-surface.ts:84
+msgid "tokens"
+msgstr "トークン"
+
 #: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "試行回数が多すぎます — ブリッジで新しいコードを生成してください"
@@ -4890,8 +4960,8 @@ msgstr "アーカイブ解除"
 msgid "unavailable"
 msgstr "利用不可"
 
-#: src/features/code-save.ts:723
-#: src/features/code-save.ts:845
+#: src/features/code-save.ts:731
+#: src/features/code-save.ts:853
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "元に戻す"
@@ -4900,8 +4970,8 @@ msgstr "元に戻す"
 msgid "Undo all"
 msgstr "すべて元に戻す"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:740
+#: src/features/code-save.ts:861
 msgid "Undo failed"
 msgstr "元に戻せませんでした"
 
@@ -4944,6 +5014,10 @@ msgstr "ピン解除"
 #: src/features/citations-panel.ts:338
 msgid "Unreachable"
 msgstr "到達できません"
+
+#: src/features/command-attach-surface.ts:111
+msgid "unresolved references"
+msgstr "未解決の参照"
 
 #: src/features/compare-panel.ts:123
 #: src/features/compare-panel.ts:637
@@ -5101,11 +5175,11 @@ msgstr "対応している各サイトで有効になる機能 — 登録済み�
 msgid "While the palette is open"
 msgstr "パレットを開いている間"
 
-#: src/features/command-run-surface.ts:49
+#: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
 
-#: src/features/command-run-surface.ts:184
+#: src/features/command-run-surface.ts:210
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
