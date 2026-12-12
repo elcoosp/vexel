@@ -167,6 +167,39 @@ bridge). Params are JSON; GET-derived routes take them as fields.
 | `index.files` / `index.symbols` / `index.text` | `index` | M71 per-workspace index queries (path fuzzy / symbols / trigram text) |
 | `index.health` / `index.rebuild` | `index` | M71 index status (counts, size, cap state) and full rebuild |
 | `search.code` | `search` | M72 code search (text/symbol, globs, snippet windows, caps + truncation) |
+| `capability.list` | `policy` | M74 the live grant ledger + the managed-lock state |
+| `capability.check` | `policy` | M74 the grant preview (prompt payload, no consume) |
+| `capability.grant` / `capability.revoke` | `policy` | M74 record / unwind a decision (once, session, always) |
+| `capability.lock` | `policy` | M74 the managed-policy lock (the Enterprise lock placeholder) |
+| `audit.tail` | `policy` | M75 the timeline query (capability/actor/outcome/thread/text filters, newest first) |
+| `audit.export` | `policy` | M75 the JSONL export (oldest first, same filters) |
+| `audit.verify` | `policy` | M75 the verify-chain command |
+| `audit.retention` | `policy` | M75 the retention settings get/set (maxEntries, maxAgeDays) |
+
+M74 (milestones/M74.md) adds the `policy` capability and the grant gate:
+the enforced methods (`fs.write`, `format.code`, `skills.install` /
+`skills.update` / `skills.remove`) refuse to run without a matching grant
+with the specific `E_GRANT` code (403) — "No capability executes without a
+matching grant" — and `E_LOCKED` (423) under the managed lock, exactly the
+E_TRUST pattern: the specific code renders the grant prompt as the fix.
+Grants carry scopes (workspace, directory, command pattern) and durations
+(once, session, always); once-grants are consumed by the attempt,
+session-grants live for the daemon process, always-grants persist to
+`policy.json` (0600) and revocation is effective immediately. Checks never
+consume; continuation calls of an already-granted flow (fs.writeConfirm /
+fs.undo) ride the original grant's decision; reads are never gated (the
+M70 rule). Every grant / consume / revoke forwards a `policy.changed`
+event to the sessions subscribed to the broker.
+
+M75 (milestones/M75.md) adds the audit log: every audited method (the core
+`AUDITED_METHODS` table — reads of attachments, writes, commands, installs
+— plus the policy decisions) appends one hash-chained entry (actor,
+capability, target, outcome, duration; free text redacted through the M18
+engine) to `audit.jsonl` (0600) with size-based rotation, and the
+`audit.*` methods above answer the timeline viewer, the JSONL export, the
+verify-chain command and the retention settings. The chain anchors to the
+genesis hash; tampering of any persisted field breaks verify-chain at that
+position.
 
 The service host answers a capability miss with the typed `CAPABILITY`
 error (§5) and an unknown method with `E_INVALID`. The M70 trust gate
