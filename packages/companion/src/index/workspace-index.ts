@@ -136,6 +136,7 @@ export class WorkspaceIndex {
   private readonly getFile: StatementSync
   private readonly getPathId: StatementSync
   private readonly countFiles: StatementSync
+  private readonly listPathsStmt: StatementSync
   private readonly healthFiles: StatementSync
   private readonly healthSymbols: StatementSync
   private readonly healthTrigrams: StatementSync
@@ -170,6 +171,9 @@ export class WorkspaceIndex {
     )
     this.getPathId = db.prepare('SELECT path_id FROM files WHERE rel_path = ?')
     this.countFiles = db.prepare('SELECT COUNT(*) AS n FROM files')
+    this.listPathsStmt = db.prepare(
+      'SELECT rel_path FROM files WHERE excluded = 0 ORDER BY rel_path LIMIT ?'
+    )
     this.healthFiles = db.prepare(
       'SELECT COUNT(*) AS n, COALESCE(SUM(excluded), 0) AS excluded FROM files'
     )
@@ -464,6 +468,17 @@ export class WorkspaceIndex {
     }
     hits.sort((a, b) => b.score - a.score || a.relPath.localeCompare(b.relPath))
     return hits.slice(0, Math.max(1, limit))
+  }
+
+  /**
+   * The indexed (non-excluded) paths in stable path order, bounded by
+   * `limit` — M72's candidate feed: the `search.code` wire method reads
+   * candidates through the engine's maxScans cap instead of walking the
+   * workspace, so a query never touches unindexed content.
+   */
+  listPaths(limit = 100_000): string[] {
+    const rows = this.listPathsStmt.all(Math.max(1, limit)) as Array<{ rel_path: string }>
+    return rows.map((r) => r.rel_path)
   }
 
   /** Logical counts, the on-disk size and the cap state (status surface). */
