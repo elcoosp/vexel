@@ -385,6 +385,42 @@ export class CheckpointStore {
   }
 
   /**
+   * M83: the checkpoint diff — the git-style patch between the snapshot
+   * tree and the CURRENT worktree (the change-set source the review panel
+   * parses). The diff runs against OUR shadow repo only (`--git-dir` +
+   * `core.worktree` are fixed config), with ext-diff/textconv disabled so
+   * no diff driver can execute; the byte cap keeps a huge workspace
+   * difference honest (`truncated: true` instead of a silent cut).
+   */
+  async diff(
+    ws: WorkspaceRecord,
+    id: string,
+    opts: { signal?: AbortSignal; maxBytes?: number } = {}
+  ): Promise<{ id: string; tree: string; diffText: string; truncated: boolean }> {
+    const dir = this.repoDir(ws.id)
+    const row = this.requireRow(ws.id, id)
+    const out = await sh(
+      this.gitBin,
+      [
+        '--git-dir',
+        dir,
+        '--work-tree',
+        ws.path,
+        'diff',
+        '--no-ext-diff',
+        '--no-textconv',
+        row.tree,
+      ],
+      opts.signal
+    )
+    const maxBytes = opts.maxBytes ?? 512 * 1024
+    if (Buffer.byteLength(out, 'utf8') > maxBytes) {
+      return { id: row.id, tree: row.tree, diffText: out.slice(0, maxBytes), truncated: true }
+    }
+    return { id: row.id, tree: row.tree, diffText: out, truncated: false }
+  }
+
+  /**
    * Prune by the core retention budget. Pin/unpin apply first; the
    * manifest keeps exactly the surviving rows and the ref moves to the
    * newest kept commit so `gc --prune=now` reclaims the dropped objects.
