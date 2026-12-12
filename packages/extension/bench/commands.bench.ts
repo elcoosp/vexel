@@ -3,7 +3,7 @@
  * Budget: the wire-side plan shape (list render + run outcome mapping)
  * stays under 0.2 ms p95 (the M74 capability.check shape precedent).
  */
-import { bench, run } from 'tinybench'
+import { Bench } from 'tinybench'
 import {
   planCommandRunOutcome,
   planCommandsLoad,
@@ -36,7 +36,7 @@ const runRes = {
   },
 }
 
-const b = new bench()
+const b = new Bench()
 b.add('commands.list render', () => {
   const load = planCommandsLoad(list as never)
   for (const row of (
@@ -56,11 +56,11 @@ b.add('commands.list render', () => {
 b.add('commands.run outcome shape', () => {
   planCommandRunOutcome(runRes as never)
 })
-await run()
-const rows = b.table.rows ?? []
-for (const row of rows) console.log(String(row.toJSON ? row.toJSON() : row))
+await b.run()
+const rows = (await b.run()) as Array<{ name: string; result?: { p95?: number } }>
+for (const row of rows) console.log(row.name, row.result?.p95?.toFixed(4) ?? '')
 const p95 = (name: string): number => {
-  const r = rows.find((x) => String(x.toJSON ? x.toJSON() : x).includes(name))
+  const r = rows.find((x) => x.name.includes(name))
   const obj = (r as unknown as { result?: { p95?: number } })?.result
   return obj?.p95 ?? Number.NaN
 }
