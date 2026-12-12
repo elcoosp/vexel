@@ -27,6 +27,8 @@ import { companionDirs, liveCompanionEnv, type CompanionDirs } from './config.ts
 import { sanitizeErrorText } from '@vexel/bridge/src/security.ts'
 import { createEventBroker } from './events.ts'
 import { createTrustStore, type WorkspaceTrustStore } from './trust.ts'
+import { createPolicyStore, type PolicyStore } from './policy.ts'
+import { createAuditStore, type AuditStore } from './audit.ts'
 import { WorkspaceWatcher } from './watch/workspace-watch.ts'
 import { WorkspaceIndexStore, type WorkspaceIndexStoreOptions } from './index/store.ts'
 
@@ -49,6 +51,29 @@ export interface DaemonOptions extends ServiceHostDeps {
   trustPath?: string
   /** M70: an explicit trust store (tests); overrides trustPath. */
   trustStore?: WorkspaceTrustStore
+  /**
+   * M74: mount the capability policy store (policy.json in the state dir).
+   * With the store mounted the enforced methods (fs.write / format.code /
+   * skills.*) require a matching grant (E_GRANT) and the
+   * capability.{list,check,grant,revoke,lock} methods ride the `policy`
+   * capability; grant/consume/revoke decisions emit `policy.changed`.
+   */
+  policy?: boolean
+  /** M74: the policy ledger path; defaults to `<stateDir>/policy.json`. */
+  policyPath?: string
+  /** M74: an explicit policy store (tests); overrides policyPath. */
+  policyStore?: PolicyStore
+  /**
+   * M75: mount the append-only audit store (audit.jsonl in the state dir).
+   * Every audited method records one hash-chained entry and the
+   * audit.{tail,export,verify,retention} methods ride the `policy`
+   * capability; appends emit `audit.appended` events.
+   */
+  audit?: boolean
+  /** M75: the audit log path; defaults to `<stateDir>/audit.jsonl`. */
+  auditPath?: string
+  /** M75: an explicit audit store (tests); overrides auditPath. */
+  auditStore?: AuditStore
   /** M70: the watcher debounce window (default 25 ms). */
   debounceMs?: number
   /**
@@ -218,6 +243,27 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     for (const ws of opts.workspaces) void watcher.watch(ws)
   }
 
+  // M74: the policy store mounts behind the `policy` capability; every
+  // grant/consume/revoke decision forwards as a `policy.changed` event to
+  // the sessions subscribed to the broker (minor >= 1 + capability).
+  const policyStore =
+    opts.policyStore ??
+    (opts.policy === true
+      ? createPolicyStore(opts.policyPath ?? path.join(dirs.stateDir, 'policy.json'), broker)
+      : undefined)
+
+  // M75: the audit store mounts behind the `policy` capability; every
+  // audited action appends a hash-chained entry and forwards an
+  // `audit.appended` event to subscribed sessions.
+  const auditStore =
+    opts.auditStore ??
+    (opts.audit === true
+      ? createAuditStore({
+          file: opts.auditPath ?? path.join(dirs.stateDir, 'audit.jsonl'),
+          events: broker,
+        })
+      : undefined)
+
   const serviceHost = createServiceHost({
     workspaces: opts.workspaces,
     ...(opts.skillsDir !== undefined ? { skillsDir: opts.skillsDir } : {}),
@@ -225,6 +271,8 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     ...(opts.trustStore !== undefined
       ? { trust: opts.trustStore }
       : { trust: createTrustStore(opts.trustPath ?? path.join(dirs.stateDir, 'trust.json')) }),
+    ...(policyStore !== undefined ? { policy: policyStore } : {}),
+    ...(auditStore !== undefined ? { audit: auditStore } : {}),
     ...(watcherHost !== undefined ? { watcher: watcherHost } : {}),
     ...(indexStore !== undefined && indexStore !== null
       ? {
@@ -253,9 +301,10 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
         'exec',
         'git',
         'index',
+        'mcp',
+        'policy',
         'search',
         'workspace',
-        'mcp',
       ],
       capabilityFor: (method) => serviceHost.capabilityFor(method),
       services: opts.extraServices
