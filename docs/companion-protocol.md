@@ -85,8 +85,9 @@ with `VERSION`) so the extension can render the specific fix instead of a
 generic refusal (core's `describeVersionMismatch`; ADR 0075).
 
 **Capability rule.** The vocabulary is `fs.read`, `fs.write`, `exec`, `git`,
-`index`, `mcp`, `workspace` (`COMPANION_CAPABILITIES`; M70 adds
-`workspace` for the registry/trust/watch surface). The negotiated set is the
+`index`, `mcp`, `workspace`, `search`, `policy`, `secrets`
+(`COMPANION_CAPABILITIES`; M70 adds `workspace` for the registry/trust/watch
+surface, M86 adds `secrets` for the OS keychain surface). The negotiated set is the
 intersection of what the client requested and what the host provided. The
 host enforces capabilities per workspace at request time (M66/M74); the
 handshake intersection is the client's honest view of what it may call.
@@ -96,7 +97,14 @@ Unknown capability strings the host advertises are ignored, not errors.
 branch named from the task summary; protected names refuse with the
 reason) and `git.commit` (commit the staged index with the user's hooks
 ENABLED and visible output — `confirm: true` is the consent; no signing
-override is ever appended) behind the `git` capability. There is no push
+override is ever appended) behind the `git` capability. M86 adds `secret.{set,delete,list,test}`
+behind the `secrets` capability: the OS keychain surface where the value
+crosses exactly once (`secret.set`, over the paired transport) and every
+answer carries `secret://` REFERENCES only — `secret.list` answers
+{ref, lastSet} pairs, `secret.test` probes reachability, `secret.delete`
+demands `confirm: true` and named dependents ("Removing a secret revokes
+dependent features gracefully"). Writes grant-gate (M74, `secret:<ref>`
+targets, high risk) and all four audit (M75, "Audit entries on access"). There is no push
 method: "Push never automatic; offer copy of command" — the client
 renders the exact `git push -u <remote> <branch>` string from core's
 `planPushCommand` for the user's own terminal (ADR 0076).
