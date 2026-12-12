@@ -79,7 +79,9 @@ describe('protocol/catalog — message catalogue v1', () => {
         'notify.history',
         'notify.push',
         // M51: parser-backed repair verification (the verified-syntax badge).
+        // M72: code search from the composer (bridge route + companion wire).
         'repair.verify',
+        'search.code',
         'rewrite.feedback',
         'rewrite.suggest',
         'secrets.allow',
@@ -109,6 +111,7 @@ describe('protocol/catalog — message catalogue v1', () => {
       'skills.update': 'UPDATE_LOCAL_SKILL',
       'fs.browse': 'BROWSE_DIR',
       'fs.read': 'FETCH_FILE_CONTENT',
+      'search.code': 'SEARCH_CODE',
       'fs.write': 'WRITE_FILE',
       'fs.pack': 'PACK_FOLDER',
       'git.diff': 'FETCH_GIT_DIFF',
