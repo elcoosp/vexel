@@ -16,6 +16,7 @@ export const CLI_COMMANDS = [
   'logs',
   'workspaces',
   'permissions',
+  'skills',
   'version',
   'completions',
 ] as const
