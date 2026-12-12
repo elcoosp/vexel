@@ -46,9 +46,11 @@ export const COMPANION_PROTO: ProtoVersion = { major: 1, minor: 1 }
 
 /**
  * The capability vocabulary of M65, negotiated at connect. M70 adds
- * `workspace`, M72 `search`, and M74 `policy` (the capability-grant
+ * `workspace`, M72 `search`, M74 `policy` (the capability-grant
  * management surface — capability.{list,check,grant,revoke,lock}). Like
  * `search`, no minor bump: the negotiation alone gates the new methods.
+ * M86 adds `secrets` (the OS keychain surface — secret.{set,delete,list,
+ * test}); no minor bump either: the negotiation alone gates the methods.
  */
 export const COMPANION_CAPABILITIES = [
   'fs.read',
@@ -59,6 +61,7 @@ export const COMPANION_CAPABILITIES = [
   'mcp',
   'policy',
   'search',
+  'secrets',
   'workspace',
 ] as const
 
