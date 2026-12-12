@@ -35,6 +35,7 @@ served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
 | GET | `/v1/fs/pack` | credentialed | — | v0.5.0 | Pack a workspace folder into a fenced context document via the core planner |
 | POST | `/v1/context/plan` | credentialed | 64 KB | v0.8.0 | Plan a token-budgeted context bundle for a workspace dir (M43 engine: ignores, ordering, truncation, reasons) |
 | POST | `/v1/repo/map` | credentialed | 16 KB | v0.8.0 | Render a token-budgeted repo map for a workspace dir (M44: tree-sitter outlines, reference-graph ranking, budgeted signatures) |
+| POST | `/v1/search/code` | credentialed | 16 KB | v1.1.0 | Search workspace code: text or symbol mode, glob filters, snippet windows with line ranges, deny + secret-scan respect (M72 engine) |
 | POST | `/v1/packs` | credentialed | 2 MB | v0.8.0 | Save or update a named context pack (M45: validated v1 schema, workspace-local .vexel/packs storage) |
 | GET | `/v1/packs` | credentialed | — | v0.8.0 | List the workspace context packs (M45) with selection counts and attach state |
 | GET | `/v1/packs/:id` | credentialed | — | v0.8.0 | Read one validated context pack (M45 v1 schema) for re-attach |
