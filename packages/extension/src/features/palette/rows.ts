@@ -12,14 +12,23 @@
  */
 import type { PaletteState } from './state.ts'
 import { fileItems } from './selection.ts'
+import { searchItems } from './search.ts'
 import type { BrowseEntry, RemoteSkill } from '../palette-ui.ts'
 import { formatChars } from '../palette-ui.ts'
 
-export type PaletteRowSection = 'recent' | 'browse' | 'local' | 'remote' | 'refs'
+export type PaletteRowSection =
+  | 'recent'
+  | 'browse'
+  | 'local'
+  | 'remote'
+  | 'refs'
+  | 'search-files'
+  | 'search-symbols'
+  | 'search-matches'
 
 export interface PaletteRowSection_ {
   kind: 'section'
-  id: 'recent' | 'browse' | 'remote'
+  id: 'recent' | 'browse' | 'remote' | 'search-files' | 'search-symbols' | 'search-matches'
   clearable?: boolean
   searching?: boolean
 }
@@ -148,6 +157,7 @@ function remoteRow(remote: RemoteSkill, index: number, s: PaletteState): Palette
 }
 
 function buildFileRows(s: PaletteState): PaletteRow[] {
+  if (s.search) return buildSearchRows(s)
   const rows: PaletteRow[] = []
   const items = fileItems(s)
   // fileItems puts recents first at the root; the section split re-derives it.
@@ -204,6 +214,61 @@ function fileRow(
     ranges: entry.ranges,
     section,
   }
+}
+
+/**
+ * M72: the three result groups (files, symbols, matches) render as
+ * sections over the files mode when a search answer is live.
+ */
+function buildSearchRows(s: PaletteState): PaletteRow[] {
+  const rows: PaletteRow[] = []
+  let itemIndex = 0
+  const search = s.search!
+  if (search.files.length > 0) {
+    rows.push({ kind: 'section', id: 'search-files' })
+    for (const item of searchItems(s)) {
+      if (item.kind !== 'file') break
+      rows.push(fileRow(item.entry, itemIndex++, s, 'search-files'))
+    }
+  }
+  if (search.symbols.length > 0) {
+    rows.push({ kind: 'section', id: 'search-symbols' })
+    for (const item of searchItems(s)) {
+      if (item.kind !== 'symbol') continue
+      const sym = search.symbols[item.index]!
+      rows.push({
+        kind: 'item',
+        id: 'sym:' + sym.relPath + ':' + sym.line + ':' + sym.name,
+        index: itemIndex++,
+        title: sym.name,
+        sub: sym.relPath + ' (L' + sym.line + ')',
+        badge: sym.kind,
+        icon: 'file',
+        isDir: false,
+        selected: itemIndex - 1 === s.selectedIndex,
+        section: 'search-symbols',
+      })
+    }
+  }
+  if (search.matches.length > 0 || search.truncated) {
+    rows.push({ kind: 'section', id: 'search-matches' })
+    for (const item of searchItems(s)) {
+      if (item.kind !== 'match') continue
+      const match = search.matches[item.index]!
+      rows.push({
+        kind: 'item',
+        id: 'match:' + match.relPath + ':' + match.line,
+        index: itemIndex++,
+        title: match.relPath + ' (L' + match.line + '-L' + match.endLine + ')',
+        sub: match.snippet.split('\n')[0]?.trim().slice(0, 120),
+        icon: 'file',
+        isDir: false,
+        selected: itemIndex - 1 === s.selectedIndex,
+        section: 'search-matches',
+      })
+    }
+  }
+  return rows
 }
 
 /** Virtualization threshold (M34: "virtualized list for > 200 items"). */
