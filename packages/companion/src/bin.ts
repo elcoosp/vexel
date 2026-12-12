@@ -10,6 +10,8 @@
  *   vexel-companion install           # register the native host (M67)
  *   vexel-companion repair            # rewrite missing/drifted registrations
  *   vexel-companion uninstall         # remove every registration and verify
+ *   vexel-companion skills lint <dir>       # validate every skill dir (M88)
+ *   vexel-companion skills migrate <dir> [--apply]  # legacy layouts (M88)
  *
  * Workspaces register exactly as on the HTTP bridge (M16): the
  * `~/.config/vexel/workspaces.json` registry. `--root <dir>` provides the
@@ -309,9 +311,15 @@ async function main(argv: readonly string[]): Promise<number> {
       console.log(JSON.stringify({ ok: true, pid: lock.pid }))
       return 0
     }
+    case 'skills': {
+      // M88: the spec validator and the layout migration
+      // (`vexel-companion skills lint <dir>` / `skills migrate <dir> [--apply]`).
+      const { runSkillsCommand } = await import('./skills-cli.ts')
+      return runSkillsCommand(argv.slice(1))
+    }
     default:
       console.error(
-        'usage: vexel-companion <daemon|host|status|stop|install|repair|uninstall|registration-status|doctor|logs|workspaces|permissions|version|completions> [--socket P] [--root DIR] [--json]'
+        'usage: vexel-companion <daemon|host|status|stop|install|repair|uninstall|registration-status|doctor|logs|workspaces|permissions|skills|version|completions> [--socket P] [--root DIR] [--json]'
       )
       return 2
   }
