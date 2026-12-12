@@ -96,6 +96,13 @@ export const AUDITED_METHODS = [
   // user's hooks) — both are audited with the branch/commit target.
   'git.branch',
   'git.commit',
+  // M86: the keychain surface — "Audit entries on access" (set/delete/
+  // list/test; the target is the REFERENCE — the value never reaches the
+  // audit chain because it never reaches the entry builder).
+  'secret.set',
+  'secret.delete',
+  'secret.list',
+  'secret.test',
 ] as const
 
 const ACTORS: ReadonlySet<string> = new Set(['extension', 'companion', 'cli'])
@@ -334,6 +341,12 @@ export function auditTargetForMethod(
     const subject = str(params.message).split('\n')[0]
     return subject ? 'commit:' + subject.slice(0, 80) : null
   }
+  // M86: the keychain targets name the reference — the reference format
+  // has no value field, so the audit chain cannot carry one by design.
+  if (method === 'secret.set' || method === 'secret.delete' || method === 'secret.test') {
+    return str(params.ref) || null
+  }
+  if (method === 'secret.list') return 'secret:list'
   if (method === 'format.code') return 'format:' + (str(params.lang) || 'txt')
   if (method === 'commands.list') {
     const ws = str(params.ws)
