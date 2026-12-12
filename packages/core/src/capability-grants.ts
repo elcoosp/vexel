@@ -45,6 +45,13 @@ export const POLICY_ENFORCED_METHODS = [
   'skills.install',
   'skills.update',
   'skills.remove',
+  // M82: one pipeline call composes writes + formatter spawns + command
+  // runs — exec power needs a matching grant before any step spawns.
+  'patch.pipeline.run',
+  // M83: the review flow writes (hunk revert → the file; stage → the git
+  // index) — the same write-power grant gate applies.
+  'review.revertHunk',
+  'review.stage',
 ] as const
 
 /** How long a granted decision lasts. */
@@ -338,6 +345,30 @@ export function grantTargetForMethod(
       target: 'command:' + name,
       targetKind: 'command',
     }
+  }
+  // M82: the pipeline target names the preset shape — the grant covers
+  // every step the pipeline may spawn (formatter + verify commands).
+  if (method === 'patch.pipeline.run') {
+    const preset = str(params.preset).trim() || 'default'
+    return {
+      cap: 'exec',
+      wsId: wsId ?? str(params.ws),
+      target: 'pipeline:' + preset,
+      targetKind: 'command',
+    }
+  }
+  // M83: the review targets grant on the touched file's directory.
+  if (method === 'review.revertHunk') {
+    const relPath = str(params.path).trim()
+    const dir = relPath === '' ? '.' : posixDirname(relPath)
+    return { cap: 'fs.write', wsId: wsId ?? str(params.ws), target: dir, targetKind: 'directory' }
+  }
+  if (method === 'review.stage') {
+    const accepted = Array.isArray(params.accepted) ? (params.accepted as unknown[]) : []
+    const first = accepted[0] as { path?: unknown } | undefined
+    const relPath = first !== undefined && typeof first.path === 'string' ? first.path.trim() : ''
+    const dir = relPath === '' ? '.' : posixDirname(relPath)
+    return { cap: 'fs.write', wsId: wsId ?? str(params.ws), target: dir, targetKind: 'directory' }
   }
   if (method === 'skills.install') {
     const repo = str(params.repo).trim()

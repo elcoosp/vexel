@@ -166,6 +166,9 @@ describe('M74 — the enforced-method table (companion-side gate)', () => {
       'skills.install',
       'skills.update',
       'skills.remove',
+      'patch.pipeline.run',
+      'review.revertHunk',
+      'review.stage',
     ])
   })
 
