@@ -74,6 +74,11 @@ describe('protocol/catalog — message catalogue v1', () => {
         'fs.writeConfirm',
         'fs.writeLocal',
         'git.diff',
+        // M84 (milestones/M84.md): the git workflow surface — branch
+        // creation from the task summary and the confirmed commit (hooks
+        // visible, signing passthrough). Push has NO method on purpose.
+        'git.branch',
+        'git.commit',
         // M94: the opt-in prompt history (capture, search, panel mutations).
         'history.act',
         'history.capture',
@@ -116,6 +121,12 @@ describe('protocol/catalog — message catalogue v1', () => {
         'skills.search',
         'skills.update',
         'skills.updateCheck',
+        // M69 (milestones/M69.md): the companion auto-update surface —
+        // status (public read), check (the signed-manifest decision) and
+        // the confirmed apply (swap + restart + automatic rollback).
+        'update.apply',
+        'update.check',
+        'update.status',
       ].sort()
     )
   })
