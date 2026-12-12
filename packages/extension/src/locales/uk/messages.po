@@ -302,9 +302,11 @@ msgstr "Значення, схоже на облікові дані, ось-ос
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
-#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
 msgstr "Прийняти"
+
+msgid "Accepted"
+msgstr "Прийнято"
 
 #. placeholder {0}: String(d.activeRevision)
 #: src/adapters/drift-surface.ts:44
@@ -427,6 +429,10 @@ msgstr "Відповідь {0}"
 msgid "Answer to read"
 msgstr "Відповідь до прочитання"
 
+#: src/features/patch-pipeline-surface.ts:237
+msgid "applied"
+msgstr "застосовано"
+
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
@@ -437,6 +443,10 @@ msgstr "{0} файлів застосовано"
 #: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "Застосувати"
+
+#: src/features/patch-pipeline-surface.ts:125
+msgid "Apply + format + verify"
+msgstr "Застосувати + форматувати + перевірити"
 
 #: src/features/multi-file.ts:302
 msgid "Apply all"
@@ -460,6 +470,10 @@ msgstr "Застосувати імпорт"
 #: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "Застосувати об'єднане"
+
+#: src/features/patch-pipeline-surface.ts:126
+msgid "Apply only"
+msgstr "Лише застосувати"
 
 #: src/features/code-save.ts:467
 msgid "Apply patch"
@@ -533,6 +547,10 @@ msgstr "Прикріпити вивід команди"
 msgid "Attach crop"
 msgstr "Додати викрійку"
 
+#: src/features/patch-pipeline-surface.ts:199
+msgid "Attach failure to composer"
+msgstr "Прикріпити збій до редактора"
+
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "Додати файл або папку Pack"
@@ -558,6 +576,7 @@ msgstr "Додавання відхилено — без жесту корист
 msgid "Attach selected"
 msgstr "Прикріпити вибрані"
 
+#: src/features/log-tail-surface.ts:167
 msgid "Attach tail snapshot"
 msgstr "Прикріпити хвіст журналу"
 
@@ -621,6 +640,7 @@ msgstr "Вкладення перейменовано на {next}"
 msgid "Attachments"
 msgstr "Вкладення"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
 msgstr "авто"
 
@@ -912,21 +932,30 @@ msgstr "Перевірити синтаксис"
 msgid "Checking…"
 msgstr "Перевіряємо…"
 
+#: src/features/checkpoint-timeline-surface.ts:142
 msgid "Checkpoint created"
 msgstr "Контрольну точку створено"
 
+#: src/features/checkpoint-timeline-surface.ts:138
 msgid "Checkpoint now"
 msgstr "Контрольна точка зараз"
 
+#: src/features/checkpoint-timeline-surface.ts:207
+#: src/features/checkpoint-timeline-surface.ts:242
+#: src/features/checkpoint-timeline-surface.ts:276
 msgid "Checkpoint restore failed"
 msgstr "Не вдалося відновити контрольну точку"
 
+#: src/features/checkpoint-timeline-surface.ts:204
+#: src/features/checkpoint-timeline-surface.ts:238
 msgid "Checkpoint restored"
 msgstr "Контрольну точку відновлено"
 
+#: src/features/checkpoint-timeline-surface.ts:62
 msgid "Checkpoints"
 msgstr "Контрольні точки"
 
+#: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
 msgstr "Контрольні точки видалено"
 
@@ -950,7 +979,7 @@ msgstr "Чиста гілка скопійована в буфер обміну 
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "Упорядніть код із /refactor-clean"
 
-#: src/features/log-tail-surface.ts:167
+#: src/features/log-tail-surface.ts:163
 #: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "Очистити"
@@ -1241,6 +1270,9 @@ msgstr "Палітра команд"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Команди лише для показу — Vexel ніколи їх не виконує."
 
+msgid "Commit message copied"
+msgstr "Повідомлення коміту скопійовано"
+
 #: src/doctor/surface.ts:154
 msgid "Companion not registered"
 msgstr "Companion не зареєстровано"
@@ -1278,6 +1310,7 @@ msgstr "Джерело порівняння"
 #~ msgid "Completed — run it again anytime"
 #~ msgstr "Завершено — можна запустити знову будь-коли"
 
+#: src/features/checkpoint-timeline-surface.ts:181
 msgid "Confirm restore"
 msgstr "Підтвердити відновлення"
 
@@ -1453,6 +1486,9 @@ msgstr "Копіювати чисту Markdown-гілку в буфер обмі
 #: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "Копіювати код"
+
+msgid "Copy commit message"
+msgstr "Копіювати повідомлення коміту"
 
 #: src/features/compare-panel.ts:298
 msgid "Copy comparison as Markdown"
@@ -1726,6 +1762,7 @@ msgstr "Перетягуйте файли, папки або зображенн�
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "План drop: {acceptedCount} додано, {0} пропущено · {tokens} з {budget} токенів"
 
+#: src/features/log-tail-surface.ts:184
 msgid "dropped"
 msgstr "відкинуто"
 
@@ -1941,6 +1978,10 @@ msgstr "Невдалі запити"
 msgid "Failed to write file"
 msgstr "Не вдалося записати файл"
 
+#: src/features/patch-pipeline-surface.ts:203
+msgid "Failure context attached"
+msgstr "Контекст збою прикріплено"
+
 #: src/features/branch-panel.ts:300
 msgid "family"
 msgstr "родина"
@@ -1988,6 +2029,8 @@ msgstr "файл"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Файл існує — перегляньте диф, потім перезапишіть:"
 
+#: src/features/checkpoint-timeline-surface.ts:178
+#: src/features/checkpoint-timeline-surface.ts:224
 msgid "files"
 msgstr "файлів"
 
@@ -2001,6 +2044,9 @@ msgstr "Файли"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "Файли ({0})"
+
+msgid "files changed"
+msgstr "змінених файлів"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2177,6 +2223,9 @@ msgstr "Наведіть на будь-який блок коду, щоб пис
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
+
+msgid "Hunk reverted"
+msgstr "Блок відкочено"
 
 #: src/features/ai-manager-panel.ts:291
 msgid "I agree"
@@ -2374,6 +2423,10 @@ msgstr "Стрибнути до попереднього промпта"
 msgid "Keep"
 msgstr "Залишити"
 
+#: src/features/patch-pipeline-surface.ts:144
+msgid "Keep changes"
+msgstr "Зберегти зміни"
+
 #: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "Залишити поточний файл"
@@ -2382,6 +2435,9 @@ msgstr "Залишити поточний файл"
 #: src/features/cheat-sheet.ts:95
 msgid "Keyboard shortcuts"
 msgstr "Клавіатурні скорочення"
+
+msgid "Keyboard: j/k move · a accept · r reject"
+msgstr "Клавіатура: j/k переміщення · a прийняти · r відхилити"
 
 #: src/options.ts:61
 msgid "Language"
@@ -2413,6 +2469,7 @@ msgstr "Останній промпт"
 msgid "last verdict: {0}"
 msgstr "станній вердикт: {0}"
 
+#: src/features/checkpoint-timeline-surface.ts:252
 msgid "left in place"
 msgstr "залишено без змін"
 
@@ -2451,6 +2508,7 @@ msgstr "рядок {0}:{1}"
 msgid "Line numbers"
 msgstr "Номери рядків"
 
+#: src/features/log-tail-surface.ts:183
 msgid "lines"
 msgstr "рядків"
 
@@ -2507,6 +2565,7 @@ msgstr "Локальну папку під'єднано"
 msgid "Local Folder Connected"
 msgstr "Локальну папку під'єднано"
 
+#: src/features/log-tail-surface.ts:68
 msgid "Log tail"
 msgstr "Кінець журналу"
 
@@ -2952,12 +3011,17 @@ msgstr "off"
 msgid "Ok"
 msgstr "Успішно"
 
+#: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
 msgstr "старіші рядки за межами вікна"
 
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "вімкнено"
+
+#: src/features/patch-pipeline-surface.ts:141
+msgid "On failure"
+msgstr "У разі збою"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
@@ -3075,7 +3139,7 @@ msgid "Output attached to composer"
 msgstr "Вивід прикріплено до composer"
 
 #: src/features/command-attach-surface.ts:85
-#: src/features/log-tail-surface.ts:215
+#: src/features/log-tail-surface.ts:211
 msgid "over budget"
 msgstr "понад бюджет"
 
@@ -3139,6 +3203,10 @@ msgstr "Ключ парування прострочений"
 #~ msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "Вставте симптом збою в композер пісочниці — крок завершиться після виклику."
 
+#: src/features/patch-pipeline-surface.ts:228
+msgid "Paste a patch first"
+msgstr "Спочатку вставте патч"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Вставку скопійовано в буфер — композитор її не прийняв"
@@ -3159,6 +3227,10 @@ msgstr "Перехоплення вставки"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "Вставку відновлено в композиторі"
+
+#: src/features/patch-pipeline-surface.ts:106
+msgid "Paste the diff to apply"
+msgstr "Вставте diff для застосування"
 
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
@@ -3182,6 +3254,14 @@ msgstr "Хунки патчу"
 msgid "Patch hunks ready for review"
 msgstr "Хунки патчу готові до перегляду"
 
+#: src/features/patch-pipeline-surface.ts:98
+msgid "Patch pipeline"
+msgstr "Конвеєр патчів"
+
+#: src/features/patch-pipeline-surface.ts:105
+msgid "Patch text"
+msgstr "Текст патчу"
+
 #. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
@@ -3191,8 +3271,8 @@ msgstr "Патч застосовано до {0}"
 msgid "Path copied"
 msgstr "Шлях скопійовано"
 
-#: src/features/log-tail-surface.ts:163
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:159
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 #: src/features/voice-dictation-panel.ts:362
 msgid "Pause"
@@ -3202,6 +3282,7 @@ msgstr "Пауза"
 msgid "Pause between blocks (ms)"
 msgstr "Пауза між блоками (мс)"
 
+#: src/features/log-tail-surface.ts:191
 msgid "paused"
 msgstr "пауза"
 
@@ -3237,6 +3318,7 @@ msgstr "Особисті дані"
 msgid "Personal data detected — redact or review before sending."
 msgstr "Виявлено особисті дані — редагуйте або перегляньте перед надсиланням."
 
+#: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "персональні дані приховано"
 
@@ -3258,6 +3340,7 @@ msgstr "Закріпити"
 msgid "Pin override"
 msgstr "Закріпити виняток"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "pinned"
 msgstr "закріплено"
 
@@ -3273,6 +3356,10 @@ msgstr "Закріплено політикою"
 #: src/features/prompt-history-panel.ts:472
 msgid "Pinned to favorites."
 msgstr "Закріплено в обраному."
+
+#: src/features/patch-pipeline-surface.ts:123
+msgid "Pipeline preset"
+msgstr "Пресет конвеєра"
 
 #: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
@@ -3629,13 +3716,15 @@ msgstr "Посилання \"{0}\" додано"
 msgid "Refresh"
 msgstr "Оновити"
 
-#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
 msgstr "Відхилити"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "Відхилити та видалити"
+
+msgid "Rejected"
+msgstr "Відхилено"
 
 #. placeholder {0}: res.value.reason
 #. placeholder {1}: res.value.detail
@@ -3715,6 +3804,7 @@ msgstr "Інтервал сканування ремонту (мс)"
 msgid "Repaired"
 msgstr "Відремонтовано"
 
+#: src/features/log-tail-surface.ts:127
 msgid "repeats"
 msgstr "повторень"
 
@@ -3779,6 +3869,8 @@ msgstr "Скинути вигляд"
 msgid "Respect ignore rules"
 msgstr "Поважати правила ignore"
 
+#: src/features/checkpoint-timeline-surface.ts:181
+#: src/features/checkpoint-timeline-surface.ts:234
 msgid "Restore"
 msgstr "Відновити"
 
@@ -3799,7 +3891,7 @@ msgstr "Відновлений хід — схема працює, але стр
 msgid "restored turn (no highlight)"
 msgstr "відновлений хід (без підсвічування)"
 
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 msgid "Resume"
 msgstr "Продовжити"
@@ -3807,6 +3899,20 @@ msgstr "Продовжити"
 #: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "Спробувати знову"
+
+msgid "Revert failed"
+msgstr "Відкат не вдався"
+
+msgid "Revert hunk"
+msgstr "Відкотити блок"
+
+#: src/features/patch-pipeline-surface.ts:143
+msgid "Revert on failure"
+msgstr "Відкат при збої"
+
+#: src/features/patch-pipeline-surface.ts:238
+msgid "reverted"
+msgstr "відкотено"
 
 #: src/features/code-save.ts:736
 #: src/features/code-save.ts:857
@@ -3825,6 +3931,9 @@ msgstr "Переглянути"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Перегляньте та застосуйте цей патч хунк-за-хунком"
 
+msgid "Review changes"
+msgstr "Перевірка змін"
+
 #: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "Перегляд не вдався"
@@ -3841,6 +3950,9 @@ msgstr "Перегляньте звіт, потім скопіюйте або з
 #: src/features/clipper-panel.ts:271
 msgid "review the scan rules before sending."
 msgstr "перед надсиланням перегляньте правила сканування."
+
+msgid "Review unavailable"
+msgstr "Перевірка недоступна"
 
 #: src/adapters/site-access-surface.ts:125
 #: src/policy/policy-surface.ts:138
@@ -3907,6 +4019,7 @@ msgstr "ідкат відхилено: {0}"
 msgid "Rolled back — {0}"
 msgstr "ідкотено — {0}"
 
+#: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "ротація — читається новий файл"
 
@@ -3931,6 +4044,10 @@ msgstr "Запустити перевірки"
 msgid "Run command"
 msgstr "Run command"
 
+#: src/features/patch-pipeline-surface.ts:247
+msgid "Run pipeline"
+msgstr "Запустити конвеєр"
+
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Запустіть перевірки з'єднання та сховища — кожна знайдена проблема постає з виправленням."
@@ -3942,6 +4059,10 @@ msgstr "Запустіть перевірки з'єднання та схови�
 #: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
+
+#: src/features/patch-pipeline-surface.ts:233
+msgid "Running pipeline…"
+msgstr "Конвеєр виконується…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4125,7 +4246,7 @@ msgid "Secrets"
 msgstr "Секрети"
 
 #: src/features/command-attach-surface.ts:113
-#: src/features/log-tail-surface.ts:190
+#: src/features/log-tail-surface.ts:186
 msgid "secrets redacted"
 msgstr "приховані секрети"
 
@@ -4421,6 +4542,15 @@ msgstr "Швидкість мовлення"
 msgid "Speech synthesis is not available in this context."
 msgstr "Синтез мовлення недоступний у цьому контексті."
 
+msgid "Stage selected"
+msgstr "Проіндексувати вибране"
+
+msgid "Staged to index"
+msgstr "Проіндексовано"
+
+msgid "Staging failed"
+msgstr "Індексація не вдалася"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "Поставити зірку на GitHub"
@@ -4554,6 +4684,7 @@ msgstr "назва теґа"
 msgid "Tag…"
 msgstr "Теґ…"
 
+#: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "Кінець журналу прикріплено до редактора"
 
@@ -4807,7 +4938,7 @@ msgid "Token calibration (%)"
 msgstr "Калібрування токенів (%)"
 
 #: src/features/command-attach-surface.ts:84
-#: src/features/log-tail-surface.ts:214
+#: src/features/log-tail-surface.ts:210
 msgid "tokens"
 msgstr "токени"
 
@@ -5031,6 +5162,14 @@ msgstr "Перевірити"
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "Перевірити ланцюг"
+
+#: src/features/patch-pipeline-surface.ts:136
+msgid "verify command names, comma separated"
+msgstr "імена команд перевірки, через кому"
+
+#: src/features/patch-pipeline-surface.ts:135
+msgid "Verify commands"
+msgstr "Команди перевірки"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
