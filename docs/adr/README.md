@@ -64,6 +64,8 @@
 | [0074](0074-review-changes.md) | Review changes: the companion owns the diff, only confidence-1 reverts (M83) | Accepted |
 | [0075](0075-companion-update-channel.md) | Companion auto-update: signed manifests, two-stage verify, automatic rollback (M69) | Accepted |
 | [0076](0076-git-workflow.md) | Git workflow: plan the argv, run the hooks, never push (M84) | Accepted |
+| [0077](0077-task-capture.md) | Task capture: checkbox detection, the file is the truth, no token in the extension (M85) | Accepted |
+| [0078](0078-keychain.md) | OS keychain: references only, the value crosses once, the ledger never lies (M86) | Accepted |
 
 ## How to add an ADR
 
