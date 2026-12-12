@@ -170,6 +170,11 @@ describe('M75 — the audited-method table and targets', () => {
       'capability.grant',
       'capability.revoke',
       'capability.lock',
+      // M81: checkpoints touch the whole workspace (snapshots capture it,
+      // restores rewrite it) — every checkpoint action is audited.
+      'checkpoint.snapshot',
+      'checkpoint.restore',
+      'checkpoint.prune',
     ])
   })
 
