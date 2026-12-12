@@ -2021,6 +2021,190 @@ export const CATALOG = {
     timeoutMs: 3000,
     idempotent: false,
   },
+  'patch.pipeline.run': {
+    // M82 (milestones/M82.md): "Compose apply → format → lint/test →
+    // report as one pipeline with optional automatic revert when
+    // verification fails." The wire carries the patch TEXT (routed through
+    // the M55 parser and the M17 write plan) plus the pipeline request;
+    // every write the pipeline lands is journaled, so a failed gate undoes
+    // the exact prior bytes (LIFO journal undo — ADR 0073). The response
+    // carries the per-step timing table, the applied/reverted lists and
+    // the failure context (bounded stderr tail + attach text).
+    type: 'PATCH_PIPELINE_RUN',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      patch: s
+        .string()
+        .min(1)
+        .max(512 * 1024),
+      preset: s.optional(s.string().max(40)),
+      verify: s.optional(s.array(s.string().max(64))),
+      onFailure: s.optional(s.union(s.literal('revert'), s.literal('keep'))),
+      confirm: s.optional(s.boolean()),
+      idempotencyKey: s.optional(s.string().max(120)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      id: s.optional(s.string().max(120)),
+      pipeline: s.optional(s.string().max(40)),
+      status: s.optional(s.string().max(20)),
+      steps: s.optional(
+        s.array(
+          s.object({
+            kind: s.string().max(10),
+            name: s.string().max(80),
+            status: s.string().max(12),
+            durationMs: s.number(),
+            detail: s.optional(s.string().max(400)),
+          })
+        )
+      ),
+      applied: s.optional(
+        s.array(
+          s.object({
+            relPath: s.string().max(1024),
+            journalId: s.string().max(64),
+            bytes: s.number(),
+            created: s.boolean(),
+          })
+        )
+      ),
+      reverted: s.optional(
+        s.array(
+          s.object({
+            relPath: s.string().max(1024),
+            op: s.union(s.literal('restore'), s.literal('delete')),
+            bytes: s.number(),
+          })
+        )
+      ),
+      failure: s.optional(
+        s.object({
+          pipeline: s.string().max(40),
+          step: s.string().max(80),
+          kind: s.string().max(10),
+          reason: s.string().max(400),
+          command: s.optional(s.string().max(64)),
+          exitCode: s.optional(s.number()),
+          stderrTail: s.optional(s.string().max(4200)),
+          attachText: s.optional(s.string().max(8192)),
+        })
+      ),
+      unknownCommands: s.optional(s.array(s.string().max(64))),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 620_000,
+    idempotent: false,
+  },
+  'patch.pipeline.status': {
+    // M82 acceptance: "Pipeline resumable after browser restart." The run
+    // ledger keys finished runs by idempotency key; the client re-queries
+    // with the key it held and gets the recorded result (found=false means
+    // the key is unknown — first run, or the daemon restarted).
+    type: 'PATCH_PIPELINE_STATUS',
+    request: s.object({
+      id: s.string().min(1).max(120),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      found: s.optional(s.boolean()),
+      result: s.optional(s.unknown()),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'checkpoint.diff': {
+    // M83 (milestones/M83.md): "Change set model built from checkpoint
+    // diff." The git-style patch between the snapshot tree and the CURRENT
+    // worktree — the review panel parses it into per-file hunk rows; the
+    // client never needs its own git access.
+    type: 'CHECKPOINT_DIFF',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      id: s.string().min(1).max(200),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      id: s.optional(s.string().max(200)),
+      diffText: s.optional(s.string()),
+      truncated: s.optional(s.boolean()),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 60_000,
+    idempotent: true,
+  },
+  'review.revertHunk': {
+    // M83 acceptance: "Reverting a hunk produces the exact expected file."
+    // The companion re-plans the revert from ITS OWN checkpoint diff (the
+    // wire carries only ws + checkpoint id + path + hunk index — never the
+    // patch bytes), refuses any match below confidence 1, and lands the
+    // restore through the M17 pipeline (journaled, undoable).
+    type: 'REVIEW_REVERT_HUNK',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      id: s.string().min(1).max(200),
+      path: s.string().min(1).max(1024),
+      hunkIndex: s.number(),
+      confirm: s.optional(s.boolean()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      path: s.optional(s.string().max(1024)),
+      bytes: s.optional(s.number()),
+      journalId: s.optional(s.string().max(64)),
+      reason: s.optional(s.string().max(400)),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 32 * 1024,
+    timeoutMs: 120_000,
+    idempotent: false,
+  },
+  'review.stage': {
+    // M83 scope: "Per-hunk revert/accept; partial staging." The accepted
+    // hunk subset renders through the core planner and lands via the M19
+    // hardened runner as `git apply --cached` (the user's INDEX only —
+    // no refs, no commits, no worktree writes).
+    type: 'REVIEW_STAGE',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      id: s.string().min(1).max(200),
+      accepted: s.array(
+        s.object({
+          path: s.string().min(1).max(1024),
+          hunkIndexes: s.array(s.number()),
+        })
+      ),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      staged: s.optional(
+        s.array(
+          s.object({
+            path: s.string().max(1024),
+            hunks: s.array(s.number()),
+          })
+        )
+      ),
+      reason: s.optional(s.string().max(400)),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 60_000,
+    idempotent: false,
+  },
 } satisfies Record<string, MethodDef>
 
 export type CatalogName = keyof typeof CATALOG

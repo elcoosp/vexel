@@ -27,6 +27,11 @@ describe('protocol/catalog — message catalogue v1', () => {
         // snapshot / list / restore (dryRun = the diff preview) / prune.
         'checkpoint.list',
         'checkpoint.prune',
+        'patch.pipeline.run',
+        'patch.pipeline.status',
+        'checkpoint.diff',
+        'review.revertHunk',
+        'review.stage',
         'checkpoint.restore',
         'checkpoint.snapshot',
         // M76 (milestones/M76.md): the opt-in command runner — the config
