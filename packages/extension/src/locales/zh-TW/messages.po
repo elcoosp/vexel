@@ -335,9 +335,11 @@ msgstr "一個疑似憑證的值即將離開本機。"
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
-#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
 msgstr "接受"
+
+msgid "Accepted"
+msgstr "已接受"
 
 #. placeholder {0}: String(d.activeRevision)
 #: src/adapters/drift-surface.ts:44
@@ -460,6 +462,10 @@ msgstr "回答 {0}"
 msgid "Answer to read"
 msgstr "要閱讀的回答"
 
+#: src/features/patch-pipeline-surface.ts:237
+msgid "applied"
+msgstr "項已套用"
+
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
@@ -470,6 +476,10 @@ msgstr "已套用 {0} 個檔案"
 #: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "套用"
+
+#: src/features/patch-pipeline-surface.ts:125
+msgid "Apply + format + verify"
+msgstr "套用 + 格式化 + 驗證"
 
 #: src/features/multi-file.ts:302
 msgid "Apply all"
@@ -493,6 +503,10 @@ msgstr "套用匯入"
 #: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "套用合併"
+
+#: src/features/patch-pipeline-surface.ts:126
+msgid "Apply only"
+msgstr "僅套用"
 
 #: src/features/code-save.ts:467
 msgid "Apply patch"
@@ -566,6 +580,10 @@ msgstr "附加命令輸出"
 msgid "Attach crop"
 msgstr "附加裁切"
 
+#: src/features/patch-pipeline-surface.ts:199
+msgid "Attach failure to composer"
+msgstr "將失敗附加到輸入框"
+
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "附加檔案或打包資料夾"
@@ -591,6 +609,7 @@ msgstr "附加被拒絕 — 沒有使用者手勢。"
 msgid "Attach selected"
 msgstr "附加所選"
 
+#: src/features/log-tail-surface.ts:167
 msgid "Attach tail snapshot"
 msgstr "附加日誌結尾"
 
@@ -657,6 +676,7 @@ msgstr "附件已重新命名為 {next}"
 msgid "Attachments"
 msgstr "附件"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
 msgstr "自動"
 
@@ -948,21 +968,30 @@ msgstr "檢查語法"
 msgid "Checking…"
 msgstr "檢查中…"
 
+#: src/features/checkpoint-timeline-surface.ts:142
 msgid "Checkpoint created"
 msgstr "已建立檢查點"
 
+#: src/features/checkpoint-timeline-surface.ts:138
 msgid "Checkpoint now"
 msgstr "立即建立檢查點"
 
+#: src/features/checkpoint-timeline-surface.ts:207
+#: src/features/checkpoint-timeline-surface.ts:242
+#: src/features/checkpoint-timeline-surface.ts:276
 msgid "Checkpoint restore failed"
 msgstr "還原檢查點失敗"
 
+#: src/features/checkpoint-timeline-surface.ts:204
+#: src/features/checkpoint-timeline-surface.ts:238
 msgid "Checkpoint restored"
 msgstr "已還原檢查點"
 
+#: src/features/checkpoint-timeline-surface.ts:62
 msgid "Checkpoints"
 msgstr "檢查點"
 
+#: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
 msgstr "已清除檢查點"
 
@@ -986,7 +1015,7 @@ msgstr "已將整潔對話複製到剪貼簿（{kb} KB）"
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "用 /refactor-clean 清理程式碼"
 
-#: src/features/log-tail-surface.ts:167
+#: src/features/log-tail-surface.ts:163
 #: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "清除"
@@ -1277,6 +1306,9 @@ msgstr "命令面板"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "命令僅供顯示 — Vexel 絕不執行。"
 
+msgid "Commit message copied"
+msgstr "已複製提交訊息"
+
 #: src/doctor/surface.ts:154
 msgid "Companion not registered"
 msgstr "Companion 未註冊"
@@ -1314,6 +1346,7 @@ msgstr "比較來源"
 #~ msgid "Completed — run it again anytime"
 #~ msgstr "已完成——隨時可以重新執行"
 
+#: src/features/checkpoint-timeline-surface.ts:181
 msgid "Confirm restore"
 msgstr "確認還原"
 
@@ -1501,6 +1534,9 @@ msgstr "複製整潔的 Markdown 對話到剪貼簿"
 #: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "複製程式碼"
+
+msgid "Copy commit message"
+msgstr "複製提交訊息"
 
 #: src/features/compare-panel.ts:298
 msgid "Copy comparison as Markdown"
@@ -1777,6 +1813,7 @@ msgstr "拖放檔案、資料夾或圖片即可附加"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "拖放計畫：附加 {acceptedCount} 項，跳過 {0} 項 · {tokens} / {budget} token"
 
+#: src/features/log-tail-surface.ts:184
 msgid "dropped"
 msgstr "已捨棄"
 
@@ -2004,6 +2041,10 @@ msgstr "失敗的請求"
 msgid "Failed to write file"
 msgstr "寫入檔案失敗"
 
+#: src/features/patch-pipeline-surface.ts:203
+msgid "Failure context attached"
+msgstr "已附加失敗上下文"
+
 #: src/features/branch-panel.ts:300
 msgid "family"
 msgstr "會話組"
@@ -2057,6 +2098,8 @@ msgstr "檔案"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "檔案已存在 — 請核對差異後再覆蓋："
 
+#: src/features/checkpoint-timeline-surface.ts:178
+#: src/features/checkpoint-timeline-surface.ts:224
 msgid "files"
 msgstr "個檔案"
 
@@ -2070,6 +2113,9 @@ msgstr "檔案"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "檔案（{0}）"
+
+msgid "files changed"
+msgstr "個檔案變更"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2246,6 +2292,9 @@ msgstr "懸停任意程式碼區塊即可寫入本機"
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
+
+msgid "Hunk reverted"
+msgstr "已還原該塊"
 
 #: src/features/ai-manager-panel.ts:291
 msgid "I agree"
@@ -2449,6 +2498,10 @@ msgstr "跳到上一個提示詞"
 msgid "Keep"
 msgstr "保留"
 
+#: src/features/patch-pipeline-surface.ts:144
+msgid "Keep changes"
+msgstr "保留變更"
+
 #: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "保留目前檔案"
@@ -2457,6 +2510,9 @@ msgstr "保留目前檔案"
 #: src/features/cheat-sheet.ts:95
 msgid "Keyboard shortcuts"
 msgstr "鍵盤快速鍵"
+
+msgid "Keyboard: j/k move · a accept · r reject"
+msgstr "鍵盤：j/k 移動 · a 接受 · r 拒絕"
 
 #: src/options.ts:61
 msgid "Language"
@@ -2488,6 +2544,7 @@ msgstr "上一條提示詞"
 msgid "last verdict: {0}"
 msgstr "次判定：{0}"
 
+#: src/features/checkpoint-timeline-surface.ts:252
 msgid "left in place"
 msgstr "保持原樣"
 
@@ -2526,6 +2583,7 @@ msgstr "第 {0} 行第 {1} 列"
 msgid "Line numbers"
 msgstr "行號"
 
+#: src/features/log-tail-surface.ts:183
 msgid "lines"
 msgstr "行"
 
@@ -2585,6 +2643,7 @@ msgstr "本機資料夾已連接"
 msgid "Local Folder Connected"
 msgstr "已連接本機資料夾"
 
+#: src/features/log-tail-surface.ts:68
 msgid "Log tail"
 msgstr "日誌結尾"
 
@@ -3033,12 +3092,17 @@ msgstr "關閉"
 msgid "Ok"
 msgstr "成功"
 
+#: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
 msgstr "視窗上限之外的舊行"
 
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "啟"
+
+#: src/features/patch-pipeline-surface.ts:141
+msgid "On failure"
+msgstr "失敗時"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
@@ -3156,7 +3220,7 @@ msgid "Output attached to composer"
 msgstr "輸出已附加到輸入框"
 
 #: src/features/command-attach-surface.ts:85
-#: src/features/log-tail-surface.ts:215
+#: src/features/log-tail-surface.ts:211
 msgid "over budget"
 msgstr "超出預算"
 
@@ -3220,6 +3284,10 @@ msgstr "配對金鑰已過期"
 #~ msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "把失敗症狀貼到沙盒編輯器——呼叫後該步驟即完成。"
 
+#: src/features/patch-pipeline-surface.ts:228
+msgid "Paste a patch first"
+msgstr "請先貼上補丁"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "貼上內容已複製到剪貼簿 — 輸入框未接受"
@@ -3243,6 +3311,10 @@ msgstr "貼上攔截"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "文字已恢復到輸入框"
+
+#: src/features/patch-pipeline-surface.ts:106
+msgid "Paste the diff to apply"
+msgstr "貼上要套用的 diff"
 
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
@@ -3269,6 +3341,14 @@ msgstr "補丁塊"
 msgid "Patch hunks ready for review"
 msgstr "補丁塊已就緒，可檢查"
 
+#: src/features/patch-pipeline-surface.ts:98
+msgid "Patch pipeline"
+msgstr "補丁管線"
+
+#: src/features/patch-pipeline-surface.ts:105
+msgid "Patch text"
+msgstr "補丁文字"
+
 #. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
@@ -3278,8 +3358,8 @@ msgstr "已修補 {0}"
 msgid "Path copied"
 msgstr "路徑已複製"
 
-#: src/features/log-tail-surface.ts:163
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:159
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 #: src/features/voice-dictation-panel.ts:362
 msgid "Pause"
@@ -3289,6 +3369,7 @@ msgstr "暫停"
 msgid "Pause between blocks (ms)"
 msgstr "區塊間停頓（毫秒）"
 
+#: src/features/log-tail-surface.ts:191
 msgid "paused"
 msgstr "已暫停"
 
@@ -3324,6 +3405,7 @@ msgstr "個人資料"
 msgid "Personal data detected — redact or review before sending."
 msgstr "偵測到個人資料——傳送前請先遮蓋或檢查。"
 
+#: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "已隱藏個人資訊"
 
@@ -3345,6 +3427,7 @@ msgstr "置頂"
 msgid "Pin override"
 msgstr "固定覆寫"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "pinned"
 msgstr "已釘選"
 
@@ -3360,6 +3443,10 @@ msgstr "由原則鎖定"
 #: src/features/prompt-history-panel.ts:472
 msgid "Pinned to favorites."
 msgstr "已釘選到收藏。"
+
+#: src/features/patch-pipeline-surface.ts:123
+msgid "Pipeline preset"
+msgstr "管線預設"
 
 #: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
@@ -3722,13 +3809,15 @@ msgstr "已新增引用 “{0}”"
 msgid "Refresh"
 msgstr "重新整理"
 
-#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
 msgstr "拒絕"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "拒絕並移除"
+
+msgid "Rejected"
+msgstr "已拒絕"
 
 #. placeholder {0}: res.value.reason
 #. placeholder {1}: res.value.detail
@@ -3811,6 +3900,7 @@ msgstr "修復掃描間隔（毫秒）"
 msgid "Repaired"
 msgstr "已修復"
 
+#: src/features/log-tail-surface.ts:127
 msgid "repeats"
 msgstr "次重複"
 
@@ -3875,6 +3965,8 @@ msgstr "重置檢視"
 msgid "Respect ignore rules"
 msgstr "遵循忽略規則"
 
+#: src/features/checkpoint-timeline-surface.ts:181
+#: src/features/checkpoint-timeline-surface.ts:234
 msgid "Restore"
 msgstr "還原"
 
@@ -3895,7 +3987,7 @@ msgstr "已還原的對話輪 — 大綱可用，但沒有可跳轉的位置。"
 msgid "restored turn (no highlight)"
 msgstr "已復原的回合（無高亮）"
 
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 msgid "Resume"
 msgstr "繼續"
@@ -3903,6 +3995,20 @@ msgstr "繼續"
 #: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "重試"
+
+msgid "Revert failed"
+msgstr "還原失敗"
+
+msgid "Revert hunk"
+msgstr "還原該塊"
+
+#: src/features/patch-pipeline-surface.ts:143
+msgid "Revert on failure"
+msgstr "失敗時還原"
+
+#: src/features/patch-pipeline-surface.ts:238
+msgid "reverted"
+msgstr "項已還原"
 
 #: src/features/code-save.ts:736
 #: src/features/code-save.ts:857
@@ -3921,6 +4027,9 @@ msgstr "檢視"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "逐塊檢查並套用此補丁"
 
+msgid "Review changes"
+msgstr "審查變更"
+
 #: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "審查失敗"
@@ -3937,6 +4046,9 @@ msgstr "檢查報告，然後複製或下載 — 由您自行提交。"
 #: src/features/clipper-panel.ts:271
 msgid "review the scan rules before sending."
 msgstr "傳送前請先檢查掃描規則。"
+
+msgid "Review unavailable"
+msgstr "審查不可用"
 
 #: src/adapters/site-access-surface.ts:125
 #: src/policy/policy-surface.ts:138
@@ -4003,6 +4115,7 @@ msgstr "原被拒絕：{0}"
 msgid "Rolled back — {0}"
 msgstr "復原 — {0}"
 
+#: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "已輪替 — 正在讀取新檔案"
 
@@ -4027,6 +4140,10 @@ msgstr "執行檢查"
 msgid "Run command"
 msgstr "Run command"
 
+#: src/features/patch-pipeline-surface.ts:247
+msgid "Run pipeline"
+msgstr "執行管線"
+
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "執行連線與儲存檢查 — 發現的每個問題都附帶修復方法。"
@@ -4038,6 +4155,10 @@ msgstr "執行連線與儲存檢查 — 發現的每個問題都附帶修復方�
 #: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
+
+#: src/features/patch-pipeline-surface.ts:233
+msgid "Running pipeline…"
+msgstr "管線執行中…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4227,7 +4348,7 @@ msgid "Secrets"
 msgstr "密鑰"
 
 #: src/features/command-attach-surface.ts:113
-#: src/features/log-tail-surface.ts:190
+#: src/features/log-tail-surface.ts:186
 msgid "secrets redacted"
 msgstr "已遮蔽密鑰"
 
@@ -4532,6 +4653,15 @@ msgstr "語速"
 msgid "Speech synthesis is not available in this context."
 msgstr "此環境中沒有可用的語音合成。"
 
+msgid "Stage selected"
+msgstr "暫存所選"
+
+msgid "Staged to index"
+msgstr "已暫存至索引"
+
+msgid "Staging failed"
+msgstr "暫存失敗"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "在 GitHub 點星"
@@ -4665,6 +4795,7 @@ msgstr "標籤名"
 msgid "Tag…"
 msgstr "標籤…"
 
+#: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "日誌結尾已附加到輸入框"
 
@@ -4918,7 +5049,7 @@ msgid "Token calibration (%)"
 msgstr "權杖校準（%）"
 
 #: src/features/command-attach-surface.ts:84
-#: src/features/log-tail-surface.ts:214
+#: src/features/log-tail-surface.ts:210
 msgid "tokens"
 msgstr "權杖"
 
@@ -5151,6 +5282,14 @@ msgstr "驗證"
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "驗證鏈"
+
+#: src/features/patch-pipeline-surface.ts:136
+msgid "verify command names, comma separated"
+msgstr "驗證命令名稱，以逗號分隔"
+
+#: src/features/patch-pipeline-surface.ts:135
+msgid "Verify commands"
+msgstr "驗證命令"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
