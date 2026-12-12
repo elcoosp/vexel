@@ -16,6 +16,9 @@ import { closeVaultDocument } from './privacy/vault-client'
 import { loadBridgeAuth, signedBridgeHeaders } from './bridge/auth'
 import { mountDoctor } from './doctor/surface'
 import { mountSiteAccess } from './adapters/site-access-surface'
+import { mountPolicySurface } from './policy/policy-surface'
+import { companionPolicyPort, companionAuditPort } from './policy/companion-port'
+import { mountAuditSurface } from './audit/audit-surface'
 import { renderCapabilityMatrix } from './adapters/capability-matrix-surface'
 import { openAiManagerPanel } from './features/ai-manager-panel'
 import { openEmbeddingsManagerPanel } from './features/embeddings-manager-panel'
@@ -943,6 +946,53 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (error) {
     // The chrome extension context is unavailable (tests, a bare page):
     // the section renders its static text only.
+    void error
+  }
+
+  // M74 (milestones/M74.md): the capability grants section — the prompt
+  // and revocation UI over the companion's capability.* wire methods
+  // ("Policy storage and revocation UI; companion enforces regardless of
+  // extension claims."). The port guards the native-messaging context (a
+  // host without the companion renders the static text only).
+  document
+    .querySelector('#policy-title')
+    ?.replaceChildren(document.createTextNode(t`Capability grants`))
+  document
+    .querySelector('#policy-sub')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately.`
+      )
+    )
+  try {
+    const policyBody = document.querySelector('#policy-body')
+    if (policyBody) {
+      mountPolicySurface(policyBody as HTMLElement, companionPolicyPort())
+    }
+  } catch (error) {
+    // No native messaging host (tests, a bare page, the companion
+    // uninstalled): the section renders its static text only.
+    void error
+  }
+
+  // M75 (milestones/M75.md): the activity log section — the timeline
+  // viewer over the companion's audit.* wire methods ("Timeline viewer in
+  // options with filters and per-thread grouping.").
+  document.querySelector('#audit-title')?.replaceChildren(document.createTextNode(t`Activity log`))
+  document
+    .querySelector('#audit-sub')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify.`
+      )
+    )
+  try {
+    const auditBody = document.querySelector('#audit-body')
+    if (auditBody) {
+      mountAuditSurface(auditBody as HTMLElement, companionAuditPort())
+    }
+  } catch (error) {
+    // No native messaging host: the section renders its static text only.
     void error
   }
 
