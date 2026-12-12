@@ -302,9 +302,11 @@ msgstr "Bir kimlik bilgisi şeklindeki değer makineden çıkacak."
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
-#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
 msgstr "Kabul et"
+
+msgid "Accepted"
+msgstr "Kabul edildi"
 
 #. placeholder {0}: String(d.activeRevision)
 #: src/adapters/drift-surface.ts:44
@@ -427,6 +429,10 @@ msgstr "Cevap {0}"
 msgid "Answer to read"
 msgstr "Okunacak cevap"
 
+#: src/features/patch-pipeline-surface.ts:237
+msgid "applied"
+msgstr "uygulandı"
+
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
@@ -437,6 +443,10 @@ msgstr "{0} dosya uygulandı"
 #: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "Uygula"
+
+#: src/features/patch-pipeline-surface.ts:125
+msgid "Apply + format + verify"
+msgstr "Uygula + biçimlendir + doğrula"
 
 #: src/features/multi-file.ts:302
 msgid "Apply all"
@@ -460,6 +470,10 @@ msgstr "İçe aktarmayı uygula"
 #: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "Birleştirilmişi uygula"
+
+#: src/features/patch-pipeline-surface.ts:126
+msgid "Apply only"
+msgstr "Yalnızca uygula"
 
 #: src/features/code-save.ts:467
 msgid "Apply patch"
@@ -533,6 +547,10 @@ msgstr "Komut çıktısını ekle"
 msgid "Attach crop"
 msgstr "Kırpılmışı ekle"
 
+#: src/features/patch-pipeline-surface.ts:199
+msgid "Attach failure to composer"
+msgstr "Başarısızlığı besteciye ekle"
+
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "Dosya ekle veya Paket klasörü"
@@ -558,6 +576,7 @@ msgstr "Ekleme reddedildi — kullanıcı eylemi yok."
 msgid "Attach selected"
 msgstr "Seçilenleri ekle"
 
+#: src/features/log-tail-surface.ts:167
 msgid "Attach tail snapshot"
 msgstr "Günlük kuyruğunu ekle"
 
@@ -621,6 +640,7 @@ msgstr "Ekli dosya {next} olarak yeniden adlandırıldı"
 msgid "Attachments"
 msgstr "Ekler"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
 msgstr "otomatik"
 
@@ -912,21 +932,30 @@ msgstr "Sözdizimini kontrol et"
 msgid "Checking…"
 msgstr "Kontrol ediliyor…"
 
+#: src/features/checkpoint-timeline-surface.ts:142
 msgid "Checkpoint created"
 msgstr "Kontrol noktası oluşturuldu"
 
+#: src/features/checkpoint-timeline-surface.ts:138
 msgid "Checkpoint now"
 msgstr "Şimdi kontrol noktası"
 
+#: src/features/checkpoint-timeline-surface.ts:207
+#: src/features/checkpoint-timeline-surface.ts:242
+#: src/features/checkpoint-timeline-surface.ts:276
 msgid "Checkpoint restore failed"
 msgstr "Kontrol noktası geri yükleme başarısız"
 
+#: src/features/checkpoint-timeline-surface.ts:204
+#: src/features/checkpoint-timeline-surface.ts:238
 msgid "Checkpoint restored"
 msgstr "Kontrol noktası geri yüklendi"
 
+#: src/features/checkpoint-timeline-surface.ts:62
 msgid "Checkpoints"
 msgstr "Kontrol noktaları"
 
+#: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
 msgstr "Kontrol noktaları budandı"
 
@@ -950,7 +979,7 @@ msgstr "Temiz tartışma panoya kopyalandı ({kb} KB)"
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "/refactor-clean ile kodu temizle"
 
-#: src/features/log-tail-surface.ts:167
+#: src/features/log-tail-surface.ts:163
 #: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "Temizle"
@@ -1241,6 +1270,9 @@ msgstr "Komut paleti"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Komutlar sadece gösterim amaçlıdır — Vexel asla komutları çalıştırmaz."
 
+msgid "Commit message copied"
+msgstr "Commit mesajı kopyalandı"
+
 #: src/doctor/surface.ts:154
 msgid "Companion not registered"
 msgstr "Companion kayıtlı değil"
@@ -1278,6 +1310,7 @@ msgstr "Karşılaştırma kaynağı"
 #~ msgid "Completed — run it again anytime"
 #~ msgstr "Tamamlandı — dilediğiniz an yeniden çalıştırın"
 
+#: src/features/checkpoint-timeline-surface.ts:181
 msgid "Confirm restore"
 msgstr "Geri yüklemeyi onayla"
 
@@ -1453,6 +1486,9 @@ msgstr "Temiz Markdown konuşmasını panoya kopyala"
 #: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "Kodu kopyala"
+
+msgid "Copy commit message"
+msgstr "Commit mesajını kopyala"
 
 #: src/features/compare-panel.ts:298
 msgid "Copy comparison as Markdown"
@@ -1726,6 +1762,7 @@ msgstr "Eklemek için dosyaları, klasörleri veya resimleri sürükleyin"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Bırakma planı: {acceptedCount} eklendi, {0} atıldı · {tokens} / {budget} jetonu"
 
+#: src/features/log-tail-surface.ts:184
 msgid "dropped"
 msgstr "atılan"
 
@@ -1941,6 +1978,10 @@ msgstr "Başarısız istekler"
 msgid "Failed to write file"
 msgstr "Dosyaya yazma başarısız oldu"
 
+#: src/features/patch-pipeline-surface.ts:203
+msgid "Failure context attached"
+msgstr "Başarısızlık bağlamı eklendi"
+
 #: src/features/branch-panel.ts:300
 msgid "family"
 msgstr "aile"
@@ -1988,6 +2029,8 @@ msgstr "dosya"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Dosya mevcut — diff'i gözden geçir, ardından üzerine yaz:"
 
+#: src/features/checkpoint-timeline-surface.ts:178
+#: src/features/checkpoint-timeline-surface.ts:224
 msgid "files"
 msgstr "dosya"
 
@@ -2001,6 +2044,9 @@ msgstr "Dosyalar"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "Dosyalar ({0})"
+
+msgid "files changed"
+msgstr "dosya değişti"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2177,6 +2223,9 @@ msgstr "Herhangi bir kod bloğunun üzerine gelin yazın"
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
+
+msgid "Hunk reverted"
+msgstr "Hunk geri alındı"
 
 #: src/features/ai-manager-panel.ts:291
 msgid "I agree"
@@ -2374,6 +2423,10 @@ msgstr "Bir önceki komuta atla"
 msgid "Keep"
 msgstr "Tut"
 
+#: src/features/patch-pipeline-surface.ts:144
+msgid "Keep changes"
+msgstr "Değişiklikleri koru"
+
 #: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "Mevcut dosyayı tut"
@@ -2382,6 +2435,9 @@ msgstr "Mevcut dosyayı tut"
 #: src/features/cheat-sheet.ts:95
 msgid "Keyboard shortcuts"
 msgstr "Kısayol tuşları"
+
+msgid "Keyboard: j/k move · a accept · r reject"
+msgstr "Klavye: j/k gezin · a kabul · r reddet"
 
 #: src/options.ts:61
 msgid "Language"
@@ -2413,6 +2469,7 @@ msgstr "Son komut"
 msgid "last verdict: {0}"
 msgstr "on karar: {0}"
 
+#: src/features/checkpoint-timeline-surface.ts:252
 msgid "left in place"
 msgstr "yerinde bırakıldı"
 
@@ -2451,6 +2508,7 @@ msgstr "satır {0}:{1}"
 msgid "Line numbers"
 msgstr "Satır numaraları"
 
+#: src/features/log-tail-surface.ts:183
 msgid "lines"
 msgstr "satır"
 
@@ -2507,6 +2565,7 @@ msgstr "Yerel klasör bağlı"
 msgid "Local Folder Connected"
 msgstr "Yerel Klasör Bağlandı"
 
+#: src/features/log-tail-surface.ts:68
 msgid "Log tail"
 msgstr "Günlük kuyruğu"
 
@@ -2952,12 +3011,17 @@ msgstr "kapalı"
 msgid "Ok"
 msgstr "Tamam"
 
+#: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
 msgstr "pencere sınırının ardındaki eski satırlar"
 
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "çık"
+
+#: src/features/patch-pipeline-surface.ts:141
+msgid "On failure"
+msgstr "Başarısızlıkta"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
@@ -3075,7 +3139,7 @@ msgid "Output attached to composer"
 msgstr "Çıktı composer’a eklendi"
 
 #: src/features/command-attach-surface.ts:85
-#: src/features/log-tail-surface.ts:215
+#: src/features/log-tail-surface.ts:211
 msgid "over budget"
 msgstr "bütçe aşımı"
 
@@ -3139,6 +3203,10 @@ msgstr "Eşleştirme anahtar süresi doldu"
 #~ msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "Kum havuzu düzenleyicisine hata belirtisini yapıştırın — çağırdığınızda adım tamamlanır."
 
+#: src/features/patch-pipeline-surface.ts:228
+msgid "Paste a patch first"
+msgstr "Önce bir yama yapıştırın"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Panoya kopyalandı — düzenleyici kabul etmedi"
@@ -3159,6 +3227,10 @@ msgstr "Yapıştırma yakalama"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "Yapıştırma düzenleyiciye geri yüklendi"
+
+#: src/features/patch-pipeline-surface.ts:106
+msgid "Paste the diff to apply"
+msgstr "Uygulanacak diff’i yapıştır"
 
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
@@ -3182,6 +3254,14 @@ msgstr "Yama parçaları"
 msgid "Patch hunks ready for review"
 msgstr "Yama parçaları incelenmek üzere hazır"
 
+#: src/features/patch-pipeline-surface.ts:98
+msgid "Patch pipeline"
+msgstr "Yama işlem hattı"
+
+#: src/features/patch-pipeline-surface.ts:105
+msgid "Patch text"
+msgstr "Yama metni"
+
 #. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
@@ -3191,8 +3271,8 @@ msgstr "{0} yamalandı"
 msgid "Path copied"
 msgstr "Yol kopyalandı"
 
-#: src/features/log-tail-surface.ts:163
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:159
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 #: src/features/voice-dictation-panel.ts:362
 msgid "Pause"
@@ -3202,6 +3282,7 @@ msgstr "Duraklat"
 msgid "Pause between blocks (ms)"
 msgstr "Blok arası duraklatma (ms)"
 
+#: src/features/log-tail-surface.ts:191
 msgid "paused"
 msgstr "duraklatıldı"
 
@@ -3237,6 +3318,7 @@ msgstr "Kişisel veri"
 msgid "Personal data detected — redact or review before sending."
 msgstr "Kişisel veri tespit edildi — göndermeden önce gizleyin veya inceleyin."
 
+#: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "kişisel veriler sansürlendi"
 
@@ -3258,6 +3340,7 @@ msgstr "Sabitle"
 msgid "Pin override"
 msgstr "Sabitleme geçersiz kildi"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "pinned"
 msgstr "sabitlendi"
 
@@ -3273,6 +3356,10 @@ msgstr "İlke tarafından sabitlendi"
 #: src/features/prompt-history-panel.ts:472
 msgid "Pinned to favorites."
 msgstr "Favorilere sabitlendi."
+
+#: src/features/patch-pipeline-surface.ts:123
+msgid "Pipeline preset"
+msgstr "İşlem hattı ön ayarı"
 
 #: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
@@ -3629,13 +3716,15 @@ msgstr "\"{0}\" referansı eklendi"
 msgid "Refresh"
 msgstr "Yenile"
 
-#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
 msgstr "Reddet"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "Reddet & kaldır"
+
+msgid "Rejected"
+msgstr "Reddedildi"
 
 #. placeholder {0}: res.value.reason
 #. placeholder {1}: res.value.detail
@@ -3715,6 +3804,7 @@ msgstr "Onarım tarama aralığı (ms)"
 msgid "Repaired"
 msgstr "Onarıldı"
 
+#: src/features/log-tail-surface.ts:127
 msgid "repeats"
 msgstr "tekrar"
 
@@ -3779,6 +3869,8 @@ msgstr "Görünümü sıfırla"
 msgid "Respect ignore rules"
 msgstr "Yok sayma kurallarına saygı duy"
 
+#: src/features/checkpoint-timeline-surface.ts:181
+#: src/features/checkpoint-timeline-surface.ts:234
 msgid "Restore"
 msgstr "Geri yükle"
 
@@ -3799,7 +3891,7 @@ msgstr "Sıra geri yüklendi — ana çalışıyor, ancak atlanacak bir şey yok
 msgid "restored turn (no highlight)"
 msgstr "sıra geri yüklendi (vurgu yok)"
 
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 msgid "Resume"
 msgstr "Sürdür"
@@ -3807,6 +3899,20 @@ msgstr "Sürdür"
 #: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "Tekrar dene"
+
+msgid "Revert failed"
+msgstr "Geri alma başarısız"
+
+msgid "Revert hunk"
+msgstr "Hunk’ı geri al"
+
+#: src/features/patch-pipeline-surface.ts:143
+msgid "Revert on failure"
+msgstr "Başarısızlıkta geri al"
+
+#: src/features/patch-pipeline-surface.ts:238
+msgid "reverted"
+msgstr "geri alındı"
 
 #: src/features/code-save.ts:736
 #: src/features/code-save.ts:857
@@ -3825,6 +3931,9 @@ msgstr "İncele"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Bu yama parçasını parça parça inceleyip uygulayın"
 
+msgid "Review changes"
+msgstr "Değişiklikleri gözden geçir"
+
 #: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "İnceleme başarısız"
@@ -3841,6 +3950,9 @@ msgstr "Raporu inceleyin, ardından kopyalayın veya indirin — siz gönderirsi
 #: src/features/clipper-panel.ts:271
 msgid "review the scan rules before sending."
 msgstr "Göndermeden önce tarama kurallarını inceleyin."
+
+msgid "Review unavailable"
+msgstr "Gözden geçirme kullanılamıyor"
 
 #: src/adapters/site-access-surface.ts:125
 #: src/policy/policy-surface.ts:138
@@ -3907,6 +4019,7 @@ msgstr "eri alma reddedildi: {0}"
 msgid "Rolled back — {0}"
 msgstr "eri alındı — {0}"
 
+#: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "döndürüldü — yeni dosya okunuyor"
 
@@ -3931,6 +4044,10 @@ msgstr "Kontrolleri çalıştır"
 msgid "Run command"
 msgstr "Run command"
 
+#: src/features/patch-pipeline-surface.ts:247
+msgid "Run pipeline"
+msgstr "İşlem hattını çalıştır"
+
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Bağlantı ve depolama kontrollerini çalıştırın — bulduğu her sorunla birlikte bir düzeltme gelir."
@@ -3942,6 +4059,10 @@ msgstr "Bağlantı ve depolama kontrollerini çalıştırın — bulduğu her so
 #: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
+
+#: src/features/patch-pipeline-surface.ts:233
+msgid "Running pipeline…"
+msgstr "İşlem hattı çalışıyor…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4125,7 +4246,7 @@ msgid "Secrets"
 msgstr "Gizlilik"
 
 #: src/features/command-attach-surface.ts:113
-#: src/features/log-tail-surface.ts:190
+#: src/features/log-tail-surface.ts:186
 msgid "secrets redacted"
 msgstr "gizlenen sırlar"
 
@@ -4421,6 +4542,15 @@ msgstr "Konuşma hızı"
 msgid "Speech synthesis is not available in this context."
 msgstr "Bu bağlamda konuşma sentezi kullanılamıyor."
 
+msgid "Stage selected"
+msgstr "Seçileni hazırla"
+
+msgid "Staged to index"
+msgstr "İndekse hazırlandı"
+
+msgid "Staging failed"
+msgstr "Hazırlama başarısız"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "GitHub'da yıldızla"
@@ -4554,6 +4684,7 @@ msgstr "etiket adı"
 msgid "Tag…"
 msgstr "Etiket…"
 
+#: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "Günlük kuyruğu besteciye eklendi"
 
@@ -4807,7 +4938,7 @@ msgid "Token calibration (%)"
 msgstr "Token kalibrasyonu (%)"
 
 #: src/features/command-attach-surface.ts:84
-#: src/features/log-tail-surface.ts:214
+#: src/features/log-tail-surface.ts:210
 msgid "tokens"
 msgstr "token"
 
@@ -5031,6 +5162,14 @@ msgstr "Doğrula"
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "Zinciri doğrula"
+
+#: src/features/patch-pipeline-surface.ts:136
+msgid "verify command names, comma separated"
+msgstr "doğrulama komut adları, virgülle ayrılmış"
+
+#: src/features/patch-pipeline-surface.ts:135
+msgid "Verify commands"
+msgstr "Doğrulama komutları"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
