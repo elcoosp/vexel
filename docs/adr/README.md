@@ -66,6 +66,8 @@
 | [0076](0076-git-workflow.md) | Git workflow: plan the argv, run the hooks, never push (M84) | Accepted |
 | [0077](0077-task-capture.md) | Task capture: checkbox detection, the file is the truth, no token in the extension (M85) | Accepted |
 | [0078](0078-keychain.md) | OS keychain: references only, the value crosses once, the ledger never lies (M86) | Accepted |
+| [0079](0079-prompt-template-format.md) | Prompt templates: a logic-light DSL, values never re-parsed, every expansion budgeted (M87) | Accepted |
+| [0080](0080-skills-v2-spec.md) | Skills v2: compatibility-first loading, namespaced extensions, a validator not a gate (M88) | Accepted |
 
 ## How to add an ADR
 
