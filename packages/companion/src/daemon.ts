@@ -247,7 +247,16 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     socket.on('close', () => connections.delete(socket))
     void serveCompanionSession(socketTransport(socket), {
       ...(opts.proto !== undefined ? { proto: opts.proto } : {}),
-      caps: opts.caps ?? ['fs.read', 'fs.write', 'exec', 'git', 'index', 'workspace', 'mcp'],
+      caps: opts.caps ?? [
+        'fs.read',
+        'fs.write',
+        'exec',
+        'git',
+        'index',
+        'search',
+        'workspace',
+        'mcp',
+      ],
       capabilityFor: (method) => serviceHost.capabilityFor(method),
       services: opts.extraServices
         ? { ...serviceHost.services, ...opts.extraServices }
