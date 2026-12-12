@@ -77,6 +77,13 @@ the lower minor (downgrade behavior). A client that needs a feature from a
 newer minor pins `minMinor`; a host below it is refused with `VERSION`. A
 major mismatch is always refused with `VERSION` (incompatible change).
 
+**Minimum-extension floor (M69).** A host with a supported-minor floor
+advertises `minExtension` on `ready` (optional field — hosts without a
+floor omit it, and a non-numeric value fails the frame). The field states
+what the M66 enforcement already did (clients below the floor are refused
+with `VERSION`) so the extension can render the specific fix instead of a
+generic refusal (core's `describeVersionMismatch`; ADR 0075).
+
 **Capability rule.** The vocabulary is `fs.read`, `fs.write`, `exec`, `git`,
 `index`, `mcp`, `workspace` (`COMPANION_CAPABILITIES`; M70 adds
 `workspace` for the registry/trust/watch surface). The negotiated set is the
@@ -84,6 +91,15 @@ intersection of what the client requested and what the host provided. The
 host enforces capabilities per workspace at request time (M66/M74); the
 handshake intersection is the client's honest view of what it may call.
 Unknown capability strings the host advertises are ignored, not errors.
+
+**Service vocabulary additions.** M84 adds `git.branch` (create a
+branch named from the task summary; protected names refuse with the
+reason) and `git.commit` (commit the staged index with the user's hooks
+ENABLED and visible output — `confirm: true` is the consent; no signing
+override is ever appended) behind the `git` capability. There is no push
+method: "Push never automatic; offer copy of command" — the client
+renders the exact `git push -u <remote> <branch>` string from core's
+`planPushCommand` for the user's own terminal (ADR 0076).
 
 **Failure.** A handshake that gets no `ready` inside `handshakeTimeoutMs`
 (default 5 s) fails with `TIMEOUT` and closes the transport. A `reject`
