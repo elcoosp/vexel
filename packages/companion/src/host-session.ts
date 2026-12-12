@@ -190,6 +190,11 @@ export function serveCompanionSession(
             type: 'ready',
             proto: { major: hostProto.major, minor: Math.min(env.proto.minor, hostProto.minor) },
             caps: negotiatedCaps,
+            // M69 (milestones/M69.md): "Handshake returns {protocol,
+            // capabilities, minExtension}." A host with a supported-minor
+            // floor advertises it so clients below it can render the
+            // specific fix instead of a generic refusal.
+            ...(minSupportedMinor > 0 ? { minExtension: minSupportedMinor } : {}),
           })
           continue
         }
