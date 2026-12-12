@@ -320,6 +320,13 @@ export interface VexelSettings {
      * step-state bookkeeping only, stored locally.
      */
     tutorials: boolean
+    /**
+     * M87: the prompt template insertion (the `vexel-template-insert`
+     * seam over the M87 engine). Default on — the engine is pure string
+     * logic (no code execution), the values ride the snapshot the surface
+     * already holds, and nothing is stored.
+     */
+    promptTemplates: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -558,6 +565,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     devtools: true,
     errorLog: true,
     tutorials: true,
+    promptTemplates: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1524,6 +1532,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
       'Kill switch: the interactive tutorials (M194) — step-by-step walkthroughs verified through the sandbox composer, with progress stored locally (step states only, never prompt or answer content). The panel is user-invoked from the popup.',
     since: '0.4.0',
     stability: 'stable',
+  },
+  {
+    path: 'features.promptTemplates',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the prompt template insertion (M87) — templates with variables, conditionals, includes and workspace values resolve through the pure M87 engine (no code execution, hard expansion limits) and insert with the preview-equals-payload guarantee; the workspace values ride the snapshot the surface already holds.',
+    since: '0.4.0',
+    stability: 'experimental',
   },
   {
     path: 'budget.assumedContextTokens',
