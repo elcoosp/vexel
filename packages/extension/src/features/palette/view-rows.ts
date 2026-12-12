@@ -216,7 +216,17 @@ export function createRowRenderer(cb: PaletteViewCallbacks) {
     }
     const lbl = document.createElement('span')
     lbl.textContent =
-      id === 'recent' ? t`Recently Used` : id === 'browse' ? t`Browse` : t`Available on skills.sh`
+      id === 'recent'
+        ? t`Recently Used`
+        : id === 'browse'
+          ? t`Browse`
+          : id === 'search-files'
+            ? t`Files`
+            : id === 'search-symbols'
+              ? t`Symbols`
+              : id === 'search-matches'
+                ? t`Matches`
+                : t`Available on skills.sh`
     sec.appendChild(lbl)
     if (id === 'recent' && clearable) {
       const clearBtn = document.createElement('button')
