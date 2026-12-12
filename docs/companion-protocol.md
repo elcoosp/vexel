@@ -166,6 +166,7 @@ bridge). Params are JSON; GET-derived routes take them as fields.
 | `workspace.watch` | `workspace` | M70 mount the workspace watcher (events via §10) |
 | `index.files` / `index.symbols` / `index.text` | `index` | M71 per-workspace index queries (path fuzzy / symbols / trigram text) |
 | `index.health` / `index.rebuild` | `index` | M71 index status (counts, size, cap state) and full rebuild |
+| `search.code` | `search` | M72 code search (text/symbol, globs, snippet windows, caps + truncation) |
 
 The service host answers a capability miss with the typed `CAPABILITY`
 error (§5) and an unknown method with `E_INVALID`. The M70 trust gate
