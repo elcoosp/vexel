@@ -25,6 +25,7 @@
  *   first failure (a user with an unreachable bridge AND a stale pairing
  *   sees both, each with its own fix).
  */
+import { describeVersionMismatch } from '@vexel/core'
 
 export type DoctorStatus = 'ok' | 'warn' | 'fail'
 
@@ -40,6 +41,26 @@ export interface CompanionRegistrationProbe {
   healthy: boolean
 }
 
+/**
+ * M69 (milestones/M69.md): the handshake version probe. The surface binds
+ * it to a companion session attempt; the engine stays pure over the
+ * injected answer and composes the SPECIFIC fix from core's
+ * describeVersionMismatch — "Mismatched versions show a specific fix,
+ * never a generic error."
+ */
+export interface CompanionVersionProbe {
+  /** False when the host cannot probe (no connectNative) — no finding. */
+  probed: boolean
+  /** The extension's own protocol version (what `hello` declared). */
+  local: { major: number; minor: number }
+  /** What the companion advertised (`ready`/its hello); null = unanswered. */
+  peer: { major: number; minor: number } | null
+  /** The `minExtension` floor the companion advertised, when present. */
+  minExtension?: number
+  /** The capability the session needed but the companion does not provide. */
+  missingCapability?: string
+}
+
 export type DoctorFix =
   | 'none'
   | 'start-bridge'
@@ -51,6 +72,8 @@ export type DoctorFix =
   | 'forget-data'
   | 'update-browser'
   | 'install-companion'
+  | 'update-companion'
+  | 'update-extension'
   | 'reload'
 
 export interface DoctorFinding {
@@ -110,6 +133,12 @@ export interface DoctorPorts {
    * platform port.
    */
   companionRegistration?(): Promise<CompanionRegistrationProbe | null>
+  /**
+   * M69: the companion protocol-version probe — an injected handshake
+   * attempt. Optional like the M67 registration probe: hosts without it
+   * keep the existing checks exactly.
+   */
+  companionVersion?(): Promise<CompanionVersionProbe | null>
 }
 
 /**
@@ -336,6 +365,41 @@ export async function runDoctorChecks(ports: DoctorPorts): Promise<DoctorFinding
         status: 'warn',
         reason: 'no native host registration found — run `vexel-companion install`',
         fix: 'install-companion',
+      })
+    }
+  }
+
+  // 13 — companion protocol version (M69): "Handshake returns {protocol,
+  // capabilities, minExtension}; extension shows actionable messages" —
+  // "Mismatched versions show a specific fix, never a generic error."
+  // The verdict text comes from core's describeVersionMismatch; the fix
+  // affordance follows the side that must move (update-companion copies
+  // the update command, update-extension points at the store).
+  const versionProbe = (ports.companionVersion ? await ports.companionVersion() : null) ?? null
+  if (versionProbe && versionProbe.probed && versionProbe.peer !== null) {
+    const mismatch = describeVersionMismatch({
+      local: versionProbe.local,
+      peer: versionProbe.peer,
+      ...(versionProbe.minExtension !== undefined
+        ? { minExtension: versionProbe.minExtension }
+        : {}),
+      ...(versionProbe.missingCapability !== undefined
+        ? { missingCapability: versionProbe.missingCapability }
+        : {}),
+    })
+    if (mismatch.code === 'none') {
+      findings.push({
+        id: 'companion.version',
+        status: 'ok',
+        reason: mismatch.summary,
+        fix: 'none',
+      })
+    } else {
+      findings.push({
+        id: 'companion.version',
+        status: 'warn',
+        reason: mismatch.summary + ' — ' + mismatch.fix,
+        fix: mismatch.command !== null ? 'update-companion' : 'update-extension',
       })
     }
   }
