@@ -356,7 +356,7 @@ msgstr "활동 로그"
 msgid "Add"
 msgstr "추가"
 
-#: src/features/code-save.ts:777
+#: src/features/code-save.ts:785
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "먼저 파일 확장자를 입력하세요 (예: .{suggestedExt})"
 
@@ -488,9 +488,9 @@ msgstr "이 답변의 모든 파일을 하나의 원자적 배치로 적용"
 msgid "Apply import"
 msgstr "가져오기 적용"
 
-#: src/features/code-save.ts:693
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:759
+#: src/features/code-save.ts:701
+#: src/features/code-save.ts:757
+#: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "병합 적용"
 
@@ -541,6 +541,10 @@ msgstr "오름차순"
 #~ msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "샌드박스 컴포저에서 작은 단위의 테스트를 요청하세요 — 호출하면 단계가 완료됩니다."
 
+#: src/features/command-attach-surface.ts:215
+msgid "Attach"
+msgstr "첨부"
+
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "그래도 첨부"
@@ -553,6 +557,10 @@ msgstr "첨부가 차단되었습니다 — 시크릿이 발견되었고 스캔 
 #: src/features/ocr-preview-card.ts:228
 msgid "Attach both"
 msgstr "둘 다 첨부"
+
+#: src/features/command-attach-surface.ts:59
+msgid "Attach command output"
+msgstr "명령 출력 첨부"
 
 #: src/features/intake-drop.ts:748
 msgid "Attach crop"
@@ -577,6 +585,11 @@ msgstr "가려서 첨부"
 #: src/devtools/panel.ts:572
 msgid "Attach refused — no user gesture."
 msgstr "첨부 거부됨 — 사용자 제스처가 없습니다."
+
+#: src/features/test-summary-surface.ts:134
+#: src/features/test-summary-surface.ts:171
+msgid "Attach selected"
+msgstr "선택 항목 첨부"
 
 #: src/features/ocr-preview-card.ts:221
 msgid "Attach text"
@@ -1672,7 +1685,7 @@ msgstr "닫기"
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/command-run-surface.ts:113
+#: src/features/command-run-surface.ts:122
 msgid "Done"
 msgstr "Done"
 
@@ -1785,6 +1798,10 @@ msgstr "엔진"
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "오류"
+
+#: src/features/command-attach-surface.ts:107
+msgid "error locations"
+msgstr "오류 위치"
 
 #: src/features/error-viewer-panel.ts:171
 #: src/features/error-viewer-panel.ts:176
@@ -1937,13 +1954,13 @@ msgid "Extract"
 msgstr "추출"
 
 #: src/features/ai-manager-panel.ts:136
-#: src/features/command-run-surface.ts:107
-#: src/features/command-run-surface.ts:126
+#: src/features/command-run-surface.ts:116
+#: src/features/command-run-surface.ts:134
 msgid "failed"
 msgstr "실패"
 
-#: src/features/command-run-surface.ts:106
-#: src/features/command-run-surface.ts:125
+#: src/features/command-run-surface.ts:115
+#: src/features/command-run-surface.ts:133
 msgid "Failed"
 msgstr "Failed"
 
@@ -1951,8 +1968,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "실패한 요청"
 
-#: src/features/code-save.ts:630
-#: src/features/code-save.ts:819
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:827
 msgid "Failed to write file"
 msgstr "파일 쓰기 실패"
 
@@ -2005,7 +2022,7 @@ msgstr "가져오는 중…"
 msgid "file"
 msgstr "파일"
 
-#: src/features/code-save.ts:565
+#: src/features/code-save.ts:573
 msgid "File exists — review the diff, then overwrite:"
 msgstr "파일이 존재합니다 — diff를 확인한 뒤 덮어쓰세요:"
 
@@ -2032,6 +2049,10 @@ msgstr "결과로 필터"
 msgid "Filter by site"
 msgstr "사이트별 필터"
 
+#: src/features/test-summary-surface.ts:60
+msgid "Filter failures"
+msgstr "실패 필터"
+
 #: src/features/palette/view.ts:209
 msgid "Filter references..."
 msgstr "참조 필터링…"
@@ -2057,7 +2078,7 @@ msgstr "이 폴더 필터링 또는 파일 검색..."
 #~ msgid "Finish tutorial"
 #~ msgstr "튜토리얼 마치기"
 
-#: src/features/command-run-surface.ts:117
+#: src/features/command-run-surface.ts:126
 msgid "finished"
 msgstr "finished"
 
@@ -2077,6 +2098,14 @@ msgstr "수정"
 #: src/features/prompt-lint-card.ts:354
 msgid "Fix applied"
 msgstr "수정을 적용했습니다"
+
+#: src/features/command-attach-surface.ts:203
+msgid "Fix this"
+msgstr "수정"
+
+#: src/features/command-attach-surface.ts:126
+msgid "Fix this instruction"
+msgstr "수정 지시"
 
 #: src/features/prompt-lint-card.ts:276
 msgid "Fix undone"
@@ -2392,7 +2421,7 @@ msgstr "이전 프롬프트로 이동"
 msgid "Keep"
 msgstr "유지"
 
-#: src/features/code-save.ts:599
+#: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "현재 파일 유지"
 
@@ -2466,6 +2495,10 @@ msgstr "{0}행 {1}열"
 msgid "Line numbers"
 msgstr "줄 번호"
 
+#: src/features/command-attach-surface.ts:116
+msgid "lines trimmed"
+msgstr "잘라낸 줄"
+
 #: src/features/reading-panel.ts:519
 #: src/features/reading-panel.ts:527
 msgid "Link"
@@ -2479,7 +2512,7 @@ msgstr "링크를 복사했습니다."
 msgid "Listening — speak now"
 msgstr "듣고 있습니다 — 지금 말씀하세요"
 
-#: src/features/command-run-surface.ts:146
+#: src/features/command-run-surface.ts:172
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
@@ -2554,23 +2587,23 @@ msgstr "일치"
 msgid "Math tools"
 msgstr "수식 도구"
 
-#: src/features/code-save.ts:677
+#: src/features/code-save.ts:685
 msgid "Merge"
 msgstr "병합"
 
-#: src/features/code-save.ts:761
+#: src/features/code-save.ts:769
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "병합 실패 — 디스크의 파일이 변경되었습니다. 다시 열어 확인하세요"
 
-#: src/features/code-save.ts:694
+#: src/features/code-save.ts:702
 msgid "Merge preview ready"
 msgstr "병합 미리보기 준비 완료"
 
-#: src/features/code-save.ts:718
+#: src/features/code-save.ts:726
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath}에 병합됨 ({mergedBytes} B)"
 
-#: src/features/code-save.ts:688
+#: src/features/code-save.ts:696
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "병합 버전(디스크 편집 + 이 블록):"
 
@@ -2707,7 +2740,7 @@ msgstr "이 스레드에는 아직 인용이 없습니다."
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "명확성 문제가 없습니다. 재작성할 것이 없습니다."
 
-#: src/features/command-run-surface.ts:171
+#: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
@@ -2743,6 +2776,10 @@ msgstr "캡처된 오류가 없습니다."
 #: src/features/prompt-rewrite-panel.ts:106
 msgid "No expected output found — describe the shape of the answer you want."
 msgstr "기대하는 출력이 없습니다. 원하는 답변의 형태를 적어 주세요."
+
+#: src/features/test-summary-surface.ts:154
+msgid "No failing tests match"
+msgstr "일치하는 테스트 실패 없음"
 
 #: src/features/prompt-lint-card.ts:347
 msgid "No fix available for this finding."
@@ -3076,6 +3113,15 @@ msgstr "개요"
 msgid "Outline truncated at {0} entries."
 msgstr "개요가 {0}개 항목에서 잘렸습니다."
 
+#: src/features/command-attach-surface.ts:217
+#: src/features/command-run-surface.ts:148
+msgid "Output attached to composer"
+msgstr "출력이 컴포저에 첨부됨"
+
+#: src/features/command-attach-surface.ts:85
+msgid "over budget"
+msgstr "예산 초과"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "재정의가 저장되었습니다"
@@ -3085,9 +3131,9 @@ msgid "Oversized"
 msgstr "크기 초과"
 
 #: src/features/code-save.ts:356
-#: src/features/code-save.ts:594
-#: src/features/code-save.ts:617
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:602
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:637
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "덮어쓰기"
@@ -3563,7 +3609,7 @@ msgstr "분할된 블록에서 재조립됨 (네이티브 구문 검사 불가)"
 msgid "Recent files cache"
 msgstr "최근 파일 캐시"
 
-#: src/features/code-save.ts:514
+#: src/features/code-save.ts:522
 msgid "Recent:"
 msgstr "최근:"
 
@@ -3801,8 +3847,8 @@ msgstr "계속"
 msgid "Retry"
 msgstr "다시 시도"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:736
+#: src/features/code-save.ts:857
 msgid "Reverted {relPath}"
 msgstr "{relPath} 되돌림"
 
@@ -3904,7 +3950,7 @@ msgstr "백됨 — {0}"
 msgid "rows match"
 msgstr "행 일치"
 
-#: src/features/command-run-surface.ts:234
+#: src/features/command-run-surface.ts:267
 #: src/features/palette/view.ts:92
 msgid "Run"
 msgstr "Run"
@@ -3917,7 +3963,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run checks"
 msgstr "검사 실행"
 
-#: src/features/command-run-surface.ts:65
+#: src/features/command-run-surface.ts:74
 msgid "Run command"
 msgstr "Run command"
 
@@ -3929,7 +3975,7 @@ msgstr "연결 및 저장소 검사를 실행하세요 — 발견된 모든 문�
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "샌드박스 컴포저에서 실제 내장 스킬 두 개를 실행하고 키보드 맵을 익히세요."
 
-#: src/features/command-run-surface.ts:100
+#: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
 
@@ -3952,8 +3998,8 @@ msgid "Sandbox composer — try a slash skill here"
 msgstr "샌드박스 컴포저 — 여기서 슬래시 스킬을 시도해 보세요"
 
 #: src/features/code-save.ts:271
-#: src/features/code-save.ts:797
-#: src/features/code-save.ts:814
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:822
 msgid "Save"
 msgstr "저장"
 
@@ -3969,9 +4015,9 @@ msgstr "코드를 파일로 저장"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:799
+#: src/features/code-save.ts:627
+#: src/features/code-save.ts:760
+#: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "워크스페이스 정책이 저장을 거부했습니다: {0}"
 
@@ -4000,27 +4046,27 @@ msgstr "저장됨"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:611
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:619
+#: src/features/code-save.ts:848
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} 저장됨 ({remoteBytes} B)"
 
-#: src/features/code-save.ts:550
+#: src/features/code-save.ts:558
 msgid "Saved ✓"
 msgstr "저장됨 ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:828
+#: src/features/code-save.ts:646
+#: src/features/code-save.ts:836
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "로컬에 저장됨: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:604
-#: src/features/code-save.ts:698
-#: src/features/code-save.ts:783
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:612
+#: src/features/code-save.ts:706
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "저장 중..."
 
@@ -4120,6 +4166,10 @@ msgstr "시크릿 스캔 꺼짐(secrets.scanMode)"
 msgid "Secrets"
 msgstr "시크릿"
 
+#: src/features/command-attach-surface.ts:113
+msgid "secrets redacted"
+msgstr "비식별화된 시크릿"
+
 #: src/features/attachment-panel.ts:323
 msgid "secrets: none"
 msgstr "시크릿: 없음"
@@ -4139,6 +4189,10 @@ msgstr "모두 선택"
 #: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "모두 해제"
+
+#: src/features/test-summary-surface.ts:179
+msgid "selected"
+msgstr "선택됨"
 
 #: src/options.ts:57
 #: src/options.ts:916
@@ -4366,6 +4420,10 @@ msgstr "스니펫을 라이브러리에 저장했습니다"
 msgid "Snippet saved to the library."
 msgstr "스니펫을 라이브러리에 저장했습니다."
 
+#: src/features/command-attach-surface.ts:108
+msgid "snippets"
+msgstr "스니펫"
+
 #: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "스니펫"
@@ -4545,6 +4603,14 @@ msgstr "태그 이름"
 #: src/features/snippet-panel.ts:412
 msgid "Tag…"
 msgstr "태그…"
+
+#: src/features/test-summary-surface.ts:45
+msgid "Test failures"
+msgstr "테스트 실패"
+
+#: src/features/test-summary-surface.ts:188
+msgid "Test failures attached to composer"
+msgstr "테스트 실패가 컴포저에 첨부됨"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4787,6 +4853,10 @@ msgstr "선택 행의 다중 선택 전환"
 msgid "Token calibration (%)"
 msgstr "토큰 보정(%)"
 
+#: src/features/command-attach-surface.ts:84
+msgid "tokens"
+msgstr "토큰"
+
 #: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "시도가 너무 많습니다 — 브리지에서 새 코드를 생성하세요"
@@ -4890,8 +4960,8 @@ msgstr "보관 해제"
 msgid "unavailable"
 msgstr "사용 불가"
 
-#: src/features/code-save.ts:723
-#: src/features/code-save.ts:845
+#: src/features/code-save.ts:731
+#: src/features/code-save.ts:853
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "실행 취소"
@@ -4900,8 +4970,8 @@ msgstr "실행 취소"
 msgid "Undo all"
 msgstr "모두 되돌리기"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:740
+#: src/features/code-save.ts:861
 msgid "Undo failed"
 msgstr "되돌리기 실패"
 
@@ -4944,6 +5014,10 @@ msgstr "고정 해제"
 #: src/features/citations-panel.ts:338
 msgid "Unreachable"
 msgstr "접근 불가"
+
+#: src/features/command-attach-surface.ts:111
+msgid "unresolved references"
+msgstr "미해결 참조"
 
 #: src/features/compare-panel.ts:123
 #: src/features/compare-panel.ts:637
@@ -5101,11 +5175,11 @@ msgstr "지원되는 각 사이트에서 활성화되는 기능 — 등록된 �
 msgid "While the palette is open"
 msgstr "팔레트가 열려 있는 동안"
 
-#: src/features/command-run-surface.ts:49
+#: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
 
-#: src/features/command-run-surface.ts:184
+#: src/features/command-run-surface.ts:210
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
