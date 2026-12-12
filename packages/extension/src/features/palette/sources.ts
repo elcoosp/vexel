@@ -17,6 +17,7 @@ import {
   createSkillsSource,
   createFuzzyFilesSource,
 } from './providers.ts'
+import { createSearchSource } from './search-source.ts'
 import type { PaletteEffectsDeps } from './effects.ts'
 
 /** M37: the palette reports openness for the keymap's context checks. */
@@ -32,6 +33,7 @@ function createSources(): PaletteEffectsDeps['sources'] {
     content: createContentSource(),
     gitDiff: createGitDiffSource(),
     pack: createPackSource(),
+    search: createSearchSource(),
   }
 }
 
