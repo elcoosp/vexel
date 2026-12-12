@@ -14,7 +14,8 @@
  * Wire vocabulary (docs/companion-protocol.md §Service vocabulary, M66):
  *   health.ping (public) · fs.read · fs.readBytes · fs.browse · fs.pack ·
  *   fs.write · fs.writeConfirm · fs.undo · git.diff · git.context ·
- *   format.code · commands.{list,run} (M76) · skills.{list,get,ref,search,install,review,updateCheck,
+ *   format.code · logs.{tail,attach} (M80) · checkpoint.{snapshot,list,restore,prune} (M81) ·
+ *   commands.{list,run} (M76) · skills.{list,get,ref,search,install,review,updateCheck,
  *   update,remove} · secrets.allow · privacy.forget
  *
  * M70 (milestones/M70.md) adds the workspace-management surface and the
@@ -63,6 +64,12 @@ import {
   auditTargetForMethod,
   AUDITED_METHODS,
   POLICY_GRANTABLE_CAPS,
+  filterTailRecords,
+  planTailSnapshot,
+  redactTailRecords,
+  type TailFilter,
+  type TailLevel,
+  type TailRecord,
   type AuditOutcome,
   type GrantDuration,
   type GrantScope,
@@ -125,6 +132,8 @@ import type { WorkspaceTrustStore } from '../trust.ts'
 import type { PolicyStore } from '../policy.ts'
 import type { AuditStore } from '../audit.ts'
 import { loadWorkspaceConfig } from '../workspace-config.ts'
+import { readTailWindow, TAIL_MAX_LINES, TAIL_MAX_READ_BYTES, type TailFileRead } from '../tails.ts'
+import { CheckpointStore } from '../checkpoints.ts'
 import { scanWorkspace } from '../index/scan.ts'
 import type { WorkspaceIndex } from '../index/workspace-index.ts'
 
@@ -177,6 +186,13 @@ export interface ServiceHostDeps {
   watcher?: WorkspaceWatcherHost
   /** M71: the per-workspace index store (the index.* wire methods). */
   indexes?: WorkspaceIndexHost
+  /**
+   * M81: the shadow-git checkpoint store. When mounted, checkpoint.*
+   * ride the `git` capability and the automatic pre-run/pre-apply
+   * checkpoints wrap commands.run and fs.writeConfirm (best-effort — a
+   * checkpoint failure never blocks the action it guards).
+   */
+  checkpoints?: CheckpointStore
 }
 
 export interface ServiceCallContext {
@@ -221,6 +237,8 @@ interface HostParams {
   watcher: WorkspaceWatcherHost | null
   /** M71 index store (optional; the daemon mounts one when opts.index). */
   indexes: WorkspaceIndexHost | null
+  /** M81 checkpoint store (optional; the daemon mounts one by default). */
+  checkpoints: CheckpointStore | null
 }
 
 /**
@@ -383,6 +401,115 @@ function scanOutbound(
 const READ_LIMIT = 512 * 1024
 
 type Handler = (p: HostParams) => Promise<unknown>
+
+// ---------------------------------------------------------------------------
+// M80 — log and stream tails (core/log-tails.ts is the engine; ADR 0071)
+// ---------------------------------------------------------------------------
+
+/** Log-shaped extensions the tail services accept (logs are not code). */
+const LOG_TAIL_EXTS: ReadonlySet<string> = new Set(['.log', '.txt', '.out', '.err', '.jsonl'])
+
+const TAIL_LEVELS: ReadonlySet<string> = new Set(['error', 'warn', 'info', 'debug', 'other'])
+
+/** The M80 filter set from wire params (fail-closed: unknown levels drop). */
+function parseTailFilter(params: Record<string, unknown>): TailFilter {
+  const levels = strArray(params['levels']).filter((l) => TAIL_LEVELS.has(l)) as TailLevel[]
+  const regex = str(params['regex'])
+  const sinceMs = typeof params['sinceMs'] === 'number' ? params['sinceMs'] : undefined
+  const untilMs = typeof params['untilMs'] === 'number' ? params['untilMs'] : undefined
+  return {
+    ...(levels.length > 0 ? { levels } : {}),
+    ...(regex !== '' ? { regex } : {}),
+    ...(sinceMs !== undefined ? { sinceMs } : {}),
+    ...(untilMs !== undefined ? { untilMs } : {}),
+  }
+}
+
+/** The byte cursor the client carries (0 = the whole file). */
+function tailCursor(params: Record<string, unknown>): number {
+  const raw = params['cursor']
+  return typeof raw === 'number' && Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : 0
+}
+
+/**
+ * The logs.* shared front door: the M16 guard resolves the path (symlink
+ * and deny-glob discipline), the workspace root itself is refused, and
+ * only log-shaped extensions are tailable — a source file rides fs.read
+ * with its allowlist, never the tail.
+ */
+async function resolveTailTarget(
+  p: HostParams,
+  params: Record<string, unknown>
+): Promise<{ abs: string; wsId: string; relPath: string }> {
+  const relPath = str(params['path'])
+  const resolved = await p.guard.resolve(str(params['ws']), relPath, 'read')
+  if (!resolved.ok) throw deniedGuard(resolved)
+  if (resolved.abs === resolved.workspace.path) {
+    throw new BridgeError('E_DENIED', 403, 'Path traversal forbidden', 'E_PATH')
+  }
+  const ext = path.extname(resolved.abs).toLowerCase()
+  if (!LOG_TAIL_EXTS.has(ext)) {
+    throw new BridgeError(
+      'E_DENIED',
+      403,
+      'Only log-shaped files are tailable (.log/.txt/.out/.err/.jsonl)',
+      'E_PATH'
+    )
+  }
+  return { abs: resolved.abs, wsId: resolved.workspace.id, relPath }
+}
+
+/** The bounded read with the stable ENOENT verdict (a missing log is a
+ * 404, not a 500). */
+async function tailRead(abs: string, params: Record<string, unknown>): Promise<TailFileRead> {
+  try {
+    return await readTailWindow(abs, tailCursor(params), {
+      maxBytes: num(params['maxBytes'], 1024, TAIL_MAX_READ_BYTES, 256 * 1024),
+      maxLines: num(params['maxLines'], 1, TAIL_MAX_LINES, 200),
+    })
+  } catch (err: unknown) {
+    if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') {
+      throw new BridgeError('E_NOT_FOUND', 404, 'No such log file')
+    }
+    throw err
+  }
+}
+
+/**
+ * M81: the automatic pre-action checkpoint ("Automatic checkpoints around
+ * apply/run; manual checkpoints" — milestones/M81.md). Best-effort BY
+ * DESIGN: checkpointing is a safety net, not a gate — a shadow-repo
+ * failure (git missing, disk full) must never block the run or apply it
+ * wraps; the manual checkpoint.surface surfaces the store's real errors.
+ */
+async function autoCheckpoint(p: HostParams, ws: WorkspaceRecord, label: string): Promise<void> {
+  if (p.checkpoints === null) return
+  try {
+    await p.checkpoints.snapshot(ws, { auto: true, label })
+  } catch {
+    // The guard action failed; the action it guards proceeds (M81 risk
+    // note: the checkpoint must not become a new failure mode).
+  }
+}
+
+/** Core records → wire records (null/undefined fields stay absent). */
+function wireTailRecords(records: readonly TailRecord[]): Array<Record<string, unknown>> {
+  return records.map((rec) => ({
+    line: rec.line,
+    level: rec.level,
+    text: rec.text,
+    ...(rec.tsMs !== null ? { tsMs: rec.tsMs } : {}),
+    ...(rec.count !== undefined
+      ? {
+          count: rec.count,
+          lastLine: rec.lastLine,
+          ...(rec.lastTsMs !== null && rec.lastTsMs !== undefined
+            ? { lastTsMs: rec.lastTsMs }
+            : {}),
+        }
+      : {}),
+  }))
+}
 
 /**
  * The method table — every entry mirrors one v2 route handler
@@ -578,7 +705,18 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
     'fs.writeConfirm': {
       cap: 'fs.write',
       handle: async (p) => {
-        const planId = str(body(p)['planId']).trim()
+        const params = body(p)
+        const planId = str(params['planId']).trim()
+        // M81: the automatic pre-apply checkpoint — the apply that is
+        // about to land stays reversible through the shadow repo. The
+        // workspace rides the optional `ws` param (the caller knows it);
+        // without it the checkpoint is skipped, never guessed.
+        if (p.checkpoints !== null && str(params['ws']) !== '') {
+          const ws = selectWorkspace(p.workspaces, str(params['ws']))
+          if (ws !== undefined) {
+            await autoCheckpoint(p, ws, 'pre-apply ' + planId)
+          }
+        }
         const confirmed = await p.pipeline.confirm(planId)
         if (!confirmed.ok) {
           throw new BridgeError('E_NOT_FOUND', 404, confirmed.reason)
@@ -773,6 +911,9 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
           const cwdResolved = await p.guard.resolve(str(params['ws']), plan.cwd, 'dir')
           if (!cwdResolved.ok) throw deniedGuard(cwdResolved)
         }
+        // M81: the automatic pre-run checkpoint (best-effort; see
+        // autoCheckpoint — a failed snapshot never blocks the run).
+        await autoCheckpoint(p, ws, 'pre-run ' + plan.name)
         const result = await runCommandEngine(plan, {
           workspaceRoot: ws.path,
           processEnv: process.env,
@@ -805,6 +946,86 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
           truncated: result.truncated,
           durationMs: Math.round(result.durationMs),
           ...(out.report ? { secrets: out.report } : {}),
+        }
+      },
+    },
+
+    // -- M80 log and stream tails --------------------------------------------
+
+    'logs.tail': {
+      cap: 'fs.read',
+      handle: async (p) => {
+        const params = body(p)
+        const target = await resolveTailTarget(p, params)
+        // M80: "Redaction runs before anything leaves the companion" —
+        // parse → filter → redact (the M18 engine + basic PII) happens
+        // HERE, before the response object exists.
+        const read = await tailRead(target.abs, params)
+        const filtered = filterTailRecords(read.records, {
+          ...parseTailFilter(params),
+          ...(params['dedupe'] === true ? { dedupe: true } : {}),
+        })
+        if (!filtered.ok) {
+          throw new BridgeError('E_INVALID', 400, filtered.reason)
+        }
+        const redacted = redactTailRecords(filtered.records)
+        return {
+          ok: true,
+          ws: target.wsId,
+          path: target.relPath,
+          cursor: read.cursor,
+          size: read.size,
+          rotated: read.rotated,
+          healedPartial: read.healedPartial,
+          records: wireTailRecords(redacted.records),
+          dedupedLines: filtered.dedupedLines,
+          secretRedactions: redacted.secretRedactions,
+          piiRedactions: redacted.piiRedactions,
+          truncated: read.truncated,
+        }
+      },
+    },
+
+    'logs.attach': {
+      cap: 'fs.read',
+      handle: async (p) => {
+        const params = body(p)
+        const target = await resolveTailTarget(p, params)
+        const read = await tailRead(target.abs, params)
+        const filtered = filterTailRecords(read.records, parseTailFilter(params))
+        if (!filtered.ok) {
+          throw new BridgeError('E_INVALID', 400, filtered.reason)
+        }
+        // The snapshot compose redacts structurally (M18 + PII), meters
+        // with the M42 estimator and shrinks by dropping the OLDEST
+        // records — the attach payload is the plan, never raw lines.
+        const decision = planTailSnapshot(filtered.records, {
+          budgetTokens: num(params['budgetTokens'], 100, 200_000, 4000),
+          maxLines: num(params['maxLines'], 1, TAIL_MAX_LINES, 200),
+        })
+        if (!decision.ok) {
+          throw new BridgeError('E_INVALID', 400, decision.reason, decision.code)
+        }
+        const snap = decision.snapshot
+        return {
+          ok: true,
+          ws: target.wsId,
+          path: target.relPath,
+          payload: snap.payload,
+          attachTokens: snap.attachTokens,
+          budgetTokens: num(params['budgetTokens'], 100, 200_000, 4000),
+          withinBudget: snap.withinBudget,
+          summary: {
+            totalLines: snap.summary.totalLines,
+            keptLines: snap.summary.keptLines,
+            ...(snap.summary.firstTsMs !== null ? { firstTsMs: snap.summary.firstTsMs } : {}),
+            ...(snap.summary.lastTsMs !== null ? { lastTsMs: snap.summary.lastTsMs } : {}),
+            byLevel: { ...snap.summary.byLevel },
+            droppedOldest: snap.summary.droppedOldest,
+            dedupedLines: snap.summary.dedupedLines,
+            secretRedactions: snap.summary.secretRedactions,
+            piiRedactions: snap.summary.piiRedactions,
+          },
         }
       },
     },
@@ -977,6 +1198,112 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         }
         p.secrets.resetAllowlist()
         return { ok: true, journalsPurged: purged, allowlistCleared: true }
+      },
+    },
+
+    // -- M81 checkpoints (shadow git, ADR 0072) -------------------------------
+
+    'checkpoint.snapshot': {
+      cap: 'git',
+      handle: async (p) => {
+        if (p.checkpoints === null) {
+          throw new BridgeError('E_INVALID', 400, 'checkpoint store not mounted')
+        }
+        const params = body(p)
+        // A snapshot WRITES the shadow repo; the workspace must be trusted.
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        const entry = await p.checkpoints.snapshot(ws, {
+          label: str(params['label']) || undefined,
+        })
+        return {
+          ok: true,
+          ws: ws.id,
+          entry: {
+            id: entry.id,
+            ts: entry.ts,
+            files: entry.files,
+            bytes: entry.bytes,
+            ...(entry.label !== undefined ? { label: entry.label } : {}),
+            droppedFiles: entry.droppedFiles,
+          },
+        }
+      },
+    },
+
+    'checkpoint.list': {
+      cap: 'git',
+      handle: async (p) => {
+        if (p.checkpoints === null) {
+          throw new BridgeError('E_INVALID', 400, 'checkpoint store not mounted')
+        }
+        const params = body(p)
+        const ws = selectWorkspace(p.workspaces, str(params['ws']))
+        if (!ws) {
+          throw new BridgeError('E_DENIED', 403, 'Unknown workspace')
+        }
+        // Reads are never trust-gated (the M70 rule): the timeline stays
+        // visible so the client can render the restore prompt.
+        const entries = await p.checkpoints.list(ws)
+        return { ok: true, ws: ws.id, count: entries.length, entries }
+      },
+    },
+
+    'checkpoint.restore': {
+      cap: 'git',
+      handle: async (p) => {
+        if (p.checkpoints === null) {
+          throw new BridgeError('E_INVALID', 400, 'checkpoint store not mounted')
+        }
+        const params = body(p)
+        // A restore writes the workspace — the M70 trust gate applies.
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        const paths = strArray(params['paths'])
+        const result = await p.checkpoints.restore(ws, str(params['id']), {
+          ...(paths.length > 0 ? { paths } : {}),
+          ...(params['dryRun'] === true ? { dryRun: true } : {}),
+        })
+        return {
+          ok: true,
+          ws: ws.id,
+          plan: {
+            id: result.plan.id,
+            mode: result.plan.mode,
+            totalBytes: result.plan.totalBytes,
+            files: result.plan.files.map((f) => ({ relPath: f.relPath, bytes: f.bytes })),
+            requested: [...result.plan.requested],
+          },
+          restored: result.restored,
+          bytes: result.bytes,
+          leftInPlace: [...result.leftInPlace],
+        }
+      },
+    },
+
+    'checkpoint.prune': {
+      cap: 'git',
+      handle: async (p) => {
+        if (p.checkpoints === null) {
+          throw new BridgeError('E_INVALID', 400, 'checkpoint store not mounted')
+        }
+        const params = body(p)
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        const verdict = await p.checkpoints.prune(ws, {
+          ...(typeof params['maxCount'] === 'number'
+            ? { maxCount: params['maxCount'] as number }
+            : {}),
+          ...(typeof params['maxAgeDays'] === 'number'
+            ? { maxAgeDays: params['maxAgeDays'] as number }
+            : {}),
+          ...(strArray(params['pin']).length > 0 ? { pin: strArray(params['pin']) } : {}),
+          ...(strArray(params['unpin']).length > 0 ? { unpin: strArray(params['unpin']) } : {}),
+        })
+        return {
+          ok: true,
+          ws: ws.id,
+          kept: verdict.keep.length,
+          dropped: verdict.dropped.length,
+          entries: verdict.keep,
+        }
       },
     },
 
@@ -1468,6 +1795,7 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     audit: deps.audit ?? null,
     loadConfig: deps.loadConfig ?? ((ws: WorkspaceRecord) => loadWorkspaceConfig(ws.path)),
     watcher: deps.watcher ?? null,
+    checkpoints: deps.checkpoints ?? null,
     indexes: deps.indexes ?? null,
   })
 
