@@ -58,6 +58,8 @@
 | [0065](0065-chromium-family-install-channels.md) | Chromium family: shipped-artifact install channels, not derivation targets (M153) | Accepted |
 | [0069](0069-command-output-attach.md) | Command output attach: compose, don't forward | Accepted |
 | [0070](0070-test-failure-parsers.md) | Test-runner parsers: one schema, shape-routed readers | Accepted |
+| [0071](0071-log-tails.md) | Log tails: redact structurally, window honestly (M80) | Accepted |
+| [0072](0072-checkpoints.md) | Checkpoints: a real shadow git, never the user's (M81) | Accepted |
 
 ## How to add an ADR
 
