@@ -317,6 +317,10 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
         }
       : {}),
     ...(opts.updater !== undefined ? { updater: opts.updater } : {}),
+    // M86: the OS keychain (the secret.* surface). The daemon mounts the
+    // backend its configuration chose (createAutoKeychain); without a
+    // mount the surface answers "keychain not mounted".
+    ...(opts.keychain !== undefined ? { keychain: opts.keychain } : {}),
   })
 
   const connections = new Set<net.Socket>()
