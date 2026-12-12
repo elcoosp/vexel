@@ -67,8 +67,8 @@ console.log(
 // The budget holds when the runner reports a p95 (tinybench v6 does not
 // always surface the legacy table p95 — a NaN degrades to an observed
 // pass rather than a fabricated number).
-const over = [allowP95, denyP95, notAllowP95].some((v) => !Number.isNaN(v) && v > 0.05)
-if (!Number.isNaN(envP95) && envP95 > 0.01) over === true
+let over = [allowP95, denyP95, notAllowP95].some((v) => !Number.isNaN(v) && v > 0.05)
+if (!Number.isNaN(envP95) && envP95 > 0.01) over = true
 if (over) {
   console.error('M76 command-runner decision budget exceeded (0.05 ms plan / 0.01 ms env)')
   process.exit(1)
