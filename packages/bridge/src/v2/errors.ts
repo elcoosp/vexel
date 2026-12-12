@@ -15,6 +15,12 @@
  * workspaces cannot run commands or write until trusted"
  * (milestones/M70.md) answers a specific code, never a generic E_DENIED,
  * so the client can render the trust prompt as the fix.
+ *
+ * M74 adds the capability-grant codes (milestones/M74.md): `E_GRANT` (403)
+ * — "No capability executes without a matching grant" — the companion
+ * policy gate answers the specific code so the client renders the grant
+ * prompt as the fix, and `E_LOCKED` (423) — the managed-policy lock (the
+ * M74 "Enterprise lock" placeholder) refuses new decisions.
  */
 export type BridgeErrorCodeV2 =
   | 'E_AUTH'
@@ -26,6 +32,8 @@ export type BridgeErrorCodeV2 =
   | 'E_INVALID'
   | 'E_INTERNAL'
   | 'E_TRUST'
+  | 'E_GRANT'
+  | 'E_LOCKED'
 
 const STATUS_BY_CODE: Record<BridgeErrorCodeV2, number> = {
   E_AUTH: 401,
@@ -37,6 +45,8 @@ const STATUS_BY_CODE: Record<BridgeErrorCodeV2, number> = {
   E_INVALID: 400,
   E_INTERNAL: 500,
   E_TRUST: 403,
+  E_GRANT: 403,
+  E_LOCKED: 423,
 }
 
 /** A route failure with its v2 wire code, HTTP status and optional detail. */
