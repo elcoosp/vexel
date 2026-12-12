@@ -257,3 +257,84 @@ describe('M67 companion registration check', () => {
     expect(findings.find((x) => x.id === 'companion.registration')).toBeUndefined()
   })
 })
+
+describe('M69 companion protocol version check', () => {
+  it('reports a specific fix when the daemon is the older side', async () => {
+    const findings = await runDoctorChecks({
+      ...okPorts(),
+      companionVersion: async () => ({
+        probed: true,
+        local: { major: 1, minor: 1 },
+        peer: { major: 1, minor: 0 },
+      }),
+    })
+    const f = findings.find((x) => x.id === 'companion.version')
+    expect(f).toBeDefined()
+    expect(f?.status).toBe('warn')
+    expect(f?.reason).toContain('v1.0')
+    expect(f?.fix).toBe('update-companion')
+  })
+
+  it('reports the store update when the extension is below the advertised floor', async () => {
+    const findings = await runDoctorChecks({
+      ...okPorts(),
+      companionVersion: async () => ({
+        probed: true,
+        local: { major: 1, minor: 0 },
+        peer: { major: 1, minor: 1 },
+        minExtension: 1,
+      }),
+    })
+    const f = findings.find((x) => x.id === 'companion.version')
+    expect(f).toBeDefined()
+    expect(f?.fix).toBe('update-extension')
+    expect(f?.reason).toContain('v1.1')
+  })
+
+  it('names the missing capability in the reason', async () => {
+    const findings = await runDoctorChecks({
+      ...okPorts(),
+      companionVersion: async () => ({
+        probed: true,
+        local: { major: 1, minor: 1 },
+        peer: { major: 1, minor: 1 },
+        missingCapability: 'search',
+      }),
+    })
+    const f = findings.find((x) => x.id === 'companion.version')
+    expect(f).toBeDefined()
+    expect(f?.reason).toContain('search')
+    expect(f?.fix).toBe('update-companion')
+  })
+
+  it('reports ok when the versions agree', async () => {
+    const findings = await runDoctorChecks({
+      ...okPorts(),
+      companionVersion: async () => ({
+        probed: true,
+        local: { major: 1, minor: 1 },
+        peer: { major: 1, minor: 1 },
+      }),
+    })
+    const f = findings.find((x) => x.id === 'companion.version')
+    expect(f).toBeDefined()
+    expect(f?.status).toBe('ok')
+  })
+
+  it('emits nothing when the host cannot probe or the peer never answered', async () => {
+    const none = await runDoctorChecks({
+      ...okPorts(),
+      companionVersion: async () => null,
+    })
+    expect(none.find((x) => x.id === 'companion.version')).toBeUndefined()
+    const unanswered = await runDoctorChecks({
+      ...okPorts(),
+      companionVersion: async () => ({
+        probed: true,
+        local: { major: 1, minor: 1 },
+        peer: null,
+      }),
+    })
+    expect(unanswered.find((x) => x.id === 'companion.version')).toBeUndefined()
+  })
+})
