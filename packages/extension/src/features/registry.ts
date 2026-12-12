@@ -37,6 +37,7 @@
  *   hardens the guard API).
  */
 import type { FeatureContext, FeatureDefinition } from './host.ts'
+import type { TasksCaptureDetail } from './task-capture.ts'
 
 /**
  * M7 (milestones/M7.md): "Add AI-Mode detection (`udm=50`, `atvm`, structural
@@ -263,6 +264,42 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     when: aiModeOnly,
     id: 'branches',
     init: (ctx) => lazyChunk(ctx, import('./branch-panel.ts'), (m) => m.initBranches(ctx)),
+  },
+  {
+    // M85: the task capture — the surface dispatches `vexel-tasks-capture`
+    // with the detected selection and this feature lands the clipboard
+    // target (the M6 kill switch `features.taskCapture`, default on). The
+    // TODO.md/tasks-file target rides the EXISTING fs.write preview →
+    // confirm pipeline (no new wire method, least privilege) and the
+    // GitHub-issue target stays hidden until the M86 keychain holds the
+    // companion-side reference — the pure plans (file merge, dispatch
+    // queue, rate limit) live in the same module, unit-pinned.
+    when: aiModeOnly,
+    id: 'task-capture',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./task-capture.ts'), (m) => {
+        const onCapture = (event: Event): void => {
+          const detail = (event as CustomEvent<TasksCaptureDetail>).detail
+          if (!detail || !Array.isArray(detail.selected) || detail.selected.length === 0) return
+          void m
+            .captureTasksToClipboard(detail, navigator.clipboard)
+            .then((res) => {
+              if (res.ok) {
+                ctx.ui.notify({
+                  kind: 'success',
+                  title: 'Tasks captured to the clipboard.',
+                })
+              } else {
+                ctx.ui.notify({ kind: 'warning', title: res.reason ?? 'Task capture failed.' })
+              }
+            })
+            .catch(() => {
+              ctx.ui.notify({ kind: 'warning', title: 'Clipboard write failed.' })
+            })
+        }
+        document.addEventListener(m.TASKS_CAPTURE_EVENT, onCapture)
+        return () => document.removeEventListener(m.TASKS_CAPTURE_EVENT, onCapture)
+      }),
   },
   {
     // M124: the context-budget meter — the M60 rail header's Budget button
