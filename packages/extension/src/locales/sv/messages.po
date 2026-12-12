@@ -302,9 +302,11 @@ msgstr "Ett värde som ser ut som en autentiseringsuppgift är på väg att läm
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
-#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
 msgstr "Acceptera"
+
+msgid "Accepted"
+msgstr "Accepterad"
 
 #. placeholder {0}: String(d.activeRevision)
 #: src/adapters/drift-surface.ts:44
@@ -427,6 +429,10 @@ msgstr "Svar {0}"
 msgid "Answer to read"
 msgstr "Svar att läsa"
 
+#: src/features/patch-pipeline-surface.ts:237
+msgid "applied"
+msgstr "tillämpade"
+
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
@@ -437,6 +443,10 @@ msgstr "{0} filer applicerade"
 #: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "Applicera"
+
+#: src/features/patch-pipeline-surface.ts:125
+msgid "Apply + format + verify"
+msgstr "Tillämpa + formatera + verifiera"
 
 #: src/features/multi-file.ts:302
 msgid "Apply all"
@@ -460,6 +470,10 @@ msgstr "Applicera import"
 #: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "Applicera sammanslagen"
+
+#: src/features/patch-pipeline-surface.ts:126
+msgid "Apply only"
+msgstr "Endast tillämpa"
 
 #: src/features/code-save.ts:467
 msgid "Apply patch"
@@ -533,6 +547,10 @@ msgstr "Bifoga kommandoutdata"
 msgid "Attach crop"
 msgstr "Bifoga urklipp"
 
+#: src/features/patch-pipeline-surface.ts:199
+msgid "Attach failure to composer"
+msgstr "Bifoga fel till redigeraren"
+
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "Bifoga fil eller Pack-mapp"
@@ -558,6 +576,7 @@ msgstr "Bifogning vägrad — inget användargest."
 msgid "Attach selected"
 msgstr "Bifoga markerade"
 
+#: src/features/log-tail-surface.ts:167
 msgid "Attach tail snapshot"
 msgstr "Bifoga loggsvans"
 
@@ -621,6 +640,7 @@ msgstr "Bilaga omdöpt till {next}"
 msgid "Attachments"
 msgstr "Bilagor"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
 msgstr "auto"
 
@@ -912,21 +932,30 @@ msgstr "Kontrollera syntax"
 msgid "Checking…"
 msgstr "Kontrollerar…"
 
+#: src/features/checkpoint-timeline-surface.ts:142
 msgid "Checkpoint created"
 msgstr "Kontrollpunkt skapad"
 
+#: src/features/checkpoint-timeline-surface.ts:138
 msgid "Checkpoint now"
 msgstr "Kontrollpunkt nu"
 
+#: src/features/checkpoint-timeline-surface.ts:207
+#: src/features/checkpoint-timeline-surface.ts:242
+#: src/features/checkpoint-timeline-surface.ts:276
 msgid "Checkpoint restore failed"
 msgstr "Återställning av kontrollpunkt misslyckades"
 
+#: src/features/checkpoint-timeline-surface.ts:204
+#: src/features/checkpoint-timeline-surface.ts:238
 msgid "Checkpoint restored"
 msgstr "Kontrollpunkt återställd"
 
+#: src/features/checkpoint-timeline-surface.ts:62
 msgid "Checkpoints"
 msgstr "Kontrollpunkter"
 
+#: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
 msgstr "Kontrollpunkter rensade"
 
@@ -950,7 +979,7 @@ msgstr "Ren tråd kopierad till urklipp ({kb} kB)"
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "Städa upp kod med /refactor-clean"
 
-#: src/features/log-tail-surface.ts:167
+#: src/features/log-tail-surface.ts:163
 #: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "Rensa"
@@ -1241,6 +1270,9 @@ msgstr "Kommandopalett"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Kommandon är endast visning — Vexel kör dem aldrig."
 
+msgid "Commit message copied"
+msgstr "Commitmeddelande kopierat"
+
 #: src/doctor/surface.ts:154
 msgid "Companion not registered"
 msgstr "Companion inte registrerad"
@@ -1278,6 +1310,7 @@ msgstr "Jämförelsekälla"
 #~ msgid "Completed — run it again anytime"
 #~ msgstr "Slutfört — kör igen när du vill"
 
+#: src/features/checkpoint-timeline-surface.ts:181
 msgid "Confirm restore"
 msgstr "Bekräfta återställning"
 
@@ -1453,6 +1486,9 @@ msgstr "Kopiera ren Markdown-tråd till urklipp"
 #: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "Kopiera kod"
+
+msgid "Copy commit message"
+msgstr "Kopiera commitmeddelande"
 
 #: src/features/compare-panel.ts:298
 msgid "Copy comparison as Markdown"
@@ -1726,6 +1762,7 @@ msgstr "Släpp filer, mappar eller bilder för att bifoga"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Släppplan: {acceptedCount} bifogade, {0} hoppade över · {tokens} av {budget} tokens"
 
+#: src/features/log-tail-surface.ts:184
 msgid "dropped"
 msgstr "kastade"
 
@@ -1941,6 +1978,10 @@ msgstr "Misslyckade anrop"
 msgid "Failed to write file"
 msgstr "Kunde inte skriva fil"
 
+#: src/features/patch-pipeline-surface.ts:203
+msgid "Failure context attached"
+msgstr "Felkontext bifogad"
+
 #: src/features/branch-panel.ts:300
 msgid "family"
 msgstr "familj"
@@ -1988,6 +2029,8 @@ msgstr "fil"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Filen finns — granska diffen, skriv över sedan:"
 
+#: src/features/checkpoint-timeline-surface.ts:178
+#: src/features/checkpoint-timeline-surface.ts:224
 msgid "files"
 msgstr "filer"
 
@@ -2001,6 +2044,9 @@ msgstr "Filer"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "Filer ({0})"
+
+msgid "files changed"
+msgstr "ändrade filer"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2177,6 +2223,9 @@ msgstr "Hovra över valfritt kodblock för att skriva"
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
+
+msgid "Hunk reverted"
+msgstr "Hunk ångrad"
 
 #: src/features/ai-manager-panel.ts:291
 msgid "I agree"
@@ -2374,6 +2423,10 @@ msgstr "Hoppa till föregående prompt"
 msgid "Keep"
 msgstr "Behåll"
 
+#: src/features/patch-pipeline-surface.ts:144
+msgid "Keep changes"
+msgstr "Behåll ändringar"
+
 #: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "Behåll nuvarande fil"
@@ -2382,6 +2435,9 @@ msgstr "Behåll nuvarande fil"
 #: src/features/cheat-sheet.ts:95
 msgid "Keyboard shortcuts"
 msgstr "Tangentbordsgenvägar"
+
+msgid "Keyboard: j/k move · a accept · r reject"
+msgstr "Tangentbord: j/k flytta · a acceptera · r avvisa"
 
 #: src/options.ts:61
 msgid "Language"
@@ -2413,6 +2469,7 @@ msgstr "Senaste prompt"
 msgid "last verdict: {0}"
 msgstr "enaste utlåtande: {0}"
 
+#: src/features/checkpoint-timeline-surface.ts:252
 msgid "left in place"
 msgstr "lämnade kvar"
 
@@ -2451,6 +2508,7 @@ msgstr "rad {0}:{1}"
 msgid "Line numbers"
 msgstr "Radnummer"
 
+#: src/features/log-tail-surface.ts:183
 msgid "lines"
 msgstr "rader"
 
@@ -2507,6 +2565,7 @@ msgstr "Lokal mapp ansluten"
 msgid "Local Folder Connected"
 msgstr "Lokal mapp ansluten"
 
+#: src/features/log-tail-surface.ts:68
 msgid "Log tail"
 msgstr "Loggsvans"
 
@@ -2952,12 +3011,17 @@ msgstr "av"
 msgid "Ok"
 msgstr "Ok"
 
+#: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
 msgstr "äldre rader bortom fönstergränsen"
 
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "å"
+
+#: src/features/patch-pipeline-surface.ts:141
+msgid "On failure"
+msgstr "Vid fel"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
@@ -3075,7 +3139,7 @@ msgid "Output attached to composer"
 msgstr "Utdata bifogad till composer"
 
 #: src/features/command-attach-surface.ts:85
-#: src/features/log-tail-surface.ts:215
+#: src/features/log-tail-surface.ts:211
 msgid "over budget"
 msgstr "över budget"
 
@@ -3139,6 +3203,10 @@ msgstr "Parningsnyckel utgången"
 #~ msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "Klistra in ett felsymptom i sandbox-komposern — steget slutförs när du anropar det."
 
+#: src/features/patch-pipeline-surface.ts:228
+msgid "Paste a patch first"
+msgstr "Klistra in en patch först"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Klistra in kopierat till urklipp — kompositören tog inte emot det"
@@ -3159,6 +3227,10 @@ msgstr "Klippboard-interception"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "Klistra in återställt till kompositören"
+
+#: src/features/patch-pipeline-surface.ts:106
+msgid "Paste the diff to apply"
+msgstr "Klistra in diffen som ska tillämpas"
 
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
@@ -3182,6 +3254,14 @@ msgstr "Patchhunks"
 msgid "Patch hunks ready for review"
 msgstr "Patchhunks redo för granskning"
 
+#: src/features/patch-pipeline-surface.ts:98
+msgid "Patch pipeline"
+msgstr "Patch-pipeline"
+
+#: src/features/patch-pipeline-surface.ts:105
+msgid "Patch text"
+msgstr "Patchtext"
+
 #. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
@@ -3191,8 +3271,8 @@ msgstr "Patchad {0}"
 msgid "Path copied"
 msgstr "Sökväg kopierad"
 
-#: src/features/log-tail-surface.ts:163
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:159
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 #: src/features/voice-dictation-panel.ts:362
 msgid "Pause"
@@ -3202,6 +3282,7 @@ msgstr "Pausa"
 msgid "Pause between blocks (ms)"
 msgstr "Paus mellan block (ms)"
 
+#: src/features/log-tail-surface.ts:191
 msgid "paused"
 msgstr "pausad"
 
@@ -3237,6 +3318,7 @@ msgstr "Personuppgifter"
 msgid "Personal data detected — redact or review before sending."
 msgstr "Personuppgifter upptäckta — redigera eller granska före sändning."
 
+#: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "personuppgifter redigerade"
 
@@ -3258,6 +3340,7 @@ msgstr "Fäst"
 msgid "Pin override"
 msgstr "Fäst undantag"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "pinned"
 msgstr "fäst"
 
@@ -3273,6 +3356,10 @@ msgstr "Fäst av policy"
 #: src/features/prompt-history-panel.ts:472
 msgid "Pinned to favorites."
 msgstr "Fäst i favoriter."
+
+#: src/features/patch-pipeline-surface.ts:123
+msgid "Pipeline preset"
+msgstr "Pipeline-förinställning"
 
 #: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
@@ -3629,13 +3716,15 @@ msgstr "Referens \"{0}\" tillagd"
 msgid "Refresh"
 msgstr "Uppdatera"
 
-#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
 msgstr "Avvisa"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "Avvisa & ta bort"
+
+msgid "Rejected"
+msgstr "Avvisad"
 
 #. placeholder {0}: res.value.reason
 #. placeholder {1}: res.value.detail
@@ -3715,6 +3804,7 @@ msgstr "Reparationskannintervall (ms)"
 msgid "Repaired"
 msgstr "Reparerad"
 
+#: src/features/log-tail-surface.ts:127
 msgid "repeats"
 msgstr "upprepningar"
 
@@ -3779,6 +3869,8 @@ msgstr "Återställ vy"
 msgid "Respect ignore rules"
 msgstr "Respektera ignore-regler"
 
+#: src/features/checkpoint-timeline-surface.ts:181
+#: src/features/checkpoint-timeline-surface.ts:234
 msgid "Restore"
 msgstr "Återställ"
 
@@ -3799,7 +3891,7 @@ msgstr "Återställd tur — översikten fungerar, men det finns inget att hoppa
 msgid "restored turn (no highlight)"
 msgstr "återställd tur (ingen markering)"
 
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 msgid "Resume"
 msgstr "Återuppta"
@@ -3807,6 +3899,20 @@ msgstr "Återuppta"
 #: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "Försök igen"
+
+msgid "Revert failed"
+msgstr "Ångra misslyckades"
+
+msgid "Revert hunk"
+msgstr "Ångra hunk"
+
+#: src/features/patch-pipeline-surface.ts:143
+msgid "Revert on failure"
+msgstr "Ångra vid fel"
+
+#: src/features/patch-pipeline-surface.ts:238
+msgid "reverted"
+msgstr "återställda"
 
 #: src/features/code-save.ts:736
 #: src/features/code-save.ts:857
@@ -3825,6 +3931,9 @@ msgstr "Granska"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Granska och applicera denna patch hunk för hunk"
 
+msgid "Review changes"
+msgstr "Granska ändringar"
+
 #: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "Granskning misslyckades"
@@ -3841,6 +3950,9 @@ msgstr "Granska reporten, kopiera eller ladda ner sedan — du skickar den själ
 #: src/features/clipper-panel.ts:271
 msgid "review the scan rules before sending."
 msgstr "granska skanreglerna före sändning."
+
+msgid "Review unavailable"
+msgstr "Granskning otillgänglig"
 
 #: src/adapters/site-access-surface.ts:125
 #: src/policy/policy-surface.ts:138
@@ -3907,6 +4019,7 @@ msgstr "illbakarullning avvisad: {0}"
 msgid "Rolled back — {0}"
 msgstr "ullat tillbaka — {0}"
 
+#: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "roterad — läser den nya filen"
 
@@ -3931,6 +4044,10 @@ msgstr "Kör kontroller"
 msgid "Run command"
 msgstr "Run command"
 
+#: src/features/patch-pipeline-surface.ts:247
+msgid "Run pipeline"
+msgstr "Kör pipeline"
+
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Kör anslutnings- och lagringskontrollerna — varenda problem den hittar kommer med en fix."
@@ -3942,6 +4059,10 @@ msgstr "Kör anslutnings- och lagringskontrollerna — varenda problem den hitta
 #: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
+
+#: src/features/patch-pipeline-surface.ts:233
+msgid "Running pipeline…"
+msgstr "Pipelinen körs…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4125,7 +4246,7 @@ msgid "Secrets"
 msgstr "Hemligheter"
 
 #: src/features/command-attach-surface.ts:113
-#: src/features/log-tail-surface.ts:190
+#: src/features/log-tail-surface.ts:186
 msgid "secrets redacted"
 msgstr "svartade hemligheter"
 
@@ -4421,6 +4542,15 @@ msgstr "Talhastighet"
 msgid "Speech synthesis is not available in this context."
 msgstr "Talsyntes är inte tillgänglig i detta sammanhang."
 
+msgid "Stage selected"
+msgstr "Staga urval"
+
+msgid "Staged to index"
+msgstr "Stagat till indexet"
+
+msgid "Staging failed"
+msgstr "Staging misslyckades"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "Stjärnmärk på GitHub"
@@ -4554,6 +4684,7 @@ msgstr "taggnamn"
 msgid "Tag…"
 msgstr "Tagg…"
 
+#: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "Loggsvans bifogad till redigeraren"
 
@@ -4807,7 +4938,7 @@ msgid "Token calibration (%)"
 msgstr "Tokenkalibrering (%)"
 
 #: src/features/command-attach-surface.ts:84
-#: src/features/log-tail-surface.ts:214
+#: src/features/log-tail-surface.ts:210
 msgid "tokens"
 msgstr "tokens"
 
@@ -5031,6 +5162,14 @@ msgstr "Verifiera"
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "Verifiera kedjan"
+
+#: src/features/patch-pipeline-surface.ts:136
+msgid "verify command names, comma separated"
+msgstr "namn på verifieringskommandon, kommaseparerade"
+
+#: src/features/patch-pipeline-surface.ts:135
+msgid "Verify commands"
+msgstr "Verifieringskommandon"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
