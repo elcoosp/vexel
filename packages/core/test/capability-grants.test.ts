@@ -169,6 +169,8 @@ describe('M74 — the enforced-method table (companion-side gate)', () => {
       'patch.pipeline.run',
       'review.revertHunk',
       'review.stage',
+      'git.branch',
+      'git.commit',
     ])
   })
 
