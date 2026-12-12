@@ -2205,6 +2205,129 @@ export const CATALOG = {
     timeoutMs: 60_000,
     idempotent: false,
   },
+  'update.status': {
+    // M69 (milestones/M69.md): "Update opt-out and pinning for
+    // enterprises" needs visibility — the Doctor page renders the
+    // updater's state (current/applied/previous versions, the quarantine
+    // list and the last check/error). A public read like health.ping:
+    // it carries no filesystem or execution authority.
+    type: 'UPDATE_STATUS',
+    request: s.object({}),
+    response: s.object({
+      ok: s.boolean(),
+      currentVersion: s.optional(s.string().max(32)),
+      channel: s.optional(s.string().max(16)),
+      lastCheckAt: s.optional(s.union(s.string(), s.literal(null))),
+      appliedVersion: s.optional(s.union(s.string(), s.literal(null))),
+      previousVersion: s.optional(s.union(s.string(), s.literal(null))),
+      quarantined: s.optional(s.array(s.string().max(32))),
+      lastError: s.optional(s.union(s.string().max(400), s.literal(null))),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 15_000,
+    idempotent: true,
+  },
+  'update.check': {
+    // M69 scope: "Signed update manifest (ed25519), staged rollout
+    // channels (stable/beta)." The check runs the channel decision table
+    // (parse + signature + channel/pin/quarantine policy) WITHOUT
+    // downloading or swapping — the answer says what WOULD happen.
+    type: 'UPDATE_CHECK',
+    request: s.object({}),
+    response: s.object({
+      ok: s.boolean(),
+      action: s.optional(s.string().max(16)),
+      stage: s.optional(s.string().max(16)),
+      reason: s.optional(s.string().max(40)),
+      version: s.optional(s.string().max(32)),
+      channel: s.optional(s.string().max(16)),
+      detail: s.optional(s.string().max(400)),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 30_000,
+    idempotent: true,
+  },
+  'update.apply': {
+    // M69 scope: "Atomic binary swap and restart handoff." / "rollback on
+    // failed health check." The full cycle — download, verify signature +
+    // digest, swap, restart, health-check, automatic rollback — gated on
+    // the `exec` capability AND an explicit `confirm` (the human-in-the-
+    // loop rule; the daemon's own schedule is the unattended path).
+    type: 'UPDATE_APPLY',
+    request: s.object({
+      confirm: s.boolean(),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      version: s.optional(s.string().max(32)),
+      rolledBack: s.optional(s.boolean()),
+      detail: s.optional(s.string().max(400)),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 300_000,
+    idempotent: false,
+  },
+  'git.branch': {
+    // M84 (milestones/M84.md): "Branch naming from task/summary;
+    // protected branch warnings." The companion plans the slug from the
+    // task summary (kebab, one level), refuses protected names with the
+    // reason, checks the existing listing and runs `checkout -b` through
+    // the M19 hardened runner (no hooks on checkout, nothing discarded).
+    type: 'GIT_BRANCH',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      task: s.optional(s.string().max(400)),
+      name: s.optional(s.string().max(200)),
+      start: s.optional(s.string().max(200)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      branch: s.optional(s.string().max(200)),
+      created: s.optional(s.boolean()),
+      protectedBranch: s.optional(s.boolean()),
+      reason: s.optional(s.string().max(400)),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 60_000,
+    idempotent: false,
+  },
+  'git.commit': {
+    // M84 scope: "Stage by hunk; commit with signing passthrough." / "no
+    // hooks bypass without consent." The index was staged through
+    // review.stage; the commit runs `git commit -m <message>` with the
+    // user's hooks ENABLED (runGitWithHooks — the M19 hooksPath kill
+    // switch dropped, fsmonitor/protocol hardening kept) and NO signing
+    // override. `confirm: true` is the consent; hook stdout/stderr come
+    // back verbatim. No push method exists anywhere on this catalogue.
+    type: 'GIT_COMMIT',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      message: s.string().min(1).max(8000),
+      confirm: s.optional(s.boolean()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ws: s.optional(s.string()),
+      sha: s.optional(s.string().max(40)),
+      branch: s.optional(s.string().max(200)),
+      hookOutput: s.optional(s.string().max(8000)),
+      reason: s.optional(s.string().max(400)),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 120_000,
+    idempotent: false,
+  },
 } satisfies Record<string, MethodDef>
 
 export type CatalogName = keyof typeof CATALOG
