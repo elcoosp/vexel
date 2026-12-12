@@ -177,6 +177,11 @@ bridge). Params are JSON; GET-derived routes take them as fields.
 | `audit.export` | `policy` | M75 the JSONL export (oldest first, same filters) |
 | `audit.verify` | `policy` | M75 the verify-chain command |
 | `audit.retention` | `policy` | M75 the retention settings get/set (maxEntries, maxAgeDays) |
+| `logs.tail` | `fs.read` | M80 the redacted tail window (level/regex/time filters, dedupe, rotation cursor, backpressure caps) |
+| `logs.attach` | `fs.read` | M80 the snapshot attach compose (summary header, budget meter, structural redaction) |
+| `checkpoint.snapshot` / `checkpoint.list` | `git` | M81 the shadow-git checkpoint timeline (manual snapshots, newest-first listing) |
+| `checkpoint.restore` | `git` | M81 the restore (dryRun = the diff preview; full or per-file exact-byte writes) |
+| `checkpoint.prune` | `git` | M81 the retention prune (count + age budget, pin/unpin) |
 
 M74 (milestones/M74.md) adds the `policy` capability and the grant gate:
 the enforced methods (`fs.write`, `format.code`, `skills.install` /
