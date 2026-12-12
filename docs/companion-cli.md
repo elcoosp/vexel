@@ -15,6 +15,8 @@ command; human-readable findings render by default for `doctor`.
 | `logs` | `--json` `--lines N` `--filter S` `--kind K` | the crash-journal tail with M18 redaction |
 | `workspaces` | `--json` | the M16 registry with M70 trust states |
 | `permissions` | `--json` | per-workspace trust/readonly rows |
+| `skills lint <dir>` | | M88: validate every skill-directory SKILL.md (and the `skills/<name>/` v2 layout) through the core spec tables; exit 1 on violations |
+| `skills migrate <dir> [--apply]` | | M88: plan legacy layout moves into `skills/<name>/SKILL.md` + lazy `references/`; dry-run by default, `--apply` renames |
 | `version` | `--json` | bridge version, protocol version, runtime |
 | `completions` | `--shell bash\|zsh\|fish` | shell completion scripts |
 
