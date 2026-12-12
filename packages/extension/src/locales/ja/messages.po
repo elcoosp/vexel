@@ -335,9 +335,11 @@ msgstr "資格情報の形式を持つ値が端末から送信されようとし
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
-#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
-msgstr "受け入れる"
+msgstr "承認"
+
+msgid "Accepted"
+msgstr "承認済み"
 
 #. placeholder {0}: String(d.activeRevision)
 #: src/adapters/drift-surface.ts:44
@@ -460,6 +462,10 @@ msgstr "回答 {0}"
 msgid "Answer to read"
 msgstr "読む回答"
 
+#: src/features/patch-pipeline-surface.ts:237
+msgid "applied"
+msgstr "適用"
+
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
@@ -470,6 +476,10 @@ msgstr "{0} 件のファイルを適用しました"
 #: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "適用"
+
+#: src/features/patch-pipeline-surface.ts:125
+msgid "Apply + format + verify"
+msgstr "適用 + フォーマット + 検証"
 
 #: src/features/multi-file.ts:302
 msgid "Apply all"
@@ -493,6 +503,10 @@ msgstr "インポートを適用"
 #: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "マージを適用"
+
+#: src/features/patch-pipeline-surface.ts:126
+msgid "Apply only"
+msgstr "適用のみ"
 
 #: src/features/code-save.ts:467
 msgid "Apply patch"
@@ -566,6 +580,10 @@ msgstr "コマンド出力を添付"
 msgid "Attach crop"
 msgstr "切り抜きを添付"
 
+#: src/features/patch-pipeline-surface.ts:199
+msgid "Attach failure to composer"
+msgstr "失敗をコンポーザーに添付"
+
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "ファイルを添付またはフォルダをパック"
@@ -591,6 +609,7 @@ msgstr "添付を拒否しました — ユーザー操作がありません。"
 msgid "Attach selected"
 msgstr "選択項目を添付"
 
+#: src/features/log-tail-surface.ts:167
 msgid "Attach tail snapshot"
 msgstr "ログの末尾を添付"
 
@@ -657,6 +676,7 @@ msgstr "添付を {next} に変更しました"
 msgid "Attachments"
 msgstr "添付ファイル"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
 msgstr "自動"
 
@@ -948,21 +968,30 @@ msgstr "構文を確認"
 msgid "Checking…"
 msgstr "確認中…"
 
+#: src/features/checkpoint-timeline-surface.ts:142
 msgid "Checkpoint created"
 msgstr "チェックポイントを作成しました"
 
+#: src/features/checkpoint-timeline-surface.ts:138
 msgid "Checkpoint now"
 msgstr "今すぐチェックポイント"
 
+#: src/features/checkpoint-timeline-surface.ts:207
+#: src/features/checkpoint-timeline-surface.ts:242
+#: src/features/checkpoint-timeline-surface.ts:276
 msgid "Checkpoint restore failed"
 msgstr "チェックポイントの復元に失敗しました"
 
+#: src/features/checkpoint-timeline-surface.ts:204
+#: src/features/checkpoint-timeline-surface.ts:238
 msgid "Checkpoint restored"
 msgstr "チェックポイントを復元しました"
 
+#: src/features/checkpoint-timeline-surface.ts:62
 msgid "Checkpoints"
 msgstr "チェックポイント"
 
+#: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
 msgstr "チェックポイントを整理しました"
 
@@ -986,7 +1015,7 @@ msgstr "整形済みスレッドをクリップボードにコピーしました
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "/refactor-clean でコードを整理"
 
-#: src/features/log-tail-surface.ts:167
+#: src/features/log-tail-surface.ts:163
 #: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "クリア"
@@ -1277,6 +1306,9 @@ msgstr "コマンドパレット"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "コマンドは表示専用です — Vexel が実行することはありません。"
 
+msgid "Commit message copied"
+msgstr "コミットメッセージをコピーしました"
+
 #: src/doctor/surface.ts:154
 msgid "Companion not registered"
 msgstr "コンパニオン未登録"
@@ -1314,6 +1346,7 @@ msgstr "比較ソース"
 #~ msgid "Completed — run it again anytime"
 #~ msgstr "完了 — いつでも再実行できます"
 
+#: src/features/checkpoint-timeline-surface.ts:181
 msgid "Confirm restore"
 msgstr "復元を確認"
 
@@ -1501,6 +1534,9 @@ msgstr "整形済み Markdown スレッドをコピー"
 #: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "コードをコピー"
+
+msgid "Copy commit message"
+msgstr "コミットメッセージをコピー"
 
 #: src/features/compare-panel.ts:298
 msgid "Copy comparison as Markdown"
@@ -1777,6 +1813,7 @@ msgstr "ファイル・フォルダ・画像をドロップして添付"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "ドロップ計画: {acceptedCount} 件を添付、{0} 件をスキップ · {tokens} / {budget} トークン"
 
+#: src/features/log-tail-surface.ts:184
 msgid "dropped"
 msgstr "破棄"
 
@@ -2004,6 +2041,10 @@ msgstr "失敗したリクエスト"
 msgid "Failed to write file"
 msgstr "ファイルの書き込みに失敗しました"
 
+#: src/features/patch-pipeline-surface.ts:203
+msgid "Failure context attached"
+msgstr "失敗コンテキストを添付しました"
+
 #: src/features/branch-panel.ts:300
 msgid "family"
 msgstr "グループ"
@@ -2057,6 +2098,8 @@ msgstr "ファイル"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "ファイルが存在します — 差分を確認してから上書きしてください："
 
+#: src/features/checkpoint-timeline-surface.ts:178
+#: src/features/checkpoint-timeline-surface.ts:224
 msgid "files"
 msgstr "ファイル"
 
@@ -2070,6 +2113,9 @@ msgstr "ファイル"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "ファイル（{0}）"
+
+msgid "files changed"
+msgstr "件の変更ファイル"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2246,6 +2292,9 @@ msgstr "コードブロックにホバーして保存"
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
+
+msgid "Hunk reverted"
+msgstr "ハンクを元に戻しました"
 
 #: src/features/ai-manager-panel.ts:291
 msgid "I agree"
@@ -2455,6 +2504,10 @@ msgstr "前のプロンプトへ移動"
 msgid "Keep"
 msgstr "保持"
 
+#: src/features/patch-pipeline-surface.ts:144
+msgid "Keep changes"
+msgstr "変更を保持"
+
 #: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "現在のファイルを保持"
@@ -2463,6 +2516,9 @@ msgstr "現在のファイルを保持"
 #: src/features/cheat-sheet.ts:95
 msgid "Keyboard shortcuts"
 msgstr "キーボードショートカット"
+
+msgid "Keyboard: j/k move · a accept · r reject"
+msgstr "キーボード: j/k 移動 · a 承認 · r 却下"
 
 #: src/options.ts:61
 msgid "Language"
@@ -2494,6 +2550,7 @@ msgstr "最後のプロンプト"
 msgid "last verdict: {0}"
 msgstr "終判定: {0}"
 
+#: src/features/checkpoint-timeline-surface.ts:252
 msgid "left in place"
 msgstr "そのまま維持"
 
@@ -2532,6 +2589,7 @@ msgstr "{0} 行 {1} 文字目"
 msgid "Line numbers"
 msgstr "行番号"
 
+#: src/features/log-tail-surface.ts:183
 msgid "lines"
 msgstr "行"
 
@@ -2591,6 +2649,7 @@ msgstr "ローカルフォルダ接続済み"
 msgid "Local Folder Connected"
 msgstr "ローカルフォルダ接続済み"
 
+#: src/features/log-tail-surface.ts:68
 msgid "Log tail"
 msgstr "ログの末尾"
 
@@ -3042,12 +3101,17 @@ msgstr "オフ"
 msgid "Ok"
 msgstr "OK"
 
+#: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
 msgstr "ウィンドウ上限より古い行"
 
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "ン"
+
+#: src/features/patch-pipeline-surface.ts:141
+msgid "On failure"
+msgstr "失敗時"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
@@ -3165,7 +3229,7 @@ msgid "Output attached to composer"
 msgstr "出力をコンポーザーへ添付しました"
 
 #: src/features/command-attach-surface.ts:85
-#: src/features/log-tail-surface.ts:215
+#: src/features/log-tail-surface.ts:211
 msgid "over budget"
 msgstr "予算超過"
 
@@ -3229,6 +3293,10 @@ msgstr "ペアリング鍵の有効期限が切れています"
 #~ msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "サンドボックスコンポーザーに失敗症状を貼り付け — 実行するとステップが完了します。"
 
+#: src/features/patch-pipeline-surface.ts:228
+msgid "Paste a patch first"
+msgstr "まずパッチを貼り付けてください"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "ペーストをクリップボードにコピーしました — コンポーザが受け付けませんでした"
@@ -3252,6 +3320,10 @@ msgstr "ペーストの取り込み"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "テキストをコンポーザーに復元しました"
+
+#: src/features/patch-pipeline-surface.ts:106
+msgid "Paste the diff to apply"
+msgstr "適用する差分を貼り付け"
 
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
@@ -3278,6 +3350,14 @@ msgstr "パッチの hunk"
 msgid "Patch hunks ready for review"
 msgstr "パッチの hunk を確認できます"
 
+#: src/features/patch-pipeline-surface.ts:98
+msgid "Patch pipeline"
+msgstr "パッチパイプライン"
+
+#: src/features/patch-pipeline-surface.ts:105
+msgid "Patch text"
+msgstr "パッチテキスト"
+
 #. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
@@ -3287,8 +3367,8 @@ msgstr "{0} にパッチを適用しました"
 msgid "Path copied"
 msgstr "パスをコピーしました"
 
-#: src/features/log-tail-surface.ts:163
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:159
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 #: src/features/voice-dictation-panel.ts:362
 msgid "Pause"
@@ -3298,6 +3378,7 @@ msgstr "一時停止"
 msgid "Pause between blocks (ms)"
 msgstr "ブロック間の一時停止 (ms)"
 
+#: src/features/log-tail-surface.ts:191
 msgid "paused"
 msgstr "一時停止中"
 
@@ -3333,6 +3414,7 @@ msgstr "個人データ"
 msgid "Personal data detected — redact or review before sending."
 msgstr "個人データが検出されました。送信前にマスクするか確認してください。"
 
+#: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "個人データを編集しました"
 
@@ -3354,6 +3436,7 @@ msgstr "ピン留め"
 msgid "Pin override"
 msgstr "オーバーライドを固定"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "pinned"
 msgstr "ピン留め"
 
@@ -3369,6 +3452,10 @@ msgstr "ポリシーにより固定"
 #: src/features/prompt-history-panel.ts:472
 msgid "Pinned to favorites."
 msgstr "お気に入りに固定しました。"
+
+#: src/features/patch-pipeline-surface.ts:123
+msgid "Pipeline preset"
+msgstr "パイプラインプリセット"
 
 #: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
@@ -3731,13 +3818,15 @@ msgstr "参照「{0}」を追加しました"
 msgid "Refresh"
 msgstr "更新"
 
-#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
-msgstr "拒否"
+msgstr "却下"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "却下して削除"
+
+msgid "Rejected"
+msgstr "却下済み"
 
 #. placeholder {0}: res.value.reason
 #. placeholder {1}: res.value.detail
@@ -3820,6 +3909,7 @@ msgstr "修復スキャン間隔（ミリ秒）"
 msgid "Repaired"
 msgstr "修復済み"
 
+#: src/features/log-tail-surface.ts:127
 msgid "repeats"
 msgstr "回繰り返し"
 
@@ -3884,6 +3974,8 @@ msgstr "表示をリセット"
 msgid "Respect ignore rules"
 msgstr "無視ルールを尊重"
 
+#: src/features/checkpoint-timeline-surface.ts:181
+#: src/features/checkpoint-timeline-surface.ts:234
 msgid "Restore"
 msgstr "復元"
 
@@ -3904,7 +3996,7 @@ msgstr "復元されたターン — アウトラインは機能しますが、�
 msgid "restored turn (no highlight)"
 msgstr "復元されたターン（ハイライトなし）"
 
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 msgid "Resume"
 msgstr "再開"
@@ -3912,6 +4004,20 @@ msgstr "再開"
 #: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "再試行"
+
+msgid "Revert failed"
+msgstr "元に戻すのに失敗"
+
+msgid "Revert hunk"
+msgstr "ハンクを元に戻す"
+
+#: src/features/patch-pipeline-surface.ts:143
+msgid "Revert on failure"
+msgstr "失敗時に元に戻す"
+
+#: src/features/patch-pipeline-surface.ts:238
+msgid "reverted"
+msgstr "取り消し"
 
 #: src/features/code-save.ts:736
 #: src/features/code-save.ts:857
@@ -3930,6 +4036,9 @@ msgstr "確認"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "このパッチを hunk 単位で確認して適用する"
 
+msgid "Review changes"
+msgstr "変更をレビュー"
+
 #: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "レビューに失敗しました"
@@ -3946,6 +4055,9 @@ msgstr "レポートを確認してからコピーまたはダウンロード �
 #: src/features/clipper-panel.ts:271
 msgid "review the scan rules before sending."
 msgstr "送信前にスキャンルールを確認してください。"
+
+msgid "Review unavailable"
+msgstr "レビューを利用できません"
 
 #: src/adapters/site-access-surface.ts:125
 #: src/policy/policy-surface.ts:138
@@ -4012,6 +4124,7 @@ msgstr "ールバック拒否: {0}"
 msgid "Rolled back — {0}"
 msgstr "ールバックしました — {0}"
 
+#: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "ローテーション — 新しいファイルを読み込んでいます"
 
@@ -4036,6 +4149,10 @@ msgstr "チェックを実行"
 msgid "Run command"
 msgstr "Run command"
 
+#: src/features/patch-pipeline-surface.ts:247
+msgid "Run pipeline"
+msgstr "パイプラインを実行"
+
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "接続とストレージのチェックを実行 — 見つかった問題にはすべて修正手段が付きます。"
@@ -4047,6 +4164,10 @@ msgstr "接続とストレージのチェックを実行 — 見つかった問�
 #: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
+
+#: src/features/patch-pipeline-surface.ts:233
+msgid "Running pipeline…"
+msgstr "パイプラインを実行中…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4236,7 +4357,7 @@ msgid "Secrets"
 msgstr "シークレット"
 
 #: src/features/command-attach-surface.ts:113
-#: src/features/log-tail-surface.ts:190
+#: src/features/log-tail-surface.ts:186
 msgid "secrets redacted"
 msgstr "マスクされたシークレット"
 
@@ -4541,6 +4662,15 @@ msgstr "読み上げ速度"
 msgid "Speech synthesis is not available in this context."
 msgstr "このコンテキストでは音声合成を利用できません。"
 
+msgid "Stage selected"
+msgstr "選択をステージ"
+
+msgid "Staged to index"
+msgstr "インデックスにステージしました"
+
+msgid "Staging failed"
+msgstr "ステージに失敗"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "GitHub でスター"
@@ -4674,6 +4804,7 @@ msgstr "タグ名"
 msgid "Tag…"
 msgstr "タグ…"
 
+#: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "ログの末尾を作成欄に添付しました"
 
@@ -4927,7 +5058,7 @@ msgid "Token calibration (%)"
 msgstr "トークン較正（%）"
 
 #: src/features/command-attach-surface.ts:84
-#: src/features/log-tail-surface.ts:214
+#: src/features/log-tail-surface.ts:210
 msgid "tokens"
 msgstr "トークン"
 
@@ -5160,6 +5291,14 @@ msgstr "検証"
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "チェーンを検証"
+
+#: src/features/patch-pipeline-surface.ts:136
+msgid "verify command names, comma separated"
+msgstr "検証コマンド名をカンマ区切りで入力"
+
+#: src/features/patch-pipeline-surface.ts:135
+msgid "Verify commands"
+msgstr "検証コマンド"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
