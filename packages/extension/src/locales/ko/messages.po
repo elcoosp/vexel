@@ -335,9 +335,11 @@ msgstr "자격 증명 형태의 값이 곧 이 기기를 떠납니다."
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
-#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
 msgstr "수락"
+
+msgid "Accepted"
+msgstr "수락됨"
 
 #. placeholder {0}: String(d.activeRevision)
 #: src/adapters/drift-surface.ts:44
@@ -460,6 +462,10 @@ msgstr "답변 {0}"
 msgid "Answer to read"
 msgstr "읽을 답변"
 
+#: src/features/patch-pipeline-surface.ts:237
+msgid "applied"
+msgstr "적용됨"
+
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
@@ -470,6 +476,10 @@ msgstr "파일 {0}개를 적용했습니다"
 #: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "적용"
+
+#: src/features/patch-pipeline-surface.ts:125
+msgid "Apply + format + verify"
+msgstr "적용 + 포맷 + 검증"
 
 #: src/features/multi-file.ts:302
 msgid "Apply all"
@@ -493,6 +503,10 @@ msgstr "가져오기 적용"
 #: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "병합 적용"
+
+#: src/features/patch-pipeline-surface.ts:126
+msgid "Apply only"
+msgstr "적용만"
 
 #: src/features/code-save.ts:467
 msgid "Apply patch"
@@ -566,6 +580,10 @@ msgstr "명령 출력 첨부"
 msgid "Attach crop"
 msgstr "크롭 첨부"
 
+#: src/features/patch-pipeline-surface.ts:199
+msgid "Attach failure to composer"
+msgstr "실패를 컴포저에 첨부"
+
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "파일 첨부 또는 폴더 패키징"
@@ -591,6 +609,7 @@ msgstr "첨부 거부됨 — 사용자 제스처가 없습니다."
 msgid "Attach selected"
 msgstr "선택 항목 첨부"
 
+#: src/features/log-tail-surface.ts:167
 msgid "Attach tail snapshot"
 msgstr "로그 꼬리 첨부"
 
@@ -657,6 +676,7 @@ msgstr "첨부 이름이 {next}(으)로 변경되었습니다"
 msgid "Attachments"
 msgstr "첨부 파일"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
 msgstr "자동"
 
@@ -948,21 +968,30 @@ msgstr "구문 확인"
 msgid "Checking…"
 msgstr "확인 중…"
 
+#: src/features/checkpoint-timeline-surface.ts:142
 msgid "Checkpoint created"
 msgstr "체크포인트 생성됨"
 
+#: src/features/checkpoint-timeline-surface.ts:138
 msgid "Checkpoint now"
 msgstr "지금 체크포인트"
 
+#: src/features/checkpoint-timeline-surface.ts:207
+#: src/features/checkpoint-timeline-surface.ts:242
+#: src/features/checkpoint-timeline-surface.ts:276
 msgid "Checkpoint restore failed"
 msgstr "체크포인트 복원 실패"
 
+#: src/features/checkpoint-timeline-surface.ts:204
+#: src/features/checkpoint-timeline-surface.ts:238
 msgid "Checkpoint restored"
 msgstr "체크포인트 복원됨"
 
+#: src/features/checkpoint-timeline-surface.ts:62
 msgid "Checkpoints"
 msgstr "체크포인트"
 
+#: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
 msgstr "체크포인트 정리됨"
 
@@ -986,7 +1015,7 @@ msgstr "정리된 스레드를 클립보드에 복사했습니다 ({kb} KB)"
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "/refactor-clean으로 코드 정리"
 
-#: src/features/log-tail-surface.ts:167
+#: src/features/log-tail-surface.ts:163
 #: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "지우기"
@@ -1277,6 +1306,9 @@ msgstr "명령 팔레트"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "명령은 표시 전용입니다 — Vexel은 절대 실행하지 않습니다."
 
+msgid "Commit message copied"
+msgstr "커밋 메시지 복사됨"
+
 #: src/doctor/surface.ts:154
 msgid "Companion not registered"
 msgstr "컴패니언 미등록"
@@ -1314,6 +1346,7 @@ msgstr "비교 원본"
 #~ msgid "Completed — run it again anytime"
 #~ msgstr "완료 — 언제든 다시 실행할 수 있습니다"
 
+#: src/features/checkpoint-timeline-surface.ts:181
 msgid "Confirm restore"
 msgstr "복원 확인"
 
@@ -1501,6 +1534,9 @@ msgstr "정리된 Markdown 스레드를 클립보드에 복사"
 #: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "코드 복사"
+
+msgid "Copy commit message"
+msgstr "커밋 메시지 복사"
 
 #: src/features/compare-panel.ts:298
 msgid "Copy comparison as Markdown"
@@ -1777,6 +1813,7 @@ msgstr "파일, 폴더 또는 이미지를 드롭하여 첨부하세요"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "드롭 계획: {acceptedCount}개 첨부, {0}개 건너뜀 · {tokens} / {budget} 토큰"
 
+#: src/features/log-tail-surface.ts:184
 msgid "dropped"
 msgstr "버림"
 
@@ -2004,6 +2041,10 @@ msgstr "실패한 요청"
 msgid "Failed to write file"
 msgstr "파일 쓰기 실패"
 
+#: src/features/patch-pipeline-surface.ts:203
+msgid "Failure context attached"
+msgstr "실패 컨텍스트가 첨부되었습니다"
+
 #: src/features/branch-panel.ts:300
 msgid "family"
 msgstr "그룹"
@@ -2057,6 +2098,8 @@ msgstr "파일"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "파일이 존재합니다 — diff를 확인한 뒤 덮어쓰세요:"
 
+#: src/features/checkpoint-timeline-surface.ts:178
+#: src/features/checkpoint-timeline-surface.ts:224
 msgid "files"
 msgstr "파일"
 
@@ -2070,6 +2113,9 @@ msgstr "파일"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "파일({0})"
+
+msgid "files changed"
+msgstr "개 파일 변경"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2246,6 +2292,9 @@ msgstr "코드 블록에 마우스를 올려 파일로 저장"
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
+
+msgid "Hunk reverted"
+msgstr "헝크 되돌려짐"
 
 #: src/features/ai-manager-panel.ts:291
 msgid "I agree"
@@ -2455,6 +2504,10 @@ msgstr "이전 프롬프트로 이동"
 msgid "Keep"
 msgstr "유지"
 
+#: src/features/patch-pipeline-surface.ts:144
+msgid "Keep changes"
+msgstr "변경 유지"
+
 #: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "현재 파일 유지"
@@ -2463,6 +2516,9 @@ msgstr "현재 파일 유지"
 #: src/features/cheat-sheet.ts:95
 msgid "Keyboard shortcuts"
 msgstr "키보드 단축키"
+
+msgid "Keyboard: j/k move · a accept · r reject"
+msgstr "키보드: j/k 이동 · a 수락 · r 거부"
 
 #: src/options.ts:61
 msgid "Language"
@@ -2494,6 +2550,7 @@ msgstr "마지막 프롬프트"
 msgid "last verdict: {0}"
 msgstr "지막 판정: {0}"
 
+#: src/features/checkpoint-timeline-surface.ts:252
 msgid "left in place"
 msgstr "그대로 유지"
 
@@ -2532,6 +2589,7 @@ msgstr "{0}행 {1}열"
 msgid "Line numbers"
 msgstr "줄 번호"
 
+#: src/features/log-tail-surface.ts:183
 msgid "lines"
 msgstr "줄"
 
@@ -2591,6 +2649,7 @@ msgstr "로컬 폴더 연결됨"
 msgid "Local Folder Connected"
 msgstr "로컬 폴더 연결됨"
 
+#: src/features/log-tail-surface.ts:68
 msgid "Log tail"
 msgstr "로그 꼬리"
 
@@ -3042,12 +3101,17 @@ msgstr "꺼짐"
 msgid "Ok"
 msgstr "성공"
 
+#: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
 msgstr "창 한도 이전의 오래된 줄"
 
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "짐"
+
+#: src/features/patch-pipeline-surface.ts:141
+msgid "On failure"
+msgstr "실패 시"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
@@ -3165,7 +3229,7 @@ msgid "Output attached to composer"
 msgstr "출력이 컴포저에 첨부됨"
 
 #: src/features/command-attach-surface.ts:85
-#: src/features/log-tail-surface.ts:215
+#: src/features/log-tail-surface.ts:211
 msgid "over budget"
 msgstr "예산 초과"
 
@@ -3229,6 +3293,10 @@ msgstr "페어링 키가 만료되었습니다"
 #~ msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "샌드박스 컴포저에 실패 증상을 붙여넣으세요 — 호출하면 단계가 완료됩니다."
 
+#: src/features/patch-pipeline-surface.ts:228
+msgid "Paste a patch first"
+msgstr "먼저 패치를 붙여넣으세요"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "붙여넣기를 클립보드에 복사했습니다 — 컴포저가 받아들이지 않았습니다"
@@ -3252,6 +3320,10 @@ msgstr "붙여넣기 가로채기"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "텍스트를 작성창으로 복원했습니다"
+
+#: src/features/patch-pipeline-surface.ts:106
+msgid "Paste the diff to apply"
+msgstr "적용할 diff를 붙여넣기"
 
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
@@ -3278,6 +3350,14 @@ msgstr "패치 hunk"
 msgid "Patch hunks ready for review"
 msgstr "패치 hunk 검토 준비 완료"
 
+#: src/features/patch-pipeline-surface.ts:98
+msgid "Patch pipeline"
+msgstr "패치 파이프라인"
+
+#: src/features/patch-pipeline-surface.ts:105
+msgid "Patch text"
+msgstr "패치 텍스트"
+
 #. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
@@ -3287,8 +3367,8 @@ msgstr "{0}에 패치 적용됨"
 msgid "Path copied"
 msgstr "경로 복사됨"
 
-#: src/features/log-tail-surface.ts:163
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:159
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 #: src/features/voice-dictation-panel.ts:362
 msgid "Pause"
@@ -3298,6 +3378,7 @@ msgstr "일시정지"
 msgid "Pause between blocks (ms)"
 msgstr "블록 사이 대기 (ms)"
 
+#: src/features/log-tail-surface.ts:191
 msgid "paused"
 msgstr "일시중지"
 
@@ -3333,6 +3414,7 @@ msgstr "개인 데이터"
 msgid "Personal data detected — redact or review before sending."
 msgstr "개인 데이터가 감지되었습니다. 보내기 전에 가리키거나 검토하세요."
 
+#: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "개인 데이터 가려짐"
 
@@ -3354,6 +3436,7 @@ msgstr "고정"
 msgid "Pin override"
 msgstr "재정의 고정"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "pinned"
 msgstr "고정됨"
 
@@ -3369,6 +3452,10 @@ msgstr "정책에 의해 고정됨"
 #: src/features/prompt-history-panel.ts:472
 msgid "Pinned to favorites."
 msgstr "즐겨찾기에 고정했습니다."
+
+#: src/features/patch-pipeline-surface.ts:123
+msgid "Pipeline preset"
+msgstr "파이프라인 프리셋"
 
 #: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
@@ -3731,13 +3818,15 @@ msgstr "참조 \"{0}\" 추가됨"
 msgid "Refresh"
 msgstr "새로 고침"
 
-#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
 msgstr "거부"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "거부 및 제거"
+
+msgid "Rejected"
+msgstr "거부됨"
 
 #. placeholder {0}: res.value.reason
 #. placeholder {1}: res.value.detail
@@ -3820,6 +3909,7 @@ msgstr "복구 검사 간격 (ms)"
 msgid "Repaired"
 msgstr "복구됨"
 
+#: src/features/log-tail-surface.ts:127
 msgid "repeats"
 msgstr "회 반복"
 
@@ -3884,6 +3974,8 @@ msgstr "보기 초기화"
 msgid "Respect ignore rules"
 msgstr "무시 규칙 준수"
 
+#: src/features/checkpoint-timeline-surface.ts:181
+#: src/features/checkpoint-timeline-surface.ts:234
 msgid "Restore"
 msgstr "복원"
 
@@ -3904,7 +3996,7 @@ msgstr "복원된 턴 — 개요는 동작하지만 이동할 곳이 없습니�
 msgid "restored turn (no highlight)"
 msgstr "복원된 턴(강조 없음)"
 
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 msgid "Resume"
 msgstr "계속"
@@ -3912,6 +4004,20 @@ msgstr "계속"
 #: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "다시 시도"
+
+msgid "Revert failed"
+msgstr "되돌리기 실패"
+
+msgid "Revert hunk"
+msgstr "헝크 되돌리기"
+
+#: src/features/patch-pipeline-surface.ts:143
+msgid "Revert on failure"
+msgstr "실패 시 되돌리기"
+
+#: src/features/patch-pipeline-surface.ts:238
+msgid "reverted"
+msgstr "되돌려짐"
 
 #: src/features/code-save.ts:736
 #: src/features/code-save.ts:857
@@ -3930,6 +4036,9 @@ msgstr "검토"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "이 패치를 hunk 단위로 검토하여 적용"
 
+msgid "Review changes"
+msgstr "변경 검토"
+
 #: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "검토 실패"
@@ -3946,6 +4055,9 @@ msgstr "보고서를 검토한 뒤 복사하거나 다운로드하세요 — 제
 #: src/features/clipper-panel.ts:271
 msgid "review the scan rules before sending."
 msgstr "보내기 전에 스캔 규칙을 검토하세요."
+
+msgid "Review unavailable"
+msgstr "검토를 사용할 수 없습니다"
 
 #: src/adapters/site-access-surface.ts:125
 #: src/policy/policy-surface.ts:138
@@ -4012,6 +4124,7 @@ msgstr "백 거부됨: {0}"
 msgid "Rolled back — {0}"
 msgstr "백됨 — {0}"
 
+#: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "로테이션 — 새 파일 읽는 중"
 
@@ -4036,6 +4149,10 @@ msgstr "검사 실행"
 msgid "Run command"
 msgstr "Run command"
 
+#: src/features/patch-pipeline-surface.ts:247
+msgid "Run pipeline"
+msgstr "파이프라인 실행"
+
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "연결 및 저장소 검사를 실행하세요 — 발견된 모든 문제에 수정 방법이 따라옵니다."
@@ -4047,6 +4164,10 @@ msgstr "연결 및 저장소 검사를 실행하세요 — 발견된 모든 문�
 #: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
+
+#: src/features/patch-pipeline-surface.ts:233
+msgid "Running pipeline…"
+msgstr "파이프라인 실행 중…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4236,7 +4357,7 @@ msgid "Secrets"
 msgstr "시크릿"
 
 #: src/features/command-attach-surface.ts:113
-#: src/features/log-tail-surface.ts:190
+#: src/features/log-tail-surface.ts:186
 msgid "secrets redacted"
 msgstr "비식별화된 시크릿"
 
@@ -4541,6 +4662,15 @@ msgstr "말하기 속도"
 msgid "Speech synthesis is not available in this context."
 msgstr "이 컨텍스트에서는 음성 합성을 사용할 수 없습니다."
 
+msgid "Stage selected"
+msgstr "선택 스테이지"
+
+msgid "Staged to index"
+msgstr "인덱스에 스테이지됨"
+
+msgid "Staging failed"
+msgstr "스테이징 실패"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "GitHub 스타"
@@ -4674,6 +4804,7 @@ msgstr "태그 이름"
 msgid "Tag…"
 msgstr "태그…"
 
+#: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "로그 꼬리가 작성기에 첨부됨"
 
@@ -4927,7 +5058,7 @@ msgid "Token calibration (%)"
 msgstr "토큰 보정(%)"
 
 #: src/features/command-attach-surface.ts:84
-#: src/features/log-tail-surface.ts:214
+#: src/features/log-tail-surface.ts:210
 msgid "tokens"
 msgstr "토큰"
 
@@ -5160,6 +5291,14 @@ msgstr "검증"
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "체인 검증"
+
+#: src/features/patch-pipeline-surface.ts:136
+msgid "verify command names, comma separated"
+msgstr "검증 명령 이름(쉼표로 구분)"
+
+#: src/features/patch-pipeline-surface.ts:135
+msgid "Verify commands"
+msgstr "검증 명령"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
