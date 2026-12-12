@@ -52,6 +52,10 @@ export const POLICY_ENFORCED_METHODS = [
   // index) — the same write-power grant gate applies.
   'review.revertHunk',
   'review.stage',
+  // M84: the git workflow writes history (branch create, commit with the
+  // user's hooks) — the same git-capability grant gate applies.
+  'git.branch',
+  'git.commit',
 ] as const
 
 /** How long a granted decision lasts. */
@@ -354,6 +358,25 @@ export function grantTargetForMethod(
       cap: 'exec',
       wsId: wsId ?? str(params.ws),
       target: 'pipeline:' + preset,
+      targetKind: 'command',
+    }
+  }
+  // M84: the workflow targets name the git operation per workspace.
+  if (method === 'git.branch') {
+    const name = str(params.name).trim() || str(params.task).trim()
+    return {
+      cap: 'git',
+      wsId: wsId ?? str(params.ws),
+      target: 'branch:' + (name === '' ? 'create' : name.slice(0, 80)),
+      targetKind: 'command',
+    }
+  }
+  if (method === 'git.commit') {
+    const subject = str(params.message).split('\n')[0].trim()
+    return {
+      cap: 'git',
+      wsId: wsId ?? str(params.ws),
+      target: 'commit:' + (subject === '' ? 'index' : subject.slice(0, 80)),
       targetKind: 'command',
     }
   }
