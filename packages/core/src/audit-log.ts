@@ -79,6 +79,11 @@ export const AUDITED_METHODS = [
   'capability.grant',
   'capability.revoke',
   'capability.lock',
+  // M81: checkpoints touch the whole workspace (snapshots capture it,
+  // restores rewrite it) — every checkpoint action is audited.
+  'checkpoint.snapshot',
+  'checkpoint.restore',
+  'checkpoint.prune',
 ] as const
 
 const ACTORS: ReadonlySet<string> = new Set(['extension', 'companion', 'cli'])
@@ -329,5 +334,18 @@ export function auditTargetForMethod(
     return 'policy:' + (str(params.id) || str(params.cap) || str(params.wsId) || '*')
   }
   // capability.lock — the managed-policy flip.
-  return 'policy-lock'
+  if (method === 'policy-lock') return 'policy-lock'
+  if (method === 'checkpoint.snapshot') {
+    const ws = str(params.ws)
+    return ws ? 'checkpoint:' + ws : null
+  }
+  if (method === 'checkpoint.restore') {
+    const id = str(params.id)
+    return id ? 'checkpoint:' + id : null
+  }
+  if (method === 'checkpoint.prune') {
+    const ws = str(params.ws)
+    return ws ? 'checkpoint-prune:' + ws : 'checkpoint-prune'
+  }
+  return null
 }
