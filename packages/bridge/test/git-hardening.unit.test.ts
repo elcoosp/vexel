@@ -219,3 +219,88 @@ describe('M19 engine — CJK rename and branch/HEAD summary end-to-end', () => {
     expect(doc.content).toContain('```diff')
   })
 })
+
+// ---------------------------------------------------------------------------
+// M84 — the workflow commit runner: hooks run as the user configured,
+// visible output; every other M19 hardening flag stays.
+// ---------------------------------------------------------------------------
+
+import { WORKFLOW_GIT_FLAGS, runGitWithHooks } from '../src/git-runner.ts'
+
+describe('M84 git runner — hooks run as the user configured (visible output)', () => {
+  it('carries the workflow `-c` overrides WITHOUT the hooksPath kill switch', () => {
+    expect(WORKFLOW_GIT_FLAGS).toContain('core.fsmonitor=false')
+    expect(WORKFLOW_GIT_FLAGS).toContain('protocol.allow=never')
+    expect(WORKFLOW_GIT_FLAGS).toContain('--no-optional-locks')
+    expect(WORKFLOW_GIT_FLAGS.join(' ')).not.toContain('hooksPath')
+  })
+
+  it('runs a pre-commit hook and surfaces its output verbatim', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-git-hooks-'))
+    try {
+      execFileSync('git', ['init'], { cwd: root, stdio: 'ignore' })
+      execFileSync('git', ['config', 'user.email', 't@v.dev'], { cwd: root })
+      execFileSync('git', ['config', 'user.name', 'Vexel'], { cwd: root })
+      execFileSync('git', ['config', 'commit.gpgsign', 'false'], { cwd: root })
+      fs.writeFileSync(path.join(root, 'a.txt'), 'staged line\n')
+      execFileSync('git', ['add', 'a.txt'], { cwd: root, stdio: 'ignore' })
+      const hookPath = path.join(root, '.git', 'hooks', 'pre-commit')
+      fs.writeFileSync(
+        hookPath,
+        '#!/bin/sh\necho HOOK-MARKER stderr >&2\necho HOOK-MARKER stdout\ntouch hook-ran.txt\nexit 0\n',
+        { mode: 0o755 }
+      )
+      const result = await runGitWithHooks(['commit', '-m', 'feat: hooks visible'], root)
+      expect(result.ok).toBe(true)
+      expect(fs.existsSync(path.join(root, 'hook-ran.txt'))).toBe(true)
+      // Git routes hook output (both streams) to its stderr — the runner
+      // surfaces it verbatim either way ("visible output").
+      expect(result.stderr).toContain('HOOK-MARKER')
+      expect(result.stdout).toContain('feat: hooks visible')
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('reports a failing hook with its exit code and output, no throw', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-git-hookfail-'))
+    try {
+      execFileSync('git', ['init'], { cwd: root, stdio: 'ignore' })
+      execFileSync('git', ['config', 'user.email', 't@v.dev'], { cwd: root })
+      execFileSync('git', ['config', 'user.name', 'Vexel'], { cwd: root })
+      execFileSync('git', ['config', 'commit.gpgsign', 'false'], { cwd: root })
+      fs.writeFileSync(path.join(root, 'a.txt'), 'staged line\n')
+      execFileSync('git', ['add', 'a.txt'], { cwd: root, stdio: 'ignore' })
+      fs.writeFileSync(
+        path.join(root, '.git', 'hooks', 'pre-commit'),
+        '#!/bin/sh\necho NOPE >&2\nexit 1\n',
+        { mode: 0o755 }
+      )
+      const result = await runGitWithHooks(['commit', '-m', 'feat: blocked'], root)
+      expect(result.ok).toBe(false)
+      expect(result.exitCode).not.toBe(0)
+      expect(result.stderr).toContain('NOPE')
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('keeps the system+prompt hardening env on the workflow path too', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-git-wf-'))
+    try {
+      execFileSync('git', ['init'], { cwd: root, stdio: 'ignore' })
+      execFileSync('git', ['config', 'user.email', 't@v.dev'], { cwd: root })
+      execFileSync('git', ['config', 'user.name', 'Vexel'], { cwd: root })
+      execFileSync('git', ['config', 'commit.gpgsign', 'false'], { cwd: root })
+      execFileSync('git', ['commit', '--allow-empty', '-m', 'base', '--no-gpg-sign'], {
+        cwd: root,
+        stdio: 'ignore',
+      })
+      const result = await runGitWithHooks(['rev-parse', 'HEAD'], root)
+      expect(result.ok).toBe(true)
+      expect(result.stdout.trim()).toMatch(/^[0-9a-f]{40}$/)
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true })
+    }
+  })
+})
