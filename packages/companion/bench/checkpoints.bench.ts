@@ -21,14 +21,6 @@ function p95(samples: number[]): number {
   return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))] ?? 0
 }
 
-/** Best-of-`runs` sequence p95 — the true cost floor, immune to the
- * occasional GC/scheduler spike a shared machine injects. */
-function bestOf(runs: number, sample: () => number[]): number {
-  let best = Number.POSITIVE_INFINITY
-  for (let r = 0; r < runs; r++) best = Math.min(best, p95(sample()))
-  return best
-}
-
 const FILE_COUNT = 50_000
 const CHANGED_PER_ROUND = 100
 
