@@ -50,6 +50,7 @@ import fs from 'node:fs/promises'
 import fsSync from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { randomBytes } from 'node:crypto'
 import {
   ALLOWED_CODE_EXT,
   GitContextRequestError,
@@ -67,6 +68,19 @@ import {
   filterTailRecords,
   planTailSnapshot,
   redactTailRecords,
+  parsePatch,
+  planPatchPipeline,
+  planPatchWrites,
+  planPipelineRevert,
+  pipelineFailureContext,
+  buildReviewChangeSet,
+  planHunkRevert,
+  planPartialStage,
+  PipelineRunLedger,
+  type PatchPipelineRunResult,
+  type PatchPipelineStepReport,
+  type PipelineAppliedWrite,
+  type PipelineRevertOp,
   type TailFilter,
   type TailLevel,
   type TailRecord,
@@ -94,6 +108,10 @@ import { getSharedFormatterService } from '@vexel/bridge/src/formatter-service.t
 import { runCommandEngine } from '@vexel/bridge/src/command-engine.ts'
 import { COMMAND_RUN_LIMITS, planCommandRun, type CommandRunPlan } from '@vexel/core'
 import { detectSandboxTools } from '@vexel/bridge/src/sandbox/detect.ts'
+// M83: the partial-staging apply runs through the M19 hardened runner —
+// repo-local config can never enable fsmonitor/hooks/protocol helpers on
+// the user's own repo.
+import { runGit } from '@vexel/bridge/src/git-runner.ts'
 
 /** M77: the per-process cached sandbox probe. */
 let SANDBOX_PROBE_CACHE: Awaited<ReturnType<typeof detectSandboxTools>> | null = null
@@ -134,6 +152,7 @@ import type { AuditStore } from '../audit.ts'
 import { loadWorkspaceConfig } from '../workspace-config.ts'
 import { readTailWindow, TAIL_MAX_LINES, TAIL_MAX_READ_BYTES, type TailFileRead } from '../tails.ts'
 import { CheckpointStore } from '../checkpoints.ts'
+import type { CompanionEventBroker } from '../events.ts'
 import { scanWorkspace } from '../index/scan.ts'
 import type { WorkspaceIndex } from '../index/workspace-index.ts'
 
@@ -193,6 +212,13 @@ export interface ServiceHostDeps {
    * checkpoint failure never blocks the action it guards).
    */
   checkpoints?: CheckpointStore
+  /**
+   * M82: the daemon's event broker. When mounted, the patch pipeline
+   * emits one `patch.pipeline.step` event per completed step (the
+   * step-level streaming UI); delivery stays gated by the session's
+   * negotiated `workspace` capability exactly like the other events.
+   */
+  events?: CompanionEventBroker
 }
 
 export interface ServiceCallContext {
@@ -239,6 +265,10 @@ interface HostParams {
   indexes: WorkspaceIndexHost | null
   /** M81 checkpoint store (optional; the daemon mounts one by default). */
   checkpoints: CheckpointStore | null
+  /** M82 event broker (optional; step events ride it when mounted). */
+  events: CompanionEventBroker | null
+  /** M82 the patch-pipeline run ledger (idempotency + resume). */
+  pipelineLedger: PipelineRunLedger
 }
 
 /**
@@ -489,6 +519,42 @@ async function autoCheckpoint(p: HostParams, ws: WorkspaceRecord, label: string)
   } catch {
     // The guard action failed; the action it guards proceeds (M81 risk
     // note: the checkpoint must not become a new failure mode).
+  }
+}
+
+/**
+ * M82: the patch-apply reader — sync, workspace-confined, null when the
+ * file is absent. planPatchWrites only calls it for policy-checked target
+ * paths; the resolve+prefix check keeps even a hostile path inside the
+ * workspace (the M16 discipline, sync edition).
+ */
+function confinedReadSync(wsPath: string, relPath: string): string | null {
+  const abs = path.resolve(wsPath, relPath)
+  if (abs !== wsPath && !abs.startsWith(wsPath + path.sep)) return null
+  try {
+    return fsSync.readFileSync(abs, 'utf8')
+  } catch {
+    return null
+  }
+}
+
+/**
+ * M82: run record → wire shape (the core readonly arrays pass through
+ * unchanged; the failure context already carries only bounded, scanned
+ * bytes).
+ */
+function wirePipelineResult(r: PatchPipelineRunResult): Record<string, unknown> {
+  return {
+    ok: r.ok,
+    id: r.id,
+    ws: r.ws,
+    pipeline: r.pipeline,
+    status: r.status,
+    steps: r.steps,
+    applied: r.applied,
+    reverted: r.reverted,
+    failure: r.failure,
+    unknownCommands: r.unknownCommands,
   }
 }
 
@@ -1307,6 +1373,545 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
       },
     },
 
+    // -- M82 patch pipeline v2 (ADR 0073) -------------------------------------
+
+    'patch.pipeline.run': {
+      cap: 'exec',
+      handle: async (p) => {
+        const params = body(p)
+        // The run IS the M17 confirmation — the client previews the patch
+        // (planPatchWrites dry-run shape via the review surface) and then
+        // sends confirm: true. Without it nothing writes.
+        if (params['confirm'] !== true) {
+          throw new BridgeError('E_INVALID', 400, 'pipeline run requires confirm: true')
+        }
+        const patchText = str(params['patch'])
+        const key = str(params['idempotencyKey']) || randomBytes(9).toString('hex')
+        // M82: "Idempotent re-run" — a replayed key answers the recorded
+        // result instead of re-applying the patch ("Pipeline resumable
+        // after browser restart": the ledger lives in the daemon).
+        const recorded = p.pipelineLedger.lookup(key)
+        if (recorded !== null) {
+          return wirePipelineResult(recorded)
+        }
+        // M70/M74 gates: the pipeline writes files and spawns processes.
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        requireGrant(p, 'patch.pipeline.run', params, ws)
+        const config = p.loadConfig(ws)
+        const decision = planPatchPipeline(
+          {
+            ...(str(params['preset']) !== '' ? { preset: str(params['preset']) } : {}),
+            ...(strArray(params['verify']).length > 0
+              ? { verify: strArray(params['verify']) }
+              : {}),
+            ...(params['onFailure'] === 'revert' || params['onFailure'] === 'keep'
+              ? { onFailure: params['onFailure'] }
+              : {}),
+          },
+          config
+        )
+        if (!decision.ok) {
+          throw new BridgeError('E_INVALID', 400, decision.reason)
+        }
+        const pipeline = decision.plan
+        if (pipeline.unknownCommands.length > 0) {
+          throw new BridgeError(
+            'E_INVALID',
+            400,
+            'unknown verify command(s): ' + pipeline.unknownCommands.join(', ')
+          )
+        }
+        let patch
+        try {
+          patch = parsePatch(patchText)
+        } catch (err: unknown) {
+          throw new BridgeError('E_INVALID', 400, 'unparsable patch: ' + getErrorMessage(err))
+        }
+        if (patch.files.length === 0) {
+          throw new BridgeError('E_INVALID', 400, 'patch contains no file operations')
+        }
+        // M81: the pre-pipeline checkpoint (best-effort safety net — the
+        // exact-byte revert rides the journal, not this snapshot).
+        await autoCheckpoint(p, ws, 'pre-pipeline ' + pipeline.name)
+
+        const steps: PatchPipelineStepReport[] = []
+        const applied: PipelineAppliedWrite[] = []
+        const reverted: PipelineRevertOp[] = []
+        const emitStep = (step: PatchPipelineStepReport): void => {
+          p.events?.emit('patch.pipeline.step', {
+            id: key,
+            ws: ws.id,
+            pipeline: pipeline.name,
+            step,
+          })
+        }
+
+        // -- step: apply -----------------------------------------------------
+        let failure: ReturnType<typeof pipelineFailureContext> | null = null
+        let cancelled = false
+        {
+          const started = performance.now()
+          const writePlan = planPatchWrites(patch, (relPath) => confinedReadSync(ws.path, relPath))
+          const blockedNote = writePlan.blocked
+            .map((b) => b.path + ' (' + b.op + '): ' + b.reason)
+            .join('; ')
+          let applyReason = blockedNote !== '' ? blockedNote : ''
+          if (applyReason === '') {
+            for (const planned of writePlan.plans) {
+              if (planned.verdict.verdict === 'deny') {
+                applyReason =
+                  planned.path + ': ' + (planned.verdict.reasons.join('; ') || 'denied by policy')
+                break
+              }
+            }
+          }
+          if (applyReason === '') {
+            for (const planned of writePlan.plans) {
+              if (p.signal.aborted) {
+                cancelled = true
+                applyReason = 'cancelled mid-apply'
+                break
+              }
+              // Land through the M17 transport: guard → policy → journal.
+              const outcome = await p.pipeline.plan(ws.id, planned.plan.relPath, planned.plan.after)
+              if (outcome.verdict === 'deny') {
+                applyReason = planned.path + ': ' + outcome.reasons.join('; ')
+                break
+              }
+              if (outcome.verdict === 'needs-confirm') {
+                // Overwrite: the run request confirmed it.
+                const confirmed = await p.pipeline.confirm(outcome.planId)
+                if (!confirmed.ok) {
+                  applyReason = planned.path + ': ' + confirmed.reason
+                  break
+                }
+                applied.push({
+                  relPath: confirmed.relPath,
+                  journalId: confirmed.journalId,
+                  bytes: confirmed.bytes,
+                  created: false,
+                })
+                continue
+              }
+              applied.push({
+                relPath: outcome.relPath,
+                journalId: outcome.journalId,
+                bytes: outcome.bytes,
+                created: true,
+              })
+            }
+          }
+          const detail =
+            applyReason !== ''
+              ? applyReason.slice(0, 400)
+              : String(applied.length) + ' file(s) applied'
+          const step: PatchPipelineStepReport = {
+            kind: 'apply',
+            name: 'apply',
+            status: applyReason !== '' ? (cancelled ? 'cancelled' : 'failed') : 'ok',
+            durationMs: Math.round(performance.now() - started),
+            detail,
+          }
+          steps.push(step)
+          emitStep(step)
+          if (applyReason !== '') {
+            failure = pipelineFailureContext({
+              pipeline: pipeline.name,
+              stepName: 'apply',
+              kind: 'apply',
+              reason: applyReason,
+            })
+          }
+        }
+
+        // -- step: format (only when apply landed) ---------------------------
+        if (failure === null && !cancelled && pipeline.steps.some((s) => s.kind === 'format')) {
+          const started = performance.now()
+          let formatStatus: PatchPipelineStepReport['status'] = 'ok'
+          let formatDetail = ''
+          for (const write of applied) {
+            if (p.signal.aborted) {
+              cancelled = true
+              formatStatus = 'cancelled'
+              formatDetail = 'cancelled mid-format'
+              break
+            }
+            const code = confinedReadSync(ws.path, write.relPath)
+            if (code === null) continue
+            const lang = path.extname(write.relPath).replace(/^\./, '').toLowerCase() || 'txt'
+            let formatted
+            try {
+              formatted = await getSharedFormatterService().format({
+                code,
+                lang,
+                filenameHint: write.relPath,
+              })
+            } catch (err: unknown) {
+              formatStatus = 'failed'
+              formatDetail = getErrorMessage(err).slice(0, 400)
+              failure = pipelineFailureContext({
+                pipeline: pipeline.name,
+                stepName: 'format',
+                kind: 'format',
+                reason: formatDetail,
+                stderr: formatDetail,
+              })
+              break
+            }
+            // M58 discipline: a missing tool is a skip (the install hint
+            // rides the detail), never a dead end; a formatter that cannot
+            // parse the applied bytes IS a failed gate.
+            if (formatted.status === 'unavailable') {
+              formatStatus = 'skipped'
+              formatDetail = (formatted.installHint ?? 'no formatter for .' + lang).slice(0, 400)
+              break
+            }
+            if (formatted.status === 'syntax_error' || formatted.status === 'timeout') {
+              formatStatus = 'failed'
+              formatDetail = 'formatter reported ' + formatted.status
+              failure = pipelineFailureContext({
+                pipeline: pipeline.name,
+                stepName: 'format',
+                kind: 'format',
+                reason: formatDetail,
+                stderr: formatted.diagnostic?.message ?? '',
+              })
+              break
+            }
+            if (formatted.status === 'formatted' && formatted.formatted !== code) {
+              // The formatted bytes go through the same M17 transport.
+              const outcome = await p.pipeline.plan(ws.id, write.relPath, formatted.formatted)
+              if (outcome.verdict === 'deny') {
+                formatStatus = 'failed'
+                formatDetail = outcome.reasons.join('; ').slice(0, 400)
+                failure = pipelineFailureContext({
+                  pipeline: pipeline.name,
+                  stepName: 'format',
+                  kind: 'format',
+                  reason: formatDetail,
+                })
+                break
+              }
+              if (outcome.verdict === 'needs-confirm') {
+                const confirmed = await p.pipeline.confirm(outcome.planId)
+                if (!confirmed.ok) {
+                  formatStatus = 'failed'
+                  formatDetail = confirmed.reason.slice(0, 400)
+                  failure = pipelineFailureContext({
+                    pipeline: pipeline.name,
+                    stepName: 'format',
+                    kind: 'format',
+                    reason: formatDetail,
+                  })
+                  break
+                }
+                applied.push({
+                  relPath: confirmed.relPath,
+                  journalId: confirmed.journalId,
+                  bytes: confirmed.bytes,
+                  created: false,
+                })
+                formatDetail = 'formatted by ' + formatted.engine
+                continue
+              }
+              applied.push({
+                relPath: outcome.relPath,
+                journalId: outcome.journalId,
+                bytes: outcome.bytes,
+                created: true,
+              })
+              formatDetail = 'formatted by ' + formatted.engine
+            }
+          }
+          const step: PatchPipelineStepReport = {
+            kind: 'format',
+            name: 'format',
+            status: formatStatus,
+            durationMs: Math.round(performance.now() - started),
+            ...(formatDetail !== '' ? { detail: formatDetail } : {}),
+          }
+          steps.push(step)
+          emitStep(step)
+        }
+
+        // -- steps: verify (the configured commands, in order) ---------------
+        if (failure === null && !cancelled) {
+          for (const stepDef of pipeline.steps) {
+            if (stepDef.kind !== 'verify' || stepDef.command === undefined) continue
+            if (p.signal.aborted) {
+              cancelled = true
+              const step: PatchPipelineStepReport = {
+                kind: 'verify',
+                name: "verify '" + stepDef.command + "'",
+                status: 'cancelled',
+                durationMs: 0,
+                detail: 'cancelled before spawn',
+              }
+              steps.push(step)
+              emitStep(step)
+              break
+            }
+            const started = performance.now()
+            const runDecision = planCommandRun({
+              name: stepDef.command,
+              config,
+              wsId: ws.id,
+              trusted: true,
+            })
+            if (!runDecision.ok) {
+              const step: PatchPipelineStepReport = {
+                kind: 'verify',
+                name: "verify '" + stepDef.command + "'",
+                status: 'failed',
+                durationMs: Math.round(performance.now() - started),
+                detail: runDecision.reason.slice(0, 400),
+              }
+              steps.push(step)
+              emitStep(step)
+              failure = pipelineFailureContext({
+                pipeline: pipeline.name,
+                stepName: "verify '" + stepDef.command + "'",
+                kind: 'verify',
+                reason: runDecision.reason,
+                command: stepDef.command,
+              })
+              break
+            }
+            const result = await runCommandEngine(runDecision.plan, {
+              workspaceRoot: ws.path,
+              processEnv: process.env,
+              signal: p.signal,
+              sandboxProbe: await getSandboxProbe(),
+            })
+            // M18: the outbound scan applies to captured output too — the
+            // failure context only ever carries scanned bytes.
+            const out = p.secrets.outbound(result.stdout, {
+              relPath: 'commands/' + runDecision.plan.name,
+            })
+            const errOut = p.secrets.outbound(result.stderr, {
+              relPath: 'commands/' + runDecision.plan.name,
+            })
+            const passed = result.status === 'ok' && result.exitCode === 0
+            const step: PatchPipelineStepReport = {
+              kind: 'verify',
+              name: "verify '" + runDecision.plan.name + "'",
+              status: passed ? 'ok' : 'failed',
+              durationMs: Math.round(result.durationMs),
+              detail:
+                'exit ' +
+                String(result.exitCode) +
+                (result.signal !== null ? ' signal ' + result.signal : ''),
+            }
+            steps.push(step)
+            emitStep(step)
+            if (!passed) {
+              failure = pipelineFailureContext({
+                pipeline: pipeline.name,
+                stepName: "verify '" + runDecision.plan.name + "'",
+                kind: 'verify',
+                reason:
+                  'command exited ' +
+                  String(result.exitCode) +
+                  (result.signal !== null ? ' (' + result.signal + ')' : ''),
+                command: runDecision.plan.name,
+                exitCode: result.exitCode,
+                stderr: errOut.action === 'blocked' ? '' : (errOut.content ?? result.stderr),
+                stdout: out.action === 'blocked' ? '' : (out.content ?? result.stdout),
+              })
+              break
+            }
+          }
+        }
+
+        // -- the gate: revert | keep ------------------------------------------
+        if (
+          (failure !== null || cancelled) &&
+          pipeline.onFailure === 'revert' &&
+          applied.length > 0
+        ) {
+          // The exact-byte revert: one LIFO journal undo per applied write
+          // (the M17 journal restores prior bytes verbatim, deletes the
+          // pipeline's own creates).
+          const revertPlan = planPipelineRevert(applied)
+          for (let i = 0; i < revertPlan.length; i++) {
+            const op = revertPlan[i]
+            const write = applied[applied.length - 1 - i]
+            if (op === undefined || write === undefined) continue
+            try {
+              const undone = await p.pipeline.undo(ws.id, write.journalId)
+              if (undone.ok) reverted.push(op)
+            } catch {
+              // A failed undo stays reported (the M81 checkpoint snapshot
+              // taken before the pipeline ran is the second safety net).
+            }
+          }
+        }
+
+        const result: PatchPipelineRunResult = {
+          id: key,
+          ws: ws.id,
+          pipeline: pipeline.name,
+          status: cancelled ? 'cancelled' : reverted.length > 0 ? 'reverted' : 'completed',
+          ok: failure === null && !cancelled,
+          steps,
+          applied,
+          reverted,
+          failure,
+          unknownCommands: pipeline.unknownCommands,
+        }
+        p.pipelineLedger.record(key, result)
+        return wirePipelineResult(result)
+      },
+    },
+
+    'patch.pipeline.status': {
+      // A read of the run ledger — never trust-gated (the M70 rule).
+      cap: 'exec',
+      handle: async (p) => {
+        const params = body(p)
+        const key = str(params['id'])
+        const recorded = p.pipelineLedger.lookup(key)
+        if (recorded === null) {
+          return { ok: true, found: false }
+        }
+        return { ok: true, found: true, result: wirePipelineResult(recorded) }
+      },
+    },
+
+    // -- M83 review changes panel (checkpoint diff + hunk ops) ----------------
+
+    'checkpoint.diff': {
+      cap: 'git',
+      handle: async (p) => {
+        if (p.checkpoints === null) {
+          throw new BridgeError('E_INVALID', 400, 'checkpoint store not mounted')
+        }
+        const params = body(p)
+        // A read of the shadow repo vs the worktree — never trust-gated
+        // (the M70 rule); the outbound secret scan still applies to the
+        // diff body before anything leaves (the git.diff discipline).
+        const ws = selectWorkspace(p.workspaces, str(params['ws']))
+        if (!ws) {
+          throw new BridgeError('E_DENIED', 403, 'Unknown workspace')
+        }
+        const diff = await p.checkpoints.diff(ws, str(params['id']))
+        const scanned = scanOutbound(p, diff.diffText, 'checkpoint-diff')
+        return {
+          ok: true,
+          ws: ws.id,
+          id: diff.id,
+          diffText: scanned.content,
+          truncated: diff.truncated,
+          ...(scanned.secrets ? { secrets: scanned.secrets } : {}),
+        }
+      },
+    },
+
+    'review.revertHunk': {
+      cap: 'fs.write',
+      handle: async (p) => {
+        if (p.checkpoints === null) {
+          throw new BridgeError('E_INVALID', 400, 'checkpoint store not mounted')
+        }
+        const params = body(p)
+        // A revert REWRITES a workspace file — the M70 trust gate and the
+        // M74 grant gate run before any planning (the confirm flag is the
+        // M17 confirmation, the same discipline the pipeline run uses).
+        if (params['confirm'] !== true) {
+          throw new BridgeError('E_INVALID', 400, 'hunk revert requires confirm: true')
+        }
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        requireGrant(p, 'review.revertHunk', params, ws)
+        const path = str(params['path'])
+        const hunkIndex = Number(params['hunkIndex'])
+        if (!Number.isInteger(hunkIndex) || hunkIndex < 0) {
+          throw new BridgeError('E_INVALID', 400, 'hunkIndex must be a non-negative integer')
+        }
+        // The revert is planned from the companion's OWN checkpoint diff —
+        // the wire never carries patch bytes to apply verbatim.
+        const diff = await p.checkpoints.diff(ws, str(params['id']))
+        const changeSet = buildReviewChangeSet(diff.diffText)
+        const disk = confinedReadSync(ws.path, path)
+        const plan = planHunkRevert(changeSet, disk, path, hunkIndex)
+        if (!plan.ok) {
+          throw new BridgeError('E_INVALID', 400, plan.reason ?? 'hunk revert refused')
+        }
+        const after = plan.after
+        if (after === undefined) {
+          throw new BridgeError('E_INVALID', 400, 'revert plan carries no content')
+        }
+        const outcome = await p.pipeline.plan(ws.id, path, after)
+        if (outcome.verdict === 'deny') {
+          throw new BridgeError('E_DENIED', 403, outcome.reasons.join('; '))
+        }
+        if (outcome.verdict === 'needs-confirm') {
+          const confirmed = await p.pipeline.confirm(outcome.planId)
+          if (!confirmed.ok) {
+            throw new BridgeError('E_INTERNAL', 500, confirmed.reason)
+          }
+          return {
+            ok: true,
+            ws: ws.id,
+            path,
+            bytes: confirmed.bytes,
+            journalId: confirmed.journalId,
+          }
+        }
+        return {
+          ok: true,
+          ws: ws.id,
+          path,
+          bytes: outcome.bytes,
+          journalId: outcome.journalId,
+        }
+      },
+    },
+
+    'review.stage': {
+      cap: 'fs.write',
+      handle: async (p) => {
+        if (p.checkpoints === null) {
+          throw new BridgeError('E_INVALID', 400, 'checkpoint store not mounted')
+        }
+        const params = body(p)
+        // Staging writes the user's git INDEX — trust + grant + audit all
+        // apply, and the hardened runner (M19) executes the apply.
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        requireGrant(p, 'review.stage', params, ws)
+        const acceptedRaw = Array.isArray(params['accepted'])
+          ? (params['accepted'] as unknown[])
+          : []
+        const accepted = new Map<string, Set<number>>()
+        for (const entry of acceptedRaw) {
+          const rec = entry as { path?: unknown; hunkIndexes?: unknown }
+          if (typeof rec.path !== 'string') continue
+          const indexes = Array.isArray(rec.hunkIndexes)
+            ? rec.hunkIndexes.filter((i): i is number => Number.isInteger(i) && (i as number) >= 0)
+            : []
+          accepted.set(rec.path, new Set(indexes))
+        }
+        const diff = await p.checkpoints.diff(ws, str(params['id']))
+        const changeSet = buildReviewChangeSet(diff.diffText)
+        const plan = planPartialStage(changeSet, accepted)
+        if (!plan.ok) {
+          throw new BridgeError('E_INVALID', 400, plan.reason ?? 'nothing to stage')
+        }
+        // `git apply --cached` needs the patch on disk; the temp file dies
+        // with the request (0600, removed in a finally).
+        const patchFile = path.join(
+          os.tmpdir(),
+          'vexel-review-stage-' + randomBytes(6).toString('hex') + '.patch'
+        )
+        fsSync.writeFileSync(patchFile, plan.patchText, { mode: 0o600 })
+        try {
+          await runGit(['apply', '--cached', '--whitespace=nowarn', patchFile], ws.path, 30_000)
+        } finally {
+          fsSync.rmSync(patchFile, { force: true })
+        }
+        return { ok: true, ws: ws.id, staged: plan.files }
+      },
+    },
+
     // -- M70 workspace management --------------------------------------------
 
     'workspace.list': {
@@ -1781,6 +2386,11 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     os.tmpdir(),
   ].filter((root) => root !== '')
 
+  // M82: ONE ledger per host (per daemon lifetime) — "Pipeline resumable
+  // after browser restart": the browser may restart between the run and
+  // the status query; the daemon's ledger still answers the key.
+  const pipelineLedger = new PipelineRunLedger()
+
   const hostParams = (ctx: ServiceCallContext): HostParams => ({
     params: ctx.params,
     signal: ctx.signal,
@@ -1797,6 +2407,8 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     watcher: deps.watcher ?? null,
     checkpoints: deps.checkpoints ?? null,
     indexes: deps.indexes ?? null,
+    events: deps.events ?? null,
+    pipelineLedger,
   })
 
   const services: Record<string, CompanionService> = {}
