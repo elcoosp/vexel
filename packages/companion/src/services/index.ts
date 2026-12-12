@@ -32,6 +32,9 @@ import path from 'node:path'
 import {
   ALLOWED_CODE_EXT,
   GitContextRequestError,
+  RegexOutlineExtractor,
+  runCodeSearch,
+  SearchPatternError,
   selectWorkspace,
   trustAllows,
   type WorkspaceConfig,
@@ -839,8 +842,90 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         return { ok: true, report }
       },
     },
-  }
 
+    /**
+     * M72 (milestones/M72.md): "Add `@search:` and `@symbol:` context
+     * providers" — the companion half of the one search engine
+     * (core/runCodeSearch, PAT-09 with the bridge POST /v1/search/code).
+     * Candidates come from the M71 index (never a directory walk): literal
+     * queries take the trigram-affinity paths first so the engine's
+     * maxScans cap spends its read budget on likely matches. Reads are
+     * never trust-gated (the M70 rule) and the M18 policy rides
+     * p.secrets like every other surface.
+     */
+    'search.code': {
+      cap: 'search',
+      handle: async (p) => {
+        try {
+          const b = body(p)
+          const ws = await requireWorkspace(p, str(b['ws']))
+          const idx = await requireIndex(p, ws.id)
+          const q = str(b['q'])
+          const mode = b['mode'] === 'symbol' ? 'symbol' : 'text'
+          const regex = b['regex'] === true
+
+          // Candidate order: trigram affinity first for literal queries
+          // (the M71 payoff — reads hit likely matches before the cap),
+          // then the stable full path list, deduped.
+          const affinity = regex ? [] : idx.searchText(q, 512).map((h) => h.relPath)
+          const seen = new Set(affinity)
+          const candidates = [...affinity, ...idx.listPaths().filter((r) => !seen.has(r))]
+
+          const result = await runCodeSearch(
+            {
+              q,
+              mode,
+              regex,
+              caseSensitive: b['caseSensitive'] === true,
+              wholeWord: b['wholeWord'] === true,
+              includeGlobs: strArray(b['include']),
+              excludeGlobs: strArray(b['exclude']),
+              denyGlobs: p.loadConfig(ws).denyGlobs ?? [],
+              secretMode: p.secrets.mode,
+              secretAllowlist: p.secrets.listAllowlist(),
+              contextLines: num(b['context'], 0, 10, 3),
+              limit: num(b['limit'], 1, 500, 50),
+              maxMatchesPerFile: num(b['maxMatchesPerFile'], 1, 50, 5),
+              maxScans: num(b['maxScans'], 1, 100_000, 2000),
+              symbolLimit: num(b['symbolLimit'], 0, 200, 20),
+              pathLimit: num(b['pathLimit'], 0, 200, 10),
+            },
+            {
+              candidates: () => candidates,
+              read: async (rel) => {
+                const abs = path.join(ws.path, rel)
+                try {
+                  const st = await fs.stat(abs)
+                  if (!st.isFile() || st.size > 512 * 1024) return null
+                  const raw = await fs.readFile(abs, 'utf8')
+                  if (raw.includes('\u0000')) return null
+                  return raw
+                } catch {
+                  return null
+                }
+              },
+              outline: (relPath, content) => {
+                try {
+                  return SEARCH_OUTLINE_EXTRACTOR.extract(relPath, content)
+                } catch {
+                  return null
+                }
+              },
+            },
+            p.signal
+          )
+          return { ok: true, ...result }
+        } catch (err) {
+          // The engine's fail-closed pattern errors answer the wire taxonomy,
+          // not E_INTERNAL (same mapping as the bridge route).
+          if (err instanceof SearchPatternError) {
+            throw new BridgeError('E_INVALID', 400, err.message)
+          }
+          throw err
+        }
+      },
+    },
+  }
   /** M71: resolve the index for a workspace selector (E_INVALID when absent). */
   async function requireIndex(p: HostParams, selector: string): Promise<WorkspaceIndex> {
     const ws = await requireWorkspace(p, selector)
@@ -873,6 +958,10 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
 }
 
 const METHODS = buildMethods()
+
+/** M72: the symbols-group outline source (the M44 regex seam — the same
+ * default the M71 index uses; the bridge rides its tree-sitter loader). */
+const SEARCH_OUTLINE_EXTRACTOR = new RegexOutlineExtractor()
 
 export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
   if (deps.workspaces.length === 0) {
