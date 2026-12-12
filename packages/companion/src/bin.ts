@@ -15,6 +15,7 @@
  * `~/.config/vexel/workspaces.json` registry. `--root <dir>` provides the
  * single-root dev shortcut; SEC-06 keeps "$HOME is never assumed".
  */
+import { spawn } from 'node:child_process'
 import fsSync from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -31,6 +32,61 @@ import {
   type InstallPorts,
 } from './install/installer.ts'
 import type { WorkspaceRecord } from '@vexel/core'
+
+/** M73: the live doctor ports over the real filesystem and runtime. */
+async function liveDoctorPorts(
+  dirs: CompanionDirs
+): Promise<import('./doctor.ts').CompanionDoctorPorts> {
+  const { daemonStatus } = await import('./daemon.ts')
+  const { registrationStatus } = await import('./install/installer.ts')
+  const { createTrustStore } = await import('./trust.ts')
+  const status = await daemonStatus(dirs)
+  const reg = await registrationStatus(liveInstallPorts({}))
+  const manifestDir = dirs.stateDir
+  let diskFree = Number.POSITIVE_INFINITY
+  try {
+    const st = await fsSync.promises.statfs(dirs.stateDir)
+    diskFree = Number(st.bsize) * Number(st.bavail)
+  } catch {
+    diskFree = Number.POSITIVE_INFINITY
+  }
+  const gitVersion = await new Promise<boolean>((resolve) => {
+    const child = spawn('git', ['--version'], { stdio: 'ignore' })
+    child.on('exit', (code) => resolve(code === 0))
+    child.on('error', () => resolve(false))
+  })
+  const fmtVersion = await new Promise<boolean>((resolve) => {
+    const child = spawn('oxfmt', ['--version'], { stdio: 'ignore' })
+    child.on('exit', (code) => resolve(code === 0))
+    child.on('error', () => resolve(false))
+  })
+  const trust = createTrustStore(path.join(dirs.stateDir, 'trust.json'))
+  return {
+    dirs,
+    lockRecord: () => readLockRecord(dirs.lockPath),
+    socketAlive: async () => status.running,
+    registration: async () => ({
+      manifestWritten: reg.some((r) => r.state === 'ok'),
+      manifestDirWritable: (() => {
+        try {
+          fsSync.accessSync(manifestDir, fsSync.constants.W_OK)
+          return true
+        } catch {
+          return false
+        }
+      })(),
+      binaryExists: reg.some((r) => r.state !== 'missing' && r.state !== 'skipped-platform'),
+      binaryExecutable: reg.some((r) => r.state === 'ok'),
+      registeredBrowsers: reg.filter((r) => r.state === 'ok').length,
+      skippedPlatform: reg.some((r) => r.state === 'skipped-platform'),
+    }),
+    diskFreeBytes: async () => diskFree,
+    gitAvailable: async () => gitVersion,
+    formatterAvailable: async () => fmtVersion,
+    trustCorrupt: () => trust.corrupt,
+    workspaceIds: () => loadWorkspaces({}).map((w) => w.id),
+  }
+}
 
 function parseArgs(argv: readonly string[]): Record<string, string> {
   const out: Record<string, string> = {}
@@ -173,6 +229,76 @@ async function main(argv: readonly string[]): Promise<number> {
       console.log(JSON.stringify({ ok: true, rows }))
       return 0
     }
+    case 'doctor': {
+      const { runCompanionDoctor, doctorSummary } = await import('./doctor.ts')
+      const findings = await runCompanionDoctor(await liveDoctorPorts(dirs))
+      const summary = doctorSummary(findings)
+      if (args['json'] === 'true') {
+        console.log(JSON.stringify({ ok: summary.fail === 0, summary, findings }))
+      } else {
+        for (const f of findings) {
+          console.log(
+            '[' + f.status.toUpperCase() + '] ' + f.id + ' - ' + f.reason + ' (fix: ' + f.fix + ')'
+          )
+        }
+        console.log('ok=' + summary.ok + ' warn=' + summary.warn + ' fail=' + summary.fail)
+      }
+      return summary.fail === 0 ? 0 : 1
+    }
+    case 'logs': {
+      const { tailJournal } = await import('./logs.ts')
+      let content = ''
+      try {
+        content = fsSync.readFileSync(path.join(dirs.logDir, 'crashes.jsonl'), 'utf8')
+      } catch {
+        content = ''
+      }
+      const records = tailJournal(content, {
+        limit: Number(args['lines'] ?? 200) || 200,
+        ...(typeof args['filter'] === 'string' ? { filter: args['filter'] } : {}),
+        ...(typeof args['kind'] === 'string' ? { kind: args['kind'] } : {}),
+      })
+      console.log(JSON.stringify({ ok: true, count: records.length, records }))
+      return 0
+    }
+    case 'workspaces':
+    case 'permissions': {
+      const { createTrustStore } = await import('./trust.ts')
+      const trust = createTrustStore(path.join(dirs.stateDir, 'trust.json'))
+      const workspaces = loadWorkspaces(args).map((ws) => ({
+        id: ws.id,
+        name: ws.name,
+        path: ws.path,
+        trust: trust.state(ws.id),
+        readonly: ws.readonly === true,
+      }))
+      console.log(JSON.stringify({ ok: true, count: workspaces.length, workspaces }))
+      return 0
+    }
+    case 'version': {
+      const { bridgeVersion } = await import('@vexel/bridge/src/engine.ts')
+      const { COMPANION_PROTO } = await import('@vexel/protocol')
+      console.log(
+        JSON.stringify({
+          ok: true,
+          bridgeVersion: bridgeVersion(),
+          protocol: COMPANION_PROTO,
+          runtime: typeof Bun !== 'undefined' ? 'bun' : 'node',
+          node: process.version,
+        })
+      )
+      return 0
+    }
+    case 'completions': {
+      const { emitCompletions } = await import('./completions.ts')
+      const shell = (args['shell'] ?? 'bash') as 'bash' | 'zsh' | 'fish'
+      if (shell !== 'bash' && shell !== 'zsh' && shell !== 'fish') {
+        console.error('usage: vexel-companion completions [--shell bash|zsh|fish]')
+        return 2
+      }
+      process.stdout.write(emitCompletions(shell))
+      return 0
+    }
     case 'stop': {
       const lock = readLockRecord(dirs.lockPath)
       if (!lock) {
@@ -185,7 +311,7 @@ async function main(argv: readonly string[]): Promise<number> {
     }
     default:
       console.error(
-        'usage: vexel-companion <daemon|host|status|stop|install|repair|uninstall|registration-status> [--socket P] [--root DIR]'
+        'usage: vexel-companion <daemon|host|status|stop|install|repair|uninstall|registration-status|doctor|logs|workspaces|permissions|version|completions> [--socket P] [--root DIR] [--json]'
       )
       return 2
   }
