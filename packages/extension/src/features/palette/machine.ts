@@ -1,14 +1,9 @@
 /**
- * M34 (milestones/M34.md) — the headless palette state machine (reducer).
- *
- * "Define `PaletteMachine` states (`closed|skills|files|commands|loading|error`),
- * events and effects; sources as async providers with cancellation."
- *
- * The closure (PAT-01/PAT-07) reduces to this pure reducer plus data
- * effects: mode, query, filter, selection and the debounces live here; the
- * runner (effects.ts) executes the emitted effects with provider-side epoch
- * cancellation. Timers are injectable — every script is deterministic.
- * Characterization: test/unit/palette-machine.test.ts.
+ * M34 (milestones/M34.md) — the headless palette state machine (reducer):
+ * "Define `PaletteMachine` states, events and effects; sources as async
+ * providers with cancellation." The closure reduces to this pure reducer
+ * plus data effects; the runner executes them with provider-side epoch
+ * cancellation. Timers are injectable; characterization: palette-machine.
  */
 import {
   BROWSE_DEBOUNCE_MS,
@@ -41,6 +36,7 @@ export { fileItems, selectableCount } from './selection.ts'
 import { dedupeRecents, fileItems, parentOf, selectableCount } from './selection.ts'
 import { buildPreview } from './preview.ts'
 import { attachSelectedEntry, toggleMultiEntry } from './activate.ts'
+import { clearSearch, handleSearchEvent, parseSearchQuery } from './search.ts'
 import { activateEntry } from './activate.ts'
 import type { BrowseEntry } from '../palette-ui.ts'
 
@@ -67,6 +63,7 @@ export function createPaletteMachine(deps: PaletteMachineDeps = {}): PaletteMach
   }
   let remoteTimer: number | undefined
   let browseTimer: number | undefined
+  let searchTimer: number | undefined
   let confirmTimer: number | undefined
   let previewTimer: number | undefined
 
@@ -104,7 +101,6 @@ export function createPaletteMachine(deps: PaletteMachineDeps = {}): PaletteMach
     s.errorMessage = null
     return [{ kind: 'browseDir', dir: s.dir, query }]
   }
-
   function scheduleRemoteSearch(): PaletteEffect[] {
     if (remoteTimer !== undefined) timers.clear(remoteTimer)
     remoteTimer = undefined
@@ -120,7 +116,6 @@ export function createPaletteMachine(deps: PaletteMachineDeps = {}): PaletteMach
     }, REMOTE_SEARCH_DEBOUNCE_MS)
     return []
   }
-
   function scheduleBrowse(): PaletteEffect[] {
     if (browseTimer !== undefined) timers.clear(browseTimer)
     browseTimer = undefined
@@ -133,8 +128,6 @@ export function createPaletteMachine(deps: PaletteMachineDeps = {}): PaletteMach
     )
     return []
   }
-
-  /** M35: the preview follows the selected files row (120 ms debounce). */
   function schedulePreview(): PaletteEffect[] {
     if (previewTimer !== undefined) timers.clear(previewTimer)
     previewTimer = undefined
@@ -151,7 +144,6 @@ export function createPaletteMachine(deps: PaletteMachineDeps = {}): PaletteMach
     }, 120)
     return []
   }
-
   function dispatch(event: PaletteEvent): PaletteEffect[] {
     const out: PaletteEffect[] = []
     switch (event.type) {
@@ -173,15 +165,15 @@ export function createPaletteMachine(deps: PaletteMachineDeps = {}): PaletteMach
         s.remoteSearching = false
         s.preview = null
         s.selectedPaths = []
-        if (previewTimer !== undefined) timers.clear(previewTimer)
-        previewTimer = undefined
-        if (remoteTimer !== undefined) timers.clear(remoteTimer)
-        remoteTimer = undefined
-        if (browseTimer !== undefined) timers.clear(browseTimer)
-        browseTimer = undefined
+        clearSearch(s)
+        ;[previewTimer, remoteTimer, browseTimer, searchTimer].forEach((t) => {
+          if (t !== undefined) timers.clear(t)
+        })
+        previewTimer = remoteTimer = browseTimer = searchTimer = undefined
         break
       }
       case 'modeRequested': {
+        clearSearch(s)
         if (!s.open) break
         out.push(...switchMode(event.mode, event.query ?? s.query))
         break
@@ -198,7 +190,24 @@ export function createPaletteMachine(deps: PaletteMachineDeps = {}): PaletteMach
           clampSelection()
         } else if (s.mode === 'files') {
           s.selectedIndex = 0
-          out.push(...scheduleBrowse())
+          // M72: search:/symbol: queries re-arm the debounce per keystroke.
+          const parsed = parseSearchQuery(s.query)
+          if (parsed.kind === 'search' && parsed.term.trim()) {
+            if (searchTimer !== undefined) timers.clear(searchTimer)
+            s.searching = true
+            s.search = null
+            const mode = parsed.mode
+            const term = parsed.term
+            searchTimer = timers.set(() => {
+              searchTimer = undefined
+              emit([{ kind: 'searchCode', mode, term, dir: s.dir }])
+            }, BROWSE_DEBOUNCE_MS)
+          } else {
+            if (searchTimer !== undefined) timers.clear(searchTimer)
+            searchTimer = undefined
+            clearSearch(s)
+            out.push(...scheduleBrowse())
+          }
         }
         break
       }
@@ -239,6 +248,7 @@ export function createPaletteMachine(deps: PaletteMachineDeps = {}): PaletteMach
       }
       case 'dirNavigated': {
         if (!s.open || s.mode !== 'files') break
+        clearSearch(s)
         s.dir = event.dir
         s.query = ''
         s.selectedIndex = 0
@@ -296,6 +306,10 @@ export function createPaletteMachine(deps: PaletteMachineDeps = {}): PaletteMach
         s.errorMessage = event.message
         break
       }
+      case 'searchLoaded':
+      case 'searchErrored':
+        handleSearchEvent(s, event)
+        break
       case 'recentsChanged': {
         s.recents = dedupeRecents(event.recents).slice(0, RECENT_FILES_MAX)
         break
@@ -374,7 +388,6 @@ export function createPaletteMachine(deps: PaletteMachineDeps = {}): PaletteMach
     emit(out)
     return out
   }
-
   return {
     getState: () => ({ ...s }),
     dispatch,
