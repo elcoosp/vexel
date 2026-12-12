@@ -1,23 +1,20 @@
 /**
  * M34 (milestones/M34.md) — the palette effect runner.
- *
  * "Effect handlers inject content via a single `Inserter` service
  *  (attachments vs inline text)."
  *
  * This module is the ONLY place that talks to the bridge, runs the M18
- * outbound gate, opens the M23 review dialog and localizes toasts. Stale
- * answers drop via the providers' epochs.
+ * outbound gate and localizes toasts; stale answers drop via the epochs.
  */
 import { rpc } from '@vexel/protocol'
 import { t } from '@lingui/core/macro'
 import type { NotifyFn, NotifyHandle } from '../notify.ts'
 import { loadRecentFiles, saveRecentFiles, clearRecentFilesStorage } from '../palette-files.ts'
-import { cachedSkillIndex } from '../skill-cache.ts'
+import { cachedSkillIndex, type CachedSkillMeta } from '../skill-cache.ts'
 import { buildReviewModel } from '../skill-review.ts'
 import { createAttachRunner } from './attach.ts'
 import { createReviewRunner } from './review.ts'
 import { bumpRecentEntry, orderRecentsByFrecency } from '../palette-files.ts'
-import type { CachedSkillMeta } from '../skill-cache.ts'
 import { guardOutboundDocument, type OutboundReport } from './outbound-guard.ts'
 import { BT1, BT3 } from '../palette-ui.ts'
 import type { FuzzySearchService } from '../fuzzy-search.ts'
@@ -30,8 +27,10 @@ import type {
   RemoteSkillsSource,
   SkillsSource,
 } from './providers.ts'
-import type { Inserter } from './inserter.ts'
+import type { SearchSource } from './search-source.ts'
+import { createSearchEffects } from './search-effects.ts'
 import { mergeBridgeSkills } from './providers.ts'
+import type { Inserter } from './inserter.ts'
 
 export interface PaletteEffectsDeps {
   machine: PaletteMachine
@@ -44,6 +43,7 @@ export interface PaletteEffectsDeps {
     content: ContentSource
     gitDiff: GitDiffSource
     pack: PackSource
+    search: SearchSource
   }
   inserter: Inserter
   notify: NotifyFn
@@ -57,6 +57,7 @@ export function createPaletteEffects(deps: PaletteEffectsDeps) {
   const { machine, sources, inserter, notify } = deps
   const dispatch = machine.dispatch.bind(machine)
   const attachRunner = createAttachRunner({ ...deps, content: sources.content })
+  const searchEffects = createSearchEffects({ ...deps, search: sources.search })
   const reviewRunner = createReviewRunner({ machine, notify })
 
   function toastFor(label: Extract<PaletteEffect, { kind: 'insertInline' }>['label']): string {
@@ -86,7 +87,6 @@ export function createPaletteEffects(deps: PaletteEffectsDeps) {
   }
 
   function install(repo: string, name: string): void {
-    // M33: an install is long — the sticky progress notification resolves on
     // the verdict; M23: installs are born quarantined, review opens at once.
     const key = repo + '/' + name
     const installing: NotifyHandle = notify({
@@ -363,6 +363,17 @@ export function createPaletteEffects(deps: PaletteEffectsDeps) {
         break
       case 'requestBridgePairing':
         void import('../onboarding.ts').then((m) => m.openOnboardingModal(notify))
+        break
+      case 'searchCode':
+        searchEffects.searchCode(effect.mode, effect.term, effect.dir)
+        break
+      case 'attachMatches':
+        void searchEffects.attachMatches(
+          effect.matches,
+          effect.query,
+          effect.truncated,
+          effect.charsToStrip
+        )
         break
     }
   }
