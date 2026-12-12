@@ -356,7 +356,7 @@ msgstr "Registro de atividades"
 msgid "Add"
 msgstr "Adicionar"
 
-#: src/features/code-save.ts:777
+#: src/features/code-save.ts:785
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Adicione primeiro uma extensão de arquivo (ex.: .{suggestedExt})"
 
@@ -488,9 +488,9 @@ msgstr "Aplica todos os arquivos desta resposta como um lote atômico"
 msgid "Apply import"
 msgstr "Aplicar importação"
 
-#: src/features/code-save.ts:693
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:759
+#: src/features/code-save.ts:701
+#: src/features/code-save.ts:757
+#: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "Aplicar mesclagem"
 
@@ -541,6 +541,10 @@ msgstr "Crescente"
 #~ msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "Peça testes de uma unidade pequena no compositor sandbox — a etapa é concluída ao invocá-lo."
 
+#: src/features/command-attach-surface.ts:215
+msgid "Attach"
+msgstr "Anexar"
+
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "Anexar mesmo assim"
@@ -553,6 +557,10 @@ msgstr "Anexo bloqueado — segredos encontrados e o modo de verificação os bl
 #: src/features/ocr-preview-card.ts:228
 msgid "Attach both"
 msgstr "Anexar ambos"
+
+#: src/features/command-attach-surface.ts:59
+msgid "Attach command output"
+msgstr "Anexar saída do comando"
 
 #: src/features/intake-drop.ts:748
 msgid "Attach crop"
@@ -577,6 +585,11 @@ msgstr "Anexar com censura"
 #: src/devtools/panel.ts:572
 msgid "Attach refused — no user gesture."
 msgstr "Anexo recusado — sem gesto do usuário."
+
+#: src/features/test-summary-surface.ts:134
+#: src/features/test-summary-surface.ts:171
+msgid "Attach selected"
+msgstr "Anexar selecionados"
 
 #: src/features/ocr-preview-card.ts:221
 msgid "Attach text"
@@ -1672,7 +1685,7 @@ msgstr "Dispensar"
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/command-run-surface.ts:113
+#: src/features/command-run-surface.ts:122
 msgid "Done"
 msgstr "Done"
 
@@ -1785,6 +1798,10 @@ msgstr "Motor"
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "Erro"
+
+#: src/features/command-attach-surface.ts:107
+msgid "error locations"
+msgstr "locais de erro"
 
 #: src/features/error-viewer-panel.ts:171
 #: src/features/error-viewer-panel.ts:176
@@ -1937,13 +1954,13 @@ msgid "Extract"
 msgstr "Extrair"
 
 #: src/features/ai-manager-panel.ts:136
-#: src/features/command-run-surface.ts:107
-#: src/features/command-run-surface.ts:126
+#: src/features/command-run-surface.ts:116
+#: src/features/command-run-surface.ts:134
 msgid "failed"
 msgstr "falhou"
 
-#: src/features/command-run-surface.ts:106
-#: src/features/command-run-surface.ts:125
+#: src/features/command-run-surface.ts:115
+#: src/features/command-run-surface.ts:133
 msgid "Failed"
 msgstr "Failed"
 
@@ -1951,8 +1968,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Solicitudes com falha"
 
-#: src/features/code-save.ts:630
-#: src/features/code-save.ts:819
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:827
 msgid "Failed to write file"
 msgstr "Falha ao gravar arquivo"
 
@@ -2005,7 +2022,7 @@ msgstr "Buscando…"
 msgid "file"
 msgstr "arquivo"
 
-#: src/features/code-save.ts:565
+#: src/features/code-save.ts:573
 msgid "File exists — review the diff, then overwrite:"
 msgstr "O arquivo existe — revise o diff e sobrescreva:"
 
@@ -2032,6 +2049,10 @@ msgstr "Filtrar por resultado"
 msgid "Filter by site"
 msgstr "Filtrar por site"
 
+#: src/features/test-summary-surface.ts:60
+msgid "Filter failures"
+msgstr "Filtrar falhas"
+
 #: src/features/palette/view.ts:209
 msgid "Filter references..."
 msgstr "Filtrar referências…"
@@ -2057,7 +2078,7 @@ msgstr "Filtrar esta pasta ou buscar arquivos..."
 #~ msgid "Finish tutorial"
 #~ msgstr "Concluir o tutorial"
 
-#: src/features/command-run-surface.ts:117
+#: src/features/command-run-surface.ts:126
 msgid "finished"
 msgstr "finished"
 
@@ -2077,6 +2098,14 @@ msgstr "Corrigir"
 #: src/features/prompt-lint-card.ts:354
 msgid "Fix applied"
 msgstr "Correção aplicada"
+
+#: src/features/command-attach-surface.ts:203
+msgid "Fix this"
+msgstr "Corrigir isto"
+
+#: src/features/command-attach-surface.ts:126
+msgid "Fix this instruction"
+msgstr "Instrução de correção"
 
 #: src/features/prompt-lint-card.ts:276
 msgid "Fix undone"
@@ -2392,7 +2421,7 @@ msgstr "Ir para o prompt anterior"
 msgid "Keep"
 msgstr "Manter"
 
-#: src/features/code-save.ts:599
+#: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "Manter o arquivo atual"
 
@@ -2466,6 +2495,10 @@ msgstr "linha {0}:{1}"
 msgid "Line numbers"
 msgstr "Números de linha"
 
+#: src/features/command-attach-surface.ts:116
+msgid "lines trimmed"
+msgstr "linhas removidas"
+
 #: src/features/reading-panel.ts:519
 #: src/features/reading-panel.ts:527
 msgid "Link"
@@ -2479,7 +2512,7 @@ msgstr "Link copiado."
 msgid "Listening — speak now"
 msgstr "Ouvindo — fale agora"
 
-#: src/features/command-run-surface.ts:146
+#: src/features/command-run-surface.ts:172
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
@@ -2554,23 +2587,23 @@ msgstr "Correspondências"
 msgid "Math tools"
 msgstr "Ferramentas matemáticas"
 
-#: src/features/code-save.ts:677
+#: src/features/code-save.ts:685
 msgid "Merge"
 msgstr "Mesclar"
 
-#: src/features/code-save.ts:761
+#: src/features/code-save.ts:769
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Falha na mesclagem — o arquivo mudou no disco; reabra e revise"
 
-#: src/features/code-save.ts:694
+#: src/features/code-save.ts:702
 msgid "Merge preview ready"
 msgstr "Pré-visualização da mesclagem pronta"
 
-#: src/features/code-save.ts:718
+#: src/features/code-save.ts:726
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Mesclado em {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:688
+#: src/features/code-save.ts:696
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Versão mesclada (suas edições no disco + este bloco):"
 
@@ -2707,7 +2740,7 @@ msgstr "Nenhuma citação encontrada nesta conversa ainda."
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "Nenhum problema de clareza encontrado — nada a reescrever."
 
-#: src/features/command-run-surface.ts:171
+#: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
@@ -2743,6 +2776,10 @@ msgstr "Nenhum erro capturado."
 #: src/features/prompt-rewrite-panel.ts:106
 msgid "No expected output found — describe the shape of the answer you want."
 msgstr "Nenhuma saída esperada — descreva a forma da resposta que você quer."
+
+#: src/features/test-summary-surface.ts:154
+msgid "No failing tests match"
+msgstr "Nenhuma falha correspondente"
 
 #: src/features/prompt-lint-card.ts:347
 msgid "No fix available for this finding."
@@ -3076,6 +3113,15 @@ msgstr "Tópicos"
 msgid "Outline truncated at {0} entries."
 msgstr "Tópicos truncados em {0} entradas."
 
+#: src/features/command-attach-surface.ts:217
+#: src/features/command-run-surface.ts:148
+msgid "Output attached to composer"
+msgstr "Saída anexada ao composer"
+
+#: src/features/command-attach-surface.ts:85
+msgid "over budget"
+msgstr "acima do orçamento"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "Sobreposição salva"
@@ -3085,9 +3131,9 @@ msgid "Oversized"
 msgstr "Grande demais"
 
 #: src/features/code-save.ts:356
-#: src/features/code-save.ts:594
-#: src/features/code-save.ts:617
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:602
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:637
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Sobrescrever"
@@ -3563,7 +3609,7 @@ msgstr "Remontado a partir de blocos divididos (sem verificação nativa de sint
 msgid "Recent files cache"
 msgstr "Cache de arquivos recentes"
 
-#: src/features/code-save.ts:514
+#: src/features/code-save.ts:522
 msgid "Recent:"
 msgstr "Recente:"
 
@@ -3801,8 +3847,8 @@ msgstr "Retomar"
 msgid "Retry"
 msgstr "Tentar novamente"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:736
+#: src/features/code-save.ts:857
 msgid "Reverted {relPath}"
 msgstr "{relPath} revertido"
 
@@ -3904,7 +3950,7 @@ msgstr "evertido — {0}"
 msgid "rows match"
 msgstr "linhas correspondem"
 
-#: src/features/command-run-surface.ts:234
+#: src/features/command-run-surface.ts:267
 #: src/features/palette/view.ts:92
 msgid "Run"
 msgstr "Run"
@@ -3917,7 +3963,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run checks"
 msgstr "Executar verificações"
 
-#: src/features/command-run-surface.ts:65
+#: src/features/command-run-surface.ts:74
 msgid "Run command"
 msgstr "Run command"
 
@@ -3929,7 +3975,7 @@ msgstr "Execute as verificações de conexão e armazenamento — cada problema 
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "Execute duas habilidades integradas reais em um compositor sandbox e aprenda o mapa do teclado."
 
-#: src/features/command-run-surface.ts:100
+#: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
 
@@ -3952,8 +3998,8 @@ msgid "Sandbox composer — try a slash skill here"
 msgstr "Composer de teste — experimente uma skill com / aqui"
 
 #: src/features/code-save.ts:271
-#: src/features/code-save.ts:797
-#: src/features/code-save.ts:814
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:822
 msgid "Save"
 msgstr "Salvar"
 
@@ -3969,9 +4015,9 @@ msgstr "Salvar código em arquivo"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:799
+#: src/features/code-save.ts:627
+#: src/features/code-save.ts:760
+#: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Salvamento negado pela política do workspace: {0}"
 
@@ -4000,27 +4046,27 @@ msgstr "Salvo"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:611
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:619
+#: src/features/code-save.ts:848
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Salvo {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:550
+#: src/features/code-save.ts:558
 msgid "Saved ✓"
 msgstr "Salvo ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:828
+#: src/features/code-save.ts:646
+#: src/features/code-save.ts:836
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Salvo localmente: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:604
-#: src/features/code-save.ts:698
-#: src/features/code-save.ts:783
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:612
+#: src/features/code-save.ts:706
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "Salvando..."
 
@@ -4120,6 +4166,10 @@ msgstr "Verificação de segredos desativada (secrets.scanMode)"
 msgid "Secrets"
 msgstr "Segredos"
 
+#: src/features/command-attach-surface.ts:113
+msgid "secrets redacted"
+msgstr "segredos censurados"
+
 #: src/features/attachment-panel.ts:323
 msgid "secrets: none"
 msgstr "segredos: nenhum"
@@ -4139,6 +4189,10 @@ msgstr "Selecionar tudo"
 #: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "Não selecionar nada"
+
+#: src/features/test-summary-surface.ts:179
+msgid "selected"
+msgstr "selecionados"
 
 #: src/options.ts:57
 #: src/options.ts:916
@@ -4366,6 +4420,10 @@ msgstr "Snippet salvo na biblioteca"
 msgid "Snippet saved to the library."
 msgstr "Snippet salvo na biblioteca."
 
+#: src/features/command-attach-surface.ts:108
+msgid "snippets"
+msgstr "trechos"
+
 #: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "Snippets"
@@ -4545,6 +4603,14 @@ msgstr "nome da etiqueta"
 #: src/features/snippet-panel.ts:412
 msgid "Tag…"
 msgstr "Etiquetar…"
+
+#: src/features/test-summary-surface.ts:45
+msgid "Test failures"
+msgstr "Falhas de teste"
+
+#: src/features/test-summary-surface.ts:188
+msgid "Test failures attached to composer"
+msgstr "Falhas de teste anexadas ao composer"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4787,6 +4853,10 @@ msgstr "Alternar a multisseleção das linhas selecionadas"
 msgid "Token calibration (%)"
 msgstr "Calibração de tokens (%)"
 
+#: src/features/command-attach-surface.ts:84
+msgid "tokens"
+msgstr "tokens"
+
 #: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Muitas tentativas — gere um novo código no bridge"
@@ -4890,8 +4960,8 @@ msgstr "Desarquivar"
 msgid "unavailable"
 msgstr "indisponível"
 
-#: src/features/code-save.ts:723
-#: src/features/code-save.ts:845
+#: src/features/code-save.ts:731
+#: src/features/code-save.ts:853
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Desfazer"
@@ -4900,8 +4970,8 @@ msgstr "Desfazer"
 msgid "Undo all"
 msgstr "Desfazer tudo"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:740
+#: src/features/code-save.ts:861
 msgid "Undo failed"
 msgstr "Falha ao desfazer"
 
@@ -4944,6 +5014,10 @@ msgstr "Desafixar"
 #: src/features/citations-panel.ts:338
 msgid "Unreachable"
 msgstr "Inacessível"
+
+#: src/features/command-attach-surface.ts:111
+msgid "unresolved references"
+msgstr "referências não resolvidas"
 
 #: src/features/compare-panel.ts:123
 #: src/features/compare-panel.ts:637
@@ -5101,11 +5175,11 @@ msgstr "O que cada site compatível habilita, gerado a partir dos adaptadores re
 msgid "While the palette is open"
 msgstr "Com a paleta aberta"
 
-#: src/features/command-run-surface.ts:49
+#: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
 
-#: src/features/command-run-surface.ts:184
+#: src/features/command-run-surface.ts:210
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
