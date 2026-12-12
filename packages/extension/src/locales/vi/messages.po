@@ -302,9 +302,11 @@ msgstr "Một giá trị có dạng thông tin xác thực sắp rời khỏi m�
 msgid "A{0} vs B{1}"
 msgstr "A{0} so với B{1}"
 
-#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
 msgstr "Chấp nhận"
+
+msgid "Accepted"
+msgstr "Đã chấp nhận"
 
 #. placeholder {0}: String(d.activeRevision)
 #: src/adapters/drift-surface.ts:44
@@ -427,6 +429,10 @@ msgstr "Trả lời {0}"
 msgid "Answer to read"
 msgstr "Trả lời để đọc"
 
+#: src/features/patch-pipeline-surface.ts:237
+msgid "applied"
+msgstr "đã áp dụng"
+
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
@@ -437,6 +443,10 @@ msgstr "Đã áp dụng {0} tệp"
 #: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "Áp dụng"
+
+#: src/features/patch-pipeline-surface.ts:125
+msgid "Apply + format + verify"
+msgstr "Áp dụng + định dạng + xác minh"
 
 #: src/features/multi-file.ts:302
 msgid "Apply all"
@@ -460,6 +470,10 @@ msgstr "Áp dụng nhập khẩu"
 #: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "Áp dụng đã hợp nhất"
+
+#: src/features/patch-pipeline-surface.ts:126
+msgid "Apply only"
+msgstr "Chỉ áp dụng"
 
 #: src/features/code-save.ts:467
 msgid "Apply patch"
@@ -533,6 +547,10 @@ msgstr "Đính kèm đầu ra lệnh"
 msgid "Attach crop"
 msgstr "Đính kèm cắt xén"
 
+#: src/features/patch-pipeline-surface.ts:199
+msgid "Attach failure to composer"
+msgstr "Đính kèm thất bại vào trình soạn"
+
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "Đính kèm tệp hoặc thư mục Pack"
@@ -558,6 +576,7 @@ msgstr "Từ chối đính kèm — không có thao tác của người dùng."
 msgid "Attach selected"
 msgstr "Đính kèm mục đã chọn"
 
+#: src/features/log-tail-surface.ts:167
 msgid "Attach tail snapshot"
 msgstr "Đính kèm cuối nhật ký"
 
@@ -621,6 +640,7 @@ msgstr "Tệp đính kèm đã đổi tên thành {next}"
 msgid "Attachments"
 msgstr "Tệp đính kèm"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
 msgstr "tự động"
 
@@ -912,21 +932,30 @@ msgstr "Kiểm tra cú pháp"
 msgid "Checking…"
 msgstr "Đang kiểm tra..."
 
+#: src/features/checkpoint-timeline-surface.ts:142
 msgid "Checkpoint created"
 msgstr "Đã tạo điểm kiểm tra"
 
+#: src/features/checkpoint-timeline-surface.ts:138
 msgid "Checkpoint now"
 msgstr "Tạo điểm kiểm tra"
 
+#: src/features/checkpoint-timeline-surface.ts:207
+#: src/features/checkpoint-timeline-surface.ts:242
+#: src/features/checkpoint-timeline-surface.ts:276
 msgid "Checkpoint restore failed"
 msgstr "Khôi phục điểm kiểm tra thất bại"
 
+#: src/features/checkpoint-timeline-surface.ts:204
+#: src/features/checkpoint-timeline-surface.ts:238
 msgid "Checkpoint restored"
 msgstr "Đã khôi phục điểm kiểm tra"
 
+#: src/features/checkpoint-timeline-surface.ts:62
 msgid "Checkpoints"
 msgstr "Điểm kiểm tra"
 
+#: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
 msgstr "Đã cắt bớt điểm kiểm tra"
 
@@ -950,7 +979,7 @@ msgstr "Đã sao chép cuộc hội thoại đã làm sạch vào clipboard ({kb
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "Dọn dẹp mã bằng /refactor-clean"
 
-#: src/features/log-tail-surface.ts:167
+#: src/features/log-tail-surface.ts:163
 #: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "Xóa"
@@ -1241,6 +1270,9 @@ msgstr "Bảng màu lệnh"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Các lệnh chỉ để hiển thị — Vexel không bao giờ thực thi chúng."
 
+msgid "Commit message copied"
+msgstr "Đã sao chép thông điệp commit"
+
 #: src/doctor/surface.ts:154
 msgid "Companion not registered"
 msgstr "Companion chưa đăng ký"
@@ -1278,6 +1310,7 @@ msgstr "Nguồn so sánh"
 #~ msgid "Completed — run it again anytime"
 #~ msgstr "Đã hoàn thành — chạy lại bất cứ lúc nào"
 
+#: src/features/checkpoint-timeline-surface.ts:181
 msgid "Confirm restore"
 msgstr "Xác nhận khôi phục"
 
@@ -1453,6 +1486,9 @@ msgstr "Sao chép hội thoại Markdown sạch vào clipboard"
 #: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "Sao chép mã"
+
+msgid "Copy commit message"
+msgstr "Sao chép thông điệp commit"
 
 #: src/features/compare-panel.ts:298
 msgid "Copy comparison as Markdown"
@@ -1726,6 +1762,7 @@ msgstr "Thả tệp, thư mục hoặc hình ảnh để đính kèm"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Kế hoạch thả: {acceptedCount} đã đính kệp, {0} bị bỏ qua · {tokens} của {budget} token"
 
+#: src/features/log-tail-surface.ts:184
 msgid "dropped"
 msgstr "đã bỏ"
 
@@ -1941,6 +1978,10 @@ msgstr "Failed requests"
 msgid "Failed to write file"
 msgstr "Failed to write file"
 
+#: src/features/patch-pipeline-surface.ts:203
+msgid "Failure context attached"
+msgstr "Đã đính kèm ngữ cảnh thất bại"
+
 #: src/features/branch-panel.ts:300
 msgid "family"
 msgstr "family"
@@ -1988,6 +2029,8 @@ msgstr "file"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "File exists — review the diff, then overwrite:"
 
+#: src/features/checkpoint-timeline-surface.ts:178
+#: src/features/checkpoint-timeline-surface.ts:224
 msgid "files"
 msgstr "tệp"
 
@@ -2001,6 +2044,9 @@ msgstr "Files"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "Files ({0})"
+
+msgid "files changed"
+msgstr "tệp đã thay đổi"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2177,6 +2223,9 @@ msgstr "Hover any code block to write"
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
+
+msgid "Hunk reverted"
+msgstr "Đã hoàn tác hunk"
 
 #: src/features/ai-manager-panel.ts:291
 msgid "I agree"
@@ -2374,6 +2423,10 @@ msgstr "Nhảy đến gợi ý trước đó"
 msgid "Keep"
 msgstr "Giữ lại"
 
+#: src/features/patch-pipeline-surface.ts:144
+msgid "Keep changes"
+msgstr "Giữ thay đổi"
+
 #: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "Giữ lại tệp hiện tại"
@@ -2382,6 +2435,9 @@ msgstr "Giữ lại tệp hiện tại"
 #: src/features/cheat-sheet.ts:95
 msgid "Keyboard shortcuts"
 msgstr "Phím tắt"
+
+msgid "Keyboard: j/k move · a accept · r reject"
+msgstr "Bàn phím: j/k di chuyển · a chấp nhận · r từ chối"
 
 #: src/options.ts:61
 msgid "Language"
@@ -2413,6 +2469,7 @@ msgstr "Gợi ý cuối cùng"
 msgid "last verdict: {0}"
 msgstr "ết luận lần trước: {0}"
 
+#: src/features/checkpoint-timeline-surface.ts:252
 msgid "left in place"
 msgstr "giữ nguyên tại chỗ"
 
@@ -2451,6 +2508,7 @@ msgstr "dòng {0}:{1}"
 msgid "Line numbers"
 msgstr "Số dòng"
 
+#: src/features/log-tail-surface.ts:183
 msgid "lines"
 msgstr "dòng"
 
@@ -2507,6 +2565,7 @@ msgstr "Thư mục cục bộ đã kết nối"
 msgid "Local Folder Connected"
 msgstr "Thư mục Cục bộ đã Kết nối"
 
+#: src/features/log-tail-surface.ts:68
 msgid "Log tail"
 msgstr "Cuối nhật ký"
 
@@ -2952,12 +3011,17 @@ msgstr "tắt"
 msgid "Ok"
 msgstr "Ok"
 
+#: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
 msgstr "các dòng cũ quá giới hạn cửa sổ"
 
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "ật"
+
+#: src/features/patch-pipeline-surface.ts:141
+msgid "On failure"
+msgstr "Khi thất bại"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
@@ -3075,7 +3139,7 @@ msgid "Output attached to composer"
 msgstr "Đầu ra đã đính kèm vào composer"
 
 #: src/features/command-attach-surface.ts:85
-#: src/features/log-tail-surface.ts:215
+#: src/features/log-tail-surface.ts:211
 msgid "over budget"
 msgstr "vượt ngân sách"
 
@@ -3139,6 +3203,10 @@ msgstr "Đã sao chép vào clipboard — trình soạn thảo không chấp nh�
 #~ msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "Dán triệu chứng lỗi vào bộ soạn sandbox — bước hoàn tất khi bạn gọi nó."
 
+#: src/features/patch-pipeline-surface.ts:228
+msgid "Paste a patch first"
+msgstr "Dán bản vá trước"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Không thể dán — hãy sao chép lại từ nguồn"
@@ -3159,6 +3227,10 @@ msgstr "Đã khôi phục dán vào trình soạn thảo"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "Đã dán nội tuyến — đính kèm đã bị loại bỏ"
+
+#: src/features/patch-pipeline-surface.ts:106
+msgid "Paste the diff to apply"
+msgstr "Dán diff cần áp dụng"
 
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
@@ -3182,6 +3254,14 @@ msgstr "Các đoạn bản vá sẵn sàng để xem xét"
 msgid "Patch hunks ready for review"
 msgstr "Patch hunks ready for review"
 
+#: src/features/patch-pipeline-surface.ts:98
+msgid "Patch pipeline"
+msgstr "Quy trình vá"
+
+#: src/features/patch-pipeline-surface.ts:105
+msgid "Patch text"
+msgstr "Văn bản bản vá"
+
 #. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
@@ -3191,8 +3271,8 @@ msgstr "Đã vá {0}"
 msgid "Path copied"
 msgstr "Tạm dừng"
 
-#: src/features/log-tail-surface.ts:163
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:159
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 #: src/features/voice-dictation-panel.ts:362
 msgid "Pause"
@@ -3202,6 +3282,7 @@ msgstr "Tạm dừng giữa các khối (ms)"
 msgid "Pause between blocks (ms)"
 msgstr "Đã tạm dừng"
 
+#: src/features/log-tail-surface.ts:191
 msgid "paused"
 msgstr "tạm dừng"
 
@@ -3237,6 +3318,7 @@ msgstr "Phát hiện dữ liệu cá nhân — xóa hoặc xem xét trước khi
 msgid "Personal data detected — redact or review before sending."
 msgstr "Chọn thất bại — hãy thử lại."
 
+#: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "đã ẩn dữ liệu cá nhân"
 
@@ -3258,6 +3340,7 @@ msgstr "Ghi đè ghim"
 msgid "Pin override"
 msgstr "Đã ghim"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "pinned"
 msgstr "đã ghim"
 
@@ -3273,6 +3356,10 @@ msgstr "Đã ghim vào mục ưa thích."
 #: src/features/prompt-history-panel.ts:472
 msgid "Pinned to favorites."
 msgstr "Phát"
+
+#: src/features/patch-pipeline-surface.ts:123
+msgid "Pipeline preset"
+msgstr "Preset quy trình"
 
 #: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
@@ -3629,13 +3716,15 @@ msgstr "Tham chiếu \"{0}\" đã được thêm"
 msgid "Refresh"
 msgstr "Làm mới"
 
-#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
 msgstr "Từ chối"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "Từ chối & xóa"
+
+msgid "Rejected"
+msgstr "Đã từ chối"
 
 #. placeholder {0}: res.value.reason
 #. placeholder {1}: res.value.detail
@@ -3715,6 +3804,7 @@ msgstr "Khoảng quét sửa chữa (ms)"
 msgid "Repaired"
 msgstr "Đã sửa chữa"
 
+#: src/features/log-tail-surface.ts:127
 msgid "repeats"
 msgstr "lặp lại"
 
@@ -3779,6 +3869,8 @@ msgstr "Đặt lại chế độ xem"
 msgid "Respect ignore rules"
 msgstr "Tôn trọng quy tắc bỏ qua"
 
+#: src/features/checkpoint-timeline-surface.ts:181
+#: src/features/checkpoint-timeline-surface.ts:234
 msgid "Restore"
 msgstr "Khôi phục"
 
@@ -3799,7 +3891,7 @@ msgstr "Đã khôi phục lượt — dàn hoạt động được, nhưng khôn
 msgid "restored turn (no highlight)"
 msgstr "đã khôi phục lượt (không có điểm nhấn)"
 
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 msgid "Resume"
 msgstr "Tiếp tục"
@@ -3807,6 +3899,20 @@ msgstr "Tiếp tục"
 #: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "Thử lại"
+
+msgid "Revert failed"
+msgstr "Hoàn tác thất bại"
+
+msgid "Revert hunk"
+msgstr "Hoàn tác hunk"
+
+#: src/features/patch-pipeline-surface.ts:143
+msgid "Revert on failure"
+msgstr "Hoàn tác khi thất bại"
+
+#: src/features/patch-pipeline-surface.ts:238
+msgid "reverted"
+msgstr "đã hoàn tác"
 
 #: src/features/code-save.ts:736
 #: src/features/code-save.ts:857
@@ -3825,6 +3931,9 @@ msgstr "Xem xét"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Xem xét và áp dụng đoạn vá này từng phần"
 
+msgid "Review changes"
+msgstr "Xem xét thay đổi"
+
 #: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "Xem xét không thành công"
@@ -3841,6 +3950,9 @@ msgstr "Xem xét báo cáo, sau đó sao chép hoặc tải xuống — bạn t�
 #: src/features/clipper-panel.ts:271
 msgid "review the scan rules before sending."
 msgstr "xem xét các quy tắc quét trước khi gửi."
+
+msgid "Review unavailable"
+msgstr "Không xem xét được"
 
 #: src/adapters/site-access-surface.ts:125
 #: src/policy/policy-surface.ts:138
@@ -3907,6 +4019,7 @@ msgstr "oàn tác bị từ chối: {0}"
 msgid "Rolled back — {0}"
 msgstr "ã hoàn tác — {0}"
 
+#: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "đã xoay — đang đọc tệp mới"
 
@@ -3931,6 +4044,10 @@ msgstr "Chạy kiểm tra"
 msgid "Run command"
 msgstr "Run command"
 
+#: src/features/patch-pipeline-surface.ts:247
+msgid "Run pipeline"
+msgstr "Chạy quy trình"
+
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Chạy kiểm tra kết nối và lưu trữ — mọi vấn đề nó tìm thấy đều có cách khắc phục."
@@ -3942,6 +4059,10 @@ msgstr "Chạy kiểm tra kết nối và lưu trữ — mọi vấn đề nó t
 #: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
+
+#: src/features/patch-pipeline-surface.ts:233
+msgid "Running pipeline…"
+msgstr "Đang chạy quy trình…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4125,7 +4246,7 @@ msgid "Secrets"
 msgstr "Bí mật"
 
 #: src/features/command-attach-surface.ts:113
-#: src/features/log-tail-surface.ts:190
+#: src/features/log-tail-surface.ts:186
 msgid "secrets redacted"
 msgstr "bí mật đã che"
 
@@ -4421,6 +4542,15 @@ msgstr "Tốc độ nói"
 msgid "Speech synthesis is not available in this context."
 msgstr "Tổng hợp giọng nói không khả dụng trong ngữ cảnh này."
 
+msgid "Stage selected"
+msgstr "Stage phần chọn"
+
+msgid "Staged to index"
+msgstr "Đã stage vào chỉ mục"
+
+msgid "Staging failed"
+msgstr "Stage thất bại"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "Sao lưu trên GitHub"
@@ -4554,6 +4684,7 @@ msgstr "tên thẻ"
 msgid "Tag…"
 msgstr "Thẻ..."
 
+#: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "Đã đính kèm cuối nhật ký vào trình soạn"
 
@@ -4807,7 +4938,7 @@ msgid "Token calibration (%)"
 msgstr "Điều chỉnh token (%)"
 
 #: src/features/command-attach-surface.ts:84
-#: src/features/log-tail-surface.ts:214
+#: src/features/log-tail-surface.ts:210
 msgid "tokens"
 msgstr "token"
 
@@ -5031,6 +5162,14 @@ msgstr "Xác minh"
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "Xác minh chuỗi"
+
+#: src/features/patch-pipeline-surface.ts:136
+msgid "verify command names, comma separated"
+msgstr "tên lệnh xác minh, phân tách bằng dấu phẩy"
+
+#: src/features/patch-pipeline-surface.ts:135
+msgid "Verify commands"
+msgstr "Lệnh xác minh"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
