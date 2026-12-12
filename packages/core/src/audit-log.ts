@@ -92,6 +92,10 @@ export const AUDITED_METHODS = [
   // user's git index (partial staging) — both are audited with the path.
   'review.revertHunk',
   'review.stage',
+  // M84: the git workflow writes history (branch create, commit with the
+  // user's hooks) — both are audited with the branch/commit target.
+  'git.branch',
+  'git.commit',
 ] as const
 
 const ACTORS: ReadonlySet<string> = new Set(['extension', 'companion', 'cli'])
@@ -320,6 +324,16 @@ export function auditTargetForMethod(
     return journalId ? 'journal:' + journalId : null
   }
   if (method === 'git.diff' || method === 'git.context') return str(params.dir) || '.'
+  // M84: the workflow targets name the branch (creation) and the commit
+  // subject line (history write).
+  if (method === 'git.branch') {
+    const branch = str(params.name) || str(params.task)
+    return branch ? 'branch:' + branch.slice(0, 80) : null
+  }
+  if (method === 'git.commit') {
+    const subject = str(params.message).split('\n')[0]
+    return subject ? 'commit:' + subject.slice(0, 80) : null
+  }
   if (method === 'format.code') return 'format:' + (str(params.lang) || 'txt')
   if (method === 'commands.list') {
     const ws = str(params.ws)
