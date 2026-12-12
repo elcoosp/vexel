@@ -176,6 +176,13 @@ export interface ReadyEnvelope {
   type: 'ready'
   proto: ProtoVersion
   caps: string[]
+  /**
+   * M69: the host's minimum supported client minor within the negotiated
+   * major, advertised on `ready` so the extension can render the specific
+   * fix when its own minor is below the floor. Optional — a host without
+   * a floor omits it (v1.0 wire compatibility).
+   */
+  minExtension?: number
 }
 export interface RejectEnvelope {
   type: 'reject'
@@ -247,7 +254,16 @@ export type CompanionEnvelope =
  */
 const envelopeShapes: Array<Schema<CompanionEnvelope>> = [
   s.object({ type: s.literal('hello'), proto: protoSchema, caps: capsSchema }),
-  s.object({ type: s.literal('ready'), proto: protoSchema, caps: capsSchema }),
+  s.object({
+    type: s.literal('ready'),
+    proto: protoSchema,
+    caps: capsSchema,
+    // M69 (milestones/M69.md): the host MAY advertise the minimum supported
+    // client minor ("Handshake returns {protocol, capabilities,
+    // minExtension}"). Optional keeps v1.0/v1.1 hosts wire-compatible;
+    // a non-numeric value fails the ready shape (fail closed).
+    minExtension: s.optional(s.number()),
+  }),
   s.object({
     type: s.literal('reject'),
     reason: s.union(s.literal('version'), s.literal('capability')),
@@ -310,6 +326,12 @@ export interface CompanionTransport {
 export interface Negotiation {
   proto: ProtoVersion
   caps: Set<CompanionCapability>
+  /**
+   * M69: the host's minimum supported client minor, when the host
+   * advertised it on `ready` — the extension's input to the specific-fix
+   * message (core's describeVersionMismatch).
+   */
+  minExtension?: number
 }
 
 export type CompanionResult<T> =
@@ -538,6 +560,9 @@ export function createCompanionSession(
           negotiated = {
             proto: { major: localProto.major, minor: Math.min(localProto.minor, env.proto.minor) },
             caps,
+            // M69: carry the advertised floor so the extension can render
+            // the specific fix when it is below it (describeVersionMismatch).
+            ...(typeof env.minExtension === 'number' ? { minExtension: env.minExtension } : {}),
           }
           settle({ ok: true, value: negotiated })
           for (const entry of parked.splice(0)) sendRequest(entry)
