@@ -21,12 +21,12 @@ msgid "(detached — text from the index)"
 msgstr "(отсоединено — текст из индекса)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:327
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# элемент} few {# элемента} many {# элементов} other {# элемента}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:312
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# ссылка — {skillTitle}} few {# ссылки — {skillTitle}} many {# ссылок — {skillTitle}} other {# ссылки — {skillTitle}}}"
 
@@ -137,7 +137,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} из {1} ходов выбрано"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:287
+#: src/features/palette/view.ts:299
 msgid "{0} possible secrets"
 msgstr "{0} возможных секретов"
 
@@ -198,11 +198,11 @@ msgstr "{first} и ещё {extra}: превышен лимит размера ф
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} и ещё {extra}: неизвестный тип файла"
 
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:324
 msgid "{localCount} local"
 msgstr "{localCount} локальных"
 
-#: src/features/palette/view.ts:311
+#: src/features/palette/view.ts:323
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} локальных • {remoteCount} на skills.sh"
 
@@ -264,7 +264,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} токенов из {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:289
+#: src/features/palette/view.ts:301
 msgid "~{0} tok · {scan}"
 msgstr "~{0} ток · {scan}"
 
@@ -323,7 +323,7 @@ msgstr "Журнал активности"
 msgid "Add"
 msgstr "Добавить"
 
-#: src/features/code-save.ts:770
+#: src/features/code-save.ts:777
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Сначала добавьте расширение файла (например, .{suggestedExt})"
 
@@ -455,13 +455,13 @@ msgstr "Применить все файлы ответа как одну ато
 msgid "Apply import"
 msgstr "Применить импорт"
 
-#: src/features/code-save.ts:686
-#: src/features/code-save.ts:742
-#: src/features/code-save.ts:752
+#: src/features/code-save.ts:693
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:759
 msgid "Apply merged"
 msgstr "Применить объединённое"
 
-#: src/features/code-save.ts:466
+#: src/features/code-save.ts:467
 msgid "Apply patch"
 msgstr "Применить патч"
 
@@ -646,7 +646,7 @@ msgstr "Доступно на skills.sh"
 msgid "Back"
 msgstr "Назад"
 
-#: src/features/palette/view.ts:117
+#: src/features/palette/view.ts:129
 msgid "Back to skills"
 msgstr "К навыкам"
 
@@ -813,7 +813,7 @@ msgstr "Кэширован последний обмен ({0} реплик)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Кэширован последний обмен ({0} реплик) • Чтение"
 
-#: src/features/code-save.ts:274
+#: src/features/code-save.ts:275
 #: src/features/export-dialog.ts:274
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
@@ -945,7 +945,7 @@ msgstr "Очистить всё"
 msgid "Clear log"
 msgstr "Очистить журнал"
 
-#: src/features/palette/view.ts:136
+#: src/features/palette/view.ts:148
 msgid "Clear search"
 msgstr "Очистить поиск"
 
@@ -1369,7 +1369,7 @@ msgstr "Скопировано с неподтверждённым синтак�
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:85
+#: src/features/palette/view.ts:86
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:473
 #: src/popup.ts:252
@@ -1405,7 +1405,7 @@ msgstr "Копировать как Markdown"
 msgid "Copy BibTeX"
 msgstr "Копировать BibTeX"
 
-#: src/features/palette/view.ts:85
+#: src/features/palette/view.ts:86
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Скопировать чистый Markdown-поток в буфер обмена"
 
@@ -1623,6 +1623,10 @@ msgstr "Доктор"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Скачать"
+
+#: src/features/command-run-surface.ts:113
+msgid "Done"
+msgstr "Done"
 
 #: src/features/ai-manager-panel.ts:294
 msgid "Download"
@@ -1845,7 +1849,7 @@ msgstr "Экспорт в SVG"
 msgid "Export thread"
 msgstr "Экспорт ветки"
 
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:87
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Экспорт…"
@@ -1870,15 +1874,22 @@ msgid "Extract"
 msgstr "Извлечь"
 
 #: src/features/ai-manager-panel.ts:136
+#: src/features/command-run-surface.ts:107
+#: src/features/command-run-surface.ts:126
 msgid "failed"
 msgstr "не удалось"
+
+#: src/features/command-run-surface.ts:106
+#: src/features/command-run-surface.ts:125
+msgid "Failed"
+msgstr "Failed"
 
 #: src/devtools/panel.ts:450
 msgid "Failed requests"
 msgstr "Неудачные запросы"
 
-#: src/features/code-save.ts:623
-#: src/features/code-save.ts:812
+#: src/features/code-save.ts:630
+#: src/features/code-save.ts:819
 msgid "Failed to write file"
 msgstr "Не удалось записать файл"
 
@@ -1925,12 +1936,12 @@ msgstr "Загрузка..."
 msgid "file"
 msgstr "файл"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:565
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Файл существует — просмотрите diff, затем перезапишите:"
 
 #: src/features/palette/view-rows.ts:224
-#: src/features/palette/view.ts:81
+#: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
 msgstr "Файлы"
@@ -1952,7 +1963,7 @@ msgstr "Фильтр по результату"
 msgid "Filter by site"
 msgstr "Фильтр по сайту"
 
-#: src/features/palette/view.ts:197
+#: src/features/palette/view.ts:209
 msgid "Filter references..."
 msgstr "Фильтр ссылок..."
 
@@ -1961,11 +1972,11 @@ msgstr "Фильтр ссылок..."
 msgid "Filter rows"
 msgstr "Фильтр строк"
 
-#: src/features/palette/view.ts:200
+#: src/features/palette/view.ts:212
 msgid "Filter skills..."
 msgstr "Фильтр навыков..."
 
-#: src/features/palette/view.ts:199
+#: src/features/palette/view.ts:211
 msgid "Filter this folder or search files..."
 msgstr "Фильтр этой папки или поиск файлов..."
 
@@ -1976,6 +1987,10 @@ msgstr "Фильтр этой папки или поиск файлов..."
 #: src/features/tutorial-panel.ts:425
 #~ msgid "Finish tutorial"
 #~ msgstr "Завершить обучение"
+
+#: src/features/command-run-surface.ts:117
+msgid "finished"
+msgstr "finished"
 
 #: src/features/read-aloud-panel.ts:379
 msgid "Finished reading"
@@ -1998,7 +2013,7 @@ msgstr "Исправление применено"
 msgid "Fix undone"
 msgstr "Исправление отменено"
 
-#: src/features/code-save.ts:355
+#: src/features/code-save.ts:356
 msgid "Folder"
 msgstr "Папка"
 
@@ -2017,7 +2032,7 @@ msgstr "Папка не подключена — выберите одну из 
 msgid "Folder permission lost"
 msgstr "Доступ к папке потерян"
 
-#: src/features/code-save.ts:260
+#: src/features/code-save.ts:261
 msgid "folder/filename.ext"
 msgstr "папка/имя_файла.ext"
 
@@ -2238,7 +2253,7 @@ msgstr "Кеш мгновенного предпросмотра"
 msgid "Interactive tutorials"
 msgstr "Интерактивное обучение"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:102
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Интерактивный тур приветствия & настройка локальной папки"
 
@@ -2296,7 +2311,7 @@ msgstr "Перейти к предыдущему промпту"
 msgid "Keep"
 msgstr "Сохранить"
 
-#: src/features/code-save.ts:592
+#: src/features/code-save.ts:599
 msgid "Keep current file"
 msgstr "Сохранить текущий файл"
 
@@ -2383,6 +2398,10 @@ msgstr "Ссылка скопирована"
 msgid "Listening — speak now"
 msgstr "Слушаю — говорите"
 
+#: src/features/command-run-surface.ts:146
+msgid "Loading commands…"
+msgstr "Loading commands…"
+
 #: src/features/palette/view-rows.ts:353
 msgid "Loading files..."
 msgstr "Загрузка файлов..."
@@ -2448,23 +2467,23 @@ msgstr "Совпадения"
 msgid "Math tools"
 msgstr "Математические инструменты"
 
-#: src/features/code-save.ts:670
+#: src/features/code-save.ts:677
 msgid "Merge"
 msgstr "Объединить"
 
-#: src/features/code-save.ts:754
+#: src/features/code-save.ts:761
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Не удалось объединить — файл изменился на диске; откройте и проверьте"
 
-#: src/features/code-save.ts:687
+#: src/features/code-save.ts:694
 msgid "Merge preview ready"
 msgstr "Предпросмотр объединения готов"
 
-#: src/features/code-save.ts:711
+#: src/features/code-save.ts:718
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Объединено в {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:681
+#: src/features/code-save.ts:688
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Объединённая версия (ваши изменения на диске + этот блок):"
 
@@ -2515,11 +2534,11 @@ msgstr "Многофайловый ответ"
 msgid "Name the profile first"
 msgstr "Сначала назовите профиль"
 
-#: src/features/palette/view.ts:166
+#: src/features/palette/view.ts:178
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Навигация: стрелки | Вставка: Enter | Родительский: влево"
 
-#: src/features/palette/view.ts:165
+#: src/features/palette/view.ts:177
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Навигация: стрелки | Выбор: Пробел | Прикрепить: Enter | Пакет: Shift+Enter"
 
@@ -2539,11 +2558,11 @@ msgstr "Никогда для этого файла"
 msgid "New"
 msgstr "Новый"
 
-#: src/features/code-save.ts:435
+#: src/features/code-save.ts:436
 msgid "new folder"
 msgstr "новая папка"
 
-#: src/features/code-save.ts:437
+#: src/features/code-save.ts:438
 msgid "New folder on save"
 msgstr "Новая папка при сохранении"
 
@@ -2600,6 +2619,10 @@ msgstr "В этом потоке пока нет ссылок."
 #: src/features/prompt-rewrite-panel.ts:184
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "Проблемы с ясностью не найдены — переписывать нечего."
+
+#: src/features/command-run-surface.ts:171
+msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
+msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
 #: src/features/budget-panel.ts:440
 msgid "No composer found — nothing is attached."
@@ -2710,7 +2733,7 @@ msgstr "Сохранённых решений о возможностях нет
 msgid "No search matches to attach"
 msgstr "Нет совпадений для прикрепления"
 
-#: src/features/palette/view.ts:288
+#: src/features/palette/view.ts:300
 msgid "No secrets detected"
 msgstr "Секреты не обнаружены"
 
@@ -2971,10 +2994,10 @@ msgstr "Переопределение сохранено"
 msgid "Oversized"
 msgstr "Превышен размер"
 
-#: src/features/code-save.ts:355
-#: src/features/code-save.ts:587
-#: src/features/code-save.ts:610
-#: src/features/code-save.ts:622
+#: src/features/code-save.ts:356
+#: src/features/code-save.ts:594
+#: src/features/code-save.ts:617
+#: src/features/code-save.ts:629
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Перезаписать"
@@ -3062,7 +3085,7 @@ msgstr "RL канала исправлений"
 msgid "Patch hunks"
 msgstr "Фрагменты патча"
 
-#: src/features/code-save.ts:474
+#: src/features/code-save.ts:475
 msgid "Patch hunks ready for review"
 msgstr "Фрагменты патча готовы к проверке"
 
@@ -3441,7 +3464,7 @@ msgstr "Собрано из разделенных блоков (проверк�
 msgid "Recent files cache"
 msgstr "Кэш недавних файлов"
 
-#: src/features/code-save.ts:507
+#: src/features/code-save.ts:514
 msgid "Recent:"
 msgstr "Недавние:"
 
@@ -3673,8 +3696,8 @@ msgstr "Продолжить"
 msgid "Retry"
 msgstr "Повторить"
 
-#: src/features/code-save.ts:721
-#: src/features/code-save.ts:842
+#: src/features/code-save.ts:728
+#: src/features/code-save.ts:849
 msgid "Reverted {relPath}"
 msgstr "Отменены изменения в {relPath}"
 
@@ -3686,7 +3709,7 @@ msgstr "Проверить"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Проверьте diff с /review-pr"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:468
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Проверьте и примените этот патч по частям"
 
@@ -3776,9 +3799,22 @@ msgstr "ткачено — {0}"
 msgid "rows match"
 msgstr "строк совпадает"
 
+#: src/features/command-run-surface.ts:234
+#: src/features/palette/view.ts:92
+msgid "Run"
+msgstr "Run"
+
+#: src/features/palette/view.ts:92
+msgid "Run a workspace command (M76 command runner)"
+msgstr "Run a workspace command (M76 command runner)"
+
 #: src/options.ts:864
 msgid "Run checks"
 msgstr "Запустить проверку"
+
+#: src/features/command-run-surface.ts:65
+msgid "Run command"
+msgstr "Run command"
 
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
@@ -3787,6 +3823,10 @@ msgstr "Запустить проверку соединения и хранил
 #: src/features/tutorial-panel.ts:96
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "Запустите два настоящих встроенных навыка в композере песочницы и изучите раскладку клавиш."
+
+#: src/features/command-run-surface.ts:100
+msgid "Running"
+msgstr "Running"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -3806,13 +3846,13 @@ msgstr "то же самое"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Компоновщик песочницы — попробуйте здесь команду со слэшем"
 
-#: src/features/code-save.ts:270
-#: src/features/code-save.ts:790
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:271
+#: src/features/code-save.ts:797
+#: src/features/code-save.ts:814
 msgid "Save"
 msgstr "Сохранить"
 
-#: src/features/code-save.ts:150
+#: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Сохранить блок кода в локальный файл через Vexel Bridge"
 
@@ -3824,9 +3864,9 @@ msgstr "Сохранить код в файл"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:745
-#: src/features/code-save.ts:792
+#: src/features/code-save.ts:619
+#: src/features/code-save.ts:752
+#: src/features/code-save.ts:799
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Сохранение запрещено политикой рабочего пространства: {0}"
 
@@ -3843,7 +3883,7 @@ msgstr "Сохранить текущие настройки как именов
 msgid "Save this thread's code blocks"
 msgstr "Сохранить блоки кода из этого диалога"
 
-#: src/features/code-save.ts:156
+#: src/features/code-save.ts:157
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Сохранить в файл"
@@ -3852,24 +3892,24 @@ msgstr "Сохранить в файл"
 msgid "Saved"
 msgstr "Сохранено"
 
-#: src/features/code-save.ts:604
-#: src/features/code-save.ts:833
+#: src/features/code-save.ts:611
+#: src/features/code-save.ts:840
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Сохранён {relPath} ({remoteBytes} Б)"
 
-#: src/features/code-save.ts:543
+#: src/features/code-save.ts:550
 msgid "Saved ✓"
 msgstr "Сохранено ✓"
 
-#: src/features/code-save.ts:631
-#: src/features/code-save.ts:821
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:828
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Сохранён локально: {relPath} ({localBytes} Б)"
 
-#: src/features/code-save.ts:597
-#: src/features/code-save.ts:691
-#: src/features/code-save.ts:776
-#: src/features/code-save.ts:778
+#: src/features/code-save.ts:604
+#: src/features/code-save.ts:698
+#: src/features/code-save.ts:783
+#: src/features/code-save.ts:785
 msgid "Saving..."
 msgstr "Сохранение..."
 
@@ -3907,7 +3947,7 @@ msgstr "Прокрутить к последнему запросу"
 msgid "Scroll to your last prompt"
 msgstr "Прокрутить к вашему последнему запросу"
 
-#: src/features/palette/view.ts:129
+#: src/features/palette/view.ts:141
 msgid "Search a skill or file..."
 msgstr "Поиск навыка или файла..."
 
@@ -4137,8 +4177,8 @@ msgstr "Навык обновлён — карантин до повторног
 msgid "Skill write failed"
 msgstr "Ошибка записи навыка"
 
-#: src/features/palette/view.ts:78
-#: src/features/palette/view.ts:120
+#: src/features/palette/view.ts:79
+#: src/features/palette/view.ts:132
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Навыки"
@@ -4721,8 +4761,8 @@ msgstr "Распаковать"
 msgid "unavailable"
 msgstr "недоступно"
 
-#: src/features/code-save.ts:716
-#: src/features/code-save.ts:838
+#: src/features/code-save.ts:723
+#: src/features/code-save.ts:845
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Отменить"
@@ -4731,8 +4771,8 @@ msgstr "Отменить"
 msgid "Undo all"
 msgstr "Отменить всё"
 
-#: src/features/code-save.ts:725
-#: src/features/code-save.ts:846
+#: src/features/code-save.ts:732
+#: src/features/code-save.ts:853
 msgid "Undo failed"
 msgstr "Отмена не удалась"
 
@@ -4928,6 +4968,14 @@ msgstr "Что разрешено для каждого поддерживаем
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "Во время открытой палитры"
+
+#: src/features/command-run-surface.ts:49
+msgid "Workspace commands"
+msgstr "Workspace commands"
+
+#: src/features/command-run-surface.ts:184
+msgid "Workspace commands ready"
+msgstr "Workspace commands ready"
 
 #: src/features/code-toolbar/toolbar.ts:19
 msgid "Wrap lines"

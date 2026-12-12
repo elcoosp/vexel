@@ -32,13 +32,16 @@ export const POLICY_GRANTABLE_CAPS = ['fs.write', 'exec', 'git'] as const
 /**
  * The wire methods the companion grant-gates (the M74 enforcement table).
  * Every entry mirrors one "power" flow: fs.write plans a disk write,
- * format.code runs a local formatter process, skills.install/update/remove
- * modify installed skills (network + disk). The M74 "why now": "Execution
+ * format.code runs a local formatter process, commands.run executes a
+ * configured workspace command (M76 — "Closing the loop … AI-suggested
+ * shell is a prime attack vector"), skills.install/update/remove modify
+ * installed skills (network + disk). The M74 "why now": "Execution
  * and write power need consent that is understandable and revocable."
  */
 export const POLICY_ENFORCED_METHODS = [
   'fs.write',
   'format.code',
+  'commands.run',
   'skills.install',
   'skills.update',
   'skills.remove',
@@ -324,6 +327,18 @@ export function grantTargetForMethod(
     const lang = str(params.lang).trim() || 'txt'
     return { cap: 'exec', wsId: '*', target: 'format:' + lang, targetKind: 'command' }
   }
+  // M76: the run target is the exact configured command name, scoped to
+  // the workspace the run executes in (the prompt shows the name; the
+  // argv never rides the wire — it comes from the workspace config).
+  if (method === 'commands.run') {
+    const name = str(params.name).trim()
+    return {
+      cap: 'exec',
+      wsId: wsId ?? str(params.ws),
+      target: 'command:' + name,
+      targetKind: 'command',
+    }
+  }
   if (method === 'skills.install') {
     const repo = str(params.repo).trim()
     const name = str(params.name).trim() || repo.slice(repo.lastIndexOf('/') + 1)
@@ -385,10 +400,17 @@ export function planGrantPrompt(input: {
           'Writes are previewed and undoable, but they change files on disk.',
         ]
       : input.cap === 'exec'
-        ? [
-            'Vexel wants to run "' + input.target + '" — this executes a local process.',
-            'Formatters run with the permissions of the companion process.',
-          ]
+        ? input.target.startsWith('command:')
+          ? [
+              'Vexel wants to run the workspace command "' +
+                input.target.slice('command:'.length) +
+                '" — this executes a local process.',
+              'Commands come from the workspace .vexel/config.toml and run with the permissions of the companion process.',
+            ]
+          : [
+              'Vexel wants to run "' + input.target + '" — this executes a local process.',
+              'Formatters run with the permissions of the companion process.',
+            ]
         : [
             'Vexel wants to modify installed skills ("' + input.target + '").',
             'Installs fetch remote content and write it to the skills directory.',

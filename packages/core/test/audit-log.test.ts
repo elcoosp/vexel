@@ -161,6 +161,8 @@ describe('M75 — the audited-method table and targets', () => {
       'git.diff',
       'git.context',
       'format.code',
+      'commands.list',
+      'commands.run',
       'skills.install',
       'skills.update',
       'skills.remove',

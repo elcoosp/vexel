@@ -35,6 +35,8 @@ served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
 | GET | `/v1/fs/pack` | credentialed | — | v0.5.0 | Pack a workspace folder into a fenced context document via the core planner |
 | POST | `/v1/context/plan` | credentialed | 64 KB | v0.8.0 | Plan a token-budgeted context bundle for a workspace dir (M43 engine: ignores, ordering, truncation, reasons) |
 | POST | `/v1/repo/map` | credentialed | 16 KB | v0.8.0 | Render a token-budgeted repo map for a workspace dir (M44: tree-sitter outlines, reference-graph ranking, budgeted signatures) |
+| GET | `/v1/commands` | credentialed | — | v1.2.0 | List the workspace command definitions from .vexel/config.toml (M76: name, argv, cwd, env allowlist, timeout) |
+| POST | `/v1/commands/run` | credentialed | 4 KB | v1.2.0 | Run a configured command by name (M76: no shell, config argv only, env allowlist, tree-kill timeout, output caps) |
 | POST | `/v1/search/code` | credentialed | 16 KB | v1.1.0 | Search workspace code: text or symbol mode, glob filters, snippet windows with line ranges, deny + secret-scan respect (M72 engine) |
 | POST | `/v1/packs` | credentialed | 2 MB | v0.8.0 | Save or update a named context pack (M45: validated v1 schema, workspace-local .vexel/packs storage) |
 | GET | `/v1/packs` | credentialed | — | v0.8.0 | List the workspace context packs (M45) with selection counts and attach state |

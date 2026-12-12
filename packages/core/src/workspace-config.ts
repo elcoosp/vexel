@@ -13,6 +13,20 @@
  *   `commands_allow` — command prefixes the M76 runner may execute
  *   `formatter`      — the workspace's default formatter id (M57 service)
  *
+ * M76 (milestones/M76.md) adds the command definition family — "Commands
+ * defined only in trusted `.vexel/config.toml` (name, argv array, cwd, env
+ * allowlist, timeout)". Flat keys stay (sections are still rejected); one
+ * command is a `command_<name>` key group:
+ *
+ *   `command_test             = ["pnpm", "vitest", "run"]`  (argv, required)
+ *   `command_test_cwd         = "packages/core"`            (safe relative)
+ *   `command_test_env         = ["CI", "PATH"]`             (env allowlist)
+ *   `command_test_timeout_ms  = 120000`                     (clamped at plan)
+ *
+ * The `_cwd` / `_env` / `_timeout_ms` suffixes are reserved: a command
+ * named `test_cwd` is rejected as ambiguous instead of silently meaning
+ * one or the other.
+ *
  * Same discipline as the M16 parser (core/workspace.ts): flat keys only,
  * comments (`#`), booleans, non-negative integers and single-line arrays of
  * double-quoted strings. Sections, unknown keys, duplicate keys and
@@ -22,7 +36,22 @@
  * Pure string logic only: no `node:` imports, no DOM.
  */
 
+import { SANDBOX_PROFILES } from './sandbox-policy.ts'
 import type { WorkspacePolicy } from './workspace.ts'
+
+/** One M76 command definition (the argv is the config bytes, nothing else). */
+export interface CommandDef {
+  /** The exact argv to exec; argv[0] must be covered by `commands_allow`. */
+  argv: string[]
+  /** Safe relative directory inside the workspace (optional). */
+  cwd?: string
+  /** Env keys inherited from the companion process (optional; default none). */
+  env?: string[]
+  /** Wall-clock budget in ms (optional; clamped by COMMAND_RUN_LIMITS). */
+  timeoutMs?: number
+  /** M77 sandbox profile (optional; default 'off' = the M76 behavior). */
+  sandbox?: string
+}
 
 /** The M70 config surface (the M16 policy fields plus the two new keys). */
 export interface WorkspaceConfig {
@@ -36,9 +65,38 @@ export interface WorkspaceConfig {
   commandsAllow?: string[]
   /** The workspace's default formatter id (resolved by the M57 service). */
   formatter?: string
+  /** The M76 named command definitions, keyed by exact name. */
+  commands?: Record<string, CommandDef>
 }
 
 type ConfigKey = 'readonly' | 'max_file_size' | 'deny_globs' | 'commands_allow' | 'formatter'
+
+/** The M76 command name grammar (fail-closed: a typo is an error, not a command). */
+export const COMMAND_NAME_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/
+
+/** The reserved per-command field suffixes (`command_<name>_<suffix>`). */
+const COMMAND_FIELD_SUFFIXES = ['cwd', 'env', 'timeout_ms', 'sandbox'] as const
+
+type CommandField = (typeof COMMAND_FIELD_SUFFIXES)[number]
+
+/**
+ * Split a `command_*` key into its name and optional field suffix. The
+ * suffixes are reserved — a name that itself ends in one is ambiguous and
+ * rejected, so `command_test_cwd` can only ever mean the cwd of `test`.
+ */
+function splitCommandKey(raw: string): { name: string; field: CommandField | null } | null {
+  if (!raw.startsWith('command_')) return null
+  const rest = raw.slice('command_'.length)
+  for (const suffix of COMMAND_FIELD_SUFFIXES) {
+    if (rest.endsWith('_' + suffix)) {
+      const name = rest.slice(0, -(suffix.length + 1))
+      if (!COMMAND_NAME_PATTERN.test(name)) return null
+      return { name, field: suffix }
+    }
+  }
+  if (!COMMAND_NAME_PATTERN.test(rest)) return null
+  return { name: rest, field: null }
+}
 
 /** Recognized bare keys; anything else must fail closed (no silent drift). */
 function recognizedKey(raw: string): ConfigKey | null {
@@ -144,6 +202,13 @@ export function parseConfigToml(src: string): WorkspaceConfig {
     const valueRaw = line.slice(eq + 1).trim()
     const key = recognizedKey(keyRaw)
     if (!key) {
+      // M76: the command definition family rides before the unknown-key
+      // refusal — a recognized `command_*` key never falls through.
+      const command = splitCommandKey(keyRaw)
+      if (command) {
+        parseCommandEntry(cfg, seen, keyRaw, command, valueRaw, lineNo)
+        continue
+      }
       throw new Error('config.toml:' + lineNo + ': unknown key "' + keyRaw + '"')
     }
     if (seen.has(key)) {
@@ -186,12 +251,123 @@ export function parseConfigToml(src: string): WorkspaceConfig {
   return cfg
 }
 
+/** M76 argv shape caps (a config file cannot ask for unbounded argv). */
+const COMMAND_ARGV_MAX = 32
+const COMMAND_ARG_MAX = 4096
+const COMMAND_ENV_MAX = 32
+
+/**
+ * Parse one `command_*` entry into `cfg.commands`. Fail-closed shapes:
+ * the argv is a non-empty single-line array of short strings, the cwd a
+ * safe relative path, the env a string array, the timeout a positive
+ * integer. Duplicate keys (raw) are refused by the caller's `seen` set.
+ */
+function parseCommandEntry(
+  cfg: WorkspaceConfig,
+  seen: Set<string>,
+  keyRaw: string,
+  command: { name: string; field: CommandField | null },
+  valueRaw: string,
+  lineNo: number
+): void {
+  if (seen.has(keyRaw)) {
+    throw new Error('config.toml:' + lineNo + ': duplicate key "' + keyRaw + '"')
+  }
+  seen.add(keyRaw)
+  const { name, field } = command
+  const def: CommandDef = cfg.commands?.[name] ?? { argv: [] }
+  if (field === null) {
+    const argv = parseStringArray(valueRaw, keyRaw, lineNo)
+    if (argv.length === 0 || argv.length > COMMAND_ARGV_MAX) {
+      throw new Error(
+        'config.toml:' +
+          lineNo +
+          ': ' +
+          keyRaw +
+          ' must list 1..' +
+          COMMAND_ARGV_MAX +
+          ' argv entries'
+      )
+    }
+    for (const part of argv) {
+      if (part === '' || part.length > COMMAND_ARG_MAX) {
+        throw new Error(
+          'config.toml:' +
+            lineNo +
+            ': ' +
+            keyRaw +
+            ' argv entries must be non-empty (≤ ' +
+            COMMAND_ARG_MAX +
+            ' chars)'
+        )
+      }
+    }
+    def.argv = argv
+  } else if (field === 'cwd') {
+    if (!valueRaw.startsWith('"') || !valueRaw.endsWith('"')) {
+      throw new Error(
+        'config.toml:' + lineNo + ': ' + keyRaw + ' must be a double-quoted relative path'
+      )
+    }
+    const cwd = parseTomlString(valueRaw)
+    if (!isSafeRelCwd(cwd)) {
+      throw new Error(
+        'config.toml:' +
+          lineNo +
+          ': ' +
+          keyRaw +
+          ' must be a safe relative path inside the workspace'
+      )
+    }
+    def.cwd = cwd
+  } else if (field === 'sandbox') {
+    if (!valueRaw.startsWith('"') || !valueRaw.endsWith('"')) {
+      throw new Error(
+        'config.toml:' + lineNo + ': ' + keyRaw + ' must be a double-quoted profile name'
+      )
+    }
+    const profile = parseTomlString(valueRaw)
+    if (!(SANDBOX_PROFILES as readonly string[]).includes(profile)) {
+      throw new Error(
+        'config.toml:' + lineNo + ': ' + keyRaw + ' must be one of ' + SANDBOX_PROFILES.join(', ')
+      )
+    }
+    def.sandbox = profile
+  } else if (field === 'env') {
+    const env = parseStringArray(valueRaw, keyRaw, lineNo)
+    if (env.length > COMMAND_ENV_MAX) {
+      throw new Error(
+        'config.toml:' + lineNo + ': ' + keyRaw + ' allows at most ' + COMMAND_ENV_MAX + ' env keys'
+      )
+    }
+    def.env = env
+  } else {
+    const ms = Number(valueRaw)
+    if (!/^\d+$/.test(valueRaw) || !Number.isSafeInteger(ms) || ms <= 0) {
+      throw new Error('config.toml:' + lineNo + ': ' + keyRaw + ' must be a positive integer (ms)')
+    }
+    def.timeoutMs = ms
+  }
+  const commands = cfg.commands ?? {}
+  commands[name] = def
+  cfg.commands = commands
+}
+
+/** A cwd is safe when it is relative, non-escaping and has clean segments. */
+function isSafeRelCwd(cwd: string): boolean {
+  if (cwd === '' || cwd === '.') return true
+  if (cwd.startsWith('/') || cwd.includes('\\')) return false
+  return cwd.split('/').every((p) => p !== '' && p !== '.' && p !== '..')
+}
+
 /**
  * Merge config layers (defaults ← M16 policy.toml ← M70 config.toml ←
  * caller overrides). Precedence: deny globs and command allowlists UNION
  * (a deny/allow is additive), `maxFileBytes` takes the minimum, `readonly`
- * is sticky — `readonly = true` can never be un-set by a later layer, and
- * the formatter is last-wins.
+ * is sticky — `readonly = true` can never be un-set by a later layer, the
+ * formatter is last-wins, and M76 command definitions merge per name with
+ * the later layer's definition replacing an earlier one wholesale (a layer
+ * never splices another layer's argv — a definition is the config bytes).
  */
 export function mergeWorkspaceConfig(
   ...layers: readonly (WorkspaceConfig | undefined)[]
@@ -199,6 +375,7 @@ export function mergeWorkspaceConfig(
   const merged: WorkspaceConfig = {}
   const globs: string[] = []
   const commands: string[] = []
+  const commandDefs: Record<string, CommandDef> = {}
   for (const layer of layers) {
     if (!layer) continue
     if (layer.readonly) merged.readonly = true
@@ -211,9 +388,13 @@ export function mergeWorkspaceConfig(
     for (const glob of layer.denyGlobs ?? []) globs.push(glob)
     for (const command of layer.commandsAllow ?? []) commands.push(command)
     if (typeof layer.formatter === 'string') merged.formatter = layer.formatter
+    for (const [name, def] of Object.entries(layer.commands ?? {})) {
+      commandDefs[name] = def
+    }
   }
   if (globs.length > 0) merged.denyGlobs = globs
   if (commands.length > 0) merged.commandsAllow = commands
+  if (Object.keys(commandDefs).length > 0) merged.commands = commandDefs
   return merged
 }
 

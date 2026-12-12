@@ -450,6 +450,61 @@ export const CATALOG = {
     timeoutMs: 8000,
     idempotent: true,
   },
+  'commands.list': {
+    // M76 (milestones/M76.md): "Commands defined only in trusted
+    // `.vexel/config.toml` (name, argv array, cwd, env allowlist, timeout)."
+    // The registry read — the runner UI lists the definitions with their
+    // allowlist flag; running is the separate gated call below.
+    type: 'LIST_COMMANDS',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+    }),
+    response: s.object({
+      ws: s.optional(s.string()),
+      commands: s.array(
+        s.object({
+          name: s.string().max(64),
+          argv: s.array(s.string().max(4096)),
+          cwd: s.optional(s.string().max(1024)),
+          envKeys: s.array(s.string().max(120)),
+          timeoutMs: s.number(),
+          allowlisted: s.boolean(),
+        })
+      ),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 256 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'commands.run': {
+    // M76: "Run by name; no shell interpolation; arguments from AI text
+    // never concatenated." The wire carries the NAME only — the argv comes
+    // from the workspace config on the daemon side; the result carries the
+    // bounded output streams, the exit status and the duration.
+    type: 'RUN_COMMAND',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      name: s.string().min(1).max(64),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      name: s.optional(s.string()),
+      ws: s.optional(s.string()),
+      status: s.optional(s.string()),
+      exitCode: s.optional(s.number()),
+      signal: s.optional(s.string()),
+      stdout: s.optional(s.string()),
+      stderr: s.optional(s.string()),
+      truncated: s.optional(s.boolean()),
+      durationMs: s.optional(s.number()),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 3 * 1024 * 1024,
+    timeoutMs: 620_000,
+    idempotent: false,
+  },
   'fs.write': {
     type: 'WRITE_FILE',
     // The workspace selector rides the BRIDGE wire (`ws` body field, M16);

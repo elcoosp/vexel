@@ -70,6 +70,8 @@ export const AUDITED_METHODS = [
   'git.diff',
   'git.context',
   'format.code',
+  'commands.list',
+  'commands.run',
   'skills.install',
   'skills.update',
   'skills.remove',
@@ -306,6 +308,14 @@ export function auditTargetForMethod(
   }
   if (method === 'git.diff' || method === 'git.context') return str(params.dir) || '.'
   if (method === 'format.code') return 'format:' + (str(params.lang) || 'txt')
+  if (method === 'commands.list') {
+    const ws = str(params.ws)
+    return ws ? 'commands:' + ws : 'commands'
+  }
+  if (method === 'commands.run') {
+    const name = str(params.name)
+    return name ? 'command:' + name : null
+  }
   if (method === 'skills.install') {
     const repo = str(params.repo)
     return 'skills:' + (str(params.name) || repo.slice(repo.lastIndexOf('/') + 1))

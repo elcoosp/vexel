@@ -21,12 +21,12 @@ msgid "(detached — text from the index)"
 msgstr "（分離 — インデックスのテキスト）"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:327
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 件}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:312
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, other {# 参照 — {skillTitle}}}"
 
@@ -137,7 +137,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{1} 件中 {0} 件のターンを選択中"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:287
+#: src/features/palette/view.ts:299
 msgid "{0} possible secrets"
 msgstr "機密情報の可能性 {0} 件"
 
@@ -201,11 +201,11 @@ msgstr "{first} と {extra} 件: 不明なファイル形式"
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} インストール"
 
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:324
 msgid "{localCount} local"
 msgstr "ローカル {localCount} 件"
 
-#: src/features/palette/view.ts:311
+#: src/features/palette/view.ts:323
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "ローカル {localCount} 件 • skills.sh {remoteCount} 件"
 
@@ -279,7 +279,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "≈ {0} / {1} トークン ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:289
+#: src/features/palette/view.ts:301
 msgid "~{0} tok · {scan}"
 msgstr "約{0} トークン · {scan}"
 
@@ -356,7 +356,7 @@ msgstr "アクティビティ ログ"
 msgid "Add"
 msgstr "追加"
 
-#: src/features/code-save.ts:770
+#: src/features/code-save.ts:777
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "先にファイル拡張子を追加してください（例: .{suggestedExt}）"
 
@@ -488,13 +488,13 @@ msgstr "この回答のすべてのファイルを 1 つのアトミックなバ
 msgid "Apply import"
 msgstr "インポートを適用"
 
-#: src/features/code-save.ts:686
-#: src/features/code-save.ts:742
-#: src/features/code-save.ts:752
+#: src/features/code-save.ts:693
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:759
 msgid "Apply merged"
 msgstr "マージを適用"
 
-#: src/features/code-save.ts:466
+#: src/features/code-save.ts:467
 msgid "Apply patch"
 msgstr "パッチを適用"
 
@@ -682,7 +682,7 @@ msgstr "skills.sh で利用可能"
 msgid "Back"
 msgstr "戻る"
 
-#: src/features/palette/view.ts:117
+#: src/features/palette/view.ts:129
 msgid "Back to skills"
 msgstr "スキルに戻る"
 
@@ -849,7 +849,7 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読書中"
 
-#: src/features/code-save.ts:274
+#: src/features/code-save.ts:275
 #: src/features/export-dialog.ts:274
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
@@ -981,7 +981,7 @@ msgstr "すべて消去"
 msgid "Clear log"
 msgstr "ログを消去"
 
-#: src/features/palette/view.ts:136
+#: src/features/palette/view.ts:148
 msgid "Clear search"
 msgstr "検索をクリア"
 
@@ -1417,7 +1417,7 @@ msgstr "未検証の構文のままコピーしました（{errLine}行目）"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:85
+#: src/features/palette/view.ts:86
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:473
 #: src/popup.ts:252
@@ -1453,7 +1453,7 @@ msgstr "Markdown としてコピー"
 msgid "Copy BibTeX"
 msgstr "BibTeX をコピー"
 
-#: src/features/palette/view.ts:85
+#: src/features/palette/view.ts:86
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "整形済み Markdown スレッドをコピー"
 
@@ -1671,6 +1671,10 @@ msgstr "閉じる"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
+
+#: src/features/command-run-surface.ts:113
+msgid "Done"
+msgstr "Done"
 
 #: src/features/ai-manager-panel.ts:294
 msgid "Download"
@@ -1905,7 +1909,7 @@ msgstr "SVG をエクスポート"
 msgid "Export thread"
 msgstr "スレッドをエクスポート"
 
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:87
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "エクスポート…"
@@ -1933,15 +1937,22 @@ msgid "Extract"
 msgstr "抽出"
 
 #: src/features/ai-manager-panel.ts:136
+#: src/features/command-run-surface.ts:107
+#: src/features/command-run-surface.ts:126
 msgid "failed"
 msgstr "失敗"
+
+#: src/features/command-run-surface.ts:106
+#: src/features/command-run-surface.ts:125
+msgid "Failed"
+msgstr "Failed"
 
 #: src/devtools/panel.ts:450
 msgid "Failed requests"
 msgstr "失敗したリクエスト"
 
-#: src/features/code-save.ts:623
-#: src/features/code-save.ts:812
+#: src/features/code-save.ts:630
+#: src/features/code-save.ts:819
 msgid "Failed to write file"
 msgstr "ファイルの書き込みに失敗しました"
 
@@ -1994,12 +2005,12 @@ msgstr "取得中…"
 msgid "file"
 msgstr "ファイル"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:565
 msgid "File exists — review the diff, then overwrite:"
 msgstr "ファイルが存在します — 差分を確認してから上書きしてください："
 
 #: src/features/palette/view-rows.ts:224
-#: src/features/palette/view.ts:81
+#: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
 msgstr "ファイル"
@@ -2021,7 +2032,7 @@ msgstr "結果で絞り込む"
 msgid "Filter by site"
 msgstr "サイトで絞り込む"
 
-#: src/features/palette/view.ts:197
+#: src/features/palette/view.ts:209
 msgid "Filter references..."
 msgstr "参照を絞り込み…"
 
@@ -2030,11 +2041,11 @@ msgstr "参照を絞り込み…"
 msgid "Filter rows"
 msgstr "行を絞り込み"
 
-#: src/features/palette/view.ts:200
+#: src/features/palette/view.ts:212
 msgid "Filter skills..."
 msgstr "スキルを絞り込み..."
 
-#: src/features/palette/view.ts:199
+#: src/features/palette/view.ts:211
 msgid "Filter this folder or search files..."
 msgstr "フォルダ内を絞り込み、またはファイルを検索..."
 
@@ -2045,6 +2056,10 @@ msgstr "フォルダ内を絞り込み、またはファイルを検索..."
 #: src/features/tutorial-panel.ts:425
 #~ msgid "Finish tutorial"
 #~ msgstr "チュートリアルを終了"
+
+#: src/features/command-run-surface.ts:117
+msgid "finished"
+msgstr "finished"
 
 #: src/features/read-aloud-panel.ts:379
 msgid "Finished reading"
@@ -2067,7 +2082,7 @@ msgstr "修正を適用しました"
 msgid "Fix undone"
 msgstr "修正を元に戻しました"
 
-#: src/features/code-save.ts:355
+#: src/features/code-save.ts:356
 msgid "Folder"
 msgstr "フォルダ"
 
@@ -2086,7 +2101,7 @@ msgstr "フォルダ未接続 — ポップアップまたはパレットから�
 msgid "Folder permission lost"
 msgstr "フォルダの権限が失われました"
 
-#: src/features/code-save.ts:260
+#: src/features/code-save.ts:261
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -2316,7 +2331,7 @@ msgstr "インスタントプレビューのキャッシュ"
 msgid "Interactive tutorials"
 msgstr "インタラクティブチュートリアル"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:102
 msgid "Interactive welcome tour & local folder setup"
 msgstr "インタラクティブガイドとローカルフォルダ設定"
 
@@ -2377,7 +2392,7 @@ msgstr "前のプロンプトへ移動"
 msgid "Keep"
 msgstr "保持"
 
-#: src/features/code-save.ts:592
+#: src/features/code-save.ts:599
 msgid "Keep current file"
 msgstr "現在のファイルを保持"
 
@@ -2464,6 +2479,10 @@ msgstr "リンクをコピーしました。"
 msgid "Listening — speak now"
 msgstr "聴き取り中 — 今お話しください"
 
+#: src/features/command-run-surface.ts:146
+msgid "Loading commands…"
+msgstr "Loading commands…"
+
 #: src/features/palette/view-rows.ts:353
 msgid "Loading files..."
 msgstr "ファイルを読み込み中..."
@@ -2535,23 +2554,23 @@ msgstr "一致"
 msgid "Math tools"
 msgstr "数式ツール"
 
-#: src/features/code-save.ts:670
+#: src/features/code-save.ts:677
 msgid "Merge"
 msgstr "マージ"
 
-#: src/features/code-save.ts:754
+#: src/features/code-save.ts:761
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "マージに失敗しました — ディスク上のファイルが変更されています。開き直して確認してください"
 
-#: src/features/code-save.ts:687
+#: src/features/code-save.ts:694
 msgid "Merge preview ready"
 msgstr "マージプレビューの準備ができました"
 
-#: src/features/code-save.ts:711
+#: src/features/code-save.ts:718
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath} にマージしました ({mergedBytes} B)"
 
-#: src/features/code-save.ts:681
+#: src/features/code-save.ts:688
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "マージ版（ディスク上の編集 + このブロック）:"
 
@@ -2602,11 +2621,11 @@ msgstr "複数ファイルの回答"
 msgid "Name the profile first"
 msgstr "先にプロファイル名を入力してください"
 
-#: src/features/palette/view.ts:166
+#: src/features/palette/view.ts:178
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "移動: 矢印キー | 挿入: Enter | 上位フォルダ: 左矢印"
 
-#: src/features/palette/view.ts:165
+#: src/features/palette/view.ts:177
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "移動: 矢印 | 選択: Space | 添付: Enter | パック: Shift+Enter"
 
@@ -2626,11 +2645,11 @@ msgstr "このファイルでは今後しない"
 msgid "New"
 msgstr "新規"
 
-#: src/features/code-save.ts:435
+#: src/features/code-save.ts:436
 msgid "new folder"
 msgstr "新規フォルダ"
 
-#: src/features/code-save.ts:437
+#: src/features/code-save.ts:438
 msgid "New folder on save"
 msgstr "保存時に新規フォルダ作成"
 
@@ -2687,6 +2706,10 @@ msgstr "このスレッドにはまだ引用がありません。"
 #: src/features/prompt-rewrite-panel.ts:184
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "明確さの問題は見つかりませんでした。リライトの必要はありません。"
+
+#: src/features/command-run-surface.ts:171
+msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
+msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
 #: src/features/budget-panel.ts:440
 msgid "No composer found — nothing is attached."
@@ -2797,7 +2820,7 @@ msgstr "記憶された機能の許可はありません。"
 msgid "No search matches to attach"
 msgstr "添付できる検索結果はありません"
 
-#: src/features/palette/view.ts:288
+#: src/features/palette/view.ts:300
 msgid "No secrets detected"
 msgstr "機密情報は検出されませんでした"
 
@@ -3061,10 +3084,10 @@ msgstr "オーバーライドを保存しました"
 msgid "Oversized"
 msgstr "サイズ超過"
 
-#: src/features/code-save.ts:355
-#: src/features/code-save.ts:587
-#: src/features/code-save.ts:610
-#: src/features/code-save.ts:622
+#: src/features/code-save.ts:356
+#: src/features/code-save.ts:594
+#: src/features/code-save.ts:617
+#: src/features/code-save.ts:629
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "上書き"
@@ -3158,7 +3181,7 @@ msgstr "ッチフィードのURL"
 msgid "Patch hunks"
 msgstr "パッチの hunk"
 
-#: src/features/code-save.ts:474
+#: src/features/code-save.ts:475
 msgid "Patch hunks ready for review"
 msgstr "パッチの hunk を確認できます"
 
@@ -3540,7 +3563,7 @@ msgstr "分割ブロックから再結合済み（ネイティブ構文チェッ
 msgid "Recent files cache"
 msgstr "最近のファイルのキャッシュ"
 
-#: src/features/code-save.ts:507
+#: src/features/code-save.ts:514
 msgid "Recent:"
 msgstr "最近:"
 
@@ -3778,8 +3801,8 @@ msgstr "再開"
 msgid "Retry"
 msgstr "再試行"
 
-#: src/features/code-save.ts:721
-#: src/features/code-save.ts:842
+#: src/features/code-save.ts:728
+#: src/features/code-save.ts:849
 msgid "Reverted {relPath}"
 msgstr "{relPath} を元に戻しました"
 
@@ -3791,7 +3814,7 @@ msgstr "確認"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "/review-pr で diff をレビュー"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:468
 msgid "Review and apply this patch hunk by hunk"
 msgstr "このパッチを hunk 単位で確認して適用する"
 
@@ -3881,9 +3904,22 @@ msgstr "ールバックしました — {0}"
 msgid "rows match"
 msgstr "行が一致"
 
+#: src/features/command-run-surface.ts:234
+#: src/features/palette/view.ts:92
+msgid "Run"
+msgstr "Run"
+
+#: src/features/palette/view.ts:92
+msgid "Run a workspace command (M76 command runner)"
+msgstr "Run a workspace command (M76 command runner)"
+
 #: src/options.ts:864
 msgid "Run checks"
 msgstr "チェックを実行"
+
+#: src/features/command-run-surface.ts:65
+msgid "Run command"
+msgstr "Run command"
 
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
@@ -3892,6 +3928,10 @@ msgstr "接続とストレージのチェックを実行 — 見つかった問�
 #: src/features/tutorial-panel.ts:96
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "サンドボックスコンポーザーで実在の組み込みスキルを2つ実行し、キーボードマップを覚えましょう。"
+
+#: src/features/command-run-surface.ts:100
+msgid "Running"
+msgstr "Running"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -3911,13 +3951,13 @@ msgstr "同一"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "サンドボックス コンポーザ — スラッシュスキルを試す"
 
-#: src/features/code-save.ts:270
-#: src/features/code-save.ts:790
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:271
+#: src/features/code-save.ts:797
+#: src/features/code-save.ts:814
 msgid "Save"
 msgstr "保存"
 
-#: src/features/code-save.ts:150
+#: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge 経由でコードブロックをローカルに保存"
 
@@ -3929,9 +3969,9 @@ msgstr "コードをファイルに保存"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:745
-#: src/features/code-save.ts:792
+#: src/features/code-save.ts:619
+#: src/features/code-save.ts:752
+#: src/features/code-save.ts:799
 msgid "Save denied by the workspace policy: {0}"
 msgstr "ワークスペースのポリシーにより保存が拒否されました: {0}"
 
@@ -3948,7 +3988,7 @@ msgstr "現在の設定に名前を付けて保存し、プロファイルを切
 msgid "Save this thread's code blocks"
 msgstr "このスレッドのコードブロックを保存"
 
-#: src/features/code-save.ts:156
+#: src/features/code-save.ts:157
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "ファイルに保存"
@@ -3960,27 +4000,27 @@ msgstr "保存しました"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:604
-#: src/features/code-save.ts:833
+#: src/features/code-save.ts:611
+#: src/features/code-save.ts:840
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} を保存しました（{remoteBytes} B）"
 
-#: src/features/code-save.ts:543
+#: src/features/code-save.ts:550
 msgid "Saved ✓"
 msgstr "保存完了 ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:631
-#: src/features/code-save.ts:821
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:828
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "ローカルに保存しました: {relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:597
-#: src/features/code-save.ts:691
-#: src/features/code-save.ts:776
-#: src/features/code-save.ts:778
+#: src/features/code-save.ts:604
+#: src/features/code-save.ts:698
+#: src/features/code-save.ts:783
+#: src/features/code-save.ts:785
 msgid "Saving..."
 msgstr "保存中..."
 
@@ -4018,7 +4058,7 @@ msgstr "最後のプロンプトへスクロール"
 msgid "Scroll to your last prompt"
 msgstr "直近のプロンプトへスクロール"
 
-#: src/features/palette/view.ts:129
+#: src/features/palette/view.ts:141
 msgid "Search a skill or file..."
 msgstr "スキルまたはファイルを検索..."
 
@@ -4257,8 +4297,8 @@ msgstr "スキルを更新しました — 再レビューまで隔離されま�
 msgid "Skill write failed"
 msgstr "スキルの書き込みに失敗しました"
 
-#: src/features/palette/view.ts:78
-#: src/features/palette/view.ts:120
+#: src/features/palette/view.ts:79
+#: src/features/palette/view.ts:132
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "スキル"
@@ -4850,8 +4890,8 @@ msgstr "アーカイブ解除"
 msgid "unavailable"
 msgstr "利用不可"
 
-#: src/features/code-save.ts:716
-#: src/features/code-save.ts:838
+#: src/features/code-save.ts:723
+#: src/features/code-save.ts:845
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "元に戻す"
@@ -4860,8 +4900,8 @@ msgstr "元に戻す"
 msgid "Undo all"
 msgstr "すべて元に戻す"
 
-#: src/features/code-save.ts:725
-#: src/features/code-save.ts:846
+#: src/features/code-save.ts:732
+#: src/features/code-save.ts:853
 msgid "Undo failed"
 msgstr "元に戻せませんでした"
 
@@ -5060,6 +5100,14 @@ msgstr "対応している各サイトで有効になる機能 — 登録済み�
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "パレットを開いている間"
+
+#: src/features/command-run-surface.ts:49
+msgid "Workspace commands"
+msgstr "Workspace commands"
+
+#: src/features/command-run-surface.ts:184
+msgid "Workspace commands ready"
+msgstr "Workspace commands ready"
 
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "ワークスペース: {bridgeRoot}"

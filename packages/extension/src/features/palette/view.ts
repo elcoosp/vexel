@@ -22,6 +22,7 @@ import { createLucideIcon, type LucideIconName } from '../icons.ts'
 import { openOnboardingModal } from '../onboarding.ts'
 import { copyCleanThread } from '../thread-tools.ts'
 import { openExportDialog } from '../export-dialog.ts'
+import { mountCommandPicker } from '../command-run-surface.ts'
 import type { NotifyFn } from '../notify.ts'
 import { POPOVER_CSS } from '../palette-ui.ts'
 import { buildRows, computeWindow, isItem } from './rows.ts'
@@ -84,6 +85,17 @@ export function createPaletteView(
   headerRight.className = 'header-actions'
   const btnCopy = pillButton(t`Copy`, 'copy', t`Copy clean Markdown thread to clipboard`)
   const btnExport = pillButton(t`Export…`, 'download')
+  // M76 (milestones/M76.md): the commands surface lives in the header
+  // actions (the recorded state.ts decision — "in the header actions, not
+  // a mode"): a Run pill toggling the shared command picker (drawer and
+  // palette render the same config-only list with progress notifications).
+  const btnRun = pillButton(t`Run`, 'terminal', t`Run a workspace command (M76 command runner)`)
+  const toggleCommandPicker = mountCommandPicker(popover, { notify })
+  btnRun.addEventListener('mousedown', (ev) => {
+    ev.preventDefault()
+    ev.stopPropagation()
+    toggleCommandPicker()
+  })
   const btnTour = document.createElement('vx-icon-button') as HTMLElement & VxIconButtonElement
   btnTour.className = 'action-pill icon-only'
   btnTour.setAttribute('size', 'sm')
@@ -97,7 +109,7 @@ export function createPaletteView(
     // turn selection, include/exclude options and the M18 redaction pass.
     openExportDialog(notify)
   })
-  headerRight.append(btnCopy, btnExport, btnTour)
+  headerRight.append(btnCopy, btnRun, btnExport, btnTour)
   header.append(tabs, headerRight)
   popover.appendChild(header)
 

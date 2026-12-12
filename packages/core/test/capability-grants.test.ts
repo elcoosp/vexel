@@ -162,6 +162,7 @@ describe('M74 — the enforced-method table (companion-side gate)', () => {
     expect(POLICY_ENFORCED_METHODS).toEqual([
       'fs.write',
       'format.code',
+      'commands.run',
       'skills.install',
       'skills.update',
       'skills.remove',

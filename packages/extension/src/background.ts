@@ -201,6 +201,10 @@ const ENDPOINTS = {
   // M72: the code-search route is v2-only (one core engine, also the
   // companion `search.code` wire method).
   'search.code': { v1: '/v1/search/code', legacy: null },
+  // M76: the opt-in command runner is v2-only (one core planner + engine,
+  // also the companion `commands.*` wire methods).
+  'commands.list': { v1: '/v1/commands', legacy: null },
+  'commands.run': { v1: '/v1/commands/run', legacy: null },
 } as const
 
 type BridgeEndpoint = keyof typeof ENDPOINTS
@@ -417,6 +421,17 @@ const handlers: RpcHandlerMap = {
    */
   'search.code': (req: CatalogRequest<'search.code'>) =>
     postBridgeData('search.code', { ...req }, 8000),
+  /**
+   * M76 (milestones/M76.md): the opt-in command runner — the registry read
+   * and the by-name run over the signed /v1 wire. The name is the only
+   * caller-controlled input; the argv comes from the workspace config on
+   * the daemon side ("AI text can never produce an executed command
+   * string"), and the run is bounded (tree-kill timeout, output caps).
+   */
+  'commands.list': ({ ws }: CatalogRequest<'commands.list'>) =>
+    fetchBridgeData('commands.list', ws ? '?ws=' + encodeURIComponent(ws) : ''),
+  'commands.run': ({ ws, name }: CatalogRequest<'commands.run'>) =>
+    postBridgeData('commands.run', { ws, name }, 620_000),
   'bridge.health': () => ({ ok: true, version: PROTOCOL_VERSION, capabilities: CAPABILITIES }),
   /**
    * M4 (milestones/M4.md): the `settings.get/set` handlers deferred by the

@@ -315,3 +315,5 @@ node examples/protocol-rpc.mts
   over the intact log, the tamper demo (an edited line breaks the chain at
   that position), the JSONL export, and the retention trim that re-anchors
   the chain at the oldest kept entry.
+- `command-runner.mts` — the M76 opt-in command runner: the `.vexel/config.toml` command definitions, the exact-name planner (trust → grant → `commands_allow`), the env allowlist contract, the AI-text injection corpus and the run plan the two transports share.
+- `sandbox-policy.mts` — the M77 sandbox decision table: the profile vocabulary, per-platform backend selection (bwrap / seatbelt / prlimit), the honest unsandboxed degradation with the consent gate and the default resource limits.

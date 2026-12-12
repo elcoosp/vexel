@@ -156,6 +156,8 @@ bridge). Params are JSON; GET-derived routes take them as fields.
 | `git.diff` | `git` | `GET /v1/git/diff` |
 | `git.context` | `git` | `POST /v1/git/context` |
 | `format.code` | `exec` | `POST /v1/format` |
+| `commands.list` | `exec` | `GET /v1/commands` (M76) |
+| `commands.run` | `exec` | `POST /v1/commands/run` (M76; M74 grant + M75 audit) |
 | `skills.list` / `skills.get` / `skills.ref` / `skills.search` | `index` | `GET /v1/skills…` |
 | `skills.install` / `skills.review` / `skills.updateCheck` / `skills.update` / `skills.remove` | `index` | `POST /v1/skills…` (M23 quarantine flow) |
 | `secrets.allow` | `fs.write` | `POST /v1/secrets/allow` |

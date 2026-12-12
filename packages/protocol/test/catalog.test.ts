@@ -9,7 +9,7 @@ import { CATALOG, PROTOCOL_VERSION, methodByWireType } from '../src/catalog'
  *    format.code, bridge.health, settings.get/set."
  */
 describe('protocol/catalog — message catalogue v1', () => {
-  it('defines exactly the planned methods (M17 confirm/undo, M18 allowlist, M20 encrypted cache, M21 the fs-host seam, M23 the skills trust wire, M33 the notification centre wire)', () => {
+  it('defines exactly the planned methods (M17 confirm/undo, M18 allowlist, M20 encrypted cache, M21 the fs-host seam, M23 the skills trust wire, M33 the notification centre wire, M76 the command runner)', () => {
     expect(Object.keys(CATALOG).sort()).toEqual(
       [
         // M105: the on-device AI capability layer (matrix, manager, run).
@@ -23,6 +23,11 @@ describe('protocol/catalog — message catalogue v1', () => {
         'bridge.health',
         'cache.get',
         'cache.put',
+        // M76 (milestones/M76.md): the opt-in command runner — the config
+        // registry read and the by-name run over the workspace
+        // .vexel/config.toml definitions.
+        'commands.list',
+        'commands.run',
         // M106: the local embedding layer (model manager status, the
         // progress-bearing re-embed, the privacy reset).
         'embeddings.clear',

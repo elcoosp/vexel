@@ -21,12 +21,12 @@ msgid "(detached — text from the index)"
 msgstr "(separado — texto del índice)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:327
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# elemento} many {# elementos} other {# elementos}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:312
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# referencia — {skillTitle}} many {# referencias — {skillTitle}} other {# referencias — {skillTitle}}}"
 
@@ -137,7 +137,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} de {1} turnos seleccionados"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:287
+#: src/features/palette/view.ts:299
 msgid "{0} possible secrets"
 msgstr "{0} posibles secretos"
 
@@ -201,11 +201,11 @@ msgstr "{first} y {extra} más: tipo de archivo desconocido"
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} instalaciones"
 
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:324
 msgid "{localCount} local"
 msgstr "{localCount} locales"
 
-#: src/features/palette/view.ts:311
+#: src/features/palette/view.ts:323
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} locales • {remoteCount} en skills.sh"
 
@@ -279,7 +279,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "≈ {0} de {1} tokens ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:289
+#: src/features/palette/view.ts:301
 msgid "~{0} tok · {scan}"
 msgstr "~{0} tokens · {scan}"
 
@@ -356,7 +356,7 @@ msgstr "Registro de actividad"
 msgid "Add"
 msgstr "Añadir"
 
-#: src/features/code-save.ts:770
+#: src/features/code-save.ts:777
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Añade primero una extensión de archivo (ej. .{suggestedExt})"
 
@@ -488,13 +488,13 @@ msgstr "Aplica todos los archivos de esta respuesta como un lote atómico"
 msgid "Apply import"
 msgstr "Aplicar importación"
 
-#: src/features/code-save.ts:686
-#: src/features/code-save.ts:742
-#: src/features/code-save.ts:752
+#: src/features/code-save.ts:693
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:759
 msgid "Apply merged"
 msgstr "Aplicar combinado"
 
-#: src/features/code-save.ts:466
+#: src/features/code-save.ts:467
 msgid "Apply patch"
 msgstr "Aplicar parche"
 
@@ -682,7 +682,7 @@ msgstr "Disponible en skills.sh"
 msgid "Back"
 msgstr "Volver"
 
-#: src/features/palette/view.ts:117
+#: src/features/palette/view.ts:129
 msgid "Back to skills"
 msgstr "Volver a Skills"
 
@@ -849,7 +849,7 @@ msgstr "Último intercambio en caché ({0} turnos)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Último intercambio en caché ({0} turnos) • Leyendo"
 
-#: src/features/code-save.ts:274
+#: src/features/code-save.ts:275
 #: src/features/export-dialog.ts:274
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
@@ -981,7 +981,7 @@ msgstr "Borrar todo"
 msgid "Clear log"
 msgstr "Vaciar registro"
 
-#: src/features/palette/view.ts:136
+#: src/features/palette/view.ts:148
 msgid "Clear search"
 msgstr "Limpiar búsqueda"
 
@@ -1417,7 +1417,7 @@ msgstr "Copiado con sintaxis sin verificar (Línea {errLine})"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:85
+#: src/features/palette/view.ts:86
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:473
 #: src/popup.ts:252
@@ -1453,7 +1453,7 @@ msgstr "Copiar como Markdown"
 msgid "Copy BibTeX"
 msgstr "Copiar BibTeX"
 
-#: src/features/palette/view.ts:85
+#: src/features/palette/view.ts:86
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Copiar hilo Markdown limpio al portapapeles"
 
@@ -1671,6 +1671,10 @@ msgstr "Descartar"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
+
+#: src/features/command-run-surface.ts:113
+msgid "Done"
+msgstr "Done"
 
 #: src/features/ai-manager-panel.ts:294
 msgid "Download"
@@ -1905,7 +1909,7 @@ msgstr "Exportar SVG"
 msgid "Export thread"
 msgstr "Exportar hilo"
 
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:87
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Exportar…"
@@ -1933,15 +1937,22 @@ msgid "Extract"
 msgstr "Extraer"
 
 #: src/features/ai-manager-panel.ts:136
+#: src/features/command-run-surface.ts:107
+#: src/features/command-run-surface.ts:126
 msgid "failed"
 msgstr "falló"
+
+#: src/features/command-run-surface.ts:106
+#: src/features/command-run-surface.ts:125
+msgid "Failed"
+msgstr "Failed"
 
 #: src/devtools/panel.ts:450
 msgid "Failed requests"
 msgstr "Solicitudes fallidas"
 
-#: src/features/code-save.ts:623
-#: src/features/code-save.ts:812
+#: src/features/code-save.ts:630
+#: src/features/code-save.ts:819
 msgid "Failed to write file"
 msgstr "Error al escribir el archivo"
 
@@ -1994,12 +2005,12 @@ msgstr "Obteniendo…"
 msgid "file"
 msgstr "archivo"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:565
 msgid "File exists — review the diff, then overwrite:"
 msgstr "El archivo existe — revisa el diff y sobrescribe:"
 
 #: src/features/palette/view-rows.ts:224
-#: src/features/palette/view.ts:81
+#: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
 msgstr "Archivos"
@@ -2021,7 +2032,7 @@ msgstr "Filtrar por resultado"
 msgid "Filter by site"
 msgstr "Filtrar por sitio"
 
-#: src/features/palette/view.ts:197
+#: src/features/palette/view.ts:209
 msgid "Filter references..."
 msgstr "Filtrar referencias…"
 
@@ -2030,11 +2041,11 @@ msgstr "Filtrar referencias…"
 msgid "Filter rows"
 msgstr "Filtrar filas"
 
-#: src/features/palette/view.ts:200
+#: src/features/palette/view.ts:212
 msgid "Filter skills..."
 msgstr "Filtrar skills..."
 
-#: src/features/palette/view.ts:199
+#: src/features/palette/view.ts:211
 msgid "Filter this folder or search files..."
 msgstr "Filtrar esta carpeta o buscar archivos..."
 
@@ -2045,6 +2056,10 @@ msgstr "Filtrar esta carpeta o buscar archivos..."
 #: src/features/tutorial-panel.ts:425
 #~ msgid "Finish tutorial"
 #~ msgstr "Terminar el tutorial"
+
+#: src/features/command-run-surface.ts:117
+msgid "finished"
+msgstr "finished"
 
 #: src/features/read-aloud-panel.ts:379
 msgid "Finished reading"
@@ -2067,7 +2082,7 @@ msgstr "Corrección aplicada"
 msgid "Fix undone"
 msgstr "Corrección deshecha"
 
-#: src/features/code-save.ts:355
+#: src/features/code-save.ts:356
 msgid "Folder"
 msgstr "Carpeta"
 
@@ -2086,7 +2101,7 @@ msgstr "Sin carpeta conectada — elige una desde el popup o la paleta"
 msgid "Folder permission lost"
 msgstr "Permiso de la carpeta perdido"
 
-#: src/features/code-save.ts:260
+#: src/features/code-save.ts:261
 msgid "folder/filename.ext"
 msgstr "carpeta/nombre-archivo.ext"
 
@@ -2316,7 +2331,7 @@ msgstr "Caché de vista previa instantánea"
 msgid "Interactive tutorials"
 msgstr "Tutoriales interactivos"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:102
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Recorrido interactivo de bienvenida y configuración de carpeta local"
 
@@ -2377,7 +2392,7 @@ msgstr "Saltar al prompt anterior"
 msgid "Keep"
 msgstr "Mantener"
 
-#: src/features/code-save.ts:592
+#: src/features/code-save.ts:599
 msgid "Keep current file"
 msgstr "Conservar el archivo actual"
 
@@ -2464,6 +2479,10 @@ msgstr "Enlace copiado."
 msgid "Listening — speak now"
 msgstr "Escuchando — hable ahora"
 
+#: src/features/command-run-surface.ts:146
+msgid "Loading commands…"
+msgstr "Loading commands…"
+
 #: src/features/palette/view-rows.ts:353
 msgid "Loading files..."
 msgstr "Cargando archivos..."
@@ -2535,23 +2554,23 @@ msgstr "Coincidencias"
 msgid "Math tools"
 msgstr "Herramientas matemáticas"
 
-#: src/features/code-save.ts:670
+#: src/features/code-save.ts:677
 msgid "Merge"
 msgstr "Combinar"
 
-#: src/features/code-save.ts:754
+#: src/features/code-save.ts:761
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "La combinación falló — el archivo cambió en el disco; vuelve a abrir y revisa"
 
-#: src/features/code-save.ts:687
+#: src/features/code-save.ts:694
 msgid "Merge preview ready"
 msgstr "Vista previa de la combinación lista"
 
-#: src/features/code-save.ts:711
+#: src/features/code-save.ts:718
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Combinado en {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:681
+#: src/features/code-save.ts:688
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Versión combinada (sus ediciones en disco + este bloque):"
 
@@ -2602,11 +2621,11 @@ msgstr "Respuesta multiarchivo"
 msgid "Name the profile first"
 msgstr "Ponle nombre al perfil primero"
 
-#: src/features/palette/view.ts:166
+#: src/features/palette/view.ts:178
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Navegar: flechas | Insertar: Intro | Superior: izquierda"
 
-#: src/features/palette/view.ts:165
+#: src/features/palette/view.ts:177
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Navegar: flechas | Seleccionar: Espacio | Adjuntar: Enter | Empaquetar: Mayús+Enter"
 
@@ -2626,11 +2645,11 @@ msgstr "Nunca para este archivo"
 msgid "New"
 msgstr "Nuevo"
 
-#: src/features/code-save.ts:435
+#: src/features/code-save.ts:436
 msgid "new folder"
 msgstr "nueva carpeta"
 
-#: src/features/code-save.ts:437
+#: src/features/code-save.ts:438
 msgid "New folder on save"
 msgstr "Nueva carpeta al guardar"
 
@@ -2687,6 +2706,10 @@ msgstr "Aún no hay citas en este hilo."
 #: src/features/prompt-rewrite-panel.ts:184
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "No se encontraron problemas de claridad: nada que reescribir."
+
+#: src/features/command-run-surface.ts:171
+msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
+msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
 #: src/features/budget-panel.ts:440
 msgid "No composer found — nothing is attached."
@@ -2797,7 +2820,7 @@ msgstr "No hay decisiones de capacidades recordadas."
 msgid "No search matches to attach"
 msgstr "Ninguna coincidencia de búsqueda que adjuntar"
 
-#: src/features/palette/view.ts:288
+#: src/features/palette/view.ts:300
 msgid "No secrets detected"
 msgstr "No se detectaron secretos"
 
@@ -3061,10 +3084,10 @@ msgstr "Override guardado"
 msgid "Oversized"
 msgstr "Demasiado grande"
 
-#: src/features/code-save.ts:355
-#: src/features/code-save.ts:587
-#: src/features/code-save.ts:610
-#: src/features/code-save.ts:622
+#: src/features/code-save.ts:356
+#: src/features/code-save.ts:594
+#: src/features/code-save.ts:617
+#: src/features/code-save.ts:629
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Sobrescribir"
@@ -3158,7 +3181,7 @@ msgstr "RL del canal de parches"
 msgid "Patch hunks"
 msgstr "Hunks del parche"
 
-#: src/features/code-save.ts:474
+#: src/features/code-save.ts:475
 msgid "Patch hunks ready for review"
 msgstr "Hunks del parche listos para revisar"
 
@@ -3540,7 +3563,7 @@ msgstr "Reensamblado desde bloques divididos (sin comprobación de sintaxis nati
 msgid "Recent files cache"
 msgstr "Caché de archivos recientes"
 
-#: src/features/code-save.ts:507
+#: src/features/code-save.ts:514
 msgid "Recent:"
 msgstr "Reciente:"
 
@@ -3778,8 +3801,8 @@ msgstr "Reanudar"
 msgid "Retry"
 msgstr "Reintentar"
 
-#: src/features/code-save.ts:721
-#: src/features/code-save.ts:842
+#: src/features/code-save.ts:728
+#: src/features/code-save.ts:849
 msgid "Reverted {relPath}"
 msgstr "{relPath} revertido"
 
@@ -3791,7 +3814,7 @@ msgstr "Revisar"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Revisa un diff con /review-pr"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:468
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Revisar y aplicar este parche hunk por hunk"
 
@@ -3881,9 +3904,22 @@ msgstr "evertido — {0}"
 msgid "rows match"
 msgstr "filas coinciden"
 
+#: src/features/command-run-surface.ts:234
+#: src/features/palette/view.ts:92
+msgid "Run"
+msgstr "Run"
+
+#: src/features/palette/view.ts:92
+msgid "Run a workspace command (M76 command runner)"
+msgstr "Run a workspace command (M76 command runner)"
+
 #: src/options.ts:864
 msgid "Run checks"
 msgstr "Ejecutar comprobaciones"
+
+#: src/features/command-run-surface.ts:65
+msgid "Run command"
+msgstr "Run command"
 
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
@@ -3892,6 +3928,10 @@ msgstr "Ejecuta las comprobaciones de conexión y almacenamiento — cada proble
 #: src/features/tutorial-panel.ts:96
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "Ejecuta dos habilidades integradas reales en un compositor de prueba y aprende el mapa de teclado."
+
+#: src/features/command-run-surface.ts:100
+msgid "Running"
+msgstr "Running"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -3911,13 +3951,13 @@ msgstr "igual"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Compositor de pruebas — prueba una habilidad con / aquí"
 
-#: src/features/code-save.ts:270
-#: src/features/code-save.ts:790
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:271
+#: src/features/code-save.ts:797
+#: src/features/code-save.ts:814
 msgid "Save"
 msgstr "Guardar"
 
-#: src/features/code-save.ts:150
+#: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Guardar bloque de código en archivo local mediante Vexel Bridge"
 
@@ -3929,9 +3969,9 @@ msgstr "Guardar código en archivo"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:745
-#: src/features/code-save.ts:792
+#: src/features/code-save.ts:619
+#: src/features/code-save.ts:752
+#: src/features/code-save.ts:799
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Guardado denegado por la política del workspace: {0}"
 
@@ -3948,7 +3988,7 @@ msgstr "Guarda los ajustes actuales como un perfil con nombre, cambia de perfil 
 msgid "Save this thread's code blocks"
 msgstr "Guardar los bloques de código de este hilo"
 
-#: src/features/code-save.ts:156
+#: src/features/code-save.ts:157
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Guardar en archivo"
@@ -3960,27 +4000,27 @@ msgstr "Guardado"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:604
-#: src/features/code-save.ts:833
+#: src/features/code-save.ts:611
+#: src/features/code-save.ts:840
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Guardado {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:543
+#: src/features/code-save.ts:550
 msgid "Saved ✓"
 msgstr "Guardado ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:631
-#: src/features/code-save.ts:821
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:828
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Guardado localmente: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:597
-#: src/features/code-save.ts:691
-#: src/features/code-save.ts:776
-#: src/features/code-save.ts:778
+#: src/features/code-save.ts:604
+#: src/features/code-save.ts:698
+#: src/features/code-save.ts:783
+#: src/features/code-save.ts:785
 msgid "Saving..."
 msgstr "Guardando..."
 
@@ -4018,7 +4058,7 @@ msgstr "Ir al último prompt"
 msgid "Scroll to your last prompt"
 msgstr "Ir a tu último prompt"
 
-#: src/features/palette/view.ts:129
+#: src/features/palette/view.ts:141
 msgid "Search a skill or file..."
 msgstr "Buscar un skill o archivo..."
 
@@ -4257,8 +4297,8 @@ msgstr "Skill actualizado — en cuarentena hasta la nueva revisión"
 msgid "Skill write failed"
 msgstr "Error al guardar la skill"
 
-#: src/features/palette/view.ts:78
-#: src/features/palette/view.ts:120
+#: src/features/palette/view.ts:79
+#: src/features/palette/view.ts:132
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Skills"
@@ -4850,8 +4890,8 @@ msgstr "Desarchivar"
 msgid "unavailable"
 msgstr "no disponible"
 
-#: src/features/code-save.ts:716
-#: src/features/code-save.ts:838
+#: src/features/code-save.ts:723
+#: src/features/code-save.ts:845
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Deshacer"
@@ -4860,8 +4900,8 @@ msgstr "Deshacer"
 msgid "Undo all"
 msgstr "Deshacer todo"
 
-#: src/features/code-save.ts:725
-#: src/features/code-save.ts:846
+#: src/features/code-save.ts:732
+#: src/features/code-save.ts:853
 msgid "Undo failed"
 msgstr "No se pudo deshacer"
 
@@ -5060,6 +5100,14 @@ msgstr "Lo que activa cada sitio compatible, generado a partir de los adaptadore
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "Con la paleta abierta"
+
+#: src/features/command-run-surface.ts:49
+msgid "Workspace commands"
+msgstr "Workspace commands"
+
+#: src/features/command-run-surface.ts:184
+msgid "Workspace commands ready"
+msgstr "Workspace commands ready"
 
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "Carpeta activa: {bridgeRoot}"

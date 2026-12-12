@@ -18,6 +18,7 @@ import {
 import { browseLocalFs, writeLocalFsFile } from './local-fs'
 import { looksLikePatch } from '@vexel/core'
 import { mountPatchApply } from './apply-patch'
+import { mountCommandRunner } from './command-run-surface'
 import { collectTurnBlocks, mountMultiFilePanel } from './multi-file'
 import { animate } from './waapi'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
@@ -475,6 +476,16 @@ export function initCodeSave(notify: NotifyFn): () => void {
         })
         topRow.insertBefore(patchBtn, saveBtn)
       }
+      // M76 (milestones/M76.md): the opt-in command runner rides the same
+      // drawer — a Run button next to the save controls opens the
+      // config-defined command picker and runs it with a progress
+      // notification (the apply → test loop closes here, not in a shell).
+      const runBtn = mountCommandRunner(drawer, {
+        notify,
+        closeDrawer,
+        announce: (m) => announce(m),
+      })
+      topRow.insertBefore(runBtn, saveBtn)
       // M56 (milestones/M56.md): when the answer this block belongs to is a
       // multi-file answer, the same drawer gains the batch panel — tree view
       // with status badges, Apply all (atomic gate + rollback from core) and

@@ -31,10 +31,14 @@ import {
   packContentHash,
   runCodeSearch,
   SearchPatternError,
+  planCommandRun,
+  COMMAND_RUN_LIMITS,
+  type CommandRunPlan,
   type ContextIo,
   type ContextPackV1,
   type OutlineExtractor,
   type RepoMapFileInput,
+  type WorkspaceConfig,
   type WorkspaceRecord,
 } from '@vexel/core'
 import { PackPathError, PackSchemaError, GitContextRequestError } from '@vexel/core'
@@ -72,6 +76,11 @@ import {
 } from '../skill-installer.ts'
 import { removeLocalSkill, searchRemoteSkills } from '../skills-registry.ts'
 import { sanitizeErrorText } from '../security.ts'
+// M76: the command routes ride the shared engine and the on-disk config
+// loader (the companion mounts the same pair — the parity discipline).
+import { runCommandEngine } from '../command-engine.ts'
+import { loadWorkspaceConfig } from '../workspace-config.ts'
+import { detectSandboxTools } from '../sandbox/detect.ts'
 import { BridgeError } from './errors.ts'
 import type { PairingManager } from './pairing.ts'
 import type { SecretsPolicy, SecretsWireReport } from './secrets.ts'
@@ -130,6 +139,11 @@ export interface RouteDeps {
   pipeline: WritePipeline
   /** M18: the outbound secret-scan policy (mode + runtime allowlist). */
   secrets: SecretsPolicy
+  /**
+   * M76: the per-workspace `.vexel/config.toml` loader (the command
+   * definitions source); defaults to the on-disk read.
+   */
+  loadConfig?: (ws: WorkspaceRecord) => WorkspaceConfig
 }
 
 /**
@@ -1476,6 +1490,129 @@ function repairVerifyHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandl
 }
 
 /**
+ * M76 (milestones/M76.md) — the opt-in command runner (bridge half). The
+ * command definitions live ONLY in the trusted `.vexel/config.toml`
+ * (core/workspace-config.ts parses them; core/command-runner.ts decides);
+ * the wire carries a command NAME — "AI text can never produce an
+ * executed command string". Both transports share one engine
+ * (command-engine.ts, the formatter-service precedent) and one planner;
+ * the M70 trust gate and the M74 exec grant ride the companion service
+ * (services/index.ts), which mirrors this handler.
+ */
+/** M77: the per-process cached sandbox probe (detect once, decide fast). */
+let SANDBOX_PROBE_CACHE: Awaited<ReturnType<typeof detectSandboxTools>> | null = null
+async function getSandboxProbe(): Promise<Awaited<ReturnType<typeof detectSandboxTools>>> {
+  SANDBOX_PROBE_CACHE ??= await detectSandboxTools()
+  return SANDBOX_PROBE_CACHE
+}
+
+function commandsConfigFor(deps: RouteDeps, ws: WorkspaceRecord): WorkspaceConfig {
+  return deps.loadConfig ? deps.loadConfig(ws) : loadWorkspaceConfig(ws.path)
+}
+
+function commandsListHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'command listing is v2-only (no legacy alias)')
+      }
+      // M16: workspace-scoped read (unknown ws → 403 E_DENIED). Reads are
+      // never gated — the registry stays visible so the client renders it.
+      const resolved = await deps.guard.resolve(wsFromQuery(ctx.url), '', 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+      const config = commandsConfigFor(deps, resolved.workspace)
+      const commands = Object.entries(config.commands ?? {})
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .map(([name, def]) => ({
+          name,
+          argv: def.argv,
+          ...(def.cwd !== undefined ? { cwd: def.cwd } : {}),
+          envKeys: def.env ?? [],
+          timeoutMs: def.timeoutMs ?? COMMAND_RUN_LIMITS.defaultTimeoutMs,
+          allowlisted: (config.commandsAllow ?? []).includes(def.argv[0] ?? ''),
+        }))
+      return ok({ ws: resolved.workspace.id, commands })
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+function commandsRunHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'command runs are v2-only (no legacy alias)')
+      }
+      const body = await ctx.jsonBody(4 * 1024)
+      const name = typeof body.name === 'string' ? body.name : ''
+      // M16: the workspace gate runs first (unknown ws → 403 E_DENIED).
+      const resolved = await deps.guard.resolve(wsFromBody(body), '', 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+      const config = commandsConfigFor(deps, resolved.workspace)
+      // The M76 planner: exact-name lookup + config-shape checks + the
+      // commands_allow executable gate. The bridge transport has no trust
+      // ledger or policy store (M70/M74 are companion-enforced); the
+      // bridge's gates are pairing (M15) + confinement (M16) + this table.
+      const decision = planCommandRun({
+        name,
+        config,
+        wsId: resolved.workspace.id,
+        trusted: true,
+        grants: [
+          {
+            id: 'g-bridge-transport',
+            wsId: '*',
+            cap: 'exec',
+            scope: { kind: 'workspace' },
+            duration: 'session',
+            createdAt: new Date(0).toISOString(),
+          },
+        ],
+      })
+      if (!decision.ok) {
+        throw new BridgeError('E_DENIED', 403, decision.reason, decision.code)
+      }
+      const plan: CommandRunPlan = decision.plan
+      // M16 confinement for the declared cwd: the guard resolves it with
+      // the symlink/deny-glob discipline before the engine ever spawns.
+      if (plan.cwd !== '') {
+        const cwdResolved = await deps.guard.resolve(wsFromBody(body), plan.cwd, 'dir')
+        if (!cwdResolved.ok) throw deniedGuard(cwdResolved)
+      }
+      const result = await runCommandEngine(plan, {
+        workspaceRoot: resolved.workspace.path,
+        processEnv: process.env,
+        signal: ctx.signal,
+        // M77: the consent flag rides the wire; the probe comes from the
+        // shared sandbox detection (cached per process).
+        ...(typeof body.consent === 'boolean' ? { consent: body.consent } : {}),
+        sandboxProbe: await getSandboxProbe(),
+      })
+      // M18: the outbound scan applies to captured command output too —
+      // a test suite printing a token never forwards it verbatim.
+      const out = scanOutbound(deps, result.stdout, 'commands/' + plan.name)
+      const errOut = scanOutbound(deps, result.stderr, 'commands/' + plan.name)
+      return ok({
+        ok: true,
+        name: plan.name,
+        status: result.status,
+        exitCode: result.exitCode,
+        ...(result.signal !== null ? { signal: result.signal } : {}),
+        stdout: out.content,
+        stderr: errOut.content,
+        truncated: result.truncated,
+        durationMs: Math.round(result.durationMs),
+        ...(out.secrets ? { secrets: out.secrets } : {}),
+        ...(errOut.secrets ? { secretsErr: errOut.secrets } : {}),
+      })
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+/**
  * M15 pairing exchange (public, code-gated): the popup posts the code the
  * bridge printed; success delivers the 256-bit secret exactly once over
  * loopback. Wrong/expired codes answer 400 with a clear message.
@@ -1884,6 +2021,30 @@ const ROUTE_DEFS: RouteDefSpec[] = [
       since: 'v0.8.0',
     },
     make: (deps, mode) => repoMapHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'GET',
+      path: '/v1/commands',
+      summary:
+        'List the workspace command definitions from .vexel/config.toml (M76: name, argv, cwd, env allowlist, timeout)',
+      auth: 'credentialed',
+      maxBodyBytes: 0,
+      since: 'v1.2.0',
+    },
+    make: (deps, mode) => commandsListHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/commands/run',
+      summary:
+        'Run a configured command by name (M76: no shell, config argv only, env allowlist, tree-kill timeout, output caps)',
+      auth: 'credentialed',
+      maxBodyBytes: 4 * 1024,
+      since: 'v1.2.0',
+    },
+    make: (deps, mode) => commandsRunHandler(deps, mode),
   },
   {
     descriptor: {

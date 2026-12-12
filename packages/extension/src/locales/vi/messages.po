@@ -21,12 +21,12 @@ msgid "(detached — text from the index)"
 msgstr "(tách rời — văn bản từ chỉ mục)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:327
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# mục}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:312
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, other {# tham chiếu — {skillTitle}}}"
 
@@ -137,7 +137,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} trên {1} lượt được chọn"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:287
+#: src/features/palette/view.ts:299
 msgid "{0} possible secrets"
 msgstr "{0} bí mật có thể có"
 
@@ -198,11 +198,11 @@ msgstr "{first} và {extra} khác: vượt quá giới hạn kích thước mỗ
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} và {extra} khác: loại tệp không xác định"
 
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:324
 msgid "{localCount} local"
 msgstr "{localCount} cục bộ"
 
-#: src/features/palette/view.ts:311
+#: src/features/palette/view.ts:323
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} cục bộ • {remoteCount} trên skills.sh"
 
@@ -264,7 +264,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~{0} token của {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:289
+#: src/features/palette/view.ts:301
 msgid "~{0} tok · {scan}"
 msgstr "~{0} tok · {scan}"
 
@@ -323,7 +323,7 @@ msgstr "Nhật ký hoạt động"
 msgid "Add"
 msgstr "Thêm"
 
-#: src/features/code-save.ts:770
+#: src/features/code-save.ts:777
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Thêm phần mở rộng tệp trước (ví dụ: .{suggestedExt})"
 
@@ -455,13 +455,13 @@ msgstr "Áp dụng mọi tệp của câu trả lời này như một lô duy nh
 msgid "Apply import"
 msgstr "Áp dụng nhập khẩu"
 
-#: src/features/code-save.ts:686
-#: src/features/code-save.ts:742
-#: src/features/code-save.ts:752
+#: src/features/code-save.ts:693
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:759
 msgid "Apply merged"
 msgstr "Áp dụng đã hợp nhất"
 
-#: src/features/code-save.ts:466
+#: src/features/code-save.ts:467
 msgid "Apply patch"
 msgstr "Áp dụng bản vá"
 
@@ -646,7 +646,7 @@ msgstr "Có sẵn trên skills.sh"
 msgid "Back"
 msgstr "Quay lại"
 
-#: src/features/palette/view.ts:117
+#: src/features/palette/view.ts:129
 msgid "Back to skills"
 msgstr "Quay lại kỹ năng"
 
@@ -813,7 +813,7 @@ msgstr "Đã lưu trữ trao đổi cuối ({0} lượt)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Đã lưu trữ trao đổi cuối ({0} lượt) • Đang đọc"
 
-#: src/features/code-save.ts:274
+#: src/features/code-save.ts:275
 #: src/features/export-dialog.ts:274
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
@@ -945,7 +945,7 @@ msgstr "Xóa mọi thứ"
 msgid "Clear log"
 msgstr "Xóa nhật ký"
 
-#: src/features/palette/view.ts:136
+#: src/features/palette/view.ts:148
 msgid "Clear search"
 msgstr "Xóa tìm kiếm"
 
@@ -1369,7 +1369,7 @@ msgstr "Đã sao chép với cú pháp chưa được xác minh (Dòng {errLine}
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:85
+#: src/features/palette/view.ts:86
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:473
 #: src/popup.ts:252
@@ -1405,7 +1405,7 @@ msgstr "Sao chép dưới dạng Markdown"
 msgid "Copy BibTeX"
 msgstr "Sao chép BibTeX"
 
-#: src/features/palette/view.ts:85
+#: src/features/palette/view.ts:86
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Sao chép hội thoại Markdown sạch vào clipboard"
 
@@ -1623,6 +1623,10 @@ msgstr "Bỏ qua"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
+
+#: src/features/command-run-surface.ts:113
+msgid "Done"
+msgstr "Done"
 
 #: src/features/ai-manager-panel.ts:294
 msgid "Download"
@@ -1845,7 +1849,7 @@ msgstr "Export SVG"
 msgid "Export thread"
 msgstr "Export thread"
 
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:87
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Export…"
@@ -1870,15 +1874,22 @@ msgid "Extract"
 msgstr "Extract"
 
 #: src/features/ai-manager-panel.ts:136
+#: src/features/command-run-surface.ts:107
+#: src/features/command-run-surface.ts:126
 msgid "failed"
 msgstr "failed"
+
+#: src/features/command-run-surface.ts:106
+#: src/features/command-run-surface.ts:125
+msgid "Failed"
+msgstr "Failed"
 
 #: src/devtools/panel.ts:450
 msgid "Failed requests"
 msgstr "Failed requests"
 
-#: src/features/code-save.ts:623
-#: src/features/code-save.ts:812
+#: src/features/code-save.ts:630
+#: src/features/code-save.ts:819
 msgid "Failed to write file"
 msgstr "Failed to write file"
 
@@ -1925,12 +1936,12 @@ msgstr "Fetching…"
 msgid "file"
 msgstr "file"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:565
 msgid "File exists — review the diff, then overwrite:"
 msgstr "File exists — review the diff, then overwrite:"
 
 #: src/features/palette/view-rows.ts:224
-#: src/features/palette/view.ts:81
+#: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
 msgstr "Files"
@@ -1952,7 +1963,7 @@ msgstr "Lọc theo kết quả"
 msgid "Filter by site"
 msgstr "Filter by site"
 
-#: src/features/palette/view.ts:197
+#: src/features/palette/view.ts:209
 msgid "Filter references..."
 msgstr "Filter references..."
 
@@ -1961,11 +1972,11 @@ msgstr "Filter references..."
 msgid "Filter rows"
 msgstr "Filter rows"
 
-#: src/features/palette/view.ts:200
+#: src/features/palette/view.ts:212
 msgid "Filter skills..."
 msgstr "Filter skills..."
 
-#: src/features/palette/view.ts:199
+#: src/features/palette/view.ts:211
 msgid "Filter this folder or search files..."
 msgstr "Filter this folder or search files..."
 
@@ -1976,6 +1987,10 @@ msgstr "Filter this folder or search files..."
 #: src/features/tutorial-panel.ts:425
 #~ msgid "Finish tutorial"
 #~ msgstr "Kết thúc hướng dẫn"
+
+#: src/features/command-run-surface.ts:117
+msgid "finished"
+msgstr "finished"
 
 #: src/features/read-aloud-panel.ts:379
 msgid "Finished reading"
@@ -1998,7 +2013,7 @@ msgstr "Fix applied"
 msgid "Fix undone"
 msgstr "Fix undone"
 
-#: src/features/code-save.ts:355
+#: src/features/code-save.ts:356
 msgid "Folder"
 msgstr "Folder"
 
@@ -2017,7 +2032,7 @@ msgstr "Folder not connected — pick one from the popup or the palette"
 msgid "Folder permission lost"
 msgstr "Folder permission lost"
 
-#: src/features/code-save.ts:260
+#: src/features/code-save.ts:261
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -2238,7 +2253,7 @@ msgstr "Bộ đệm xem trước tức thì"
 msgid "Interactive tutorials"
 msgstr "Hướng dẫn tương tác"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:102
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Hướng dẫn chào mừng tương tác & thiết lập thư mục cục bộ"
 
@@ -2296,7 +2311,7 @@ msgstr "Nhảy đến gợi ý trước đó"
 msgid "Keep"
 msgstr "Giữ lại"
 
-#: src/features/code-save.ts:592
+#: src/features/code-save.ts:599
 msgid "Keep current file"
 msgstr "Giữ lại tệp hiện tại"
 
@@ -2383,6 +2398,10 @@ msgstr "Liên kết đã được sao chép."
 msgid "Listening — speak now"
 msgstr "Đang nghe — hãy nói bây giờ"
 
+#: src/features/command-run-surface.ts:146
+msgid "Loading commands…"
+msgstr "Loading commands…"
+
 #: src/features/palette/view-rows.ts:353
 msgid "Loading files..."
 msgstr "Đang tải tệp..."
@@ -2448,23 +2467,23 @@ msgstr "Khớp"
 msgid "Math tools"
 msgstr "Công cụ toán học"
 
-#: src/features/code-save.ts:670
+#: src/features/code-save.ts:677
 msgid "Merge"
 msgstr "Hợp nhất"
 
-#: src/features/code-save.ts:754
+#: src/features/code-save.ts:761
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Hợp nhất thất bại — tệp đã thay đổi trên đĩa; hãy mở lại và xem xét"
 
-#: src/features/code-save.ts:687
+#: src/features/code-save.ts:694
 msgid "Merge preview ready"
 msgstr "Xem trước hợp sẵn sàng"
 
-#: src/features/code-save.ts:711
+#: src/features/code-save.ts:718
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Đã hợp nhất vào {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:681
+#: src/features/code-save.ts:688
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Phiên bản đã hợp nhất (chỉnh sửa trên đĩa của bạn + khối này):"
 
@@ -2515,11 +2534,11 @@ msgstr "Trả lời đa tệp"
 msgid "Name the profile first"
 msgstr "Đặt tên hồ sơ trước"
 
-#: src/features/palette/view.ts:166
+#: src/features/palette/view.ts:178
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Điều hướng: mũi tên | Chèn: Enter | Mẹo: trái"
 
-#: src/features/palette/view.ts:165
+#: src/features/palette/view.ts:177
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Điều hướng: mũi tên | Chọn: Space | Đính kèm: Enter | Gói: Shift+Enter"
 
@@ -2539,11 +2558,11 @@ msgstr "Không bao giờ cho tệp này"
 msgid "New"
 msgstr "Mới"
 
-#: src/features/code-save.ts:435
+#: src/features/code-save.ts:436
 msgid "new folder"
 msgstr "thư mục mới"
 
-#: src/features/code-save.ts:437
+#: src/features/code-save.ts:438
 msgid "New folder on save"
 msgstr "Thư mục mới khi lưu"
 
@@ -2600,6 +2619,10 @@ msgstr "Không tìm thấy trích dẫn trong chuỗi này."
 #: src/features/prompt-rewrite-panel.ts:184
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "Không tìm thấy vấn đề rõ ràng — không có gì để viết lại."
+
+#: src/features/command-run-surface.ts:171
+msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
+msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
 #: src/features/budget-panel.ts:440
 msgid "No composer found — nothing is attached."
@@ -2710,7 +2733,7 @@ msgstr "Không có quyết định cấp quyền nào được ghi nhớ."
 msgid "No search matches to attach"
 msgstr "Không có kết quả tìm kiếm nào để đính kèm"
 
-#: src/features/palette/view.ts:288
+#: src/features/palette/view.ts:300
 msgid "No secrets detected"
 msgstr "Không phát hiện bí mật"
 
@@ -2971,10 +2994,10 @@ msgstr "Quá kích thước"
 msgid "Oversized"
 msgstr "Ghi đè"
 
-#: src/features/code-save.ts:355
-#: src/features/code-save.ts:587
-#: src/features/code-save.ts:610
-#: src/features/code-save.ts:622
+#: src/features/code-save.ts:356
+#: src/features/code-save.ts:594
+#: src/features/code-save.ts:617
+#: src/features/code-save.ts:629
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Đóng gói"
@@ -3062,7 +3085,7 @@ msgstr "RL nguồn vá"
 msgid "Patch hunks"
 msgstr "Các đoạn bản vá sẵn sàng để xem xét"
 
-#: src/features/code-save.ts:474
+#: src/features/code-save.ts:475
 msgid "Patch hunks ready for review"
 msgstr "Patch hunks ready for review"
 
@@ -3441,7 +3464,7 @@ msgstr "Tái lập từ các khối chia (không có kiểm tra cú pháp gốc 
 msgid "Recent files cache"
 msgstr "Bộ nhớ cache tệp gần đây"
 
-#: src/features/code-save.ts:507
+#: src/features/code-save.ts:514
 msgid "Recent:"
 msgstr "Gần đây:"
 
@@ -3673,8 +3696,8 @@ msgstr "Tiếp tục"
 msgid "Retry"
 msgstr "Thử lại"
 
-#: src/features/code-save.ts:721
-#: src/features/code-save.ts:842
+#: src/features/code-save.ts:728
+#: src/features/code-save.ts:849
 msgid "Reverted {relPath}"
 msgstr "Đã hoàn tác {relPath}"
 
@@ -3686,7 +3709,7 @@ msgstr "Xem xét"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Xem lại diff bằng /review-pr"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:468
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Xem xét và áp dụng đoạn vá này từng phần"
 
@@ -3776,9 +3799,22 @@ msgstr "ã hoàn tác — {0}"
 msgid "rows match"
 msgstr "hàng khớp"
 
+#: src/features/command-run-surface.ts:234
+#: src/features/palette/view.ts:92
+msgid "Run"
+msgstr "Run"
+
+#: src/features/palette/view.ts:92
+msgid "Run a workspace command (M76 command runner)"
+msgstr "Run a workspace command (M76 command runner)"
+
 #: src/options.ts:864
 msgid "Run checks"
 msgstr "Chạy kiểm tra"
+
+#: src/features/command-run-surface.ts:65
+msgid "Run command"
+msgstr "Run command"
 
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
@@ -3787,6 +3823,10 @@ msgstr "Chạy kiểm tra kết nối và lưu trữ — mọi vấn đề nó t
 #: src/features/tutorial-panel.ts:96
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "Chạy hai kỹ năng dựng sẵn có thật trong bộ soạn sandbox và học sơ đồ bàn phím."
+
+#: src/features/command-run-surface.ts:100
+msgid "Running"
+msgstr "Running"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -3806,13 +3846,13 @@ msgstr "giống nhau"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Trình soạn thảo hộp cát — thử kỹ năng dấu gạch chéo ở đây"
 
-#: src/features/code-save.ts:270
-#: src/features/code-save.ts:790
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:271
+#: src/features/code-save.ts:797
+#: src/features/code-save.ts:814
 msgid "Save"
 msgstr "Lưu"
 
-#: src/features/code-save.ts:150
+#: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Lưu khối mã vào tệp cục bộ qua Vexel Bridge"
 
@@ -3824,9 +3864,9 @@ msgstr "Lưu mã vào tệp"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:745
-#: src/features/code-save.ts:792
+#: src/features/code-save.ts:619
+#: src/features/code-save.ts:752
+#: src/features/code-save.ts:799
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Lưu bị từ chối bởi chính sách không gian làm việc: {0}"
 
@@ -3843,7 +3883,7 @@ msgstr "Lưu cài đặt hiện tại dưới dạng hồ sơ có tên, chuyển
 msgid "Save this thread's code blocks"
 msgstr "Lưu các khối mã của cuộc trò chuyện này"
 
-#: src/features/code-save.ts:156
+#: src/features/code-save.ts:157
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Lưu vào tệp"
@@ -3852,24 +3892,24 @@ msgstr "Lưu vào tệp"
 msgid "Saved"
 msgstr "Đã lưu"
 
-#: src/features/code-save.ts:604
-#: src/features/code-save.ts:833
+#: src/features/code-save.ts:611
+#: src/features/code-save.ts:840
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Đã lưu {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:543
+#: src/features/code-save.ts:550
 msgid "Saved ✓"
 msgstr "Đã lưu ✓"
 
-#: src/features/code-save.ts:631
-#: src/features/code-save.ts:821
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:828
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Đã lưu cục bộ: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:597
-#: src/features/code-save.ts:691
-#: src/features/code-save.ts:776
-#: src/features/code-save.ts:778
+#: src/features/code-save.ts:604
+#: src/features/code-save.ts:698
+#: src/features/code-save.ts:783
+#: src/features/code-save.ts:785
 msgid "Saving..."
 msgstr "Đang lưu..."
 
@@ -3907,7 +3947,7 @@ msgstr "Cuộn đến prompt cuối cùng"
 msgid "Scroll to your last prompt"
 msgstr "Cuộn đến prompt cuối cùng của bạn"
 
-#: src/features/palette/view.ts:129
+#: src/features/palette/view.ts:141
 msgid "Search a skill or file..."
 msgstr "Tìm kiếm kỹ năng hoặc tệp..."
 
@@ -4137,8 +4177,8 @@ msgstr "Kỹ năng đã được cập nhật — cách ly cho đến khi xem x�
 msgid "Skill write failed"
 msgstr "Ghi kỹ năng thất bại"
 
-#: src/features/palette/view.ts:78
-#: src/features/palette/view.ts:120
+#: src/features/palette/view.ts:79
+#: src/features/palette/view.ts:132
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Kỹ năng"
@@ -4721,8 +4761,8 @@ msgstr "Giải nén"
 msgid "unavailable"
 msgstr "không có sẵn"
 
-#: src/features/code-save.ts:716
-#: src/features/code-save.ts:838
+#: src/features/code-save.ts:723
+#: src/features/code-save.ts:845
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Hoàn tác"
@@ -4731,8 +4771,8 @@ msgstr "Hoàn tác"
 msgid "Undo all"
 msgstr "Hoàn tác tất cả"
 
-#: src/features/code-save.ts:725
-#: src/features/code-save.ts:846
+#: src/features/code-save.ts:732
+#: src/features/code-save.ts:853
 msgid "Undo failed"
 msgstr "Hoàn tác thất bại"
 
@@ -4928,6 +4968,14 @@ msgstr "Mỗi trang web được hỗ trợ cho phép gì, được tạo từ c
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "Trong khi bảng màu đang mở"
+
+#: src/features/command-run-surface.ts:49
+msgid "Workspace commands"
+msgstr "Workspace commands"
+
+#: src/features/command-run-surface.ts:184
+msgid "Workspace commands ready"
+msgstr "Workspace commands ready"
 
 #: src/features/code-toolbar/toolbar.ts:19
 msgid "Wrap lines"

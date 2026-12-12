@@ -14,7 +14,7 @@
  * Wire vocabulary (docs/companion-protocol.md §Service vocabulary, M66):
  *   health.ping (public) · fs.read · fs.readBytes · fs.browse · fs.pack ·
  *   fs.write · fs.writeConfirm · fs.undo · git.diff · git.context ·
- *   format.code · skills.{list,get,ref,search,install,review,updateCheck,
+ *   format.code · commands.{list,run} (M76) · skills.{list,get,ref,search,install,review,updateCheck,
  *   update,remove} · secrets.allow · privacy.forget
  *
  * M70 (milestones/M70.md) adds the workspace-management surface and the
@@ -81,6 +81,19 @@ import {
   searchEntries,
 } from '@vexel/bridge/src/engine.ts'
 import { getSharedFormatterService } from '@vexel/bridge/src/formatter-service.ts'
+// M76: the command runner shares ONE engine and ONE planner across the
+// transports (PAT-09) — the companion service mirrors the bridge's
+// /v1/commands routes over the same core/command-runner decision table.
+import { runCommandEngine } from '@vexel/bridge/src/command-engine.ts'
+import { COMMAND_RUN_LIMITS, planCommandRun, type CommandRunPlan } from '@vexel/core'
+import { detectSandboxTools } from '../sandbox/detect.ts'
+
+/** M77: the per-process cached sandbox probe. */
+let SANDBOX_PROBE_CACHE: Awaited<ReturnType<typeof detectSandboxTools>> | null = null
+async function getSandboxProbe(): Promise<Awaited<ReturnType<typeof detectSandboxTools>>> {
+  SANDBOX_PROBE_CACHE ??= await detectSandboxTools()
+  return SANDBOX_PROBE_CACHE
+}
 import {
   getSkillContent,
   getSkillRef,
@@ -699,6 +712,100 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
           return { ok: true, status: 'empty', formatted: code, engine: 'empty' }
         }
         return await getSharedFormatterService().format({ code, lang, filenameHint: filename })
+      },
+    },
+
+    // M76 (milestones/M76.md): the opt-in command runner. Commands are
+    // defined ONLY in the trusted workspace's .vexel/config.toml — the
+    // wire carries a name, never an argv — so "AI text can never produce
+    // an executed command string". The M70 trust gate, the M74 exec
+    // grant, the commands_allow gate, the env allowlist and the tree-kill
+    // timeout all ride the same core planner + engine the bridge route
+    // uses; the audit wrapper (M75) records every call.
+    'commands.list': {
+      cap: 'exec',
+      handle: async (p) => {
+        const params = body(p)
+        // Reads are never trust-gated (the M70 rule): the command
+        // registry stays visible so the client can render the runner UI.
+        const ws = selectWorkspace(p.workspaces, str(params['ws']))
+        if (!ws) {
+          throw new BridgeError('E_DENIED', 403, 'Unknown workspace')
+        }
+        const config = p.loadConfig(ws)
+        const commands = Object.entries(config.commands ?? {})
+          .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+          .map(([name, def]) => ({
+            name,
+            argv: def.argv,
+            ...(def.cwd !== undefined ? { cwd: def.cwd } : {}),
+            envKeys: def.env ?? [],
+            timeoutMs: def.timeoutMs ?? COMMAND_RUN_LIMITS.defaultTimeoutMs,
+            allowlisted: (config.commandsAllow ?? []).includes(def.argv[0] ?? ''),
+          }))
+        return { ws: ws.id, commands }
+      },
+    },
+
+    'commands.run': {
+      cap: 'exec',
+      handle: async (p) => {
+        const params = body(p)
+        const name = str(params['name'])
+        // M70: the trust gate runs before anything else — an untrusted
+        // workspace cannot run commands ("Untrusted workspaces cannot run
+        // commands or write until trusted").
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        // M74: exec power needs a matching grant before anything spawns
+        // (consumed when the duration is once; the prompt copy names the
+        // exact command and its high risk label).
+        requireGrant(p, 'commands.run', params, ws)
+        const config = p.loadConfig(ws)
+        // The planner (grants already enforced by requireGrant above).
+        const decision = planCommandRun({ name, config, wsId: ws.id, trusted: true })
+        if (!decision.ok) {
+          throw new BridgeError('E_DENIED', 403, decision.reason, decision.code)
+        }
+        const plan: CommandRunPlan = decision.plan
+        // M16 confinement for the declared cwd: the guard resolves it
+        // with the symlink/deny-glob discipline before the engine spawns.
+        if (plan.cwd !== '') {
+          const cwdResolved = await p.guard.resolve(str(params['ws']), plan.cwd, 'dir')
+          if (!cwdResolved.ok) throw deniedGuard(cwdResolved)
+        }
+        const result = await runCommandEngine(plan, {
+          workspaceRoot: ws.path,
+          processEnv: process.env,
+          signal: p.signal,
+          // M77: sandbox probe (cached) + the explicit unsandboxed consent.
+          sandboxProbe: await getSandboxProbe(),
+          ...(typeof params['consent'] === 'boolean' ? { consent: params['consent'] } : {}),
+        })
+        // M18: the outbound scan applies to captured output too.
+        const out = p.secrets.outbound(result.stdout, { relPath: 'commands/' + plan.name })
+        if (out.action === 'blocked') {
+          throw new BridgeError(
+            'E_DENIED',
+            403,
+            'Secret scan blocked the command output (' +
+              (out.report?.findings.length ?? 0) +
+              ' finding(s))'
+          )
+        }
+        const errOut = p.secrets.outbound(result.stderr, { relPath: 'commands/' + plan.name })
+        return {
+          ok: true,
+          name: plan.name,
+          ws: ws.id,
+          status: result.status,
+          exitCode: result.exitCode,
+          ...(result.signal !== null ? { signal: result.signal } : {}),
+          stdout: out.content ?? result.stdout,
+          stderr: errOut.action === 'blocked' ? '' : (errOut.content ?? result.stderr),
+          truncated: result.truncated,
+          durationMs: Math.round(result.durationMs),
+          ...(out.report ? { secrets: out.report } : {}),
+        }
       },
     },
 

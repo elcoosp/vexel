@@ -15,6 +15,7 @@ export type LucideIconName =
   | 'info'
   | 'link'
   | 'keyboard'
+  | 'terminal'
 
 const SVG_NS = ['http', '://www.w3.org/2000/svg'].join('')
 
@@ -86,6 +87,11 @@ const LUCIDE_SHAPES: Record<LucideIconName, [string, Record<string, string>][]> 
     ['path', { d: 'M12 12h.01' }],
     ['path', { d: 'M16 12h.01' }],
     ['path', { d: 'M7 16h10' }],
+  ],
+  // M76: the command runner's header-action pill (the Lucide terminal glyph).
+  terminal: [
+    ['polyline', { points: '4 17 10 11 4 5' }],
+    ['line', { x1: '12', x2: '20', y1: '19', y2: '19' }],
   ],
   search: [
     ['circle', { cx: '11', cy: '11', r: '8' }],
