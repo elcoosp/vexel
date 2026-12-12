@@ -323,7 +323,7 @@ msgstr "गतिविधि लॉग"
 msgid "Add"
 msgstr "जोड़ें"
 
-#: src/features/code-save.ts:777
+#: src/features/code-save.ts:785
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "पहले फ़ाइल एक्सटेंशन जोड़ें (जैसे .{suggestedExt})"
 
@@ -455,9 +455,9 @@ msgstr "इस उत्तर की हर फ़ाइल को एक प�
 msgid "Apply import"
 msgstr "इंपोर्ट लागू करें"
 
-#: src/features/code-save.ts:693
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:759
+#: src/features/code-save.ts:701
+#: src/features/code-save.ts:757
+#: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "विलीन लागू करें"
 
@@ -508,6 +508,10 @@ msgstr "आरोही"
 #~ msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "सैंडबॉक्स कंपोज़र में छोटी यूनिट के टेस्ट मांगें — इनवोक करते ही चरण पूरा हो जाता है।"
 
+#: src/features/command-attach-surface.ts:215
+msgid "Attach"
+msgstr "संलग्न करें"
+
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "फिर भी अटैच करें"
@@ -520,6 +524,10 @@ msgstr "अटैच अवरुद्ध — सीक्रेट मिल�
 #: src/features/ocr-preview-card.ts:228
 msgid "Attach both"
 msgstr "दोनों अटैच करें"
+
+#: src/features/command-attach-surface.ts:59
+msgid "Attach command output"
+msgstr "कमांड आउटपुट संलग्न करें"
 
 #: src/features/intake-drop.ts:748
 msgid "Attach crop"
@@ -544,6 +552,11 @@ msgstr "रिडैक्ट करके अटैच करें"
 #: src/devtools/panel.ts:572
 msgid "Attach refused — no user gesture."
 msgstr "अटैच अस्वीकृत — उपयोगकर्ता जेस्चर नहीं."
+
+#: src/features/test-summary-surface.ts:134
+#: src/features/test-summary-surface.ts:171
+msgid "Attach selected"
+msgstr "चयनित संलग्न करें"
 
 #: src/features/ocr-preview-card.ts:221
 msgid "Attach text"
@@ -1624,7 +1637,7 @@ msgstr "खारिज करें"
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/command-run-surface.ts:113
+#: src/features/command-run-surface.ts:122
 msgid "Done"
 msgstr "Done"
 
@@ -1734,6 +1747,10 @@ msgstr "इंजन"
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "त्रुटि"
+
+#: src/features/command-attach-surface.ts:107
+msgid "error locations"
+msgstr "त्रुटि स्थान"
 
 #: src/features/error-viewer-panel.ts:171
 #: src/features/error-viewer-panel.ts:176
@@ -1874,13 +1891,13 @@ msgid "Extract"
 msgstr "निकालें"
 
 #: src/features/ai-manager-panel.ts:136
-#: src/features/command-run-surface.ts:107
-#: src/features/command-run-surface.ts:126
+#: src/features/command-run-surface.ts:116
+#: src/features/command-run-surface.ts:134
 msgid "failed"
 msgstr "विफल"
 
-#: src/features/command-run-surface.ts:106
-#: src/features/command-run-surface.ts:125
+#: src/features/command-run-surface.ts:115
+#: src/features/command-run-surface.ts:133
 msgid "Failed"
 msgstr "Failed"
 
@@ -1888,8 +1905,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "विफल अनुरोध"
 
-#: src/features/code-save.ts:630
-#: src/features/code-save.ts:819
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:827
 msgid "Failed to write file"
 msgstr "फ़ाइल लिखना विफल"
 
@@ -1936,7 +1953,7 @@ msgstr "लाया जा रहा है…"
 msgid "file"
 msgstr "फ़ाइल"
 
-#: src/features/code-save.ts:565
+#: src/features/code-save.ts:573
 msgid "File exists — review the diff, then overwrite:"
 msgstr "फ़ाइल मौजूद है — डिफ़ देखें, फिर अध्यारोपित करें:"
 
@@ -1963,6 +1980,10 @@ msgstr "परिणाम के अनुसार फ़िल्टर क�
 msgid "Filter by site"
 msgstr "साइट से फ़िल्टर करें"
 
+#: src/features/test-summary-surface.ts:60
+msgid "Filter failures"
+msgstr "विफलताएँ फ़िल्टर करें"
+
 #: src/features/palette/view.ts:209
 msgid "Filter references..."
 msgstr "संदर्भ फ़िल्टर करें..."
@@ -1988,7 +2009,7 @@ msgstr "इस फ़ोल्डर को फ़िल्टर करें �
 #~ msgid "Finish tutorial"
 #~ msgstr "ट्यूटोरियल समाप्त करें"
 
-#: src/features/command-run-surface.ts:117
+#: src/features/command-run-surface.ts:126
 msgid "finished"
 msgstr "finished"
 
@@ -2008,6 +2029,14 @@ msgstr "ठीक करें"
 #: src/features/prompt-lint-card.ts:354
 msgid "Fix applied"
 msgstr "सुधार लागू हुआ"
+
+#: src/features/command-attach-surface.ts:203
+msgid "Fix this"
+msgstr "यह ठीक करें"
+
+#: src/features/command-attach-surface.ts:126
+msgid "Fix this instruction"
+msgstr "समाधान निर्देश"
 
 #: src/features/prompt-lint-card.ts:276
 msgid "Fix undone"
@@ -2311,7 +2340,7 @@ msgstr "पिछले प्रॉम्प्ट पर जाएँ"
 msgid "Keep"
 msgstr "रखें"
 
-#: src/features/code-save.ts:599
+#: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "वर्तमान फ़ाइल रखें"
 
@@ -2385,6 +2414,10 @@ msgstr "पंक्ति {0}:{1}"
 msgid "Line numbers"
 msgstr "पंक्ति संख्या"
 
+#: src/features/command-attach-surface.ts:116
+msgid "lines trimmed"
+msgstr "हटाई गई पंक्तियाँ"
+
 #: src/features/reading-panel.ts:519
 #: src/features/reading-panel.ts:527
 msgid "Link"
@@ -2398,7 +2431,7 @@ msgstr "लिंक कॉपी हुआ."
 msgid "Listening — speak now"
 msgstr "सुन रहे हैं — अब बोलें"
 
-#: src/features/command-run-surface.ts:146
+#: src/features/command-run-surface.ts:172
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
@@ -2467,23 +2500,23 @@ msgstr "मैच"
 msgid "Math tools"
 msgstr "गणित उपकरण"
 
-#: src/features/code-save.ts:677
+#: src/features/code-save.ts:685
 msgid "Merge"
 msgstr "मिलाएँ"
 
-#: src/features/code-save.ts:761
+#: src/features/code-save.ts:769
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "मिलान विफल — फ़ाइल डिस्क पर बदल गई; फिर खोलें और समीक्षा करें"
 
-#: src/features/code-save.ts:694
+#: src/features/code-save.ts:702
 msgid "Merge preview ready"
 msgstr "मिलान प्रीव्यू तैयार"
 
-#: src/features/code-save.ts:718
+#: src/features/code-save.ts:726
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath} में मिलाया ({mergedBytes} B)"
 
-#: src/features/code-save.ts:688
+#: src/features/code-save.ts:696
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "मिला संस्करण (आपके डिस्क संपादन + यह ब्लॉक):"
 
@@ -2620,7 +2653,7 @@ msgstr "इस थ्रेड में अभी कोई साइटेश�
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "कोई स्पष्टता समस्या नहीं मिली — फिर से लिखने को कुछ नहीं."
 
-#: src/features/command-run-surface.ts:171
+#: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
@@ -2656,6 +2689,10 @@ msgstr "कोई त्रुटि कैप्चर नहीं हुई."
 #: src/features/prompt-rewrite-panel.ts:106
 msgid "No expected output found — describe the shape of the answer you want."
 msgstr "कोई अपेक्षित आउटपुट नहीं मिला — चाहिए उत्तर का आकार बताएँ."
+
+#: src/features/test-summary-surface.ts:154
+msgid "No failing tests match"
+msgstr "कोई मेल खाती विफलता नहीं"
 
 #: src/features/prompt-lint-card.ts:347
 msgid "No fix available for this finding."
@@ -2986,6 +3023,15 @@ msgstr "रूपरेखा"
 msgid "Outline truncated at {0} entries."
 msgstr "रूपरेखा {0} प्रविष्टियों पर छोटी कर दी गई."
 
+#: src/features/command-attach-surface.ts:217
+#: src/features/command-run-surface.ts:148
+msgid "Output attached to composer"
+msgstr "आउटपुट कंपोज़र से संलग्न"
+
+#: src/features/command-attach-surface.ts:85
+msgid "over budget"
+msgstr "बजट से अधिक"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "अधिरोप सहेजा गया"
@@ -2995,9 +3041,9 @@ msgid "Oversized"
 msgstr "अत्यधिक आकार"
 
 #: src/features/code-save.ts:356
-#: src/features/code-save.ts:594
-#: src/features/code-save.ts:617
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:602
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:637
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "अध्यारोपित करें"
@@ -3464,7 +3510,7 @@ msgstr "विभाजित ब्लॉकों से पुनःसंय
 msgid "Recent files cache"
 msgstr "हाल की फ़ाइलें कैश"
 
-#: src/features/code-save.ts:514
+#: src/features/code-save.ts:522
 msgid "Recent:"
 msgstr "हाल की:"
 
@@ -3696,8 +3742,8 @@ msgstr "पुनः आरंभ"
 msgid "Retry"
 msgstr "फिर कोशिश करें"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:736
+#: src/features/code-save.ts:857
 msgid "Reverted {relPath}"
 msgstr "{relPath} पूर्ववत"
 
@@ -3799,7 +3845,7 @@ msgstr "ोल बैक हो गया — {0}"
 msgid "rows match"
 msgstr "पंक्तियाँ मेल खाती हैं"
 
-#: src/features/command-run-surface.ts:234
+#: src/features/command-run-surface.ts:267
 #: src/features/palette/view.ts:92
 msgid "Run"
 msgstr "Run"
@@ -3812,7 +3858,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run checks"
 msgstr "जाँचें चलाएँ"
 
-#: src/features/command-run-surface.ts:65
+#: src/features/command-run-surface.ts:74
 msgid "Run command"
 msgstr "Run command"
 
@@ -3824,7 +3870,7 @@ msgstr "कनेक्शन और स्टोरेज जाँचें �
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "सैंडबॉक्स कंपोज़र में दो असली बिल्ट-इन कौशल चलाएँ और कीबोर्ड मैप सीखें।"
 
-#: src/features/command-run-surface.ts:100
+#: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
 
@@ -3847,8 +3893,8 @@ msgid "Sandbox composer — try a slash skill here"
 msgstr "सैंडबॉक्स कंपोज़र — यहाँ slash skill आज़माएँ"
 
 #: src/features/code-save.ts:271
-#: src/features/code-save.ts:797
-#: src/features/code-save.ts:814
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:822
 msgid "Save"
 msgstr "सहेजें"
 
@@ -3864,9 +3910,9 @@ msgstr "कोड फ़ाइल में सहेजें"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:799
+#: src/features/code-save.ts:627
+#: src/features/code-save.ts:760
+#: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "workspace नीति द्वारा सहेजना अस्वीकृत: {0}"
 
@@ -3892,24 +3938,24 @@ msgstr "फ़ाइल में सहेजें"
 msgid "Saved"
 msgstr "सहेजा गया"
 
-#: src/features/code-save.ts:611
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:619
+#: src/features/code-save.ts:848
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "सहेजा {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:550
+#: src/features/code-save.ts:558
 msgid "Saved ✓"
 msgstr "सहेजा गया ✓"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:828
+#: src/features/code-save.ts:646
+#: src/features/code-save.ts:836
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "स्थानीय रूप से सहेजा: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:604
-#: src/features/code-save.ts:698
-#: src/features/code-save.ts:783
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:612
+#: src/features/code-save.ts:706
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "सहेजा जा रहा है..."
 
@@ -4009,6 +4055,10 @@ msgstr "सीक्रेट स्कैन बंद (secrets.scanMode)"
 msgid "Secrets"
 msgstr "सीक्रेट"
 
+#: src/features/command-attach-surface.ts:113
+msgid "secrets redacted"
+msgstr "संपादित रहस्य"
+
 #: src/features/attachment-panel.ts:323
 msgid "secrets: none"
 msgstr "सीक्रेट: कोई नहीं"
@@ -4028,6 +4078,10 @@ msgstr "सब चुनें"
 #: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "कुछ न चुनें"
+
+#: src/features/test-summary-surface.ts:179
+msgid "selected"
+msgstr "चयनित"
 
 #: src/options.ts:57
 #: src/options.ts:916
@@ -4246,6 +4300,10 @@ msgstr "स्निपेट लाइब्रेरी में सहेज
 msgid "Snippet saved to the library."
 msgstr "स्निपेट लाइब्रेरी में सहेजा."
 
+#: src/features/command-attach-surface.ts:108
+msgid "snippets"
+msgstr "स्निपेट"
+
 #: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "स्निपेट"
@@ -4425,6 +4483,14 @@ msgstr "टैग नाम"
 #: src/features/snippet-panel.ts:412
 msgid "Tag…"
 msgstr "टैग…"
+
+#: src/features/test-summary-surface.ts:45
+msgid "Test failures"
+msgstr "टेस्ट विफलताएँ"
+
+#: src/features/test-summary-surface.ts:188
+msgid "Test failures attached to composer"
+msgstr "टेस्ट विफलताएँ कंपोज़र से संलग्न"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4667,6 +4733,10 @@ msgstr "चयनित पंक्तियों पर मल्टी-स�
 msgid "Token calibration (%)"
 msgstr "टोकन कैलिब्रेशन (%)"
 
+#: src/features/command-attach-surface.ts:84
+msgid "tokens"
+msgstr "टोकन"
+
 #: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "बहुत अधिक प्रयास — bridge पर नया कोड बनाएँ"
@@ -4761,8 +4831,8 @@ msgstr "संग्रह से बाहर"
 msgid "unavailable"
 msgstr "अनुपलब्ध"
 
-#: src/features/code-save.ts:723
-#: src/features/code-save.ts:845
+#: src/features/code-save.ts:731
+#: src/features/code-save.ts:853
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "पूर्ववत करें"
@@ -4771,8 +4841,8 @@ msgstr "पूर्ववत करें"
 msgid "Undo all"
 msgstr "सब पूर्ववत करें"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:740
+#: src/features/code-save.ts:861
 msgid "Undo failed"
 msgstr "पूर्ववत विफल"
 
@@ -4815,6 +4885,10 @@ msgstr "अपिन करें"
 #: src/features/citations-panel.ts:338
 msgid "Unreachable"
 msgstr "अनुपलब्ध"
+
+#: src/features/command-attach-surface.ts:111
+msgid "unresolved references"
+msgstr "अनिर्दिष्ट संदर्भ"
 
 #: src/features/compare-panel.ts:123
 #: src/features/compare-panel.ts:637
@@ -4969,11 +5043,11 @@ msgstr "हर समर्थित साइट क्या सक्रि�
 msgid "While the palette is open"
 msgstr "जब पैलेट खुला हो"
 
-#: src/features/command-run-surface.ts:49
+#: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
 
-#: src/features/command-run-surface.ts:184
+#: src/features/command-run-surface.ts:210
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
