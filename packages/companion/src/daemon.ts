@@ -31,6 +31,7 @@ import { createPolicyStore, type PolicyStore } from './policy.ts'
 import { createAuditStore, type AuditStore } from './audit.ts'
 import { WorkspaceWatcher } from './watch/workspace-watch.ts'
 import { WorkspaceIndexStore, type WorkspaceIndexStoreOptions } from './index/store.ts'
+import { CheckpointStore } from './checkpoints.ts'
 
 export interface DaemonOptions extends ServiceHostDeps {
   /** Directory bundle; defaults to the live per-OS derivation. */
@@ -84,6 +85,12 @@ export interface DaemonOptions extends ServiceHostDeps {
   index?: boolean
   /** M71: index construction overrides (caps — tests). */
   indexOptions?: WorkspaceIndexStoreOptions['indexOptions']
+  /**
+   * M81: mount the shadow-git checkpoint store (default TRUE — the
+   * automatic pre-run/pre-apply checkpoints are the rollback path the
+   * milestone ships; `checkpoints: false` is the kill switch).
+   */
+  checkpoints?: boolean
   log?: (line: string) => void
 }
 
@@ -264,6 +271,12 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
         })
       : undefined)
 
+  // M81: the checkpoint store mounts by default (the automatic
+  // pre-run/pre-apply checkpoints are the shipped rollback path); the
+  // `checkpoints: false` kill switch keeps the M80 behavior.
+  const checkpointStore =
+    opts.checkpoints === false ? null : new CheckpointStore({ stateDir: dirs.stateDir })
+
   const serviceHost = createServiceHost({
     workspaces: opts.workspaces,
     ...(opts.skillsDir !== undefined ? { skillsDir: opts.skillsDir } : {}),
@@ -274,6 +287,7 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     ...(policyStore !== undefined ? { policy: policyStore } : {}),
     ...(auditStore !== undefined ? { audit: auditStore } : {}),
     ...(watcherHost !== undefined ? { watcher: watcherHost } : {}),
+    ...(checkpointStore !== null ? { checkpoints: checkpointStore } : {}),
     ...(indexStore !== undefined && indexStore !== null
       ? {
           indexes: {
