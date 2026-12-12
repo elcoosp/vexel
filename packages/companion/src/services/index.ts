@@ -24,6 +24,26 @@
  * write until trusted". The gate is armed when the host mounts a trust
  * store; a host without one keeps the M66 behavior. Reads are never gated
  * (the registry stays visible so the client can render the prompt).
+ *
+ * M74 (milestones/M74.md) adds the capability policy gate and surface:
+ * capability.{list,check,grant,revoke,lock} behind the `policy`
+ * capability, and the enforced methods (fs.write, format.code,
+ * skills.install/update/remove) refuse to run without a matching grant
+ * with the specific `E_GRANT` code (E_LOCKED under the managed lock) —
+ * "No capability executes without a matching grant", enforced by the
+ * companion regardless of extension claims. core/capability-grants.ts is
+ * the fail-closed decision table, companion/src/policy.ts the persisted
+ * store. Checks never consume once-grants; continuation calls of an
+ * already-granted flow (fs.writeConfirm / fs.undo) ride the original
+ * grant's decision; reads are never gated (the M70 rule).
+ *
+ * M75 (milestones/M75.md) adds the audit log: every audited method (core
+ * AUDITED_METHODS — "reads of attachments, writes, commands, installs" —
+ * plus the policy decisions) appends one hash-chained entry with outcome
+ * and duration when the daemon mounts the audit store, and
+ * audit.{tail,export,verify,retention} ride the `policy` capability.
+ * core/audit-log.ts is the pure chain + schema, companion/src/audit.ts the
+ * append-only 0600 store with rotation and retention.
  */
 import fs from 'node:fs/promises'
 import fsSync from 'node:fs'
@@ -37,6 +57,15 @@ import {
   SearchPatternError,
   selectWorkspace,
   trustAllows,
+  grantTargetForMethod,
+  matchGrant,
+  planGrantPrompt,
+  auditTargetForMethod,
+  AUDITED_METHODS,
+  POLICY_GRANTABLE_CAPS,
+  type AuditOutcome,
+  type GrantDuration,
+  type GrantScope,
   type WorkspaceConfig,
   type WorkspaceRecord,
 } from '@vexel/core'
@@ -80,6 +109,8 @@ import {
   type CompanionServiceRequest,
 } from '../host-session.ts'
 import type { WorkspaceTrustStore } from '../trust.ts'
+import type { PolicyStore } from '../policy.ts'
+import type { AuditStore } from '../audit.ts'
 import { loadWorkspaceConfig } from '../workspace-config.ts'
 import { scanWorkspace } from '../index/scan.ts'
 import type { WorkspaceIndex } from '../index/workspace-index.ts'
@@ -113,6 +144,20 @@ export interface ServiceHostDeps {
    * untrusted workspace with `E_TRUST`; absent, the M66 behavior stands.
    */
   trust?: WorkspaceTrustStore
+  /**
+   * M74: the persisted capability policy store. When mounted, the enforced
+   * methods (fs.write / format.code / skills.*) refuse to run without a
+   * matching grant with `E_GRANT` — the companion enforces regardless of
+   * extension claims; absent, the M70 behavior stands.
+   */
+  policy?: PolicyStore
+  /**
+   * M75: the append-only audit store. When mounted, every audited method
+   * (core AUDITED_METHODS — reads of attachments, writes, commands,
+   * installs and the policy decisions) records one hash-chained entry with
+   * its outcome and duration; absent, the M74 behavior stands.
+   */
+  audit?: AuditStore
   /** M70: per-workspace config loader; defaults to the .vexel disk read. */
   loadConfig?: (ws: WorkspaceRecord) => WorkspaceConfig
   /** M70: the watcher host (started by the daemon when opts.watch). */
@@ -155,6 +200,10 @@ interface HostParams {
   sanitizeRoots: readonly string[]
   /** M70 trust gate + config + watcher wiring (optional by design). */
   trust: WorkspaceTrustStore | null
+  /** M74 policy gate (optional; armed when the daemon mounts a store). */
+  policy: PolicyStore | null
+  /** M75 audit store (optional; armed when the daemon mounts one). */
+  audit: AuditStore | null
   loadConfig: (ws: WorkspaceRecord) => WorkspaceConfig
   watcher: WorkspaceWatcherHost | null
   /** M71 index store (optional; the daemon mounts one when opts.index). */
@@ -180,6 +229,106 @@ function requireTrustedWorkspace(p: HostParams, selector: string): WorkspaceReco
     )
   }
   return ws
+}
+
+/**
+ * M74: the capability grant gate — "No capability executes without a
+ * matching grant" (milestones/M74.md). Runs inside each enforced handler
+ * AFTER the M70 trust gate (the workspace must be trusted before a prompt
+ * offers to change it) and before any pipeline work, exactly like E_TRUST:
+ * the denial carries the specific `E_GRANT` code so the client renders the
+ * grant prompt as the fix, or `E_LOCKED` under the managed-policy lock.
+ * Once-grants are consumed by the attempt — the consent is spent on the
+ * action it was asked for, successful or not. The gate is armed only when
+ * the host mounted a policy store.
+ */
+function requireGrant(
+  p: HostParams,
+  method: string,
+  params: Record<string, unknown>,
+  ws?: WorkspaceRecord
+): void {
+  if (!p.policy) return
+  const target = grantTargetForMethod(method, params, ws?.id)
+  if (!target) return
+  const request = {
+    cap: target.cap,
+    wsId: target.wsId,
+    ...(target.targetKind === 'directory' ? { dir: target.target } : { command: target.target }),
+  }
+  const decision = p.policy.evaluate(request)
+  if (decision.ok) return
+  if (decision.reason === 'locked') {
+    throw new BridgeError('E_LOCKED', 423, 'E_LOCKED — the managed-policy lock refuses this action')
+  }
+  const prompt = planGrantPrompt({
+    cap: target.cap,
+    wsId: target.wsId,
+    wsName: ws?.name ?? '',
+    target: target.target,
+    targetKind: target.targetKind,
+  })
+  throw new BridgeError(
+    'E_GRANT',
+    403,
+    'E_GRANT — ' +
+      prompt.headline +
+      ' Grant it with capability.grant (' +
+      prompt.risk +
+      ' risk, target ' +
+      prompt.target +
+      ')'
+  )
+}
+
+/** M75: a refusal by a guard/policy family is outcome 'denied'; every
+ * other failure is 'error'. */
+function isDenial(err: unknown): boolean {
+  return (
+    err instanceof BridgeError && ['E_DENIED', 'E_TRUST', 'E_GRANT', 'E_LOCKED'].includes(err.code)
+  )
+}
+
+/** M74: the policy store is required by the capability.* surface. */
+function requirePolicy(p: HostParams): PolicyStore {
+  if (!p.policy) {
+    throw new BridgeError('E_INVALID', 400, 'policy store not mounted')
+  }
+  return p.policy
+}
+
+/** M74: validate a grant scope from wire params (fail-closed shapes). */
+function parseGrantScope(raw: unknown): GrantScope {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new BridgeError('E_INVALID', 400, 'scope must be an object')
+  }
+  const scope = raw as Record<string, unknown>
+  if (scope.kind === 'workspace') return { kind: 'workspace' }
+  if (scope.kind === 'directory') {
+    const dir = typeof scope.dir === 'string' ? scope.dir : ''
+    const safe =
+      dir === '.' ||
+      (dir !== '' &&
+        !dir.startsWith('/') &&
+        !dir.split('/').some((part) => part === '' || part === '.' || part === '..'))
+    if (!safe) {
+      throw new BridgeError('E_INVALID', 400, 'directory scope must be a safe relative path')
+    }
+    return { kind: 'directory', dir }
+  }
+  if (scope.kind === 'command') {
+    const pattern = typeof scope.pattern === 'string' ? scope.pattern : ''
+    const bodyPart = pattern.endsWith('*') ? pattern.slice(0, -1) : pattern
+    if (pattern === '' || bodyPart.includes('*')) {
+      throw new BridgeError(
+        'E_INVALID',
+        400,
+        'command pattern must be a non-empty string with at most one trailing "*"'
+      )
+    }
+    return { kind: 'command', pattern }
+  }
+  throw new BridgeError('E_INVALID', 400, 'scope kind must be workspace, directory or command')
 }
 
 function body(p: HostParams): Record<string, unknown> {
@@ -377,8 +526,11 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
           throw new BridgeError('E_TOO_LARGE', 413, 'Content exceeds 512 KB limit')
         }
         // M70: the trust gate runs before any pipeline work — a denied
-        // write never creates a plan or a journal entry.
-        requireTrustedWorkspace(p, str(params['ws']))
+        // write never creates a plan or a journal entry. M74: the grant
+        // gate runs right after it — write power needs a matching grant
+        // (consumed when the duration is once) before the pipeline plans.
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        requireGrant(p, 'fs.write', params, ws)
         const invalid = invalidWriteRelPath(relPath)
         const outcome = await p.pipeline.plan(str(params['ws']), relPath, content)
         if (outcome.verdict === 'deny') {
@@ -536,6 +688,9 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
     'format.code': {
       cap: 'exec',
       handle: async (p) => {
+        // M74: format.code spawns a local formatter process — exec power
+        // needs a matching grant before the service queue is touched.
+        requireGrant(p, 'format.code', body(p))
         const params = body(p)
         const code = str(params['code'])
         const lang = (str(params['lang']) || 'txt').trim()
@@ -604,6 +759,9 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
     'skills.install': {
       cap: 'index',
       handle: async (p) => {
+        // M74: installs fetch remote content and write it to disk — write
+        // power needs a matching grant before the network is touched.
+        requireGrant(p, 'skills.install', body(p))
         const params = body(p)
         const repo = str(params['repo'])
         const name = str(params['name']) || undefined
@@ -639,6 +797,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
     'skills.update': {
       cap: 'index',
       handle: async (p) => {
+        requireGrant(p, 'skills.update', body(p))
         const params = body(p)
         return await updateRemoteSkill(str(params['id']), { dir: str(params['dir']) || undefined })
       },
@@ -647,6 +806,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
     'skills.remove': {
       cap: 'index',
       handle: async (p) => {
+        requireGrant(p, 'skills.remove', body(p))
         const params = body(p)
         const result = await removeLocalSkill(str(params['id']), str(params['dir']) || undefined)
         // BUG-24: a removal that matched nothing is a real 404, not a 200
@@ -925,6 +1085,211 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         }
       },
     },
+
+    // -- M74 capability policy -------------------------------------------
+    //
+    // The prompt/revocation surface over the companion policy store
+    // ("Policy storage and revocation UI"), riding a dedicated `policy`
+    // capability: a client that cannot manage grants never sees the
+    // methods, and the enforcement itself stays in the enforced handlers
+    // regardless of what the session negotiated.
+
+    'capability.list': {
+      cap: 'policy',
+      handle: async () => {
+        const policy = requirePolicy(p)
+        return {
+          ok: true,
+          grants: policy.list(),
+          managedLock: policy.managedLock(),
+          corrupt: policy.corrupt,
+        }
+      },
+    },
+
+    'capability.check': {
+      cap: 'policy',
+      handle: async (p) => {
+        const params = body(p)
+        const policy = requirePolicy(p)
+        const cap = str(params['cap'])
+        if (!(POLICY_GRANTABLE_CAPS as readonly string[]).includes(cap)) {
+          throw new BridgeError(
+            'E_INVALID',
+            400,
+            'cap must be one of ' + POLICY_GRANTABLE_CAPS.join(', ')
+          )
+        }
+        const target = str(params['target']).trim()
+        if (!target) {
+          throw new BridgeError('E_INVALID', 400, 'target is required (the exact path/command)')
+        }
+        const targetKind = params['targetKind'] === 'command' ? 'command' : 'directory'
+        const wsId = str(params['wsId']).trim() || '*'
+        const prompt = planGrantPrompt({
+          cap,
+          wsId,
+          wsName: str(params['wsName']),
+          target,
+          targetKind,
+        })
+        if (policy.managedLock()) return { decision: 'locked', prompt }
+        // Checks never consume: matchGrant over the live ledger, no
+        // evaluate (the once-grant must survive a preview).
+        const grant = matchGrant(policy.list(), {
+          cap,
+          wsId,
+          ...(targetKind === 'directory' ? { dir: target } : { command: target }),
+        })
+        if (grant) return { decision: 'granted', grant }
+        return { decision: 'prompt', prompt }
+      },
+    },
+
+    'capability.grant': {
+      cap: 'policy',
+      handle: async (p) => {
+        const params = body(p)
+        const policy = requirePolicy(p)
+        const cap = str(params['cap'])
+        if (!(POLICY_GRANTABLE_CAPS as readonly string[]).includes(cap)) {
+          throw new BridgeError(
+            'E_INVALID',
+            400,
+            'cap must be one of ' + POLICY_GRANTABLE_CAPS.join(', ')
+          )
+        }
+        const durationRaw = str(params['duration'])
+        if (durationRaw !== 'once' && durationRaw !== 'session' && durationRaw !== 'always') {
+          throw new BridgeError('E_INVALID', 400, "duration must be 'once', 'session' or 'always'")
+        }
+        const wsId = str(params['wsId']).trim()
+        if (!wsId) {
+          throw new BridgeError('E_INVALID', 400, 'wsId is required (workspace id or "*")')
+        }
+        const scope = parseGrantScope(params['scope'])
+        let grant
+        try {
+          grant = policy.grant({ cap, wsId, scope, duration: durationRaw as GrantDuration })
+        } catch (err: unknown) {
+          if ((err as { code?: unknown })?.code === 'E_LOCKED') {
+            throw new BridgeError(
+              'E_LOCKED',
+              423,
+              'E_LOCKED — the managed-policy lock refuses new capability grants'
+            )
+          }
+          throw err
+        }
+        return { ok: true, grant }
+      },
+    },
+
+    'capability.revoke': {
+      cap: 'policy',
+      handle: async (p) => {
+        const params = body(p)
+        const policy = requirePolicy(p)
+        const selector = {
+          ...(str(params['id']) !== '' ? { id: str(params['id']) } : {}),
+          ...(str(params['wsId']) !== '' ? { wsId: str(params['wsId']) } : {}),
+          ...(str(params['cap']) !== '' ? { cap: str(params['cap']) } : {}),
+        }
+        if (Object.keys(selector).length === 0) {
+          throw new BridgeError('E_INVALID', 400, 'revoke needs an id, wsId or cap selector')
+        }
+        const revoked = policy.revoke(selector)
+        if (revoked === 0) {
+          throw new BridgeError('E_NOT_FOUND', 404, 'No grant matched the selector')
+        }
+        return { ok: true, revoked }
+      },
+    },
+
+    'capability.lock': {
+      cap: 'policy',
+      handle: async (p) => {
+        const params = body(p)
+        const policy = requirePolicy(p)
+        if (typeof params['managed'] !== 'boolean') {
+          throw new BridgeError('E_INVALID', 400, 'managed must be a boolean')
+        }
+        policy.setManagedLock(params['managed'])
+        return { ok: true, managed: policy.managedLock() }
+      },
+    },
+
+    // -- M75 audit log ------------------------------------------------------
+    //
+    // The timeline/export surface over the companion audit store ("Export
+    // JSONL and verify-chain command", "Retention settings"), riding the
+    // `policy` capability like the grant surface — the security policy
+    // surface owns both.
+
+    'audit.tail': {
+      cap: 'policy',
+      handle: async (p) => {
+        if (!p.audit) throw new BridgeError('E_INVALID', 400, 'audit store not mounted')
+        const params = body(p)
+        const query = {
+          ...(str(params['capability']) !== '' ? { capability: str(params['capability']) } : {}),
+          ...(str(params['actor']) !== '' ? { actor: str(params['actor']) } : {}),
+          ...(str(params['outcome']) !== '' ? { outcome: str(params['outcome']) } : {}),
+          ...(str(params['thread']) !== '' ? { thread: str(params['thread']) } : {}),
+          ...(str(params['q']) !== '' ? { q: str(params['q']) } : {}),
+          ...(typeof params['limit'] === 'number' ? { limit: params['limit'] } : {}),
+        }
+        const page = await p.audit.tail(query)
+        return { ok: true, entries: page.entries, total: page.total }
+      },
+    },
+
+    'audit.export': {
+      cap: 'policy',
+      handle: async (p) => {
+        if (!p.audit) throw new BridgeError('E_INVALID', 400, 'audit store not mounted')
+        const params = body(p)
+        const query = {
+          ...(str(params['capability']) !== '' ? { capability: str(params['capability']) } : {}),
+          ...(str(params['actor']) !== '' ? { actor: str(params['actor']) } : {}),
+          ...(str(params['outcome']) !== '' ? { outcome: str(params['outcome']) } : {}),
+          ...(str(params['thread']) !== '' ? { thread: str(params['thread']) } : {}),
+          ...(str(params['q']) !== '' ? { q: str(params['q']) } : {}),
+        }
+        const jsonl = await p.audit.exportJsonl(query)
+        const lines = jsonl === '' ? [] : jsonl.trim().split('\n')
+        return { ok: true, jsonl, count: lines.length }
+      },
+    },
+
+    'audit.verify': {
+      cap: 'policy',
+      handle: async (p) => {
+        if (!p.audit) throw new BridgeError('E_INVALID', 400, 'audit store not mounted')
+        return { ok: true, ...(await p.audit.verifyChain()) }
+      },
+    },
+
+    'audit.retention': {
+      cap: 'policy',
+      handle: async (p) => {
+        if (!p.audit) throw new BridgeError('E_INVALID', 400, 'audit store not mounted')
+        const params = body(p)
+        const settings: { maxEntries?: number; maxAgeDays?: number } = {}
+        if (typeof params['maxEntries'] === 'number') settings.maxEntries = params['maxEntries']
+        if (typeof params['maxAgeDays'] === 'number') settings.maxAgeDays = params['maxAgeDays']
+        if (settings.maxEntries !== undefined || settings.maxAgeDays !== undefined) {
+          if ((settings.maxEntries ?? 1) < 1 || (settings.maxEntries ?? 1) > 1_000_000) {
+            throw new BridgeError('E_INVALID', 400, 'maxEntries must be between 1 and 1000000')
+          }
+          if ((settings.maxAgeDays ?? 1) < 1 || (settings.maxAgeDays ?? 1) > 3650) {
+            throw new BridgeError('E_INVALID', 400, 'maxAgeDays must be between 1 and 3650')
+          }
+          await p.audit.setRetention(settings)
+        }
+        return { ok: true, ...p.audit.retention() }
+      },
+    },
   }
   /** M71: resolve the index for a workspace selector (E_INVALID when absent). */
   async function requireIndex(p: HostParams, selector: string): Promise<WorkspaceIndex> {
@@ -992,6 +1357,8 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     skillsDir,
     sanitizeRoots,
     trust: deps.trust ?? null,
+    policy: deps.policy ?? null,
+    audit: deps.audit ?? null,
     loadConfig: deps.loadConfig ?? ((ws: WorkspaceRecord) => loadWorkspaceConfig(ws.path)),
     watcher: deps.watcher ?? null,
     indexes: deps.indexes ?? null,
@@ -999,11 +1366,18 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
 
   const services: Record<string, CompanionService> = {}
   for (const [method, entry] of Object.entries(METHODS)) {
+    // M75: the audited methods record one hash-chained entry per call with
+    // the outcome and duration — a failure of the audit store never masks
+    // the call's own result.
+    const audited = (AUDITED_METHODS as readonly string[]).includes(method)
     services[method] = {
       call: async (req: CompanionServiceRequest) => {
+        const started = performance.now()
+        let outcome: AuditOutcome = 'ok'
         try {
           return await entry.handle(hostParams({ ...req, caps: [] }))
         } catch (err: unknown) {
+          outcome = isDenial(err) ? 'denied' : 'error'
           if (err instanceof BridgeError) throw err
           // Stable-code mapping for engine errors that carry a code
           // (ENOENT family → E_NOT_FOUND, everything else → E_INTERNAL).
@@ -1016,6 +1390,28 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
             500,
             sanitizeErrorText(getErrorMessage(err), sanitizeRoots)
           )
+        } finally {
+          if (audited && deps.audit) {
+            const target = auditTargetForMethod(
+              method,
+              (req.params ?? {}) as Record<string, unknown>
+            )
+            if (target) {
+              try {
+                await deps.audit.append({
+                  actor: 'extension',
+                  capability: entry.cap ?? 'public',
+                  action: method,
+                  target,
+                  outcome,
+                  durationMs: performance.now() - started,
+                })
+              } catch {
+                // The audit append must never turn a service result into a
+                // different failure — the M75 chain skips, never lies.
+              }
+            }
+          }
         }
       },
     }
