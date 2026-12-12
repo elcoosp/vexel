@@ -56,6 +56,8 @@
 | [0063](0063-firefox-parity.md) | Firefox parity: one-source manifest derivation and a code-enforced gap matrix (M151) | Accepted |
 | [0064](0064-safari-port.md) | Safari port: one derived store target, MDN-pinned facts, maintainer-gated App Store surface (M152) | Accepted |
 | [0065](0065-chromium-family-install-channels.md) | Chromium family: shipped-artifact install channels, not derivation targets (M153) | Accepted |
+| [0069](0069-command-output-attach.md) | Command output attach: compose, don't forward | Accepted |
+| [0070](0070-test-failure-parsers.md) | Test-runner parsers: one schema, shape-routed readers | Accepted |
 
 ## How to add an ADR
 
