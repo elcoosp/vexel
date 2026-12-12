@@ -11,6 +11,7 @@ import type { BrowseEntry } from '../palette-ui.ts'
 import { RECENT_FILES_MAX } from './state.ts'
 import type { PaletteEffect, PaletteState, RecentEntry } from './state.ts'
 import { fileItems } from './selection.ts'
+import { activateSearchEntry } from './search.ts'
 
 export function activateEntry(s: PaletteState, idx: number, meta: boolean): PaletteEffect[] {
   const charsToStrip = s.tokenLen > 0 ? s.tokenLen : 0
@@ -78,7 +79,9 @@ export function activateEntry(s: PaletteState, idx: number, meta: boolean): Pale
       { kind: 'readSkill', skillId: skill.id, full: meta, charsToStrip },
     ]
   }
-  // Files mode: the unified list decides.
+  // Files mode: the unified list decides; an active search result set
+  // replaces it (M72 provider rows).
+  if (s.search) return activateSearchEntry(s, idx)
   const entry = fileItems(s)[idx]
   if (!entry) return []
   if ((entry as BrowseEntry).relPath === '__git_diff__') {
