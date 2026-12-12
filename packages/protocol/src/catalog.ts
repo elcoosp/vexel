@@ -2328,6 +2328,97 @@ export const CATALOG = {
     timeoutMs: 120_000,
     idempotent: false,
   },
+  'secret.set': {
+    // M86 (milestones/M86.md): "Store tokens (GitHub, registries,
+    // providers) in the OS keychain via the companion and expose only
+    // references to the extension." The VALUE rides this one call (over
+    // the paired transport) and lands in the OS keychain — it is never
+    // echoed back: every response of the four secret.* methods carries
+    // references only. Behind the `secrets` capability + the M74 grant
+    // gate (`secret:<ref>` target, high risk) + the M75 audit chain.
+    type: 'SECRET_SET',
+    request: s.object({
+      ref: s.string().min('secret://a/b'.length).max(132),
+      value: s.string().min(1).max(8192),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ref: s.optional(s.string().max(132)),
+      rotation: s.optional(s.string().max(16)),
+      reason: s.optional(s.string().max(400)),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 30_000,
+    idempotent: false,
+  },
+  'secret.delete': {
+    // M86 scope: "Removing a secret revokes dependent features
+    // gracefully." The caller names its dependents (the companion
+    // refuses an unknown-blast-radius delete); `confirm: true` is the
+    // consent; the answer carries the revoke list the UI applies.
+    type: 'SECRET_DELETE',
+    request: s.object({
+      ref: s.string().min('secret://a/b'.length).max(132),
+      confirm: s.optional(s.boolean()),
+      dependents: s.optional(s.array(s.string().max(64))),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      ref: s.optional(s.string().max(132)),
+      revoked: s.optional(s.array(s.string().max(64))),
+      reason: s.optional(s.string().max(400)),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 30_000,
+    idempotent: false,
+  },
+  'secret.list': {
+    // M86: "expose only references to the extension" — the list answers
+    // {ref, lastSet} pairs; there is NO value field to request.
+    type: 'SECRET_LIST',
+    request: s.object({}),
+    response: s.object({
+      ok: s.boolean(),
+      refs: s.optional(
+        s.array(
+          s.object({
+            ref: s.string().max(132),
+            lastSet: s.optional(s.string().max(32)),
+          })
+        )
+      ),
+      backend: s.optional(s.string().max(40)),
+      reason: s.optional(s.string().max(400)),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 15_000,
+    idempotent: true,
+  },
+  'secret.test': {
+    // M86: the add/remove/test UI's reachability probe — the backend
+    // answers whether the reference resolves; the value never moves.
+    type: 'SECRET_TEST',
+    request: s.object({
+      ref: s.string().min('secret://a/b'.length).max(132),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      reachable: s.optional(s.boolean()),
+      backend: s.optional(s.string().max(40)),
+      reason: s.optional(s.string().max(400)),
+      error: s.optional(s.string()),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 15_000,
+    idempotent: true,
+  },
 } satisfies Record<string, MethodDef>
 
 export type CatalogName = keyof typeof CATALOG
