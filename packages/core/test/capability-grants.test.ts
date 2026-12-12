@@ -95,7 +95,7 @@ describe('M74 — the grant ledger envelope (fail-closed parse)', () => {
   })
 
   it('only the power capabilities are grantable', () => {
-    expect(POLICY_GRANTABLE_CAPS).toEqual(['fs.write', 'exec', 'git'])
+    expect(POLICY_GRANTABLE_CAPS).toEqual(['fs.write', 'exec', 'git', 'secrets'])
   })
 })
 
@@ -171,6 +171,11 @@ describe('M74 — the enforced-method table (companion-side gate)', () => {
       'review.stage',
       'git.branch',
       'git.commit',
+      // M86: the keychain writes the OS credential store — the same
+      // consent gate applies (cap `secrets`, high risk); list/test stay
+      // read-shaped behind the capability alone (the M70 rule).
+      'secret.set',
+      'secret.delete',
     ])
   })
 
