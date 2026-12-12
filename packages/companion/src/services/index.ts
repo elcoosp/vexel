@@ -86,7 +86,7 @@ import { getSharedFormatterService } from '@vexel/bridge/src/formatter-service.t
 // /v1/commands routes over the same core/command-runner decision table.
 import { runCommandEngine } from '@vexel/bridge/src/command-engine.ts'
 import { COMMAND_RUN_LIMITS, planCommandRun, type CommandRunPlan } from '@vexel/core'
-import { detectSandboxTools } from '../sandbox/detect.ts'
+import { detectSandboxTools } from '@vexel/bridge/src/sandbox/detect.ts'
 
 /** M77: the per-process cached sandbox probe. */
 let SANDBOX_PROBE_CACHE: Awaited<ReturnType<typeof detectSandboxTools>> | null = null
