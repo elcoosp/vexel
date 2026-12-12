@@ -56,6 +56,10 @@ describe('M70 event envelope — grammar and capability vocabulary', () => {
     expect((COMPANION_CAPABILITIES as readonly string[]).includes('workspace')).toBe(true)
   })
 
+  it('M86 — the secrets capability joins the negotiated vocabulary', () => {
+    expect((COMPANION_CAPABILITIES as readonly string[]).includes('secrets')).toBe(true)
+  })
+
   it('the protocol minor moves to 1 (backward-compatible addition)', () => {
     expect(COMPANION_PROTO).toEqual({ major: 1, minor: 1 })
   })
