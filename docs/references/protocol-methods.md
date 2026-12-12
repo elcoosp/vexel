@@ -89,3 +89,8 @@ docs-match-code test fails when this file drifts from the registry.
 | `checkpoint.diff` | method | `"CHECKPOINT_DIFF" · ≤ 1048576 B · 60000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `review.revertHunk` | method | `"REVIEW_REVERT_HUNK" · ≤ 32768 B · 120000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `review.stage` | method | `"REVIEW_STAGE" · ≤ 65536 B · 60000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `update.status` | method | `"UPDATE_STATUS" · ≤ 16384 B · 15000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `update.check` | method | `"UPDATE_CHECK" · ≤ 16384 B · 30000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `update.apply` | method | `"UPDATE_APPLY" · ≤ 16384 B · 300000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `git.branch` | method | `"GIT_BRANCH" · ≤ 16384 B · 60000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `git.commit` | method | `"GIT_COMMIT" · ≤ 65536 B · 120000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
