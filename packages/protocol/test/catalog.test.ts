@@ -23,6 +23,12 @@ describe('protocol/catalog — message catalogue v1', () => {
         'bridge.health',
         'cache.get',
         'cache.put',
+        // M81 (milestones/M81.md): the shadow-git checkpoint timeline —
+        // snapshot / list / restore (dryRun = the diff preview) / prune.
+        'checkpoint.list',
+        'checkpoint.prune',
+        'checkpoint.restore',
+        'checkpoint.snapshot',
         // M76 (milestones/M76.md): the opt-in command runner — the config
         // registry read and the by-name run over the workspace
         // .vexel/config.toml definitions.
@@ -80,6 +86,10 @@ describe('protocol/catalog — message catalogue v1', () => {
         'library.import',
         'library.query',
         'library.search',
+        // M80 (milestones/M80.md): the redacted tail window and the
+        // snapshot attach compose over log-shaped workspace files.
+        'logs.attach',
+        'logs.tail',
         'library.thread',
         'notify.history',
         'notify.push',
