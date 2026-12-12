@@ -423,4 +423,19 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) =>
       lazyChunk(ctx, import('./cheat-sheet.ts'), (m) => m.initCheatSheet(ctx.ui.notify)),
   },
+  {
+    // M87: the prompt template insertion — the surface dispatches
+    // `vexel-template-insert` with the template source, its declared
+    // inputs, the collected form values and the workspace snapshot it
+    // already holds; this feature validates through the core tables,
+    // renders through the M87 engine and lands the text (inline into the
+    // reachable composer, clipboard fallback otherwise — the preview IS
+    // the payload). The M6 kill switch is `features.promptTemplates`,
+    // default on.
+    when: aiModeOnly,
+    id: 'prompt-templates',
+    killSwitchPath: 'features.promptTemplates',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./prompt-template.ts'), (m) => m.initPromptTemplateInsertion(ctx)),
+  },
 ]
