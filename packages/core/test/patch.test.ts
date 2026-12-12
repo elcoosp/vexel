@@ -209,7 +209,7 @@ describe('core/patch — planPatchWrites (M17 policy on every operation)', () =>
     expect(plan.blocked.some((b) => b.reason.match(/deny|hook/i))).toBe(true)
   })
 
-  it('delete and rename are policy-checked but need a transport operation (M82 seam)', () => {
+  it('delete and rename are policy-checked but fail closed (not content writes — ADR 0073 §4)', () => {
     const patch = parsePatch(
       `diff --git a/tmp/old.log b/tmp/old.log\ndeleted file mode 100644\n--- a/tmp/old.log\n+++ /dev/null\n` +
         `diff --git a/old-name.ts b/new-name.ts\nrename from old-name.ts\nrename to new-name.ts\n`
@@ -218,7 +218,7 @@ describe('core/patch — planPatchWrites (M17 policy on every operation)', () =>
     expect(plan.results.every((r) => r.ok)).toBe(true)
     expect(plan.plans).toHaveLength(0)
     expect(plan.blocked).toHaveLength(2)
-    for (const b of plan.blocked) expect(b.reason).toMatch(/transport/i)
+    for (const b of plan.blocked) expect(b.reason).toMatch(/content write/i)
   })
 
   it('a readonly workspace denies every planned write (M17 policy passthrough)', () => {
