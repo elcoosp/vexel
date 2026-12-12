@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vexel.dev/schemas/skills-v2.schema.json",
+  "title": "Vexel Skills v2 frontmatter",
+  "type": "object",
+  "required": ["name", "description"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "maxLength": 64,
+      "description": "Kebab id; falls back to the directory id through the compatibility layer."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "The palette row's second line."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$",
+      "description": "Semver; present means the author declares a v2 skill."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+      "maxItems": 10
+    },
+    "triggers": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9/_-]*$", "maxLength": 64 },
+      "maxItems": 5,
+      "description": "Lowercase palette words."
+    },
+    "inputs": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 40 },
+          "kind": { "enum": ["text", "choice", "file"] },
+          "required": { "type": "boolean" },
+          "prompt": { "type": "string", "maxLength": 200 },
+          "default": { "type": "string" },
+          "options": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "maxItems": 8,
+            "description": "Required for kind=choice; the default must be one of them."
+          }
+        }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9._-]*$", "maxLength": 64 },
+      "description": "Capability tokens."
+    },
+    "license": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.+-]+(\\s+(AND|OR|WITH)\\s+[A-Za-z0-9.+-]+)*$",
+      "description": "SPDX expression."
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Relative text-file path (M23 path policy); content loads lazily via the M24 seam."
+      },
+      "description": "Lazy references — paths only."
+    }
+  },
+  "x-extensions": "Fields prefixed with x- are vendor extensions and preserved verbatim.",
+  "x-legacy-absorbed": ["allowed-tools", "metadata"],
+  "x-asset-policy": {
+    "references": "lazy — paths only; content rides the M24 getSkillRef seam on demand",
+    "scripts": "listed as metadata, never executed by Vexel (v2, documented)"
+  }
+}
