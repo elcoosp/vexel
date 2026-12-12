@@ -5,12 +5,14 @@
  * indexes into the same list the view renders) and the recents hygiene.
  */
 import type { PaletteState, RecentEntry } from './state.ts'
+import { searchItems } from './search.ts'
 import type { BrowseEntry } from '../palette-ui.ts'
 
 /** The live selectable row count — the single source shared with machine.ts. */
 export function selectableCount(s: PaletteState): number {
   if (s.mode === 'refs') return s.refs.length
   if (s.mode === 'skills') return s.filteredSkills.length + s.remoteSkills.length
+  if (s.search) return searchItems(s).length
   return fileItems(s).length
 }
 
