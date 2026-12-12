@@ -29,6 +29,8 @@ import {
   parseContextPack,
   validateContextPack,
   packContentHash,
+  runCodeSearch,
+  SearchPatternError,
   type ContextIo,
   type ContextPackV1,
   type OutlineExtractor,
@@ -905,6 +907,121 @@ function repoMapHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
 }
 
 // ---------------------------------------------------------------------------
+// M72 code search — one engine call over the workspace (PAT-09 with the
+// companion `search.code` wire method; the same core/runCodeSearch seam).
+// ---------------------------------------------------------------------------
+
+function codeSearchHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody()
+      const q = typeof body.q === 'string' ? body.q : ''
+      const dir = typeof body.dir === 'string' ? body.dir : ''
+      const asStrings = (value: unknown): string[] =>
+        Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []
+      const asBool = (value: unknown): boolean | undefined =>
+        typeof value === 'boolean' ? value : undefined
+      const asCount = (value: unknown, min: number, max: number): number | undefined => {
+        if (value === undefined) return undefined
+        if (typeof value !== 'number' || !Number.isInteger(value) || value < min || value > max) {
+          throw new BridgeError('E_INVALID', 400, 'invalid numeric option (out of range)')
+        }
+        return value
+      }
+      if (mode === 'legacy') {
+        throw new BridgeError('E_INVALID', 400, 'code search is v2-only (no legacy alias)')
+      }
+      if (!q.trim()) {
+        throw new BridgeError('E_INVALID', 400, 'q must not be empty')
+      }
+      // M16: workspace-scoped resolution (unknown ws → 403 E_DENIED).
+      const resolved = await deps.guard.resolve(wsFromBody(body), dir, 'dir')
+      if (!resolved.ok) throw deniedGuard(resolved)
+
+      const { files: listed } = await listWorkspaceFiles(resolved.workspace.path)
+      const scope = dir === '' ? '' : dir.replace(/\/+$/, '') + '/'
+      const candidates = scope === '' ? listed : listed.filter((rel) => rel.startsWith(scope))
+
+      // M16 policy deny globs ride the engine's first filter (a denied
+      // path never appears in any result group).
+      const policy = await deps.guard.policyFor(resolved.workspace)
+
+      // The M44 loader seam feeds the symbols group (lazy, cached per
+      // process; failures degrade those languages to regex).
+      let extractor: OutlineExtractor | undefined
+      if (body.useTreeSitter !== false) {
+        const treeExtractor = getSharedTreeSitterExtractor()
+        const needed = new Set<string>()
+        for (const rel of candidates) {
+          const lang = languageIdFromPath(rel)
+          if (lang !== null && REPO_MAP_LANGUAGES.has(lang)) needed.add(lang)
+        }
+        await treeExtractor.ensureLanguages(needed)
+        extractor = treeExtractor
+      }
+
+      const result = await runCodeSearch(
+        {
+          q,
+          mode: body.mode === 'symbol' ? 'symbol' : 'text',
+          regex: asBool(body.regex),
+          caseSensitive: asBool(body.caseSensitive),
+          wholeWord: asBool(body.wholeWord),
+          includeGlobs: asStrings(body.include),
+          excludeGlobs: asStrings(body.exclude),
+          denyGlobs: policy.denyGlobs ?? [],
+          secretMode: deps.secrets.mode,
+          secretAllowlist: deps.secrets.listAllowlist(),
+          contextLines: asCount(body.context, 0, 10),
+          limit: asCount(body.limit, 1, 500),
+          maxMatchesPerFile: asCount(body.maxMatchesPerFile, 1, 50),
+          maxScans: asCount(body.maxScans, 1, 100_000),
+          symbolLimit: asCount(body.symbolLimit, 0, 200),
+          pathLimit: asCount(body.pathLimit, 0, 200),
+        },
+        {
+          candidates: () => candidates,
+          read: async (rel) => {
+            // BUG-34 discipline: the listing already refuses symlinks; the
+            // read rides the same workspace confinement and a 512 KB cap.
+            const abs = path.join(resolved.workspace.path, rel)
+            try {
+              const st = await fs.stat(abs)
+              if (!st.isFile() || st.size > 512 * 1024) return null
+              const raw = await fs.readFile(abs, 'utf8')
+              if (raw.includes('\u0000')) return null
+              return raw
+            } catch {
+              // Vanished between listing and read — the search skips it.
+              return null
+            }
+          },
+          ...(extractor !== undefined
+            ? {
+                outline: (relPath: string, content: string) => {
+                  try {
+                    return extractor!.extract(relPath, content)
+                  } catch {
+                    // A hostile file degrades to no symbols, never an error.
+                    return null
+                  }
+                },
+              }
+            : {}),
+        },
+        ctx.signal
+      )
+      return ok({ ok: true, dir, ...result })
+    } catch (err: unknown) {
+      if (err instanceof SearchPatternError) {
+        return failure(new BridgeError('E_INVALID', 400, err.message), deps, mode)
+      }
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // M45 context packs — `<workspace>/.vexel/packs/<id>.json`
 // ---------------------------------------------------------------------------
 
@@ -1767,6 +1884,18 @@ const ROUTE_DEFS: RouteDefSpec[] = [
       since: 'v0.8.0',
     },
     make: (deps, mode) => repoMapHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/search/code',
+      summary:
+        'Search workspace code: text or symbol mode, glob filters, snippet windows with line ranges, deny + secret-scan respect (M72 engine)',
+      auth: 'credentialed',
+      maxBodyBytes: 16 * 1024,
+      since: 'v1.1.0',
+    },
+    make: (deps, mode) => codeSearchHandler(deps, mode),
   },
   {
     descriptor: {
