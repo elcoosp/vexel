@@ -301,3 +301,17 @@ node examples/protocol-rpc.mts
   paths and scores only, never content), the health/status surface, and
   the corruption recovery that quarantines a hostile database file and
   rebuilds fresh.
+
+- `capability-policy.mts` — M74: the capability policy surface without a
+  browser — the `E_GRANT` write gate ("No capability executes without a
+  matching grant"), the `capability.check` prompt payload with the exact
+  target and risk label, the once grant consumed by its attempt, the
+  session grant that never persists, the persisted always grant unwound by
+  an immediate revoke, and the managed-policy lock refusing new decisions.
+
+- `audit-log.mts` — M75: the audit log without a browser — the audited
+  actions (reads, writes, grant decisions) landing as hash-chained entries
+  with outcomes and durations, the newest-first tail filters, verify-chain
+  over the intact log, the tamper demo (an edited line breaks the chain at
+  that position), the JSONL export, and the retention trim that re-anchors
+  the chain at the oldest kept entry.
