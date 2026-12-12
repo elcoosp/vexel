@@ -62,6 +62,8 @@
 | [0072](0072-checkpoints.md) | Checkpoints: a real shadow git, never the user's (M81) | Accepted |
 | [0073](0073-patch-pipeline.md) | Patch pipeline v2: journaled exact-byte revert, not reverse-patching (M82) | Accepted |
 | [0074](0074-review-changes.md) | Review changes: the companion owns the diff, only confidence-1 reverts (M83) | Accepted |
+| [0075](0075-companion-update-channel.md) | Companion auto-update: signed manifests, two-stage verify, automatic rollback (M69) | Accepted |
+| [0076](0076-git-workflow.md) | Git workflow: plan the argv, run the hooks, never push (M84) | Accepted |
 
 ## How to add an ADR
 
