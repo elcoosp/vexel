@@ -52,6 +52,23 @@ function stripComments(text: string): string {
 const STORAGE_KEY_PATTERN = /['"`](vexel:[\w:-]+|vexel_[\w:-]+|bridgeAuth|bridgeToken)['"`]/g
 /** Only database-name-shaped literals: `vexel-*-db` and the legacy purge target. */
 const IDB_NAME_PATTERN = /['"`](vexel-[\w-]+-db|vexel-local-fs)['"`]/g
+/**
+ * M74: the Native-Messaging host name rides `connectNative('<name>')` and
+ * is NOT a chrome.storage key — subtract those literals from the storage
+ * scan so the host id does not have to masquerade as an inventory entry.
+ * Every `vexel_*` storage key still fails the scan below.
+ */
+const NATIVE_HOST_PATTERN = /connectNative\(\s*['"`]([^'"`]+)['"`]\s*\)/g
+
+function scanNativeHosts(): Set<string> {
+  const found = new Set<string>()
+  for (const file of SOURCE_FILES) {
+    const text = stripComments(fs.readFileSync(file, 'utf8'))
+    let match: RegExpExecArray | null
+    while ((match = NATIVE_HOST_PATTERN.exec(text)) !== null) found.add(match[1])
+  }
+  return found
+}
 
 function scanLiterals(pattern: RegExp): Set<string> {
   const found = new Set<string>()
@@ -91,6 +108,7 @@ describe('M20 — privacy inventory equals runtime reality', () => {
       }
     }
     const used = scanLiterals(STORAGE_KEY_PATTERN)
+    for (const host of scanNativeHosts()) used.delete(host)
     const missing = [...used].filter((key) => !listed.has(key))
     expect(
       missing,
