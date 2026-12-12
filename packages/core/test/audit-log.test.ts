@@ -178,6 +178,8 @@ describe('M75 — the audited-method table and targets', () => {
       'patch.pipeline.run',
       'review.revertHunk',
       'review.stage',
+      'git.branch',
+      'git.commit',
     ])
   })
 
