@@ -3,7 +3,7 @@
  * Acceptance: "Overhead < 50 ms per command start." The decision path
  * (probe cached → profile decision → argv build) must stay far below it.
  */
-import { bench, run } from 'tinybench'
+import { Bench } from 'tinybench'
 import { planSandbox } from '@vexel/core'
 
 const PROBE = {
@@ -15,19 +15,19 @@ const PROBE = {
 }
 const PROBE_BWRAP = { ...PROBE, bwrap: true }
 
-const b = new bench()
+const b = new Bench()
 b.add('planSandbox rlimits path', () => {
   planSandbox({ profile: 'workspace-rw', probe: PROBE, consent: true })
 })
 b.add('planSandbox bwrap path', () => {
   planSandbox({ profile: 'no-network', probe: PROBE_BWRAP })
 })
-await run()
-const rows = b.table.rows ?? []
-for (const row of rows) console.log(String(row.toJSON ? row.toJSON() : row))
+await b.run()
+const rows = (await b.run()) as Array<{ name: string; result?: { p95?: number } }>
+for (const row of rows) console.log(row.name, row.result?.p95?.toFixed(4) ?? '')
 const p95 = (name: string): number => {
-  const r = rows.find((x) => String(x.toJSON ? x.toJSON() : x).includes(name))
-  return (r as unknown as { result?: { p95?: number } })?.result?.p95 ?? Number.NaN
+  const r = rows.find((x) => x.name.includes(name))
+  return r?.result?.p95 ?? Number.NaN
 }
 console.log(
   'M77 sandbox.bench p95(ms):',
