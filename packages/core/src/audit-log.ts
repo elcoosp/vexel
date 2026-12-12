@@ -84,6 +84,14 @@ export const AUDITED_METHODS = [
   'checkpoint.snapshot',
   'checkpoint.restore',
   'checkpoint.prune',
+  // M82: the patch pipeline writes files and spawns formatters/commands
+  // in one call — the run itself is the audited action (status reads are
+  // not).
+  'patch.pipeline.run',
+  // M83: the review flow rewrites a file (hunk revert) or writes the
+  // user's git index (partial staging) — both are audited with the path.
+  'review.revertHunk',
+  'review.stage',
 ] as const
 
 const ACTORS: ReadonlySet<string> = new Set(['extension', 'companion', 'cli'])
@@ -346,6 +354,22 @@ export function auditTargetForMethod(
   if (method === 'checkpoint.prune') {
     const ws = str(params.ws)
     return ws ? 'checkpoint-prune:' + ws : 'checkpoint-prune'
+  }
+  // M82: the audited target is the pipeline shape, not the patch bytes —
+  // the patch may embed workspace content the audit timeline must not
+  // duplicate.
+  if (method === 'patch.pipeline.run') {
+    return 'pipeline:' + (str(params.preset) || 'default')
+  }
+  // M83: the review targets carry the exact file path (revertHunk rides
+  // the top-level path; stage names it inside the accepted set).
+  if (method === 'review.revertHunk') {
+    return str(params.path) || null
+  }
+  if (method === 'review.stage') {
+    const accepted = Array.isArray(params.accepted) ? (params.accepted as unknown[]) : []
+    const first = accepted[0] as { path?: unknown } | undefined
+    return first !== undefined && typeof first.path === 'string' ? first.path : null
   }
   return null
 }

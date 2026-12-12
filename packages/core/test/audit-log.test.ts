@@ -175,6 +175,9 @@ describe('M75 — the audited-method table and targets', () => {
       'checkpoint.snapshot',
       'checkpoint.restore',
       'checkpoint.prune',
+      'patch.pipeline.run',
+      'review.revertHunk',
+      'review.stage',
     ])
   })
 
