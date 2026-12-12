@@ -374,6 +374,82 @@ export const CATALOG = {
     timeoutMs: 12000,
     idempotent: true,
   },
+  'search.code': {
+    // M72 (milestones/M72.md): "Add `@search:` and `@symbol:` context
+    // providers with live results, previews and one-click attach of
+    // matches with surrounding lines." One query returns all three palette
+    // result groups (files, symbols, matches) from the ONE core engine
+    // (runCodeSearch) behind POST /v1/search/code; the snippets carry
+    // accurate 1-based line ranges and the truncated flag rides the
+    // refinement hint.
+    type: 'SEARCH_CODE',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      dir: s.optional(s.string().max(1024)),
+      q: s.string().min(1).max(500),
+      mode: s.optional(s.union(s.literal('text'), s.literal('symbol'))),
+      regex: s.optional(s.boolean()),
+      caseSensitive: s.optional(s.boolean()),
+      wholeWord: s.optional(s.boolean()),
+      include: s.optional(s.array(s.string().max(200))),
+      exclude: s.optional(s.array(s.string().max(200))),
+      context: s.optional(s.number()),
+      limit: s.optional(s.number()),
+      maxMatchesPerFile: s.optional(s.number()),
+      maxScans: s.optional(s.number()),
+    }),
+    response: s.object({
+      ok: s.optional(s.boolean()),
+      dir: s.optional(s.string()),
+      q: s.string(),
+      mode: s.union(s.literal('text'), s.literal('symbol')),
+      pattern: s.string(),
+      files: s.array(s.object({ relPath: s.string(), score: s.number() })),
+      symbols: s.array(
+        s.object({
+          relPath: s.string(),
+          name: s.string(),
+          kind: s.string(),
+          line: s.number(),
+          signature: s.string(),
+          score: s.number(),
+          startLine: s.number(),
+          endLine: s.number(),
+          snippet: s.string(),
+        })
+      ),
+      matches: s.array(
+        s.object({
+          relPath: s.string(),
+          line: s.number(),
+          endLine: s.number(),
+          col: s.number(),
+          lines: s.array(s.number()),
+          snippet: s.string(),
+          omittedBefore: s.optional(s.number()),
+          omittedAfter: s.optional(s.number()),
+          secretFindings: s.optional(
+            s.array(
+              s.object({
+                ruleId: s.string(),
+                line: s.number(),
+                col: s.number(),
+                preview: s.string(),
+                length: s.number(),
+              })
+            )
+          ),
+        })
+      ),
+      truncated: s.boolean(),
+      scans: s.number(),
+      refinementHint: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4 * 1024 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
   'fs.write': {
     type: 'WRITE_FILE',
     // The workspace selector rides the BRIDGE wire (`ws` body field, M16);
