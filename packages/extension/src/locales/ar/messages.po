@@ -302,9 +302,11 @@ msgstr "قيمة تشبه بيانات الاعتماد على وشك مغادر
 msgid "A{0} vs B{1}"
 msgstr "A{0} مقابل B{1}"
 
-#: src/features/prompt-rewrite-panel.ts:219
 msgid "Accept"
 msgstr "قبول"
+
+msgid "Accepted"
+msgstr "تم القبول"
 
 #. placeholder {0}: String(d.activeRevision)
 #: src/adapters/drift-surface.ts:44
@@ -427,6 +429,10 @@ msgstr "إجابة {0}"
 msgid "Answer to read"
 msgstr "إجابة للقراءة"
 
+#: src/features/patch-pipeline-surface.ts:237
+msgid "applied"
+msgstr "مطبقة"
+
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
@@ -437,6 +443,10 @@ msgstr "طُبقت {0} ملفات"
 #: src/features/apply-patch.ts:254
 msgid "Apply"
 msgstr "تطبيق"
+
+#: src/features/patch-pipeline-surface.ts:125
+msgid "Apply + format + verify"
+msgstr "تطبيق + تنسيق + تحقق"
 
 #: src/features/multi-file.ts:302
 msgid "Apply all"
@@ -460,6 +470,10 @@ msgstr "تطبيق الاستيراد"
 #: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "تطبيق المدموج"
+
+#: src/features/patch-pipeline-surface.ts:126
+msgid "Apply only"
+msgstr "تطبيق فقط"
 
 #: src/features/code-save.ts:467
 msgid "Apply patch"
@@ -533,6 +547,10 @@ msgstr "إرفاق مخرجات الأمر"
 msgid "Attach crop"
 msgstr "إرفاق القصاصة"
 
+#: src/features/patch-pipeline-surface.ts:199
+msgid "Attach failure to composer"
+msgstr "إرفاق الفشل بالمحرر"
+
 #: src/features/onboarding.ts:392
 msgid "Attach file or Pack folder"
 msgstr "إرفاق ملف أو مجلد Pack"
@@ -558,6 +576,7 @@ msgstr "الإرفاق مرفوض — لا إيماءة مستخدم."
 msgid "Attach selected"
 msgstr "إرفاق المحدد"
 
+#: src/features/log-tail-surface.ts:167
 msgid "Attach tail snapshot"
 msgstr "إرفاق ذيل السجل"
 
@@ -621,6 +640,7 @@ msgstr "أُعيد تسمية المرفق إلى {next}"
 msgid "Attachments"
 msgstr "المرفقات"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
 msgstr "تلقائي"
 
@@ -912,21 +932,30 @@ msgstr "فحص الصياغة"
 msgid "Checking…"
 msgstr "جارٍ الفحص…"
 
+#: src/features/checkpoint-timeline-surface.ts:142
 msgid "Checkpoint created"
 msgstr "تم إنشاء نقطة التحقق"
 
+#: src/features/checkpoint-timeline-surface.ts:138
 msgid "Checkpoint now"
 msgstr "نقطة تحقق الآن"
 
+#: src/features/checkpoint-timeline-surface.ts:207
+#: src/features/checkpoint-timeline-surface.ts:242
+#: src/features/checkpoint-timeline-surface.ts:276
 msgid "Checkpoint restore failed"
 msgstr "فشل استعادة نقطة التحقق"
 
+#: src/features/checkpoint-timeline-surface.ts:204
+#: src/features/checkpoint-timeline-surface.ts:238
 msgid "Checkpoint restored"
 msgstr "تمت استعادة نقطة التحقق"
 
+#: src/features/checkpoint-timeline-surface.ts:62
 msgid "Checkpoints"
 msgstr "نقاط التحقق"
 
+#: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
 msgstr "تم تقليم نقاط التحقق"
 
@@ -950,7 +979,7 @@ msgstr "نُسخت المحادثة النظيفة إلى الحافظة ({kb} �
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "نظّف الشيفرة باستخدام /refactor-clean"
 
-#: src/features/log-tail-surface.ts:167
+#: src/features/log-tail-surface.ts:163
 #: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "مسح"
@@ -1241,6 +1270,9 @@ msgstr "لوحة الأوامر"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "الأوامر للعرض فقط — لا ينفذها Vexel أبدًا."
 
+msgid "Commit message copied"
+msgstr "تم نسخ رسالة الإيداع"
+
 #: src/doctor/surface.ts:154
 msgid "Companion not registered"
 msgstr "Companion غير مُسجَّل"
@@ -1278,6 +1310,7 @@ msgstr "مصدر المقارنة"
 #~ msgid "Completed — run it again anytime"
 #~ msgstr "مكتمل — أعد تشغيله في أي وقت"
 
+#: src/features/checkpoint-timeline-surface.ts:181
 msgid "Confirm restore"
 msgstr "تأكيد الاستعادة"
 
@@ -1453,6 +1486,9 @@ msgstr "نسخ المحادثة النظيفة بصيغة Markdown إلى الح
 #: src/features/copy-actions.ts:224
 msgid "Copy code"
 msgstr "نسخ الشيفرة"
+
+msgid "Copy commit message"
+msgstr "نسخ رسالة الإيداع"
 
 #: src/features/compare-panel.ts:298
 msgid "Copy comparison as Markdown"
@@ -1726,6 +1762,7 @@ msgstr "أفلِت ملفات أو مجلدات أو صورًا للإرفاق"
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "خطة الإسقاط: {acceptedCount} مرفقة، {0} متخطاة · {tokens} من {budget} رمز"
 
+#: src/features/log-tail-surface.ts:184
 msgid "dropped"
 msgstr "ملقاة"
 
@@ -1941,6 +1978,10 @@ msgstr "الطلبات الفاشلة"
 msgid "Failed to write file"
 msgstr "فشل كتابة الملف"
 
+#: src/features/patch-pipeline-surface.ts:203
+msgid "Failure context attached"
+msgstr "تم إرفاق سياق الفشل"
+
 #: src/features/branch-panel.ts:300
 msgid "family"
 msgstr "عائلة"
@@ -1988,6 +2029,8 @@ msgstr "ملف"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "الملف موجود — راجع الفرق، ثم اكتب فوقه:"
 
+#: src/features/checkpoint-timeline-surface.ts:178
+#: src/features/checkpoint-timeline-surface.ts:224
 msgid "files"
 msgstr "ملفات"
 
@@ -2001,6 +2044,9 @@ msgstr "الملفات"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "الملفات ({0})"
+
+msgid "files changed"
+msgstr "ملفات متغيرة"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2177,6 +2223,9 @@ msgstr "مرر فوق أي كتلة شيفرة للكتابة"
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
+
+msgid "Hunk reverted"
+msgstr "تم التراجع عن المقطع"
 
 #: src/features/ai-manager-panel.ts:291
 msgid "I agree"
@@ -2374,6 +2423,10 @@ msgstr "قفز إلى البرومبت السابق"
 msgid "Keep"
 msgstr "إبقاء"
 
+#: src/features/patch-pipeline-surface.ts:144
+msgid "Keep changes"
+msgstr "الاحتفاظ بالتغييرات"
+
 #: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "إبقاء الملف الحالي"
@@ -2382,6 +2435,9 @@ msgstr "إبقاء الملف الحالي"
 #: src/features/cheat-sheet.ts:95
 msgid "Keyboard shortcuts"
 msgstr "اختصارات لوحة المفاتيح"
+
+msgid "Keyboard: j/k move · a accept · r reject"
+msgstr "لوحة المفاتيح: j/k تنقل · a قبول · r رفض"
 
 #: src/options.ts:61
 msgid "Language"
@@ -2413,6 +2469,7 @@ msgstr "آخر برومبت"
 msgid "last verdict: {0}"
 msgstr "خر نتيجة: {0}"
 
+#: src/features/checkpoint-timeline-surface.ts:252
 msgid "left in place"
 msgstr "تُركت كما هي"
 
@@ -2451,6 +2508,7 @@ msgstr "سطر {0}:{1}"
 msgid "Line numbers"
 msgstr "أرقام الأسطر"
 
+#: src/features/log-tail-surface.ts:183
 msgid "lines"
 msgstr "أسطر"
 
@@ -2507,6 +2565,7 @@ msgstr "مجلد محلي موصول"
 msgid "Local Folder Connected"
 msgstr "مجلد محلي موصول"
 
+#: src/features/log-tail-surface.ts:68
 msgid "Log tail"
 msgstr "ذيل السجل"
 
@@ -2952,12 +3011,17 @@ msgstr "معطّل"
 msgid "Ok"
 msgstr "تم"
 
+#: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
 msgstr "أسطر أقدم خلف حد النافذة"
 
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "شغيل"
+
+#: src/features/patch-pipeline-surface.ts:141
+msgid "On failure"
+msgstr "عند الفشل"
 
 #: src/features/cheat-sheet.ts:46
 msgid "On the page (never while typing)"
@@ -3075,7 +3139,7 @@ msgid "Output attached to composer"
 msgstr "تم إرفاق المخرجات بالمحرر"
 
 #: src/features/command-attach-surface.ts:85
-#: src/features/log-tail-surface.ts:215
+#: src/features/log-tail-surface.ts:211
 msgid "over budget"
 msgstr "تجاوز الميزانية"
 
@@ -3139,6 +3203,10 @@ msgstr "انتهت صلاحية مفتاح المزاوجة"
 #~ msgid "Paste a failing symptom in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "الصق عرضًا فاشلًا في محرر الاختبار — تكتمل الخطوة عند استدعائه."
 
+#: src/features/patch-pipeline-surface.ts:228
+msgid "Paste a patch first"
+msgstr "الصق رقعة أولاً"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "نُسخ اللصق إلى الحافظة — لم يقبل المُركِّبه"
@@ -3159,6 +3227,10 @@ msgstr "اعتراض اللصق"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "أُعيد اللصق إلى المُركِّب"
+
+#: src/features/patch-pipeline-surface.ts:106
+msgid "Paste the diff to apply"
+msgstr "الصق الفرق المطلوب تطبيقه"
 
 #: src/features/file-upload.ts:599
 msgid "Pasted inline — attachment removed"
@@ -3182,6 +3254,14 @@ msgstr "قطع الرقعة"
 msgid "Patch hunks ready for review"
 msgstr "قطع الرقعة جاهزة للمراجعة"
 
+#: src/features/patch-pipeline-surface.ts:98
+msgid "Patch pipeline"
+msgstr "خط أنابيب الرقع"
+
+#: src/features/patch-pipeline-surface.ts:105
+msgid "Patch text"
+msgstr "نص الرقعة"
+
 #. placeholder {0}: result.path
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
@@ -3191,8 +3271,8 @@ msgstr "طُبقت الرقعة على {0}"
 msgid "Path copied"
 msgstr "نُسخ المسار"
 
-#: src/features/log-tail-surface.ts:163
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:159
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 #: src/features/voice-dictation-panel.ts:362
 msgid "Pause"
@@ -3202,6 +3282,7 @@ msgstr "إيقاف مؤقت"
 msgid "Pause between blocks (ms)"
 msgstr "توقف بين الكتل (مللي ثانية)"
 
+#: src/features/log-tail-surface.ts:191
 msgid "paused"
 msgstr "متوقف مؤقتًا"
 
@@ -3237,6 +3318,7 @@ msgstr "بيانات شخصية"
 msgid "Personal data detected — redact or review before sending."
 msgstr "بُيانات شخصية — نقِّها أو راجعها قبل الإرسال."
 
+#: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "تم إخفاء البيانات الشخصية"
 
@@ -3258,6 +3340,7 @@ msgstr "تثبيت"
 msgid "Pin override"
 msgstr "تثبيت تجاوز"
 
+#: src/features/checkpoint-timeline-surface.ts:100
 msgid "pinned"
 msgstr "مثبت"
 
@@ -3273,6 +3356,10 @@ msgstr "مثبت بالسياسة"
 #: src/features/prompt-history-panel.ts:472
 msgid "Pinned to favorites."
 msgstr "مثبت في المفضلة."
+
+#: src/features/patch-pipeline-surface.ts:123
+msgid "Pipeline preset"
+msgstr "إعداد مسبق لخط الأنابيب"
 
 #: src/doctor/surface.ts:152
 msgid "Platform capabilities complete"
@@ -3629,13 +3716,15 @@ msgstr "أُضيف المرجع \"{0}\""
 msgid "Refresh"
 msgstr "تحديث"
 
-#: src/features/prompt-rewrite-panel.ts:216
 msgid "Reject"
 msgstr "رفض"
 
 #: src/features/skill-review.ts:323
 msgid "Reject & remove"
 msgstr "رفض وإزالة"
+
+msgid "Rejected"
+msgstr "تم الرفض"
 
 #. placeholder {0}: res.value.reason
 #. placeholder {1}: res.value.detail
@@ -3715,6 +3804,7 @@ msgstr "فاصل مسح الإصلاح (مللي ثانية)"
 msgid "Repaired"
 msgstr "أُصلح"
 
+#: src/features/log-tail-surface.ts:127
 msgid "repeats"
 msgstr "تكرار"
 
@@ -3779,6 +3869,8 @@ msgstr "إعادة تعيين العرض"
 msgid "Respect ignore rules"
 msgstr "احترام قواعد التجاهل"
 
+#: src/features/checkpoint-timeline-surface.ts:181
+#: src/features/checkpoint-timeline-surface.ts:234
 msgid "Restore"
 msgstr "استعادة"
 
@@ -3799,7 +3891,7 @@ msgstr "الدور المستعاد — المخطط يعمل، لكن لا شي
 msgid "restored turn (no highlight)"
 msgstr "دور مستعاد (بلا تظليل)"
 
-#: src/features/log-tail-surface.ts:231
+#: src/features/log-tail-surface.ts:227
 #: src/features/read-aloud-panel.ts:342
 msgid "Resume"
 msgstr "استئناف"
@@ -3807,6 +3899,20 @@ msgstr "استئناف"
 #: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "أعد المحاولة"
+
+msgid "Revert failed"
+msgstr "فشل التراجع"
+
+msgid "Revert hunk"
+msgstr "تراجع عن المقطع"
+
+#: src/features/patch-pipeline-surface.ts:143
+msgid "Revert on failure"
+msgstr "التراجع عند الفشل"
+
+#: src/features/patch-pipeline-surface.ts:238
+msgid "reverted"
+msgstr "متراجعة"
 
 #: src/features/code-save.ts:736
 #: src/features/code-save.ts:857
@@ -3825,6 +3931,9 @@ msgstr "مراجعة"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "راجع وطوّق هذه الرقعة قطعةً قطعة"
 
+msgid "Review changes"
+msgstr "مراجعة التغييرات"
+
 #: src/features/palette/review.ts:47
 msgid "Review failed"
 msgstr "فشلت المراجعة"
@@ -3841,6 +3950,9 @@ msgstr "راجع التقرير، ثم انسخه أو نزّله — تقدمه
 #: src/features/clipper-panel.ts:271
 msgid "review the scan rules before sending."
 msgstr "راجع قواعد الفحص قبل الإرسال."
+
+msgid "Review unavailable"
+msgstr "المراجعة غير متاحة"
 
 #: src/adapters/site-access-surface.ts:125
 #: src/policy/policy-surface.ts:138
@@ -3907,6 +4019,7 @@ msgstr "م رفض التراجع: {0}"
 msgid "Rolled back — {0}"
 msgstr "م التراجع — {0}"
 
+#: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "تم التدوير — يُقرأ الملف الجديد"
 
@@ -3931,6 +4044,10 @@ msgstr "تشغيل الفحوصات"
 msgid "Run command"
 msgstr "Run command"
 
+#: src/features/patch-pipeline-surface.ts:247
+msgid "Run pipeline"
+msgstr "تشغيل خط الأنابيب"
+
 #: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "شغّل فحوصات الاتصال والتخزين — كل مشكلة تجدها تأتي مع إصلاح."
@@ -3942,6 +4059,10 @@ msgstr "شغّل فحوصات الاتصال والتخزين — كل مشكل�
 #: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
+
+#: src/features/patch-pipeline-surface.ts:233
+msgid "Running pipeline…"
+msgstr "جارٍ تشغيل خط الأنابيب…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4125,7 +4246,7 @@ msgid "Secrets"
 msgstr "الأسرار"
 
 #: src/features/command-attach-surface.ts:113
-#: src/features/log-tail-surface.ts:190
+#: src/features/log-tail-surface.ts:186
 msgid "secrets redacted"
 msgstr "أسرار محجوبة"
 
@@ -4421,6 +4542,15 @@ msgstr "سرعة الكلام"
 msgid "Speech synthesis is not available in this context."
 msgstr "تركيب الكلام غير متاح في هذا السياق."
 
+msgid "Stage selected"
+msgstr "تجهيز المحدد"
+
+msgid "Staged to index"
+msgstr "تم التجهيز إلى الفهرس"
+
+msgid "Staging failed"
+msgstr "فشل التجهيز"
+
 #: src/popup.ts:263
 msgid "Star on GitHub"
 msgstr "نجمة على GitHub"
@@ -4554,6 +4684,7 @@ msgstr "اسم الوسم"
 msgid "Tag…"
 msgstr "وسم…"
 
+#: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "تم إرفاق ذيل السجل بالمحرر"
 
@@ -4807,7 +4938,7 @@ msgid "Token calibration (%)"
 msgstr "معايرة الرموز (%)"
 
 #: src/features/command-attach-surface.ts:84
-#: src/features/log-tail-surface.ts:214
+#: src/features/log-tail-surface.ts:210
 msgid "tokens"
 msgstr "رموز"
 
@@ -5031,6 +5162,14 @@ msgstr "تحقق"
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "تحقق من السلسلة"
+
+#: src/features/patch-pipeline-surface.ts:136
+msgid "verify command names, comma separated"
+msgstr "أسماء أوامر التحقق، مفصولة بفواصل"
+
+#: src/features/patch-pipeline-surface.ts:135
+msgid "Verify commands"
+msgstr "أوامر التحقق"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
