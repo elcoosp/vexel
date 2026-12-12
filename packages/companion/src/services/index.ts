@@ -14,6 +14,8 @@
  * Wire vocabulary (docs/companion-protocol.md §Service vocabulary, M66):
  *   health.ping (public) · fs.read · fs.readBytes · fs.browse · fs.pack ·
  *   fs.write · fs.writeConfirm · fs.undo · git.diff · git.context ·
+ *   git.branch · git.commit (M84 — hooks visible, no push method) ·
+ *   update.{status,check,apply} (M69 — the auto-update surface) ·
  *   format.code · logs.{tail,attach} (M80) · checkpoint.{snapshot,list,restore,prune} (M81) ·
  *   commands.{list,run} (M76) · skills.{list,get,ref,search,install,review,updateCheck,
  *   update,remove} · secrets.allow · privacy.forget
@@ -77,6 +79,10 @@ import {
   planHunkRevert,
   planPartialStage,
   PipelineRunLedger,
+  formatUpdateSemVer,
+  planBranchName,
+  planCommitArgs,
+  isDestructiveGitArgs,
   type PatchPipelineRunResult,
   type PatchPipelineStepReport,
   type PipelineAppliedWrite,
@@ -111,7 +117,10 @@ import { detectSandboxTools } from '@vexel/bridge/src/sandbox/detect.ts'
 // M83: the partial-staging apply runs through the M19 hardened runner —
 // repo-local config can never enable fsmonitor/hooks/protocol helpers on
 // the user's own repo.
-import { runGit } from '@vexel/bridge/src/git-runner.ts'
+import { runGit, runGitWithHooks } from '@vexel/bridge/src/git-runner.ts'
+// M69: the updater mount — the daemon wires createCompanionUpdater; the
+// services render its check/apply/status over the wire.
+import type { CompanionUpdater } from '../update.ts'
 
 /** M77: the per-process cached sandbox probe. */
 let SANDBOX_PROBE_CACHE: Awaited<ReturnType<typeof detectSandboxTools>> | null = null
@@ -219,6 +228,13 @@ export interface ServiceHostDeps {
    * negotiated `workspace` capability exactly like the other events.
    */
   events?: CompanionEventBroker
+  /**
+   * M69: mount the companion auto-updater (the update.* wire methods +
+   * the daemon's bounded self-update schedule). Absent, the update
+   * surface answers "updater not mounted" — the honest state of a host
+   * that has not configured a channel.
+   */
+  updater?: CompanionUpdater
 }
 
 export interface ServiceCallContext {
@@ -269,6 +285,12 @@ interface HostParams {
   events: CompanionEventBroker | null
   /** M82 the patch-pipeline run ledger (idempotency + resume). */
   pipelineLedger: PipelineRunLedger
+  /**
+   * M69: the companion updater (optional; armed when the daemon mounts
+   * one). Without it update.{status,check,apply} answer "updater not
+   * mounted" instead of pretending the channel is healthy.
+   */
+  updater: CompanionUpdater | null
 }
 
 /**
@@ -575,6 +597,32 @@ function wireTailRecords(records: readonly TailRecord[]): Array<Record<string, u
         }
       : {}),
   }))
+}
+
+/** The local branch names the caller's listing shows (M84 exists check). */
+async function listBranches(repoAbs: string): Promise<string[]> {
+  try {
+    const out = await runGit(
+      ['for-each-ref', '--format=%(refname:short)', 'refs/heads/'],
+      repoAbs,
+      10_000
+    )
+    return out.stdout.split('\n').filter((line) => line !== '')
+  } catch {
+    return []
+  }
+}
+
+/** Hook/git diagnostics: bounded, line-trimmed, no raw control bytes. */
+function sanitizeHookOutput(text: string): string {
+  const clean = Array.from(text)
+    .map((ch) => (ch === '\u0000' || ch === '\u000b' || ch === '\u000c' ? '\n' : ch))
+    .join('')
+  return clean
+    .split('\n')
+    .filter((line) => line.trim() !== '')
+    .join('\n')
+    .slice(0, 8000)
 }
 
 /**
@@ -2329,6 +2377,190 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         return { ok: true, ...p.audit.retention() }
       },
     },
+
+    // -- M84 git workflow ----------------------------------------------------
+    //
+    // Branch creation and commits ride the `git` capability and the M19
+    // hardened runner. The commit path is the ONE place hooks run: the
+    // M84 acceptance "Hooks run as the user configured (visible output)"
+    // — `confirm: true` on the wire is the consent, `runGitWithHooks`
+    // drops only the hooksPath kill switch, and core's planCommitArgs
+    // guarantees no --no-verify / no signing override ever rides the
+    // argv. There is NO git.push method anywhere: "Push never automatic;
+    // offer copy of command" — the extension renders the planPushCommand
+    // string for the user's own terminal.
+
+    'git.branch': {
+      cap: 'git',
+      handle: async (p) => {
+        const params = body(p)
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        requireGrant(p, 'git.branch', params, ws)
+        const explicit = str(params['name']).trim()
+        const task = str(params['task']).trim()
+        if (explicit === '' && task === '') {
+          throw new BridgeError('E_INVALID', 400, 'name or task is required')
+        }
+        const listed = await listBranches(ws.path)
+        const plan = planBranchName(explicit !== '' ? explicit : task, { existing: listed })
+        if (!plan.ok || plan.branch === undefined) {
+          return {
+            ok: false,
+            ...(plan.branch !== undefined ? { branch: plan.branch } : {}),
+            protectedBranch: plan.protectedBranch === true,
+            reason: plan.reason ?? 'the branch name is not usable',
+          }
+        }
+        if (plan.exists === true) {
+          return {
+            ok: false,
+            branch: plan.branch,
+            reason: 'branch ' + plan.branch + ' already exists — switch to it or pick another name',
+          }
+        }
+        const start = str(params['start']).trim()
+        const argv = ['checkout', '-b', plan.branch, ...(start !== '' ? [start] : [])]
+        if (isDestructiveGitArgs(argv)) {
+          return {
+            ok: false,
+            branch: plan.branch,
+            reason:
+              'refusing destructive git argv (' +
+              argv.join(' ') +
+              ') — the guard allows only create-and-switch',
+          }
+        }
+        try {
+          await runGit(argv, ws.path, 30_000)
+        } catch (err: unknown) {
+          if (err instanceof GitRepoError) {
+            throw new BridgeError('E_NOT_FOUND', 404, getErrorMessage(err))
+          }
+          throw new BridgeError(
+            'E_INTERNAL',
+            500,
+            sanitizeErrorText(getErrorMessage(err), [ws.path])
+          )
+        }
+        return { ok: true, branch: plan.branch, created: true }
+      },
+    },
+
+    'git.commit': {
+      cap: 'git',
+      handle: async (p) => {
+        const params = body(p)
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        requireGrant(p, 'git.commit', params, ws)
+        if (params['confirm'] !== true) {
+          throw new BridgeError(
+            'E_INVALID',
+            400,
+            'git.commit writes history and runs your hooks — pass confirm: true'
+          )
+        }
+        const plan = planCommitArgs(str(params['message']))
+        if (!plan.ok || plan.argv === undefined) {
+          throw new BridgeError('E_INVALID', 400, plan.reason ?? 'the commit message is not usable')
+        }
+        if (isDestructiveGitArgs(plan.argv)) {
+          throw new BridgeError('E_DENIED', 403, 'refusing destructive git argv')
+        }
+        const run = await runGitWithHooks(plan.argv, ws.path, 120_000)
+        if (!run.ok) {
+          return {
+            ok: false,
+            hookOutput: sanitizeHookOutput(run.stderr + '\n' + run.stdout),
+            reason:
+              'the commit failed (exit ' +
+              String(run.exitCode ?? 'signal') +
+              ') — the hook or git output above explains why',
+          }
+        }
+        let sha = ''
+        let branch = ''
+        try {
+          sha = (await runGit(['rev-parse', 'HEAD'], ws.path, 10_000)).stdout.trim()
+          branch = (
+            await runGit(['rev-parse', '--abbrev-ref', 'HEAD'], ws.path, 10_000)
+          ).stdout.trim()
+        } catch {
+          // The commit landed; the metadata probe failing must not lie
+          // about the commit itself.
+        }
+        return {
+          ok: true,
+          ...(sha !== '' ? { sha } : {}),
+          ...(branch !== '' ? { branch } : {}),
+          ...(run.stderr.trim() !== '' ? { hookOutput: sanitizeHookOutput(run.stderr) } : {}),
+        }
+      },
+    },
+
+    // -- M69 companion auto-update ------------------------------------------
+    //
+    // The updater mounts on the daemon (opts.updater); without a mount the
+    // three methods answer the standard "not mounted" E_INVALID so the
+    // Doctor page can distinguish "no updater" from "updater says no".
+    // update.status is a public read (health.ping discipline — no
+    // authority on the wire); check/apply ride `exec` and apply demands
+    // the explicit confirm flag (human in the loop, principle 2).
+
+    'update.status': {
+      cap: null,
+      handle: async (p) => {
+        if (!p.updater) throw new BridgeError('E_INVALID', 400, 'updater not mounted')
+        const status = await p.updater.status()
+        return { ok: true, ...status }
+      },
+    },
+
+    'update.check': {
+      cap: 'exec',
+      handle: async (p) => {
+        if (!p.updater) throw new BridgeError('E_INVALID', 400, 'updater not mounted')
+        const decision = await p.updater.check()
+        if (decision.action === 'install') {
+          return {
+            ok: true,
+            action: decision.action,
+            stage: decision.stage,
+            version: formatUpdateSemVer(decision.version),
+            channel: decision.channel,
+            detail: decision.detail,
+          }
+        }
+        return {
+          ok: true,
+          action: decision.action,
+          reason: decision.reason,
+          detail: decision.detail,
+        }
+      },
+    },
+
+    'update.apply': {
+      cap: 'exec',
+      handle: async (p) => {
+        if (!p.updater) throw new BridgeError('E_INVALID', 400, 'updater not mounted')
+        const params = body(p)
+        if (params['confirm'] !== true) {
+          throw new BridgeError(
+            'E_INVALID',
+            400,
+            'update.apply swaps the companion binary — pass confirm: true'
+          )
+        }
+        const result = await p.updater.apply()
+        return {
+          ok: result.ok,
+          ...(result.version !== '' ? { version: result.version } : {}),
+          rolledBack: result.rolledBack,
+          ...(result.detail !== '' ? { detail: result.detail } : {}),
+          ...(result.error !== undefined ? { error: result.error } : {}),
+        }
+      },
+    },
   }
   /** M71: resolve the index for a workspace selector (E_INVALID when absent). */
   async function requireIndex(p: HostParams, selector: string): Promise<WorkspaceIndex> {
@@ -2409,6 +2641,7 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     indexes: deps.indexes ?? null,
     events: deps.events ?? null,
     pipelineLedger,
+    updater: deps.updater ?? null,
   })
 
   const services: Record<string, CompanionService> = {}
