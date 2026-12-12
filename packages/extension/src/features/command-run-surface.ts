@@ -12,6 +12,9 @@
  */
 import { t } from '@lingui/core/macro'
 import { rpc } from '@vexel/protocol'
+import { getActiveAdapter } from '../adapters/google-ai-mode/index.ts'
+import { COMMAND_ATTACH_BUDGET_TOKENS, planAttachToDraft } from './command-attach.ts'
+import { mountCommandAttachPreview } from './command-attach-surface.ts'
 import {
   commandRowLabel,
   isGrantDenial,
@@ -20,6 +23,7 @@ import {
   tailOf,
   type CommandRow,
 } from './command-run.ts'
+import { readComposerDraft, writeComposerDraft } from './prompt-rewrite-panel'
 import type { NotifyFn } from './notify'
 
 export interface CommandRunSurfaceOptions {
@@ -28,6 +32,11 @@ export interface CommandRunSurfaceOptions {
   /** Close the drawer after a successful run (the apply→test loop). */
   closeDrawer?: () => void
   announce?: (message: string) => void
+  /**
+   * M78: where the failure-aware attach preview mounts after a failed
+   * run (the drawer passes itself). Absent = no preview (the palette).
+   */
+  previewHost?: HTMLElement
 }
 
 function pickerPanel(): HTMLDivElement {
@@ -123,6 +132,24 @@ export async function runCommandWithProgress(
       : tailOf((res.value.stderr ?? '') + (res.value.stdout ?? '')) || outcome.detail
     handle.fail(row.name + ' — ' + t`Failed` + ' (' + outcome.kind + ')\n' + detail)
     opts.announce?.(row.name + ' ' + t`failed`)
+    // M78 (milestones/M78.md): the failure-aware attach preview mounts
+    // after a failed run — trimmed output, workspace snippets, the token
+    // meter and the Fix this flow, previewed BEFORE anything is attached.
+    // Denials (no grant / no command) have no output to attach.
+    if (opts.previewHost && !isGrantDenial(outcome)) {
+      mountCommandAttachPreview(opts.previewHost, res, {
+        budgetTokens: COMMAND_ATTACH_BUDGET_TOKENS,
+        onAttach: (payload) => {
+          // The attach sink: the payload joins the composer draft through
+          // the adapter seam (the same writeComposerDraft path dictation
+          // and prompt-rewrite ride).
+          const draft = readComposerDraft(getActiveAdapter() ?? undefined)
+          writeComposerDraft(getActiveAdapter() ?? undefined, planAttachToDraft(draft, payload))
+          opts.announce?.(t`Output attached to composer`)
+        },
+        notify: opts.notify,
+      })
+    }
   } catch (err: unknown) {
     // rpc never throws for command outcomes (Result, M2); a throw here is
     // a transport fault — surface it honestly and keep the drawer usable.
