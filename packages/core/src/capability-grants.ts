@@ -27,7 +27,7 @@
 export const POLICY_VERSION = 1
 
 /** The power capabilities a prompt can offer a grant for (M74's model). */
-export const POLICY_GRANTABLE_CAPS = ['fs.write', 'exec', 'git'] as const
+export const POLICY_GRANTABLE_CAPS = ['fs.write', 'exec', 'git', 'secrets'] as const
 
 /**
  * The wire methods the companion grant-gates (the M74 enforcement table).
@@ -56,6 +56,12 @@ export const POLICY_ENFORCED_METHODS = [
   // user's hooks) — the same git-capability grant gate applies.
   'git.branch',
   'git.commit',
+  // M86: the keychain writes the OS credential store (set/delete) — the
+  // same consent gate applies; secret.list/secret.test stay read-shaped
+  // behind the `secrets` capability alone (never grant-gated, the M70
+  // rule).
+  'secret.set',
+  'secret.delete',
 ] as const
 
 /** How long a granted decision lasts. */
@@ -380,6 +386,18 @@ export function grantTargetForMethod(
       targetKind: 'command',
     }
   }
+  // M86: the keychain writes target the exact reference (the prompt
+  // shows the service/account, never a value — there is no value field
+  // in the reference format to leak).
+  if (method === 'secret.set' || method === 'secret.delete') {
+    const ref = str(params.ref).trim()
+    return {
+      cap: 'secrets',
+      wsId: '*',
+      target: 'secret:' + (ref === '' ? 'ref' : ref.slice(0, 120)),
+      targetKind: 'command',
+    }
+  }
   // M83: the review targets grant on the touched file's directory.
   if (method === 'review.revertHunk') {
     const relPath = str(params.path).trim()
@@ -415,6 +433,7 @@ export function grantTargetForMethod(
  */
 export function riskForRequest(req: GrantRequest): GrantRisk {
   if (req.cap === 'exec') return 'high'
+  if (req.cap === 'secrets') return 'high'
   if (req.command?.startsWith('skills:')) return 'high'
   if (req.cap === 'fs.write' || req.cap === 'git') return 'medium'
   return 'low'
