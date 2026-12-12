@@ -35,6 +35,9 @@ export const BRIDGE_START_COMMAND = 'pnpm dev:bridge'
 /** The install command the doctor offers for the M67 companion registration. */
 export const COMPANION_INSTALL_COMMAND = 'vexel-companion install'
 
+/** The update command the doctor offers for the M69 companion version mismatch. */
+export const COMPANION_UPDATE_COMMAND = 'vexel-companion update'
+
 const HEALTH_PATHS = ['/v1/health', '/health']
 
 /** The real port bindings (options-page realm: fetch, rpc, chrome.*). */
@@ -152,6 +155,8 @@ function findingTitle(finding: DoctorFinding): string {
       return ok ? t`Platform capabilities complete` : t`Platform limits detected`
     case 'companion.registration':
       return ok ? t`Companion registered` : t`Companion not registered`
+    case 'companion.version':
+      return ok ? t`Companion protocol current` : t`Companion protocol mismatch`
     case 'features.healthy':
       return ok ? t`All features healthy` : t`Features degraded`
     default:
@@ -245,6 +250,19 @@ function applyFix(finding: DoctorFinding, after: () => void): void {
           !copied
         )
       })
+      break
+    case 'update-companion':
+      void copyToClipboard(COMPANION_UPDATE_COMMAND).then((copied) => {
+        setDoctorStatus(
+          copied
+            ? t`Copied — run it in a terminal and re-run the checks`
+            : t`Copy failed — the command is: ${COMPANION_UPDATE_COMMAND}`,
+          !copied
+        )
+      })
+      break
+    case 'update-extension':
+      setDoctorStatus(t`Update Vexel from the browser's extension store, then reload`)
       break
     case 'update-browser':
       setDoctorStatus(t`Update your browser to the latest version and re-run the checks`)
