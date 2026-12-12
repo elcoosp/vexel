@@ -283,7 +283,7 @@ msgid "✓ Done"
 msgstr "✓ Hotovo"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:84
+#: src/features/palette/effects.ts:85
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" odebrána!"
 
@@ -311,9 +311,13 @@ msgstr "Přijmout"
 msgid "active patch revision {0}"
 msgstr "ktivní revize záplaty {0}"
 
-#: src/options.ts:983
+#: src/options.ts:1033
 msgid "Active profile"
 msgstr "Aktivní profil"
+
+#: src/options.ts:981
+msgid "Activity log"
+msgstr "Protokol aktivit"
 
 #: src/features/snippet-panel.ts:420
 msgid "Add"
@@ -335,7 +339,7 @@ msgstr "Přidat štítek k tomuto vláknu"
 msgid "Add tag…"
 msgstr "Přidat štítek…"
 
-#: src/options.ts:53
+#: src/options.ts:56
 msgid "Advanced"
 msgstr "Pokročilé"
 
@@ -369,6 +373,10 @@ msgstr "Všechny funkce zdravé"
 msgid "All kinds"
 msgstr "Všechny druhy"
 
+#: src/audit/audit-surface.ts:105
+msgid "All outcomes"
+msgstr "Všechny výsledky"
+
 #: src/features/thread-library-panel.ts:419
 msgid "All sites"
 msgstr "Všechny weby"
@@ -377,7 +385,7 @@ msgstr "Všechny weby"
 msgid "All systems normal"
 msgstr "Všechny systémy v normálu"
 
-#: src/options.ts:87
+#: src/options.ts:90
 msgid "Allow cloud speech engines"
 msgstr "Povolit cloudové hlasové enginy"
 
@@ -443,7 +451,7 @@ msgstr "Použít vše blokováno politikou: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Použít všechny soubory této odpovědi jako jeden atomický batch"
 
-#: src/options.ts:800
+#: src/options.ts:803
 msgid "Apply import"
 msgstr "Použít import"
 
@@ -564,7 +572,7 @@ msgstr "Připojený soubor: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "Přílohu nebylo možné odebrat"
 
-#: src/options.ts:103
+#: src/options.ts:106
 msgid "Attachment manager panel"
 msgstr "Panel správce příloh"
 
@@ -598,7 +606,7 @@ msgid "Attachments"
 msgstr "Přílohy"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:249
+#: src/options.ts:252
 msgid "Auto"
 msgstr "Auto"
 
@@ -606,7 +614,7 @@ msgstr "Auto"
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
 
-#: src/options.ts:78
+#: src/options.ts:81
 msgid "Auto-format repaired code"
 msgstr "Automaticky formátovat opravený kód"
 
@@ -630,7 +638,7 @@ msgstr "Automatické štítky vygenerovány"
 msgid "available"
 msgstr "k dispozici"
 
-#: src/features/palette/view-rows.ts:219
+#: src/features/palette/view-rows.ts:229
 msgid "Available on skills.sh"
 msgstr "Dostupné na skills.sh"
 
@@ -672,11 +680,11 @@ msgstr "Bod větvení"
 msgid "Branches"
 msgstr "Větve"
 
-#: src/options.ts:52
+#: src/options.ts:55
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:754
+#: src/options.ts:757
 msgid "Bridge journal purged"
 msgstr "Žurnál bridgeu vymazán"
 
@@ -706,7 +714,7 @@ msgstr "Bridge spárován"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Bridge spárován — podepsané požadavky povoleny"
 
-#: src/options.ts:111
+#: src/options.ts:114
 msgid "Bridge pairing"
 msgstr "Párování bridgeu"
 
@@ -718,7 +726,7 @@ msgstr "Párování bridgeu vypršelo — párujte znovu"
 msgid "Bridge running"
 msgstr "Bridge běží"
 
-#: src/options.ts:755
+#: src/options.ts:758
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge nedostupný — žurnál zachován"
 
@@ -730,7 +738,7 @@ msgstr "Bridge nedostupný — spusťte jej a zkuste znovu"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Verze bridgeu: {bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:219
+#: src/features/palette/view-rows.ts:222
 msgid "Browse"
 msgstr "Procházet"
 
@@ -746,7 +754,7 @@ msgstr "Prohlížeč nepodporován"
 msgid "Budget"
 msgstr "Rozpočet"
 
-#: src/options.ts:75
+#: src/options.ts:78
 msgid "Budget warn threshold (%)"
 msgstr "Práh varování rozpočtu (%)"
 
@@ -786,12 +794,12 @@ msgstr "Zabudovaný lokální engine"
 msgid "bundled selectors (no patch applied)"
 msgstr "estavěné selektory (bez záplaty)"
 
-#: src/options.ts:99
+#: src/options.ts:102
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "Ukládat odpovědi do cache na tomto zařízení"
 
-#: src/options.ts:100
+#: src/options.ts:103
 msgid "Cached answers expire after (days)"
 msgstr "Odpovědi v cache expirují po (dnech)"
 
@@ -813,10 +821,18 @@ msgstr "Poslední výměna v cache ({0} tahů) • Čtení"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:799
-#: src/options.ts:830
+#: src/options.ts:802
+#: src/options.ts:833
 msgid "Cancel"
 msgstr "Zrušit"
+
+#: src/policy/policy-surface.ts:117
+msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
+msgstr "Rozhodnutí o oprávněních spravuje zásada vaší organizace — výzvy a zapamatovaná udělení jsou zakázána."
+
+#: src/options.ts:959
+msgid "Capability grants"
+msgstr "Udělení oprávnění"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -834,8 +850,18 @@ msgstr "Screenshot zachycen"
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "Carry-over zkopírován — vložte jej do nového vlákna."
 
-#: src/options.ts:180
-#: src/options.ts:211
+#. placeholder {0}: String(verdict.brokenAt)
+#. placeholder {1}: verdict.reason ?? ''
+#: src/audit/audit-surface.ts:236
+msgid "Chain broken at position {0}: {1}"
+msgstr "Řetězec přerušen na pozici {0}: {1}"
+
+#: src/audit/audit-surface.ts:235
+msgid "Chain verified — every recorded entry is intact."
+msgstr "Řetězec ověřen — každý zaznamenaný záznam je neporušený."
+
+#: src/options.ts:183
+#: src/options.ts:214
 msgid "Change"
 msgstr "Změnit"
 
@@ -887,7 +913,7 @@ msgstr "Čisté vlákno zkopírováno do schránky ({kb} KB)"
 #~ msgid "Clean up code with /refactor-clean"
 #~ msgstr "Vyčistěte kód pomocí /refactor-clean"
 
-#: src/features/palette/view-rows.ts:225
+#: src/features/palette/view-rows.ts:235
 msgid "Clear"
 msgstr "Vymazat"
 
@@ -897,11 +923,11 @@ msgstr "Vymazat"
 msgid "Clear all"
 msgstr "Vymazat vše"
 
-#: src/options.ts:826
+#: src/options.ts:829
 msgid "Clear all Vexel data"
 msgstr "Vymazat všechna data Vexelu"
 
-#: src/options.ts:829
+#: src/options.ts:832
 msgid "Clear all Vexel data?"
 msgstr "Vymazat všechna data Vexelu?"
 
@@ -910,7 +936,7 @@ msgstr "Vymazat všechna data Vexelu?"
 msgid "Clear cached threads"
 msgstr "Vymazat vlákna v cache"
 
-#: src/options.ts:833
+#: src/options.ts:836
 msgid "Clear everything"
 msgstr "Vymazat všechno"
 
@@ -928,7 +954,7 @@ msgid "Clear vectors"
 msgstr "Vymazat vektory"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:756
+#: src/options.ts:759
 msgid "Cleared {0} storage entries"
 msgstr "{0} položek úložiště vymazáno"
 
@@ -1125,11 +1151,11 @@ msgid "Code only"
 msgstr "Pouze kód"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:92
+#: src/options.ts:95
 msgid "Code reading"
 msgstr "Čtení kódu"
 
-#: src/options.ts:77
+#: src/options.ts:80
 msgid "Code repair"
 msgstr "Oprava kódu"
 
@@ -1168,7 +1194,7 @@ msgstr "Sběr selhal — inspekovaná stránka odmítla collector."
 msgid "Command"
 msgstr "Příkaz"
 
-#: src/options.ts:104
+#: src/options.ts:107
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "Paleta příkazů"
@@ -1239,7 +1265,7 @@ msgstr "Připojit složku projektu"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:226
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:376
+#: src/features/palette/effects.ts:387
 msgid "Connected folder: {0}"
 msgstr "Připojená složka: {0}"
 
@@ -1260,7 +1286,7 @@ msgstr "Připojeno: {name} (klepněte pro přepnutí)"
 msgid "Console"
 msgstr "Konzole"
 
-#: src/options.ts:45
+#: src/options.ts:48
 msgid "Context"
 msgstr "Kontext"
 
@@ -1273,7 +1299,7 @@ msgstr "Rozpočet kontextu"
 msgid "Context budget opened"
 msgstr "Rozpočet kontextu otevřen"
 
-#: src/options.ts:74
+#: src/options.ts:77
 msgid "Context token budget"
 msgstr "Tokenový rozpočet kontextu"
 
@@ -1458,7 +1484,7 @@ msgstr "Kopírovat s cestou"
 msgid "Could not load skill content"
 msgstr "Nelze načíst obsah skillu"
 
-#: src/options.ts:989
+#: src/options.ts:1039
 msgid "Create from current settings"
 msgstr "Vytvořit z aktuálních nastavení"
 
@@ -1474,7 +1500,7 @@ msgstr "Aktuální panel"
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Ladění a testování od začátku do konce"
 
-#: src/options.ts:112
+#: src/options.ts:115
 msgid "Debug logging"
 msgstr "Debug logování"
 
@@ -1489,7 +1515,7 @@ msgstr "Výchozí hlas"
 msgid "Delete"
 msgstr "Odstranit"
 
-#: src/options.ts:992
+#: src/options.ts:1042
 msgid "Delete active profile"
 msgstr "Odstranit aktivní profil"
 
@@ -1500,6 +1526,10 @@ msgstr "Operace smazání/přejmenování jsou zde jen náhled — aplikuje je p
 #: src/features/prompt-history-panel.ts:507
 msgid "Deleted from history."
 msgstr "Smazáno z historie."
+
+#: src/audit/audit-surface.ts:109
+msgid "Denied"
+msgstr "Odmítnuto"
 
 #: src/features/structured-panel.ts:444
 msgid "Descending"
@@ -1521,7 +1551,7 @@ msgstr "Report DevTools připojen ke skladateli."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "Report DevTools zkopírován — na tomto panelu není žádný skladatel."
 
-#: src/options.ts:893
+#: src/options.ts:896
 msgid "Diagnostics"
 msgstr "Diagnostika"
 
@@ -1547,11 +1577,11 @@ msgstr "Diktace nečinná"
 msgid "Dictation is off — enable it in settings first."
 msgstr "Diktace je vypnutá — nejprve ji povolte v nastaveních."
 
-#: src/options.ts:83
+#: src/options.ts:86
 msgid "Dictation language"
 msgstr "Jazyk diktace"
 
-#: src/options.ts:82
+#: src/options.ts:85
 msgid "Dictation mode"
 msgstr "Režim diktace"
 
@@ -1590,7 +1620,7 @@ msgid "Dismiss"
 msgstr "Zavřít"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:853
+#: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -1681,7 +1711,7 @@ msgstr "Správce embedding modelů otevřen"
 msgid "Embedding models"
 msgstr "Embedding modely"
 
-#: src/features/palette/view-rows.ts:348
+#: src/features/palette/view-rows.ts:358
 msgid "Empty folder or no matching files."
 msgstr "Prázdná složka nebo žádné odpovídající soubory."
 
@@ -1696,6 +1726,10 @@ msgstr "Povoleno — jednou znovu načtěte web, aby se tam Vexel spustil."
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "Engine"
+
+#: src/audit/audit-surface.ts:110
+msgid "Error"
+msgstr "Chyba"
 
 #: src/features/error-viewer-panel.ts:171
 #: src/features/error-viewer-panel.ts:176
@@ -1714,7 +1748,7 @@ msgstr "Chyby a varování"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Chyby zachycené na tomto zařízení — sanitizovány (cesty odstraněny, obsahová pole zahozovány), seskupeny podle podpisu. Nic neopouští toto zařízení, dokud sami neexportujete a neodešlete report."
 
-#: src/options.ts:898
+#: src/options.ts:901
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Chyby zachycené na tomto zařízení, seskupené a sanitizované. Reporty se sestavují lokálně a odesíláte je sami — nic se neposílá automaticky."
 
@@ -1730,7 +1764,11 @@ msgstr "Odhady jedou na on-device počítadle tokenů M42 (kalibrace ±20 % p95)
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "Každá akce stojí stranou, dokud ji nepotřebujete — otevřete přehled jednou a krok dokončíte."
 
-#: src/options.ts:783
+#: src/options.ts:986
+msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
+msgstr "Každá citlivá akce companionu — čtení, zápisy, příkazy, instalace a rozhodnutí o udělení — se zaznamenává do lokálního protokolu s hash-řetězcem, který můžete filtrovat, exportovat a ověřit."
+
+#: src/options.ts:786
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Každé chování Vexelu, které můžete doladit, s výchozí hodnotou na klik."
 
@@ -1774,6 +1812,10 @@ msgstr "Export se skenuje na tajemství; nálezy se hlásí"
 msgid "Export JSON"
 msgstr "Exportovat JSON"
 
+#: src/audit/audit-surface.ts:125
+msgid "Export JSONL"
+msgstr "Exportovat JSONL"
+
 #: src/features/thread-library-panel.ts:350
 msgid "Export Markdown"
 msgstr "Exportovat Markdown"
@@ -1789,7 +1831,7 @@ msgstr "Exportovat PNG"
 msgid "Export redacted: {0}"
 msgstr "Export s redakcemi: {0}"
 
-#: src/options.ts:794
+#: src/options.ts:797
 msgid "Export settings"
 msgstr "Exportovat nastavení"
 
@@ -1807,6 +1849,11 @@ msgstr "Exportovat vlákno"
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Exportovat…"
+
+#. placeholder {0}: String(exported.count)
+#: src/audit/audit-surface.ts:248
+msgid "Exported {0} entries as JSONL."
+msgstr "Vyexportováno {0} záznamů jako JSONL."
 
 #. placeholder {0}: String(doc.turns.length)
 #: src/features/export-panel.ts:413
@@ -1856,7 +1903,7 @@ msgstr "Oblíbené"
 msgid "Favorites apply to a branch leaf."
 msgstr "Oblíbené se vztahují na list větve."
 
-#: src/options.ts:51
+#: src/options.ts:54
 #: src/popup.ts:346
 msgid "Features"
 msgstr "Funkce"
@@ -1882,6 +1929,7 @@ msgstr "soubor"
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Soubor existuje — zkontrolujte diff, pak přepište:"
 
+#: src/features/palette/view-rows.ts:224
 #: src/features/palette/view.ts:81
 #: src/popup.ts:258
 msgid "Files"
@@ -1891,6 +1939,14 @@ msgstr "Soubory"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "Soubory ({0})"
+
+#: src/audit/audit-surface.ts:97
+msgid "Filter by capability"
+msgstr "Filtrovat podle oprávnění"
+
+#: src/audit/audit-surface.ts:99
+msgid "Filter by outcome"
+msgstr "Filtrovat podle výsledku"
 
 #: src/features/thread-library-panel.ts:416
 msgid "Filter by site"
@@ -1925,7 +1981,7 @@ msgstr "Filtrovat tuto složku nebo hledat soubory..."
 msgid "Finished reading"
 msgstr "Čtení dokončeno"
 
-#: src/options.ts:108
+#: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "Onboarding při prvním spuštění"
@@ -1995,7 +2051,7 @@ msgstr "Vytvořen fork do nového promptu."
 msgid "Format"
 msgstr "Formátovat"
 
-#: src/options.ts:42
+#: src/options.ts:45
 msgid "General"
 msgstr "Obecné"
 
@@ -2014,6 +2070,10 @@ msgstr "Přejít do nadřazené složky"
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
 msgstr "Schválené weby"
+
+#: src/audit/audit-surface.ts:119
+msgid "Group by thread"
+msgstr "Seskupit podle vlákna"
 
 #: src/features/budget-panel.ts:363
 msgid "Half the assumed context window used"
@@ -2091,8 +2151,8 @@ msgstr "Import odmítnut"
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "Import odmítnut — neznámý nebo poškozený bundle."
 
-#: src/options.ts:791
-#: src/options.ts:798
+#: src/options.ts:794
+#: src/options.ts:801
 msgid "Import settings"
 msgstr "Importovat nastavení"
 
@@ -2140,7 +2200,7 @@ msgstr "Zahrnout bloky kódu"
 msgid "Inject staged + unstaged repository changes"
 msgstr "Injektovat staged i unstaged změny repozitáře"
 
-#: src/options.ts:43
+#: src/options.ts:46
 msgid "Input"
 msgstr "Vstup"
 
@@ -2169,12 +2229,12 @@ msgstr "chyba instalace"
 msgid "Install failed: {errMsg}"
 msgstr "Instalace selhala: {errMsg}"
 
-#: src/options.ts:107
+#: src/options.ts:110
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Cache okamžitého náhledu"
 
-#: src/options.ts:110
+#: src/options.ts:113
 msgid "Interactive tutorials"
 msgstr "Interaktivní tutoriály"
 
@@ -2182,7 +2242,7 @@ msgstr "Interaktivní tutoriály"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Interaktivní uvítací prohlídka a nastavení lokální složky"
 
-#: src/options.ts:583
+#: src/options.ts:586
 msgid "Invalid JSON — nothing applied"
 msgstr "Neplatný JSON — nic nebylo použito"
 
@@ -2245,7 +2305,7 @@ msgstr "Ponechat aktuální soubor"
 msgid "Keyboard shortcuts"
 msgstr "Klávesové zkratky"
 
-#: src/options.ts:58
+#: src/options.ts:61
 msgid "Language"
 msgstr "Jazyk"
 
@@ -2257,7 +2317,7 @@ msgstr "Velké vložení ponecháno jako text ve skladateli"
 msgid "Large paste restored partially as text"
 msgstr "Velké vložení částečně obnoveno jako text"
 
-#: src/options.ts:60
+#: src/options.ts:63
 msgid "Large paste threshold"
 msgstr "Práh velkého vložení"
 
@@ -2323,11 +2383,11 @@ msgstr "Odkaz zkopírován."
 msgid "Listening — speak now"
 msgstr "Poslouchám — mluvte nyní"
 
-#: src/features/palette/view-rows.ts:343
+#: src/features/palette/view-rows.ts:353
 msgid "Loading files..."
 msgstr "Načítání souborů..."
 
-#: src/features/palette/view-rows.ts:343
+#: src/features/palette/view-rows.ts:353
 msgid "Loading skills..."
 msgstr "Načítání skillů..."
 
@@ -2343,7 +2403,7 @@ msgstr "Lokální bridge připojen"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr " Lokální embeddingy jsou opt-in — povolte je v nastaveních níže."
 
-#: src/options.ts:84
+#: src/options.ts:87
 msgid "Local engines only"
 msgstr "Pouze lokální enginy"
 
@@ -2363,11 +2423,11 @@ msgstr "Dlouhé úlohy"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Dlouhé vlákno — model může zahodit dřívější detaily"
 
-#: src/options.ts:875
+#: src/options.ts:878
 msgid "Manage AI models"
 msgstr "Spravovat modely AI"
 
-#: src/options.ts:883
+#: src/options.ts:886
 msgid "Manage embeddings"
 msgstr "Spravovat embeddingy"
 
@@ -2379,6 +2439,10 @@ msgstr "Markdown"
 #: src/features/structured-panel.ts:421
 msgid "Markdown copied"
 msgstr "Markdown zkopírován"
+
+#: src/features/palette/view-rows.ts:228
+msgid "Matches"
+msgstr "Shody"
 
 #: src/features/structured-panel.ts:531
 msgid "Math tools"
@@ -2447,7 +2511,7 @@ msgstr "Přesunout výběr nahoru"
 msgid "Multi-file answer"
 msgstr "Odpověď s více soubory"
 
-#: src/options.ts:529
+#: src/options.ts:532
 msgid "Name the profile first"
 msgstr "Nejprve pojmenujte profil"
 
@@ -2483,7 +2547,7 @@ msgstr "nová složka"
 msgid "New folder on save"
 msgstr "Nová složka při ukládání"
 
-#: src/options.ts:986
+#: src/options.ts:1036
 msgid "New profile name"
 msgstr "Název nového profilu"
 
@@ -2505,7 +2569,7 @@ msgstr "Další blok"
 msgid "next check: {0}"
 msgstr "říští ověření: {0}"
 
-#: src/options.ts:69
+#: src/options.ts:72
 msgid "Next code block"
 msgstr "Další blok kódu"
 
@@ -2513,7 +2577,7 @@ msgstr "Další blok kódu"
 msgid "Next error"
 msgstr "Další chyba"
 
-#: src/options.ts:67
+#: src/options.ts:70
 msgid "Next prompt"
 msgstr "Další prompt"
 
@@ -2521,7 +2585,11 @@ msgstr "Další prompt"
 msgid "No answers yet — ask something first."
 msgstr "Zatím žádné odpovědi — nejdřív se na něco zeptejte."
 
-#: src/options.ts:601
+#: src/audit/audit-surface.ts:165
+msgid "No audit entries match the current filters."
+msgstr "Žádné záznamy protokolu neodpovídají aktuálním filtrům."
+
+#: src/options.ts:604
 msgid "No changes"
 msgstr "Žádné změny"
 
@@ -2590,11 +2658,11 @@ msgstr "Žádný odpovídající kontext pro tento hunk — bude přeskočen."
 msgid "No matching prompts."
 msgstr "Žádné odpovídající prompty."
 
-#: src/features/palette/view-rows.ts:361
+#: src/features/palette/view-rows.ts:371
 msgid "No matching references."
 msgstr "Žádné odpovídající reference."
 
-#: src/features/palette/view-rows.ts:357
+#: src/features/palette/view-rows.ts:367
 msgid "No matching skills."
 msgstr "Žádné odpovídající skilly."
 
@@ -2621,11 +2689,11 @@ msgstr "Zatím žádná oznámení"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Žádná osnova — tato odpověď nemá nadpisy, seznamy ani kód."
 
-#: src/options.ts:444
+#: src/options.ts:447
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Zatím žádné výjimky pro weby — níže připevněte profil k webu."
 
-#: src/options.ts:398
+#: src/options.ts:401
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "Žádný profil"
@@ -2633,6 +2701,14 @@ msgstr "Žádný profil"
 #: src/features/ocr-preview-card.ts:305
 msgid "No readable text found."
 msgstr "Nenalezen čitelný text."
+
+#: src/policy/policy-surface.ts:125
+msgid "No remembered capability decisions."
+msgstr "Žádná zapamatovaná rozhodnutí o oprávněních."
+
+#: src/features/palette/search-effects.ts:45
+msgid "No search matches to attach"
+msgstr "Žádné shody vyhledávání k připojení"
 
 #: src/features/palette/view.ts:288
 msgid "No secrets detected"
@@ -2657,6 +2733,10 @@ msgstr "V tomto kontextu není dostupný žádný hlasový engine."
 #: src/features/ocr-preview-card.ts:321
 msgid "no structure is invented."
 msgstr "nic se nevymýšlí jako struktura."
+
+#: src/audit/audit-surface.ts:192
+msgid "No thread"
+msgstr "Bez vlákna"
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -2751,7 +2831,7 @@ msgstr "Nic k shrnutí — tato odpověď nemá prózu."
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Zatím nic k shrnutí — vlákno je prázdné."
 
-#: src/options.ts:71
+#: src/options.ts:74
 msgid "Notification history"
 msgstr "Historie oznámení"
 
@@ -2765,6 +2845,10 @@ msgstr "Oznámení"
 msgid "off"
 msgstr "off"
 
+#: src/audit/audit-surface.ts:107
+msgid "Ok"
+msgstr "Ok"
+
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "apnuto"
@@ -2773,7 +2857,7 @@ msgstr "apnuto"
 msgid "On the page (never while typing)"
 msgstr "Na stránce (nikdy při psaní)"
 
-#: src/options.ts:865
+#: src/options.ts:868
 msgid "On-device AI"
 msgstr "AI na zařízení"
 
@@ -2781,7 +2865,7 @@ msgstr "AI na zařízení"
 msgid "on-device model"
 msgstr "model na zařízení"
 
-#: src/options.ts:93
+#: src/options.ts:96
 msgid "On-device voices only"
 msgstr "Pouze hlasy na zařízení"
 
@@ -2821,7 +2905,7 @@ msgstr "Pro spuštění tutoriálů otevřete panel Google AI Mode"
 msgid "Open Google AI Mode"
 msgstr "Otevřít Google AI Mode"
 
-#: src/features/palette/view-rows.ts:334
+#: src/features/palette/view-rows.ts:344
 msgid "Open Local Folder"
 msgstr "Otevřít lokální složku"
 
@@ -2841,7 +2925,7 @@ msgstr "Jednou otevřete tahák k dokončení kroku — každá akce zůstává 
 msgid "Open the Doctor page"
 msgstr "Otevřít stránku Doctor"
 
-#: src/options.ts:903
+#: src/options.ts:906
 msgid "Open the error log"
 msgstr "Otevřít log chyb"
 
@@ -2879,7 +2963,7 @@ msgstr "Osnova"
 msgid "Outline truncated at {0} entries."
 msgstr "Osnova zkrácena na {0} položek."
 
-#: src/options.ts:518
+#: src/options.ts:521
 msgid "Override saved"
 msgstr "Výjimka uložena"
 
@@ -2923,7 +3007,7 @@ msgstr "Stránka vystřižena — zkontrolujte před připojením"
 msgid "Pair"
 msgstr "Párovat"
 
-#: src/features/palette/view-rows.ts:331
+#: src/features/palette/view-rows.ts:341
 msgid "Pair bridge"
 msgstr "Párovat bridge"
 
@@ -2951,7 +3035,7 @@ msgstr "Vložení nebylo možné doručit — zkopírujte jej znovu ze zdroje"
 msgid "Paste inline"
 msgstr "Vložit inline"
 
-#: src/options.ts:102
+#: src/options.ts:105
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "Zachytávání vkládání"
@@ -2970,7 +3054,7 @@ msgstr "Vloženo inline — příloha odebrána"
 msgid "Patch failed: {relPath}"
 msgstr "Patch selhal: {relPath}"
 
-#: src/options.ts:86
+#: src/options.ts:89
 msgid "Patch feed URL"
 msgstr "RL zdroje záplat"
 
@@ -2996,7 +3080,7 @@ msgstr "Cesta zkopírována"
 msgid "Pause"
 msgstr "Pauza"
 
-#: src/options.ts:91
+#: src/options.ts:94
 msgid "Pause between blocks (ms)"
 msgstr "Pauza mezi bloky (ms)"
 
@@ -3046,7 +3130,7 @@ msgstr "Vybrat složku"
 msgid "Pin"
 msgstr "Připíchnout"
 
-#: src/options.ts:999
+#: src/options.ts:1049
 msgid "Pin override"
 msgstr "Připíchnout výjimku"
 
@@ -3055,7 +3139,7 @@ msgstr "Připíchnout výjimku"
 msgid "Pinned"
 msgstr "Připíchnuto"
 
-#: src/options.ts:316
+#: src/options.ts:319
 msgid "Pinned by policy"
 msgstr "Připíchnuto politikou"
 
@@ -3098,11 +3182,11 @@ msgstr "Možná tajemství: {0}"
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
 #~ msgstr "Procvičte si dovednosti hledání příčin a psaní testů na vyřešeném příkladu a pak si prohlédněte zkratky."
 
-#: src/options.ts:94
+#: src/options.ts:97
 msgid "Preferred voice"
 msgstr "Preferovaný hlas"
 
-#: src/options.ts:188
+#: src/options.ts:191
 msgid "Press keys…"
 msgstr "Tiskněte klávesy…"
 
@@ -3118,7 +3202,7 @@ msgstr "Náhled vybraného souboru"
 msgid "Previous block"
 msgstr "Předchozí blok"
 
-#: src/options.ts:70
+#: src/options.ts:73
 msgid "Previous code block"
 msgstr "Předchozí blok kódu"
 
@@ -3126,32 +3210,32 @@ msgstr "Předchozí blok kódu"
 msgid "Previous error"
 msgstr "Předchozí chyba"
 
-#: src/options.ts:68
+#: src/options.ts:71
 msgid "Previous prompt"
 msgstr "Předchozí prompt"
 
-#: src/options.ts:50
+#: src/options.ts:53
 msgid "Privacy"
 msgstr "Soukromí"
 
-#: src/options.ts:998
+#: src/options.ts:1048
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Profil"
 
-#: src/options.ts:480
+#: src/options.ts:483
 msgid "Profile applied"
 msgstr "Profil použit"
 
-#: src/options.ts:538
+#: src/options.ts:541
 msgid "Profile created from current settings"
 msgstr "Profil vytvořen z aktuálních nastavení"
 
-#: src/options.ts:500
+#: src/options.ts:503
 msgid "Profile deleted"
 msgstr "Profil odstraněn"
 
-#: src/options.ts:973
+#: src/options.ts:1023
 msgid "Profiles & per-site settings"
 msgstr "Profily a nastavení pro weby"
 
@@ -3267,12 +3351,12 @@ msgstr "Číst"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:49
-#: src/options.ts:96
+#: src/options.ts:52
+#: src/options.ts:99
 msgid "Read aloud"
 msgstr "Číst nahlas"
 
-#: src/options.ts:95
+#: src/options.ts:98
 msgid "Read aloud card"
 msgstr "Karta čtení nahlas"
 
@@ -3352,7 +3436,7 @@ msgstr "Znovuseskládáno a ověřeno pomocí {engineLabel} ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Znovuseskládáno z rozdělených bloků (není dostupná nativní kontrola syntaxe)"
 
-#: src/options.ts:109
+#: src/options.ts:112
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "Cache nedávných souborů"
@@ -3361,7 +3445,7 @@ msgstr "Cache nedávných souborů"
 msgid "Recent:"
 msgstr "Nedávné:"
 
-#: src/features/palette/view-rows.ts:219
+#: src/features/palette/view-rows.ts:220
 msgid "Recently Used"
 msgstr "Nedávno použité"
 
@@ -3407,7 +3491,7 @@ msgstr "Redigovat tento nález"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:65
+#: src/features/palette/effects.ts:66
 #: src/features/palette/effects.ts:224
 msgid "Reference \"{0}\" added"
 msgstr "Reference \"{0}\" přidána"
@@ -3441,7 +3525,7 @@ msgstr "Přemapujte zkratky stránky na stránce nastavení; zkratku na úrovni 
 
 #: src/features/attachment-panel.ts:348
 #: src/features/paste-chip.ts:212
-#: src/options.ts:433
+#: src/options.ts:436
 msgid "Remove"
 msgstr "Odstranit"
 
@@ -3455,12 +3539,12 @@ msgstr "Odstranit {0}"
 msgid "Remove {0} from attached context"
 msgstr "Odstranit {0} z připojeného kontextu"
 
-#: src/features/palette/effects.ts:79
 #: src/features/palette/effects.ts:80
+#: src/features/palette/effects.ts:81
 msgid "remove error"
 msgstr "chyba odstranění"
 
-#: src/features/palette/effects.ts:81
+#: src/features/palette/effects.ts:82
 msgid "Remove failed: {errMsg}"
 msgstr "Odstranění selhalo: {errMsg}"
 
@@ -3473,7 +3557,7 @@ msgid "Remove record"
 msgstr "Odstranit záznam"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:434
+#: src/options.ts:437
 msgid "Remove the override for {0}"
 msgstr "Odstranit výjimku pro {0}"
 
@@ -3490,11 +3574,11 @@ msgstr "Odstraňuje se..."
 msgid "Rename"
 msgstr "Přejmenovat"
 
-#: src/options.ts:46
+#: src/options.ts:49
 msgid "Repair"
 msgstr "Opravit"
 
-#: src/options.ts:79
+#: src/options.ts:82
 msgid "Repair scan interval (ms)"
 msgstr "Interval skenu oprav (ms)"
 
@@ -3539,20 +3623,20 @@ msgstr "Repro balíček vytvořen — zkontrolujte náhled a poté zkopírujte n
 msgid "Requesting microphone…"
 msgstr "Žádá se o mikrofon…"
 
-#: src/options.ts:324
+#: src/options.ts:327
 msgid "Reset"
 msgstr "Resetovat"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:325
+#: src/options.ts:328
 msgid "Reset {0} to its default"
 msgstr "Resetovat {0} na výchozí hodnotu"
 
-#: src/options.ts:795
+#: src/options.ts:798
 msgid "Reset all"
 msgstr "Resetovat vše"
 
-#: src/options.ts:147
+#: src/options.ts:150
 msgid "Reset undone"
 msgstr "Reset vrácen"
 
@@ -3560,11 +3644,11 @@ msgstr "Reset vrácen"
 msgid "Reset view"
 msgstr "Resetovat pohled"
 
-#: src/options.ts:73
+#: src/options.ts:76
 msgid "Respect ignore rules"
 msgstr "Respektovat pravidla ignore"
 
-#: src/options.ts:137
+#: src/options.ts:140
 msgid "Restore the settings from before the reset"
 msgstr "Obnovit nastavení z před resetem"
 
@@ -3585,7 +3669,7 @@ msgstr "obnovený tah (bez zvýraznění)"
 msgid "Resume"
 msgstr "Pokračovat"
 
-#: src/features/palette/view-rows.ts:330
+#: src/features/palette/view-rows.ts:340
 msgid "Retry"
 msgstr "Zkusit znovu"
 
@@ -3624,6 +3708,7 @@ msgid "review the scan rules before sending."
 msgstr "před odesláním zkontrolujte pravidla skenu."
 
 #: src/adapters/site-access-surface.ts:125
+#: src/policy/policy-surface.ts:138
 msgid "Revoke"
 msgstr "Odvolat"
 
@@ -3691,11 +3776,11 @@ msgstr "ráceno — {0}"
 msgid "rows match"
 msgstr "řádků odpovídá"
 
-#: src/options.ts:861
+#: src/options.ts:864
 msgid "Run checks"
 msgstr "Spustit kontroly"
 
-#: src/options.ts:858
+#: src/options.ts:861
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Spusťte kontroly připojení a úložiště — každý nalezený problém přichází s opravou."
 
@@ -3731,7 +3816,7 @@ msgstr "Uložit"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Uložit blok kódu do lokálního souboru přes Vexel Bridge"
 
-#: src/options.ts:105
+#: src/options.ts:108
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "Uložit kód do souboru"
@@ -3750,7 +3835,7 @@ msgstr "Uložení odepřeno politikou workspace: {0}"
 msgid "Save snippet"
 msgstr "Uložit snippet"
 
-#: src/options.ts:978
+#: src/options.ts:1028
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Uložte aktuální nastavení jako pojmenovaný profil, přepínejte profily a připevněte jeden k webu."
 
@@ -3763,7 +3848,7 @@ msgstr "Uložit bloky kódu tohoto vlákna"
 msgid "Save to file"
 msgstr "Uložit do souboru"
 
-#: src/options.ts:285
+#: src/options.ts:288
 msgid "Saved"
 msgstr "Uloženo"
 
@@ -3814,7 +3899,7 @@ msgstr "Výřez screenshotu na tomto zařízení selhal"
 msgid "Screenshot text recognition"
 msgstr "Rozpoznávání textu ze screenshotu"
 
-#: src/options.ts:66
+#: src/options.ts:69
 msgid "Scroll to last prompt"
 msgstr "Odskrolujte k poslednímu promptu"
 
@@ -3842,13 +3927,18 @@ msgstr "Hledat prompty"
 msgid "Search prompts…"
 msgstr "Hledat prompty…"
 
-#: src/options.ts:788
+#: src/options.ts:791
 msgid "Search settings"
 msgstr "Hledat v nastaveních"
 
 #: src/features/snippet-panel.ts:203
 msgid "Search snippets"
 msgstr "Hledat snippety"
+
+#: src/audit/audit-surface.ts:115
+#: src/audit/audit-surface.ts:116
+msgid "Search target or action"
+msgstr "Hledat cíl nebo akci"
 
 #: src/features/thread-rail.ts:289
 msgid "Search the thread outline"
@@ -3899,8 +3989,8 @@ msgstr "Vybrat vše"
 msgid "Select none"
 msgstr "NeVybírat nic"
 
-#: src/options.ts:54
-#: src/options.ts:913
+#: src/options.ts:57
+#: src/options.ts:916
 msgid "Selector hot-patches"
 msgstr "ot-fixy selektorů"
 
@@ -3923,23 +4013,23 @@ msgstr "Odeslání zablokováno — možná tajemství: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Senior code review zaměřený na bugy, bezpečnostní okrajové případy, race conditions a udržovatelnost."
 
-#: src/options.ts:647
+#: src/options.ts:650
 msgid "Settings exported"
 msgstr "Nastavení exportována"
 
-#: src/options.ts:634
+#: src/options.ts:637
 msgid "Settings imported"
 msgstr "Nastavení importována"
 
-#: src/options.ts:811
+#: src/options.ts:814
 msgid "Settings reset — defaults restored"
 msgstr "Nastavení resetována — výchozí hodnoty obnoveny"
 
-#: src/options.ts:72
+#: src/options.ts:75
 msgid "Shortcut cheat sheet"
 msgstr "Tahák zkratok"
 
-#: src/options.ts:44
+#: src/options.ts:47
 msgid "Shortcuts"
 msgstr "Zkratky"
 
@@ -3958,6 +4048,12 @@ msgstr "Zobrazit zdroj"
 msgid "Show this cheat sheet"
 msgstr "Zobrazit tento tahák"
 
+#. placeholder {0}: plan.showing
+#. placeholder {1}: plan.total
+#: src/audit/audit-surface.ts:160
+msgid "Showing {0} of {1} entries"
+msgstr "Zobrazeno {0} z {1} záznamů"
+
 #: src/features/compare-panel.ts:285
 msgid "Side A"
 msgstr "Strana A"
@@ -3974,11 +4070,11 @@ msgstr "Strana B"
 msgid "Side B answer"
 msgstr "Odpověď strany B"
 
-#: src/options.ts:85
+#: src/options.ts:88
 msgid "Signed selector hot-patches"
 msgstr "odepsané hot-fixy selektorů"
 
-#: src/options.ts:918
+#: src/options.ts:921
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "odepsané, pouze-datové aktualizace selektorů při driftu webu — ve výchozím stavu vypnuté, ověřené pevným klíčem; vestavěné selektory vždy fungují."
 
@@ -3986,15 +4082,15 @@ msgstr "odepsané, pouze-datové aktualizace selektorů při driftu webu — ve 
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Zjednodušte složité funkce, odstraňte mrtvý kód a vylepšete typovou bezpečnost bez změny chování."
 
-#: src/options.ts:995
+#: src/options.ts:1045
 msgid "Site (host or *.suffix)"
 msgstr "Web (hostitel nebo *.přípona)"
 
-#: src/options.ts:930
+#: src/options.ts:933
 msgid "Site access"
 msgstr "Přístup k webům"
 
-#: src/options.ts:954
+#: src/options.ts:1004
 msgid "Site capability matrix"
 msgstr "Matice schopností webů"
 
@@ -4004,7 +4100,7 @@ msgstr "Origin webu k povolení"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:64
+#: src/features/palette/effects.ts:65
 #: src/features/palette/effects.ts:187
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" přidána"
@@ -4069,7 +4165,7 @@ msgstr "{0} nebezpečných cest přeskočeno: {1}"
 msgid "Smart paste attachment"
 msgstr "Příloha chytrého vložení"
 
-#: src/options.ts:62
+#: src/options.ts:65
 msgid "Smart paste confidence (%)"
 msgstr "Jistota chytrého vložení (%)"
 
@@ -4114,7 +4210,7 @@ msgstr "Snippet uložen do knihovny."
 msgid "Snippets"
 msgstr "Snippety"
 
-#: src/features/palette/view-rows.ts:325
+#: src/features/palette/view-rows.ts:335
 msgid "Something went wrong"
 msgstr "Něco se pokazilo"
 
@@ -4149,7 +4245,7 @@ msgid "Sources copied as Markdown."
 msgstr "Zdroje zkopírovány jako Markdown."
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:90
+#: src/options.ts:93
 msgid "Speech rate"
 msgstr "Rychlost řeči"
 
@@ -4204,7 +4300,7 @@ msgstr "Zastavit"
 msgid "Storage quota tight"
 msgstr "Kvóta úložiště napjatá"
 
-#: src/options.ts:674
+#: src/options.ts:677
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Úložiště nedostupné — nic nebylo vymazáno"
 
@@ -4254,9 +4350,13 @@ msgstr "Shrnuje se na zařízení…"
 msgid "Suspicious path"
 msgstr "Podezřelá cesta"
 
-#: src/features/palette/view-rows.ts:264
+#: src/features/palette/view-rows.ts:274
 msgid "Switch folder"
 msgstr "Přepnout složku"
+
+#: src/features/palette/view-rows.ts:226
+msgid "Symbols"
+msgstr "Symboly"
 
 #: src/features/code-repair.ts:606
 msgid "Syntax issue detected by native formatter"
@@ -4318,7 +4418,7 @@ msgstr "Strom větví potřebuje knihovnu vláken — nejprve ji povolte v nasta
 msgid "The browser refused the request — nothing was changed."
 msgstr "Prohlížeč odmítl požadavek — nic nebylo změněno."
 
-#: src/options.ts:870
+#: src/options.ts:873
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Vestavěné modely prohlížeče a zabudovaný lokální engine — vše běží na tomto zařízení."
 
@@ -4329,6 +4429,34 @@ msgstr "věření kanálu selhalo — vestavěné selektory zůstávají aktivn�
 #: src/features/clipper-panel.ts:292
 msgid "The clip is over the size cap — trim it first."
 msgstr "Výstřižek je nad limitem velikosti — nejdřív jej zkraťte."
+
+#: src/policy/policy-surface.ts:194
+msgid "The companion refused the decision — is it running the M74 policy surface?"
+msgstr "Companion odmítl rozhodnutí — běží povrch policy M74?"
+
+#: src/audit/audit-surface.ts:252
+msgid "The companion refused the export — is it running the M75 audit surface?"
+msgstr "Companion odmítl export — běží povrch audit M75?"
+
+#: src/audit/audit-surface.ts:205
+#: src/audit/audit-surface.ts:212
+#: src/audit/audit-surface.ts:219
+#: src/audit/audit-surface.ts:226
+#: src/audit/audit-surface.ts:258
+msgid "The companion refused the query — is it running the M75 audit surface?"
+msgstr "Companion odmítl dotaz — běží povrch audit M75?"
+
+#: src/policy/policy-surface.ts:147
+msgid "The companion refused the revocation — is it running the M74 policy surface?"
+msgstr "Companion odmítl odvolání — běží povrch policy M74?"
+
+#: src/audit/audit-surface.ts:240
+msgid "The companion refused the verification — is it running the M75 audit surface?"
+msgstr "Companion odmítl ověření — běží povrch audit M75?"
+
+#: src/options.ts:964
+msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
+msgstr "Companion odmítá zápisy, spuštění formátovačů a instalace dovedností bez výslovného udělení — rozhodnutí se pamatují podle rozsahu (jednou, sezení, vždy) a odvolání okamžitě účinkuje."
 
 #: src/devtools/panel.ts:421
 msgid "The DevTools capture is disabled in Vexel settings — re-enable it to attach reports."
@@ -4378,7 +4506,7 @@ msgstr "rácení selhalo — použitá záplata zůstává zaznamenána."
 msgid "The speech engine failed (network)."
 msgstr "Hlasový engine selhal (síť)."
 
-#: src/options.ts:59
+#: src/options.ts:62
 msgid "Theme"
 msgstr "Téma"
 
@@ -4418,7 +4546,7 @@ msgstr "Tato stránka vypadá jako zdravotnický nebo lékařský portál."
 msgid "This page looks like an email inbox."
 msgstr "Tato stránka vypadá jako emailová schránka."
 
-#: src/options.ts:838
+#: src/options.ts:841
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Tímto se trvale odstraňují všechny položky úložiště Vexelu, zašifrovaná cache odpovědí a její klíč, přihlašovací údaj připojené složky, soubory v cache a párovací klíč bridgeu na tomto zařízení. Nastavení se vrátí na výchozí hodnoty. To nelze vrátit zpět."
 
@@ -4434,7 +4562,7 @@ msgstr "Toto vlákno"
 msgid "Thread captured"
 msgstr "Vlákno zachyceno"
 
-#: src/options.ts:106
+#: src/options.ts:109
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "Export vlákna a TOC"
@@ -4495,7 +4623,7 @@ msgstr "TODO"
 msgid "Toggle multi-select on the selected rows"
 msgstr "Přepnout multi-výběr na vybraných řádcích"
 
-#: src/options.ts:76
+#: src/options.ts:79
 msgid "Token calibration (%)"
 msgstr "Kalibrace tokenů (%)"
 
@@ -4511,11 +4639,11 @@ msgstr "Transkript vložen"
 msgid "Tree truncated to fit the render budget"
 msgstr "Strom zkrácen, aby se vešel do rozpočtu renderování"
 
-#: src/options.ts:63
+#: src/options.ts:66
 msgid "Trigger characters"
 msgstr "Znaky spouštěče"
 
-#: src/options.ts:64
+#: src/options.ts:67
 msgid "Trigger mode"
 msgstr "Režim spouštění"
 
@@ -4547,7 +4675,7 @@ msgstr "Tah {0}: ~ {1} tokenů"
 msgid "Turns"
 msgstr "Tahy"
 
-#: src/options.ts:98
+#: src/options.ts:101
 msgid "Turns to keep rendered"
 msgstr "Tahy k ponechání renderované"
 
@@ -4616,7 +4744,7 @@ msgstr "Zpět selhalo u některých souborů"
 msgid "Undo fix"
 msgstr "Vrátit opravu"
 
-#: src/options.ts:136
+#: src/options.ts:139
 msgid "Undo reset"
 msgstr "Vrátit reset"
 
@@ -4712,6 +4840,10 @@ msgstr "Vektory aktuální ({0} vláken)."
 msgid "Verify"
 msgstr "Ověřit"
 
+#: src/audit/audit-surface.ts:122
+msgid "Verify chain"
+msgstr "Ověřit řetězec"
+
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — připojit složku"
@@ -4728,11 +4860,11 @@ msgstr "Zachytávání Vexel DevTools"
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel čte soubory, které přikládáte, a zapisuje soubory, které ukládáte — jen uvnitř složky, kterou zde vyberete. Složku si pamatuje samo rozšíření, nikdy webová stránka."
 
-#: src/options.ts:778
+#: src/options.ts:781
 msgid "Vexel settings"
 msgstr "Nastavení Vexelu"
 
-#: src/options.ts:935
+#: src/options.ts:938
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel zůstává nečinný na originech, které jste neschválili — povolení webu znamená explicitní prompt oprávnění pro daný origin a lze jej kdykoli odvolat."
 
@@ -4745,11 +4877,11 @@ msgstr "Vexel zůstává nečinný na originech, které jste neschválili — po
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel byl aktualizován — znovu načtěte stránku, abyste jej znovu povolili."
 
-#: src/options.ts:47
+#: src/options.ts:50
 msgid "Virtualization"
 msgstr "Virtualizace"
 
-#: src/options.ts:97
+#: src/options.ts:100
 msgid "Virtualize long threads"
 msgstr "Virtualizovat dlouhá vlákna"
 
@@ -4759,9 +4891,9 @@ msgstr "Hlas"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:48
-#: src/options.ts:81
-#: src/options.ts:88
+#: src/options.ts:51
+#: src/options.ts:84
+#: src/options.ts:91
 msgid "Voice dictation"
 msgstr "Hlasová diktace"
 
@@ -4789,7 +4921,7 @@ msgstr "Web clipper"
 msgid "Welcome to Vexel"
 msgstr "Vítejte ve Vexelu"
 
-#: src/options.ts:959
+#: src/options.ts:1009
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Co každý podporovaný web povoluje, generováno z registrovaných adaptérů."
 
