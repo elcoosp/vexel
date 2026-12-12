@@ -79,6 +79,13 @@ describe('protocol/catalog — message catalogue v1', () => {
         // visible, signing passthrough). Push has NO method on purpose.
         'git.branch',
         'git.commit',
+        // M86 (milestones/M86.md): the OS keychain surface — set/delete
+        // mutate the OS store behind the `secrets` capability, list
+        // returns REFERENCES ONLY (never values), test probes reachability.
+        'secret.delete',
+        'secret.list',
+        'secret.set',
+        'secret.test',
         // M94: the opt-in prompt history (capture, search, panel mutations).
         'history.act',
         'history.capture',
@@ -146,6 +153,10 @@ describe('protocol/catalog — message catalogue v1', () => {
       'fs.write': 'WRITE_FILE',
       'fs.pack': 'PACK_FOLDER',
       'git.diff': 'FETCH_GIT_DIFF',
+      'secret.set': 'SECRET_SET',
+      'secret.delete': 'SECRET_DELETE',
+      'secret.list': 'SECRET_LIST',
+      'secret.test': 'SECRET_TEST',
       'secrets.allow': 'ALLOW_SECRET',
       'format.code': 'FORMAT_CODE',
       'bridge.health': 'VEXEL_HEALTH',
@@ -176,6 +187,33 @@ describe('protocol/catalog — message catalogue v1', () => {
     expect(CATALOG['skills.install'].idempotent).toBe(false)
     expect(CATALOG['fs.browse'].idempotent).toBe(true)
     expect(CATALOG['skills.install'].timeoutMs).toBeGreaterThan(60000)
+  })
+
+  it('M86 — the secret.* schemas validate and never carry values on reads', () => {
+    expect(
+      CATALOG['secret.set'].request.validate({ ref: 'secret://github/default', value: 'x' }).ok
+    ).toBe(true)
+    expect(CATALOG['secret.set'].request.validate({ ref: 'not-a-ref', value: 'x' }).ok).toBe(false)
+    expect(
+      CATALOG['secret.delete'].request.validate({ ref: 'secret://github/default', confirm: true })
+        .ok
+    ).toBe(true)
+    expect(CATALOG['secret.list'].request.validate({}).ok).toBe(true)
+    expect(CATALOG['secret.test'].request.validate({ ref: 'secret://github/default' }).ok).toBe(
+      true
+    )
+    // set is the only method that ever receives a value; a value smuggled
+    // into any response is DROPPED by validation (references only).
+    const echoed = CATALOG['secret.set'].response.validate({
+      ok: true,
+      ref: 'secret://github/default',
+      value: 'ghp_supersecret',
+    })
+    expect(echoed.ok).toBe(true)
+    if (echoed.ok) expect(JSON.stringify(echoed.value)).not.toContain('ghp_supersecret')
+    expect(CATALOG['secret.set'].idempotent).toBe(false)
+    expect(CATALOG['secret.delete'].idempotent).toBe(false)
+    expect(CATALOG['secret.list'].idempotent).toBe(true)
   })
 
   it('PROTOCOL_VERSION starts at 1', () => {
