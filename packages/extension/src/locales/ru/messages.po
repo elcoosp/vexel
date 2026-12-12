@@ -323,7 +323,7 @@ msgstr "Журнал активности"
 msgid "Add"
 msgstr "Добавить"
 
-#: src/features/code-save.ts:777
+#: src/features/code-save.ts:785
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Сначала добавьте расширение файла (например, .{suggestedExt})"
 
@@ -455,9 +455,9 @@ msgstr "Применить все файлы ответа как одну ато
 msgid "Apply import"
 msgstr "Применить импорт"
 
-#: src/features/code-save.ts:693
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:759
+#: src/features/code-save.ts:701
+#: src/features/code-save.ts:757
+#: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "Применить объединённое"
 
@@ -508,6 +508,10 @@ msgstr "По возрастанию"
 #~ msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "Запросите тесты для небольшого модуля в композере песочницы — шаг завершается после вызова."
 
+#: src/features/command-attach-surface.ts:215
+msgid "Attach"
+msgstr "Прикрепить"
+
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "Прикрепить в любом случае"
@@ -520,6 +524,10 @@ msgstr "Прикрепление заблокировано — обнаруже
 #: src/features/ocr-preview-card.ts:228
 msgid "Attach both"
 msgstr "Прикрепить оба"
+
+#: src/features/command-attach-surface.ts:59
+msgid "Attach command output"
+msgstr "Прикрепить вывод команды"
 
 #: src/features/intake-drop.ts:748
 msgid "Attach crop"
@@ -544,6 +552,11 @@ msgstr "Прикрепить зачёркнутое"
 #: src/devtools/panel.ts:572
 msgid "Attach refused — no user gesture."
 msgstr "Прикрепление отклонено — нет жеста пользователя."
+
+#: src/features/test-summary-surface.ts:134
+#: src/features/test-summary-surface.ts:171
+msgid "Attach selected"
+msgstr "Прикрепить выбранные"
 
 #: src/features/ocr-preview-card.ts:221
 msgid "Attach text"
@@ -1624,7 +1637,7 @@ msgstr "Доктор"
 msgid "Doctor"
 msgstr "Скачать"
 
-#: src/features/command-run-surface.ts:113
+#: src/features/command-run-surface.ts:122
 msgid "Done"
 msgstr "Done"
 
@@ -1734,6 +1747,10 @@ msgstr "Движок"
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "Ошибка"
+
+#: src/features/command-attach-surface.ts:107
+msgid "error locations"
+msgstr "места ошибок"
 
 #: src/features/error-viewer-panel.ts:171
 #: src/features/error-viewer-panel.ts:176
@@ -1874,13 +1891,13 @@ msgid "Extract"
 msgstr "Извлечь"
 
 #: src/features/ai-manager-panel.ts:136
-#: src/features/command-run-surface.ts:107
-#: src/features/command-run-surface.ts:126
+#: src/features/command-run-surface.ts:116
+#: src/features/command-run-surface.ts:134
 msgid "failed"
 msgstr "не удалось"
 
-#: src/features/command-run-surface.ts:106
-#: src/features/command-run-surface.ts:125
+#: src/features/command-run-surface.ts:115
+#: src/features/command-run-surface.ts:133
 msgid "Failed"
 msgstr "Failed"
 
@@ -1888,8 +1905,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Неудачные запросы"
 
-#: src/features/code-save.ts:630
-#: src/features/code-save.ts:819
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:827
 msgid "Failed to write file"
 msgstr "Не удалось записать файл"
 
@@ -1936,7 +1953,7 @@ msgstr "Загрузка..."
 msgid "file"
 msgstr "файл"
 
-#: src/features/code-save.ts:565
+#: src/features/code-save.ts:573
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Файл существует — просмотрите diff, затем перезапишите:"
 
@@ -1963,6 +1980,10 @@ msgstr "Фильтр по результату"
 msgid "Filter by site"
 msgstr "Фильтр по сайту"
 
+#: src/features/test-summary-surface.ts:60
+msgid "Filter failures"
+msgstr "Фильтр ошибок"
+
 #: src/features/palette/view.ts:209
 msgid "Filter references..."
 msgstr "Фильтр ссылок..."
@@ -1988,7 +2009,7 @@ msgstr "Фильтр этой папки или поиск файлов..."
 #~ msgid "Finish tutorial"
 #~ msgstr "Завершить обучение"
 
-#: src/features/command-run-surface.ts:117
+#: src/features/command-run-surface.ts:126
 msgid "finished"
 msgstr "finished"
 
@@ -2008,6 +2029,14 @@ msgstr "Исправить"
 #: src/features/prompt-lint-card.ts:354
 msgid "Fix applied"
 msgstr "Исправление применено"
+
+#: src/features/command-attach-surface.ts:203
+msgid "Fix this"
+msgstr "Исправить"
+
+#: src/features/command-attach-surface.ts:126
+msgid "Fix this instruction"
+msgstr "Инструкция исправления"
 
 #: src/features/prompt-lint-card.ts:276
 msgid "Fix undone"
@@ -2311,7 +2340,7 @@ msgstr "Перейти к предыдущему промпту"
 msgid "Keep"
 msgstr "Сохранить"
 
-#: src/features/code-save.ts:599
+#: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "Сохранить текущий файл"
 
@@ -2385,6 +2414,10 @@ msgstr "строка {0}:{1}"
 msgid "Line numbers"
 msgstr "Номера строк"
 
+#: src/features/command-attach-surface.ts:116
+msgid "lines trimmed"
+msgstr "пропущенные строки"
+
 #: src/features/reading-panel.ts:519
 #: src/features/reading-panel.ts:527
 msgid "Link"
@@ -2398,7 +2431,7 @@ msgstr "Ссылка скопирована"
 msgid "Listening — speak now"
 msgstr "Слушаю — говорите"
 
-#: src/features/command-run-surface.ts:146
+#: src/features/command-run-surface.ts:172
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
@@ -2467,23 +2500,23 @@ msgstr "Совпадения"
 msgid "Math tools"
 msgstr "Математические инструменты"
 
-#: src/features/code-save.ts:677
+#: src/features/code-save.ts:685
 msgid "Merge"
 msgstr "Объединить"
 
-#: src/features/code-save.ts:761
+#: src/features/code-save.ts:769
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Не удалось объединить — файл изменился на диске; откройте и проверьте"
 
-#: src/features/code-save.ts:694
+#: src/features/code-save.ts:702
 msgid "Merge preview ready"
 msgstr "Предпросмотр объединения готов"
 
-#: src/features/code-save.ts:718
+#: src/features/code-save.ts:726
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Объединено в {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:688
+#: src/features/code-save.ts:696
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Объединённая версия (ваши изменения на диске + этот блок):"
 
@@ -2620,7 +2653,7 @@ msgstr "В этом потоке пока нет ссылок."
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "Проблемы с ясностью не найдены — переписывать нечего."
 
-#: src/features/command-run-surface.ts:171
+#: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
@@ -2656,6 +2689,10 @@ msgstr "Ошибок не обнаружено."
 #: src/features/prompt-rewrite-panel.ts:106
 msgid "No expected output found — describe the shape of the answer you want."
 msgstr "Ожидаемый вывод не найдён — опишите форму ответа, который вы хотите."
+
+#: src/features/test-summary-surface.ts:154
+msgid "No failing tests match"
+msgstr "Нет совпадающих ошибок"
 
 #: src/features/prompt-lint-card.ts:347
 msgid "No fix available for this finding."
@@ -2986,6 +3023,15 @@ msgstr "Структура"
 msgid "Outline truncated at {0} entries."
 msgstr "Структура усечена после {0} записей."
 
+#: src/features/command-attach-surface.ts:217
+#: src/features/command-run-surface.ts:148
+msgid "Output attached to composer"
+msgstr "Вывод прикреплён к composer"
+
+#: src/features/command-attach-surface.ts:85
+msgid "over budget"
+msgstr "сверх бюджета"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "Переопределение сохранено"
@@ -2995,9 +3041,9 @@ msgid "Oversized"
 msgstr "Превышен размер"
 
 #: src/features/code-save.ts:356
-#: src/features/code-save.ts:594
-#: src/features/code-save.ts:617
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:602
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:637
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Перезаписать"
@@ -3464,7 +3510,7 @@ msgstr "Собрано из разделенных блоков (проверк�
 msgid "Recent files cache"
 msgstr "Кэш недавних файлов"
 
-#: src/features/code-save.ts:514
+#: src/features/code-save.ts:522
 msgid "Recent:"
 msgstr "Недавние:"
 
@@ -3696,8 +3742,8 @@ msgstr "Продолжить"
 msgid "Retry"
 msgstr "Повторить"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:736
+#: src/features/code-save.ts:857
 msgid "Reverted {relPath}"
 msgstr "Отменены изменения в {relPath}"
 
@@ -3799,7 +3845,7 @@ msgstr "ткачено — {0}"
 msgid "rows match"
 msgstr "строк совпадает"
 
-#: src/features/command-run-surface.ts:234
+#: src/features/command-run-surface.ts:267
 #: src/features/palette/view.ts:92
 msgid "Run"
 msgstr "Run"
@@ -3812,7 +3858,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run checks"
 msgstr "Запустить проверку"
 
-#: src/features/command-run-surface.ts:65
+#: src/features/command-run-surface.ts:74
 msgid "Run command"
 msgstr "Run command"
 
@@ -3824,7 +3870,7 @@ msgstr "Запустить проверку соединения и хранил
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "Запустите два настоящих встроенных навыка в композере песочницы и изучите раскладку клавиш."
 
-#: src/features/command-run-surface.ts:100
+#: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
 
@@ -3847,8 +3893,8 @@ msgid "Sandbox composer — try a slash skill here"
 msgstr "Компоновщик песочницы — попробуйте здесь команду со слэшем"
 
 #: src/features/code-save.ts:271
-#: src/features/code-save.ts:797
-#: src/features/code-save.ts:814
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:822
 msgid "Save"
 msgstr "Сохранить"
 
@@ -3864,9 +3910,9 @@ msgstr "Сохранить код в файл"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:799
+#: src/features/code-save.ts:627
+#: src/features/code-save.ts:760
+#: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Сохранение запрещено политикой рабочего пространства: {0}"
 
@@ -3892,24 +3938,24 @@ msgstr "Сохранить в файл"
 msgid "Saved"
 msgstr "Сохранено"
 
-#: src/features/code-save.ts:611
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:619
+#: src/features/code-save.ts:848
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Сохранён {relPath} ({remoteBytes} Б)"
 
-#: src/features/code-save.ts:550
+#: src/features/code-save.ts:558
 msgid "Saved ✓"
 msgstr "Сохранено ✓"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:828
+#: src/features/code-save.ts:646
+#: src/features/code-save.ts:836
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Сохранён локально: {relPath} ({localBytes} Б)"
 
-#: src/features/code-save.ts:604
-#: src/features/code-save.ts:698
-#: src/features/code-save.ts:783
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:612
+#: src/features/code-save.ts:706
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "Сохранение..."
 
@@ -4009,6 +4055,10 @@ msgstr "Сканирование секретов выключено (secrets.sc
 msgid "Secrets"
 msgstr "Секреты"
 
+#: src/features/command-attach-surface.ts:113
+msgid "secrets redacted"
+msgstr "скрытые секреты"
+
 #: src/features/attachment-panel.ts:323
 msgid "secrets: none"
 msgstr "secrets: нет"
@@ -4028,6 +4078,10 @@ msgstr "Выбрать все"
 #: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "Снять выделение"
+
+#: src/features/test-summary-surface.ts:179
+msgid "selected"
+msgstr "выбрано"
 
 #: src/options.ts:57
 #: src/options.ts:916
@@ -4246,6 +4300,10 @@ msgstr "Сниппет сохранён в библиотеку"
 msgid "Snippet saved to the library."
 msgstr "Сниппет сохранён в библиотеку."
 
+#: src/features/command-attach-surface.ts:108
+msgid "snippets"
+msgstr "фрагменты"
+
 #: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "Сниппеты"
@@ -4425,6 +4483,14 @@ msgstr "имя тега"
 #: src/features/snippet-panel.ts:412
 msgid "Tag…"
 msgstr "Тег…"
+
+#: src/features/test-summary-surface.ts:45
+msgid "Test failures"
+msgstr "Ошибки тестов"
+
+#: src/features/test-summary-surface.ts:188
+msgid "Test failures attached to composer"
+msgstr "Ошибки тестов прикреплены к composer"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4667,6 +4733,10 @@ msgstr "Переключить множественный выбор для вы
 msgid "Token calibration (%)"
 msgstr "Калибровка токенов (%)"
 
+#: src/features/command-attach-surface.ts:84
+msgid "tokens"
+msgstr "токены"
+
 #: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Слишком много попыток — сгенерируйте новый код на мосту"
@@ -4761,8 +4831,8 @@ msgstr "Распаковать"
 msgid "unavailable"
 msgstr "недоступно"
 
-#: src/features/code-save.ts:723
-#: src/features/code-save.ts:845
+#: src/features/code-save.ts:731
+#: src/features/code-save.ts:853
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Отменить"
@@ -4771,8 +4841,8 @@ msgstr "Отменить"
 msgid "Undo all"
 msgstr "Отменить всё"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:740
+#: src/features/code-save.ts:861
 msgid "Undo failed"
 msgstr "Отмена не удалась"
 
@@ -4815,6 +4885,10 @@ msgstr "Открепить"
 #: src/features/citations-panel.ts:338
 msgid "Unreachable"
 msgstr "Недоступен"
+
+#: src/features/command-attach-surface.ts:111
+msgid "unresolved references"
+msgstr "неразрешённые ссылки"
 
 #: src/features/compare-panel.ts:123
 #: src/features/compare-panel.ts:637
@@ -4969,11 +5043,11 @@ msgstr "Что разрешено для каждого поддерживаем
 msgid "While the palette is open"
 msgstr "Во время открытой палитры"
 
-#: src/features/command-run-surface.ts:49
+#: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
 
-#: src/features/command-run-surface.ts:184
+#: src/features/command-run-surface.ts:210
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
