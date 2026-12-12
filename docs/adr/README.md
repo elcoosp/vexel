@@ -60,6 +60,8 @@
 | [0070](0070-test-failure-parsers.md) | Test-runner parsers: one schema, shape-routed readers | Accepted |
 | [0071](0071-log-tails.md) | Log tails: redact structurally, window honestly (M80) | Accepted |
 | [0072](0072-checkpoints.md) | Checkpoints: a real shadow git, never the user's (M81) | Accepted |
+| [0073](0073-patch-pipeline.md) | Patch pipeline v2: journaled exact-byte revert, not reverse-patching (M82) | Accepted |
+| [0074](0074-review-changes.md) | Review changes: the companion owns the diff, only confidence-1 reverts (M83) | Accepted |
 
 ## How to add an ADR
 
