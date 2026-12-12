@@ -323,7 +323,7 @@ msgstr "יומן פעילות"
 msgid "Add"
 msgstr "הוספה"
 
-#: src/features/code-save.ts:777
+#: src/features/code-save.ts:785
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "הוסיפו קודם סיומת קובץ (למשל .{suggestedExt})"
 
@@ -455,9 +455,9 @@ msgstr "החלת כל קבצי התשובה הזו כאצווה אטומית א�
 msgid "Apply import"
 msgstr "החלת יבוא"
 
-#: src/features/code-save.ts:693
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:759
+#: src/features/code-save.ts:701
+#: src/features/code-save.ts:757
+#: src/features/code-save.ts:767
 msgid "Apply merged"
 msgstr "החלת הממוזג"
 
@@ -508,6 +508,10 @@ msgstr "סדר עולה"
 #~ msgid "Ask for tests of a small unit in the sandbox composer — the step completes when you invoke it."
 #~ msgstr "בקשו בדיקות ליחידה קטנה במלחין הארגז — השלב מושלם כשמפעילים אותו."
 
+#: src/features/command-attach-surface.ts:215
+msgid "Attach"
+msgstr "צירוף"
+
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "צרף בכל זאת"
@@ -520,6 +524,10 @@ msgstr "צירוף נחסם — נמצאו סודות ומצב הסריקה חו
 #: src/features/ocr-preview-card.ts:228
 msgid "Attach both"
 msgstr "צרף את שניהם"
+
+#: src/features/command-attach-surface.ts:59
+msgid "Attach command output"
+msgstr "צירוף פלט הפקודה"
 
 #: src/features/intake-drop.ts:748
 msgid "Attach crop"
@@ -544,6 +552,11 @@ msgstr "צרף עם השחרות"
 #: src/devtools/panel.ts:572
 msgid "Attach refused — no user gesture."
 msgstr "צירוף נדחה — אין מחוות משתמש."
+
+#: src/features/test-summary-surface.ts:134
+#: src/features/test-summary-surface.ts:171
+msgid "Attach selected"
+msgstr "צירוף הנבחרים"
 
 #: src/features/ocr-preview-card.ts:221
 msgid "Attach text"
@@ -1624,7 +1637,7 @@ msgstr "סגירה"
 msgid "Doctor"
 msgstr "Doctor"
 
-#: src/features/command-run-surface.ts:113
+#: src/features/command-run-surface.ts:122
 msgid "Done"
 msgstr "Done"
 
@@ -1734,6 +1747,10 @@ msgstr "מנוע"
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "שגיאה"
+
+#: src/features/command-attach-surface.ts:107
+msgid "error locations"
+msgstr "מוקדי שגיאה"
 
 #: src/features/error-viewer-panel.ts:171
 #: src/features/error-viewer-panel.ts:176
@@ -1874,13 +1891,13 @@ msgid "Extract"
 msgstr "חילוץ"
 
 #: src/features/ai-manager-panel.ts:136
-#: src/features/command-run-surface.ts:107
-#: src/features/command-run-surface.ts:126
+#: src/features/command-run-surface.ts:116
+#: src/features/command-run-surface.ts:134
 msgid "failed"
 msgstr "נכשל"
 
-#: src/features/command-run-surface.ts:106
-#: src/features/command-run-surface.ts:125
+#: src/features/command-run-surface.ts:115
+#: src/features/command-run-surface.ts:133
 msgid "Failed"
 msgstr "Failed"
 
@@ -1888,8 +1905,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "בקשות שנכשלו"
 
-#: src/features/code-save.ts:630
-#: src/features/code-save.ts:819
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:827
 msgid "Failed to write file"
 msgstr "כתיבת הקובץ נכשלה"
 
@@ -1936,7 +1953,7 @@ msgstr "מוריד…"
 msgid "file"
 msgstr "קובץ"
 
-#: src/features/code-save.ts:565
+#: src/features/code-save.ts:573
 msgid "File exists — review the diff, then overwrite:"
 msgstr "הקובץ קיים — עיינו בדיפ, ואז דרסו:"
 
@@ -1963,6 +1980,10 @@ msgstr "סינון לפי תוצאה"
 msgid "Filter by site"
 msgstr "סינון לפי אתר"
 
+#: src/features/test-summary-surface.ts:60
+msgid "Filter failures"
+msgstr "סינון כשלים"
+
 #: src/features/palette/view.ts:209
 msgid "Filter references..."
 msgstr "סינון הפניות..."
@@ -1988,7 +2009,7 @@ msgstr "סננו תיקייה זו או חפשו קבצים..."
 #~ msgid "Finish tutorial"
 #~ msgstr "סיימו את המדריך"
 
-#: src/features/command-run-surface.ts:117
+#: src/features/command-run-surface.ts:126
 msgid "finished"
 msgstr "finished"
 
@@ -2008,6 +2029,14 @@ msgstr "תיקון"
 #: src/features/prompt-lint-card.ts:354
 msgid "Fix applied"
 msgstr "התיקון הוחל"
+
+#: src/features/command-attach-surface.ts:203
+msgid "Fix this"
+msgstr "תקן זאת"
+
+#: src/features/command-attach-surface.ts:126
+msgid "Fix this instruction"
+msgstr "הוראת תיקון"
 
 #: src/features/prompt-lint-card.ts:276
 msgid "Fix undone"
@@ -2311,7 +2340,7 @@ msgstr "קפיצה לפרומפט הקודם"
 msgid "Keep"
 msgstr "שמירה"
 
-#: src/features/code-save.ts:599
+#: src/features/code-save.ts:607
 msgid "Keep current file"
 msgstr "שמירת הקובץ הנוכחי"
 
@@ -2385,6 +2414,10 @@ msgstr "שורה {0}:{1}"
 msgid "Line numbers"
 msgstr "מספרי שורות"
 
+#: src/features/command-attach-surface.ts:116
+msgid "lines trimmed"
+msgstr "שורות שהוסרו"
+
 #: src/features/reading-panel.ts:519
 #: src/features/reading-panel.ts:527
 msgid "Link"
@@ -2398,7 +2431,7 @@ msgstr "הקישור הועתק."
 msgid "Listening — speak now"
 msgstr "מקשיב — דברו עכשיו"
 
-#: src/features/command-run-surface.ts:146
+#: src/features/command-run-surface.ts:172
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
@@ -2467,23 +2500,23 @@ msgstr "התאמות"
 msgid "Math tools"
 msgstr "כלי מתמטיקה"
 
-#: src/features/code-save.ts:677
+#: src/features/code-save.ts:685
 msgid "Merge"
 msgstr "מיזוג"
 
-#: src/features/code-save.ts:761
+#: src/features/code-save.ts:769
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "המיזוג נכשל — הקובץ השתנה בדיסק; פתחו מחדש ועיינו"
 
-#: src/features/code-save.ts:694
+#: src/features/code-save.ts:702
 msgid "Merge preview ready"
 msgstr "תצוגה מקדימה של מיזוג מוכנה"
 
-#: src/features/code-save.ts:718
+#: src/features/code-save.ts:726
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "מוזג ל-{relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:688
+#: src/features/code-save.ts:696
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "גרסה ממוזגת (העריכות שלכם בדיסק + הבלוק הזה):"
 
@@ -2620,7 +2653,7 @@ msgstr "אין עדיין ציטוטים באשכול הזה."
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "לא נמצאו בעיות בהירות — אין מה לשכתב."
 
-#: src/features/command-run-surface.ts:171
+#: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
@@ -2656,6 +2689,10 @@ msgstr "לא נלכדו שגיאות."
 #: src/features/prompt-rewrite-panel.ts:106
 msgid "No expected output found — describe the shape of the answer you want."
 msgstr "לא נמצא פלט מצופה — תארו את צורת התשובה שאתם רוצים."
+
+#: src/features/test-summary-surface.ts:154
+msgid "No failing tests match"
+msgstr "אין כשלי בדיקות תואמים"
 
 #: src/features/prompt-lint-card.ts:347
 msgid "No fix available for this finding."
@@ -2986,6 +3023,15 @@ msgstr "מתאר"
 msgid "Outline truncated at {0} entries."
 msgstr "המתאר קוצר ל-{0} רשומות."
 
+#: src/features/command-attach-surface.ts:217
+#: src/features/command-run-surface.ts:148
+msgid "Output attached to composer"
+msgstr "הפלט צורף ליוצר"
+
+#: src/features/command-attach-surface.ts:85
+msgid "over budget"
+msgstr "מעל התקציב"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "העקיפה נשמרה"
@@ -2995,9 +3041,9 @@ msgid "Oversized"
 msgstr "חורג מהגודל"
 
 #: src/features/code-save.ts:356
-#: src/features/code-save.ts:594
-#: src/features/code-save.ts:617
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:602
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:637
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "דריסה"
@@ -3464,7 +3510,7 @@ msgstr "הורכב מחדש מבלוקים מפוצלים (אין בדיקת ת�
 msgid "Recent files cache"
 msgstr "מטמון קבצים אחרונים"
 
-#: src/features/code-save.ts:514
+#: src/features/code-save.ts:522
 msgid "Recent:"
 msgstr "אחרונים:"
 
@@ -3696,8 +3742,8 @@ msgstr "המשך"
 msgid "Retry"
 msgstr "נסה שוב"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:736
+#: src/features/code-save.ts:857
 msgid "Reverted {relPath}"
 msgstr "{relPath} התהפך"
 
@@ -3799,7 +3845,7 @@ msgstr "וחזר לאחור — {0}"
 msgid "rows match"
 msgstr "שורות תואמות"
 
-#: src/features/command-run-surface.ts:234
+#: src/features/command-run-surface.ts:267
 #: src/features/palette/view.ts:92
 msgid "Run"
 msgstr "Run"
@@ -3812,7 +3858,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run checks"
 msgstr "הרצת בדיקות"
 
-#: src/features/command-run-surface.ts:65
+#: src/features/command-run-surface.ts:74
 msgid "Run command"
 msgstr "Run command"
 
@@ -3824,7 +3870,7 @@ msgstr "הריצו את בדיקות החיבור והאחסון — כל בעי
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "הפעילו שתי כישורי מובנה אמיתיים במלחין ארגז ולמדו את מפת המקלדת."
 
-#: src/features/command-run-surface.ts:100
+#: src/features/command-run-surface.ts:109
 msgid "Running"
 msgstr "Running"
 
@@ -3847,8 +3893,8 @@ msgid "Sandbox composer — try a slash skill here"
 msgstr "מחברת ארגז חול — נסו כאן skill עם סלאש"
 
 #: src/features/code-save.ts:271
-#: src/features/code-save.ts:797
-#: src/features/code-save.ts:814
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:822
 msgid "Save"
 msgstr "שמירה"
 
@@ -3864,9 +3910,9 @@ msgstr "שמירת קוד לקובץ"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:799
+#: src/features/code-save.ts:627
+#: src/features/code-save.ts:760
+#: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "השמירה נדחתה על ידי מדיניות ה-workspace: {0}"
 
@@ -3892,24 +3938,24 @@ msgstr "שמירה לקובץ"
 msgid "Saved"
 msgstr "נשמר"
 
-#: src/features/code-save.ts:611
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:619
+#: src/features/code-save.ts:848
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "נשמר {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:550
+#: src/features/code-save.ts:558
 msgid "Saved ✓"
 msgstr "נשמר ✓"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:828
+#: src/features/code-save.ts:646
+#: src/features/code-save.ts:836
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "נשמר מקומית: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:604
-#: src/features/code-save.ts:698
-#: src/features/code-save.ts:783
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:612
+#: src/features/code-save.ts:706
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "שומר..."
 
@@ -4009,6 +4055,10 @@ msgstr "סריקת סודות כבויה (secrets.scanMode)"
 msgid "Secrets"
 msgstr "סודות"
 
+#: src/features/command-attach-surface.ts:113
+msgid "secrets redacted"
+msgstr "סודות שהוסתרו"
+
 #: src/features/attachment-panel.ts:323
 msgid "secrets: none"
 msgstr "סודות: אין"
@@ -4028,6 +4078,10 @@ msgstr "בחר הכול"
 #: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "אל תבחר כלום"
+
+#: src/features/test-summary-surface.ts:179
+msgid "selected"
+msgstr "נבחרו"
 
 #: src/options.ts:57
 #: src/options.ts:916
@@ -4246,6 +4300,10 @@ msgstr "הסניפט נשמר לספרייה"
 msgid "Snippet saved to the library."
 msgstr "הסניפט נשמר לספרייה."
 
+#: src/features/command-attach-surface.ts:108
+msgid "snippets"
+msgstr "קטעי קוד"
+
 #: src/features/thread-rail.ts:331
 msgid "Snippets"
 msgstr "סניפטים"
@@ -4425,6 +4483,14 @@ msgstr "שם תגית"
 #: src/features/snippet-panel.ts:412
 msgid "Tag…"
 msgstr "תגית…"
+
+#: src/features/test-summary-surface.ts:45
+msgid "Test failures"
+msgstr "כשלי בדיקות"
+
+#: src/features/test-summary-surface.ts:188
+msgid "Test failures attached to composer"
+msgstr "כשלי הבדיקות צורפו ליוצר"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4667,6 +4733,10 @@ msgstr "החלפת בחירה מרובה בשורות הנבחרות"
 msgid "Token calibration (%)"
 msgstr "כיול אסימונים (%)"
 
+#: src/features/command-attach-surface.ts:84
+msgid "tokens"
+msgstr "אסימונים"
+
 #: src/popup.ts:632
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "יותר מדי ניסיונות — צרו קוד חדש ב-Bridge"
@@ -4761,8 +4831,8 @@ msgstr "ביטול ארכוב"
 msgid "unavailable"
 msgstr "לא זמין"
 
-#: src/features/code-save.ts:723
-#: src/features/code-save.ts:845
+#: src/features/code-save.ts:731
+#: src/features/code-save.ts:853
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "התהפכות"
@@ -4771,8 +4841,8 @@ msgstr "התהפכות"
 msgid "Undo all"
 msgstr "התהפכות הכול"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:740
+#: src/features/code-save.ts:861
 msgid "Undo failed"
 msgstr "ההתהפכות נכשלה"
 
@@ -4815,6 +4885,10 @@ msgstr "ביטול נעיצה"
 #: src/features/citations-panel.ts:338
 msgid "Unreachable"
 msgstr "לא נגיש"
+
+#: src/features/command-attach-surface.ts:111
+msgid "unresolved references"
+msgstr "הפניות שלא נפתרו"
 
 #: src/features/compare-panel.ts:123
 #: src/features/compare-panel.ts:637
@@ -4969,11 +5043,11 @@ msgstr "מה כל אתר נתמך מפעיל — נוצר מהמתאמים הר�
 msgid "While the palette is open"
 msgstr "כשהפלטה פתוחה"
 
-#: src/features/command-run-surface.ts:49
+#: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
 
-#: src/features/command-run-surface.ts:184
+#: src/features/command-run-surface.ts:210
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
