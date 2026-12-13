@@ -42,6 +42,20 @@
       "cls": 0.01,
       "origin": "plan-pinned: ROADMAP §2 outcome 2 '500-turn thread < 40 MB' (100-turn scenario inherits the same ceiling) + 'CLS = 0 from Vexel'"
     },
+    "load-500-turns": {
+      "heapMb": 40,
+      "origin": "plan-pinned: M178 acceptance '500 turns keep Vexel memory < 40 MB' (milestones/M178.md); the heap line MemoryGovernor enforces (MEMORY_BUDGET_BYTES in @vexel/core memory.ts)"
+    },
+    "soak-8h": {
+      "heapGrowthPctPerHour": 5,
+      "origin": "plan-pinned: M178 acceptance '8 h soak: heap growth < 5%/h after warm-up' (milestones/M178.md); enforced by packages/testkit/src/memory-soak (SOAK_GROWTH_LIMIT_PCT_PER_HOUR) — the nightly soak job consumes this entry"
+    },
+    "boot-startup": {
+      "mainThreadMs": 20,
+      "paletteFirstOpenMs": 50,
+      "vexelLongTaskCount": 0,
+      "origin": "plan-pinned: M177 acceptance 'Main-thread time at load <= 20 ms (p95, reference laptop)' / 'Time to first palette open <= 50 ms' / 'No long tasks (>50 ms) from Vexel at load' (milestones/M177.md, mirrored in boot/startup-plan.ts STARTUP_BUDGETS); the vexel long-task count attributes long tasks overlapping the vexel-boot:phase/* spans"
+    },
     "scroll-60s": {
       "inpP95Ms": 100,
       "cls": 0.01,
