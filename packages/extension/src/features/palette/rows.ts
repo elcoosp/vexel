@@ -44,7 +44,14 @@ export interface PaletteRowItem {
   /** Semantic (localized by the view) hint for special rows. */
   subKey?: 'git-diff-hint'
   badge?: string
-  badgeParts?: { repo?: string; refCount?: number; chars?: number; installs?: string | number }
+  badgeParts?: {
+    repo?: string
+    refCount?: number
+    chars?: number
+    installs?: string | number
+    /** M90: the publisher-verified badge (palette remote rows). */
+    verified?: boolean
+  }
   icon: 'skill' | 'remote-skill' | 'file' | 'dir' | 'git-diff' | 'ref'
   isDir: boolean
   action?:
@@ -147,7 +154,11 @@ function remoteRow(remote: RemoteSkill, index: number, s: PaletteState): Palette
     id: remote.repo + '/' + remote.name,
     index,
     title: remote.name,
-    badgeParts: { repo: remote.repo, installs: remote.installs },
+    badgeParts: {
+      repo: remote.repo,
+      installs: remote.installs,
+      verified: remote.verification === 'verified',
+    },
     icon: 'remote-skill',
     isDir: false,
     action: s.installing.includes(remote.repo + '/' + remote.name) ? 'installing' : 'install',
