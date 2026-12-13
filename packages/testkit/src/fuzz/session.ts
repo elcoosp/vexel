@@ -181,9 +181,12 @@ export function runFuzzSession(options: FuzzSessionOptions): FuzzSessionSummary 
       outcome = target.run(bounded).outcome
     } catch (err) {
       // Contract violation → crash class: minimize, dedupe, record artifact.
-      const isCrash = (): boolean => {
+      // M101 F-2: the oracle tests the MINIMIZER'S CANDIDATE, not a pinned
+      // copy of the original input — a closure over `bounded` makes every
+      // candidate "crash", reducing each artifact to a 0-byte non-reproducer.
+      const isCrash = (candidate: Uint8Array): boolean => {
         try {
-          target.run(bounded)
+          target.run(candidate)
           return false
         } catch {
           return true
