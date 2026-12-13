@@ -52,6 +52,13 @@ jobs:
           VEXEL_E2E_STRICT_FORMATTERS: '1'
         run: xvfb-run -a pnpm test:e2e
 
+      # M103 (milestones/M103.md): "Demos regenerate automatically on
+      # release." The guided companion demos are re-captured on every tag
+      # (options-page Doctor over a live daemon + the real CLI output) and
+      # ship inside the release artifacts.
+      - name: Re-capture the companion guided demos (M103)
+        run: pnpm demos:capture
+
       # M22 (milestones/M22.md): "Releases carry SBOM + provenance". The SBOM
       # is generated from the locked prod graph and the byte-identity of the
       # archives is re-verified from two full builds before anything ships.
@@ -61,6 +68,7 @@ jobs:
           pnpm sbom
           mkdir -p dist
           cp release/*.zip release/vexel-sbom.cdx.json dist/
+          cp -r docs/companion/demos dist/companion-demos
           (cd dist && shasum -a 256 * > SHA256SUMS.txt)
 
       - name: Reproducible-build verification (two full builds, byte-identical)
