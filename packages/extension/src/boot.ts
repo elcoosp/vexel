@@ -16,6 +16,13 @@ import { createGoogleAiModeAdapter, setActiveAdapter } from './adapters/google-a
 import { animate } from './features/waapi'
 import { UI_COLORS, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './features/ui-tokens'
 import { purgePageFsDatabases } from './fs-host/page-purge'
+import {
+  createIdleStager,
+  createStartupLedger,
+  evaluateStartupReport,
+  setActiveStartupLedger,
+  type IdleDeadline,
+} from './boot/startup-plan'
 
 /**
  * M11 (milestones/M11.md): boot.ts is the AI-Mode boot module — the chunk
@@ -85,6 +92,43 @@ const scheduleBackground = (fn: () => void): void => {
 }
 
 /**
+ * M177 (milestones/M177.md): the deadline-aware idle scheduler for the
+ * startup stager — `scheduler.postTask` carries no idle-deadline shape, so
+ * the stager gets the raw requestIdleCallback (timeout 500 ms so deferred
+ * init still runs on a busy page) with a timer fallback that reports a full
+ * slice. `bindKeyboardInset`-grade work only; the stager guards the slice.
+ */
+const scheduleStartupIdle = (cb: (deadline: IdleDeadline) => void): void => {
+  const ric = (
+    globalThis as unknown as {
+      requestIdleCallback?: (
+        cb: (deadline: IdleDeadline) => void,
+        opts?: { timeout: number }
+      ) => void
+    }
+  ).requestIdleCallback
+  if (typeof ric === 'function') {
+    ric(cb, { timeout: 500 })
+  } else {
+    window.setTimeout(() => cb({ timeRemaining: () => 16 }), 16)
+  }
+}
+
+/**
+ * M177: the startup ledger + idle stager. The ledger brackets the
+ * synchronous boot phases from STARTUP_PHASES (the build-time schedule),
+ * emits the `vexel:boot:*` marks/measures the M27 page-scenario runner
+ * (`boot-startup`) evaluates against perf-budgets.json, and hands the lazy
+ * palette chunk the first-open marks through the module-level slot. The
+ * M177 budgets — "Main-thread time at load ≤ 20 ms", "Time to first palette
+ * open ≤ 50 ms", "No long tasks (>50 ms) from Vexel at load" — are pinned in
+ * boot/startup-plan.ts and mirrored into perf-budgets.json.
+ */
+const startupLedger = createStartupLedger()
+setActiveStartupLedger(startupLedger)
+const startupStager = createIdleStager({ schedule: scheduleStartupIdle })
+
+/**
  * M5 (milestones/M5.md): the structured logger + health mirror publish the
  * degraded state for the popup indicator; the logger's level comes from
  * `advanced.debugLogging`.
@@ -124,8 +168,14 @@ void (async () => {
   const originGranted = await isCurrentOriginGranted()
   const adapter =
     (await createAdapterForPage({ logger, originGranted })) ?? createGoogleAiModeAdapter({ logger })
+  // M177: the sync spans below are bracketed against the STARTUP_PHASES
+  // build-time schedule; the awaited chunk/settings fetches between spans
+  // are event-loop wait, not main-thread cost, and stay outside.
+  startupLedger.beginPhase('adapter')
   setActiveAdapter(adapter)
+  startupLedger.endPhase('adapter')
 
+  startupLedger.beginPhase('services')
   const ctx: FeatureContext = {
     settings: getSettingsController(),
     log: logger,
@@ -134,12 +184,15 @@ void (async () => {
     scheduler: scheduleBackground,
     ui: { notify },
   }
+  startupLedger.endPhase('services')
 
+  startupLedger.beginPhase('host')
   const host = createFeatureHost({
     features: VEXEL_FEATURES,
     ctx,
     url: () => (typeof window !== 'undefined' ? (window.location?.href ?? '') : ''),
   })
+  startupLedger.endPhase('host')
 
   /**
    * M11: preload hints for the likely-next chunks (M11.md: "Split chunks per
@@ -150,12 +203,14 @@ void (async () => {
    * FeatureHost imports the same chunks through features/registry.ts a tick
    * later; the module cache makes the second import free.
    */
+  startupLedger.beginPhase('preload')
   void import('./features/palette.ts').catch(() => {
     logger.warn('boot', 'palette chunk preload failed; the registry will retry on boot')
   })
   void import('./features/code-repair.ts').catch(() => {
     logger.warn('boot', 'repair chunk preload failed; the registry will retry on boot')
   })
+  startupLedger.endPhase('preload')
 
   /**
    * M2 (milestones/M2.md): on CONTEXT_INVALIDATED the host disposes every
@@ -167,6 +222,7 @@ void (async () => {
   onContextInvalidated(() => {
     host.dispose()
     adapter.dispose()
+    startupStager.dispose()
     if (activeHealthMirror) {
       activeHealthMirror.dispose()
       activeHealthMirror = null
@@ -175,52 +231,80 @@ void (async () => {
   })
 
   if (window === window.top) {
+    startupLedger.beginPhase('locale')
     initLocaleSync()
-    // M21: one-time purge of the LEGACY page-origin handle databases (the
-    // SEC-10 stop-gap store); the live handle now lives in the extension
-    // origin (fs-host document). Delete-only, best-effort, never wedges boot.
-    void purgePageFsDatabases({
-      getFlag: async () => {
-        const area = getVexelStores().areas.local
-        const raw = (await area.get('vexel:page-fs-purge-done')) as unknown
-        return raw === true
+    startupLedger.endPhase('locale')
+    // M177: the deferred init (M5 health mirror, M21 legacy purge, M154
+    // keyboard inset) leaves the load path — each runs in its OWN idle
+    // callback through the deadline-guarded stager, so page load pays
+    // neither their cost nor a long task for them. CONTEXT_INVALIDATED
+    // disposes the stager above; a page unload needs no hook (idle tasks
+    // die with the page).
+    startupStager.stage([
+      {
+        id: 'health-mirror',
+        run: () => {
+          // M5: publish degraded features + crash counters + the redacted
+          // log tail so the popup can show "N features degraded" and copy
+          // diagnostics. Deferring by one idle tick cannot strand the
+          // popup: it reads the mirrored state whenever it opens.
+          activeHealthMirror = createHealthMirror({
+            logger,
+            guard: host.guard,
+            area: getVexelStores().areas.local,
+          })
+        },
       },
-      setFlag: async () => {
-        await getVexelStores().areas.local.set('vexel:page-fs-purge-done', true)
+      {
+        id: 'page-purge',
+        run: () => {
+          // M21: one-time purge of the LEGACY page-origin handle databases
+          // (the SEC-10 stop-gap store); the live handle now lives in the
+          // extension origin (fs-host document). Delete-only, best-effort,
+          // never wedges boot.
+          void purgePageFsDatabases({
+            getFlag: async () => {
+              const area = getVexelStores().areas.local
+              const raw = (await area.get('vexel:page-fs-purge-done')) as unknown
+              return raw === true
+            },
+            setFlag: async () => {
+              await getVexelStores().areas.local.set('vexel:page-fs-purge-done', true)
+            },
+          })
+        },
       },
-    })
+      {
+        id: 'keyboard-inset',
+        run: () => bindKeyboardInset(),
+      },
+    ])
     // M4: the settings snapshot must exist before features read it; the async
     // load applies stored values to subscribers the moment it resolves.
+    // M29: theme engine; M154: viewport engine — both re-attribute surfaces
+    // before first paint, so they stay on the critical path (M177).
+    startupLedger.beginPhase('surfaces')
     initLiveSettings()
-    // M29 (milestones/M29.md): theme engine — preference source is the
-    // settings controller (`general.theme`: system/light/dark/high-contrast),
-    // detection is page luminance + prefers-color-scheme (forced-colors
-    // always answers high-contrast), and every change re-themes live (the
-    // tokens scope off `data-vexel-theme` on <html> — no reload). Page
-    // lifetime: the engine lives as long as the page, no teardown hook.
     initPageTheme({
       doc: document,
       preference: () => getSettingsSnapshot().general.theme,
       onPreferenceChange: (cb) => getSettingsController().subscribe(() => cb()),
     })
-    // M154 (milestones/M154.md): the viewport engine — tier/density/motion
-    // published on <html> (one attribute set re-lays every surface) and the
-    // virtual-keyboard inset on the visualViewport resize stream (no-op
-    // without visualViewport — the M154 API gate). Page lifetime, like the
-    // theme engine.
     initViewport()
-    bindKeyboardInset()
-    // M5: publish degraded features + crash counters + the redacted log tail
-    // so the popup can show "N features degraded" and copy diagnostics.
-    activeHealthMirror = createHealthMirror({
-      logger,
-      guard: host.guard,
-      area: getVexelStores().areas.local,
-    })
+    startupLedger.endPhase('surfaces')
+    startupLedger.beginPhase('boot')
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => host.boot(), { once: true })
     } else {
       host.boot()
+    }
+    startupLedger.endPhase('boot')
+    // M177: the boot verdict rides the M5 logger — a budget breach is a
+    // warn-level diagnostic (readable in the M5 diagnostics bundle), never
+    // a boot failure.
+    const verdict = evaluateStartupReport(startupLedger.report())
+    if (!verdict.ok) {
+      logger.warn('boot', 'startup budget exceeded: ' + verdict.failures.join('; '))
     }
   }
 })()
