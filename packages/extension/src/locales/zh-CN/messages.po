@@ -233,7 +233,7 @@ msgstr "{name}：未知文件类型——请附加文本、代码或图片"
 msgid "{pct}% match"
 msgstr "{pct}% 匹配"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "{problems} issues found — every one has a fix"
 msgstr "发现 {problems} 个问题 — 每个都有修复方法"
 
@@ -335,9 +335,12 @@ msgstr "一个疑似凭据的值即将离开本机。"
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
+#: src/features/prompt-rewrite-panel.ts:219
+#: src/features/review-changes-surface.ts:175
 msgid "Accept"
 msgstr "接受"
 
+#: src/features/review-changes-surface.ts:175
 msgid "Accepted"
 msgstr "已接受"
 
@@ -396,11 +399,11 @@ msgstr "AI 模型"
 msgid "All"
 msgstr "全部"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "All checks passed"
 msgstr "全部检查通过"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "All features healthy"
 msgstr "所有功能正常"
 
@@ -713,7 +716,7 @@ msgstr "自动标注已生成"
 msgid "available"
 msgstr "可用"
 
-#: src/features/palette/view-rows.ts:229
+#: src/features/palette/view-rows.ts:232
 msgid "Available on skills.sh"
 msgstr "可在 skills.sh 获取"
 
@@ -763,11 +766,11 @@ msgstr "桥接"
 msgid "Bridge journal purged"
 msgstr "桥接日志已清除"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 msgid "Bridge not paired"
 msgstr "桥接未配对"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge not reachable"
 msgstr "无法连接桥接"
 
@@ -775,11 +778,11 @@ msgstr "无法连接桥接"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "桥接为可选项 — 稍后可在弹窗中配对"
 
-#: src/doctor/surface.ts:138
+#: src/doctor/surface.ts:141
 msgid "Bridge outdated"
 msgstr "桥接版本过旧"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -797,7 +800,7 @@ msgstr "桥接配对"
 msgid "Bridge pairing expired — pair again"
 msgstr "桥接配对已过期 — 请重新配对"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge running"
 msgstr "桥接运行中"
 
@@ -813,15 +816,15 @@ msgstr "无法连接桥接 — 请先启动再试"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "桥接版本：{bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:222
+#: src/features/palette/view-rows.ts:225
 msgid "Browse"
 msgstr "浏览"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser supported"
 msgstr "浏览器受支持"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser unsupported"
 msgstr "浏览器不受支持"
 
@@ -1016,7 +1019,7 @@ msgstr "已将整洁对话复制到剪贴板（{kb} KB）"
 #~ msgstr "用 /refactor-clean 清理代码"
 
 #: src/features/log-tail-surface.ts:163
-#: src/features/palette/view-rows.ts:235
+#: src/features/palette/view-rows.ts:238
 msgid "Clear"
 msgstr "清除"
 
@@ -1070,7 +1073,7 @@ msgstr "已清除 ✓"
 msgid "Click again to clear everything"
 msgstr "再次点击以全部清除"
 
-#: src/features/palette/view-rows.ts:82
+#: src/features/palette/view-rows.ts:85
 msgid "Click again to delete permanently"
 msgstr "再次点击以永久删除"
 
@@ -1194,6 +1197,10 @@ msgstr "关闭阅读面板"
 msgid "Close rewrite assist"
 msgstr "关闭改写助手"
 
+#: src/features/skill-editor.ts:158
+msgid "Close skill editor"
+msgstr "关闭技能编辑器"
+
 #: src/features/snippet-panel.ts:194
 msgid "Close snippet panel"
 msgstr "关闭代码片段面板"
@@ -1306,14 +1313,23 @@ msgstr "命令面板"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "命令仅作展示 — Vexel 绝不执行。"
 
+#: src/features/review-changes-surface.ts:139
 msgid "Commit message copied"
 msgstr "已复制提交信息"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:157
 msgid "Companion not registered"
 msgstr "Companion 未注册"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:159
+msgid "Companion protocol current"
+msgstr "Companion 协议为最新"
+
+#: src/doctor/surface.ts:159
+msgid "Companion protocol mismatch"
+msgstr "Companion 协议不匹配"
+
+#: src/doctor/surface.ts:157
 msgid "Companion registered"
 msgstr "Companion 已注册"
 
@@ -1354,7 +1370,7 @@ msgstr "确认恢复"
 msgid "Confirm the sensitive-page warning first."
 msgstr "请先确认敏感页面警告。"
 
-#: src/features/palette/view-rows.ts:89
+#: src/features/palette/view-rows.ts:92
 msgid "Confirm?"
 msgstr "确认？"
 
@@ -1379,7 +1395,7 @@ msgstr "连接项目文件夹"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:226
+#: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:387
 msgid "Connected folder: {0}"
@@ -1456,8 +1472,9 @@ msgstr "对话已导出（{kb} KB）"
 msgid "Copied"
 msgstr "已复制"
 
-#: src/doctor/surface.ts:200
-#: src/doctor/surface.ts:243
+#: src/doctor/surface.ts:205
+#: src/doctor/surface.ts:248
+#: src/doctor/surface.ts:258
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "已复制 — 在终端中运行后再重新检查"
 
@@ -1535,6 +1552,7 @@ msgstr "复制整洁的 Markdown 对话到剪贴板"
 msgid "Copy code"
 msgstr "复制代码"
 
+#: src/features/review-changes-surface.ts:135
 msgid "Copy commit message"
 msgstr "复制提交信息"
 
@@ -1559,13 +1577,17 @@ msgstr "复制摘要为 Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:201
+#: src/doctor/surface.ts:206
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:244
+#: src/doctor/surface.ts:249
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+
+#: src/doctor/surface.ts:259
+msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
+msgstr "复制失败 — 命令为：{COMPANION_UPDATE_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1659,6 +1681,11 @@ msgstr "已拒绝"
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "降序"
+
+#: src/features/skill-editor.ts:167
+#: src/features/skill-editor.ts:189
+msgid "Description"
+msgstr "描述"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -1847,7 +1874,7 @@ msgstr "已打开嵌入模型管理器"
 msgid "Embedding models"
 msgstr "嵌入模型"
 
-#: src/features/palette/view-rows.ts:358
+#: src/features/palette/view-rows.ts:361
 msgid "Empty folder or no matching files."
 msgstr "空文件夹或无匹配文件。"
 
@@ -2071,7 +2098,7 @@ msgstr "收藏仅适用于叶子分支。"
 msgid "Features"
 msgstr "功能"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "Features degraded"
 msgstr "功能已降级"
 
@@ -2103,7 +2130,7 @@ msgstr "文件已存在 — 请核对差异后再覆盖："
 msgid "files"
 msgstr "个文件"
 
-#: src/features/palette/view-rows.ts:224
+#: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
@@ -2114,6 +2141,7 @@ msgstr "文件"
 msgid "Files ({0})"
 msgstr "文件（{0}）"
 
+#: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "个文件变更"
 
@@ -2171,7 +2199,7 @@ msgstr "朗读完成"
 msgid "First-run onboarding"
 msgstr "首次使用引导"
 
-#: src/doctor/surface.ts:276
+#: src/doctor/surface.ts:294
 msgid "Fix"
 msgstr "修复"
 
@@ -2202,11 +2230,11 @@ msgstr "文件夹"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "来自 {folderName} 的文件夹上下文：{0} 个文件，跳过 {1} 个 · {2} token"
 
-#: src/doctor/surface.ts:229
+#: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "未连接文件夹 — 请从弹窗或面板中选择"
 
-#: src/doctor/surface.ts:146
+#: src/doctor/surface.ts:149
 msgid "Folder permission lost"
 msgstr "文件夹权限已丢失"
 
@@ -2293,6 +2321,7 @@ msgstr "悬停任意代码块即可写入本地"
 msgid "HTML"
 msgstr "HTML"
 
+#: src/features/review-changes-surface.ts:194
 msgid "Hunk reverted"
 msgstr "已回滚该块"
 
@@ -2392,7 +2421,7 @@ msgstr "包含引用"
 msgid "Include code blocks"
 msgstr "包含代码块"
 
-#: src/features/palette/view-rows.ts:62
+#: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
 msgstr "注入暂存区与未暂存的仓库变更"
 
@@ -2407,6 +2436,11 @@ msgstr "输入"
 msgid "Insert"
 msgstr "插入"
 
+#. placeholder {0}: entry.token
+#: src/features/skill-editor.ts:215
+msgid "Insert {0}"
+msgstr "插入 {0}"
+
 #: src/features/snippet-panel.ts:367
 msgid "Insert expanded"
 msgstr "插入展开版"
@@ -2415,7 +2449,7 @@ msgstr "插入展开版"
 msgid "Insert prompt skill"
 msgstr "插入提示词技能"
 
-#: src/features/palette/view-rows.ts:113
+#: src/features/palette/view-rows.ts:116
 msgid "Install"
 msgstr "安装"
 
@@ -2517,6 +2551,7 @@ msgstr "保留当前文件"
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
+#: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "键盘：j/k 移动 · a 接受 · r 拒绝"
 
@@ -2574,6 +2609,11 @@ msgstr "库已清空 — 一切已删除。"
 msgid "Library thread vectors"
 msgstr "库会话向量"
 
+#: src/features/skill-editor.ts:182
+#: src/features/skill-editor.ts:195
+msgid "License"
+msgstr "许可证"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2606,6 +2646,10 @@ msgstr "链接"
 msgid "Link copied."
 msgstr "链接已复制。"
 
+#: src/features/skill-editor.ts:241
+msgid "Lint feedback"
+msgstr "检查反馈"
+
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "正在聆听 — 请开始说话"
@@ -2614,15 +2658,15 @@ msgstr "正在聆听 — 请开始说话"
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading files..."
 msgstr "正在加载文件..."
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "正在加载技能..."
 
-#: src/features/palette/view-rows.ts:108
+#: src/features/palette/view-rows.ts:111
 msgid "Loading..."
 msgstr "加载中..."
 
@@ -2641,7 +2685,7 @@ msgstr "本地嵌入需手动启用 — 请在下方设置中开启。"
 msgid "Local engines only"
 msgstr "仅本地引擎"
 
-#: src/doctor/surface.ts:144
+#: src/doctor/surface.ts:147
 msgid "Local folder connected"
 msgstr "本地文件夹已连接"
 
@@ -2681,7 +2725,7 @@ msgstr "Markdown"
 msgid "Markdown copied"
 msgstr "Markdown 已复制"
 
-#: src/features/palette/view-rows.ts:228
+#: src/features/palette/view-rows.ts:231
 msgid "Matches"
 msgstr "匹配"
 
@@ -2751,6 +2795,10 @@ msgstr "上移选择"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "多文件回答"
+
+#: src/features/skill-editor.ts:187
+msgid "Name"
+msgstr "名称"
 
 #: src/options.ts:532
 msgid "Name the profile first"
@@ -2891,7 +2939,11 @@ msgstr "该发现没有可用的修复。"
 msgid "No git repository found here"
 msgstr "此处未找到 Git 仓库"
 
-#: src/doctor/surface.ts:144
+#: src/features/skill-editor.ts:280
+msgid "No issues — the skill passes the Skills v2 validator."
+msgstr "没有问题 — 技能通过 Skills v2 校验器。"
+
+#: src/doctor/surface.ts:147
 msgid "No local folder connected"
 msgstr "未连接本地文件夹"
 
@@ -2907,11 +2959,11 @@ msgstr "此补丁块没有匹配的上下文——将跳过。"
 msgid "No matching prompts."
 msgstr "没有匹配的提示词。"
 
-#: src/features/palette/view-rows.ts:371
+#: src/features/palette/view-rows.ts:374
 msgid "No matching references."
 msgstr "没有匹配的引用。"
 
-#: src/features/palette/view-rows.ts:367
+#: src/features/palette/view-rows.ts:370
 msgid "No matching skills."
 msgstr "没有匹配的技能。"
 
@@ -2954,6 +3006,10 @@ msgstr "未找到可读文本。"
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
 msgstr "没有已记住的能力决策。"
+
+#: src/features/skill-editor.ts:371
+msgid "No safe skills directory for this name."
+msgstr "该名称没有安全的技能目录。"
 
 #: src/features/palette/search-effects.ts:45
 msgid "No search matches to attach"
@@ -3165,7 +3221,7 @@ msgstr "打开 Google AI Mode 标签页以运行教程"
 msgid "Open Google AI Mode"
 msgstr "打开 Google AI 模式"
 
-#: src/features/palette/view-rows.ts:344
+#: src/features/palette/view-rows.ts:347
 msgid "Open Local Folder"
 msgstr "打开本地文件夹"
 
@@ -3205,8 +3261,8 @@ msgstr "打开快捷键速查表"
 msgid "Open the thread library panel"
 msgstr "打开会话库面板"
 
-#: src/doctor/surface.ts:215
-#: src/doctor/surface.ts:218
+#: src/doctor/surface.ts:220
+#: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "打开 Vexel 弹窗以配对桥接"
 
@@ -3233,6 +3289,10 @@ msgstr "输出已附加到输入框"
 msgid "over budget"
 msgstr "超出预算"
 
+#: src/features/skill-editor.ts:304
+msgid "Override and save skill"
+msgstr "强制覆盖并保存技能"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "覆盖已保存"
@@ -3249,7 +3309,7 @@ msgstr "内容过大"
 msgid "Overwrite"
 msgstr "覆盖"
 
-#: src/features/palette/view-rows.ts:128
+#: src/features/palette/view-rows.ts:131
 msgid "Pack"
 msgstr "打包"
 
@@ -3277,7 +3337,7 @@ msgstr "已剪藏页面 — 附加前请检查"
 msgid "Pair"
 msgstr "配对"
 
-#: src/features/palette/view-rows.ts:341
+#: src/features/palette/view-rows.ts:344
 msgid "Pair bridge"
 msgstr "配对桥接"
 
@@ -3285,7 +3345,7 @@ msgstr "配对桥接"
 msgid "Paired ✓"
 msgstr "已配对 ✓"
 
-#: src/doctor/surface.ts:142
+#: src/doctor/surface.ts:145
 msgid "Pairing key expired"
 msgstr "配对密钥已过期"
 
@@ -3457,11 +3517,11 @@ msgstr "已固定到收藏。"
 msgid "Pipeline preset"
 msgstr "流水线预设"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform capabilities complete"
 msgstr "平台能力完整"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform limits detected"
 msgstr "检测到平台限制"
 
@@ -3503,6 +3563,10 @@ msgstr "请按键…"
 #: src/features/branch-panel.ts:264
 msgid "Press Prune again to delete this branch."
 msgstr "再次点击「剪枝」以删除此分支。"
+
+#: src/features/skill-editor.ts:245
+msgid "Preview"
+msgstr "预览"
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -3615,7 +3679,7 @@ msgstr "剪枝仅适用于叶子分支。"
 #~ msgid "quarantine"
 #~ msgstr "隔离"
 
-#: src/features/palette/view-rows.ts:195
+#: src/features/palette/view-rows.ts:198
 msgid "Quarantined — select to review"
 msgstr "已隔离 — 选中以审查"
 
@@ -3759,7 +3823,7 @@ msgstr "最近文件缓存"
 msgid "Recent:"
 msgstr "最近："
 
-#: src/features/palette/view-rows.ts:220
+#: src/features/palette/view-rows.ts:223
 msgid "Recently Used"
 msgstr "最近使用"
 
@@ -3783,7 +3847,7 @@ msgstr "已附加识别的文本。"
 msgid "Recognized text copied — no composer found."
 msgstr "识别的文本已复制 — 未找到输入框。"
 
-#: src/features/palette/view-rows.ts:127
+#: src/features/palette/view-rows.ts:130
 msgid "Recursively pack non-gitignored files into context"
 msgstr "递归打包未被 gitignore 忽略的文件到上下文"
 
@@ -3818,6 +3882,8 @@ msgstr "已添加引用 “{0}”"
 msgid "Refresh"
 msgstr "刷新"
 
+#: src/features/prompt-rewrite-panel.ts:216
+#: src/features/review-changes-surface.ts:183
 msgid "Reject"
 msgstr "拒绝"
 
@@ -3825,6 +3891,7 @@ msgstr "拒绝"
 msgid "Reject & remove"
 msgstr "拒绝并移除"
 
+#: src/features/review-changes-surface.ts:183
 msgid "Rejected"
 msgstr "已拒绝"
 
@@ -3887,7 +3954,7 @@ msgstr "已从收藏中移除。"
 #~ msgid "Removing {removingName}..."
 #~ msgstr "正在移除 {removingName}..."
 
-#: src/features/palette/view-rows.ts:87
+#: src/features/palette/view-rows.ts:90
 msgid "Removing..."
 msgstr "正在移除..."
 
@@ -3895,6 +3962,10 @@ msgstr "正在移除..."
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "重命名"
+
+#: src/features/skill-editor.ts:408
+msgid "Rendered skill inserted into the composer — nothing was sent."
+msgstr "已将渲染后的技能插入输入框 — 未发送任何内容。"
 
 #: src/options.ts:49
 msgid "Repair"
@@ -4001,13 +4072,15 @@ msgstr "已恢复的回合（无高亮）"
 msgid "Resume"
 msgstr "继续"
 
-#: src/features/palette/view-rows.ts:340
+#: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "重试"
 
+#: src/features/review-changes-surface.ts:197
 msgid "Revert failed"
 msgstr "回滚失败"
 
+#: src/features/review-changes-surface.ts:190
 msgid "Revert hunk"
 msgstr "回滚该块"
 
@@ -4036,6 +4109,7 @@ msgstr "查看"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "逐块检查并应用此补丁"
 
+#: src/features/review-changes-surface.ts:105
 msgid "Review changes"
 msgstr "审查变更"
 
@@ -4056,6 +4130,7 @@ msgstr "检查报告，然后复制或下载 — 由您自行提交。"
 msgid "review the scan rules before sending."
 msgstr "发送前请先检查扫描规则。"
 
+#: src/features/review-changes-surface.ts:250
 msgid "Review unavailable"
 msgstr "审查不可用"
 
@@ -4179,6 +4254,16 @@ msgstr "仅在此设备上运行 — 您发送的任何内容都不会被 Vexel 
 msgid "same"
 msgstr "相同"
 
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:229
+msgid "Sample value for {0}"
+msgstr "{0} 的示例值"
+
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:237
+msgid "Sample: {0}"
+msgstr "示例：{0}"
+
 #: src/features/tutorial-panel.ts:374
 #~ msgid "Sandbox composer — practice the skill here"
 #~ msgstr "沙盒编辑器——在这里练习技能"
@@ -4192,6 +4277,10 @@ msgstr "沙盒输入框 — 在此尝试斜杠技能"
 #: src/features/code-save.ts:822
 msgid "Save"
 msgstr "保存"
+
+#: src/features/skill-editor.ts:306
+msgid "Save anyway (override)"
+msgstr "仍然保存（强制）"
 
 #: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
@@ -4210,6 +4299,11 @@ msgstr "代码保存为文件"
 #: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "保存被工作区策略拒绝：{0}"
+
+#: src/features/skill-editor.ts:252
+#: src/features/skill-editor.ts:253
+msgid "Save skill"
+msgstr "保存技能"
 
 #: src/features/code-toolbar/toolbar.ts:22
 #: src/features/snippet-panel.ts:470
@@ -4339,7 +4433,7 @@ msgstr "搜索会话"
 msgid "Search threads…"
 msgstr "搜索会话…"
 
-#: src/features/palette/view-rows.ts:213
+#: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
 msgstr "正在搜索 skills.sh..."
 
@@ -4523,14 +4617,32 @@ msgstr "Skill \"{name}\" installed"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
+#: src/features/skill-editor.ts:198
+msgid "Skill body"
+msgstr "技能正文"
+
+#: src/features/skill-editor.ts:150
+#: src/features/skill-editor.ts:154
+msgid "Skill editor"
+msgstr "技能编辑器"
+
 #: src/features/prompt-history-panel.ts:569
 msgid "Skill exists — confirm the overwrite in the save drawer."
 msgstr "技能已存在 — 请在保存抽屉中确认覆盖。"
+
+#: src/features/skill-editor.ts:164
+msgid "Skill name"
+msgstr "技能名称"
 
 #: src/features/prompt-history-panel.ts:577
 #: src/features/prompt-history-panel.ts:578
 msgid "Skill saved"
 msgstr "技能已保存"
+
+#. placeholder {0}: plan.relPath
+#: src/features/skill-editor.ts:381
+msgid "Skill saved to {0}"
+msgstr "技能已保存到 {0}"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4619,7 +4731,7 @@ msgstr "代码片段"
 msgid "Snippets"
 msgstr "片段"
 
-#: src/features/palette/view-rows.ts:335
+#: src/features/palette/view-rows.ts:338
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
@@ -4662,12 +4774,15 @@ msgstr "语速"
 msgid "Speech synthesis is not available in this context."
 msgstr "此环境中没有可用的语音合成。"
 
+#: src/features/review-changes-surface.ts:124
 msgid "Stage selected"
 msgstr "暂存所选"
 
+#: src/features/review-changes-surface.ts:128
 msgid "Staged to index"
 msgstr "已暂存到索引"
 
+#: src/features/review-changes-surface.ts:131
 msgid "Staging failed"
 msgstr "暂存失败"
 
@@ -4714,7 +4829,7 @@ msgstr "第 3 步，共 3 步 · 流畅与速度"
 msgid "Stop"
 msgstr "停止"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage quota tight"
 msgstr "存储配额紧张"
 
@@ -4722,7 +4837,7 @@ msgstr "存储配额紧张"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "存储不可用 — 未清除任何内容"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage usage healthy"
 msgstr "存储使用正常"
 
@@ -4768,11 +4883,11 @@ msgstr "正在端侧总结…"
 msgid "Suspicious path"
 msgstr "可疑路径"
 
-#: src/features/palette/view-rows.ts:274
+#: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "切换文件夹"
 
-#: src/features/palette/view-rows.ts:226
+#: src/features/palette/view-rows.ts:229
 msgid "Symbols"
 msgstr "符号"
 
@@ -4804,6 +4919,14 @@ msgstr "标签名"
 msgid "Tag…"
 msgstr "标签…"
 
+#: src/features/skill-editor.ts:191
+msgid "Tags"
+msgstr "标签"
+
+#: src/features/skill-editor.ts:172
+msgid "Tags (comma-separated)"
+msgstr "标签（逗号分隔）"
+
 #: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "日志末尾已附加到输入框"
@@ -4815,6 +4938,14 @@ msgstr "测试失败"
 #: src/features/test-summary-surface.ts:188
 msgid "Test failures attached to composer"
 msgstr "测试失败已附加到输入框"
+
+#: src/features/skill-editor.ts:258
+msgid "Test run"
+msgstr "测试运行"
+
+#: src/features/skill-editor.ts:256
+msgid "Test run (insert without sending)"
+msgstr "测试运行（插入但不发送）"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4931,6 +5062,10 @@ msgstr "复现包过大，无法导出。"
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "滚失败 — 已应用的补丁保留在记录中。"
+
+#: src/features/skill-editor.ts:374
+msgid "The skill has validation errors — save with override or fix them."
+msgstr "技能存在校验错误 — 请强制保存或修复它们。"
 
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
@@ -5057,6 +5192,10 @@ msgstr "切换所选行的多选"
 msgid "Token calibration (%)"
 msgstr "令牌校准（%）"
 
+#: src/features/skill-editor.ts:247
+msgid "Token estimate"
+msgstr "Token 估算"
+
 #: src/features/command-attach-surface.ts:84
 #: src/features/log-tail-surface.ts:210
 msgid "tokens"
@@ -5081,6 +5220,14 @@ msgstr "触发字符"
 #: src/options.ts:67
 msgid "Trigger mode"
 msgstr "触发模式"
+
+#: src/features/skill-editor.ts:193
+msgid "Triggers"
+msgstr "触发词"
+
+#: src/features/skill-editor.ts:177
+msgid "Triggers (comma-separated)"
+msgstr "触发词（逗号分隔）"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5201,7 +5348,7 @@ msgstr "取消收藏"
 msgid "Unfavorited"
 msgstr "已取消收藏"
 
-#: src/features/palette/view-rows.ts:83
+#: src/features/palette/view-rows.ts:86
 msgid "Uninstall skill"
 msgstr "卸载技能"
 
@@ -5245,7 +5392,11 @@ msgstr "应用更新：{0}"
 msgid "Update diff (pinned → latest)"
 msgstr "更新差异（固定 → 最新）"
 
-#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:265
+msgid "Update Vexel from the browser's extension store, then reload"
+msgstr "请从浏览器的扩展商店更新 Vexel，然后重新加载"
+
+#: src/doctor/surface.ts:268
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "请将浏览器更新到最新版本后重新运行检查"
 
@@ -5258,6 +5409,10 @@ msgstr "已使用 {0} 次"
 #: src/features/snippet-panel.ts:361
 msgid "Value for {0}"
 msgstr "{0} 的值"
+
+#: src/features/skill-editor.ts:202
+msgid "Variables palette"
+msgstr "变量面板"
 
 #: src/features/snippet-panel.ts:355
 msgid "Variables:"
@@ -5283,6 +5438,10 @@ msgstr "向量已是最新"
 #: src/features/embeddings-manager-panel.ts:313
 msgid "Vectors up to date ({0} threads)."
 msgstr "向量已是最新（{0} 个会话）。"
+
+#: src/features/palette/view-rows.ts:60
+msgid "Verified publisher"
+msgstr "已验证发布者"
 
 #: src/features/ai-manager-panel.ts:316
 msgid "Verify"
