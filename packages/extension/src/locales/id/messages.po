@@ -111,6 +111,14 @@ msgstr "{0} MB"
 msgid "{0} MB of vectors"
 msgstr "{0} MB vektor"
 
+#. placeholder {0}: plan.includedCount
+#. placeholder {1}: plan.sections.length
+#. placeholder {2}: plan.totalTokens
+#. placeholder {3}: plan.budgetTokens
+#: src/features/project-instructions.ts:217
+msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+msgstr "{0} dari {1} berkas disimpan (~{2} token, anggaran {3})"
+
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
@@ -566,6 +574,10 @@ msgstr "Lampirkan berkas & folder seluruhnya dengan @"
 msgid "Attach image"
 msgstr "Lampirkan gambar"
 
+#: src/features/project-instructions.ts:197
+msgid "Attach instructions to the composer"
+msgstr "Lampirkan instruksi ke composer"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "Lampirkan yang diedit"
@@ -593,6 +605,7 @@ msgstr "Lampirkan entri yang dipilih"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
+#: src/features/project-instructions.ts:198
 msgid "Attach to composer"
 msgstr "Lampirkan ke komposer"
 
@@ -655,6 +668,15 @@ msgstr "Otomatis"
 #: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "Otomatis ({code})"
+
+#: src/features/skill-suggest.ts:171
+msgid "Auto rule"
+msgstr "Aturan otomatis"
+
+#. placeholder {0}: auto.skillId
+#: src/features/skill-suggest.ts:433
+msgid "Auto rule attached {0}."
+msgstr "Aturan otomatis melampirkan {0}."
 
 #: src/options.ts:81
 msgid "Auto-format repaired code"
@@ -1140,6 +1162,10 @@ msgstr "Tutup panel anggaran konteks"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "Tutup manajer model embedding"
+
+#: src/features/project-instructions.ts:174
+msgid "Close project instructions"
+msgstr "Tutup instruksi proyek"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -1719,9 +1745,18 @@ msgstr "Diff preview: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "Dimension {0} · hashed word and character features"
 
+#: src/features/project-instructions.ts:218
+msgid "Disabled — untrusted instructions require explicit enable."
+msgstr "Nonaktif — instruksi yang tidak tepercaya memerlukan pengaktifan eksplisit."
+
 #: src/features/budget-panel.ts:306
+#: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Dismiss"
+
+#: src/features/skill-suggest.ts:159
+msgid "Dismiss the suggestion"
+msgstr "Abaikan saran"
 
 #: src/features/error-viewer-panel.ts:350
 #: src/options.ts:856
@@ -2360,6 +2395,7 @@ msgstr "Masukkan perubahan repositori yang di-staging + tidak di-staging"
 msgid "Input"
 msgstr "Input"
 
+#: src/features/skill-suggest.ts:148
 #: src/features/snippet-panel.ts:404
 msgid "Insert"
 msgstr "Sisipkan"
@@ -2376,6 +2412,10 @@ msgstr "Sisipkan diperluas"
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "Sisipkan keterampilan prompt"
+
+#: src/features/skill-suggest.ts:149
+msgid "Insert suggested skill"
+msgstr "Sisipkan keahlian yang disarankan"
 
 #: src/features/palette/view-rows.ts:116
 msgid "Install"
@@ -2394,6 +2434,14 @@ msgstr "Instalasi gagal: {errMsg}"
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Cache pratinjau instan"
+
+#: src/features/project-instructions.ts:203
+msgid "Instructions attached to the composer — nothing was sent."
+msgstr "Instruksi dilampirkan ke composer — tidak ada yang dikirim."
+
+#: src/features/project-instructions.ts:181
+msgid "Instructions document"
+msgstr "Dokumen instruksi"
 
 #: src/options.ts:113
 msgid "Interactive tutorials"
@@ -2708,6 +2756,18 @@ msgstr "Pindahkan pilihan ke atas"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "Jawaban multi-file"
+
+#: src/features/skill-suggest.ts:153
+msgid "Mute"
+msgstr "Bisukan"
+
+#: src/features/skill-suggest.ts:154
+msgid "Mute this suggestion"
+msgstr "Bisukan saran ini"
+
+#: src/features/skill-suggest.ts:379
+msgid "Muted — the suggestion will not come back."
+msgstr "Dibisukan — saran ini tidak akan muncul lagi."
 
 #: src/features/skill-editor.ts:187
 msgid "Name"
@@ -3517,6 +3577,11 @@ msgstr "Profil dihapus"
 msgid "Profiles & per-site settings"
 msgstr "Profil & pengaturan per-situs"
 
+#: src/features/project-instructions.ts:165
+#: src/features/project-instructions.ts:170
+msgid "Project instructions"
+msgstr "Instruksi proyek"
+
 #: src/features/snippet-panel.ts:343
 msgid "prompt"
 msgstr "prompt"
@@ -4094,6 +4159,10 @@ msgstr "embatalan ditolak: {0}"
 msgid "Rolled back — {0}"
 msgstr "ikembalikan — {0}"
 
+#: src/features/project-instructions.ts:225
+msgid "root"
+msgstr "akar"
+
 #: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "dirotasi — membaca berkas baru"
@@ -4242,6 +4311,11 @@ msgstr "Disimpan secara lokal: {relPath} ({localBytes} B)"
 #: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "Menyimpan..."
+
+#. placeholder {0}: s.scope
+#: src/features/project-instructions.ts:225
+msgid "scope {0}"
+msgstr "cakupan {0}"
 
 #: src/features/intake-drop.ts:363
 msgid "Screenshot"
@@ -4497,6 +4571,11 @@ msgstr "Skill \"{name}\" terpasang"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" terpasang — tinjau untuk mengaktifkan"
 
+#. placeholder {0}: s.skillId
+#: src/features/skill-suggest.ts:366
+msgid "Skill {0} inserted into the composer."
+msgstr "Keahlian {0} disisipkan ke composer."
+
 #: src/features/skill-editor.ts:198
 msgid "Skill body"
 msgstr "Isi keahlian"
@@ -4523,6 +4602,10 @@ msgstr "Skill disimpan"
 #: src/features/skill-editor.ts:381
 msgid "Skill saved to {0}"
 msgstr "Keahlian disimpan ke {0}"
+
+#: src/features/skill-suggest.ts:117
+msgid "Skill suggestion"
+msgstr "Saran keahlian"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4731,6 +4814,11 @@ msgstr "Penyimpanan terpakai {0} MB dari {1} MB"
 msgid "Stored sealed on this device only."
 msgstr "Tersimpan terenkripsi hanya di perangkat ini."
 
+#. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
+#: src/features/skill-suggest.ts:168
+msgid "Suggested because {0}"
+msgstr "Disarankan karena {0}"
+
 #: src/features/error-viewer-panel.ts:335
 msgid "Suggested fixes"
 msgstr "Perbaikan yang disarankan"
@@ -4738,6 +4826,10 @@ msgstr "Perbaikan yang disarankan"
 #: src/features/error-viewer-panel.ts:319
 msgid "Suggested fixes from the local FAQ"
 msgstr "Perbaikan yang disarankan dari FAQ lokal"
+
+#: src/features/skill-suggest.ts:169
+msgid "Suggested from the session context"
+msgstr "Disarankan dari konteks sesi"
 
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
@@ -4943,6 +5035,10 @@ msgstr "Paket repro terlalu besar untuk diekspor."
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "embatalan gagal — patch yang diterapkan tetap tercatat."
 
+#: src/features/skill-suggest.ts:368
+msgid "The skill content could not be loaded."
+msgstr "Konten keahlian tidak dapat dimuat."
+
 #: src/features/skill-editor.ts:374
 msgid "The skill has validation errors — save with override or fix them."
 msgstr "Keahlian memiliki kesalahan validasi — simpan dengan timpa atau perbaiki."
@@ -4950,6 +5046,10 @@ msgstr "Keahlian memiliki kesalahan validasi — simpan dengan timpa atau perbai
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "Mesin ucapan gagal (jaringan)."
+
+#: src/features/project-instructions.ts:264
+msgid "The workspace could not be read."
+msgstr "Ruang kerja tidak dapat dibaca."
 
 #: src/options.ts:62
 msgid "Theme"
@@ -5039,6 +5139,14 @@ msgstr "Outline thread"
 msgid "Thread saved to the library"
 msgstr "Thread disimpan ke pustaka"
 
+#: src/features/project-instructions.ts:187
+msgid "Thread: attached"
+msgstr "Utas: terlampir"
+
+#: src/features/project-instructions.ts:187
+msgid "Thread: paused"
+msgstr "Utas: dijeda"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "Tip: ekspor seluruh thread sebagai Markdown dari toolbar thread"
@@ -5063,6 +5171,10 @@ msgstr "Ke kemampuan"
 #: src/features/reading-panel.ts:527
 msgid "TODO"
 msgstr "TODO"
+
+#: src/features/project-instructions.ts:188
+msgid "Toggle instructions for this thread"
+msgstr "Alihkan instruksi untuk utas ini"
 
 #: src/features/cheat-sheet.ts:42
 msgid "Toggle multi-select on the selected rows"
