@@ -230,7 +230,7 @@ msgstr "{name}: סוג קובץ לא מוכר — צרפו טקסט, קוד או
 msgid "{pct}% match"
 msgstr "{pct}% התאמה"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} בעיות נמצאו — לכל אחת יש תיקון"
 
@@ -302,9 +302,12 @@ msgstr "ערך שנראה כמו אישור גישה עומד לצאת מהמח�
 msgid "A{0} vs B{1}"
 msgstr "A{0} מול B{1}"
 
+#: src/features/prompt-rewrite-panel.ts:219
+#: src/features/review-changes-surface.ts:175
 msgid "Accept"
 msgstr "אישור"
 
+#: src/features/review-changes-surface.ts:175
 msgid "Accepted"
 msgstr "אושר"
 
@@ -363,11 +366,11 @@ msgstr "מודלי AI"
 msgid "All"
 msgstr "הכול"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "All checks passed"
 msgstr "כל הבדיקות עברו"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "All features healthy"
 msgstr "כל התכונות תקינות"
 
@@ -677,7 +680,7 @@ msgstr "תגיות אוטומטיות נוצרו"
 msgid "available"
 msgstr "זמין"
 
-#: src/features/palette/view-rows.ts:229
+#: src/features/palette/view-rows.ts:232
 msgid "Available on skills.sh"
 msgstr "זמין ב-skills.sh"
 
@@ -727,11 +730,11 @@ msgstr "Bridge"
 msgid "Bridge journal purged"
 msgstr "יומן ה-Bridge רוקן"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 msgid "Bridge not paired"
 msgstr "Bridge לא משודך"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge not reachable"
 msgstr "Bridge לא נגיש"
 
@@ -739,11 +742,11 @@ msgstr "Bridge לא נגיש"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Bridge אופציונלי — שדכו מאוחר יותר מהפופאפ"
 
-#: src/doctor/surface.ts:138
+#: src/doctor/surface.ts:141
 msgid "Bridge outdated"
 msgstr "Bridge מיושן"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -761,7 +764,7 @@ msgstr "שידוך Bridge"
 msgid "Bridge pairing expired — pair again"
 msgstr "שידוך ה-Bridge פג — שדכו שוב"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge running"
 msgstr "Bridge רץ"
 
@@ -777,15 +780,15 @@ msgstr "Bridge לא נגיש — הפעילו אותו ונסו שוב"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "גרסת Bridge: {bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:222
+#: src/features/palette/view-rows.ts:225
 msgid "Browse"
 msgstr "עיון"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser supported"
 msgstr "דפדפן נתמך"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser unsupported"
 msgstr "דפדפן לא נתמך"
 
@@ -980,7 +983,7 @@ msgstr "אשכול נקי הועתק ללוח ({kb} KB)"
 #~ msgstr "נקו קוד באמצעות /refactor-clean"
 
 #: src/features/log-tail-surface.ts:163
-#: src/features/palette/view-rows.ts:235
+#: src/features/palette/view-rows.ts:238
 msgid "Clear"
 msgstr "ניקוי"
 
@@ -1034,7 +1037,7 @@ msgstr "נוקה ✓"
 msgid "Click again to clear everything"
 msgstr "לחצו שוב כדי לנקות הכול"
 
-#: src/features/palette/view-rows.ts:82
+#: src/features/palette/view-rows.ts:85
 msgid "Click again to delete permanently"
 msgstr "לחצו שוב כדי למחוק לצמיתות"
 
@@ -1158,6 +1161,10 @@ msgstr "סגירת פאנל הקריאה"
 msgid "Close rewrite assist"
 msgstr "סגירת עוזר השכתוב"
 
+#: src/features/skill-editor.ts:158
+msgid "Close skill editor"
+msgstr "סגירת עורך המיומנויות"
+
 #: src/features/snippet-panel.ts:194
 msgid "Close snippet panel"
 msgstr "סגירת פאנל הסניפטים"
@@ -1270,14 +1277,23 @@ msgstr "פלטת פקודות"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "פקודות לתצוגה בלבד — Vexel אף פעם לא מריץ אותן."
 
+#: src/features/review-changes-surface.ts:139
 msgid "Commit message copied"
 msgstr "הודעת ה-commit הועתקה"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:157
 msgid "Companion not registered"
 msgstr "Companion לא רשום"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:159
+msgid "Companion protocol current"
+msgstr "פרוטוקול המלווה עדכני"
+
+#: src/doctor/surface.ts:159
+msgid "Companion protocol mismatch"
+msgstr "אי-התאמה בפרוטוקול המלווה"
+
+#: src/doctor/surface.ts:157
 msgid "Companion registered"
 msgstr "Companion רשום"
 
@@ -1318,7 +1334,7 @@ msgstr "אשר שחזור"
 msgid "Confirm the sensitive-page warning first."
 msgstr "אשרו קודם את אזהרת העמוד הרגיש."
 
-#: src/features/palette/view-rows.ts:89
+#: src/features/palette/view-rows.ts:92
 msgid "Confirm?"
 msgstr "לאשר?"
 
@@ -1337,7 +1353,7 @@ msgstr "חיבור תיקיית פרויקט"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:226
+#: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:387
 msgid "Connected folder: {0}"
@@ -1408,8 +1424,9 @@ msgstr "השיחה יוצאה ({kb} KB)"
 msgid "Copied"
 msgstr "הועתק"
 
-#: src/doctor/surface.ts:200
-#: src/doctor/surface.ts:243
+#: src/doctor/surface.ts:205
+#: src/doctor/surface.ts:248
+#: src/doctor/surface.ts:258
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "הועתק — הריצו במסוף והריצו את הבדיקות שוב"
 
@@ -1487,6 +1504,7 @@ msgstr "העתקת אשכול Markdown נקי ללוח"
 msgid "Copy code"
 msgstr "העתקת קוד"
 
+#: src/features/review-changes-surface.ts:135
 msgid "Copy commit message"
 msgstr "העתקת הודעת commit"
 
@@ -1511,13 +1529,17 @@ msgstr "העתקת התמצית כ-Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:201
+#: src/doctor/surface.ts:206
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:244
+#: src/doctor/surface.ts:249
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+
+#: src/doctor/surface.ts:259
+msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
+msgstr "ההעתקה נכשלה — הפקודה היא: {COMPANION_UPDATE_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1611,6 +1633,11 @@ msgstr "נדחה"
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "סדר יורד"
+
+#: src/features/skill-editor.ts:167
+#: src/features/skill-editor.ts:189
+msgid "Description"
+msgstr "תיאור"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -1796,7 +1823,7 @@ msgstr "מנהל מודלי ה-embedding נפתח"
 msgid "Embedding models"
 msgstr "מודלי embedding"
 
-#: src/features/palette/view-rows.ts:358
+#: src/features/palette/view-rows.ts:361
 msgid "Empty folder or no matching files."
 msgstr "תיקייה ריקה או אין קבצים מתאימים."
 
@@ -2008,7 +2035,7 @@ msgstr "מועדפים חלים על עלה של ענף."
 msgid "Features"
 msgstr "תכונות"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "Features degraded"
 msgstr "תכונות במצב מופחת"
 
@@ -2034,7 +2061,7 @@ msgstr "הקובץ קיים — עיינו בדיפ, ואז דרסו:"
 msgid "files"
 msgstr "קבצים"
 
-#: src/features/palette/view-rows.ts:224
+#: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
@@ -2045,6 +2072,7 @@ msgstr "קבצים"
 msgid "Files ({0})"
 msgstr "קבצים ({0})"
 
+#: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "קבצים ששונו"
 
@@ -2102,7 +2130,7 @@ msgstr "הקריאה הושלמה"
 msgid "First-run onboarding"
 msgstr "אונבורדינג לראשונה"
 
-#: src/doctor/surface.ts:276
+#: src/doctor/surface.ts:294
 msgid "Fix"
 msgstr "תיקון"
 
@@ -2133,11 +2161,11 @@ msgstr "תיקייה"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "הקשר תיקייה מ-{folderName}: {0} קבצים, {1} דולגו · {2} אסימונים"
 
-#: src/doctor/surface.ts:229
+#: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "תיקייה לא מחוברת — בחרו אחת מהפופאפ או מהפלטה"
 
-#: src/doctor/surface.ts:146
+#: src/doctor/surface.ts:149
 msgid "Folder permission lost"
 msgstr "ההרשאה לתיקייה אבדה"
 
@@ -2224,6 +2252,7 @@ msgstr "עברו עם העכבר על כל בלוק קוד כדי לכתוב"
 msgid "HTML"
 msgstr "HTML"
 
+#: src/features/review-changes-surface.ts:194
 msgid "Hunk reverted"
 msgstr "המקטע שוחזר"
 
@@ -2323,7 +2352,7 @@ msgstr "כלול ציטוטים"
 msgid "Include code blocks"
 msgstr "כלול בלוקי קוד"
 
-#: src/features/palette/view-rows.ts:62
+#: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
 msgstr "הזרקת שינויי המאגר ב-staged ו-unstaged"
 
@@ -2335,6 +2364,11 @@ msgstr "קלט"
 msgid "Insert"
 msgstr "הכנסה"
 
+#. placeholder {0}: entry.token
+#: src/features/skill-editor.ts:215
+msgid "Insert {0}"
+msgstr "הוספת {0}"
+
 #: src/features/snippet-panel.ts:367
 msgid "Insert expanded"
 msgstr "הכנסה מורחבת"
@@ -2343,7 +2377,7 @@ msgstr "הכנסה מורחבת"
 msgid "Insert prompt skill"
 msgstr "הכנסת skill של פרומפט"
 
-#: src/features/palette/view-rows.ts:113
+#: src/features/palette/view-rows.ts:116
 msgid "Install"
 msgstr "התקנה"
 
@@ -2436,6 +2470,7 @@ msgstr "שמירת הקובץ הנוכחי"
 msgid "Keyboard shortcuts"
 msgstr "קיצורי מקלדת"
 
+#: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "מקלדת: j/k ניווט · a אישור · r דחייה"
 
@@ -2493,6 +2528,11 @@ msgstr "הספרייה רוקנה — הכול הוסר."
 msgid "Library thread vectors"
 msgstr "וקטורי אשכולות הספרייה"
 
+#: src/features/skill-editor.ts:182
+#: src/features/skill-editor.ts:195
+msgid "License"
+msgstr "רישיון"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2525,6 +2565,10 @@ msgstr "קישור"
 msgid "Link copied."
 msgstr "הקישור הועתק."
 
+#: src/features/skill-editor.ts:241
+msgid "Lint feedback"
+msgstr "משוב הבדיקה"
+
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "מקשיב — דברו עכשיו"
@@ -2533,15 +2577,15 @@ msgstr "מקשיב — דברו עכשיו"
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading files..."
 msgstr "טוען קבצים..."
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "טוען skills..."
 
-#: src/features/palette/view-rows.ts:108
+#: src/features/palette/view-rows.ts:111
 msgid "Loading..."
 msgstr "טוען..."
 
@@ -2557,7 +2601,7 @@ msgstr " Embedding מקומי הוא opt-in — הפעילו אותו בהגדר
 msgid "Local engines only"
 msgstr "מנועים מקומיים בלבד"
 
-#: src/doctor/surface.ts:144
+#: src/doctor/surface.ts:147
 msgid "Local folder connected"
 msgstr "תיקייה מקומית מחוברת"
 
@@ -2594,7 +2638,7 @@ msgstr "Markdown"
 msgid "Markdown copied"
 msgstr "ה-Markdown הועתק"
 
-#: src/features/palette/view-rows.ts:228
+#: src/features/palette/view-rows.ts:231
 msgid "Matches"
 msgstr "התאמות"
 
@@ -2664,6 +2708,10 @@ msgstr "הזזת הבחירה למעלה"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "תשובה מרובת קבצים"
+
+#: src/features/skill-editor.ts:187
+msgid "Name"
+msgstr "שם"
 
 #: src/options.ts:532
 msgid "Name the profile first"
@@ -2804,7 +2852,11 @@ msgstr "אין תיקון זמין לממצא הזה."
 msgid "No git repository found here"
 msgstr "לא נמצא כאן מאגר git"
 
-#: src/doctor/surface.ts:144
+#: src/features/skill-editor.ts:280
+msgid "No issues — the skill passes the Skills v2 validator."
+msgstr "אין בעיות — המיומנות עוברת את מאמת Skills v2."
+
+#: src/doctor/surface.ts:147
 msgid "No local folder connected"
 msgstr "אין תיקייה מקומית מחוברת"
 
@@ -2820,11 +2872,11 @@ msgstr "אין הקשר תואם ל-hunk הזה — הוא ידולג."
 msgid "No matching prompts."
 msgstr "אין פרומפטים תואמים."
 
-#: src/features/palette/view-rows.ts:371
+#: src/features/palette/view-rows.ts:374
 msgid "No matching references."
 msgstr "אין הפניות תואמות."
 
-#: src/features/palette/view-rows.ts:367
+#: src/features/palette/view-rows.ts:370
 msgid "No matching skills."
 msgstr "אין skills תואמות."
 
@@ -2867,6 +2919,10 @@ msgstr "לא נמצא טקסט קריא."
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
 msgstr "אין החלטות יכולות זכורות."
+
+#: src/features/skill-editor.ts:371
+msgid "No safe skills directory for this name."
+msgstr "אין תיקיית מיומנויות בטוחה עבור שם זה."
 
 #: src/features/palette/search-effects.ts:45
 msgid "No search matches to attach"
@@ -3075,7 +3131,7 @@ msgstr "פתחו כרטיסיית Google AI Mode כדי להריץ את המדר
 msgid "Open Google AI Mode"
 msgstr "פתח את Google AI Mode"
 
-#: src/features/palette/view-rows.ts:344
+#: src/features/palette/view-rows.ts:347
 msgid "Open Local Folder"
 msgstr "פתיחת תיקייה מקומית"
 
@@ -3115,8 +3171,8 @@ msgstr "פתיחת דף צ'יט של קיצורים"
 msgid "Open the thread library panel"
 msgstr "פתיחת פאנל ספריית האשכולות"
 
-#: src/doctor/surface.ts:215
-#: src/doctor/surface.ts:218
+#: src/doctor/surface.ts:220
+#: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "פתחו את הפופאפ של Vexel לשידוך ה-Bridge"
 
@@ -3143,6 +3199,10 @@ msgstr "הפלט צורף ליוצר"
 msgid "over budget"
 msgstr "מעל התקציב"
 
+#: src/features/skill-editor.ts:304
+msgid "Override and save skill"
+msgstr "עקיפה ושמירת המיומנות"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "העקיפה נשמרה"
@@ -3159,7 +3219,7 @@ msgstr "חורג מהגודל"
 msgid "Overwrite"
 msgstr "דריסה"
 
-#: src/features/palette/view-rows.ts:128
+#: src/features/palette/view-rows.ts:131
 msgid "Pack"
 msgstr "Pack"
 
@@ -3187,7 +3247,7 @@ msgstr "העמוד נחתך — עיינו לפני צירוף"
 msgid "Pair"
 msgstr "שידוך"
 
-#: src/features/palette/view-rows.ts:341
+#: src/features/palette/view-rows.ts:344
 msgid "Pair bridge"
 msgstr "שידוך Bridge"
 
@@ -3195,7 +3255,7 @@ msgstr "שידוך Bridge"
 msgid "Paired ✓"
 msgstr "שודך ✓"
 
-#: src/doctor/surface.ts:142
+#: src/doctor/surface.ts:145
 msgid "Pairing key expired"
 msgstr "מפתח השידוך פג"
 
@@ -3361,11 +3421,11 @@ msgstr "נעוץ במועדפים."
 msgid "Pipeline preset"
 msgstr "תבנית צינור"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform capabilities complete"
 msgstr "יכולות הפלטפורמה מלאות"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform limits detected"
 msgstr "זוהו מגבלות פלטפורמה"
 
@@ -3407,6 +3467,10 @@ msgstr "הקישו מקשים…"
 #: src/features/branch-panel.ts:264
 msgid "Press Prune again to delete this branch."
 msgstr "הקישו צימצום שוב כדי למחוק את הענף הזה."
+
+#: src/features/skill-editor.ts:245
+msgid "Preview"
+msgstr "תצוגה מקדימה"
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -3516,7 +3580,7 @@ msgstr "צימצום"
 msgid "Pruning applies to a branch leaf."
 msgstr "הצימצום חל על עלה של ענף."
 
-#: src/features/palette/view-rows.ts:195
+#: src/features/palette/view-rows.ts:198
 msgid "Quarantined — select to review"
 msgstr "בהסגר — בחרו לסקירה"
 
@@ -3660,7 +3724,7 @@ msgstr "מטמון קבצים אחרונים"
 msgid "Recent:"
 msgstr "אחרונים:"
 
-#: src/features/palette/view-rows.ts:220
+#: src/features/palette/view-rows.ts:223
 msgid "Recently Used"
 msgstr "בשימוש לאחרונה"
 
@@ -3684,7 +3748,7 @@ msgstr "טקסט שזוהה צורף."
 msgid "Recognized text copied — no composer found."
 msgstr "טקסט שזוהה הועתק — לא נמצאה מחברת."
 
-#: src/features/palette/view-rows.ts:127
+#: src/features/palette/view-rows.ts:130
 msgid "Recursively pack non-gitignored files into context"
 msgstr "לארוז רקורסיבית קבצים שלא נוטרו ב-gitignore להקשר"
 
@@ -3716,6 +3780,8 @@ msgstr "ההפניה \"{0}\" נוספה"
 msgid "Refresh"
 msgstr "רענון"
 
+#: src/features/prompt-rewrite-panel.ts:216
+#: src/features/review-changes-surface.ts:183
 msgid "Reject"
 msgstr "דחייה"
 
@@ -3723,6 +3789,7 @@ msgstr "דחייה"
 msgid "Reject & remove"
 msgstr "דחייה והסרה"
 
+#: src/features/review-changes-surface.ts:183
 msgid "Rejected"
 msgstr "נדחה"
 
@@ -3782,7 +3849,7 @@ msgstr "הסרת העקיפה של {0}"
 msgid "Removed from favorites."
 msgstr "הוסר מהמועדפים."
 
-#: src/features/palette/view-rows.ts:87
+#: src/features/palette/view-rows.ts:90
 msgid "Removing..."
 msgstr "מסיר..."
 
@@ -3790,6 +3857,10 @@ msgstr "מסיר..."
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "שינוי שם"
+
+#: src/features/skill-editor.ts:408
+msgid "Rendered skill inserted into the composer — nothing was sent."
+msgstr "המיומנות המעובדת הוספה למחבר — לא נשלח דבר."
 
 #: src/options.ts:49
 msgid "Repair"
@@ -3896,13 +3967,15 @@ msgstr "תור משוחזר (ללא הדגשה)"
 msgid "Resume"
 msgstr "המשך"
 
-#: src/features/palette/view-rows.ts:340
+#: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "נסה שוב"
 
+#: src/features/review-changes-surface.ts:197
 msgid "Revert failed"
 msgstr "השחזור נכשל"
 
+#: src/features/review-changes-surface.ts:190
 msgid "Revert hunk"
 msgstr "שחזור מקטע"
 
@@ -3931,6 +4004,7 @@ msgstr "סקירה"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "סקירה והחלה של הפאץ' חלק-אחר-חלק"
 
+#: src/features/review-changes-surface.ts:105
 msgid "Review changes"
 msgstr "סקירת שינויים"
 
@@ -3951,6 +4025,7 @@ msgstr "עיינו בדוח, ואז העתיקו או הורידו — אתם מ
 msgid "review the scan rules before sending."
 msgstr "עיינו בכללי הסריקה לפני השליחה."
 
+#: src/features/review-changes-surface.ts:250
 msgid "Review unavailable"
 msgstr "הסקירה אינה זמינה"
 
@@ -4074,6 +4149,16 @@ msgstr "רץ במכשיר הזה בלבד — כלום ממה שאתם שולח�
 msgid "same"
 msgstr "זהה"
 
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:229
+msgid "Sample value for {0}"
+msgstr "ערך לדוגמה עבור {0}"
+
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:237
+msgid "Sample: {0}"
+msgstr "דוגמה: {0}"
+
 #: src/features/tutorial-panel.ts:374
 #~ msgid "Sandbox composer — practice the skill here"
 #~ msgstr "מלחין הארגז — תתאמנו בכישור כאן"
@@ -4087,6 +4172,10 @@ msgstr "מחברת ארגז חול — נסו כאן skill עם סלאש"
 #: src/features/code-save.ts:822
 msgid "Save"
 msgstr "שמירה"
+
+#: src/features/skill-editor.ts:306
+msgid "Save anyway (override)"
+msgstr "לשמור בכל זאת (עקיפה)"
 
 #: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
@@ -4105,6 +4194,11 @@ msgstr "שמירת קוד לקובץ"
 #: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "השמירה נדחתה על ידי מדיניות ה-workspace: {0}"
+
+#: src/features/skill-editor.ts:252
+#: src/features/skill-editor.ts:253
+msgid "Save skill"
+msgstr "שמירת המיומנות"
 
 #: src/features/code-toolbar/toolbar.ts:22
 #: src/features/snippet-panel.ts:470
@@ -4228,7 +4322,7 @@ msgstr "חיפוש אשכולות"
 msgid "Search threads…"
 msgstr "חיפוש אשכולות…"
 
-#: src/features/palette/view-rows.ts:213
+#: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
 msgstr "מחפש ב-skills.sh..."
 
@@ -4403,14 +4497,32 @@ msgstr "ה-Skill \"{name}\" הותקנה"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "ה-Skill \"{name}\" הותקנה — סקרו אותה כדי להפעיל"
 
+#: src/features/skill-editor.ts:198
+msgid "Skill body"
+msgstr "גוף המיומנות"
+
+#: src/features/skill-editor.ts:150
+#: src/features/skill-editor.ts:154
+msgid "Skill editor"
+msgstr "עורך המיומנויות"
+
 #: src/features/prompt-history-panel.ts:569
 msgid "Skill exists — confirm the overwrite in the save drawer."
 msgstr "ה-skill קיימת — אשרו דריסה במגירת השמירה."
+
+#: src/features/skill-editor.ts:164
+msgid "Skill name"
+msgstr "שם המיומנות"
 
 #: src/features/prompt-history-panel.ts:577
 #: src/features/prompt-history-panel.ts:578
 msgid "Skill saved"
 msgstr "ה-skill נשמרה"
+
+#. placeholder {0}: plan.relPath
+#: src/features/skill-editor.ts:381
+msgid "Skill saved to {0}"
+msgstr "המיומנות נשמרה אל {0}"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4499,7 +4611,7 @@ msgstr "קטעי קוד"
 msgid "Snippets"
 msgstr "סניפטים"
 
-#: src/features/palette/view-rows.ts:335
+#: src/features/palette/view-rows.ts:338
 msgid "Something went wrong"
 msgstr "משהו השתבש"
 
@@ -4542,12 +4654,15 @@ msgstr "מהירות דיבור"
 msgid "Speech synthesis is not available in this context."
 msgstr "סינתזת דיבור אינה זמינה בהקשר הזה."
 
+#: src/features/review-changes-surface.ts:124
 msgid "Stage selected"
 msgstr "סימון הנבחרים"
 
+#: src/features/review-changes-surface.ts:128
 msgid "Staged to index"
 msgstr "סומן לאינדקס"
 
+#: src/features/review-changes-surface.ts:131
 msgid "Staging failed"
 msgstr "הסימון נכשל"
 
@@ -4594,7 +4709,7 @@ msgstr "שלב 3 מתוך 3 · זרימה ומהירות"
 msgid "Stop"
 msgstr "עצירה"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage quota tight"
 msgstr "מיכסת האחסון צפופה"
 
@@ -4602,7 +4717,7 @@ msgstr "מיכסת האחסון צפופה"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "האחסון אינו זמין — כלום לא נוקה"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage usage healthy"
 msgstr "שימוש באחסון תקין"
 
@@ -4648,11 +4763,11 @@ msgstr "מתקצר במכשיר…"
 msgid "Suspicious path"
 msgstr "נתיב חשוד"
 
-#: src/features/palette/view-rows.ts:274
+#: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "החלפת תיקייה"
 
-#: src/features/palette/view-rows.ts:226
+#: src/features/palette/view-rows.ts:229
 msgid "Symbols"
 msgstr "סימנים"
 
@@ -4684,6 +4799,14 @@ msgstr "שם תגית"
 msgid "Tag…"
 msgstr "תגית…"
 
+#: src/features/skill-editor.ts:191
+msgid "Tags"
+msgstr "תגיות"
+
+#: src/features/skill-editor.ts:172
+msgid "Tags (comma-separated)"
+msgstr "תגיות (מופרדות בפסיקים)"
+
 #: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "זנב היומן צורף לכותב"
@@ -4695,6 +4818,14 @@ msgstr "כשלי בדיקות"
 #: src/features/test-summary-surface.ts:188
 msgid "Test failures attached to composer"
 msgstr "כשלי הבדיקות צורפו ליוצר"
+
+#: src/features/skill-editor.ts:258
+msgid "Test run"
+msgstr "הרצת בדיקה"
+
+#: src/features/skill-editor.ts:256
+msgid "Test run (insert without sending)"
+msgstr "הרצת בדיקה (הוספה ללא שליחה)"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4811,6 +4942,10 @@ msgstr "חבילת repro גדולה מכדי לייצא."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "החזר נכשל — התיקון שהוחל נשאר רשום."
+
+#: src/features/skill-editor.ts:374
+msgid "The skill has validation errors — save with override or fix them."
+msgstr "למיומנות שגיאות אימות — שמרו עם עקיפה או תקנו אותן."
 
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
@@ -4937,6 +5072,10 @@ msgstr "החלפת בחירה מרובה בשורות הנבחרות"
 msgid "Token calibration (%)"
 msgstr "כיול אסימונים (%)"
 
+#: src/features/skill-editor.ts:247
+msgid "Token estimate"
+msgstr "הערכת אסימונים"
+
 #: src/features/command-attach-surface.ts:84
 #: src/features/log-tail-surface.ts:210
 msgid "tokens"
@@ -4961,6 +5100,14 @@ msgstr "תווי הפעלה"
 #: src/options.ts:67
 msgid "Trigger mode"
 msgstr "מצב הפעלה"
+
+#: src/features/skill-editor.ts:193
+msgid "Triggers"
+msgstr "מפעילים"
+
+#: src/features/skill-editor.ts:177
+msgid "Triggers (comma-separated)"
+msgstr "מפעילים (מופרדים בפסיקים)"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5072,7 +5219,7 @@ msgstr "הסרה מהמועדפים"
 msgid "Unfavorited"
 msgstr "הוסר מהמועדפים"
 
-#: src/features/palette/view-rows.ts:83
+#: src/features/palette/view-rows.ts:86
 msgid "Uninstall skill"
 msgstr "הסרת התקנת skill"
 
@@ -5116,7 +5263,11 @@ msgstr "עדכון הוחל: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "דיפ עדכון (נעוץ → עדכני)"
 
-#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:265
+msgid "Update Vexel from the browser's extension store, then reload"
+msgstr "עדכנו את Vexel מחנויות ההרחבות של הדפדפן ואז טענו מחדש"
+
+#: src/doctor/surface.ts:268
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "עדכנו את הדפדפן לגרסה העדכנית והריצו את הבדיקות שוב"
 
@@ -5129,6 +5280,10 @@ msgstr "היה בשימוש {0} פעמים"
 #: src/features/snippet-panel.ts:361
 msgid "Value for {0}"
 msgstr "ערך עבור {0}"
+
+#: src/features/skill-editor.ts:202
+msgid "Variables palette"
+msgstr "לוח המשתנים"
 
 #: src/features/snippet-panel.ts:355
 msgid "Variables:"
@@ -5154,6 +5309,10 @@ msgstr "הווקטורים עדכניים"
 #: src/features/embeddings-manager-panel.ts:313
 msgid "Vectors up to date ({0} threads)."
 msgstr "הווקטורים עדכניים ({0} אשכולות)."
+
+#: src/features/palette/view-rows.ts:60
+msgid "Verified publisher"
+msgstr "מפרסם מאומת"
 
 #: src/features/ai-manager-panel.ts:316
 msgid "Verify"
