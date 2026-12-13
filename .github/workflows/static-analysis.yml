@@ -1,0 +1,45 @@
+name: Static analysis
+
+# M101 (milestones/M101.md): "Static analysis (clippy/semgrep/CodeQL) in CI."
+# This repo is TypeScript, so the CodeQL leg is `javascript-typescript` (the
+# clippy/semgrep examples in the plan target other stacks; the equivalent
+# static gate here is CodeQL plus the oxlint deny-warnings pass the `test`
+# job already runs). Results land in the repository Security tab as
+# code-scanning alerts. All third-party actions are pinned to full 40-hex
+# commit SHAs (M22 supply gate; `pnpm supply:check` enforces it).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly — a fresh CodeQL database keeps alert triage current.
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  codeql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: github/codeql-action/init@85fbd84f16fa50e45d9220231f4d97196476e3bf # v4.39.6
+        with:
+          languages: javascript-typescript
+          # The security-and-quality suite carries the security queries the
+          # privilege review triages; only new-alert failures gate the run.
+          queries: security-and-quality
+      - uses: github/codeql-action/analyze@85fbd84f16fa50e45d9220231f4d97196476e3bf # v4.39.6
+        with:
+          category: '/language:javascript-typescript'
