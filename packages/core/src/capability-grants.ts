@@ -27,7 +27,7 @@
 export const POLICY_VERSION = 1
 
 /** The power capabilities a prompt can offer a grant for (M74's model). */
-export const POLICY_GRANTABLE_CAPS = ['fs.write', 'exec', 'git', 'secrets'] as const
+export const POLICY_GRANTABLE_CAPS = ['fs.write', 'exec', 'git', 'secrets', 'mcp'] as const
 
 /**
  * The wire methods the companion grant-gates (the M74 enforcement table).
@@ -62,6 +62,12 @@ export const POLICY_ENFORCED_METHODS = [
   // rule).
   'secret.set',
   'secret.delete',
+  // M97: connecting an MCP server spawns a local process with keychain-
+  // resolved env, and every tools/call hands the request to that process
+  // — outside power needs a matching grant ("Per-call permission prompts
+  // according to M74"); mcp.status/disconnect/tools stay read-shaped.
+  'mcp.connect',
+  'mcp.call',
 ] as const
 
 /** How long a granted decision lasts. */
@@ -416,6 +422,25 @@ export function grantTargetForMethod(
     const name = str(params.name).trim() || repo.slice(repo.lastIndexOf('/') + 1)
     return { cap: 'fs.write', wsId: '*', target: 'skills:' + name, targetKind: 'command' }
   }
+  // M97: the MCP power flows target the server (connect spawns its
+  // process) and the exact server/tool pair (call hands the request to
+  // that process). The prompt shows the pair — the arguments never ride
+  // the grant target (they can carry arbitrary user data).
+  if (method === 'mcp.connect') {
+    const server = str(params.name).trim()
+    return {
+      cap: 'mcp',
+      wsId: '*',
+      target: 'mcp:' + (server === '' ? 'server' : server),
+      targetKind: 'command',
+    }
+  }
+  if (method === 'mcp.call') {
+    const server = str(params.server).trim()
+    const tool = str(params.tool).trim()
+    const pair = server === '' ? 'call' : tool === '' ? server : server + '/' + tool
+    return { cap: 'mcp', wsId: '*', target: 'mcp:' + pair.slice(0, 160), targetKind: 'command' }
+  }
   // skills.update / skills.remove ride the skill id.
   const id = str(params.id).trim()
   return { cap: 'fs.write', wsId: '*', target: 'skills:' + id, targetKind: 'command' }
@@ -434,6 +459,7 @@ export function grantTargetForMethod(
 export function riskForRequest(req: GrantRequest): GrantRisk {
   if (req.cap === 'exec') return 'high'
   if (req.cap === 'secrets') return 'high'
+  if (req.cap === 'mcp') return 'high'
   if (req.command?.startsWith('skills:')) return 'high'
   if (req.cap === 'fs.write' || req.cap === 'git') return 'medium'
   return 'low'
