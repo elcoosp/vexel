@@ -23,6 +23,7 @@ import { openOnboardingModal } from '../onboarding.ts'
 import { copyCleanThread } from '../thread-tools.ts'
 import { openExportDialog } from '../export-dialog.ts'
 import { mountCommandPicker } from '../command-run-surface.ts'
+import { mountMcpPicker } from '../mcp-run-surface.ts'
 import type { NotifyFn } from '../notify.ts'
 import { POPOVER_CSS } from '../palette-ui.ts'
 import { buildRows, computeWindow, isItem } from './rows.ts'
@@ -45,6 +46,8 @@ export interface PaletteViewCallbacks {
   onClearRecents(): void
   onUninstall(skillId: string): void
   onPack(entry: { name: string; relPath: string; isDir: boolean }): void
+  /** M98: the MCP runner's composer sink (inline text or an attachment). */
+  onMcpInsert(payload: string, mode: 'inline' | 'attach', label: string): void
 }
 
 export interface PaletteView {
@@ -85,7 +88,6 @@ export function createPaletteView(
   headerRight.className = 'header-actions'
   const btnCopy = pillButton(t`Copy`, 'copy', t`Copy clean Markdown thread to clipboard`)
   const btnExport = pillButton(t`Export…`, 'download')
-  // M76 (milestones/M76.md): the commands surface lives in the header
   // actions (the recorded state.ts decision — "in the header actions, not
   // a mode"): a Run pill toggling the shared command picker (drawer and
   // palette render the same config-only list with progress notifications).
@@ -96,6 +98,15 @@ export function createPaletteView(
     ev.stopPropagation()
     toggleCommandPicker()
   })
+  // M98: the MCP tools runner rides the same header seam (every
+  // invocation is a press).
+  const btnMcp = pillButton(t`MCP`, 'link', t`Invoke an MCP tool (M98 user-invoked runner)`)
+  const toggleMcpPicker = mountMcpPicker(popover, { notify, onInsert: cb.onMcpInsert })
+  btnMcp.addEventListener('mousedown', (ev) => {
+    ev.preventDefault()
+    ev.stopPropagation()
+    toggleMcpPicker()
+  })
   const btnTour = document.createElement('vx-icon-button') as HTMLElement & VxIconButtonElement
   btnTour.className = 'action-pill icon-only'
   btnTour.setAttribute('size', 'sm')
@@ -105,11 +116,10 @@ export function createPaletteView(
   btnCopy.addEventListener('click', () => void copyCleanThread(notify))
   btnExport.addEventListener('click', () => {
     animate(btnExport, { scale: [0.95, 1] }, { type: 'spring', stiffness: 550, damping: 28 })
-    // M61: the export dialog replaces the one-dump .md path — format,
     // turn selection, include/exclude options and the M18 redaction pass.
     openExportDialog(notify)
   })
-  headerRight.append(btnCopy, btnRun, btnExport, btnTour)
+  headerRight.append(btnCopy, btnRun, btnMcp, btnExport, btnTour)
   header.append(tabs, headerRight)
   popover.appendChild(header)
 
