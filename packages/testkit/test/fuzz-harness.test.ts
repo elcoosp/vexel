@@ -126,6 +126,16 @@ describe('M26 fuzz harness smoke', () => {
       expect(fs.existsSync(path.join(artifactDir, dir, 'input.bin'))).toBe(true)
       expect(fs.existsSync(path.join(artifactDir, dir, 'meta.json'))).toBe(true)
       expect(fs.existsSync(path.join(artifactDir, dir, 'repro.mjs'))).toBe(true)
+      // M101 F-2 regression: the minimized artifact must actually REPRODUCE
+      // the crash class. The session oracle used to test a pinned copy of
+      // the original input, so every artifact minimized to a 0-byte
+      // non-reproducer and `repro.mjs` replayed nothing.
+      const minimized = new Uint8Array(fs.readFileSync(path.join(artifactDir, dir, 'input.bin')))
+      expect(
+        minimized.length,
+        'a minimized artifact of length 0 cannot reproduce the crash'
+      ).toBeGreaterThan(0)
+      expect(() => broken.run(minimized)).toThrow()
     }
   })
 })
