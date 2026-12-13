@@ -12,11 +12,11 @@ msgstr ""
 msgid " (restored turn)"
 msgstr " (복원된 턴)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(answer only)"
 msgstr "(답변만)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(detached — text from the index)"
 msgstr "(분리됨 — 인덱스의 텍스트)"
 
@@ -115,7 +115,7 @@ msgstr "벡터 {0} MB"
 #. placeholder {1}: plan.sections.length
 #. placeholder {2}: plan.totalTokens
 #. placeholder {3}: plan.budgetTokens
-#: src/features/project-instructions.ts:217
+#: src/features/project-instructions.ts:222
 msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
 msgstr "{1}개 파일 중 {0}개 유지 (약 {2} 토큰, 예산 {3})"
 
@@ -140,7 +140,7 @@ msgstr "토큰 {1} 중 {0} · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
+#: src/features/export-dialog.ts:234
 msgid "{0} of {1} turns selected"
 msgstr "{1}개 턴 중 {0}개 선택됨"
 
@@ -369,7 +369,7 @@ msgstr "활동 로그"
 msgid "Add"
 msgstr "추가"
 
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:798
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "먼저 파일 확장자를 입력하세요 (예: .{suggestedExt})"
 
@@ -469,6 +469,10 @@ msgstr "답변"
 msgid "Answer {0}"
 msgstr "답변 {0}"
 
+#: src/features/workflow-runner-panel.ts:318
+msgid "Answer captured — continue to the next step?"
+msgstr "답변을 캡처했습니다 — 다음 단계로 진행할까요?"
+
 #: src/features/reading-panel.ts:222
 msgid "Answer to read"
 msgstr "읽을 답변"
@@ -485,6 +489,7 @@ msgstr "파일 {0}개를 적용했습니다"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
+#: src/features/session-modes-bar.ts:219
 msgid "Apply"
 msgstr "적용"
 
@@ -509,17 +514,21 @@ msgstr "이 답변의 모든 파일을 하나의 원자적 배치로 적용"
 msgid "Apply import"
 msgstr "가져오기 적용"
 
-#: src/features/code-save.ts:701
-#: src/features/code-save.ts:757
-#: src/features/code-save.ts:767
+#: src/features/code-save.ts:714
+#: src/features/code-save.ts:770
+#: src/features/code-save.ts:780
 msgid "Apply merged"
 msgstr "병합 적용"
+
+#: src/features/session-modes-bar.ts:218
+msgid "Apply mode text"
+msgstr "모드 텍스트 적용"
 
 #: src/features/patch-pipeline-surface.ts:126
 msgid "Apply only"
 msgstr "적용만"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:480
 msgid "Apply patch"
 msgstr "패치 적용"
 
@@ -607,7 +616,7 @@ msgstr "@로 파일 첨부 및 전체 폴더 패키징"
 msgid "Attach image"
 msgstr "이미지 첨부"
 
-#: src/features/project-instructions.ts:197
+#: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "지침을 컴포저에 첨부"
 
@@ -638,7 +647,7 @@ msgstr "선택한 항목 첨부"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
-#: src/features/project-instructions.ts:198
+#: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "컴포저에 첨부"
 
@@ -688,7 +697,7 @@ msgstr "첨부 이름이 {next}(으)로 변경되었습니다"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "첨부 파일"
 
@@ -710,7 +719,7 @@ msgid "Auto rule"
 msgstr "자동 규칙"
 
 #. placeholder {0}: auto.skillId
-#: src/features/skill-suggest.ts:433
+#: src/features/skill-suggest.ts:437
 msgid "Auto rule attached {0}."
 msgstr "자동 규칙이 {0}을(를) 적용했습니다."
 
@@ -913,8 +922,8 @@ msgstr "캐시된 마지막 대화 ({0}턴)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "캐시된 마지막 대화 ({0}턴) • 읽는 중"
 
-#: src/features/code-save.ts:275
-#: src/features/export-dialog.ts:274
+#: src/features/code-save.ts:288
+#: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
 #: src/features/ocr-preview-card.ts:233
@@ -933,6 +942,14 @@ msgstr "기능 권한 결정은 조직의 정책이 관리합니다 — 프롬�
 #: src/options.ts:959
 msgid "Capability grants"
 msgstr "기능 권한"
+
+#: src/features/workflow-runner-panel.ts:351
+msgid "Capture & continue"
+msgstr "캡처하고 계속"
+
+#: src/features/workflow-runner-panel.ts:352
+msgid "Capture and continue"
+msgstr "캡처하고 계속"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -1024,11 +1041,11 @@ msgstr "체크포인트 정리됨"
 msgid "chip"
 msgstr "사이트"
 
-#: src/features/export-dialog.ts:155
+#: src/features/export-dialog.ts:156
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "턴, 형식, 포함 항목을 선택하세요 — 파일은 이 기기에만 저장됩니다."
 
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:265
 msgid "Citations"
 msgstr "인용"
 
@@ -1199,7 +1216,7 @@ msgstr "컨텍스트 예산 패널 닫기"
 msgid "Close embedding model manager"
 msgstr "임베딩 모델 관리자 닫기"
 
-#: src/features/project-instructions.ts:174
+#: src/features/project-instructions.ts:172
 msgid "Close project instructions"
 msgstr "프로젝트 지침 닫기"
 
@@ -1273,7 +1290,7 @@ msgstr "코드"
 msgid "Code block actions"
 msgstr "코드 블록 작업"
 
-#: src/features/export-dialog.ts:262
+#: src/features/export-dialog.ts:263
 msgid "Code blocks"
 msgstr "코드 블록"
 
@@ -1472,6 +1489,7 @@ msgid "Context window nearly full"
 msgstr "컨텍스트 창이 거의 찼습니다"
 
 #: src/features/onboarding.ts:461
+#: src/features/workflow-runner-panel.ts:322
 msgid "Continue"
 msgstr "계속"
 
@@ -1488,7 +1506,7 @@ msgstr "대화 분기"
 msgid "Conversation branches opened"
 msgstr "대화 분기 패널이 열렸습니다"
 
-#: src/features/export-dialog.ts:367
+#: src/features/export-dialog.ts:383
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "대화를 내보냈습니다 ({kb} KB)"
@@ -1669,6 +1687,10 @@ msgstr "CSV 복사됨"
 msgid "Current tab"
 msgstr "현재 탭"
 
+#: src/features/workflow-runner-panel.ts:216
+msgid "Custom workflow (JSON)"
+msgstr "사용자 지정 워크플로 (JSON)"
+
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
 #~ msgstr "디버그와 테스트, 처음부터 끝까지"
@@ -1793,7 +1815,7 @@ msgstr "diff 미리보기: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "차원 {0} · 단어·문자 해시 특징"
 
-#: src/features/project-instructions.ts:218
+#: src/features/project-instructions.ts:223
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "비활성 — 신뢰할 수 없는 지침은 명시적 활성화가 필요합니다."
 
@@ -1921,6 +1943,11 @@ msgstr "이 사이트에서 사용"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "사용 설정됨 — 해당 사이트를 한 번 새로고침하여 Vexel을 시작하세요."
 
+#: src/features/workflow-runner-panel.ts:257
+#: src/features/workflow-runner-panel.ts:258
+msgid "End workflow"
+msgstr "워크플로 종료"
+
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "엔진"
@@ -1972,6 +1999,10 @@ msgstr "추정치는 온디바이스 M42 토큰 카운터를 사용합니다(p95
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "모든 동작은 필요할 때까지 방해하지 않습니다 — 이 단계를 완료하려면 치트시트를 한 번 여세요."
 
+#: src/features/session-modes-bar.ts:211
+msgid "Every message"
+msgstr "모든 메시지"
+
 #: src/options.ts:986
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "컴패니언의 민감한 모든 작업(읽기, 쓰기, 명령, 설치, 권한 결정)은 필터링·내보내기·검증할 수 있는 로컬 해시 체인 로그에 기록됩니다."
@@ -1990,7 +2021,7 @@ msgstr "모두"
 msgid "expansion is all-or-nothing."
 msgstr "확장은 전부 아니면 전무입니다."
 
-#: src/features/export-dialog.ts:278
+#: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
@@ -2000,7 +2031,7 @@ msgstr "내보내기"
 #~ msgstr ".md 내보내기"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-dialog.ts:349
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -2036,7 +2067,7 @@ msgid "Export PNG"
 msgstr "PNG 내보내기"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-dialog.ts:372
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -2050,8 +2081,8 @@ msgstr "설정 내보내기"
 msgid "Export SVG"
 msgstr "SVG 내보내기"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-dialog.ts:147
+#: src/features/export-dialog.ts:153
 #: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "스레드 내보내기"
@@ -2075,7 +2106,7 @@ msgid "Exported {0} turns"
 msgstr "{0}개 턴을 내보냈습니다"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
+#: src/features/export-dialog.ts:378
 msgid "Exported with possible secrets: {0}"
 msgstr "가능한 시크릿과 함께 내보냈습니다: {0}"
 
@@ -2098,8 +2129,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "실패한 요청"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:827
+#: src/features/code-save.ts:651
+#: src/features/code-save.ts:840
 msgid "Failed to write file"
 msgstr "파일 쓰기 실패"
 
@@ -2156,7 +2187,7 @@ msgstr "가져오는 중…"
 msgid "file"
 msgstr "파일"
 
-#: src/features/code-save.ts:573
+#: src/features/code-save.ts:586
 msgid "File exists — review the diff, then overwrite:"
 msgstr "파일이 존재합니다 — diff를 확인한 뒤 덮어쓰세요:"
 
@@ -2229,6 +2260,10 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "읽기 완료"
 
+#: src/features/session-modes-bar.ts:211
+msgid "First message"
+msgstr "첫 메시지"
+
 #: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
@@ -2254,7 +2289,7 @@ msgstr "수정 지시"
 msgid "Fix undone"
 msgstr "수정을 되돌렸습니다"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:369
 msgid "Folder"
 msgstr "폴더"
 
@@ -2273,7 +2308,7 @@ msgstr "연결된 폴더 없음 — 팝업 또는 팔레트에서 선택하세�
 msgid "Folder permission lost"
 msgstr "폴더 권한이 상실되었습니다"
 
-#: src/features/code-save.ts:261
+#: src/features/code-save.ts:274
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -2301,8 +2336,8 @@ msgstr "이전 버전 포크"
 msgid "Forked into a new prompt."
 msgstr "새 프롬프트로 포크했습니다."
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-dialog.ts:164
+#: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "형식"
@@ -2351,7 +2386,7 @@ msgstr "길게 눌러 받아쓰기"
 msgid "Hover any code block to write"
 msgstr "코드 블록에 마우스를 올려 파일로 저장"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
@@ -2435,7 +2470,7 @@ msgstr "스레드 {0}개를 가져왔습니다"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "진행 중 — {verified}/{total} 단계"
 
-#: src/features/export-dialog.ts:252
+#: src/features/export-dialog.ts:253
 msgid "Include"
 msgstr "포함"
 
@@ -2455,6 +2490,10 @@ msgstr "인용 포함"
 #: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "코드 블록 포함"
+
+#: src/features/export-dialog.ts:272
+msgid "Include session-mode text"
+msgstr "모드 텍스트 포함"
 
 #: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
@@ -2513,11 +2552,11 @@ msgstr "설치 실패: {errMsg}"
 msgid "Instant preview cache"
 msgstr "인스턴트 미리보기 캐시"
 
-#: src/features/project-instructions.ts:203
+#: src/features/project-instructions.ts:208
 msgid "Instructions attached to the composer — nothing was sent."
 msgstr "지침을 컴포저에 첨부했습니다 — 아무것도 전송하지 않았습니다."
 
-#: src/features/project-instructions.ts:181
+#: src/features/project-instructions.ts:182
 msgid "Instructions document"
 msgstr "지침 문서"
 
@@ -2536,7 +2575,7 @@ msgstr "잘못된 JSON — 적용된 내용 없음"
 #~ msgid "Isolates root cause, reproduces failure mode, and writes a surgical regression test."
 #~ msgstr "근본 원인을 분리하고 실패 모드를 재현하여 정확한 회귀 테스트를 작성합니다."
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
@@ -2590,7 +2629,7 @@ msgstr "유지"
 msgid "Keep changes"
 msgstr "변경 유지"
 
-#: src/features/code-save.ts:607
+#: src/features/code-save.ts:620
 msgid "Keep current file"
 msgstr "현재 파일 유지"
 
@@ -2764,7 +2803,7 @@ msgstr "임베딩 관리"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "데이터 흐름, 상태 경계 및 병목 지점을 명확하고 구조화된 다이어그램으로 시각화합니다."
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
@@ -2781,23 +2820,23 @@ msgstr "일치"
 msgid "Math tools"
 msgstr "수식 도구"
 
-#: src/features/code-save.ts:685
+#: src/features/code-save.ts:698
 msgid "Merge"
 msgstr "병합"
 
-#: src/features/code-save.ts:769
+#: src/features/code-save.ts:782
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "병합 실패 — 디스크의 파일이 변경되었습니다. 다시 열어 확인하세요"
 
-#: src/features/code-save.ts:702
+#: src/features/code-save.ts:715
 msgid "Merge preview ready"
 msgstr "병합 미리보기 준비 완료"
 
-#: src/features/code-save.ts:726
+#: src/features/code-save.ts:739
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath}에 병합됨 ({mergedBytes} B)"
 
-#: src/features/code-save.ts:696
+#: src/features/code-save.ts:709
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "병합 버전(디스크 편집 + 이 블록):"
 
@@ -2888,11 +2927,11 @@ msgstr "이 파일에서는 다시 묻지 않기"
 msgid "New"
 msgstr "새 파일"
 
-#: src/features/code-save.ts:436
+#: src/features/code-save.ts:449
 msgid "new folder"
 msgstr "새 폴더"
 
-#: src/features/code-save.ts:438
+#: src/features/code-save.ts:451
 msgid "New folder on save"
 msgstr "저장 시 새 폴더 생성"
 
@@ -2958,11 +2997,19 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 msgid "No composer found — nothing is attached."
 msgstr "컴포저를 찾을 수 없습니다 — 첨부된 것이 없습니다."
 
+#: src/features/session-modes-bar.ts:245
+msgid "No composer found — the mode text is on the clipboard."
+msgstr "작성기를 찾지 못했습니다 — 모드 텍스트가 클립보드에 복사되었습니다."
+
+#: src/features/workflow-runner-panel.ts:116
+msgid "No composer found — the workflow prompt is on the clipboard."
+msgstr "작성기를 찾지 못했습니다 — 워크플로 프롬프트가 클립보드에 복사되었습니다."
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "제약 조건이 없습니다. 언어, 버전 또는 변경하면 안 되는 것을 추가하세요."
 
-#: src/features/export-dialog.ts:131
+#: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:680
 #: src/features/thread-rail.ts:692
@@ -3103,6 +3150,10 @@ msgstr "구조를 임의로 만들지 않습니다."
 msgid "No thread"
 msgstr "스레드 없음"
 
+#: src/features/workflow-runner-panel.ts:372
+msgid "No thread found to attach the workflow to."
+msgstr "워크플로를 연결할 스레드를 찾지 못했습니다."
+
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "선택된 턴이 없습니다"
@@ -3212,6 +3263,10 @@ msgstr "알림"
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "꺼짐"
+
+#: src/features/session-modes-bar.ts:196
+msgid "Off"
+msgstr "끄기"
 
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
@@ -3361,10 +3416,10 @@ msgstr "재정의가 저장되었습니다"
 msgid "Oversized"
 msgstr "크기 초과"
 
-#: src/features/code-save.ts:356
-#: src/features/code-save.ts:602
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:637
+#: src/features/code-save.ts:369
+#: src/features/code-save.ts:615
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:650
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "덮어쓰기"
@@ -3417,6 +3472,10 @@ msgstr "페어링 키가 만료되었습니다"
 msgid "Paste a patch first"
 msgstr "먼저 패치를 붙여넣으세요"
 
+#: src/features/workflow-runner-panel.ts:217
+msgid "Paste a vexel.workflow/v1 JSON document"
+msgstr "vexel.workflow/v1 JSON 문서를 붙여넣으세요"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "붙여넣기를 클립보드에 복사했습니다 — 컴포저가 받아들이지 않았습니다"
@@ -3466,7 +3525,7 @@ msgstr "치 피드 URL"
 msgid "Patch hunks"
 msgstr "패치 hunk"
 
-#: src/features/code-save.ts:475
+#: src/features/code-save.ts:488
 msgid "Patch hunks ready for review"
 msgstr "패치 hunk 검토 준비 완료"
 
@@ -3673,8 +3732,8 @@ msgstr "프로필이 삭제되었습니다"
 msgid "Profiles & per-site settings"
 msgstr "프로필 및 사이트별 설정"
 
-#: src/features/project-instructions.ts:165
-#: src/features/project-instructions.ts:170
+#: src/features/project-instructions.ts:163
+#: src/features/project-instructions.ts:168
 msgid "Project instructions"
 msgstr "프로젝트 지침"
 
@@ -3784,6 +3843,11 @@ msgstr "재임베딩이 거부되었습니다"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "재임베딩 중 {0}/{1}({2}%)"
 
+#: src/features/workflow-runner-panel.ts:337
+#: src/features/workflow-runner-panel.ts:338
+msgid "Re-insert prompt"
+msgstr "프롬프트 다시 삽입"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "다시 실행"
@@ -3884,7 +3948,7 @@ msgstr "분할된 블록에서 재조립됨 (네이티브 구문 검사 불가)"
 msgid "Recent files cache"
 msgstr "최근 파일 캐시"
 
-#: src/features/code-save.ts:522
+#: src/features/code-save.ts:535
 msgid "Recent:"
 msgstr "최근:"
 
@@ -3920,7 +3984,7 @@ msgstr "gitignore되지 않은 파일을 재귀적으로 컨텍스트에 패키�
 msgid "Redact personal data"
 msgstr "개인 데이터 가리기"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:275
 msgid "Redact possible secrets (M18 scan)"
 msgstr "가능한 시크릿 가리기 (M18 검사)"
 
@@ -4157,8 +4221,8 @@ msgstr "실패 시 되돌리기"
 msgid "reverted"
 msgstr "되돌려짐"
 
-#: src/features/code-save.ts:736
-#: src/features/code-save.ts:857
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:870
 msgid "Reverted {relPath}"
 msgstr "{relPath} 되돌림"
 
@@ -4170,7 +4234,7 @@ msgstr "검토"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "/review-pr로 diff 검토"
 
-#: src/features/code-save.ts:468
+#: src/features/code-save.ts:481
 msgid "Review and apply this patch hunk by hunk"
 msgstr "이 패치를 hunk 단위로 검토하여 적용"
 
@@ -4264,7 +4328,7 @@ msgstr "백 거부됨: {0}"
 msgid "Rolled back — {0}"
 msgstr "백됨 — {0}"
 
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "root"
 msgstr "루트"
 
@@ -4341,9 +4405,9 @@ msgstr "샘플: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "샌드박스 컴포저 — 여기서 슬래시 스킬을 시도해 보세요"
 
-#: src/features/code-save.ts:271
-#: src/features/code-save.ts:805
-#: src/features/code-save.ts:822
+#: src/features/code-save.ts:284
+#: src/features/code-save.ts:818
+#: src/features/code-save.ts:835
 msgid "Save"
 msgstr "저장"
 
@@ -4351,7 +4415,7 @@ msgstr "저장"
 msgid "Save anyway (override)"
 msgstr "그래도 저장(무시)"
 
-#: src/features/code-save.ts:151
+#: src/features/code-save.ts:164
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge를 통해 코드 블록을 로컬 파일로 저장"
 
@@ -4363,9 +4427,9 @@ msgstr "코드를 파일로 저장"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:627
-#: src/features/code-save.ts:760
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:640
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:820
 msgid "Save denied by the workspace policy: {0}"
 msgstr "워크스페이스 정책이 저장을 거부했습니다: {0}"
 
@@ -4387,7 +4451,7 @@ msgstr "현재 설정을 이름 있는 프로필로 저장하고, 프로필을 �
 msgid "Save this thread's code blocks"
 msgstr "이 대화의 코드 블록 저장"
 
-#: src/features/code-save.ts:157
+#: src/features/code-save.ts:170
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "파일로 저장"
@@ -4399,32 +4463,32 @@ msgstr "저장됨"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:848
+#: src/features/code-save.ts:632
+#: src/features/code-save.ts:861
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} 저장됨 ({remoteBytes} B)"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:571
 msgid "Saved ✓"
 msgstr "저장됨 ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:646
-#: src/features/code-save.ts:836
+#: src/features/code-save.ts:659
+#: src/features/code-save.ts:849
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "로컬에 저장됨: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:793
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:719
+#: src/features/code-save.ts:804
+#: src/features/code-save.ts:806
 msgid "Saving..."
 msgstr "저장 중..."
 
 #. placeholder {0}: s.scope
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "scope {0}"
 msgstr "범위 {0}"
 
@@ -4541,11 +4605,15 @@ msgstr "시크릿: 알 수 없음"
 msgid "Select a branch leaf to annotate first."
 msgstr "먼저 주석을 달 리프를 선택하세요."
 
-#: src/features/export-dialog.ts:199
+#: src/features/session-modes-bar.ts:327
+msgid "Select a session mode first."
+msgstr "먼저 세션 모드를 선택하세요."
+
+#: src/features/export-dialog.ts:200
 msgid "Select all"
 msgstr "모두 선택"
 
-#: src/features/export-dialog.ts:203
+#: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "모두 해제"
 
@@ -4576,6 +4644,35 @@ msgstr "전송 차단 — 비밀 정보 가능성: {0}"
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "버그, 보안 엣지 케이스, 경쟁 상태 및 유지보수성에 집중하는 시니어 코드 리뷰."
+
+#: src/features/workflow-runner-panel.ts:347
+msgid "Sent? Capture the answer, then continue."
+msgstr "보냈나요? 답변을 캡처하고 계속하세요."
+
+#: src/features/session-modes-bar.ts:284
+msgid "Session mode off."
+msgstr "세션 모드가 꺼졌습니다."
+
+#. placeholder {0}: active.label
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: {0}"
+msgstr "세션 모드: {0}"
+
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: none"
+msgstr "세션 모드: 없음"
+
+#: src/features/session-modes-bar.ts:55
+msgid "Set the thread to Architect mode — systems and trade-offs before code."
+msgstr "스레드를 아키텍트 모드로 전환합니다 — 코드 전에 시스템과 트레이드오프를 검토합니다."
+
+#: src/features/session-modes-bar.ts:57
+msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
+msgstr "스레드를 디버거 모드로 전환합니다 — 증거 기반의 근본 원인 분석입니다."
+
+#: src/features/session-modes-bar.ts:56
+msgid "Set the thread to Reviewer mode — rigorous, structured code review."
+msgstr "스레드를 리뷰어 모드로 전환합니다 — 엄밀하고 구조화된 코드 리뷰입니다."
 
 #: src/options.ts:650
 msgid "Settings exported"
@@ -4873,6 +4970,10 @@ msgstr "스테이징 실패"
 msgid "Star on GitHub"
 msgstr "GitHub 스타"
 
+#: src/features/workflow-runner-panel.ts:221
+msgid "Start custom workflow"
+msgstr "사용자 지정 워크플로 시작"
+
 #: src/features/voice-dictation-panel.ts:350
 msgid "Start dictating"
 msgstr "받아쓰기 시작"
@@ -4885,11 +4986,16 @@ msgstr "받아쓰기 시작"
 msgid "Start using Vexel"
 msgstr "Vexel 시작하기"
 
-#. placeholder {0}: machine.stepIndex + 1
-#. placeholder {1}: def.steps.length
-#: src/features/tutorial-panel.ts:350
-#~ msgid "Step {0} of {1}"
-#~ msgstr ""
+#. placeholder {0}: doc.name
+#: src/features/workflow-runner-panel.ts:208
+msgid "Start workflow {0}"
+msgstr "워크플로 {0} 시작"
+
+#. placeholder {0}: String(stepIndex)
+#. placeholder {1}: String(workflow.steps.length)
+#: src/features/workflow-runner-panel.ts:244
+msgid "Step {0} of {1}"
+msgstr "{0} / {1} 단계"
 
 #: src/features/tutorial-panel.ts:359
 #~ msgid "Step {stepNo} of {total}"
@@ -5139,6 +5245,10 @@ msgstr "오류 로그가 읽기를 거부했습니다 — 확장 프로그램 �
 msgid "The log is empty."
 msgstr "로그가 비어 있습니다."
 
+#: src/features/session-modes-bar.ts:334
+msgid "The mode text applies to the first message of this thread."
+msgstr "모드 텍스트는 이 스레드의 첫 메시지에 적용됩니다."
+
 #: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "릴레이가 첨부를 거부했습니다 — 이 탭에서 Vexel이 활성화되어 있나요?"
@@ -5167,7 +5277,11 @@ msgstr "스킬에 검증 오류가 있습니다 — 강제 저장하거나 수�
 msgid "The speech engine failed (network)."
 msgstr "음성 엔진이 실패했습니다(네트워크)."
 
-#: src/features/project-instructions.ts:264
+#: src/features/workflow-runner-panel.ts:391
+msgid "The stored workflow state is unavailable — start a workflow instead."
+msgstr "저장된 워크플로 상태를 사용할 수 없습니다 — 워크플로를 시작하세요."
+
+#: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
 msgstr "워크스페이스를 읽을 수 없습니다."
 
@@ -5259,11 +5373,11 @@ msgstr "스레드 개요"
 msgid "Thread saved to the library"
 msgstr "스레드가 라이브러리에 저장되었습니다"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: attached"
 msgstr "스레드: 첨부됨"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: paused"
 msgstr "스레드: 일시중지"
 
@@ -5292,7 +5406,7 @@ msgstr "스킬로 변환"
 msgid "TODO"
 msgstr "TODO"
 
-#: src/features/project-instructions.ts:188
+#: src/features/project-instructions.ts:190
 msgid "Toggle instructions for this thread"
 msgstr "이 스레드의 지침 전환"
 
@@ -5354,7 +5468,7 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "아래 샌드박스에서 시도해 보세요 — 실제 내장 스킬을 호출하면 단계가 완료됩니다."
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
+#: src/features/export-dialog.ts:218
 msgid "Turn {0}"
 msgstr "턴 {0}"
 
@@ -5370,7 +5484,7 @@ msgstr "턴 {0}: ≈ {1} 토큰"
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "반복되는 엔지니어링 프롬프트를 원키 슬래시 명령으로 전환하세요. 별도 설정 없이 바로 사용할 수 있습니다."
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-dialog.ts:192
 #: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "턴"
@@ -5424,8 +5538,8 @@ msgstr "보관 해제"
 msgid "unavailable"
 msgstr "사용 불가"
 
-#: src/features/code-save.ts:731
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:744
+#: src/features/code-save.ts:866
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "실행 취소"
@@ -5434,8 +5548,8 @@ msgstr "실행 취소"
 msgid "Undo all"
 msgstr "모두 되돌리기"
 
-#: src/features/code-save.ts:740
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:874
 msgid "Undo failed"
 msgstr "되돌리기 실패"
 
@@ -5583,9 +5697,21 @@ msgstr "Vexel — 스킬 (/) 및 파일 (@)"
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools 수집"
 
+#: src/features/session-modes-bar.ts:207
+msgid "Vexel mode placement"
+msgstr "Vexel 모드 배치"
+
 #: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel은 첨부한 파일을 읽고 저장한 파일을 기록합니다 — 여기서 선택한 폴더 내부에서만 가능합니다. 폴더는 확장 프로그램 자체가 기억하며 웹 페이지는 절대 기억하지 않습니다."
+
+#: src/features/session-modes-bar.ts:193
+msgid "Vexel session mode"
+msgstr "Vexel 세션 모드"
+
+#: src/features/session-modes-bar.ts:185
+msgid "Vexel session modes"
+msgstr "Vexel 세션 모드"
 
 #: src/options.ts:781
 msgid "Vexel settings"
@@ -5600,7 +5726,7 @@ msgstr "허용하지 않은 출처에서는 Vexel이 작동하지 않습니다 �
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel 튜토리얼"
 
-#: src/boot.ts:49
+#: src/boot.ts:56
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel이 업데이트되었습니다. 다시 활성화하려면 페이지를 새로고침하세요."
 
@@ -5658,6 +5784,22 @@ msgstr "지원되는 각 사이트에서 활성화되는 기능 — 등록된 �
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "팔레트가 열려 있는 동안"
+
+#: src/features/workflow-runner-panel.ts:273
+msgid "Workflow complete."
+msgstr "워크플로 완료."
+
+#: src/features/workflow-runner-panel.ts:265
+msgid "Workflow ended."
+msgstr "워크플로가 종료되었습니다."
+
+#: src/features/workflow-runner-panel.ts:176
+msgid "Workflow prompt inserted — review and send it yourself."
+msgstr "워크플로 프롬프트를 삽입했습니다 — 검토 후 직접 보내세요."
+
+#: src/features/workflow-runner-panel.ts:198
+msgid "Workflows"
+msgstr "워크플로"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
