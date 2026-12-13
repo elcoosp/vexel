@@ -111,6 +111,14 @@ msgstr "{0} MB"
 msgid "{0} MB of vectors"
 msgstr "벡터 {0} MB"
 
+#. placeholder {0}: plan.includedCount
+#. placeholder {1}: plan.sections.length
+#. placeholder {2}: plan.totalTokens
+#. placeholder {3}: plan.budgetTokens
+#: src/features/project-instructions.ts:217
+msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+msgstr "{1}개 파일 중 {0}개 유지 (약 {2} 토큰, 예산 {3})"
+
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
@@ -599,6 +607,10 @@ msgstr "@로 파일 첨부 및 전체 폴더 패키징"
 msgid "Attach image"
 msgstr "이미지 첨부"
 
+#: src/features/project-instructions.ts:197
+msgid "Attach instructions to the composer"
+msgstr "지침을 컴포저에 첨부"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "가려서 첨부"
@@ -626,6 +638,7 @@ msgstr "선택한 항목 첨부"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
+#: src/features/project-instructions.ts:198
 msgid "Attach to composer"
 msgstr "컴포저에 첨부"
 
@@ -691,6 +704,15 @@ msgstr "자동"
 #: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "자동 ({code})"
+
+#: src/features/skill-suggest.ts:171
+msgid "Auto rule"
+msgstr "자동 규칙"
+
+#. placeholder {0}: auto.skillId
+#: src/features/skill-suggest.ts:433
+msgid "Auto rule attached {0}."
+msgstr "자동 규칙이 {0}을(를) 적용했습니다."
 
 #: src/options.ts:81
 msgid "Auto-format repaired code"
@@ -1176,6 +1198,10 @@ msgstr "컨텍스트 예산 패널 닫기"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "임베딩 모델 관리자 닫기"
+
+#: src/features/project-instructions.ts:174
+msgid "Close project instructions"
+msgstr "프로젝트 지침 닫기"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -1767,9 +1793,18 @@ msgstr "diff 미리보기: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "차원 {0} · 단어·문자 해시 특징"
 
+#: src/features/project-instructions.ts:218
+msgid "Disabled — untrusted instructions require explicit enable."
+msgstr "비활성 — 신뢰할 수 없는 지침은 명시적 활성화가 필요합니다."
+
 #: src/features/budget-panel.ts:306
+#: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "닫기"
+
+#: src/features/skill-suggest.ts:159
+msgid "Dismiss the suggestion"
+msgstr "제안 닫기"
 
 #: src/features/error-viewer-panel.ts:350
 #: src/options.ts:856
@@ -2432,6 +2467,7 @@ msgstr "스테이징된 변경사항 및 미스테이징 변경사항 삽입"
 msgid "Input"
 msgstr "입력"
 
+#: src/features/skill-suggest.ts:148
 #: src/features/snippet-panel.ts:404
 msgid "Insert"
 msgstr "삽입"
@@ -2448,6 +2484,10 @@ msgstr "확장하여 삽입"
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "프롬프트 스킬 삽입"
+
+#: src/features/skill-suggest.ts:149
+msgid "Insert suggested skill"
+msgstr "제안된 스킬 삽입"
 
 #: src/features/palette/view-rows.ts:116
 msgid "Install"
@@ -2472,6 +2512,14 @@ msgstr "설치 실패: {errMsg}"
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "인스턴트 미리보기 캐시"
+
+#: src/features/project-instructions.ts:203
+msgid "Instructions attached to the composer — nothing was sent."
+msgstr "지침을 컴포저에 첨부했습니다 — 아무것도 전송하지 않았습니다."
+
+#: src/features/project-instructions.ts:181
+msgid "Instructions document"
+msgstr "지침 문서"
 
 #: src/options.ts:113
 msgid "Interactive tutorials"
@@ -2795,6 +2843,18 @@ msgstr "선택 항목 위로 이동"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "다중 파일 답변"
+
+#: src/features/skill-suggest.ts:153
+msgid "Mute"
+msgstr "뮤트"
+
+#: src/features/skill-suggest.ts:154
+msgid "Mute this suggestion"
+msgstr "이 제안 뮤트"
+
+#: src/features/skill-suggest.ts:379
+msgid "Muted — the suggestion will not come back."
+msgstr "뮤트했습니다 — 이 제안은 다시 나타나지 않습니다."
 
 #: src/features/skill-editor.ts:187
 msgid "Name"
@@ -3613,6 +3673,11 @@ msgstr "프로필이 삭제되었습니다"
 msgid "Profiles & per-site settings"
 msgstr "프로필 및 사이트별 설정"
 
+#: src/features/project-instructions.ts:165
+#: src/features/project-instructions.ts:170
+msgid "Project instructions"
+msgstr "프로젝트 지침"
+
 #: src/features/snippet-panel.ts:343
 msgid "prompt"
 msgstr "프롬프트"
@@ -4199,6 +4264,10 @@ msgstr "백 거부됨: {0}"
 msgid "Rolled back — {0}"
 msgstr "백됨 — {0}"
 
+#: src/features/project-instructions.ts:225
+msgid "root"
+msgstr "루트"
+
 #: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "로테이션 — 새 파일 읽는 중"
@@ -4353,6 +4422,11 @@ msgstr "로컬에 저장됨: {relPath} ({localBytes} B)"
 #: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "저장 중..."
+
+#. placeholder {0}: s.scope
+#: src/features/project-instructions.ts:225
+msgid "scope {0}"
+msgstr "범위 {0}"
 
 #: src/features/intake-drop.ts:363
 msgid "Screenshot"
@@ -4617,6 +4691,11 @@ msgstr "Skill \"{name}\" installed"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
+#. placeholder {0}: s.skillId
+#: src/features/skill-suggest.ts:366
+msgid "Skill {0} inserted into the composer."
+msgstr "스킬 {0}을(를) 컴포저에 삽입했습니다."
+
 #: src/features/skill-editor.ts:198
 msgid "Skill body"
 msgstr "스킬 본문"
@@ -4643,6 +4722,10 @@ msgstr "스킬을 저장했습니다"
 #: src/features/skill-editor.ts:381
 msgid "Skill saved to {0}"
 msgstr "스킬이 {0}에 저장되었습니다"
+
+#: src/features/skill-suggest.ts:117
+msgid "Skill suggestion"
+msgstr "스킬 제안"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4851,6 +4934,11 @@ msgstr "{1} MB 중 {0} MB 저장소 사용"
 msgid "Stored sealed on this device only."
 msgstr "이 기기에만 암호화되어 저장됩니다."
 
+#. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
+#: src/features/skill-suggest.ts:168
+msgid "Suggested because {0}"
+msgstr "제안 이유: {0}"
+
 #: src/features/error-viewer-panel.ts:335
 msgid "Suggested fixes"
 msgstr "제안된 수정"
@@ -4858,6 +4946,10 @@ msgstr "제안된 수정"
 #: src/features/error-viewer-panel.ts:319
 msgid "Suggested fixes from the local FAQ"
 msgstr "로컬 FAQ의 제안된 수정"
+
+#: src/features/skill-suggest.ts:169
+msgid "Suggested from the session context"
+msgstr "세션 맥락에서 제안됨"
 
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
@@ -5063,6 +5155,10 @@ msgstr "재현 번들이 너무 커서 내보낼 수 없습니다."
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "백에 실패했습니다 — 적용된 패치가 기록에 유지됩니다."
 
+#: src/features/skill-suggest.ts:368
+msgid "The skill content could not be loaded."
+msgstr "스킬 내용을 불러올 수 없습니다."
+
 #: src/features/skill-editor.ts:374
 msgid "The skill has validation errors — save with override or fix them."
 msgstr "스킬에 검증 오류가 있습니다 — 강제 저장하거나 수정하세요."
@@ -5070,6 +5166,10 @@ msgstr "스킬에 검증 오류가 있습니다 — 강제 저장하거나 수�
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "음성 엔진이 실패했습니다(네트워크)."
+
+#: src/features/project-instructions.ts:264
+msgid "The workspace could not be read."
+msgstr "워크스페이스를 읽을 수 없습니다."
 
 #: src/options.ts:62
 msgid "Theme"
@@ -5159,6 +5259,14 @@ msgstr "스레드 개요"
 msgid "Thread saved to the library"
 msgstr "스레드가 라이브러리에 저장되었습니다"
 
+#: src/features/project-instructions.ts:187
+msgid "Thread: attached"
+msgstr "스레드: 첨부됨"
+
+#: src/features/project-instructions.ts:187
+msgid "Thread: paused"
+msgstr "스레드: 일시중지"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "팁: 스레드 도구 모음에서 전체 스레드를 Markdown으로 내보내세요"
@@ -5183,6 +5291,10 @@ msgstr "스킬로 변환"
 #: src/features/reading-panel.ts:527
 msgid "TODO"
 msgstr "TODO"
+
+#: src/features/project-instructions.ts:188
+msgid "Toggle instructions for this thread"
+msgstr "이 스레드의 지침 전환"
 
 #: src/features/cheat-sheet.ts:42
 msgid "Toggle multi-select on the selected rows"
