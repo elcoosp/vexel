@@ -230,7 +230,7 @@ msgstr "{name}: tipe berkas tidak dikenal — lampirkan teks, kode atau gambar"
 msgid "{pct}% match"
 msgstr "{pct}% cocok"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} masalah ditemukan — semuanya memiliki perbaikan"
 
@@ -302,9 +302,12 @@ msgstr "Nilai berbentuk kredensial akan meninggalkan mesin."
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
+#: src/features/prompt-rewrite-panel.ts:219
+#: src/features/review-changes-surface.ts:175
 msgid "Accept"
 msgstr "Terima"
 
+#: src/features/review-changes-surface.ts:175
 msgid "Accepted"
 msgstr "Diterima"
 
@@ -363,11 +366,11 @@ msgstr "Model AI"
 msgid "All"
 msgstr "Semua"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "All checks passed"
 msgstr "Semua pemeriksaan lulus"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "All features healthy"
 msgstr "Semua fitur sehat"
 
@@ -677,7 +680,7 @@ msgstr "Label otomatis dibuat"
 msgid "available"
 msgstr "tersedia"
 
-#: src/features/palette/view-rows.ts:229
+#: src/features/palette/view-rows.ts:232
 msgid "Available on skills.sh"
 msgstr "Tersedia di skills.sh"
 
@@ -727,11 +730,11 @@ msgstr "Jembatan"
 msgid "Bridge journal purged"
 msgstr "Jurnal jembatan dibersihkan"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 msgid "Bridge not paired"
 msgstr "Jembatan tidak dipasangkan"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge not reachable"
 msgstr "Jembatan tidak dapat dijangkau"
 
@@ -739,11 +742,11 @@ msgstr "Jembatan tidak dapat dijangkau"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Jembatan opsional — pasangkan nanti dari popup"
 
-#: src/doctor/surface.ts:138
+#: src/doctor/surface.ts:141
 msgid "Bridge outdated"
 msgstr "Jembatan usang"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -761,7 +764,7 @@ msgstr "Pemasantian jembatan"
 msgid "Bridge pairing expired — pair again"
 msgstr "Pemasantian jembatan kedaluwarsa — pasangkan lagi"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge running"
 msgstr "Jembatan berjalan"
 
@@ -777,15 +780,15 @@ msgstr "Bridge tidak dapat dijangkau — jalankan dan coba lagi"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Versi Bridge: {bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:222
+#: src/features/palette/view-rows.ts:225
 msgid "Browse"
 msgstr "Jelajahi"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser supported"
 msgstr "Browser didukung"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser unsupported"
 msgstr "Browser tidak didukung"
 
@@ -980,7 +983,7 @@ msgstr "Thread dibersihkan disalin ke clipboard ({kb} KB)"
 #~ msgstr "Rapikan kode dengan /refactor-clean"
 
 #: src/features/log-tail-surface.ts:163
-#: src/features/palette/view-rows.ts:235
+#: src/features/palette/view-rows.ts:238
 msgid "Clear"
 msgstr "Bersihkan"
 
@@ -1034,7 +1037,7 @@ msgstr "Dibersihkan ✓"
 msgid "Click again to clear everything"
 msgstr "Klik lagi untuk membersihkan semua"
 
-#: src/features/palette/view-rows.ts:82
+#: src/features/palette/view-rows.ts:85
 msgid "Click again to delete permanently"
 msgstr "Klik lagi untuk menghapus secara permanen"
 
@@ -1158,6 +1161,10 @@ msgstr "Tutup panel membaca"
 msgid "Close rewrite assist"
 msgstr "Tutup bantuan menulis ulang"
 
+#: src/features/skill-editor.ts:158
+msgid "Close skill editor"
+msgstr "Tutup editor keahlian"
+
 #: src/features/snippet-panel.ts:194
 msgid "Close snippet panel"
 msgstr "Close snippet panel"
@@ -1270,14 +1277,23 @@ msgstr "Command palette"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Commands are display only — Vexel never executes them."
 
+#: src/features/review-changes-surface.ts:139
 msgid "Commit message copied"
 msgstr "Pesan commit disalin"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:157
 msgid "Companion not registered"
 msgstr "Companion tidak terdaftar"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:159
+msgid "Companion protocol current"
+msgstr "Protokol companion terkini"
+
+#: src/doctor/surface.ts:159
+msgid "Companion protocol mismatch"
+msgstr "Ketidakcocokan protokol companion"
+
+#: src/doctor/surface.ts:157
 msgid "Companion registered"
 msgstr "Companion terdaftar"
 
@@ -1318,7 +1334,7 @@ msgstr "Konfirmasi pemulihan"
 msgid "Confirm the sensitive-page warning first."
 msgstr "Confirm the sensitive-page warning first."
 
-#: src/features/palette/view-rows.ts:89
+#: src/features/palette/view-rows.ts:92
 msgid "Confirm?"
 msgstr "Confirm?"
 
@@ -1337,7 +1353,7 @@ msgstr "Connect a Project Folder"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:226
+#: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:387
 msgid "Connected folder: {0}"
@@ -1408,8 +1424,9 @@ msgstr "Conversation exported ({kb} KB)"
 msgid "Copied"
 msgstr "Copied"
 
-#: src/doctor/surface.ts:200
-#: src/doctor/surface.ts:243
+#: src/doctor/surface.ts:205
+#: src/doctor/surface.ts:248
+#: src/doctor/surface.ts:258
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Copied — run it in a terminal and re-run the checks"
 
@@ -1487,6 +1504,7 @@ msgstr "Copy clean Markdown thread to clipboard"
 msgid "Copy code"
 msgstr "Copy code"
 
+#: src/features/review-changes-surface.ts:135
 msgid "Copy commit message"
 msgstr "Salin pesan commit"
 
@@ -1511,13 +1529,17 @@ msgstr "Copy digest as Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:201
+#: src/doctor/surface.ts:206
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:244
+#: src/doctor/surface.ts:249
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+
+#: src/doctor/surface.ts:259
+msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
+msgstr "Gagal menyalin — perintahnya adalah: {COMPANION_UPDATE_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1611,6 +1633,11 @@ msgstr "Ditolak"
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "Descending"
+
+#: src/features/skill-editor.ts:167
+#: src/features/skill-editor.ts:189
+msgid "Description"
+msgstr "Deskripsi"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -1796,7 +1823,7 @@ msgstr "Embedding model manager opened"
 msgid "Embedding models"
 msgstr "Embedding models"
 
-#: src/features/palette/view-rows.ts:358
+#: src/features/palette/view-rows.ts:361
 msgid "Empty folder or no matching files."
 msgstr "Empty folder or no matching files."
 
@@ -2008,7 +2035,7 @@ msgstr "Favorit berlaku untuk cabang daun."
 msgid "Features"
 msgstr "Fitur"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "Features degraded"
 msgstr "Fitur terdegradasi"
 
@@ -2034,7 +2061,7 @@ msgstr "File sudah ada — tinjau diff, lalu timpa:"
 msgid "files"
 msgstr "berkas"
 
-#: src/features/palette/view-rows.ts:224
+#: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
@@ -2045,6 +2072,7 @@ msgstr "File"
 msgid "Files ({0})"
 msgstr "File ({0})"
 
+#: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "berkas berubah"
 
@@ -2102,7 +2130,7 @@ msgstr "Selesai membaca"
 msgid "First-run onboarding"
 msgstr "Pemulaan saat pertama kali"
 
-#: src/doctor/surface.ts:276
+#: src/doctor/surface.ts:294
 msgid "Fix"
 msgstr "Perbaiki"
 
@@ -2133,11 +2161,11 @@ msgstr "Folder"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Konteks folder dari {folderName}: {0} file, {1} dilewati · {2} token"
 
-#: src/doctor/surface.ts:229
+#: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Folder tidak terhubung — pilih satu dari popup atau palet"
 
-#: src/doctor/surface.ts:146
+#: src/doctor/surface.ts:149
 msgid "Folder permission lost"
 msgstr "Izin folder hilang"
 
@@ -2224,6 +2252,7 @@ msgstr "Arahkan ke blok kode apa pun untuk menulis"
 msgid "HTML"
 msgstr "HTML"
 
+#: src/features/review-changes-surface.ts:194
 msgid "Hunk reverted"
 msgstr "Hunk dikembalikan"
 
@@ -2323,7 +2352,7 @@ msgstr "Sertakan kutipan"
 msgid "Include code blocks"
 msgstr "Sertakan blok kode"
 
-#: src/features/palette/view-rows.ts:62
+#: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
 msgstr "Masukkan perubahan repositori yang di-staging + tidak di-staging"
 
@@ -2335,6 +2364,11 @@ msgstr "Input"
 msgid "Insert"
 msgstr "Sisipkan"
 
+#. placeholder {0}: entry.token
+#: src/features/skill-editor.ts:215
+msgid "Insert {0}"
+msgstr "Sisipkan {0}"
+
 #: src/features/snippet-panel.ts:367
 msgid "Insert expanded"
 msgstr "Sisipkan diperluas"
@@ -2343,7 +2377,7 @@ msgstr "Sisipkan diperluas"
 msgid "Insert prompt skill"
 msgstr "Sisipkan keterampilan prompt"
 
-#: src/features/palette/view-rows.ts:113
+#: src/features/palette/view-rows.ts:116
 msgid "Install"
 msgstr "Pasang"
 
@@ -2436,6 +2470,7 @@ msgstr "Simpan file saat ini"
 msgid "Keyboard shortcuts"
 msgstr "Pintasan keyboard"
 
+#: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Papan tombol: j/k pindah · a terima · r tolak"
 
@@ -2493,6 +2528,11 @@ msgstr "Pustaka dibersihkan — semuanya dihapus."
 msgid "Library thread vectors"
 msgstr "Vektor thread pustaka"
 
+#: src/features/skill-editor.ts:182
+#: src/features/skill-editor.ts:195
+msgid "License"
+msgstr "Lisensi"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2525,6 +2565,10 @@ msgstr "Tautan"
 msgid "Link copied."
 msgstr "Tautan disalin."
 
+#: src/features/skill-editor.ts:241
+msgid "Lint feedback"
+msgstr "Umpan balik lint"
+
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "Mendengarkan — bicara sekarang"
@@ -2533,15 +2577,15 @@ msgstr "Mendengarkan — bicara sekarang"
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading files..."
 msgstr "Memuat file..."
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "Memuat keterampilan..."
 
-#: src/features/palette/view-rows.ts:108
+#: src/features/palette/view-rows.ts:111
 msgid "Loading..."
 msgstr "Memuat..."
 
@@ -2557,7 +2601,7 @@ msgstr "Embedding lokal bersifat opsional — aktifkan di pengaturan di bawah."
 msgid "Local engines only"
 msgstr "Hanya mesin lokal"
 
-#: src/doctor/surface.ts:144
+#: src/doctor/surface.ts:147
 msgid "Local folder connected"
 msgstr "Folder lokal terhubung"
 
@@ -2594,7 +2638,7 @@ msgstr "Markdown"
 msgid "Markdown copied"
 msgstr "Markdown disalin"
 
-#: src/features/palette/view-rows.ts:228
+#: src/features/palette/view-rows.ts:231
 msgid "Matches"
 msgstr "Kecocokan"
 
@@ -2664,6 +2708,10 @@ msgstr "Pindahkan pilihan ke atas"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "Jawaban multi-file"
+
+#: src/features/skill-editor.ts:187
+msgid "Name"
+msgstr "Nama"
 
 #: src/options.ts:532
 msgid "Name the profile first"
@@ -2804,7 +2852,11 @@ msgstr "Tidak ada perbaikan untuk temuan ini."
 msgid "No git repository found here"
 msgstr "Tidak ada repositori git yang ditemukan di sini"
 
-#: src/doctor/surface.ts:144
+#: src/features/skill-editor.ts:280
+msgid "No issues — the skill passes the Skills v2 validator."
+msgstr "Tidak ada masalah — keahlian lolos validator Skills v2."
+
+#: src/doctor/surface.ts:147
 msgid "No local folder connected"
 msgstr "Tidak ada folder lokal yang terhubung"
 
@@ -2820,11 +2872,11 @@ msgstr "Tidak ada konten yang cocok untuk hunk ini — akan dilewati."
 msgid "No matching prompts."
 msgstr "Tidak ada prompt yang cocok."
 
-#: src/features/palette/view-rows.ts:371
+#: src/features/palette/view-rows.ts:374
 msgid "No matching references."
 msgstr "Tidak ada referensi yang cocok."
 
-#: src/features/palette/view-rows.ts:367
+#: src/features/palette/view-rows.ts:370
 msgid "No matching skills."
 msgstr "Tidak ada skill yang cocok."
 
@@ -2867,6 +2919,10 @@ msgstr "Tidak ada teks yang dapat dibaca."
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
 msgstr "Tidak ada keputusan kemampuan yang diingat."
+
+#: src/features/skill-editor.ts:371
+msgid "No safe skills directory for this name."
+msgstr "Tidak ada direktori keahlian yang aman untuk nama ini."
 
 #: src/features/palette/search-effects.ts:45
 msgid "No search matches to attach"
@@ -3075,7 +3131,7 @@ msgstr "Buka tab Google AI Mode untuk menjalankan tutorial"
 msgid "Open Google AI Mode"
 msgstr "Buka Google AI Mode"
 
-#: src/features/palette/view-rows.ts:344
+#: src/features/palette/view-rows.ts:347
 msgid "Open Local Folder"
 msgstr "Buka Folder Lokal"
 
@@ -3115,8 +3171,8 @@ msgstr "Buka panel library thread"
 msgid "Open the thread library panel"
 msgstr "Buka popup Vexel untuk pasangkan bridge"
 
-#: src/doctor/surface.ts:215
-#: src/doctor/surface.ts:218
+#: src/doctor/surface.ts:220
+#: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Optimalkan query SQL lambat, indeks komposit, dan rencana eksekusi."
 
@@ -3143,6 +3199,10 @@ msgstr "Keluaran dilampirkan ke composer"
 msgid "over budget"
 msgstr "melebihi anggaran"
 
+#: src/features/skill-editor.ts:304
+msgid "Override and save skill"
+msgstr "Timpa dan simpan keahlian"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "Timpa yang tersimpan"
@@ -3159,7 +3219,7 @@ msgstr "Terlalu besar"
 msgid "Overwrite"
 msgstr "Timpa"
 
-#: src/features/palette/view-rows.ts:128
+#: src/features/palette/view-rows.ts:131
 msgid "Pack"
 msgstr "Kemas"
 
@@ -3187,7 +3247,7 @@ msgstr "Halaman dipotong — tinjau sebelum melampirkan"
 msgid "Pair"
 msgstr "Pasangkan"
 
-#: src/features/palette/view-rows.ts:341
+#: src/features/palette/view-rows.ts:344
 msgid "Pair bridge"
 msgstr "Pasangkan bridge"
 
@@ -3195,7 +3255,7 @@ msgstr "Pasangkan bridge"
 msgid "Paired ✓"
 msgstr "Tersambung ✓"
 
-#: src/doctor/surface.ts:142
+#: src/doctor/surface.ts:145
 msgid "Pairing key expired"
 msgstr "Kunci pasangan kedaluwarsa"
 
@@ -3361,11 +3421,11 @@ msgstr "Disematkan ke favorit."
 msgid "Pipeline preset"
 msgstr "Preset pipeline"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform capabilities complete"
 msgstr "Kemampuan platform lengkap"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform limits detected"
 msgstr "Batasan platform terdeteksi"
 
@@ -3407,6 +3467,10 @@ msgstr "Tekan tombol…"
 #: src/features/branch-panel.ts:264
 msgid "Press Prune again to delete this branch."
 msgstr "Tekan Prune lagi untuk menghapus cabang ini."
+
+#: src/features/skill-editor.ts:245
+msgid "Preview"
+msgstr "Pratinjau"
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -3516,7 +3580,7 @@ msgstr "Prune"
 msgid "Pruning applies to a branch leaf."
 msgstr "Pruning berlaku untuk daun cabang."
 
-#: src/features/palette/view-rows.ts:195
+#: src/features/palette/view-rows.ts:198
 msgid "Quarantined — select to review"
 msgstr "Dikarantina — pilih untuk meninjau"
 
@@ -3660,7 +3724,7 @@ msgstr "Cache file terbaru"
 msgid "Recent:"
 msgstr "Terbaru:"
 
-#: src/features/palette/view-rows.ts:220
+#: src/features/palette/view-rows.ts:223
 msgid "Recently Used"
 msgstr "Terakhir Digunakan"
 
@@ -3684,7 +3748,7 @@ msgstr "Teks terkenali dilampirkan."
 msgid "Recognized text copied — no composer found."
 msgstr "Teks terkenali disalin — tidak ada komposer yang ditemukan."
 
-#: src/features/palette/view-rows.ts:127
+#: src/features/palette/view-rows.ts:130
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Kemas secara rekursif file yang tidak diabaikan git ke konteks"
 
@@ -3716,6 +3780,8 @@ msgstr "Referensi \"{0}\" ditambahkan"
 msgid "Refresh"
 msgstr "Segarkan"
 
+#: src/features/prompt-rewrite-panel.ts:216
+#: src/features/review-changes-surface.ts:183
 msgid "Reject"
 msgstr "Tolak"
 
@@ -3723,6 +3789,7 @@ msgstr "Tolak"
 msgid "Reject & remove"
 msgstr "Tolak & hapus"
 
+#: src/features/review-changes-surface.ts:183
 msgid "Rejected"
 msgstr "Ditolak"
 
@@ -3782,7 +3849,7 @@ msgstr "Hapus override untuk {0}"
 msgid "Removed from favorites."
 msgstr "Dihapus dari favorit."
 
-#: src/features/palette/view-rows.ts:87
+#: src/features/palette/view-rows.ts:90
 msgid "Removing..."
 msgstr "Menghapus..."
 
@@ -3790,6 +3857,10 @@ msgstr "Menghapus..."
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "Ubah nama"
+
+#: src/features/skill-editor.ts:408
+msgid "Rendered skill inserted into the composer — nothing was sent."
+msgstr "Keahlian yang dirender disisipkan ke composer — tidak ada yang dikirim."
 
 #: src/options.ts:49
 msgid "Repair"
@@ -3896,13 +3967,15 @@ msgstr "putaran dipulihkan (tanpa sorotan)"
 msgid "Resume"
 msgstr "Lanjutkan"
 
-#: src/features/palette/view-rows.ts:340
+#: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "Coba lagi"
 
+#: src/features/review-changes-surface.ts:197
 msgid "Revert failed"
 msgstr "Gagal mengembalikan"
 
+#: src/features/review-changes-surface.ts:190
 msgid "Revert hunk"
 msgstr "Kembalikan hunk"
 
@@ -3931,6 +4004,7 @@ msgstr "Tinjau"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Tinjau dan terapkan patch ini hingga hunk"
 
+#: src/features/review-changes-surface.ts:105
 msgid "Review changes"
 msgstr "Tinjau perubahan"
 
@@ -3951,6 +4025,7 @@ msgstr "Tinjau laporan, lalu salin atau unduh — Anda mengirimkannya sendiri."
 msgid "review the scan rules before sending."
 msgstr "tinjau aturan pemindaian sebelum mengirimkan."
 
+#: src/features/review-changes-surface.ts:250
 msgid "Review unavailable"
 msgstr "Tinjauan tidak tersedia"
 
@@ -4074,6 +4149,16 @@ msgstr "Berjalan hanya di perangkat ini — apa pun yang Anda kirim tidak diungg
 msgid "same"
 msgstr "sama"
 
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:229
+msgid "Sample value for {0}"
+msgstr "Nilai contoh untuk {0}"
+
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:237
+msgid "Sample: {0}"
+msgstr "Contoh: {0}"
+
 #: src/features/tutorial-panel.ts:374
 #~ msgid "Sandbox composer — practice the skill here"
 #~ msgstr "Penyusun sandbox — berlatih keterampilan di sini"
@@ -4087,6 +4172,10 @@ msgstr "Komposer sandbox — coba skill slash di sini"
 #: src/features/code-save.ts:822
 msgid "Save"
 msgstr "Simpan"
+
+#: src/features/skill-editor.ts:306
+msgid "Save anyway (override)"
+msgstr "Simpan saja (timpa)"
 
 #: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
@@ -4105,6 +4194,11 @@ msgstr "Simpan kode ke file"
 #: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Penyimpanan ditolak oleh kebijakan ruang kerja: {0}"
+
+#: src/features/skill-editor.ts:252
+#: src/features/skill-editor.ts:253
+msgid "Save skill"
+msgstr "Simpan keahlian"
 
 #: src/features/code-toolbar/toolbar.ts:22
 #: src/features/snippet-panel.ts:470
@@ -4228,7 +4322,7 @@ msgstr "Cari utas"
 msgid "Search threads…"
 msgstr "Cari utas…"
 
-#: src/features/palette/view-rows.ts:213
+#: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
 msgstr "Mencari skills.sh..."
 
@@ -4403,14 +4497,32 @@ msgstr "Skill \"{name}\" terpasang"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" terpasang — tinjau untuk mengaktifkan"
 
+#: src/features/skill-editor.ts:198
+msgid "Skill body"
+msgstr "Isi keahlian"
+
+#: src/features/skill-editor.ts:150
+#: src/features/skill-editor.ts:154
+msgid "Skill editor"
+msgstr "Editor keahlian"
+
 #: src/features/prompt-history-panel.ts:569
 msgid "Skill exists — confirm the overwrite in the save drawer."
 msgstr "Skill sudah ada — konfirmasi penggantian di laci penyimpanan."
+
+#: src/features/skill-editor.ts:164
+msgid "Skill name"
+msgstr "Nama keahlian"
 
 #: src/features/prompt-history-panel.ts:577
 #: src/features/prompt-history-panel.ts:578
 msgid "Skill saved"
 msgstr "Skill disimpan"
+
+#. placeholder {0}: plan.relPath
+#: src/features/skill-editor.ts:381
+msgid "Skill saved to {0}"
+msgstr "Keahlian disimpan ke {0}"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4499,7 +4611,7 @@ msgstr "cuplikan"
 msgid "Snippets"
 msgstr "Cuplikan kode"
 
-#: src/features/palette/view-rows.ts:335
+#: src/features/palette/view-rows.ts:338
 msgid "Something went wrong"
 msgstr "Terjadi kesalahan"
 
@@ -4542,12 +4654,15 @@ msgstr "Kecepatan ucapan"
 msgid "Speech synthesis is not available in this context."
 msgstr "Sintesis ucapan tidak tersedia di konteks ini."
 
+#: src/features/review-changes-surface.ts:124
 msgid "Stage selected"
 msgstr "Stage pilihan"
 
+#: src/features/review-changes-surface.ts:128
 msgid "Staged to index"
 msgstr "Distage ke indeks"
 
+#: src/features/review-changes-surface.ts:131
 msgid "Staging failed"
 msgstr "Staging gagal"
 
@@ -4594,7 +4709,7 @@ msgstr "Langkah 3 dari 3 · Alur & Kecepatan"
 msgid "Stop"
 msgstr "Hentikan"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage quota tight"
 msgstr "Kuota penyimpanan menipis"
 
@@ -4602,7 +4717,7 @@ msgstr "Kuota penyimpanan menipis"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Penyimpanan tidak tersedia — tidak ada yang dihapus"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage usage healthy"
 msgstr "Penggunaan penyimpanan sehat"
 
@@ -4648,11 +4763,11 @@ msgstr "Meringkas di perangkat…"
 msgid "Suspicious path"
 msgstr "Jalur mencurigakan"
 
-#: src/features/palette/view-rows.ts:274
+#: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "Ganti folder"
 
-#: src/features/palette/view-rows.ts:226
+#: src/features/palette/view-rows.ts:229
 msgid "Symbols"
 msgstr "Simbol"
 
@@ -4684,6 +4799,14 @@ msgstr "nama tag"
 msgid "Tag…"
 msgstr "Tag…"
 
+#: src/features/skill-editor.ts:191
+msgid "Tags"
+msgstr "Tag"
+
+#: src/features/skill-editor.ts:172
+msgid "Tags (comma-separated)"
+msgstr "Tag (dipisahkan koma)"
+
 #: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "Ekor log dilampirkan ke komposer"
@@ -4695,6 +4818,14 @@ msgstr "Kegagalan uji"
 #: src/features/test-summary-surface.ts:188
 msgid "Test failures attached to composer"
 msgstr "Kegagalan uji dilampirkan ke composer"
+
+#: src/features/skill-editor.ts:258
+msgid "Test run"
+msgstr "Uji coba"
+
+#: src/features/skill-editor.ts:256
+msgid "Test run (insert without sending)"
+msgstr "Uji coba (sisipkan tanpa mengirim)"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4811,6 +4942,10 @@ msgstr "Paket repro terlalu besar untuk diekspor."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "embatalan gagal — patch yang diterapkan tetap tercatat."
+
+#: src/features/skill-editor.ts:374
+msgid "The skill has validation errors — save with override or fix them."
+msgstr "Keahlian memiliki kesalahan validasi — simpan dengan timpa atau perbaiki."
 
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
@@ -4937,6 +5072,10 @@ msgstr "Aktifkan multi-pilih pada baris yang dipilih"
 msgid "Token calibration (%)"
 msgstr "Kalibrasi token (%)"
 
+#: src/features/skill-editor.ts:247
+msgid "Token estimate"
+msgstr "Estimasi token"
+
 #: src/features/command-attach-surface.ts:84
 #: src/features/log-tail-surface.ts:210
 msgid "tokens"
@@ -4961,6 +5100,14 @@ msgstr "Karakter pemicu"
 #: src/options.ts:67
 msgid "Trigger mode"
 msgstr "Mode pemicu"
+
+#: src/features/skill-editor.ts:193
+msgid "Triggers"
+msgstr "Pemicu"
+
+#: src/features/skill-editor.ts:177
+msgid "Triggers (comma-separated)"
+msgstr "Pemicu (dipisahkan koma)"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5072,7 +5219,7 @@ msgstr "Hapus dari favorit"
 msgid "Unfavorited"
 msgstr "Dihapus dari favorit"
 
-#: src/features/palette/view-rows.ts:83
+#: src/features/palette/view-rows.ts:86
 msgid "Uninstall skill"
 msgstr "Hapus kemampuan"
 
@@ -5116,7 +5263,11 @@ msgstr "embaruan diterapkan: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Perbarui diff (terpin → terbaru)"
 
-#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:265
+msgid "Update Vexel from the browser's extension store, then reload"
+msgstr "Perbarui Vexel dari toko ekstensi peramban, lalu muat ulang"
+
+#: src/doctor/surface.ts:268
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Perbarui browser ke versi terbaru dan jalankan kembali pemeriksaan"
 
@@ -5129,6 +5280,10 @@ msgstr "digunakan {0} kali"
 #: src/features/snippet-panel.ts:361
 msgid "Value for {0}"
 msgstr "Nilai untuk {0}"
+
+#: src/features/skill-editor.ts:202
+msgid "Variables palette"
+msgstr "Palet variabel"
 
 #: src/features/snippet-panel.ts:355
 msgid "Variables:"
@@ -5154,6 +5309,10 @@ msgstr "Vektor sudah terbaru"
 #: src/features/embeddings-manager-panel.ts:313
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vektor sudah terbaru ({0} percakapan)."
+
+#: src/features/palette/view-rows.ts:60
+msgid "Verified publisher"
+msgstr "Penerbit terverifikasi"
 
 #: src/features/ai-manager-panel.ts:316
 msgid "Verify"
