@@ -3,7 +3,9 @@ name: Fuzz nightly
 # M26 (milestones/M26.md): "Nightly fuzz job with 30 min budget and crash
 # artifact upload." + acceptance "Nightly fuzz runs and files issues on
 # crash." The 30-minute budget is split across the target registry by
-# `pnpm fuzz:nightly` (15 minutes per target); the CLI exits 1 on any crash
+# `pnpm fuzz:nightly` (6 targets since M101 — framing, envelope JSON, path
+# policy, patch parse joined the M26 protocol/tarball pair — at 5 minutes
+# per target); the CLI exits 1 on any crash
 # class or hang, and this workflow then uploads the artifacts and files an
 # issue with the crash report. All third-party actions are pinned to full
 # 40-hex commit SHAs (M22 supply gate; `pnpm supply:check` enforces it).
