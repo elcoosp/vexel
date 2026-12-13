@@ -233,7 +233,7 @@ msgstr "{name}: 不明なファイル形式 — テキスト・コード・画�
 msgid "{pct}% match"
 msgstr "一致度 {pct}%"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} 件の問題が見つかりました — すべて修正手段があります"
 
@@ -335,9 +335,12 @@ msgstr "資格情報の形式を持つ値が端末から送信されようとし
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
+#: src/features/prompt-rewrite-panel.ts:219
+#: src/features/review-changes-surface.ts:175
 msgid "Accept"
 msgstr "承認"
 
+#: src/features/review-changes-surface.ts:175
 msgid "Accepted"
 msgstr "承認済み"
 
@@ -396,11 +399,11 @@ msgstr "AIモデル"
 msgid "All"
 msgstr "すべて"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "All checks passed"
 msgstr "すべてのチェックに合格しました"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "All features healthy"
 msgstr "すべての機能は正常です"
 
@@ -713,7 +716,7 @@ msgstr "自動ラベルを生成しました"
 msgid "available"
 msgstr "利用可能"
 
-#: src/features/palette/view-rows.ts:229
+#: src/features/palette/view-rows.ts:232
 msgid "Available on skills.sh"
 msgstr "skills.sh で利用可能"
 
@@ -763,11 +766,11 @@ msgstr "ブリッジ"
 msgid "Bridge journal purged"
 msgstr "ブリッジのジャーナルを消去しました"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 msgid "Bridge not paired"
 msgstr "ブリッジ未ペアリング"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge not reachable"
 msgstr "ブリッジに接続できません"
 
@@ -775,11 +778,11 @@ msgstr "ブリッジに接続できません"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "ブリッジは任意 — ポップアップから後でペアリングできます"
 
-#: src/doctor/surface.ts:138
+#: src/doctor/surface.ts:141
 msgid "Bridge outdated"
 msgstr "ブリッジが古いバージョンです"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -797,7 +800,7 @@ msgstr "ブリッジのペアリング"
 msgid "Bridge pairing expired — pair again"
 msgstr "ブリッジのペアリングが期限切れです — 再ペアリングしてください"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge running"
 msgstr "ブリッジ実行中"
 
@@ -813,15 +816,15 @@ msgstr "ブリッジに接続できません — 起動してから再試行し�
 msgid "Bridge version: {bridgeRoot}"
 msgstr "ブリッジバージョン: {bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:222
+#: src/features/palette/view-rows.ts:225
 msgid "Browse"
 msgstr "参照"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser supported"
 msgstr "ブラウザ対応済み"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser unsupported"
 msgstr "ブラウザ非対応"
 
@@ -1016,7 +1019,7 @@ msgstr "整形済みスレッドをクリップボードにコピーしました
 #~ msgstr "/refactor-clean でコードを整理"
 
 #: src/features/log-tail-surface.ts:163
-#: src/features/palette/view-rows.ts:235
+#: src/features/palette/view-rows.ts:238
 msgid "Clear"
 msgstr "クリア"
 
@@ -1070,7 +1073,7 @@ msgstr "削除しました ✓"
 msgid "Click again to clear everything"
 msgstr "もう一度クリックするとすべて消去されます"
 
-#: src/features/palette/view-rows.ts:82
+#: src/features/palette/view-rows.ts:85
 msgid "Click again to delete permanently"
 msgstr "もう一度クリックすると完全に削除します"
 
@@ -1194,6 +1197,10 @@ msgstr "リーディングパネルを閉じる"
 msgid "Close rewrite assist"
 msgstr "リライトアシストを閉じる"
 
+#: src/features/skill-editor.ts:158
+msgid "Close skill editor"
+msgstr "スキルエディターを閉じる"
+
 #: src/features/snippet-panel.ts:194
 msgid "Close snippet panel"
 msgstr "スニペットパネルを閉じる"
@@ -1306,14 +1313,23 @@ msgstr "コマンドパレット"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "コマンドは表示専用です — Vexel が実行することはありません。"
 
+#: src/features/review-changes-surface.ts:139
 msgid "Commit message copied"
 msgstr "コミットメッセージをコピーしました"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:157
 msgid "Companion not registered"
 msgstr "コンパニオン未登録"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:159
+msgid "Companion protocol current"
+msgstr "コンパニオンプロトコルは最新"
+
+#: src/doctor/surface.ts:159
+msgid "Companion protocol mismatch"
+msgstr "コンパニオンプロトコルの不一致"
+
+#: src/doctor/surface.ts:157
 msgid "Companion registered"
 msgstr "コンパニオン登録済み"
 
@@ -1354,7 +1370,7 @@ msgstr "復元を確認"
 msgid "Confirm the sensitive-page warning first."
 msgstr "先に機密ページの警告を確認してください。"
 
-#: src/features/palette/view-rows.ts:89
+#: src/features/palette/view-rows.ts:92
 msgid "Confirm?"
 msgstr "確認しますか？"
 
@@ -1379,7 +1395,7 @@ msgstr "プロジェクトフォルダを接続"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:226
+#: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:387
 msgid "Connected folder: {0}"
@@ -1456,8 +1472,9 @@ msgstr "会話をエクスポートしました（{kb} KB）"
 msgid "Copied"
 msgstr "コピー済み"
 
-#: src/doctor/surface.ts:200
-#: src/doctor/surface.ts:243
+#: src/doctor/surface.ts:205
+#: src/doctor/surface.ts:248
+#: src/doctor/surface.ts:258
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "コピーしました — ターミナルで実行してからチェックを再実行してください"
 
@@ -1535,6 +1552,7 @@ msgstr "整形済み Markdown スレッドをコピー"
 msgid "Copy code"
 msgstr "コードをコピー"
 
+#: src/features/review-changes-surface.ts:135
 msgid "Copy commit message"
 msgstr "コミットメッセージをコピー"
 
@@ -1559,13 +1577,17 @@ msgstr "ダイジェストを Markdown としてコピー"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:201
+#: src/doctor/surface.ts:206
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:244
+#: src/doctor/surface.ts:249
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+
+#: src/doctor/surface.ts:259
+msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
+msgstr "コピーに失敗しました — コマンド: {COMPANION_UPDATE_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1659,6 +1681,11 @@ msgstr "拒否"
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "降順"
+
+#: src/features/skill-editor.ts:167
+#: src/features/skill-editor.ts:189
+msgid "Description"
+msgstr "説明"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -1847,7 +1874,7 @@ msgstr "埋め込みモデルマネージャーを開きました"
 msgid "Embedding models"
 msgstr "埋め込みモデル"
 
-#: src/features/palette/view-rows.ts:358
+#: src/features/palette/view-rows.ts:361
 msgid "Empty folder or no matching files."
 msgstr "空のフォルダか一致するファイルがありません。"
 
@@ -2071,7 +2098,7 @@ msgstr "お気に入りはリーフ ブランチにのみ適用されます。"
 msgid "Features"
 msgstr "機能"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "Features degraded"
 msgstr "機能が劣化しています"
 
@@ -2103,7 +2130,7 @@ msgstr "ファイルが存在します — 差分を確認してから上書き�
 msgid "files"
 msgstr "ファイル"
 
-#: src/features/palette/view-rows.ts:224
+#: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
@@ -2114,6 +2141,7 @@ msgstr "ファイル"
 msgid "Files ({0})"
 msgstr "ファイル（{0}）"
 
+#: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "件の変更ファイル"
 
@@ -2171,7 +2199,7 @@ msgstr "読み上げが完了しました"
 msgid "First-run onboarding"
 msgstr "初回オンボーディング"
 
-#: src/doctor/surface.ts:276
+#: src/doctor/surface.ts:294
 msgid "Fix"
 msgstr "修正"
 
@@ -2202,11 +2230,11 @@ msgstr "フォルダ"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "{folderName} のフォルダコンテキスト: {0} ファイル、{1} 件スキップ · {2} トークン"
 
-#: src/doctor/surface.ts:229
+#: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "フォルダ未接続 — ポップアップまたはパレットから選択してください"
 
-#: src/doctor/surface.ts:146
+#: src/doctor/surface.ts:149
 msgid "Folder permission lost"
 msgstr "フォルダの権限が失われました"
 
@@ -2293,6 +2321,7 @@ msgstr "コードブロックにホバーして保存"
 msgid "HTML"
 msgstr "HTML"
 
+#: src/features/review-changes-surface.ts:194
 msgid "Hunk reverted"
 msgstr "ハンクを元に戻しました"
 
@@ -2392,7 +2421,7 @@ msgstr "引用を含める"
 msgid "Include code blocks"
 msgstr "コードブロックを含める"
 
-#: src/features/palette/view-rows.ts:62
+#: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
 msgstr "ステージ済みおよび未ステージの Git 変更を挿入"
 
@@ -2407,6 +2436,11 @@ msgstr "入力"
 msgid "Insert"
 msgstr "挿入"
 
+#. placeholder {0}: entry.token
+#: src/features/skill-editor.ts:215
+msgid "Insert {0}"
+msgstr "{0} を挿入"
+
 #: src/features/snippet-panel.ts:367
 msgid "Insert expanded"
 msgstr "展開して挿入"
@@ -2415,7 +2449,7 @@ msgstr "展開して挿入"
 msgid "Insert prompt skill"
 msgstr "プロンプトスキルを挿入"
 
-#: src/features/palette/view-rows.ts:113
+#: src/features/palette/view-rows.ts:116
 msgid "Install"
 msgstr "インストール"
 
@@ -2517,6 +2551,7 @@ msgstr "現在のファイルを保持"
 msgid "Keyboard shortcuts"
 msgstr "キーボードショートカット"
 
+#: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "キーボード: j/k 移動 · a 承認 · r 却下"
 
@@ -2574,6 +2609,11 @@ msgstr "ライブラリを消去しました — すべて削除されました�
 msgid "Library thread vectors"
 msgstr "ライブラリスレッドのベクトル"
 
+#: src/features/skill-editor.ts:182
+#: src/features/skill-editor.ts:195
+msgid "License"
+msgstr "ライセンス"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2606,6 +2646,10 @@ msgstr "リンク"
 msgid "Link copied."
 msgstr "リンクをコピーしました。"
 
+#: src/features/skill-editor.ts:241
+msgid "Lint feedback"
+msgstr "リント結果"
+
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "聴き取り中 — 今お話しください"
@@ -2614,15 +2658,15 @@ msgstr "聴き取り中 — 今お話しください"
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading files..."
 msgstr "ファイルを読み込み中..."
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "スキルを読み込み中..."
 
-#: src/features/palette/view-rows.ts:108
+#: src/features/palette/view-rows.ts:111
 msgid "Loading..."
 msgstr "読み込み中..."
 
@@ -2641,7 +2685,7 @@ msgstr "ローカル埋め込みはオプトインです — 下の設定で有�
 msgid "Local engines only"
 msgstr "ローカルエンジンのみ"
 
-#: src/doctor/surface.ts:144
+#: src/doctor/surface.ts:147
 msgid "Local folder connected"
 msgstr "ローカルフォルダ接続済み"
 
@@ -2681,7 +2725,7 @@ msgstr "Markdown"
 msgid "Markdown copied"
 msgstr "Markdown をコピーしました"
 
-#: src/features/palette/view-rows.ts:228
+#: src/features/palette/view-rows.ts:231
 msgid "Matches"
 msgstr "一致"
 
@@ -2751,6 +2795,10 @@ msgstr "選択を上へ移動"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "複数ファイルの回答"
+
+#: src/features/skill-editor.ts:187
+msgid "Name"
+msgstr "名前"
 
 #: src/options.ts:532
 msgid "Name the profile first"
@@ -2891,7 +2939,11 @@ msgstr "この指摘に利用できる修正はありません。"
 msgid "No git repository found here"
 msgstr "Git リポジトリが見つかりません"
 
-#: src/doctor/surface.ts:144
+#: src/features/skill-editor.ts:280
+msgid "No issues — the skill passes the Skills v2 validator."
+msgstr "問題なし — スキルは Skills v2 バリデーターに合格しています。"
+
+#: src/doctor/surface.ts:147
 msgid "No local folder connected"
 msgstr "ローカルフォルダ未接続"
 
@@ -2907,11 +2959,11 @@ msgstr "この hunk に一致するコンテキストがありません — ス�
 msgid "No matching prompts."
 msgstr "一致するプロンプトはありません。"
 
-#: src/features/palette/view-rows.ts:371
+#: src/features/palette/view-rows.ts:374
 msgid "No matching references."
 msgstr "一致する参照がありません。"
 
-#: src/features/palette/view-rows.ts:367
+#: src/features/palette/view-rows.ts:370
 msgid "No matching skills."
 msgstr "一致するスキルがありません。"
 
@@ -2954,6 +3006,10 @@ msgstr "読み取れるテキストがありません。"
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
 msgstr "記憶された機能の許可はありません。"
+
+#: src/features/skill-editor.ts:371
+msgid "No safe skills directory for this name."
+msgstr "この名前に安全なスキルディレクトリがありません。"
 
 #: src/features/palette/search-effects.ts:45
 msgid "No search matches to attach"
@@ -3165,7 +3221,7 @@ msgstr "チュートリアルを実行するには Google AI Mode のタブを�
 msgid "Open Google AI Mode"
 msgstr "Google AI モードを開く"
 
-#: src/features/palette/view-rows.ts:344
+#: src/features/palette/view-rows.ts:347
 msgid "Open Local Folder"
 msgstr "ローカルフォルダを開く"
 
@@ -3205,8 +3261,8 @@ msgstr "ショートカットチートシートを開く"
 msgid "Open the thread library panel"
 msgstr "スレッドライブラリを開く"
 
-#: src/doctor/surface.ts:215
-#: src/doctor/surface.ts:218
+#: src/doctor/surface.ts:220
+#: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "ブリッジをペアリングするには Vexel のポップアップを開いてください"
 
@@ -3233,6 +3289,10 @@ msgstr "出力をコンポーザーへ添付しました"
 msgid "over budget"
 msgstr "予算超過"
 
+#: src/features/skill-editor.ts:304
+msgid "Override and save skill"
+msgstr "強制してスキルを保存"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "オーバーライドを保存しました"
@@ -3249,7 +3309,7 @@ msgstr "サイズ超過"
 msgid "Overwrite"
 msgstr "上書き"
 
-#: src/features/palette/view-rows.ts:128
+#: src/features/palette/view-rows.ts:131
 msgid "Pack"
 msgstr "パック"
 
@@ -3277,7 +3337,7 @@ msgstr "ページをクリップしました — 添付前に確認してくだ�
 msgid "Pair"
 msgstr "ペアリング"
 
-#: src/features/palette/view-rows.ts:341
+#: src/features/palette/view-rows.ts:344
 msgid "Pair bridge"
 msgstr "ブリッジをペアリング"
 
@@ -3285,7 +3345,7 @@ msgstr "ブリッジをペアリング"
 msgid "Paired ✓"
 msgstr "ペアリング済み ✓"
 
-#: src/doctor/surface.ts:142
+#: src/doctor/surface.ts:145
 msgid "Pairing key expired"
 msgstr "ペアリング鍵の有効期限が切れています"
 
@@ -3457,11 +3517,11 @@ msgstr "お気に入りに固定しました。"
 msgid "Pipeline preset"
 msgstr "パイプラインプリセット"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform capabilities complete"
 msgstr "プラットフォーム機能は完全です"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform limits detected"
 msgstr "プラットフォームの制限を検出しました"
 
@@ -3503,6 +3563,10 @@ msgstr "キーを押してください…"
 #: src/features/branch-panel.ts:264
 msgid "Press Prune again to delete this branch."
 msgstr "このブランチを削除するにはもう一度「削除」を押してください。"
+
+#: src/features/skill-editor.ts:245
+msgid "Preview"
+msgstr "プレビュー"
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -3615,7 +3679,7 @@ msgstr "削除はリーフ ブランチにのみ適用されます。"
 #~ msgid "quarantine"
 #~ msgstr "隔離中"
 
-#: src/features/palette/view-rows.ts:195
+#: src/features/palette/view-rows.ts:198
 msgid "Quarantined — select to review"
 msgstr "隔離中 — 選択してレビュー"
 
@@ -3759,7 +3823,7 @@ msgstr "最近のファイルのキャッシュ"
 msgid "Recent:"
 msgstr "最近:"
 
-#: src/features/palette/view-rows.ts:220
+#: src/features/palette/view-rows.ts:223
 msgid "Recently Used"
 msgstr "最近使用した項目"
 
@@ -3783,7 +3847,7 @@ msgstr "認識したテキストを添付しました。"
 msgid "Recognized text copied — no composer found."
 msgstr "認識したテキストをコピーしました — コンポーザーが見つかりません。"
 
-#: src/features/palette/view-rows.ts:127
+#: src/features/palette/view-rows.ts:130
 msgid "Recursively pack non-gitignored files into context"
 msgstr "gitignore 対象外のファイルを再帰的にコンテキストへパック"
 
@@ -3818,6 +3882,8 @@ msgstr "参照「{0}」を追加しました"
 msgid "Refresh"
 msgstr "更新"
 
+#: src/features/prompt-rewrite-panel.ts:216
+#: src/features/review-changes-surface.ts:183
 msgid "Reject"
 msgstr "却下"
 
@@ -3825,6 +3891,7 @@ msgstr "却下"
 msgid "Reject & remove"
 msgstr "却下して削除"
 
+#: src/features/review-changes-surface.ts:183
 msgid "Rejected"
 msgstr "却下済み"
 
@@ -3887,7 +3954,7 @@ msgstr "お気に入りから削除しました。"
 #~ msgid "Removing {removingName}..."
 #~ msgstr "{removingName} を削除中..."
 
-#: src/features/palette/view-rows.ts:87
+#: src/features/palette/view-rows.ts:90
 msgid "Removing..."
 msgstr "削除中..."
 
@@ -3895,6 +3962,10 @@ msgstr "削除中..."
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "名前を変更"
+
+#: src/features/skill-editor.ts:408
+msgid "Rendered skill inserted into the composer — nothing was sent."
+msgstr "レンダリング済みスキルをコンポーザーに挿入しました — 送信はされていません。"
 
 #: src/options.ts:49
 msgid "Repair"
@@ -4001,13 +4072,15 @@ msgstr "復元されたターン（ハイライトなし）"
 msgid "Resume"
 msgstr "再開"
 
-#: src/features/palette/view-rows.ts:340
+#: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "再試行"
 
+#: src/features/review-changes-surface.ts:197
 msgid "Revert failed"
 msgstr "元に戻すのに失敗"
 
+#: src/features/review-changes-surface.ts:190
 msgid "Revert hunk"
 msgstr "ハンクを元に戻す"
 
@@ -4036,6 +4109,7 @@ msgstr "確認"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "このパッチを hunk 単位で確認して適用する"
 
+#: src/features/review-changes-surface.ts:105
 msgid "Review changes"
 msgstr "変更をレビュー"
 
@@ -4056,6 +4130,7 @@ msgstr "レポートを確認してからコピーまたはダウンロード �
 msgid "review the scan rules before sending."
 msgstr "送信前にスキャンルールを確認してください。"
 
+#: src/features/review-changes-surface.ts:250
 msgid "Review unavailable"
 msgstr "レビューを利用できません"
 
@@ -4179,6 +4254,16 @@ msgstr "このデバイス上でのみ実行されます — 送信した内容�
 msgid "same"
 msgstr "同一"
 
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:229
+msgid "Sample value for {0}"
+msgstr "{0} のサンプル値"
+
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:237
+msgid "Sample: {0}"
+msgstr "サンプル: {0}"
+
 #: src/features/tutorial-panel.ts:374
 #~ msgid "Sandbox composer — practice the skill here"
 #~ msgstr "サンドボックスコンポーザー — ここでスキルを練習"
@@ -4192,6 +4277,10 @@ msgstr "サンドボックス コンポーザ — スラッシュスキルを試
 #: src/features/code-save.ts:822
 msgid "Save"
 msgstr "保存"
+
+#: src/features/skill-editor.ts:306
+msgid "Save anyway (override)"
+msgstr "強制保存（上書き）"
 
 #: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
@@ -4210,6 +4299,11 @@ msgstr "コードをファイルに保存"
 #: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "ワークスペースのポリシーにより保存が拒否されました: {0}"
+
+#: src/features/skill-editor.ts:252
+#: src/features/skill-editor.ts:253
+msgid "Save skill"
+msgstr "スキルを保存"
 
 #: src/features/code-toolbar/toolbar.ts:22
 #: src/features/snippet-panel.ts:470
@@ -4339,7 +4433,7 @@ msgstr "スレッドを検索"
 msgid "Search threads…"
 msgstr "スレッドを検索…"
 
-#: src/features/palette/view-rows.ts:213
+#: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
 msgstr "skills.sh を検索中..."
 
@@ -4523,14 +4617,32 @@ msgstr "Skill \"{name}\" installed"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
+#: src/features/skill-editor.ts:198
+msgid "Skill body"
+msgstr "スキル本文"
+
+#: src/features/skill-editor.ts:150
+#: src/features/skill-editor.ts:154
+msgid "Skill editor"
+msgstr "スキルエディター"
+
 #: src/features/prompt-history-panel.ts:569
 msgid "Skill exists — confirm the overwrite in the save drawer."
 msgstr "スキルが既に存在します — 保存ドロワーで上書きを確認してください。"
+
+#: src/features/skill-editor.ts:164
+msgid "Skill name"
+msgstr "スキル名"
 
 #: src/features/prompt-history-panel.ts:577
 #: src/features/prompt-history-panel.ts:578
 msgid "Skill saved"
 msgstr "スキルを保存しました"
+
+#. placeholder {0}: plan.relPath
+#: src/features/skill-editor.ts:381
+msgid "Skill saved to {0}"
+msgstr "スキルを {0} に保存しました"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4619,7 +4731,7 @@ msgstr "スニペット"
 msgid "Snippets"
 msgstr "スニペット"
 
-#: src/features/palette/view-rows.ts:335
+#: src/features/palette/view-rows.ts:338
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
@@ -4662,12 +4774,15 @@ msgstr "読み上げ速度"
 msgid "Speech synthesis is not available in this context."
 msgstr "このコンテキストでは音声合成を利用できません。"
 
+#: src/features/review-changes-surface.ts:124
 msgid "Stage selected"
 msgstr "選択をステージ"
 
+#: src/features/review-changes-surface.ts:128
 msgid "Staged to index"
 msgstr "インデックスにステージしました"
 
+#: src/features/review-changes-surface.ts:131
 msgid "Staging failed"
 msgstr "ステージに失敗"
 
@@ -4714,7 +4829,7 @@ msgstr "ステップ 3 / 3 · フロー＆スピード"
 msgid "Stop"
 msgstr "停止"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage quota tight"
 msgstr "ストレージの空きが少なくなっています"
 
@@ -4722,7 +4837,7 @@ msgstr "ストレージの空きが少なくなっています"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "ストレージを利用できません — 何も消去されていません"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage usage healthy"
 msgstr "ストレージ使用量は正常"
 
@@ -4768,11 +4883,11 @@ msgstr "オンデバイスで要約しています…"
 msgid "Suspicious path"
 msgstr "疑わしいパス"
 
-#: src/features/palette/view-rows.ts:274
+#: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "フォルダを切り替え"
 
-#: src/features/palette/view-rows.ts:226
+#: src/features/palette/view-rows.ts:229
 msgid "Symbols"
 msgstr "シンボル"
 
@@ -4804,6 +4919,14 @@ msgstr "タグ名"
 msgid "Tag…"
 msgstr "タグ…"
 
+#: src/features/skill-editor.ts:191
+msgid "Tags"
+msgstr "タグ"
+
+#: src/features/skill-editor.ts:172
+msgid "Tags (comma-separated)"
+msgstr "タグ（カンマ区切り）"
+
 #: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "ログの末尾を作成欄に添付しました"
@@ -4815,6 +4938,14 @@ msgstr "テスト失敗"
 #: src/features/test-summary-surface.ts:188
 msgid "Test failures attached to composer"
 msgstr "テスト失敗をコンポーザーへ添付しました"
+
+#: src/features/skill-editor.ts:258
+msgid "Test run"
+msgstr "テスト実行"
+
+#: src/features/skill-editor.ts:256
+msgid "Test run (insert without sending)"
+msgstr "テスト実行（送信せず挿入）"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4931,6 +5062,10 @@ msgstr "Reproバンドルが大きすぎてエクスポートできません。"
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "ールバックに失敗しました — 適用済みのパッチは記録に残ります。"
+
+#: src/features/skill-editor.ts:374
+msgid "The skill has validation errors — save with override or fix them."
+msgstr "スキルに検証エラーがあります — 強制保存するか修正してください。"
 
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
@@ -5057,6 +5192,10 @@ msgstr "選択行の複数選択を切り替え"
 msgid "Token calibration (%)"
 msgstr "トークン較正（%）"
 
+#: src/features/skill-editor.ts:247
+msgid "Token estimate"
+msgstr "トークン推定"
+
 #: src/features/command-attach-surface.ts:84
 #: src/features/log-tail-surface.ts:210
 msgid "tokens"
@@ -5081,6 +5220,14 @@ msgstr "トリガー文字"
 #: src/options.ts:67
 msgid "Trigger mode"
 msgstr "トリガーモード"
+
+#: src/features/skill-editor.ts:193
+msgid "Triggers"
+msgstr "トリガー"
+
+#: src/features/skill-editor.ts:177
+msgid "Triggers (comma-separated)"
+msgstr "トリガー（カンマ区切り）"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5201,7 +5348,7 @@ msgstr "お気に入り解除"
 msgid "Unfavorited"
 msgstr "お気に入りから解除しました"
 
-#: src/features/palette/view-rows.ts:83
+#: src/features/palette/view-rows.ts:86
 msgid "Uninstall skill"
 msgstr "スキルをアンインストール"
 
@@ -5245,7 +5392,11 @@ msgstr "新を適用しました: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "更新差分（ピン留め → 最新）"
 
-#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:265
+msgid "Update Vexel from the browser's extension store, then reload"
+msgstr "ブラウザの拡張機能ストアから Vexel を更新し、再読み込みしてください"
+
+#: src/doctor/surface.ts:268
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "ブラウザを最新版に更新してから、チェックを再実行してください"
 
@@ -5258,6 +5409,10 @@ msgstr "{0} 回使用"
 #: src/features/snippet-panel.ts:361
 msgid "Value for {0}"
 msgstr "{0} の値"
+
+#: src/features/skill-editor.ts:202
+msgid "Variables palette"
+msgstr "変数パレット"
 
 #: src/features/snippet-panel.ts:355
 msgid "Variables:"
@@ -5283,6 +5438,10 @@ msgstr "ベクトルは最新です"
 #: src/features/embeddings-manager-panel.ts:313
 msgid "Vectors up to date ({0} threads)."
 msgstr "ベクトルは最新です（{0} スレッド）。"
+
+#: src/features/palette/view-rows.ts:60
+msgid "Verified publisher"
+msgstr "検証済みパブリッシャー"
 
 #: src/features/ai-manager-panel.ts:316
 msgid "Verify"
