@@ -299,7 +299,8 @@ describe('M14 bridge v2: status taxonomy (no 200-with-error)', () => {
       const health = await call(f.base, 'GET', '/health')
       expect(health.status).toBe(200)
       expect(health.json).toMatchObject({ ok: true })
-      expect(health.headers.get('deprecation')).toBe('true')
+      expect(health.headers.get('deprecation')).toBe('v2.0.0')
+      expect(health.headers.get('sunset')).toBe('2029-04-01')
       // The bearer shim (M0) stays on the legacy aliases for one minor —
       // including its WWW-Authenticate challenge.
       const unauthed = await call(f.base, 'GET', '/browse?dir=project')
