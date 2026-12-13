@@ -83,6 +83,7 @@ export const SKILL_V2_VIOLATION_CODES = [
   'BAD_REQUIRES',
   'BAD_LICENSE',
   'BAD_REFERENCE',
+  'BAD_MODE',
 ] as const
 
 export type SkillV2ViolationCode = (typeof SKILL_V2_VIOLATION_CODES)[number]
@@ -113,6 +114,14 @@ export interface SkillV2Meta {
   readonly license?: string
   /** Lazy reference paths (the asset policy above). */
   readonly references?: readonly string[]
+  /**
+   * M93 (milestones/M93.md): "Mode definitions as skills with `mode:
+   * true`." A skill carrying `mode: true` is a session-mode definition —
+   * the extension's mode picker lists it and applies its body as the
+   * scoped thread instruction. Only the boolean type is schema-owned; any
+   * other value is a `BAD_MODE` violation (fail-closed, never truthy).
+   */
+  readonly mode?: boolean
 }
 
 /** The Claude-style fields v2 absorbs with a warning (never a violation). */
@@ -364,6 +373,7 @@ const SCHEMA_FIELDS: ReadonlySet<string> = new Set([
   'license',
   'requires',
   'references',
+  'mode',
 ])
 
 function stringListViolation(
@@ -516,6 +526,30 @@ export function parseSkillV2(raw: string, fallbackName = ''): SkillV2ParseResult
     })
   }
 
+  // mode (M93): "Mode definitions as skills with `mode: true`." The
+  // frontmatter parser scalarizes values (parseScalar returns strings), so
+  // the boolean rides in as the scalar `true`/`false` and is coerced HERE —
+  // scoped to this one field, never a global parser change. Any other
+  // value (`yes`, `1`, an empty key, a quoted phrase) is a BAD_MODE
+  // violation: fail-closed, never a truthy interpretation.
+  let mode: boolean | undefined
+  if (data['mode'] !== undefined) {
+    const rawMode = data['mode']
+    if (typeof rawMode === 'boolean') {
+      mode = rawMode
+    } else if (rawMode === 'true' || rawMode === 'false') {
+      mode = rawMode === 'true'
+    } else {
+      violations.push({
+        code: 'BAD_MODE',
+        field: 'mode',
+        reason:
+          'mode must be the boolean `true` (a session-mode skill) or `false` — got: ' +
+          JSON.stringify(rawMode),
+      })
+    }
+  }
+
   const references = isStringList(data['references']) ? (data['references'] as string[]) : undefined
   if (references !== undefined) {
     for (const ref of references) {
@@ -586,6 +620,7 @@ export function parseSkillV2(raw: string, fallbackName = ''): SkillV2ParseResult
     ...(requires !== undefined ? { requires } : {}),
     ...(license !== undefined ? { license } : {}),
     ...(references !== undefined ? { references } : {}),
+    ...(mode !== undefined ? { mode } : {}),
   }
   return { ok: true, meta, compat, warnings, extensions, body: parsed.body }
 }
