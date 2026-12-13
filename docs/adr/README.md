@@ -70,6 +70,9 @@
 | [0080](0080-skills-v2-spec.md) | Skills v2: compatibility-first loading, namespaced extensions, a validator not a gate (M88) | Accepted |
 | [0083](0083-skill-suggestions.md) | Skill suggestions: one rule grammar, conservative scoring, usage promotes but never manufactures (M91) | Accepted |
 | [0084](0084-project-instructions.md) | Project instructions: read-only ingestion, scope precedence over ecosystem equality, opt-in trust (M92) | Accepted |
+| [0085](0085-automation-guardrails.md) | Automation guardrails: one gesture-and-rate gate, one global kill switch, a recorded per-site ToS review (M96) | Accepted |
+| [0086](0086-companion-mcp-client.md) | Companion MCP client: the wire grammar in core, one manager in the companion, the M74 grant gate on every power flow (M97) | Accepted |
+
 
 ## How to add an ADR
 
