@@ -12,11 +12,11 @@ msgstr ""
 msgid " (restored turn)"
 msgstr " (lượt đã khôi phục)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(answer only)"
 msgstr "(chỉ câu trả lời)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(detached — text from the index)"
 msgstr "(tách rời — văn bản từ chỉ mục)"
 
@@ -115,7 +115,7 @@ msgstr "{0} MB vector"
 #. placeholder {1}: plan.sections.length
 #. placeholder {2}: plan.totalTokens
 #. placeholder {3}: plan.budgetTokens
-#: src/features/project-instructions.ts:217
+#: src/features/project-instructions.ts:222
 msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
 msgstr "Đã giữ {0} trong {1} tệp (~{2} token, ngân sách {3})"
 
@@ -140,7 +140,7 @@ msgstr "{0} trên {1} lượt · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
+#: src/features/export-dialog.ts:234
 msgid "{0} of {1} turns selected"
 msgstr "{0} trên {1} lượt được chọn"
 
@@ -336,7 +336,7 @@ msgstr "Nhật ký hoạt động"
 msgid "Add"
 msgstr "Thêm"
 
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:798
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Thêm phần mở rộng tệp trước (ví dụ: .{suggestedExt})"
 
@@ -436,6 +436,10 @@ msgstr "Trả lời"
 msgid "Answer {0}"
 msgstr "Trả lời {0}"
 
+#: src/features/workflow-runner-panel.ts:318
+msgid "Answer captured — continue to the next step?"
+msgstr "Đã ghi nhận câu trả lời — tiếp tục bước tiếp theo?"
+
 #: src/features/reading-panel.ts:222
 msgid "Answer to read"
 msgstr "Trả lời để đọc"
@@ -452,6 +456,7 @@ msgstr "Đã áp dụng {0} tệp"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
+#: src/features/session-modes-bar.ts:219
 msgid "Apply"
 msgstr "Áp dụng"
 
@@ -476,17 +481,21 @@ msgstr "Áp dụng mọi tệp của câu trả lời này như một lô duy nh
 msgid "Apply import"
 msgstr "Áp dụng nhập khẩu"
 
-#: src/features/code-save.ts:701
-#: src/features/code-save.ts:757
-#: src/features/code-save.ts:767
+#: src/features/code-save.ts:714
+#: src/features/code-save.ts:770
+#: src/features/code-save.ts:780
 msgid "Apply merged"
 msgstr "Áp dụng đã hợp nhất"
+
+#: src/features/session-modes-bar.ts:218
+msgid "Apply mode text"
+msgstr "Áp dụng văn bản chế độ"
 
 #: src/features/patch-pipeline-surface.ts:126
 msgid "Apply only"
 msgstr "Chỉ áp dụng"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:480
 msgid "Apply patch"
 msgstr "Áp dụng bản vá"
 
@@ -574,7 +583,7 @@ msgstr "Đính kèm tệp & đóng gói toàn bộ thư mục với @"
 msgid "Attach image"
 msgstr "Đính kèm hình ảnh"
 
-#: src/features/project-instructions.ts:197
+#: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "Đính kèm hướng dẫn vào trình soạn thảo"
 
@@ -605,7 +614,7 @@ msgstr "Đính kèm mục đã chọn"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
-#: src/features/project-instructions.ts:198
+#: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "Đính kèm vào trình soạn thảo"
 
@@ -652,7 +661,7 @@ msgstr "Tệp đính kèm đã đổi tên thành {next}"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Tệp đính kèm"
 
@@ -674,7 +683,7 @@ msgid "Auto rule"
 msgstr "Quy tắc tự động"
 
 #. placeholder {0}: auto.skillId
-#: src/features/skill-suggest.ts:433
+#: src/features/skill-suggest.ts:437
 msgid "Auto rule attached {0}."
 msgstr "Quy tắc tự động đã đính kèm {0}."
 
@@ -877,8 +886,8 @@ msgstr "Đã lưu trữ trao đổi cuối ({0} lượt)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Đã lưu trữ trao đổi cuối ({0} lượt) • Đang đọc"
 
-#: src/features/code-save.ts:275
-#: src/features/export-dialog.ts:274
+#: src/features/code-save.ts:288
+#: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
 #: src/features/ocr-preview-card.ts:233
@@ -897,6 +906,14 @@ msgstr "Các quyết định cấp quyền do chính sách tổ chức của b�
 #: src/options.ts:959
 msgid "Capability grants"
 msgstr "Cấp quyền năng lực"
+
+#: src/features/workflow-runner-panel.ts:351
+msgid "Capture & continue"
+msgstr "Ghi nhận và tiếp tục"
+
+#: src/features/workflow-runner-panel.ts:352
+msgid "Capture and continue"
+msgstr "Ghi nhận và tiếp tục"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -988,11 +1005,11 @@ msgstr "Đã cắt bớt điểm kiểm tra"
 msgid "chip"
 msgstr "chip"
 
-#: src/features/export-dialog.ts:155
+#: src/features/export-dialog.ts:156
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "Chọn lượt, định dạng và nội dung cần bao gồm — tệp vẫn nằm trên thiết bị này."
 
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:265
 msgid "Citations"
 msgstr "Trích dẫn"
 
@@ -1163,7 +1180,7 @@ msgstr "Đóng bảng ngân ngữ cảnh"
 msgid "Close embedding model manager"
 msgstr "Đóng quản lý mô hình nhúng"
 
-#: src/features/project-instructions.ts:174
+#: src/features/project-instructions.ts:172
 msgid "Close project instructions"
 msgstr "Đóng hướng dẫn dự án"
 
@@ -1237,7 +1254,7 @@ msgstr "Mã"
 msgid "Code block actions"
 msgstr "Hành động khối mã"
 
-#: src/features/export-dialog.ts:262
+#: src/features/export-dialog.ts:263
 msgid "Code blocks"
 msgstr "Khối mã"
 
@@ -1424,6 +1441,7 @@ msgid "Context window nearly full"
 msgstr "Cửa sổ ngữ cảnh gần đầy"
 
 #: src/features/onboarding.ts:461
+#: src/features/workflow-runner-panel.ts:322
 msgid "Continue"
 msgstr "Tiếp tục"
 
@@ -1440,7 +1458,7 @@ msgstr "Nhánh hội thoại"
 msgid "Conversation branches opened"
 msgstr "Đã mở nhánh hội thoại"
 
-#: src/features/export-dialog.ts:367
+#: src/features/export-dialog.ts:383
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "Đã xuất hội thoại ({kb} KB)"
@@ -1621,6 +1639,10 @@ msgstr "Đã sao chép CSV"
 msgid "Current tab"
 msgstr "Tab hiện tại"
 
+#: src/features/workflow-runner-panel.ts:216
+msgid "Custom workflow (JSON)"
+msgstr "Luồng tùy chỉnh (JSON)"
+
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Gỡ lỗi và kiểm thử trọn vẹn từ đầu đến cuối"
@@ -1745,7 +1767,7 @@ msgstr "Xem trước diff: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "Kích thước {0} · tính năng từ và ký tự đã băm"
 
-#: src/features/project-instructions.ts:218
+#: src/features/project-instructions.ts:223
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Đã tắt — hướng dẫn không đáng tin cần được bật rõ ràng."
 
@@ -1870,6 +1892,11 @@ msgstr "Bật trên trang này"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Đã bật — tải lại trang một lần để khởi động Vexel ở đó."
 
+#: src/features/workflow-runner-panel.ts:257
+#: src/features/workflow-runner-panel.ts:258
+msgid "End workflow"
+msgstr "Kết thúc luồng"
+
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "Động cơ"
@@ -1915,6 +1942,10 @@ msgstr "Ước tính dựa trên bộ đếm token M42 trên thiết bị (+/-20
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "Mọi thao tác đều không làm phiền cho đến khi bạn cần — mở bảng tóm tắt một lần để hoàn tất bước này."
 
+#: src/features/session-modes-bar.ts:211
+msgid "Every message"
+msgstr "Mỗi tin nhắn"
+
 #: src/options.ts:986
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Mọi hành động nhạy cảm của companion — đọc, ghi, lệnh, cài đặt và quyết định cấp quyền — đều được ghi vào nhật ký chuỗi băm cục bộ mà bạn có thể lọc, xuất và xác minh."
@@ -1933,14 +1964,14 @@ msgstr "Tất cả"
 msgid "expansion is all-or-nothing."
 msgstr "expansion is all-or-nothing."
 
-#: src/features/export-dialog.ts:278
+#: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "Export"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-dialog.ts:349
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -1976,7 +2007,7 @@ msgid "Export PNG"
 msgstr "Export PNG"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-dialog.ts:372
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -1990,8 +2021,8 @@ msgstr "Export settings"
 msgid "Export SVG"
 msgstr "Export SVG"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-dialog.ts:147
+#: src/features/export-dialog.ts:153
 #: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "Export thread"
@@ -2012,7 +2043,7 @@ msgid "Exported {0} turns"
 msgstr "Exported {0} turns"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
+#: src/features/export-dialog.ts:378
 msgid "Exported with possible secrets: {0}"
 msgstr "Exported with possible secrets: {0}"
 
@@ -2035,8 +2066,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Failed requests"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:827
+#: src/features/code-save.ts:651
+#: src/features/code-save.ts:840
 msgid "Failed to write file"
 msgstr "Failed to write file"
 
@@ -2087,7 +2118,7 @@ msgstr "Fetching…"
 msgid "file"
 msgstr "file"
 
-#: src/features/code-save.ts:573
+#: src/features/code-save.ts:586
 msgid "File exists — review the diff, then overwrite:"
 msgstr "File exists — review the diff, then overwrite:"
 
@@ -2160,6 +2191,10 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "Finished reading"
 
+#: src/features/session-modes-bar.ts:211
+msgid "First message"
+msgstr "Chỉ tin nhắn đầu tiên"
+
 #: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
@@ -2185,7 +2220,7 @@ msgstr "Chỉ dẫn sửa lỗi"
 msgid "Fix undone"
 msgstr "Fix undone"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:369
 msgid "Folder"
 msgstr "Folder"
 
@@ -2204,7 +2239,7 @@ msgstr "Folder not connected — pick one from the popup or the palette"
 msgid "Folder permission lost"
 msgstr "Folder permission lost"
 
-#: src/features/code-save.ts:261
+#: src/features/code-save.ts:274
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -2232,8 +2267,8 @@ msgstr "Fork previous"
 msgid "Forked into a new prompt."
 msgstr "Forked into a new prompt."
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-dialog.ts:164
+#: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "Format"
@@ -2282,7 +2317,7 @@ msgstr "Hold to dictate"
 msgid "Hover any code block to write"
 msgstr "Hover any code block to write"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
@@ -2366,7 +2401,7 @@ msgstr "Đã nhập {0} chuỗi hội thoại"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "Đang thực hiện — bước {verified} trên {total}"
 
-#: src/features/export-dialog.ts:252
+#: src/features/export-dialog.ts:253
 msgid "Include"
 msgstr "Bao gồm"
 
@@ -2386,6 +2421,10 @@ msgstr "Bao gồm trích dẫn"
 #: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "Bao gồm khối mã"
+
+#: src/features/export-dialog.ts:272
+msgid "Include session-mode text"
+msgstr "Bao gồm văn bản chế độ"
 
 #: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
@@ -2435,11 +2474,11 @@ msgstr "Cài đặt thất bại: {errMsg}"
 msgid "Instant preview cache"
 msgstr "Bộ đệm xem trước tức thì"
 
-#: src/features/project-instructions.ts:203
+#: src/features/project-instructions.ts:208
 msgid "Instructions attached to the composer — nothing was sent."
 msgstr "Đã đính kèm hướng dẫn vào trình soạn thảo — không gửi gì cả."
 
-#: src/features/project-instructions.ts:181
+#: src/features/project-instructions.ts:182
 msgid "Instructions document"
 msgstr "Tài liệu hướng dẫn"
 
@@ -2455,7 +2494,7 @@ msgstr "Hướng dẫn chào mừng tương tác & thiết lập thư mục cụ
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON không hợp lệ — không áp dụng gì"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
@@ -2509,7 +2548,7 @@ msgstr "Giữ lại"
 msgid "Keep changes"
 msgstr "Giữ thay đổi"
 
-#: src/features/code-save.ts:607
+#: src/features/code-save.ts:620
 msgid "Keep current file"
 msgstr "Giữ lại tệp hiện tại"
 
@@ -2677,7 +2716,7 @@ msgstr "Quản lý mô hình AI"
 msgid "Manage embeddings"
 msgstr "Quản lý nhúng"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
@@ -2694,23 +2733,23 @@ msgstr "Khớp"
 msgid "Math tools"
 msgstr "Công cụ toán học"
 
-#: src/features/code-save.ts:685
+#: src/features/code-save.ts:698
 msgid "Merge"
 msgstr "Hợp nhất"
 
-#: src/features/code-save.ts:769
+#: src/features/code-save.ts:782
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Hợp nhất thất bại — tệp đã thay đổi trên đĩa; hãy mở lại và xem xét"
 
-#: src/features/code-save.ts:702
+#: src/features/code-save.ts:715
 msgid "Merge preview ready"
 msgstr "Xem trước hợp sẵn sàng"
 
-#: src/features/code-save.ts:726
+#: src/features/code-save.ts:739
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Đã hợp nhất vào {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:696
+#: src/features/code-save.ts:709
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Phiên bản đã hợp nhất (chỉnh sửa trên đĩa của bạn + khối này):"
 
@@ -2801,11 +2840,11 @@ msgstr "Không bao giờ cho tệp này"
 msgid "New"
 msgstr "Mới"
 
-#: src/features/code-save.ts:436
+#: src/features/code-save.ts:449
 msgid "new folder"
 msgstr "thư mục mới"
 
-#: src/features/code-save.ts:438
+#: src/features/code-save.ts:451
 msgid "New folder on save"
 msgstr "Thư mục mới khi lưu"
 
@@ -2871,11 +2910,19 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 msgid "No composer found — nothing is attached."
 msgstr "Không tìm thấy trình soạn thảo — không có gì được đính kèm."
 
+#: src/features/session-modes-bar.ts:245
+msgid "No composer found — the mode text is on the clipboard."
+msgstr "Không tìm thấy ô soạn thảo — văn bản chế độ đã được sao chép vào bộ nhớ tạm."
+
+#: src/features/workflow-runner-panel.ts:116
+msgid "No composer found — the workflow prompt is on the clipboard."
+msgstr "Không tìm thấy ô soạn thảo — lời nhắc của luồng đã vào bộ nhớ tạm."
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "Không tìm thấy ràng buộc — hãy thêm ngôn ngữ, phiên bản, hoặc điều không được thay đổi."
 
-#: src/features/export-dialog.ts:131
+#: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:680
 #: src/features/thread-rail.ts:692
@@ -3016,6 +3063,10 @@ msgstr "không có cấu trúc nào được phát minh."
 msgid "No thread"
 msgstr "Không có luồng"
 
+#: src/features/workflow-runner-panel.ts:372
+msgid "No thread found to attach the workflow to."
+msgstr "Không tìm thấy luồng để gắn workflow."
+
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "Không có lượt nào được chọn"
@@ -3122,6 +3173,10 @@ msgstr "Thông báo"
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "tắt"
+
+#: src/features/session-modes-bar.ts:196
+msgid "Off"
+msgstr "Tắt"
 
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
@@ -3271,10 +3326,10 @@ msgstr "Quá kích thước"
 msgid "Oversized"
 msgstr "Ghi đè"
 
-#: src/features/code-save.ts:356
-#: src/features/code-save.ts:602
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:637
+#: src/features/code-save.ts:369
+#: src/features/code-save.ts:615
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:650
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Đóng gói"
@@ -3327,6 +3382,10 @@ msgstr "Đã sao chép vào clipboard — trình soạn thảo không chấp nh�
 msgid "Paste a patch first"
 msgstr "Dán bản vá trước"
 
+#: src/features/workflow-runner-panel.ts:217
+msgid "Paste a vexel.workflow/v1 JSON document"
+msgstr "Dán tài liệu JSON vexel.workflow/v1"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Không thể dán — hãy sao chép lại từ nguồn"
@@ -3370,7 +3429,7 @@ msgstr "RL nguồn vá"
 msgid "Patch hunks"
 msgstr "Các đoạn bản vá sẵn sàng để xem xét"
 
-#: src/features/code-save.ts:475
+#: src/features/code-save.ts:488
 msgid "Patch hunks ready for review"
 msgstr "Patch hunks ready for review"
 
@@ -3577,8 +3636,8 @@ msgstr "Hồ sơ đã xóa"
 msgid "Profiles & per-site settings"
 msgstr "Hồ sơ & cài đặt theo trang"
 
-#: src/features/project-instructions.ts:165
-#: src/features/project-instructions.ts:170
+#: src/features/project-instructions.ts:163
+#: src/features/project-instructions.ts:168
 msgid "Project instructions"
 msgstr "Hướng dẫn dự án"
 
@@ -3685,6 +3744,11 @@ msgstr "Nhúng lại đã từ chối"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Đang nhúng lại {0} của {1} ({2}%)"
 
+#: src/features/workflow-runner-panel.ts:337
+#: src/features/workflow-runner-panel.ts:338
+msgid "Re-insert prompt"
+msgstr "Chèn lại lời nhắc"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "Chạy lại"
@@ -3785,7 +3849,7 @@ msgstr "Tái lập từ các khối chia (không có kiểm tra cú pháp gốc 
 msgid "Recent files cache"
 msgstr "Bộ nhớ cache tệp gần đây"
 
-#: src/features/code-save.ts:522
+#: src/features/code-save.ts:535
 msgid "Recent:"
 msgstr "Gần đây:"
 
@@ -3821,7 +3885,7 @@ msgstr "Đóng gói đệc các tệp không bị gitignore vào ngữ cảnh"
 msgid "Redact personal data"
 msgstr "Xóa dữ liệu cá nhân"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:275
 msgid "Redact possible secrets (M18 scan)"
 msgstr "Xóa dữ liệu có thể là bí mật (quét M18)"
 
@@ -4052,8 +4116,8 @@ msgstr "Hoàn tác khi thất bại"
 msgid "reverted"
 msgstr "đã hoàn tác"
 
-#: src/features/code-save.ts:736
-#: src/features/code-save.ts:857
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:870
 msgid "Reverted {relPath}"
 msgstr "Đã hoàn tác {relPath}"
 
@@ -4065,7 +4129,7 @@ msgstr "Xem xét"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Xem lại diff bằng /review-pr"
 
-#: src/features/code-save.ts:468
+#: src/features/code-save.ts:481
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Xem xét và áp dụng đoạn vá này từng phần"
 
@@ -4159,7 +4223,7 @@ msgstr "oàn tác bị từ chối: {0}"
 msgid "Rolled back — {0}"
 msgstr "ã hoàn tác — {0}"
 
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "root"
 msgstr "gốc"
 
@@ -4236,9 +4300,9 @@ msgstr "Mẫu: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Trình soạn thảo hộp cát — thử kỹ năng dấu gạch chéo ở đây"
 
-#: src/features/code-save.ts:271
-#: src/features/code-save.ts:805
-#: src/features/code-save.ts:822
+#: src/features/code-save.ts:284
+#: src/features/code-save.ts:818
+#: src/features/code-save.ts:835
 msgid "Save"
 msgstr "Lưu"
 
@@ -4246,7 +4310,7 @@ msgstr "Lưu"
 msgid "Save anyway (override)"
 msgstr "Vẫn lưu (ghi đè)"
 
-#: src/features/code-save.ts:151
+#: src/features/code-save.ts:164
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Lưu khối mã vào tệp cục bộ qua Vexel Bridge"
 
@@ -4258,9 +4322,9 @@ msgstr "Lưu mã vào tệp"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:627
-#: src/features/code-save.ts:760
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:640
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:820
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Lưu bị từ chối bởi chính sách không gian làm việc: {0}"
 
@@ -4282,7 +4346,7 @@ msgstr "Lưu cài đặt hiện tại dưới dạng hồ sơ có tên, chuyển
 msgid "Save this thread's code blocks"
 msgstr "Lưu các khối mã của cuộc trò chuyện này"
 
-#: src/features/code-save.ts:157
+#: src/features/code-save.ts:170
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Lưu vào tệp"
@@ -4291,29 +4355,29 @@ msgstr "Lưu vào tệp"
 msgid "Saved"
 msgstr "Đã lưu"
 
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:848
+#: src/features/code-save.ts:632
+#: src/features/code-save.ts:861
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Đã lưu {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:571
 msgid "Saved ✓"
 msgstr "Đã lưu ✓"
 
-#: src/features/code-save.ts:646
-#: src/features/code-save.ts:836
+#: src/features/code-save.ts:659
+#: src/features/code-save.ts:849
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Đã lưu cục bộ: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:793
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:719
+#: src/features/code-save.ts:804
+#: src/features/code-save.ts:806
 msgid "Saving..."
 msgstr "Đang lưu..."
 
 #. placeholder {0}: s.scope
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "scope {0}"
 msgstr "phạm vi {0}"
 
@@ -4430,11 +4494,15 @@ msgstr "secrets: không xác định"
 msgid "Select a branch leaf to annotate first."
 msgstr "Hãy chọn một nhánh lá để chú thích trước."
 
-#: src/features/export-dialog.ts:199
+#: src/features/session-modes-bar.ts:327
+msgid "Select a session mode first."
+msgstr "Hãy chọn một chế độ phiên trước."
+
+#: src/features/export-dialog.ts:200
 msgid "Select all"
 msgstr "Chọn tất cả"
 
-#: src/features/export-dialog.ts:203
+#: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "Bỏ chọn tất cả"
 
@@ -4465,6 +4533,35 @@ msgstr "Gửi bị chặn — có thể chứa bí mật: {0}"
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Code review tập trung vào lỗi, trường hợp cạnh tranh bảo mật, điều kiện cạnh tranh và khả năng bảo trì."
+
+#: src/features/workflow-runner-panel.ts:347
+msgid "Sent? Capture the answer, then continue."
+msgstr "Đã gửi? Ghi nhận câu trả lời rồi tiếp tục."
+
+#: src/features/session-modes-bar.ts:284
+msgid "Session mode off."
+msgstr "Đã tắt chế độ phiên."
+
+#. placeholder {0}: active.label
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: {0}"
+msgstr "Chế độ phiên: {0}"
+
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: none"
+msgstr "Chế độ phiên: không có"
+
+#: src/features/session-modes-bar.ts:55
+msgid "Set the thread to Architect mode — systems and trade-offs before code."
+msgstr "Chuyển luồng sang chế độ Kiến trúc sư — hệ thống và đánh đổi trước khi viết mã."
+
+#: src/features/session-modes-bar.ts:57
+msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
+msgstr "Chuyển luồng sang chế độ Gỡ lỗi — phân tích nguyên nhân gốc dựa trên bằng chứng."
+
+#: src/features/session-modes-bar.ts:56
+msgid "Set the thread to Reviewer mode — rigorous, structured code review."
+msgstr "Chuyển luồng sang chế độ Đánh giá — xem xét mã nghiêm ngặt và có cấu trúc."
 
 #: src/options.ts:650
 msgid "Settings exported"
@@ -4753,6 +4850,10 @@ msgstr "Stage thất bại"
 msgid "Star on GitHub"
 msgstr "Sao lưu trên GitHub"
 
+#: src/features/workflow-runner-panel.ts:221
+msgid "Start custom workflow"
+msgstr "Bắt đầu luồng tùy chỉnh"
+
 #: src/features/voice-dictation-panel.ts:350
 msgid "Start dictating"
 msgstr "Bắt đầu nói"
@@ -4765,11 +4866,16 @@ msgstr "Bắt đầu nói"
 msgid "Start using Vexel"
 msgstr "Bắt đầu sử dụng Vexel"
 
-#. placeholder {0}: machine.stepIndex + 1
-#. placeholder {1}: def.steps.length
-#: src/features/tutorial-panel.ts:350
-#~ msgid "Step {0} of {1}"
-#~ msgstr ""
+#. placeholder {0}: doc.name
+#: src/features/workflow-runner-panel.ts:208
+msgid "Start workflow {0}"
+msgstr "Bắt đầu luồng {0}"
+
+#. placeholder {0}: String(stepIndex)
+#. placeholder {1}: String(workflow.steps.length)
+#: src/features/workflow-runner-panel.ts:244
+msgid "Step {0} of {1}"
+msgstr "Bước {0} / {1}"
 
 #: src/features/tutorial-panel.ts:359
 #~ msgid "Step {stepNo} of {total}"
@@ -5019,6 +5125,10 @@ msgstr "Nhật ký lỗi đã từ chối việc đọc — ngữ cảnh tiện 
 msgid "The log is empty."
 msgstr "Nhật ký trống."
 
+#: src/features/session-modes-bar.ts:334
+msgid "The mode text applies to the first message of this thread."
+msgstr "Văn bản chế độ áp dụng cho tin nhắn đầu tiên của luồng này."
+
 #: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "Trình chuyển tiếp đã từ chối việc đính kèm — Vexel đã được bật trên tab chưa?"
@@ -5047,7 +5157,11 @@ msgstr "Kỹ năng có lỗi xác thực — lưu với ghi đè hoặc sửa ch
 msgid "The speech engine failed (network)."
 msgstr "Trình tổng hợp giọng nói thất bại (mạng)."
 
-#: src/features/project-instructions.ts:264
+#: src/features/workflow-runner-panel.ts:391
+msgid "The stored workflow state is unavailable — start a workflow instead."
+msgstr "Trạng thái luồng đã lưu không khả dụng — hãy bắt đầu một luồng."
+
+#: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
 msgstr "Không thể đọc không gian làm việc."
 
@@ -5139,11 +5253,11 @@ msgstr "Dàn ý luồng"
 msgid "Thread saved to the library"
 msgstr "Đã lưu luồng vào thư viện"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: attached"
 msgstr "Luồng: đã đính kèm"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: paused"
 msgstr "Luồng: tạm dừng"
 
@@ -5172,7 +5286,7 @@ msgstr "Gửi đến kỹ năng"
 msgid "TODO"
 msgstr "Việc cần làm"
 
-#: src/features/project-instructions.ts:188
+#: src/features/project-instructions.ts:190
 msgid "Toggle instructions for this thread"
 msgstr "Bật/tắt hướng dẫn cho luồng này"
 
@@ -5234,7 +5348,7 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "Hãy thử trong hộp cát bên dưới — bước hoàn thành khi bạn gọi một kỹ năng tích hợp thực sự."
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
+#: src/features/export-dialog.ts:218
 msgid "Turn {0}"
 msgstr "Bật {0}"
 
@@ -5244,7 +5358,7 @@ msgstr "Bật {0}"
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "Bật {0}: ~ {1} token"
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-dialog.ts:192
 #: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "Lượt"
@@ -5295,8 +5409,8 @@ msgstr "Giải nén"
 msgid "unavailable"
 msgstr "không có sẵn"
 
-#: src/features/code-save.ts:731
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:744
+#: src/features/code-save.ts:866
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Hoàn tác"
@@ -5305,8 +5419,8 @@ msgstr "Hoàn tác"
 msgid "Undo all"
 msgstr "Hoàn tác tất cả"
 
-#: src/features/code-save.ts:740
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:874
 msgid "Undo failed"
 msgstr "Hoàn tác thất bại"
 
@@ -5454,9 +5568,21 @@ msgstr "Vexel — Kỹ năng (/) & Tệp (@)"
 msgid "Vexel DevTools capture"
 msgstr "Bắt Vexel DevTools"
 
+#: src/features/session-modes-bar.ts:207
+msgid "Vexel mode placement"
+msgstr "Vị trí chế độ Vexel"
+
 #: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel đọc các tệp bạn đính kèm và ghi các tệp bạn lưu — chỉ bên trong thư mục bạn chọn ở đây. Thư mục được tự động ghi nhớ bởi tiện ích mở rộng, không phải bởi trang web."
+
+#: src/features/session-modes-bar.ts:193
+msgid "Vexel session mode"
+msgstr "Chế độ phiên Vexel"
+
+#: src/features/session-modes-bar.ts:185
+msgid "Vexel session modes"
+msgstr "Các chế độ phiên Vexel"
 
 #: src/options.ts:781
 msgid "Vexel settings"
@@ -5471,7 +5597,7 @@ msgstr "Vexel ở trạng thái không hoạt động trên các nguồn gốc b
 #~ msgid "Vexel tutorials"
 #~ msgstr "Hướng dẫn Vexel"
 
-#: src/boot.ts:49
+#: src/boot.ts:56
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel đã được cập nhật — tải lại trang để kích hoạt lại nó."
 
@@ -5526,6 +5652,22 @@ msgstr "Mỗi trang web được hỗ trợ cho phép gì, được tạo từ c
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "Trong khi bảng màu đang mở"
+
+#: src/features/workflow-runner-panel.ts:273
+msgid "Workflow complete."
+msgstr "Luồng hoàn tất."
+
+#: src/features/workflow-runner-panel.ts:265
+msgid "Workflow ended."
+msgstr "Luồng đã kết thúc."
+
+#: src/features/workflow-runner-panel.ts:176
+msgid "Workflow prompt inserted — review and send it yourself."
+msgstr "Đã chèn lời nhắc của luồng — hãy tự xem lại và gửi."
+
+#: src/features/workflow-runner-panel.ts:198
+msgid "Workflows"
+msgstr "Luồng công việc"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
