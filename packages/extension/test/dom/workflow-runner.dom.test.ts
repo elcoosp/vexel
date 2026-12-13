@@ -232,9 +232,18 @@ describe('M95 — the runner panel (library, run view, resume)', () => {
     document.body.innerHTML = ''
     const ta2 = document.createElement('textarea')
     document.body.appendChild(ta2)
+    // The reloaded runner gets its own insert counter so the test can pin
+    // the "no auto-insert on resume" rule against the SECOND instance's
+    // writes, not just the empty composer.
+    let insertCount2 = 0
     const second = initWorkflowRunner(baseCtx, {
       threadKey: () => THREAD,
       activeInput: () => ta2,
+      insert: (text) => {
+        insertCount2 += 1
+        ta2.value = (ta2.value ? ta2.value + '\n\n' : '') + text
+        return 'inserted'
+      },
     })
     document.dispatchEvent(new CustomEvent(WORKFLOW_START_EVENT, { detail: {} }))
     await settle()
@@ -243,9 +252,13 @@ describe('M95 — the runner panel (library, run view, resume)', () => {
     // No auto-insert on resume; the state is ambiguous after a reload.
     expect(insertCount2).toBe(0)
     expect(ta2.value).toBe('')
-    // The resume panel offers the explicit Re-insert + Continue actions.
-    expect(byText('Re-insert prompt')).not.toBeNull()
-    expect(byText('Continue')).not.toBeNull()
+    // The resume panel offers the EXPLICIT action instead: the resumed run
+    // sits awaiting-send on the un-answered step, so Capture & continue is
+    // the affordance — nothing inserts until the user acts. (The Re-insert
+    // prompt button renders in the captured branch, where a stored answer
+    // waits for Continue.)
+    expect(byText('Capture & continue')).not.toBeNull()
+    expect(byText('Continue')).toBeNull()
     second()
   })
 
