@@ -111,6 +111,14 @@ msgstr "{0} МБ"
 msgid "{0} MB of vectors"
 msgstr "{0} МБ векторов"
 
+#. placeholder {0}: plan.includedCount
+#. placeholder {1}: plan.sections.length
+#. placeholder {2}: plan.totalTokens
+#. placeholder {3}: plan.budgetTokens
+#: src/features/project-instructions.ts:217
+msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+msgstr "Сохранено {0} из {1} файлов (~{2} токенов, бюджет {3})"
+
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
@@ -566,6 +574,10 @@ msgstr "Прикреплять файлы и упаковывать папки �
 msgid "Attach image"
 msgstr "Прикрепить изображение"
 
+#: src/features/project-instructions.ts:197
+msgid "Attach instructions to the composer"
+msgstr "Прикрепить инструкции к композеру"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "Прикрепить зачёркнутое"
@@ -593,6 +605,7 @@ msgstr "Прикрепить выбранный элемент"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
+#: src/features/project-instructions.ts:198
 msgid "Attach to composer"
 msgstr "Прикрепить к редактору"
 
@@ -655,6 +668,15 @@ msgstr "Авто"
 #: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "Авто ({code})"
+
+#: src/features/skill-suggest.ts:171
+msgid "Auto rule"
+msgstr "Автоправило"
+
+#. placeholder {0}: auto.skillId
+#: src/features/skill-suggest.ts:433
+msgid "Auto rule attached {0}."
+msgstr "Автоправило подключило {0}."
 
 #: src/options.ts:81
 msgid "Auto-format repaired code"
@@ -1140,6 +1162,10 @@ msgstr "Закрыть панель контекстного бюджета"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "Закрыть менеджер эмбеддингов"
+
+#: src/features/project-instructions.ts:174
+msgid "Close project instructions"
+msgstr "Закрыть инструкции проекта"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -1719,9 +1745,18 @@ msgstr "Предпросмотр diff: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "Размерность {0} · хэшированные слова и признаки символов"
 
+#: src/features/project-instructions.ts:218
+msgid "Disabled — untrusted instructions require explicit enable."
+msgstr "Отключено — недоверенные инструкции требуют явного включения."
+
 #: src/features/budget-panel.ts:306
+#: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Доктор"
+
+#: src/features/skill-suggest.ts:159
+msgid "Dismiss the suggestion"
+msgstr "Закрыть предложение"
 
 #: src/features/error-viewer-panel.ts:350
 #: src/options.ts:856
@@ -2360,6 +2395,7 @@ msgstr "Внедрить изменения в репозитории (стей�
 msgid "Input"
 msgstr "Ввод"
 
+#: src/features/skill-suggest.ts:148
 #: src/features/snippet-panel.ts:404
 msgid "Insert"
 msgstr "Вставить"
@@ -2376,6 +2412,10 @@ msgstr "Вставить развернуто"
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "Вставить навык промпта"
+
+#: src/features/skill-suggest.ts:149
+msgid "Insert suggested skill"
+msgstr "Вставить предложенный навык"
 
 #: src/features/palette/view-rows.ts:116
 msgid "Install"
@@ -2394,6 +2434,14 @@ msgstr "Ошибка установки: {errMsg}"
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Кеш мгновенного предпросмотра"
+
+#: src/features/project-instructions.ts:203
+msgid "Instructions attached to the composer — nothing was sent."
+msgstr "Инструкции прикреплены к композеру — ничего не отправлено."
+
+#: src/features/project-instructions.ts:181
+msgid "Instructions document"
+msgstr "Документ инструкций"
 
 #: src/options.ts:113
 msgid "Interactive tutorials"
@@ -2708,6 +2756,18 @@ msgstr "Переместить выделение вверх"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "Многофайловый ответ"
+
+#: src/features/skill-suggest.ts:153
+msgid "Mute"
+msgstr "Скрыть"
+
+#: src/features/skill-suggest.ts:154
+msgid "Mute this suggestion"
+msgstr "Скрыть это предложение"
+
+#: src/features/skill-suggest.ts:379
+msgid "Muted — the suggestion will not come back."
+msgstr "Скрыто — это предложение больше не появится."
 
 #: src/features/skill-editor.ts:187
 msgid "Name"
@@ -3517,6 +3577,11 @@ msgstr "Профиль удалён"
 msgid "Profiles & per-site settings"
 msgstr "Профили и настройки для сайтов"
 
+#: src/features/project-instructions.ts:165
+#: src/features/project-instructions.ts:170
+msgid "Project instructions"
+msgstr "Инструкции проекта"
+
 #: src/features/snippet-panel.ts:343
 msgid "prompt"
 msgstr "Запрос"
@@ -4094,6 +4159,10 @@ msgstr "ткат отклонён: {0}"
 msgid "Rolled back — {0}"
 msgstr "ткачено — {0}"
 
+#: src/features/project-instructions.ts:225
+msgid "root"
+msgstr "корень"
+
 #: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "ротация — читается новый файл"
@@ -4242,6 +4311,11 @@ msgstr "Сохранён локально: {relPath} ({localBytes} Б)"
 #: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "Сохранение..."
+
+#. placeholder {0}: s.scope
+#: src/features/project-instructions.ts:225
+msgid "scope {0}"
+msgstr "область {0}"
 
 #: src/features/intake-drop.ts:363
 msgid "Screenshot"
@@ -4497,6 +4571,11 @@ msgstr "Навык \"{name}\" установлен"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Навык \"{name}\" установлен — просмотрите его для включения"
 
+#. placeholder {0}: s.skillId
+#: src/features/skill-suggest.ts:366
+msgid "Skill {0} inserted into the composer."
+msgstr "Навык {0} вставлен в композер."
+
 #: src/features/skill-editor.ts:198
 msgid "Skill body"
 msgstr "Текст навыка"
@@ -4523,6 +4602,10 @@ msgstr "Навык сохранён"
 #: src/features/skill-editor.ts:381
 msgid "Skill saved to {0}"
 msgstr "Навык сохранён в {0}"
+
+#: src/features/skill-suggest.ts:117
+msgid "Skill suggestion"
+msgstr "Предложение навыка"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4731,6 +4814,11 @@ msgstr "Использовано {0} МБ из {1} МБ"
 msgid "Stored sealed on this device only."
 msgstr "Сохранено в зашифрованном виде только на этом устройстве."
 
+#. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
+#: src/features/skill-suggest.ts:168
+msgid "Suggested because {0}"
+msgstr "Предложено, потому что {0}"
+
 #: src/features/error-viewer-panel.ts:335
 msgid "Suggested fixes"
 msgstr "Предлагаемые исправления"
@@ -4738,6 +4826,10 @@ msgstr "Предлагаемые исправления"
 #: src/features/error-viewer-panel.ts:319
 msgid "Suggested fixes from the local FAQ"
 msgstr "Предлагаемые исправления из локальной FAQ"
+
+#: src/features/skill-suggest.ts:169
+msgid "Suggested from the session context"
+msgstr "Предложено из контекста сессии"
 
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
@@ -4943,6 +5035,10 @@ msgstr "Repro-пакет слишком велик для экспорта."
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "ткат не удался — применённое исправление остаётся в записи."
 
+#: src/features/skill-suggest.ts:368
+msgid "The skill content could not be loaded."
+msgstr "Не удалось загрузить содержимое навыка."
+
 #: src/features/skill-editor.ts:374
 msgid "The skill has validation errors — save with override or fix them."
 msgstr "В навыке есть ошибки проверки — сохраните принудительно или исправьте их."
@@ -4950,6 +5046,10 @@ msgstr "В навыке есть ошибки проверки — сохран�
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "Речевой движок не сработал (сеть)."
+
+#: src/features/project-instructions.ts:264
+msgid "The workspace could not be read."
+msgstr "Не удалось прочитать рабочее пространство."
 
 #: src/options.ts:62
 msgid "Theme"
@@ -5039,6 +5139,14 @@ msgstr "Структура потока"
 msgid "Thread saved to the library"
 msgstr "Поток сохранён в библиотеке"
 
+#: src/features/project-instructions.ts:187
+msgid "Thread: attached"
+msgstr "Ветка: прикреплено"
+
+#: src/features/project-instructions.ts:187
+msgid "Thread: paused"
+msgstr "Ветка: приостановлено"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "Совет: экспортируйте весь поток как Markdown из панели инструментов потока"
@@ -5063,6 +5171,10 @@ msgstr "В навык"
 #: src/features/reading-panel.ts:527
 msgid "TODO"
 msgstr "СДЕЛАТЬ"
+
+#: src/features/project-instructions.ts:188
+msgid "Toggle instructions for this thread"
+msgstr "Переключить инструкции для этой ветки"
 
 #: src/features/cheat-sheet.ts:42
 msgid "Toggle multi-select on the selected rows"
