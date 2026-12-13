@@ -230,7 +230,7 @@ msgstr "{name}: unknown file type — attach text, code or images"
 msgid "{pct}% match"
 msgstr "{pct}% match"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} issues found — every one has a fix"
 
@@ -302,9 +302,12 @@ msgstr "A credential-shaped value is about to leave the machine."
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
+#: src/features/prompt-rewrite-panel.ts:219
+#: src/features/review-changes-surface.ts:175
 msgid "Accept"
 msgstr "ยอมรับ"
 
+#: src/features/review-changes-surface.ts:175
 msgid "Accepted"
 msgstr "ยอมรับแล้ว"
 
@@ -363,11 +366,11 @@ msgstr "AI models"
 msgid "All"
 msgstr "All"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "All checks passed"
 msgstr "All checks passed"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "All features healthy"
 msgstr "All features healthy"
 
@@ -677,7 +680,7 @@ msgstr "สร้างป้ายกำกับอัตโนมัติแ
 msgid "available"
 msgstr "พร้อมใช้งาน"
 
-#: src/features/palette/view-rows.ts:229
+#: src/features/palette/view-rows.ts:232
 msgid "Available on skills.sh"
 msgstr "พร้อมใช้งานบน skills.sh"
 
@@ -727,11 +730,11 @@ msgstr "Bridge"
 msgid "Bridge journal purged"
 msgstr "ลบบันทึก Bridge แล้ว"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 msgid "Bridge not paired"
 msgstr "Bridge ไม่ได้ pair"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge not reachable"
 msgstr "Bridge ไม่สามารถติดต่อได้"
 
@@ -739,11 +742,11 @@ msgstr "Bridge ไม่สามารถติดต่อได้"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Bridge เป็นตัวเลือก — pair ภายหลังจาก popup"
 
-#: src/doctor/surface.ts:138
+#: src/doctor/surface.ts:141
 msgid "Bridge outdated"
 msgstr "Bridge ล้าสมัย"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -761,7 +764,7 @@ msgstr "การ pair Bridge"
 msgid "Bridge pairing expired — pair again"
 msgstr "การ pair Bridge หมดอายุ — pair ใหม่"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge running"
 msgstr "Bridge กำลังทำงาน"
 
@@ -777,15 +780,15 @@ msgstr "Bridge unreachable — start it and try again"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Bridge version: {bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:222
+#: src/features/palette/view-rows.ts:225
 msgid "Browse"
 msgstr "Browse"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser supported"
 msgstr "Browser supported"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser unsupported"
 msgstr "Browser unsupported"
 
@@ -980,7 +983,7 @@ msgstr "Clean thread copied to clipboard ({kb} KB)"
 #~ msgstr "จัดระเบียบโค้ดด้วย /refactor-clean"
 
 #: src/features/log-tail-surface.ts:163
-#: src/features/palette/view-rows.ts:235
+#: src/features/palette/view-rows.ts:238
 msgid "Clear"
 msgstr "Clear"
 
@@ -1034,7 +1037,7 @@ msgstr "Cleared ✓"
 msgid "Click again to clear everything"
 msgstr "Click again to clear everything"
 
-#: src/features/palette/view-rows.ts:82
+#: src/features/palette/view-rows.ts:85
 msgid "Click again to delete permanently"
 msgstr "Click again to delete permanently"
 
@@ -1158,6 +1161,10 @@ msgstr "Close reading panel"
 msgid "Close rewrite assist"
 msgstr "Close rewrite assist"
 
+#: src/features/skill-editor.ts:158
+msgid "Close skill editor"
+msgstr "ปิดตัวแก้ไขทักษะ"
+
 #: src/features/snippet-panel.ts:194
 msgid "Close snippet panel"
 msgstr "ปิดแผงสนิท"
@@ -1270,14 +1277,23 @@ msgstr "แพลตคำสั่ง"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "คำสั่งแสดงผลเท่านั้น — Vexel ไม่เคยดำเนินการ"
 
+#: src/features/review-changes-surface.ts:139
 msgid "Commit message copied"
 msgstr "คัดลอกข้อความคอมมิตแล้ว"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:157
 msgid "Companion not registered"
 msgstr "Companion ยังไม่ได้ลงทะเบียน"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:159
+msgid "Companion protocol current"
+msgstr "โปรโตคอล companion เป็นปัจจุบัน"
+
+#: src/doctor/surface.ts:159
+msgid "Companion protocol mismatch"
+msgstr "โปรโตคอล companion ไม่ตรงกัน"
+
+#: src/doctor/surface.ts:157
 msgid "Companion registered"
 msgstr "Companion ลงทะเบียนแล้ว"
 
@@ -1318,7 +1334,7 @@ msgstr "ยืนยันการคืนค่า"
 msgid "Confirm the sensitive-page warning first."
 msgstr "ยืนยันคำเตือนหน้าที่ละเอียดอ่อนก่อน"
 
-#: src/features/palette/view-rows.ts:89
+#: src/features/palette/view-rows.ts:92
 msgid "Confirm?"
 msgstr "ยืนยัน?"
 
@@ -1337,7 +1353,7 @@ msgstr "เชื่อมโยงโฟลเดอร์โปรเจกต
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:226
+#: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:387
 msgid "Connected folder: {0}"
@@ -1408,8 +1424,9 @@ msgstr "ส่งออกบทสนทนาแล้ว ({kb} KB)"
 msgid "Copied"
 msgstr "คัดลอกแล้ว"
 
-#: src/doctor/surface.ts:200
-#: src/doctor/surface.ts:243
+#: src/doctor/surface.ts:205
+#: src/doctor/surface.ts:248
+#: src/doctor/surface.ts:258
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "คัดลอกแล้ว — รันในเทอมินัลแล้วรันตรวจสอบใหม่"
 
@@ -1487,6 +1504,7 @@ msgstr "คัดลอกทรีด Markdown ที่สะอาดไป�
 msgid "Copy code"
 msgstr "คัดลอกโค้ด"
 
+#: src/features/review-changes-surface.ts:135
 msgid "Copy commit message"
 msgstr "คัดลอกข้อความคอมมิต"
 
@@ -1511,13 +1529,17 @@ msgstr "คัดลอกสรุปเป็น Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:201
+#: src/doctor/surface.ts:206
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:244
+#: src/doctor/surface.ts:249
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+
+#: src/doctor/surface.ts:259
+msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
+msgstr "คัดลอกไม่สำเร็จ — คำสั่งคือ: {COMPANION_UPDATE_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1611,6 +1633,11 @@ msgstr "ถูกปฏิเสธ"
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "จากมากไปน้อย"
+
+#: src/features/skill-editor.ts:167
+#: src/features/skill-editor.ts:189
+msgid "Description"
+msgstr "คำอธิบาย"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -1796,7 +1823,7 @@ msgstr "จัดการโมเดลการฝังตัวเปิด
 msgid "Embedding models"
 msgstr "โมเดลการฝังตัว"
 
-#: src/features/palette/view-rows.ts:358
+#: src/features/palette/view-rows.ts:361
 msgid "Empty folder or no matching files."
 msgstr "โฟลเดอร์ว่างหรือไม่มีไฟล์ที่ตรงกัน"
 
@@ -2008,7 +2035,7 @@ msgstr "การกำหนดเป็นรักใช้ได้กับ
 msgid "Features"
 msgstr "ฟีเจอร์"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "Features degraded"
 msgstr "ฟีเจอร์ลดลง"
 
@@ -2034,7 +2061,7 @@ msgstr "มีไฟล์อยู่แล้ว — ตรวจสอบ dif
 msgid "files"
 msgstr "ไฟล์"
 
-#: src/features/palette/view-rows.ts:224
+#: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
@@ -2045,6 +2072,7 @@ msgstr "ไฟล์"
 msgid "Files ({0})"
 msgstr "ไฟล์ ({0})"
 
+#: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "ไฟล์ที่เปลี่ยน"
 
@@ -2102,7 +2130,7 @@ msgstr "อ่านเสร็จแล้ว"
 msgid "First-run onboarding"
 msgstr "การแนะนำการใช้งานครั้งแรก"
 
-#: src/doctor/surface.ts:276
+#: src/doctor/surface.ts:294
 msgid "Fix"
 msgstr "แก้ไข"
 
@@ -2133,11 +2161,11 @@ msgstr "โฟลเดอร์"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "บริบทโฟลเดอร์จาก {folderName}: {0} ไฟล์, {1} ข้าม · {2} โทเคน"
 
-#: src/doctor/surface.ts:229
+#: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "โฟลเดอร์ไม่ได้เชื่อมต่อ — เลือกจากป๊อปอัปหรือแพล็ตฟอร์ม"
 
-#: src/doctor/surface.ts:146
+#: src/doctor/surface.ts:149
 msgid "Folder permission lost"
 msgstr "สิทธิ์การเข้าถึงโฟลเดอร์สูญหาย"
 
@@ -2224,6 +2252,7 @@ msgstr "วางเมื่อชี้ไปที่บล็อกโค้
 msgid "HTML"
 msgstr "HTML"
 
+#: src/features/review-changes-surface.ts:194
 msgid "Hunk reverted"
 msgstr "ย้อนกลับ hunk แล้ว"
 
@@ -2323,7 +2352,7 @@ msgstr "Include citations"
 msgid "Include code blocks"
 msgstr "Include code blocks"
 
-#: src/features/palette/view-rows.ts:62
+#: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
 msgstr "Inject staged + unstaged repository changes"
 
@@ -2335,6 +2364,11 @@ msgstr "Input"
 msgid "Insert"
 msgstr "Insert"
 
+#. placeholder {0}: entry.token
+#: src/features/skill-editor.ts:215
+msgid "Insert {0}"
+msgstr "แทรก {0}"
+
 #: src/features/snippet-panel.ts:367
 msgid "Insert expanded"
 msgstr "Insert expanded"
@@ -2343,7 +2377,7 @@ msgstr "Insert expanded"
 msgid "Insert prompt skill"
 msgstr "Insert prompt skill"
 
-#: src/features/palette/view-rows.ts:113
+#: src/features/palette/view-rows.ts:116
 msgid "Install"
 msgstr "Install"
 
@@ -2436,6 +2470,7 @@ msgstr "Keep current file"
 msgid "Keyboard shortcuts"
 msgstr "Keyboard shortcuts"
 
+#: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "คีย์บอร์ด: j/k เลื่อน · a ยอมรับ · r ปฏิเสธ"
 
@@ -2493,6 +2528,11 @@ msgstr "Library cleared — everything removed."
 msgid "Library thread vectors"
 msgstr "Library thread vectors"
 
+#: src/features/skill-editor.ts:182
+#: src/features/skill-editor.ts:195
+msgid "License"
+msgstr "สัญญาอนุญาต"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2525,6 +2565,10 @@ msgstr "Link"
 msgid "Link copied."
 msgstr "Link copied."
 
+#: src/features/skill-editor.ts:241
+msgid "Lint feedback"
+msgstr "ผลตรวจ lint"
+
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "Listening — speak now"
@@ -2533,15 +2577,15 @@ msgstr "Listening — speak now"
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading files..."
 msgstr "Loading files..."
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "Loading skills..."
 
-#: src/features/palette/view-rows.ts:108
+#: src/features/palette/view-rows.ts:111
 msgid "Loading..."
 msgstr "Loading..."
 
@@ -2557,7 +2601,7 @@ msgstr "Local embeddings are opt-in — enable them in the settings below."
 msgid "Local engines only"
 msgstr "Local engines only"
 
-#: src/doctor/surface.ts:144
+#: src/doctor/surface.ts:147
 msgid "Local folder connected"
 msgstr "Local folder connected"
 
@@ -2594,7 +2638,7 @@ msgstr "Markdown"
 msgid "Markdown copied"
 msgstr "Markdown copied"
 
-#: src/features/palette/view-rows.ts:228
+#: src/features/palette/view-rows.ts:231
 msgid "Matches"
 msgstr "จับคู่"
 
@@ -2664,6 +2708,10 @@ msgstr "Move the selection up"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "Multi-file answer"
+
+#: src/features/skill-editor.ts:187
+msgid "Name"
+msgstr "ชื่อ"
 
 #: src/options.ts:532
 msgid "Name the profile first"
@@ -2804,7 +2852,11 @@ msgstr "No fix available for this finding."
 msgid "No git repository found here"
 msgstr "No git repository found here"
 
-#: src/doctor/surface.ts:144
+#: src/features/skill-editor.ts:280
+msgid "No issues — the skill passes the Skills v2 validator."
+msgstr "ไม่มีปัญหา — ทักษะผ่านตัวตรวจสอบ Skills v2"
+
+#: src/doctor/surface.ts:147
 msgid "No local folder connected"
 msgstr "No local folder connected"
 
@@ -2820,11 +2872,11 @@ msgstr "No matching context for this hunk — it will be skipped."
 msgid "No matching prompts."
 msgstr "No matching prompts."
 
-#: src/features/palette/view-rows.ts:371
+#: src/features/palette/view-rows.ts:374
 msgid "No matching references."
 msgstr "No matching references."
 
-#: src/features/palette/view-rows.ts:367
+#: src/features/palette/view-rows.ts:370
 msgid "No matching skills."
 msgstr "No matching skills."
 
@@ -2867,6 +2919,10 @@ msgstr "No readable text found."
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
 msgstr "ไม่มีการตัดสินใจความสามารถที่จดจำไว้"
+
+#: src/features/skill-editor.ts:371
+msgid "No safe skills directory for this name."
+msgstr "ไม่มีไดเรกทอรีทักษะที่ปลอดภัยสำหรับชื่อนี้"
 
 #: src/features/palette/search-effects.ts:45
 msgid "No search matches to attach"
@@ -3075,7 +3131,7 @@ msgstr "เปิดแท็บ Google AI Mode เพื่อเรียก�
 msgid "Open Google AI Mode"
 msgstr "เปิด Google AI Mode"
 
-#: src/features/palette/view-rows.ts:344
+#: src/features/palette/view-rows.ts:347
 msgid "Open Local Folder"
 msgstr "เปิดโฟลเดอร์ในเครื่อง"
 
@@ -3115,8 +3171,8 @@ msgstr "เปิดแผงอ้างอิงคีย์บอร์ดล
 msgid "Open the thread library panel"
 msgstr "เปิดแผงห้องสมุดคุยกัน"
 
-#: src/doctor/surface.ts:215
-#: src/doctor/surface.ts:218
+#: src/doctor/surface.ts:220
+#: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "เปิดป๊อบอัป Vexelเพื่อจับคู่บริดจ์"
 
@@ -3143,6 +3199,10 @@ msgstr "แนบเอาต์พุตไปยัง composer แล้ว"
 msgid "over budget"
 msgstr "เกินงบ"
 
+#: src/features/skill-editor.ts:304
+msgid "Override and save skill"
+msgstr "บังคับบันทึกทักษะ"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "แทนที่ที่บันทึกไว้แล้ว"
@@ -3159,7 +3219,7 @@ msgstr "ใหญ่เกินไป"
 msgid "Overwrite"
 msgstr "เขียนทับ"
 
-#: src/features/palette/view-rows.ts:128
+#: src/features/palette/view-rows.ts:131
 msgid "Pack"
 msgstr "บีบอัด"
 
@@ -3187,7 +3247,7 @@ msgstr "คลิปหน้าเว็บแล้ว — ตรวจสอ�
 msgid "Pair"
 msgstr "จับคู่"
 
-#: src/features/palette/view-rows.ts:341
+#: src/features/palette/view-rows.ts:344
 msgid "Pair bridge"
 msgstr "จับคู่บริดจ์"
 
@@ -3195,7 +3255,7 @@ msgstr "จับคู่บริดจ์"
 msgid "Paired ✓"
 msgstr "จับคู่แล้ว ✓"
 
-#: src/doctor/surface.ts:142
+#: src/doctor/surface.ts:145
 msgid "Pairing key expired"
 msgstr "คีย์สำหรับจับคู่หมดอายุแล้ว"
 
@@ -3361,11 +3421,11 @@ msgstr "ติดหมุดไว้ในรายโปรด"
 msgid "Pipeline preset"
 msgstr "พรีเซ็ตไปป์ไลน์"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform capabilities complete"
 msgstr "ความสามารถของแพลตฟอร์มครบถ้วน"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform limits detected"
 msgstr "ตรวจพบข้อจำกัดของแพลตฟอร์ม"
 
@@ -3407,6 +3467,10 @@ msgstr "กดปุ่ม…"
 #: src/features/branch-panel.ts:264
 msgid "Press Prune again to delete this branch."
 msgstr "กด Prune อีกครั้งเพื่อลบสาขานี้"
+
+#: src/features/skill-editor.ts:245
+msgid "Preview"
+msgstr "ตัวอย่าง"
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -3516,7 +3580,7 @@ msgstr "ตัด"
 msgid "Pruning applies to a branch leaf."
 msgstr "การตัดสามารถใช้ได้กับใบหน้าของสาขา"
 
-#: src/features/palette/view-rows.ts:195
+#: src/features/palette/view-rows.ts:198
 msgid "Quarantined — select to review"
 msgstr "อยู่ในการกักกัน — เลือกเพื่อตรวจสอบ"
 
@@ -3660,7 +3724,7 @@ msgstr "แคชไฟล์ล่าสุด"
 msgid "Recent:"
 msgstr "ล่าสุด:"
 
-#: src/features/palette/view-rows.ts:220
+#: src/features/palette/view-rows.ts:223
 msgid "Recently Used"
 msgstr "ใช้ล่าสุด"
 
@@ -3684,7 +3748,7 @@ msgstr "แนบข้อความที่รู้จักแล้ว"
 msgid "Recognized text copied — no composer found."
 msgstr "คัดลอกข้อความที่รู้จักแล้ว — ไม่พบตัวสร้างคำสั่ง"
 
-#: src/features/palette/view-rows.ts:127
+#: src/features/palette/view-rows.ts:130
 msgid "Recursively pack non-gitignored files into context"
 msgstr "บรรจบแฟ้มที่ไม่ถูก gitignore เข้าไปในบริบท"
 
@@ -3716,6 +3780,8 @@ msgstr "เพิ่มอ้างอิง \"{0}\" แล้ว"
 msgid "Refresh"
 msgstr "รีเฟรช"
 
+#: src/features/prompt-rewrite-panel.ts:216
+#: src/features/review-changes-surface.ts:183
 msgid "Reject"
 msgstr "ปฏิเสธ"
 
@@ -3723,6 +3789,7 @@ msgstr "ปฏิเสธ"
 msgid "Reject & remove"
 msgstr "ปฏิเสธและลบ"
 
+#: src/features/review-changes-surface.ts:183
 msgid "Rejected"
 msgstr "ปฏิเสธแล้ว"
 
@@ -3782,7 +3849,7 @@ msgstr "ลบการแทนที่สำหรับ {0}"
 msgid "Removed from favorites."
 msgstr "ถูกลบออกจากความชอบ"
 
-#: src/features/palette/view-rows.ts:87
+#: src/features/palette/view-rows.ts:90
 msgid "Removing..."
 msgstr "กำลังลบ..."
 
@@ -3790,6 +3857,10 @@ msgstr "กำลังลบ..."
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "เปลี่ยนชื่อ"
+
+#: src/features/skill-editor.ts:408
+msgid "Rendered skill inserted into the composer — nothing was sent."
+msgstr "แทรกทักษะที่เรนเดอร์แล้วลงในช่องเขียน — ไม่มีการส่งอะไร"
 
 #: src/options.ts:49
 msgid "Repair"
@@ -3896,13 +3967,15 @@ msgstr "กู้คืนตามลำดับ (ไม่มีการเ�
 msgid "Resume"
 msgstr "ดำเนินการต่อ"
 
-#: src/features/palette/view-rows.ts:340
+#: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "ลองใหม่"
 
+#: src/features/review-changes-surface.ts:197
 msgid "Revert failed"
 msgstr "ย้อนกลับไม่สำเร็จ"
 
+#: src/features/review-changes-surface.ts:190
 msgid "Revert hunk"
 msgstr "ย้อนกลับ hunk"
 
@@ -3931,6 +4004,7 @@ msgstr "ตรวจสอบ"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "ตรวจสอบและใช้แพตช์ชิ้นนี้ ชิ้นละชิ้น"
 
+#: src/features/review-changes-surface.ts:105
 msgid "Review changes"
 msgstr "ตรวจทานการเปลี่ยนแปลง"
 
@@ -3951,6 +4025,7 @@ msgstr "ตรวจสอบรายงาน แล้วคัดลอก�
 msgid "review the scan rules before sending."
 msgstr "ตรวจสอบกฎการสแกนก่อนส่ง"
 
+#: src/features/review-changes-surface.ts:250
 msgid "Review unavailable"
 msgstr "ตรวจทานไม่ได้"
 
@@ -4074,6 +4149,16 @@ msgstr "ทำงานบนอุปกรณ์นี้เท่านั้
 msgid "same"
 msgstr "เดิม"
 
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:229
+msgid "Sample value for {0}"
+msgstr "ค่าตัวอย่างสำหรับ {0}"
+
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:237
+msgid "Sample: {0}"
+msgstr "ตัวอย่าง: {0}"
+
 #: src/features/tutorial-panel.ts:374
 #~ msgid "Sandbox composer — practice the skill here"
 #~ msgstr "คอมโพเซอร์แซนด์บ็อกซ์ — ฝึกทักษะที่นี่"
@@ -4087,6 +4172,10 @@ msgstr "ตัวสร้างข้อความในแซนด์บ็
 #: src/features/code-save.ts:822
 msgid "Save"
 msgstr "บันทึก"
+
+#: src/features/skill-editor.ts:306
+msgid "Save anyway (override)"
+msgstr "บันทึกต่อไป (บังคับ)"
 
 #: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
@@ -4105,6 +4194,11 @@ msgstr "บันทึกโค้ดลงไฟล์"
 #: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "บันทึกถูกปฏิเสธโดยนโยบายของเวิร์กสเปซ: {0}"
+
+#: src/features/skill-editor.ts:252
+#: src/features/skill-editor.ts:253
+msgid "Save skill"
+msgstr "บันทึกทักษะ"
 
 #: src/features/code-toolbar/toolbar.ts:22
 #: src/features/snippet-panel.ts:470
@@ -4228,7 +4322,7 @@ msgstr "ค้นหาการสนทนา"
 msgid "Search threads…"
 msgstr "ค้นหาการสนทนา…"
 
-#: src/features/palette/view-rows.ts:213
+#: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
 msgstr "กำลังค้นหา skills.sh..."
 
@@ -4403,14 +4497,32 @@ msgstr "ทักษะ \"{name}\" ถูกติดตั้งแล้ว"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "ทักษะ \"{name}\" ถูกติดตั้งแล้ว — ตรวจสอบเพื่อเปิดใช้งาน"
 
+#: src/features/skill-editor.ts:198
+msgid "Skill body"
+msgstr "เนื้อหาทักษะ"
+
+#: src/features/skill-editor.ts:150
+#: src/features/skill-editor.ts:154
+msgid "Skill editor"
+msgstr "ตัวแก้ไขทักษะ"
+
 #: src/features/prompt-history-panel.ts:569
 msgid "Skill exists — confirm the overwrite in the save drawer."
 msgstr "ทักษะมีอยู่แล้ว — ยืนยันการเขียนทับในลิ้นชักการบันทึก"
+
+#: src/features/skill-editor.ts:164
+msgid "Skill name"
+msgstr "ชื่อทักษะ"
 
 #: src/features/prompt-history-panel.ts:577
 #: src/features/prompt-history-panel.ts:578
 msgid "Skill saved"
 msgstr "ทักษะถูกบันทึกแล้ว"
+
+#. placeholder {0}: plan.relPath
+#: src/features/skill-editor.ts:381
+msgid "Skill saved to {0}"
+msgstr "บันทึกทักษะไปที่ {0} แล้ว"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4499,7 +4611,7 @@ msgstr "ข้อความตัวอย่าง"
 msgid "Snippets"
 msgstr "ส่วนย่อย"
 
-#: src/features/palette/view-rows.ts:335
+#: src/features/palette/view-rows.ts:338
 msgid "Something went wrong"
 msgstr "เกิดข้อผิดพลาดบางอย่าง"
 
@@ -4542,12 +4654,15 @@ msgstr "อัตราการพูด"
 msgid "Speech synthesis is not available in this context."
 msgstr "ไม่มีการสังเคราะห์คำพูดใบ้ใบบริบทนี้"
 
+#: src/features/review-changes-surface.ts:124
 msgid "Stage selected"
 msgstr "สเตจที่เลือก"
 
+#: src/features/review-changes-surface.ts:128
 msgid "Staged to index"
 msgstr "สเตจลงอินเด็กซ์แล้ว"
 
+#: src/features/review-changes-surface.ts:131
 msgid "Staging failed"
 msgstr "สเตจไม่สำเร็จ"
 
@@ -4594,7 +4709,7 @@ msgstr "ขั้นที่ 3 จาก 3 · การไหลและคว
 msgid "Stop"
 msgstr "หยุด"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage quota tight"
 msgstr "พื้นที่เก็บข้อมูลใกล้เต็ม"
 
@@ -4602,7 +4717,7 @@ msgstr "พื้นที่เก็บข้อมูลใกล้เต็
 msgid "Storage unavailable — nothing was cleared"
 msgstr "พื้นที่เก็บข้อมูลไม่พร้อมใช้งาน — ไม่มีอะไรถูกลบ"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage usage healthy"
 msgstr "การใช้งานพื้นที่เก็บข้อมูลปกติ"
 
@@ -4648,11 +4763,11 @@ msgstr "กำลังสรุปบนอุปกรณ์..."
 msgid "Suspicious path"
 msgstr "พาธ suspecious"
 
-#: src/features/palette/view-rows.ts:274
+#: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "สลับโฟลเดอร์"
 
-#: src/features/palette/view-rows.ts:226
+#: src/features/palette/view-rows.ts:229
 msgid "Symbols"
 msgstr "สัญลักษณ์"
 
@@ -4684,6 +4799,14 @@ msgstr "ชื่อแท็ก"
 msgid "Tag…"
 msgstr "แท็ก..."
 
+#: src/features/skill-editor.ts:191
+msgid "Tags"
+msgstr "แท็ก"
+
+#: src/features/skill-editor.ts:172
+msgid "Tags (comma-separated)"
+msgstr "แท็ก (คั่นด้วยเครื่องหมายจุลภาค)"
+
 #: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "แนบท้ายล็อกไปยังช่องเขียนแล้ว"
@@ -4695,6 +4818,14 @@ msgstr "การทดสอบที่ล้มเหลว"
 #: src/features/test-summary-surface.ts:188
 msgid "Test failures attached to composer"
 msgstr "แนบความล้มเหลวไปยัง composer แล้ว"
+
+#: src/features/skill-editor.ts:258
+msgid "Test run"
+msgstr "ทดสอบรัน"
+
+#: src/features/skill-editor.ts:256
+msgid "Test run (insert without sending)"
+msgstr "ทดสอบรัน (แทรกโดยไม่ส่ง)"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4811,6 +4942,10 @@ msgstr "แพ็กเกจ repro ใหญ่เกินกว่าจะ�
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "ารย้อนกลับล้มเหลว — แพตช์ที่ใช้งานยังคงถูกบันทึก"
+
+#: src/features/skill-editor.ts:374
+msgid "The skill has validation errors — save with override or fix them."
+msgstr "ทักษะมีข้อผิดพลาดในการตรวจสอบ — บันทึกแบบบังคับหรือแก้ไข"
 
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
@@ -4937,6 +5072,10 @@ msgstr "เปิด/ปิด การเลือกหลายรายก�
 msgid "Token calibration (%)"
 msgstr "การปรับ Token (%)"
 
+#: src/features/skill-editor.ts:247
+msgid "Token estimate"
+msgstr "ประมาณการโทเคน"
+
 #: src/features/command-attach-surface.ts:84
 #: src/features/log-tail-surface.ts:210
 msgid "tokens"
@@ -4961,6 +5100,14 @@ msgstr "ตัวละครที่เริ่ม trigger"
 #: src/options.ts:67
 msgid "Trigger mode"
 msgstr "โหมด trigger"
+
+#: src/features/skill-editor.ts:193
+msgid "Triggers"
+msgstr "ทริกเกอร์"
+
+#: src/features/skill-editor.ts:177
+msgid "Triggers (comma-separated)"
+msgstr "ทริกเกอร์ (คั่นด้วยเครื่องหมายจุลภาค)"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5072,7 +5219,7 @@ msgstr "เอาออกจากรายโปรด"
 msgid "Unfavorited"
 msgstr "ถูกเอาออกจากรายโปรดแล้ว"
 
-#: src/features/palette/view-rows.ts:83
+#: src/features/palette/view-rows.ts:86
 msgid "Uninstall skill"
 msgstr "ถอนการติดตั้ง skill"
 
@@ -5116,7 +5263,11 @@ msgstr "ช้การอัปเดตแล้ว: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "อัปเดต diff (pinned → latest)"
 
-#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:265
+msgid "Update Vexel from the browser's extension store, then reload"
+msgstr "อัปเดต Vexel จากสโตร์ส่วนขยายของเบราว์เซอร์ แล้วโหลดใหม่"
+
+#: src/doctor/surface.ts:268
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "อัปเดต browser เป็นเวอร์ชันล่าสุดแล้วรัน checks ใหม่"
 
@@ -5129,6 +5280,10 @@ msgstr "ใช้งาน {0} ครั้งแล้ว"
 #: src/features/snippet-panel.ts:361
 msgid "Value for {0}"
 msgstr "ค่าสำหรับ {0}"
+
+#: src/features/skill-editor.ts:202
+msgid "Variables palette"
+msgstr "พาเลตต์ตัวแปร"
 
 #: src/features/snippet-panel.ts:355
 msgid "Variables:"
@@ -5154,6 +5309,10 @@ msgstr "Vectors อัปเดตแล้ว"
 #: src/features/embeddings-manager-panel.ts:313
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vectors อัปเดตแล้ว ({0} threads)."
+
+#: src/features/palette/view-rows.ts:60
+msgid "Verified publisher"
+msgstr "ผู้เผยแพร่ที่ผ่านการตรวจสอบ"
 
 #: src/features/ai-manager-panel.ts:316
 msgid "Verify"
