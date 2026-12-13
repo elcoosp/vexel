@@ -20,13 +20,17 @@ msgstr "(תשובה בלבד)"
 msgid "(detached — text from the index)"
 msgstr "(מנותק — טקסט מהאינדקס)"
 
+#: src/features/mcp-run-surface.ts:179
+msgid "(optional)"
+msgstr "(אופציונלי)"
+
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:327
+#: src/features/palette/view.ts:341
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# פריט} two {# פריטיים} other {# פריטים}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:326
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# הפניה — {skillTitle}} two {# הפניות — {skillTitle}} other {# הפניות — {skillTitle}}}"
 
@@ -42,7 +46,7 @@ msgstr "{0} קבצים מצורפים"
 
 #. placeholder {0}: ledger.totals.count
 #. placeholder {1}: ledger.totals.tokens
-#: src/features/attachment-panel.ts:357
+#: src/features/attachment-panel.ts:358
 msgid "{0} attachments, {1} tokens"
 msgstr "{0} קבצים מצורפים, {1} אסימונים"
 
@@ -121,20 +125,20 @@ msgstr "{0} מתוך {1} קבצים נשמרו (~{2} אסימונים, תקצי�
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:276
+#: src/features/attachment-panel.ts:277
 msgid "{0} of {1} tokens — near budget"
 msgstr "{0} מתוך {1} אסימונים — קרוב לתקציב"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:274
+#: src/features/attachment-panel.ts:275
 msgid "{0} of {1} tokens — over budget"
 msgstr "{0} מתוך {1} אסימונים — מעל התקציב"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #. placeholder {2}: formatBytes(ledger.totals.bytes)
-#: src/features/attachment-panel.ts:277
+#: src/features/attachment-panel.ts:278
 msgid "{0} of {1} tokens · {2}"
 msgstr "{0} מתוך {1} אסימונים · {2}"
 
@@ -145,7 +149,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} מתוך {1} תורות נבחרו"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:299
+#: src/features/palette/view.ts:313
 msgid "{0} possible secrets"
 msgstr "{0} סודות אפשריים"
 
@@ -206,11 +210,11 @@ msgstr "{first} ועוד {extra}: מעל מגבלת הגודל לקובץ"
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} ועוד {extra}: סוג קובץ לא מוכר"
 
-#: src/features/palette/view.ts:324
+#: src/features/palette/view.ts:338
 msgid "{localCount} local"
 msgstr "{localCount} מקומיים"
 
-#: src/features/palette/view.ts:323
+#: src/features/palette/view.ts:337
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} מקומיים • {remoteCount} ב-skills.sh"
 
@@ -272,7 +276,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} אסימונים מתוך {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:301
+#: src/features/palette/view.ts:315
 msgid "~{0} tok · {scan}"
 msgstr "~{0} אסימונים · {scan}"
 
@@ -281,7 +285,7 @@ msgid "~{tokens} tokens"
 msgstr "~{tokens} אסימונים"
 
 #. placeholder {0}: item.findingsCount
-#: src/features/attachment-panel.ts:321
+#: src/features/attachment-panel.ts:322
 msgid "⚠ secrets: {0}"
 msgstr "⚠ סודות: {0}"
 
@@ -336,7 +340,7 @@ msgstr "יומן פעילות"
 msgid "Add"
 msgstr "הוספה"
 
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:816
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "הוסיפו קודם סיומת קובץ (למשל .{suggestedExt})"
 
@@ -436,7 +440,7 @@ msgstr "תשובה"
 msgid "Answer {0}"
 msgstr "תשובה {0}"
 
-#: src/features/workflow-runner-panel.ts:318
+#: src/features/workflow-runner-panel.ts:316
 msgid "Answer captured — continue to the next step?"
 msgstr "התשובה נקלטה — להמשיך לשלב הבא?"
 
@@ -481,9 +485,9 @@ msgstr "החלת כל קבצי התשובה הזו כאצווה אטומית א�
 msgid "Apply import"
 msgstr "החלת יבוא"
 
-#: src/features/code-save.ts:714
-#: src/features/code-save.ts:770
-#: src/features/code-save.ts:780
+#: src/features/code-save.ts:732
+#: src/features/code-save.ts:788
+#: src/features/code-save.ts:798
 msgid "Apply merged"
 msgstr "החלת הממוזג"
 
@@ -495,7 +499,7 @@ msgstr "החלת טקסט המצב"
 msgid "Apply only"
 msgstr "החלה בלבד"
 
-#: src/features/code-save.ts:480
+#: src/features/code-save.ts:484
 msgid "Apply patch"
 msgstr "החלת פאץ'"
 
@@ -549,6 +553,10 @@ msgstr "צירוף"
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "צרף בכל זאת"
+
+#: src/features/mcp-run-surface.ts:444
+msgid "Attach as file"
+msgstr "צרף כקובץ"
 
 #: src/devtools/panel.ts:573
 #: src/features/clipper-panel.ts:296
@@ -628,7 +636,7 @@ msgstr "הקשר המצורף"
 msgid "Attached file: {fileName}"
 msgstr "קובץ מצורף: {fileName}"
 
-#: src/features/attachment-panel.ts:388
+#: src/features/attachment-panel.ts:404
 msgid "Attachment could not be removed"
 msgstr "לא היה ניתן להסיר את הקובץ המצורף"
 
@@ -636,7 +644,7 @@ msgstr "לא היה ניתן להסיר את הקובץ המצורף"
 msgid "Attachment manager panel"
 msgstr "פאנל ניהול קבצים מצורפים"
 
-#: src/features/attachment-panel.ts:420
+#: src/features/attachment-panel.ts:436
 #: src/features/paste-chip.ts:259
 msgid "Attachment name"
 msgstr "שם הקובץ המצורף"
@@ -649,21 +657,29 @@ msgstr "הקובץ המצורף לא אושר — הטקסט נשמר"
 msgid "Attachment not removed — the host owns this chip"
 msgstr "הקובץ המצורף לא הוסר — הצ'יפ בבעלות האתר המארח"
 
-#: src/features/attachment-panel.ts:375
+#: src/features/attachment-panel.ts:393
+msgid "Attachment remove blocked by automation guardrails"
+msgstr "הסרת הקובץ המצורף נחסמה על ידי מעקי האוטומציה"
+
+#: src/features/attachment-panel.ts:376
 #: src/features/file-upload.ts:616
 msgid "Attachment removed"
 msgstr "הקובץ המצורף הוסר"
 
-#: src/features/attachment-panel.ts:438
+#: src/features/attachment-panel.ts:454
 msgid "Attachment renamed to {next}"
 msgstr "הקובץ המצורף שונה ל-{next}"
 
-#: src/features/attachment-panel.ts:211
-#: src/features/attachment-panel.ts:216
-#: src/features/attachment-panel.ts:587
+#: src/features/attachment-panel.ts:212
+#: src/features/attachment-panel.ts:217
+#: src/features/attachment-panel.ts:603
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "קבצים מצורפים"
+
+#: src/features/mcp-run-surface.ts:497
+msgid "Attempt"
+msgstr "ניסיון"
 
 #: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
@@ -719,7 +735,7 @@ msgstr "זמין ב-skills.sh"
 msgid "Back"
 msgstr "חזרה"
 
-#: src/features/palette/view.ts:129
+#: src/features/palette/view.ts:143
 msgid "Back to skills"
 msgstr "חזרה ל-skills"
 
@@ -886,7 +902,7 @@ msgstr "החליפין האחרונים במטמון ({0} תורות)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "החליפין האחרונים במטמון ({0} תורות) • קורא"
 
-#: src/features/code-save.ts:288
+#: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
@@ -907,11 +923,11 @@ msgstr "החלטות יכולות מנוהלות על ידי מדיניות הא
 msgid "Capability grants"
 msgstr "הרשאות יכולות"
 
-#: src/features/workflow-runner-panel.ts:351
+#: src/features/workflow-runner-panel.ts:349
 msgid "Capture & continue"
 msgstr "קליטה והמשך"
 
-#: src/features/workflow-runner-panel.ts:352
+#: src/features/workflow-runner-panel.ts:350
 msgid "Capture and continue"
 msgstr "קליטה והמשך"
 
@@ -1001,7 +1017,7 @@ msgstr "נקודות ביקורת"
 msgid "Checkpoints pruned"
 msgstr "נקודות הביקורת צומצמו"
 
-#: src/features/attachment-panel.ts:330
+#: src/features/attachment-panel.ts:331
 msgid "chip"
 msgstr "צ'יפ"
 
@@ -1054,7 +1070,7 @@ msgstr "נקה הכול"
 msgid "Clear log"
 msgstr "נקה יומן"
 
-#: src/features/palette/view.ts:148
+#: src/features/palette/view.ts:162
 msgid "Clear search"
 msgstr "נקה חיפוש"
 
@@ -1156,7 +1172,7 @@ msgstr "סגירה"
 msgid "Close AI model manager"
 msgstr "סגירת מנהל מודלי ה-AI"
 
-#: src/features/attachment-panel.ts:220
+#: src/features/attachment-panel.ts:221
 msgid "Close attachments panel"
 msgstr "סגירת פאנל הקבצים המצורפים"
 
@@ -1441,7 +1457,7 @@ msgid "Context window nearly full"
 msgstr "חלון ההקשר כמעט מלא"
 
 #: src/features/onboarding.ts:461
-#: src/features/workflow-runner-panel.ts:322
+#: src/features/workflow-runner-panel.ts:320
 msgid "Continue"
 msgstr "המשך"
 
@@ -1504,7 +1520,7 @@ msgstr "הועתק עם תחביר לא מאומת (שורה {errLine})"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:89
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:473
 #: src/popup.ts:252
@@ -1540,7 +1556,7 @@ msgstr "העתקה כ-Markdown"
 msgid "Copy BibTeX"
 msgstr "העתקת BibTeX"
 
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:89
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "העתקת אשכול Markdown נקי ללוח"
 
@@ -1639,7 +1655,7 @@ msgstr "ה-CSV הועתק"
 msgid "Current tab"
 msgstr "הכרטיסייה הנוכחית"
 
-#: src/features/workflow-runner-panel.ts:216
+#: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "זרימת עבודה בהתאמה אישית (JSON)"
 
@@ -1892,8 +1908,8 @@ msgstr "הפעלה באתר הזה"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "הופעל — טענו את האתר פעם אחת כדי ש-Vexel ירוץ שם."
 
-#: src/features/workflow-runner-panel.ts:257
-#: src/features/workflow-runner-panel.ts:258
+#: src/features/workflow-runner-panel.ts:255
+#: src/features/workflow-runner-panel.ts:256
 msgid "End workflow"
 msgstr "סיום זרימת העבודה"
 
@@ -2027,7 +2043,7 @@ msgstr "ייצוא SVG"
 msgid "Export thread"
 msgstr "ייצוא אשכול"
 
-#: src/features/palette/view.ts:87
+#: src/features/palette/view.ts:90
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "ייצוא…"
@@ -2066,8 +2082,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "בקשות שנכשלו"
 
-#: src/features/code-save.ts:651
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:669
+#: src/features/code-save.ts:858
 msgid "Failed to write file"
 msgstr "כתיבת הקובץ נכשלה"
 
@@ -2113,12 +2129,12 @@ msgstr "מוריד את {name} ({repo})..."
 msgid "Fetching…"
 msgstr "מוריד…"
 
-#: src/features/attachment-panel.ts:330
+#: src/features/attachment-panel.ts:331
 #: src/features/paste-chip.ts:182
 msgid "file"
 msgstr "קובץ"
 
-#: src/features/code-save.ts:586
+#: src/features/code-save.ts:604
 msgid "File exists — review the diff, then overwrite:"
 msgstr "הקובץ קיים — עיינו בדיפ, ואז דרסו:"
 
@@ -2128,7 +2144,7 @@ msgid "files"
 msgstr "קבצים"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:82
+#: src/features/palette/view.ts:85
 #: src/popup.ts:258
 msgid "Files"
 msgstr "קבצים"
@@ -2141,6 +2157,10 @@ msgstr "קבצים ({0})"
 #: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "קבצים ששונו"
+
+#: src/features/mcp-run-surface.ts:290
+msgid "Fill"
+msgstr "מילוי"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2158,7 +2178,7 @@ msgstr "סינון לפי אתר"
 msgid "Filter failures"
 msgstr "סינון כשלים"
 
-#: src/features/palette/view.ts:209
+#: src/features/palette/view.ts:223
 msgid "Filter references..."
 msgstr "סינון הפניות..."
 
@@ -2167,11 +2187,11 @@ msgstr "סינון הפניות..."
 msgid "Filter rows"
 msgstr "סינון שורות"
 
-#: src/features/palette/view.ts:212
+#: src/features/palette/view.ts:226
 msgid "Filter skills..."
 msgstr "סינון skills..."
 
-#: src/features/palette/view.ts:211
+#: src/features/palette/view.ts:225
 msgid "Filter this folder or search files..."
 msgstr "סננו תיקייה זו או חפשו קבצים..."
 
@@ -2220,7 +2240,7 @@ msgstr "הוראת תיקון"
 msgid "Fix undone"
 msgstr "התיקון התהפך"
 
-#: src/features/code-save.ts:369
+#: src/features/code-save.ts:373
 msgid "Folder"
 msgstr "תיקייה"
 
@@ -2239,7 +2259,7 @@ msgstr "תיקייה לא מחוברת — בחרו אחת מהפופאפ או �
 msgid "Folder permission lost"
 msgstr "ההרשאה לתיקייה אבדה"
 
-#: src/features/code-save.ts:274
+#: src/features/code-save.ts:278
 msgid "folder/filename.ext"
 msgstr "תיקייה/קובץ.ext"
 
@@ -2273,6 +2293,10 @@ msgstr "נוצר מזלוג לפרומפט חדש."
 msgid "Format"
 msgstr "עיצוב"
 
+#: src/features/mcp-run-surface.ts:285
+msgid "Frequent:"
+msgstr "תדיר:"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "כללי"
@@ -2288,6 +2312,10 @@ msgstr "תקציר שנוצר — {engineLabel}, אמתו מול התשובה."
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "לעבור לתיקיית האב"
+
+#: src/features/mcp-run-surface.ts:617
+msgid "Grant denied — review the capability policy and try again"
+msgstr "ההרשאה נדחתה — עיין במדיניות היכולות ונסה שוב"
 
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
@@ -2448,6 +2476,10 @@ msgstr "הוספת {0}"
 msgid "Insert expanded"
 msgstr "הכנסה מורחבת"
 
+#: src/features/mcp-run-surface.ts:440
+msgid "Insert inline"
+msgstr "הוסף בתוך הטקסט"
+
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "הכנסת skill של פרומפט"
@@ -2486,13 +2518,21 @@ msgstr "מסמך ההוראות"
 msgid "Interactive tutorials"
 msgstr "מדריכים אינטראקטיביים"
 
-#: src/features/palette/view.ts:102
+#: src/features/palette/view.ts:116
 msgid "Interactive welcome tour & local folder setup"
 msgstr "סיור פתיחה אינטראקטיבי והגדרת תיקייה מקומית"
 
 #: src/options.ts:586
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON לא תקין — כלום לא הוחל"
+
+#: src/features/palette/view.ts:106
+msgid "Invoke an MCP tool (M98 user-invoked runner)"
+msgstr "הפעלת כלי MCP (מפעיל בהפעלת משתמש M98)"
+
+#: src/features/mcp-run-surface.ts:154
+msgid "Invoke MCP tool"
+msgstr "הפעל כלי MCP"
 
 #: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
@@ -2548,7 +2588,7 @@ msgstr "שמירה"
 msgid "Keep changes"
 msgstr "השארת שינויים"
 
-#: src/features/code-save.ts:620
+#: src/features/code-save.ts:638
 msgid "Keep current file"
 msgstr "שמירת הקובץ הנוכחי"
 
@@ -2668,9 +2708,17 @@ msgstr "Loading commands…"
 msgid "Loading files..."
 msgstr "טוען קבצים..."
 
+#: src/features/mcp-run-surface.ts:693
+msgid "Loading MCP servers…"
+msgstr "טוען שרתי MCP…"
+
 #: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "טוען skills..."
+
+#: src/features/mcp-run-surface.ts:641
+msgid "Loading tools…"
+msgstr "טוען כלים…"
 
 #: src/features/palette/view-rows.ts:111
 msgid "Loading..."
@@ -2733,23 +2781,44 @@ msgstr "התאמות"
 msgid "Math tools"
 msgstr "כלי מתמטיקה"
 
-#: src/features/code-save.ts:698
+#: src/features/palette/view.ts:106
+msgid "MCP"
+msgstr "MCP"
+
+#: src/features/mcp-run-surface.ts:472
+#: src/features/palette.ts:155
+msgid "MCP result inserted"
+msgstr "תוצאת MCP הוספה"
+
+#: src/features/mcp-run-surface.ts:132
+msgid "MCP server"
+msgstr "שרת MCP"
+
+#: src/features/mcp-run-surface.ts:110
+msgid "MCP tools (user-invoked)"
+msgstr "כלי MCP (בהפעלת המשתמש)"
+
+#: src/features/mcp-run-surface.ts:245
+msgid "MCP tools need the companion native host ("
+msgstr "כלי MCP דורשים מארח מקומי של המלווה ("
+
+#: src/features/code-save.ts:716
 msgid "Merge"
 msgstr "מיזוג"
 
-#: src/features/code-save.ts:782
+#: src/features/code-save.ts:800
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "המיזוג נכשל — הקובץ השתנה בדיסק; פתחו מחדש ועיינו"
 
-#: src/features/code-save.ts:715
+#: src/features/code-save.ts:733
 msgid "Merge preview ready"
 msgstr "תצוגה מקדימה של מיזוג מוכנה"
 
-#: src/features/code-save.ts:739
+#: src/features/code-save.ts:757
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "מוזג ל-{relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:709
+#: src/features/code-save.ts:727
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "גרסה ממוזגת (העריכות שלכם בדיסק + הבלוק הזה):"
 
@@ -2775,12 +2844,12 @@ msgid "Models and engines"
 msgstr "מודלים ומנועים"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:347
+#: src/features/attachment-panel.ts:348
 msgid "Move {0} down"
 msgstr "הזזת {0} למטה"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:345
+#: src/features/attachment-panel.ts:346
 msgid "Move {0} up"
 msgstr "הזזת {0} למעלה"
 
@@ -2816,11 +2885,11 @@ msgstr "שם"
 msgid "Name the profile first"
 msgstr "תנו קודם שם לפרופיל"
 
-#: src/features/palette/view.ts:178
+#: src/features/palette/view.ts:192
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "ניווט: חצים | הכנסה: Enter | אב: שמאלה"
 
-#: src/features/palette/view.ts:177
+#: src/features/palette/view.ts:191
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "ניווט: חצים | בחירה: רווח | צירוף: Enter | Pack: Shift+Enter"
 
@@ -2840,11 +2909,11 @@ msgstr "לעולם לא לקובץ הזה"
 msgid "New"
 msgstr "חדש"
 
-#: src/features/code-save.ts:449
+#: src/features/code-save.ts:453
 msgid "new folder"
 msgstr "תיקייה חדשה"
 
-#: src/features/code-save.ts:451
+#: src/features/code-save.ts:455
 msgid "New folder on save"
 msgstr "תיקייה חדשה בשמירה"
 
@@ -2914,7 +2983,7 @@ msgstr "לא נמצאה מחברת — כלום לא מצורף."
 msgid "No composer found — the mode text is on the clipboard."
 msgstr "לא נמצא שדה ניסוח — טקסט המצב הועתק ללוח."
 
-#: src/features/workflow-runner-panel.ts:116
+#: src/features/workflow-runner-panel.ts:114
 msgid "No composer found — the workflow prompt is on the clipboard."
 msgstr "לא נמצא שדה ניסוח — בקשת הזרימה הועתקה ללוח."
 
@@ -2992,6 +3061,10 @@ msgstr "אין skills תואמות."
 msgid "No matching threads."
 msgstr "אין אשכולות תואמים."
 
+#: src/features/mcp-run-surface.ts:711
+msgid "No MCP servers configured — add entries to the companion mcp.json"
+msgstr "אין שרתי MCP מוגדרים — הוסף רשומות ל־mcp.json של המלווה"
+
 #: src/features/voice-dictation-panel.ts:202
 msgid "No microphone was found."
 msgstr "לא נמצא מיקרופון."
@@ -3035,7 +3108,7 @@ msgstr "אין תיקיית מיומנויות בטוחה עבור שם זה."
 msgid "No search matches to attach"
 msgstr "אין התאמות חיפוש לצירוף"
 
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:314
 msgid "No secrets detected"
 msgstr "לא אותרו סודות"
 
@@ -3063,9 +3136,13 @@ msgstr "שום מבנה אינו מומצא."
 msgid "No thread"
 msgstr "ללא שיחה"
 
-#: src/features/workflow-runner-panel.ts:372
+#: src/features/workflow-runner-panel.ts:370
 msgid "No thread found to attach the workflow to."
 msgstr "לא נמצאה שיחה לצירוף זרימת העבודה."
+
+#: src/features/mcp-run-surface.ts:672
+msgid "No tools cataloged for this server"
+msgstr "אין כלים בקטלוג עבור שרת זה"
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -3093,7 +3170,7 @@ msgstr "לא עכשיו"
 msgid "Not verified yet"
 msgstr "עדיין לא אומת"
 
-#: src/features/attachment-panel.ts:303
+#: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "עדיין כלום לא צורף."
 
@@ -3326,10 +3403,10 @@ msgstr "העקיפה נשמרה"
 msgid "Oversized"
 msgstr "חורג מהגודל"
 
-#: src/features/code-save.ts:369
-#: src/features/code-save.ts:615
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:650
+#: src/features/code-save.ts:373
+#: src/features/code-save.ts:633
+#: src/features/code-save.ts:656
+#: src/features/code-save.ts:668
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "דריסה"
@@ -3382,7 +3459,7 @@ msgstr "מפתח השידוך פג"
 msgid "Paste a patch first"
 msgstr "קודם הדביקו תיקון"
 
-#: src/features/workflow-runner-panel.ts:217
+#: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "הדביקו מסמך JSON של vexel.workflow/v1"
 
@@ -3429,7 +3506,7 @@ msgstr "תובת הזנת התיקונים"
 msgid "Patch hunks"
 msgstr "חלקי הפאץ'"
 
-#: src/features/code-save.ts:488
+#: src/features/code-save.ts:492
 msgid "Patch hunks ready for review"
 msgstr "חלקי הפאץ' מוכנים לסקירה"
 
@@ -3744,8 +3821,8 @@ msgstr "Re-embed נדחה"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Re-embed של {0} מתוך {1} ({2}%)"
 
-#: src/features/workflow-runner-panel.ts:337
-#: src/features/workflow-runner-panel.ts:338
+#: src/features/workflow-runner-panel.ts:335
+#: src/features/workflow-runner-panel.ts:336
 msgid "Re-insert prompt"
 msgstr "הכנסת הבקשה מחדש"
 
@@ -3849,7 +3926,7 @@ msgstr "הורכב מחדש מבלוקים מפוצלים (אין בדיקת ת�
 msgid "Recent files cache"
 msgstr "מטמון קבצים אחרונים"
 
-#: src/features/code-save.ts:535
+#: src/features/code-save.ts:553
 msgid "Recent:"
 msgstr "אחרונים:"
 
@@ -3936,14 +4013,14 @@ msgstr "שחררו כדי לעצור"
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "מפו מחדש את קיצורי העמוד בעמוד האפשרויות; הקיצור ברמת הדפדפן מנוהל בעמוד התוספים."
 
-#: src/features/attachment-panel.ts:348
+#: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/options.ts:436
 msgid "Remove"
 msgstr "הסרה"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:349
+#: src/features/attachment-panel.ts:350
 msgid "Remove {0}"
 msgstr "הסרת {0}"
 
@@ -3982,7 +4059,7 @@ msgstr "הוסר מהמועדפים."
 msgid "Removing..."
 msgstr "מסיר..."
 
-#: src/features/attachment-panel.ts:343
+#: src/features/attachment-panel.ts:344
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "שינוי שם"
@@ -4096,6 +4173,7 @@ msgstr "תור משוחזר (ללא הדגשה)"
 msgid "Resume"
 msgstr "המשך"
 
+#: src/features/mcp-run-surface.ts:504
 #: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "נסה שוב"
@@ -4116,8 +4194,8 @@ msgstr "שחזור בעת כשל"
 msgid "reverted"
 msgstr "שוחזרו"
 
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:870
+#: src/features/code-save.ts:767
+#: src/features/code-save.ts:888
 msgid "Reverted {relPath}"
 msgstr "{relPath} התהפך"
 
@@ -4129,7 +4207,7 @@ msgstr "סקירה"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "סקרו diff באמצעות /review-pr"
 
-#: src/features/code-save.ts:481
+#: src/features/code-save.ts:485
 msgid "Review and apply this patch hunk by hunk"
 msgstr "סקירה והחלה של הפאץ' חלק-אחר-חלק"
 
@@ -4145,6 +4223,10 @@ msgstr "הסקירה נכשלה"
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "סקירת ה-skill \"{0}\""
+
+#: src/features/mcp-run-surface.ts:419
+msgid "Review the findings before inserting"
+msgstr "עיין בממצאים לפני ההוספה"
 
 #: src/features/error-viewer-panel.ts:312
 msgid "Review the report, then copy or download it — you submit it yourself."
@@ -4236,11 +4318,11 @@ msgid "rows match"
 msgstr "שורות תואמות"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:95
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:95
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4260,6 +4342,10 @@ msgstr "הפעלת הצינור"
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "הריצו את בדיקות החיבור והאחסון — כל בעיה שהיא מוצאת מגיעה עם תיקון."
 
+#: src/features/mcp-run-surface.ts:359
+msgid "Run tool"
+msgstr "הפעל כלי"
+
 #: src/features/tutorial-panel.ts:96
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "הפעילו שתי כישורי מובנה אמיתיים במלחין ארגז ולמדו את מפת המקלדת."
@@ -4271,6 +4357,10 @@ msgstr "Running"
 #: src/features/patch-pipeline-surface.ts:233
 msgid "Running pipeline…"
 msgstr "הצינור פועל…"
+
+#: src/features/mcp-run-surface.ts:581
+msgid "Running…"
+msgstr "מריץ…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4300,9 +4390,9 @@ msgstr "דוגמה: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "מחברת ארגז חול — נסו כאן skill עם סלאש"
 
-#: src/features/code-save.ts:284
-#: src/features/code-save.ts:818
-#: src/features/code-save.ts:835
+#: src/features/code-save.ts:288
+#: src/features/code-save.ts:836
+#: src/features/code-save.ts:853
 msgid "Save"
 msgstr "שמירה"
 
@@ -4310,7 +4400,7 @@ msgstr "שמירה"
 msgid "Save anyway (override)"
 msgstr "לשמור בכל זאת (עקיפה)"
 
-#: src/features/code-save.ts:164
+#: src/features/code-save.ts:168
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "שמירת בלוק קוד לקובץ מקומי דרך Vexel Bridge"
 
@@ -4322,9 +4412,9 @@ msgstr "שמירת קוד לקובץ"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:640
-#: src/features/code-save.ts:773
-#: src/features/code-save.ts:820
+#: src/features/code-save.ts:658
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:838
 msgid "Save denied by the workspace policy: {0}"
 msgstr "השמירה נדחתה על ידי מדיניות ה-workspace: {0}"
 
@@ -4346,7 +4436,7 @@ msgstr "שמרו את ההגדרות הנוכחיות כפרופיל בעל שם
 msgid "Save this thread's code blocks"
 msgstr "שמירת בלוקי הקוד של האשכול הזה"
 
-#: src/features/code-save.ts:170
+#: src/features/code-save.ts:174
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "שמירה לקובץ"
@@ -4355,24 +4445,24 @@ msgstr "שמירה לקובץ"
 msgid "Saved"
 msgstr "נשמר"
 
-#: src/features/code-save.ts:632
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:650
+#: src/features/code-save.ts:879
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "נשמר {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:571
+#: src/features/code-save.ts:589
 msgid "Saved ✓"
 msgstr "נשמר ✓"
 
-#: src/features/code-save.ts:659
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:677
+#: src/features/code-save.ts:867
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "נשמר מקומית: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:719
-#: src/features/code-save.ts:804
-#: src/features/code-save.ts:806
+#: src/features/code-save.ts:643
+#: src/features/code-save.ts:737
+#: src/features/code-save.ts:822
+#: src/features/code-save.ts:824
 msgid "Saving..."
 msgstr "שומר..."
 
@@ -4415,7 +4505,7 @@ msgstr "גללו לפרומפט האחרון"
 msgid "Scroll to your last prompt"
 msgstr "גללו לפרומפט האחרון שלכם"
 
-#: src/features/palette/view.ts:141
+#: src/features/palette/view.ts:155
 msgid "Search a skill or file..."
 msgstr "חיפוש skill או קובץ..."
 
@@ -4482,11 +4572,11 @@ msgstr "סודות"
 msgid "secrets redacted"
 msgstr "סודות שהוסתרו"
 
-#: src/features/attachment-panel.ts:323
+#: src/features/attachment-panel.ts:324
 msgid "secrets: none"
 msgstr "סודות: אין"
 
-#: src/features/attachment-panel.ts:324
+#: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "סודות: לא ידוע"
 
@@ -4534,7 +4624,7 @@ msgstr "השליחה נחסמה — סודות אפשריים: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "סקירת קוד בכירה המתמקדת בבאגים, קצוות אבטחה, מצבי מירוץ ותחזוקתיות."
 
-#: src/features/workflow-runner-panel.ts:347
+#: src/features/workflow-runner-panel.ts:345
 msgid "Sent? Capture the answer, then continue."
 msgstr "נשלח? קלטו את התשובה והמשיכו."
 
@@ -4714,8 +4804,8 @@ msgstr "ה-skill עודכנה — בהסגר עד לסקירה מחדש"
 msgid "Skill write failed"
 msgstr "כתיבת ה-skill נכשלה"
 
-#: src/features/palette/view.ts:79
-#: src/features/palette/view.ts:132
+#: src/features/palette/view.ts:82
+#: src/features/palette/view.ts:146
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Skills"
@@ -4850,7 +4940,7 @@ msgstr "הסימון נכשל"
 msgid "Star on GitHub"
 msgstr "כוכב ב-GitHub"
 
-#: src/features/workflow-runner-panel.ts:221
+#: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "התחלת זרימה בהתאמה אישית"
 
@@ -4867,13 +4957,13 @@ msgid "Start using Vexel"
 msgstr "התחלת השימוש ב-Vexel"
 
 #. placeholder {0}: doc.name
-#: src/features/workflow-runner-panel.ts:208
+#: src/features/workflow-runner-panel.ts:206
 msgid "Start workflow {0}"
 msgstr "התחלת זרימת העבודה {0}"
 
 #. placeholder {0}: String(stepIndex)
 #. placeholder {1}: String(workflow.steps.length)
-#: src/features/workflow-runner-panel.ts:244
+#: src/features/workflow-runner-panel.ts:242
 msgid "Step {0} of {1}"
 msgstr "שלב {0} מתוך {1}"
 
@@ -5157,9 +5247,13 @@ msgstr "למיומנות שגיאות אימות — שמרו עם עקיפה א
 msgid "The speech engine failed (network)."
 msgstr "מנוע הדיבור נכשל (רשת)."
 
-#: src/features/workflow-runner-panel.ts:391
+#: src/features/workflow-runner-panel.ts:389
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "מצב זרימת העבודה השמור אינו זמין — התחילו זרימת עבודה."
+
+#: src/features/mcp-run-surface.ts:600
+msgid "The tool reported an error"
+msgstr "הכלי דיווח על שגיאה"
 
 #: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
@@ -5216,6 +5310,10 @@ msgstr "אי אפשר להמיר את הפרומפט הזה ל-skill תקינה.
 #: src/features/compare-panel.ts:278
 msgid "This thread"
 msgstr "האשכול הזה"
+
+#: src/features/mcp-run-surface.ts:338
+msgid "This tool takes no arguments"
+msgstr "הכלי הזה אינו מקבל ארגומנטים"
 
 #: src/features/thread-library-panel.ts:823
 msgid "Thread captured"
@@ -5311,6 +5409,14 @@ msgstr "אסימונים"
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "יותר מדי ניסיונות — צרו קוד חדש ב-Bridge"
 
+#: src/features/mcp-run-surface.ts:405
+msgid "tool error · "
+msgstr "שגיאת כלי · "
+
+#: src/features/mcp-run-surface.ts:834
+msgid "Tools"
+msgstr "כלים"
+
 #: src/features/voice-dictation-panel.ts:399
 msgid "Transcript inserted"
 msgstr "התמליל הוכנס"
@@ -5334,6 +5440,10 @@ msgstr "מפעילים"
 #: src/features/skill-editor.ts:177
 msgid "Triggers (comma-separated)"
 msgstr "מפעילים (מופרדים בפסיקים)"
+
+#: src/features/mcp-run-surface.ts:410
+msgid "truncated"
+msgstr "נחתך"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5409,8 +5519,8 @@ msgstr "ביטול ארכוב"
 msgid "unavailable"
 msgstr "לא זמין"
 
-#: src/features/code-save.ts:744
-#: src/features/code-save.ts:866
+#: src/features/code-save.ts:762
+#: src/features/code-save.ts:884
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "התהפכות"
@@ -5419,8 +5529,8 @@ msgstr "התהפכות"
 msgid "Undo all"
 msgstr "התהפכות הכול"
 
-#: src/features/code-save.ts:753
-#: src/features/code-save.ts:874
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:892
 msgid "Undo failed"
 msgstr "ההתהפכות נכשלה"
 
@@ -5597,7 +5707,7 @@ msgstr "Vexel שוהה במנוחה ב-origin שלא אישרתם — הפעלת
 #~ msgid "Vexel tutorials"
 #~ msgstr "מדריכי Vexel"
 
-#: src/boot.ts:56
+#: src/boot.ts:57
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel עודכן — טענו את העמוד מחדש כדי להפעילו שוב."
 
@@ -5653,19 +5763,19 @@ msgstr "מה כל אתר נתמך מפעיל — נוצר מהמתאמים הר�
 msgid "While the palette is open"
 msgstr "כשהפלטה פתוחה"
 
-#: src/features/workflow-runner-panel.ts:273
+#: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "זרימת העבודה הושלמה."
 
-#: src/features/workflow-runner-panel.ts:265
+#: src/features/workflow-runner-panel.ts:263
 msgid "Workflow ended."
 msgstr "זרימת העבודה הסתיימה."
 
-#: src/features/workflow-runner-panel.ts:176
+#: src/features/workflow-runner-panel.ts:174
 msgid "Workflow prompt inserted — review and send it yourself."
 msgstr "בקשת הזרימה הוכנסה — סקרו ושלחו בעצמכם."
 
-#: src/features/workflow-runner-panel.ts:198
+#: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "זרימות עבודה"
 
