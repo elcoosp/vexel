@@ -186,7 +186,12 @@ describe('M76 commands.run — the acceptance gates at the service', () => {
       trust,
       policy,
     })
-    const err = await call(host, 'commands.run', { ws: 'ws-test', name: 'hello' }).catch(deny)
+    const err = (await call(host, 'commands.run', { ws: 'ws-test', name: 'hello' }).catch(
+      deny
+    )) as {
+      code: string
+      message: string
+    }
     expect(err.code).toBe('E_GRANT')
     expect(err.message).toContain('command:hello')
   })
@@ -205,7 +210,12 @@ describe('M76 commands.run — the acceptance gates at the service', () => {
       policy,
     })
     await call(host, 'commands.run', { ws: 'ws-test', name: 'hello' })
-    const err = await call(host, 'commands.run', { ws: 'ws-test', name: 'hello' }).catch(deny)
+    const err = (await call(host, 'commands.run', { ws: 'ws-test', name: 'hello' }).catch(
+      deny
+    )) as {
+      code: string
+      message: string
+    }
     expect(err.code).toBe('E_GRANT')
   })
 
