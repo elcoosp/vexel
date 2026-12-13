@@ -111,6 +111,14 @@ msgstr "{0} MB"
 msgid "{0} MB of vectors"
 msgstr "{0} MB वेक्टर"
 
+#. placeholder {0}: plan.includedCount
+#. placeholder {1}: plan.sections.length
+#. placeholder {2}: plan.totalTokens
+#. placeholder {3}: plan.budgetTokens
+#: src/features/project-instructions.ts:217
+msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+msgstr "{1} फ़ाइल(ों) में से {0} रखी गईं (~{2} टोकन, बजट {3})"
+
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
@@ -566,6 +574,10 @@ msgstr "@ से फ़ाइलें अटैच करें और पू�
 msgid "Attach image"
 msgstr "चित्र अटैच करें"
 
+#: src/features/project-instructions.ts:197
+msgid "Attach instructions to the composer"
+msgstr "निर्देश कंपोज़र से जोड़ें"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "रिडैक्ट करके अटैच करें"
@@ -593,6 +605,7 @@ msgstr "चयनित प्रविष्टि अटैच करें"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
+#: src/features/project-instructions.ts:198
 msgid "Attach to composer"
 msgstr "कंपोज़र में अटैच करें"
 
@@ -655,6 +668,15 @@ msgstr "ऑटो"
 #: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "ऑटो ({code})"
+
+#: src/features/skill-suggest.ts:171
+msgid "Auto rule"
+msgstr "स्वतः नियम"
+
+#. placeholder {0}: auto.skillId
+#: src/features/skill-suggest.ts:433
+msgid "Auto rule attached {0}."
+msgstr "स्वतः नियम ने {0} जोड़ा."
 
 #: src/options.ts:81
 msgid "Auto-format repaired code"
@@ -1140,6 +1162,10 @@ msgstr "संदर्भ बजट पैनल बंद करें"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "embedding मॉडल मैनेजर बंद करें"
+
+#: src/features/project-instructions.ts:174
+msgid "Close project instructions"
+msgstr "प्रोजेक्ट निर्देश बंद करें"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -1719,9 +1745,18 @@ msgstr "डिफ़ प्रीव्यू: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "आयाम {0} · हैश किए गए शब्द और वर्ण विशेषताएँ"
 
+#: src/features/project-instructions.ts:218
+msgid "Disabled — untrusted instructions require explicit enable."
+msgstr "अक्षम — अविश्वसनीय निर्देशों को स्पष्ट सक्षम चाहिए।"
+
 #: src/features/budget-panel.ts:306
+#: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "खारिज करें"
+
+#: src/features/skill-suggest.ts:159
+msgid "Dismiss the suggestion"
+msgstr "सुझाव खारिज करें"
 
 #: src/features/error-viewer-panel.ts:350
 #: src/options.ts:856
@@ -2360,6 +2395,7 @@ msgstr "स्टेज्ड + अनस्टेज्ड रिपोज़�
 msgid "Input"
 msgstr "इनपुट"
 
+#: src/features/skill-suggest.ts:148
 #: src/features/snippet-panel.ts:404
 msgid "Insert"
 msgstr "डालें"
@@ -2376,6 +2412,10 @@ msgstr "विस्तारित डालें"
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "प्रॉम्प्ट skill डालें"
+
+#: src/features/skill-suggest.ts:149
+msgid "Insert suggested skill"
+msgstr "सुझाया गया कौशल डालें"
 
 #: src/features/palette/view-rows.ts:116
 msgid "Install"
@@ -2394,6 +2434,14 @@ msgstr "इंस्टॉल विफल: {errMsg}"
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "इंस्टेंट प्रीव्यू कैश"
+
+#: src/features/project-instructions.ts:203
+msgid "Instructions attached to the composer — nothing was sent."
+msgstr "निर्देश कंपोज़र से जुड़ गए — कुछ नहीं भेजा गया।"
+
+#: src/features/project-instructions.ts:181
+msgid "Instructions document"
+msgstr "निर्देश दस्तावेज़"
 
 #: src/options.ts:113
 msgid "Interactive tutorials"
@@ -2708,6 +2756,18 @@ msgstr "चयन ऊपर ले जाएँ"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "बहु-फ़ाइल उत्तर"
+
+#: src/features/skill-suggest.ts:153
+msgid "Mute"
+msgstr "म्यूट करें"
+
+#: src/features/skill-suggest.ts:154
+msgid "Mute this suggestion"
+msgstr "इस सुझाव को म्यूट करें"
+
+#: src/features/skill-suggest.ts:379
+msgid "Muted — the suggestion will not come back."
+msgstr "म्यूट किया गया — यह सुझाव दोबारा नहीं आएगा।"
 
 #: src/features/skill-editor.ts:187
 msgid "Name"
@@ -3517,6 +3577,11 @@ msgstr "प्रोफ़ाइल मिटाई"
 msgid "Profiles & per-site settings"
 msgstr "प्रोफ़ाइल और प्रति-साइट सेटिंग्स"
 
+#: src/features/project-instructions.ts:165
+#: src/features/project-instructions.ts:170
+msgid "Project instructions"
+msgstr "प्रोजेक्ट निर्देश"
+
 #: src/features/snippet-panel.ts:343
 msgid "prompt"
 msgstr "प्रॉम्प्ट"
@@ -4094,6 +4159,10 @@ msgstr "ोल बैक अस्वीकृत: {0}"
 msgid "Rolled back — {0}"
 msgstr "ोल बैक हो गया — {0}"
 
+#: src/features/project-instructions.ts:225
+msgid "root"
+msgstr "मूल"
+
 #: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "रोटेट हुआ — नई फ़ाइल पढ़ी जा रही है"
@@ -4242,6 +4311,11 @@ msgstr "स्थानीय रूप से सहेजा: {relPath} ({loca
 #: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "सहेजा जा रहा है..."
+
+#. placeholder {0}: s.scope
+#: src/features/project-instructions.ts:225
+msgid "scope {0}"
+msgstr "क्षेत्र {0}"
 
 #: src/features/intake-drop.ts:363
 msgid "Screenshot"
@@ -4497,6 +4571,11 @@ msgstr "Skill \"{name}\" इंस्टॉल हुई"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" इंस्टॉल — सक्रिय करने के लिए समीक्षा करें"
 
+#. placeholder {0}: s.skillId
+#: src/features/skill-suggest.ts:366
+msgid "Skill {0} inserted into the composer."
+msgstr "कौशल {0} कंपोज़र में डाला गया।"
+
 #: src/features/skill-editor.ts:198
 msgid "Skill body"
 msgstr "कौशल मुख्य भाग"
@@ -4523,6 +4602,10 @@ msgstr "Skill सहेजी"
 #: src/features/skill-editor.ts:381
 msgid "Skill saved to {0}"
 msgstr "कौशल {0} में सहेजा गया"
+
+#: src/features/skill-suggest.ts:117
+msgid "Skill suggestion"
+msgstr "कौशल सुझाव"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4731,6 +4814,11 @@ msgstr "{1} MB में {0} MB स्टोरेज उपयोग"
 msgid "Stored sealed on this device only."
 msgstr "केवल इस डिवाइस पर सीलबंद संग्रहीत."
 
+#. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
+#: src/features/skill-suggest.ts:168
+msgid "Suggested because {0}"
+msgstr "सुझाव का कारण {0}"
+
 #: src/features/error-viewer-panel.ts:335
 msgid "Suggested fixes"
 msgstr "सुझाए गए समाधान"
@@ -4738,6 +4826,10 @@ msgstr "सुझाए गए समाधान"
 #: src/features/error-viewer-panel.ts:319
 msgid "Suggested fixes from the local FAQ"
 msgstr "स्थानीय FAQ से सुझाए गए समाधान"
+
+#: src/features/skill-suggest.ts:169
+msgid "Suggested from the session context"
+msgstr "सत्र संदर्भ से सुझाव"
 
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
@@ -4943,6 +5035,10 @@ msgstr "रेप्रो बंडल निर्यात करने क�
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "ोल बैक विफल हो गया — लागू किया गया पैच दर्ज रहता है।"
 
+#: src/features/skill-suggest.ts:368
+msgid "The skill content could not be loaded."
+msgstr "कौशल सामग्री लोड नहीं की जा सकी।"
+
 #: src/features/skill-editor.ts:374
 msgid "The skill has validation errors — save with override or fix them."
 msgstr "कौशल में सत्यापन त्रुटियाँ हैं — ओवरराइड के साथ सहेजें या ठीक करें।"
@@ -4950,6 +5046,10 @@ msgstr "कौशल में सत्यापन त्रुटियाँ
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "स्पीच इंजन विफल (नेटवर्क)."
+
+#: src/features/project-instructions.ts:264
+msgid "The workspace could not be read."
+msgstr "कार्यक्षेत्र पढ़ा नहीं जा सका।"
 
 #: src/options.ts:62
 msgid "Theme"
@@ -5039,6 +5139,14 @@ msgstr "थ्रेड रूपरेखा"
 msgid "Thread saved to the library"
 msgstr "थ्रेड लाइब्रेरी में सहेजा"
 
+#: src/features/project-instructions.ts:187
+msgid "Thread: attached"
+msgstr "थ्रेड: संलग्न"
+
+#: src/features/project-instructions.ts:187
+msgid "Thread: paused"
+msgstr "थ्रेड: रुका हुआ"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "सुझाव: थ्रेड टूलबार से पूरा थ्रेड Markdown के रूप में निर्यात करें"
@@ -5063,6 +5171,10 @@ msgstr "Skill पर"
 #: src/features/reading-panel.ts:527
 msgid "TODO"
 msgstr "TODO"
+
+#: src/features/project-instructions.ts:188
+msgid "Toggle instructions for this thread"
+msgstr "इस थ्रेड के लिए निर्देश टॉगल करें"
 
 #: src/features/cheat-sheet.ts:42
 msgid "Toggle multi-select on the selected rows"
