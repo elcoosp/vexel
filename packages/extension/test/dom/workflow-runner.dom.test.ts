@@ -81,12 +81,6 @@ const byText = (text: string): HTMLElement | null =>
     (el) => el.textContent?.trim() === text
   ) ?? null
 
-function libraryButtons(): string[] {
-  return [...(panelShadow()?.querySelectorAll('.library button') ?? [])].map(
-    (el) => el.textContent?.trim() ?? ''
-  )
-}
-
 beforeEach(() => {
   document.body.innerHTML = ''
   endActiveWorkflow(THREAD)
