@@ -12,11 +12,11 @@ msgstr ""
 msgid " (restored turn)"
 msgstr " (tour restauré)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(answer only)"
 msgstr "(réponse uniquement)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(detached — text from the index)"
 msgstr "(détaché — texte de l’index)"
 
@@ -115,7 +115,7 @@ msgstr "{0} Mo de vecteurs"
 #. placeholder {1}: plan.sections.length
 #. placeholder {2}: plan.totalTokens
 #. placeholder {3}: plan.budgetTokens
-#: src/features/project-instructions.ts:217
+#: src/features/project-instructions.ts:222
 msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
 msgstr "{0} fichier(s) sur {1} conservé(s) (~{2} tokens, budget {3})"
 
@@ -140,7 +140,7 @@ msgstr "{0} sur {1} jetons · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
+#: src/features/export-dialog.ts:234
 msgid "{0} of {1} turns selected"
 msgstr "{0} sur {1} tours sélectionnés"
 
@@ -369,7 +369,7 @@ msgstr "Journal d’activité"
 msgid "Add"
 msgstr "Ajouter"
 
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:798
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Ajoutez d'abord une extension de fichier (ex. : .{suggestedExt})"
 
@@ -469,6 +469,10 @@ msgstr "Réponse"
 msgid "Answer {0}"
 msgstr "Réponse {0}"
 
+#: src/features/workflow-runner-panel.ts:318
+msgid "Answer captured — continue to the next step?"
+msgstr "Réponse capturée — passer à l'étape suivante ?"
+
 #: src/features/reading-panel.ts:222
 msgid "Answer to read"
 msgstr "Réponse à lire"
@@ -485,6 +489,7 @@ msgstr "{0} fichiers appliqués"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
+#: src/features/session-modes-bar.ts:219
 msgid "Apply"
 msgstr "Appliquer"
 
@@ -509,17 +514,21 @@ msgstr "Applique tous les fichiers de cette réponse comme un lot atomique"
 msgid "Apply import"
 msgstr "Appliquer l'import"
 
-#: src/features/code-save.ts:701
-#: src/features/code-save.ts:757
-#: src/features/code-save.ts:767
+#: src/features/code-save.ts:714
+#: src/features/code-save.ts:770
+#: src/features/code-save.ts:780
 msgid "Apply merged"
 msgstr "Appliquer la fusion"
+
+#: src/features/session-modes-bar.ts:218
+msgid "Apply mode text"
+msgstr "Appliquer le texte du mode"
 
 #: src/features/patch-pipeline-surface.ts:126
 msgid "Apply only"
 msgstr "Appliquer uniquement"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:480
 msgid "Apply patch"
 msgstr "Appliquer le patch"
 
@@ -607,7 +616,7 @@ msgstr "Joindre des fichiers et empaqueter des dossiers entiers avec @"
 msgid "Attach image"
 msgstr "Joindre l’image"
 
-#: src/features/project-instructions.ts:197
+#: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "Joindre les instructions au composer"
 
@@ -638,7 +647,7 @@ msgstr "Joindre l'entrée sélectionnée"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
-#: src/features/project-instructions.ts:198
+#: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "Joindre au composer"
 
@@ -688,7 +697,7 @@ msgstr "Pièce jointe renommée en {next}"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Pièces jointes"
 
@@ -710,7 +719,7 @@ msgid "Auto rule"
 msgstr "Règle automatique"
 
 #. placeholder {0}: auto.skillId
-#: src/features/skill-suggest.ts:433
+#: src/features/skill-suggest.ts:437
 msgid "Auto rule attached {0}."
 msgstr "La règle automatique a attaché {0}."
 
@@ -913,8 +922,8 @@ msgstr "Dernier échange en cache ({0} tours)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Dernier échange en cache ({0} tours) • Lecture"
 
-#: src/features/code-save.ts:275
-#: src/features/export-dialog.ts:274
+#: src/features/code-save.ts:288
+#: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
 #: src/features/ocr-preview-card.ts:233
@@ -933,6 +942,14 @@ msgstr "Les décisions de capacités sont gérées par la stratégie de votre or
 #: src/options.ts:959
 msgid "Capability grants"
 msgstr "Autorisations de capacités"
+
+#: src/features/workflow-runner-panel.ts:351
+msgid "Capture & continue"
+msgstr "Capturer et continuer"
+
+#: src/features/workflow-runner-panel.ts:352
+msgid "Capture and continue"
+msgstr "Capturer et continuer"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -1024,11 +1041,11 @@ msgstr "Points de contrôle élagués"
 msgid "chip"
 msgstr "site"
 
-#: src/features/export-dialog.ts:155
+#: src/features/export-dialog.ts:156
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "Choisissez les tours, le format et le contenu — le fichier reste sur cet appareil."
 
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:265
 msgid "Citations"
 msgstr "Citations"
 
@@ -1199,7 +1216,7 @@ msgstr "Fermer le panneau de budget de contexte"
 msgid "Close embedding model manager"
 msgstr "Fermer le gestionnaire de modèles d’embeddings"
 
-#: src/features/project-instructions.ts:174
+#: src/features/project-instructions.ts:172
 msgid "Close project instructions"
 msgstr "Fermer les instructions du projet"
 
@@ -1273,7 +1290,7 @@ msgstr "Code"
 msgid "Code block actions"
 msgstr "Actions du bloc de code"
 
-#: src/features/export-dialog.ts:262
+#: src/features/export-dialog.ts:263
 msgid "Code blocks"
 msgstr "Blocs de code"
 
@@ -1472,6 +1489,7 @@ msgid "Context window nearly full"
 msgstr "Fenêtre de contexte presque pleine"
 
 #: src/features/onboarding.ts:461
+#: src/features/workflow-runner-panel.ts:322
 msgid "Continue"
 msgstr "Continuer"
 
@@ -1488,7 +1506,7 @@ msgstr "Branches de conversation"
 msgid "Conversation branches opened"
 msgstr "Panneau des branches ouvert"
 
-#: src/features/export-dialog.ts:367
+#: src/features/export-dialog.ts:383
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "Conversation exportée ({kb} Ko)"
@@ -1669,6 +1687,10 @@ msgstr "CSV copié"
 msgid "Current tab"
 msgstr "Onglet actuel"
 
+#: src/features/workflow-runner-panel.ts:216
+msgid "Custom workflow (JSON)"
+msgstr "Flux personnalisé (JSON)"
+
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Déboguer et tester, de bout en bout"
@@ -1793,7 +1815,7 @@ msgstr "Aperçu du diff : {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "Dimension {0} · caractéristiques hachées de mots et de caractères"
 
-#: src/features/project-instructions.ts:218
+#: src/features/project-instructions.ts:223
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Désactivé — les instructions non fiables exigent une activation explicite."
 
@@ -1921,6 +1943,11 @@ msgstr "Activer sur ce site"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Activé — rechargez le site une fois pour y démarrer Vexel."
 
+#: src/features/workflow-runner-panel.ts:257
+#: src/features/workflow-runner-panel.ts:258
+msgid "End workflow"
+msgstr "Terminer le flux"
+
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "Moteur"
@@ -1972,6 +1999,10 @@ msgstr "Les estimations s'appuient sur le compteur de tokens local M42 (calibrat
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "Chaque action reste hors de votre chemin jusqu’à ce que vous en ayez besoin — ouvrez la feuille une fois pour valider cette étape."
 
+#: src/features/session-modes-bar.ts:211
+msgid "Every message"
+msgstr "Chaque message"
+
 #: src/options.ts:986
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Chaque action sensible du compagnon — lectures, écritures, commandes, installations et décisions d’autorisation — est consignée dans un journal local à chaîne de hachage que vous pouvez filtrer, exporter et vérifier."
@@ -1990,7 +2021,7 @@ msgstr "Tout"
 msgid "expansion is all-or-nothing."
 msgstr "l'expansion est tout-ou-rien."
 
-#: src/features/export-dialog.ts:278
+#: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
@@ -2000,7 +2031,7 @@ msgstr "Exporter"
 #~ msgstr "Exporter .md"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-dialog.ts:349
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -2036,7 +2067,7 @@ msgid "Export PNG"
 msgstr "Exporter en PNG"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-dialog.ts:372
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -2050,8 +2081,8 @@ msgstr "Exporter les réglages"
 msgid "Export SVG"
 msgstr "Exporter en SVG"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-dialog.ts:147
+#: src/features/export-dialog.ts:153
 #: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "Exporter le fil"
@@ -2075,7 +2106,7 @@ msgid "Exported {0} turns"
 msgstr "{0} messages exportés"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
+#: src/features/export-dialog.ts:378
 msgid "Exported with possible secrets: {0}"
 msgstr "Exporté avec d’éventuels secrets : {0}"
 
@@ -2098,8 +2129,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Requêtes échouées"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:827
+#: src/features/code-save.ts:651
+#: src/features/code-save.ts:840
 msgid "Failed to write file"
 msgstr "Échec de l'écriture du fichier"
 
@@ -2156,7 +2187,7 @@ msgstr "Récupération…"
 msgid "file"
 msgstr "fichier"
 
-#: src/features/code-save.ts:573
+#: src/features/code-save.ts:586
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Le fichier existe — vérifiez le diff puis écrasez :"
 
@@ -2229,6 +2260,10 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "Lecture terminée"
 
+#: src/features/session-modes-bar.ts:211
+msgid "First message"
+msgstr "Premier message"
+
 #: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
@@ -2254,7 +2289,7 @@ msgstr "Instruction de correction"
 msgid "Fix undone"
 msgstr "Correction annulée"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:369
 msgid "Folder"
 msgstr "Dossier"
 
@@ -2273,7 +2308,7 @@ msgstr "Aucun dossier connecté — choisissez-en un depuis la popup ou la palet
 msgid "Folder permission lost"
 msgstr "Permission du dossier perdue"
 
-#: src/features/code-save.ts:261
+#: src/features/code-save.ts:274
 msgid "folder/filename.ext"
 msgstr "dossier/nom-fichier.ext"
 
@@ -2301,8 +2336,8 @@ msgstr "Dupliquer la version précédente"
 msgid "Forked into a new prompt."
 msgstr "Dupliqué dans un nouveau prompt."
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-dialog.ts:164
+#: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "Format"
@@ -2351,7 +2386,7 @@ msgstr "Maintenir pour dicter"
 msgid "Hover any code block to write"
 msgstr "Survolez un bloc de code pour l'enregistrer"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
@@ -2435,7 +2470,7 @@ msgstr "{0} fil(s) importé(s)"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "En cours — étape {verified} sur {total}"
 
-#: src/features/export-dialog.ts:252
+#: src/features/export-dialog.ts:253
 msgid "Include"
 msgstr "Inclure"
 
@@ -2455,6 +2490,10 @@ msgstr "Inclure les citations"
 #: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "Inclure les blocs de code"
+
+#: src/features/export-dialog.ts:272
+msgid "Include session-mode text"
+msgstr "Inclure le texte du mode"
 
 #: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
@@ -2513,11 +2552,11 @@ msgstr "Échec de l'installation : {errMsg}"
 msgid "Instant preview cache"
 msgstr "Cache de l’aperçu instantané"
 
-#: src/features/project-instructions.ts:203
+#: src/features/project-instructions.ts:208
 msgid "Instructions attached to the composer — nothing was sent."
 msgstr "Instructions jointes au composer — rien n’a été envoyé."
 
-#: src/features/project-instructions.ts:181
+#: src/features/project-instructions.ts:182
 msgid "Instructions document"
 msgstr "Document des instructions"
 
@@ -2536,7 +2575,7 @@ msgstr "JSON invalide — rien d'appliqué"
 #~ msgid "Isolates root cause, reproduces failure mode, and writes a surgical regression test."
 #~ msgstr "Isole la cause racine, reproduit le bug et écrit un test de non-régression ciblé."
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
@@ -2590,7 +2629,7 @@ msgstr "Garder"
 msgid "Keep changes"
 msgstr "Conserver les changements"
 
-#: src/features/code-save.ts:607
+#: src/features/code-save.ts:620
 msgid "Keep current file"
 msgstr "Garder le fichier actuel"
 
@@ -2764,7 +2803,7 @@ msgstr "Gérer les embeddings"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "Cartographie le flux de données, les limites d'état et les goulots d'étranglement en diagrammes clairs."
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
@@ -2781,23 +2820,23 @@ msgstr "Correspondances"
 msgid "Math tools"
 msgstr "Outils mathématiques"
 
-#: src/features/code-save.ts:685
+#: src/features/code-save.ts:698
 msgid "Merge"
 msgstr "Fusionner"
 
-#: src/features/code-save.ts:769
+#: src/features/code-save.ts:782
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Échec de la fusion — le fichier a changé sur le disque ; rouvrez et vérifiez"
 
-#: src/features/code-save.ts:702
+#: src/features/code-save.ts:715
 msgid "Merge preview ready"
 msgstr "Aperçu de la fusion prêt"
 
-#: src/features/code-save.ts:726
+#: src/features/code-save.ts:739
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Fusionné dans {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:696
+#: src/features/code-save.ts:709
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Version fusionnée (vos modifications sur disque + ce bloc) :"
 
@@ -2888,11 +2927,11 @@ msgstr "Jamais pour ce fichier"
 msgid "New"
 msgstr "Nouveau"
 
-#: src/features/code-save.ts:436
+#: src/features/code-save.ts:449
 msgid "new folder"
 msgstr "nouveau dossier"
 
-#: src/features/code-save.ts:438
+#: src/features/code-save.ts:451
 msgid "New folder on save"
 msgstr "Nouveau dossier lors de l'enregistrement"
 
@@ -2958,11 +2997,19 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 msgid "No composer found — nothing is attached."
 msgstr "Aucun composer trouvé — rien nest joint."
 
+#: src/features/session-modes-bar.ts:245
+msgid "No composer found — the mode text is on the clipboard."
+msgstr "Aucun composer trouvé — le texte du mode est dans le presse-papiers."
+
+#: src/features/workflow-runner-panel.ts:116
+msgid "No composer found — the workflow prompt is on the clipboard."
+msgstr "Aucun composer trouvé — l'invite du flux est dans le presse-papiers."
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "Aucune contrainte trouvée — ajoutez le langage, les versions ou ce qui ne doit pas changer."
 
-#: src/features/export-dialog.ts:131
+#: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:680
 #: src/features/thread-rail.ts:692
@@ -3103,6 +3150,10 @@ msgstr "aucune structure n’est inventée."
 msgid "No thread"
 msgstr "Aucun fil"
 
+#: src/features/workflow-runner-panel.ts:372
+msgid "No thread found to attach the workflow to."
+msgstr "Aucun fil trouvé pour attacher le flux."
+
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "Aucun message sélectionné"
@@ -3212,6 +3263,10 @@ msgstr "Notifications"
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "désactivé"
+
+#: src/features/session-modes-bar.ts:196
+msgid "Off"
+msgstr "Désactivé"
 
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
@@ -3361,10 +3416,10 @@ msgstr "Dérogation enregistrée"
 msgid "Oversized"
 msgstr "Trop volumineux"
 
-#: src/features/code-save.ts:356
-#: src/features/code-save.ts:602
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:637
+#: src/features/code-save.ts:369
+#: src/features/code-save.ts:615
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:650
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Écraser"
@@ -3417,6 +3472,10 @@ msgstr "Clé d'appairage expirée"
 msgid "Paste a patch first"
 msgstr "Collez d’abord un correctif"
 
+#: src/features/workflow-runner-panel.ts:217
+msgid "Paste a vexel.workflow/v1 JSON document"
+msgstr "Collez un document JSON vexel.workflow/v1"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Collage copié dans le presse-papiers — le composeur ne l'a pas accepté"
@@ -3466,7 +3525,7 @@ msgstr "RL du flux de correctifs"
 msgid "Patch hunks"
 msgstr "Hunks du patch"
 
-#: src/features/code-save.ts:475
+#: src/features/code-save.ts:488
 msgid "Patch hunks ready for review"
 msgstr "Hunks du patch prêts pour examen"
 
@@ -3673,8 +3732,8 @@ msgstr "Profil supprimé"
 msgid "Profiles & per-site settings"
 msgstr "Profils et réglages par site"
 
-#: src/features/project-instructions.ts:165
-#: src/features/project-instructions.ts:170
+#: src/features/project-instructions.ts:163
+#: src/features/project-instructions.ts:168
 msgid "Project instructions"
 msgstr "Instructions du projet"
 
@@ -3784,6 +3843,11 @@ msgstr "Recalcul refusé"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Recalcul : {0} sur {1} ({2}%)"
 
+#: src/features/workflow-runner-panel.ts:337
+#: src/features/workflow-runner-panel.ts:338
+msgid "Re-insert prompt"
+msgstr "Réinsérer l'invite"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "Relancer"
@@ -3884,7 +3948,7 @@ msgstr "Réassemblé depuis des blocs fragmentés (aucune vérification syntaxiq
 msgid "Recent files cache"
 msgstr "Cache des fichiers récents"
 
-#: src/features/code-save.ts:522
+#: src/features/code-save.ts:535
 msgid "Recent:"
 msgstr "Récent :"
 
@@ -3920,7 +3984,7 @@ msgstr "Empaqueter récursivement les fichiers non ignorés par Git dans le cont
 msgid "Redact personal data"
 msgstr "Censurer les données personnelles"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:275
 msgid "Redact possible secrets (M18 scan)"
 msgstr "Caviarder d’éventuels secrets (analyse M18)"
 
@@ -4157,8 +4221,8 @@ msgstr "Revenir en cas d’échec"
 msgid "reverted"
 msgstr "annulés"
 
-#: src/features/code-save.ts:736
-#: src/features/code-save.ts:857
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:870
 msgid "Reverted {relPath}"
 msgstr "{relPath} restauré"
 
@@ -4170,7 +4234,7 @@ msgstr "Consulter"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Relire un diff avec /review-pr"
 
-#: src/features/code-save.ts:468
+#: src/features/code-save.ts:481
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Examiner et appliquer ce patch hunk par hunk"
 
@@ -4264,7 +4328,7 @@ msgstr "estauration refusée : {0}"
 msgid "Rolled back — {0}"
 msgstr "estauré — {0}"
 
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "root"
 msgstr "racine"
 
@@ -4341,9 +4405,9 @@ msgstr "Exemple : {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Composeur bac à sable — essayez une compétence slash ici"
 
-#: src/features/code-save.ts:271
-#: src/features/code-save.ts:805
-#: src/features/code-save.ts:822
+#: src/features/code-save.ts:284
+#: src/features/code-save.ts:818
+#: src/features/code-save.ts:835
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -4351,7 +4415,7 @@ msgstr "Enregistrer"
 msgid "Save anyway (override)"
 msgstr "Enregistrer quand même (outrepasser)"
 
-#: src/features/code-save.ts:151
+#: src/features/code-save.ts:164
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Enregistrer le bloc de code dans un fichier local via Vexel Bridge"
 
@@ -4363,9 +4427,9 @@ msgstr "Enregistrer le code dans un fichier"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:627
-#: src/features/code-save.ts:760
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:640
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:820
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Enregistrement refusé par la règle du workspace : {0}"
 
@@ -4387,7 +4451,7 @@ msgstr "Enregistrez les réglages actuels comme profil nommé, changez de profil
 msgid "Save this thread's code blocks"
 msgstr "Enregistrer les blocs de code de ce fil"
 
-#: src/features/code-save.ts:157
+#: src/features/code-save.ts:170
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Enregistrer dans un fichier"
@@ -4399,32 +4463,32 @@ msgstr "Enregistré"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:848
+#: src/features/code-save.ts:632
+#: src/features/code-save.ts:861
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Enregistré : {relPath} ({remoteBytes} O)"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:571
 msgid "Saved ✓"
 msgstr "Enregistré ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:646
-#: src/features/code-save.ts:836
+#: src/features/code-save.ts:659
+#: src/features/code-save.ts:849
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Enregistré localement : {relPath} ({localBytes} O)"
 
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:793
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:719
+#: src/features/code-save.ts:804
+#: src/features/code-save.ts:806
 msgid "Saving..."
 msgstr "Enregistrement..."
 
 #. placeholder {0}: s.scope
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "scope {0}"
 msgstr "périmètre {0}"
 
@@ -4541,11 +4605,15 @@ msgstr "secrets : inconnu"
 msgid "Select a branch leaf to annotate first."
 msgstr "Sélectionnez d'abord une feuille à annoter."
 
-#: src/features/export-dialog.ts:199
+#: src/features/session-modes-bar.ts:327
+msgid "Select a session mode first."
+msgstr "Sélectionnez d'abord un mode de session."
+
+#: src/features/export-dialog.ts:200
 msgid "Select all"
 msgstr "Tout sélectionner"
 
-#: src/features/export-dialog.ts:203
+#: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "Tout désélectionner"
 
@@ -4576,6 +4644,35 @@ msgstr "Envoi bloqué — secrets potentiels : {0}"
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Revue de code senior ciblant les bugs, les cas limites de sécurité, les race conditions et la maintenabilité."
+
+#: src/features/workflow-runner-panel.ts:347
+msgid "Sent? Capture the answer, then continue."
+msgstr "Envoyé ? Capturez la réponse, puis continuez."
+
+#: src/features/session-modes-bar.ts:284
+msgid "Session mode off."
+msgstr "Mode de session désactivé."
+
+#. placeholder {0}: active.label
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: {0}"
+msgstr "Mode de session : {0}"
+
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: none"
+msgstr "Mode de session : aucun"
+
+#: src/features/session-modes-bar.ts:55
+msgid "Set the thread to Architect mode — systems and trade-offs before code."
+msgstr "Passe le fil en mode Architecte — systèmes et arbitrages avant le code."
+
+#: src/features/session-modes-bar.ts:57
+msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
+msgstr "Passe le fil en mode Débogueur — analyse de cause racine fondée sur les preuves."
+
+#: src/features/session-modes-bar.ts:56
+msgid "Set the thread to Reviewer mode — rigorous, structured code review."
+msgstr "Passe le fil en mode Relecteur — revue de code rigoureuse et structurée."
 
 #: src/options.ts:650
 msgid "Settings exported"
@@ -4873,6 +4970,10 @@ msgstr "Échec de l’indexation"
 msgid "Star on GitHub"
 msgstr "Étoiler sur GitHub"
 
+#: src/features/workflow-runner-panel.ts:221
+msgid "Start custom workflow"
+msgstr "Démarrer le flux personnalisé"
+
 #: src/features/voice-dictation-panel.ts:350
 msgid "Start dictating"
 msgstr "Démarrer la dictée"
@@ -4885,11 +4986,16 @@ msgstr "Démarrer la dictée"
 msgid "Start using Vexel"
 msgstr "Commencer à utiliser Vexel"
 
-#. placeholder {0}: machine.stepIndex + 1
-#. placeholder {1}: def.steps.length
-#: src/features/tutorial-panel.ts:350
-#~ msgid "Step {0} of {1}"
-#~ msgstr ""
+#. placeholder {0}: doc.name
+#: src/features/workflow-runner-panel.ts:208
+msgid "Start workflow {0}"
+msgstr "Démarrer le flux {0}"
+
+#. placeholder {0}: String(stepIndex)
+#. placeholder {1}: String(workflow.steps.length)
+#: src/features/workflow-runner-panel.ts:244
+msgid "Step {0} of {1}"
+msgstr "Étape {0} sur {1}"
 
 #: src/features/tutorial-panel.ts:359
 #~ msgid "Step {stepNo} of {total}"
@@ -5139,6 +5245,10 @@ msgstr "Le journal des erreurs a refusé la lecture — le contexte de l’exten
 msgid "The log is empty."
 msgstr "Le journal est vide."
 
+#: src/features/session-modes-bar.ts:334
+msgid "The mode text applies to the first message of this thread."
+msgstr "Le texte du mode s'applique au premier message de ce fil."
+
 #: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "Le relais a refusé l’attachement — Vexel est-il activé sur cet onglet ?"
@@ -5167,7 +5277,11 @@ msgstr "La compétence comporte des erreurs de validation — enregistrez en out
 msgid "The speech engine failed (network)."
 msgstr "Le moteur vocal a échoué (réseau)."
 
-#: src/features/project-instructions.ts:264
+#: src/features/workflow-runner-panel.ts:391
+msgid "The stored workflow state is unavailable — start a workflow instead."
+msgstr "L'état du flux enregistré est indisponible — démarrez un flux."
+
+#: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
 msgstr "Impossible de lire l’espace de travail."
 
@@ -5259,11 +5373,11 @@ msgstr "Plan du fil"
 msgid "Thread saved to the library"
 msgstr "Fil enregistré dans la bibliothèque"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: attached"
 msgstr "Fil : attaché"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: paused"
 msgstr "Fil : en pause"
 
@@ -5292,7 +5406,7 @@ msgstr "En skill"
 msgid "TODO"
 msgstr "TODO"
 
-#: src/features/project-instructions.ts:188
+#: src/features/project-instructions.ts:190
 msgid "Toggle instructions for this thread"
 msgstr "Basculer les instructions pour ce fil"
 
@@ -5354,7 +5468,7 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "Essayez dans le bac à sable ci-dessous — l'étape se complète quand vous invoquez une compétence intégrée réelle."
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
+#: src/features/export-dialog.ts:218
 msgid "Turn {0}"
 msgstr "Tour {0}"
 
@@ -5370,7 +5484,7 @@ msgstr "Tour {0} : ≈ {1} tokens"
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "Transformez vos prompts répétitifs en commandes slash en une touche — prêtes à l'emploi sans configuration."
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-dialog.ts:192
 #: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "Messages"
@@ -5424,8 +5538,8 @@ msgstr "Désarchiver"
 msgid "unavailable"
 msgstr "indisponible"
 
-#: src/features/code-save.ts:731
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:744
+#: src/features/code-save.ts:866
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Annuler"
@@ -5434,8 +5548,8 @@ msgstr "Annuler"
 msgid "Undo all"
 msgstr "Tout annuler"
 
-#: src/features/code-save.ts:740
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:874
 msgid "Undo failed"
 msgstr "Échec de l'annulation"
 
@@ -5583,9 +5697,21 @@ msgstr "Vexel — Skills (/) et Fichiers (@)"
 msgid "Vexel DevTools capture"
 msgstr "Capture Vexel DevTools"
 
+#: src/features/session-modes-bar.ts:207
+msgid "Vexel mode placement"
+msgstr "Placement du mode Vexel"
+
 #: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel lit les fichiers que vous joignez et écrit les fichiers que vous enregistrez — uniquement dans le dossier choisi ici. Le dossier est mémorisé par l'extension elle-même, jamais par la page web."
+
+#: src/features/session-modes-bar.ts:193
+msgid "Vexel session mode"
+msgstr "Mode de session Vexel"
+
+#: src/features/session-modes-bar.ts:185
+msgid "Vexel session modes"
+msgstr "Modes de session Vexel"
 
 #: src/options.ts:781
 msgid "Vexel settings"
@@ -5600,7 +5726,7 @@ msgstr "Vexel reste dormant sur les origines que vous n'avez pas autorisées —
 #~ msgid "Vexel tutorials"
 #~ msgstr "Tutoriels Vexel"
 
-#: src/boot.ts:49
+#: src/boot.ts:56
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel a été mis à jour — rechargez la page pour le réactiver."
 
@@ -5658,6 +5784,22 @@ msgstr "Ce que chaque site pris en charge active, généré à partir des adapta
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "Quand la palette est ouverte"
+
+#: src/features/workflow-runner-panel.ts:273
+msgid "Workflow complete."
+msgstr "Flux terminé."
+
+#: src/features/workflow-runner-panel.ts:265
+msgid "Workflow ended."
+msgstr "Flux terminé."
+
+#: src/features/workflow-runner-panel.ts:176
+msgid "Workflow prompt inserted — review and send it yourself."
+msgstr "Invite du flux insérée — relisez-la et envoyez-la vous-même."
+
+#: src/features/workflow-runner-panel.ts:198
+msgid "Workflows"
+msgstr "Workflows"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
