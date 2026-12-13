@@ -20,6 +20,7 @@
  * PRIVACY.md stay authoritative.
  */
 import { defaultLockRunner, defineStore, memoryAreaPort, promisifyChromeArea } from './store.ts'
+import { MCP_INVOCATIONS_MAX, MCP_INVOCATIONS_SCHEMA } from '@vexel/core'
 export type { VersionedStore } from './store.ts'
 // M194: the progress TYPE rides the pure tutorial machine (a type-only
 // import is erased at runtime, so the docs-site generator chain that walks
@@ -128,6 +129,11 @@ export const STORAGE_KEYS = {
   // M94 history: runs carry template sources AND captured answers (user
   // content), so at rest the key holds ciphertext only.
   workflowRuns: 'vexel:workflow-runs:v1',
+  // M98: the MCP runner's frequent-invocation shortcuts — server/tool
+  // NAMES, counts and timestamps only (the core metadata-only ledger; no
+  // tool output, no arguments, no results), so it rides a plain versioned
+  // envelope like the M91 suggester state.
+  mcpInvocations: 'vexel:mcp-invocations:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -578,6 +584,59 @@ export const WORKFLOW_RUNS_STORE_DEF: StoreDef<WorkflowRunsEnvelopeV1> = {
 }
 
 /**
+ * M98: the MCP runner's frequent-invocation ledger — the at-rest shape of
+ * the core `vexel.mcp-invocations/v1` document. METADATA ONLY: kebab
+ * server/tool ids, bounded counts and timestamps (the core ledger parser
+ * enforces the same shape); never tool output, arguments or results.
+ */
+export interface McpInvocationShortcutV1 {
+  server: string
+  tool: string
+  count: number
+  lastUsedAt: number
+}
+
+export interface McpInvocationsV1 {
+  schema: string
+  entries: McpInvocationShortcutV1[]
+}
+
+const isMcpShortcutEntry = (raw: unknown): raw is McpInvocationShortcutV1 => {
+  if (!isRecord(raw)) return false
+  const value = raw as Record<string, unknown>
+  return (
+    typeof value['server'] === 'string' &&
+    typeof value['tool'] === 'string' &&
+    typeof value['count'] === 'number' &&
+    Number.isFinite(value['count']) &&
+    value['count'] >= 1 &&
+    typeof value['lastUsedAt'] === 'number' &&
+    Number.isFinite(value['lastUsedAt']) &&
+    value['lastUsedAt'] >= 0
+  )
+}
+
+const isMcpInvocationsLedger = (raw: unknown): raw is McpInvocationsV1 => {
+  if (!isRecord(raw)) return false
+  const value = raw as Record<string, unknown>
+  return (
+    value['schema'] === MCP_INVOCATIONS_SCHEMA &&
+    Array.isArray(value['entries']) &&
+    (value['entries'] as unknown[]).every(isMcpShortcutEntry) &&
+    value['entries'].length <= MCP_INVOCATIONS_MAX
+  )
+}
+
+export const MCP_INVOCATIONS_STORE_DEF: StoreDef<McpInvocationsV1> = {
+  key: STORAGE_KEYS.mcpInvocations,
+  version: 1,
+  validate: isMcpInvocationsLedger,
+  migrations: { 0: () => ({ schema: MCP_INVOCATIONS_SCHEMA, entries: [] }) },
+  fallback: { schema: MCP_INVOCATIONS_SCHEMA, entries: [] },
+  maxBytes: NAMESPACE_BUDGETS.recents,
+}
+
+/**
  * M24: the palette's cached last skill index (stale-while-revalidate).
  * Metadata only — names, descriptions, lengths, quarantine state; never
  * skill content (fetched on demand over the signed bridge wire).
@@ -731,6 +790,8 @@ export interface VexelStores {
     searchFrecency: VersionedStore<Record<string, SearchFrecencyEntryV1>>
     /** M53: the code block toolbar's per-language display prefs. */
     codeToolbarPrefs: VersionedStore<Record<string, CodeToolbarPrefsV1>>
+    /** M98: the MCP runner's frequent-invocation shortcuts (metadata only). */
+    mcpInvocations: VersionedStore<McpInvocationsV1>
   }
   /** `local` area — the M94 opt-in prompt history (sealed envelope at rest). */
   history: {
@@ -829,6 +890,8 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
       searchFrecency: defineStore(SEARCH_FRECENCY_STORE_DEF, { area: local, ...ports }),
       /** M53: the code block toolbar's per-language display prefs. */
       codeToolbarPrefs: defineStore(CODE_TOOLBAR_PREFS_STORE_DEF, { area: local, ...ports }),
+      /** M98: the MCP runner's frequent-invocation shortcuts. */
+      mcpInvocations: defineStore(MCP_INVOCATIONS_STORE_DEF, { area: local, ...ports }),
     },
     history: {
       promptHistory: defineStore(PROMPT_HISTORY_STORE_DEF, { area: local, ...ports }),
