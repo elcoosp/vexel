@@ -1,22 +1,29 @@
 /**
  * skills-cli — the M88 validator/migration CLI half ("Validator CLI
- * `vexel skills lint`" / "Migration tool for old layouts").
+ * `vexel skills lint`" / "Migration tool for old layouts") and the M89
+ * save half ("Save to workspace `.vexel/skills` or user dir via
+ * companion").
  *
- * The pure tables live in @vexel/core (`skills-v2.ts`): this module walks
- * the real filesystem, feeds every skill-directory SKILL.md through the same parser
- * the conformance fixtures pin, and prints the per-skill violations. The
- * migration is DRY-RUN by default — `--apply` performs the planned moves
- * with `fs.renameSync` AFTER the plan is shown (the plan never writes
- * anything itself; refusals are reported, never executed).
+ * The pure tables live in @vexel/core (`skills-v2.ts`, `skill-editor.ts`):
+ * this module walks the real filesystem, feeds every skill-directory
+ * SKILL.md through the same parser the conformance fixtures pin, and
+ * prints the per-skill violations. The migration is DRY-RUN by default —
+ * `--apply` performs the planned moves with `fs.renameSync` AFTER the plan
+ * is shown (the plan never writes anything itself; refusals are reported,
+ * never executed). `skills save` rides the SAME `planSkillSave` gate the
+ * editor surface uses — "Invalid skills cannot be saved without
+ * override."
  *
  * Exit codes: lint 0 = all skills valid, 1 = violations; migrate 0 on a
- * completed run (dry-run or applied), 1 on an unusable directory.
+ * completed run (dry-run or applied), 1 on an unusable directory; save 0
+ * on a written skill, 1 on a refusal.
  */
 import fsSync from 'node:fs'
 import path from 'node:path'
 import {
   parseSkillV2,
   planSkillsV2Migration,
+  planSkillSave,
   type LegacySkillEntry,
   type SkillViolation,
 } from '@vexel/core'
@@ -252,6 +259,55 @@ function getErrorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err)
 }
 
+export interface SkillsSaveResult {
+  readonly dir: string
+  readonly written: string | null
+  readonly refused: boolean
+}
+
+/**
+ * M89 — "Save to workspace `.vexel/skills` or user dir via companion."
+ * Validate the draft at `file` through the SAME `planSkillSave` gate the
+ * editor surface uses, then write it to `<dir>/skills/<name>/SKILL.md`.
+ * An invalid draft is refused (nothing written) and the violation codes
+ * are printed with the `--force` hint; `--force` overrides spec
+ * violations but never the path-safety refusal.
+ */
+export function runSkillsSave(
+  dir: string,
+  file: string,
+  force: boolean,
+  out: (line: string) => void = (line) => console.log(line)
+): SkillsSaveResult {
+  let raw: string
+  try {
+    raw = fsSync.readFileSync(file, 'utf8')
+  } catch (err) {
+    out('skills save: cannot read ' + file + ' — ' + getErrorMessage(err))
+    return { dir, written: null, refused: true }
+  }
+  const plan = planSkillSave(raw, { force })
+  if (!plan.ok) {
+    if (plan.code === 'VIOLATIONS') {
+      for (const v of plan.violations ?? []) out(v.code + ' [' + v.field + ']: ' + v.reason)
+      out('skills save: refused — pass --force to override spec violations')
+    } else {
+      out('refuse: ' + (plan.reason ?? 'unsafe target path'))
+    }
+    return { dir, written: null, refused: true }
+  }
+  const target = path.join(dir, plan.relPath)
+  try {
+    fsSync.mkdirSync(path.dirname(target), { recursive: true })
+    fsSync.writeFileSync(target, raw, 'utf8')
+  } catch (err) {
+    out('refuse: write failed — ' + getErrorMessage(err))
+    return { dir, written: null, refused: true }
+  }
+  out('saved ' + plan.relPath)
+  return { dir, written: plan.relPath, refused: false }
+}
+
 /** The CLI entry the bin dispatches: `skills lint <dir>` / `skills migrate <dir> [--apply]`. */
 export function runSkillsCommand(
   args: readonly string[],
@@ -278,6 +334,21 @@ export function runSkillsCommand(
     runSkillsMigrate(path.resolve(dir), apply, out)
     return 0
   }
-  out('usage: skills lint <skills-dir> | skills migrate <skills-dir> [--apply]')
+  if (sub === 'save') {
+    const rest = args.slice(1)
+    const force = rest.includes('--force')
+    const positional = rest.filter((a) => a !== '--force')
+    const dir = positional[0]
+    const file = positional[1]
+    if (dir === undefined || file === undefined) {
+      out('usage: skills save <skills-dir> <skill.md> [--force]')
+      return 1
+    }
+    const result = runSkillsSave(path.resolve(dir), file, force, out)
+    return result.refused ? 1 : 0
+  }
+  out(
+    'usage: skills lint <skills-dir> | skills migrate <skills-dir> [--apply] | skills save <skills-dir> <skill.md> [--force]'
+  )
   return 1
 }
