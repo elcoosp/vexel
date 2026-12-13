@@ -111,6 +111,14 @@ msgstr "{0} MB"
 msgid "{0} MB of vectors"
 msgstr "{0} MB וקטורים"
 
+#. placeholder {0}: plan.includedCount
+#. placeholder {1}: plan.sections.length
+#. placeholder {2}: plan.totalTokens
+#. placeholder {3}: plan.budgetTokens
+#: src/features/project-instructions.ts:217
+msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+msgstr "{0} מתוך {1} קבצים נשמרו (~{2} אסימונים, תקציב {3})"
+
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
@@ -566,6 +574,10 @@ msgstr "צרפו קבצים וארזו תיקיות שלמות בעזרת @"
 msgid "Attach image"
 msgstr "צרף תמונה"
 
+#: src/features/project-instructions.ts:197
+msgid "Attach instructions to the composer"
+msgstr "צרף את ההוראות ל-composer"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "צרף עם השחרות"
@@ -593,6 +605,7 @@ msgstr "צרף את הרשומה הנבחרת"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
+#: src/features/project-instructions.ts:198
 msgid "Attach to composer"
 msgstr "צרף למחברת"
 
@@ -655,6 +668,15 @@ msgstr "אוטומטי"
 #: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "אוטומטי ({code})"
+
+#: src/features/skill-suggest.ts:171
+msgid "Auto rule"
+msgstr "כלל אוטומטי"
+
+#. placeholder {0}: auto.skillId
+#: src/features/skill-suggest.ts:433
+msgid "Auto rule attached {0}."
+msgstr "הכלל האוטומטי צירף את {0}."
 
 #: src/options.ts:81
 msgid "Auto-format repaired code"
@@ -1140,6 +1162,10 @@ msgstr "סגירת פאנל תקציב ההקשר"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "סגירת מנהל מודלי ה-embedding"
+
+#: src/features/project-instructions.ts:174
+msgid "Close project instructions"
+msgstr "סגירת הוראות הפרויקט"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -1719,9 +1745,18 @@ msgstr "תצוגה מקדימה של דיפ: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "מימד {0} · תכונות מילים ותווים מהודות"
 
+#: src/features/project-instructions.ts:218
+msgid "Disabled — untrusted instructions require explicit enable."
+msgstr "מושבת — הוראות לא מהימנות דורשות הפעלה מפורשת."
+
 #: src/features/budget-panel.ts:306
+#: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "סגירה"
+
+#: src/features/skill-suggest.ts:159
+msgid "Dismiss the suggestion"
+msgstr "התעלם מההצעה"
 
 #: src/features/error-viewer-panel.ts:350
 #: src/options.ts:856
@@ -2360,6 +2395,7 @@ msgstr "הזרקת שינויי המאגר ב-staged ו-unstaged"
 msgid "Input"
 msgstr "קלט"
 
+#: src/features/skill-suggest.ts:148
 #: src/features/snippet-panel.ts:404
 msgid "Insert"
 msgstr "הכנסה"
@@ -2376,6 +2412,10 @@ msgstr "הכנסה מורחבת"
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "הכנסת skill של פרומפט"
+
+#: src/features/skill-suggest.ts:149
+msgid "Insert suggested skill"
+msgstr "הוסף את המיומנות המוצעת"
 
 #: src/features/palette/view-rows.ts:116
 msgid "Install"
@@ -2394,6 +2434,14 @@ msgstr "ההתקנה נכשלה: {errMsg}"
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "מטמון תצוגה מקדימה מיידית"
+
+#: src/features/project-instructions.ts:203
+msgid "Instructions attached to the composer — nothing was sent."
+msgstr "ההוראות צורפו ל-composer — לא נשלח דבר."
+
+#: src/features/project-instructions.ts:181
+msgid "Instructions document"
+msgstr "מסמך ההוראות"
 
 #: src/options.ts:113
 msgid "Interactive tutorials"
@@ -2708,6 +2756,18 @@ msgstr "הזזת הבחירה למעלה"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "תשובה מרובת קבצים"
+
+#: src/features/skill-suggest.ts:153
+msgid "Mute"
+msgstr "השתק"
+
+#: src/features/skill-suggest.ts:154
+msgid "Mute this suggestion"
+msgstr "השתק את ההצעה הזו"
+
+#: src/features/skill-suggest.ts:379
+msgid "Muted — the suggestion will not come back."
+msgstr "הושתק — ההצעה לא תופיע שוב."
 
 #: src/features/skill-editor.ts:187
 msgid "Name"
@@ -3517,6 +3577,11 @@ msgstr "הפרופיל נמחק"
 msgid "Profiles & per-site settings"
 msgstr "פרופילים והגדרות פר-אתר"
 
+#: src/features/project-instructions.ts:165
+#: src/features/project-instructions.ts:170
+msgid "Project instructions"
+msgstr "הוראות הפרויקט"
+
 #: src/features/snippet-panel.ts:343
 msgid "prompt"
 msgstr "פרומפט"
@@ -4094,6 +4159,10 @@ msgstr "החזר נדחה: {0}"
 msgid "Rolled back — {0}"
 msgstr "וחזר לאחור — {0}"
 
+#: src/features/project-instructions.ts:225
+msgid "root"
+msgstr "שורש"
+
 #: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "התחלף — קורא את הקובץ החדש"
@@ -4242,6 +4311,11 @@ msgstr "נשמר מקומית: {relPath} ({localBytes} B)"
 #: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "שומר..."
+
+#. placeholder {0}: s.scope
+#: src/features/project-instructions.ts:225
+msgid "scope {0}"
+msgstr "היקף {0}"
 
 #: src/features/intake-drop.ts:363
 msgid "Screenshot"
@@ -4497,6 +4571,11 @@ msgstr "ה-Skill \"{name}\" הותקנה"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "ה-Skill \"{name}\" הותקנה — סקרו אותה כדי להפעיל"
 
+#. placeholder {0}: s.skillId
+#: src/features/skill-suggest.ts:366
+msgid "Skill {0} inserted into the composer."
+msgstr "המיומנות {0} הוספה ל-composer."
+
 #: src/features/skill-editor.ts:198
 msgid "Skill body"
 msgstr "גוף המיומנות"
@@ -4523,6 +4602,10 @@ msgstr "ה-skill נשמרה"
 #: src/features/skill-editor.ts:381
 msgid "Skill saved to {0}"
 msgstr "המיומנות נשמרה אל {0}"
+
+#: src/features/skill-suggest.ts:117
+msgid "Skill suggestion"
+msgstr "הצעת מיומנות"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4731,6 +4814,11 @@ msgstr "נעשה שימוש ב-{0} MB מתוך {1} MB אחסון"
 msgid "Stored sealed on this device only."
 msgstr "נשמר חתום רק במכשיר הזה."
 
+#. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
+#: src/features/skill-suggest.ts:168
+msgid "Suggested because {0}"
+msgstr "הוצע כי {0}"
+
 #: src/features/error-viewer-panel.ts:335
 msgid "Suggested fixes"
 msgstr "תיקונים מוצעים"
@@ -4738,6 +4826,10 @@ msgstr "תיקונים מוצעים"
 #: src/features/error-viewer-panel.ts:319
 msgid "Suggested fixes from the local FAQ"
 msgstr "תיקונים מוצעים מה-FAQ המקומית"
+
+#: src/features/skill-suggest.ts:169
+msgid "Suggested from the session context"
+msgstr "הוצע מהקשר הפעלה"
 
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
@@ -4943,6 +5035,10 @@ msgstr "חבילת repro גדולה מכדי לייצא."
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "החזר נכשל — התיקון שהוחל נשאר רשום."
 
+#: src/features/skill-suggest.ts:368
+msgid "The skill content could not be loaded."
+msgstr "לא ניתן היה לטעון את תוכן המיומנות."
+
 #: src/features/skill-editor.ts:374
 msgid "The skill has validation errors — save with override or fix them."
 msgstr "למיומנות שגיאות אימות — שמרו עם עקיפה או תקנו אותן."
@@ -4950,6 +5046,10 @@ msgstr "למיומנות שגיאות אימות — שמרו עם עקיפה א
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "מנוע הדיבור נכשל (רשת)."
+
+#: src/features/project-instructions.ts:264
+msgid "The workspace could not be read."
+msgstr "לא ניתן היה לקרוא את סביבת העבודה."
 
 #: src/options.ts:62
 msgid "Theme"
@@ -5039,6 +5139,14 @@ msgstr "מתאר האשכול"
 msgid "Thread saved to the library"
 msgstr "האשכול נשמר לספרייה"
 
+#: src/features/project-instructions.ts:187
+msgid "Thread: attached"
+msgstr "שיחה: מצורף"
+
+#: src/features/project-instructions.ts:187
+msgid "Thread: paused"
+msgstr "שיחה: מושהה"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "טיפ: ייצאו את האשכול כולו כ-Markdown מסרגל הכלים של האשכול"
@@ -5063,6 +5171,10 @@ msgstr "אל skill"
 #: src/features/reading-panel.ts:527
 msgid "TODO"
 msgstr "TODO"
+
+#: src/features/project-instructions.ts:188
+msgid "Toggle instructions for this thread"
+msgstr "הדלק/כבה את ההוראות עבור שיחה זו"
 
 #: src/features/cheat-sheet.ts:42
 msgid "Toggle multi-select on the selected rows"
