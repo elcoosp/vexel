@@ -194,8 +194,13 @@ function parseUnifiedOrGit(lines: readonly string[]): ParsedPatch {
     if (line.startsWith('diff --git ')) {
       flush()
       const m = line.slice('diff --git '.length).match(/^a\/(.+) b\/(.+)$/)
-      const oldGuess = m ? m[1] : ''
-      const newGuess = m ? m[2] : oldGuess
+      // M101 F-1: the `diff --git` guesses are REAL targets whenever the
+      // ---/+++ lines never replace them (git patches with hunk-only bodies
+      // keep the guesses). Run the same `checkPatchPath` the rename and
+      // ---/+++ header routes use — a hostile guess throws PatchDeniedError
+      // instead of ever returning a targetable path.
+      const oldGuess = m ? checkPatchPath(m[1]) : ''
+      const newGuess = m ? checkPatchPath(m[2]) : oldGuess
       const gitAcc: FileAccumulator = {
         op: 'update',
         oldPath: oldGuess,
