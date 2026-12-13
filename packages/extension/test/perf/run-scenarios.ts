@@ -48,6 +48,12 @@ interface PageMetrics {
   inpMaxMs: number
   heapMb: number
   domNodes: number
+  // M177 (milestones/M177.md): the boot ledger's vexel:* measures, read
+  // straight off the page timeline of the built extension.
+  vexelMeasures: Array<{ name: string; start: number; duration: number }>
+  bootMainThreadMs: number | null
+  paletteFirstOpenMs: number | null
+  vexelLongTaskCount: number
 }
 
 // ---------------------------------------------------------------------------
@@ -101,6 +107,7 @@ function buildPage(turns: number, opts: { codeEvery?: number; streaming?: boolea
 const PAGES: Record<string, string> = {
   '100-turns.html': buildPage(100, { codeEvery: 2 }),
   '200-turns.html': buildPage(200, { codeEvery: 3 }),
+  '500-turns.html': buildPage(500, { codeEvery: 4 }),
   'streaming.html': buildPage(3, { streaming: true, codeEvery: 2 }),
 }
 
@@ -138,9 +145,10 @@ const INSTALL_METRICS = (): void => {
       longTasks: Array<{ start: number; duration: number }>
       cls: number
       inpSamples: number[]
+      measures: Array<{ name: string; start: number; duration: number }>
     }
   }
-  w.__vexelMetrics = { longTasks: [], cls: 0, inpSamples: [] }
+  w.__vexelMetrics = { longTasks: [], cls: 0, inpSamples: [], measures: [] }
   const metrics = w.__vexelMetrics
   try {
     new PerformanceObserver((list) => {
@@ -150,6 +158,23 @@ const INSTALL_METRICS = (): void => {
     }).observe({ type: 'longtask', buffered: true })
   } catch (err) {
     console.warn('[perf] longtask observer unavailable: ' + String(err))
+  }
+  // M177: the boot ledger's measures (vexel-boot:main-thread,
+  // vexel-palette-first-open, per-phase spans) land here from the built
+  // extension's own performance.timeline.
+  try {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (!entry.name.startsWith('vexel-')) continue
+        metrics.measures.push({
+          name: entry.name,
+          start: entry.startTime,
+          duration: entry.duration,
+        })
+      }
+    }).observe({ type: 'measure', buffered: true })
+  } catch (err) {
+    console.warn('[perf] measure observer unavailable: ' + String(err))
   }
   try {
     new PerformanceObserver((list) => {
@@ -190,19 +215,36 @@ async function collectMetrics(page: Page): Promise<PageMetrics> {
         longTasks: Array<{ start: number; duration: number }>
         cls: number
         inpSamples: number[]
+        measures: Array<{ name: string; start: number; duration: number }>
       }
     }
-    const m = w.__vexelMetrics ?? { longTasks: [], cls: 0, inpSamples: [] }
+    const m = w.__vexelMetrics ?? { longTasks: [], cls: 0, inpSamples: [], measures: [] }
     const perf = performance as Performance & { memory?: { usedJSHeapSize: number } }
     return {
       longTasks: m.longTasks,
       cls: m.cls,
       inpSamples: m.inpSamples,
+      measures: m.measures,
       heapMb: perf.memory ? perf.memory.usedJSHeapSize / (1024 * 1024) : 0,
       domNodes: document.getElementsByTagName('*').length,
     }
   })
   const sortedInp = [...raw.inpSamples].sort((a, b) => a - b)
+  // M177: the boot ledger measures — the aggregate main-thread total (the
+  // LAST one wins: each critical phase close re-emits the running sum) and
+  // the first palette open.
+  const mainThread = [...raw.measures].filter((m) => m.name === 'vexel-boot:main-thread').pop()
+  const paletteOpen = raw.measures.find((m) => m.name === 'vexel-palette-first-open')
+  // "No long tasks (>50 ms) from Vexel at load" — attribution: a long task
+  // counts as Vexel's when it overlaps a vexel boot-phase span or the
+  // palette-open span; everything else is the host page's own work.
+  const vexelSpans = raw.measures.filter(
+    (m) => m.name.startsWith('vexel-boot:phase/') || m.name === 'vexel-palette-first-open'
+  )
+  const overlaps = (task: { start: number; duration: number }): boolean =>
+    vexelSpans.some(
+      (span) => task.start < span.start + span.duration && span.start < task.start + task.duration
+    )
   return {
     longTasks: raw.longTasks,
     longTaskCount: raw.longTasks.length,
@@ -213,6 +255,10 @@ async function collectMetrics(page: Page): Promise<PageMetrics> {
     inpMaxMs: sortedInp[sortedInp.length - 1] ?? 0,
     heapMb: raw.heapMb,
     domNodes: raw.domNodes,
+    vexelMeasures: raw.measures,
+    bootMainThreadMs: mainThread?.duration ?? null,
+    paletteFirstOpenMs: paletteOpen?.duration ?? null,
+    vexelLongTaskCount: raw.longTasks.filter(overlaps).length,
   }
 }
 
@@ -331,6 +377,24 @@ const scenarioBodies: Record<string, (page: Page, cdp: CDPSession | null) => Pro
   'load-100-turns': async () => {
     // Navigation + boot + settle are the measured load cost (harness wraps).
   },
+  // M178 (milestones/M178.md): "500 turns keep Vexel memory < 40 MB" —
+  // navigation + boot + settle over the 500-turn page; the heap budget is
+  // the MemoryGovernor line (MEMORY_BUDGET_BYTES).
+  'load-500-turns': async () => {
+    // Navigation + boot + settle are the measured load cost (harness wraps).
+  },
+  // M177 (milestones/M177.md): "Main-thread time at load ≤ 20 ms" /
+  // "Time to first palette open ≤ 50 ms" / "No long tasks (>50 ms) from
+  // Vexel at load" — navigation + settle covers the boot window (the
+  // vexel-boot:* measures land during it), then one real palette open so
+  // the first-open measure exists.
+  'boot-startup': async (page) => {
+    const prompt = page.locator('#aim-prompt')
+    await prompt.focus()
+    await prompt.type('/')
+    await page.waitForSelector('#vexel-inline-menu-host', { state: 'attached', timeout: 5000 })
+    await page.keyboard.press('Escape')
+  },
   'stream-5k-tokens': async (page) => {
     // 5k tokens with code, streamed in chunks; real clicks during the stream
     // so INP samples come from actual interactions under load.
@@ -396,6 +460,8 @@ const scenarioBodies: Record<string, (page: Page, cdp: CDPSession | null) => Pro
 
 const PAGE_FILES: Record<string, string> = {
   'load-100-turns': '100-turns.html',
+  'load-500-turns': '500-turns.html',
+  'boot-startup': '100-turns.html',
   'stream-5k-tokens': 'streaming.html',
   'scroll-60s': '200-turns.html',
   'palette-open-filter': '100-turns.html',
@@ -460,6 +526,24 @@ async function evaluateAndReport(): Promise<void> {
       ],
       ['heap-mb', r.metrics.heapMb, budget?.['heapMb'] as number | undefined],
       ['dom-nodes', r.metrics.domNodes, budget?.['domNodes'] as number | undefined],
+      // M177 (milestones/M177.md): the boot ledger metrics — enforced for
+      // the boot-startup scenario (null = the measures never landed, which
+      // is itself a failure: the ledger must run on every boot).
+      [
+        'boot-main-thread',
+        r.metrics.bootMainThreadMs ?? Number.POSITIVE_INFINITY,
+        budget?.['mainThreadMs'] as number | undefined,
+      ],
+      [
+        'palette-first-open',
+        r.metrics.paletteFirstOpenMs ?? Number.POSITIVE_INFINITY,
+        budget?.['paletteFirstOpenMs'] as number | undefined,
+      ],
+      [
+        'vexel-long-task-count',
+        r.metrics.vexelLongTaskCount,
+        budget?.['vexelLongTaskCount'] as number | undefined,
+      ],
     ]
     const throttled = r.profile === 'cpu4x' || r.profile === 'cpu6x' || r.profile === 'lowmem'
     for (const [metric, value, limit] of checks) {
