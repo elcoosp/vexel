@@ -120,6 +120,14 @@ export const STORAGE_KEYS = {
   // states + the resume cursor) — education bookkeeping, not user content,
   // so it rides a plain versioned envelope like the M188 record.
   tutorials: 'vexel:tutorials:v1',
+  // M93: the session-mode memory (threadKey → {modeId, placement,
+  // appliedTurns}) — vocabulary and counters, never prompt content, so it
+  // rides a plain versioned envelope like the M194 record.
+  sessionModes: 'vexel:session-modes:v1',
+  // M95: the workflow run map — ONE sealed envelope ({iv, ct}) like the
+  // M94 history: runs carry template sources AND captured answers (user
+  // content), so at rest the key holds ciphertext only.
+  workflowRuns: 'vexel:workflow-runs:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -162,6 +170,14 @@ export const NAMESPACE_BUDGETS = {
   // states + cursors — a few hundred bytes; the budget refuses pathological
   // stores; the record is education bookkeeping, never user content).
   tutorials: 16 * 1024,
+  // M93: the session-mode memory (threadKey → mode id + placement +
+  // counter — a few hundred bytes at any realistic thread count; the
+  // budget refuses pathological stores; ids only, never content).
+  sessionModes: 16 * 1024,
+  // M95: the sealed workflow-run envelope (≤ 16 threads × a 64 kB run cap
+  // at the wire limit; the budget refuses pathological stores instead of
+  // silently evicting an in-flight run).
+  workflowRuns: 512 * 1024,
   session: 128 * 1024,
 } as const
 
@@ -501,6 +517,67 @@ export const SESSION_STORE_DEF: StoreDef<Record<string, unknown>> = {
 }
 
 /**
+ * M93: the session-mode memory — per-thread `{modeId, placement,
+ * appliedTurns}` entries. Mode ids are the skills-v2 id vocabulary and the
+ * placement/counter are UI bookkeeping: never prompt content, so the
+ * structural validator keeps the envelope shape (the deep registry check
+ * rides the feature module's unit tests).
+ */
+export interface SessionModeEntryV1 {
+  modeId: string
+  placement: 'first-message' | 'every-message'
+  appliedTurns: number
+}
+
+export type SessionModesMemoryV1 = Record<string, SessionModeEntryV1>
+
+export function isSessionModesMemory(raw: unknown): raw is SessionModesMemoryV1 {
+  if (!isRecord(raw)) return false
+  for (const value of Object.values(raw)) {
+    if (!isRecord(value)) return false
+    if (typeof value['modeId'] !== 'string' || value['modeId'] === '') return false
+    if (value['placement'] !== 'first-message' && value['placement'] !== 'every-message') {
+      return false
+    }
+    if (typeof value['appliedTurns'] !== 'number' || value['appliedTurns'] < 0) return false
+  }
+  return true
+}
+
+export const SESSION_MODES_STORE_DEF: StoreDef<SessionModesMemoryV1> = {
+  key: STORAGE_KEYS.sessionModes,
+  version: 1,
+  validate: isSessionModesMemory,
+  migrations: {},
+  fallback: {},
+  maxBytes: NAMESPACE_BUDGETS.sessionModes,
+}
+
+/**
+ * M95: the workflow run map's at-rest envelope — ciphertext only, like the
+ * M94 history (runs carry captured answers = user content). The plaintext
+ * map ({threadKey → run JSON}) lives in memory and on the rpc wire.
+ */
+export interface WorkflowRunsEnvelopeV1 {
+  enc: { iv: string; ct: string }
+  updatedAt: number
+}
+
+export const WORKFLOW_RUNS_STORE_DEF: StoreDef<WorkflowRunsEnvelopeV1> = {
+  key: STORAGE_KEYS.workflowRuns,
+  version: 1,
+  validate: (raw): raw is WorkflowRunsEnvelopeV1 =>
+    isRecord(raw) &&
+    isRecord(raw['enc']) &&
+    typeof (raw['enc'] as Record<string, unknown>)['iv'] === 'string' &&
+    typeof (raw['enc'] as Record<string, unknown>)['ct'] === 'string' &&
+    typeof raw['updatedAt'] === 'number',
+  migrations: {},
+  fallback: { enc: { iv: '', ct: '' }, updatedAt: 0 },
+  maxBytes: NAMESPACE_BUDGETS.workflowRuns,
+}
+
+/**
  * M24: the palette's cached last skill index (stale-while-revalidate).
  * Metadata only — names, descriptions, lengths, quarantine state; never
  * skill content (fetched on demand over the signed bridge wire).
@@ -697,6 +774,14 @@ export interface VexelStores {
   tutorials: {
     progress: VersionedStore<TutorialProgressV1>
   }
+  /** `local` area — the M93 session-mode memory (ids + counters only). */
+  modes: {
+    threadModes: VersionedStore<SessionModesMemoryV1>
+  }
+  /** `local` area — the M95 workflow runs (ONE sealed envelope at rest). */
+  workflows: {
+    runs: VersionedStore<WorkflowRunsEnvelopeV1>
+  }
   /** `session` area — cleared when the browser session ends. */
   session: {
     session: VersionedStore<Record<string, unknown>>
@@ -782,6 +867,14 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     tutorials: {
       /** M194: the tutorial progress records (plain envelope: states only). */
       progress: defineStore(TUTORIAL_PROGRESS_STORE_DEF, { area: local, ...ports }),
+    },
+    modes: {
+      /** M93: the session-mode memory (mode ids + placement, no content). */
+      threadModes: defineStore(SESSION_MODES_STORE_DEF, { area: local, ...ports }),
+    },
+    workflows: {
+      /** M95: the workflow runs (sealed envelope; ciphertext at rest). */
+      runs: defineStore(WORKFLOW_RUNS_STORE_DEF, { area: local, ...ports }),
     },
     session: {
       session: defineStore(SESSION_STORE_DEF, { area: session, ...ports }),
