@@ -82,6 +82,14 @@ export interface ExportOptions {
   includeCode: boolean
   includeAttachments: boolean
   includeCitations: boolean
+  /**
+   * M93: the prompt transform the caller wires for the session-mode guard
+   * ("Guard against mode text leaking into exports unless chosen") — the
+   * dialog passes `stripModePreface` while the include switch is off. A
+   * prompt that transforms to whitespace exports as null (no phantom
+   * prompt line); prompts are otherwise never rewritten.
+   */
+  promptTransform?: (prompt: string) => string
   /** Optional M52 highlighter (HTML only; see HighlightCode). */
   highlightCode?: HighlightCode
 }
@@ -108,7 +116,9 @@ export function selectExportTurns(
  * Apply the include/exclude options to one turn's blocks and attachments.
  * Code and citation blocks drop out of every format; attachments drop
  * when the option is off (the JSON re-import must not carry what the user
- * excluded).
+ * excluded). The M93 promptTransform rides here so every format (and the
+ * streamed iterator below, which funnels through prepareTurns) strips the
+ * session-mode preface consistently.
  */
 export function filterExportBlocks(turn: ExportTurn, options: ExportOptions): ExportTurn {
   const blocks = turn.blocks.filter((block) => {
@@ -117,7 +127,12 @@ export function filterExportBlocks(turn: ExportTurn, options: ExportOptions): Ex
     return true
   })
   const attachments = options.includeAttachments ? turn.attachments : []
-  return { ...turn, blocks, attachments }
+  let prompt = turn.prompt
+  if (options.promptTransform && prompt !== null) {
+    const transformed = options.promptTransform(prompt)
+    prompt = transformed.trim() === '' ? null : transformed
+  }
+  return { ...turn, blocks, attachments, prompt }
 }
 
 function prepareTurns(turns: readonly ExportTurn[], options: ExportOptions): ExportTurn[] {
