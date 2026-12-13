@@ -86,7 +86,7 @@ export function createLiveContextHost(opts: LiveContextHostOptions = {}): LiveCo
     setMuted(threadKey, muted) {
       registry.current = muteThread(registry.current, threadKey, muted)
     },
-    onWatchBatch(wsId, paths, resolveHash) {
+    onWatchBatch(_wsId, paths, resolveHash) {
       const changes = paths.map((relPath) => {
         const hash = resolveHash(relPath)
         return hash === undefined
