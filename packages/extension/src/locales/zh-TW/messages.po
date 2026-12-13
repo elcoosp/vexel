@@ -111,6 +111,14 @@ msgstr "{0} MB"
 msgid "{0} MB of vectors"
 msgstr "{0} MB 向量"
 
+#. placeholder {0}: plan.includedCount
+#. placeholder {1}: plan.sections.length
+#. placeholder {2}: plan.totalTokens
+#. placeholder {3}: plan.budgetTokens
+#: src/features/project-instructions.ts:217
+msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+msgstr "保留 {1} 個檔案中的 {0} 個（約 {2} token，預算 {3}）"
+
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
@@ -599,6 +607,10 @@ msgstr "使用 @ 附加檔案並打包整個資料夾"
 msgid "Attach image"
 msgstr "附加圖片"
 
+#: src/features/project-instructions.ts:197
+msgid "Attach instructions to the composer"
+msgstr "將指令附加到輸入框"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "遮蔽後附加"
@@ -626,6 +638,7 @@ msgstr "附加所選項目"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
+#: src/features/project-instructions.ts:198
 msgid "Attach to composer"
 msgstr "附加到輸入框"
 
@@ -691,6 +704,15 @@ msgstr "自動"
 #: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "自動 ({code})"
+
+#: src/features/skill-suggest.ts:171
+msgid "Auto rule"
+msgstr "自動規則"
+
+#. placeholder {0}: auto.skillId
+#: src/features/skill-suggest.ts:433
+msgid "Auto rule attached {0}."
+msgstr "自動規則已附加 {0}。"
 
 #: src/options.ts:81
 msgid "Auto-format repaired code"
@@ -1176,6 +1198,10 @@ msgstr "關閉上下文預算面板"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "關閉嵌入模型管理器"
+
+#: src/features/project-instructions.ts:174
+msgid "Close project instructions"
+msgstr "關閉專案指令"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -1767,9 +1793,18 @@ msgstr "差異預覽：{0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "維度 {0} · 雜湊詞與字元特徵"
 
+#: src/features/project-instructions.ts:218
+msgid "Disabled — untrusted instructions require explicit enable."
+msgstr "已停用——不受信任的指令需要明確啟用。"
+
 #: src/features/budget-panel.ts:306
+#: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "忽略"
+
+#: src/features/skill-suggest.ts:159
+msgid "Dismiss the suggestion"
+msgstr "關閉建議"
 
 #: src/features/error-viewer-panel.ts:350
 #: src/options.ts:856
@@ -2429,6 +2464,7 @@ msgstr "注入暫存區與未暫存的儲存庫變更"
 msgid "Input"
 msgstr "輸入"
 
+#: src/features/skill-suggest.ts:148
 #: src/features/snippet-panel.ts:404
 msgid "Insert"
 msgstr "插入"
@@ -2445,6 +2481,10 @@ msgstr "插入展開版"
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "插入提示詞技能"
+
+#: src/features/skill-suggest.ts:149
+msgid "Insert suggested skill"
+msgstr "插入建議的技能"
 
 #: src/features/palette/view-rows.ts:116
 msgid "Install"
@@ -2469,6 +2509,14 @@ msgstr "安裝失敗：{errMsg}"
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "即時預覽快取"
+
+#: src/features/project-instructions.ts:203
+msgid "Instructions attached to the composer — nothing was sent."
+msgstr "已將指令附加到輸入框——未發送任何內容。"
+
+#: src/features/project-instructions.ts:181
+msgid "Instructions document"
+msgstr "指令文件"
 
 #: src/options.ts:113
 msgid "Interactive tutorials"
@@ -2786,6 +2834,18 @@ msgstr "上移選取"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "多檔案回答"
+
+#: src/features/skill-suggest.ts:153
+msgid "Mute"
+msgstr "不再建議"
+
+#: src/features/skill-suggest.ts:154
+msgid "Mute this suggestion"
+msgstr "不再建議此項"
+
+#: src/features/skill-suggest.ts:379
+msgid "Muted — the suggestion will not come back."
+msgstr "已不再建議——此項建議不會再次出現。"
 
 #: src/features/skill-editor.ts:187
 msgid "Name"
@@ -3604,6 +3664,11 @@ msgstr "設定檔已刪除"
 msgid "Profiles & per-site settings"
 msgstr "設定檔與按網站設定"
 
+#: src/features/project-instructions.ts:165
+#: src/features/project-instructions.ts:170
+msgid "Project instructions"
+msgstr "專案指令"
+
 #: src/features/snippet-panel.ts:343
 msgid "prompt"
 msgstr "提示"
@@ -4190,6 +4255,10 @@ msgstr "原被拒絕：{0}"
 msgid "Rolled back — {0}"
 msgstr "復原 — {0}"
 
+#: src/features/project-instructions.ts:225
+msgid "root"
+msgstr "根目錄"
+
 #: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "已輪替 — 正在讀取新檔案"
@@ -4344,6 +4413,11 @@ msgstr "已儲存到本機：{relPath}（{localBytes} B）"
 #: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "正在儲存..."
+
+#. placeholder {0}: s.scope
+#: src/features/project-instructions.ts:225
+msgid "scope {0}"
+msgstr "範圍 {0}"
 
 #: src/features/intake-drop.ts:363
 msgid "Screenshot"
@@ -4608,6 +4682,11 @@ msgstr "Skill \"{name}\" installed"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
+#. placeholder {0}: s.skillId
+#: src/features/skill-suggest.ts:366
+msgid "Skill {0} inserted into the composer."
+msgstr "已將技能 {0} 插入輸入框。"
+
 #: src/features/skill-editor.ts:198
 msgid "Skill body"
 msgstr "技能內文"
@@ -4634,6 +4713,10 @@ msgstr "技能已儲存"
 #: src/features/skill-editor.ts:381
 msgid "Skill saved to {0}"
 msgstr "技能已儲存到 {0}"
+
+#: src/features/skill-suggest.ts:117
+msgid "Skill suggestion"
+msgstr "技能建議"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4842,6 +4925,11 @@ msgstr "已使用 {0} MB / 共 {1} MB"
 msgid "Stored sealed on this device only."
 msgstr "僅在本機加密儲存。"
 
+#. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
+#: src/features/skill-suggest.ts:168
+msgid "Suggested because {0}"
+msgstr "建議原因：{0}"
+
 #: src/features/error-viewer-panel.ts:335
 msgid "Suggested fixes"
 msgstr "建議的修正"
@@ -4849,6 +4937,10 @@ msgstr "建議的修正"
 #: src/features/error-viewer-panel.ts:319
 msgid "Suggested fixes from the local FAQ"
 msgstr "來自本地 FAQ 的建議修正"
+
+#: src/features/skill-suggest.ts:169
+msgid "Suggested from the session context"
+msgstr "根據會話上下文建議"
 
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
@@ -5054,6 +5146,10 @@ msgstr "重現包過大，無法匯出。"
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "原失敗 — 已套用的修補保留在記錄中。"
 
+#: src/features/skill-suggest.ts:368
+msgid "The skill content could not be loaded."
+msgstr "無法載入技能內容。"
+
 #: src/features/skill-editor.ts:374
 msgid "The skill has validation errors — save with override or fix them."
 msgstr "技能存在驗證錯誤 — 請強制儲存或修復它們。"
@@ -5061,6 +5157,10 @@ msgstr "技能存在驗證錯誤 — 請強制儲存或修復它們。"
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "語音引擎失敗（網路）。"
+
+#: src/features/project-instructions.ts:264
+msgid "The workspace could not be read."
+msgstr "無法讀取工作區。"
 
 #: src/options.ts:62
 msgid "Theme"
@@ -5150,6 +5250,14 @@ msgstr "對話大綱"
 msgid "Thread saved to the library"
 msgstr "會話已儲存到庫"
 
+#: src/features/project-instructions.ts:187
+msgid "Thread: attached"
+msgstr "會話：已附加"
+
+#: src/features/project-instructions.ts:187
+msgid "Thread: paused"
+msgstr "會話：已暫停"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "提示：在會話工具列將整個會話匯出為 Markdown"
@@ -5174,6 +5282,10 @@ msgstr "轉為技能"
 #: src/features/reading-panel.ts:527
 msgid "TODO"
 msgstr "TODO"
+
+#: src/features/project-instructions.ts:188
+msgid "Toggle instructions for this thread"
+msgstr "切換此會話的指令附加"
 
 #: src/features/cheat-sheet.ts:42
 msgid "Toggle multi-select on the selected rows"
