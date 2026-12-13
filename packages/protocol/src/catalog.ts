@@ -1678,6 +1678,50 @@ export const CATALOG = {
     timeoutMs: 8000,
     idempotent: true,
   },
+  'workflow.run.get': {
+    // M95: the workflow run store — "State persistence per thread and
+    // resume." The background is the wire gate (the M94 pattern): it
+    // unseals the run map through the vault, hands back ONE run's JSON
+    // (plaintext lives only in memory and on the rpc wire) or null when
+    // the thread has no stored run. A vault failure is BRIDGE_DOWN — no
+    // plaintext fallback, ever.
+    type: 'WORKFLOW_RUN_GET',
+    request: s.object({
+      threadKey: s.string().max(512),
+    }),
+    response: s.object({
+      run: s.union(s.string(), s.literal(null)),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'workflow.run.save': {
+    // M95: the store half of resume — the background seals the run JSON
+    // (templates + captured answers = user content) through the vault
+    // before it touches chrome.storage; the key holds ciphertext only.
+    type: 'WORKFLOW_RUN_SAVE',
+    request: s.object({
+      threadKey: s.string().max(512),
+      run: s.string().max(64 * 1024),
+    }),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
+  'workflow.run.clear': {
+    // M95: the End-workflow action — the stored run for one thread is
+    // dropped (the envelope re-seals without it).
+    type: 'WORKFLOW_RUN_CLEAR',
+    request: s.object({
+      threadKey: s.string().max(512),
+    }),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 4 * 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
   'rewrite.feedback': {
     // M113: "Learn from accept/reject locally to tune style." The content
     // script reports the user's explicit verdict per suggested finding
