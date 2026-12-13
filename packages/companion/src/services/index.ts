@@ -89,7 +89,7 @@ import {
   planRotationReminder,
   planSecretRemoval,
   type PatchPipelineRunResult,
-  type PatchPipelineStepReport,
+  type PipelineStepReport,
   type PipelineAppliedWrite,
   type PipelineRevertOp,
   type TailFilter,
@@ -860,7 +860,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         // without it the checkpoint is skipped, never guessed.
         if (p.checkpoints !== null && str(params['ws']) !== '') {
           const ws = selectWorkspace(p.workspaces, str(params['ws']))
-          if (ws !== undefined) {
+          if (ws !== null) {
             await autoCheckpoint(p, ws, 'pre-apply ' + planId)
           }
         }
@@ -1086,7 +1086,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
           name: plan.name,
           ws: ws.id,
           status: result.status,
-          exitCode: result.exitCode,
+          exitCode: result.exitCode ?? undefined,
           ...(result.signal !== null ? { signal: result.signal } : {}),
           stdout: out.content ?? result.stdout,
           stderr: errOut.action === 'blocked' ? '' : (errOut.content ?? result.stderr),
@@ -1515,10 +1515,10 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         // exact-byte revert rides the journal, not this snapshot).
         await autoCheckpoint(p, ws, 'pre-pipeline ' + pipeline.name)
 
-        const steps: PatchPipelineStepReport[] = []
+        const steps: PipelineStepReport[] = []
         const applied: PipelineAppliedWrite[] = []
         const reverted: PipelineRevertOp[] = []
-        const emitStep = (step: PatchPipelineStepReport): void => {
+        const emitStep = (step: PipelineStepReport): void => {
           p.events?.emit('patch.pipeline.step', {
             id: key,
             ws: ws.id,
@@ -1586,7 +1586,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
             applyReason !== ''
               ? applyReason.slice(0, 400)
               : String(applied.length) + ' file(s) applied'
-          const step: PatchPipelineStepReport = {
+          const step: PipelineStepReport = {
             kind: 'apply',
             name: 'apply',
             status: applyReason !== '' ? (cancelled ? 'cancelled' : 'failed') : 'ok',
@@ -1608,7 +1608,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         // -- step: format (only when apply landed) ---------------------------
         if (failure === null && !cancelled && pipeline.steps.some((s) => s.kind === 'format')) {
           const started = performance.now()
-          let formatStatus: PatchPipelineStepReport['status'] = 'ok'
+          let formatStatus: PipelineStepReport['status'] = 'ok'
           let formatDetail = ''
           for (const write of applied) {
             if (p.signal.aborted) {
@@ -1704,7 +1704,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
               formatDetail = 'formatted by ' + formatted.engine
             }
           }
-          const step: PatchPipelineStepReport = {
+          const step: PipelineStepReport = {
             kind: 'format',
             name: 'format',
             status: formatStatus,
@@ -1721,7 +1721,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
             if (stepDef.kind !== 'verify' || stepDef.command === undefined) continue
             if (p.signal.aborted) {
               cancelled = true
-              const step: PatchPipelineStepReport = {
+              const step: PipelineStepReport = {
                 kind: 'verify',
                 name: "verify '" + stepDef.command + "'",
                 status: 'cancelled',
@@ -1740,7 +1740,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
               trusted: true,
             })
             if (!runDecision.ok) {
-              const step: PatchPipelineStepReport = {
+              const step: PipelineStepReport = {
                 kind: 'verify',
                 name: "verify '" + stepDef.command + "'",
                 status: 'failed',
@@ -1773,7 +1773,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
               relPath: 'commands/' + runDecision.plan.name,
             })
             const passed = result.status === 'ok' && result.exitCode === 0
-            const step: PatchPipelineStepReport = {
+            const step: PipelineStepReport = {
               kind: 'verify',
               name: "verify '" + runDecision.plan.name + "'",
               status: passed ? 'ok' : 'failed',
@@ -1795,7 +1795,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
                   String(result.exitCode) +
                   (result.signal !== null ? ' (' + result.signal + ')' : ''),
                 command: runDecision.plan.name,
-                exitCode: result.exitCode,
+                exitCode: result.exitCode ?? undefined,
                 stderr: errOut.action === 'blocked' ? '' : (errOut.content ?? result.stderr),
                 stdout: out.action === 'blocked' ? '' : (out.content ?? result.stdout),
               })
@@ -1978,16 +1978,17 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
           throw new BridgeError('E_INVALID', 400, plan.reason ?? 'nothing to stage')
         }
         // `git apply --cached` needs the patch on disk; the temp file dies
-        // with the request (0600, removed in a finally).
-        const patchFile = path.join(
-          os.tmpdir(),
-          'vexel-review-stage-' + randomBytes(6).toString('hex') + '.patch'
-        )
+        // with the request (removed in a finally). M101 privilege review:
+        // mkdtempSync keeps the directory O_EXCL-private (0700) instead of
+        // writing into a predictable shared-/tmp name a concurrent local
+        // process could pre-symlink — the same discipline formatter.ts uses.
+        const stageDir = fsSync.mkdtempSync(path.join(os.tmpdir(), 'vexel-review-stage-'))
+        const patchFile = path.join(stageDir, 'stage.patch')
         fsSync.writeFileSync(patchFile, plan.patchText, { mode: 0o600 })
         try {
           await runGit(['apply', '--cached', '--whitespace=nowarn', patchFile], ws.path, 30_000)
         } finally {
-          fsSync.rmSync(patchFile, { force: true })
+          fsSync.rmSync(stageDir, { recursive: true, force: true })
         }
         return { ok: true, ws: ws.id, staged: plan.files }
       },
@@ -2216,7 +2217,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
 
     'capability.list': {
       cap: 'policy',
-      handle: async () => {
+      handle: async (p) => {
         const policy = requirePolicy(p)
         return {
           ok: true,
@@ -2386,7 +2387,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
       cap: 'policy',
       handle: async (p) => {
         if (!p.audit) throw new BridgeError('E_INVALID', 400, 'audit store not mounted')
-        return { ok: true, ...(await p.audit.verifyChain()) }
+        return await p.audit.verifyChain()
       },
     },
 
@@ -2757,7 +2758,10 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         }
         const ref = parsed.ref.service + '/' + parsed.ref.account
         await p.keychain.put('secret://' + ref, value)
-        const rotation = planRotationReminder({ lastRotatedAt: new Date().toISOString() })
+        const rotation = planRotationReminder({
+          lastRotatedAt: new Date().toISOString(),
+          now: new Date().toISOString(),
+        })
         return { ok: true, ref: 'secret://' + ref, rotation: rotation.action }
       },
     },
