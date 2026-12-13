@@ -103,6 +103,11 @@ export const AUDITED_METHODS = [
   'secret.delete',
   'secret.list',
   'secret.test',
+  // M97: the MCP power flows — connecting a server (process spawn with
+  // keychain-resolved env) and every tools/call are audited with the
+  // server (or server/tool) target.
+  'mcp.connect',
+  'mcp.call',
 ] as const
 
 const ACTORS: ReadonlySet<string> = new Set(['extension', 'companion', 'cli'])
@@ -397,6 +402,17 @@ export function auditTargetForMethod(
     const accepted = Array.isArray(params.accepted) ? (params.accepted as unknown[]) : []
     const first = accepted[0] as { path?: unknown } | undefined
     return first !== undefined && typeof first.path === 'string' ? first.path : null
+  }
+  // M97: the MCP targets name the server (connect) or the server/tool
+  // pair (call) — the call ARGUMENTS never ride the target (they may
+  // carry arbitrary user content the audit timeline must not duplicate).
+  if (method === 'mcp.connect') {
+    return str(params.name) ? 'mcp:' + str(params.name) : null
+  }
+  if (method === 'mcp.call') {
+    const server = str(params.server)
+    const tool = str(params.tool)
+    return server !== '' ? 'mcp:' + server + (tool !== '' ? '/' + tool : '') : null
   }
   return null
 }
