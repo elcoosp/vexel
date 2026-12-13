@@ -181,6 +181,8 @@ const ENDPOINTS = {
   'skills.search': { v1: '/v1/skills/search', legacy: '/skills/search' },
   'skills.install': { v1: '/v1/skills/install', legacy: '/skills/install' },
   'skills.remove': { v1: '/v1/skills/remove', legacy: '/skills/remove' },
+  // M89: the editor save — new capability, v2-only (legacy stays frozen).
+  'skills.save': { v1: '/v1/skills/save', legacy: null },
   // M23: the skills trust wire — review verdict, diff-first update flow.
   'skills.review': { v1: '/v1/skills/review', legacy: null },
   'skills.updateCheck': { v1: '/v1/skills/update-check', legacy: null },
@@ -307,6 +309,8 @@ const CAPABILITIES = [
   'skills.search',
   'skills.install',
   'skills.remove',
+  // M89: the skill editor save (planSkillSave gated, v2-only).
+  'skills.save',
   // M23: the skills trust wire (quarantine review + diff-first updates).
   'skills.review',
   'skills.updateCheck',
@@ -381,6 +385,9 @@ const handlers: RpcHandlerMap = {
     postBridgeData('skills.updateCheck', { id, dir }, 65000),
   'skills.update': ({ id, dir }: CatalogRequest<'skills.update'>) =>
     postBridgeData('skills.update', { id, dir }, 65000),
+  // M89: the editor save rides the planSkillSave gate on the /v1 wire.
+  'skills.save': ({ raw, force }: CatalogRequest<'skills.save'>) =>
+    postBridgeData('skills.save', { raw, force }, 40000),
   'fs.browse': ({ dir, query }: CatalogRequest<'fs.browse'>) =>
     fetchBridgeData(
       'fs.browse',
