@@ -114,6 +114,9 @@ describe('protocol/catalog — message catalogue v1', () => {
         // M72: code search from the composer (bridge route + companion wire).
         'repair.verify',
         'search.code',
+        'workflow.run.clear',
+        'workflow.run.get',
+        'workflow.run.save',
         'rewrite.feedback',
         'rewrite.suggest',
         'secrets.allow',

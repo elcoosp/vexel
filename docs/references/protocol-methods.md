@@ -62,6 +62,9 @@ docs-match-code test fails when this file drifts from the registry.
 | `embeddings.reembed` | method | `"EMBEDDINGS_REEMBED" · ≤ 16384 B · 120000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `embeddings.clear` | method | `"EMBEDDINGS_CLEAR" · ≤ 1024 B · 8000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `rewrite.suggest` | method | `"REWRITE_SUGGEST" · ≤ 1048576 B · 8000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `workflow.run.get` | method | `"WORKFLOW_RUN_GET" · ≤ 16384 B · 8000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `workflow.run.save` | method | `"WORKFLOW_RUN_SAVE" · ≤ 65536 B · 8000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `workflow.run.clear` | method | `"WORKFLOW_RUN_CLEAR" · ≤ 4096 B · 8000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `rewrite.feedback` | method | `"REWRITE_FEEDBACK" · ≤ 4096 B · 8000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.pick` | method | `"FS_HOST_PICK" · ≤ 1024 B · 120000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.status` | method | `"FS_HOST_STATUS" · ≤ 1024 B · 8000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
