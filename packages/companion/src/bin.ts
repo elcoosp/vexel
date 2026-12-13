@@ -12,6 +12,7 @@
  *   vexel-companion uninstall         # remove every registration and verify
  *   vexel-companion skills lint <dir>       # validate every skill dir (M88)
  *   vexel-companion skills migrate <dir> [--apply]  # legacy layouts (M88)
+ *   vexel-companion skills save <dir> <skill.md> [--force]  # editor save (M89)
  *
  * Workspaces register exactly as on the HTTP bridge (M16): the
  * `~/.config/vexel/workspaces.json` registry. `--root <dir>` provides the
