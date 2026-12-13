@@ -125,6 +125,8 @@ import { detectSandboxTools } from '@vexel/bridge/src/sandbox/detect.ts'
 import { runGit, runGitWithHooks } from '@vexel/bridge/src/git-runner.ts'
 // M86: the OS keychain backends (core/secret-refs.ts is the pure half).
 import type { KeychainBackend } from '../keychain.ts'
+// M97: the MCP connection manager (the mcp.* wire surface).
+import type { McpManager } from '../mcp.ts'
 // M69: the updater mount — the daemon wires createCompanionUpdater; the
 // services render its check/apply/status over the wire.
 import type { CompanionUpdater } from '../update.ts'
@@ -248,6 +250,12 @@ export interface ServiceHostDeps {
    * that has not configured a backend.
    */
   keychain?: KeychainBackend
+  /**
+   * M97: mount the MCP connection manager (the mcp.* wire methods).
+   * Absent, the surface answers "mcp manager not mounted" — the honest
+   * state of a host without an mcp.json.
+   */
+  mcp?: McpManager
 }
 
 export interface ServiceCallContext {
@@ -309,6 +317,8 @@ interface HostParams {
    * mounts one). Without it secret.* answer "keychain not mounted".
    */
   keychain: KeychainBackend | null
+  /** M97: the MCP connection manager (optional; armed when mounted). */
+  mcp: McpManager | null
 }
 
 /**
@@ -2524,6 +2534,75 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
     // authority on the wire); check/apply ride `exec` and apply demands
     // the explicit confirm flag (human in the loop, principle 2).
 
+    // -- M97 MCP client -----------------------------------------------------
+    //
+    // The MCP surface rides the `mcp` capability (negotiated since M65,
+    // served since M97). Reads (status/tools) are capability-shaped only;
+    // the power flows ride the M74 grant gate — "Per-call permission
+    // prompts according to M74": connecting a server SPAWNS its process
+    // (grant target mcp:<server>, high risk) and every tools/call hands
+    // the request to that process (grant target mcp:<server>/<tool>, the
+    // arguments never ride the target). connect/call are audited (M75).
+
+    'mcp.status': {
+      cap: 'mcp',
+      handle: async (p) => {
+        if (!p.mcp) throw new BridgeError('E_INVALID', 400, 'mcp manager not mounted')
+        return { ok: true, servers: p.mcp.status() }
+      },
+    },
+
+    'mcp.connect': {
+      cap: 'mcp',
+      handle: async (p) => {
+        if (!p.mcp) throw new BridgeError('E_INVALID', 400, 'mcp manager not mounted')
+        const params = body(p)
+        requireGrant(p, 'mcp.connect', params)
+        const connected = await p.mcp.connect(str(params['name']))
+        return connected.ok ? { ok: true } : { ok: false, reason: connected.reason }
+      },
+    },
+
+    'mcp.disconnect': {
+      cap: 'mcp',
+      handle: async (p) => {
+        if (!p.mcp) throw new BridgeError('E_INVALID', 400, 'mcp manager not mounted')
+        const params = body(p)
+        const disconnected = await p.mcp.disconnect(str(params['name']))
+        return disconnected.ok ? { ok: true } : { ok: false, reason: disconnected.reason }
+      },
+    },
+
+    'mcp.tools': {
+      cap: 'mcp',
+      handle: async (p) => {
+        if (!p.mcp) throw new BridgeError('E_INVALID', 400, 'mcp manager not mounted')
+        const params = body(p)
+        const tools = await p.mcp.tools(str(params['name']))
+        return tools.ok
+          ? { ok: true, tools: tools.value.tools }
+          : { ok: false, reason: tools.reason }
+      },
+    },
+
+    'mcp.call': {
+      cap: 'mcp',
+      handle: async (p) => {
+        if (!p.mcp) throw new BridgeError('E_INVALID', 400, 'mcp manager not mounted')
+        const params = body(p)
+        requireGrant(p, 'mcp.call', params)
+        const rawArgs = params['arguments']
+        const args =
+          typeof rawArgs === 'object' && rawArgs !== null && !Array.isArray(rawArgs)
+            ? (rawArgs as Record<string, unknown>)
+            : {}
+        const called = await p.mcp.call(str(params['server']), str(params['tool']), args)
+        return called.ok
+          ? { ok: true, text: called.value.text, isError: called.value.isError }
+          : { ok: false, reason: called.reason }
+      },
+    },
+
     'update.status': {
       cap: null,
       handle: async (p) => {
@@ -2764,6 +2843,7 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     pipelineLedger,
     updater: deps.updater ?? null,
     keychain: deps.keychain ?? null,
+    mcp: deps.mcp ?? null,
   })
 
   const services: Record<string, CompanionService> = {}
