@@ -438,4 +438,20 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) =>
       lazyChunk(ctx, import('./prompt-template.ts'), (m) => m.initPromptTemplateInsertion(ctx)),
   },
+  {
+    // M89: the skill authoring surface — the editor dialog (schema-aware
+    // frontmatter form, Markdown body, variables palette, live preview
+    // with sample inputs and the M42 token meter) rides the SAME core
+    // chain the companion `skills save` command uses: lint through
+    // parseSkillV2, preview through the M87 engine ("preview equals
+    // inserted"), save through planSkillSave ("Invalid skills cannot be
+    // saved without override."). Test-run dispatches the M87
+    // `vexel-template-insert` seam — there is no send seam here. The M6
+    // kill switch is `features.skillEditor`, default on; the composer
+    // must exist for the test-run to land, so AI-Mode only.
+    when: aiModeOnly,
+    id: 'skill-editor',
+    killSwitchPath: 'features.skillEditor',
+    init: (ctx) => lazyChunk(ctx, import('./skill-editor.ts'), (m) => m.initSkillEditor(ctx)),
+  },
 ]
