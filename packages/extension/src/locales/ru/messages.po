@@ -230,7 +230,7 @@ msgstr "{name}: неизвестный тип файла — прикрепит�
 msgid "{pct}% match"
 msgstr "{pct}% совпадение"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "{problems} issues found — every one has a fix"
 msgstr "Найдено {problems} проблем — у каждой есть решение"
 
@@ -302,9 +302,12 @@ msgstr "Значение, похожее на учетные данные, по�
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
+#: src/features/prompt-rewrite-panel.ts:219
+#: src/features/review-changes-surface.ts:175
 msgid "Accept"
 msgstr "Принять"
 
+#: src/features/review-changes-surface.ts:175
 msgid "Accepted"
 msgstr "Принято"
 
@@ -363,11 +366,11 @@ msgstr "Модели ИИ"
 msgid "All"
 msgstr "Все"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "All checks passed"
 msgstr "Все проверки пройдены"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "All features healthy"
 msgstr "Все функции работают в норме"
 
@@ -677,7 +680,7 @@ msgstr "Сгенерированы авто-метки"
 msgid "available"
 msgstr "доступен"
 
-#: src/features/palette/view-rows.ts:229
+#: src/features/palette/view-rows.ts:232
 msgid "Available on skills.sh"
 msgstr "Доступно на skills.sh"
 
@@ -727,11 +730,11 @@ msgstr "Мост"
 msgid "Bridge journal purged"
 msgstr "Журнал моста очищен"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 msgid "Bridge not paired"
 msgstr "Мест не связан"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge not reachable"
 msgstr "Мост недоступен"
 
@@ -739,11 +742,11 @@ msgstr "Мост недоступен"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Мост необязателен — свяжите его позже из всплывающего окна"
 
-#: src/doctor/surface.ts:138
+#: src/doctor/surface.ts:141
 msgid "Bridge outdated"
 msgstr "Муст устарел"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -761,7 +764,7 @@ msgstr "Связывание моста"
 msgid "Bridge pairing expired — pair again"
 msgstr "Срок действия связывания моста истёк — свяжите снова"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge running"
 msgstr "Мост запущен"
 
@@ -777,15 +780,15 @@ msgstr "Мост недоступен — запустите его и попр�
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Версия моста: {bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:222
+#: src/features/palette/view-rows.ts:225
 msgid "Browse"
 msgstr "Обзор"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser supported"
 msgstr "Браузер поддерживается"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser unsupported"
 msgstr "Браузер не поддерживается"
 
@@ -980,7 +983,7 @@ msgstr "Очищенный тред скопирован в буфер обме�
 #~ msgstr "Наведите порядок в коде с /refactor-clean"
 
 #: src/features/log-tail-surface.ts:163
-#: src/features/palette/view-rows.ts:235
+#: src/features/palette/view-rows.ts:238
 msgid "Clear"
 msgstr "Очистить"
 
@@ -1034,7 +1037,7 @@ msgstr "Очищено ✓"
 msgid "Click again to clear everything"
 msgstr "Нажмите ещё раз, чтобы очистить всё"
 
-#: src/features/palette/view-rows.ts:82
+#: src/features/palette/view-rows.ts:85
 msgid "Click again to delete permanently"
 msgstr "Нажмите ещё раз, чтобы удалить навсегда"
 
@@ -1158,6 +1161,10 @@ msgstr "Закрыть панель чтения"
 msgid "Close rewrite assist"
 msgstr "Закрыть помощь с перезаписью"
 
+#: src/features/skill-editor.ts:158
+msgid "Close skill editor"
+msgstr "Закрыть редактор навыков"
+
 #: src/features/snippet-panel.ts:194
 msgid "Close snippet panel"
 msgstr "Закрыть панель фрагментов"
@@ -1270,14 +1277,23 @@ msgstr "Палитра команд"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Команды только для отображения — Vexel никогда не выполняет их."
 
+#: src/features/review-changes-surface.ts:139
 msgid "Commit message copied"
 msgstr "Сообщение коммита скопировано"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:157
 msgid "Companion not registered"
 msgstr "Companion не зарегистрирован"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:159
+msgid "Companion protocol current"
+msgstr "Протокол companion актуален"
+
+#: src/doctor/surface.ts:159
+msgid "Companion protocol mismatch"
+msgstr "Несоответствие протокола companion"
+
+#: src/doctor/surface.ts:157
 msgid "Companion registered"
 msgstr "Companion зарегистрирован"
 
@@ -1318,7 +1334,7 @@ msgstr "Подтвердить восстановление"
 msgid "Confirm the sensitive-page warning first."
 msgstr "Сначала подтвердите предупреждение о конфиденциальной странице."
 
-#: src/features/palette/view-rows.ts:89
+#: src/features/palette/view-rows.ts:92
 msgid "Confirm?"
 msgstr "Подтвердить?"
 
@@ -1337,7 +1353,7 @@ msgstr "Подключить папку проекта"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:226
+#: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:387
 msgid "Connected folder: {0}"
@@ -1408,8 +1424,9 @@ msgstr "Разговор экспортирован ({kb} КБ)"
 msgid "Copied"
 msgstr "Скопировано"
 
-#: src/doctor/surface.ts:200
-#: src/doctor/surface.ts:243
+#: src/doctor/surface.ts:205
+#: src/doctor/surface.ts:248
+#: src/doctor/surface.ts:258
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Скопировано — выполните в терминале и повторно запустите проверки"
 
@@ -1487,6 +1504,7 @@ msgstr "Скопировать чистый Markdown-поток в буфер о
 msgid "Copy code"
 msgstr "Копировать код"
 
+#: src/features/review-changes-surface.ts:135
 msgid "Copy commit message"
 msgstr "Копировать сообщение коммита"
 
@@ -1511,13 +1529,17 @@ msgstr "Копировать дайджест как Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:201
+#: src/doctor/surface.ts:206
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:244
+#: src/doctor/surface.ts:249
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+
+#: src/doctor/surface.ts:259
+msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
+msgstr "Не удалось скопировать — команда: {COMPANION_UPDATE_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1611,6 +1633,11 @@ msgstr "Отклонено"
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "По убыванию"
+
+#: src/features/skill-editor.ts:167
+#: src/features/skill-editor.ts:189
+msgid "Description"
+msgstr "Описание"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -1796,7 +1823,7 @@ msgstr "Менеджер моделей эмбеддингов открыт"
 msgid "Embedding models"
 msgstr "Модели эмбеддингов"
 
-#: src/features/palette/view-rows.ts:358
+#: src/features/palette/view-rows.ts:361
 msgid "Empty folder or no matching files."
 msgstr "Папка пуста или нет совпадающих файлов."
 
@@ -2008,7 +2035,7 @@ msgstr "Избранное применяется к конечной ветке
 msgid "Features"
 msgstr "Функции"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "Features degraded"
 msgstr "Функции ограничены"
 
@@ -2034,7 +2061,7 @@ msgstr "Файл существует — просмотрите diff, зате�
 msgid "files"
 msgstr "файлов"
 
-#: src/features/palette/view-rows.ts:224
+#: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
@@ -2045,6 +2072,7 @@ msgstr "Файлы"
 msgid "Files ({0})"
 msgstr "Файлы ({0})"
 
+#: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "изменённых файлов"
 
@@ -2102,7 +2130,7 @@ msgstr "Чтение завершено"
 msgid "First-run onboarding"
 msgstr "Первый запуск"
 
-#: src/doctor/surface.ts:276
+#: src/doctor/surface.ts:294
 msgid "Fix"
 msgstr "Исправить"
 
@@ -2133,11 +2161,11 @@ msgstr "Папка"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Контекст папки из {folderName}: {0} файлов, {1} пропущено · {2} токенов"
 
-#: src/doctor/surface.ts:229
+#: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Папка не подключена — выберите одну из всплывающего окна или палитры"
 
-#: src/doctor/surface.ts:146
+#: src/doctor/surface.ts:149
 msgid "Folder permission lost"
 msgstr "Доступ к папке потерян"
 
@@ -2224,6 +2252,7 @@ msgstr "Наведите на любой блок кода для записи"
 msgid "HTML"
 msgstr "HTML"
 
+#: src/features/review-changes-surface.ts:194
 msgid "Hunk reverted"
 msgstr "Блок откачен"
 
@@ -2323,7 +2352,7 @@ msgstr "Включить цитаты"
 msgid "Include code blocks"
 msgstr "Включить блоки кода"
 
-#: src/features/palette/view-rows.ts:62
+#: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
 msgstr "Внедрить изменения в репозитории (стейдж + анстейдж)"
 
@@ -2335,6 +2364,11 @@ msgstr "Ввод"
 msgid "Insert"
 msgstr "Вставить"
 
+#. placeholder {0}: entry.token
+#: src/features/skill-editor.ts:215
+msgid "Insert {0}"
+msgstr "Вставить {0}"
+
 #: src/features/snippet-panel.ts:367
 msgid "Insert expanded"
 msgstr "Вставить развернуто"
@@ -2343,7 +2377,7 @@ msgstr "Вставить развернуто"
 msgid "Insert prompt skill"
 msgstr "Вставить навык промпта"
 
-#: src/features/palette/view-rows.ts:113
+#: src/features/palette/view-rows.ts:116
 msgid "Install"
 msgstr "Установить"
 
@@ -2436,6 +2470,7 @@ msgstr "Сохранить текущий файл"
 msgid "Keyboard shortcuts"
 msgstr "Сочетания клавиш"
 
+#: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Клавиатура: j/k перемещение · a принять · r отклонить"
 
@@ -2493,6 +2528,11 @@ msgstr "Библиотека очищена — всё удалено"
 msgid "Library thread vectors"
 msgstr "Векторы тредов библиотеки"
 
+#: src/features/skill-editor.ts:182
+#: src/features/skill-editor.ts:195
+msgid "License"
+msgstr "Лицензия"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2525,6 +2565,10 @@ msgstr "Ссылка"
 msgid "Link copied."
 msgstr "Ссылка скопирована"
 
+#: src/features/skill-editor.ts:241
+msgid "Lint feedback"
+msgstr "Результаты проверки"
+
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "Слушаю — говорите"
@@ -2533,15 +2577,15 @@ msgstr "Слушаю — говорите"
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading files..."
 msgstr "Загрузка файлов..."
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "Загрузка навыков..."
 
-#: src/features/palette/view-rows.ts:108
+#: src/features/palette/view-rows.ts:111
 msgid "Loading..."
 msgstr "Загрузка..."
 
@@ -2557,7 +2601,7 @@ msgstr "Локальные эмбеддинги — опциональная ф�
 msgid "Local engines only"
 msgstr "Только локальные движки"
 
-#: src/doctor/surface.ts:144
+#: src/doctor/surface.ts:147
 msgid "Local folder connected"
 msgstr "Подключена локальная папка"
 
@@ -2594,7 +2638,7 @@ msgstr "Markdown"
 msgid "Markdown copied"
 msgstr "Markdown скопирован"
 
-#: src/features/palette/view-rows.ts:228
+#: src/features/palette/view-rows.ts:231
 msgid "Matches"
 msgstr "Совпадения"
 
@@ -2664,6 +2708,10 @@ msgstr "Переместить выделение вверх"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "Многофайловый ответ"
+
+#: src/features/skill-editor.ts:187
+msgid "Name"
+msgstr "Название"
 
 #: src/options.ts:532
 msgid "Name the profile first"
@@ -2804,7 +2852,11 @@ msgstr "Нет доступного исправления для этого з�
 msgid "No git repository found here"
 msgstr "Здесь не найден репозиторий git"
 
-#: src/doctor/surface.ts:144
+#: src/features/skill-editor.ts:280
+msgid "No issues — the skill passes the Skills v2 validator."
+msgstr "Проблем нет — навык проходит валидатор Skills v2."
+
+#: src/doctor/surface.ts:147
 msgid "No local folder connected"
 msgstr "Не подключена локальная папка"
 
@@ -2820,11 +2872,11 @@ msgstr "Нет соответствующего контекста для это
 msgid "No matching prompts."
 msgstr "Нет совпадающих запросов."
 
-#: src/features/palette/view-rows.ts:371
+#: src/features/palette/view-rows.ts:374
 msgid "No matching references."
 msgstr "Нет совпадающих ссылок."
 
-#: src/features/palette/view-rows.ts:367
+#: src/features/palette/view-rows.ts:370
 msgid "No matching skills."
 msgstr "Нет совпадающих навыков."
 
@@ -2867,6 +2919,10 @@ msgstr "Текст для чтения не найден."
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
 msgstr "Сохранённых решений о возможностях нет."
+
+#: src/features/skill-editor.ts:371
+msgid "No safe skills directory for this name."
+msgstr "Для этого имени нет безопасного каталога навыков."
 
 #: src/features/palette/search-effects.ts:45
 msgid "No search matches to attach"
@@ -3075,7 +3131,7 @@ msgstr "Откройте вкладку Google AI Mode, чтобы запуст�
 msgid "Open Google AI Mode"
 msgstr "Открыть режим ИИ Google"
 
-#: src/features/palette/view-rows.ts:344
+#: src/features/palette/view-rows.ts:347
 msgid "Open Local Folder"
 msgstr "Открыть локальную папку"
 
@@ -3115,8 +3171,8 @@ msgstr "Открыть шпаргалку по горячим клавишам"
 msgid "Open the thread library panel"
 msgstr "Открыть панель библиотеки веток"
 
-#: src/doctor/surface.ts:215
-#: src/doctor/surface.ts:218
+#: src/doctor/surface.ts:220
+#: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Откройте всплывающее окно Vexel для сопряжения моста"
 
@@ -3143,6 +3199,10 @@ msgstr "Вывод прикреплён к composer"
 msgid "over budget"
 msgstr "сверх бюджета"
 
+#: src/features/skill-editor.ts:304
+msgid "Override and save skill"
+msgstr "Принудительно сохранить навык"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "Переопределение сохранено"
@@ -3159,7 +3219,7 @@ msgstr "Превышен размер"
 msgid "Overwrite"
 msgstr "Перезаписать"
 
-#: src/features/palette/view-rows.ts:128
+#: src/features/palette/view-rows.ts:131
 msgid "Pack"
 msgstr "Упаковать"
 
@@ -3187,7 +3247,7 @@ msgstr "Страница обрезана — проверьте перед пр
 msgid "Pair"
 msgstr "Сопрягнуть"
 
-#: src/features/palette/view-rows.ts:341
+#: src/features/palette/view-rows.ts:344
 msgid "Pair bridge"
 msgstr "Сопрягнуть мост"
 
@@ -3195,7 +3255,7 @@ msgstr "Сопрягнуть мост"
 msgid "Paired ✓"
 msgstr "Сопряжено ✓"
 
-#: src/doctor/surface.ts:142
+#: src/doctor/surface.ts:145
 msgid "Pairing key expired"
 msgstr "Ключ сопряжения истёк"
 
@@ -3361,11 +3421,11 @@ msgstr "Добавлен в избранное."
 msgid "Pipeline preset"
 msgstr "Пресет конвейера"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform capabilities complete"
 msgstr "Возможности платформы полны"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform limits detected"
 msgstr "Обнаружены ограничения платформы"
 
@@ -3407,6 +3467,10 @@ msgstr "Нажмите клавиши…"
 #: src/features/branch-panel.ts:264
 msgid "Press Prune again to delete this branch."
 msgstr "Нажмите «Обрезать» ещё раз, чтобы удалить эту ветку."
+
+#: src/features/skill-editor.ts:245
+msgid "Preview"
+msgstr "Предпросмотр"
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -3516,7 +3580,7 @@ msgstr "Обрезать"
 msgid "Pruning applies to a branch leaf."
 msgstr "Обрезка применяется к ветке."
 
-#: src/features/palette/view-rows.ts:195
+#: src/features/palette/view-rows.ts:198
 msgid "Quarantined — select to review"
 msgstr "На карантине — выберите для проверки"
 
@@ -3660,7 +3724,7 @@ msgstr "Кэш недавних файлов"
 msgid "Recent:"
 msgstr "Недавние:"
 
-#: src/features/palette/view-rows.ts:220
+#: src/features/palette/view-rows.ts:223
 msgid "Recently Used"
 msgstr "Недавние"
 
@@ -3684,7 +3748,7 @@ msgstr "Распознанный текст прикреплен."
 msgid "Recognized text copied — no composer found."
 msgstr "Распознанный текст скопирован — композитор не найден."
 
-#: src/features/palette/view-rows.ts:127
+#: src/features/palette/view-rows.ts:130
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Рекурсивно упаковать не игнорируемые файлы git в контекст"
 
@@ -3716,6 +3780,8 @@ msgstr "Ссылка \"{0}\" добавлена"
 msgid "Refresh"
 msgstr "Обновить"
 
+#: src/features/prompt-rewrite-panel.ts:216
+#: src/features/review-changes-surface.ts:183
 msgid "Reject"
 msgstr "Отклонить"
 
@@ -3723,6 +3789,7 @@ msgstr "Отклонить"
 msgid "Reject & remove"
 msgstr "Отклонить и удалить"
 
+#: src/features/review-changes-surface.ts:183
 msgid "Rejected"
 msgstr "Отклонено"
 
@@ -3782,7 +3849,7 @@ msgstr "Удалить переопределение для {0}"
 msgid "Removed from favorites."
 msgstr "Удалено из избранного."
 
-#: src/features/palette/view-rows.ts:87
+#: src/features/palette/view-rows.ts:90
 msgid "Removing..."
 msgstr "Удаляется..."
 
@@ -3790,6 +3857,10 @@ msgstr "Удаляется..."
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "Переименовать"
+
+#: src/features/skill-editor.ts:408
+msgid "Rendered skill inserted into the composer — nothing was sent."
+msgstr "Сформированный навык вставлен в композер — ничего не отправлено."
 
 #: src/options.ts:49
 msgid "Repair"
@@ -3896,13 +3967,15 @@ msgstr "ход восстановлен (без выделения)"
 msgid "Resume"
 msgstr "Продолжить"
 
-#: src/features/palette/view-rows.ts:340
+#: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "Повторить"
 
+#: src/features/review-changes-surface.ts:197
 msgid "Revert failed"
 msgstr "Откат не удался"
 
+#: src/features/review-changes-surface.ts:190
 msgid "Revert hunk"
 msgstr "Откатить блок"
 
@@ -3931,6 +4004,7 @@ msgstr "Проверить"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Проверьте и примените этот патч по частям"
 
+#: src/features/review-changes-surface.ts:105
 msgid "Review changes"
 msgstr "Проверка изменений"
 
@@ -3951,6 +4025,7 @@ msgstr "Проверьте отчёт, затем скопируйте или с
 msgid "review the scan rules before sending."
 msgstr "проверьте правила сканирования перед отправкой."
 
+#: src/features/review-changes-surface.ts:250
 msgid "Review unavailable"
 msgstr "Проверка недоступна"
 
@@ -4074,6 +4149,16 @@ msgstr "Работает только на этом устройстве — н�
 msgid "same"
 msgstr "то же самое"
 
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:229
+msgid "Sample value for {0}"
+msgstr "Пример значения для {0}"
+
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:237
+msgid "Sample: {0}"
+msgstr "Пример: {0}"
+
 #: src/features/tutorial-panel.ts:374
 #~ msgid "Sandbox composer — practice the skill here"
 #~ msgstr "Композер песочницы — потренируйте навык здесь"
@@ -4087,6 +4172,10 @@ msgstr "Компоновщик песочницы — попробуйте зд�
 #: src/features/code-save.ts:822
 msgid "Save"
 msgstr "Сохранить"
+
+#: src/features/skill-editor.ts:306
+msgid "Save anyway (override)"
+msgstr "Всё равно сохранить (принудительно)"
 
 #: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
@@ -4105,6 +4194,11 @@ msgstr "Сохранить код в файл"
 #: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Сохранение запрещено политикой рабочего пространства: {0}"
+
+#: src/features/skill-editor.ts:252
+#: src/features/skill-editor.ts:253
+msgid "Save skill"
+msgstr "Сохранить навык"
 
 #: src/features/code-toolbar/toolbar.ts:22
 #: src/features/snippet-panel.ts:470
@@ -4228,7 +4322,7 @@ msgstr "Поиск тредов"
 msgid "Search threads…"
 msgstr "Поиск тредов…"
 
-#: src/features/palette/view-rows.ts:213
+#: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
 msgstr "Поиск skills.sh..."
 
@@ -4403,14 +4497,32 @@ msgstr "Навык \"{name}\" установлен"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Навык \"{name}\" установлен — просмотрите его для включения"
 
+#: src/features/skill-editor.ts:198
+msgid "Skill body"
+msgstr "Текст навыка"
+
+#: src/features/skill-editor.ts:150
+#: src/features/skill-editor.ts:154
+msgid "Skill editor"
+msgstr "Редактор навыков"
+
 #: src/features/prompt-history-panel.ts:569
 msgid "Skill exists — confirm the overwrite in the save drawer."
 msgstr "Навык уже существует — подтвердите перезапись в панели сохранения."
+
+#: src/features/skill-editor.ts:164
+msgid "Skill name"
+msgstr "Название навыка"
 
 #: src/features/prompt-history-panel.ts:577
 #: src/features/prompt-history-panel.ts:578
 msgid "Skill saved"
 msgstr "Навык сохранён"
+
+#. placeholder {0}: plan.relPath
+#: src/features/skill-editor.ts:381
+msgid "Skill saved to {0}"
+msgstr "Навык сохранён в {0}"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4499,7 +4611,7 @@ msgstr "фрагменты"
 msgid "Snippets"
 msgstr "Сниппеты"
 
-#: src/features/palette/view-rows.ts:335
+#: src/features/palette/view-rows.ts:338
 msgid "Something went wrong"
 msgstr "Что-то пошло не так"
 
@@ -4542,12 +4654,15 @@ msgstr "Скорость речи"
 msgid "Speech synthesis is not available in this context."
 msgstr "Синтез речи недоступен в этом контексте."
 
+#: src/features/review-changes-surface.ts:124
 msgid "Stage selected"
 msgstr "Проиндексировать выбранное"
 
+#: src/features/review-changes-surface.ts:128
 msgid "Staged to index"
 msgstr "Проиндексировано"
 
+#: src/features/review-changes-surface.ts:131
 msgid "Staging failed"
 msgstr "Индексация не удалась"
 
@@ -4594,7 +4709,7 @@ msgstr "Шаг 3 из 3 · Поток и скорость"
 msgid "Stop"
 msgstr "Стоп"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage quota tight"
 msgstr "Квота хранения на исходе"
 
@@ -4602,7 +4717,7 @@ msgstr "Квота хранения на исходе"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Хранилище недоступно — ничего не очищено"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage usage healthy"
 msgstr "Использование хранилища в норме"
 
@@ -4648,11 +4763,11 @@ msgstr "Суммирование на устройстве…"
 msgid "Suspicious path"
 msgstr "Подозрительный путь"
 
-#: src/features/palette/view-rows.ts:274
+#: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "Сменить папку"
 
-#: src/features/palette/view-rows.ts:226
+#: src/features/palette/view-rows.ts:229
 msgid "Symbols"
 msgstr "Символы"
 
@@ -4684,6 +4799,14 @@ msgstr "имя тега"
 msgid "Tag…"
 msgstr "Тег…"
 
+#: src/features/skill-editor.ts:191
+msgid "Tags"
+msgstr "Теги"
+
+#: src/features/skill-editor.ts:172
+msgid "Tags (comma-separated)"
+msgstr "Теги (через запятую)"
+
 #: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "Конец журнала прикреплён к редактору"
@@ -4695,6 +4818,14 @@ msgstr "Ошибки тестов"
 #: src/features/test-summary-surface.ts:188
 msgid "Test failures attached to composer"
 msgstr "Ошибки тестов прикреплены к composer"
+
+#: src/features/skill-editor.ts:258
+msgid "Test run"
+msgstr "Пробный запуск"
+
+#: src/features/skill-editor.ts:256
+msgid "Test run (insert without sending)"
+msgstr "Пробный запуск (вставить без отправки)"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4811,6 +4942,10 @@ msgstr "Repro-пакет слишком велик для экспорта."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "ткат не удался — применённое исправление остаётся в записи."
+
+#: src/features/skill-editor.ts:374
+msgid "The skill has validation errors — save with override or fix them."
+msgstr "В навыке есть ошибки проверки — сохраните принудительно или исправьте их."
 
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
@@ -4937,6 +5072,10 @@ msgstr "Переключить множественный выбор для вы
 msgid "Token calibration (%)"
 msgstr "Калибровка токенов (%)"
 
+#: src/features/skill-editor.ts:247
+msgid "Token estimate"
+msgstr "Оценка токенов"
+
 #: src/features/command-attach-surface.ts:84
 #: src/features/log-tail-surface.ts:210
 msgid "tokens"
@@ -4961,6 +5100,14 @@ msgstr "Триггерные символы"
 #: src/options.ts:67
 msgid "Trigger mode"
 msgstr "Режим триггера"
+
+#: src/features/skill-editor.ts:193
+msgid "Triggers"
+msgstr "Триггеры"
+
+#: src/features/skill-editor.ts:177
+msgid "Triggers (comma-separated)"
+msgstr "Триггеры (через запятую)"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5072,7 +5219,7 @@ msgstr "Убрать из избранного"
 msgid "Unfavorited"
 msgstr "Убрано из избранного"
 
-#: src/features/palette/view-rows.ts:83
+#: src/features/palette/view-rows.ts:86
 msgid "Uninstall skill"
 msgstr "Удалить скилл"
 
@@ -5116,7 +5263,11 @@ msgstr "бновление применено: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Обновить diff (закреплённый → последний)"
 
-#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:265
+msgid "Update Vexel from the browser's extension store, then reload"
+msgstr "Обновите Vexel в магазине расширений браузера и перезагрузите"
+
+#: src/doctor/surface.ts:268
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Обновите браузер до последней версии и повторите проверку"
 
@@ -5129,6 +5280,10 @@ msgstr "использовано {0} раз"
 #: src/features/snippet-panel.ts:361
 msgid "Value for {0}"
 msgstr "Значение для {0}"
+
+#: src/features/skill-editor.ts:202
+msgid "Variables palette"
+msgstr "Палитра переменных"
 
 #: src/features/snippet-panel.ts:355
 msgid "Variables:"
@@ -5154,6 +5309,10 @@ msgstr "Векторы актуальны"
 #: src/features/embeddings-manager-panel.ts:313
 msgid "Vectors up to date ({0} threads)."
 msgstr "Векторы актуальны ({0} тредов)."
+
+#: src/features/palette/view-rows.ts:60
+msgid "Verified publisher"
+msgstr "Проверенный издатель"
 
 #: src/features/ai-manager-panel.ts:316
 msgid "Verify"
