@@ -27,6 +27,17 @@ export interface PageBudget {
   readonly longTaskTotalMs?: number
   readonly heapMb?: number
   readonly domNodes?: number
+  // M177 (milestones/M177.md): the boot ledger metrics — main-thread at
+  // load, first palette open and the Vexel-attributed long-task count
+  // (overlap with the vexel:boot:phase/* spans), enforced by the M27
+  // page-scenario runner's boot-startup scenario.
+  readonly mainThreadMs?: number
+  readonly paletteFirstOpenMs?: number
+  readonly vexelLongTaskCount?: number
+  // M178 (milestones/M178.md): the soak gate — heap growth %/h after
+  // warm-up over the 8 h session window (the nightly soak job consumes
+  // soak-8h; the page runner does not run hours-long sessions).
+  readonly heapGrowthPctPerHour?: number
   readonly origin?: string
 }
 
