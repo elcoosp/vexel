@@ -33,7 +33,8 @@ import { WorkspaceWatcher } from './watch/workspace-watch.ts'
 import { WorkspaceIndexStore, type WorkspaceIndexStoreOptions } from './index/store.ts'
 import { CheckpointStore } from './checkpoints.ts'
 import type { CompanionUpdater } from './update.ts'
-import { planUpdatePoll } from '@vexel/core'
+import { parseMcpServersDocument, planUpdatePoll, type McpServerConfigV1 } from '@vexel/core'
+import { createCompanionMcpManager, type McpManager } from './mcp.ts'
 
 export interface DaemonOptions extends ServiceHostDeps {
   /** Directory bundle; defaults to the live per-OS derivation. */
@@ -137,6 +138,15 @@ export interface DaemonOptions extends ServiceHostDeps {
   /** Additional wire methods (tests inject faults through this seam). */
   extraServices?: Record<string, CompanionService>
   log?: (line: string) => void
+  /**
+   * M97: mount the MCP client surface (mcp.{status,connect,disconnect,
+   * tools,call} behind the `mcp` capability) from the servers document.
+   */
+  mcp?: boolean
+  /** M97: the servers document path; defaults to `<stateDir>/mcp.json`. */
+  mcpPath?: string
+  /** M97: an explicit manager (tests); overrides mcp/mcpPath. */
+  mcpManager?: McpManager
 }
 
 export interface CompanionDaemon {
@@ -288,6 +298,17 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
   const checkpointStore =
     opts.checkpoints === false ? null : new CheckpointStore({ stateDir: dirs.stateDir })
 
+  // M97: the MCP client surface. The servers document (mcp.json,
+  // `vexel.mcp-servers/v1`) loads fail-closed — schema marker at the
+  // document level, per-entry parse for the servers, broken entries skip
+  // with a logged reason; the manager owns the transports, the
+  // supervision restarts and the per-server state.
+  const mcpManager =
+    opts.mcpManager ??
+    (opts.mcp === true
+      ? createMcpManagerFromFile(opts.mcpPath ?? path.join(dirs.stateDir, 'mcp.json'), opts.log)
+      : undefined)
+
   const serviceHost = createServiceHost({
     workspaces: opts.workspaces,
     ...(opts.skillsDir !== undefined ? { skillsDir: opts.skillsDir } : {}),
@@ -321,6 +342,9 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     // backend its configuration chose (createAutoKeychain); without a
     // mount the surface answers "keychain not mounted".
     ...(opts.keychain !== undefined ? { keychain: opts.keychain } : {}),
+    // M97: the MCP client surface (built from mcp.json — or injected by
+    // tests — BEFORE createServiceHost, and spread in here).
+    ...(mcpManager !== undefined ? { mcp: mcpManager } : {}),
   })
 
   const connections = new Set<net.Socket>()
@@ -414,6 +438,7 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
       activeCrashLogs.delete(crashLogPath)
       updatesStopped = true
       if (updateTimer !== null) clearTimeout(updateTimer)
+      if (mcpManager !== undefined) await mcpManager.stop()
       if (watcher !== null) await watcher.close()
       if (indexStore !== null) indexStore.close()
       await new Promise<void>((resolve) => {
@@ -429,6 +454,34 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
       lock.released()
     },
   }
+}
+
+/**
+ * M97: load the servers document and build the manager. A missing file
+ * is an EMPTY surface (no servers configured — honest); a broken
+ * document refuses the whole mount (the operator must see the error,
+ * not silently lose their servers); broken ENTRIES skip with a logged
+ * reason while the valid ones load.
+ */
+function createMcpManagerFromFile(mcpPath: string, log?: (line: string) => void): McpManager {
+  const servers: McpServerConfigV1[] = []
+  let raw: string | null = null
+  try {
+    raw = fsSync.readFileSync(mcpPath, 'utf8')
+  } catch {
+    raw = null
+  }
+  if (raw !== null) {
+    const parsed = parseMcpServersDocument(raw)
+    if (!parsed.ok) {
+      throw new Error('mcp.json is invalid: ' + parsed.violations.join('; '))
+    }
+    servers.push(...parsed.servers)
+    for (const skip of parsed.skipped) {
+      log?.('mcp: server entry ' + String(skip.index) + ' skipped: ' + skip.reasons.join('; '))
+    }
+  }
+  return createCompanionMcpManager({ servers, log })
 }
 
 /** The state the `status` CLI reports (lockfile + a socket liveness probe). */
