@@ -12,11 +12,11 @@ msgstr ""
 msgid " (restored turn)"
 msgstr " (beurt hersteld)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(answer only)"
 msgstr "(alleen antwoord)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(detached — text from the index)"
 msgstr "(losgekoppeld — tekst uit de index)"
 
@@ -115,7 +115,7 @@ msgstr "{0} MB vectoren"
 #. placeholder {1}: plan.sections.length
 #. placeholder {2}: plan.totalTokens
 #. placeholder {3}: plan.budgetTokens
-#: src/features/project-instructions.ts:217
+#: src/features/project-instructions.ts:222
 msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
 msgstr "{0} van {1} bestand(en) behouden (~{2} tokens, budget {3})"
 
@@ -140,7 +140,7 @@ msgstr "{0} van {1} tokens · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
+#: src/features/export-dialog.ts:234
 msgid "{0} of {1} turns selected"
 msgstr "{0} van {1} beurten geselecteerd"
 
@@ -336,7 +336,7 @@ msgstr "Activiteitenlog"
 msgid "Add"
 msgstr "Toevoegen"
 
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:798
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Voeg eerst een bestandsextensie toe (bijv. .{suggestedExt})"
 
@@ -436,6 +436,10 @@ msgstr "Antwoord"
 msgid "Answer {0}"
 msgstr "Antwoord {0}"
 
+#: src/features/workflow-runner-panel.ts:318
+msgid "Answer captured — continue to the next step?"
+msgstr "Antwoord vastgelegd — doorgaan naar de volgende stap?"
+
 #: src/features/reading-panel.ts:222
 msgid "Answer to read"
 msgstr "Antwoord om te lezen"
@@ -452,6 +456,7 @@ msgstr "{0} bestanden toegepast"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
+#: src/features/session-modes-bar.ts:219
 msgid "Apply"
 msgstr "Toepassen"
 
@@ -476,17 +481,21 @@ msgstr "Pas alle bestanden van dit antwoord als één atomaire batch toe"
 msgid "Apply import"
 msgstr "Import toepassen"
 
-#: src/features/code-save.ts:701
-#: src/features/code-save.ts:757
-#: src/features/code-save.ts:767
+#: src/features/code-save.ts:714
+#: src/features/code-save.ts:770
+#: src/features/code-save.ts:780
 msgid "Apply merged"
 msgstr "Samengevoegde toepassen"
+
+#: src/features/session-modes-bar.ts:218
+msgid "Apply mode text"
+msgstr "Modustekst toepassen"
 
 #: src/features/patch-pipeline-surface.ts:126
 msgid "Apply only"
 msgstr "Alleen toepassen"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:480
 msgid "Apply patch"
 msgstr "Patch toepassen"
 
@@ -574,7 +583,7 @@ msgstr "Bestanden & mappen attachen met @"
 msgid "Attach image"
 msgstr "Afbeelding attachen"
 
-#: src/features/project-instructions.ts:197
+#: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "Instructies aan de composer toevoegen"
 
@@ -605,7 +614,7 @@ msgstr "Geselecteerde item attachen"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
-#: src/features/project-instructions.ts:198
+#: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "Koppelen aan composer"
 
@@ -652,7 +661,7 @@ msgstr "Bijlage hernoemd naar {next}"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Bijlagen"
 
@@ -674,7 +683,7 @@ msgid "Auto rule"
 msgstr "Automatische regel"
 
 #. placeholder {0}: auto.skillId
-#: src/features/skill-suggest.ts:433
+#: src/features/skill-suggest.ts:437
 msgid "Auto rule attached {0}."
 msgstr "Automatische regel heeft {0} toegevoegd."
 
@@ -877,8 +886,8 @@ msgstr "Laatste uitwisseling gecacht ({0} beurten)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Laatste uitwisseling gecacht ({0} beurten) • Lezen"
 
-#: src/features/code-save.ts:275
-#: src/features/export-dialog.ts:274
+#: src/features/code-save.ts:288
+#: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
 #: src/features/ocr-preview-card.ts:233
@@ -897,6 +906,14 @@ msgstr "Mogelijkheidsbeslissingen worden beheerd door het beleid van uw organisa
 #: src/options.ts:959
 msgid "Capability grants"
 msgstr "Mogelijkheidsverleningen"
+
+#: src/features/workflow-runner-panel.ts:351
+msgid "Capture & continue"
+msgstr "Vastleggen en doorgaan"
+
+#: src/features/workflow-runner-panel.ts:352
+msgid "Capture and continue"
+msgstr "Vastleggen en doorgaan"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -988,11 +1005,11 @@ msgstr "Controlepunten opgeruimd"
 msgid "chip"
 msgstr "chip"
 
-#: src/features/export-dialog.ts:155
+#: src/features/export-dialog.ts:156
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "Kies beurten, formaat en wat er wordt meegenomen — het bestand blijft op dit apparaat."
 
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:265
 msgid "Citations"
 msgstr "Citaten"
 
@@ -1163,7 +1180,7 @@ msgstr "Contextbudgetpaneel sluiten"
 msgid "Close embedding model manager"
 msgstr "Embeddingmodelmanager sluiten"
 
-#: src/features/project-instructions.ts:174
+#: src/features/project-instructions.ts:172
 msgid "Close project instructions"
 msgstr "Projectinstructies sluiten"
 
@@ -1237,7 +1254,7 @@ msgstr "Code"
 msgid "Code block actions"
 msgstr "Codeblokacties"
 
-#: src/features/export-dialog.ts:262
+#: src/features/export-dialog.ts:263
 msgid "Code blocks"
 msgstr "Codeblokken"
 
@@ -1424,6 +1441,7 @@ msgid "Context window nearly full"
 msgstr "Contextvenster bijna vol"
 
 #: src/features/onboarding.ts:461
+#: src/features/workflow-runner-panel.ts:322
 msgid "Continue"
 msgstr "Doorgaan"
 
@@ -1440,7 +1458,7 @@ msgstr "Gespreksbranches"
 msgid "Conversation branches opened"
 msgstr "Gespreksvertakkingen geopend"
 
-#: src/features/export-dialog.ts:367
+#: src/features/export-dialog.ts:383
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "Gesprek geëxporteerd ({kb} KB)"
@@ -1621,6 +1639,10 @@ msgstr "Huidig tabblad"
 msgid "Current tab"
 msgstr "Debug logging"
 
+#: src/features/workflow-runner-panel.ts:216
+msgid "Custom workflow (JSON)"
+msgstr "Eigen workflow (JSON)"
+
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Debuggen en testen, van begin tot eind"
@@ -1745,7 +1767,7 @@ msgstr "Dimensie {0} · gehashte woord- en kenmerken"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "Dimension {0} · gehashte woord- en tekensnelheden"
 
-#: src/features/project-instructions.ts:218
+#: src/features/project-instructions.ts:223
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Uitgeschakeld — niet-vertrouwde instructies vereisen expliciete activering."
 
@@ -1870,6 +1892,11 @@ msgstr "Inschakelen op deze site"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Ingeschakeld — herlaad de site om Vexel daar te starten."
 
+#: src/features/workflow-runner-panel.ts:257
+#: src/features/workflow-runner-panel.ts:258
+msgid "End workflow"
+msgstr "Workflow beëindigen"
+
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "Engine"
@@ -1915,6 +1942,10 @@ msgstr "Schattingen zijn gebaseerd op de M42 token teller op het apparaat (+/-20
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "Elke actie blijft uit de weg totdat je die nodig hebt — open het overzicht eenmaal om deze stap af te ronden."
 
+#: src/features/session-modes-bar.ts:211
+msgid "Every message"
+msgstr "Elk bericht"
+
 #: src/options.ts:986
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Elke gevoelige companion-actie — lees-, schrijf-, commando-, installatie- en verleningsbeslissingen — wordt vastgelegd in een lokaal hash-ketenlogboek dat u kunt filteren, exporteren en verifiëren."
@@ -1933,14 +1964,14 @@ msgstr "Alles"
 msgid "expansion is all-or-nothing."
 msgstr "uitbreiding is alles-of-niets."
 
-#: src/features/export-dialog.ts:278
+#: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "Exporteren"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-dialog.ts:349
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -1976,7 +2007,7 @@ msgid "Export PNG"
 msgstr "Export PNG"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-dialog.ts:372
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -1990,8 +2021,8 @@ msgstr "Export instellingen"
 msgid "Export SVG"
 msgstr "Export SVG"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-dialog.ts:147
+#: src/features/export-dialog.ts:153
 #: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "Export thread"
@@ -2012,7 +2043,7 @@ msgid "Exported {0} turns"
 msgstr "{0} beurten geëxporteerd"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
+#: src/features/export-dialog.ts:378
 msgid "Exported with possible secrets: {0}"
 msgstr "Geëxporteerd met mogelijke geheimen: {0}"
 
@@ -2035,8 +2066,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Mislukte verzoeken"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:827
+#: src/features/code-save.ts:651
+#: src/features/code-save.ts:840
 msgid "Failed to write file"
 msgstr "Bestand schrijven mislukt"
 
@@ -2087,7 +2118,7 @@ msgstr "Ophalen..."
 msgid "file"
 msgstr "bestand"
 
-#: src/features/code-save.ts:573
+#: src/features/code-save.ts:586
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Bestand bestaat — bekijk de diff, overschrijf dan:"
 
@@ -2160,6 +2191,10 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "Klaar met lezen"
 
+#: src/features/session-modes-bar.ts:211
+msgid "First message"
+msgstr "Alleen het eerste bericht"
+
 #: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
@@ -2185,7 +2220,7 @@ msgstr "Herstelinstructie"
 msgid "Fix undone"
 msgstr "Reparatie ongedaan gemaakt"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:369
 msgid "Folder"
 msgstr "Map"
 
@@ -2204,7 +2239,7 @@ msgstr "Map niet verbonden — kies er een uit het popup of de palette"
 msgid "Folder permission lost"
 msgstr "Mapmachtiging verloren"
 
-#: src/features/code-save.ts:261
+#: src/features/code-save.ts:274
 msgid "folder/filename.ext"
 msgstr "map/bestandsnaam.ext"
 
@@ -2232,8 +2267,8 @@ msgstr "Vorige forken"
 msgid "Forked into a new prompt."
 msgstr "Geforkt naar een nieuwe prompt."
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-dialog.ts:164
+#: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "Formaat"
@@ -2282,7 +2317,7 @@ msgstr "Vasthouden om te dicteren"
 msgid "Hover any code block to write"
 msgstr "Hover over elke codeblok om te schrijven"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
@@ -2366,7 +2401,7 @@ msgstr "{0} thread(s) geïmporteerd"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "Bezig — stap {verified} van {total}"
 
-#: src/features/export-dialog.ts:252
+#: src/features/export-dialog.ts:253
 msgid "Include"
 msgstr "Inclusief"
 
@@ -2386,6 +2421,10 @@ msgstr "Citaties opnemen"
 #: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "Codeblokken opnemen"
+
+#: src/features/export-dialog.ts:272
+msgid "Include session-mode text"
+msgstr "Modustekst opnemen"
 
 #: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
@@ -2435,11 +2474,11 @@ msgstr "Installatie mislukt: {errMsg}"
 msgid "Instant preview cache"
 msgstr "Instant preview cache"
 
-#: src/features/project-instructions.ts:203
+#: src/features/project-instructions.ts:208
 msgid "Instructions attached to the composer — nothing was sent."
 msgstr "Instructies aan de composer toegevoegd — er is niets verzonden."
 
-#: src/features/project-instructions.ts:181
+#: src/features/project-instructions.ts:182
 msgid "Instructions document"
 msgstr "Instructiedocument"
 
@@ -2455,7 +2494,7 @@ msgstr "Interactieve welkomsttour & lokale mapsetup"
 msgid "Invalid JSON — nothing applied"
 msgstr "Ongeldige JSON — niets toegepast"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
@@ -2509,7 +2548,7 @@ msgstr "Behouden"
 msgid "Keep changes"
 msgstr "Wijzigingen behouden"
 
-#: src/features/code-save.ts:607
+#: src/features/code-save.ts:620
 msgid "Keep current file"
 msgstr "Huidig bestand behouden"
 
@@ -2677,7 +2716,7 @@ msgstr "AI-modellen beheren"
 msgid "Manage embeddings"
 msgstr "Embeddings beheren"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
@@ -2694,23 +2733,23 @@ msgstr "Overeenkomsten"
 msgid "Math tools"
 msgstr "Math tools"
 
-#: src/features/code-save.ts:685
+#: src/features/code-save.ts:698
 msgid "Merge"
 msgstr "Samenvoegen"
 
-#: src/features/code-save.ts:769
+#: src/features/code-save.ts:782
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Samenvoegen mislukt — het bestand is gewijzigd op de schijf; open en controleer opnieuw"
 
-#: src/features/code-save.ts:702
+#: src/features/code-save.ts:715
 msgid "Merge preview ready"
 msgstr "Samenvoegen voorbeeld klaar"
 
-#: src/features/code-save.ts:726
+#: src/features/code-save.ts:739
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Samengevoegd in {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:696
+#: src/features/code-save.ts:709
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Samengevoegde versie (uw op-schijf wijzigingen + dit blok):"
 
@@ -2801,11 +2840,11 @@ msgstr "Nooit voor dit bestand"
 msgid "New"
 msgstr "Nieuw"
 
-#: src/features/code-save.ts:436
+#: src/features/code-save.ts:449
 msgid "new folder"
 msgstr "nieuwe map"
 
-#: src/features/code-save.ts:438
+#: src/features/code-save.ts:451
 msgid "New folder on save"
 msgstr "Nieuwe map bij opslaan"
 
@@ -2871,11 +2910,19 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 msgid "No composer found — nothing is attached."
 msgstr "Geen beperkingen gevonden — voeg de taal, versies of wat niet mag veranderen toe."
 
+#: src/features/session-modes-bar.ts:245
+msgid "No composer found — the mode text is on the clipboard."
+msgstr "Geen composer gevonden — de modustekst staat op het klembord."
+
+#: src/features/workflow-runner-panel.ts:116
+msgid "No composer found — the workflow prompt is on the clipboard."
+msgstr "Geen composer gevonden — de workflow-prompt staat op het klembord."
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "Geen conversatieturns gevonden"
 
-#: src/features/export-dialog.ts:131
+#: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:680
 #: src/features/thread-rail.ts:692
@@ -3016,6 +3063,10 @@ msgstr "geen structuur is verzonnen."
 msgid "No thread"
 msgstr "Geen thread"
 
+#: src/features/workflow-runner-panel.ts:372
+msgid "No thread found to attach the workflow to."
+msgstr "Geen thread gevonden om de workflow aan te koppelen."
+
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "Geen beurten geselecteerd"
@@ -3122,6 +3173,10 @@ msgstr "Meldingen"
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "uit"
+
+#: src/features/session-modes-bar.ts:196
+msgid "Off"
+msgstr "Uit"
 
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
@@ -3271,10 +3326,10 @@ msgstr "Opgeslagen overschreven"
 msgid "Oversized"
 msgstr "Te groot"
 
-#: src/features/code-save.ts:356
-#: src/features/code-save.ts:602
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:637
+#: src/features/code-save.ts:369
+#: src/features/code-save.ts:615
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:650
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Overschrijven"
@@ -3327,6 +3382,10 @@ msgstr "Koppelcode verlopen"
 msgid "Paste a patch first"
 msgstr "Plak eerst een patch"
 
+#: src/features/workflow-runner-panel.ts:217
+msgid "Paste a vexel.workflow/v1 JSON document"
+msgstr "Plak een vexel.workflow/v1 JSON-document"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Kopieer naar klembord geplakt — de composer heeft het niet geaccepteerd"
@@ -3370,7 +3429,7 @@ msgstr "RL van de patchfeed"
 msgid "Patch hunks"
 msgstr "Patch-hunks"
 
-#: src/features/code-save.ts:475
+#: src/features/code-save.ts:488
 msgid "Patch hunks ready for review"
 msgstr "Patch-hunks klaar voor review"
 
@@ -3577,8 +3636,8 @@ msgstr "Profiel verwijderd"
 msgid "Profiles & per-site settings"
 msgstr "Profielen & per-site instellingen"
 
-#: src/features/project-instructions.ts:165
-#: src/features/project-instructions.ts:170
+#: src/features/project-instructions.ts:163
+#: src/features/project-instructions.ts:168
 msgid "Project instructions"
 msgstr "Projectinstructies"
 
@@ -3685,6 +3744,11 @@ msgstr "Opnieuw embedden geweigerd"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Opnieuw embedden {0} van {1} ({2}%)"
 
+#: src/features/workflow-runner-panel.ts:337
+#: src/features/workflow-runner-panel.ts:338
+msgid "Re-insert prompt"
+msgstr "Prompt opnieuw invoegen"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "Opnieuw uitvoeren"
@@ -3785,7 +3849,7 @@ msgstr "Hergeassembleerd uit gesplitste blokken (geen native syntaxcontrole besc
 msgid "Recent files cache"
 msgstr "Cache van recente bestanden"
 
-#: src/features/code-save.ts:522
+#: src/features/code-save.ts:535
 msgid "Recent:"
 msgstr "Recent:"
 
@@ -3821,7 +3885,7 @@ msgstr "Recursief niet-gitignored bestanden in context inpakken"
 msgid "Redact personal data"
 msgstr "Persoonlijke gegevens censureren"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:275
 msgid "Redact possible secrets (M18 scan)"
 msgstr "Mogelijke geheimen censureren (M18-scan)"
 
@@ -4052,8 +4116,8 @@ msgstr "Terugdraaien bij fout"
 msgid "reverted"
 msgstr "teruggedraaid"
 
-#: src/features/code-save.ts:736
-#: src/features/code-save.ts:857
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:870
 msgid "Reverted {relPath}"
 msgstr "{relPath} teruggedraaid"
 
@@ -4065,7 +4129,7 @@ msgstr "Beoordelen"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Diff nalopen met /review-pr"
 
-#: src/features/code-save.ts:468
+#: src/features/code-save.ts:481
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Beoordeel en pas dit patch hunk voor hunk toe"
 
@@ -4159,7 +4223,7 @@ msgstr "erugdraaien geweigerd: {0}"
 msgid "Rolled back — {0}"
 msgstr "eruggerold — {0}"
 
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "root"
 msgstr "hoofdmap"
 
@@ -4236,9 +4300,9 @@ msgstr "Voorbeeld: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Zandbakcomponist — probeer een slash-skill hier"
 
-#: src/features/code-save.ts:271
-#: src/features/code-save.ts:805
-#: src/features/code-save.ts:822
+#: src/features/code-save.ts:284
+#: src/features/code-save.ts:818
+#: src/features/code-save.ts:835
 msgid "Save"
 msgstr "Opslaan"
 
@@ -4246,7 +4310,7 @@ msgstr "Opslaan"
 msgid "Save anyway (override)"
 msgstr "Toch opslaan (overschrijven)"
 
-#: src/features/code-save.ts:151
+#: src/features/code-save.ts:164
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Codeblok opslaan in lokaal bestand via Vexel Bridge"
 
@@ -4258,9 +4322,9 @@ msgstr "Code opslaan in bestand"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:627
-#: src/features/code-save.ts:760
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:640
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:820
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Opslaan geweigerd door het werkbeleid: {0}"
 
@@ -4282,7 +4346,7 @@ msgstr "Sla de huidige instellingen op als een benoemd profiel, wissel profielen
 msgid "Save this thread's code blocks"
 msgstr "Sla de codeblokken van deze thread op"
 
-#: src/features/code-save.ts:157
+#: src/features/code-save.ts:170
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Opslaan in bestand"
@@ -4291,29 +4355,29 @@ msgstr "Opslaan in bestand"
 msgid "Saved"
 msgstr "Opgeslagen"
 
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:848
+#: src/features/code-save.ts:632
+#: src/features/code-save.ts:861
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Opgeslagen {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:571
 msgid "Saved ✓"
 msgstr "Opgeslagen ✓"
 
-#: src/features/code-save.ts:646
-#: src/features/code-save.ts:836
+#: src/features/code-save.ts:659
+#: src/features/code-save.ts:849
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Lokaal opgeslagen: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:793
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:719
+#: src/features/code-save.ts:804
+#: src/features/code-save.ts:806
 msgid "Saving..."
 msgstr "Opslaan..."
 
 #. placeholder {0}: s.scope
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "scope {0}"
 msgstr "bereik {0}"
 
@@ -4430,11 +4494,15 @@ msgstr "geheimen: onbekend"
 msgid "Select a branch leaf to annotate first."
 msgstr "Selecteer eerst een branch leaf om te annoteren."
 
-#: src/features/export-dialog.ts:199
+#: src/features/session-modes-bar.ts:327
+msgid "Select a session mode first."
+msgstr "Kies eerst een sessiemodus."
+
+#: src/features/export-dialog.ts:200
 msgid "Select all"
 msgstr "Alles selecteren"
 
-#: src/features/export-dialog.ts:203
+#: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "Niets selecteren"
 
@@ -4465,6 +4533,35 @@ msgstr "Verzenden geblokkeerd — mogelijke geheimen: {0}"
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Senior code review met focus op bugs, beveiligingsedge cases, race conditions en onderhoudbaarheid."
+
+#: src/features/workflow-runner-panel.ts:347
+msgid "Sent? Capture the answer, then continue."
+msgstr "Verzonden? Leg het antwoord vast en ga verder."
+
+#: src/features/session-modes-bar.ts:284
+msgid "Session mode off."
+msgstr "Sessiemodus uitgeschakeld."
+
+#. placeholder {0}: active.label
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: {0}"
+msgstr "Sessiemodus: {0}"
+
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: none"
+msgstr "Sessiemodus: geen"
+
+#: src/features/session-modes-bar.ts:55
+msgid "Set the thread to Architect mode — systems and trade-offs before code."
+msgstr "Zet de thread in Architect-modus — systemen en afwegingen vóór code."
+
+#: src/features/session-modes-bar.ts:57
+msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
+msgstr "Zet de thread in Debugger-modus — bewijsgerichte oorzaakanalyse."
+
+#: src/features/session-modes-bar.ts:56
+msgid "Set the thread to Reviewer mode — rigorous, structured code review."
+msgstr "Zet de thread in Reviewer-modus — grondige, gestructureerde code review."
 
 #: src/options.ts:650
 msgid "Settings exported"
@@ -4753,6 +4850,10 @@ msgstr "Staging mislukt"
 msgid "Star on GitHub"
 msgstr "Ster op GitHub"
 
+#: src/features/workflow-runner-panel.ts:221
+msgid "Start custom workflow"
+msgstr "Eigen workflow starten"
+
 #: src/features/voice-dictation-panel.ts:350
 msgid "Start dictating"
 msgstr "Dictaat starten"
@@ -4765,11 +4866,16 @@ msgstr "Dictaat starten"
 msgid "Start using Vexel"
 msgstr "Start met Vexel gebruiken"
 
-#. placeholder {0}: machine.stepIndex + 1
-#. placeholder {1}: def.steps.length
-#: src/features/tutorial-panel.ts:350
-#~ msgid "Step {0} of {1}"
-#~ msgstr ""
+#. placeholder {0}: doc.name
+#: src/features/workflow-runner-panel.ts:208
+msgid "Start workflow {0}"
+msgstr "Workflow {0} starten"
+
+#. placeholder {0}: String(stepIndex)
+#. placeholder {1}: String(workflow.steps.length)
+#: src/features/workflow-runner-panel.ts:244
+msgid "Step {0} of {1}"
+msgstr "Stap {0} van {1}"
 
 #: src/features/tutorial-panel.ts:359
 #~ msgid "Step {stepNo} of {total}"
@@ -5019,6 +5125,10 @@ msgstr "Het foutenlogboek weigerde het lezen — is de extensie context geldig?"
 msgid "The log is empty."
 msgstr "Het logboek is leeg."
 
+#: src/features/session-modes-bar.ts:334
+msgid "The mode text applies to the first message of this thread."
+msgstr "De modustekst geldt voor het eerste bericht van deze thread."
+
 #: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "De relay weigerde het toevoegen — is Vexel ingeschakeld op het tabblad?"
@@ -5047,7 +5157,11 @@ msgstr "De skill heeft validatiefouten — sla op met overschrijven of herstel z
 msgid "The speech engine failed (network)."
 msgstr "De spraakengine is mislukt (netwerk)."
 
-#: src/features/project-instructions.ts:264
+#: src/features/workflow-runner-panel.ts:391
+msgid "The stored workflow state is unavailable — start a workflow instead."
+msgstr "De opgeslagen workflowstatus is niet beschikbaar — start een workflow."
+
+#: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
 msgstr "De werkruimte kon niet worden gelezen."
 
@@ -5139,11 +5253,11 @@ msgstr "Threadoverzicht"
 msgid "Thread saved to the library"
 msgstr "Thread opgeslagen in bibliotheek"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: attached"
 msgstr "Thread: toegevoegd"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: paused"
 msgstr "Thread: gepauzeerd"
 
@@ -5172,7 +5286,7 @@ msgstr "Naar vaardigheid"
 msgid "TODO"
 msgstr "TODO"
 
-#: src/features/project-instructions.ts:188
+#: src/features/project-instructions.ts:190
 msgid "Toggle instructions for this thread"
 msgstr "Instructies voor deze thread wisselen"
 
@@ -5234,7 +5348,7 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "Probeer het in de zandbak hieronder — de stap voltooit wanneer u een echte ingebouwde vaardigheid activeert."
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
+#: src/features/export-dialog.ts:218
 msgid "Turn {0}"
 msgstr "{0} omschakelen"
 
@@ -5244,7 +5358,7 @@ msgstr "{0} omschakelen"
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "{0} omschakelen: ~ {1} tokens"
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-dialog.ts:192
 #: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "Beurten"
@@ -5295,8 +5409,8 @@ msgstr "Uitpakken"
 msgid "unavailable"
 msgstr "niet beschikbaar"
 
-#: src/features/code-save.ts:731
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:744
+#: src/features/code-save.ts:866
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Ongedaan maken"
@@ -5305,8 +5419,8 @@ msgstr "Ongedaan maken"
 msgid "Undo all"
 msgstr "Alles ongedaan maken"
 
-#: src/features/code-save.ts:740
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:874
 msgid "Undo failed"
 msgstr "Ongedaan maken mislukt"
 
@@ -5454,9 +5568,21 @@ msgstr "Vexel — Skills (/) & Bestanden (@)"
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools opname"
 
+#: src/features/session-modes-bar.ts:207
+msgid "Vexel mode placement"
+msgstr "Vexel-modusplaatsing"
+
 #: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel leest bestanden die je toevoegt en schrijft bestanden die je opslaat — alleen binnen de map die je hier kiest. De map wordt onthouden door de extensie zelf, nooit door de webpagina."
+
+#: src/features/session-modes-bar.ts:193
+msgid "Vexel session mode"
+msgstr "Vexel-sessiemodus"
+
+#: src/features/session-modes-bar.ts:185
+msgid "Vexel session modes"
+msgstr "Vexel-sessiemodi"
 
 #: src/options.ts:781
 msgid "Vexel settings"
@@ -5471,7 +5597,7 @@ msgstr "Vexel blijft inactief op bronnen waarvoor je geen toestemming hebt — h
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel-tutorials"
 
-#: src/boot.ts:49
+#: src/boot.ts:56
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel is bijgewerkt — herlaad de pagina om het opnieuw in te schakelen."
 
@@ -5526,6 +5652,22 @@ msgstr "Wat elke ondersteunde site inschakelt, gegenereerd uit de geregistreerde
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "Terwijl de palet open is"
+
+#: src/features/workflow-runner-panel.ts:273
+msgid "Workflow complete."
+msgstr "Workflow voltooid."
+
+#: src/features/workflow-runner-panel.ts:265
+msgid "Workflow ended."
+msgstr "Workflow beëindigd."
+
+#: src/features/workflow-runner-panel.ts:176
+msgid "Workflow prompt inserted — review and send it yourself."
+msgstr "Workflow-prompt ingevoegd — controleer en verzend zelf."
+
+#: src/features/workflow-runner-panel.ts:198
+msgid "Workflows"
+msgstr "Workflows"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
