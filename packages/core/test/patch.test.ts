@@ -4,6 +4,7 @@ import fc from 'fast-check'
 import {
   applyPatchFile,
   parsePatch,
+  PatchDeniedError,
   planPatchWrites,
   renderRejReport,
   reversePatch,
@@ -27,6 +28,23 @@ import { HOSTILE_PATCHES, PATCH_CORPUS } from './patch-corpus.ts'
  */
 
 describe('core/patch — parsePatch (three styles, quoted scope: "Parser for unified, git, and `*** Begin Patch` styles")', () => {
+  it('denies hostile diff --git guess paths (M101 F-1 regression: hunk-only git patches keep the guesses as targets)', () => {
+    // The fuzz target caught this: a git patch whose `---`/`+++` lines never
+    // replace the `diff --git` guesses carried an absolute/traversal path
+    // straight through to the parsed target.
+    expect(() =>
+      parsePatch('diff --git a//abs/path.ts b//abs/path.ts\n@@ -1,1 +1,1 @@\n x')
+    ).toThrow(PatchDeniedError)
+    expect(() =>
+      parsePatch('diff --git a/../../escape.ts b/../../escape.ts\n@@ -1,1 +1,1 @@\n x')
+    ).toThrow(PatchDeniedError)
+    // The honest hunk-only git patch still parses (relative guesses).
+    const ok = parsePatch('diff --git a/src/ok.ts b/src/ok.ts\n@@ -1,1 +1,1 @@\n x')
+    expect(ok.files).toHaveLength(1)
+    expect(ok.files[0]?.oldPath).toBe('src/ok.ts')
+    expect(ok.files[0]?.newPath).toBe('src/ok.ts')
+  })
+
   it('parses unified, git and Begin Patch styles with per-file ops', () => {
     const unified = parsePatch(`--- a/x.ts\n+++ b/x.ts\n@@ -1 +1 @@\n-a\n+b\n`)
     expect(unified.style).toBe('unified')
