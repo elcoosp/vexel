@@ -19,6 +19,7 @@ import {
 } from './attachment-ledger'
 import { formatBytes } from './paste-chip'
 import { removeAttachedFile, renameAttachedFile } from './file-upload'
+import { noteAutomationUserIntent, planHostMutation } from './automation-guardrails'
 import type { NotifyFn } from './notify-queue'
 import type { FeatureContext } from './host'
 
@@ -380,6 +381,21 @@ export function openAttachmentPanel(deps: AttachmentPanelDeps): AttachmentPanelH
           deps.adapter?.attachments?.().find((att) => att.name === name) ??
           collectSources(deps.composer, deps.adapter).chips.find((c) => c.name === name)
         if (chip) {
+          // M96: the chip remove IS an automated click on a HOST control —
+          // this handler runs only because the user acted on Vexel's own
+          // overlay (the intent evidence), and the guard's verdict (the
+          // global kill switch, the gesture freshness) gates the adapter
+          // click. A denial is surfaced, never silently skipped.
+          noteAutomationUserIntent()
+          const guard = planHostMutation()
+          if (!guard.ok) {
+            deps.notify({
+              title: t`Attachment remove blocked by automation guardrails`,
+              kind: 'warning',
+            })
+            scheduleRender()
+            return
+          }
           // The ledger chip grows the File slot the adapter API expects.
           const attachment = { ...chip, file: null }
           void Promise.resolve(deps.adapter?.removeAttachment?.(attachment) ?? false).then((ok) => {
