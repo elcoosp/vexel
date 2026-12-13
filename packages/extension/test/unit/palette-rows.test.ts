@@ -218,3 +218,34 @@ describe('M34 — computeWindow (virtualized list for > 200 items)', () => {
     expect(at.end).toBeGreaterThan(selected)
   })
 })
+
+// M90 (milestones/M90.md): "Verified publishers via signed manifests
+// (sigstore/minisign) and badge UI." — the remote row carries the
+// verification state; only manifest-verified rows badge as verified.
+describe('M90 — the remote-skill verified badge', () => {
+  it('verified remote rows carry badgeParts.verified; unsigned do not', () => {
+    const rows = buildRows(
+      baseState({
+        mode: 'skills',
+        remoteSkills: [
+          {
+            id: 'a',
+            name: 'verified-skill',
+            repo: 'acme/skills',
+            installs: '2.5K',
+            verification: 'verified',
+          },
+          { id: 'b', name: 'unsigned-skill', repo: 'ghost/skills', installs: '10' },
+        ],
+      })
+    )
+    const verified = rows.find((r) => r.kind === 'item' && r.title === 'verified-skill')
+    expect(verified).toMatchObject({
+      kind: 'item',
+      badgeParts: { repo: 'acme/skills', verified: true },
+    })
+    const unsigned = rows.find((r) => r.kind === 'item' && r.title === 'unsigned-skill')
+    if (unsigned?.kind !== 'item') throw new Error('unsigned row missing')
+    expect(unsigned.badgeParts?.verified ?? false).toBe(false)
+  })
+})
