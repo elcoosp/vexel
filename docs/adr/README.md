@@ -68,6 +68,8 @@
 | [0078](0078-keychain.md) | OS keychain: references only, the value crosses once, the ledger never lies (M86) | Accepted |
 | [0079](0079-prompt-template-format.md) | Prompt templates: a logic-light DSL, values never re-parsed, every expansion budgeted (M87) | Accepted |
 | [0080](0080-skills-v2-spec.md) | Skills v2: compatibility-first loading, namespaced extensions, a validator not a gate (M88) | Accepted |
+| [0083](0083-skill-suggestions.md) | Skill suggestions: one rule grammar, conservative scoring, usage promotes but never manufactures (M91) | Accepted |
+| [0084](0084-project-instructions.md) | Project instructions: read-only ingestion, scope precedence over ecosystem equality, opt-in trust (M92) | Accepted |
 
 ## How to add an ADR
 
