@@ -246,29 +246,29 @@ describe('audit + grant integration (M84)', () => {
     cleanups.push(() => fs.rmSync(root, { recursive: true, force: true }))
     git(root, 'config', 'commit.gpgsign', 'false')
     stageFile(root, 'audited\n')
-    const events: Array<{ action: string; target: string | null }> = []
+    const events: Array<{ action: string | undefined; target: string | null | undefined }> = []
     const host = createServiceHost({
       workspaces: [record],
       audit: {
         append: async (entry) => {
-          events.push({ action: entry.action, target: entry.target })
+          events.push({ action: entry.action, target: entry.target ?? '' })
           return {
             seq: events.length,
             ts: new Date().toISOString(),
             actor: entry.actor,
             capability: entry.capability,
-            action: entry.action,
-            target: entry.target,
+            action: entry.action ?? '',
+            target: entry.target ?? '',
             outcome: entry.outcome,
             durationMs: entry.durationMs,
             hash: '0'.repeat(64),
-            prevHash: '0'.repeat(64),
+            prev: '0'.repeat(64),
           }
         },
         tail: async () => ({ entries: [], total: 0 }),
         exportJsonl: async () => '',
         verifyChain: async () => ({ ok: true }),
-        retention: () => ({ maxEntries: null, maxAgeDays: null }),
+        retention: () => ({ maxEntries: undefined, maxAgeDays: undefined }),
         setRetention: async () => undefined,
         size: () => 0,
         corrupt: false,
