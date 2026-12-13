@@ -1371,6 +1371,45 @@ const handlers: RpcHandlerMap = {
     }
     return { ok: true }
   },
+  /**
+   * M95 (milestones/M95.md): the workflow run store — "State persistence
+   * per thread and resume." The background is the wire gate (the M94
+   * pattern): the plaintext run map ({threadKey → run JSON}) lives only in
+   * memory and on the rpc wire; what reaches chrome.storage is ONE sealed
+   * envelope through the vault (PRIV-inventory key vexel:workflow-runs:v1).
+   * A vault failure is BRIDGE_DOWN — no plaintext fallback, ever.
+   */
+  'workflow.run.get': async ({ threadKey }: CatalogRequest<'workflow.run.get'>) => {
+    const runs = await unsealWorkflowRuns()
+    if (runs === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Workflow run store unavailable')
+    return { run: runs[threadKey] ?? null }
+  },
+  'workflow.run.save': async ({ threadKey, run }: CatalogRequest<'workflow.run.save'>) => {
+    const runs = await unsealWorkflowRuns()
+    if (runs === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Workflow run store unavailable')
+    const next: Record<string, string> = { ...runs, [threadKey]: run }
+    // Bound the map: 16 threads, oldest-updated evicted first — the store
+    // is resume state, never an archive.
+    const entries = Object.entries(next)
+    if (entries.length > 16) {
+      entries.sort((a, b) => runUpdatedAt(a[1]) - runUpdatedAt(b[1]))
+      for (const [key] of entries.slice(0, entries.length - 16)) delete next[key]
+    }
+    if (!(await sealWorkflowRuns(next))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return { ok: true }
+  },
+  'workflow.run.clear': async ({ threadKey }: CatalogRequest<'workflow.run.clear'>) => {
+    const runs = await unsealWorkflowRuns()
+    if (runs === null) throw new RpcHandlerError('BRIDGE_DOWN', 'Workflow run store unavailable')
+    const next: Record<string, string> = { ...runs }
+    delete next[threadKey]
+    if (!(await sealWorkflowRuns(next))) {
+      throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
+    }
+    return { ok: true }
+  },
 }
 
 /** The M113 finding-code guard for the wire (fail-closed). */
@@ -1443,6 +1482,48 @@ async function sealRewriteFeedback(ledger: RewriteFeedbackLedgerV1): Promise<boo
   if (!enc) return false
   const res = await getVexelStores().rewrite.feedback.set({ enc, updatedAt: Date.now() })
   return res.ok
+}
+
+/** Unseal the run envelope into the plaintext {threadKey → run JSON} map. */
+async function unsealWorkflowRuns(): Promise<Record<string, string> | null> {
+  const res = await getVexelStores().workflows.runs.get()
+  if (!res.ok) return null
+  const { enc, updatedAt } = res.value
+  if (updatedAt === 0 && enc.iv === '' && enc.ct === '') return {}
+  const plain = await vaultDecrypt(enc)
+  if (plain === null) return null
+  try {
+    const parsed: unknown = JSON.parse(plain)
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {}
+    const out: Record<string, string> = {}
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof value === 'string') out[key] = value
+    }
+    return out
+  } catch {
+    return {}
+  }
+}
+
+async function sealWorkflowRuns(runs: Record<string, string>): Promise<boolean> {
+  const enc = await vaultEncrypt(JSON.stringify(runs))
+  if (!enc) return false
+  const res = await getVexelStores().workflows.runs.set({ enc, updatedAt: Date.now() })
+  return res.ok
+}
+
+/** The updatedAt of one stored run JSON (the eviction sort key). */
+function runUpdatedAt(runJson: string): number {
+  try {
+    const parsed: unknown = JSON.parse(runJson)
+    if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
+      const at = (parsed as Record<string, unknown>)['updatedAt']
+      if (typeof at === 'number') return at
+    }
+  } catch {
+    // A malformed entry sorts oldest (evicted first).
+  }
+  return 0
 }
 
 /**
