@@ -13,7 +13,7 @@
  *     their names parse from the sources.
  */
 import { describe, expect, it } from 'vitest'
-import { parseWorkflow, serializeWorkflowRun } from '@vexel/core'
+import { parseWorkflow } from '@vexel/core'
 import {
   activeWorkflowRun,
   captureAndContinue,
@@ -235,7 +235,6 @@ describe('M95 — the runner resumes the stored run', () => {
     const captured = captureAndContinue('round trip', THREAD, NOW + 1000, {})
     if (!captured.ok) throw new Error(captured.reason)
     await settle()
-    const active = activeWorkflowRun(THREAD)
     const stored = (await import('../../src/features/workflow-runner')).resolveWorkflow({
       builtinId: 'plan-implement-review',
     })
