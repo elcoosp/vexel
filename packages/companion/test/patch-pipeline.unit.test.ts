@@ -104,7 +104,7 @@ function fixtureWorkspace(): ReturnType<typeof makeWorkspace> {
 
 function runPatch(
   host: ReturnType<typeof createServiceHost>,
-  ws: ReturnType<typeof makeWorkspace>,
+  _ws: ReturnType<typeof makeWorkspace>,
   patch: string,
   extra: Record<string, unknown> = {}
 ): Promise<unknown> {
