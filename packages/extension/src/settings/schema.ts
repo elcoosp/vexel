@@ -327,6 +327,14 @@ export interface VexelSettings {
      * already holds, and nothing is stored.
      */
     promptTemplates: boolean
+    /**
+     * M89: the skill authoring surface (editor dialog, live preview with
+     * sample inputs and the token meter, inline lint, test-run over the
+     * M87 insert seam, save through the planSkillSave gate). Default on —
+     * the editor writes only through the M17-gated `skills.save` wire and
+     * test-run never sends.
+     */
+    skillEditor: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -566,6 +574,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     errorLog: true,
     tutorials: true,
     promptTemplates: true,
+    skillEditor: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1540,6 +1549,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'Kill switch: the prompt template insertion (M87) — templates with variables, conditionals, includes and workspace values resolve through the pure M87 engine (no code execution, hard expansion limits) and insert with the preview-equals-payload guarantee; the workspace values ride the snapshot the surface already holds.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.skillEditor',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the skill authoring surface (M89) — an editor dialog with a schema-aware frontmatter form, Markdown body, variables palette, live preview with sample inputs and the token meter, inline lint through the Skills v2 validator, a test-run that inserts without sending, and a save that refuses invalid drafts unless explicitly overridden.',
     since: '0.4.0',
     stability: 'experimental',
   },
