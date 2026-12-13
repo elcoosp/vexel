@@ -142,3 +142,55 @@ describe('skills migrate (M88: "Migration tool for old layouts")', () => {
     expect(result.moved).toBe(0)
   })
 })
+
+// ---------------------------------------------------------------------------
+// M89 (milestones/M89.md): "Save to workspace `.vexel/skills` or user dir
+// via companion." The save rides the SAME core gate the editor surface
+// uses — "Invalid skills cannot be saved without override."
+// ---------------------------------------------------------------------------
+describe('skills save (M89: "Save to workspace .vexel/skills or user dir via companion")', () => {
+  const VALID = '---\nname: saved-skill\ndescription: Saved through the companion.\n---\nbody'
+
+  it('writes a valid skill into skills/<name>/SKILL.md', () => {
+    const root = workspace()
+    const src = path.join(root, 'draft.md')
+    fsSync.writeFileSync(src, VALID)
+    const lines: string[] = []
+    const exit = runSkillsCommand(['save', root, src], (l) => lines.push(l))
+    expect(exit).toBe(0)
+    const written = path.join(root, 'skills', 'saved-skill', 'SKILL.md')
+    expect(fsSync.readFileSync(written, 'utf8')).toBe(VALID)
+    expect(lines.some((l) => l.includes('saved skills/saved-skill/SKILL.md'))).toBe(true)
+  })
+
+  it('refuses an invalid skill without --force, writing nothing', () => {
+    const root = workspace()
+    const src = path.join(root, 'draft.md')
+    fsSync.writeFileSync(src, '---\nname: saved-skill\ndescription: \n---\nbody')
+    const lines: string[] = []
+    const exit = runSkillsCommand(['save', root, src], (l) => lines.push(l))
+    expect(exit).toBe(1)
+    expect(fsSync.existsSync(path.join(root, 'skills'))).toBe(false)
+    expect(lines.some((l) => l.includes('MISSING_DESCRIPTION'))).toBe(true)
+    expect(lines.some((l) => l.includes('--force'))).toBe(true)
+  })
+
+  it('--force overrides spec violations but never a bad name (path safety)', () => {
+    const root = workspace()
+    const src = path.join(root, 'draft.md')
+    fsSync.writeFileSync(src, '---\nname: ../escape\ndescription: Escape attempt.\n---\nbody')
+    const lines: string[] = []
+    expect(runSkillsCommand(['save', root, src, '--force'], (l) => lines.push(l))).toBe(1)
+    expect(lines.some((l) => l.startsWith('refuse'))).toBe(true)
+    expect(fsSync.existsSync(path.join(root, 'skills'))).toBe(false)
+  })
+
+  it('refuses a missing or unreadable draft file', () => {
+    const root = workspace()
+    const lines: string[] = []
+    expect(runSkillsCommand(['save', root, path.join(root, 'nope.md')], (l) => lines.push(l))).toBe(
+      1
+    )
+    expect(lines[0]).toContain('cannot read')
+  })
+})
