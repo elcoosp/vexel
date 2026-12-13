@@ -44,6 +44,7 @@ plus one spec-owned extension: the flat per-input map under `inputs:`.
 | `requires` | string list | no | lowercase capability tokens (`[a-z][a-z0-9._-]*`) |
 | `license` | string | no | SPDX expression (identifiers joined by `AND`/`OR`/`WITH`) |
 | `references` | string list | no | relative text-file paths — the M23 path policy (no traversal, no dotfiles, text extensions); loaded lazily |
+| `mode` | boolean | no | M93 session-mode skill — `mode: true` lists the skill as a session mode; its body is the scoped thread instruction the mode bar composes with the draft (see `docs/session-modes.md`). The frontmatter grammar scalarizes values, so the unquoted (or quoted) `true`/`false` literals are coerced for this field only; anything else is a `BAD_MODE` violation. |
 
 `x-*` fields are preserved verbatim and reported to the UI as vendor
 extensions.
@@ -122,3 +123,8 @@ is for editors and third-party tooling.
   for `~/.agents/skills` and Claude-style skills, the asset policy
   (references lazy, scripts never executed), the validator CLI and the
   migration planner.
+- M93 (additive, same spec version): the `mode` boolean field — a skill
+  with `mode: true` is a session-mode definition; the extension's mode
+  picker lists it and applies its body as the scoped thread instruction.
+  Additive and back-compatible: skills without `mode` parse exactly as
+  before, and `mode: false` is an explicit "not a mode".
