@@ -12,11 +12,11 @@ msgstr ""
 msgid " (restored turn)"
 msgstr " （復元されたターン）"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(answer only)"
 msgstr "（回答のみ）"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(detached — text from the index)"
 msgstr "（分離 — インデックスのテキスト）"
 
@@ -115,7 +115,7 @@ msgstr "ベクトル {0} MB"
 #. placeholder {1}: plan.sections.length
 #. placeholder {2}: plan.totalTokens
 #. placeholder {3}: plan.budgetTokens
-#: src/features/project-instructions.ts:217
+#: src/features/project-instructions.ts:222
 msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
 msgstr "{1} ファイル中 {0} を保持（約 {2} トークン、予算 {3}）"
 
@@ -140,7 +140,7 @@ msgstr "{1} トークンのうち {0} · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
+#: src/features/export-dialog.ts:234
 msgid "{0} of {1} turns selected"
 msgstr "{1} 件中 {0} 件のターンを選択中"
 
@@ -369,7 +369,7 @@ msgstr "アクティビティ ログ"
 msgid "Add"
 msgstr "追加"
 
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:798
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "先にファイル拡張子を追加してください（例: .{suggestedExt}）"
 
@@ -469,6 +469,10 @@ msgstr "回答"
 msgid "Answer {0}"
 msgstr "回答 {0}"
 
+#: src/features/workflow-runner-panel.ts:318
+msgid "Answer captured — continue to the next step?"
+msgstr "回答を取得しました — 次のステップへ進みますか？"
+
 #: src/features/reading-panel.ts:222
 msgid "Answer to read"
 msgstr "読む回答"
@@ -485,6 +489,7 @@ msgstr "{0} 件のファイルを適用しました"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
+#: src/features/session-modes-bar.ts:219
 msgid "Apply"
 msgstr "適用"
 
@@ -509,17 +514,21 @@ msgstr "この回答のすべてのファイルを 1 つのアトミックなバ
 msgid "Apply import"
 msgstr "インポートを適用"
 
-#: src/features/code-save.ts:701
-#: src/features/code-save.ts:757
-#: src/features/code-save.ts:767
+#: src/features/code-save.ts:714
+#: src/features/code-save.ts:770
+#: src/features/code-save.ts:780
 msgid "Apply merged"
 msgstr "マージを適用"
+
+#: src/features/session-modes-bar.ts:218
+msgid "Apply mode text"
+msgstr "モードテキストを適用"
 
 #: src/features/patch-pipeline-surface.ts:126
 msgid "Apply only"
 msgstr "適用のみ"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:480
 msgid "Apply patch"
 msgstr "パッチを適用"
 
@@ -607,7 +616,7 @@ msgstr "@ でファイル添付＆フォルダ一括パック"
 msgid "Attach image"
 msgstr "画像を添付"
 
-#: src/features/project-instructions.ts:197
+#: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "指示をコンポーザーに添付"
 
@@ -638,7 +647,7 @@ msgstr "選択した項目を添付"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
-#: src/features/project-instructions.ts:198
+#: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "コンポーザーに添付"
 
@@ -688,7 +697,7 @@ msgstr "添付を {next} に変更しました"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "添付ファイル"
 
@@ -710,7 +719,7 @@ msgid "Auto rule"
 msgstr "自動ルール"
 
 #. placeholder {0}: auto.skillId
-#: src/features/skill-suggest.ts:433
+#: src/features/skill-suggest.ts:437
 msgid "Auto rule attached {0}."
 msgstr "自動ルールが {0} を適用しました。"
 
@@ -913,8 +922,8 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読書中"
 
-#: src/features/code-save.ts:275
-#: src/features/export-dialog.ts:274
+#: src/features/code-save.ts:288
+#: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
 #: src/features/ocr-preview-card.ts:233
@@ -933,6 +942,14 @@ msgstr "機能の許可は組織のポリシーで管理されています — �
 #: src/options.ts:959
 msgid "Capability grants"
 msgstr "機能の許可"
+
+#: src/features/workflow-runner-panel.ts:351
+msgid "Capture & continue"
+msgstr "取得して続行"
+
+#: src/features/workflow-runner-panel.ts:352
+msgid "Capture and continue"
+msgstr "取得して続行"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -1024,11 +1041,11 @@ msgstr "チェックポイントを整理しました"
 msgid "chip"
 msgstr "サイト"
 
-#: src/features/export-dialog.ts:155
+#: src/features/export-dialog.ts:156
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "ターン・形式・内容を選択してください。ファイルはこの端末から出ません。"
 
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:265
 msgid "Citations"
 msgstr "引用"
 
@@ -1199,7 +1216,7 @@ msgstr "コンテキスト予算パネルを閉じる"
 msgid "Close embedding model manager"
 msgstr "埋め込みモデルマネージャーを閉じる"
 
-#: src/features/project-instructions.ts:174
+#: src/features/project-instructions.ts:172
 msgid "Close project instructions"
 msgstr "プロジェクト指示を閉じる"
 
@@ -1273,7 +1290,7 @@ msgstr "コード"
 msgid "Code block actions"
 msgstr "コードブロックの操作"
 
-#: src/features/export-dialog.ts:262
+#: src/features/export-dialog.ts:263
 msgid "Code blocks"
 msgstr "コードブロック"
 
@@ -1472,6 +1489,7 @@ msgid "Context window nearly full"
 msgstr "コンテキストウィンドウがほぼ満杯です"
 
 #: src/features/onboarding.ts:461
+#: src/features/workflow-runner-panel.ts:322
 msgid "Continue"
 msgstr "次へ"
 
@@ -1488,7 +1506,7 @@ msgstr "会話ブランチ"
 msgid "Conversation branches opened"
 msgstr "会話ブランチパネルを開きました"
 
-#: src/features/export-dialog.ts:367
+#: src/features/export-dialog.ts:383
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "会話をエクスポートしました（{kb} KB）"
@@ -1669,6 +1687,10 @@ msgstr "CSV をコピーしました"
 msgid "Current tab"
 msgstr "現在のタブ"
 
+#: src/features/workflow-runner-panel.ts:216
+msgid "Custom workflow (JSON)"
+msgstr "カスタムワークフロー (JSON)"
+
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
 #~ msgstr "デバッグとテストをエンドツーエンドで"
@@ -1793,7 +1815,7 @@ msgstr "差分プレビュー: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "次元 {0} · 単語と文字のハッシュ特徴"
 
-#: src/features/project-instructions.ts:218
+#: src/features/project-instructions.ts:223
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "無効 — 信頼できない指示には明示的な有効化が必要です。"
 
@@ -1921,6 +1943,11 @@ msgstr "このサイトで有効にする"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "有効になりました — そのサイトを一度再読み込みして Vexel を起動してください。"
 
+#: src/features/workflow-runner-panel.ts:257
+#: src/features/workflow-runner-panel.ts:258
+msgid "End workflow"
+msgstr "ワークフローを終了"
+
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "エンジン"
@@ -1972,6 +1999,10 @@ msgstr "推定はデバイス内 M42 トークンカウンタに基づきます�
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "すべての操作は必要になるまで画面の邪魔をしません — このステップを完了するにはチートシートを一度開いてください。"
 
+#: src/features/session-modes-bar.ts:211
+msgid "Every message"
+msgstr "毎回のメッセージ"
+
 #: src/options.ts:986
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "コンパニオンの機密性の高い操作（読み取り、書き込み、コマンド、インストール、許可の決定）はすべて、フィルタリング・エクスポート・検証できるローカルのハッシュチェーン ログに記録されます。"
@@ -1990,7 +2021,7 @@ msgstr "すべて"
 msgid "expansion is all-or-nothing."
 msgstr "展開は全か無かです。"
 
-#: src/features/export-dialog.ts:278
+#: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
@@ -2000,7 +2031,7 @@ msgstr "エクスポート"
 #~ msgstr ".md 出力"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-dialog.ts:349
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -2036,7 +2067,7 @@ msgid "Export PNG"
 msgstr "PNG をエクスポート"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-dialog.ts:372
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -2050,8 +2081,8 @@ msgstr "設定をエクスポート"
 msgid "Export SVG"
 msgstr "SVG をエクスポート"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-dialog.ts:147
+#: src/features/export-dialog.ts:153
 #: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "スレッドをエクスポート"
@@ -2075,7 +2106,7 @@ msgid "Exported {0} turns"
 msgstr "{0} 件のターンをエクスポートしました"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
+#: src/features/export-dialog.ts:378
 msgid "Exported with possible secrets: {0}"
 msgstr "機密情報の可能性があるまま書き出しました: {0}"
 
@@ -2098,8 +2129,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "失敗したリクエスト"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:827
+#: src/features/code-save.ts:651
+#: src/features/code-save.ts:840
 msgid "Failed to write file"
 msgstr "ファイルの書き込みに失敗しました"
 
@@ -2156,7 +2187,7 @@ msgstr "取得中…"
 msgid "file"
 msgstr "ファイル"
 
-#: src/features/code-save.ts:573
+#: src/features/code-save.ts:586
 msgid "File exists — review the diff, then overwrite:"
 msgstr "ファイルが存在します — 差分を確認してから上書きしてください："
 
@@ -2229,6 +2260,10 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "読み上げが完了しました"
 
+#: src/features/session-modes-bar.ts:211
+msgid "First message"
+msgstr "最初のメッセージ"
+
 #: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
@@ -2254,7 +2289,7 @@ msgstr "修正の指示"
 msgid "Fix undone"
 msgstr "修正を元に戻しました"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:369
 msgid "Folder"
 msgstr "フォルダ"
 
@@ -2273,7 +2308,7 @@ msgstr "フォルダ未接続 — ポップアップまたはパレットから�
 msgid "Folder permission lost"
 msgstr "フォルダの権限が失われました"
 
-#: src/features/code-save.ts:261
+#: src/features/code-save.ts:274
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -2301,8 +2336,8 @@ msgstr "前のバージョンをフォーク"
 msgid "Forked into a new prompt."
 msgstr "新しいプロンプトとしてフォークしました。"
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-dialog.ts:164
+#: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "フォーマット"
@@ -2351,7 +2386,7 @@ msgstr "押し続けて音声入力"
 msgid "Hover any code block to write"
 msgstr "コードブロックにホバーして保存"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
@@ -2435,7 +2470,7 @@ msgstr "{0} 件のスレッドをインポートしました"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "進行中 — ステップ {verified} / {total}"
 
-#: src/features/export-dialog.ts:252
+#: src/features/export-dialog.ts:253
 msgid "Include"
 msgstr "含める"
 
@@ -2455,6 +2490,10 @@ msgstr "引用を含める"
 #: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "コードブロックを含める"
+
+#: src/features/export-dialog.ts:272
+msgid "Include session-mode text"
+msgstr "モードテキストを含める"
 
 #: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
@@ -2513,11 +2552,11 @@ msgstr "インストール失敗: {errMsg}"
 msgid "Instant preview cache"
 msgstr "インスタントプレビューのキャッシュ"
 
-#: src/features/project-instructions.ts:203
+#: src/features/project-instructions.ts:208
 msgid "Instructions attached to the composer — nothing was sent."
 msgstr "指示をコンポーザーに添付しました — 何も送信していません。"
 
-#: src/features/project-instructions.ts:181
+#: src/features/project-instructions.ts:182
 msgid "Instructions document"
 msgstr "指示ドキュメント"
 
@@ -2536,7 +2575,7 @@ msgstr "無効な JSON — 何も適用されません"
 #~ msgid "Isolates root cause, reproduces failure mode, and writes a surgical regression test."
 #~ msgstr "根本原因を特定し、不具合を再現してピンポイントな回帰テストを作成します。"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
@@ -2590,7 +2629,7 @@ msgstr "保持"
 msgid "Keep changes"
 msgstr "変更を保持"
 
-#: src/features/code-save.ts:607
+#: src/features/code-save.ts:620
 msgid "Keep current file"
 msgstr "現在のファイルを保持"
 
@@ -2764,7 +2803,7 @@ msgstr "埋め込みを管理"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "データフロー、状態境界、ボトルネックを分かりやすい構造図に整理します。"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
@@ -2781,23 +2820,23 @@ msgstr "一致"
 msgid "Math tools"
 msgstr "数式ツール"
 
-#: src/features/code-save.ts:685
+#: src/features/code-save.ts:698
 msgid "Merge"
 msgstr "マージ"
 
-#: src/features/code-save.ts:769
+#: src/features/code-save.ts:782
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "マージに失敗しました — ディスク上のファイルが変更されています。開き直して確認してください"
 
-#: src/features/code-save.ts:702
+#: src/features/code-save.ts:715
 msgid "Merge preview ready"
 msgstr "マージプレビューの準備ができました"
 
-#: src/features/code-save.ts:726
+#: src/features/code-save.ts:739
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath} にマージしました ({mergedBytes} B)"
 
-#: src/features/code-save.ts:696
+#: src/features/code-save.ts:709
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "マージ版（ディスク上の編集 + このブロック）:"
 
@@ -2888,11 +2927,11 @@ msgstr "このファイルでは今後しない"
 msgid "New"
 msgstr "新規"
 
-#: src/features/code-save.ts:436
+#: src/features/code-save.ts:449
 msgid "new folder"
 msgstr "新規フォルダ"
 
-#: src/features/code-save.ts:438
+#: src/features/code-save.ts:451
 msgid "New folder on save"
 msgstr "保存時に新規フォルダ作成"
 
@@ -2958,11 +2997,19 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 msgid "No composer found — nothing is attached."
 msgstr "コンポーザーが見つかりません — 何も添付されていません。"
 
+#: src/features/session-modes-bar.ts:245
+msgid "No composer found — the mode text is on the clipboard."
+msgstr "コンポーザーが見つかりません — モードテキストをクリップボードにコピーしました。"
+
+#: src/features/workflow-runner-panel.ts:116
+msgid "No composer found — the workflow prompt is on the clipboard."
+msgstr "コンポーザーが見つかりません — ワークフローのプロンプトをクリップボードにコピーしました。"
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "制約が見つかりません。言語、バージョン、変更してはならないことを追記してください。"
 
-#: src/features/export-dialog.ts:131
+#: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:680
 #: src/features/thread-rail.ts:692
@@ -3103,6 +3150,10 @@ msgstr "構造は一切でっち上げません。"
 msgid "No thread"
 msgstr "スレッドなし"
 
+#: src/features/workflow-runner-panel.ts:372
+msgid "No thread found to attach the workflow to."
+msgstr "ワークフローを紐付けるスレッドが見つかりません。"
+
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "ターンが選択されていません"
@@ -3211,6 +3262,10 @@ msgstr "通知"
 #: src/adapters/drift-surface.ts:40
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
+msgstr "オフ"
+
+#: src/features/session-modes-bar.ts:196
+msgid "Off"
 msgstr "オフ"
 
 #: src/audit/audit-surface.ts:107
@@ -3361,10 +3416,10 @@ msgstr "オーバーライドを保存しました"
 msgid "Oversized"
 msgstr "サイズ超過"
 
-#: src/features/code-save.ts:356
-#: src/features/code-save.ts:602
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:637
+#: src/features/code-save.ts:369
+#: src/features/code-save.ts:615
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:650
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "上書き"
@@ -3417,6 +3472,10 @@ msgstr "ペアリング鍵の有効期限が切れています"
 msgid "Paste a patch first"
 msgstr "まずパッチを貼り付けてください"
 
+#: src/features/workflow-runner-panel.ts:217
+msgid "Paste a vexel.workflow/v1 JSON document"
+msgstr "vexel.workflow/v1 の JSON を貼り付け"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "ペーストをクリップボードにコピーしました — コンポーザが受け付けませんでした"
@@ -3466,7 +3525,7 @@ msgstr "ッチフィードのURL"
 msgid "Patch hunks"
 msgstr "パッチの hunk"
 
-#: src/features/code-save.ts:475
+#: src/features/code-save.ts:488
 msgid "Patch hunks ready for review"
 msgstr "パッチの hunk を確認できます"
 
@@ -3673,8 +3732,8 @@ msgstr "プロファイルを削除しました"
 msgid "Profiles & per-site settings"
 msgstr "プロファイルとサイト別設定"
 
-#: src/features/project-instructions.ts:165
-#: src/features/project-instructions.ts:170
+#: src/features/project-instructions.ts:163
+#: src/features/project-instructions.ts:168
 msgid "Project instructions"
 msgstr "プロジェクト指示"
 
@@ -3784,6 +3843,11 @@ msgstr "再埋め込みが拒否されました"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "再埋め込み中 {0}/{1}（{2}%）"
 
+#: src/features/workflow-runner-panel.ts:337
+#: src/features/workflow-runner-panel.ts:338
+msgid "Re-insert prompt"
+msgstr "プロンプトを再挿入"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "再実行"
@@ -3884,7 +3948,7 @@ msgstr "分割ブロックから再結合済み（ネイティブ構文チェッ
 msgid "Recent files cache"
 msgstr "最近のファイルのキャッシュ"
 
-#: src/features/code-save.ts:522
+#: src/features/code-save.ts:535
 msgid "Recent:"
 msgstr "最近:"
 
@@ -3920,7 +3984,7 @@ msgstr "gitignore 対象外のファイルを再帰的にコンテキストへ�
 msgid "Redact personal data"
 msgstr "個人データをマスク"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:275
 msgid "Redact possible secrets (M18 scan)"
 msgstr "機密情報の可能性をマスキング（M18 スキャン）"
 
@@ -4157,8 +4221,8 @@ msgstr "失敗時に元に戻す"
 msgid "reverted"
 msgstr "取り消し"
 
-#: src/features/code-save.ts:736
-#: src/features/code-save.ts:857
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:870
 msgid "Reverted {relPath}"
 msgstr "{relPath} を元に戻しました"
 
@@ -4170,7 +4234,7 @@ msgstr "確認"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "/review-pr で diff をレビュー"
 
-#: src/features/code-save.ts:468
+#: src/features/code-save.ts:481
 msgid "Review and apply this patch hunk by hunk"
 msgstr "このパッチを hunk 単位で確認して適用する"
 
@@ -4264,7 +4328,7 @@ msgstr "ールバック拒否: {0}"
 msgid "Rolled back — {0}"
 msgstr "ールバックしました — {0}"
 
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "root"
 msgstr "ルート"
 
@@ -4341,9 +4405,9 @@ msgstr "サンプル: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "サンドボックス コンポーザ — スラッシュスキルを試す"
 
-#: src/features/code-save.ts:271
-#: src/features/code-save.ts:805
-#: src/features/code-save.ts:822
+#: src/features/code-save.ts:284
+#: src/features/code-save.ts:818
+#: src/features/code-save.ts:835
 msgid "Save"
 msgstr "保存"
 
@@ -4351,7 +4415,7 @@ msgstr "保存"
 msgid "Save anyway (override)"
 msgstr "強制保存（上書き）"
 
-#: src/features/code-save.ts:151
+#: src/features/code-save.ts:164
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge 経由でコードブロックをローカルに保存"
 
@@ -4363,9 +4427,9 @@ msgstr "コードをファイルに保存"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:627
-#: src/features/code-save.ts:760
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:640
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:820
 msgid "Save denied by the workspace policy: {0}"
 msgstr "ワークスペースのポリシーにより保存が拒否されました: {0}"
 
@@ -4387,7 +4451,7 @@ msgstr "現在の設定に名前を付けて保存し、プロファイルを切
 msgid "Save this thread's code blocks"
 msgstr "このスレッドのコードブロックを保存"
 
-#: src/features/code-save.ts:157
+#: src/features/code-save.ts:170
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "ファイルに保存"
@@ -4399,32 +4463,32 @@ msgstr "保存しました"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:848
+#: src/features/code-save.ts:632
+#: src/features/code-save.ts:861
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} を保存しました（{remoteBytes} B）"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:571
 msgid "Saved ✓"
 msgstr "保存完了 ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:646
-#: src/features/code-save.ts:836
+#: src/features/code-save.ts:659
+#: src/features/code-save.ts:849
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "ローカルに保存しました: {relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:793
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:719
+#: src/features/code-save.ts:804
+#: src/features/code-save.ts:806
 msgid "Saving..."
 msgstr "保存中..."
 
 #. placeholder {0}: s.scope
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "scope {0}"
 msgstr "スコープ {0}"
 
@@ -4541,11 +4605,15 @@ msgstr "秘密情報: 不明"
 msgid "Select a branch leaf to annotate first."
 msgstr "まず注釈を付けるリーフを選択してください。"
 
-#: src/features/export-dialog.ts:199
+#: src/features/session-modes-bar.ts:327
+msgid "Select a session mode first."
+msgstr "先にセッションモードを選択してください。"
+
+#: src/features/export-dialog.ts:200
 msgid "Select all"
 msgstr "すべて選択"
 
-#: src/features/export-dialog.ts:203
+#: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "何も選択しない"
 
@@ -4576,6 +4644,35 @@ msgstr "送信をブロック — 機密情報の可能性: {0}"
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "バグ、セキュリティのエッジケース、競合状態、保守性に焦点を当てたシニアコードレビュー。"
+
+#: src/features/workflow-runner-panel.ts:347
+msgid "Sent? Capture the answer, then continue."
+msgstr "送信した？回答を取得して続行しましょう。"
+
+#: src/features/session-modes-bar.ts:284
+msgid "Session mode off."
+msgstr "セッションモードをオフにしました。"
+
+#. placeholder {0}: active.label
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: {0}"
+msgstr "セッションモード: {0}"
+
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: none"
+msgstr "セッションモード: なし"
+
+#: src/features/session-modes-bar.ts:55
+msgid "Set the thread to Architect mode — systems and trade-offs before code."
+msgstr "スレッドをアーキテクトモードにします — コードの前にシステムとトレードオフを検討します。"
+
+#: src/features/session-modes-bar.ts:57
+msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
+msgstr "スレッドをデバッガーモードにします — 証拠に基づく根本原因の分析です。"
+
+#: src/features/session-modes-bar.ts:56
+msgid "Set the thread to Reviewer mode — rigorous, structured code review."
+msgstr "スレッドをレビュアーモードにします — 厳密で構造化されたコードレビューです。"
 
 #: src/options.ts:650
 msgid "Settings exported"
@@ -4873,6 +4970,10 @@ msgstr "ステージに失敗"
 msgid "Star on GitHub"
 msgstr "GitHub でスター"
 
+#: src/features/workflow-runner-panel.ts:221
+msgid "Start custom workflow"
+msgstr "カスタムワークフローを開始"
+
 #: src/features/voice-dictation-panel.ts:350
 msgid "Start dictating"
 msgstr "音声入力を開始"
@@ -4885,11 +4986,16 @@ msgstr "音声入力を開始"
 msgid "Start using Vexel"
 msgstr "Vexel を使いはじめる"
 
-#. placeholder {0}: machine.stepIndex + 1
-#. placeholder {1}: def.steps.length
-#: src/features/tutorial-panel.ts:350
-#~ msgid "Step {0} of {1}"
-#~ msgstr ""
+#. placeholder {0}: doc.name
+#: src/features/workflow-runner-panel.ts:208
+msgid "Start workflow {0}"
+msgstr "ワークフロー {0} を開始"
+
+#. placeholder {0}: String(stepIndex)
+#. placeholder {1}: String(workflow.steps.length)
+#: src/features/workflow-runner-panel.ts:244
+msgid "Step {0} of {1}"
+msgstr "ステップ {0} / {1}"
 
 #: src/features/tutorial-panel.ts:359
 #~ msgid "Step {stepNo} of {total}"
@@ -5139,6 +5245,10 @@ msgstr "エラーログが読み取りを拒否しました — 拡張機能の�
 msgid "The log is empty."
 msgstr "ログは空です。"
 
+#: src/features/session-modes-bar.ts:334
+msgid "The mode text applies to the first message of this thread."
+msgstr "モードテキストはこのスレッドの最初のメッセージに適用されます。"
+
 #: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "リレーが添付を拒否しました — このタブで Vexel は有効ですか？"
@@ -5167,7 +5277,11 @@ msgstr "スキルに検証エラーがあります — 強制保存するか修�
 msgid "The speech engine failed (network)."
 msgstr "音声エンジンが失敗しました（ネットワーク）。"
 
-#: src/features/project-instructions.ts:264
+#: src/features/workflow-runner-panel.ts:391
+msgid "The stored workflow state is unavailable — start a workflow instead."
+msgstr "保存されたワークフロー状態を利用できません — ワークフローを開始してください。"
+
+#: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
 msgstr "ワークスペースを読み取れませんでした。"
 
@@ -5259,11 +5373,11 @@ msgstr "スレッドのアウトライン"
 msgid "Thread saved to the library"
 msgstr "スレッドをライブラリに保存しました"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: attached"
 msgstr "スレッド: アタッチ済み"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: paused"
 msgstr "スレッド: 一時停止中"
 
@@ -5292,7 +5406,7 @@ msgstr "スキルへ変換"
 msgid "TODO"
 msgstr "TODO"
 
-#: src/features/project-instructions.ts:188
+#: src/features/project-instructions.ts:190
 msgid "Toggle instructions for this thread"
 msgstr "このスレッドの指示を切り替える"
 
@@ -5354,7 +5468,7 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "下のサンドボックスで試してみてください — 実際の組み込みスキルを呼び出すとステップが完了します。"
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
+#: src/features/export-dialog.ts:218
 msgid "Turn {0}"
 msgstr "ターン {0}"
 
@@ -5370,7 +5484,7 @@ msgstr "ターン {0}: ≈ {1} トークン"
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "繰り返しのエンジニアリングプロンプトをワンキーのスラッシュコマンドに変換（設定不要ですぐに利用可能）。"
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-dialog.ts:192
 #: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "ターン"
@@ -5424,8 +5538,8 @@ msgstr "アーカイブ解除"
 msgid "unavailable"
 msgstr "利用不可"
 
-#: src/features/code-save.ts:731
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:744
+#: src/features/code-save.ts:866
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "元に戻す"
@@ -5434,8 +5548,8 @@ msgstr "元に戻す"
 msgid "Undo all"
 msgstr "すべて元に戻す"
 
-#: src/features/code-save.ts:740
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:874
 msgid "Undo failed"
 msgstr "元に戻せませんでした"
 
@@ -5583,9 +5697,21 @@ msgstr "Vexel — スキル (/) & ファイル (@)"
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools 収集"
 
+#: src/features/session-modes-bar.ts:207
+msgid "Vexel mode placement"
+msgstr "Vexel モードの配置"
+
 #: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel は添付したファイルを読み取り、保存したファイルを書き込みます — ここで選択したフォルダ内のみです。フォルダは拡張機能自身が記憶し、Web ページが記憶することはありません。"
+
+#: src/features/session-modes-bar.ts:193
+msgid "Vexel session mode"
+msgstr "Vexel セッションモード"
+
+#: src/features/session-modes-bar.ts:185
+msgid "Vexel session modes"
+msgstr "Vexel セッションモード"
 
 #: src/options.ts:781
 msgid "Vexel settings"
@@ -5600,7 +5726,7 @@ msgstr "許可していないオリジンでは Vexel は起動しません — 
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexelチュートリアル"
 
-#: src/boot.ts:49
+#: src/boot.ts:56
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel が更新されました。再度有効にするにはページを再読み込みしてください。"
 
@@ -5658,6 +5784,22 @@ msgstr "対応している各サイトで有効になる機能 — 登録済み�
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "パレットを開いている間"
+
+#: src/features/workflow-runner-panel.ts:273
+msgid "Workflow complete."
+msgstr "ワークフロー完了。"
+
+#: src/features/workflow-runner-panel.ts:265
+msgid "Workflow ended."
+msgstr "ワークフローを終了しました。"
+
+#: src/features/workflow-runner-panel.ts:176
+msgid "Workflow prompt inserted — review and send it yourself."
+msgstr "ワークフローのプロンプトを挿入しました — 確認して自分で送信してください。"
+
+#: src/features/workflow-runner-panel.ts:198
+msgid "Workflows"
+msgstr "ワークフロー"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
