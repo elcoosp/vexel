@@ -12,11 +12,11 @@ msgstr ""
 msgid " (restored turn)"
 msgstr " (restored turn)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(answer only)"
 msgstr "(answer only)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(detached — text from the index)"
 msgstr "(detached — text from the index)"
 
@@ -115,7 +115,7 @@ msgstr "{0} MB of vectors"
 #. placeholder {1}: plan.sections.length
 #. placeholder {2}: plan.totalTokens
 #. placeholder {3}: plan.budgetTokens
-#: src/features/project-instructions.ts:217
+#: src/features/project-instructions.ts:222
 msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
 msgstr "เก็บ {0} จาก {1} ไฟล์ (~{2} โทเคน, งบ {3})"
 
@@ -140,7 +140,7 @@ msgstr "{0} of {1} tokens · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
+#: src/features/export-dialog.ts:234
 msgid "{0} of {1} turns selected"
 msgstr "{0} of {1} turns selected"
 
@@ -336,7 +336,7 @@ msgstr "บันทึกกิจกรรม"
 msgid "Add"
 msgstr "Add"
 
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:798
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Add a file extension first (e.g. .{suggestedExt})"
 
@@ -436,6 +436,10 @@ msgstr "คำตอบ"
 msgid "Answer {0}"
 msgstr "คำตอบ {0}"
 
+#: src/features/workflow-runner-panel.ts:318
+msgid "Answer captured — continue to the next step?"
+msgstr "จับคำตอบแล้ว — ไปขั้นตอนถัดไปหรือไม่?"
+
 #: src/features/reading-panel.ts:222
 msgid "Answer to read"
 msgstr "คำตอบสำหรับการอ่าน"
@@ -452,6 +456,7 @@ msgstr "นำไปใช้แล้ว {0} ไฟล์"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
+#: src/features/session-modes-bar.ts:219
 msgid "Apply"
 msgstr "นำไปใช้"
 
@@ -476,17 +481,21 @@ msgstr "นำไปใช้ไฟล์ทั้งหมดของคำต
 msgid "Apply import"
 msgstr "นำการนำเข้าไปใช้"
 
-#: src/features/code-save.ts:701
-#: src/features/code-save.ts:757
-#: src/features/code-save.ts:767
+#: src/features/code-save.ts:714
+#: src/features/code-save.ts:770
+#: src/features/code-save.ts:780
 msgid "Apply merged"
 msgstr "นำการผสานไปใช้"
+
+#: src/features/session-modes-bar.ts:218
+msgid "Apply mode text"
+msgstr "ใช้ข้อความโหมด"
 
 #: src/features/patch-pipeline-surface.ts:126
 msgid "Apply only"
 msgstr "ใช้อย่างเดียว"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:480
 msgid "Apply patch"
 msgstr "นำแพตช์ไปใช้"
 
@@ -574,7 +583,7 @@ msgstr "แนบไฟล์ & แพ็กโฟลเดอร์ทั้ง
 msgid "Attach image"
 msgstr "แนบรูปภาพ"
 
-#: src/features/project-instructions.ts:197
+#: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "แนบคำแนะนำลงในช่องเขียน"
 
@@ -605,7 +614,7 @@ msgstr "แนบรายการที่เลือก"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
-#: src/features/project-instructions.ts:198
+#: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "แนบไปยังตัวแก้ไข"
 
@@ -652,7 +661,7 @@ msgstr "เปลี่ยนชื่อไฟล์แนบเป็น {next
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "ไฟล์แนบ"
 
@@ -674,7 +683,7 @@ msgid "Auto rule"
 msgstr "กฎอัตโนมัติ"
 
 #. placeholder {0}: auto.skillId
-#: src/features/skill-suggest.ts:433
+#: src/features/skill-suggest.ts:437
 msgid "Auto rule attached {0}."
 msgstr "กฎอัตโนมัติแนบ {0} แล้ว"
 
@@ -877,8 +886,8 @@ msgstr "Cached last exchange ({0} turns)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Cached last exchange ({0} turns) • Reading"
 
-#: src/features/code-save.ts:275
-#: src/features/export-dialog.ts:274
+#: src/features/code-save.ts:288
+#: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
 #: src/features/ocr-preview-card.ts:233
@@ -897,6 +906,14 @@ msgstr "การตัดสินใจเรื่องความสาม
 #: src/options.ts:959
 msgid "Capability grants"
 msgstr "การให้สิทธิ์ความสามารถ"
+
+#: src/features/workflow-runner-panel.ts:351
+msgid "Capture & continue"
+msgstr "จับและดำเนินต่อ"
+
+#: src/features/workflow-runner-panel.ts:352
+msgid "Capture and continue"
+msgstr "จับและดำเนินต่อ"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -988,11 +1005,11 @@ msgstr "ตัดจุดตรวจสอบแล้ว"
 msgid "chip"
 msgstr "chip"
 
-#: src/features/export-dialog.ts:155
+#: src/features/export-dialog.ts:156
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "Choose turns, format and what to include — the file stays on this device."
 
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:265
 msgid "Citations"
 msgstr "Citations"
 
@@ -1163,7 +1180,7 @@ msgstr "Close context budget panel"
 msgid "Close embedding model manager"
 msgstr "Close embedding model manager"
 
-#: src/features/project-instructions.ts:174
+#: src/features/project-instructions.ts:172
 msgid "Close project instructions"
 msgstr "ปิดคำแนะนำโครงการ"
 
@@ -1237,7 +1254,7 @@ msgstr "โค้ด"
 msgid "Code block actions"
 msgstr "การดำเนินการบล็อกโค้ด"
 
-#: src/features/export-dialog.ts:262
+#: src/features/export-dialog.ts:263
 msgid "Code blocks"
 msgstr "บล็อกโค้ด"
 
@@ -1424,6 +1441,7 @@ msgid "Context window nearly full"
 msgstr "หน้าต่างบริบทเกือดเต็มแล้ว"
 
 #: src/features/onboarding.ts:461
+#: src/features/workflow-runner-panel.ts:322
 msgid "Continue"
 msgstr "ดำเนินการต่อ"
 
@@ -1440,7 +1458,7 @@ msgstr "สาขาของบทสนทนา"
 msgid "Conversation branches opened"
 msgstr "เปิดสาขาของบทสนทนาแล้ว"
 
-#: src/features/export-dialog.ts:367
+#: src/features/export-dialog.ts:383
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "ส่งออกบทสนทนาแล้ว ({kb} KB)"
@@ -1621,6 +1639,10 @@ msgstr "คัดลอก CSV แล้ว"
 msgid "Current tab"
 msgstr "แท็บปัจจุบัน"
 
+#: src/features/workflow-runner-panel.ts:216
+msgid "Custom workflow (JSON)"
+msgstr "เวิร์กโฟลว์แบบกำหนดเอง (JSON)"
+
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
 #~ msgstr "ดีบักและทดสอบครบทั้งกระบวนการ"
@@ -1745,7 +1767,7 @@ msgstr "ดูตัวอย่าง diff: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "มิติ {0} · คุณลักษณะของคำและอักขระที่แฮชแล้ว"
 
-#: src/features/project-instructions.ts:218
+#: src/features/project-instructions.ts:223
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "ปิดอยู่ — คำแนะนำที่ไม่น่าเชื่อถือต้องเปิดใช้อย่างชัดแจ้ง"
 
@@ -1870,6 +1892,11 @@ msgstr "เปิดใช้งานในเว็บไซต์นี้"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "เปิดใช้งานแล้ว — รีโหลดเว็บไซต์อีกครั้งเพื่อเริ่ม Vexel ที่นั่น"
 
+#: src/features/workflow-runner-panel.ts:257
+#: src/features/workflow-runner-panel.ts:258
+msgid "End workflow"
+msgstr "จบเวิร์กโฟลว์"
+
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "เอนจิ้น"
@@ -1915,6 +1942,10 @@ msgstr "การประมาณการใช้ตัวนับโทเ
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "ทุกการกระทำจะไม่รบกวนจนกว่าคุณจะต้องใช้ — เปิดสรุปปุ่มลัดหนึ่งครั้งเพื่อทำขั้นตอนนี้ให้เสร็จ"
 
+#: src/features/session-modes-bar.ts:211
+msgid "Every message"
+msgstr "ทุกข้อความ"
+
 #: src/options.ts:986
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "ทุกการกระทำที่ละเอียดอ่อนของ companion — การอ่าน การเขียน คำสั่ง การติดตั้ง และการตัดสินใจให้สิทธิ์ — จะถูกบันทึกในบันทึกแบบแฮชเชนในเครื่องที่คุณกรอง ส่งออก และตรวจสอบได้"
@@ -1933,14 +1964,14 @@ msgstr "ทุกอย่าง"
 msgid "expansion is all-or-nothing."
 msgstr "การขยายทั้งหมดหรือไม่เลย"
 
-#: src/features/export-dialog.ts:278
+#: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "ส่งออก"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-dialog.ts:349
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -1976,7 +2007,7 @@ msgid "Export PNG"
 msgstr "ส่งออก PNG"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-dialog.ts:372
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -1990,8 +2021,8 @@ msgstr "การตั้งค่าการส่งออก"
 msgid "Export SVG"
 msgstr "ส่งออก SVG"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-dialog.ts:147
+#: src/features/export-dialog.ts:153
 #: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "ส่งออกคำถาม"
@@ -2012,7 +2043,7 @@ msgid "Exported {0} turns"
 msgstr "ส่งออกแล้ว {0} รอบ"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
+#: src/features/export-dialog.ts:378
 msgid "Exported with possible secrets: {0}"
 msgstr "ส่งออกแล้วพบข้อมูลลับที่เป็นไปได้: {0}"
 
@@ -2035,8 +2066,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "คำร้องล้มเหลว"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:827
+#: src/features/code-save.ts:651
+#: src/features/code-save.ts:840
 msgid "Failed to write file"
 msgstr "ไม่สามารถเขียนไฟล์"
 
@@ -2087,7 +2118,7 @@ msgstr "กำลังดึง..."
 msgid "file"
 msgstr "ไฟล์"
 
-#: src/features/code-save.ts:573
+#: src/features/code-save.ts:586
 msgid "File exists — review the diff, then overwrite:"
 msgstr "มีไฟล์อยู่แล้ว — ตรวจสอบ diff, แล้วทับซ้ำ:"
 
@@ -2160,6 +2191,10 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "อ่านเสร็จแล้ว"
 
+#: src/features/session-modes-bar.ts:211
+msgid "First message"
+msgstr "เฉพาะข้อความแรก"
+
 #: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
@@ -2185,7 +2220,7 @@ msgstr "คำสั่งการแก้ไข"
 msgid "Fix undone"
 msgstr "ยกเลิกการแก้ไข"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:369
 msgid "Folder"
 msgstr "โฟลเดอร์"
 
@@ -2204,7 +2239,7 @@ msgstr "โฟลเดอร์ไม่ได้เชื่อมต่อ �
 msgid "Folder permission lost"
 msgstr "สิทธิ์การเข้าถึงโฟลเดอร์สูญหาย"
 
-#: src/features/code-save.ts:261
+#: src/features/code-save.ts:274
 msgid "folder/filename.ext"
 msgstr "โฟลเดอร์/ชื่อไฟล์.ext"
 
@@ -2232,8 +2267,8 @@ msgstr "แยกสาขาก่อนหน้า"
 msgid "Forked into a new prompt."
 msgstr "แยกสาขาเป็นคำถามใหม่"
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-dialog.ts:164
+#: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "รูปแบบ"
@@ -2282,7 +2317,7 @@ msgstr "กดเพื่อพูด"
 msgid "Hover any code block to write"
 msgstr "วางเมื่อชี้ไปที่บล็อกโค้ด"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
@@ -2366,7 +2401,7 @@ msgstr "Imported {0} thread(s)"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "กำลังดำเนินการ — ขั้นตอนที่ {verified} จาก {total}"
 
-#: src/features/export-dialog.ts:252
+#: src/features/export-dialog.ts:253
 msgid "Include"
 msgstr "Include"
 
@@ -2386,6 +2421,10 @@ msgstr "Include citations"
 #: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "Include code blocks"
+
+#: src/features/export-dialog.ts:272
+msgid "Include session-mode text"
+msgstr "รวมข้อความโหมด"
 
 #: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
@@ -2435,11 +2474,11 @@ msgstr "Install failed: {errMsg}"
 msgid "Instant preview cache"
 msgstr "Instant preview cache"
 
-#: src/features/project-instructions.ts:203
+#: src/features/project-instructions.ts:208
 msgid "Instructions attached to the composer — nothing was sent."
 msgstr "แนบคำแนะนำลงในช่องเขียนแล้ว — ไม่มีการส่งอะไร"
 
-#: src/features/project-instructions.ts:181
+#: src/features/project-instructions.ts:182
 msgid "Instructions document"
 msgstr "เอกสารคำแนะนำ"
 
@@ -2455,7 +2494,7 @@ msgstr "Interactive welcome tour & local folder setup"
 msgid "Invalid JSON — nothing applied"
 msgstr "Invalid JSON — nothing applied"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
@@ -2509,7 +2548,7 @@ msgstr "Keep"
 msgid "Keep changes"
 msgstr "เก็บการเปลี่ยนแปลง"
 
-#: src/features/code-save.ts:607
+#: src/features/code-save.ts:620
 msgid "Keep current file"
 msgstr "Keep current file"
 
@@ -2677,7 +2716,7 @@ msgstr "Manage AI models"
 msgid "Manage embeddings"
 msgstr "Manage embeddings"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
@@ -2694,23 +2733,23 @@ msgstr "จับคู่"
 msgid "Math tools"
 msgstr "Math tools"
 
-#: src/features/code-save.ts:685
+#: src/features/code-save.ts:698
 msgid "Merge"
 msgstr "Merge"
 
-#: src/features/code-save.ts:769
+#: src/features/code-save.ts:782
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Merge failed — the file changed on disk; reopen and review"
 
-#: src/features/code-save.ts:702
+#: src/features/code-save.ts:715
 msgid "Merge preview ready"
 msgstr "Merge preview ready"
 
-#: src/features/code-save.ts:726
+#: src/features/code-save.ts:739
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Merged into {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:696
+#: src/features/code-save.ts:709
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Merged version (your on-disk edits + this block):"
 
@@ -2801,11 +2840,11 @@ msgstr "Never for this file"
 msgid "New"
 msgstr "New"
 
-#: src/features/code-save.ts:436
+#: src/features/code-save.ts:449
 msgid "new folder"
 msgstr "new folder"
 
-#: src/features/code-save.ts:438
+#: src/features/code-save.ts:451
 msgid "New folder on save"
 msgstr "New folder on save"
 
@@ -2871,11 +2910,19 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 msgid "No composer found — nothing is attached."
 msgstr "No composer found — nothing is attached."
 
+#: src/features/session-modes-bar.ts:245
+msgid "No composer found — the mode text is on the clipboard."
+msgstr "ไม่พบช่องพิมพ์ข้อความ — คัดลอกข้อความโหมดไปยังคลิปบอร์ดแล้ว"
+
+#: src/features/workflow-runner-panel.ts:116
+msgid "No composer found — the workflow prompt is on the clipboard."
+msgstr "ไม่พบช่องพิมพ์ข้อความ — คัดลอกพรอมต์เวิร์กโฟลว์ไปยังคลิปบอร์ดแล้ว"
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "No constraints found — add the language, versions, or what must not change."
 
-#: src/features/export-dialog.ts:131
+#: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:680
 #: src/features/thread-rail.ts:692
@@ -3016,6 +3063,10 @@ msgstr "no structure is invented."
 msgid "No thread"
 msgstr "ไม่มีเธรด"
 
+#: src/features/workflow-runner-panel.ts:372
+msgid "No thread found to attach the workflow to."
+msgstr "ไม่พบหัวข้อสำหรับผูกเวิร์กโฟลว์"
+
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "No turns selected"
@@ -3121,6 +3172,10 @@ msgstr "การแจ้งเตือน"
 #: src/adapters/drift-surface.ts:40
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
+msgstr "ปิด"
+
+#: src/features/session-modes-bar.ts:196
+msgid "Off"
 msgstr "ปิด"
 
 #: src/audit/audit-surface.ts:107
@@ -3271,10 +3326,10 @@ msgstr "แทนที่ที่บันทึกไว้แล้ว"
 msgid "Oversized"
 msgstr "ใหญ่เกินไป"
 
-#: src/features/code-save.ts:356
-#: src/features/code-save.ts:602
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:637
+#: src/features/code-save.ts:369
+#: src/features/code-save.ts:615
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:650
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "เขียนทับ"
@@ -3327,6 +3382,10 @@ msgstr "คีย์สำหรับจับคู่หมดอายุแ
 msgid "Paste a patch first"
 msgstr "วางแพตช์ก่อน"
 
+#: src/features/workflow-runner-panel.ts:217
+msgid "Paste a vexel.workflow/v1 JSON document"
+msgstr "วางเอกสาร JSON vexel.workflow/v1"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "คัดลอกไปวางแล้ว — ตัวแต่งคำไม่รับ"
@@ -3370,7 +3429,7 @@ msgstr "RL ของฟีดแพตช์"
 msgid "Patch hunks"
 msgstr "แก้ไขส่วน"
 
-#: src/features/code-save.ts:475
+#: src/features/code-save.ts:488
 msgid "Patch hunks ready for review"
 msgstr "พร้อมตรวจสอบแก้ไขส่วน"
 
@@ -3577,8 +3636,8 @@ msgstr "ลบโปรไฟล์แล้ว"
 msgid "Profiles & per-site settings"
 msgstr "โปรไฟล์ & การตั้งค่าต่อไซต์"
 
-#: src/features/project-instructions.ts:165
-#: src/features/project-instructions.ts:170
+#: src/features/project-instructions.ts:163
+#: src/features/project-instructions.ts:168
 msgid "Project instructions"
 msgstr "คำแนะนำโครงการ"
 
@@ -3685,6 +3744,11 @@ msgstr "ปฏิเสธการเรียกใช้ใหม่"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "กำลังเรียกใช้ใหม่ {0} จาก {1} ({2}%)"
 
+#: src/features/workflow-runner-panel.ts:337
+#: src/features/workflow-runner-panel.ts:338
+msgid "Re-insert prompt"
+msgstr "แทรกพรอมต์อีกครั้ง"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "รันใหม่"
@@ -3785,7 +3849,7 @@ msgstr "รวมจากบล็อคที่แบ่ง (ไม่มี�
 msgid "Recent files cache"
 msgstr "แคชไฟล์ล่าสุด"
 
-#: src/features/code-save.ts:522
+#: src/features/code-save.ts:535
 msgid "Recent:"
 msgstr "ล่าสุด:"
 
@@ -3821,7 +3885,7 @@ msgstr "บรรจบแฟ้มที่ไม่ถูก gitignore เข�
 msgid "Redact personal data"
 msgstr "ซ่อนข้อมูลส่วนตัว"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:275
 msgid "Redact possible secrets (M18 scan)"
 msgstr "ซ่อนข้อมูลลับที่อาจเป็นไปได้ (สแกน M18)"
 
@@ -4052,8 +4116,8 @@ msgstr "ย้อนกลับเมื่อล้มเหลว"
 msgid "reverted"
 msgstr "ย้อนกลับแล้ว"
 
-#: src/features/code-save.ts:736
-#: src/features/code-save.ts:857
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:870
 msgid "Reverted {relPath}"
 msgstr "ย้อนกลับ {relPath}"
 
@@ -4065,7 +4129,7 @@ msgstr "ตรวจสอบ"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "รีวิว diff ด้วย /review-pr"
 
-#: src/features/code-save.ts:468
+#: src/features/code-save.ts:481
 msgid "Review and apply this patch hunk by hunk"
 msgstr "ตรวจสอบและใช้แพตช์ชิ้นนี้ ชิ้นละชิ้น"
 
@@ -4159,7 +4223,7 @@ msgstr "ารย้อนกลับถูกปฏิเสธ: {0}"
 msgid "Rolled back — {0}"
 msgstr "้อนกลับแล้ว — {0}"
 
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "root"
 msgstr "ราก"
 
@@ -4236,9 +4300,9 @@ msgstr "ตัวอย่าง: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "ตัวสร้างข้อความในแซนด์บ็อกซ์ — ลองใช้ทักษะ slash ที่นี่"
 
-#: src/features/code-save.ts:271
-#: src/features/code-save.ts:805
-#: src/features/code-save.ts:822
+#: src/features/code-save.ts:284
+#: src/features/code-save.ts:818
+#: src/features/code-save.ts:835
 msgid "Save"
 msgstr "บันทึก"
 
@@ -4246,7 +4310,7 @@ msgstr "บันทึก"
 msgid "Save anyway (override)"
 msgstr "บันทึกต่อไป (บังคับ)"
 
-#: src/features/code-save.ts:151
+#: src/features/code-save.ts:164
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "บันทึกบล็อกโค้ดลงไฟล์ในเครื่องผ่าน Vexel Bridge"
 
@@ -4258,9 +4322,9 @@ msgstr "บันทึกโค้ดลงไฟล์"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:627
-#: src/features/code-save.ts:760
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:640
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:820
 msgid "Save denied by the workspace policy: {0}"
 msgstr "บันทึกถูกปฏิเสธโดยนโยบายของเวิร์กสเปซ: {0}"
 
@@ -4282,7 +4346,7 @@ msgstr "บันทึกการตั้งค่าปัจจุบัน
 msgid "Save this thread's code blocks"
 msgstr "บันทึกบล็อกโค้ดของสายนี้"
 
-#: src/features/code-save.ts:157
+#: src/features/code-save.ts:170
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "บันทึกลงไฟล์"
@@ -4291,29 +4355,29 @@ msgstr "บันทึกลงไฟล์"
 msgid "Saved"
 msgstr "บันทึกแล้ว"
 
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:848
+#: src/features/code-save.ts:632
+#: src/features/code-save.ts:861
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "บันทึกแล้ว {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:571
 msgid "Saved ✓"
 msgstr "บันทึกแล้ว ✓"
 
-#: src/features/code-save.ts:646
-#: src/features/code-save.ts:836
+#: src/features/code-save.ts:659
+#: src/features/code-save.ts:849
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "บันทึกในเครื่องแล้ว: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:793
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:719
+#: src/features/code-save.ts:804
+#: src/features/code-save.ts:806
 msgid "Saving..."
 msgstr "กำลังบันทึก..."
 
 #. placeholder {0}: s.scope
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "scope {0}"
 msgstr "ขอบเขต {0}"
 
@@ -4430,11 +4494,15 @@ msgstr "secrets: ไม่ทราบ"
 msgid "Select a branch leaf to annotate first."
 msgstr "เลือกใบย่อกิ่งเพื่อเพิ่มคำอธิบายก่อน"
 
-#: src/features/export-dialog.ts:199
+#: src/features/session-modes-bar.ts:327
+msgid "Select a session mode first."
+msgstr "กรุณาเลือกโหมดเซสชันก่อน"
+
+#: src/features/export-dialog.ts:200
 msgid "Select all"
 msgstr "เลือกทั้งหมด"
 
-#: src/features/export-dialog.ts:203
+#: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "ไม่เลือก"
 
@@ -4465,6 +4533,35 @@ msgstr "การส่งถูกบล็อก — อาจมีข้อ�
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "รีวิวโค้ดระดับผู้เชี่ยวชาญ โดยมุ่งเน้นไปที่บั๊ก กรณีขอบด้านความปลอดภัย เงื่อนไขการแข่งขัน และความสามารถในการบำรุงรักษา"
+
+#: src/features/workflow-runner-panel.ts:347
+msgid "Sent? Capture the answer, then continue."
+msgstr "ส่งแล้ว? จับคำตอบแล้วดำเนินต่อ"
+
+#: src/features/session-modes-bar.ts:284
+msgid "Session mode off."
+msgstr "ปิดโหมดเซสชันแล้ว"
+
+#. placeholder {0}: active.label
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: {0}"
+msgstr "โหมดเซสชัน: {0}"
+
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: none"
+msgstr "โหมดเซสชัน: ไม่มี"
+
+#: src/features/session-modes-bar.ts:55
+msgid "Set the thread to Architect mode — systems and trade-offs before code."
+msgstr "ตั้งหัวข้อเป็นโหมดสถาปนิก — พิจารณาระบบและข้อแลกเปลี่ยนก่อนเขียนโค้ด"
+
+#: src/features/session-modes-bar.ts:57
+msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
+msgstr "ตั้งหัวข้อเป็นโหมดดีบัก — วิเคราะห์สาเหตุรากเหง้าจากหลักฐาน"
+
+#: src/features/session-modes-bar.ts:56
+msgid "Set the thread to Reviewer mode — rigorous, structured code review."
+msgstr "ตั้งหัวข้อเป็นโหมดผู้ตรวจ — ตรวจโค้ดอย่างเข้มงวดและเป็นระบบ"
 
 #: src/options.ts:650
 msgid "Settings exported"
@@ -4753,6 +4850,10 @@ msgstr "สเตจไม่สำเร็จ"
 msgid "Star on GitHub"
 msgstr "Star on GitHub"
 
+#: src/features/workflow-runner-panel.ts:221
+msgid "Start custom workflow"
+msgstr "เริ่มเวิร์กโฟลว์แบบกำหนดเอง"
+
 #: src/features/voice-dictation-panel.ts:350
 msgid "Start dictating"
 msgstr "เริ่มพูดคำสั่ง"
@@ -4765,11 +4866,16 @@ msgstr "เริ่มพูดคำสั่ง"
 msgid "Start using Vexel"
 msgstr "เริ่มใช้ Vexel"
 
-#. placeholder {0}: machine.stepIndex + 1
-#. placeholder {1}: def.steps.length
-#: src/features/tutorial-panel.ts:350
-#~ msgid "Step {0} of {1}"
-#~ msgstr ""
+#. placeholder {0}: doc.name
+#: src/features/workflow-runner-panel.ts:208
+msgid "Start workflow {0}"
+msgstr "เริ่มเวิร์กโฟลว์ {0}"
+
+#. placeholder {0}: String(stepIndex)
+#. placeholder {1}: String(workflow.steps.length)
+#: src/features/workflow-runner-panel.ts:244
+msgid "Step {0} of {1}"
+msgstr "ขั้นตอนที่ {0} จาก {1}"
 
 #: src/features/tutorial-panel.ts:359
 #~ msgid "Step {stepNo} of {total}"
@@ -5019,6 +5125,10 @@ msgstr "บันทึกข้อผิดพลาดถูกปฏิเส
 msgid "The log is empty."
 msgstr "บันทึกว่างเปล่า"
 
+#: src/features/session-modes-bar.ts:334
+msgid "The mode text applies to the first message of this thread."
+msgstr "ข้อความโหมดจะใช้กับข้อความแรกของหัวข้อนี้"
+
 #: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "ระบบส่งถูกปฏิเสธการแนบ — Vexel เปิดใช้งานบนแท็บหรือไม่"
@@ -5047,7 +5157,11 @@ msgstr "ทักษะมีข้อผิดพลาดในการตร
 msgid "The speech engine failed (network)."
 msgstr "เอ็นจินการพูดล้มเหลว (เครือข่าย)"
 
-#: src/features/project-instructions.ts:264
+#: src/features/workflow-runner-panel.ts:391
+msgid "The stored workflow state is unavailable — start a workflow instead."
+msgstr "สถานะเวิร์กโฟลว์ที่บันทึกไว้ใช้ไม่ได้ — เริ่มเวิร์กโฟลว์ใหม่"
+
+#: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
 msgstr "ไม่สามารถอ่านพื้นที่ทำงานได้"
 
@@ -5139,11 +5253,11 @@ msgstr "โครงสร้าง Thread"
 msgid "Thread saved to the library"
 msgstr "Thread ถูกบันทึกไว้ในไลบรารี"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: attached"
 msgstr "เธรด: แนบแล้ว"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: paused"
 msgstr "เธรด: หยุดชั่วคราว"
 
@@ -5172,7 +5286,7 @@ msgstr "สร้าง skill"
 msgid "TODO"
 msgstr "งานที่ต้องทำ"
 
-#: src/features/project-instructions.ts:188
+#: src/features/project-instructions.ts:190
 msgid "Toggle instructions for this thread"
 msgstr "สลับคำแนะนำสำหรับเธรดนี้"
 
@@ -5234,7 +5348,7 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "ลองใช้ใน sandbox ด้านล่าง — ขั้นตอนจะเสร็จสมบูรณ์เมื่อคุณเรียกใช้ built-in skill จริง"
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
+#: src/features/export-dialog.ts:218
 msgid "Turn {0}"
 msgstr "เปิด/ปิด {0}"
 
@@ -5244,7 +5358,7 @@ msgstr "เปิด/ปิด {0}"
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "เปิด/ปิด {0}: ~ {1} tokens"
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-dialog.ts:192
 #: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "จำนวนครั้ง"
@@ -5295,8 +5409,8 @@ msgstr "แตกไฟล์"
 msgid "unavailable"
 msgstr "ไม่สามารถใช้ได้"
 
-#: src/features/code-save.ts:731
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:744
+#: src/features/code-save.ts:866
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "ยกเลิก"
@@ -5305,8 +5419,8 @@ msgstr "ยกเลิก"
 msgid "Undo all"
 msgstr "ยกเลิกทั้งหมด"
 
-#: src/features/code-save.ts:740
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:874
 msgid "Undo failed"
 msgstr "การยกเลิกล้มเหลว"
 
@@ -5454,9 +5568,21 @@ msgstr "Vexel — Skills (/) & Files (@)"
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools capture"
 
+#: src/features/session-modes-bar.ts:207
+msgid "Vexel mode placement"
+msgstr "ตำแหน่งโหมด Vexel"
+
 #: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel อ่านไฟล์ที่คุณแนบเข้ามาและเขียนไฟล์ที่คุณบันทึก — เฉพาะภายใน folder ที่คุณเลือกที่นี่. Folder จะถูกจดจำโดย extension เอง ไม่ใช่โดยเว็บเพจ"
+
+#: src/features/session-modes-bar.ts:193
+msgid "Vexel session mode"
+msgstr "โหมดเซสชัน Vexel"
+
+#: src/features/session-modes-bar.ts:185
+msgid "Vexel session modes"
+msgstr "โหมดเซสชัน Vexel"
 
 #: src/options.ts:781
 msgid "Vexel settings"
@@ -5471,7 +5597,7 @@ msgstr "Vexel จะอยู่ในสถานะไม่ทำงานบ
 #~ msgid "Vexel tutorials"
 #~ msgstr "บทเรียน Vexel"
 
-#: src/boot.ts:49
+#: src/boot.ts:56
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel ถูกอัปเดต — รีโหลดหน้าเพื่อเปิดใช้ใหม่"
 
@@ -5526,6 +5652,22 @@ msgstr "สิ่งที่แต่ละ site ที่รองรับเ
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "ขณะที่ palette กำลังเปิดอยู่"
+
+#: src/features/workflow-runner-panel.ts:273
+msgid "Workflow complete."
+msgstr "เวิร์กโฟลว์เสร็จสมบูรณ์"
+
+#: src/features/workflow-runner-panel.ts:265
+msgid "Workflow ended."
+msgstr "เวิร์กโฟลว์สิ้นสุดแล้ว"
+
+#: src/features/workflow-runner-panel.ts:176
+msgid "Workflow prompt inserted — review and send it yourself."
+msgstr "แทรกพรอมต์เวิร์กโฟลว์แล้ว — ตรวจสอบแล้วส่งเอง"
+
+#: src/features/workflow-runner-panel.ts:198
+msgid "Workflows"
+msgstr "เวิร์กโฟลว์"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
