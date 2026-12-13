@@ -230,7 +230,7 @@ msgstr "{name}: neznámý typ souboru — přikládejte text, kód nebo obrázky
 msgid "{pct}% match"
 msgstr "{pct}% shody"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} problémů nalezeno — každý má řešení"
 
@@ -302,9 +302,12 @@ msgstr "Hodnota vypadající jako přihlašovací údaje se chystá opustit stro
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
+#: src/features/prompt-rewrite-panel.ts:219
+#: src/features/review-changes-surface.ts:175
 msgid "Accept"
 msgstr "Přijmout"
 
+#: src/features/review-changes-surface.ts:175
 msgid "Accepted"
 msgstr "Přijato"
 
@@ -363,11 +366,11 @@ msgstr "Modely AI"
 msgid "All"
 msgstr "Vše"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "All checks passed"
 msgstr "Všechny kontroly prošly"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "All features healthy"
 msgstr "Všechny funkce zdravé"
 
@@ -677,7 +680,7 @@ msgstr "Automatické štítky vygenerovány"
 msgid "available"
 msgstr "k dispozici"
 
-#: src/features/palette/view-rows.ts:229
+#: src/features/palette/view-rows.ts:232
 msgid "Available on skills.sh"
 msgstr "Dostupné na skills.sh"
 
@@ -727,11 +730,11 @@ msgstr "Bridge"
 msgid "Bridge journal purged"
 msgstr "Žurnál bridgeu vymazán"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 msgid "Bridge not paired"
 msgstr "Bridge nespárovaný"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge not reachable"
 msgstr "Bridge nedostupný"
 
@@ -739,11 +742,11 @@ msgstr "Bridge nedostupný"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Bridge nepovinný — spárujte jej později z popupu"
 
-#: src/doctor/surface.ts:138
+#: src/doctor/surface.ts:141
 msgid "Bridge outdated"
 msgstr "Bridge zastaralý"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -761,7 +764,7 @@ msgstr "Párování bridgeu"
 msgid "Bridge pairing expired — pair again"
 msgstr "Párování bridgeu vypršelo — párujte znovu"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge running"
 msgstr "Bridge běží"
 
@@ -777,15 +780,15 @@ msgstr "Bridge nedostupný — spusťte jej a zkuste znovu"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Verze bridgeu: {bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:222
+#: src/features/palette/view-rows.ts:225
 msgid "Browse"
 msgstr "Procházet"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser supported"
 msgstr "Prohlížeč podporován"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser unsupported"
 msgstr "Prohlížeč nepodporován"
 
@@ -980,7 +983,7 @@ msgstr "Čisté vlákno zkopírováno do schránky ({kb} KB)"
 #~ msgstr "Vyčistěte kód pomocí /refactor-clean"
 
 #: src/features/log-tail-surface.ts:163
-#: src/features/palette/view-rows.ts:235
+#: src/features/palette/view-rows.ts:238
 msgid "Clear"
 msgstr "Vymazat"
 
@@ -1034,7 +1037,7 @@ msgstr "Vymazáno ✓"
 msgid "Click again to clear everything"
 msgstr "Klikněte znovu pro vymazání všeho"
 
-#: src/features/palette/view-rows.ts:82
+#: src/features/palette/view-rows.ts:85
 msgid "Click again to delete permanently"
 msgstr "Klikněte znovu pro trvalé odstranění"
 
@@ -1158,6 +1161,10 @@ msgstr "Zavřít čtecí panel"
 msgid "Close rewrite assist"
 msgstr "Zavřít asistenta přepisování"
 
+#: src/features/skill-editor.ts:158
+msgid "Close skill editor"
+msgstr "Zavřít editor dovedností"
+
 #: src/features/snippet-panel.ts:194
 msgid "Close snippet panel"
 msgstr "Zavřít panel snippetů"
@@ -1270,14 +1277,23 @@ msgstr "Paleta příkazů"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Příkazy jsou jen pro zobrazení — Vexel je nikdy nespustí."
 
+#: src/features/review-changes-surface.ts:139
 msgid "Commit message copied"
 msgstr "Zpráva commitu zkopírována"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:157
 msgid "Companion not registered"
 msgstr "Companion nezaregistrován"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:159
+msgid "Companion protocol current"
+msgstr "Protokol companionu je aktuální"
+
+#: src/doctor/surface.ts:159
+msgid "Companion protocol mismatch"
+msgstr "Nesoulad protokolu companionu"
+
+#: src/doctor/surface.ts:157
 msgid "Companion registered"
 msgstr "Companion zaregistrován"
 
@@ -1318,7 +1334,7 @@ msgstr "Potvrdit obnovení"
 msgid "Confirm the sensitive-page warning first."
 msgstr "Nejprve potvrďte varování citlivé stránky."
 
-#: src/features/palette/view-rows.ts:89
+#: src/features/palette/view-rows.ts:92
 msgid "Confirm?"
 msgstr "Potvrdit?"
 
@@ -1337,7 +1353,7 @@ msgstr "Připojit složku projektu"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:226
+#: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:387
 msgid "Connected folder: {0}"
@@ -1408,8 +1424,9 @@ msgstr "Konverzace exportována ({kb} KB)"
 msgid "Copied"
 msgstr "Zkopírováno"
 
-#: src/doctor/surface.ts:200
-#: src/doctor/surface.ts:243
+#: src/doctor/surface.ts:205
+#: src/doctor/surface.ts:248
+#: src/doctor/surface.ts:258
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Zkopírováno — spusťte jej v terminálu a znovu spusťte kontroly"
 
@@ -1487,6 +1504,7 @@ msgstr "Zkopírovat čisté Markdown vlákno do schránky"
 msgid "Copy code"
 msgstr "Kopírovat kód"
 
+#: src/features/review-changes-surface.ts:135
 msgid "Copy commit message"
 msgstr "Kopírovat zprávu commitu"
 
@@ -1511,13 +1529,17 @@ msgstr "Kopírovat digest jako Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:201
+#: src/doctor/surface.ts:206
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:244
+#: src/doctor/surface.ts:249
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+
+#: src/doctor/surface.ts:259
+msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
+msgstr "Kopírování selhalo — příkaz je: {COMPANION_UPDATE_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1611,6 +1633,11 @@ msgstr "Odmítnuto"
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "Sestupně"
+
+#: src/features/skill-editor.ts:167
+#: src/features/skill-editor.ts:189
+msgid "Description"
+msgstr "Popis"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -1796,7 +1823,7 @@ msgstr "Správce embedding modelů otevřen"
 msgid "Embedding models"
 msgstr "Embedding modely"
 
-#: src/features/palette/view-rows.ts:358
+#: src/features/palette/view-rows.ts:361
 msgid "Empty folder or no matching files."
 msgstr "Prázdná složka nebo žádné odpovídající soubory."
 
@@ -2008,7 +2035,7 @@ msgstr "Oblíbené se vztahují na list větve."
 msgid "Features"
 msgstr "Funkce"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "Features degraded"
 msgstr "Funkce degradovány"
 
@@ -2034,7 +2061,7 @@ msgstr "Soubor existuje — zkontrolujte diff, pak přepište:"
 msgid "files"
 msgstr "souborů"
 
-#: src/features/palette/view-rows.ts:224
+#: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
@@ -2045,6 +2072,7 @@ msgstr "Soubory"
 msgid "Files ({0})"
 msgstr "Soubory ({0})"
 
+#: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "změněných souborů"
 
@@ -2102,7 +2130,7 @@ msgstr "Čtení dokončeno"
 msgid "First-run onboarding"
 msgstr "Onboarding při prvním spuštění"
 
-#: src/doctor/surface.ts:276
+#: src/doctor/surface.ts:294
 msgid "Fix"
 msgstr "Opravit"
 
@@ -2133,11 +2161,11 @@ msgstr "Složka"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Kontext složky z {folderName}: {0} souborů, {1} přeskočeno · {2} tokenů"
 
-#: src/doctor/surface.ts:229
+#: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Složka nepřipojena — vyberte ji v popupu nebo v paletě"
 
-#: src/doctor/surface.ts:146
+#: src/doctor/surface.ts:149
 msgid "Folder permission lost"
 msgstr "Oprávnění ke složce ztraceno"
 
@@ -2224,6 +2252,7 @@ msgstr "Najeďte na libovolný blok kódu pro psaní"
 msgid "HTML"
 msgstr "HTML"
 
+#: src/features/review-changes-surface.ts:194
 msgid "Hunk reverted"
 msgstr "Háček vrácen"
 
@@ -2323,7 +2352,7 @@ msgstr "Zahrnout citace"
 msgid "Include code blocks"
 msgstr "Zahrnout bloky kódu"
 
-#: src/features/palette/view-rows.ts:62
+#: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
 msgstr "Injektovat staged i unstaged změny repozitáře"
 
@@ -2335,6 +2364,11 @@ msgstr "Vstup"
 msgid "Insert"
 msgstr "Vložit"
 
+#. placeholder {0}: entry.token
+#: src/features/skill-editor.ts:215
+msgid "Insert {0}"
+msgstr "Vložit {0}"
+
 #: src/features/snippet-panel.ts:367
 msgid "Insert expanded"
 msgstr "Vložit rozbalené"
@@ -2343,7 +2377,7 @@ msgstr "Vložit rozbalené"
 msgid "Insert prompt skill"
 msgstr "Vložit prompt skill"
 
-#: src/features/palette/view-rows.ts:113
+#: src/features/palette/view-rows.ts:116
 msgid "Install"
 msgstr "Instalovat"
 
@@ -2436,6 +2470,7 @@ msgstr "Ponechat aktuální soubor"
 msgid "Keyboard shortcuts"
 msgstr "Klávesové zkratky"
 
+#: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Klávesnice: j/k posun · a přijmout · r odmítnout"
 
@@ -2493,6 +2528,11 @@ msgstr "Knihovna vymazána — vše odstraněno."
 msgid "Library thread vectors"
 msgstr "Vektory vláken knihovny"
 
+#: src/features/skill-editor.ts:182
+#: src/features/skill-editor.ts:195
+msgid "License"
+msgstr "Licence"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2525,6 +2565,10 @@ msgstr "Odkaz"
 msgid "Link copied."
 msgstr "Odkaz zkopírován."
 
+#: src/features/skill-editor.ts:241
+msgid "Lint feedback"
+msgstr "Zpětná vazba kontroly"
+
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "Poslouchám — mluvte nyní"
@@ -2533,15 +2577,15 @@ msgstr "Poslouchám — mluvte nyní"
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading files..."
 msgstr "Načítání souborů..."
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "Načítání skillů..."
 
-#: src/features/palette/view-rows.ts:108
+#: src/features/palette/view-rows.ts:111
 msgid "Loading..."
 msgstr "Načítání..."
 
@@ -2557,7 +2601,7 @@ msgstr " Lokální embeddingy jsou opt-in — povolte je v nastaveních níže."
 msgid "Local engines only"
 msgstr "Pouze lokální enginy"
 
-#: src/doctor/surface.ts:144
+#: src/doctor/surface.ts:147
 msgid "Local folder connected"
 msgstr "Lokální složka připojena"
 
@@ -2594,7 +2638,7 @@ msgstr "Markdown"
 msgid "Markdown copied"
 msgstr "Markdown zkopírován"
 
-#: src/features/palette/view-rows.ts:228
+#: src/features/palette/view-rows.ts:231
 msgid "Matches"
 msgstr "Shody"
 
@@ -2664,6 +2708,10 @@ msgstr "Přesunout výběr nahoru"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "Odpověď s více soubory"
+
+#: src/features/skill-editor.ts:187
+msgid "Name"
+msgstr "Název"
 
 #: src/options.ts:532
 msgid "Name the profile first"
@@ -2804,7 +2852,11 @@ msgstr "Pro tento nález není dostupná žádná oprava."
 msgid "No git repository found here"
 msgstr "Zde není nalezen žádný git repozitář"
 
-#: src/doctor/surface.ts:144
+#: src/features/skill-editor.ts:280
+msgid "No issues — the skill passes the Skills v2 validator."
+msgstr "Žádné problémy — dovednost prochází validátorem Skills v2."
+
+#: src/doctor/surface.ts:147
 msgid "No local folder connected"
 msgstr "Žádná lokální složka nepřipojena"
 
@@ -2820,11 +2872,11 @@ msgstr "Žádný odpovídající kontext pro tento hunk — bude přeskočen."
 msgid "No matching prompts."
 msgstr "Žádné odpovídající prompty."
 
-#: src/features/palette/view-rows.ts:371
+#: src/features/palette/view-rows.ts:374
 msgid "No matching references."
 msgstr "Žádné odpovídající reference."
 
-#: src/features/palette/view-rows.ts:367
+#: src/features/palette/view-rows.ts:370
 msgid "No matching skills."
 msgstr "Žádné odpovídající skilly."
 
@@ -2867,6 +2919,10 @@ msgstr "Nenalezen čitelný text."
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
 msgstr "Žádná zapamatovaná rozhodnutí o oprávněních."
+
+#: src/features/skill-editor.ts:371
+msgid "No safe skills directory for this name."
+msgstr "Pro tento název neexistuje bezpečný adresář dovedností."
 
 #: src/features/palette/search-effects.ts:45
 msgid "No search matches to attach"
@@ -3075,7 +3131,7 @@ msgstr "Pro spuštění tutoriálů otevřete panel Google AI Mode"
 msgid "Open Google AI Mode"
 msgstr "Otevřít Google AI Mode"
 
-#: src/features/palette/view-rows.ts:344
+#: src/features/palette/view-rows.ts:347
 msgid "Open Local Folder"
 msgstr "Otevřít lokální složku"
 
@@ -3115,8 +3171,8 @@ msgstr "Otevřít tahák zkratok"
 msgid "Open the thread library panel"
 msgstr "Otevřít panel knihovny vláken"
 
-#: src/doctor/surface.ts:215
-#: src/doctor/surface.ts:218
+#: src/doctor/surface.ts:220
+#: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Otevřete popup Vexelu k spárování bridgeu"
 
@@ -3143,6 +3199,10 @@ msgstr "Výstup připojen ke composeru"
 msgid "over budget"
 msgstr "přes rozpočet"
 
+#: src/features/skill-editor.ts:304
+msgid "Override and save skill"
+msgstr "Přepsat a uložit dovednost"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "Výjimka uložena"
@@ -3159,7 +3219,7 @@ msgstr "Přerostlé"
 msgid "Overwrite"
 msgstr "Přepsat"
 
-#: src/features/palette/view-rows.ts:128
+#: src/features/palette/view-rows.ts:131
 msgid "Pack"
 msgstr "Pack"
 
@@ -3187,7 +3247,7 @@ msgstr "Stránka vystřižena — zkontrolujte před připojením"
 msgid "Pair"
 msgstr "Párovat"
 
-#: src/features/palette/view-rows.ts:341
+#: src/features/palette/view-rows.ts:344
 msgid "Pair bridge"
 msgstr "Párovat bridge"
 
@@ -3195,7 +3255,7 @@ msgstr "Párovat bridge"
 msgid "Paired ✓"
 msgstr "Párováno ✓"
 
-#: src/doctor/surface.ts:142
+#: src/doctor/surface.ts:145
 msgid "Pairing key expired"
 msgstr "Párovací klíč vypršel"
 
@@ -3361,11 +3421,11 @@ msgstr "Připíchnuto k oblíbeným."
 msgid "Pipeline preset"
 msgstr "Přednastavení pipeline"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform capabilities complete"
 msgstr "Možnosti platformy jsou kompletní"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform limits detected"
 msgstr "Zjištěna omezení platformy"
 
@@ -3407,6 +3467,10 @@ msgstr "Tiskněte klávesy…"
 #: src/features/branch-panel.ts:264
 msgid "Press Prune again to delete this branch."
 msgstr "Stiskněte znovu Prořezat pro odstranění této větve."
+
+#: src/features/skill-editor.ts:245
+msgid "Preview"
+msgstr "Náhled"
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -3516,7 +3580,7 @@ msgstr "Prořezat"
 msgid "Pruning applies to a branch leaf."
 msgstr "Prořezávání se vztahuje na list větve."
 
-#: src/features/palette/view-rows.ts:195
+#: src/features/palette/view-rows.ts:198
 msgid "Quarantined — select to review"
 msgstr "V karanténě — vyberte ke kontrole"
 
@@ -3660,7 +3724,7 @@ msgstr "Cache nedávných souborů"
 msgid "Recent:"
 msgstr "Nedávné:"
 
-#: src/features/palette/view-rows.ts:220
+#: src/features/palette/view-rows.ts:223
 msgid "Recently Used"
 msgstr "Nedávno použité"
 
@@ -3684,7 +3748,7 @@ msgstr "Rozpoznaný text připojen."
 msgid "Recognized text copied — no composer found."
 msgstr "Rozpoznaný text zkopírován — skladatel nenalezen."
 
-#: src/features/palette/view-rows.ts:127
+#: src/features/palette/view-rows.ts:130
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Rekurzivně zabalit soubory neoIgnorované gitem do kontextu"
 
@@ -3716,6 +3780,8 @@ msgstr "Reference \"{0}\" přidána"
 msgid "Refresh"
 msgstr "Obnovit"
 
+#: src/features/prompt-rewrite-panel.ts:216
+#: src/features/review-changes-surface.ts:183
 msgid "Reject"
 msgstr "Odmítnout"
 
@@ -3723,6 +3789,7 @@ msgstr "Odmítnout"
 msgid "Reject & remove"
 msgstr "Odmítnout a odebrat"
 
+#: src/features/review-changes-surface.ts:183
 msgid "Rejected"
 msgstr "Odmítnuto"
 
@@ -3782,7 +3849,7 @@ msgstr "Odstranit výjimku pro {0}"
 msgid "Removed from favorites."
 msgstr "Odebráno z oblíbených."
 
-#: src/features/palette/view-rows.ts:87
+#: src/features/palette/view-rows.ts:90
 msgid "Removing..."
 msgstr "Odstraňuje se..."
 
@@ -3790,6 +3857,10 @@ msgstr "Odstraňuje se..."
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "Přejmenovat"
+
+#: src/features/skill-editor.ts:408
+msgid "Rendered skill inserted into the composer — nothing was sent."
+msgstr "Vykreslená dovednost byla vložena do editoru — nic nebylo odesláno."
 
 #: src/options.ts:49
 msgid "Repair"
@@ -3896,13 +3967,15 @@ msgstr "obnovený tah (bez zvýraznění)"
 msgid "Resume"
 msgstr "Pokračovat"
 
-#: src/features/palette/view-rows.ts:340
+#: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "Zkusit znovu"
 
+#: src/features/review-changes-surface.ts:197
 msgid "Revert failed"
 msgstr "Vrácení selhalo"
 
+#: src/features/review-changes-surface.ts:190
 msgid "Revert hunk"
 msgstr "Vrátit háček"
 
@@ -3931,6 +4004,7 @@ msgstr "Zkontrolovat"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Zkontrolovat a použít tento patch hunk po hunku"
 
+#: src/features/review-changes-surface.ts:105
 msgid "Review changes"
 msgstr "Kontroly změn"
 
@@ -3951,6 +4025,7 @@ msgstr "Zkontrolujte report, pak jej zkopírujte nebo stáhněte — odesíláte
 msgid "review the scan rules before sending."
 msgstr "před odesláním zkontrolujte pravidla skenu."
 
+#: src/features/review-changes-surface.ts:250
 msgid "Review unavailable"
 msgstr "Kontrola není dostupná"
 
@@ -4074,6 +4149,16 @@ msgstr "Běží jen na tomto zařízení — nic, co odešlete, Vexel nenahraje.
 msgid "same"
 msgstr "stejné"
 
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:229
+msgid "Sample value for {0}"
+msgstr "Ukázková hodnota pro {0}"
+
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:237
+msgid "Sample: {0}"
+msgstr "Ukázka: {0}"
+
 #: src/features/tutorial-panel.ts:374
 #~ msgid "Sandbox composer — practice the skill here"
 #~ msgstr "Testovací editor — zde si dovednost procvičte"
@@ -4087,6 +4172,10 @@ msgstr "Skladatel v sandboxu — zkuste zde skill s lomítkem"
 #: src/features/code-save.ts:822
 msgid "Save"
 msgstr "Uložit"
+
+#: src/features/skill-editor.ts:306
+msgid "Save anyway (override)"
+msgstr "Přesto uložit (přepsat)"
 
 #: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
@@ -4105,6 +4194,11 @@ msgstr "Uložit kód do souboru"
 #: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Uložení odepřeno politikou workspace: {0}"
+
+#: src/features/skill-editor.ts:252
+#: src/features/skill-editor.ts:253
+msgid "Save skill"
+msgstr "Uložit dovednost"
 
 #: src/features/code-toolbar/toolbar.ts:22
 #: src/features/snippet-panel.ts:470
@@ -4228,7 +4322,7 @@ msgstr "Hledat vlákna"
 msgid "Search threads…"
 msgstr "Hledat vlákna…"
 
-#: src/features/palette/view-rows.ts:213
+#: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
 msgstr "Hledá se na skills.sh..."
 
@@ -4403,14 +4497,32 @@ msgstr "Skill \"{name}\" nainstalována"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" nainstalována — zkontrolujte ji pro povolení"
 
+#: src/features/skill-editor.ts:198
+msgid "Skill body"
+msgstr "Tělo dovednosti"
+
+#: src/features/skill-editor.ts:150
+#: src/features/skill-editor.ts:154
+msgid "Skill editor"
+msgstr "Editor dovedností"
+
 #: src/features/prompt-history-panel.ts:569
 msgid "Skill exists — confirm the overwrite in the save drawer."
 msgstr "Skill existuje — potvrďte přepsání v zásuvce ukládání."
+
+#: src/features/skill-editor.ts:164
+msgid "Skill name"
+msgstr "Název dovednosti"
 
 #: src/features/prompt-history-panel.ts:577
 #: src/features/prompt-history-panel.ts:578
 msgid "Skill saved"
 msgstr "Skill uložena"
+
+#. placeholder {0}: plan.relPath
+#: src/features/skill-editor.ts:381
+msgid "Skill saved to {0}"
+msgstr "Dovednost uložena do {0}"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4499,7 +4611,7 @@ msgstr "úryvky"
 msgid "Snippets"
 msgstr "Snippety"
 
-#: src/features/palette/view-rows.ts:335
+#: src/features/palette/view-rows.ts:338
 msgid "Something went wrong"
 msgstr "Něco se pokazilo"
 
@@ -4542,12 +4654,15 @@ msgstr "Rychlost řeči"
 msgid "Speech synthesis is not available in this context."
 msgstr "Syntéza řeči není v tomto kontextu dostupná."
 
+#: src/features/review-changes-surface.ts:124
 msgid "Stage selected"
 msgstr "Připravit vybrané"
 
+#: src/features/review-changes-surface.ts:128
 msgid "Staged to index"
 msgstr "Připraveno do indexu"
 
+#: src/features/review-changes-surface.ts:131
 msgid "Staging failed"
 msgstr "Připravení selhalo"
 
@@ -4594,7 +4709,7 @@ msgstr "Krok 3 ze 3 · Tok a rychlost"
 msgid "Stop"
 msgstr "Zastavit"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage quota tight"
 msgstr "Kvóta úložiště napjatá"
 
@@ -4602,7 +4717,7 @@ msgstr "Kvóta úložiště napjatá"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Úložiště nedostupné — nic nebylo vymazáno"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage usage healthy"
 msgstr "Využití úložiště zdravé"
 
@@ -4648,11 +4763,11 @@ msgstr "Shrnuje se na zařízení…"
 msgid "Suspicious path"
 msgstr "Podezřelá cesta"
 
-#: src/features/palette/view-rows.ts:274
+#: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "Přepnout složku"
 
-#: src/features/palette/view-rows.ts:226
+#: src/features/palette/view-rows.ts:229
 msgid "Symbols"
 msgstr "Symboly"
 
@@ -4684,6 +4799,14 @@ msgstr "název štítku"
 msgid "Tag…"
 msgstr "Štítek…"
 
+#: src/features/skill-editor.ts:191
+msgid "Tags"
+msgstr "Značky"
+
+#: src/features/skill-editor.ts:172
+msgid "Tags (comma-separated)"
+msgstr "Značky (oddělené čárkami)"
+
 #: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "Konec logu připojen do editoru"
@@ -4695,6 +4818,14 @@ msgstr "Selhání testů"
 #: src/features/test-summary-surface.ts:188
 msgid "Test failures attached to composer"
 msgstr "Selhání testů připojena ke composeru"
+
+#: src/features/skill-editor.ts:258
+msgid "Test run"
+msgstr "Zkušební běh"
+
+#: src/features/skill-editor.ts:256
+msgid "Test run (insert without sending)"
+msgstr "Zkušební běh (vložit bez odeslání)"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4811,6 +4942,10 @@ msgstr "Repro balíček je příliš velký pro export."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "rácení selhalo — použitá záplata zůstává zaznamenána."
+
+#: src/features/skill-editor.ts:374
+msgid "The skill has validation errors — save with override or fix them."
+msgstr "Dovednost má validační chyby — uložte s přepsáním nebo je opravte."
 
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
@@ -4937,6 +5072,10 @@ msgstr "Přepnout multi-výběr na vybraných řádcích"
 msgid "Token calibration (%)"
 msgstr "Kalibrace tokenů (%)"
 
+#: src/features/skill-editor.ts:247
+msgid "Token estimate"
+msgstr "Odhad tokenů"
+
 #: src/features/command-attach-surface.ts:84
 #: src/features/log-tail-surface.ts:210
 msgid "tokens"
@@ -4961,6 +5100,14 @@ msgstr "Znaky spouštěče"
 #: src/options.ts:67
 msgid "Trigger mode"
 msgstr "Režim spouštění"
+
+#: src/features/skill-editor.ts:193
+msgid "Triggers"
+msgstr "Spouštěče"
+
+#: src/features/skill-editor.ts:177
+msgid "Triggers (comma-separated)"
+msgstr "Spouštěče (oddělené čárkami)"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5072,7 +5219,7 @@ msgstr "Odebrat z oblíbených"
 msgid "Unfavorited"
 msgstr "Odebráno z oblíbených"
 
-#: src/features/palette/view-rows.ts:83
+#: src/features/palette/view-rows.ts:86
 msgid "Uninstall skill"
 msgstr "Odinstalovat skill"
 
@@ -5116,7 +5263,11 @@ msgstr "ktualizace použita: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Diff aktualizace (připíchnuté → poslední)"
 
-#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:265
+msgid "Update Vexel from the browser's extension store, then reload"
+msgstr "Aktualizujte Vexel z obchodu rozšíření prohlížeče a znovu načtěte"
+
+#: src/doctor/surface.ts:268
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Aktualizujte prohlížeč na nejnovější verzi a znovu spusťte kontroly"
 
@@ -5129,6 +5280,10 @@ msgstr "použito {0}krát"
 #: src/features/snippet-panel.ts:361
 msgid "Value for {0}"
 msgstr "Hodnota pro {0}"
+
+#: src/features/skill-editor.ts:202
+msgid "Variables palette"
+msgstr "Paleta proměnných"
 
 #: src/features/snippet-panel.ts:355
 msgid "Variables:"
@@ -5154,6 +5309,10 @@ msgstr "Vektory aktuální"
 #: src/features/embeddings-manager-panel.ts:313
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vektory aktuální ({0} vláken)."
+
+#: src/features/palette/view-rows.ts:60
+msgid "Verified publisher"
+msgstr "Ověřený vydavatel"
 
 #: src/features/ai-manager-panel.ts:316
 msgid "Verify"
