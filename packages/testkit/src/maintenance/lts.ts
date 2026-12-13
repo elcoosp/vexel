@@ -222,10 +222,13 @@ export function dueForRemoval(record: DeprecationRecord, asOf: number): boolean 
 
 /**
  * The live deprecation registry. Entries:
- * - `dep-legacy-http-bridge` — the M0-era HTTP bridge is scheduled to
- *   retire with the companion GA (ROADMAP M104, "legacy bridge
- *   deprecated", v2.0.0); the companion Native Messaging transport
- *   replaces it. Scheduled: nothing is announced in code yet.
+ * - `dep-legacy-http-bridge` — the M0-era HTTP bridge is DEPRECATED as of
+ *   v2.0.0 (ROADMAP M104, "legacy bridge deprecated"): the transport
+ *   serves until the v2.2.0 sunset (2029-04-01, the M104 "keep legacy
+ *   path for two minors" mitigation), every response carries the
+ *   timeline headers and the startup warns
+ *   (packages/bridge/src/v2/deprecation.ts); the migration path is
+ *   `vexel-companion migrate-from-bridge` — docs/companion/bridge-migration.md.
  * - `dep-ui-tokens-legacy-constants` — `src/features/ui-tokens.ts`
  *   documents itself as "Legacy TS design-token constants … deleted
  *   when the last surface CSS role leaves" (AGENTS.md §1); @vexel/ui's
@@ -236,12 +239,15 @@ export const DEPRECATIONS: readonly DeprecationRecord[] = [
   {
     id: 'dep-legacy-http-bridge',
     feature: 'packages/bridge (the loopback HTTP transport)',
-    kind: 'scheduled',
-    scheduledFor: 'v2.0.0',
+    kind: 'deprecated',
+    deprecatedIn: 'v2.0.0',
+    deprecatedAt: Date.UTC(2029, 0, 1),
+    removalEarliest: Date.UTC(2029, 3, 1),
+    noticeDays: 90,
     citation: 'M104',
     replacedBy:
       'the companion Native Messaging transport (packages/protocol/src/companion.ts seam)',
-    migration: 'docs/companion-protocol.md',
+    migration: 'docs/companion/bridge-migration.md',
   },
   {
     id: 'dep-ui-tokens-legacy-constants',
