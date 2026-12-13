@@ -234,17 +234,42 @@ async function main(argv: readonly string[]): Promise<number> {
     }
     case 'doctor': {
       const { runCompanionDoctor, doctorSummary } = await import('./doctor.ts')
+      const { troubleshootingLinkForFinding } = await import('./troubleshooting.ts')
       const findings = await runCompanionDoctor(await liveDoctorPorts(dirs))
       const summary = doctorSummary(findings)
       if (args['json'] === 'true') {
-        console.log(JSON.stringify({ ok: summary.fail === 0, summary, findings }))
+        // M103: every non-ok finding carries its docs anchor (the
+        // "Each Doctor failure links to a doc page" criterion).
+        console.log(
+          JSON.stringify({
+            ok: summary.fail === 0,
+            summary,
+            findings: findings.map((f) => ({
+              ...f,
+              ...(troubleshootingLinkForFinding(f)
+                ? { doc: troubleshootingLinkForFinding(f) }
+                : {}),
+            })),
+          })
+        )
       } else {
         for (const f of findings) {
+          const doc = troubleshootingLinkForFinding(f)
           console.log(
-            '[' + f.status.toUpperCase() + '] ' + f.id + ' - ' + f.reason + ' (fix: ' + f.fix + ')'
+            '[' +
+              f.status.toUpperCase() +
+              '] ' +
+              f.id +
+              ' - ' +
+              f.reason +
+              ' (fix: ' +
+              f.fix +
+              ')' +
+              (doc ? '  docs: ' + doc : '')
           )
         }
         console.log('ok=' + summary.ok + ' warn=' + summary.warn + ' fail=' + summary.fail)
+        console.log('troubleshooting: docs/companion/troubleshooting.md')
       }
       return summary.fail === 0 ? 0 : 1
     }
@@ -318,9 +343,56 @@ async function main(argv: readonly string[]): Promise<number> {
       const { runSkillsCommand } = await import('./skills-cli.ts')
       return runSkillsCommand(argv.slice(1))
     }
+    case 'migrate-from-bridge': {
+      // M104: the bridge→companion migration ("Migration tool from bridge
+      // config and skills to companion"). Dry-run plan by default; --apply
+      // executes the reversible journal (the rollback drill stays
+      // available through the plan's step list).
+      const { planBridgeMigration, applyBridgeMigration } = await import('./bridge-migration.ts')
+      const fsPorts = {
+        exists: (p: string) => fsSync.existsSync(p),
+        read: (p: string) => (fsSync.existsSync(p) ? fsSync.readFileSync(p, 'utf8') : null),
+        listDir: (p: string) => (fsSync.existsSync(p) ? fsSync.readdirSync(p) : []),
+        write: (p: string, data: string) => {
+          fsSync.mkdirSync(path.dirname(p), { recursive: true, mode: 0o700 })
+          fsSync.writeFileSync(p, data, { mode: 0o600 })
+        },
+        move: (from: string, to: string) => {
+          fsSync.mkdirSync(path.dirname(to), { recursive: true, mode: 0o700 })
+          fsSync.renameSync(from, to)
+          return true
+        },
+      }
+      const configDir =
+        args['config-dir'] ??
+        process.env['VEXEL_CONFIG_DIR'] ??
+        path.join(HOME_DIR, '.config', 'vexel')
+      const stateDir =
+        args['bridge-state-dir'] ??
+        process.env['VEXEL_STATE_DIR'] ??
+        path.join(HOME_DIR, '.local', 'state', 'vexel')
+      const skillsDir =
+        args['skills-dir'] ??
+        process.env['VEXEL_SKILLS_DIR'] ??
+        path.join(HOME_DIR, '.agents', 'skills')
+      const plan = planBridgeMigration({
+        configDir,
+        stateDir,
+        skillsDir,
+        companionStateDir: dirs.stateDir,
+        fs: fsPorts,
+      })
+      if (args['apply'] === 'true') {
+        const applied = applyBridgeMigration(plan, fsPorts)
+        console.log(JSON.stringify({ ok: applied.ok, applied: true, ...applied, plan }))
+        return applied.ok ? 0 : 1
+      }
+      console.log(JSON.stringify({ ok: true, applied: false, plan }))
+      return 0
+    }
     default:
       console.error(
-        'usage: vexel-companion <daemon|host|status|stop|install|repair|uninstall|registration-status|doctor|logs|workspaces|permissions|skills|version|completions> [--socket P] [--root DIR] [--json]'
+        'usage: vexel-companion <daemon|host|status|stop|install|repair|uninstall|registration-status|doctor|logs|workspaces|permissions|skills|migrate-from-bridge|version|completions> [--socket P] [--root DIR] [--json]'
       )
       return 2
   }
