@@ -93,6 +93,11 @@ jobs:
         run: pnpm repair:report
       - name: Performance lab gate (M27 budgets + baselines)
         run: pnpm perf:gate
+      # M102 (milestones/M102.md): the hostile-fixture parity scenarios on
+      # the real fs, the docs-match matrix check and the scripted install
+      # matrix (≥ 98% bar) — < 2 s, fail-closed.
+      - name: Platform parity gate (M102 scenarios + install matrix)
+        run: pnpm parity
       - run: npx playwright install chromium
       - name: Run full-pyramid Playwright E2E with strict native formatters
         env:
@@ -162,7 +167,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest, windows-11-arm]
         browser: [chromium, firefox]
         include:
           - os: windows-latest
@@ -186,6 +191,10 @@ jobs:
       # (core/protocol/bridge/extension/testkit + the @vexel/ui components).
       - run: pnpm test:ui-dom
       - run: pnpm test:contracts
+      # M102 (milestones/M102.md): the parity gate runs on every matrix leg
+      # so the OS/arch matrix (windows-x64/arm64, macos-x64/arm64,
+      # linux-x64/arm64) proves the documented exceptions on the real hosts.
+      - run: pnpm parity
       - name: Build extension (portable — cross-env, no POSIX-only shell syntax)
         run: pnpm build
       - name: Bundle budgets
