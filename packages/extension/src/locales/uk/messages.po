@@ -12,11 +12,11 @@ msgstr ""
 msgid " (restored turn)"
 msgstr " (відновлений хід)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(answer only)"
 msgstr "(лише відповідь)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(detached — text from the index)"
 msgstr "(від'єднано — текст з індексу)"
 
@@ -115,7 +115,7 @@ msgstr "{0} МБ векторів"
 #. placeholder {1}: plan.sections.length
 #. placeholder {2}: plan.totalTokens
 #. placeholder {3}: plan.budgetTokens
-#: src/features/project-instructions.ts:217
+#: src/features/project-instructions.ts:222
 msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
 msgstr "Збережено {0} з {1} файлів (~{2} токенів, бюджет {3})"
 
@@ -140,7 +140,7 @@ msgstr "{0} з {1} токенів · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
+#: src/features/export-dialog.ts:234
 msgid "{0} of {1} turns selected"
 msgstr "{0} з {1} ходів вибрано"
 
@@ -336,7 +336,7 @@ msgstr "Журнал активності"
 msgid "Add"
 msgstr "Додати"
 
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:798
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Спочатку додайте розширення файлу (напр. .{suggestedExt})"
 
@@ -436,6 +436,10 @@ msgstr "Відповідь"
 msgid "Answer {0}"
 msgstr "Відповідь {0}"
 
+#: src/features/workflow-runner-panel.ts:318
+msgid "Answer captured — continue to the next step?"
+msgstr "Відповідь захоплено — перейти до наступного кроку?"
+
 #: src/features/reading-panel.ts:222
 msgid "Answer to read"
 msgstr "Відповідь до прочитання"
@@ -452,6 +456,7 @@ msgstr "{0} файлів застосовано"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
+#: src/features/session-modes-bar.ts:219
 msgid "Apply"
 msgstr "Застосувати"
 
@@ -476,17 +481,21 @@ msgstr "Застосувати всі файли цієї відповіді о�
 msgid "Apply import"
 msgstr "Застосувати імпорт"
 
-#: src/features/code-save.ts:701
-#: src/features/code-save.ts:757
-#: src/features/code-save.ts:767
+#: src/features/code-save.ts:714
+#: src/features/code-save.ts:770
+#: src/features/code-save.ts:780
 msgid "Apply merged"
 msgstr "Застосувати об'єднане"
+
+#: src/features/session-modes-bar.ts:218
+msgid "Apply mode text"
+msgstr "Застосувати текст режиму"
 
 #: src/features/patch-pipeline-surface.ts:126
 msgid "Apply only"
 msgstr "Лише застосувати"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:480
 msgid "Apply patch"
 msgstr "Застосувати патч"
 
@@ -574,7 +583,7 @@ msgstr "Додавайте файли й пакуйте цілі папки че
 msgid "Attach image"
 msgstr "Додати зображення"
 
-#: src/features/project-instructions.ts:197
+#: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "Долучити інструкції до композера"
 
@@ -605,7 +614,7 @@ msgstr "Додати вибраний запис"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
-#: src/features/project-instructions.ts:198
+#: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "Додати до композитора"
 
@@ -652,7 +661,7 @@ msgstr "Вкладення перейменовано на {next}"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Вкладення"
 
@@ -674,7 +683,7 @@ msgid "Auto rule"
 msgstr "Автоправило"
 
 #. placeholder {0}: auto.skillId
-#: src/features/skill-suggest.ts:433
+#: src/features/skill-suggest.ts:437
 msgid "Auto rule attached {0}."
 msgstr "Автоправило долучило {0}."
 
@@ -877,8 +886,8 @@ msgstr "Останній обмін у кеші ({0} ходів)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Останній обмін у кеші ({0} ходів) • Читання"
 
-#: src/features/code-save.ts:275
-#: src/features/export-dialog.ts:274
+#: src/features/code-save.ts:288
+#: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
 #: src/features/ocr-preview-card.ts:233
@@ -897,6 +906,14 @@ msgstr "Рішення щодо можливостей керує політик
 #: src/options.ts:959
 msgid "Capability grants"
 msgstr "Надання можливостей"
+
+#: src/features/workflow-runner-panel.ts:351
+msgid "Capture & continue"
+msgstr "Захопити і продовжити"
+
+#: src/features/workflow-runner-panel.ts:352
+msgid "Capture and continue"
+msgstr "Захопити і продовжити"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -988,11 +1005,11 @@ msgstr "Контрольні точки видалено"
 msgid "chip"
 msgstr "чип"
 
-#: src/features/export-dialog.ts:155
+#: src/features/export-dialog.ts:156
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "Виберіть ходи, формат і що включити — файл залишається на цьому пристрої."
 
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:265
 msgid "Citations"
 msgstr "Цитування"
 
@@ -1163,7 +1180,7 @@ msgstr "Закрити панель бюджету контексту"
 msgid "Close embedding model manager"
 msgstr "Закрити менеджер моделей embedding"
 
-#: src/features/project-instructions.ts:174
+#: src/features/project-instructions.ts:172
 msgid "Close project instructions"
 msgstr "Закрити інструкції проєкту"
 
@@ -1237,7 +1254,7 @@ msgstr "Код"
 msgid "Code block actions"
 msgstr "Дії блоку коду"
 
-#: src/features/export-dialog.ts:262
+#: src/features/export-dialog.ts:263
 msgid "Code blocks"
 msgstr "Блоки коду"
 
@@ -1424,6 +1441,7 @@ msgid "Context window nearly full"
 msgstr "Вікно контексту майже повне"
 
 #: src/features/onboarding.ts:461
+#: src/features/workflow-runner-panel.ts:322
 msgid "Continue"
 msgstr "Продовжити"
 
@@ -1440,7 +1458,7 @@ msgstr "Розгалуження розмови"
 msgid "Conversation branches opened"
 msgstr "Розгалуження розмови відкрито"
 
-#: src/features/export-dialog.ts:367
+#: src/features/export-dialog.ts:383
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "Розмову експортовано ({kb} кБ)"
@@ -1621,6 +1639,10 @@ msgstr "CSV скопійовано"
 msgid "Current tab"
 msgstr "Поточна вкладка"
 
+#: src/features/workflow-runner-panel.ts:216
+msgid "Custom workflow (JSON)"
+msgstr "Власний потік (JSON)"
+
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Налагодження й тестування від початку до кінця"
@@ -1745,7 +1767,7 @@ msgstr "Попередній перегляд дифу: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "Вимір {0} · хешовані словесні та символьні ознаки"
 
-#: src/features/project-instructions.ts:218
+#: src/features/project-instructions.ts:223
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Вимкнено — недовірені інструкції потребують явного увімкнення."
 
@@ -1870,6 +1892,11 @@ msgstr "Увімкнути на цьому сайті"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Увімкнено — перезавантажте сайт один раз, щоб там запустився Vexel."
 
+#: src/features/workflow-runner-panel.ts:257
+#: src/features/workflow-runner-panel.ts:258
+msgid "End workflow"
+msgstr "Завершити потік"
+
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "Рушій"
@@ -1915,6 +1942,10 @@ msgstr "Оцінки використовують лічильник токен�
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "Кожна дія не заважає, доки не стане в пригоді — відкрийте шпаргалку раз, щоб завершити цей крок."
 
+#: src/features/session-modes-bar.ts:211
+msgid "Every message"
+msgstr "Кожне повідомлення"
+
 #: src/options.ts:986
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Кожна чутлива дія компаньйона — читання, запис, команди, встановлення та рішення про надання — записується в локальний журнал із хеш-ланцюгом, який можна фільтрувати, експортувати й перевіряти."
@@ -1933,14 +1964,14 @@ msgstr "Все"
 msgid "expansion is all-or-nothing."
 msgstr "розгортання — все-або-нічого."
 
-#: src/features/export-dialog.ts:278
+#: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "Експорт"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-dialog.ts:349
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -1976,7 +2007,7 @@ msgid "Export PNG"
 msgstr "Експортувати PNG"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-dialog.ts:372
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -1990,8 +2021,8 @@ msgstr "Експортувати налаштування"
 msgid "Export SVG"
 msgstr "Експортувати SVG"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-dialog.ts:147
+#: src/features/export-dialog.ts:153
 #: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "Експортувати гілку"
@@ -2012,7 +2043,7 @@ msgid "Exported {0} turns"
 msgstr "{0} ходів експортовано"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
+#: src/features/export-dialog.ts:378
 msgid "Exported with possible secrets: {0}"
 msgstr "Експортовано з можливими секретами: {0}"
 
@@ -2035,8 +2066,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Невдалі запити"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:827
+#: src/features/code-save.ts:651
+#: src/features/code-save.ts:840
 msgid "Failed to write file"
 msgstr "Не вдалося записати файл"
 
@@ -2087,7 +2118,7 @@ msgstr "Завантаження…"
 msgid "file"
 msgstr "файл"
 
-#: src/features/code-save.ts:573
+#: src/features/code-save.ts:586
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Файл існує — перегляньте диф, потім перезапишіть:"
 
@@ -2160,6 +2191,10 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "Читання завершено"
 
+#: src/features/session-modes-bar.ts:211
+msgid "First message"
+msgstr "Лише перше повідомлення"
+
 #: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
@@ -2185,7 +2220,7 @@ msgstr "Інструкція виправлення"
 msgid "Fix undone"
 msgstr "Виправлення відкочовано"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:369
 msgid "Folder"
 msgstr "Папка"
 
@@ -2204,7 +2239,7 @@ msgstr "Папку не під'єднано — виберіть її в поп�
 msgid "Folder permission lost"
 msgstr "Дозвіл на папку втрачено"
 
-#: src/features/code-save.ts:261
+#: src/features/code-save.ts:274
 msgid "folder/filename.ext"
 msgstr "папка/файл.ext"
 
@@ -2232,8 +2267,8 @@ msgstr "Форк попереднього"
 msgid "Forked into a new prompt."
 msgstr "Створено форк у новий промпт."
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-dialog.ts:164
+#: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "Форматувати"
@@ -2282,7 +2317,7 @@ msgstr "Утримуйте, щоб диктувати"
 msgid "Hover any code block to write"
 msgstr "Наведіть на будь-який блок коду, щоб писати"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
@@ -2366,7 +2401,7 @@ msgstr "{0} гілок імпортовано"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "Виконується — крок {verified} з {total}"
 
-#: src/features/export-dialog.ts:252
+#: src/features/export-dialog.ts:253
 msgid "Include"
 msgstr "Включити"
 
@@ -2386,6 +2421,10 @@ msgstr "Включити цитування"
 #: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "Включити блоки коду"
+
+#: src/features/export-dialog.ts:272
+msgid "Include session-mode text"
+msgstr "Включити текст режиму"
 
 #: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
@@ -2435,11 +2474,11 @@ msgstr "Встановлення не вдалося: {errMsg}"
 msgid "Instant preview cache"
 msgstr "Кеш миттєвого перегляду"
 
-#: src/features/project-instructions.ts:203
+#: src/features/project-instructions.ts:208
 msgid "Instructions attached to the composer — nothing was sent."
 msgstr "Інструкції долучено до композера — нічого не надіслано."
 
-#: src/features/project-instructions.ts:181
+#: src/features/project-instructions.ts:182
 msgid "Instructions document"
 msgstr "Документ інструкцій"
 
@@ -2455,7 +2494,7 @@ msgstr "Інтерактивний вітальний тур і налаштув
 msgid "Invalid JSON — nothing applied"
 msgstr "Невалідний JSON — нічого не застосовано"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
@@ -2509,7 +2548,7 @@ msgstr "Залишити"
 msgid "Keep changes"
 msgstr "Зберегти зміни"
 
-#: src/features/code-save.ts:607
+#: src/features/code-save.ts:620
 msgid "Keep current file"
 msgstr "Залишити поточний файл"
 
@@ -2677,7 +2716,7 @@ msgstr "Керувати моделями AI"
 msgid "Manage embeddings"
 msgstr "Керувати embedding"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
@@ -2694,23 +2733,23 @@ msgstr "Збіги"
 msgid "Math tools"
 msgstr "Інструменти математики"
 
-#: src/features/code-save.ts:685
+#: src/features/code-save.ts:698
 msgid "Merge"
 msgstr "Об'єднати"
 
-#: src/features/code-save.ts:769
+#: src/features/code-save.ts:782
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Об'єднання не вдалося — файл змінився на диску; відкрийте знову й перегляньте"
 
-#: src/features/code-save.ts:702
+#: src/features/code-save.ts:715
 msgid "Merge preview ready"
 msgstr "Попередній перегляд об'єднання готовий"
 
-#: src/features/code-save.ts:726
+#: src/features/code-save.ts:739
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Об'єднано в {relPath} ({mergedBytes} Б)"
 
-#: src/features/code-save.ts:696
+#: src/features/code-save.ts:709
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Об'єднана версія (ваші правки на диску + цей блок):"
 
@@ -2801,11 +2840,11 @@ msgstr "Ніколи для цього файлу"
 msgid "New"
 msgstr "Нове"
 
-#: src/features/code-save.ts:436
+#: src/features/code-save.ts:449
 msgid "new folder"
 msgstr "нова папка"
 
-#: src/features/code-save.ts:438
+#: src/features/code-save.ts:451
 msgid "New folder on save"
 msgstr "Нова папка при збереженні"
 
@@ -2871,11 +2910,19 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 msgid "No composer found — nothing is attached."
 msgstr "Композитора не знайдено — нічого не додається."
 
+#: src/features/session-modes-bar.ts:245
+msgid "No composer found — the mode text is on the clipboard."
+msgstr "Поле введення не знайдено — текст режиму скопійовано в буфер обміну."
+
+#: src/features/workflow-runner-panel.ts:116
+msgid "No composer found — the workflow prompt is on the clipboard."
+msgstr "Поле введення не знайдено — промпт потоку скопійовано в буфер обміну."
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "Не знайдено обмежень — додайте мову, версії або те, що не повинно змінюватися."
 
-#: src/features/export-dialog.ts:131
+#: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:680
 #: src/features/thread-rail.ts:692
@@ -3016,6 +3063,10 @@ msgstr "нічого не вигадується як структура."
 msgid "No thread"
 msgstr "Без треду"
 
+#: src/features/workflow-runner-panel.ts:372
+msgid "No thread found to attach the workflow to."
+msgstr "Не знайдено гілку для прив’язки потоку."
+
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "Не вибрано жодного ходу"
@@ -3122,6 +3173,10 @@ msgstr "Повідомлення"
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "off"
+
+#: src/features/session-modes-bar.ts:196
+msgid "Off"
+msgstr "Вимк."
 
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
@@ -3271,10 +3326,10 @@ msgstr "Виняток збережено"
 msgid "Oversized"
 msgstr "Перерозмірний"
 
-#: src/features/code-save.ts:356
-#: src/features/code-save.ts:602
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:637
+#: src/features/code-save.ts:369
+#: src/features/code-save.ts:615
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:650
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Перезаписати"
@@ -3327,6 +3382,10 @@ msgstr "Ключ парування прострочений"
 msgid "Paste a patch first"
 msgstr "Спочатку вставте патч"
 
+#: src/features/workflow-runner-panel.ts:217
+msgid "Paste a vexel.workflow/v1 JSON document"
+msgstr "Вставте JSON-документ vexel.workflow/v1"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Вставку скопійовано в буфер — композитор її не прийняв"
@@ -3370,7 +3429,7 @@ msgstr "RL канала виправлень"
 msgid "Patch hunks"
 msgstr "Хунки патчу"
 
-#: src/features/code-save.ts:475
+#: src/features/code-save.ts:488
 msgid "Patch hunks ready for review"
 msgstr "Хунки патчу готові до перегляду"
 
@@ -3577,8 +3636,8 @@ msgstr "Профіль видалено"
 msgid "Profiles & per-site settings"
 msgstr "Профілі та налаштування для сайтів"
 
-#: src/features/project-instructions.ts:165
-#: src/features/project-instructions.ts:170
+#: src/features/project-instructions.ts:163
+#: src/features/project-instructions.ts:168
 msgid "Project instructions"
 msgstr "Інструкції проєкту"
 
@@ -3685,6 +3744,11 @@ msgstr "Re-embed відхилено"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Повторне embedding {0} з {1} ({2}%)"
 
+#: src/features/workflow-runner-panel.ts:337
+#: src/features/workflow-runner-panel.ts:338
+msgid "Re-insert prompt"
+msgstr "Вставити промпт знову"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "Перезапустити"
@@ -3785,7 +3849,7 @@ msgstr "Повторно зібрано з розділених блоків (н
 msgid "Recent files cache"
 msgstr "Кеш недавніх файлів"
 
-#: src/features/code-save.ts:522
+#: src/features/code-save.ts:535
 msgid "Recent:"
 msgstr "Недавні:"
 
@@ -3821,7 +3885,7 @@ msgstr "Рекурсивно запакуйте в контекст файли, 
 msgid "Redact personal data"
 msgstr "Редагувати особисті дані"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:275
 msgid "Redact possible secrets (M18 scan)"
 msgstr "Редагувати можливі секрети (скан M18)"
 
@@ -4052,8 +4116,8 @@ msgstr "Відкат при збої"
 msgid "reverted"
 msgstr "відкотено"
 
-#: src/features/code-save.ts:736
-#: src/features/code-save.ts:857
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:870
 msgid "Reverted {relPath}"
 msgstr "{relPath} відкочовано"
 
@@ -4065,7 +4129,7 @@ msgstr "Переглянути"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Перегляньте diff із /review-pr"
 
-#: src/features/code-save.ts:468
+#: src/features/code-save.ts:481
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Перегляньте та застосуйте цей патч хунк-за-хунком"
 
@@ -4159,7 +4223,7 @@ msgstr "ідкат відхилено: {0}"
 msgid "Rolled back — {0}"
 msgstr "ідкотено — {0}"
 
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "root"
 msgstr "корінь"
 
@@ -4236,9 +4300,9 @@ msgstr "Приклад: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Композитор пісочниці — спробуйте тут slash-skill"
 
-#: src/features/code-save.ts:271
-#: src/features/code-save.ts:805
-#: src/features/code-save.ts:822
+#: src/features/code-save.ts:284
+#: src/features/code-save.ts:818
+#: src/features/code-save.ts:835
 msgid "Save"
 msgstr "Зберегти"
 
@@ -4246,7 +4310,7 @@ msgstr "Зберегти"
 msgid "Save anyway (override)"
 msgstr "Усе одно зберегти (примусово)"
 
-#: src/features/code-save.ts:151
+#: src/features/code-save.ts:164
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Зберегти блок коду в локальний файл через Vexel Bridge"
 
@@ -4258,9 +4322,9 @@ msgstr "Зберегти код у файл"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:627
-#: src/features/code-save.ts:760
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:640
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:820
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Збереження відмовлено політикою робочого простору: {0}"
 
@@ -4282,7 +4346,7 @@ msgstr "Збережіть поточні налаштування як імен
 msgid "Save this thread's code blocks"
 msgstr "Зберегти блоки коду цієї гілки"
 
-#: src/features/code-save.ts:157
+#: src/features/code-save.ts:170
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Зберегти у файл"
@@ -4291,29 +4355,29 @@ msgstr "Зберегти у файл"
 msgid "Saved"
 msgstr "Збережено"
 
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:848
+#: src/features/code-save.ts:632
+#: src/features/code-save.ts:861
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Збережено {relPath} ({remoteBytes} Б)"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:571
 msgid "Saved ✓"
 msgstr "Збережено ✓"
 
-#: src/features/code-save.ts:646
-#: src/features/code-save.ts:836
+#: src/features/code-save.ts:659
+#: src/features/code-save.ts:849
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Збережено локально: {relPath} ({localBytes} Б)"
 
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:793
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:719
+#: src/features/code-save.ts:804
+#: src/features/code-save.ts:806
 msgid "Saving..."
 msgstr "Зберігаємо..."
 
 #. placeholder {0}: s.scope
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "scope {0}"
 msgstr "область {0}"
 
@@ -4430,11 +4494,15 @@ msgstr "секрети: невідомо"
 msgid "Select a branch leaf to annotate first."
 msgstr "Спершу виберіть листок гілки для анотування."
 
-#: src/features/export-dialog.ts:199
+#: src/features/session-modes-bar.ts:327
+msgid "Select a session mode first."
+msgstr "Спочатку виберіть режим сеансу."
+
+#: src/features/export-dialog.ts:200
 msgid "Select all"
 msgstr "Вибрати все"
 
-#: src/features/export-dialog.ts:203
+#: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "Нічого не вибирати"
 
@@ -4465,6 +4533,35 @@ msgstr "Надсилання заблоковано — можливі секр�
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Senior code review, зосереджений на багах, прикордонних випадках безпеки, race conditions та підтримуваності."
+
+#: src/features/workflow-runner-panel.ts:347
+msgid "Sent? Capture the answer, then continue."
+msgstr "Надіслали? Захопіть відповідь і продовжуйте."
+
+#: src/features/session-modes-bar.ts:284
+msgid "Session mode off."
+msgstr "Режим сеансу вимкнено."
+
+#. placeholder {0}: active.label
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: {0}"
+msgstr "Режим сеансу: {0}"
+
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: none"
+msgstr "Режим сеансу: немає"
+
+#: src/features/session-modes-bar.ts:55
+msgid "Set the thread to Architect mode — systems and trade-offs before code."
+msgstr "Переводить гілку в режим Архітектора — системи й компроміси до коду."
+
+#: src/features/session-modes-bar.ts:57
+msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
+msgstr "Переводить гілку в режим Зневадника — аналіз першопричини на основі доказів."
+
+#: src/features/session-modes-bar.ts:56
+msgid "Set the thread to Reviewer mode — rigorous, structured code review."
+msgstr "Переводить гілку в режим Ревʼюера — суворий структурований огляд коду."
 
 #: src/options.ts:650
 msgid "Settings exported"
@@ -4753,6 +4850,10 @@ msgstr "Індексація не вдалася"
 msgid "Star on GitHub"
 msgstr "Поставити зірку на GitHub"
 
+#: src/features/workflow-runner-panel.ts:221
+msgid "Start custom workflow"
+msgstr "Запустити власний потік"
+
 #: src/features/voice-dictation-panel.ts:350
 msgid "Start dictating"
 msgstr "Почати диктувати"
@@ -4765,11 +4866,16 @@ msgstr "Почати диктувати"
 msgid "Start using Vexel"
 msgstr "Почати користуватися Vexel"
 
-#. placeholder {0}: machine.stepIndex + 1
-#. placeholder {1}: def.steps.length
-#: src/features/tutorial-panel.ts:350
-#~ msgid "Step {0} of {1}"
-#~ msgstr ""
+#. placeholder {0}: doc.name
+#: src/features/workflow-runner-panel.ts:208
+msgid "Start workflow {0}"
+msgstr "Запустити потік {0}"
+
+#. placeholder {0}: String(stepIndex)
+#. placeholder {1}: String(workflow.steps.length)
+#: src/features/workflow-runner-panel.ts:244
+msgid "Step {0} of {1}"
+msgstr "Крок {0} з {1}"
 
 #: src/features/tutorial-panel.ts:359
 #~ msgid "Step {stepNo} of {total}"
@@ -5019,6 +5125,10 @@ msgstr "Журнал помилок відмовив читання — чи д�
 msgid "The log is empty."
 msgstr "Журнал порожній."
 
+#: src/features/session-modes-bar.ts:334
+msgid "The mode text applies to the first message of this thread."
+msgstr "Текст режиму застосовується до першого повідомлення цієї гілки."
+
 #: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "Реле відмовило додавання — Vexel увімкнено на вкладці?"
@@ -5047,7 +5157,11 @@ msgstr "Навичка має помилки валідації — збереж
 msgid "The speech engine failed (network)."
 msgstr "Голосовий рушій зазнав невдачі (мережа)."
 
-#: src/features/project-instructions.ts:264
+#: src/features/workflow-runner-panel.ts:391
+msgid "The stored workflow state is unavailable — start a workflow instead."
+msgstr "Збережений стан потоку недоступний — запустіть потік."
+
+#: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
 msgstr "Не вдалося прочитати робочий простір."
 
@@ -5139,11 +5253,11 @@ msgstr "Схема гілки"
 msgid "Thread saved to the library"
 msgstr "Гілку збережено до бібліотеки"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: attached"
 msgstr "Гілка: долучено"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: paused"
 msgstr "Гілка: призупинено"
 
@@ -5172,7 +5286,7 @@ msgstr "До skill"
 msgid "TODO"
 msgstr "TODO"
 
-#: src/features/project-instructions.ts:188
+#: src/features/project-instructions.ts:190
 msgid "Toggle instructions for this thread"
 msgstr "Перемкнути інструкції для цієї гілки"
 
@@ -5234,7 +5348,7 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "Спробуйте в пісочниці нижче — крок завершується, коли ви викликаєте справжню вбудовану skill."
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
+#: src/features/export-dialog.ts:218
 msgid "Turn {0}"
 msgstr "Хід {0}"
 
@@ -5244,7 +5358,7 @@ msgstr "Хід {0}"
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "Хід {0}: ~ {1} токенів"
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-dialog.ts:192
 #: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "Ходи"
@@ -5295,8 +5409,8 @@ msgstr "Розархівувати"
 msgid "unavailable"
 msgstr "недоступно"
 
-#: src/features/code-save.ts:731
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:744
+#: src/features/code-save.ts:866
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Скасувати"
@@ -5305,8 +5419,8 @@ msgstr "Скасувати"
 msgid "Undo all"
 msgstr "Скасувати все"
 
-#: src/features/code-save.ts:740
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:874
 msgid "Undo failed"
 msgstr "Скасування не вдалося"
 
@@ -5454,9 +5568,21 @@ msgstr "Vexel — Skill-и (/) та Файли (@)"
 msgid "Vexel DevTools capture"
 msgstr "Фіксація Vexel DevTools"
 
+#: src/features/session-modes-bar.ts:207
+msgid "Vexel mode placement"
+msgstr "Розташування режиму Vexel"
+
 #: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel читає файли, які ви додаєте, і записує файли, які ви зберігаєте — лише всередині папки, яку ви тут вибрали. Папку пам'ятає саме розширення, ніколи вебсторінка."
+
+#: src/features/session-modes-bar.ts:193
+msgid "Vexel session mode"
+msgstr "Режим сеансу Vexel"
+
+#: src/features/session-modes-bar.ts:185
+msgid "Vexel session modes"
+msgstr "Режими сеансу Vexel"
 
 #: src/options.ts:781
 msgid "Vexel settings"
@@ -5471,7 +5597,7 @@ msgstr "Vexel дрімає на origins, які ви не схвалили — �
 #~ msgid "Vexel tutorials"
 #~ msgstr "Навчальні матеріали Vexel"
 
-#: src/boot.ts:49
+#: src/boot.ts:56
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel оновлено — перезавантажте сторінку, щоб знову його ввімкнути."
 
@@ -5526,6 +5652,22 @@ msgstr "Що вмикає кожен підтримуваний сайт — з�
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "Доки палітра відкрита"
+
+#: src/features/workflow-runner-panel.ts:273
+msgid "Workflow complete."
+msgstr "Потік завершено."
+
+#: src/features/workflow-runner-panel.ts:265
+msgid "Workflow ended."
+msgstr "Потік завершено."
+
+#: src/features/workflow-runner-panel.ts:176
+msgid "Workflow prompt inserted — review and send it yourself."
+msgstr "Промпт потоку вставлено — перевірте та надішліть самі."
+
+#: src/features/workflow-runner-panel.ts:198
+msgid "Workflows"
+msgstr "Потоки"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
