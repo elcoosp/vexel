@@ -27,6 +27,7 @@ import { HOME_DIR, defaultSkillsDir, getErrorMessage } from '../engine.ts'
 import { refreshSkillIndex, watchSkillIndex } from '../skill-index.ts'
 import { LruNonceCache, verifySignedRequest } from './auth-middleware.ts'
 import { BridgeError } from './errors.ts'
+import { deprecationHeaders, deprecationWarningLine } from './deprecation.ts'
 import { eaddrInUseMessage } from './lifecycle.ts'
 import { PairingManager, type PairedKey } from './pairing.ts'
 import {
@@ -225,7 +226,7 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
       //    get no CORS headers above, so the browser blocks the real request.
       if (req.method === 'OPTIONS') {
         loggedStatus = 204
-        res.writeHead(204)
+        res.writeHead(204, deprecationHeaders())
         res.end()
         return
       }
@@ -265,7 +266,8 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
         }
         verifiedKeyId = verified.keyId
       }
-      if (isLegacy) res.setHeader('Deprecation', 'true')
+      // M104: the retirement timeline rides writeResult (below) so every
+      // response — route result, typed error, preflight — carries it.
       if (!route) {
         throw new BridgeError('E_NOT_FOUND')
       }
@@ -363,6 +365,9 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
         const onListening = (): void => {
           server.removeListener('error', onError)
           const addr = server.address()
+          // M104: the runtime deprecation warning — the operator sees the
+          // sunset and the migration path on every start.
+          log(deprecationWarningLine())
           resolve(typeof addr === 'object' && addr ? addr.port : port)
         }
         server.once('error', onError)
@@ -387,8 +392,10 @@ function writeResult(res: http.ServerResponse, started: number, result: RouteRes
   if (res.writableEnded || res.destroyed) return
   const durMs = Math.max(0, Math.round(performance.now() - started))
   res.setHeader('Server-Timing', 'app;dur=' + durMs)
+  // M104: every answer carries the deprecation timeline (v2 and legacy).
   res.writeHead(result.status, {
     'Content-Type': 'application/json; charset=utf-8',
+    ...deprecationHeaders(),
     ...result.headers,
   })
   res.end(JSON.stringify(result.json))
