@@ -590,7 +590,7 @@ export function createWorkflowTemplateContext(
   run: WorkflowRunState,
   extra?: TemplateContext
 ): TemplateContext {
-  return { ...extra, vars: { ...(extra?.vars ?? {}), ...run.variables } }
+  return { ...extra, vars: { ...extra?.vars, ...run.variables } }
 }
 
 export type WorkflowRenderResult =
