@@ -83,6 +83,16 @@ export function isInside(root: string, p: string, opts?: IsInsideOptions): boole
   return true
 }
 
+/**
+ * The platform's default filesystem case class (M102 matrix input): win32
+ * and darwin mount case-insensitive filesystems by default, linux (ext4,
+ * and the WSL2 ext4 side) is case-sensitive. The policy's `caseFold` option
+ * is how a caller matches this class when comparing paths lexically.
+ */
+export function isCaseSensitive(platform: 'linux' | 'darwin' | 'win32'): boolean {
+  return platform === 'linux'
+}
+
 const DEFAULT_ALLOW_DOTFILE_NAME = '.env.example'
 
 /**
