@@ -84,7 +84,7 @@ export function createMcpServerHost(opts: McpServerHostOptions): McpServerHost {
     if (opts.audit === undefined) return
     try {
       await opts.audit.append({
-        actor: 'mcp:' + config.name,
+        actor: 'companion',
         capability: 'mcp',
         action: 'mcp.tools/call:' + tool,
         target: 'mcp:' + config.name + '/' + tool,
