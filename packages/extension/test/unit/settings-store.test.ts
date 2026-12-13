@@ -76,8 +76,9 @@ describe('M4 — settings controller: defaults, patch, import, watch', () => {
     }
     expect(envelope.__vexelStore).toBe(1)
     // v5 (M132): the voice (M131) and audio (M132) sections joined the doc;
+    // v6 (M96): the automation section (the global kill switch) joined it;
     // every additive bump rides the same backfill migration.
-    expect(envelope.version).toBe(5)
+    expect(envelope.version).toBe(6)
     expect(envelope.data.repair.enabled).toBe(false)
   })
 
