@@ -74,7 +74,7 @@ import {
   checkSkillUpdate,
   updateRemoteSkill,
 } from '../skill-installer.ts'
-import { removeLocalSkill, searchRemoteSkills } from '../skills-registry.ts'
+import { removeLocalSkill, saveLocalSkill, searchSkillsMultiRegistry } from '../skills-registry.ts'
 import { sanitizeErrorText } from '../security.ts'
 // M76: the command routes ride the shared engine and the on-disk config
 // loader (the companion mounts the same pair — the parity discipline).
@@ -292,11 +292,24 @@ function skillRefHandler(): RouteHandler {
   }
 }
 
-function skillsSearchHandler(): RouteHandler {
+function skillsSearchHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
   return async (ctx) => {
-    const q = ctx.url.searchParams.get('q') || ''
-    const remote = await searchRemoteSkills(q).catch(() => [])
-    return ok({ skills: remote })
+    try {
+      const q = ctx.url.searchParams.get('q') || ''
+      // M90 (milestones/M90.md): the multi-registry engine — per-source
+      // ETag caching, publisher-manifest verification, ranking, and the
+      // never-silently-empty degradations ("Errors are specific, never
+      // an empty list."). The response carries the badge fields the
+      // palette renders (verification / fromCache / degraded).
+      const result = await searchSkillsMultiRegistry(q)
+      return ok({
+        skills: result.items,
+        degraded: result.degraded,
+        fromCache: result.fromCache,
+      })
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
   }
 }
 
@@ -380,6 +393,43 @@ function skillsRemoveHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandl
         return {
           status: 404,
           json: { error: 'E_NOT_FOUND', message: 'No managed skill directory matched the request' },
+        }
+      }
+      return ok(result)
+    } catch (err: unknown) {
+      return failure(err, deps, mode)
+    }
+  }
+}
+
+/**
+ * M89 (milestones/M89.md): "Save to workspace `.vexel/skills` or user dir
+ * via companion." The editor save route — the draft rides the SAME
+ * `planSkillSave` gate the companion `skills save` command uses
+ * ("Invalid skills cannot be saved without override."): a refused draft
+ * answers E_INVALID with the violation codes (and never writes), the
+ * forced save overrides spec violations only, and the path-safety refusal
+ * is never overridable.
+ */
+function skillsSaveHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
+  return async (ctx) => {
+    try {
+      const body = await ctx.jsonBody(64 * 1024)
+      const raw = typeof body.raw === 'string' ? body.raw : ''
+      const force = body.force === true
+      if (raw === '') {
+        throw new BridgeError('E_INVALID', 400, 'the skill draft (raw) is required')
+      }
+      const result = await saveLocalSkill(raw, { force })
+      if (!result.ok) {
+        return {
+          status: result.code === 'PATH' ? 400 : 422,
+          json: {
+            error: 'E_INVALID',
+            message: result.error,
+            code: result.code,
+            ...(result.violations !== undefined ? { violations: result.violations } : {}),
+          },
         }
       }
       return ok(result)
@@ -1811,13 +1861,14 @@ const ROUTE_DEFS: RouteDefSpec[] = [
     descriptor: {
       method: 'GET',
       path: '/v1/skills/search',
-      summary: 'Search remote skill registries by query (degrades to an empty list)',
+      summary:
+        'Search the configured skill registries (M90 multi-registry: ETag cache, publisher verification, ranked; degrades with named per-source errors)',
       auth: 'credentialed',
       maxBodyBytes: 0,
       since: 'v0.5.0',
     },
     legacyPath: '/skills/search',
-    make: () => skillsSearchHandler(),
+    make: (deps, mode) => skillsSearchHandler(deps, mode),
   },
   {
     descriptor: {
@@ -1842,6 +1893,20 @@ const ROUTE_DEFS: RouteDefSpec[] = [
     },
     legacyPath: '/skills/remove',
     make: (deps, mode) => skillsRemoveHandler(deps, mode),
+  },
+  {
+    // M89 (milestones/M89.md): the editor save route — new capability, so
+    // v2-only (the legacy window stays frozen, the M14 convention).
+    descriptor: {
+      method: 'POST',
+      path: '/v1/skills/save',
+      summary:
+        'Save an authored SKILL.md draft into the managed skills root (planSkillSave gated; invalid drafts refuse without force)',
+      auth: 'credentialed',
+      maxBodyBytes: 64 * 1024,
+      since: 'v0.6.0',
+    },
+    make: (deps, mode) => skillsSaveHandler(deps, mode),
   },
   {
     descriptor: {
