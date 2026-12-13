@@ -24,6 +24,10 @@ import {
   openAttachmentPanel,
   type AttachmentPanelDeps,
 } from '../../src/features/attachment-panel'
+import {
+  resetAutomationGateForTests,
+  setAutomationKillSwitchProvider,
+} from '../../src/features/automation-guardrails'
 
 class MockDT {
   items = {
@@ -93,6 +97,7 @@ beforeEach(() => {
   document.body.innerHTML = ''
   ;(globalThis as Record<string, unknown>).DataTransfer = MockDT
   closeAttachmentPanel()
+  resetAutomationGateForTests()
 })
 
 describe('M41 — "Removing in the panel removes the real attachment"', () => {
@@ -142,6 +147,40 @@ describe('M41 — "Removing in the panel removes the real attachment"', () => {
       expect(removed).toHaveLength(1)
       expect(chipRoot.isConnected).toBe(false)
       expect(panelRows().length).toBe(0)
+    })
+  })
+
+  it('the M96 kill switch blocks the adapter chip removal (guardrails on host automation)', () => {
+    composerFixture()
+    const chipRoot = document.createElement('div')
+    chipRoot.setAttribute('role', 'listitem')
+    chipRoot.textContent = 'dropped.bin'
+    document.getElementById('plate')?.append(chipRoot)
+    const removeControl = document.createElement('button')
+    chipRoot.append(removeControl)
+
+    const removed: AdapterAttachment[] = []
+    const adapter = {
+      id: 'google-ai-mode',
+      attachments: () => [{ root: chipRoot, name: 'dropped.bin', file: null, removeControl }],
+      removeAttachment: (att: AdapterAttachment) => {
+        removed.push(att)
+        return Promise.resolve(true)
+      },
+    } as unknown as SiteAdapter
+
+    // M96: "Kill switch to disable automation globally." — with the switch
+    // off, the automated host-control click must NOT happen, and the panel
+    // says so instead of silently doing nothing.
+    setAutomationKillSwitchProvider(() => true)
+    const notes: Array<{ title: string }> = []
+    openAttachmentPanel(deps({ adapter, notify: (n) => notes.push(n) }))
+    expect(panelRows().length).toBe(1)
+    panelButton(panelShadow(), 'remove', 0).click()
+    return Promise.resolve().then(() => {
+      expect(removed).toHaveLength(0)
+      expect(chipRoot.isConnected).toBe(true)
+      expect(notes.some((n) => n.title.includes('automation guardrails'))).toBe(true)
     })
   })
 })
