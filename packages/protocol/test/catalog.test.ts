@@ -124,6 +124,9 @@ describe('protocol/catalog — message catalogue v1', () => {
         'skills.list',
         'skills.ref',
         'skills.remove',
+        // M89 (milestones/M89.md): the skill editor save — planSkillSave
+        // gated, v2-only.
+        'skills.save',
         'skills.review',
         'skills.search',
         'skills.update',
@@ -144,6 +147,8 @@ describe('protocol/catalog — message catalogue v1', () => {
       'skills.search': 'SEARCH_REMOTE_SKILLS',
       'skills.install': 'INSTALL_REMOTE_SKILL',
       'skills.remove': 'REMOVE_LOCAL_SKILL',
+      // M89 (milestones/M89.md): the skill editor save.
+      'skills.save': 'SAVE_LOCAL_SKILL',
       'skills.review': 'REVIEW_LOCAL_SKILL',
       'skills.updateCheck': 'CHECK_SKILL_UPDATE',
       'skills.update': 'UPDATE_LOCAL_SKILL',
