@@ -160,6 +160,10 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 | `features.sessionModes` | boolean | `true` | Kill switch: the session modes bar (M93) — switchable thread modes defined as skills with mode: true (the built-in Architect/Reviewer/Debugger plus any installed mode skill); the bar composes the scoped instructions with the composer draft under the chosen placement (first message vs each), remembers the mode per thread (ids and counters only), and the export dialog strips the mode text unless you opt in. Nothing is ever auto-sent. | 0.4.0 | experimental |
 | `features.workflows` | boolean | `true` | Kill switch: the workflow runner (M95) — multi-step prompt sequences defined as versioned workflow documents with branch-on-user-choice decision points; the runner inserts the next step prompt into the composer for YOU to send (never auto-sends), captures step answers into template variables, persists the run per thread so a reload resumes exactly where you were, and ships a small built-in library. Nothing runs without a human click. | 0.4.0 | experimental |
 
+## automation
+
+| `automation.enabled` | boolean | `true` | Kill switch: every automated action Vexel takes on the host site (M96) — the attachment-chip remove today, any composer send path that ever lands. Automation additionally requires a recent trusted user gesture and rides the per-minute send cap (10/min); flipping this off turns ALL of it off immediately. The policy lives in docs/security/automation-policy.md. | 0.4.0 | experimental |
+
 ## bridge
 
 | `bridge.pairingStatus` | enum: unpaired \| paired | `"unpaired"` | Mirror of the local bridge pairing state; the token itself never lives here. | 0.4.0 | stable |
