@@ -24,6 +24,7 @@ import {
   type TemplateInput,
 } from '@vexel/core'
 import { findVisibleInput } from './palette/composer.ts'
+import type { NotifyFn } from './notify-queue.ts'
 
 // ---------------------------------------------------------------------------
 // The workspace resolver port — the built-in vocabulary, honestly sourced
@@ -263,7 +264,7 @@ export function insertRenderedTemplate(
 
 /** The narrow context the feature needs (the registry passes `ctx`). */
 export interface PromptTemplateFeatureContext {
-  ui: { notify(n: { kind: 'info' | 'success' | 'warning'; title: string }): void }
+  ui: { notify: NotifyFn }
 }
 
 /**
