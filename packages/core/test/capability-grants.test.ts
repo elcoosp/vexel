@@ -95,7 +95,9 @@ describe('M74 — the grant ledger envelope (fail-closed parse)', () => {
   })
 
   it('only the power capabilities are grantable', () => {
-    expect(POLICY_GRANTABLE_CAPS).toEqual(['fs.write', 'exec', 'git', 'secrets'])
+    // M97 adds `mcp` — connecting a server (process spawn) and calling a
+    // tool are outside power and need the M74 consent flow.
+    expect(POLICY_GRANTABLE_CAPS).toEqual(['fs.write', 'exec', 'git', 'secrets', 'mcp'])
   })
 })
 
@@ -176,6 +178,12 @@ describe('M74 — the enforced-method table (companion-side gate)', () => {
       // read-shaped behind the capability alone (the M70 rule).
       'secret.set',
       'secret.delete',
+      // M97: the MCP power flows — connecting a server spawns its local
+      // process with keychain-resolved env, and every tools/call hands
+      // the request to that process; status/disconnect/tools stay
+      // read-shaped behind the capability alone (the M70 rule).
+      'mcp.connect',
+      'mcp.call',
     ])
   })
 
