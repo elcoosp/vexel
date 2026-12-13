@@ -72,6 +72,9 @@
 | [0084](0084-project-instructions.md) | Project instructions: read-only ingestion, scope precedence over ecosystem equality, opt-in trust (M92) | Accepted |
 | [0085](0085-automation-guardrails.md) | Automation guardrails: one gesture-and-rate gate, one global kill switch, a recorded per-site ToS review (M96) | Accepted |
 | [0086](0086-companion-mcp-client.md) | Companion MCP client: the wire grammar in core, one manager in the companion, the M74 grant gate on every power flow (M97) | Accepted |
+| [0087](0087-mcp-user-invocation.md) M98 MCP tools as user-invoked context: pure planners, the provenance header format, and the bounded caller-driven retry (M98) | M98 MCP tools as user-invoked context: pure planners, the provenance header format, and the bounded caller-driven retry | Accepted |
+| [0088](0088-vexel-mcp-server.md) | Vexel as an MCP server: stdio-first, the read-only floor, and dispatch through the real service host (M99) | Accepted |
+| [0089](0089-live-context.md) | M100 live context: the daemon-scoped registry, the byte-exact delta format, and the ignore-first detection | Accepted |
 
 
 ## How to add an ADR
