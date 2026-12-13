@@ -49,3 +49,55 @@ describe('skills-registry.ts enrichment, remote search & security sandbox', () =
     expect(await searchRemoteSkills('rate-limit-check')).toEqual([])
   })
 })
+
+// ---------------------------------------------------------------------------
+// M90 (milestones/M90.md): the multi-registry engine's transport half —
+// the `local` registry kind scans <dir>/<name>/SKILL.md frontmatter, an
+// unconfigured remote kind degrades SPECIFICALLY ("Errors are specific,
+// never an empty list."), and the skills-sh transport keeps the M0 pins
+// (the same endpoint, the 429 window) while answering the badge fields.
+// ---------------------------------------------------------------------------
+describe('M90 multi-registry search (transport half)', () => {
+  afterEach(() => {
+    delete process.env['VEXEL_SKILL_REGISTRIES']
+    vi.unstubAllGlobals()
+  })
+
+  it('searches a local registry source by scanning SKILL.md metadata', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-local-registry-'))
+    fs.mkdirSync(path.join(dir, 'audit-api'), { recursive: true })
+    fs.writeFileSync(
+      path.join(dir, 'audit-api', 'SKILL.md'),
+      '---\nname: audit-api\ndescription: Audits an API surface.\n---\nBody'
+    )
+    process.env['VEXEL_SKILL_REGISTRIES'] = JSON.stringify({
+      sources: [{ id: 'local-disk', kind: 'local', url: dir, priority: 0 }],
+    })
+    const { searchSkillsMultiRegistry } = await import('../src/skills-registry.ts')
+    const result = await searchSkillsMultiRegistry('audit')
+    expect(result.items.map((i) => i.id)).toEqual(['audit-api'])
+    expect(result.items[0]?.description).toBe('Audits an API surface.')
+    expect(result.degraded).toEqual([])
+    fs.rmSync(dir, { recursive: true, force: true })
+  })
+
+  it('degrades a not-yet-transported registry kind with a specific error', async () => {
+    process.env['VEXEL_SKILL_REGISTRIES'] = JSON.stringify({
+      sources: [{ id: 'corp-git', kind: 'git', url: 'https://git.corp/skills.git', priority: 0 }],
+    })
+    const { searchSkillsMultiRegistry } = await import('../src/skills-registry.ts')
+    const result = await searchSkillsMultiRegistry('review')
+    expect(result.items).toEqual([])
+    expect(result.degraded.map((d) => d.sourceId)).toEqual(['corp-git'])
+    expect(result.degraded[0]?.code).toBe('INVALID_CONFIG')
+  })
+
+  it('maps the skills-sh transport through the engine (429 degrades, never swallows)', async () => {
+    vi.stubGlobal('fetch', async () => new Response('Rate limited', { status: 429 }))
+    const { searchSkillsMultiRegistry } = await import('../src/skills-registry.ts')
+    const result = await searchSkillsMultiRegistry('rate-limit-m90')
+    expect(result.items).toEqual([])
+    expect(result.degraded.map((d) => d.code)).toEqual(['RATE_LIMITED'])
+    expect(result.degraded[0]?.sourceId).toBe('skills-sh')
+  })
+})
