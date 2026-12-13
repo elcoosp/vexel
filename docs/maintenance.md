@@ -38,17 +38,22 @@ granting less is rejected by `validateDeprecation` (`notice-floor`).
 
 | Record | Feature | Status | Removal | Replaced by | Migration |
 |---|---|---|---|---|---|
-| `dep-legacy-http-bridge` | `packages/bridge` (the loopback HTTP transport) | scheduled | with v2.0.0 (M104) | the companion Native Messaging transport (`packages/protocol/src/companion.ts` seam) | `docs/companion-protocol.md` |
+| `dep-legacy-http-bridge` | `packages/bridge` (the loopback HTTP transport) | deprecated (v2.0.0, M104) | earliest 2029-04-01 (the v2.2.0 sunset) | the companion Native Messaging transport (`packages/protocol/src/companion.ts` seam) | `docs/companion/bridge-migration.md` |
 | `dep-ui-tokens-legacy-constants` | `packages/extension/src/features/ui-tokens.ts` | deprecated | earliest 2029-09-30 | `@vexel/ui` generated tokens (`packages/ui/src/tokens.css` via `scripts/generate-tokens.ts`) | `docs/design-tokens.md` |
 
 Two statuses: `deprecated` (announced, with `deprecatedAt`,
 `removalEarliest` and the granted `noticeDays`) and `scheduled` (planned
-with a release target and a plan citation — the bridge retirement cites
-ROADMAP M104, nothing is announced in code yet). `dueForRemoval`
-answers honestly and never for a scheduled record. The registry holds
-real entries only — each cites its own documented state (AGENTS.md §1
-documents `ui-tokens.ts` as "Legacy TS design-token constants … deleted
-when the last surface CSS role leaves").
+with a release target and a plan citation). The bridge retirement was
+announced in code at v2.0.0 (M104): every bridge response carries the
+`Deprecation`/`Sunset`/`Link` timeline headers and the startup log warns
+(`packages/bridge/src/v2/deprecation.ts`); the transport serves until the
+2029-04-01 sunset — the "keep legacy path for two minors" mitigation —
+and migrates via `vexel-companion migrate-from-bridge`
+(`docs/companion/bridge-migration.md`). Nothing stays `scheduled` after
+the flip. `dueForRemoval` answers honestly and never for a scheduled
+record. The registry holds real entries only — each cites its own
+documented state (AGENTS.md §1 documents `ui-tokens.ts` as "Legacy TS
+design-token constants … deleted when the last surface CSS role leaves").
 
 ## Dependency bot and review rotation
 
