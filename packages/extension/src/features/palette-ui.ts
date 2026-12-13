@@ -47,6 +47,8 @@ export interface RemoteSkill {
   repo: string
   installs?: string | number
   description?: string
+  /** M90: the publisher badge — verified under a valid manifest only. */
+  verification?: 'verified' | 'invalid'
 }
 
 export interface BrowseEntry {
