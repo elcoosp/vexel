@@ -111,6 +111,14 @@ msgstr "{0} MB"
 msgid "{0} MB of vectors"
 msgstr "ベクトル {0} MB"
 
+#. placeholder {0}: plan.includedCount
+#. placeholder {1}: plan.sections.length
+#. placeholder {2}: plan.totalTokens
+#. placeholder {3}: plan.budgetTokens
+#: src/features/project-instructions.ts:217
+msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+msgstr "{1} ファイル中 {0} を保持（約 {2} トークン、予算 {3}）"
+
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
@@ -599,6 +607,10 @@ msgstr "@ でファイル添付＆フォルダ一括パック"
 msgid "Attach image"
 msgstr "画像を添付"
 
+#: src/features/project-instructions.ts:197
+msgid "Attach instructions to the composer"
+msgstr "指示をコンポーザーに添付"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "マスクして添付"
@@ -626,6 +638,7 @@ msgstr "選択した項目を添付"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
+#: src/features/project-instructions.ts:198
 msgid "Attach to composer"
 msgstr "コンポーザーに添付"
 
@@ -691,6 +704,15 @@ msgstr "自動"
 #: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "自動 ({code})"
+
+#: src/features/skill-suggest.ts:171
+msgid "Auto rule"
+msgstr "自動ルール"
+
+#. placeholder {0}: auto.skillId
+#: src/features/skill-suggest.ts:433
+msgid "Auto rule attached {0}."
+msgstr "自動ルールが {0} を適用しました。"
 
 #: src/options.ts:81
 msgid "Auto-format repaired code"
@@ -1176,6 +1198,10 @@ msgstr "コンテキスト予算パネルを閉じる"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "埋め込みモデルマネージャーを閉じる"
+
+#: src/features/project-instructions.ts:174
+msgid "Close project instructions"
+msgstr "プロジェクト指示を閉じる"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -1767,9 +1793,18 @@ msgstr "差分プレビュー: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "次元 {0} · 単語と文字のハッシュ特徴"
 
+#: src/features/project-instructions.ts:218
+msgid "Disabled — untrusted instructions require explicit enable."
+msgstr "無効 — 信頼できない指示には明示的な有効化が必要です。"
+
 #: src/features/budget-panel.ts:306
+#: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "閉じる"
+
+#: src/features/skill-suggest.ts:159
+msgid "Dismiss the suggestion"
+msgstr "提案を閉じる"
 
 #: src/features/error-viewer-panel.ts:350
 #: src/options.ts:856
@@ -2432,6 +2467,7 @@ msgstr "ステージ済みおよび未ステージの Git 変更を挿入"
 msgid "Input"
 msgstr "入力"
 
+#: src/features/skill-suggest.ts:148
 #: src/features/snippet-panel.ts:404
 msgid "Insert"
 msgstr "挿入"
@@ -2448,6 +2484,10 @@ msgstr "展開して挿入"
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "プロンプトスキルを挿入"
+
+#: src/features/skill-suggest.ts:149
+msgid "Insert suggested skill"
+msgstr "提案されたスキルを挿入"
 
 #: src/features/palette/view-rows.ts:116
 msgid "Install"
@@ -2472,6 +2512,14 @@ msgstr "インストール失敗: {errMsg}"
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "インスタントプレビューのキャッシュ"
+
+#: src/features/project-instructions.ts:203
+msgid "Instructions attached to the composer — nothing was sent."
+msgstr "指示をコンポーザーに添付しました — 何も送信していません。"
+
+#: src/features/project-instructions.ts:181
+msgid "Instructions document"
+msgstr "指示ドキュメント"
 
 #: src/options.ts:113
 msgid "Interactive tutorials"
@@ -2795,6 +2843,18 @@ msgstr "選択を上へ移動"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "複数ファイルの回答"
+
+#: src/features/skill-suggest.ts:153
+msgid "Mute"
+msgstr "ミュート"
+
+#: src/features/skill-suggest.ts:154
+msgid "Mute this suggestion"
+msgstr "この提案をミュート"
+
+#: src/features/skill-suggest.ts:379
+msgid "Muted — the suggestion will not come back."
+msgstr "ミュートしました — この提案は再度表示されません。"
 
 #: src/features/skill-editor.ts:187
 msgid "Name"
@@ -3613,6 +3673,11 @@ msgstr "プロファイルを削除しました"
 msgid "Profiles & per-site settings"
 msgstr "プロファイルとサイト別設定"
 
+#: src/features/project-instructions.ts:165
+#: src/features/project-instructions.ts:170
+msgid "Project instructions"
+msgstr "プロジェクト指示"
+
 #: src/features/snippet-panel.ts:343
 msgid "prompt"
 msgstr "プロンプト"
@@ -4199,6 +4264,10 @@ msgstr "ールバック拒否: {0}"
 msgid "Rolled back — {0}"
 msgstr "ールバックしました — {0}"
 
+#: src/features/project-instructions.ts:225
+msgid "root"
+msgstr "ルート"
+
 #: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "ローテーション — 新しいファイルを読み込んでいます"
@@ -4353,6 +4422,11 @@ msgstr "ローカルに保存しました: {relPath}（{localBytes} B）"
 #: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "保存中..."
+
+#. placeholder {0}: s.scope
+#: src/features/project-instructions.ts:225
+msgid "scope {0}"
+msgstr "スコープ {0}"
 
 #: src/features/intake-drop.ts:363
 msgid "Screenshot"
@@ -4617,6 +4691,11 @@ msgstr "Skill \"{name}\" installed"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
+#. placeholder {0}: s.skillId
+#: src/features/skill-suggest.ts:366
+msgid "Skill {0} inserted into the composer."
+msgstr "スキル {0} をコンポーザーに挿入しました。"
+
 #: src/features/skill-editor.ts:198
 msgid "Skill body"
 msgstr "スキル本文"
@@ -4643,6 +4722,10 @@ msgstr "スキルを保存しました"
 #: src/features/skill-editor.ts:381
 msgid "Skill saved to {0}"
 msgstr "スキルを {0} に保存しました"
+
+#: src/features/skill-suggest.ts:117
+msgid "Skill suggestion"
+msgstr "スキルの提案"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4851,6 +4934,11 @@ msgstr "{1} MB 中 {0} MB のストレージを使用"
 msgid "Stored sealed on this device only."
 msgstr "この端末にのみ暗号化して保存します。"
 
+#. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
+#: src/features/skill-suggest.ts:168
+msgid "Suggested because {0}"
+msgstr "提案の理由: {0}"
+
 #: src/features/error-viewer-panel.ts:335
 msgid "Suggested fixes"
 msgstr "修正の候補"
@@ -4858,6 +4946,10 @@ msgstr "修正の候補"
 #: src/features/error-viewer-panel.ts:319
 msgid "Suggested fixes from the local FAQ"
 msgstr "ローカルFAQからの修正の候補"
+
+#: src/features/skill-suggest.ts:169
+msgid "Suggested from the session context"
+msgstr "セッションの文脈から提案"
 
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
@@ -5063,6 +5155,10 @@ msgstr "Reproバンドルが大きすぎてエクスポートできません。"
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "ールバックに失敗しました — 適用済みのパッチは記録に残ります。"
 
+#: src/features/skill-suggest.ts:368
+msgid "The skill content could not be loaded."
+msgstr "スキルの内容を読み込めませんでした。"
+
 #: src/features/skill-editor.ts:374
 msgid "The skill has validation errors — save with override or fix them."
 msgstr "スキルに検証エラーがあります — 強制保存するか修正してください。"
@@ -5070,6 +5166,10 @@ msgstr "スキルに検証エラーがあります — 強制保存するか修�
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "音声エンジンが失敗しました（ネットワーク）。"
+
+#: src/features/project-instructions.ts:264
+msgid "The workspace could not be read."
+msgstr "ワークスペースを読み取れませんでした。"
 
 #: src/options.ts:62
 msgid "Theme"
@@ -5159,6 +5259,14 @@ msgstr "スレッドのアウトライン"
 msgid "Thread saved to the library"
 msgstr "スレッドをライブラリに保存しました"
 
+#: src/features/project-instructions.ts:187
+msgid "Thread: attached"
+msgstr "スレッド: アタッチ済み"
+
+#: src/features/project-instructions.ts:187
+msgid "Thread: paused"
+msgstr "スレッド: 一時停止中"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "ヒント: スレッドのツールバーからスレッド全体を Markdown で書き出せます"
@@ -5183,6 +5291,10 @@ msgstr "スキルへ変換"
 #: src/features/reading-panel.ts:527
 msgid "TODO"
 msgstr "TODO"
+
+#: src/features/project-instructions.ts:188
+msgid "Toggle instructions for this thread"
+msgstr "このスレッドの指示を切り替える"
 
 #: src/features/cheat-sheet.ts:42
 msgid "Toggle multi-select on the selected rows"
