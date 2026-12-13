@@ -3,13 +3,10 @@
  *
  * "Delete the closure; keep public `initCommandPalette` as feature wrapper."
  *
- * The 1.5k-line closure is gone. What remains here is composition and DOM
- * event translation only: the headless machine owns state
- * (palette/machine.ts), providers fetch (palette/providers.ts), the runner
- * executes effects (palette/effects.ts), the Inserter writes to the composer
- * (palette/inserter.ts) and the view renders (palette/view.ts). Trigger
- * matching (BUG-19 handshake, M4 settings) and the Esc-suppression stay at
- * this seam because they span the composer input and the panel.
+ * The 1.5k-line closure is gone: composition + DOM event translation only —
+ * state (machine.ts), fetch (providers.ts), effects (effects.ts), composer
+ * writes (inserter.ts), render (view.ts); trigger matching + Esc-suppression
+ * stay at this seam (composer input + panel).
  */
 import type { NotifyFn } from './notify.ts'
 import '../i18n'
@@ -18,6 +15,7 @@ import { matchPaletteTrigger } from './palette-trigger.ts'
 import { initRecentFilesCache, loadRecentFiles } from './palette-files.ts'
 import { initSkillIndexCache } from './skill-cache.ts'
 import { uploadAsTextFile } from './file-upload.ts'
+import { markPaletteOpenSpan } from './palette-open-marks.ts'
 import { createPaletteMachine, type PaletteEvent, type PaletteMachine } from './palette/machine.ts'
 import { createInserter, type Inserter } from './palette/inserter.ts'
 import { createPaletteEffects } from './palette/effects.ts'
@@ -187,9 +185,11 @@ export function initCommandPalette(notify: NotifyFn): () => void {
   }
 
   function openPanel(mode: 'skills' | 'files', initialQuery: string, tokenLen: number): void {
-    dispatchAndRender({ type: 'open', mode, query: initialQuery, tokenLen })
-    if (tokenLen === 0) view.filterInput.focus()
-    positionSoon()
+    markPaletteOpenSpan(() => {
+      dispatchAndRender({ type: 'open', mode, query: initialQuery, tokenLen })
+      if (tokenLen === 0) view.filterInput.focus()
+      positionSoon()
+    })
   }
   // M154: long-press opens the palette.
   document.addEventListener('vexel-palette-open', () => openPanel('skills', '', 0))
