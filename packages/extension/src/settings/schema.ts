@@ -335,6 +335,24 @@ export interface VexelSettings {
      * test-run never sends.
      */
     skillEditor: boolean
+    /**
+     * M91: the context-aware skill suggestion chip (the core
+     * skill-suggest engine over the installed catalog and the
+     * `.vexel/rules/*.md` auto-rules). Default on — the chip is read-only
+     * until you click Insert (the M87 seam), mutes persist locally as ids
+     * only, and an auto-attach fires only through a rule explicitly
+     * marked `auto: true`.
+     */
+    skillSuggest: boolean
+    /**
+     * M92: the project-instructions ingestion (AGENTS.md, CLAUDE.md,
+     * GEMINI.md, .cursorrules over the read-only fs seams, the documented
+     * precedence/dedupe with the conflict display and the exfil
+     * warnings). Default OFF — "Untrusted instructions require explicit
+     * enable." — the per-workspace toggle IS this switch; the per-thread
+     * toggle lives in the panel.
+     */
+    projectInstructions: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -575,6 +593,8 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     tutorials: true,
     promptTemplates: true,
     skillEditor: true,
+    skillSuggest: true,
+    projectInstructions: false,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1559,6 +1579,26 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'Kill switch: the skill authoring surface (M89) — an editor dialog with a schema-aware frontmatter form, Markdown body, variables palette, live preview with sample inputs and the token meter, inline lint through the Skills v2 validator, a test-run that inserts without sending, and a save that refuses invalid drafts unless explicitly overridden.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.skillSuggest',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the context-aware skill suggestion chip (M91) — the installed catalog and your .vexel/rules/*.md auto-rules are scored against the composer draft; the chip explains why a skill surfaced, Insert lands the body through the template-insert seam (never sends), Mute persists locally as ids only, and an auto-attach happens only through a rule explicitly marked auto.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.projectInstructions',
+    section: 'features',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Project instructions ingestion (M92) — discovers AGENTS.md, CLAUDE.md, GEMINI.md and .cursorrules in the workspace (root and nested scopes), applies the documented precedence and dedupe with the conflict display, and warns about imperative exfil patterns before anything attaches. Off by default: untrusted instructions require explicit enable, and the per-thread toggle lives in the panel.',
     since: '0.4.0',
     stability: 'experimental',
   },
