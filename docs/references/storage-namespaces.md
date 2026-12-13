@@ -12,6 +12,7 @@ docs-match-code test fails when this file drifts from the registry.
 | `vexel:recent-files` | namespace | `chrome.storage key "vexel:recent-files"` | Recent @file entries: display name, relative path, is-dir flag. |
 | `vexel:thread-cache:v7` | namespace | `chrome.storage key "vexel:thread-cache:v7"` | M20 encrypted thread-cache envelopes ({iv, ct}); plaintext never at rest. |
 | `vexel:skill-index:v1` | namespace | `chrome.storage key "vexel:skill-index:v1"` | M24 stale-while-revalidate mirror of the bridge skill metadata index. |
+| `vexel:skill-suggest:v1` | namespace | `chrome.storage key "vexel:skill-suggest:v1"` | Storage key managed by the versioned storage facade. |
 | `vexel:search-frecency:v1` | namespace | `chrome.storage key "vexel:search-frecency:v1"` | M36 fuzzy-search frecency ledger: per-path hit counts and timestamps. |
 | `vexel:code-toolbar-prefs:v1` | namespace | `chrome.storage key "vexel:code-toolbar-prefs:v1"` | M53 per-language code toolbar display prefs (wrap/collapse/line numbers). |
 | `vexel:settings-profiles:v1` | namespace | `chrome.storage key "vexel:settings-profiles:v1"` | M63 named setting profiles and per-site override pointers. |
