@@ -439,6 +439,27 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       lazyChunk(ctx, import('./prompt-template.ts'), (m) => m.initPromptTemplateInsertion(ctx)),
   },
   {
+    // M93: the session modes bar — mode definitions are skills with
+    // `mode: true`; the bar composes the scoped instructions with the
+    // composer draft (never sends), remembers the mode per thread and
+    // feeds the M61 export guard. Generic (no adapter requirement): the
+    // composer seam degrades to the clipboard like prompt-template does.
+    id: 'session-modes',
+    killSwitchPath: 'features.sessionModes',
+    init: (ctx) => lazyChunk(ctx, import('./session-modes-bar.ts'), (m) => m.initSessionModes(ctx)),
+  },
+  {
+    // M95: the workflow runner — multi-step prompt sequences with
+    // branch-on-user-choice decision points; the runner INSERTS the next
+    // step prompt (never sends), the runs persist per thread through the
+    // sealed `workflow.run.*` wire and the built-in library ships in the
+    // panel.
+    id: 'workflows',
+    killSwitchPath: 'features.workflows',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./workflow-runner-panel.ts'), (m) => m.initWorkflowRunner(ctx)),
+  },
+  {
     // M89: the skill authoring surface — the editor dialog (schema-aware
     // frontmatter form, Markdown body, variables palette, live preview
     // with sample inputs and the M42 token meter) rides the SAME core
