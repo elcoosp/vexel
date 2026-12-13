@@ -61,7 +61,9 @@ export const SETTINGS_STORE_DEF: StoreDef<VexelSettings> = {
   // additive backfill (migration 3).
   // v5 (M132): the audio section + the read-aloud feature/shortcut ride the
   // same backfill (migration 4).
-  version: 5,
+  // v6 (M96): the automation section (the global kill switch) rides the
+  // same additive backfill (migration 5).
+  version: 6,
   validate: isVexelSettings,
   // `vexel:settings` is new in v0.4.0; a bare value under this key would be a
   // foreign write, so identity-migrate it into the envelope (the facade
@@ -74,6 +76,7 @@ export const SETTINGS_STORE_DEF: StoreDef<VexelSettings> = {
     2: (raw) => backfillSettingsDefaults(raw),
     3: (raw) => backfillSettingsDefaults(raw),
     4: (raw) => backfillSettingsDefaults(raw),
+    5: (raw) => backfillSettingsDefaults(raw),
   },
   fallback: DEFAULT_SETTINGS,
   maxBytes: NAMESPACE_BUDGETS.settings,
