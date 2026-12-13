@@ -20,6 +20,10 @@ import { browseLocalFs, writeLocalFsFile } from './local-fs'
 import { looksLikePatch } from '@vexel/core'
 import { mountPatchApply } from './apply-patch'
 import { mountCommandRunner } from './command-run-surface'
+import { mountMcpDrawerButton } from './mcp-run-surface'
+import { getActiveAdapter } from '../adapters/google-ai-mode/index.ts'
+import { planAttachToDraft } from './command-attach.ts'
+import { readComposerDraft, writeComposerDraft } from './prompt-rewrite-panel'
 import { collectTurnBlocks, mountMultiFilePanel } from './multi-file'
 import { animate } from './waapi'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
@@ -503,6 +507,20 @@ export function initCodeSave(notify: NotifyFn): () => void {
         previewHost: drawer,
       })
       topRow.insertBefore(runBtn, saveBtn)
+      // M98 (milestones/M98.md): the MCP tools runner rides the same
+      // drawer — a tools button next to the run controls opens the
+      // user-invoked MCP panel (schema forms, secret-gated preview,
+      // provenance-headed insert through the composer draft seam).
+      const mcpBtn = mountMcpDrawerButton(drawer, {
+        notify,
+        onInsert: (payload) => {
+          writeComposerDraft(
+            getActiveAdapter() ?? undefined,
+            planAttachToDraft(readComposerDraft(getActiveAdapter() ?? undefined), payload)
+          )
+        },
+      })
+      topRow.insertBefore(mcpBtn, saveBtn)
       // M56 (milestones/M56.md): when the answer this block belongs to is a
       // multi-file answer, the same drawer gains the batch panel — tree view
       // with status badges, Apply all (atomic gate + rollback from core) and
