@@ -111,6 +111,14 @@ msgstr "{0} MB"
 msgid "{0} MB of vectors"
 msgstr "{0} MB of vectors"
 
+#. placeholder {0}: plan.includedCount
+#. placeholder {1}: plan.sections.length
+#. placeholder {2}: plan.totalTokens
+#. placeholder {3}: plan.budgetTokens
+#: src/features/project-instructions.ts:217
+msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+msgstr "เก็บ {0} จาก {1} ไฟล์ (~{2} โทเคน, งบ {3})"
+
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
@@ -566,6 +574,10 @@ msgstr "แนบไฟล์ & แพ็กโฟลเดอร์ทั้ง
 msgid "Attach image"
 msgstr "แนบรูปภาพ"
 
+#: src/features/project-instructions.ts:197
+msgid "Attach instructions to the composer"
+msgstr "แนบคำแนะนำลงในช่องเขียน"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "แนบที่ซ่อนข้อมูล"
@@ -593,6 +605,7 @@ msgstr "แนบรายการที่เลือก"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
+#: src/features/project-instructions.ts:198
 msgid "Attach to composer"
 msgstr "แนบไปยังตัวแก้ไข"
 
@@ -655,6 +668,15 @@ msgstr "อัตโนมัติ"
 #: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "อัตโนมัติ ({code})"
+
+#: src/features/skill-suggest.ts:171
+msgid "Auto rule"
+msgstr "กฎอัตโนมัติ"
+
+#. placeholder {0}: auto.skillId
+#: src/features/skill-suggest.ts:433
+msgid "Auto rule attached {0}."
+msgstr "กฎอัตโนมัติแนบ {0} แล้ว"
 
 #: src/options.ts:81
 msgid "Auto-format repaired code"
@@ -1140,6 +1162,10 @@ msgstr "Close context budget panel"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "Close embedding model manager"
+
+#: src/features/project-instructions.ts:174
+msgid "Close project instructions"
+msgstr "ปิดคำแนะนำโครงการ"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -1719,9 +1745,18 @@ msgstr "ดูตัวอย่าง diff: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "มิติ {0} · คุณลักษณะของคำและอักขระที่แฮชแล้ว"
 
+#: src/features/project-instructions.ts:218
+msgid "Disabled — untrusted instructions require explicit enable."
+msgstr "ปิดอยู่ — คำแนะนำที่ไม่น่าเชื่อถือต้องเปิดใช้อย่างชัดแจ้ง"
+
 #: src/features/budget-panel.ts:306
+#: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "ปิด"
+
+#: src/features/skill-suggest.ts:159
+msgid "Dismiss the suggestion"
+msgstr "ปิดข้อเสนอ"
 
 #: src/features/error-viewer-panel.ts:350
 #: src/options.ts:856
@@ -2360,6 +2395,7 @@ msgstr "Inject staged + unstaged repository changes"
 msgid "Input"
 msgstr "Input"
 
+#: src/features/skill-suggest.ts:148
 #: src/features/snippet-panel.ts:404
 msgid "Insert"
 msgstr "Insert"
@@ -2376,6 +2412,10 @@ msgstr "Insert expanded"
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "Insert prompt skill"
+
+#: src/features/skill-suggest.ts:149
+msgid "Insert suggested skill"
+msgstr "แทรกทักษะที่แนะนำ"
 
 #: src/features/palette/view-rows.ts:116
 msgid "Install"
@@ -2394,6 +2434,14 @@ msgstr "Install failed: {errMsg}"
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Instant preview cache"
+
+#: src/features/project-instructions.ts:203
+msgid "Instructions attached to the composer — nothing was sent."
+msgstr "แนบคำแนะนำลงในช่องเขียนแล้ว — ไม่มีการส่งอะไร"
+
+#: src/features/project-instructions.ts:181
+msgid "Instructions document"
+msgstr "เอกสารคำแนะนำ"
 
 #: src/options.ts:113
 msgid "Interactive tutorials"
@@ -2708,6 +2756,18 @@ msgstr "Move the selection up"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "Multi-file answer"
+
+#: src/features/skill-suggest.ts:153
+msgid "Mute"
+msgstr "ซ่อน"
+
+#: src/features/skill-suggest.ts:154
+msgid "Mute this suggestion"
+msgstr "ซ่อนข้อเสนอนี้"
+
+#: src/features/skill-suggest.ts:379
+msgid "Muted — the suggestion will not come back."
+msgstr "ซ่อนแล้ว — ข้อเสนอนี้จะไม่กลับมา"
 
 #: src/features/skill-editor.ts:187
 msgid "Name"
@@ -3517,6 +3577,11 @@ msgstr "ลบโปรไฟล์แล้ว"
 msgid "Profiles & per-site settings"
 msgstr "โปรไฟล์ & การตั้งค่าต่อไซต์"
 
+#: src/features/project-instructions.ts:165
+#: src/features/project-instructions.ts:170
+msgid "Project instructions"
+msgstr "คำแนะนำโครงการ"
+
 #: src/features/snippet-panel.ts:343
 msgid "prompt"
 msgstr "คำสั่ง"
@@ -4094,6 +4159,10 @@ msgstr "ารย้อนกลับถูกปฏิเสธ: {0}"
 msgid "Rolled back — {0}"
 msgstr "้อนกลับแล้ว — {0}"
 
+#: src/features/project-instructions.ts:225
+msgid "root"
+msgstr "ราก"
+
 #: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "หมุนไฟล์แล้ว — กำลังอ่านไฟล์ใหม่"
@@ -4242,6 +4311,11 @@ msgstr "บันทึกในเครื่องแล้ว: {relPath} ({l
 #: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "กำลังบันทึก..."
+
+#. placeholder {0}: s.scope
+#: src/features/project-instructions.ts:225
+msgid "scope {0}"
+msgstr "ขอบเขต {0}"
 
 #: src/features/intake-drop.ts:363
 msgid "Screenshot"
@@ -4497,6 +4571,11 @@ msgstr "ทักษะ \"{name}\" ถูกติดตั้งแล้ว"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "ทักษะ \"{name}\" ถูกติดตั้งแล้ว — ตรวจสอบเพื่อเปิดใช้งาน"
 
+#. placeholder {0}: s.skillId
+#: src/features/skill-suggest.ts:366
+msgid "Skill {0} inserted into the composer."
+msgstr "แทรกทักษะ {0} ลงในช่องเขียนแล้ว"
+
 #: src/features/skill-editor.ts:198
 msgid "Skill body"
 msgstr "เนื้อหาทักษะ"
@@ -4523,6 +4602,10 @@ msgstr "ทักษะถูกบันทึกแล้ว"
 #: src/features/skill-editor.ts:381
 msgid "Skill saved to {0}"
 msgstr "บันทึกทักษะไปที่ {0} แล้ว"
+
+#: src/features/skill-suggest.ts:117
+msgid "Skill suggestion"
+msgstr "ข้อเสนอทักษะ"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4731,6 +4814,11 @@ msgstr "ใช้พื้นที่เก็บข้อมูล {0} MB จ�
 msgid "Stored sealed on this device only."
 msgstr "เก็บข้อมูลถูกปิดล็อกไว้บนอุปกรณ์นี้เท่านั้น"
 
+#. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
+#: src/features/skill-suggest.ts:168
+msgid "Suggested because {0}"
+msgstr "แนะนำเพราะ {0}"
+
 #: src/features/error-viewer-panel.ts:335
 msgid "Suggested fixes"
 msgstr "วิธีแก้ที่แนะนำ"
@@ -4738,6 +4826,10 @@ msgstr "วิธีแก้ที่แนะนำ"
 #: src/features/error-viewer-panel.ts:319
 msgid "Suggested fixes from the local FAQ"
 msgstr "วิธีแก้ที่แนะนำจาก FAQ ในเครื่อง"
+
+#: src/features/skill-suggest.ts:169
+msgid "Suggested from the session context"
+msgstr "แนะนำจากบริบทของเซสชัน"
 
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
@@ -4943,6 +5035,10 @@ msgstr "แพ็กเกจ repro ใหญ่เกินกว่าจะ�
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "ารย้อนกลับล้มเหลว — แพตช์ที่ใช้งานยังคงถูกบันทึก"
 
+#: src/features/skill-suggest.ts:368
+msgid "The skill content could not be loaded."
+msgstr "ไม่สามารถโหลดเนื้อหาของทักษะได้"
+
 #: src/features/skill-editor.ts:374
 msgid "The skill has validation errors — save with override or fix them."
 msgstr "ทักษะมีข้อผิดพลาดในการตรวจสอบ — บันทึกแบบบังคับหรือแก้ไข"
@@ -4950,6 +5046,10 @@ msgstr "ทักษะมีข้อผิดพลาดในการตร
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "เอ็นจินการพูดล้มเหลว (เครือข่าย)"
+
+#: src/features/project-instructions.ts:264
+msgid "The workspace could not be read."
+msgstr "ไม่สามารถอ่านพื้นที่ทำงานได้"
 
 #: src/options.ts:62
 msgid "Theme"
@@ -5039,6 +5139,14 @@ msgstr "โครงสร้าง Thread"
 msgid "Thread saved to the library"
 msgstr "Thread ถูกบันทึกไว้ในไลบรารี"
 
+#: src/features/project-instructions.ts:187
+msgid "Thread: attached"
+msgstr "เธรด: แนบแล้ว"
+
+#: src/features/project-instructions.ts:187
+msgid "Thread: paused"
+msgstr "เธรด: หยุดชั่วคราว"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "เคล็ดลับ: ส่งออก thread ทั้งหมดเป็น Markdown จากแถบเครื่องมือ thread"
@@ -5063,6 +5171,10 @@ msgstr "สร้าง skill"
 #: src/features/reading-panel.ts:527
 msgid "TODO"
 msgstr "งานที่ต้องทำ"
+
+#: src/features/project-instructions.ts:188
+msgid "Toggle instructions for this thread"
+msgstr "สลับคำแนะนำสำหรับเธรดนี้"
 
 #: src/features/cheat-sheet.ts:42
 msgid "Toggle multi-select on the selected rows"
