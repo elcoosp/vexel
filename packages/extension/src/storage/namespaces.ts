@@ -72,6 +72,9 @@ export const STORAGE_KEYS = {
   // M24: the palette's stale-while-revalidate mirror of the bridge's
   // skill metadata index (no skill content — metadata only).
   skillIndex: 'vexel:skill-index:v1',
+  // M91: the suggester's local state — the muted skill/rule ids and the
+  // decaying usage ledger (skill ids, counts, timestamps — no content).
+  skillSuggest: 'vexel:skill-suggest:v1',
   // M36: the fuzzy search engine's frecency ledger — per-path hit counts
   // and last-used timestamps (no file content, names/paths only).
   searchFrecency: 'vexel:search-frecency:v1',
@@ -128,6 +131,9 @@ export const NAMESPACE_BUDGETS = {
   profiles: 32 * 1024,
   recents: 64 * 1024,
   cache: 2 * 1024 * 1024,
+  // M91: the suggester's local state (muted ids + a ≤ 512-row usage
+  // ledger — a few KB at the cap; the budget refuses pathological stores).
+  skillSuggest: 16 * 1024,
   secretsRef: 16 * 1024,
   // M94: the sealed history envelope (≤ 1000 capped entries; the retention
   // table keeps the realistic store near a megabyte, the budget refuses
@@ -564,6 +570,61 @@ export const SKILL_INDEX_STORE_DEF: StoreDef<SkillIndexCacheV1> = {
 }
 
 /**
+ * M91 (milestones/M91.md): the suggester's persisted local state — the
+ * one-click mute record ("Muting persists.") and the usage ledger that
+ * ranks suggestions ("Local usage stats to rank."). Skill and rule ids,
+ * counters and timestamps only — never prompts, answers or skill content.
+ * The shape mirrors @vexel/core's SkillMuteState / SkillUsageStat,
+ * structurally local so the storage facade stays off @vexel/core's import
+ * graph (the M36 ledger precedent).
+ */
+export interface SkillSuggestStateV1 {
+  mutes: { version: number; skills: string[]; rules: string[] }
+  usage: { skillId: string; count: number; lastUsedAt: number }[]
+}
+
+const isSkillSuggestState = (raw: unknown): raw is SkillSuggestStateV1 => {
+  if (!isRecord(raw) || !isRecord(raw.mutes) || raw.mutes.version !== 1) return false
+  if (!Array.isArray(raw.mutes.skills) || !raw.mutes.skills.every((s) => typeof s === 'string')) {
+    return false
+  }
+  if (!Array.isArray(raw.mutes.rules) || !raw.mutes.rules.every((s) => typeof s === 'string')) {
+    return false
+  }
+  if (!Array.isArray(raw.usage)) return false
+  return raw.usage.every(
+    (u) =>
+      isRecord(u) &&
+      typeof u.skillId === 'string' &&
+      typeof u.count === 'number' &&
+      typeof u.lastUsedAt === 'number'
+  )
+}
+
+export const SKILL_SUGGEST_STATE_MAX_ENTRIES = 512
+
+export const SKILL_SUGGEST_STORE_DEF: StoreDef<SkillSuggestStateV1> = {
+  key: STORAGE_KEYS.skillSuggest,
+  version: 1,
+  validate: isSkillSuggestState,
+  migrations: {
+    0: () => ({ mutes: { version: 1, skills: [], rules: [] }, usage: [] }),
+  },
+  fallback: { mutes: { version: 1, skills: [], rules: [] }, usage: [] },
+  maxBytes: NAMESPACE_BUDGETS.skillSuggest,
+  // Bounded: trim the stalest usage rows first (the mutes ride with the
+  // record — they are the smaller half and never evicted by the trimmer).
+  evict: (value, budgetBytes) => {
+    let out = value
+    while (JSON.stringify(out).length > budgetBytes && out.usage.length > 0) {
+      const stalest = [...out.usage].sort((a, b) => a.lastUsedAt - b.lastUsedAt)[0]
+      out = { mutes: out.mutes, usage: out.usage.filter((u) => u.skillId !== stalest.skillId) }
+    }
+    return out
+  },
+}
+
+/**
  * M194: the tutorial progress records — per-tutorial step states + the
  * resume cursor (education bookkeeping, never user content). The
  * structural validator keeps the envelope shape; the registry-anchored
@@ -623,6 +684,10 @@ export interface VexelStores {
     threadCache: VersionedStore<Record<string, ThreadCacheEntryV2>>
     /** M24: the palette's stale-while-revalidate skill metadata mirror. */
     skillIndex: VersionedStore<SkillIndexCacheV1>
+  }
+  /** `local` area — the M91 suggester's mute record + usage ledger. */
+  skills: {
+    suggestState: VersionedStore<SkillSuggestStateV1>
   }
   /** `local` area — references only, never secret material itself. */
   secretsRef: {
@@ -706,6 +771,10 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     cache: {
       threadCache: defineStore(THREAD_CACHE_STORE_DEF, { area: local, ...ports }),
       skillIndex: defineStore(SKILL_INDEX_STORE_DEF, { area: local, ...ports }),
+    },
+    skills: {
+      /** M91: the suggester's mute record + usage ledger (ids only). */
+      suggestState: defineStore(SKILL_SUGGEST_STORE_DEF, { area: local, ...ports }),
     },
     secretsRef: {
       bridgeToken: defineStore(BRIDGE_TOKEN_STORE_DEF, { area: local, ...ports }),
