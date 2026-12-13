@@ -353,6 +353,22 @@ export interface VexelSettings {
      * toggle lives in the panel.
      */
     projectInstructions: boolean
+    /**
+     * M93: the session modes bar (mode definitions as skills with
+     * `mode: true`, the compose/apply seam, the per-thread memory and the
+     * export guard). Default on — the bar only ever composes text into
+     * the composer (never sends), the memory holds ids and counters only,
+     * and the export strips the mode text unless the user opts in.
+     */
+    sessionModes: boolean
+    /**
+     * M95: the workflow runner (multi-step prompt sequences with
+     * branch-on-user-choice decision points, per-thread resume and the
+     * built-in library). Default on — the runner inserts the next step
+     * prompt for the user to send (never auto-sends) and every advance
+     * requires an explicit human action.
+     */
+    workflows: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -595,6 +611,8 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     skillEditor: true,
     skillSuggest: true,
     projectInstructions: false,
+    sessionModes: true,
+    workflows: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1599,6 +1617,26 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: false,
     description:
       'Project instructions ingestion (M92) — discovers AGENTS.md, CLAUDE.md, GEMINI.md and .cursorrules in the workspace (root and nested scopes), applies the documented precedence and dedupe with the conflict display, and warns about imperative exfil patterns before anything attaches. Off by default: untrusted instructions require explicit enable, and the per-thread toggle lives in the panel.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.sessionModes',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the session modes bar (M93) — switchable thread modes defined as skills with mode: true (the built-in Architect/Reviewer/Debugger plus any installed mode skill); the bar composes the scoped instructions with the composer draft under the chosen placement (first message vs each), remembers the mode per thread (ids and counters only), and the export dialog strips the mode text unless you opt in. Nothing is ever auto-sent.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.workflows',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the workflow runner (M95) — multi-step prompt sequences defined as versioned workflow documents with branch-on-user-choice decision points; the runner inserts the next step prompt into the composer for YOU to send (never auto-sends), captures step answers into template variables, persists the run per thread so a reload resumes exactly where you were, and ships a small built-in library. Nothing runs without a human click.',
     since: '0.4.0',
     stability: 'experimental',
   },
