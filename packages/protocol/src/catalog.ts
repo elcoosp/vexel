@@ -120,6 +120,13 @@ const RemoteSkillSchema = s.object({
   repo: s.string(),
   installs: s.optional(s.string()),
   description: s.optional(s.string()),
+  // M90 (milestones/M90.md): the provenance badge fields — verified only
+  // under a valid publisher manifest, invalid when one failed, and the
+  // source the row came from. Optional: the single-registry responses
+  // and older bridges never set them.
+  verification: s.optional(s.union(s.literal('verified'), s.literal('invalid'))),
+  publisher: s.optional(s.string()),
+  sourceId: s.optional(s.string()),
 })
 
 const BrowseEntrySchema = s.object({
@@ -211,7 +218,24 @@ export const CATALOG = {
   'skills.search': {
     type: 'SEARCH_REMOTE_SKILLS',
     request: s.object({ query: s.string().min(1).max(200) }),
-    response: s.object({ skills: s.array(RemoteSkillSchema) }),
+    // M90: the multi-registry response carries the badge fields —
+    // `fromCache` names the sources served from the offline cache ("Offline
+    // search returns cached results with a badge.") and `degraded` names
+    // every source-specific failure ("Errors are specific, never an empty
+    // list."). Optional, so pre-M90 bridges stay compatible.
+    response: s.object({
+      skills: s.array(RemoteSkillSchema),
+      fromCache: s.optional(s.array(s.string())),
+      degraded: s.optional(
+        s.array(
+          s.object({
+            sourceId: s.string(),
+            code: s.string(),
+            message: s.string(),
+          })
+        )
+      ),
+    }),
     maxBytes: 2048,
     timeoutMs: 12000,
     idempotent: true,
@@ -265,6 +289,30 @@ export const CATALOG = {
       error: s.optional(s.string()),
     }),
     maxBytes: 2048,
+    timeoutMs: 40000,
+    idempotent: false,
+  },
+  // M89 (milestones/M89.md): the skill editor save — "Save to workspace
+  // `.vexel/skills` or user dir via companion." The draft rides the SAME
+  // planSkillSave gate the companion CLI uses: "Invalid skills cannot be
+  // saved without override." A refusal carries the validator's codes
+  // (VIOLATIONS) or the path-safety reason (PATH, never overridable).
+  'skills.save': {
+    type: 'SAVE_LOCAL_SKILL',
+    request: s.object({
+      raw: s
+        .string()
+        .min(1)
+        .max(64 * 1024),
+      force: s.optional(s.boolean()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      relPath: s.optional(s.string()),
+      error: s.optional(s.string()),
+      code: s.optional(s.string()),
+    }),
+    maxBytes: 64 * 1024,
     timeoutMs: 40000,
     idempotent: false,
   },
