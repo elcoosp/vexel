@@ -12,11 +12,11 @@ msgstr ""
 msgid " (restored turn)"
 msgstr "（已還原的對話輪）"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(answer only)"
 msgstr "（僅回答）"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(detached — text from the index)"
 msgstr "（已分離 — 來自索引的文字）"
 
@@ -115,7 +115,7 @@ msgstr "{0} MB 向量"
 #. placeholder {1}: plan.sections.length
 #. placeholder {2}: plan.totalTokens
 #. placeholder {3}: plan.budgetTokens
-#: src/features/project-instructions.ts:217
+#: src/features/project-instructions.ts:222
 msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
 msgstr "保留 {1} 個檔案中的 {0} 個（約 {2} token，預算 {3}）"
 
@@ -140,7 +140,7 @@ msgstr "{1} 個 token 中已用 {0} · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
+#: src/features/export-dialog.ts:234
 msgid "{0} of {1} turns selected"
 msgstr "已選 {1} 輪中的 {0} 輪"
 
@@ -369,7 +369,7 @@ msgstr "活動日誌"
 msgid "Add"
 msgstr "新增"
 
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:798
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "請先新增檔案副檔名（例如 .{suggestedExt}）"
 
@@ -469,6 +469,10 @@ msgstr "回答"
 msgid "Answer {0}"
 msgstr "回答 {0}"
 
+#: src/features/workflow-runner-panel.ts:318
+msgid "Answer captured — continue to the next step?"
+msgstr "已擷取回答 — 是否繼續下一步？"
+
 #: src/features/reading-panel.ts:222
 msgid "Answer to read"
 msgstr "要閱讀的回答"
@@ -485,6 +489,7 @@ msgstr "已套用 {0} 個檔案"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
+#: src/features/session-modes-bar.ts:219
 msgid "Apply"
 msgstr "套用"
 
@@ -509,17 +514,21 @@ msgstr "將此回答的所有檔案作為一個原子批次套用"
 msgid "Apply import"
 msgstr "套用匯入"
 
-#: src/features/code-save.ts:701
-#: src/features/code-save.ts:757
-#: src/features/code-save.ts:767
+#: src/features/code-save.ts:714
+#: src/features/code-save.ts:770
+#: src/features/code-save.ts:780
 msgid "Apply merged"
 msgstr "套用合併"
+
+#: src/features/session-modes-bar.ts:218
+msgid "Apply mode text"
+msgstr "套用模式文字"
 
 #: src/features/patch-pipeline-surface.ts:126
 msgid "Apply only"
 msgstr "僅套用"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:480
 msgid "Apply patch"
 msgstr "套用補丁"
 
@@ -607,7 +616,7 @@ msgstr "使用 @ 附加檔案並打包整個資料夾"
 msgid "Attach image"
 msgstr "附加圖片"
 
-#: src/features/project-instructions.ts:197
+#: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "將指令附加到輸入框"
 
@@ -638,7 +647,7 @@ msgstr "附加所選項目"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
-#: src/features/project-instructions.ts:198
+#: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "附加到輸入框"
 
@@ -688,7 +697,7 @@ msgstr "附件已重新命名為 {next}"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "附件"
 
@@ -710,7 +719,7 @@ msgid "Auto rule"
 msgstr "自動規則"
 
 #. placeholder {0}: auto.skillId
-#: src/features/skill-suggest.ts:433
+#: src/features/skill-suggest.ts:437
 msgid "Auto rule attached {0}."
 msgstr "自動規則已附加 {0}。"
 
@@ -913,8 +922,8 @@ msgstr "已快取的最近一次對話（{0} 輪）"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "已快取的最近一次對話（{0} 輪）• 閱讀中"
 
-#: src/features/code-save.ts:275
-#: src/features/export-dialog.ts:274
+#: src/features/code-save.ts:288
+#: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
 #: src/features/ocr-preview-card.ts:233
@@ -933,6 +942,14 @@ msgstr "能力決策由您組織的原則管理 — 提示與已記住的授權�
 #: src/options.ts:959
 msgid "Capability grants"
 msgstr "能力授權"
+
+#: src/features/workflow-runner-panel.ts:351
+msgid "Capture & continue"
+msgstr "擷取並繼續"
+
+#: src/features/workflow-runner-panel.ts:352
+msgid "Capture and continue"
+msgstr "擷取並繼續"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -1024,11 +1041,11 @@ msgstr "已清除檢查點"
 msgid "chip"
 msgstr "頁面"
 
-#: src/features/export-dialog.ts:155
+#: src/features/export-dialog.ts:156
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "選擇輪次、格式與包含內容 — 檔案只保留在本機。"
 
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:265
 msgid "Citations"
 msgstr "引用來源"
 
@@ -1199,7 +1216,7 @@ msgstr "關閉上下文預算面板"
 msgid "Close embedding model manager"
 msgstr "關閉嵌入模型管理器"
 
-#: src/features/project-instructions.ts:174
+#: src/features/project-instructions.ts:172
 msgid "Close project instructions"
 msgstr "關閉專案指令"
 
@@ -1273,7 +1290,7 @@ msgstr "程式碼"
 msgid "Code block actions"
 msgstr "程式碼區塊操作"
 
-#: src/features/export-dialog.ts:262
+#: src/features/export-dialog.ts:263
 msgid "Code blocks"
 msgstr "程式碼區塊"
 
@@ -1472,6 +1489,7 @@ msgid "Context window nearly full"
 msgstr "上下文視窗即將用滿"
 
 #: src/features/onboarding.ts:461
+#: src/features/workflow-runner-panel.ts:322
 msgid "Continue"
 msgstr "繼續"
 
@@ -1488,7 +1506,7 @@ msgstr "會話分支"
 msgid "Conversation branches opened"
 msgstr "已開啟會話分支面板"
 
-#: src/features/export-dialog.ts:367
+#: src/features/export-dialog.ts:383
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "對話已匯出（{kb} KB）"
@@ -1669,6 +1687,10 @@ msgstr "CSV 已複製"
 msgid "Current tab"
 msgstr "目前分頁"
 
+#: src/features/workflow-runner-panel.ts:216
+msgid "Custom workflow (JSON)"
+msgstr "自訂工作流程（JSON）"
+
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
 #~ msgstr "偵錯與測試，端到端上手"
@@ -1793,7 +1815,7 @@ msgstr "差異預覽：{0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "維度 {0} · 雜湊詞與字元特徵"
 
-#: src/features/project-instructions.ts:218
+#: src/features/project-instructions.ts:223
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "已停用——不受信任的指令需要明確啟用。"
 
@@ -1921,6 +1943,11 @@ msgstr "在此網站上啟用"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "已啟用 — 請重新整理該網站一次以在其中啟動 Vexel。"
 
+#: src/features/workflow-runner-panel.ts:257
+#: src/features/workflow-runner-panel.ts:258
+msgid "End workflow"
+msgstr "結束工作流程"
+
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "引擎"
@@ -1972,6 +1999,10 @@ msgstr "估算基於裝置端的 M42 token 計數器（p95 校準誤差 ±20%）
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "所有操作在你需要前都不會打擾你——開啟一次速查表即可完成本步驟。"
 
+#: src/features/session-modes-bar.ts:211
+msgid "Every message"
+msgstr "每則訊息"
+
 #: src/options.ts:986
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "每個敏感的伴侶操作 — 讀取、寫入、命令、安裝和授權決策 — 都會記錄在本地雜湊鏈日誌中，可篩選、匯出和驗證。"
@@ -1990,7 +2021,7 @@ msgstr "全部"
 msgid "expansion is all-or-nothing."
 msgstr "展開是全有或全無。"
 
-#: src/features/export-dialog.ts:278
+#: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
@@ -2000,7 +2031,7 @@ msgstr "匯出"
 #~ msgstr "匯出 .md"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-dialog.ts:349
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -2036,7 +2067,7 @@ msgid "Export PNG"
 msgstr "匯出 PNG"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-dialog.ts:372
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -2050,8 +2081,8 @@ msgstr "匯出設定"
 msgid "Export SVG"
 msgstr "匯出 SVG"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-dialog.ts:147
+#: src/features/export-dialog.ts:153
 #: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "匯出對話"
@@ -2075,7 +2106,7 @@ msgid "Exported {0} turns"
 msgstr "已匯出 {0} 個回合"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
+#: src/features/export-dialog.ts:378
 msgid "Exported with possible secrets: {0}"
 msgstr "已匯出，可能包含機密資訊：{0}"
 
@@ -2098,8 +2129,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "失敗的請求"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:827
+#: src/features/code-save.ts:651
+#: src/features/code-save.ts:840
 msgid "Failed to write file"
 msgstr "寫入檔案失敗"
 
@@ -2156,7 +2187,7 @@ msgstr "擷取中…"
 msgid "file"
 msgstr "檔案"
 
-#: src/features/code-save.ts:573
+#: src/features/code-save.ts:586
 msgid "File exists — review the diff, then overwrite:"
 msgstr "檔案已存在 — 請核對差異後再覆蓋："
 
@@ -2229,6 +2260,10 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "朗讀完成"
 
+#: src/features/session-modes-bar.ts:211
+msgid "First message"
+msgstr "僅第一則訊息"
+
 #: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
@@ -2254,7 +2289,7 @@ msgstr "修復指示"
 msgid "Fix undone"
 msgstr "已復原修正"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:369
 msgid "Folder"
 msgstr "資料夾"
 
@@ -2273,7 +2308,7 @@ msgstr "未連接資料夾 — 請從彈出視窗或面板選擇"
 msgid "Folder permission lost"
 msgstr "資料夾權限已遺失"
 
-#: src/features/code-save.ts:261
+#: src/features/code-save.ts:274
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -2301,8 +2336,8 @@ msgstr "從上一版本派生"
 msgid "Forked into a new prompt."
 msgstr "已派生為新提示詞。"
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-dialog.ts:164
+#: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "格式"
@@ -2351,7 +2386,7 @@ msgstr "按住進行聽寫"
 msgid "Hover any code block to write"
 msgstr "懸停任意程式碼區塊即可寫入本機"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
@@ -2435,7 +2470,7 @@ msgstr "已匯入 {0} 個會話"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "進行中——第 {verified} 步，共 {total} 步"
 
-#: src/features/export-dialog.ts:252
+#: src/features/export-dialog.ts:253
 msgid "Include"
 msgstr "包含"
 
@@ -2455,6 +2490,10 @@ msgstr "包含引用"
 #: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "包含程式碼區塊"
+
+#: src/features/export-dialog.ts:272
+msgid "Include session-mode text"
+msgstr "包含模式文字"
 
 #: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
@@ -2510,11 +2549,11 @@ msgstr "安裝失敗：{errMsg}"
 msgid "Instant preview cache"
 msgstr "即時預覽快取"
 
-#: src/features/project-instructions.ts:203
+#: src/features/project-instructions.ts:208
 msgid "Instructions attached to the composer — nothing was sent."
 msgstr "已將指令附加到輸入框——未發送任何內容。"
 
-#: src/features/project-instructions.ts:181
+#: src/features/project-instructions.ts:182
 msgid "Instructions document"
 msgstr "指令文件"
 
@@ -2530,7 +2569,7 @@ msgstr "互動式歡迎導覽與本機資料夾設定"
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON 無效 — 未套用任何變更"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
@@ -2584,7 +2623,7 @@ msgstr "保留"
 msgid "Keep changes"
 msgstr "保留變更"
 
-#: src/features/code-save.ts:607
+#: src/features/code-save.ts:620
 msgid "Keep current file"
 msgstr "保留目前檔案"
 
@@ -2755,7 +2794,7 @@ msgstr "管理 AI 模型"
 msgid "Manage embeddings"
 msgstr "管理嵌入"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
@@ -2772,23 +2811,23 @@ msgstr "相符"
 msgid "Math tools"
 msgstr "數學工具"
 
-#: src/features/code-save.ts:685
+#: src/features/code-save.ts:698
 msgid "Merge"
 msgstr "合併"
 
-#: src/features/code-save.ts:769
+#: src/features/code-save.ts:782
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "合併失敗——磁碟上的檔案已變更，請重新開啟並檢查"
 
-#: src/features/code-save.ts:702
+#: src/features/code-save.ts:715
 msgid "Merge preview ready"
 msgstr "合併預覽已就緒"
 
-#: src/features/code-save.ts:726
+#: src/features/code-save.ts:739
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "已合併到 {relPath}（{mergedBytes} B）"
 
-#: src/features/code-save.ts:696
+#: src/features/code-save.ts:709
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "合併版本（磁碟上的編輯 + 此程式碼區塊）："
 
@@ -2879,11 +2918,11 @@ msgstr "此檔案不再提醒"
 msgid "New"
 msgstr "新建"
 
-#: src/features/code-save.ts:436
+#: src/features/code-save.ts:449
 msgid "new folder"
 msgstr "新增資料夾"
 
-#: src/features/code-save.ts:438
+#: src/features/code-save.ts:451
 msgid "New folder on save"
 msgstr "儲存時新增資料夾"
 
@@ -2949,11 +2988,19 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 msgid "No composer found — nothing is attached."
 msgstr "找不到輸入框 — 沒有附件。"
 
+#: src/features/session-modes-bar.ts:245
+msgid "No composer found — the mode text is on the clipboard."
+msgstr "找不到輸入框 — 模式文字已複製到剪貼簿。"
+
+#: src/features/workflow-runner-panel.ts:116
+msgid "No composer found — the workflow prompt is on the clipboard."
+msgstr "找不到輸入框 — 工作流程提示詞已複製到剪貼簿。"
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "未找到約束——請補充語言、版本或不可更改的內容。"
 
-#: src/features/export-dialog.ts:131
+#: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:680
 #: src/features/thread-rail.ts:692
@@ -3094,6 +3141,10 @@ msgstr "不會杜撰任何結構。"
 msgid "No thread"
 msgstr "無會話"
 
+#: src/features/workflow-runner-panel.ts:372
+msgid "No thread found to attach the workflow to."
+msgstr "找不到可附加工作流程的對話。"
+
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "未選擇任何回合"
@@ -3202,6 +3253,10 @@ msgstr "通知"
 #: src/adapters/drift-surface.ts:40
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
+msgstr "關閉"
+
+#: src/features/session-modes-bar.ts:196
+msgid "Off"
 msgstr "關閉"
 
 #: src/audit/audit-surface.ts:107
@@ -3352,10 +3407,10 @@ msgstr "覆寫已保存"
 msgid "Oversized"
 msgstr "內容過大"
 
-#: src/features/code-save.ts:356
-#: src/features/code-save.ts:602
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:637
+#: src/features/code-save.ts:369
+#: src/features/code-save.ts:615
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:650
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "覆蓋"
@@ -3408,6 +3463,10 @@ msgstr "配對金鑰已過期"
 msgid "Paste a patch first"
 msgstr "請先貼上補丁"
 
+#: src/features/workflow-runner-panel.ts:217
+msgid "Paste a vexel.workflow/v1 JSON document"
+msgstr "貼上 vexel.workflow/v1 JSON 文件"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "貼上內容已複製到剪貼簿 — 輸入框未接受"
@@ -3457,7 +3516,7 @@ msgstr "補來源 URL"
 msgid "Patch hunks"
 msgstr "補丁塊"
 
-#: src/features/code-save.ts:475
+#: src/features/code-save.ts:488
 msgid "Patch hunks ready for review"
 msgstr "補丁塊已就緒，可檢查"
 
@@ -3664,8 +3723,8 @@ msgstr "設定檔已刪除"
 msgid "Profiles & per-site settings"
 msgstr "設定檔與按網站設定"
 
-#: src/features/project-instructions.ts:165
-#: src/features/project-instructions.ts:170
+#: src/features/project-instructions.ts:163
+#: src/features/project-instructions.ts:168
 msgid "Project instructions"
 msgstr "專案指令"
 
@@ -3775,6 +3834,11 @@ msgstr "重新嵌入被拒絕"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "正在重新嵌入 {0}/{1}（{2}%）"
 
+#: src/features/workflow-runner-panel.ts:337
+#: src/features/workflow-runner-panel.ts:338
+msgid "Re-insert prompt"
+msgstr "重新插入提示詞"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "重新執行"
@@ -3875,7 +3939,7 @@ msgstr "已從拆分程式碼區塊重組（無可用原生語法檢查）"
 msgid "Recent files cache"
 msgstr "最近檔案快取"
 
-#: src/features/code-save.ts:522
+#: src/features/code-save.ts:535
 msgid "Recent:"
 msgstr "最近："
 
@@ -3911,7 +3975,7 @@ msgstr "遞迴打包未被 gitignore 忽略的檔案到上下文"
 msgid "Redact personal data"
 msgstr "遮蓋個人資料"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:275
 msgid "Redact possible secrets (M18 scan)"
 msgstr "遮蔽可能的機密資訊（M18 掃描）"
 
@@ -4148,8 +4212,8 @@ msgstr "失敗時還原"
 msgid "reverted"
 msgstr "項已還原"
 
-#: src/features/code-save.ts:736
-#: src/features/code-save.ts:857
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:870
 msgid "Reverted {relPath}"
 msgstr "已還原 {relPath}"
 
@@ -4161,7 +4225,7 @@ msgstr "檢視"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "用 /review-pr 審查 diff"
 
-#: src/features/code-save.ts:468
+#: src/features/code-save.ts:481
 msgid "Review and apply this patch hunk by hunk"
 msgstr "逐塊檢查並套用此補丁"
 
@@ -4255,7 +4319,7 @@ msgstr "原被拒絕：{0}"
 msgid "Rolled back — {0}"
 msgstr "復原 — {0}"
 
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "root"
 msgstr "根目錄"
 
@@ -4332,9 +4396,9 @@ msgstr "範例：{0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "沙盒輸入框 — 在此嘗試斜線技能"
 
-#: src/features/code-save.ts:271
-#: src/features/code-save.ts:805
-#: src/features/code-save.ts:822
+#: src/features/code-save.ts:284
+#: src/features/code-save.ts:818
+#: src/features/code-save.ts:835
 msgid "Save"
 msgstr "儲存"
 
@@ -4342,7 +4406,7 @@ msgstr "儲存"
 msgid "Save anyway (override)"
 msgstr "仍然儲存（強制）"
 
-#: src/features/code-save.ts:151
+#: src/features/code-save.ts:164
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "透過 Vexel Bridge 將程式碼區塊儲存到本機檔案"
 
@@ -4354,9 +4418,9 @@ msgstr "程式碼儲存為檔案"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:627
-#: src/features/code-save.ts:760
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:640
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:820
 msgid "Save denied by the workspace policy: {0}"
 msgstr "儲存被工作區原則拒絕：{0}"
 
@@ -4378,7 +4442,7 @@ msgstr "把目前設定保存為命名設定檔，切換設定檔，並固定到
 msgid "Save this thread's code blocks"
 msgstr "儲存本會話的程式碼塊"
 
-#: src/features/code-save.ts:157
+#: src/features/code-save.ts:170
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "儲存到檔案"
@@ -4390,32 +4454,32 @@ msgstr "已儲存"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:848
+#: src/features/code-save.ts:632
+#: src/features/code-save.ts:861
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "已儲存 {relPath}（{remoteBytes} B）"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:571
 msgid "Saved ✓"
 msgstr "已儲存 ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:646
-#: src/features/code-save.ts:836
+#: src/features/code-save.ts:659
+#: src/features/code-save.ts:849
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "已儲存到本機：{relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:793
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:719
+#: src/features/code-save.ts:804
+#: src/features/code-save.ts:806
 msgid "Saving..."
 msgstr "正在儲存..."
 
 #. placeholder {0}: s.scope
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "scope {0}"
 msgstr "範圍 {0}"
 
@@ -4532,11 +4596,15 @@ msgstr "金鑰：未知"
 msgid "Select a branch leaf to annotate first."
 msgstr "請先選取要註記的葉子分支。"
 
-#: src/features/export-dialog.ts:199
+#: src/features/session-modes-bar.ts:327
+msgid "Select a session mode first."
+msgstr "請先選擇一個工作階段模式。"
+
+#: src/features/export-dialog.ts:200
 msgid "Select all"
 msgstr "全選"
 
-#: src/features/export-dialog.ts:203
+#: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "全不選"
 
@@ -4567,6 +4635,35 @@ msgstr "傳送已封鎖 — 疑似機密資訊：{0}"
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "資深程式碼審查，聚焦 Bug、安全邊界、競態條件與可維護性。"
+
+#: src/features/workflow-runner-panel.ts:347
+msgid "Sent? Capture the answer, then continue."
+msgstr "已傳送？擷取回答後繼續。"
+
+#: src/features/session-modes-bar.ts:284
+msgid "Session mode off."
+msgstr "工作階段模式已關閉。"
+
+#. placeholder {0}: active.label
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: {0}"
+msgstr "工作階段模式:{0}"
+
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: none"
+msgstr "工作階段模式:無"
+
+#: src/features/session-modes-bar.ts:55
+msgid "Set the thread to Architect mode — systems and trade-offs before code."
+msgstr "將對話設為架構師模式 — 先談系統與取捨,再談程式碼。"
+
+#: src/features/session-modes-bar.ts:57
+msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
+msgstr "將對話設為除錯模式 — 以證據為先的根因分析。"
+
+#: src/features/session-modes-bar.ts:56
+msgid "Set the thread to Reviewer mode — rigorous, structured code review."
+msgstr "將對話設為審查模式 — 嚴謹且結構化的程式碼審查。"
 
 #: src/options.ts:650
 msgid "Settings exported"
@@ -4864,6 +4961,10 @@ msgstr "暫存失敗"
 msgid "Star on GitHub"
 msgstr "在 GitHub 點星"
 
+#: src/features/workflow-runner-panel.ts:221
+msgid "Start custom workflow"
+msgstr "啟動自訂工作流程"
+
 #: src/features/voice-dictation-panel.ts:350
 msgid "Start dictating"
 msgstr "開始聽寫"
@@ -4876,11 +4977,16 @@ msgstr "開始聽寫"
 msgid "Start using Vexel"
 msgstr "開始使用 Vexel"
 
-#. placeholder {0}: machine.stepIndex + 1
-#. placeholder {1}: def.steps.length
-#: src/features/tutorial-panel.ts:350
-#~ msgid "Step {0} of {1}"
-#~ msgstr ""
+#. placeholder {0}: doc.name
+#: src/features/workflow-runner-panel.ts:208
+msgid "Start workflow {0}"
+msgstr "啟動工作流程 {0}"
+
+#. placeholder {0}: String(stepIndex)
+#. placeholder {1}: String(workflow.steps.length)
+#: src/features/workflow-runner-panel.ts:244
+msgid "Step {0} of {1}"
+msgstr "第 {0} 步，共 {1} 步"
 
 #: src/features/tutorial-panel.ts:359
 #~ msgid "Step {stepNo} of {total}"
@@ -5130,6 +5236,10 @@ msgstr "錯誤日誌拒絕了讀取 — 擴充功能上下文是否有效？"
 msgid "The log is empty."
 msgstr "日誌為空。"
 
+#: src/features/session-modes-bar.ts:334
+msgid "The mode text applies to the first message of this thread."
+msgstr "模式文字會套用至此對話的第一則訊息。"
+
 #: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "中繼拒絕了附加 — 此分頁上的 Vexel 是否已啟用？"
@@ -5158,7 +5268,11 @@ msgstr "技能存在驗證錯誤 — 請強制儲存或修復它們。"
 msgid "The speech engine failed (network)."
 msgstr "語音引擎失敗（網路）。"
 
-#: src/features/project-instructions.ts:264
+#: src/features/workflow-runner-panel.ts:391
+msgid "The stored workflow state is unavailable — start a workflow instead."
+msgstr "已儲存的工作流程狀態不可用 — 請啟動一個工作流程。"
+
+#: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
 msgstr "無法讀取工作區。"
 
@@ -5250,11 +5364,11 @@ msgstr "對話大綱"
 msgid "Thread saved to the library"
 msgstr "會話已儲存到庫"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: attached"
 msgstr "會話：已附加"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: paused"
 msgstr "會話：已暫停"
 
@@ -5283,7 +5397,7 @@ msgstr "轉為技能"
 msgid "TODO"
 msgstr "TODO"
 
-#: src/features/project-instructions.ts:188
+#: src/features/project-instructions.ts:190
 msgid "Toggle instructions for this thread"
 msgstr "切換此會話的指令附加"
 
@@ -5345,7 +5459,7 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "在下方沙盒試試看 — 呼叫真實的內建技能即可完成此步驟。"
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
+#: src/features/export-dialog.ts:218
 msgid "Turn {0}"
 msgstr "第 {0} 輪"
 
@@ -5361,7 +5475,7 @@ msgstr "第 {0} 輪：≈ {1} 個 token"
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "將重複的工程提示詞轉化為一鍵斜線指令——開箱即用，無需設定。"
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-dialog.ts:192
 #: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "回合"
@@ -5415,8 +5529,8 @@ msgstr "取消封存"
 msgid "unavailable"
 msgstr "無法使用"
 
-#: src/features/code-save.ts:731
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:744
+#: src/features/code-save.ts:866
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "復原"
@@ -5425,8 +5539,8 @@ msgstr "復原"
 msgid "Undo all"
 msgstr "全部復原"
 
-#: src/features/code-save.ts:740
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:874
 msgid "Undo failed"
 msgstr "還原失敗"
 
@@ -5574,9 +5688,21 @@ msgstr "Vexel — 技能 (/) 與檔案 (@)"
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools 收集"
 
+#: src/features/session-modes-bar.ts:207
+msgid "Vexel mode placement"
+msgstr "Vexel 模式位置"
+
 #: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel 讀取你附加的檔案，並寫入你儲存的檔案 — 僅限你在此選擇的資料夾內。資料夾由擴充功能自身記住，網頁絕不會記住。"
+
+#: src/features/session-modes-bar.ts:193
+msgid "Vexel session mode"
+msgstr "Vexel 工作階段模式"
+
+#: src/features/session-modes-bar.ts:185
+msgid "Vexel session modes"
+msgstr "Vexel 工作階段模式"
 
 #: src/options.ts:781
 msgid "Vexel settings"
@@ -5591,7 +5717,7 @@ msgstr "Vexel 在未授權的來源上保持休眠 — 啟用一個網站會彈�
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel 教學"
 
-#: src/boot.ts:49
+#: src/boot.ts:56
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel 已更新——請重新整理頁面以重新啟用。"
 
@@ -5649,6 +5775,22 @@ msgstr "每個受支援網站啟用的功能，由已註冊的配接器生成。
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "面板開啟時"
+
+#: src/features/workflow-runner-panel.ts:273
+msgid "Workflow complete."
+msgstr "工作流程已完成。"
+
+#: src/features/workflow-runner-panel.ts:265
+msgid "Workflow ended."
+msgstr "工作流程已結束。"
+
+#: src/features/workflow-runner-panel.ts:176
+msgid "Workflow prompt inserted — review and send it yourself."
+msgstr "已插入工作流程提示詞 — 請自行檢查並傳送。"
+
+#: src/features/workflow-runner-panel.ts:198
+msgid "Workflows"
+msgstr "工作流程"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
