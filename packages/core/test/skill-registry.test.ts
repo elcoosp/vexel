@@ -40,7 +40,6 @@ import {
   type RegistryErrorCode,
   SkillRegistryCacheEntry,
   SkillRegistryItem,
-  SkillRegistryItemDraft,
   parseSkillRegistryConfig,
   planRegistryFetch,
   rankSkillRegistryResults,
