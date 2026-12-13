@@ -186,6 +186,11 @@ describe('M75 — the audited-method table and targets', () => {
       'secret.delete',
       'secret.list',
       'secret.test',
+      // M97: the MCP power flows — connect (process spawn) and every
+      // tools/call, targeted by the server (or server/tool pair); the
+      // call arguments never ride the target.
+      'mcp.connect',
+      'mcp.call',
     ])
   })
 
