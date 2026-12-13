@@ -286,7 +286,7 @@ async function main(argv: readonly string[]): Promise<number> {
           ok: true,
           bridgeVersion: bridgeVersion(),
           protocol: COMPANION_PROTO,
-          runtime: typeof Bun !== 'undefined' ? 'bun' : 'node',
+          runtime: typeof (globalThis as { Bun?: unknown }).Bun !== 'undefined' ? 'bun' : 'node',
           node: process.version,
         })
       )
