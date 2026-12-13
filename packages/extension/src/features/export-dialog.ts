@@ -5,6 +5,7 @@ import { UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 import { collectExportTurns } from './thread-tools'
 import { getSettingsSnapshot } from '../settings/store'
 import { decideOutboundScan, findingsSummary } from './secrets-scan'
+import { activeSessionModeForCurrentThread, stripModePreface } from './session-modes'
 import {
   iterExportChunks,
   type ExportFormat,
@@ -262,6 +263,15 @@ export function openExportDialog(notify: NotifyFn): void {
   const swCode = mkSwitch(t`Code blocks`, true)
   const swAttachments = mkSwitch(t`Attachments`, true)
   const swCitations = mkSwitch(t`Citations`, true)
+  // M93: with a session mode active on this thread the preface is EXCLUDED
+  // by default ("Guard against mode text leaking into exports unless
+  // chosen"); the switch opts back in.
+  const activeSessionMode = activeSessionModeForCurrentThread()
+  let swModeText: HTMLVxSwitchElement | null = null
+  if (activeSessionMode !== null) {
+    swModeText = mkSwitch(t`Include session-mode text`, false)
+    swModeText.setAttribute('class', 'mode-include-switch')
+  }
   const swRedact = mkSwitch(t`Redact possible secrets (M18 scan)`, false)
   optsSection.append(optsLabel, opts)
 
@@ -303,6 +313,12 @@ export function openExportDialog(notify: NotifyFn): void {
       includeCode: switchOn(swCode),
       includeAttachments: switchOn(swAttachments),
       includeCitations: switchOn(swCitations),
+    }
+    // The M93 export guard: strip the session-mode preface while the
+    // include switch is off (the default) — one transform, applied to
+    // every format through the renderer's prepareTurns funnel.
+    if (activeSessionMode !== null && swModeText !== null && !switchOn(swModeText)) {
+      options.promptTransform = stripModePreface
     }
     // The M61 HTML highlighter loads lazily (the M52 tokenizer module);
     // markdown/json never import it.
