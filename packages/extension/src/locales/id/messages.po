@@ -20,13 +20,17 @@ msgstr "(hanya jawaban)"
 msgid "(detached — text from the index)"
 msgstr "(terpisah — teks dari indeks)"
 
+#: src/features/mcp-run-surface.ts:179
+msgid "(optional)"
+msgstr "(opsional)"
+
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:327
+#: src/features/palette/view.ts:341
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# item}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:326
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, other {# referensi — {skillTitle}}}"
 
@@ -42,7 +46,7 @@ msgstr "{0} lampiran"
 
 #. placeholder {0}: ledger.totals.count
 #. placeholder {1}: ledger.totals.tokens
-#: src/features/attachment-panel.ts:357
+#: src/features/attachment-panel.ts:358
 msgid "{0} attachments, {1} tokens"
 msgstr "{0} lampiran, {1} token"
 
@@ -121,20 +125,20 @@ msgstr "{0} dari {1} berkas disimpan (~{2} token, anggaran {3})"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:276
+#: src/features/attachment-panel.ts:277
 msgid "{0} of {1} tokens — near budget"
 msgstr "{0} dari {1} token — mendekati batas"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:274
+#: src/features/attachment-panel.ts:275
 msgid "{0} of {1} tokens — over budget"
 msgstr "{0} dari {1} token — melebihi batas"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #. placeholder {2}: formatBytes(ledger.totals.bytes)
-#: src/features/attachment-panel.ts:277
+#: src/features/attachment-panel.ts:278
 msgid "{0} of {1} tokens · {2}"
 msgstr "{0} dari {1} turn · {2}"
 
@@ -145,7 +149,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} dari {1} turn dipilih"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:299
+#: src/features/palette/view.ts:313
 msgid "{0} possible secrets"
 msgstr "{0} rahasia yang mungkin"
 
@@ -206,11 +210,11 @@ msgstr "{first} dan {extra} lainnya: melebihi batas ukuran per berkas"
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} dan {extra} lainnya: tipe berkas tidak dikenal"
 
-#: src/features/palette/view.ts:324
+#: src/features/palette/view.ts:338
 msgid "{localCount} local"
 msgstr "{localCount} lokal"
 
-#: src/features/palette/view.ts:323
+#: src/features/palette/view.ts:337
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} lokal • {remoteCount} di skills.sh"
 
@@ -272,7 +276,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~{0} token dari {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:301
+#: src/features/palette/view.ts:315
 msgid "~{0} tok · {scan}"
 msgstr "~{0} tok · {scan}"
 
@@ -281,7 +285,7 @@ msgid "~{tokens} tokens"
 msgstr "~{tokens} token"
 
 #. placeholder {0}: item.findingsCount
-#: src/features/attachment-panel.ts:321
+#: src/features/attachment-panel.ts:322
 msgid "⚠ secrets: {0}"
 msgstr "⚠ rahasia: {0}"
 
@@ -336,7 +340,7 @@ msgstr "Log aktivitas"
 msgid "Add"
 msgstr "Tambah"
 
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:816
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Tambah ekstensi berkas terlebih dahulu (misal .{suggestedExt})"
 
@@ -436,7 +440,7 @@ msgstr "Jawaban"
 msgid "Answer {0}"
 msgstr "Jawaban {0}"
 
-#: src/features/workflow-runner-panel.ts:318
+#: src/features/workflow-runner-panel.ts:316
 msgid "Answer captured — continue to the next step?"
 msgstr "Jawaban ditangkap — lanjut ke langkah berikutnya?"
 
@@ -481,9 +485,9 @@ msgstr "Terapkan setiap berkas dari jawaban ini sebagai satu batch atomik"
 msgid "Apply import"
 msgstr "Terapkan impor"
 
-#: src/features/code-save.ts:714
-#: src/features/code-save.ts:770
-#: src/features/code-save.ts:780
+#: src/features/code-save.ts:732
+#: src/features/code-save.ts:788
+#: src/features/code-save.ts:798
 msgid "Apply merged"
 msgstr "Terapkan yang digabungkan"
 
@@ -495,7 +499,7 @@ msgstr "Terapkan teks mode"
 msgid "Apply only"
 msgstr "Hanya terapkan"
 
-#: src/features/code-save.ts:480
+#: src/features/code-save.ts:484
 msgid "Apply patch"
 msgstr "Terapkan patch"
 
@@ -549,6 +553,10 @@ msgstr "Lampirkan"
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "Lampirkan saja"
+
+#: src/features/mcp-run-surface.ts:444
+msgid "Attach as file"
+msgstr "Lampirkan sebagai berkas"
 
 #: src/devtools/panel.ts:573
 #: src/features/clipper-panel.ts:296
@@ -628,7 +636,7 @@ msgstr "Konteks yang dilampirkan"
 msgid "Attached file: {fileName}"
 msgstr "Berkas yang dilampirkan: {fileName}"
 
-#: src/features/attachment-panel.ts:388
+#: src/features/attachment-panel.ts:404
 msgid "Attachment could not be removed"
 msgstr "Lampiran tidak dapat dihapus"
 
@@ -636,7 +644,7 @@ msgstr "Lampiran tidak dapat dihapus"
 msgid "Attachment manager panel"
 msgstr "Panel manajer lampiran"
 
-#: src/features/attachment-panel.ts:420
+#: src/features/attachment-panel.ts:436
 #: src/features/paste-chip.ts:259
 msgid "Attachment name"
 msgstr "Nama lampiran"
@@ -649,21 +657,29 @@ msgstr "Lampiran tidak dikonfirmasi — teks disimpan"
 msgid "Attachment not removed — the host owns this chip"
 msgstr "Lampiran tidak dihapus — host memiliki chip ini"
 
-#: src/features/attachment-panel.ts:375
+#: src/features/attachment-panel.ts:393
+msgid "Attachment remove blocked by automation guardrails"
+msgstr "Penghapusan lampiran diblokir oleh pagar pengaman otomatisasi"
+
+#: src/features/attachment-panel.ts:376
 #: src/features/file-upload.ts:616
 msgid "Attachment removed"
 msgstr "Lampiran dihapus"
 
-#: src/features/attachment-panel.ts:438
+#: src/features/attachment-panel.ts:454
 msgid "Attachment renamed to {next}"
 msgstr "Lampiran diubah nama ke {next}"
 
-#: src/features/attachment-panel.ts:211
-#: src/features/attachment-panel.ts:216
-#: src/features/attachment-panel.ts:587
+#: src/features/attachment-panel.ts:212
+#: src/features/attachment-panel.ts:217
+#: src/features/attachment-panel.ts:603
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Lampiran"
+
+#: src/features/mcp-run-surface.ts:497
+msgid "Attempt"
+msgstr "Percobaan"
 
 #: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
@@ -719,7 +735,7 @@ msgstr "Tersedia di skills.sh"
 msgid "Back"
 msgstr "Kembali"
 
-#: src/features/palette/view.ts:129
+#: src/features/palette/view.ts:143
 msgid "Back to skills"
 msgstr "Kembali ke skills"
 
@@ -886,7 +902,7 @@ msgstr "Cache tukaran terakhir ({0} giliran)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Cache tukaran terakhir ({0} giliran) • Membaca"
 
-#: src/features/code-save.ts:288
+#: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
@@ -907,11 +923,11 @@ msgstr "Keputusan kemampuan dikelola oleh kebijakan organisasi Anda — perminta
 msgid "Capability grants"
 msgstr "Pemberian kemampuan"
 
-#: src/features/workflow-runner-panel.ts:351
+#: src/features/workflow-runner-panel.ts:349
 msgid "Capture & continue"
 msgstr "Tangkap dan lanjutkan"
 
-#: src/features/workflow-runner-panel.ts:352
+#: src/features/workflow-runner-panel.ts:350
 msgid "Capture and continue"
 msgstr "Tangkap dan lanjutkan"
 
@@ -1001,7 +1017,7 @@ msgstr "Checkpoint"
 msgid "Checkpoints pruned"
 msgstr "Checkpoint dipangkas"
 
-#: src/features/attachment-panel.ts:330
+#: src/features/attachment-panel.ts:331
 msgid "chip"
 msgstr "chip"
 
@@ -1054,7 +1070,7 @@ msgstr "Bersihkan semua"
 msgid "Clear log"
 msgstr "Bersihkan log"
 
-#: src/features/palette/view.ts:148
+#: src/features/palette/view.ts:162
 msgid "Clear search"
 msgstr "Bersihkan pencarian"
 
@@ -1156,7 +1172,7 @@ msgstr "Tutup"
 msgid "Close AI model manager"
 msgstr "Tutup manajer model AI"
 
-#: src/features/attachment-panel.ts:220
+#: src/features/attachment-panel.ts:221
 msgid "Close attachments panel"
 msgstr "Tutup panel lampiran"
 
@@ -1441,7 +1457,7 @@ msgid "Context window nearly full"
 msgstr "Context window nearly full"
 
 #: src/features/onboarding.ts:461
-#: src/features/workflow-runner-panel.ts:322
+#: src/features/workflow-runner-panel.ts:320
 msgid "Continue"
 msgstr "Continue"
 
@@ -1504,7 +1520,7 @@ msgstr "Copied with unverified syntax (Line {errLine})"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:89
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:473
 #: src/popup.ts:252
@@ -1540,7 +1556,7 @@ msgstr "Copy as Markdown"
 msgid "Copy BibTeX"
 msgstr "Copy BibTeX"
 
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:89
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Copy clean Markdown thread to clipboard"
 
@@ -1639,7 +1655,7 @@ msgstr "CSV copied"
 msgid "Current tab"
 msgstr "Current tab"
 
-#: src/features/workflow-runner-panel.ts:216
+#: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "Alur kustom (JSON)"
 
@@ -1892,8 +1908,8 @@ msgstr "Enable on this site"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Enabled — reload the site once to boot Vexel there."
 
-#: src/features/workflow-runner-panel.ts:257
-#: src/features/workflow-runner-panel.ts:258
+#: src/features/workflow-runner-panel.ts:255
+#: src/features/workflow-runner-panel.ts:256
 msgid "End workflow"
 msgstr "Akhiri alur"
 
@@ -2027,7 +2043,7 @@ msgstr "Ekspor SVG"
 msgid "Export thread"
 msgstr "Ekspor percakapan"
 
-#: src/features/palette/view.ts:87
+#: src/features/palette/view.ts:90
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Ekspor…"
@@ -2066,8 +2082,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Permintaan yang gagal"
 
-#: src/features/code-save.ts:651
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:669
+#: src/features/code-save.ts:858
 msgid "Failed to write file"
 msgstr "Gagal menulis file"
 
@@ -2113,12 +2129,12 @@ msgstr "Mengambil {name} ({repo})..."
 msgid "Fetching…"
 msgstr "Mengambil…"
 
-#: src/features/attachment-panel.ts:330
+#: src/features/attachment-panel.ts:331
 #: src/features/paste-chip.ts:182
 msgid "file"
 msgstr "file"
 
-#: src/features/code-save.ts:586
+#: src/features/code-save.ts:604
 msgid "File exists — review the diff, then overwrite:"
 msgstr "File sudah ada — tinjau diff, lalu timpa:"
 
@@ -2128,7 +2144,7 @@ msgid "files"
 msgstr "berkas"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:82
+#: src/features/palette/view.ts:85
 #: src/popup.ts:258
 msgid "Files"
 msgstr "File"
@@ -2141,6 +2157,10 @@ msgstr "File ({0})"
 #: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "berkas berubah"
+
+#: src/features/mcp-run-surface.ts:290
+msgid "Fill"
+msgstr "Isi"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2158,7 +2178,7 @@ msgstr "Filter berdasarkan situs"
 msgid "Filter failures"
 msgstr "Filter kegagalan"
 
-#: src/features/palette/view.ts:209
+#: src/features/palette/view.ts:223
 msgid "Filter references..."
 msgstr "Filter referensi..."
 
@@ -2167,11 +2187,11 @@ msgstr "Filter referensi..."
 msgid "Filter rows"
 msgstr "Filter baris"
 
-#: src/features/palette/view.ts:212
+#: src/features/palette/view.ts:226
 msgid "Filter skills..."
 msgstr "Filter keterampilan..."
 
-#: src/features/palette/view.ts:211
+#: src/features/palette/view.ts:225
 msgid "Filter this folder or search files..."
 msgstr "Filter folder ini atau cari file..."
 
@@ -2220,7 +2240,7 @@ msgstr "Instruksi perbaikan"
 msgid "Fix undone"
 msgstr "Perbaikan dibatalkan"
 
-#: src/features/code-save.ts:369
+#: src/features/code-save.ts:373
 msgid "Folder"
 msgstr "Folder"
 
@@ -2239,7 +2259,7 @@ msgstr "Folder tidak terhubung — pilih satu dari popup atau palet"
 msgid "Folder permission lost"
 msgstr "Izin folder hilang"
 
-#: src/features/code-save.ts:274
+#: src/features/code-save.ts:278
 msgid "folder/filename.ext"
 msgstr "folder/namafile.ext"
 
@@ -2273,6 +2293,10 @@ msgstr "Difork ke prompt baru."
 msgid "Format"
 msgstr "Format"
 
+#: src/features/mcp-run-surface.ts:285
+msgid "Frequent:"
+msgstr "Sering:"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "Umum"
@@ -2288,6 +2312,10 @@ msgstr "Ringkasan dihasilkan — {engineLabel}, verifikasi terhadap jawaban."
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "Ke folder induk"
+
+#: src/features/mcp-run-surface.ts:617
+msgid "Grant denied — review the capability policy and try again"
+msgstr "Izin ditolak — tinjau kebijakan kapabilitas dan coba lagi"
 
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
@@ -2448,6 +2476,10 @@ msgstr "Sisipkan {0}"
 msgid "Insert expanded"
 msgstr "Sisipkan diperluas"
 
+#: src/features/mcp-run-surface.ts:440
+msgid "Insert inline"
+msgstr "Sisipkan sebaris"
+
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "Sisipkan keterampilan prompt"
@@ -2486,13 +2518,21 @@ msgstr "Dokumen instruksi"
 msgid "Interactive tutorials"
 msgstr "Tutorial interaktif"
 
-#: src/features/palette/view.ts:102
+#: src/features/palette/view.ts:116
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Tur sambutan interaktif & pengaturan folder lokal"
 
 #: src/options.ts:586
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON tidak valid — tidak ada yang diterapkan"
+
+#: src/features/palette/view.ts:106
+msgid "Invoke an MCP tool (M98 user-invoked runner)"
+msgstr "Panggil alat MCP (peluncur dipanggil pengguna M98)"
+
+#: src/features/mcp-run-surface.ts:154
+msgid "Invoke MCP tool"
+msgstr "Panggil alat MCP"
 
 #: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
@@ -2548,7 +2588,7 @@ msgstr "Simpan"
 msgid "Keep changes"
 msgstr "Pertahankan perubahan"
 
-#: src/features/code-save.ts:620
+#: src/features/code-save.ts:638
 msgid "Keep current file"
 msgstr "Simpan file saat ini"
 
@@ -2668,9 +2708,17 @@ msgstr "Loading commands…"
 msgid "Loading files..."
 msgstr "Memuat file..."
 
+#: src/features/mcp-run-surface.ts:693
+msgid "Loading MCP servers…"
+msgstr "Memuat server MCP…"
+
 #: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "Memuat keterampilan..."
+
+#: src/features/mcp-run-surface.ts:641
+msgid "Loading tools…"
+msgstr "Memuat alat…"
 
 #: src/features/palette/view-rows.ts:111
 msgid "Loading..."
@@ -2733,23 +2781,44 @@ msgstr "Kecocokan"
 msgid "Math tools"
 msgstr "Alat matematika"
 
-#: src/features/code-save.ts:698
+#: src/features/palette/view.ts:106
+msgid "MCP"
+msgstr "MCP"
+
+#: src/features/mcp-run-surface.ts:472
+#: src/features/palette.ts:155
+msgid "MCP result inserted"
+msgstr "Hasil MCP disisipkan"
+
+#: src/features/mcp-run-surface.ts:132
+msgid "MCP server"
+msgstr "Server MCP"
+
+#: src/features/mcp-run-surface.ts:110
+msgid "MCP tools (user-invoked)"
+msgstr "Alat MCP (dipanggil pengguna)"
+
+#: src/features/mcp-run-surface.ts:245
+msgid "MCP tools need the companion native host ("
+msgstr "Alat MCP memerlukan host natif pendamping ("
+
+#: src/features/code-save.ts:716
 msgid "Merge"
 msgstr "Gabungkan"
 
-#: src/features/code-save.ts:782
+#: src/features/code-save.ts:800
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Penggabungan gagal — file berubah di disk; buka kembali dan tinjau"
 
-#: src/features/code-save.ts:715
+#: src/features/code-save.ts:733
 msgid "Merge preview ready"
 msgstr "Pratinjau penggabungan siap"
 
-#: src/features/code-save.ts:739
+#: src/features/code-save.ts:757
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Digabungkan ke {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:709
+#: src/features/code-save.ts:727
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Versi yang digabungkan (edit di disk Anda + blok ini):"
 
@@ -2775,12 +2844,12 @@ msgid "Models and engines"
 msgstr "Model dan mesin"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:347
+#: src/features/attachment-panel.ts:348
 msgid "Move {0} down"
 msgstr "Pindahkan {0} ke bawah"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:345
+#: src/features/attachment-panel.ts:346
 msgid "Move {0} up"
 msgstr "Pindahkan {0} ke atas"
 
@@ -2816,11 +2885,11 @@ msgstr "Nama"
 msgid "Name the profile first"
 msgstr "Berikan nama profil terlebih dahulu"
 
-#: src/features/palette/view.ts:178
+#: src/features/palette/view.ts:192
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Navigasi: panah | Sisip: Enter | Induk: kiri"
 
-#: src/features/palette/view.ts:177
+#: src/features/palette/view.ts:191
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Navigasi: panah | Pilih: Spasi | Lampirkan: Enter | Kemas: Shift+Enter"
 
@@ -2840,11 +2909,11 @@ msgstr "Tidak pernah untuk file ini"
 msgid "New"
 msgstr "Baru"
 
-#: src/features/code-save.ts:449
+#: src/features/code-save.ts:453
 msgid "new folder"
 msgstr "folder baru"
 
-#: src/features/code-save.ts:451
+#: src/features/code-save.ts:455
 msgid "New folder on save"
 msgstr "Folder baru saat simpan"
 
@@ -2914,7 +2983,7 @@ msgstr "Tidak ada komposer yang ditemukan — tidak ada yang dilampirkan."
 msgid "No composer found — the mode text is on the clipboard."
 msgstr "Composer tidak ditemukan — teks mode disalin ke papan klip."
 
-#: src/features/workflow-runner-panel.ts:116
+#: src/features/workflow-runner-panel.ts:114
 msgid "No composer found — the workflow prompt is on the clipboard."
 msgstr "Composer tidak ditemukan — prompt alur disalin ke papan klip."
 
@@ -2992,6 +3061,10 @@ msgstr "Tidak ada skill yang cocok."
 msgid "No matching threads."
 msgstr "Tidak ada thread yang cocok."
 
+#: src/features/mcp-run-surface.ts:711
+msgid "No MCP servers configured — add entries to the companion mcp.json"
+msgstr "Tidak ada server MCP yang dikonfigurasi — tambahkan entri ke mcp.json pendamping"
+
 #: src/features/voice-dictation-panel.ts:202
 msgid "No microphone was found."
 msgstr "Tidak ada mikrofon yang ditemukan."
@@ -3035,7 +3108,7 @@ msgstr "Tidak ada direktori keahlian yang aman untuk nama ini."
 msgid "No search matches to attach"
 msgstr "Tidak ada kecocokan pencarian untuk dilampirkan"
 
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:314
 msgid "No secrets detected"
 msgstr "Tidak ada rahasia terdeteksi"
 
@@ -3063,9 +3136,13 @@ msgstr "tidak ada struktur yang diciptakan."
 msgid "No thread"
 msgstr "Tanpa utas"
 
-#: src/features/workflow-runner-panel.ts:372
+#: src/features/workflow-runner-panel.ts:370
 msgid "No thread found to attach the workflow to."
 msgstr "Tidak ada utas untuk melampirkan alur."
+
+#: src/features/mcp-run-surface.ts:672
+msgid "No tools cataloged for this server"
+msgstr "Tidak ada alat terkatalog untuk server ini"
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -3093,7 +3170,7 @@ msgstr "Sekarang bukan waktu"
 msgid "Not verified yet"
 msgstr "Belum diverifikasi"
 
-#: src/features/attachment-panel.ts:303
+#: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "Belum ada yang dilampirkan."
 
@@ -3326,10 +3403,10 @@ msgstr "Timpa yang tersimpan"
 msgid "Oversized"
 msgstr "Terlalu besar"
 
-#: src/features/code-save.ts:369
-#: src/features/code-save.ts:615
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:650
+#: src/features/code-save.ts:373
+#: src/features/code-save.ts:633
+#: src/features/code-save.ts:656
+#: src/features/code-save.ts:668
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Timpa"
@@ -3382,7 +3459,7 @@ msgstr "Kunci pasangan kedaluwarsa"
 msgid "Paste a patch first"
 msgstr "Tempel patch terlebih dahulu"
 
-#: src/features/workflow-runner-panel.ts:217
+#: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Tempel dokumen JSON vexel.workflow/v1"
 
@@ -3429,7 +3506,7 @@ msgstr "RL umpan patch"
 msgid "Patch hunks"
 msgstr "Timpa hunk"
 
-#: src/features/code-save.ts:488
+#: src/features/code-save.ts:492
 msgid "Patch hunks ready for review"
 msgstr "Timpa hunk siap ditinjau"
 
@@ -3744,8 +3821,8 @@ msgstr "Embed ulang ditolak"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Menyematkan ulang {0} dari {1} ({2}%)"
 
-#: src/features/workflow-runner-panel.ts:337
-#: src/features/workflow-runner-panel.ts:338
+#: src/features/workflow-runner-panel.ts:335
+#: src/features/workflow-runner-panel.ts:336
 msgid "Re-insert prompt"
 msgstr "Sisipkan ulang prompt"
 
@@ -3849,7 +3926,7 @@ msgstr "Dijalin ulang dari blok terpisah (pemeriksaan sintaks asli tidak tersedi
 msgid "Recent files cache"
 msgstr "Cache file terbaru"
 
-#: src/features/code-save.ts:535
+#: src/features/code-save.ts:553
 msgid "Recent:"
 msgstr "Terbaru:"
 
@@ -3936,14 +4013,14 @@ msgstr "Lepas untuk berhenti"
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "Petakan pintas halaman di halaman opsi; pintas tingkat browser dikelola di halaman ekstensi."
 
-#: src/features/attachment-panel.ts:348
+#: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/options.ts:436
 msgid "Remove"
 msgstr "Hapus"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:349
+#: src/features/attachment-panel.ts:350
 msgid "Remove {0}"
 msgstr "Hapus {0}"
 
@@ -3982,7 +4059,7 @@ msgstr "Dihapus dari favorit."
 msgid "Removing..."
 msgstr "Menghapus..."
 
-#: src/features/attachment-panel.ts:343
+#: src/features/attachment-panel.ts:344
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "Ubah nama"
@@ -4096,6 +4173,7 @@ msgstr "putaran dipulihkan (tanpa sorotan)"
 msgid "Resume"
 msgstr "Lanjutkan"
 
+#: src/features/mcp-run-surface.ts:504
 #: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "Coba lagi"
@@ -4116,8 +4194,8 @@ msgstr "Kembalikan saat gagal"
 msgid "reverted"
 msgstr "dikembalikan"
 
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:870
+#: src/features/code-save.ts:767
+#: src/features/code-save.ts:888
 msgid "Reverted {relPath}"
 msgstr "{relPath} dikembalikan"
 
@@ -4129,7 +4207,7 @@ msgstr "Tinjau"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Tinjau diff dengan /review-pr"
 
-#: src/features/code-save.ts:481
+#: src/features/code-save.ts:485
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Tinjau dan terapkan patch ini hingga hunk"
 
@@ -4145,6 +4223,10 @@ msgstr "Tinjauan gagal"
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "Tinjau skill \"{0}\""
+
+#: src/features/mcp-run-surface.ts:419
+msgid "Review the findings before inserting"
+msgstr "Tinjau temuan sebelum menyisipkan"
 
 #: src/features/error-viewer-panel.ts:312
 msgid "Review the report, then copy or download it — you submit it yourself."
@@ -4236,11 +4318,11 @@ msgid "rows match"
 msgstr "baris cocok"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:95
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:95
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4260,6 +4342,10 @@ msgstr "Jalankan pipeline"
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Jalankan pemeriksaan koneksi dan penyimpanan — setiap masalah yang ditemukan datang dengan perbaikan."
 
+#: src/features/mcp-run-surface.ts:359
+msgid "Run tool"
+msgstr "Jalankan alat"
+
 #: src/features/tutorial-panel.ts:96
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "Jalankan dua keterampilan bawaan nyata di penyusun sandbox dan pelajari peta papan tuts."
@@ -4271,6 +4357,10 @@ msgstr "Running"
 #: src/features/patch-pipeline-surface.ts:233
 msgid "Running pipeline…"
 msgstr "Menjalankan pipeline…"
+
+#: src/features/mcp-run-surface.ts:581
+msgid "Running…"
+msgstr "Menjalankan…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4300,9 +4390,9 @@ msgstr "Contoh: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Komposer sandbox — coba skill slash di sini"
 
-#: src/features/code-save.ts:284
-#: src/features/code-save.ts:818
-#: src/features/code-save.ts:835
+#: src/features/code-save.ts:288
+#: src/features/code-save.ts:836
+#: src/features/code-save.ts:853
 msgid "Save"
 msgstr "Simpan"
 
@@ -4310,7 +4400,7 @@ msgstr "Simpan"
 msgid "Save anyway (override)"
 msgstr "Simpan saja (timpa)"
 
-#: src/features/code-save.ts:164
+#: src/features/code-save.ts:168
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Simpan blok kode ke file lokal melalui Vexel Bridge"
 
@@ -4322,9 +4412,9 @@ msgstr "Simpan kode ke file"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:640
-#: src/features/code-save.ts:773
-#: src/features/code-save.ts:820
+#: src/features/code-save.ts:658
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:838
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Penyimpanan ditolak oleh kebijakan ruang kerja: {0}"
 
@@ -4346,7 +4436,7 @@ msgstr "Simpan pengaturan saat ini sebagai profil bernama, beralih antar profil,
 msgid "Save this thread's code blocks"
 msgstr "Simpan blok kode dari percakapan ini"
 
-#: src/features/code-save.ts:170
+#: src/features/code-save.ts:174
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Simpan ke file"
@@ -4355,24 +4445,24 @@ msgstr "Simpan ke file"
 msgid "Saved"
 msgstr "Disimpan"
 
-#: src/features/code-save.ts:632
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:650
+#: src/features/code-save.ts:879
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} disimpan ({remoteBytes} B)"
 
-#: src/features/code-save.ts:571
+#: src/features/code-save.ts:589
 msgid "Saved ✓"
 msgstr "Disimpan ✓"
 
-#: src/features/code-save.ts:659
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:677
+#: src/features/code-save.ts:867
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Disimpan secara lokal: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:719
-#: src/features/code-save.ts:804
-#: src/features/code-save.ts:806
+#: src/features/code-save.ts:643
+#: src/features/code-save.ts:737
+#: src/features/code-save.ts:822
+#: src/features/code-save.ts:824
 msgid "Saving..."
 msgstr "Menyimpan..."
 
@@ -4415,7 +4505,7 @@ msgstr "Gulir ke prompt terakhir"
 msgid "Scroll to your last prompt"
 msgstr "Gulir ke prompt terakhir Anda"
 
-#: src/features/palette/view.ts:141
+#: src/features/palette/view.ts:155
 msgid "Search a skill or file..."
 msgstr "Cari skill atau file..."
 
@@ -4482,11 +4572,11 @@ msgstr "Rahasia"
 msgid "secrets redacted"
 msgstr "rahasia disunting"
 
-#: src/features/attachment-panel.ts:323
+#: src/features/attachment-panel.ts:324
 msgid "secrets: none"
 msgstr "secrets: tidak ada"
 
-#: src/features/attachment-panel.ts:324
+#: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "secrets: tidak diketahui"
 
@@ -4534,7 +4624,7 @@ msgstr "Pengiriman diblokir — kemungkinan rahasia: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Tinjauan kode senior dengan fokus pada bug, kasus edge case keamanan, kondisi race, dan maintainabilitas."
 
-#: src/features/workflow-runner-panel.ts:347
+#: src/features/workflow-runner-panel.ts:345
 msgid "Sent? Capture the answer, then continue."
 msgstr "Sudah dikirim? Tangkap jawaban lalu lanjutkan."
 
@@ -4714,8 +4804,8 @@ msgstr "Skill diperbarui — dikarantina hingga ditinjau ulang"
 msgid "Skill write failed"
 msgstr "Penulisan skill gagal"
 
-#: src/features/palette/view.ts:79
-#: src/features/palette/view.ts:132
+#: src/features/palette/view.ts:82
+#: src/features/palette/view.ts:146
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Skills"
@@ -4850,7 +4940,7 @@ msgstr "Staging gagal"
 msgid "Star on GitHub"
 msgstr "Bintangi di GitHub"
 
-#: src/features/workflow-runner-panel.ts:221
+#: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "Mulai alur kustom"
 
@@ -4867,13 +4957,13 @@ msgid "Start using Vexel"
 msgstr "Mulai menggunakan Vexel"
 
 #. placeholder {0}: doc.name
-#: src/features/workflow-runner-panel.ts:208
+#: src/features/workflow-runner-panel.ts:206
 msgid "Start workflow {0}"
 msgstr "Mulai alur {0}"
 
 #. placeholder {0}: String(stepIndex)
 #. placeholder {1}: String(workflow.steps.length)
-#: src/features/workflow-runner-panel.ts:244
+#: src/features/workflow-runner-panel.ts:242
 msgid "Step {0} of {1}"
 msgstr "Langkah {0} dari {1}"
 
@@ -5157,9 +5247,13 @@ msgstr "Keahlian memiliki kesalahan validasi — simpan dengan timpa atau perbai
 msgid "The speech engine failed (network)."
 msgstr "Mesin ucapan gagal (jaringan)."
 
-#: src/features/workflow-runner-panel.ts:391
+#: src/features/workflow-runner-panel.ts:389
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "Status alur tersimpan tidak tersedia — mulai sebuah alur."
+
+#: src/features/mcp-run-surface.ts:600
+msgid "The tool reported an error"
+msgstr "Alat melaporkan galat"
 
 #: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
@@ -5216,6 +5310,10 @@ msgstr "Prompt ini tidak dapat dikonversi menjadi skill yang valid."
 #: src/features/compare-panel.ts:278
 msgid "This thread"
 msgstr "Thread ini"
+
+#: src/features/mcp-run-surface.ts:338
+msgid "This tool takes no arguments"
+msgstr "Alat ini tidak menerima argumen"
 
 #: src/features/thread-library-panel.ts:823
 msgid "Thread captured"
@@ -5311,6 +5409,14 @@ msgstr "token"
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Terlalu banyak percobaan — buat kode baru di jembatan"
 
+#: src/features/mcp-run-surface.ts:405
+msgid "tool error · "
+msgstr "galat alat · "
+
+#: src/features/mcp-run-surface.ts:834
+msgid "Tools"
+msgstr "Alat"
+
 #: src/features/voice-dictation-panel.ts:399
 msgid "Transcript inserted"
 msgstr "Transkrip disisipkan"
@@ -5334,6 +5440,10 @@ msgstr "Pemicu"
 #: src/features/skill-editor.ts:177
 msgid "Triggers (comma-separated)"
 msgstr "Pemicu (dipisahkan koma)"
+
+#: src/features/mcp-run-surface.ts:410
+msgid "truncated"
+msgstr "dipotong"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5409,8 +5519,8 @@ msgstr "Unarsipkan"
 msgid "unavailable"
 msgstr "tidak tersedia"
 
-#: src/features/code-save.ts:744
-#: src/features/code-save.ts:866
+#: src/features/code-save.ts:762
+#: src/features/code-save.ts:884
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Urungkan"
@@ -5419,8 +5529,8 @@ msgstr "Urungkan"
 msgid "Undo all"
 msgstr "Urungkan semua"
 
-#: src/features/code-save.ts:753
-#: src/features/code-save.ts:874
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:892
 msgid "Undo failed"
 msgstr "Pembatalan gagal"
 
@@ -5597,7 +5707,7 @@ msgstr "Vexel tetap tidak aktif di asal yang belum Anda berikan — mengaktifkan
 #~ msgid "Vexel tutorials"
 #~ msgstr "Tutorial Vexel"
 
-#: src/boot.ts:56
+#: src/boot.ts:57
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel diperbarui — muat ulang halaman untuk mengaktifkannya kembali."
 
@@ -5653,19 +5763,19 @@ msgstr "Apa yang diaktifkan oleh setiap situk yang didukung, dihasilkan dari ada
 msgid "While the palette is open"
 msgstr "Saat palet terbuka"
 
-#: src/features/workflow-runner-panel.ts:273
+#: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "Alur selesai."
 
-#: src/features/workflow-runner-panel.ts:265
+#: src/features/workflow-runner-panel.ts:263
 msgid "Workflow ended."
 msgstr "Alur diakhiri."
 
-#: src/features/workflow-runner-panel.ts:176
+#: src/features/workflow-runner-panel.ts:174
 msgid "Workflow prompt inserted — review and send it yourself."
 msgstr "Prompt alur disisipkan — tinjau dan kirim sendiri."
 
-#: src/features/workflow-runner-panel.ts:198
+#: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "Alur kerja"
 
