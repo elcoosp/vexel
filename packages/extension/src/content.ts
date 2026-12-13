@@ -62,6 +62,11 @@ export function shouldBootAiMode(href: string): boolean {
 export function shouldBootForSite(href: string): boolean {
   try {
     if (!href) return false
+    // M177 (milestones/M177.md): "Precompute static data at build time" —
+    // the activation gate parses ONCE and evaluates both rules (the
+    // registry host table plus the loader's own copy of the AI-Mode rule,
+    // same documented duplication contract) off the already-parsed URL;
+    // the document_start path never constructs a second URL.
     const url = new URL(href)
     if (url.hostname === 'gemini.google.com') return true
     if (url.hostname === 'chatgpt.com' || url.hostname === 'chat.openai.com') return true
@@ -71,7 +76,8 @@ export function shouldBootForSite(href: string): boolean {
     if (url.hostname === 'chat.mistral.ai') return true
     if (url.hostname === 'chat.deepseek.com') return true
     if (url.hostname === 'grok.com') return true
-    return shouldBootAiMode(href)
+    if (!url.pathname.startsWith('/search')) return false
+    return url.searchParams.get('udm') === '50' || url.searchParams.get('atvm') === '1'
   } catch {
     return false
   }
