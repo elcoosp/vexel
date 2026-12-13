@@ -12,11 +12,11 @@ msgstr ""
 msgid " (restored turn)"
 msgstr " (पुनर्स्थापित टर्न)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(answer only)"
 msgstr "(केवल उत्तर)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(detached — text from the index)"
 msgstr "(अलग किया गया — इंडेक्स से पाठ)"
 
@@ -115,7 +115,7 @@ msgstr "{0} MB वेक्टर"
 #. placeholder {1}: plan.sections.length
 #. placeholder {2}: plan.totalTokens
 #. placeholder {3}: plan.budgetTokens
-#: src/features/project-instructions.ts:217
+#: src/features/project-instructions.ts:222
 msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
 msgstr "{1} फ़ाइल(ों) में से {0} रखी गईं (~{2} टोकन, बजट {3})"
 
@@ -140,7 +140,7 @@ msgstr "{0} / {1} टोकन · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
+#: src/features/export-dialog.ts:234
 msgid "{0} of {1} turns selected"
 msgstr "{0} / {1} टर्न चयनित"
 
@@ -336,7 +336,7 @@ msgstr "गतिविधि लॉग"
 msgid "Add"
 msgstr "जोड़ें"
 
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:798
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "पहले फ़ाइल एक्सटेंशन जोड़ें (जैसे .{suggestedExt})"
 
@@ -436,6 +436,10 @@ msgstr "उत्तर"
 msgid "Answer {0}"
 msgstr "उत्तर {0}"
 
+#: src/features/workflow-runner-panel.ts:318
+msgid "Answer captured — continue to the next step?"
+msgstr "उत्तर कैप्चर हो गया — अगले चरण पर जाएँ?"
+
 #: src/features/reading-panel.ts:222
 msgid "Answer to read"
 msgstr "पढ़ने के लिए उत्तर"
@@ -452,6 +456,7 @@ msgstr "{0} फ़ाइलें लागू कीं"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
+#: src/features/session-modes-bar.ts:219
 msgid "Apply"
 msgstr "लागू करें"
 
@@ -476,17 +481,21 @@ msgstr "इस उत्तर की हर फ़ाइल को एक प�
 msgid "Apply import"
 msgstr "इंपोर्ट लागू करें"
 
-#: src/features/code-save.ts:701
-#: src/features/code-save.ts:757
-#: src/features/code-save.ts:767
+#: src/features/code-save.ts:714
+#: src/features/code-save.ts:770
+#: src/features/code-save.ts:780
 msgid "Apply merged"
 msgstr "विलीन लागू करें"
+
+#: src/features/session-modes-bar.ts:218
+msgid "Apply mode text"
+msgstr "मोड टेक्स्ट लागू करें"
 
 #: src/features/patch-pipeline-surface.ts:126
 msgid "Apply only"
 msgstr "केवल लागू करें"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:480
 msgid "Apply patch"
 msgstr "पैच लागू करें"
 
@@ -574,7 +583,7 @@ msgstr "@ से फ़ाइलें अटैच करें और पू�
 msgid "Attach image"
 msgstr "चित्र अटैच करें"
 
-#: src/features/project-instructions.ts:197
+#: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "निर्देश कंपोज़र से जोड़ें"
 
@@ -605,7 +614,7 @@ msgstr "चयनित प्रविष्टि अटैच करें"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
-#: src/features/project-instructions.ts:198
+#: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "कंपोज़र में अटैच करें"
 
@@ -652,7 +661,7 @@ msgstr "अटैचमेंट का नाम बदलकर {next} कि�
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "अटैचमेंट"
 
@@ -674,7 +683,7 @@ msgid "Auto rule"
 msgstr "स्वतः नियम"
 
 #. placeholder {0}: auto.skillId
-#: src/features/skill-suggest.ts:433
+#: src/features/skill-suggest.ts:437
 msgid "Auto rule attached {0}."
 msgstr "स्वतः नियम ने {0} जोड़ा."
 
@@ -877,8 +886,8 @@ msgstr "कैश किया गया अंतिम आदान-प्र�
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "कैश किया गया अंतिम आदान-प्रदान ({0} टर्न) • पढ़ा जा रहा है"
 
-#: src/features/code-save.ts:275
-#: src/features/export-dialog.ts:274
+#: src/features/code-save.ts:288
+#: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
 #: src/features/ocr-preview-card.ts:233
@@ -897,6 +906,14 @@ msgstr "क्षमता निर्णय आपके संगठन क�
 #: src/options.ts:959
 msgid "Capability grants"
 msgstr "क्षमता अनुदान"
+
+#: src/features/workflow-runner-panel.ts:351
+msgid "Capture & continue"
+msgstr "कैप्चर करें और जारी रखें"
+
+#: src/features/workflow-runner-panel.ts:352
+msgid "Capture and continue"
+msgstr "कैप्चर करें और जारी रखें"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -988,11 +1005,11 @@ msgstr "चेकपॉइंट साफ़ किए गए"
 msgid "chip"
 msgstr "चिप"
 
-#: src/features/export-dialog.ts:155
+#: src/features/export-dialog.ts:156
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "टर्न, फ़ॉर्मेट और क्या शामिल करना है चुनें — फ़ाइल इसी डिवाइस पर रहती है."
 
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:265
 msgid "Citations"
 msgstr "साइटेशन"
 
@@ -1163,7 +1180,7 @@ msgstr "संदर्भ बजट पैनल बंद करें"
 msgid "Close embedding model manager"
 msgstr "embedding मॉडल मैनेजर बंद करें"
 
-#: src/features/project-instructions.ts:174
+#: src/features/project-instructions.ts:172
 msgid "Close project instructions"
 msgstr "प्रोजेक्ट निर्देश बंद करें"
 
@@ -1237,7 +1254,7 @@ msgstr "कोड"
 msgid "Code block actions"
 msgstr "कोड ब्लॉक कार्य"
 
-#: src/features/export-dialog.ts:262
+#: src/features/export-dialog.ts:263
 msgid "Code blocks"
 msgstr "कोड ब्लॉक"
 
@@ -1424,6 +1441,7 @@ msgid "Context window nearly full"
 msgstr "संदर्भ विंडो लगभग पूर्ण"
 
 #: src/features/onboarding.ts:461
+#: src/features/workflow-runner-panel.ts:322
 msgid "Continue"
 msgstr "जारी रखें"
 
@@ -1440,7 +1458,7 @@ msgstr "बातचीत की शाखाएँ"
 msgid "Conversation branches opened"
 msgstr "बातचीत की शाखाएँ खुलीं"
 
-#: src/features/export-dialog.ts:367
+#: src/features/export-dialog.ts:383
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "बातचीत निर्यात हुई ({kb} KB)"
@@ -1621,6 +1639,10 @@ msgstr "CSV कॉपी हुआ"
 msgid "Current tab"
 msgstr "वर्तमान टैब"
 
+#: src/features/workflow-runner-panel.ts:216
+msgid "Custom workflow (JSON)"
+msgstr "कस्टम वर्कफ़्लो (JSON)"
+
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
 #~ msgstr "डिबग और टेस्ट, शुरू से अंत तक"
@@ -1745,7 +1767,7 @@ msgstr "डिफ़ प्रीव्यू: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "आयाम {0} · हैश किए गए शब्द और वर्ण विशेषताएँ"
 
-#: src/features/project-instructions.ts:218
+#: src/features/project-instructions.ts:223
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "अक्षम — अविश्वसनीय निर्देशों को स्पष्ट सक्षम चाहिए।"
 
@@ -1870,6 +1892,11 @@ msgstr "इस साइट पर सक्रिय करें"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "सक्रिय — वहाँ Vexel चालू करने के लिए साइट एक बार फिर लोड करें."
 
+#: src/features/workflow-runner-panel.ts:257
+#: src/features/workflow-runner-panel.ts:258
+msgid "End workflow"
+msgstr "वर्कफ़्लो समाप्त करें"
+
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "इंजन"
@@ -1915,6 +1942,10 @@ msgstr "अनुमान ऑन-डिवाइस M42 टोकन काउ�
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "हर क्रिया जरूरत तक रास्ते से बाहर रहती है — यह चरण पूरा करने के लिए शीट एक बार खोलें।"
 
+#: src/features/session-modes-bar.ts:211
+msgid "Every message"
+msgstr "हर संदेश"
+
 #: src/options.ts:986
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "साथी की हर संवेदनशील क्रिया — पढ़ना, लिखना, कमांड, इंस्टॉल और अनुदान निर्णय — एक स्थानीय हैश-श्रृंखलित लॉग में दर्ज होती है जिसे आप फ़िल्टर, निर्यात और सत्यापित कर सकते हैं।"
@@ -1933,14 +1964,14 @@ msgstr "सब कुछ"
 msgid "expansion is all-or-nothing."
 msgstr "विस्तार सब-या-कुछ नहीं है."
 
-#: src/features/export-dialog.ts:278
+#: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "निर्यात करें"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-dialog.ts:349
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -1976,7 +2007,7 @@ msgid "Export PNG"
 msgstr "PNG निर्यात करें"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-dialog.ts:372
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -1990,8 +2021,8 @@ msgstr "सेटिंग्स निर्यात करें"
 msgid "Export SVG"
 msgstr "SVG निर्यात करें"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-dialog.ts:147
+#: src/features/export-dialog.ts:153
 #: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "थ्रेड निर्यात करें"
@@ -2012,7 +2043,7 @@ msgid "Exported {0} turns"
 msgstr "{0} टर्न निर्यात हुए"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
+#: src/features/export-dialog.ts:378
 msgid "Exported with possible secrets: {0}"
 msgstr "संभावित सीक्रेट के साथ निर्यात: {0}"
 
@@ -2035,8 +2066,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "विफल अनुरोध"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:827
+#: src/features/code-save.ts:651
+#: src/features/code-save.ts:840
 msgid "Failed to write file"
 msgstr "फ़ाइल लिखना विफल"
 
@@ -2087,7 +2118,7 @@ msgstr "लाया जा रहा है…"
 msgid "file"
 msgstr "फ़ाइल"
 
-#: src/features/code-save.ts:573
+#: src/features/code-save.ts:586
 msgid "File exists — review the diff, then overwrite:"
 msgstr "फ़ाइल मौजूद है — डिफ़ देखें, फिर अध्यारोपित करें:"
 
@@ -2160,6 +2191,10 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "पढ़ाई पूरी"
 
+#: src/features/session-modes-bar.ts:211
+msgid "First message"
+msgstr "केवल पहला संदेश"
+
 #: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
@@ -2185,7 +2220,7 @@ msgstr "समाधान निर्देश"
 msgid "Fix undone"
 msgstr "सुधार पूर्ववत"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:369
 msgid "Folder"
 msgstr "फ़ोल्डर"
 
@@ -2204,7 +2239,7 @@ msgstr "फ़ोल्डर जुड़ा नहीं — पॉपअप �
 msgid "Folder permission lost"
 msgstr "फ़ोल्डर अनुमति खो गई"
 
-#: src/features/code-save.ts:261
+#: src/features/code-save.ts:274
 msgid "folder/filename.ext"
 msgstr "फ़ोल्डर/फ़ाइल.ext"
 
@@ -2232,8 +2267,8 @@ msgstr "पिछले का fork"
 msgid "Forked into a new prompt."
 msgstr "नए प्रॉम्प्ट में fork हुआ."
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-dialog.ts:164
+#: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "फ़ॉर्मेट"
@@ -2282,7 +2317,7 @@ msgstr "डिक्टेट करने के लिए दबाए रख�
 msgid "Hover any code block to write"
 msgstr "लिखने के लिए किसी भी कोड ब्लॉक पर होवर करें"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
@@ -2366,7 +2401,7 @@ msgstr "{0} थ्रेड इंपोर्ट हुए"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "जारी — चरण {verified} / {total}"
 
-#: src/features/export-dialog.ts:252
+#: src/features/export-dialog.ts:253
 msgid "Include"
 msgstr "शामिल करें"
 
@@ -2386,6 +2421,10 @@ msgstr "साइटेशन शामिल करें"
 #: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "कोड ब्लॉक शामिल करें"
+
+#: src/features/export-dialog.ts:272
+msgid "Include session-mode text"
+msgstr "मोड टेक्स्ट शामिल करें"
 
 #: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
@@ -2435,11 +2474,11 @@ msgstr "इंस्टॉल विफल: {errMsg}"
 msgid "Instant preview cache"
 msgstr "इंस्टेंट प्रीव्यू कैश"
 
-#: src/features/project-instructions.ts:203
+#: src/features/project-instructions.ts:208
 msgid "Instructions attached to the composer — nothing was sent."
 msgstr "निर्देश कंपोज़र से जुड़ गए — कुछ नहीं भेजा गया।"
 
-#: src/features/project-instructions.ts:181
+#: src/features/project-instructions.ts:182
 msgid "Instructions document"
 msgstr "निर्देश दस्तावेज़"
 
@@ -2455,7 +2494,7 @@ msgstr "इंटरैक्टिव स्वागत टूर और स�
 msgid "Invalid JSON — nothing applied"
 msgstr "अवैध JSON — कुछ भी लागू नहीं"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
@@ -2509,7 +2548,7 @@ msgstr "रखें"
 msgid "Keep changes"
 msgstr "परिवर्तन रखें"
 
-#: src/features/code-save.ts:607
+#: src/features/code-save.ts:620
 msgid "Keep current file"
 msgstr "वर्तमान फ़ाइल रखें"
 
@@ -2677,7 +2716,7 @@ msgstr "AI मॉडल प्रबंधित करें"
 msgid "Manage embeddings"
 msgstr "embedding प्रबंधित करें"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
@@ -2694,23 +2733,23 @@ msgstr "मैच"
 msgid "Math tools"
 msgstr "गणित उपकरण"
 
-#: src/features/code-save.ts:685
+#: src/features/code-save.ts:698
 msgid "Merge"
 msgstr "मिलाएँ"
 
-#: src/features/code-save.ts:769
+#: src/features/code-save.ts:782
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "मिलान विफल — फ़ाइल डिस्क पर बदल गई; फिर खोलें और समीक्षा करें"
 
-#: src/features/code-save.ts:702
+#: src/features/code-save.ts:715
 msgid "Merge preview ready"
 msgstr "मिलान प्रीव्यू तैयार"
 
-#: src/features/code-save.ts:726
+#: src/features/code-save.ts:739
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath} में मिलाया ({mergedBytes} B)"
 
-#: src/features/code-save.ts:696
+#: src/features/code-save.ts:709
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "मिला संस्करण (आपके डिस्क संपादन + यह ब्लॉक):"
 
@@ -2801,11 +2840,11 @@ msgstr "इस फ़ाइल के लिए कभी नहीं"
 msgid "New"
 msgstr "नया"
 
-#: src/features/code-save.ts:436
+#: src/features/code-save.ts:449
 msgid "new folder"
 msgstr "नया फ़ोल्डर"
 
-#: src/features/code-save.ts:438
+#: src/features/code-save.ts:451
 msgid "New folder on save"
 msgstr "सहेजते समय नया फ़ोल्डर"
 
@@ -2871,11 +2910,19 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 msgid "No composer found — nothing is attached."
 msgstr "कोई कंपोज़र नहीं मिला — कुछ भी जुड़ता नहीं."
 
+#: src/features/session-modes-bar.ts:245
+msgid "No composer found — the mode text is on the clipboard."
+msgstr "कंपोज़र नहीं मिला — मोड टेक्स्ट क्लिपबोर्ड पर कॉपी किया गया।"
+
+#: src/features/workflow-runner-panel.ts:116
+msgid "No composer found — the workflow prompt is on the clipboard."
+msgstr "कंपोज़र नहीं मिला — वर्कफ़्लो प्रॉम्प्ट क्लिपबोर्ड पर कॉपी किया गया।"
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "कोई बाधा नहीं मिली — भाषा, संस्करण या जो नहीं बदलना चाहिए, जोड़ें."
 
-#: src/features/export-dialog.ts:131
+#: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:680
 #: src/features/thread-rail.ts:692
@@ -3016,6 +3063,10 @@ msgstr "कोई संरचना गढ़ी नहीं जाती."
 msgid "No thread"
 msgstr "कोई थ्रेड नहीं"
 
+#: src/features/workflow-runner-panel.ts:372
+msgid "No thread found to attach the workflow to."
+msgstr "वर्कफ़्लो जोड़ने के लिए कोई थ्रेड नहीं मिला।"
+
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "कोई टर्न चयनित नहीं"
@@ -3122,6 +3173,10 @@ msgstr "सूचनाएँ"
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "off"
+
+#: src/features/session-modes-bar.ts:196
+msgid "Off"
+msgstr "बंद"
 
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
@@ -3271,10 +3326,10 @@ msgstr "अधिरोप सहेजा गया"
 msgid "Oversized"
 msgstr "अत्यधिक आकार"
 
-#: src/features/code-save.ts:356
-#: src/features/code-save.ts:602
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:637
+#: src/features/code-save.ts:369
+#: src/features/code-save.ts:615
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:650
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "अध्यारोपित करें"
@@ -3327,6 +3382,10 @@ msgstr "पेयरिंग कुंजी समाप्त"
 msgid "Paste a patch first"
 msgstr "पहले पैच पेस्ट करें"
 
+#: src/features/workflow-runner-panel.ts:217
+msgid "Paste a vexel.workflow/v1 JSON document"
+msgstr "vexel.workflow/v1 JSON दस्तावेज़ पेस्ट करें"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "पेस्ट क्लिपबोर्ड पर कॉपी — कंपोज़र ने स्वीकार नहीं किया"
@@ -3370,7 +3429,7 @@ msgstr "ैच फ़ीड URL"
 msgid "Patch hunks"
 msgstr "पैच हंक"
 
-#: src/features/code-save.ts:475
+#: src/features/code-save.ts:488
 msgid "Patch hunks ready for review"
 msgstr "पैच हंक समीक्षा के लिए तैयार"
 
@@ -3577,8 +3636,8 @@ msgstr "प्रोफ़ाइल मिटाई"
 msgid "Profiles & per-site settings"
 msgstr "प्रोफ़ाइल और प्रति-साइट सेटिंग्स"
 
-#: src/features/project-instructions.ts:165
-#: src/features/project-instructions.ts:170
+#: src/features/project-instructions.ts:163
+#: src/features/project-instructions.ts:168
 msgid "Project instructions"
 msgstr "प्रोजेक्ट निर्देश"
 
@@ -3685,6 +3744,11 @@ msgstr "Re-embed अस्वीकृत"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "{0} / {1} का re-embed ({2}%)"
 
+#: src/features/workflow-runner-panel.ts:337
+#: src/features/workflow-runner-panel.ts:338
+msgid "Re-insert prompt"
+msgstr "प्रॉम्प्ट फिर से डालें"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "दोबारा चलाएँ"
@@ -3785,7 +3849,7 @@ msgstr "विभाजित ब्लॉकों से पुनःसंय
 msgid "Recent files cache"
 msgstr "हाल की फ़ाइलें कैश"
 
-#: src/features/code-save.ts:522
+#: src/features/code-save.ts:535
 msgid "Recent:"
 msgstr "हाल की:"
 
@@ -3821,7 +3885,7 @@ msgstr "gitignore न किए गए फ़ाइलों को पुनर
 msgid "Redact personal data"
 msgstr "व्यक्तिगत डेटा रिडैक्ट करें"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:275
 msgid "Redact possible secrets (M18 scan)"
 msgstr "संभावित सीक्रेट रिडैक्ट करें (M18 स्कैन)"
 
@@ -4052,8 +4116,8 @@ msgstr "विफलता पर पुनर्स्थापित करे
 msgid "reverted"
 msgstr "पुनर्स्थापित"
 
-#: src/features/code-save.ts:736
-#: src/features/code-save.ts:857
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:870
 msgid "Reverted {relPath}"
 msgstr "{relPath} पूर्ववत"
 
@@ -4065,7 +4129,7 @@ msgstr "समीक्षा करें"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "/review-pr से डिफ़ समीक्षा करें"
 
-#: src/features/code-save.ts:468
+#: src/features/code-save.ts:481
 msgid "Review and apply this patch hunk by hunk"
 msgstr "यह पैच हंक-दर-हंक समीक्षा और लागू करें"
 
@@ -4159,7 +4223,7 @@ msgstr "ोल बैक अस्वीकृत: {0}"
 msgid "Rolled back — {0}"
 msgstr "ोल बैक हो गया — {0}"
 
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "root"
 msgstr "मूल"
 
@@ -4236,9 +4300,9 @@ msgstr "नमूना: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "सैंडबॉक्स कंपोज़र — यहाँ slash skill आज़माएँ"
 
-#: src/features/code-save.ts:271
-#: src/features/code-save.ts:805
-#: src/features/code-save.ts:822
+#: src/features/code-save.ts:284
+#: src/features/code-save.ts:818
+#: src/features/code-save.ts:835
 msgid "Save"
 msgstr "सहेजें"
 
@@ -4246,7 +4310,7 @@ msgstr "सहेजें"
 msgid "Save anyway (override)"
 msgstr "फिर भी सहेजें (ओवरराइड)"
 
-#: src/features/code-save.ts:151
+#: src/features/code-save.ts:164
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge से कोड ब्लॉक स्थानीय फ़ाइल में सहेजें"
 
@@ -4258,9 +4322,9 @@ msgstr "कोड फ़ाइल में सहेजें"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:627
-#: src/features/code-save.ts:760
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:640
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:820
 msgid "Save denied by the workspace policy: {0}"
 msgstr "workspace नीति द्वारा सहेजना अस्वीकृत: {0}"
 
@@ -4282,7 +4346,7 @@ msgstr "वर्तमान सेटिंग्स को नामित �
 msgid "Save this thread's code blocks"
 msgstr "इस थ्रेड के कोड ब्लॉक सहेजें"
 
-#: src/features/code-save.ts:157
+#: src/features/code-save.ts:170
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "फ़ाइल में सहेजें"
@@ -4291,29 +4355,29 @@ msgstr "फ़ाइल में सहेजें"
 msgid "Saved"
 msgstr "सहेजा गया"
 
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:848
+#: src/features/code-save.ts:632
+#: src/features/code-save.ts:861
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "सहेजा {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:571
 msgid "Saved ✓"
 msgstr "सहेजा गया ✓"
 
-#: src/features/code-save.ts:646
-#: src/features/code-save.ts:836
+#: src/features/code-save.ts:659
+#: src/features/code-save.ts:849
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "स्थानीय रूप से सहेजा: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:793
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:719
+#: src/features/code-save.ts:804
+#: src/features/code-save.ts:806
 msgid "Saving..."
 msgstr "सहेजा जा रहा है..."
 
 #. placeholder {0}: s.scope
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "scope {0}"
 msgstr "क्षेत्र {0}"
 
@@ -4430,11 +4494,15 @@ msgstr "सीक्रेट: अज्ञात"
 msgid "Select a branch leaf to annotate first."
 msgstr "एनोटेट करने के लिए पहले शाखा पत्ता चुनें."
 
-#: src/features/export-dialog.ts:199
+#: src/features/session-modes-bar.ts:327
+msgid "Select a session mode first."
+msgstr "पहले कोई सेशन मोड चुनें।"
+
+#: src/features/export-dialog.ts:200
 msgid "Select all"
 msgstr "सब चुनें"
 
-#: src/features/export-dialog.ts:203
+#: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "कुछ न चुनें"
 
@@ -4465,6 +4533,35 @@ msgstr "भेजना अवरुद्ध — संभावित सी�
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "बग, सुरक्षा किनारे के मामले, दौड़ की स्थितियाँ और अनुरक्षणीयता पर केंद्रित सीनियर कोड समीक्षा."
+
+#: src/features/workflow-runner-panel.ts:347
+msgid "Sent? Capture the answer, then continue."
+msgstr "भेज दिया? उत्तर कैप्चर करें और जारी रखें।"
+
+#: src/features/session-modes-bar.ts:284
+msgid "Session mode off."
+msgstr "सेशन मोड बंद कर दिया गया।"
+
+#. placeholder {0}: active.label
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: {0}"
+msgstr "सेशन मोड: {0}"
+
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: none"
+msgstr "सेशन मोड: कोई नहीं"
+
+#: src/features/session-modes-bar.ts:55
+msgid "Set the thread to Architect mode — systems and trade-offs before code."
+msgstr "थ्रेड को आर्किटेक्ट मोड में डालता है — कोड से पहले सिस्टम और ट्रेड-ऑफ़।"
+
+#: src/features/session-modes-bar.ts:57
+msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
+msgstr "थ्रेड को डिबगर मोड में डालता है — साक्ष्य-आधारित मूल कारण विश्लेषण।"
+
+#: src/features/session-modes-bar.ts:56
+msgid "Set the thread to Reviewer mode — rigorous, structured code review."
+msgstr "थ्रेड को रिव्यूअर मोड में डालता है — कठोर, संरचित कोड समीक्षा।"
 
 #: src/options.ts:650
 msgid "Settings exported"
@@ -4753,6 +4850,10 @@ msgstr "स्टेजिंग विफल"
 msgid "Star on GitHub"
 msgstr "GitHub पर तारा दें"
 
+#: src/features/workflow-runner-panel.ts:221
+msgid "Start custom workflow"
+msgstr "कस्टम वर्कफ़्लो शुरू करें"
+
 #: src/features/voice-dictation-panel.ts:350
 msgid "Start dictating"
 msgstr "डिक्टेट करना शुरू करें"
@@ -4765,11 +4866,16 @@ msgstr "डिक्टेट करना शुरू करें"
 msgid "Start using Vexel"
 msgstr "Vexel उपयोग शुरू करें"
 
-#. placeholder {0}: machine.stepIndex + 1
-#. placeholder {1}: def.steps.length
-#: src/features/tutorial-panel.ts:350
-#~ msgid "Step {0} of {1}"
-#~ msgstr ""
+#. placeholder {0}: doc.name
+#: src/features/workflow-runner-panel.ts:208
+msgid "Start workflow {0}"
+msgstr "वर्कफ़्लो {0} शुरू करें"
+
+#. placeholder {0}: String(stepIndex)
+#. placeholder {1}: String(workflow.steps.length)
+#: src/features/workflow-runner-panel.ts:244
+msgid "Step {0} of {1}"
+msgstr "चरण {0} / {1}"
 
 #: src/features/tutorial-panel.ts:359
 #~ msgid "Step {stepNo} of {total}"
@@ -5019,6 +5125,10 @@ msgstr "त्रुटि लॉग ने पढ़ने से इनका�
 msgid "The log is empty."
 msgstr "लॉग खाली है."
 
+#: src/features/session-modes-bar.ts:334
+msgid "The mode text applies to the first message of this thread."
+msgstr "मोड टेक्स्ट इस थ्रेड के पहले संदेश पर लागू होता है।"
+
 #: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "रिले ने अटैच अस्वीकार किया — क्या टैब पर Vexel सक्रिय है?"
@@ -5047,7 +5157,11 @@ msgstr "कौशल में सत्यापन त्रुटियाँ
 msgid "The speech engine failed (network)."
 msgstr "स्पीच इंजन विफल (नेटवर्क)."
 
-#: src/features/project-instructions.ts:264
+#: src/features/workflow-runner-panel.ts:391
+msgid "The stored workflow state is unavailable — start a workflow instead."
+msgstr "सहेजा गया वर्कफ़्लो स्टेट उपलब्ध नहीं — एक वर्कफ़्लो शुरू करें।"
+
+#: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
 msgstr "कार्यक्षेत्र पढ़ा नहीं जा सका।"
 
@@ -5139,11 +5253,11 @@ msgstr "थ्रेड रूपरेखा"
 msgid "Thread saved to the library"
 msgstr "थ्रेड लाइब्रेरी में सहेजा"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: attached"
 msgstr "थ्रेड: संलग्न"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: paused"
 msgstr "थ्रेड: रुका हुआ"
 
@@ -5172,7 +5286,7 @@ msgstr "Skill पर"
 msgid "TODO"
 msgstr "TODO"
 
-#: src/features/project-instructions.ts:188
+#: src/features/project-instructions.ts:190
 msgid "Toggle instructions for this thread"
 msgstr "इस थ्रेड के लिए निर्देश टॉगल करें"
 
@@ -5234,7 +5348,7 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "नीचे सैंडबॉक्स में आज़माएँ — जब आप वास्तविक बिल्ट-इन skill चलाएँगे, कदम पूरा होगा."
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
+#: src/features/export-dialog.ts:218
 msgid "Turn {0}"
 msgstr "टर्न {0}"
 
@@ -5244,7 +5358,7 @@ msgstr "टर्न {0}"
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "टर्न {0}: ~ {1} टोकन"
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-dialog.ts:192
 #: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "टर्न"
@@ -5295,8 +5409,8 @@ msgstr "संग्रह से बाहर"
 msgid "unavailable"
 msgstr "अनुपलब्ध"
 
-#: src/features/code-save.ts:731
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:744
+#: src/features/code-save.ts:866
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "पूर्ववत करें"
@@ -5305,8 +5419,8 @@ msgstr "पूर्ववत करें"
 msgid "Undo all"
 msgstr "सब पूर्ववत करें"
 
-#: src/features/code-save.ts:740
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:874
 msgid "Undo failed"
 msgstr "पूर्ववत विफल"
 
@@ -5454,9 +5568,21 @@ msgstr "Vexel — Skills (/) और फ़ाइलें (@)"
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools कैप्चर"
 
+#: src/features/session-modes-bar.ts:207
+msgid "Vexel mode placement"
+msgstr "Vexel मोड स्थान"
+
 #: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel आपके जुड़ी फ़ाइलें पढ़ता और सहेजी गई फ़ाइलें लिखता है — केवल आपके द्वारा यहाँ चुने गए फ़ोल्डर के भीतर. फ़ोल्डर खुद एक्सटेंशन याद रखता है, पेज कभी नहीं."
+
+#: src/features/session-modes-bar.ts:193
+msgid "Vexel session mode"
+msgstr "Vexel सेशन मोड"
+
+#: src/features/session-modes-bar.ts:185
+msgid "Vexel session modes"
+msgstr "Vexel सेशन मोड"
 
 #: src/options.ts:781
 msgid "Vexel settings"
@@ -5471,7 +5597,7 @@ msgstr "Vexel उन origin पर निष्क्रिय रहता ह�
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel ट्यूटोरियल"
 
-#: src/boot.ts:49
+#: src/boot.ts:56
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel अपडेट हुआ — इसे फिर सक्रिय करने के लिए पेज पुनः लोड करें."
 
@@ -5526,6 +5652,22 @@ msgstr "हर समर्थित साइट क्या सक्रि�
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "जब पैलेट खुला हो"
+
+#: src/features/workflow-runner-panel.ts:273
+msgid "Workflow complete."
+msgstr "वर्कफ़्लो पूरा हुआ।"
+
+#: src/features/workflow-runner-panel.ts:265
+msgid "Workflow ended."
+msgstr "वर्कफ़्लो समाप्त।"
+
+#: src/features/workflow-runner-panel.ts:176
+msgid "Workflow prompt inserted — review and send it yourself."
+msgstr "वर्कफ़्लो प्रॉम्प्ट डाला गया — स्वयं समीक्षा करें और भेजें।"
+
+#: src/features/workflow-runner-panel.ts:198
+msgid "Workflows"
+msgstr "वर्कफ़्लो"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
