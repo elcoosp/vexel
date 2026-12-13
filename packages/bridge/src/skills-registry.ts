@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { parseFrontmatter, SKILL_RECEIPT_FILE } from '@vexel/core'
+import { parseFrontmatter, planSkillSave, SKILL_RECEIPT_FILE } from '@vexel/core'
 
 const MAX_SEARCH_CACHE = 100
 
@@ -31,6 +31,10 @@ export interface RemoteSkillItem {
   repo: string
   installs: string
   description: string
+  /** M90 badge fields — provenance from the multi-registry engine. */
+  verification?: 'verified' | 'invalid'
+  publisher?: string
+  sourceId?: string
 }
 
 export interface EnrichableSkill {
@@ -405,4 +409,411 @@ export async function removeLocalSkill(
   }
   if (metaDirty) void persistMetaCache(diskMeta)
   return { ok: true, removed, skipped }
+}
+
+/** The save root, honoring the engine's VEXEL_SKILLS_DIR override convention
+ * (M24) without importing engine.ts (it imports this module). */
+function skillsSaveDir(): string {
+  const override = process.env.VEXEL_SKILLS_DIR
+  if (override && override.trim() !== '') return path.resolve(override.trim())
+  return path.join(os.homedir(), '.agents', 'skills')
+}
+
+/**
+ * M89 (milestones/M89.md): "Save to workspace `.vexel/skills` or user dir
+ * via companion." The bridge-side half of the editor save: the draft rides
+ * the SAME `planSkillSave` gate the companion CLI uses ("Invalid skills
+ * cannot be saved without override.") and lands in the managed skills
+ * root's v2 layout (`skills/<name>/SKILL.md`). The PATH refusal is never
+ * overridable; spec violations are, with `force`.
+ */
+export async function saveLocalSkill(
+  raw: string,
+  opts: { force?: boolean; dir?: string } = {}
+): Promise<
+  | { ok: true; relPath: string; name: string }
+  | {
+      ok: false
+      code: 'VIOLATIONS' | 'PATH'
+      error: string
+      violations?: unknown[]
+    }
+> {
+  const plan = planSkillSave(raw, { force: opts.force === true })
+  if (!plan.ok) {
+    if (plan.code === 'VIOLATIONS') {
+      return {
+        ok: false,
+        code: 'VIOLATIONS',
+        error: 'invalid skill — pass force to override',
+        violations: [...(plan.violations ?? [])],
+      }
+    }
+    return { ok: false, code: 'PATH', error: plan.reason ?? 'unsafe target path' }
+  }
+  const root = opts.dir ?? skillsSaveDir()
+  const target = path.join(root, plan.relPath)
+  await fs.promises.mkdir(path.dirname(target), { recursive: true })
+  await fs.promises.writeFile(target, raw, 'utf8')
+  return { ok: true, relPath: plan.relPath, name: plan.name }
+}
+
+// ---------------------------------------------------------------------------
+// M90 (milestones/M90.md) — the multi-registry search engine's transport
+// half. The pure orchestrator (ranking, verification, the ETag decision,
+// the never-silently-empty guarantee) lives in @vexel/core
+// (skill-registry.ts); this module binds it to real transports:
+//
+//   - `skills-sh` — the production registry (the same endpoint, UA and
+//     429 window the single-registry path always used), with the
+//     publisher manifest read from the `x-vexel-publisher-manifest`
+//     response header when the registry ships one.
+//   - `local` — a directory scan of `<dir>/<name>/SKILL.md` metadata
+//     (frontmatter name/description), the zero-network mirror registry.
+//
+//   `git` and `github-topics` sources are CONFIGURED kinds the engine
+//   accepts but this bridge build does not transport yet — they degrade
+//   with a SPECIFIC INVALID_CONFIG error naming the source (never a
+//   silent empty), per the M90 "Errors are specific, never an empty
+//   list" bar.
+//
+// The persistent ETag cache rides the BUG-35 cache dir with the same
+// atomic tmp+rename write the metadata cache uses; env `VEXEL_SKILL_REGISTRIES`
+// (JSON `{ sources: [...] }`) swaps or extends the default skills-sh
+// source, and env `VEXEL_SKILL_PUBLISHER_KEYS` (JSON
+// `[{ keyId, material }]`, standard-base64 key material) feeds the
+// manifest verification.
+// ---------------------------------------------------------------------------
+
+import {
+  parseSkillRegistryConfig,
+  searchRegistries,
+  type RegistryErrorCode,
+  type RegistryFetchResult,
+  type RegistrySearchOutcome,
+  type SkillRegistryCacheEntry,
+  type SkillRegistryConfig,
+  type SkillRegistryItem,
+  type SkillRegistryItemDraft,
+  type SkillRegistrySource,
+} from '@vexel/core'
+
+const REGISTRY_HTTP_TIMEOUT_MS = 4500
+
+interface RegistryEtagCacheFile {
+  sources: Record<
+    string,
+    { etag: string | null; fetchedAt: number; items: readonly SkillRegistryItem[] }
+  >
+}
+
+function registryCacheFile(): string {
+  return path.join(resolveCacheDir(), 'skills-registry-cache.json')
+}
+
+function loadRegistryEtagCache(): Map<string, SkillRegistryCacheEntry> {
+  const map = new Map<string, SkillRegistryCacheEntry>()
+  try {
+    const parsed = JSON.parse(fs.readFileSync(registryCacheFile(), 'utf8')) as RegistryEtagCacheFile
+    if (parsed && typeof parsed === 'object' && parsed.sources) {
+      for (const [sourceId, entry] of Object.entries(parsed.sources)) {
+        map.set(sourceId, {
+          sourceId,
+          etag: typeof entry.etag === 'string' ? entry.etag : null,
+          fetchedAt: typeof entry.fetchedAt === 'number' ? entry.fetchedAt : 0,
+          items: Array.isArray(entry.items) ? entry.items : [],
+        })
+      }
+    }
+  } catch {
+    // PAT-04 (M5): the cache is best-effort — a miss costs a full fetch.
+  }
+  return map
+}
+
+async function persistRegistryEtagCache(
+  cache: Map<string, SkillRegistryCacheEntry>
+): Promise<void> {
+  const file: RegistryEtagCacheFile = { sources: {} }
+  for (const [sourceId, entry] of cache.entries()) {
+    file.sources[sourceId] = { etag: entry.etag, fetchedAt: entry.fetchedAt, items: entry.items }
+  }
+  const target = registryCacheFile()
+  const tmp = target + '.' + process.pid + '-' + Math.random().toString(16).slice(2) + '.tmp'
+  try {
+    await fs.promises.mkdir(resolveCacheDir(), { recursive: true })
+    await fs.promises.writeFile(tmp, JSON.stringify(file), 'utf8')
+    await fs.promises.rename(tmp, target)
+  } catch {
+    try {
+      fs.rmSync(tmp, { force: true })
+    } catch {
+      // best-effort, the M24 discipline
+    }
+  }
+}
+
+/** The configured registries: env JSON or the default skills.sh source. */
+export function resolveSkillRegistries(): SkillRegistryConfig {
+  const raw = process.env['VEXEL_SKILL_REGISTRIES']
+  if (raw && raw.trim() !== '') {
+    try {
+      const parsed = parseSkillRegistryConfig(JSON.parse(raw))
+      if (parsed.ok) return parsed.config
+      console.warn('[Vexel Registry] invalid VEXEL_SKILL_REGISTRIES: ' + parsed.reason)
+    } catch {
+      console.warn('[Vexel Registry] VEXEL_SKILL_REGISTRIES is not valid JSON — using the default')
+    }
+  }
+  const fallback = parseSkillRegistryConfig({
+    sources: [{ id: 'skills-sh', kind: 'skills-sh', url: 'https://skills.sh', priority: 0 }],
+  })
+  if (!fallback.ok) throw new Error('the default registry config must parse')
+  return fallback.config
+}
+
+/** The trusted publisher keys from env (empty by default — all unsigned). */
+export function resolvePublisherKeys(): Array<{ keyId: string; material: Uint8Array }> {
+  const raw = process.env['VEXEL_SKILL_PUBLISHER_KEYS']
+  if (!raw || raw.trim() === '') return []
+  try {
+    const parsed = JSON.parse(raw) as Array<{ keyId?: unknown; material?: unknown }>
+    return parsed
+      .filter((k) => typeof k.keyId === 'string' && typeof k.material === 'string')
+      .map((k) => ({
+        keyId: k.keyId as string,
+        material: Uint8Array.from(atob(k.material as string), (c) => c.charCodeAt(0)),
+      }))
+  } catch {
+    console.warn('[Vexel Registry] VEXEL_SKILL_PUBLISHER_KEYS is not valid JSON — no trusted keys')
+    return []
+  }
+}
+
+/** The in-memory cache the engine reads and writes through (per call). */
+const multiRegistryCache = new Map<
+  string,
+  { etag: string | null; fetchedAt: number; items: readonly SkillRegistryItem[] }
+>()
+const multiInflight = new Map<string, Promise<RegistrySearchOutcome>>()
+
+async function fetchRegistrySource(
+  source: SkillRegistrySource,
+  opts: { query: string; etag: string | null }
+): Promise<RegistryFetchResult> {
+  if (source.kind === 'local') return fetchLocalRegistrySource(source, opts.query)
+  if (source.kind === 'git' || source.kind === 'github-topics') {
+    return {
+      status: 'error',
+      code: 'INVALID_CONFIG' satisfies RegistryErrorCode,
+    }
+  }
+  // The skills-sh transport — the same endpoint, UA, timeout and 429
+  // window the single-registry path always used, now with ETag
+  // revalidation and the publisher manifest header.
+  if (Date.now() < rateLimitedUntil) {
+    return { status: 'error', code: 'RATE_LIMITED' satisfies RegistryErrorCode }
+  }
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    'User-Agent': 'Vexel-Bridge/1.0',
+  }
+  if (opts.etag !== null) headers['If-None-Match'] = opts.etag
+  let res: Response
+  try {
+    res = await fetch('https://skills.sh/api/search?q=' + encodeURIComponent(opts.query), {
+      signal: AbortSignal.timeout(REGISTRY_HTTP_TIMEOUT_MS),
+      headers,
+    })
+  } catch {
+    return { status: 'error', code: 'OFFLINE' satisfies RegistryErrorCode }
+  }
+  if (res.status === 304) return { status: 'not-modified' }
+  if (res.status === 429) {
+    rateLimitedUntil = Date.now() + 15000
+    return { status: 'error', code: 'RATE_LIMITED' satisfies RegistryErrorCode }
+  }
+  if (!res.ok) return { status: 'error', code: 'HTTP' satisfies RegistryErrorCode }
+  let data: RegistryApiResponse
+  try {
+    data = (await res.json()) as RegistryApiResponse
+  } catch {
+    return { status: 'error', code: 'HTTP' satisfies RegistryErrorCode }
+  }
+  const rawItems = Array.isArray(data?.skills) ? (data.skills as RegistryApiSkill[]) : []
+  let dirty = false
+  const drafts: SkillRegistryItemDraft[] = rawItems.slice(0, 15).map((item) => {
+    const repo = String(item.source || item.repo || '')
+    const name = String(item.name || item.skillId || '')
+    const id = String(item.skillId || name)
+    const inst = fmtInstalls(item.installs)
+    if (repo && name) {
+      const label = inst ? repo + ' (' + inst + ')' : repo
+      // BUG-35 (M0): metadata keyed by `repo/skill` — provenance never
+      // overwrites across same-named skills.
+      const metaKey = (repo + '/' + name).toLowerCase()
+      if (diskMeta[metaKey]?.sourceRepo !== label) {
+        diskMeta[metaKey] = { sourceRepo: label, installs: inst }
+        dirty = true
+      }
+    }
+    const installsNum = Number(item.installs)
+    return {
+      id,
+      name,
+      repo: repo || undefined,
+      description: repo ? repo + (inst ? ' • ' + inst + ' installs' : '') : '',
+      installs: Number.isFinite(installsNum) ? installsNum : 0,
+      publisher: repo || undefined,
+    }
+  })
+  if (dirty) void persistMetaCache(diskMeta)
+  const enriched = await Promise.all(
+    drafts.slice(0, 8).map(async (it) => {
+      if (!it.repo) return it
+      const desc = await fetchRemoteSkillDescription(it.repo, it.name, it.id)
+      return desc ? ({ ...it, description: desc } as SkillRegistryItemDraft) : it
+    })
+  )
+  drafts.splice(0, enriched.length, ...enriched)
+  const manifestHeader = res.headers.get('x-vexel-publisher-manifest')
+  let manifest: unknown
+  if (manifestHeader) {
+    try {
+      manifest = JSON.parse(manifestHeader)
+    } catch {
+      manifest = undefined
+    }
+  }
+  return {
+    status: 'ok',
+    etag: res.headers.get('etag'),
+    items: drafts,
+    ...(manifest !== undefined ? { manifest } : {}),
+  }
+}
+
+/** The `local` transport: scan `<dir>/<name>/SKILL.md` frontmatter. */
+async function fetchLocalRegistrySource(
+  source: SkillRegistrySource,
+  _query: string
+): Promise<RegistryFetchResult> {
+  let entries: fs.Dirent[]
+  try {
+    entries = fs.readdirSync(source.url, { withFileTypes: true })
+  } catch {
+    return { status: 'error', code: 'INVALID_CONFIG' satisfies RegistryErrorCode }
+  }
+  const drafts: SkillRegistryItemDraft[] = []
+  for (const entry of entries
+    .filter((e) => e.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name))) {
+    const skillMd = path.join(source.url, entry.name, 'SKILL.md')
+    try {
+      const parsed = parseFrontmatter(fs.readFileSync(skillMd, 'utf8'), entry.name)
+      const description = typeof parsed.description === 'string' ? parsed.description : ''
+      drafts.push({
+        id: entry.name,
+        name: parsed.name || entry.name,
+        description: description || 'Local skill.',
+        installs: 0,
+        publisher: 'local',
+      })
+    } catch {
+      continue
+    }
+  }
+  return { status: 'ok', etag: null, items: drafts }
+}
+
+export interface SkillRegistrySearchResult {
+  /** RemoteSkillItem-shaped rows (the fmtInstalls label of M0). */
+  readonly items: RemoteSkillItem[]
+  readonly degraded: readonly { sourceId: string; code: RegistryErrorCode; message: string }[]
+  readonly fromCache: readonly string[]
+}
+
+/**
+ * The M90 multi-registry search over the core engine: per-source ETag
+ * caching (persisted), publisher-manifest verification, ranking, filters
+ * and the never-silently-empty degradations. In-flight dedupe keeps
+ * concurrent palette opens to one round trip per query.
+ */
+export async function searchSkillsMultiRegistry(query = ''): Promise<SkillRegistrySearchResult> {
+  const q = String(query || '')
+    .trim()
+    .toLowerCase()
+  if (q.length < 2) return { items: [], degraded: [], fromCache: [] }
+  const existing = multiInflight.get(q)
+  if (existing) {
+    const outcome = await existing
+    return {
+      items: outcome.items.map(toRemoteSkillItem),
+      degraded: outcome.degraded,
+      fromCache: outcome.fromCache,
+    }
+  }
+  const task = (async (): Promise<RegistrySearchOutcome> => {
+    // Hydrate the engine cache from disk, then let the core decide fresh /
+    // revalidate / fetch per source.
+    if (multiRegistryCache.size === 0) {
+      for (const [sourceId, entry] of loadRegistryEtagCache().entries()) {
+        multiRegistryCache.set(sourceId, {
+          etag: entry.etag,
+          fetchedAt: entry.fetchedAt,
+          items: entry.items,
+        })
+      }
+    }
+    const hydrated = new Map<string, SkillRegistryCacheEntry>()
+    for (const [sourceId, entry] of multiRegistryCache.entries()) {
+      hydrated.set(sourceId, {
+        sourceId,
+        etag: entry.etag,
+        fetchedAt: entry.fetchedAt,
+        items: entry.items,
+      })
+    }
+    const config = resolveSkillRegistries()
+    const outcome = await searchRegistries(config, q, {
+      now: Date.now(),
+      cache: hydrated,
+      keys: resolvePublisherKeys(),
+      fetch: fetchRegistrySource,
+    })
+    for (const [sourceId, entry] of hydrated.entries()) {
+      multiRegistryCache.set(sourceId, {
+        etag: entry.etag,
+        fetchedAt: entry.fetchedAt,
+        items: entry.items,
+      })
+    }
+    void persistRegistryEtagCache(hydrated)
+    return outcome
+  })()
+  multiInflight.set(q, task)
+  try {
+    const outcome = await task
+    return {
+      items: outcome.items.map(toRemoteSkillItem),
+      degraded: outcome.degraded,
+      fromCache: outcome.fromCache,
+    }
+  } finally {
+    multiInflight.delete(q)
+  }
+}
+
+function toRemoteSkillItem(item: SkillRegistryItem): RemoteSkillItem {
+  return {
+    id: item.id,
+    name: item.name,
+    repo: item.repo ?? '',
+    installs: fmtInstalls(item.installs),
+    description: item.description,
+    // M90 badge fields — the palette renders the verification state.
+    ...(item.verification !== 'unsigned' ? { verification: item.verification } : {}),
+    ...(item.publisher !== undefined ? { publisher: item.publisher } : {}),
+    ...(item.sourceId !== undefined ? { sourceId: item.sourceId } : {}),
+  } as RemoteSkillItem
 }
