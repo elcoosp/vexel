@@ -44,7 +44,7 @@ function serviceHostWithSpy() {
   const wrapped = new Proxy(host, {
     get(target, prop, receiver) {
       if (prop === 'dispatch') {
-        return async (ctx: { method: string; params: unknown }) => {
+        return async (ctx: Parameters<typeof target.dispatch>[0]) => {
           seen.push({ method: ctx.method, params: ctx.params })
           return await target.dispatch(ctx)
         }
