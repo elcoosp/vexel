@@ -13,6 +13,7 @@ docs-match-code test fails when this file drifts from the registry.
 | `skills.search` | method | `"SEARCH_REMOTE_SKILLS" · ≤ 2048 B · 12000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `skills.install` | method | `"INSTALL_REMOTE_SKILL" · ≤ 4096 B · 70000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `skills.remove` | method | `"REMOVE_LOCAL_SKILL" · ≤ 2048 B · 40000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `skills.save` | method | `"SAVE_LOCAL_SKILL" · ≤ 65536 B · 40000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `skills.review` | method | `"REVIEW_LOCAL_SKILL" · ≤ 2048 B · 40000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `skills.updateCheck` | method | `"CHECK_SKILL_UPDATE" · ≤ 2048 B · 70000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `skills.update` | method | `"UPDATE_LOCAL_SKILL" · ≤ 2048 B · 70000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
