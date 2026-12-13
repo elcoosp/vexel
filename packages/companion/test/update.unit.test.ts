@@ -24,7 +24,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createHash, createPrivateKey, generateKeyPairSync, sign as cryptoSign } from 'node:crypto'
 import { afterEach, describe, expect, it } from 'vitest'
-import { canonicalUpdateManifestBytes, type UpdateVerifyPort } from '@vexel/core'
+import {
+  canonicalUpdateManifestBytes,
+  type CompanionUpdateManifestV1,
+  type UpdateVerifyPort,
+} from '@vexel/core'
 import { createCompanionUpdater, ed25519UpdateVerifyPort } from '../src/update.ts'
 import type { CompanionUpdater } from '../src/update.ts'
 import { createServiceHost } from '../src/services/index.ts'
@@ -48,13 +52,11 @@ interface Fixture {
 
 function signManifest(
   privateKey: ReturnType<typeof createPrivateKey>,
-  manifest: Record<string, unknown>
+  manifest: CompanionUpdateManifestV1
 ): string {
   // The signature covers the CANONICAL bytes (core/update-plan.ts), not
   // the channel's serialization order — re-serialization never breaks it.
-  const bytes = canonicalUpdateManifestBytes(
-    manifest as unknown as Parameters<typeof canonicalUpdateManifestBytes>[0]
-  )
+  const bytes = canonicalUpdateManifestBytes(manifest)
   return cryptoSign(null, bytes, privateKey).toString('base64')
 }
 
@@ -65,7 +67,7 @@ function makeFixture(opts?: { channel?: 'stable' | 'beta' }): Fixture {
   const statePath = path.join(dir, 'update-state.json')
   const pair = generateKeyPairSync('ed25519')
   const payload = new TextEncoder().encode(NEW_BINARY)
-  const manifest = {
+  const manifest: import('../../core/src/update-plan.ts').CompanionUpdateManifestV1 = {
     v: 1,
     channel: opts?.channel ?? 'stable',
     version: { major: 1, minor: 3, patch: 0 },
@@ -160,7 +162,7 @@ describe('companion updater — apply', () => {
     const fx = makeFixture()
     const other = generateKeyPairSync('ed25519')
     const manifest = JSON.parse(fx.envelopeText()) as {
-      manifest: Record<string, unknown>
+      manifest: import('../../core/src/update-plan.ts').CompanionUpdateManifestV1
     }
     const badEnvelope = JSON.stringify({
       manifest: manifest.manifest,
