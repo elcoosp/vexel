@@ -8,6 +8,7 @@ import { getVexelStores } from './storage/namespaces'
 import { createLogger } from './logging/logger'
 import { createHealthMirror } from './logging/health'
 import { notify } from './features/notify'
+import { noteAutomationGesture } from './features/automation-guardrails'
 import { createFeatureHost, type FeatureContext } from './features/host'
 import { VEXEL_FEATURES } from './features/registry'
 import { createAdapterForPage } from './adapters/registry'
@@ -293,6 +294,12 @@ void (async () => {
     initViewport()
     startupLedger.endPhase('surfaces')
     startupLedger.beginPhase('boot')
+    // M96: the trusted-gesture capture feeds the automation guardrails —
+    // a capture-phase listener over the page document so synthetic
+    // events (isTrusted === false) never enter the ledger and page-world
+    // re-dispatches cannot forge a gesture.
+    document.addEventListener('pointerdown', (ev) => noteAutomationGesture(ev), { capture: true })
+    document.addEventListener('keydown', (ev) => noteAutomationGesture(ev), { capture: true })
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => host.boot(), { once: true })
     } else {
