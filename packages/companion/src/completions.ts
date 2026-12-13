@@ -17,6 +17,7 @@ export const CLI_COMMANDS = [
   'workspaces',
   'permissions',
   'skills',
+  'migrate-from-bridge',
   'version',
   'completions',
 ] as const
@@ -31,6 +32,10 @@ export const CLI_FLAGS = [
   '--kind',
   '--shell',
   '--binary',
+  '--apply',
+  '--config-dir',
+  '--bridge-state-dir',
+  '--skills-dir',
 ] as const
 
 export type CompletionShell = 'bash' | 'zsh' | 'fish'
