@@ -230,7 +230,7 @@ msgstr "{name}: loại tệp không xác định — đính kèm văn bản, mã
 msgid "{pct}% match"
 msgstr "{pct}% khớp"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} vấn đề được tìm thấy — mỗi vấn đề đều có cách khắc phục"
 
@@ -302,9 +302,12 @@ msgstr "Một giá trị có dạng thông tin xác thực sắp rời khỏi m�
 msgid "A{0} vs B{1}"
 msgstr "A{0} so với B{1}"
 
+#: src/features/prompt-rewrite-panel.ts:219
+#: src/features/review-changes-surface.ts:175
 msgid "Accept"
 msgstr "Chấp nhận"
 
+#: src/features/review-changes-surface.ts:175
 msgid "Accepted"
 msgstr "Đã chấp nhận"
 
@@ -363,11 +366,11 @@ msgstr "Mô hình AI"
 msgid "All"
 msgstr "Tất cả"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "All checks passed"
 msgstr "Tất cả kiểm tra đã qua"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "All features healthy"
 msgstr "Tất cả tính năng khỏe mạnh"
 
@@ -677,7 +680,7 @@ msgstr "Đã tạo tự động gán nhãn"
 msgid "available"
 msgstr "có sẵn"
 
-#: src/features/palette/view-rows.ts:229
+#: src/features/palette/view-rows.ts:232
 msgid "Available on skills.sh"
 msgstr "Có sẵn trên skills.sh"
 
@@ -727,11 +730,11 @@ msgstr "Cầu nối"
 msgid "Bridge journal purged"
 msgstr "Nhật ký cầu nối đã được xóa"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 msgid "Bridge not paired"
 msgstr "Cầu nối chưa được ghép cặp"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge not reachable"
 msgstr "Cầu nối không thể kết nối"
 
@@ -739,11 +742,11 @@ msgstr "Cầu nối không thể kết nối"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Cầu nối tùy chọn — ghép cặp sau từ cửa sổ bật lên"
 
-#: src/doctor/surface.ts:138
+#: src/doctor/surface.ts:141
 msgid "Bridge outdated"
 msgstr "Cầu nối đã lỗi thời"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -761,7 +764,7 @@ msgstr "Đang ghép cặp cầu nối"
 msgid "Bridge pairing expired — pair again"
 msgstr "Thời gian ghép cặp cầu nối đã hết — ghép lại"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge running"
 msgstr "Cầu nối đang chạy"
 
@@ -777,15 +780,15 @@ msgstr "Bridge không thể truy cập — khởi động lại và thử lại"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Phiên bản Bridge: {bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:222
+#: src/features/palette/view-rows.ts:225
 msgid "Browse"
 msgstr "Duyệt"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser supported"
 msgstr "Trình duyệt được hỗ trợ"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser unsupported"
 msgstr "Trình duyệt không được hỗ trợ"
 
@@ -980,7 +983,7 @@ msgstr "Đã sao chép cuộc hội thoại đã làm sạch vào clipboard ({kb
 #~ msgstr "Dọn dẹp mã bằng /refactor-clean"
 
 #: src/features/log-tail-surface.ts:163
-#: src/features/palette/view-rows.ts:235
+#: src/features/palette/view-rows.ts:238
 msgid "Clear"
 msgstr "Xóa"
 
@@ -1034,7 +1037,7 @@ msgstr "Đã xóa ✓"
 msgid "Click again to clear everything"
 msgstr "Nhấp lại để xóa mọi thứ"
 
-#: src/features/palette/view-rows.ts:82
+#: src/features/palette/view-rows.ts:85
 msgid "Click again to delete permanently"
 msgstr "Nhấp lại để xóa vĩnh viễn"
 
@@ -1158,6 +1161,10 @@ msgstr "Đóng bảng đọc"
 msgid "Close rewrite assist"
 msgstr "Đóng trợ viết lại"
 
+#: src/features/skill-editor.ts:158
+msgid "Close skill editor"
+msgstr "Đóng trình soạn thảo kỹ năng"
+
 #: src/features/snippet-panel.ts:194
 msgid "Close snippet panel"
 msgstr "Đóng bảng đoạn mã"
@@ -1270,14 +1277,23 @@ msgstr "Bảng màu lệnh"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Các lệnh chỉ để hiển thị — Vexel không bao giờ thực thi chúng."
 
+#: src/features/review-changes-surface.ts:139
 msgid "Commit message copied"
 msgstr "Đã sao chép thông điệp commit"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:157
 msgid "Companion not registered"
 msgstr "Companion chưa đăng ký"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:159
+msgid "Companion protocol current"
+msgstr "Giao thức companion hiện hành"
+
+#: src/doctor/surface.ts:159
+msgid "Companion protocol mismatch"
+msgstr "Lệch giao thức companion"
+
+#: src/doctor/surface.ts:157
 msgid "Companion registered"
 msgstr "Companion đã đăng ký"
 
@@ -1318,7 +1334,7 @@ msgstr "Xác nhận khôi phục"
 msgid "Confirm the sensitive-page warning first."
 msgstr "Xác nhận cảnh báo trang nhạy cảm trước."
 
-#: src/features/palette/view-rows.ts:89
+#: src/features/palette/view-rows.ts:92
 msgid "Confirm?"
 msgstr "Xác nhận?"
 
@@ -1337,7 +1353,7 @@ msgstr "Kết nối một Thư mục Dự án"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:226
+#: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:387
 msgid "Connected folder: {0}"
@@ -1408,8 +1424,9 @@ msgstr "Đã xuất hội thoại ({kb} KB)"
 msgid "Copied"
 msgstr "Đã sao chép"
 
-#: src/doctor/surface.ts:200
-#: src/doctor/surface.ts:243
+#: src/doctor/surface.ts:205
+#: src/doctor/surface.ts:248
+#: src/doctor/surface.ts:258
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Đã sao chép — chạy trong terminal và chạy lại các kiểm tra"
 
@@ -1487,6 +1504,7 @@ msgstr "Sao chép hội thoại Markdown sạch vào clipboard"
 msgid "Copy code"
 msgstr "Sao chép mã"
 
+#: src/features/review-changes-surface.ts:135
 msgid "Copy commit message"
 msgstr "Sao chép thông điệp commit"
 
@@ -1511,13 +1529,17 @@ msgstr "Sao chép tóm tắt dưới dạng Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:201
+#: src/doctor/surface.ts:206
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:244
+#: src/doctor/surface.ts:249
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+
+#: src/doctor/surface.ts:259
+msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
+msgstr "Sao chép thất bại — lệnh là: {COMPANION_UPDATE_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1611,6 +1633,11 @@ msgstr "Bị từ chối"
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "Giảm dần"
+
+#: src/features/skill-editor.ts:167
+#: src/features/skill-editor.ts:189
+msgid "Description"
+msgstr "Mô tả"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -1796,7 +1823,7 @@ msgstr "Trình quản lý mô hình nhúng đã được mở"
 msgid "Embedding models"
 msgstr "Mô hình nhúng"
 
-#: src/features/palette/view-rows.ts:358
+#: src/features/palette/view-rows.ts:361
 msgid "Empty folder or no matching files."
 msgstr "Thư mục trống hoặc không có tệp khớp."
 
@@ -2008,7 +2035,7 @@ msgstr "Favorites apply to a branch leaf."
 msgid "Features"
 msgstr "Features"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "Features degraded"
 msgstr "Features degraded"
 
@@ -2034,7 +2061,7 @@ msgstr "File exists — review the diff, then overwrite:"
 msgid "files"
 msgstr "tệp"
 
-#: src/features/palette/view-rows.ts:224
+#: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
@@ -2045,6 +2072,7 @@ msgstr "Files"
 msgid "Files ({0})"
 msgstr "Files ({0})"
 
+#: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "tệp đã thay đổi"
 
@@ -2102,7 +2130,7 @@ msgstr "Finished reading"
 msgid "First-run onboarding"
 msgstr "First-run onboarding"
 
-#: src/doctor/surface.ts:276
+#: src/doctor/surface.ts:294
 msgid "Fix"
 msgstr "Fix"
 
@@ -2133,11 +2161,11 @@ msgstr "Folder"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 
-#: src/doctor/surface.ts:229
+#: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Folder not connected — pick one from the popup or the palette"
 
-#: src/doctor/surface.ts:146
+#: src/doctor/surface.ts:149
 msgid "Folder permission lost"
 msgstr "Folder permission lost"
 
@@ -2224,6 +2252,7 @@ msgstr "Hover any code block to write"
 msgid "HTML"
 msgstr "HTML"
 
+#: src/features/review-changes-surface.ts:194
 msgid "Hunk reverted"
 msgstr "Đã hoàn tác hunk"
 
@@ -2323,7 +2352,7 @@ msgstr "Bao gồm trích dẫn"
 msgid "Include code blocks"
 msgstr "Bao gồm khối mã"
 
-#: src/features/palette/view-rows.ts:62
+#: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
 msgstr "Chèn thay đổi kho đã lưu + chưa lưu"
 
@@ -2335,6 +2364,11 @@ msgstr "Đầu vào"
 msgid "Insert"
 msgstr "Chèn"
 
+#. placeholder {0}: entry.token
+#: src/features/skill-editor.ts:215
+msgid "Insert {0}"
+msgstr "Chèn {0}"
+
 #: src/features/snippet-panel.ts:367
 msgid "Insert expanded"
 msgstr "Chèn đã mở rộng"
@@ -2343,7 +2377,7 @@ msgstr "Chèn đã mở rộng"
 msgid "Insert prompt skill"
 msgstr "Chèn kỹ năng gợi ý"
 
-#: src/features/palette/view-rows.ts:113
+#: src/features/palette/view-rows.ts:116
 msgid "Install"
 msgstr "Cài đặt"
 
@@ -2436,6 +2470,7 @@ msgstr "Giữ lại tệp hiện tại"
 msgid "Keyboard shortcuts"
 msgstr "Phím tắt"
 
+#: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Bàn phím: j/k di chuyển · a chấp nhận · r từ chối"
 
@@ -2493,6 +2528,11 @@ msgstr "Thư viện đã được xóa — mọi thứ đã được loại bỏ
 msgid "Library thread vectors"
 msgstr "Vector chuỗi hội thoại thư viện"
 
+#: src/features/skill-editor.ts:182
+#: src/features/skill-editor.ts:195
+msgid "License"
+msgstr "Giấy phép"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2525,6 +2565,10 @@ msgstr "Liên kết"
 msgid "Link copied."
 msgstr "Liên kết đã được sao chép."
 
+#: src/features/skill-editor.ts:241
+msgid "Lint feedback"
+msgstr "Phản hồi kiểm tra"
+
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "Đang nghe — hãy nói bây giờ"
@@ -2533,15 +2577,15 @@ msgstr "Đang nghe — hãy nói bây giờ"
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading files..."
 msgstr "Đang tải tệp..."
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "Đang tải kỹ năng..."
 
-#: src/features/palette/view-rows.ts:108
+#: src/features/palette/view-rows.ts:111
 msgid "Loading..."
 msgstr "Đang tải..."
 
@@ -2557,7 +2601,7 @@ msgstr "Nhúng cục bộ là tùy chọn — hãy bật chúng trong cài đặ
 msgid "Local engines only"
 msgstr "Chỉ dùng cục bộ"
 
-#: src/doctor/surface.ts:144
+#: src/doctor/surface.ts:147
 msgid "Local folder connected"
 msgstr "Thư mục cục bộ đã kết nối"
 
@@ -2594,7 +2638,7 @@ msgstr "Markdown"
 msgid "Markdown copied"
 msgstr "Markdown đã sao chép"
 
-#: src/features/palette/view-rows.ts:228
+#: src/features/palette/view-rows.ts:231
 msgid "Matches"
 msgstr "Khớp"
 
@@ -2664,6 +2708,10 @@ msgstr "Di chuyển lựa chọn lên"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "Trả lời đa tệp"
+
+#: src/features/skill-editor.ts:187
+msgid "Name"
+msgstr "Tên"
 
 #: src/options.ts:532
 msgid "Name the profile first"
@@ -2804,7 +2852,11 @@ msgstr "Không có bản sửa lỗi cho vấn đề này."
 msgid "No git repository found here"
 msgstr "Không tìm thấy kho git ở đây"
 
-#: src/doctor/surface.ts:144
+#: src/features/skill-editor.ts:280
+msgid "No issues — the skill passes the Skills v2 validator."
+msgstr "Không có vấn đề — kỹ năng vượt qua bộ xác thực Skills v2."
+
+#: src/doctor/surface.ts:147
 msgid "No local folder connected"
 msgstr "Không có thư mục cục bộ nào được kết nối"
 
@@ -2820,11 +2872,11 @@ msgstr "Không có ngữ cảnh khớp với đoạn này — nó sẽ bị bỏ
 msgid "No matching prompts."
 msgstr "Không có yêu cầu khớp."
 
-#: src/features/palette/view-rows.ts:371
+#: src/features/palette/view-rows.ts:374
 msgid "No matching references."
 msgstr "Không có tài liệu tham khảo khớp."
 
-#: src/features/palette/view-rows.ts:367
+#: src/features/palette/view-rows.ts:370
 msgid "No matching skills."
 msgstr "Không có kỹ năng khớp."
 
@@ -2867,6 +2919,10 @@ msgstr "Không tìm thấy văn bản có thể đọc."
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
 msgstr "Không có quyết định cấp quyền nào được ghi nhớ."
+
+#: src/features/skill-editor.ts:371
+msgid "No safe skills directory for this name."
+msgstr "Không có thư mục kỹ năng an toàn cho tên này."
 
 #: src/features/palette/search-effects.ts:45
 msgid "No search matches to attach"
@@ -3075,7 +3131,7 @@ msgstr "Mở thẻ Google AI Mode để chạy các hướng dẫn"
 msgid "Open Google AI Mode"
 msgstr "Mở Chế độ AI của Google"
 
-#: src/features/palette/view-rows.ts:344
+#: src/features/palette/view-rows.ts:347
 msgid "Open Local Folder"
 msgstr "Mở thư mục cục bộ"
 
@@ -3115,8 +3171,8 @@ msgstr "Mở bảng thư viện chuỗi"
 msgid "Open the thread library panel"
 msgstr "Mở popup Vexel để ghép nối cầu nối"
 
-#: src/doctor/surface.ts:215
-#: src/doctor/surface.ts:218
+#: src/doctor/surface.ts:220
+#: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Tối ưu hóa truy vấn SQL chậm, chỉ mục ghép và kế hoạch thực thi."
 
@@ -3143,6 +3199,10 @@ msgstr "Đầu ra đã đính kèm vào composer"
 msgid "over budget"
 msgstr "vượt ngân sách"
 
+#: src/features/skill-editor.ts:304
+msgid "Override and save skill"
+msgstr "Ghi đè và lưu kỹ năng"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "Quá kích thước"
@@ -3159,7 +3219,7 @@ msgstr "Ghi đè"
 msgid "Overwrite"
 msgstr "Đóng gói"
 
-#: src/features/palette/view-rows.ts:128
+#: src/features/palette/view-rows.ts:131
 msgid "Pack"
 msgstr "Đã đóng gói"
 
@@ -3187,7 +3247,7 @@ msgstr "Ghép nối"
 msgid "Pair"
 msgstr "Ghép nối cầu nối"
 
-#: src/features/palette/view-rows.ts:341
+#: src/features/palette/view-rows.ts:344
 msgid "Pair bridge"
 msgstr "Đã ghép nối ✓"
 
@@ -3195,7 +3255,7 @@ msgstr "Đã ghép nối ✓"
 msgid "Paired ✓"
 msgstr "Khóa ghép nối đã hết hạn"
 
-#: src/doctor/surface.ts:142
+#: src/doctor/surface.ts:145
 msgid "Pairing key expired"
 msgstr "Đã sao chép vào clipboard — trình soạn thảo không chấp nhận"
 
@@ -3361,11 +3421,11 @@ msgstr "Phát"
 msgid "Pipeline preset"
 msgstr "Preset quy trình"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform capabilities complete"
 msgstr "Năng lực nền tảng đầy đủ"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform limits detected"
 msgstr "Phát hiện giới hạn nền tảng"
 
@@ -3407,6 +3467,10 @@ msgstr "Nhấn phím..."
 #: src/features/branch-panel.ts:264
 msgid "Press Prune again to delete this branch."
 msgstr "Nhấn Prune lần nữa để nhánh này."
+
+#: src/features/skill-editor.ts:245
+msgid "Preview"
+msgstr "Xem trước"
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -3516,7 +3580,7 @@ msgstr "Cắt tỉa"
 msgid "Pruning applies to a branch leaf."
 msgstr "Cắt tỉa áp dụng cho một nhánh lá."
 
-#: src/features/palette/view-rows.ts:195
+#: src/features/palette/view-rows.ts:198
 msgid "Quarantined — select to review"
 msgstr "Cách ly — chọn để xem lại"
 
@@ -3660,7 +3724,7 @@ msgstr "Bộ nhớ cache tệp gần đây"
 msgid "Recent:"
 msgstr "Gần đây:"
 
-#: src/features/palette/view-rows.ts:220
+#: src/features/palette/view-rows.ts:223
 msgid "Recently Used"
 msgstr "Được sử dụng gần đây"
 
@@ -3684,7 +3748,7 @@ msgstr "Văn bản được nhận dạng đã đính kèm."
 msgid "Recognized text copied — no composer found."
 msgstr "Văn bản được nhận dạng đã được sao chép — không tìm thấy trình soạn thảo."
 
-#: src/features/palette/view-rows.ts:127
+#: src/features/palette/view-rows.ts:130
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Đóng gói đệc các tệp không bị gitignore vào ngữ cảnh"
 
@@ -3716,6 +3780,8 @@ msgstr "Tham chiếu \"{0}\" đã được thêm"
 msgid "Refresh"
 msgstr "Làm mới"
 
+#: src/features/prompt-rewrite-panel.ts:216
+#: src/features/review-changes-surface.ts:183
 msgid "Reject"
 msgstr "Từ chối"
 
@@ -3723,6 +3789,7 @@ msgstr "Từ chối"
 msgid "Reject & remove"
 msgstr "Từ chối & xóa"
 
+#: src/features/review-changes-surface.ts:183
 msgid "Rejected"
 msgstr "Đã từ chối"
 
@@ -3782,7 +3849,7 @@ msgstr "Xóa ghi đè cho {0}"
 msgid "Removed from favorites."
 msgstr "Đã loại khỏi mục ưa thích."
 
-#: src/features/palette/view-rows.ts:87
+#: src/features/palette/view-rows.ts:90
 msgid "Removing..."
 msgstr "Đang xóa..."
 
@@ -3790,6 +3857,10 @@ msgstr "Đang xóa..."
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "Đổi tên"
+
+#: src/features/skill-editor.ts:408
+msgid "Rendered skill inserted into the composer — nothing was sent."
+msgstr "Kỹ năng đã kết xuất được chèn vào bộ soạn — không có gì được gửi."
 
 #: src/options.ts:49
 msgid "Repair"
@@ -3896,13 +3967,15 @@ msgstr "đã khôi phục lượt (không có điểm nhấn)"
 msgid "Resume"
 msgstr "Tiếp tục"
 
-#: src/features/palette/view-rows.ts:340
+#: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "Thử lại"
 
+#: src/features/review-changes-surface.ts:197
 msgid "Revert failed"
 msgstr "Hoàn tác thất bại"
 
+#: src/features/review-changes-surface.ts:190
 msgid "Revert hunk"
 msgstr "Hoàn tác hunk"
 
@@ -3931,6 +4004,7 @@ msgstr "Xem xét"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Xem xét và áp dụng đoạn vá này từng phần"
 
+#: src/features/review-changes-surface.ts:105
 msgid "Review changes"
 msgstr "Xem xét thay đổi"
 
@@ -3951,6 +4025,7 @@ msgstr "Xem xét báo cáo, sau đó sao chép hoặc tải xuống — bạn t�
 msgid "review the scan rules before sending."
 msgstr "xem xét các quy tắc quét trước khi gửi."
 
+#: src/features/review-changes-surface.ts:250
 msgid "Review unavailable"
 msgstr "Không xem xét được"
 
@@ -4074,6 +4149,16 @@ msgstr "Chỉ chạy trên thiết bị này — không có gì bạn gửi đư
 msgid "same"
 msgstr "giống nhau"
 
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:229
+msgid "Sample value for {0}"
+msgstr "Giá trị mẫu cho {0}"
+
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:237
+msgid "Sample: {0}"
+msgstr "Mẫu: {0}"
+
 #: src/features/tutorial-panel.ts:374
 #~ msgid "Sandbox composer — practice the skill here"
 #~ msgstr "Bộ soạn sandbox — luyện kỹ năng tại đây"
@@ -4087,6 +4172,10 @@ msgstr "Trình soạn thảo hộp cát — thử kỹ năng dấu gạch chéo 
 #: src/features/code-save.ts:822
 msgid "Save"
 msgstr "Lưu"
+
+#: src/features/skill-editor.ts:306
+msgid "Save anyway (override)"
+msgstr "Vẫn lưu (ghi đè)"
 
 #: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
@@ -4105,6 +4194,11 @@ msgstr "Lưu mã vào tệp"
 #: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Lưu bị từ chối bởi chính sách không gian làm việc: {0}"
+
+#: src/features/skill-editor.ts:252
+#: src/features/skill-editor.ts:253
+msgid "Save skill"
+msgstr "Lưu kỹ năng"
 
 #: src/features/code-toolbar/toolbar.ts:22
 #: src/features/snippet-panel.ts:470
@@ -4228,7 +4322,7 @@ msgstr "Tìm kiếm chuỗi"
 msgid "Search threads…"
 msgstr "Tìm kiếm chuỗi…"
 
-#: src/features/palette/view-rows.ts:213
+#: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
 msgstr "Đang tìm kiếm skills.sh..."
 
@@ -4403,14 +4497,32 @@ msgstr "Kỹ năng \"{name}\" đã được cài đặt"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Kỹ năng \"{name}\" đã được cài đặt — hãy xem xét để kích hoạt"
 
+#: src/features/skill-editor.ts:198
+msgid "Skill body"
+msgstr "Nội dung kỹ năng"
+
+#: src/features/skill-editor.ts:150
+#: src/features/skill-editor.ts:154
+msgid "Skill editor"
+msgstr "Trình soạn thảo kỹ năng"
+
 #: src/features/prompt-history-panel.ts:569
 msgid "Skill exists — confirm the overwrite in the save drawer."
 msgstr "Kỹ năng đã tồn tại — xác nhận ghi đè trong ngăn lưu."
+
+#: src/features/skill-editor.ts:164
+msgid "Skill name"
+msgstr "Tên kỹ năng"
 
 #: src/features/prompt-history-panel.ts:577
 #: src/features/prompt-history-panel.ts:578
 msgid "Skill saved"
 msgstr "Kỹ năng đã được lưu"
+
+#. placeholder {0}: plan.relPath
+#: src/features/skill-editor.ts:381
+msgid "Skill saved to {0}"
+msgstr "Đã lưu kỹ năng vào {0}"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4499,7 +4611,7 @@ msgstr "đoạn trích"
 msgid "Snippets"
 msgstr "Snippet"
 
-#: src/features/palette/view-rows.ts:335
+#: src/features/palette/view-rows.ts:338
 msgid "Something went wrong"
 msgstr "Đã xảy ra lỗi"
 
@@ -4542,12 +4654,15 @@ msgstr "Tốc độ nói"
 msgid "Speech synthesis is not available in this context."
 msgstr "Tổng hợp giọng nói không khả dụng trong ngữ cảnh này."
 
+#: src/features/review-changes-surface.ts:124
 msgid "Stage selected"
 msgstr "Stage phần chọn"
 
+#: src/features/review-changes-surface.ts:128
 msgid "Staged to index"
 msgstr "Đã stage vào chỉ mục"
 
+#: src/features/review-changes-surface.ts:131
 msgid "Staging failed"
 msgstr "Stage thất bại"
 
@@ -4594,7 +4709,7 @@ msgstr "Bước 3 trên 3 · Dòng chảy & Tốc độ"
 msgid "Stop"
 msgstr "Dừng"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage quota tight"
 msgstr "Hạn mức lưu trữ gần đầy"
 
@@ -4602,7 +4717,7 @@ msgstr "Hạn mức lưu trữ gần đầy"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Lưu trữ không khả dụng — không có gì được xóa"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage usage healthy"
 msgstr "Sử dụng lưu trữ tốt"
 
@@ -4648,11 +4763,11 @@ msgstr "Đang tóm tắt trên thiết bị..."
 msgid "Suspicious path"
 msgstr "Đường đáng ngờ"
 
-#: src/features/palette/view-rows.ts:274
+#: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "Chuyển thư mục"
 
-#: src/features/palette/view-rows.ts:226
+#: src/features/palette/view-rows.ts:229
 msgid "Symbols"
 msgstr "Ký hiệu"
 
@@ -4684,6 +4799,14 @@ msgstr "tên thẻ"
 msgid "Tag…"
 msgstr "Thẻ..."
 
+#: src/features/skill-editor.ts:191
+msgid "Tags"
+msgstr "Thẻ"
+
+#: src/features/skill-editor.ts:172
+msgid "Tags (comma-separated)"
+msgstr "Thẻ (phân tách bằng dấu phẩy)"
+
 #: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "Đã đính kèm cuối nhật ký vào trình soạn"
@@ -4695,6 +4818,14 @@ msgstr "Lỗi kiểm thử"
 #: src/features/test-summary-surface.ts:188
 msgid "Test failures attached to composer"
 msgstr "Đã đính kèm lỗi kiểm thử vào composer"
+
+#: src/features/skill-editor.ts:258
+msgid "Test run"
+msgstr "Chạy thử"
+
+#: src/features/skill-editor.ts:256
+msgid "Test run (insert without sending)"
+msgstr "Chạy thử (chèn mà không gửi)"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4811,6 +4942,10 @@ msgstr "Gói repro quá lớn để xuất."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "oàn tác thất bại — bản vá đã áp dụng vẫn được ghi nhận."
+
+#: src/features/skill-editor.ts:374
+msgid "The skill has validation errors — save with override or fix them."
+msgstr "Kỹ năng có lỗi xác thực — lưu với ghi đè hoặc sửa chúng."
 
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
@@ -4937,6 +5072,10 @@ msgstr "Bật/tắt chọn nhiều trên các hàng đã chọn"
 msgid "Token calibration (%)"
 msgstr "Điều chỉnh token (%)"
 
+#: src/features/skill-editor.ts:247
+msgid "Token estimate"
+msgstr "Ước lượng token"
+
 #: src/features/command-attach-surface.ts:84
 #: src/features/log-tail-surface.ts:210
 msgid "tokens"
@@ -4961,6 +5100,14 @@ msgstr "Ký tự kích hoạt"
 #: src/options.ts:67
 msgid "Trigger mode"
 msgstr "Chế độ kích hoạt"
+
+#: src/features/skill-editor.ts:193
+msgid "Triggers"
+msgstr "Kích hoạt"
+
+#: src/features/skill-editor.ts:177
+msgid "Triggers (comma-separated)"
+msgstr "Kích hoạt (phân tách bằng dấu phẩy)"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5072,7 +5219,7 @@ msgstr "Bỏ yêu thích"
 msgid "Unfavorited"
 msgstr "Đã bỏ yêu thích"
 
-#: src/features/palette/view-rows.ts:83
+#: src/features/palette/view-rows.ts:86
 msgid "Uninstall skill"
 msgstr "Gỡ cài đặt kỹ năng"
 
@@ -5116,7 +5263,11 @@ msgstr "ã áp dụng cập nhật: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Cập nhật diff (đã ghim → mới nhất)"
 
-#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:265
+msgid "Update Vexel from the browser's extension store, then reload"
+msgstr "Cập nhật Vexel từ cửa hàng tiện ích của trình duyệt, rồi tải lại"
+
+#: src/doctor/surface.ts:268
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Cập nhật trình duyệt lên phiên bản mới nhất và chạy lại các kiểm tra"
 
@@ -5129,6 +5280,10 @@ msgstr "đã sử dụng {0} lần"
 #: src/features/snippet-panel.ts:361
 msgid "Value for {0}"
 msgstr "Giá trị cho {0}"
+
+#: src/features/skill-editor.ts:202
+msgid "Variables palette"
+msgstr "Bảng biến"
 
 #: src/features/snippet-panel.ts:355
 msgid "Variables:"
@@ -5154,6 +5309,10 @@ msgstr "Vector đã cập nhật"
 #: src/features/embeddings-manager-panel.ts:313
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vector đã cập nhật ({0} chủ đề)."
+
+#: src/features/palette/view-rows.ts:60
+msgid "Verified publisher"
+msgstr "Nhà phát hành đã xác thực"
 
 #: src/features/ai-manager-panel.ts:316
 msgid "Verify"
