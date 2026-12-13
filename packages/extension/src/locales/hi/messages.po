@@ -20,13 +20,17 @@ msgstr "(केवल उत्तर)"
 msgid "(detached — text from the index)"
 msgstr "(अलग किया गया — इंडेक्स से पाठ)"
 
+#: src/features/mcp-run-surface.ts:179
+msgid "(optional)"
+msgstr "(वैकल्पिक)"
+
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:327
+#: src/features/palette/view.ts:341
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# आइटम} other {# आइटम}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:326
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# संदर्भ — {skillTitle}} other {# संदर्भ — {skillTitle}}}"
 
@@ -42,7 +46,7 @@ msgstr "{0} अटैचमेंट"
 
 #. placeholder {0}: ledger.totals.count
 #. placeholder {1}: ledger.totals.tokens
-#: src/features/attachment-panel.ts:357
+#: src/features/attachment-panel.ts:358
 msgid "{0} attachments, {1} tokens"
 msgstr "{0} अटैचमेंट, {1} टोकन"
 
@@ -121,20 +125,20 @@ msgstr "{1} फ़ाइल(ों) में से {0} रखी गईं (~{
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:276
+#: src/features/attachment-panel.ts:277
 msgid "{0} of {1} tokens — near budget"
 msgstr "{0} / {1} टोकन — बजट के पास"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:274
+#: src/features/attachment-panel.ts:275
 msgid "{0} of {1} tokens — over budget"
 msgstr "{0} / {1} टोकन — बजट से अधिक"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #. placeholder {2}: formatBytes(ledger.totals.bytes)
-#: src/features/attachment-panel.ts:277
+#: src/features/attachment-panel.ts:278
 msgid "{0} of {1} tokens · {2}"
 msgstr "{0} / {1} टोकन · {2}"
 
@@ -145,7 +149,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} / {1} टर्न चयनित"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:299
+#: src/features/palette/view.ts:313
 msgid "{0} possible secrets"
 msgstr "{0} संभावित सीक्रेट"
 
@@ -206,11 +210,11 @@ msgstr "{first} और {extra} अधिक: प्रति-फ़ाइल आ
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} और {extra} अधिक: अज्ञात फ़ाइल प्रकार"
 
-#: src/features/palette/view.ts:324
+#: src/features/palette/view.ts:338
 msgid "{localCount} local"
 msgstr "{localCount} स्थानीय"
 
-#: src/features/palette/view.ts:323
+#: src/features/palette/view.ts:337
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} स्थानीय • {remoteCount} skills.sh पर"
 
@@ -272,7 +276,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} / {1} टोकन ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:301
+#: src/features/palette/view.ts:315
 msgid "~{0} tok · {scan}"
 msgstr "~{0} टोक · {scan}"
 
@@ -281,7 +285,7 @@ msgid "~{tokens} tokens"
 msgstr "~{tokens} टोकन"
 
 #. placeholder {0}: item.findingsCount
-#: src/features/attachment-panel.ts:321
+#: src/features/attachment-panel.ts:322
 msgid "⚠ secrets: {0}"
 msgstr "⚠ सीक्रेट: {0}"
 
@@ -336,7 +340,7 @@ msgstr "गतिविधि लॉग"
 msgid "Add"
 msgstr "जोड़ें"
 
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:816
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "पहले फ़ाइल एक्सटेंशन जोड़ें (जैसे .{suggestedExt})"
 
@@ -436,7 +440,7 @@ msgstr "उत्तर"
 msgid "Answer {0}"
 msgstr "उत्तर {0}"
 
-#: src/features/workflow-runner-panel.ts:318
+#: src/features/workflow-runner-panel.ts:316
 msgid "Answer captured — continue to the next step?"
 msgstr "उत्तर कैप्चर हो गया — अगले चरण पर जाएँ?"
 
@@ -481,9 +485,9 @@ msgstr "इस उत्तर की हर फ़ाइल को एक प�
 msgid "Apply import"
 msgstr "इंपोर्ट लागू करें"
 
-#: src/features/code-save.ts:714
-#: src/features/code-save.ts:770
-#: src/features/code-save.ts:780
+#: src/features/code-save.ts:732
+#: src/features/code-save.ts:788
+#: src/features/code-save.ts:798
 msgid "Apply merged"
 msgstr "विलीन लागू करें"
 
@@ -495,7 +499,7 @@ msgstr "मोड टेक्स्ट लागू करें"
 msgid "Apply only"
 msgstr "केवल लागू करें"
 
-#: src/features/code-save.ts:480
+#: src/features/code-save.ts:484
 msgid "Apply patch"
 msgstr "पैच लागू करें"
 
@@ -549,6 +553,10 @@ msgstr "संलग्न करें"
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "फिर भी अटैच करें"
+
+#: src/features/mcp-run-surface.ts:444
+msgid "Attach as file"
+msgstr "फ़ाइल के रूप में जोड़ें"
 
 #: src/devtools/panel.ts:573
 #: src/features/clipper-panel.ts:296
@@ -628,7 +636,7 @@ msgstr "संलग्न संदर्भ"
 msgid "Attached file: {fileName}"
 msgstr "अटैच की गई फ़ाइल: {fileName}"
 
-#: src/features/attachment-panel.ts:388
+#: src/features/attachment-panel.ts:404
 msgid "Attachment could not be removed"
 msgstr "अटैचमेंट हटाया नहीं जा सका"
 
@@ -636,7 +644,7 @@ msgstr "अटैचमेंट हटाया नहीं जा सका"
 msgid "Attachment manager panel"
 msgstr "अटैचमेंट मैनेजर पैनल"
 
-#: src/features/attachment-panel.ts:420
+#: src/features/attachment-panel.ts:436
 #: src/features/paste-chip.ts:259
 msgid "Attachment name"
 msgstr "अटैचमेंट नाम"
@@ -649,21 +657,29 @@ msgstr "अटैचमेंट पुष्टि नहीं — टेक�
 msgid "Attachment not removed — the host owns this chip"
 msgstr "अटैचमेंट नहीं हटा — यह चिप होस्ट का है"
 
-#: src/features/attachment-panel.ts:375
+#: src/features/attachment-panel.ts:393
+msgid "Attachment remove blocked by automation guardrails"
+msgstr "अनुलग्नक हटाना स्वचालन गार्डरेल्स द्वारा अवरुद्ध किया गया"
+
+#: src/features/attachment-panel.ts:376
 #: src/features/file-upload.ts:616
 msgid "Attachment removed"
 msgstr "अटैचमेंट हटा दिया"
 
-#: src/features/attachment-panel.ts:438
+#: src/features/attachment-panel.ts:454
 msgid "Attachment renamed to {next}"
 msgstr "अटैचमेंट का नाम बदलकर {next} किया"
 
-#: src/features/attachment-panel.ts:211
-#: src/features/attachment-panel.ts:216
-#: src/features/attachment-panel.ts:587
+#: src/features/attachment-panel.ts:212
+#: src/features/attachment-panel.ts:217
+#: src/features/attachment-panel.ts:603
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "अटैचमेंट"
+
+#: src/features/mcp-run-surface.ts:497
+msgid "Attempt"
+msgstr "प्रयास"
 
 #: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
@@ -719,7 +735,7 @@ msgstr "skills.sh पर उपलब्ध"
 msgid "Back"
 msgstr "वापस"
 
-#: src/features/palette/view.ts:129
+#: src/features/palette/view.ts:143
 msgid "Back to skills"
 msgstr "Skills पर वापस"
 
@@ -886,7 +902,7 @@ msgstr "कैश किया गया अंतिम आदान-प्र�
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "कैश किया गया अंतिम आदान-प्रदान ({0} टर्न) • पढ़ा जा रहा है"
 
-#: src/features/code-save.ts:288
+#: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
@@ -907,11 +923,11 @@ msgstr "क्षमता निर्णय आपके संगठन क�
 msgid "Capability grants"
 msgstr "क्षमता अनुदान"
 
-#: src/features/workflow-runner-panel.ts:351
+#: src/features/workflow-runner-panel.ts:349
 msgid "Capture & continue"
 msgstr "कैप्चर करें और जारी रखें"
 
-#: src/features/workflow-runner-panel.ts:352
+#: src/features/workflow-runner-panel.ts:350
 msgid "Capture and continue"
 msgstr "कैप्चर करें और जारी रखें"
 
@@ -1001,7 +1017,7 @@ msgstr "चेकपॉइंट"
 msgid "Checkpoints pruned"
 msgstr "चेकपॉइंट साफ़ किए गए"
 
-#: src/features/attachment-panel.ts:330
+#: src/features/attachment-panel.ts:331
 msgid "chip"
 msgstr "चिप"
 
@@ -1054,7 +1070,7 @@ msgstr "सब कुछ साफ़ करें"
 msgid "Clear log"
 msgstr "लॉग साफ़ करें"
 
-#: src/features/palette/view.ts:148
+#: src/features/palette/view.ts:162
 msgid "Clear search"
 msgstr "खोज साफ़ करें"
 
@@ -1156,7 +1172,7 @@ msgstr "बंद करें"
 msgid "Close AI model manager"
 msgstr "AI मॉडल मैनेजर बंद करें"
 
-#: src/features/attachment-panel.ts:220
+#: src/features/attachment-panel.ts:221
 msgid "Close attachments panel"
 msgstr "अटैचमेंट पैनल बंद करें"
 
@@ -1441,7 +1457,7 @@ msgid "Context window nearly full"
 msgstr "संदर्भ विंडो लगभग पूर्ण"
 
 #: src/features/onboarding.ts:461
-#: src/features/workflow-runner-panel.ts:322
+#: src/features/workflow-runner-panel.ts:320
 msgid "Continue"
 msgstr "जारी रखें"
 
@@ -1504,7 +1520,7 @@ msgstr "अप्रमाणित सिंटैक्स के साथ �
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:89
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:473
 #: src/popup.ts:252
@@ -1540,7 +1556,7 @@ msgstr "Markdown के रूप में कॉपी करें"
 msgid "Copy BibTeX"
 msgstr "BibTeX कॉपी करें"
 
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:89
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "साफ़ Markdown थ्रेड क्लिपबोर्ड पर कॉपी करें"
 
@@ -1639,7 +1655,7 @@ msgstr "CSV कॉपी हुआ"
 msgid "Current tab"
 msgstr "वर्तमान टैब"
 
-#: src/features/workflow-runner-panel.ts:216
+#: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "कस्टम वर्कफ़्लो (JSON)"
 
@@ -1892,8 +1908,8 @@ msgstr "इस साइट पर सक्रिय करें"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "सक्रिय — वहाँ Vexel चालू करने के लिए साइट एक बार फिर लोड करें."
 
-#: src/features/workflow-runner-panel.ts:257
-#: src/features/workflow-runner-panel.ts:258
+#: src/features/workflow-runner-panel.ts:255
+#: src/features/workflow-runner-panel.ts:256
 msgid "End workflow"
 msgstr "वर्कफ़्लो समाप्त करें"
 
@@ -2027,7 +2043,7 @@ msgstr "SVG निर्यात करें"
 msgid "Export thread"
 msgstr "थ्रेड निर्यात करें"
 
-#: src/features/palette/view.ts:87
+#: src/features/palette/view.ts:90
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "निर्यात करें…"
@@ -2066,8 +2082,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "विफल अनुरोध"
 
-#: src/features/code-save.ts:651
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:669
+#: src/features/code-save.ts:858
 msgid "Failed to write file"
 msgstr "फ़ाइल लिखना विफल"
 
@@ -2113,12 +2129,12 @@ msgstr "{name} ({repo}) लाया जा रहा है..."
 msgid "Fetching…"
 msgstr "लाया जा रहा है…"
 
-#: src/features/attachment-panel.ts:330
+#: src/features/attachment-panel.ts:331
 #: src/features/paste-chip.ts:182
 msgid "file"
 msgstr "फ़ाइल"
 
-#: src/features/code-save.ts:586
+#: src/features/code-save.ts:604
 msgid "File exists — review the diff, then overwrite:"
 msgstr "फ़ाइल मौजूद है — डिफ़ देखें, फिर अध्यारोपित करें:"
 
@@ -2128,7 +2144,7 @@ msgid "files"
 msgstr "फ़ाइलें"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:82
+#: src/features/palette/view.ts:85
 #: src/popup.ts:258
 msgid "Files"
 msgstr "फ़ाइलें"
@@ -2141,6 +2157,10 @@ msgstr "फ़ाइलें ({0})"
 #: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "बदली गई फ़ाइलें"
+
+#: src/features/mcp-run-surface.ts:290
+msgid "Fill"
+msgstr "भरें"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2158,7 +2178,7 @@ msgstr "साइट से फ़िल्टर करें"
 msgid "Filter failures"
 msgstr "विफलताएँ फ़िल्टर करें"
 
-#: src/features/palette/view.ts:209
+#: src/features/palette/view.ts:223
 msgid "Filter references..."
 msgstr "संदर्भ फ़िल्टर करें..."
 
@@ -2167,11 +2187,11 @@ msgstr "संदर्भ फ़िल्टर करें..."
 msgid "Filter rows"
 msgstr "पंक्तियाँ फ़िल्टर करें"
 
-#: src/features/palette/view.ts:212
+#: src/features/palette/view.ts:226
 msgid "Filter skills..."
 msgstr "Skills फ़िल्टर करें..."
 
-#: src/features/palette/view.ts:211
+#: src/features/palette/view.ts:225
 msgid "Filter this folder or search files..."
 msgstr "इस फ़ोल्डर को फ़िल्टर करें या फ़ाइलें खोजें..."
 
@@ -2220,7 +2240,7 @@ msgstr "समाधान निर्देश"
 msgid "Fix undone"
 msgstr "सुधार पूर्ववत"
 
-#: src/features/code-save.ts:369
+#: src/features/code-save.ts:373
 msgid "Folder"
 msgstr "फ़ोल्डर"
 
@@ -2239,7 +2259,7 @@ msgstr "फ़ोल्डर जुड़ा नहीं — पॉपअप �
 msgid "Folder permission lost"
 msgstr "फ़ोल्डर अनुमति खो गई"
 
-#: src/features/code-save.ts:274
+#: src/features/code-save.ts:278
 msgid "folder/filename.ext"
 msgstr "फ़ोल्डर/फ़ाइल.ext"
 
@@ -2273,6 +2293,10 @@ msgstr "नए प्रॉम्प्ट में fork हुआ."
 msgid "Format"
 msgstr "फ़ॉर्मेट"
 
+#: src/features/mcp-run-surface.ts:285
+msgid "Frequent:"
+msgstr "बारंबार:"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "सामान्य"
@@ -2288,6 +2312,10 @@ msgstr "बनाया गया सारांश — {engineLabel}, उत�
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "मूल फ़ोल्डर पर जाएँ"
+
+#: src/features/mcp-run-surface.ts:617
+msgid "Grant denied — review the capability policy and try again"
+msgstr "अनुमति अस्वीकृत — क्षमता नीति की समीक्षा करें और फिर से प्रयास करें"
 
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
@@ -2448,6 +2476,10 @@ msgstr "{0} डालें"
 msgid "Insert expanded"
 msgstr "विस्तारित डालें"
 
+#: src/features/mcp-run-surface.ts:440
+msgid "Insert inline"
+msgstr "इनलाइन डालें"
+
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "प्रॉम्प्ट skill डालें"
@@ -2486,13 +2518,21 @@ msgstr "निर्देश दस्तावेज़"
 msgid "Interactive tutorials"
 msgstr "इंटरैक्टिव ट्यूटोरियल"
 
-#: src/features/palette/view.ts:102
+#: src/features/palette/view.ts:116
 msgid "Interactive welcome tour & local folder setup"
 msgstr "इंटरैक्टिव स्वागत टूर और स्थानीय फ़ोल्डर सेटअप"
 
 #: src/options.ts:586
 msgid "Invalid JSON — nothing applied"
 msgstr "अवैध JSON — कुछ भी लागू नहीं"
+
+#: src/features/palette/view.ts:106
+msgid "Invoke an MCP tool (M98 user-invoked runner)"
+msgstr "MCP टूल चलाएँ (M98 उपयोगकर्ता-प्रारंभित रनर)"
+
+#: src/features/mcp-run-surface.ts:154
+msgid "Invoke MCP tool"
+msgstr "MCP टूल चलाएँ"
 
 #: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
@@ -2548,7 +2588,7 @@ msgstr "रखें"
 msgid "Keep changes"
 msgstr "परिवर्तन रखें"
 
-#: src/features/code-save.ts:620
+#: src/features/code-save.ts:638
 msgid "Keep current file"
 msgstr "वर्तमान फ़ाइल रखें"
 
@@ -2668,9 +2708,17 @@ msgstr "Loading commands…"
 msgid "Loading files..."
 msgstr "फ़ाइलें लोड हो रही हैं..."
 
+#: src/features/mcp-run-surface.ts:693
+msgid "Loading MCP servers…"
+msgstr "MCP सर्वर लोड हो रहे हैं…"
+
 #: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "Skills लोड हो रही हैं..."
+
+#: src/features/mcp-run-surface.ts:641
+msgid "Loading tools…"
+msgstr "टूल लोड हो रहे हैं…"
 
 #: src/features/palette/view-rows.ts:111
 msgid "Loading..."
@@ -2733,23 +2781,44 @@ msgstr "मैच"
 msgid "Math tools"
 msgstr "गणित उपकरण"
 
-#: src/features/code-save.ts:698
+#: src/features/palette/view.ts:106
+msgid "MCP"
+msgstr "MCP"
+
+#: src/features/mcp-run-surface.ts:472
+#: src/features/palette.ts:155
+msgid "MCP result inserted"
+msgstr "MCP परिणाम डाला गया"
+
+#: src/features/mcp-run-surface.ts:132
+msgid "MCP server"
+msgstr "MCP सर्वर"
+
+#: src/features/mcp-run-surface.ts:110
+msgid "MCP tools (user-invoked)"
+msgstr "MCP टूल (उपयोगकर्ता-प्रारंभित)"
+
+#: src/features/mcp-run-surface.ts:245
+msgid "MCP tools need the companion native host ("
+msgstr "MCP टूल को साथी नेटिव होस्ट की आवश्यकता है ("
+
+#: src/features/code-save.ts:716
 msgid "Merge"
 msgstr "मिलाएँ"
 
-#: src/features/code-save.ts:782
+#: src/features/code-save.ts:800
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "मिलान विफल — फ़ाइल डिस्क पर बदल गई; फिर खोलें और समीक्षा करें"
 
-#: src/features/code-save.ts:715
+#: src/features/code-save.ts:733
 msgid "Merge preview ready"
 msgstr "मिलान प्रीव्यू तैयार"
 
-#: src/features/code-save.ts:739
+#: src/features/code-save.ts:757
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath} में मिलाया ({mergedBytes} B)"
 
-#: src/features/code-save.ts:709
+#: src/features/code-save.ts:727
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "मिला संस्करण (आपके डिस्क संपादन + यह ब्लॉक):"
 
@@ -2775,12 +2844,12 @@ msgid "Models and engines"
 msgstr "मॉडल और इंजन"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:347
+#: src/features/attachment-panel.ts:348
 msgid "Move {0} down"
 msgstr "{0} नीचे ले जाएँ"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:345
+#: src/features/attachment-panel.ts:346
 msgid "Move {0} up"
 msgstr "{0} ऊपर ले जाएँ"
 
@@ -2816,11 +2885,11 @@ msgstr "नाम"
 msgid "Name the profile first"
 msgstr "पहले प्रोफ़ाइल का नाम दें"
 
-#: src/features/palette/view.ts:178
+#: src/features/palette/view.ts:192
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "नेविगेट: तीर | डालें: Enter | जनक: बाएँ"
 
-#: src/features/palette/view.ts:177
+#: src/features/palette/view.ts:191
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "नेविगेट: तीर | चुनें: Space | अटैच: Enter | Pack: Shift+Enter"
 
@@ -2840,11 +2909,11 @@ msgstr "इस फ़ाइल के लिए कभी नहीं"
 msgid "New"
 msgstr "नया"
 
-#: src/features/code-save.ts:449
+#: src/features/code-save.ts:453
 msgid "new folder"
 msgstr "नया फ़ोल्डर"
 
-#: src/features/code-save.ts:451
+#: src/features/code-save.ts:455
 msgid "New folder on save"
 msgstr "सहेजते समय नया फ़ोल्डर"
 
@@ -2914,7 +2983,7 @@ msgstr "कोई कंपोज़र नहीं मिला — कुछ 
 msgid "No composer found — the mode text is on the clipboard."
 msgstr "कंपोज़र नहीं मिला — मोड टेक्स्ट क्लिपबोर्ड पर कॉपी किया गया।"
 
-#: src/features/workflow-runner-panel.ts:116
+#: src/features/workflow-runner-panel.ts:114
 msgid "No composer found — the workflow prompt is on the clipboard."
 msgstr "कंपोज़र नहीं मिला — वर्कफ़्लो प्रॉम्प्ट क्लिपबोर्ड पर कॉपी किया गया।"
 
@@ -2992,6 +3061,10 @@ msgstr "कोई मेल खाती skill नहीं."
 msgid "No matching threads."
 msgstr "कोई मेल खाते थ्रेड नहीं."
 
+#: src/features/mcp-run-surface.ts:711
+msgid "No MCP servers configured — add entries to the companion mcp.json"
+msgstr "कोई MCP सर्वर कॉन्फ़िगर नहीं है — साथी के mcp.json में प्रविष्टियाँ जोड़ें"
+
 #: src/features/voice-dictation-panel.ts:202
 msgid "No microphone was found."
 msgstr "कोई माइक्रोफ़ोन नहीं मिला."
@@ -3035,7 +3108,7 @@ msgstr "इस नाम के लिए कोई सुरक्षित क
 msgid "No search matches to attach"
 msgstr "जोड़ने के लिए कोई खोज मैच नहीं"
 
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:314
 msgid "No secrets detected"
 msgstr "कोई सीक्रेट नहीं मिला"
 
@@ -3063,9 +3136,13 @@ msgstr "कोई संरचना गढ़ी नहीं जाती."
 msgid "No thread"
 msgstr "कोई थ्रेड नहीं"
 
-#: src/features/workflow-runner-panel.ts:372
+#: src/features/workflow-runner-panel.ts:370
 msgid "No thread found to attach the workflow to."
 msgstr "वर्कफ़्लो जोड़ने के लिए कोई थ्रेड नहीं मिला।"
+
+#: src/features/mcp-run-surface.ts:672
+msgid "No tools cataloged for this server"
+msgstr "इस सर्वर के लिए कोई टूल सूचीबद्ध नहीं है"
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -3093,7 +3170,7 @@ msgstr "अभी नहीं"
 msgid "Not verified yet"
 msgstr "अभी सत्यापित नहीं"
 
-#: src/features/attachment-panel.ts:303
+#: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "अभी कुछ भी जुड़ा नहीं."
 
@@ -3326,10 +3403,10 @@ msgstr "अधिरोप सहेजा गया"
 msgid "Oversized"
 msgstr "अत्यधिक आकार"
 
-#: src/features/code-save.ts:369
-#: src/features/code-save.ts:615
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:650
+#: src/features/code-save.ts:373
+#: src/features/code-save.ts:633
+#: src/features/code-save.ts:656
+#: src/features/code-save.ts:668
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "अध्यारोपित करें"
@@ -3382,7 +3459,7 @@ msgstr "पेयरिंग कुंजी समाप्त"
 msgid "Paste a patch first"
 msgstr "पहले पैच पेस्ट करें"
 
-#: src/features/workflow-runner-panel.ts:217
+#: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "vexel.workflow/v1 JSON दस्तावेज़ पेस्ट करें"
 
@@ -3429,7 +3506,7 @@ msgstr "ैच फ़ीड URL"
 msgid "Patch hunks"
 msgstr "पैच हंक"
 
-#: src/features/code-save.ts:488
+#: src/features/code-save.ts:492
 msgid "Patch hunks ready for review"
 msgstr "पैच हंक समीक्षा के लिए तैयार"
 
@@ -3744,8 +3821,8 @@ msgstr "Re-embed अस्वीकृत"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "{0} / {1} का re-embed ({2}%)"
 
-#: src/features/workflow-runner-panel.ts:337
-#: src/features/workflow-runner-panel.ts:338
+#: src/features/workflow-runner-panel.ts:335
+#: src/features/workflow-runner-panel.ts:336
 msgid "Re-insert prompt"
 msgstr "प्रॉम्प्ट फिर से डालें"
 
@@ -3849,7 +3926,7 @@ msgstr "विभाजित ब्लॉकों से पुनःसंय
 msgid "Recent files cache"
 msgstr "हाल की फ़ाइलें कैश"
 
-#: src/features/code-save.ts:535
+#: src/features/code-save.ts:553
 msgid "Recent:"
 msgstr "हाल की:"
 
@@ -3936,14 +4013,14 @@ msgstr "रोकने के लिए छोड़ें"
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "पेज शॉर्टकट विकल्प पेज में रीमैप करें; ब्राउज़र-स्तर का शॉर्टकट एक्सटेंशन पेज पर प्रबंधित होता है."
 
-#: src/features/attachment-panel.ts:348
+#: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/options.ts:436
 msgid "Remove"
 msgstr "हटाएँ"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:349
+#: src/features/attachment-panel.ts:350
 msgid "Remove {0}"
 msgstr "{0} हटाएँ"
 
@@ -3982,7 +4059,7 @@ msgstr "पसंदीदा से हटाया."
 msgid "Removing..."
 msgstr "हटाया जा रहा है..."
 
-#: src/features/attachment-panel.ts:343
+#: src/features/attachment-panel.ts:344
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "नाम बदलें"
@@ -4096,6 +4173,7 @@ msgstr "पुनर्स्थापित टर्न (कोई हाइ�
 msgid "Resume"
 msgstr "पुनः आरंभ"
 
+#: src/features/mcp-run-surface.ts:504
 #: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "फिर कोशिश करें"
@@ -4116,8 +4194,8 @@ msgstr "विफलता पर पुनर्स्थापित करे
 msgid "reverted"
 msgstr "पुनर्स्थापित"
 
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:870
+#: src/features/code-save.ts:767
+#: src/features/code-save.ts:888
 msgid "Reverted {relPath}"
 msgstr "{relPath} पूर्ववत"
 
@@ -4129,7 +4207,7 @@ msgstr "समीक्षा करें"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "/review-pr से डिफ़ समीक्षा करें"
 
-#: src/features/code-save.ts:481
+#: src/features/code-save.ts:485
 msgid "Review and apply this patch hunk by hunk"
 msgstr "यह पैच हंक-दर-हंक समीक्षा और लागू करें"
 
@@ -4145,6 +4223,10 @@ msgstr "समीक्षा विफल"
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "Skill \"{0}\" समीक्षा करें"
+
+#: src/features/mcp-run-surface.ts:419
+msgid "Review the findings before inserting"
+msgstr "डालने से पहले निष्कर्षों की समीक्षा करें"
 
 #: src/features/error-viewer-panel.ts:312
 msgid "Review the report, then copy or download it — you submit it yourself."
@@ -4236,11 +4318,11 @@ msgid "rows match"
 msgstr "पंक्तियाँ मेल खाती हैं"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:95
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:95
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4260,6 +4342,10 @@ msgstr "पाइपलाइन चलाएँ"
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "कनेक्शन और स्टोरेज जाँचें चलाएँ — मिली हर समस्या सुधार के साथ आती है."
 
+#: src/features/mcp-run-surface.ts:359
+msgid "Run tool"
+msgstr "टूल चलाएँ"
+
 #: src/features/tutorial-panel.ts:96
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "सैंडबॉक्स कंपोज़र में दो असली बिल्ट-इन कौशल चलाएँ और कीबोर्ड मैप सीखें।"
@@ -4271,6 +4357,10 @@ msgstr "Running"
 #: src/features/patch-pipeline-surface.ts:233
 msgid "Running pipeline…"
 msgstr "पाइपलाइन चल रही है…"
+
+#: src/features/mcp-run-surface.ts:581
+msgid "Running…"
+msgstr "चल रहा है…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4300,9 +4390,9 @@ msgstr "नमूना: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "सैंडबॉक्स कंपोज़र — यहाँ slash skill आज़माएँ"
 
-#: src/features/code-save.ts:284
-#: src/features/code-save.ts:818
-#: src/features/code-save.ts:835
+#: src/features/code-save.ts:288
+#: src/features/code-save.ts:836
+#: src/features/code-save.ts:853
 msgid "Save"
 msgstr "सहेजें"
 
@@ -4310,7 +4400,7 @@ msgstr "सहेजें"
 msgid "Save anyway (override)"
 msgstr "फिर भी सहेजें (ओवरराइड)"
 
-#: src/features/code-save.ts:164
+#: src/features/code-save.ts:168
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge से कोड ब्लॉक स्थानीय फ़ाइल में सहेजें"
 
@@ -4322,9 +4412,9 @@ msgstr "कोड फ़ाइल में सहेजें"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:640
-#: src/features/code-save.ts:773
-#: src/features/code-save.ts:820
+#: src/features/code-save.ts:658
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:838
 msgid "Save denied by the workspace policy: {0}"
 msgstr "workspace नीति द्वारा सहेजना अस्वीकृत: {0}"
 
@@ -4346,7 +4436,7 @@ msgstr "वर्तमान सेटिंग्स को नामित �
 msgid "Save this thread's code blocks"
 msgstr "इस थ्रेड के कोड ब्लॉक सहेजें"
 
-#: src/features/code-save.ts:170
+#: src/features/code-save.ts:174
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "फ़ाइल में सहेजें"
@@ -4355,24 +4445,24 @@ msgstr "फ़ाइल में सहेजें"
 msgid "Saved"
 msgstr "सहेजा गया"
 
-#: src/features/code-save.ts:632
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:650
+#: src/features/code-save.ts:879
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "सहेजा {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:571
+#: src/features/code-save.ts:589
 msgid "Saved ✓"
 msgstr "सहेजा गया ✓"
 
-#: src/features/code-save.ts:659
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:677
+#: src/features/code-save.ts:867
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "स्थानीय रूप से सहेजा: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:719
-#: src/features/code-save.ts:804
-#: src/features/code-save.ts:806
+#: src/features/code-save.ts:643
+#: src/features/code-save.ts:737
+#: src/features/code-save.ts:822
+#: src/features/code-save.ts:824
 msgid "Saving..."
 msgstr "सहेजा जा रहा है..."
 
@@ -4415,7 +4505,7 @@ msgstr "अंतिम प्रॉम्प्ट पर स्क्रॉल
 msgid "Scroll to your last prompt"
 msgstr "अपने अंतिम प्रॉम्प्ट पर स्क्रॉल करें"
 
-#: src/features/palette/view.ts:141
+#: src/features/palette/view.ts:155
 msgid "Search a skill or file..."
 msgstr "Skill या फ़ाइल खोजें..."
 
@@ -4482,11 +4572,11 @@ msgstr "सीक्रेट"
 msgid "secrets redacted"
 msgstr "संपादित रहस्य"
 
-#: src/features/attachment-panel.ts:323
+#: src/features/attachment-panel.ts:324
 msgid "secrets: none"
 msgstr "सीक्रेट: कोई नहीं"
 
-#: src/features/attachment-panel.ts:324
+#: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "सीक्रेट: अज्ञात"
 
@@ -4534,7 +4624,7 @@ msgstr "भेजना अवरुद्ध — संभावित सी�
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "बग, सुरक्षा किनारे के मामले, दौड़ की स्थितियाँ और अनुरक्षणीयता पर केंद्रित सीनियर कोड समीक्षा."
 
-#: src/features/workflow-runner-panel.ts:347
+#: src/features/workflow-runner-panel.ts:345
 msgid "Sent? Capture the answer, then continue."
 msgstr "भेज दिया? उत्तर कैप्चर करें और जारी रखें।"
 
@@ -4714,8 +4804,8 @@ msgstr "Skill अद्यतित — दोबारा समीक्षा
 msgid "Skill write failed"
 msgstr "Skill लेखन विफल"
 
-#: src/features/palette/view.ts:79
-#: src/features/palette/view.ts:132
+#: src/features/palette/view.ts:82
+#: src/features/palette/view.ts:146
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Skills"
@@ -4850,7 +4940,7 @@ msgstr "स्टेजिंग विफल"
 msgid "Star on GitHub"
 msgstr "GitHub पर तारा दें"
 
-#: src/features/workflow-runner-panel.ts:221
+#: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "कस्टम वर्कफ़्लो शुरू करें"
 
@@ -4867,13 +4957,13 @@ msgid "Start using Vexel"
 msgstr "Vexel उपयोग शुरू करें"
 
 #. placeholder {0}: doc.name
-#: src/features/workflow-runner-panel.ts:208
+#: src/features/workflow-runner-panel.ts:206
 msgid "Start workflow {0}"
 msgstr "वर्कफ़्लो {0} शुरू करें"
 
 #. placeholder {0}: String(stepIndex)
 #. placeholder {1}: String(workflow.steps.length)
-#: src/features/workflow-runner-panel.ts:244
+#: src/features/workflow-runner-panel.ts:242
 msgid "Step {0} of {1}"
 msgstr "चरण {0} / {1}"
 
@@ -5157,9 +5247,13 @@ msgstr "कौशल में सत्यापन त्रुटियाँ
 msgid "The speech engine failed (network)."
 msgstr "स्पीच इंजन विफल (नेटवर्क)."
 
-#: src/features/workflow-runner-panel.ts:391
+#: src/features/workflow-runner-panel.ts:389
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "सहेजा गया वर्कफ़्लो स्टेट उपलब्ध नहीं — एक वर्कफ़्लो शुरू करें।"
+
+#: src/features/mcp-run-surface.ts:600
+msgid "The tool reported an error"
+msgstr "टूल ने त्रुटि की सूचना दी"
 
 #: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
@@ -5216,6 +5310,10 @@ msgstr "यह प्रॉम्प्ट मान्य skill में ब�
 #: src/features/compare-panel.ts:278
 msgid "This thread"
 msgstr "यह थ्रेड"
+
+#: src/features/mcp-run-surface.ts:338
+msgid "This tool takes no arguments"
+msgstr "यह टूल कोई तर्क नहीं लेता"
 
 #: src/features/thread-library-panel.ts:823
 msgid "Thread captured"
@@ -5311,6 +5409,14 @@ msgstr "टोकन"
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "बहुत अधिक प्रयास — bridge पर नया कोड बनाएँ"
 
+#: src/features/mcp-run-surface.ts:405
+msgid "tool error · "
+msgstr "टूल त्रुटि · "
+
+#: src/features/mcp-run-surface.ts:834
+msgid "Tools"
+msgstr "टूल"
+
 #: src/features/voice-dictation-panel.ts:399
 msgid "Transcript inserted"
 msgstr "ट्रांसक्रिप्ट डाला गया"
@@ -5334,6 +5440,10 @@ msgstr "ट्रिगर"
 #: src/features/skill-editor.ts:177
 msgid "Triggers (comma-separated)"
 msgstr "ट्रिगर (अल्पविराम से अलग)"
+
+#: src/features/mcp-run-surface.ts:410
+msgid "truncated"
+msgstr "कटा हुआ"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5409,8 +5519,8 @@ msgstr "संग्रह से बाहर"
 msgid "unavailable"
 msgstr "अनुपलब्ध"
 
-#: src/features/code-save.ts:744
-#: src/features/code-save.ts:866
+#: src/features/code-save.ts:762
+#: src/features/code-save.ts:884
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "पूर्ववत करें"
@@ -5419,8 +5529,8 @@ msgstr "पूर्ववत करें"
 msgid "Undo all"
 msgstr "सब पूर्ववत करें"
 
-#: src/features/code-save.ts:753
-#: src/features/code-save.ts:874
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:892
 msgid "Undo failed"
 msgstr "पूर्ववत विफल"
 
@@ -5597,7 +5707,7 @@ msgstr "Vexel उन origin पर निष्क्रिय रहता ह�
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel ट्यूटोरियल"
 
-#: src/boot.ts:56
+#: src/boot.ts:57
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel अपडेट हुआ — इसे फिर सक्रिय करने के लिए पेज पुनः लोड करें."
 
@@ -5653,19 +5763,19 @@ msgstr "हर समर्थित साइट क्या सक्रि�
 msgid "While the palette is open"
 msgstr "जब पैलेट खुला हो"
 
-#: src/features/workflow-runner-panel.ts:273
+#: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "वर्कफ़्लो पूरा हुआ।"
 
-#: src/features/workflow-runner-panel.ts:265
+#: src/features/workflow-runner-panel.ts:263
 msgid "Workflow ended."
 msgstr "वर्कफ़्लो समाप्त।"
 
-#: src/features/workflow-runner-panel.ts:176
+#: src/features/workflow-runner-panel.ts:174
 msgid "Workflow prompt inserted — review and send it yourself."
 msgstr "वर्कफ़्लो प्रॉम्प्ट डाला गया — स्वयं समीक्षा करें और भेजें।"
 
-#: src/features/workflow-runner-panel.ts:198
+#: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "वर्कफ़्लो"
 
