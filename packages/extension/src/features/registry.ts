@@ -454,4 +454,36 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     killSwitchPath: 'features.skillEditor',
     init: (ctx) => lazyChunk(ctx, import('./skill-editor.ts'), (m) => m.initSkillEditor(ctx)),
   },
+  {
+    // M91: the context-aware suggestion chip — the core engine
+    // (core/skill-suggest.ts) scores the installed catalog and the
+    // `.vexel/rules/*.md` auto-rules against the composer draft; the chip
+    // renders the top suggestion with its explain reasons, Insert rides
+    // the M87 `vexel-template-insert` seam (never the send button), Mute
+    // persists through the M3 facade (`vexel:skill-suggest:v1`, ids only),
+    // and an auto-attach fires ONLY through a rule parsed with
+    // `auto: true`, once per session per skill. The M6 kill switch is
+    // `features.skillSuggest`, default on; the chip hugs the composer,
+    // so AI-Mode only.
+    when: aiModeOnly,
+    id: 'skill-suggest',
+    killSwitchPath: 'features.skillSuggest',
+    init: (ctx) => lazyChunk(ctx, import('./skill-suggest.ts'), (m) => m.initSkillSuggest(ctx)),
+  },
+  {
+    // M92: the project-instructions ingestion surface — the core planner
+    // (core/project-instructions.ts) discovers AGENTS.md / CLAUDE.md /
+    // GEMINI.md / .cursorrules over the M2 read-only fs seams (root +
+    // two directory levels, ≤ 64 browses), applies the documented
+    // precedence and dedupe with the conflict display, and warns about
+    // imperative exfil patterns before anything attaches. Attach rides
+    // the M87 `vexel-template-insert` seam (never the send button). The
+    // M6 kill switch is `features.projectInstructions` and its default is
+    // OFF — "Untrusted instructions require explicit enable." — so this
+    // feature is opt-in per workspace by construction.
+    id: 'project-instructions',
+    killSwitchPath: 'features.projectInstructions',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./project-instructions.ts'), (m) => m.initProjectInstructions(ctx)),
+  },
 ]
