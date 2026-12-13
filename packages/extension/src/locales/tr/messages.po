@@ -230,7 +230,7 @@ msgstr "{name}: bilinmeyen dosya türü — metin, kod veya resim ekleyin"
 msgid "{pct}% match"
 msgstr "{pct}% eşleşme"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} sorun bulundu — her birinin bir çözümü var"
 
@@ -302,9 +302,12 @@ msgstr "Bir kimlik bilgisi şeklindeki değer makineden çıkacak."
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
+#: src/features/prompt-rewrite-panel.ts:219
+#: src/features/review-changes-surface.ts:175
 msgid "Accept"
 msgstr "Kabul et"
 
+#: src/features/review-changes-surface.ts:175
 msgid "Accepted"
 msgstr "Kabul edildi"
 
@@ -363,11 +366,11 @@ msgstr "AI modelleri"
 msgid "All"
 msgstr "Tümü"
 
-#: src/doctor/surface.ts:302
+#: src/doctor/surface.ts:320
 msgid "All checks passed"
 msgstr "Tüm kontroller geçti"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "All features healthy"
 msgstr "Tüm özellikler sağlıklı"
 
@@ -677,7 +680,7 @@ msgstr "Otomatik etiketler oluşturuldu"
 msgid "available"
 msgstr "mevcut"
 
-#: src/features/palette/view-rows.ts:229
+#: src/features/palette/view-rows.ts:232
 msgid "Available on skills.sh"
 msgstr "skills.sh üzerinde mevcut"
 
@@ -727,11 +730,11 @@ msgstr "Köprü"
 msgid "Bridge journal purged"
 msgstr "Köprü günlüğü temizlendi"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 msgid "Bridge not paired"
 msgstr "Köprü eşleştirilmedi"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge not reachable"
 msgstr "Köprü ulaşılamaz"
 
@@ -739,11 +742,11 @@ msgstr "Köprü ulaşılamaz"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Köprü isteğe bağlı — daha sonra açılır menüden eşleştirin"
 
-#: src/doctor/surface.ts:138
+#: src/doctor/surface.ts:141
 msgid "Bridge outdated"
 msgstr "Köprü güncel değil"
 
-#: src/doctor/surface.ts:140
+#: src/doctor/surface.ts:143
 #: src/popup.ts:227
 #: src/popup.ts:622
 msgid "Bridge paired"
@@ -761,7 +764,7 @@ msgstr "Köprü eşleştirme"
 msgid "Bridge pairing expired — pair again"
 msgstr "Köprü eşleştirme süresi doldu — yeniden eşleştirin"
 
-#: src/doctor/surface.ts:136
+#: src/doctor/surface.ts:139
 msgid "Bridge running"
 msgstr "Köprü çalışıyor"
 
@@ -777,15 +780,15 @@ msgstr "Köprü ulaşılamaz — başlatıp tekrar deneyin"
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Köprü sürümü: {bridgeRoot}"
 
-#: src/features/palette/view-rows.ts:222
+#: src/features/palette/view-rows.ts:225
 msgid "Browse"
 msgstr "Gözat"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser supported"
 msgstr "Tarayıcı destekliyor"
 
-#: src/doctor/surface.ts:150
+#: src/doctor/surface.ts:153
 msgid "Browser unsupported"
 msgstr "Tarayıcı desteklemiyor"
 
@@ -980,7 +983,7 @@ msgstr "Temiz tartışma panoya kopyalandı ({kb} KB)"
 #~ msgstr "/refactor-clean ile kodu temizle"
 
 #: src/features/log-tail-surface.ts:163
-#: src/features/palette/view-rows.ts:235
+#: src/features/palette/view-rows.ts:238
 msgid "Clear"
 msgstr "Temizle"
 
@@ -1034,7 +1037,7 @@ msgstr "Temizlendi ✓"
 msgid "Click again to clear everything"
 msgstr "Tümünü temizlemek için tekrar tıklayın"
 
-#: src/features/palette/view-rows.ts:82
+#: src/features/palette/view-rows.ts:85
 msgid "Click again to delete permanently"
 msgstr "Kalıcı olarak silmek için tekrar tıklayın"
 
@@ -1158,6 +1161,10 @@ msgstr "Okuma panelini kapat"
 msgid "Close rewrite assist"
 msgstr "Yeniden yazma yardımcısını kapat"
 
+#: src/features/skill-editor.ts:158
+msgid "Close skill editor"
+msgstr "Beceri düzenleyicisini kapat"
+
 #: src/features/snippet-panel.ts:194
 msgid "Close snippet panel"
 msgstr "Parça panelini kapat"
@@ -1270,14 +1277,23 @@ msgstr "Komut paleti"
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Komutlar sadece gösterim amaçlıdır — Vexel asla komutları çalıştırmaz."
 
+#: src/features/review-changes-surface.ts:139
 msgid "Commit message copied"
 msgstr "Commit mesajı kopyalandı"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:157
 msgid "Companion not registered"
 msgstr "Companion kayıtlı değil"
 
-#: src/doctor/surface.ts:154
+#: src/doctor/surface.ts:159
+msgid "Companion protocol current"
+msgstr "Companion protokolü güncel"
+
+#: src/doctor/surface.ts:159
+msgid "Companion protocol mismatch"
+msgstr "Companion protokolü uyuşmazlığı"
+
+#: src/doctor/surface.ts:157
 msgid "Companion registered"
 msgstr "Companion kayıtlı"
 
@@ -1318,7 +1334,7 @@ msgstr "Geri yüklemeyi onayla"
 msgid "Confirm the sensitive-page warning first."
 msgstr "Önce hassas sayı uyarısını onaylayın."
 
-#: src/features/palette/view-rows.ts:89
+#: src/features/palette/view-rows.ts:92
 msgid "Confirm?"
 msgstr "Onaylıyor musunuz?"
 
@@ -1337,7 +1353,7 @@ msgstr "Proje Klasörü Bağla"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:226
+#: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:387
 msgid "Connected folder: {0}"
@@ -1408,8 +1424,9 @@ msgstr "Konuşma dışarıya aktarıldı ({kb} KB)"
 msgid "Copied"
 msgstr "Kopyalandı"
 
-#: src/doctor/surface.ts:200
-#: src/doctor/surface.ts:243
+#: src/doctor/surface.ts:205
+#: src/doctor/surface.ts:248
+#: src/doctor/surface.ts:258
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Kopyalandı — bir terminalde çalıştırın ve kontrolleri yeniden çalıştırın"
 
@@ -1487,6 +1504,7 @@ msgstr "Temiz Markdown konuşmasını panoya kopyala"
 msgid "Copy code"
 msgstr "Kodu kopyala"
 
+#: src/features/review-changes-surface.ts:135
 msgid "Copy commit message"
 msgstr "Commit mesajını kopyala"
 
@@ -1511,13 +1529,17 @@ msgstr "Özet'i Markdown olarak kopyala"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:201
+#: src/doctor/surface.ts:206
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:244
+#: src/doctor/surface.ts:249
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
+
+#: src/doctor/surface.ts:259
+msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
+msgstr "Kopyalama başarısız — komut: {COMPANION_UPDATE_COMMAND}"
 
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
@@ -1611,6 +1633,11 @@ msgstr "Reddedildi"
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "Azalan"
+
+#: src/features/skill-editor.ts:167
+#: src/features/skill-editor.ts:189
+msgid "Description"
+msgstr "Açıklama"
 
 #: src/features/builtin-skills.ts:50
 msgid "Design pragmatic, scalable system architecture with clear trade-offs and data flow."
@@ -1796,7 +1823,7 @@ msgstr "Embedding model yöneticisi açıldı"
 msgid "Embedding models"
 msgstr "Embedding modelleri"
 
-#: src/features/palette/view-rows.ts:358
+#: src/features/palette/view-rows.ts:361
 msgid "Empty folder or no matching files."
 msgstr "Boş klasör veya eşleşen dosya yok."
 
@@ -2008,7 +2035,7 @@ msgstr "Favoriler bir dal yaprağına uygulanır."
 msgid "Features"
 msgstr "Özellikler"
 
-#: src/doctor/surface.ts:156
+#: src/doctor/surface.ts:161
 msgid "Features degraded"
 msgstr "Özellikler azaltıldı"
 
@@ -2034,7 +2061,7 @@ msgstr "Dosya mevcut — diff'i gözden geçir, ardından üzerine yaz:"
 msgid "files"
 msgstr "dosya"
 
-#: src/features/palette/view-rows.ts:224
+#: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:82
 #: src/popup.ts:258
 msgid "Files"
@@ -2045,6 +2072,7 @@ msgstr "Dosyalar"
 msgid "Files ({0})"
 msgstr "Dosyalar ({0})"
 
+#: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "dosya değişti"
 
@@ -2102,7 +2130,7 @@ msgstr "Okuma tamamlandı"
 msgid "First-run onboarding"
 msgstr "İlk çalıştırma yönlendirmesi"
 
-#: src/doctor/surface.ts:276
+#: src/doctor/surface.ts:294
 msgid "Fix"
 msgstr "Düzelt"
 
@@ -2133,11 +2161,11 @@ msgstr "Klasör"
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "{folderName} klasöründen bağlam: {0} dosya, {1} atıldı · {2} belirteç"
 
-#: src/doctor/surface.ts:229
+#: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Klasör bağlı değil — açılır menüden veya paletten birini seçin"
 
-#: src/doctor/surface.ts:146
+#: src/doctor/surface.ts:149
 msgid "Folder permission lost"
 msgstr "Klasör izni kayboldu"
 
@@ -2224,6 +2252,7 @@ msgstr "Herhangi bir kod bloğunun üzerine gelin yazın"
 msgid "HTML"
 msgstr "HTML"
 
+#: src/features/review-changes-surface.ts:194
 msgid "Hunk reverted"
 msgstr "Hunk geri alındı"
 
@@ -2323,7 +2352,7 @@ msgstr "Alıntıları dahil et"
 msgid "Include code blocks"
 msgstr "Kod bloklarını dahil et"
 
-#: src/features/palette/view-rows.ts:62
+#: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
 msgstr "Sahnelenmiş + sahne dışı değişiklikleri enjekte et"
 
@@ -2335,6 +2364,11 @@ msgstr "Giriş"
 msgid "Insert"
 msgstr "Ekle"
 
+#. placeholder {0}: entry.token
+#: src/features/skill-editor.ts:215
+msgid "Insert {0}"
+msgstr "{0} ekle"
+
 #: src/features/snippet-panel.ts:367
 msgid "Insert expanded"
 msgstr "Genişletilmiş ekle"
@@ -2343,7 +2377,7 @@ msgstr "Genişletilmiş ekle"
 msgid "Insert prompt skill"
 msgstr "Komut becerisini ekle"
 
-#: src/features/palette/view-rows.ts:113
+#: src/features/palette/view-rows.ts:116
 msgid "Install"
 msgstr "Yükle"
 
@@ -2436,6 +2470,7 @@ msgstr "Mevcut dosyayı tut"
 msgid "Keyboard shortcuts"
 msgstr "Kısayol tuşları"
 
+#: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Klavye: j/k gezin · a kabul · r reddet"
 
@@ -2493,6 +2528,11 @@ msgstr "Kütüphane temizlendi — her şey kaldırıldı."
 msgid "Library thread vectors"
 msgstr "Kütüphane konu vektörleri"
 
+#: src/features/skill-editor.ts:182
+#: src/features/skill-editor.ts:195
+msgid "License"
+msgstr "Lisans"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2525,6 +2565,10 @@ msgstr "Bağlantı"
 msgid "Link copied."
 msgstr "Bağlantı kopyalandı."
 
+#: src/features/skill-editor.ts:241
+msgid "Lint feedback"
+msgstr "Lint geri bildirimi"
+
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "Dinliyor — şimdi konuşun"
@@ -2533,15 +2577,15 @@ msgstr "Dinliyor — şimdi konuşun"
 msgid "Loading commands…"
 msgstr "Loading commands…"
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading files..."
 msgstr "Dosyalar yükleniyor..."
 
-#: src/features/palette/view-rows.ts:353
+#: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "Yetenekler yükleniyor..."
 
-#: src/features/palette/view-rows.ts:108
+#: src/features/palette/view-rows.ts:111
 msgid "Loading..."
 msgstr "Yükleniyor..."
 
@@ -2557,7 +2601,7 @@ msgstr "Yerel gömme isteğe bağlıdır — aşağıdaki ayarlarda etkinleştir
 msgid "Local engines only"
 msgstr "Sadece yerel motorlar"
 
-#: src/doctor/surface.ts:144
+#: src/doctor/surface.ts:147
 msgid "Local folder connected"
 msgstr "Yerel klasör bağlı"
 
@@ -2594,7 +2638,7 @@ msgstr "Markdown"
 msgid "Markdown copied"
 msgstr "Markdown kopyalandı"
 
-#: src/features/palette/view-rows.ts:228
+#: src/features/palette/view-rows.ts:231
 msgid "Matches"
 msgstr "Eşleşmeler"
 
@@ -2664,6 +2708,10 @@ msgstr "Seçimi yukarı taşı"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "Çok dosyalı yanıt"
+
+#: src/features/skill-editor.ts:187
+msgid "Name"
+msgstr "Ad"
 
 #: src/options.ts:532
 msgid "Name the profile first"
@@ -2804,7 +2852,11 @@ msgstr "Bu bulgu için düzeltme mevcut değil."
 msgid "No git repository found here"
 msgstr "Burada bir git deposu bulunamadı"
 
-#: src/doctor/surface.ts:144
+#: src/features/skill-editor.ts:280
+msgid "No issues — the skill passes the Skills v2 validator."
+msgstr "Sorun yok — beceri Skills v2 doğrulayıcısını geçiyor."
+
+#: src/doctor/surface.ts:147
 msgid "No local folder connected"
 msgstr "Bağlantılı yerel klasör yok"
 
@@ -2820,11 +2872,11 @@ msgstr "Bu parça için eşleşen bağlam yok — atlanacak."
 msgid "No matching prompts."
 msgstr "Eşleşen istek yok."
 
-#: src/features/palette/view-rows.ts:371
+#: src/features/palette/view-rows.ts:374
 msgid "No matching references."
 msgstr "Eşleşen referans yok."
 
-#: src/features/palette/view-rows.ts:367
+#: src/features/palette/view-rows.ts:370
 msgid "No matching skills."
 msgstr "Eşleşen beceri yok."
 
@@ -2867,6 +2919,10 @@ msgstr "Okunabilir metin bulunamadı."
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
 msgstr "Hatırlanan yetki kararı yok."
+
+#: src/features/skill-editor.ts:371
+msgid "No safe skills directory for this name."
+msgstr "Bu ad için güvenli bir beceri dizini yok."
 
 #: src/features/palette/search-effects.ts:45
 msgid "No search matches to attach"
@@ -3075,7 +3131,7 @@ msgstr "Eğitimleri çalıştırmak için bir Google AI Mode sekmesi açın"
 msgid "Open Google AI Mode"
 msgstr "Google AI Modunu Aç"
 
-#: src/features/palette/view-rows.ts:344
+#: src/features/palette/view-rows.ts:347
 msgid "Open Local Folder"
 msgstr "Yerel Klasörü Aç"
 
@@ -3115,8 +3171,8 @@ msgstr "Kısayol hile sayfasını aç"
 msgid "Open the thread library panel"
 msgstr "Konu kitaplığı panelini aç"
 
-#: src/doctor/surface.ts:215
-#: src/doctor/surface.ts:218
+#: src/doctor/surface.ts:220
+#: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Köprüyü eşleştirmek için Vexel açılır penceresini açın"
 
@@ -3143,6 +3199,10 @@ msgstr "Çıktı composer’a eklendi"
 msgid "over budget"
 msgstr "bütçe aşımı"
 
+#: src/features/skill-editor.ts:304
+msgid "Override and save skill"
+msgstr "Geçersiz kıl ve beceriyi kaydet"
+
 #: src/options.ts:521
 msgid "Override saved"
 msgstr "Geçersiz kılma kaydedildi"
@@ -3159,7 +3219,7 @@ msgstr "Boyut aşımlı"
 msgid "Overwrite"
 msgstr "Üzerine yaz"
 
-#: src/features/palette/view-rows.ts:128
+#: src/features/palette/view-rows.ts:131
 msgid "Pack"
 msgstr "Paketle"
 
@@ -3187,7 +3247,7 @@ msgstr "Sayfa kırpıldı — eklemeden önce gözden geçirin"
 msgid "Pair"
 msgstr "Eşleştir"
 
-#: src/features/palette/view-rows.ts:341
+#: src/features/palette/view-rows.ts:344
 msgid "Pair bridge"
 msgstr "Köprüyü eşleştir"
 
@@ -3195,7 +3255,7 @@ msgstr "Köprüyü eşleştir"
 msgid "Paired ✓"
 msgstr "Eşleşti ✓"
 
-#: src/doctor/surface.ts:142
+#: src/doctor/surface.ts:145
 msgid "Pairing key expired"
 msgstr "Eşleştirme anahtar süresi doldu"
 
@@ -3361,11 +3421,11 @@ msgstr "Favorilere sabitlendi."
 msgid "Pipeline preset"
 msgstr "İşlem hattı ön ayarı"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform capabilities complete"
 msgstr "Platform yetenekleri eksiksiz"
 
-#: src/doctor/surface.ts:152
+#: src/doctor/surface.ts:155
 msgid "Platform limits detected"
 msgstr "Platform sınırlamaları algılandı"
 
@@ -3407,6 +3467,10 @@ msgstr "Tuşlara basın…"
 #: src/features/branch-panel.ts:264
 msgid "Press Prune again to delete this branch."
 msgstr "Bu dalı silmek için Prune tuşuna tekrar basın."
+
+#: src/features/skill-editor.ts:245
+msgid "Preview"
+msgstr "Önizleme"
 
 #: src/features/cheat-sheet.ts:39
 msgid "Preview the selected file"
@@ -3516,7 +3580,7 @@ msgstr " budama"
 msgid "Pruning applies to a branch leaf."
 msgstr "Budama bir dal yaprağına uygulanır."
 
-#: src/features/palette/view-rows.ts:195
+#: src/features/palette/view-rows.ts:198
 msgid "Quarantined — select to review"
 msgstr "Karantinaya alındı — incelemek için seçin"
 
@@ -3660,7 +3724,7 @@ msgstr "Son dosyalar önbelleği"
 msgid "Recent:"
 msgstr "Son kullanılan:"
 
-#: src/features/palette/view-rows.ts:220
+#: src/features/palette/view-rows.ts:223
 msgid "Recently Used"
 msgstr "Son Kullanılanlar"
 
@@ -3684,7 +3748,7 @@ msgstr "Tanınan metin eklendi."
 msgid "Recognized text copied — no composer found."
 msgstr "Tanınan metin kopyalandı — besteci bulunamadı."
 
-#: src/features/palette/view-rows.ts:127
+#: src/features/palette/view-rows.ts:130
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Git tarafından yoksayılan dosyaları içeriğe özyineli olarak paketle"
 
@@ -3716,6 +3780,8 @@ msgstr "\"{0}\" referansı eklendi"
 msgid "Refresh"
 msgstr "Yenile"
 
+#: src/features/prompt-rewrite-panel.ts:216
+#: src/features/review-changes-surface.ts:183
 msgid "Reject"
 msgstr "Reddet"
 
@@ -3723,6 +3789,7 @@ msgstr "Reddet"
 msgid "Reject & remove"
 msgstr "Reddet & kaldır"
 
+#: src/features/review-changes-surface.ts:183
 msgid "Rejected"
 msgstr "Reddedildi"
 
@@ -3782,7 +3849,7 @@ msgstr "{0} için geçersiz kılmayı kaldır"
 msgid "Removed from favorites."
 msgstr "Favorilerden kaldırıldı."
 
-#: src/features/palette/view-rows.ts:87
+#: src/features/palette/view-rows.ts:90
 msgid "Removing..."
 msgstr "Kaldırılıyor..."
 
@@ -3790,6 +3857,10 @@ msgstr "Kaldırılıyor..."
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "Yeniden adlandır"
+
+#: src/features/skill-editor.ts:408
+msgid "Rendered skill inserted into the composer — nothing was sent."
+msgstr "İşlenmiş beceri besteciye eklendi — hiçbir şey gönderilmedi."
 
 #: src/options.ts:49
 msgid "Repair"
@@ -3896,13 +3967,15 @@ msgstr "sıra geri yüklendi (vurgu yok)"
 msgid "Resume"
 msgstr "Sürdür"
 
-#: src/features/palette/view-rows.ts:340
+#: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "Tekrar dene"
 
+#: src/features/review-changes-surface.ts:197
 msgid "Revert failed"
 msgstr "Geri alma başarısız"
 
+#: src/features/review-changes-surface.ts:190
 msgid "Revert hunk"
 msgstr "Hunk’ı geri al"
 
@@ -3931,6 +4004,7 @@ msgstr "İncele"
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Bu yama parçasını parça parça inceleyip uygulayın"
 
+#: src/features/review-changes-surface.ts:105
 msgid "Review changes"
 msgstr "Değişiklikleri gözden geçir"
 
@@ -3951,6 +4025,7 @@ msgstr "Raporu inceleyin, ardından kopyalayın veya indirin — siz gönderirsi
 msgid "review the scan rules before sending."
 msgstr "Göndermeden önce tarama kurallarını inceleyin."
 
+#: src/features/review-changes-surface.ts:250
 msgid "Review unavailable"
 msgstr "Gözden geçirme kullanılamıyor"
 
@@ -4074,6 +4149,16 @@ msgstr "Sadece bu cihazda çalışır — Vexel'in gönderdiğiniz hiçbir şey 
 msgid "same"
 msgstr "aynı"
 
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:229
+msgid "Sample value for {0}"
+msgstr "{0} için örnek değer"
+
+#. placeholder {0}: input.id
+#: src/features/skill-editor.ts:237
+msgid "Sample: {0}"
+msgstr "Örnek: {0}"
+
 #: src/features/tutorial-panel.ts:374
 #~ msgid "Sandbox composer — practice the skill here"
 #~ msgstr "Kum havuzu düzenleyicisi — beceriyi burada pratik yapın"
@@ -4087,6 +4172,10 @@ msgstr "Kum besteci — burada bir eğik çizgi becerisi deneyin"
 #: src/features/code-save.ts:822
 msgid "Save"
 msgstr "Kaydet"
+
+#: src/features/skill-editor.ts:306
+msgid "Save anyway (override)"
+msgstr "Yine de kaydet (geçersiz kıl)"
 
 #: src/features/code-save.ts:151
 msgid "Save code block to local file via Vexel Bridge"
@@ -4105,6 +4194,11 @@ msgstr "Kodu dosyaya kaydet"
 #: src/features/code-save.ts:807
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Kaydetme, çalışma alanı ilkesi tarafından engellendi: {0}"
+
+#: src/features/skill-editor.ts:252
+#: src/features/skill-editor.ts:253
+msgid "Save skill"
+msgstr "Beceriyi kaydet"
 
 #: src/features/code-toolbar/toolbar.ts:22
 #: src/features/snippet-panel.ts:470
@@ -4228,7 +4322,7 @@ msgstr "Konuları arayın"
 msgid "Search threads…"
 msgstr "Konuları arayın…"
 
-#: src/features/palette/view-rows.ts:213
+#: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
 msgstr "Beceri.sh aranıyor..."
 
@@ -4403,14 +4497,32 @@ msgstr "\"{name}\" becerisi yüklendi"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "\"{name}\" becerisi yüklendi — etkinleştirmek için inceleyin"
 
+#: src/features/skill-editor.ts:198
+msgid "Skill body"
+msgstr "Beceri gövdesi"
+
+#: src/features/skill-editor.ts:150
+#: src/features/skill-editor.ts:154
+msgid "Skill editor"
+msgstr "Beceri düzenleyicisi"
+
 #: src/features/prompt-history-panel.ts:569
 msgid "Skill exists — confirm the overwrite in the save drawer."
 msgstr "Beceri zaten var — kayıt çekmecesinde üzerine yazmayı onaylayın."
+
+#: src/features/skill-editor.ts:164
+msgid "Skill name"
+msgstr "Beceri adı"
 
 #: src/features/prompt-history-panel.ts:577
 #: src/features/prompt-history-panel.ts:578
 msgid "Skill saved"
 msgstr "Beceri kaydedildi"
+
+#. placeholder {0}: plan.relPath
+#: src/features/skill-editor.ts:381
+msgid "Skill saved to {0}"
+msgstr "Beceri {0} konumuna kaydedildi"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4499,7 +4611,7 @@ msgstr "parçacıklar"
 msgid "Snippets"
 msgstr "Kod parçacıkları"
 
-#: src/features/palette/view-rows.ts:335
+#: src/features/palette/view-rows.ts:338
 msgid "Something went wrong"
 msgstr "Bir şeyler ters gitti"
 
@@ -4542,12 +4654,15 @@ msgstr "Konuşma hızı"
 msgid "Speech synthesis is not available in this context."
 msgstr "Bu bağlamda konuşma sentezi kullanılamıyor."
 
+#: src/features/review-changes-surface.ts:124
 msgid "Stage selected"
 msgstr "Seçileni hazırla"
 
+#: src/features/review-changes-surface.ts:128
 msgid "Staged to index"
 msgstr "İndekse hazırlandı"
 
+#: src/features/review-changes-surface.ts:131
 msgid "Staging failed"
 msgstr "Hazırlama başarısız"
 
@@ -4594,7 +4709,7 @@ msgstr "3 Adımın 3. Adımı · Akış ve Hız"
 msgid "Stop"
 msgstr "Durdur"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage quota tight"
 msgstr "Depolama kotası dolmak üzere"
 
@@ -4602,7 +4717,7 @@ msgstr "Depolama kotası dolmak üzere"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Depolama kullanılamıyor — hiçbir şey silinmedi"
 
-#: src/doctor/surface.ts:148
+#: src/doctor/surface.ts:151
 msgid "Storage usage healthy"
 msgstr "Depolama kullanımı sağlıklı"
 
@@ -4648,11 +4763,11 @@ msgstr "Cihazda özetleniyor…"
 msgid "Suspicious path"
 msgstr "Şüpheli yol"
 
-#: src/features/palette/view-rows.ts:274
+#: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "Klasör değiştir"
 
-#: src/features/palette/view-rows.ts:226
+#: src/features/palette/view-rows.ts:229
 msgid "Symbols"
 msgstr "Semboller"
 
@@ -4684,6 +4799,14 @@ msgstr "etiket adı"
 msgid "Tag…"
 msgstr "Etiket…"
 
+#: src/features/skill-editor.ts:191
+msgid "Tags"
+msgstr "Etiketler"
+
+#: src/features/skill-editor.ts:172
+msgid "Tags (comma-separated)"
+msgstr "Etiketler (virgülle ayrılmış)"
+
 #: src/features/log-tail-surface.ts:176
 msgid "Tail attached to composer"
 msgstr "Günlük kuyruğu besteciye eklendi"
@@ -4695,6 +4818,14 @@ msgstr "Test hataları"
 #: src/features/test-summary-surface.ts:188
 msgid "Test failures attached to composer"
 msgstr "Test hataları composer’a eklendi"
+
+#: src/features/skill-editor.ts:258
+msgid "Test run"
+msgstr "Deneme çalıştırması"
+
+#: src/features/skill-editor.ts:256
+msgid "Test run (insert without sending)"
+msgstr "Deneme çalıştırması (göndermeden ekle)"
 
 #: src/features/ocr-preview-card.ts:330
 msgid "Text recognition failed — attach the image only."
@@ -4811,6 +4942,10 @@ msgstr "Repro paketi dışa aktarmak için çok büyük."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "eri alma başarısız oldu — uygulanan yama kayıtlı kalır."
+
+#: src/features/skill-editor.ts:374
+msgid "The skill has validation errors — save with override or fix them."
+msgstr "Beceride doğrulama hataları var — geçersiz kılarak kaydedin veya düzeltin."
 
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
@@ -4937,6 +5072,10 @@ msgstr "Seçili satırlarda çoklu seçmeyi değiştir"
 msgid "Token calibration (%)"
 msgstr "Token kalibrasyonu (%)"
 
+#: src/features/skill-editor.ts:247
+msgid "Token estimate"
+msgstr "Token tahmini"
+
 #: src/features/command-attach-surface.ts:84
 #: src/features/log-tail-surface.ts:210
 msgid "tokens"
@@ -4961,6 +5100,14 @@ msgstr "Tetikleyici karakterler"
 #: src/options.ts:67
 msgid "Trigger mode"
 msgstr "Tetikleme modu"
+
+#: src/features/skill-editor.ts:193
+msgid "Triggers"
+msgstr "Tetikleyiciler"
+
+#: src/features/skill-editor.ts:177
+msgid "Triggers (comma-separated)"
+msgstr "Tetikleyiciler (virgülle ayrılmış)"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5072,7 +5219,7 @@ msgstr "Favorilerden kaldır"
 msgid "Unfavorited"
 msgstr "Favorilerden kaldırıldı"
 
-#: src/features/palette/view-rows.ts:83
+#: src/features/palette/view-rows.ts:86
 msgid "Uninstall skill"
 msgstr "Beceri kaldır"
 
@@ -5116,7 +5263,11 @@ msgstr "üncelleme uygulandı: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Güncelleme diff'i (sabitlemiş → en son)"
 
-#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:265
+msgid "Update Vexel from the browser's extension store, then reload"
+msgstr "Vexel’i tarayıcının mağazasından güncelleyin, ardından yeniden yükleyin"
+
+#: src/doctor/surface.ts:268
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Tarayıcınızı en son sürüme güncelleyin ve kontrolleri yeniden çalıştırın"
 
@@ -5129,6 +5280,10 @@ msgstr "{0} kez kullanıldı"
 #: src/features/snippet-panel.ts:361
 msgid "Value for {0}"
 msgstr "{0} için değer"
+
+#: src/features/skill-editor.ts:202
+msgid "Variables palette"
+msgstr "Değişken paleti"
 
 #: src/features/snippet-panel.ts:355
 msgid "Variables:"
@@ -5154,6 +5309,10 @@ msgstr "Vektörler güncel"
 #: src/features/embeddings-manager-panel.ts:313
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vektörler güncel ({0} konuşma)."
+
+#: src/features/palette/view-rows.ts:60
+msgid "Verified publisher"
+msgstr "Doğrulanmış yayıncı"
 
 #: src/features/ai-manager-panel.ts:316
 msgid "Verify"
