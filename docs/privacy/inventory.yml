@@ -127,6 +127,15 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: Overwritten on every successful skills list sync; removed with the extension
       userControl: '"Clear all Vexel data" or removing the extension'
+    - key: vexel:skill-suggest:v1
+      purpose: >-
+        M91 skill suggester state: the skill and rule ids you one-click muted
+        plus the local usage ledger (skill id, use count, last-used timestamp)
+        that ranks future suggestions. Ids, counters and timestamps only —
+        never prompts, answers, skill content or file contents
+      location: chrome.storage.local (extension origin)
+      retention: Until you unmute or remove the extension; usage rows capped at 512
+      userControl: 'Unmute restores a suggestion; "Clear all Vexel data" or removing the extension'
     - key: vexel_onboarded_v1
       purpose: 'Boolean: the first-run tour was shown'
       location: chrome.storage.local (extension origin)
