@@ -111,6 +111,14 @@ msgstr "{0} MB"
 msgid "{0} MB of vectors"
 msgstr "{0} MB of vectors"
 
+#. placeholder {0}: plan.includedCount
+#. placeholder {1}: plan.sections.length
+#. placeholder {2}: plan.totalTokens
+#. placeholder {3}: plan.budgetTokens
+#: src/features/project-instructions.ts:217
+msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+msgstr "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
@@ -599,6 +607,10 @@ msgstr "Attach files & pack entire folders with @"
 msgid "Attach image"
 msgstr "Attach image"
 
+#: src/features/project-instructions.ts:197
+msgid "Attach instructions to the composer"
+msgstr "Attach instructions to the composer"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "Attach redacted"
@@ -626,6 +638,7 @@ msgstr "Attach the selected entry"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
+#: src/features/project-instructions.ts:198
 msgid "Attach to composer"
 msgstr "Attach to composer"
 
@@ -691,6 +704,15 @@ msgstr "Auto"
 #: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
+
+#: src/features/skill-suggest.ts:171
+msgid "Auto rule"
+msgstr "Auto rule"
+
+#. placeholder {0}: auto.skillId
+#: src/features/skill-suggest.ts:433
+msgid "Auto rule attached {0}."
+msgstr "Auto rule attached {0}."
 
 #: src/options.ts:81
 msgid "Auto-format repaired code"
@@ -1176,6 +1198,10 @@ msgstr "Close context budget panel"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "Close embedding model manager"
+
+#: src/features/project-instructions.ts:174
+msgid "Close project instructions"
+msgstr "Close project instructions"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -1767,9 +1793,18 @@ msgstr "Diff preview: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "Dimension {0} · hashed word and character features"
 
+#: src/features/project-instructions.ts:218
+msgid "Disabled — untrusted instructions require explicit enable."
+msgstr "Disabled — untrusted instructions require explicit enable."
+
 #: src/features/budget-panel.ts:306
+#: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Dismiss"
+
+#: src/features/skill-suggest.ts:159
+msgid "Dismiss the suggestion"
+msgstr "Dismiss the suggestion"
 
 #: src/features/error-viewer-panel.ts:350
 #: src/options.ts:856
@@ -2432,6 +2467,7 @@ msgstr "Inject staged + unstaged repository changes"
 msgid "Input"
 msgstr "Input"
 
+#: src/features/skill-suggest.ts:148
 #: src/features/snippet-panel.ts:404
 msgid "Insert"
 msgstr "Insert"
@@ -2448,6 +2484,10 @@ msgstr "Insert expanded"
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "Insert prompt skill"
+
+#: src/features/skill-suggest.ts:149
+msgid "Insert suggested skill"
+msgstr "Insert suggested skill"
 
 #: src/features/palette/view-rows.ts:116
 msgid "Install"
@@ -2472,6 +2512,14 @@ msgstr "Install failed: {errMsg}"
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Instant preview cache"
+
+#: src/features/project-instructions.ts:203
+msgid "Instructions attached to the composer — nothing was sent."
+msgstr "Instructions attached to the composer — nothing was sent."
+
+#: src/features/project-instructions.ts:181
+msgid "Instructions document"
+msgstr "Instructions document"
 
 #: src/options.ts:113
 msgid "Interactive tutorials"
@@ -2795,6 +2843,18 @@ msgstr "Move the selection up"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "Multi-file answer"
+
+#: src/features/skill-suggest.ts:153
+msgid "Mute"
+msgstr "Mute"
+
+#: src/features/skill-suggest.ts:154
+msgid "Mute this suggestion"
+msgstr "Mute this suggestion"
+
+#: src/features/skill-suggest.ts:379
+msgid "Muted — the suggestion will not come back."
+msgstr "Muted — the suggestion will not come back."
 
 #: src/features/skill-editor.ts:187
 msgid "Name"
@@ -3613,6 +3673,11 @@ msgstr "Profile deleted"
 msgid "Profiles & per-site settings"
 msgstr "Profiles & per-site settings"
 
+#: src/features/project-instructions.ts:165
+#: src/features/project-instructions.ts:170
+msgid "Project instructions"
+msgstr "Project instructions"
+
 #: src/features/snippet-panel.ts:343
 msgid "prompt"
 msgstr "prompt"
@@ -4199,6 +4264,10 @@ msgstr "Rollback refused: {0}"
 msgid "Rolled back — {0}"
 msgstr "Rolled back — {0}"
 
+#: src/features/project-instructions.ts:225
+msgid "root"
+msgstr "root"
+
 #: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "rotated — reading the new file"
@@ -4353,6 +4422,11 @@ msgstr "Saved locally: {relPath} ({localBytes} B)"
 #: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "Saving..."
+
+#. placeholder {0}: s.scope
+#: src/features/project-instructions.ts:225
+msgid "scope {0}"
+msgstr "scope {0}"
 
 #: src/features/intake-drop.ts:363
 msgid "Screenshot"
@@ -4617,6 +4691,11 @@ msgstr "Skill \"{name}\" installed"
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
+#. placeholder {0}: s.skillId
+#: src/features/skill-suggest.ts:366
+msgid "Skill {0} inserted into the composer."
+msgstr "Skill {0} inserted into the composer."
+
 #: src/features/skill-editor.ts:198
 msgid "Skill body"
 msgstr "Skill body"
@@ -4643,6 +4722,10 @@ msgstr "Skill saved"
 #: src/features/skill-editor.ts:381
 msgid "Skill saved to {0}"
 msgstr "Skill saved to {0}"
+
+#: src/features/skill-suggest.ts:117
+msgid "Skill suggestion"
+msgstr "Skill suggestion"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4851,6 +4934,11 @@ msgstr "Storage used {0} MB of {1} MB"
 msgid "Stored sealed on this device only."
 msgstr "Stored sealed on this device only."
 
+#. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
+#: src/features/skill-suggest.ts:168
+msgid "Suggested because {0}"
+msgstr "Suggested because {0}"
+
 #: src/features/error-viewer-panel.ts:335
 msgid "Suggested fixes"
 msgstr "Suggested fixes"
@@ -4858,6 +4946,10 @@ msgstr "Suggested fixes"
 #: src/features/error-viewer-panel.ts:319
 msgid "Suggested fixes from the local FAQ"
 msgstr "Suggested fixes from the local FAQ"
+
+#: src/features/skill-suggest.ts:169
+msgid "Suggested from the session context"
+msgstr "Suggested from the session context"
 
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
@@ -5063,6 +5155,10 @@ msgstr "The repro bundle is too large to export."
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "The rollback failed — the applied patch stays recorded."
 
+#: src/features/skill-suggest.ts:368
+msgid "The skill content could not be loaded."
+msgstr "The skill content could not be loaded."
+
 #: src/features/skill-editor.ts:374
 msgid "The skill has validation errors — save with override or fix them."
 msgstr "The skill has validation errors — save with override or fix them."
@@ -5070,6 +5166,10 @@ msgstr "The skill has validation errors — save with override or fix them."
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "The speech engine failed (network)."
+
+#: src/features/project-instructions.ts:264
+msgid "The workspace could not be read."
+msgstr "The workspace could not be read."
 
 #: src/options.ts:62
 msgid "Theme"
@@ -5159,6 +5259,14 @@ msgstr "Thread outline"
 msgid "Thread saved to the library"
 msgstr "Thread saved to the library"
 
+#: src/features/project-instructions.ts:187
+msgid "Thread: attached"
+msgstr "Thread: attached"
+
+#: src/features/project-instructions.ts:187
+msgid "Thread: paused"
+msgstr "Thread: paused"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "Tip: export the whole thread as Markdown from the thread toolbar"
@@ -5183,6 +5291,10 @@ msgstr "To skill"
 #: src/features/reading-panel.ts:527
 msgid "TODO"
 msgstr "TODO"
+
+#: src/features/project-instructions.ts:188
+msgid "Toggle instructions for this thread"
+msgstr "Toggle instructions for this thread"
 
 #: src/features/cheat-sheet.ts:42
 msgid "Toggle multi-select on the selected rows"
