@@ -157,18 +157,24 @@ const MESSAGES: Record<string, string> = {
   // --- plan ticks last ---
   'milestones/M101.md': 'docs(plan): tick the delivered m101 scope and criteria',
   'milestones/M102.md': 'docs(plan): tick the delivered m102 scope and criteria',
-  'packages/companion/test/mcp-server-host.unit.test.ts': 'test(companion): type the dispatch wrapper context',
-'packages/companion/src/bin.ts': 'fix(companion): probe the Bun runtime through globalThis',
-  'packages/companion/src/daemon.ts': 'fix(companion): stop redeclaring the daemon store flags as booleans',
+  'packages/companion/test/mcp-server-host.unit.test.ts':
+    'test(companion): type the dispatch wrapper context',
+  'packages/companion/src/bin.ts': 'fix(companion): probe the Bun runtime through globalThis',
+  'packages/companion/src/daemon.ts':
+    'fix(companion): stop redeclaring the daemon store flags as booleans',
   'packages/companion/src/live-context-host.ts': 'fix(companion): underscore the unused watcher id',
-  'packages/companion/src/mcp-server-host.ts': 'fix(companion): record MCP tool calls under the companion actor',
-  'packages/companion/src/services/index.ts': 'fix(companion): the M101 privilege-review surface corrections',
-  'packages/companion/test/checkpoints.unit.test.ts': 'test(companion): pass the id-only workspace to the manifest path',
-  'packages/companion/test/commands.unit.test.ts': 'test(companion): type the deny-path error shape',
-  'packages/companion/test/git-workflow.unit.test.ts': 'test(companion): complete the audit stub and event types',
-  'packages/companion/test/patch-pipeline.unit.test.ts': 'test(companion): underscore the unused workspace fixture',
-  'packages/companion/test/update.unit.test.ts': 'test(companion): type the update manifest fixtures end to end',
-
+  'packages/companion/src/mcp-server-host.ts':
+    'fix(companion): record MCP tool calls under the companion actor',
+  'packages/companion/test/checkpoints.unit.test.ts':
+    'test(companion): pass the id-only workspace to the manifest path',
+  'packages/companion/test/commands.unit.test.ts':
+    'test(companion): type the deny-path error shape',
+  'packages/companion/test/git-workflow.unit.test.ts':
+    'test(companion): complete the audit stub and event types',
+  'packages/companion/test/patch-pipeline.unit.test.ts':
+    'test(companion): underscore the unused workspace fixture',
+  'packages/companion/test/update.unit.test.ts':
+    'test(companion): type the update manifest fixtures end to end',
 }
 
 const missing = dirty.filter((f) => MESSAGES[f] === undefined)
