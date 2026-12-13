@@ -20,13 +20,17 @@ msgstr "(pouze odpověď)"
 msgid "(detached — text from the index)"
 msgstr "(odpojeno — text z indexu)"
 
+#: src/features/mcp-run-surface.ts:179
+msgid "(optional)"
+msgstr "(nepovinné)"
+
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:327
+#: src/features/palette/view.ts:341
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# položka} few {# položky} many {# položek} other {# položky}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:326
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# odkaz — {skillTitle}} few {# odkazy — {skillTitle}} many {# odkazů — {skillTitle}} other {# odkazy — {skillTitle}}}"
 
@@ -42,7 +46,7 @@ msgstr "{0} příloh"
 
 #. placeholder {0}: ledger.totals.count
 #. placeholder {1}: ledger.totals.tokens
-#: src/features/attachment-panel.ts:357
+#: src/features/attachment-panel.ts:358
 msgid "{0} attachments, {1} tokens"
 msgstr "{0} příloh, {1} tokenů"
 
@@ -121,20 +125,20 @@ msgstr "Zachováno {0} z {1} souborů (~{2} tokenů, rozpočet {3})"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:276
+#: src/features/attachment-panel.ts:277
 msgid "{0} of {1} tokens — near budget"
 msgstr "{0} z {1} tokenů — blízko rozpočtu"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:274
+#: src/features/attachment-panel.ts:275
 msgid "{0} of {1} tokens — over budget"
 msgstr "{0} z {1} tokenů — nad rozpočtem"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #. placeholder {2}: formatBytes(ledger.totals.bytes)
-#: src/features/attachment-panel.ts:277
+#: src/features/attachment-panel.ts:278
 msgid "{0} of {1} tokens · {2}"
 msgstr "{0} z {1} tokenů · {2}"
 
@@ -145,7 +149,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} z {1} vybraných tahů"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:299
+#: src/features/palette/view.ts:313
 msgid "{0} possible secrets"
 msgstr "{0} možných tajemství"
 
@@ -206,11 +210,11 @@ msgstr "{first} a {extra} další: nad limitem velikosti na soubor"
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} a {extra} další: neznámý typ souboru"
 
-#: src/features/palette/view.ts:324
+#: src/features/palette/view.ts:338
 msgid "{localCount} local"
 msgstr "{localCount} místních"
 
-#: src/features/palette/view.ts:323
+#: src/features/palette/view.ts:337
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} místních • {remoteCount} na skills.sh"
 
@@ -272,7 +276,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} tokenů z {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:301
+#: src/features/palette/view.ts:315
 msgid "~{0} tok · {scan}"
 msgstr "~{0} tok · {scan}"
 
@@ -281,7 +285,7 @@ msgid "~{tokens} tokens"
 msgstr "~{tokens} tokenů"
 
 #. placeholder {0}: item.findingsCount
-#: src/features/attachment-panel.ts:321
+#: src/features/attachment-panel.ts:322
 msgid "⚠ secrets: {0}"
 msgstr "⚠ tajemství: {0}"
 
@@ -336,7 +340,7 @@ msgstr "Protokol aktivit"
 msgid "Add"
 msgstr "Přidat"
 
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:816
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Nejprve přidejte příponu souboru (např. .{suggestedExt})"
 
@@ -436,7 +440,7 @@ msgstr "Odpověď"
 msgid "Answer {0}"
 msgstr "Odpověď {0}"
 
-#: src/features/workflow-runner-panel.ts:318
+#: src/features/workflow-runner-panel.ts:316
 msgid "Answer captured — continue to the next step?"
 msgstr "Odpověď zachycena — pokračovat dalším krokem?"
 
@@ -481,9 +485,9 @@ msgstr "Použít všechny soubory této odpovědi jako jeden atomický batch"
 msgid "Apply import"
 msgstr "Použít import"
 
-#: src/features/code-save.ts:714
-#: src/features/code-save.ts:770
-#: src/features/code-save.ts:780
+#: src/features/code-save.ts:732
+#: src/features/code-save.ts:788
+#: src/features/code-save.ts:798
 msgid "Apply merged"
 msgstr "Použít sloučené"
 
@@ -495,7 +499,7 @@ msgstr "Použít text režimu"
 msgid "Apply only"
 msgstr "Pouze použít"
 
-#: src/features/code-save.ts:480
+#: src/features/code-save.ts:484
 msgid "Apply patch"
 msgstr "Použít patch"
 
@@ -549,6 +553,10 @@ msgstr "Připojit"
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "Přesto připojit"
+
+#: src/features/mcp-run-surface.ts:444
+msgid "Attach as file"
+msgstr "Připojit jako soubor"
 
 #: src/devtools/panel.ts:573
 #: src/features/clipper-panel.ts:296
@@ -628,7 +636,7 @@ msgstr "Připojený kontext"
 msgid "Attached file: {fileName}"
 msgstr "Připojený soubor: {fileName}"
 
-#: src/features/attachment-panel.ts:388
+#: src/features/attachment-panel.ts:404
 msgid "Attachment could not be removed"
 msgstr "Přílohu nebylo možné odebrat"
 
@@ -636,7 +644,7 @@ msgstr "Přílohu nebylo možné odebrat"
 msgid "Attachment manager panel"
 msgstr "Panel správce příloh"
 
-#: src/features/attachment-panel.ts:420
+#: src/features/attachment-panel.ts:436
 #: src/features/paste-chip.ts:259
 msgid "Attachment name"
 msgstr "Název přílohy"
@@ -649,21 +657,29 @@ msgstr "Příloha nepotvrzena — text se zachovává"
 msgid "Attachment not removed — the host owns this chip"
 msgstr "Příloha neodstraněna — tento chip vlastní hostitel"
 
-#: src/features/attachment-panel.ts:375
+#: src/features/attachment-panel.ts:393
+msgid "Attachment remove blocked by automation guardrails"
+msgstr "Odebrání přílohy zablokovaly zajištění automatizace"
+
+#: src/features/attachment-panel.ts:376
 #: src/features/file-upload.ts:616
 msgid "Attachment removed"
 msgstr "Příloha odebrána"
 
-#: src/features/attachment-panel.ts:438
+#: src/features/attachment-panel.ts:454
 msgid "Attachment renamed to {next}"
 msgstr "Příloha přejmenována na {next}"
 
-#: src/features/attachment-panel.ts:211
-#: src/features/attachment-panel.ts:216
-#: src/features/attachment-panel.ts:587
+#: src/features/attachment-panel.ts:212
+#: src/features/attachment-panel.ts:217
+#: src/features/attachment-panel.ts:603
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Přílohy"
+
+#: src/features/mcp-run-surface.ts:497
+msgid "Attempt"
+msgstr "Pokus"
 
 #: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
@@ -719,7 +735,7 @@ msgstr "Dostupné na skills.sh"
 msgid "Back"
 msgstr "Zpět"
 
-#: src/features/palette/view.ts:129
+#: src/features/palette/view.ts:143
 msgid "Back to skills"
 msgstr "Zpět ke skillům"
 
@@ -886,7 +902,7 @@ msgstr "Poslední výměna v cache ({0} tahů)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Poslední výměna v cache ({0} tahů) • Čtení"
 
-#: src/features/code-save.ts:288
+#: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
@@ -907,11 +923,11 @@ msgstr "Rozhodnutí o oprávněních spravuje zásada vaší organizace — výz
 msgid "Capability grants"
 msgstr "Udělení oprávnění"
 
-#: src/features/workflow-runner-panel.ts:351
+#: src/features/workflow-runner-panel.ts:349
 msgid "Capture & continue"
 msgstr "Zachytit a pokračovat"
 
-#: src/features/workflow-runner-panel.ts:352
+#: src/features/workflow-runner-panel.ts:350
 msgid "Capture and continue"
 msgstr "Zachytit a pokračovat"
 
@@ -1001,7 +1017,7 @@ msgstr "Kontrolní body"
 msgid "Checkpoints pruned"
 msgstr "Kontrolní body pročištěny"
 
-#: src/features/attachment-panel.ts:330
+#: src/features/attachment-panel.ts:331
 msgid "chip"
 msgstr "čip"
 
@@ -1054,7 +1070,7 @@ msgstr "Vymazat všechno"
 msgid "Clear log"
 msgstr "Vymazat log"
 
-#: src/features/palette/view.ts:148
+#: src/features/palette/view.ts:162
 msgid "Clear search"
 msgstr "Vymazat hledání"
 
@@ -1156,7 +1172,7 @@ msgstr "Zavřít"
 msgid "Close AI model manager"
 msgstr "Zavřít správce modelů AI"
 
-#: src/features/attachment-panel.ts:220
+#: src/features/attachment-panel.ts:221
 msgid "Close attachments panel"
 msgstr "Zavřít panel příloh"
 
@@ -1441,7 +1457,7 @@ msgid "Context window nearly full"
 msgstr "Kontextové okno téměř plné"
 
 #: src/features/onboarding.ts:461
-#: src/features/workflow-runner-panel.ts:322
+#: src/features/workflow-runner-panel.ts:320
 msgid "Continue"
 msgstr "Pokračovat"
 
@@ -1504,7 +1520,7 @@ msgstr "Zkopírováno s neověřenou syntaxí (řádek {errLine})"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:89
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:473
 #: src/popup.ts:252
@@ -1540,7 +1556,7 @@ msgstr "Kopírovat jako Markdown"
 msgid "Copy BibTeX"
 msgstr "Kopírovat BibTeX"
 
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:89
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Zkopírovat čisté Markdown vlákno do schránky"
 
@@ -1639,7 +1655,7 @@ msgstr "CSV zkopírováno"
 msgid "Current tab"
 msgstr "Aktuální panel"
 
-#: src/features/workflow-runner-panel.ts:216
+#: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "Vlastní postup (JSON)"
 
@@ -1892,8 +1908,8 @@ msgstr "Povolit na tomto webu"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Povoleno — jednou znovu načtěte web, aby se tam Vexel spustil."
 
-#: src/features/workflow-runner-panel.ts:257
-#: src/features/workflow-runner-panel.ts:258
+#: src/features/workflow-runner-panel.ts:255
+#: src/features/workflow-runner-panel.ts:256
 msgid "End workflow"
 msgstr "Ukončit postup"
 
@@ -2027,7 +2043,7 @@ msgstr "Exportovat SVG"
 msgid "Export thread"
 msgstr "Exportovat vlákno"
 
-#: src/features/palette/view.ts:87
+#: src/features/palette/view.ts:90
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Exportovat…"
@@ -2066,8 +2082,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Neúspěšné požadavky"
 
-#: src/features/code-save.ts:651
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:669
+#: src/features/code-save.ts:858
 msgid "Failed to write file"
 msgstr "Soubor nebylo možné zapsat"
 
@@ -2113,12 +2129,12 @@ msgstr "Stahuje se {name} ({repo})..."
 msgid "Fetching…"
 msgstr "Stahuje se…"
 
-#: src/features/attachment-panel.ts:330
+#: src/features/attachment-panel.ts:331
 #: src/features/paste-chip.ts:182
 msgid "file"
 msgstr "soubor"
 
-#: src/features/code-save.ts:586
+#: src/features/code-save.ts:604
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Soubor existuje — zkontrolujte diff, pak přepište:"
 
@@ -2128,7 +2144,7 @@ msgid "files"
 msgstr "souborů"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:82
+#: src/features/palette/view.ts:85
 #: src/popup.ts:258
 msgid "Files"
 msgstr "Soubory"
@@ -2141,6 +2157,10 @@ msgstr "Soubory ({0})"
 #: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "změněných souborů"
+
+#: src/features/mcp-run-surface.ts:290
+msgid "Fill"
+msgstr "Vyplnit"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2158,7 +2178,7 @@ msgstr "Filtrovat podle webu"
 msgid "Filter failures"
 msgstr "Filtrovat selhání"
 
-#: src/features/palette/view.ts:209
+#: src/features/palette/view.ts:223
 msgid "Filter references..."
 msgstr "Filtrovat reference..."
 
@@ -2167,11 +2187,11 @@ msgstr "Filtrovat reference..."
 msgid "Filter rows"
 msgstr "Filtrovat řádky"
 
-#: src/features/palette/view.ts:212
+#: src/features/palette/view.ts:226
 msgid "Filter skills..."
 msgstr "Filtrovat skilly..."
 
-#: src/features/palette/view.ts:211
+#: src/features/palette/view.ts:225
 msgid "Filter this folder or search files..."
 msgstr "Filtrovat tuto složku nebo hledat soubory..."
 
@@ -2220,7 +2240,7 @@ msgstr "Pokyn k opravě"
 msgid "Fix undone"
 msgstr "Oprava vrácena"
 
-#: src/features/code-save.ts:369
+#: src/features/code-save.ts:373
 msgid "Folder"
 msgstr "Složka"
 
@@ -2239,7 +2259,7 @@ msgstr "Složka nepřipojena — vyberte ji v popupu nebo v paletě"
 msgid "Folder permission lost"
 msgstr "Oprávnění ke složce ztraceno"
 
-#: src/features/code-save.ts:274
+#: src/features/code-save.ts:278
 msgid "folder/filename.ext"
 msgstr "složka/soubor.ext"
 
@@ -2273,6 +2293,10 @@ msgstr "Vytvořen fork do nového promptu."
 msgid "Format"
 msgstr "Formátovat"
 
+#: src/features/mcp-run-surface.ts:285
+msgid "Frequent:"
+msgstr "Časté:"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "Obecné"
@@ -2288,6 +2312,10 @@ msgstr "Vygenerované shrnutí — {engineLabel}, ověřte proti odpovědi."
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "Přejít do nadřazené složky"
+
+#: src/features/mcp-run-surface.ts:617
+msgid "Grant denied — review the capability policy and try again"
+msgstr "Oprávnění zamítnuto — zkontrolujte politiku schopností a zkuste to znovu"
 
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
@@ -2448,6 +2476,10 @@ msgstr "Vložit {0}"
 msgid "Insert expanded"
 msgstr "Vložit rozbalené"
 
+#: src/features/mcp-run-surface.ts:440
+msgid "Insert inline"
+msgstr "Vložit do textu"
+
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "Vložit prompt skill"
@@ -2486,13 +2518,21 @@ msgstr "Dokument pokynů"
 msgid "Interactive tutorials"
 msgstr "Interaktivní tutoriály"
 
-#: src/features/palette/view.ts:102
+#: src/features/palette/view.ts:116
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Interaktivní uvítací prohlídka a nastavení lokální složky"
 
 #: src/options.ts:586
 msgid "Invalid JSON — nothing applied"
 msgstr "Neplatný JSON — nic nebylo použito"
+
+#: src/features/palette/view.ts:106
+msgid "Invoke an MCP tool (M98 user-invoked runner)"
+msgstr "Zavolat MCP nástroj (uživatelem vyvolávaný běžec M98)"
+
+#: src/features/mcp-run-surface.ts:154
+msgid "Invoke MCP tool"
+msgstr "Zavolat MCP nástroj"
 
 #: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
@@ -2548,7 +2588,7 @@ msgstr "Ponechat"
 msgid "Keep changes"
 msgstr "Zachovat změny"
 
-#: src/features/code-save.ts:620
+#: src/features/code-save.ts:638
 msgid "Keep current file"
 msgstr "Ponechat aktuální soubor"
 
@@ -2668,9 +2708,17 @@ msgstr "Loading commands…"
 msgid "Loading files..."
 msgstr "Načítání souborů..."
 
+#: src/features/mcp-run-surface.ts:693
+msgid "Loading MCP servers…"
+msgstr "Načítají se MCP servery…"
+
 #: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "Načítání skillů..."
+
+#: src/features/mcp-run-surface.ts:641
+msgid "Loading tools…"
+msgstr "Načítají se nástroje…"
 
 #: src/features/palette/view-rows.ts:111
 msgid "Loading..."
@@ -2733,23 +2781,44 @@ msgstr "Shody"
 msgid "Math tools"
 msgstr "Nástroje matematiky"
 
-#: src/features/code-save.ts:698
+#: src/features/palette/view.ts:106
+msgid "MCP"
+msgstr "MCP"
+
+#: src/features/mcp-run-surface.ts:472
+#: src/features/palette.ts:155
+msgid "MCP result inserted"
+msgstr "Výsledek MCP byl vložen"
+
+#: src/features/mcp-run-surface.ts:132
+msgid "MCP server"
+msgstr "MCP server"
+
+#: src/features/mcp-run-surface.ts:110
+msgid "MCP tools (user-invoked)"
+msgstr "MCP nástroje (vyvolané uživatelem)"
+
+#: src/features/mcp-run-surface.ts:245
+msgid "MCP tools need the companion native host ("
+msgstr "MCP nástroje vyžadují nativního hostitele průvodce ("
+
+#: src/features/code-save.ts:716
 msgid "Merge"
 msgstr "Sloučit"
 
-#: src/features/code-save.ts:782
+#: src/features/code-save.ts:800
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Sloučení selhalo — soubor se na disku změnil; otevřete znovu a zkontrolujte"
 
-#: src/features/code-save.ts:715
+#: src/features/code-save.ts:733
 msgid "Merge preview ready"
 msgstr "Náhled sloučení připraven"
 
-#: src/features/code-save.ts:739
+#: src/features/code-save.ts:757
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Sloučeno do {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:709
+#: src/features/code-save.ts:727
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Sloučená verze (vaše úpravy na disku + tento blok):"
 
@@ -2775,12 +2844,12 @@ msgid "Models and engines"
 msgstr "Modely a enginy"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:347
+#: src/features/attachment-panel.ts:348
 msgid "Move {0} down"
 msgstr "Přesunout {0} dolů"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:345
+#: src/features/attachment-panel.ts:346
 msgid "Move {0} up"
 msgstr "Přesunout {0} nahoru"
 
@@ -2816,11 +2885,11 @@ msgstr "Název"
 msgid "Name the profile first"
 msgstr "Nejprve pojmenujte profil"
 
-#: src/features/palette/view.ts:178
+#: src/features/palette/view.ts:192
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Navigace: šipky | Vložit: Enter | Nadřazený: vlevo"
 
-#: src/features/palette/view.ts:177
+#: src/features/palette/view.ts:191
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Navigace: šipky | Výběr: Mezerník | Připojit: Enter | Pack: Shift+Enter"
 
@@ -2840,11 +2909,11 @@ msgstr "Nikdy pro tento soubor"
 msgid "New"
 msgstr "Nový"
 
-#: src/features/code-save.ts:449
+#: src/features/code-save.ts:453
 msgid "new folder"
 msgstr "nová složka"
 
-#: src/features/code-save.ts:451
+#: src/features/code-save.ts:455
 msgid "New folder on save"
 msgstr "Nová složka při ukládání"
 
@@ -2914,7 +2983,7 @@ msgstr "Nenalezen žádný skladatel — nic se nepřipojuje."
 msgid "No composer found — the mode text is on the clipboard."
 msgstr "Editor nebyl nalezen — text režimu je ve schránce."
 
-#: src/features/workflow-runner-panel.ts:116
+#: src/features/workflow-runner-panel.ts:114
 msgid "No composer found — the workflow prompt is on the clipboard."
 msgstr "Editor nebyl nalezen — prompt postupu je ve schránce."
 
@@ -2992,6 +3061,10 @@ msgstr "Žádné odpovídající skilly."
 msgid "No matching threads."
 msgstr "Žádná odpovídající vlákna."
 
+#: src/features/mcp-run-surface.ts:711
+msgid "No MCP servers configured — add entries to the companion mcp.json"
+msgstr "Nejsou nakonfigurovány žádné MCP servery — přidejte položky do mcp.json průvodce"
+
 #: src/features/voice-dictation-panel.ts:202
 msgid "No microphone was found."
 msgstr "Nenalezen žádný mikrofon."
@@ -3035,7 +3108,7 @@ msgstr "Pro tento název neexistuje bezpečný adresář dovedností."
 msgid "No search matches to attach"
 msgstr "Žádné shody vyhledávání k připojení"
 
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:314
 msgid "No secrets detected"
 msgstr "Nezjištěna žádná tajemství"
 
@@ -3063,9 +3136,13 @@ msgstr "nic se nevymýšlí jako struktura."
 msgid "No thread"
 msgstr "Bez vlákna"
 
-#: src/features/workflow-runner-panel.ts:372
+#: src/features/workflow-runner-panel.ts:370
 msgid "No thread found to attach the workflow to."
 msgstr "Nenaleno vlákno pro připojení postupu."
+
+#: src/features/mcp-run-surface.ts:672
+msgid "No tools cataloged for this server"
+msgstr "Pro tento server nejsou katalogovány žádné nástroje"
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -3093,7 +3170,7 @@ msgstr "Nyní ne"
 msgid "Not verified yet"
 msgstr "Zatím neověřeno"
 
-#: src/features/attachment-panel.ts:303
+#: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "Zatím nic připojeno."
 
@@ -3326,10 +3403,10 @@ msgstr "Výjimka uložena"
 msgid "Oversized"
 msgstr "Přerostlé"
 
-#: src/features/code-save.ts:369
-#: src/features/code-save.ts:615
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:650
+#: src/features/code-save.ts:373
+#: src/features/code-save.ts:633
+#: src/features/code-save.ts:656
+#: src/features/code-save.ts:668
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Přepsat"
@@ -3382,7 +3459,7 @@ msgstr "Párovací klíč vypršel"
 msgid "Paste a patch first"
 msgstr "Nejprve vložte záplatu"
 
-#: src/features/workflow-runner-panel.ts:217
+#: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Vložte JSON dokument vexel.workflow/v1"
 
@@ -3429,7 +3506,7 @@ msgstr "RL zdroje záplat"
 msgid "Patch hunks"
 msgstr "Hunky patche"
 
-#: src/features/code-save.ts:488
+#: src/features/code-save.ts:492
 msgid "Patch hunks ready for review"
 msgstr "Hunky patche připraveny ke kontrole"
 
@@ -3744,8 +3821,8 @@ msgstr "Re-embed odmítnut"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Re-embeduje se {0} z {1} ({2}%)"
 
-#: src/features/workflow-runner-panel.ts:337
-#: src/features/workflow-runner-panel.ts:338
+#: src/features/workflow-runner-panel.ts:335
+#: src/features/workflow-runner-panel.ts:336
 msgid "Re-insert prompt"
 msgstr "Vložit prompt znovu"
 
@@ -3849,7 +3926,7 @@ msgstr "Znovuseskládáno z rozdělených bloků (není dostupná nativní kontr
 msgid "Recent files cache"
 msgstr "Cache nedávných souborů"
 
-#: src/features/code-save.ts:535
+#: src/features/code-save.ts:553
 msgid "Recent:"
 msgstr "Nedávné:"
 
@@ -3936,14 +4013,14 @@ msgstr "Uvolněte pro zastavení"
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "Přemapujte zkratky stránky na stránce nastavení; zkratku na úrovni prohlížeče spravujete na stránce rozšíření."
 
-#: src/features/attachment-panel.ts:348
+#: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/options.ts:436
 msgid "Remove"
 msgstr "Odstranit"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:349
+#: src/features/attachment-panel.ts:350
 msgid "Remove {0}"
 msgstr "Odstranit {0}"
 
@@ -3982,7 +4059,7 @@ msgstr "Odebráno z oblíbených."
 msgid "Removing..."
 msgstr "Odstraňuje se..."
 
-#: src/features/attachment-panel.ts:343
+#: src/features/attachment-panel.ts:344
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "Přejmenovat"
@@ -4096,6 +4173,7 @@ msgstr "obnovený tah (bez zvýraznění)"
 msgid "Resume"
 msgstr "Pokračovat"
 
+#: src/features/mcp-run-surface.ts:504
 #: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "Zkusit znovu"
@@ -4116,8 +4194,8 @@ msgstr "Vrátit při selhání"
 msgid "reverted"
 msgstr "vráceno"
 
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:870
+#: src/features/code-save.ts:767
+#: src/features/code-save.ts:888
 msgid "Reverted {relPath}"
 msgstr "{relPath} vráceno"
 
@@ -4129,7 +4207,7 @@ msgstr "Zkontrolovat"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Projděte diff pomocí /review-pr"
 
-#: src/features/code-save.ts:481
+#: src/features/code-save.ts:485
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Zkontrolovat a použít tento patch hunk po hunku"
 
@@ -4145,6 +4223,10 @@ msgstr "Kontrola selhala"
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "Zkontrolovat skill \"{0}\""
+
+#: src/features/mcp-run-surface.ts:419
+msgid "Review the findings before inserting"
+msgstr "Před vložením zkontrolujte nálezy"
 
 #: src/features/error-viewer-panel.ts:312
 msgid "Review the report, then copy or download it — you submit it yourself."
@@ -4236,11 +4318,11 @@ msgid "rows match"
 msgstr "řádků odpovídá"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:95
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:95
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4260,6 +4342,10 @@ msgstr "Spustit pipeline"
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Spusťte kontroly připojení a úložiště — každý nalezený problém přichází s opravou."
 
+#: src/features/mcp-run-surface.ts:359
+msgid "Run tool"
+msgstr "Spustit nástroj"
+
 #: src/features/tutorial-panel.ts:96
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "Spusťte dvě skutečné vestavěné dovednosti v testovacím editoru a naučte se mapu kláves."
@@ -4271,6 +4357,10 @@ msgstr "Running"
 #: src/features/patch-pipeline-surface.ts:233
 msgid "Running pipeline…"
 msgstr "Pipeline běží…"
+
+#: src/features/mcp-run-surface.ts:581
+msgid "Running…"
+msgstr "Běží…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4300,9 +4390,9 @@ msgstr "Ukázka: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Skladatel v sandboxu — zkuste zde skill s lomítkem"
 
-#: src/features/code-save.ts:284
-#: src/features/code-save.ts:818
-#: src/features/code-save.ts:835
+#: src/features/code-save.ts:288
+#: src/features/code-save.ts:836
+#: src/features/code-save.ts:853
 msgid "Save"
 msgstr "Uložit"
 
@@ -4310,7 +4400,7 @@ msgstr "Uložit"
 msgid "Save anyway (override)"
 msgstr "Přesto uložit (přepsat)"
 
-#: src/features/code-save.ts:164
+#: src/features/code-save.ts:168
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Uložit blok kódu do lokálního souboru přes Vexel Bridge"
 
@@ -4322,9 +4412,9 @@ msgstr "Uložit kód do souboru"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:640
-#: src/features/code-save.ts:773
-#: src/features/code-save.ts:820
+#: src/features/code-save.ts:658
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:838
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Uložení odepřeno politikou workspace: {0}"
 
@@ -4346,7 +4436,7 @@ msgstr "Uložte aktuální nastavení jako pojmenovaný profil, přepínejte pro
 msgid "Save this thread's code blocks"
 msgstr "Uložit bloky kódu tohoto vlákna"
 
-#: src/features/code-save.ts:170
+#: src/features/code-save.ts:174
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Uložit do souboru"
@@ -4355,24 +4445,24 @@ msgstr "Uložit do souboru"
 msgid "Saved"
 msgstr "Uloženo"
 
-#: src/features/code-save.ts:632
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:650
+#: src/features/code-save.ts:879
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Uloženo {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:571
+#: src/features/code-save.ts:589
 msgid "Saved ✓"
 msgstr "Uloženo ✓"
 
-#: src/features/code-save.ts:659
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:677
+#: src/features/code-save.ts:867
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Uloženo lokálně: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:719
-#: src/features/code-save.ts:804
-#: src/features/code-save.ts:806
+#: src/features/code-save.ts:643
+#: src/features/code-save.ts:737
+#: src/features/code-save.ts:822
+#: src/features/code-save.ts:824
 msgid "Saving..."
 msgstr "Ukládá se..."
 
@@ -4415,7 +4505,7 @@ msgstr "Odskrolujte k poslednímu promptu"
 msgid "Scroll to your last prompt"
 msgstr "Odskrolujte k vašemu poslednímu promptu"
 
-#: src/features/palette/view.ts:141
+#: src/features/palette/view.ts:155
 msgid "Search a skill or file..."
 msgstr "Hledat skill nebo soubor..."
 
@@ -4482,11 +4572,11 @@ msgstr "Tajemství"
 msgid "secrets redacted"
 msgstr "utajované údaje skryty"
 
-#: src/features/attachment-panel.ts:323
+#: src/features/attachment-panel.ts:324
 msgid "secrets: none"
 msgstr "tajemství: žádná"
 
-#: src/features/attachment-panel.ts:324
+#: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "tajemství: neznámé"
 
@@ -4534,7 +4624,7 @@ msgstr "Odeslání zablokováno — možná tajemství: {0}"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Senior code review zaměřený na bugy, bezpečnostní okrajové případy, race conditions a udržovatelnost."
 
-#: src/features/workflow-runner-panel.ts:347
+#: src/features/workflow-runner-panel.ts:345
 msgid "Sent? Capture the answer, then continue."
 msgstr "Odesláno? Zachyťte odpověď a pokračujte."
 
@@ -4714,8 +4804,8 @@ msgstr "Skill aktualizována — v karanténě do příští kontroly"
 msgid "Skill write failed"
 msgstr "Zápis skillu selhal"
 
-#: src/features/palette/view.ts:79
-#: src/features/palette/view.ts:132
+#: src/features/palette/view.ts:82
+#: src/features/palette/view.ts:146
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Skilly"
@@ -4850,7 +4940,7 @@ msgstr "Připravení selhalo"
 msgid "Star on GitHub"
 msgstr "Dát hvězdičku na GitHubu"
 
-#: src/features/workflow-runner-panel.ts:221
+#: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "Spustit vlastní postup"
 
@@ -4867,13 +4957,13 @@ msgid "Start using Vexel"
 msgstr "Začít používat Vexel"
 
 #. placeholder {0}: doc.name
-#: src/features/workflow-runner-panel.ts:208
+#: src/features/workflow-runner-panel.ts:206
 msgid "Start workflow {0}"
 msgstr "Spustit postup {0}"
 
 #. placeholder {0}: String(stepIndex)
 #. placeholder {1}: String(workflow.steps.length)
-#: src/features/workflow-runner-panel.ts:244
+#: src/features/workflow-runner-panel.ts:242
 msgid "Step {0} of {1}"
 msgstr "Krok {0} z {1}"
 
@@ -5157,9 +5247,13 @@ msgstr "Dovednost má validační chyby — uložte s přepsáním nebo je oprav
 msgid "The speech engine failed (network)."
 msgstr "Hlasový engine selhal (síť)."
 
-#: src/features/workflow-runner-panel.ts:391
+#: src/features/workflow-runner-panel.ts:389
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "Uložený stav postupu není k dispozici — spusťte postup."
+
+#: src/features/mcp-run-surface.ts:600
+msgid "The tool reported an error"
+msgstr "Nástroj nahlásil chybu"
 
 #: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
@@ -5216,6 +5310,10 @@ msgstr "Tento prompt nelze převést na platnou skill."
 #: src/features/compare-panel.ts:278
 msgid "This thread"
 msgstr "Toto vlákno"
+
+#: src/features/mcp-run-surface.ts:338
+msgid "This tool takes no arguments"
+msgstr "Tento nástroj nepřebírá žádné argumenty"
 
 #: src/features/thread-library-panel.ts:823
 msgid "Thread captured"
@@ -5311,6 +5409,14 @@ msgstr "tokenů"
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Příliš mnoho pokusů — vygenerujte na bridgeu nový kód"
 
+#: src/features/mcp-run-surface.ts:405
+msgid "tool error · "
+msgstr "chyba nástroje · "
+
+#: src/features/mcp-run-surface.ts:834
+msgid "Tools"
+msgstr "Nástroje"
+
 #: src/features/voice-dictation-panel.ts:399
 msgid "Transcript inserted"
 msgstr "Transkript vložen"
@@ -5334,6 +5440,10 @@ msgstr "Spouštěče"
 #: src/features/skill-editor.ts:177
 msgid "Triggers (comma-separated)"
 msgstr "Spouštěče (oddělené čárkami)"
+
+#: src/features/mcp-run-surface.ts:410
+msgid "truncated"
+msgstr "zkráceno"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5409,8 +5519,8 @@ msgstr "Odarchivovat"
 msgid "unavailable"
 msgstr "nedostupné"
 
-#: src/features/code-save.ts:744
-#: src/features/code-save.ts:866
+#: src/features/code-save.ts:762
+#: src/features/code-save.ts:884
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Zpět"
@@ -5419,8 +5529,8 @@ msgstr "Zpět"
 msgid "Undo all"
 msgstr "Vrátit vše"
 
-#: src/features/code-save.ts:753
-#: src/features/code-save.ts:874
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:892
 msgid "Undo failed"
 msgstr "Zpět selhalo"
 
@@ -5597,7 +5707,7 @@ msgstr "Vexel zůstává nečinný na originech, které jste neschválili — po
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel tutoriály"
 
-#: src/boot.ts:56
+#: src/boot.ts:57
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel byl aktualizován — znovu načtěte stránku, abyste jej znovu povolili."
 
@@ -5653,19 +5763,19 @@ msgstr "Co každý podporovaný web povoluje, generováno z registrovaných adap
 msgid "While the palette is open"
 msgstr "Zatímco je paleta otevřená"
 
-#: src/features/workflow-runner-panel.ts:273
+#: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "Postup dokončen."
 
-#: src/features/workflow-runner-panel.ts:265
+#: src/features/workflow-runner-panel.ts:263
 msgid "Workflow ended."
 msgstr "Postup ukončen."
 
-#: src/features/workflow-runner-panel.ts:176
+#: src/features/workflow-runner-panel.ts:174
 msgid "Workflow prompt inserted — review and send it yourself."
 msgstr "Prompt postupu vložen — zkontrolujte a odešlete sami."
 
-#: src/features/workflow-runner-panel.ts:198
+#: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "Pracovní postupy"
 
