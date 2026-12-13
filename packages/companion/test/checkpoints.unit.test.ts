@@ -207,8 +207,6 @@ describe('M81 CheckpointStore — interop and the timeline', () => {
     const dir = stateDir()
     const store = new CheckpointStore({ stateDir: dir })
     expect(store.stateDir).toBe(dir)
-    expect(store.manifestPath({ id: 'ws-ck', name: 'n', path: '/tmp/x' })).toContain(
-      path.join('checkpoints', 'ws-ck')
-    )
+    expect(store.manifestPath({ id: 'ws-ck' })).toContain(path.join('checkpoints', 'ws-ck'))
   })
 })
