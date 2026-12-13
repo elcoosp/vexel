@@ -9,6 +9,7 @@ import { rpc } from '@vexel/protocol'
 // the disk comparison, the three-way merge and the M17 verdict all come
 // from the shared pure engine in @vexel/core (same code on every transport).
 import {
+  BoundedLruCache,
   extForLanguage,
   inferApplyPaths,
   languageDefaultName,
@@ -111,8 +112,20 @@ function inferRankedPaths(
  * three-way merge base (quoted: "base = last Vexel-written version").
  * In-memory only: nothing new is persisted, and Forget-everything clears
  * it with the page.
+ *
+ * M178 (milestones/M178.md): "bounded LRUs" — the map was unbounded per
+ * session and grew with every distinct written path (a 500-turn session
+ * with per-turn writes retained every body); it is a 64-path LRU now, so
+ * the merge base for the paths a session actually revisits survives and
+ * the retention stays flat no matter how many paths a long thread touches.
+ * The three-way merge falls back to the stored copy when the base was
+ * evicted (documented degradation, not data loss: the on-disk file is the
+ * source of truth for the merge).
  */
-const lastWrittenByPath = new Map<string, string>()
+const lastWrittenByPath = new BoundedLruCache<string, string>({
+  capacity: 64,
+  sizeOf: (body) => body.length,
+})
 
 export function initCodeSave(notify: NotifyFn): () => void {
   const mountSaveButton = (container: HTMLElement) => {
