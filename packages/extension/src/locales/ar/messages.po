@@ -111,6 +111,14 @@ msgstr "{0} ميجابايت"
 msgid "{0} MB of vectors"
 msgstr "{0} ميجابايت من المتجهات"
 
+#. placeholder {0}: plan.includedCount
+#. placeholder {1}: plan.sections.length
+#. placeholder {2}: plan.totalTokens
+#. placeholder {3}: plan.budgetTokens
+#: src/features/project-instructions.ts:217
+msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
+msgstr "تم الاحتفاظ بـ {0} من {1} ملف (~{2} رمز، الميزانية {3})"
+
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #: src/features/attachment-panel.ts:276
@@ -566,6 +574,10 @@ msgstr "أرفق ملفات واحزم مجلدات كاملة بـ@"
 msgid "Attach image"
 msgstr "إرفاق صورة"
 
+#: src/features/project-instructions.ts:197
+msgid "Attach instructions to the composer"
+msgstr "إرفاق التعليمات بالمُحرِّر"
+
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
 msgstr "إرفاق منقّى"
@@ -593,6 +605,7 @@ msgstr "إرفاق الإدخال المحدد"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
+#: src/features/project-instructions.ts:198
 msgid "Attach to composer"
 msgstr "إرفاق إلى المُركِّب"
 
@@ -655,6 +668,15 @@ msgstr "تلقائي"
 #: src/popup.ts:198
 msgid "Auto ({code})"
 msgstr "تلقائي ({code})"
+
+#: src/features/skill-suggest.ts:171
+msgid "Auto rule"
+msgstr "قاعدة تلقائية"
+
+#. placeholder {0}: auto.skillId
+#: src/features/skill-suggest.ts:433
+msgid "Auto rule attached {0}."
+msgstr "ألحقت القاعدة التلقائية {0}."
 
 #: src/options.ts:81
 msgid "Auto-format repaired code"
@@ -1140,6 +1162,10 @@ msgstr "إغلاق لوحة ميزانية السياق"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "إغلاق مدير نماذج التضمين"
+
+#: src/features/project-instructions.ts:174
+msgid "Close project instructions"
+msgstr "إغلاق تعليمات المشروع"
 
 #: src/features/prompt-history-panel.ts:298
 msgid "Close prompt history panel"
@@ -1719,9 +1745,18 @@ msgstr "معاينة الفرق: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "البعد {0} · خصائص كلمات ورموز مجزّأة"
 
+#: src/features/project-instructions.ts:218
+msgid "Disabled — untrusted instructions require explicit enable."
+msgstr "معطّل — التعليمات غير الموثوقة تتطلب تمكينًا صريحًا."
+
 #: src/features/budget-panel.ts:306
+#: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "تجاهل"
+
+#: src/features/skill-suggest.ts:159
+msgid "Dismiss the suggestion"
+msgstr "تجاهل الاقتراح"
 
 #: src/features/error-viewer-panel.ts:350
 #: src/options.ts:856
@@ -2360,6 +2395,7 @@ msgstr "حقن تغييرات المستودع المجهزة وغير المج�
 msgid "Input"
 msgstr "إدخال"
 
+#: src/features/skill-suggest.ts:148
 #: src/features/snippet-panel.ts:404
 msgid "Insert"
 msgstr "إدراج"
@@ -2376,6 +2412,10 @@ msgstr "إدراج موسع"
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "إدراج مهارة برومبت"
+
+#: src/features/skill-suggest.ts:149
+msgid "Insert suggested skill"
+msgstr "إدراج المهارة المقترحة"
 
 #: src/features/palette/view-rows.ts:116
 msgid "Install"
@@ -2394,6 +2434,14 @@ msgstr "فشل التثبيت: {errMsg}"
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "ذاكرة المعاينة الفورية"
+
+#: src/features/project-instructions.ts:203
+msgid "Instructions attached to the composer — nothing was sent."
+msgstr "تم إرفاق التعليمات بالمُحرِّر — لم يُرسل شيء."
+
+#: src/features/project-instructions.ts:181
+msgid "Instructions document"
+msgstr "مستند التعليمات"
 
 #: src/options.ts:113
 msgid "Interactive tutorials"
@@ -2708,6 +2756,18 @@ msgstr "نقل التحديد أعلى"
 #: src/features/multi-file.ts:123
 msgid "Multi-file answer"
 msgstr "إجابة متعددة الملفات"
+
+#: src/features/skill-suggest.ts:153
+msgid "Mute"
+msgstr "كتم"
+
+#: src/features/skill-suggest.ts:154
+msgid "Mute this suggestion"
+msgstr "كتم هذا الاقتراح"
+
+#: src/features/skill-suggest.ts:379
+msgid "Muted — the suggestion will not come back."
+msgstr "تم الكتم — لن يعود هذا الاقتراح."
 
 #: src/features/skill-editor.ts:187
 msgid "Name"
@@ -3517,6 +3577,11 @@ msgstr "حُذف الملف الشخصي"
 msgid "Profiles & per-site settings"
 msgstr "الملفات الشخصية والإعدادات لكل موقع"
 
+#: src/features/project-instructions.ts:165
+#: src/features/project-instructions.ts:170
+msgid "Project instructions"
+msgstr "تعليمات المشروع"
+
 #: src/features/snippet-panel.ts:343
 msgid "prompt"
 msgstr "برومبت"
@@ -4094,6 +4159,10 @@ msgstr "م رفض التراجع: {0}"
 msgid "Rolled back — {0}"
 msgstr "م التراجع — {0}"
 
+#: src/features/project-instructions.ts:225
+msgid "root"
+msgstr "الجذر"
+
 #: src/features/log-tail-surface.ts:189
 msgid "rotated — reading the new file"
 msgstr "تم التدوير — يُقرأ الملف الجديد"
@@ -4242,6 +4311,11 @@ msgstr "حُفظ محليًا: {relPath} ({localBytes} بايت)"
 #: src/features/code-save.ts:793
 msgid "Saving..."
 msgstr "جارٍ الحفظ..."
+
+#. placeholder {0}: s.scope
+#: src/features/project-instructions.ts:225
+msgid "scope {0}"
+msgstr "النطاق {0}"
 
 #: src/features/intake-drop.ts:363
 msgid "Screenshot"
@@ -4497,6 +4571,11 @@ msgstr "ثُبتت المهارة \"{name}\""
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "ثُبتت المهارة \"{name}\" — راجعها للتفعيل"
 
+#. placeholder {0}: s.skillId
+#: src/features/skill-suggest.ts:366
+msgid "Skill {0} inserted into the composer."
+msgstr "تم إدراج المهارة {0} في المُحرِّر."
+
 #: src/features/skill-editor.ts:198
 msgid "Skill body"
 msgstr "نص المهارة"
@@ -4523,6 +4602,10 @@ msgstr "حُفظت المهارة"
 #: src/features/skill-editor.ts:381
 msgid "Skill saved to {0}"
 msgstr "تم حفظ المهارة في {0}"
+
+#: src/features/skill-suggest.ts:117
+msgid "Skill suggestion"
+msgstr "اقتراح مهارة"
 
 #: src/features/palette/review.ts:38
 msgid "Skill updated — quarantined until re-review"
@@ -4731,6 +4814,11 @@ msgstr "استُخدم {0} ميجابايت من {1} ميجابايت"
 msgid "Stored sealed on this device only."
 msgstr "محفوظ مختوم على هذا الجهاز فقط."
 
+#. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
+#: src/features/skill-suggest.ts:168
+msgid "Suggested because {0}"
+msgstr "مُقترَح لأن {0}"
+
 #: src/features/error-viewer-panel.ts:335
 msgid "Suggested fixes"
 msgstr "إصلاحات مقترحة"
@@ -4738,6 +4826,10 @@ msgstr "إصلاحات مقترحة"
 #: src/features/error-viewer-panel.ts:319
 msgid "Suggested fixes from the local FAQ"
 msgstr "إصلاحات مقترحة من الأسئلة الشائعة المحلية"
+
+#: src/features/skill-suggest.ts:169
+msgid "Suggested from the session context"
+msgstr "مُقترَح من سياق الجلسة"
 
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
@@ -4943,6 +5035,10 @@ msgstr "حزمة repro كبيرة جدًا بحيث لا يمكن تصديرها
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "شل التراجع — التصحيح المطبق يبقى مسجلاً."
 
+#: src/features/skill-suggest.ts:368
+msgid "The skill content could not be loaded."
+msgstr "تعذر تحميل محتوى المهارة."
+
 #: src/features/skill-editor.ts:374
 msgid "The skill has validation errors — save with override or fix them."
 msgstr "المهارة بها أخطاء تحقق — احفظ مع التجاوز أو أصلحها."
@@ -4950,6 +5046,10 @@ msgstr "المهارة بها أخطاء تحقق — احفظ مع التجاو
 #: src/features/voice-dictation-panel.ts:203
 msgid "The speech engine failed (network)."
 msgstr "فشل محرك الكلام (شبكة)."
+
+#: src/features/project-instructions.ts:264
+msgid "The workspace could not be read."
+msgstr "تعذر قراءة مساحة العمل."
 
 #: src/options.ts:62
 msgid "Theme"
@@ -5039,6 +5139,14 @@ msgstr "مخطط المحادثة"
 msgid "Thread saved to the library"
 msgstr "حُفظت المحادثة إلى المكتبة"
 
+#: src/features/project-instructions.ts:187
+msgid "Thread: attached"
+msgstr "الجلسة: مُرفقة"
+
+#: src/features/project-instructions.ts:187
+msgid "Thread: paused"
+msgstr "الجلسة: متوقفة"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "نصيحة: صدّر المحادثة كاملة بصيغة Markdown من شريط أدوات المحادثة"
@@ -5063,6 +5171,10 @@ msgstr "إلى مهارة"
 #: src/features/reading-panel.ts:527
 msgid "TODO"
 msgstr "TODO"
+
+#: src/features/project-instructions.ts:188
+msgid "Toggle instructions for this thread"
+msgstr "تبديل التعليمات لهذه الجلسة"
 
 #: src/features/cheat-sheet.ts:42
 msgid "Toggle multi-select on the selected rows"
