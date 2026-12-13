@@ -36,7 +36,10 @@ import type { CompanionUpdater } from './update.ts'
 import { parseMcpServersDocument, planUpdatePoll, type McpServerConfigV1 } from '@vexel/core'
 import { createCompanionMcpManager, type McpManager } from './mcp.ts'
 
-export interface DaemonOptions extends ServiceHostDeps {
+export interface DaemonOptions extends Omit<
+  ServiceHostDeps,
+  'watch' | 'policy' | 'audit' | 'index' | 'checkpoints' | 'mcp'
+> {
   /** Directory bundle; defaults to the live per-OS derivation. */
   dirs?: CompanionDirs
   /** The host's advertised capability vocabulary (default: the M65 set). */
@@ -129,7 +132,10 @@ export function socketTransport(socket: net.Socket): CompanionTransport {
   }
 }
 
-export interface DaemonOptions extends ServiceHostDeps {
+export interface DaemonOptions extends Omit<
+  ServiceHostDeps,
+  'watch' | 'policy' | 'audit' | 'index' | 'checkpoints' | 'mcp'
+> {
   /** Directory bundle; defaults to the live per-OS derivation. */
   dirs?: CompanionDirs
   /** The host's advertised capability vocabulary (default: the M65 set). */
