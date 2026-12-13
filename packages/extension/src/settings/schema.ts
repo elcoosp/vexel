@@ -414,6 +414,18 @@ export interface VexelSettings {
     /** M132: open the read-aloud card. */
     readAloud: string
   }
+  /**
+   * M96 (milestones/M96.md): the global automation posture. `enabled` is
+   * the kill switch for every automated action Vexel takes on the host
+   * site (the attachment-chip remove today, any composer send path that
+   * ever lands): automation still requires a recent trusted user gesture
+   * and rides the per-minute send cap — the switch is the one control
+   * that turns ALL of it off ("Kill switch to disable automation
+   * globally." / "Global kill switch works.").
+   */
+  automation: {
+    enabled: boolean
+  }
   advanced: {
     debugLogging: boolean
   }
@@ -658,6 +670,10 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     readAloud: 'Alt+Shift+A',
   },
   advanced: { debugLogging: false },
+  // M96: the automation kill switch defaults ON (permitted) — the switch
+  // is the OFF position, not an opt-in; the gesture + rate guardrails
+  // hold either way.
+  automation: { enabled: true },
 }
 
 const SECTION_ORDER: SettingsSection[] = [
@@ -681,6 +697,9 @@ const SECTION_ORDER: SettingsSection[] = [
   'audio',
   'budget',
   'features',
+  // M96: the global automation posture (the kill switch section; the
+  // heading rides the sectionLabels fallback like history/library/ai).
+  'automation',
   'bridge',
   'advanced',
 ]
@@ -1670,6 +1689,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     description: 'Verbose developer logging (English only, in-memory, never networked).',
     since: '0.4.0',
     stability: 'stable',
+  },
+  {
+    path: 'automation.enabled',
+    section: 'automation',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: every automated action Vexel takes on the host site (M96) — the attachment-chip remove today, any composer send path that ever lands. Automation additionally requires a recent trusted user gesture and rides the per-minute send cap (10/min); flipping this off turns ALL of it off immediately. The policy lives in docs/security/automation-policy.md.',
+    since: '0.4.0',
+    stability: 'experimental',
   },
 ]
 
