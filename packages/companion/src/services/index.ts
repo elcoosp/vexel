@@ -127,6 +127,7 @@ import { runGit, runGitWithHooks } from '@vexel/bridge/src/git-runner.ts'
 import type { KeychainBackend } from '../keychain.ts'
 // M97: the MCP connection manager (the mcp.* wire surface).
 import type { McpManager } from '../mcp.ts'
+import type { LiveContextHost } from '../live-context-host.ts'
 // M69: the updater mount — the daemon wires createCompanionUpdater; the
 // services render its check/apply/status over the wire.
 import type { CompanionUpdater } from '../update.ts'
@@ -256,6 +257,8 @@ export interface ServiceHostDeps {
    * state of a host without an mcp.json.
    */
   mcp?: McpManager
+  /** M100: the live-context host (the live.* wire surface + nudge emission). */
+  liveContexts?: LiveContextHost
 }
 
 export interface ServiceCallContext {
@@ -319,6 +322,8 @@ interface HostParams {
   keychain: KeychainBackend | null
   /** M97: the MCP connection manager (optional; armed when mounted). */
   mcp: McpManager | null
+  /** M100: the live-context host (the live.* wire surface). */
+  liveContexts: LiveContextHost | null
 }
 
 /**
@@ -2603,6 +2608,70 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
       },
     },
 
+    // -- M100 live context ---------------------------------------------------
+    //
+    // The subscription surface rides the `workspace` capability:
+    // subscribe/attach MUTATE daemon-side registry state (paths + content
+    // hashes only — metadata, never file content) and ride the M74 grant
+    // gate like every other mutating flow. Nudges publish through the
+    // event broker in the watcher batch tick (the M100 < 2 s budget), not
+    // through these routes.
+
+    'live.subscribe': {
+      cap: 'workspace',
+      handle: async (p) => {
+        if (!p.liveContexts)
+          throw new BridgeError('E_INVALID', 400, 'live context host not mounted')
+        const params = body(p)
+        requireGrant(p, 'live.subscribe', params)
+        const relPaths = Array.isArray(params['relPaths'])
+          ? (params['relPaths'] as unknown[])
+              .filter((v): v is string => typeof v === 'string')
+              .slice(0, 64)
+          : []
+        const packs = Array.isArray(params['packs'])
+          ? (params['packs'] as unknown[])
+              .filter((v): v is string => typeof v === 'string')
+              .slice(0, 16)
+          : []
+        p.liveContexts.subscribe(str(params['threadKey']), relPaths, packs)
+        return { ok: true }
+      },
+    },
+
+    'live.unsubscribe': {
+      cap: 'workspace',
+      handle: async (p) => {
+        if (!p.liveContexts)
+          throw new BridgeError('E_INVALID', 400, 'live context host not mounted')
+        p.liveContexts.unsubscribe(str(body(p)['threadKey']))
+        return { ok: true }
+      },
+    },
+
+    'live.attach': {
+      cap: 'workspace',
+      handle: async (p) => {
+        if (!p.liveContexts)
+          throw new BridgeError('E_INVALID', 400, 'live context host not mounted')
+        const params = body(p)
+        requireGrant(p, 'live.attach', params)
+        p.liveContexts.attach(str(params['threadKey']), str(params['relPath']), str(params['hash']))
+        return { ok: true }
+      },
+    },
+
+    'live.setMuted': {
+      cap: 'workspace',
+      handle: async (p) => {
+        if (!p.liveContexts)
+          throw new BridgeError('E_INVALID', 400, 'live context host not mounted')
+        const params = body(p)
+        p.liveContexts.setMuted(str(params['threadKey']), params['muted'] === true)
+        return { ok: true }
+      },
+    },
+
     'update.status': {
       cap: null,
       handle: async (p) => {
@@ -2844,6 +2913,7 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     updater: deps.updater ?? null,
     keychain: deps.keychain ?? null,
     mcp: deps.mcp ?? null,
+    liveContexts: deps.liveContexts ?? null,
   })
 
   const services: Record<string, CompanionService> = {}
