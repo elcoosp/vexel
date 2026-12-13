@@ -55,6 +55,9 @@ export function createRowRenderer(cb: PaletteViewCallbacks) {
     if (parts.refCount) out.push(plural(parts.refCount, { one: '# ref', other: '# refs' }))
     if (typeof parts.chars === 'number') out.push(formatChars(parts.chars))
     if (parts.installs) out.push(t`${parts.installs} installs`)
+    // M90: "Verified publishers via signed manifests … and badge UI." —
+    // the verified marker renders only for manifest-verified rows.
+    if (parts.verified) out.push(t`Verified publisher`)
     return out.join(' • ')
   }
 
