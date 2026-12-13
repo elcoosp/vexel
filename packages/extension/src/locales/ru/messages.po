@@ -20,13 +20,17 @@ msgstr "(только ответ)"
 msgid "(detached — text from the index)"
 msgstr "(отсоединено — текст из индекса)"
 
+#: src/features/mcp-run-surface.ts:179
+msgid "(optional)"
+msgstr "(необязательно)"
+
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:327
+#: src/features/palette/view.ts:341
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# элемент} few {# элемента} many {# элементов} other {# элемента}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:312
+#: src/features/palette/view.ts:326
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# ссылка — {skillTitle}} few {# ссылки — {skillTitle}} many {# ссылок — {skillTitle}} other {# ссылки — {skillTitle}}}"
 
@@ -42,7 +46,7 @@ msgstr "{0} вложений"
 
 #. placeholder {0}: ledger.totals.count
 #. placeholder {1}: ledger.totals.tokens
-#: src/features/attachment-panel.ts:357
+#: src/features/attachment-panel.ts:358
 msgid "{0} attachments, {1} tokens"
 msgstr "{0} вложений, {1} токенов"
 
@@ -121,20 +125,20 @@ msgstr "Сохранено {0} из {1} файлов (~{2} токенов, бю�
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:276
+#: src/features/attachment-panel.ts:277
 msgid "{0} of {1} tokens — near budget"
 msgstr "{0} из {1} токенов — близко к лимиту"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
-#: src/features/attachment-panel.ts:274
+#: src/features/attachment-panel.ts:275
 msgid "{0} of {1} tokens — over budget"
 msgstr "{0} из {1} токенов — превышен лимит"
 
 #. placeholder {0}: ledger.totals.tokens
 #. placeholder {1}: ledger.totals.tokenBudget
 #. placeholder {2}: formatBytes(ledger.totals.bytes)
-#: src/features/attachment-panel.ts:277
+#: src/features/attachment-panel.ts:278
 msgid "{0} of {1} tokens · {2}"
 msgstr "{0} из {1} ходов · {2}"
 
@@ -145,7 +149,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} из {1} ходов выбрано"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:299
+#: src/features/palette/view.ts:313
 msgid "{0} possible secrets"
 msgstr "{0} возможных секретов"
 
@@ -206,11 +210,11 @@ msgstr "{first} и ещё {extra}: превышен лимит размера ф
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} и ещё {extra}: неизвестный тип файла"
 
-#: src/features/palette/view.ts:324
+#: src/features/palette/view.ts:338
 msgid "{localCount} local"
 msgstr "{localCount} локальных"
 
-#: src/features/palette/view.ts:323
+#: src/features/palette/view.ts:337
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} локальных • {remoteCount} на skills.sh"
 
@@ -272,7 +276,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} токенов из {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:301
+#: src/features/palette/view.ts:315
 msgid "~{0} tok · {scan}"
 msgstr "~{0} ток · {scan}"
 
@@ -281,7 +285,7 @@ msgid "~{tokens} tokens"
 msgstr "~{tokens} токенов"
 
 #. placeholder {0}: item.findingsCount
-#: src/features/attachment-panel.ts:321
+#: src/features/attachment-panel.ts:322
 msgid "⚠ secrets: {0}"
 msgstr "⚠ секреты: {0}"
 
@@ -336,7 +340,7 @@ msgstr "Журнал активности"
 msgid "Add"
 msgstr "Добавить"
 
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:816
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Сначала добавьте расширение файла (например, .{suggestedExt})"
 
@@ -436,7 +440,7 @@ msgstr "Ответ"
 msgid "Answer {0}"
 msgstr "Ответ {0}"
 
-#: src/features/workflow-runner-panel.ts:318
+#: src/features/workflow-runner-panel.ts:316
 msgid "Answer captured — continue to the next step?"
 msgstr "Ответ захвачен — перейти к следующему шагу?"
 
@@ -481,9 +485,9 @@ msgstr "Применить все файлы ответа как одну ато
 msgid "Apply import"
 msgstr "Применить импорт"
 
-#: src/features/code-save.ts:714
-#: src/features/code-save.ts:770
-#: src/features/code-save.ts:780
+#: src/features/code-save.ts:732
+#: src/features/code-save.ts:788
+#: src/features/code-save.ts:798
 msgid "Apply merged"
 msgstr "Применить объединённое"
 
@@ -495,7 +499,7 @@ msgstr "Применить текст режима"
 msgid "Apply only"
 msgstr "Только применение"
 
-#: src/features/code-save.ts:480
+#: src/features/code-save.ts:484
 msgid "Apply patch"
 msgstr "Применить патч"
 
@@ -549,6 +553,10 @@ msgstr "Прикрепить"
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "Прикрепить в любом случае"
+
+#: src/features/mcp-run-surface.ts:444
+msgid "Attach as file"
+msgstr "Прикрепить как файл"
 
 #: src/devtools/panel.ts:573
 #: src/features/clipper-panel.ts:296
@@ -628,7 +636,7 @@ msgstr "Прикреплённый контекст"
 msgid "Attached file: {fileName}"
 msgstr "Прикреплённый файл: {fileName}"
 
-#: src/features/attachment-panel.ts:388
+#: src/features/attachment-panel.ts:404
 msgid "Attachment could not be removed"
 msgstr "Не удалось удалить вложение"
 
@@ -636,7 +644,7 @@ msgstr "Не удалось удалить вложение"
 msgid "Attachment manager panel"
 msgstr "Панель управления вложениями"
 
-#: src/features/attachment-panel.ts:420
+#: src/features/attachment-panel.ts:436
 #: src/features/paste-chip.ts:259
 msgid "Attachment name"
 msgstr "Имя вложения"
@@ -649,21 +657,29 @@ msgstr "Вложение не подтверждено — текст сохра
 msgid "Attachment not removed — the host owns this chip"
 msgstr "Вложение не удалено — владелец этого чипа хоста"
 
-#: src/features/attachment-panel.ts:375
+#: src/features/attachment-panel.ts:393
+msgid "Attachment remove blocked by automation guardrails"
+msgstr "Удаление вложения заблокировано ограничителями автоматизации"
+
+#: src/features/attachment-panel.ts:376
 #: src/features/file-upload.ts:616
 msgid "Attachment removed"
 msgstr "Вложение удалено"
 
-#: src/features/attachment-panel.ts:438
+#: src/features/attachment-panel.ts:454
 msgid "Attachment renamed to {next}"
 msgstr "Вложение переименовано в {next}"
 
-#: src/features/attachment-panel.ts:211
-#: src/features/attachment-panel.ts:216
-#: src/features/attachment-panel.ts:587
+#: src/features/attachment-panel.ts:212
+#: src/features/attachment-panel.ts:217
+#: src/features/attachment-panel.ts:603
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Вложения"
+
+#: src/features/mcp-run-surface.ts:497
+msgid "Attempt"
+msgstr "Попытка"
 
 #: src/features/checkpoint-timeline-surface.ts:100
 msgid "auto"
@@ -719,7 +735,7 @@ msgstr "Доступно на skills.sh"
 msgid "Back"
 msgstr "Назад"
 
-#: src/features/palette/view.ts:129
+#: src/features/palette/view.ts:143
 msgid "Back to skills"
 msgstr "К навыкам"
 
@@ -886,7 +902,7 @@ msgstr "Кэширован последний обмен ({0} реплик)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Кэширован последний обмен ({0} реплик) • Чтение"
 
-#: src/features/code-save.ts:288
+#: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
@@ -907,11 +923,11 @@ msgstr "Решения о возможностях управляются пол
 msgid "Capability grants"
 msgstr "Выдача возможностей"
 
-#: src/features/workflow-runner-panel.ts:351
+#: src/features/workflow-runner-panel.ts:349
 msgid "Capture & continue"
 msgstr "Захватить и продолжить"
 
-#: src/features/workflow-runner-panel.ts:352
+#: src/features/workflow-runner-panel.ts:350
 msgid "Capture and continue"
 msgstr "Захватить и продолжить"
 
@@ -1001,7 +1017,7 @@ msgstr "Контрольные точки"
 msgid "Checkpoints pruned"
 msgstr "Контрольные точки удалены"
 
-#: src/features/attachment-panel.ts:330
+#: src/features/attachment-panel.ts:331
 msgid "chip"
 msgstr "чип"
 
@@ -1054,7 +1070,7 @@ msgstr "Очистить всё"
 msgid "Clear log"
 msgstr "Очистить журнал"
 
-#: src/features/palette/view.ts:148
+#: src/features/palette/view.ts:162
 msgid "Clear search"
 msgstr "Очистить поиск"
 
@@ -1156,7 +1172,7 @@ msgstr "Закрыть"
 msgid "Close AI model manager"
 msgstr "Закрыть менеджер моделей ИИ"
 
-#: src/features/attachment-panel.ts:220
+#: src/features/attachment-panel.ts:221
 msgid "Close attachments panel"
 msgstr "Закрыть панель вложений"
 
@@ -1441,7 +1457,7 @@ msgid "Context window nearly full"
 msgstr "Окно контекста почти заполнено"
 
 #: src/features/onboarding.ts:461
-#: src/features/workflow-runner-panel.ts:322
+#: src/features/workflow-runner-panel.ts:320
 msgid "Continue"
 msgstr "Продолжить"
 
@@ -1504,7 +1520,7 @@ msgstr "Скопировано с неподтверждённым синтак�
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:89
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:473
 #: src/popup.ts:252
@@ -1540,7 +1556,7 @@ msgstr "Копировать как Markdown"
 msgid "Copy BibTeX"
 msgstr "Копировать BibTeX"
 
-#: src/features/palette/view.ts:86
+#: src/features/palette/view.ts:89
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Скопировать чистый Markdown-поток в буфер обмена"
 
@@ -1639,7 +1655,7 @@ msgstr "CSV скопирован"
 msgid "Current tab"
 msgstr "Текущая вкладка"
 
-#: src/features/workflow-runner-panel.ts:216
+#: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "Свой поток (JSON)"
 
@@ -1892,8 +1908,8 @@ msgstr "Включить на этом сайте"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Включено — перезагрузите сайт, чтобы запустить Vexel."
 
-#: src/features/workflow-runner-panel.ts:257
-#: src/features/workflow-runner-panel.ts:258
+#: src/features/workflow-runner-panel.ts:255
+#: src/features/workflow-runner-panel.ts:256
 msgid "End workflow"
 msgstr "Завершить поток"
 
@@ -2027,7 +2043,7 @@ msgstr "Экспорт в SVG"
 msgid "Export thread"
 msgstr "Экспорт ветки"
 
-#: src/features/palette/view.ts:87
+#: src/features/palette/view.ts:90
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Экспорт…"
@@ -2066,8 +2082,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Неудачные запросы"
 
-#: src/features/code-save.ts:651
-#: src/features/code-save.ts:840
+#: src/features/code-save.ts:669
+#: src/features/code-save.ts:858
 msgid "Failed to write file"
 msgstr "Не удалось записать файл"
 
@@ -2113,12 +2129,12 @@ msgstr "Загрузка {name} ({repo})..."
 msgid "Fetching…"
 msgstr "Загрузка..."
 
-#: src/features/attachment-panel.ts:330
+#: src/features/attachment-panel.ts:331
 #: src/features/paste-chip.ts:182
 msgid "file"
 msgstr "файл"
 
-#: src/features/code-save.ts:586
+#: src/features/code-save.ts:604
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Файл существует — просмотрите diff, затем перезапишите:"
 
@@ -2128,7 +2144,7 @@ msgid "files"
 msgstr "файлов"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:82
+#: src/features/palette/view.ts:85
 #: src/popup.ts:258
 msgid "Files"
 msgstr "Файлы"
@@ -2141,6 +2157,10 @@ msgstr "Файлы ({0})"
 #: src/features/review-changes-surface.ts:207
 msgid "files changed"
 msgstr "изменённых файлов"
+
+#: src/features/mcp-run-surface.ts:290
+msgid "Fill"
+msgstr "Заполнить"
 
 #: src/audit/audit-surface.ts:97
 msgid "Filter by capability"
@@ -2158,7 +2178,7 @@ msgstr "Фильтр по сайту"
 msgid "Filter failures"
 msgstr "Фильтр ошибок"
 
-#: src/features/palette/view.ts:209
+#: src/features/palette/view.ts:223
 msgid "Filter references..."
 msgstr "Фильтр ссылок..."
 
@@ -2167,11 +2187,11 @@ msgstr "Фильтр ссылок..."
 msgid "Filter rows"
 msgstr "Фильтр строк"
 
-#: src/features/palette/view.ts:212
+#: src/features/palette/view.ts:226
 msgid "Filter skills..."
 msgstr "Фильтр навыков..."
 
-#: src/features/palette/view.ts:211
+#: src/features/palette/view.ts:225
 msgid "Filter this folder or search files..."
 msgstr "Фильтр этой папки или поиск файлов..."
 
@@ -2220,7 +2240,7 @@ msgstr "Инструкция исправления"
 msgid "Fix undone"
 msgstr "Исправление отменено"
 
-#: src/features/code-save.ts:369
+#: src/features/code-save.ts:373
 msgid "Folder"
 msgstr "Папка"
 
@@ -2239,7 +2259,7 @@ msgstr "Папка не подключена — выберите одну из 
 msgid "Folder permission lost"
 msgstr "Доступ к папке потерян"
 
-#: src/features/code-save.ts:274
+#: src/features/code-save.ts:278
 msgid "folder/filename.ext"
 msgstr "папка/имя_файла.ext"
 
@@ -2273,6 +2293,10 @@ msgstr "Создан fork нового запроса."
 msgid "Format"
 msgstr "Формат"
 
+#: src/features/mcp-run-surface.ts:285
+msgid "Frequent:"
+msgstr "Часто:"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "Общие"
@@ -2288,6 +2312,10 @@ msgstr "Сгенерировано резюме — {engineLabel}, провер�
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "Перейти в родительскую папку"
+
+#: src/features/mcp-run-surface.ts:617
+msgid "Grant denied — review the capability policy and try again"
+msgstr "Разрешение отклонено — проверьте политику способностей и повторите попытку"
 
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
@@ -2448,6 +2476,10 @@ msgstr "Вставить {0}"
 msgid "Insert expanded"
 msgstr "Вставить развернуто"
 
+#: src/features/mcp-run-surface.ts:440
+msgid "Insert inline"
+msgstr "Вставить в текст"
+
 #: src/features/onboarding.ts:391
 msgid "Insert prompt skill"
 msgstr "Вставить навык промпта"
@@ -2486,13 +2518,21 @@ msgstr "Документ инструкций"
 msgid "Interactive tutorials"
 msgstr "Интерактивное обучение"
 
-#: src/features/palette/view.ts:102
+#: src/features/palette/view.ts:116
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Интерактивный тур приветствия & настройка локальной папки"
 
 #: src/options.ts:586
 msgid "Invalid JSON — nothing applied"
 msgstr "Неверный JSON — ничего не применено"
+
+#: src/features/palette/view.ts:106
+msgid "Invoke an MCP tool (M98 user-invoked runner)"
+msgstr "Вызвать инструмент MCP (запускач по вызову пользователя M98)"
+
+#: src/features/mcp-run-surface.ts:154
+msgid "Invoke MCP tool"
+msgstr "Вызвать инструмент MCP"
 
 #: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
@@ -2548,7 +2588,7 @@ msgstr "Сохранить"
 msgid "Keep changes"
 msgstr "Сохранить изменения"
 
-#: src/features/code-save.ts:620
+#: src/features/code-save.ts:638
 msgid "Keep current file"
 msgstr "Сохранить текущий файл"
 
@@ -2668,9 +2708,17 @@ msgstr "Loading commands…"
 msgid "Loading files..."
 msgstr "Загрузка файлов..."
 
+#: src/features/mcp-run-surface.ts:693
+msgid "Loading MCP servers…"
+msgstr "Загрузка MCP-серверов…"
+
 #: src/features/palette/view-rows.ts:356
 msgid "Loading skills..."
 msgstr "Загрузка навыков..."
+
+#: src/features/mcp-run-surface.ts:641
+msgid "Loading tools…"
+msgstr "Загрузка инструментов…"
 
 #: src/features/palette/view-rows.ts:111
 msgid "Loading..."
@@ -2733,23 +2781,44 @@ msgstr "Совпадения"
 msgid "Math tools"
 msgstr "Математические инструменты"
 
-#: src/features/code-save.ts:698
+#: src/features/palette/view.ts:106
+msgid "MCP"
+msgstr "MCP"
+
+#: src/features/mcp-run-surface.ts:472
+#: src/features/palette.ts:155
+msgid "MCP result inserted"
+msgstr "Результат MCP вставлен"
+
+#: src/features/mcp-run-surface.ts:132
+msgid "MCP server"
+msgstr "MCP-сервер"
+
+#: src/features/mcp-run-surface.ts:110
+msgid "MCP tools (user-invoked)"
+msgstr "Инструменты MCP (вызываемые пользователем)"
+
+#: src/features/mcp-run-surface.ts:245
+msgid "MCP tools need the companion native host ("
+msgstr "Инструментам MCP нужен нативный хост-компаньон ("
+
+#: src/features/code-save.ts:716
 msgid "Merge"
 msgstr "Объединить"
 
-#: src/features/code-save.ts:782
+#: src/features/code-save.ts:800
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Не удалось объединить — файл изменился на диске; откройте и проверьте"
 
-#: src/features/code-save.ts:715
+#: src/features/code-save.ts:733
 msgid "Merge preview ready"
 msgstr "Предпросмотр объединения готов"
 
-#: src/features/code-save.ts:739
+#: src/features/code-save.ts:757
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Объединено в {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:709
+#: src/features/code-save.ts:727
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Объединённая версия (ваши изменения на диске + этот блок):"
 
@@ -2775,12 +2844,12 @@ msgid "Models and engines"
 msgstr "Модели и движки"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:347
+#: src/features/attachment-panel.ts:348
 msgid "Move {0} down"
 msgstr "Переместить {0} вниз"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:345
+#: src/features/attachment-panel.ts:346
 msgid "Move {0} up"
 msgstr "Переместить {0} вверх"
 
@@ -2816,11 +2885,11 @@ msgstr "Название"
 msgid "Name the profile first"
 msgstr "Сначала назовите профиль"
 
-#: src/features/palette/view.ts:178
+#: src/features/palette/view.ts:192
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Навигация: стрелки | Вставка: Enter | Родительский: влево"
 
-#: src/features/palette/view.ts:177
+#: src/features/palette/view.ts:191
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Навигация: стрелки | Выбор: Пробел | Прикрепить: Enter | Пакет: Shift+Enter"
 
@@ -2840,11 +2909,11 @@ msgstr "Никогда для этого файла"
 msgid "New"
 msgstr "Новый"
 
-#: src/features/code-save.ts:449
+#: src/features/code-save.ts:453
 msgid "new folder"
 msgstr "новая папка"
 
-#: src/features/code-save.ts:451
+#: src/features/code-save.ts:455
 msgid "New folder on save"
 msgstr "Новая папка при сохранении"
 
@@ -2914,7 +2983,7 @@ msgstr "Композитор не найден — ничего не прикр�
 msgid "No composer found — the mode text is on the clipboard."
 msgstr "Поле ввода не найдено — текст режима скопирован в буфер обмена."
 
-#: src/features/workflow-runner-panel.ts:116
+#: src/features/workflow-runner-panel.ts:114
 msgid "No composer found — the workflow prompt is on the clipboard."
 msgstr "Поле ввода не найдено — промпт потока скопирован в буфер обмена."
 
@@ -2992,6 +3061,10 @@ msgstr "Нет совпадающих навыков."
 msgid "No matching threads."
 msgstr "Нет совпадающих тредов."
 
+#: src/features/mcp-run-surface.ts:711
+msgid "No MCP servers configured — add entries to the companion mcp.json"
+msgstr "MCP-серверы не настроены — добавьте записи в mcp.json компаньона"
+
 #: src/features/voice-dictation-panel.ts:202
 msgid "No microphone was found."
 msgstr "Микрофон не найден."
@@ -3035,7 +3108,7 @@ msgstr "Для этого имени нет безопасного катало�
 msgid "No search matches to attach"
 msgstr "Нет совпадений для прикрепления"
 
-#: src/features/palette/view.ts:300
+#: src/features/palette/view.ts:314
 msgid "No secrets detected"
 msgstr "Секреты не обнаружены"
 
@@ -3063,9 +3136,13 @@ msgstr "структура не придумана."
 msgid "No thread"
 msgstr "Без треда"
 
-#: src/features/workflow-runner-panel.ts:372
+#: src/features/workflow-runner-panel.ts:370
 msgid "No thread found to attach the workflow to."
 msgstr "Не найдена ветка для привязки потока."
+
+#: src/features/mcp-run-surface.ts:672
+msgid "No tools cataloged for this server"
+msgstr "Для этого сервера нет инструментов в каталоге"
 
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
@@ -3093,7 +3170,7 @@ msgstr "Не сейчас"
 msgid "Not verified yet"
 msgstr "Еще не проверено"
 
-#: src/features/attachment-panel.ts:303
+#: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "Еще ничего не прикреплено."
 
@@ -3326,10 +3403,10 @@ msgstr "Переопределение сохранено"
 msgid "Oversized"
 msgstr "Превышен размер"
 
-#: src/features/code-save.ts:369
-#: src/features/code-save.ts:615
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:650
+#: src/features/code-save.ts:373
+#: src/features/code-save.ts:633
+#: src/features/code-save.ts:656
+#: src/features/code-save.ts:668
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Перезаписать"
@@ -3382,7 +3459,7 @@ msgstr "Ключ сопряжения истёк"
 msgid "Paste a patch first"
 msgstr "Сначала вставьте патч"
 
-#: src/features/workflow-runner-panel.ts:217
+#: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Вставьте JSON-документ vexel.workflow/v1"
 
@@ -3429,7 +3506,7 @@ msgstr "RL канала исправлений"
 msgid "Patch hunks"
 msgstr "Фрагменты патча"
 
-#: src/features/code-save.ts:488
+#: src/features/code-save.ts:492
 msgid "Patch hunks ready for review"
 msgstr "Фрагменты патча готовы к проверке"
 
@@ -3744,8 +3821,8 @@ msgstr "Повторное встраивание отклонено"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Повторное встраивание {0} из {1} ({2}%)"
 
-#: src/features/workflow-runner-panel.ts:337
-#: src/features/workflow-runner-panel.ts:338
+#: src/features/workflow-runner-panel.ts:335
+#: src/features/workflow-runner-panel.ts:336
 msgid "Re-insert prompt"
 msgstr "Вставить промпт заново"
 
@@ -3849,7 +3926,7 @@ msgstr "Собрано из разделенных блоков (проверк�
 msgid "Recent files cache"
 msgstr "Кэш недавних файлов"
 
-#: src/features/code-save.ts:535
+#: src/features/code-save.ts:553
 msgid "Recent:"
 msgstr "Недавние:"
 
@@ -3936,14 +4013,14 @@ msgstr "Отпустите для остановки"
 msgid "Remap the page shortcuts in the options page; the browser-level shortcut is managed on the extensions page."
 msgstr "Переназначьте сочетания клавиш на странице настроек; системное сочетание клавиш управляется на странице расширений."
 
-#: src/features/attachment-panel.ts:348
+#: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/options.ts:436
 msgid "Remove"
 msgstr "Удалить"
 
 #. placeholder {0}: item.name
-#: src/features/attachment-panel.ts:349
+#: src/features/attachment-panel.ts:350
 msgid "Remove {0}"
 msgstr "Удалить {0}"
 
@@ -3982,7 +4059,7 @@ msgstr "Удалено из избранного."
 msgid "Removing..."
 msgstr "Удаляется..."
 
-#: src/features/attachment-panel.ts:343
+#: src/features/attachment-panel.ts:344
 #: src/features/paste-chip.ts:211
 msgid "Rename"
 msgstr "Переименовать"
@@ -4096,6 +4173,7 @@ msgstr "ход восстановлен (без выделения)"
 msgid "Resume"
 msgstr "Продолжить"
 
+#: src/features/mcp-run-surface.ts:504
 #: src/features/palette/view-rows.ts:343
 msgid "Retry"
 msgstr "Повторить"
@@ -4116,8 +4194,8 @@ msgstr "Откатывать при сбое"
 msgid "reverted"
 msgstr "отменено"
 
-#: src/features/code-save.ts:749
-#: src/features/code-save.ts:870
+#: src/features/code-save.ts:767
+#: src/features/code-save.ts:888
 msgid "Reverted {relPath}"
 msgstr "Отменены изменения в {relPath}"
 
@@ -4129,7 +4207,7 @@ msgstr "Проверить"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Проверьте diff с /review-pr"
 
-#: src/features/code-save.ts:481
+#: src/features/code-save.ts:485
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Проверьте и примените этот патч по частям"
 
@@ -4145,6 +4223,10 @@ msgstr "Проверка не удалась"
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
 msgstr "Проверить навык «{0}»"
+
+#: src/features/mcp-run-surface.ts:419
+msgid "Review the findings before inserting"
+msgstr "Проверьте находки перед вставкой"
 
 #: src/features/error-viewer-panel.ts:312
 msgid "Review the report, then copy or download it — you submit it yourself."
@@ -4236,11 +4318,11 @@ msgid "rows match"
 msgstr "строк совпадает"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:95
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:95
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4260,6 +4342,10 @@ msgstr "Запустить конвейер"
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Запустить проверку соединения и хранилища — каждая найденная проблема содержит решение"
 
+#: src/features/mcp-run-surface.ts:359
+msgid "Run tool"
+msgstr "Запустить инструмент"
+
 #: src/features/tutorial-panel.ts:96
 #~ msgid "Run two real built-in skills in a sandbox composer and learn the keyboard map."
 #~ msgstr "Запустите два настоящих встроенных навыка в композере песочницы и изучите раскладку клавиш."
@@ -4271,6 +4357,10 @@ msgstr "Running"
 #: src/features/patch-pipeline-surface.ts:233
 msgid "Running pipeline…"
 msgstr "Конвейер выполняется…"
+
+#: src/features/mcp-run-surface.ts:581
+msgid "Running…"
+msgstr "Выполняется…"
 
 #: src/features/ai-manager-panel.ts:199
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
@@ -4300,9 +4390,9 @@ msgstr "Пример: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Компоновщик песочницы — попробуйте здесь команду со слэшем"
 
-#: src/features/code-save.ts:284
-#: src/features/code-save.ts:818
-#: src/features/code-save.ts:835
+#: src/features/code-save.ts:288
+#: src/features/code-save.ts:836
+#: src/features/code-save.ts:853
 msgid "Save"
 msgstr "Сохранить"
 
@@ -4310,7 +4400,7 @@ msgstr "Сохранить"
 msgid "Save anyway (override)"
 msgstr "Всё равно сохранить (принудительно)"
 
-#: src/features/code-save.ts:164
+#: src/features/code-save.ts:168
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Сохранить блок кода в локальный файл через Vexel Bridge"
 
@@ -4322,9 +4412,9 @@ msgstr "Сохранить код в файл"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:640
-#: src/features/code-save.ts:773
-#: src/features/code-save.ts:820
+#: src/features/code-save.ts:658
+#: src/features/code-save.ts:791
+#: src/features/code-save.ts:838
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Сохранение запрещено политикой рабочего пространства: {0}"
 
@@ -4346,7 +4436,7 @@ msgstr "Сохранить текущие настройки как именов
 msgid "Save this thread's code blocks"
 msgstr "Сохранить блоки кода из этого диалога"
 
-#: src/features/code-save.ts:170
+#: src/features/code-save.ts:174
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Сохранить в файл"
@@ -4355,24 +4445,24 @@ msgstr "Сохранить в файл"
 msgid "Saved"
 msgstr "Сохранено"
 
-#: src/features/code-save.ts:632
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:650
+#: src/features/code-save.ts:879
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Сохранён {relPath} ({remoteBytes} Б)"
 
-#: src/features/code-save.ts:571
+#: src/features/code-save.ts:589
 msgid "Saved ✓"
 msgstr "Сохранено ✓"
 
-#: src/features/code-save.ts:659
-#: src/features/code-save.ts:849
+#: src/features/code-save.ts:677
+#: src/features/code-save.ts:867
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Сохранён локально: {relPath} ({localBytes} Б)"
 
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:719
-#: src/features/code-save.ts:804
-#: src/features/code-save.ts:806
+#: src/features/code-save.ts:643
+#: src/features/code-save.ts:737
+#: src/features/code-save.ts:822
+#: src/features/code-save.ts:824
 msgid "Saving..."
 msgstr "Сохранение..."
 
@@ -4415,7 +4505,7 @@ msgstr "Прокрутить к последнему запросу"
 msgid "Scroll to your last prompt"
 msgstr "Прокрутить к вашему последнему запросу"
 
-#: src/features/palette/view.ts:141
+#: src/features/palette/view.ts:155
 msgid "Search a skill or file..."
 msgstr "Поиск навыка или файла..."
 
@@ -4482,11 +4572,11 @@ msgstr "Секреты"
 msgid "secrets redacted"
 msgstr "скрытые секреты"
 
-#: src/features/attachment-panel.ts:323
+#: src/features/attachment-panel.ts:324
 msgid "secrets: none"
 msgstr "secrets: нет"
 
-#: src/features/attachment-panel.ts:324
+#: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "secrets: неизвестно"
 
@@ -4534,7 +4624,7 @@ msgstr "Отправка заблокирована — возможные се�
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Старший код-ревью с фокусом на ошибки, крайние случаи безопасности, условия гонки и поддерживаемость."
 
-#: src/features/workflow-runner-panel.ts:347
+#: src/features/workflow-runner-panel.ts:345
 msgid "Sent? Capture the answer, then continue."
 msgstr "Отправили? Захватите ответ и продолжайте."
 
@@ -4714,8 +4804,8 @@ msgstr "Навык обновлён — карантин до повторног
 msgid "Skill write failed"
 msgstr "Ошибка записи навыка"
 
-#: src/features/palette/view.ts:79
-#: src/features/palette/view.ts:132
+#: src/features/palette/view.ts:82
+#: src/features/palette/view.ts:146
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Навыки"
@@ -4850,7 +4940,7 @@ msgstr "Индексация не удалась"
 msgid "Star on GitHub"
 msgstr "Звезда на GitHub"
 
-#: src/features/workflow-runner-panel.ts:221
+#: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "Запустить свой поток"
 
@@ -4867,13 +4957,13 @@ msgid "Start using Vexel"
 msgstr "Начать использовать Vexel"
 
 #. placeholder {0}: doc.name
-#: src/features/workflow-runner-panel.ts:208
+#: src/features/workflow-runner-panel.ts:206
 msgid "Start workflow {0}"
 msgstr "Запустить поток {0}"
 
 #. placeholder {0}: String(stepIndex)
 #. placeholder {1}: String(workflow.steps.length)
-#: src/features/workflow-runner-panel.ts:244
+#: src/features/workflow-runner-panel.ts:242
 msgid "Step {0} of {1}"
 msgstr "Шаг {0} из {1}"
 
@@ -5157,9 +5247,13 @@ msgstr "В навыке есть ошибки проверки — сохран�
 msgid "The speech engine failed (network)."
 msgstr "Речевой движок не сработал (сеть)."
 
-#: src/features/workflow-runner-panel.ts:391
+#: src/features/workflow-runner-panel.ts:389
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "Сохранённое состояние потока недоступно — запустите поток."
+
+#: src/features/mcp-run-surface.ts:600
+msgid "The tool reported an error"
+msgstr "Инструмент сообщил об ошибке"
 
 #: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
@@ -5216,6 +5310,10 @@ msgstr "Этот запрос нельзя преобразовать в дей�
 #: src/features/compare-panel.ts:278
 msgid "This thread"
 msgstr "Этот поток"
+
+#: src/features/mcp-run-surface.ts:338
+msgid "This tool takes no arguments"
+msgstr "Этот инструмент не принимает аргументы"
 
 #: src/features/thread-library-panel.ts:823
 msgid "Thread captured"
@@ -5311,6 +5409,14 @@ msgstr "токены"
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Слишком много попыток — сгенерируйте новый код на мосту"
 
+#: src/features/mcp-run-surface.ts:405
+msgid "tool error · "
+msgstr "ошибка инструмента · "
+
+#: src/features/mcp-run-surface.ts:834
+msgid "Tools"
+msgstr "Инструменты"
+
 #: src/features/voice-dictation-panel.ts:399
 msgid "Transcript inserted"
 msgstr "Транскрипт вставлен"
@@ -5334,6 +5440,10 @@ msgstr "Триггеры"
 #: src/features/skill-editor.ts:177
 msgid "Triggers (comma-separated)"
 msgstr "Триггеры (через запятую)"
+
+#: src/features/mcp-run-surface.ts:410
+msgid "truncated"
+msgstr "усечено"
 
 #: src/features/skill-review.ts:322
 msgid "Trust & enable"
@@ -5409,8 +5519,8 @@ msgstr "Распаковать"
 msgid "unavailable"
 msgstr "недоступно"
 
-#: src/features/code-save.ts:744
-#: src/features/code-save.ts:866
+#: src/features/code-save.ts:762
+#: src/features/code-save.ts:884
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Отменить"
@@ -5419,8 +5529,8 @@ msgstr "Отменить"
 msgid "Undo all"
 msgstr "Отменить всё"
 
-#: src/features/code-save.ts:753
-#: src/features/code-save.ts:874
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:892
 msgid "Undo failed"
 msgstr "Отмена не удалась"
 
@@ -5597,7 +5707,7 @@ msgstr "Vexel не активен на источниках, которым вы
 #~ msgid "Vexel tutorials"
 #~ msgstr "Обучение Vexel"
 
-#: src/boot.ts:56
+#: src/boot.ts:57
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel был обновлён — перезагрузите страницу, чтобы его включить."
 
@@ -5653,19 +5763,19 @@ msgstr "Что разрешено для каждого поддерживаем
 msgid "While the palette is open"
 msgstr "Во время открытой палитры"
 
-#: src/features/workflow-runner-panel.ts:273
+#: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "Поток завершён."
 
-#: src/features/workflow-runner-panel.ts:265
+#: src/features/workflow-runner-panel.ts:263
 msgid "Workflow ended."
 msgstr "Поток завершён."
 
-#: src/features/workflow-runner-panel.ts:176
+#: src/features/workflow-runner-panel.ts:174
 msgid "Workflow prompt inserted — review and send it yourself."
 msgstr "Промпт потока вставлен — проверьте и отправьте сами."
 
-#: src/features/workflow-runner-panel.ts:198
+#: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "Потоки"
 
