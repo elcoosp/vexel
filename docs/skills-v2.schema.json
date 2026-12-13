@@ -73,6 +73,10 @@
         "description": "Relative text-file path (M23 path policy); content loads lazily via the M24 seam."
       },
       "description": "Lazy references — paths only."
+    },
+    "mode": {
+      "type": "boolean",
+      "description": "M93 session-mode skill: mode: true lists the skill as a session mode whose body is the scoped thread instruction. The frontmatter parser scalarizes values, so the unquoted (or quoted) true/false literals are coerced here; anything else is a BAD_MODE violation."
     }
   },
   "x-extensions": "Fields prefixed with x- are vendor extensions and preserved verbatim.",
