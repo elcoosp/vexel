@@ -1,14 +1,10 @@
 /**
- * M34 (milestones/M34.md) — the palette feature wrapper.
- *
- * "Delete the closure; keep public `initCommandPalette` as feature wrapper."
- *
- * The 1.5k-line closure is gone: composition + DOM event translation only —
- * state (machine.ts), fetch (providers.ts), effects (effects.ts), composer
- * writes (inserter.ts), render (view.ts); trigger matching + Esc-suppression
- * stay at this seam (composer input + panel).
+ * M34 (milestones/M34.md) — the palette feature wrapper. "Delete the
+ * closure; keep public `initCommandPalette` as feature wrapper." Composition
+ * + DOM event translation only; triggers stay at this seam.
  */
 import type { NotifyFn } from './notify.ts'
+import { t } from '@lingui/core/macro'
 import '../i18n'
 import { getSettingsSnapshot } from '../settings/store.ts'
 import { matchPaletteTrigger } from './palette-trigger.ts'
@@ -45,7 +41,6 @@ export function initCommandPalette(notify: NotifyFn): () => void {
   void initRecentFilesCache().then(() => {
     machine.dispatch({ type: 'recentsChanged', recents: loadRecentFiles() })
   })
-  // M24: hydrate the stale-while-revalidate mirror so the next open paints
   // the last index before the bridge answers.
   initSkillIndexCache()
 
@@ -58,7 +53,6 @@ export function initCommandPalette(notify: NotifyFn): () => void {
     clipboard: navigator.clipboard,
   })
   const { sources, fuzzy } = createFuzzySources()
-  // M35: attached context chips (ledger keyed by composer, bar outside the
   // editable region — composer-safe).
   const chipLedger = createChipLedger()
   const chipsBar = createChipsBar(chipLedger)
@@ -142,6 +136,13 @@ export function initCommandPalette(notify: NotifyFn): () => void {
       dispatchAndRender({ type: 'close' })
       effectsRunner.run({ kind: 'packFolder', entry, charsToStrip })
     },
+    onMcpInsert: (payload, mode, label) => {
+      const s = machine.getState()
+      const charsToStrip = s.tokenLen > 0 ? s.tokenLen : 0
+      if (mode === 'attach') inserter.attach(payload, label, charsToStrip)
+      else inserter.insertInline(payload, label, t`MCP result inserted`, charsToStrip)
+      dispatchAndRender({ type: 'close' })
+    },
   })
 
   function render(): void {
@@ -207,7 +208,6 @@ export function initCommandPalette(notify: NotifyFn): () => void {
     activeInput = editable
     dock.mountIntoInput(activeInput, findVisibleInput)
     const textBeforeCursor = getTextBeforeCursor(editable)
-    // BUG-19 (M0.3): the trigger rules live in the pure matcher — `/` only
     // at input start or after a newline, `@` unchanged. Escape suppresses
     // until the next whitespace. M4: mode and characters are settings.
     const triggerSettings = getSettingsSnapshot().input
@@ -239,7 +239,7 @@ export function initCommandPalette(notify: NotifyFn): () => void {
   }
 
   const handleEditableKeyup = (e: KeyboardEvent): void => {
-    // M35: IME composition must not re-trigger the palette mid-conversion.
+    // M35: IME composition guard — composition events never trigger matching.
     if (e.isComposing) return
     if (e.key === '/' || e.key === '@' || e.key === 'Backspace') {
       handleEditableInput(e)
@@ -298,7 +298,6 @@ export function initCommandPalette(notify: NotifyFn): () => void {
       return
     }
     if (e.key === ' ' && s.mode === 'files') {
-      // M35: Space toggles the row into the attach ledger (keyboard only).
       e.preventDefault()
       e.stopPropagation()
       dispatchAndRender({ type: 'toggleMulti', index: s.selectedIndex })
