@@ -69,13 +69,21 @@ describe('M196 docs/maintenance.md matches the policy engine', () => {
       expect(existsSync(new URL(record.migration, ROOT))).toBe(true)
     }
     expect(DOC).toContain('dep-legacy-http-bridge')
-    expect(DOC).toContain('with v2.0.0 (M104)')
+    // M104: the bridge retirement was announced in code — the row flipped
+    // from scheduled to deprecated with the 90-day notice floor intact.
+    expect(DOC).toContain('deprecated (v2.0.0, M104)')
     expect(DOC).toContain('dep-ui-tokens-legacy-constants')
     expect(DOC).toContain('docs/design-tokens.md')
     expect(DOC).toContain('dueForRemoval')
-    // the scheduled record never answers due — even far in the future
+    // the notice floor held: removal opens exactly 90 days after the
+    // announcement (2029-01-01 → the 2029-04-01 v2.2.0 sunset)
     const bridge = DEPRECATIONS.find((record) => record.id === 'dep-legacy-http-bridge')!
-    expect(dueForRemoval(bridge, Date.UTC(2035, 0, 1))).toBe(false)
+    expect(bridge.kind).toBe('deprecated')
+    expect(bridge.kind === 'deprecated' ? bridge.removalEarliest! - bridge.deprecatedAt! : 0).toBe(
+      MIN_DEPRECATION_NOTICE_DAYS * 24 * 60 * 60 * 1000
+    )
+    expect(dueForRemoval(bridge, Date.UTC(2029, 2, 31))).toBe(false)
+    expect(dueForRemoval(bridge, Date.UTC(2029, 3, 2))).toBe(true)
   })
 
   it('pins the three verdicts of supportStatus the docs describe', () => {
