@@ -132,9 +132,11 @@ describe('M196 deprecation policy ("Deprecation policy with minimum notice.")', 
     })
     expect(uncited.ok).toBe(false)
     expect(uncited.violations.some((v) => v.code === 'citation')).toBe(true)
-    const cited = DEPRECATIONS.find((record) => record.kind === 'scheduled')
-    expect(cited).toBeDefined()
-    expect(cited!.citation).toMatch(/M\d+/)
+    // M104: the bridge retirement is announced in code now — the registry
+    // carries it as `deprecated` (its notice floor is pinned by the M104
+    // upgrade-matrix test); nothing stays `scheduled` after the flip.
+    const scheduled = DEPRECATIONS.find((record) => record.kind === 'scheduled')
+    expect(scheduled).toBeUndefined()
   })
 
   it('answers dueForRemoval honestly (deprecated past removal, scheduled never)', () => {
