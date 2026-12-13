@@ -12,11 +12,11 @@ msgstr ""
 msgid " (restored turn)"
 msgstr " (obnovený tah)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(answer only)"
 msgstr "(pouze odpověď)"
 
-#: src/features/export-dialog.ts:226
+#: src/features/export-dialog.ts:227
 msgid "(detached — text from the index)"
 msgstr "(odpojeno — text z indexu)"
 
@@ -115,7 +115,7 @@ msgstr "{0} MB vektorů"
 #. placeholder {1}: plan.sections.length
 #. placeholder {2}: plan.totalTokens
 #. placeholder {3}: plan.budgetTokens
-#: src/features/project-instructions.ts:217
+#: src/features/project-instructions.ts:222
 msgid "{0} of {1} file(s) kept (~{2} tokens, budget {3})"
 msgstr "Zachováno {0} z {1} souborů (~{2} tokenů, rozpočet {3})"
 
@@ -140,7 +140,7 @@ msgstr "{0} z {1} tokenů · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:233
+#: src/features/export-dialog.ts:234
 msgid "{0} of {1} turns selected"
 msgstr "{0} z {1} vybraných tahů"
 
@@ -336,7 +336,7 @@ msgstr "Protokol aktivit"
 msgid "Add"
 msgstr "Přidat"
 
-#: src/features/code-save.ts:785
+#: src/features/code-save.ts:798
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Nejprve přidejte příponu souboru (např. .{suggestedExt})"
 
@@ -436,6 +436,10 @@ msgstr "Odpověď"
 msgid "Answer {0}"
 msgstr "Odpověď {0}"
 
+#: src/features/workflow-runner-panel.ts:318
+msgid "Answer captured — continue to the next step?"
+msgstr "Odpověď zachycena — pokračovat dalším krokem?"
+
 #: src/features/reading-panel.ts:222
 msgid "Answer to read"
 msgstr "Odpověď ke čtení"
@@ -452,6 +456,7 @@ msgstr "{0} souborů aplikováno"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
+#: src/features/session-modes-bar.ts:219
 msgid "Apply"
 msgstr "Použít"
 
@@ -476,17 +481,21 @@ msgstr "Použít všechny soubory této odpovědi jako jeden atomický batch"
 msgid "Apply import"
 msgstr "Použít import"
 
-#: src/features/code-save.ts:701
-#: src/features/code-save.ts:757
-#: src/features/code-save.ts:767
+#: src/features/code-save.ts:714
+#: src/features/code-save.ts:770
+#: src/features/code-save.ts:780
 msgid "Apply merged"
 msgstr "Použít sloučené"
+
+#: src/features/session-modes-bar.ts:218
+msgid "Apply mode text"
+msgstr "Použít text režimu"
 
 #: src/features/patch-pipeline-surface.ts:126
 msgid "Apply only"
 msgstr "Pouze použít"
 
-#: src/features/code-save.ts:467
+#: src/features/code-save.ts:480
 msgid "Apply patch"
 msgstr "Použít patch"
 
@@ -574,7 +583,7 @@ msgstr "Přikládejte soubory a balte celé složky pomocí @"
 msgid "Attach image"
 msgstr "Připojit obrázek"
 
-#: src/features/project-instructions.ts:197
+#: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "Připojit pokyny k editoru"
 
@@ -605,7 +614,7 @@ msgstr "Připojit vybranou položku"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
-#: src/features/project-instructions.ts:198
+#: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "Připojit ke skladateli"
 
@@ -652,7 +661,7 @@ msgstr "Příloha přejmenována na {next}"
 #: src/features/attachment-panel.ts:211
 #: src/features/attachment-panel.ts:216
 #: src/features/attachment-panel.ts:587
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Přílohy"
 
@@ -674,7 +683,7 @@ msgid "Auto rule"
 msgstr "Automatické pravidlo"
 
 #. placeholder {0}: auto.skillId
-#: src/features/skill-suggest.ts:433
+#: src/features/skill-suggest.ts:437
 msgid "Auto rule attached {0}."
 msgstr "Automatické pravidlo připojilo {0}."
 
@@ -877,8 +886,8 @@ msgstr "Poslední výměna v cache ({0} tahů)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Poslední výměna v cache ({0} tahů) • Čtení"
 
-#: src/features/code-save.ts:275
-#: src/features/export-dialog.ts:274
+#: src/features/code-save.ts:288
+#: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:751
 #: src/features/ocr-preview-card.ts:233
@@ -897,6 +906,14 @@ msgstr "Rozhodnutí o oprávněních spravuje zásada vaší organizace — výz
 #: src/options.ts:959
 msgid "Capability grants"
 msgstr "Udělení oprávnění"
+
+#: src/features/workflow-runner-panel.ts:351
+msgid "Capture & continue"
+msgstr "Zachytit a pokračovat"
+
+#: src/features/workflow-runner-panel.ts:352
+msgid "Capture and continue"
+msgstr "Zachytit a pokračovat"
 
 #: src/features/thread-library-panel.ts:812
 msgid "Capture failed"
@@ -988,11 +1005,11 @@ msgstr "Kontrolní body pročištěny"
 msgid "chip"
 msgstr "čip"
 
-#: src/features/export-dialog.ts:155
+#: src/features/export-dialog.ts:156
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "Vyberte tahy, formát a co zahrnout — soubor zůstává na tomto zařízení."
 
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:265
 msgid "Citations"
 msgstr "Citace"
 
@@ -1163,7 +1180,7 @@ msgstr "Zavřít panel rozpočtu kontextu"
 msgid "Close embedding model manager"
 msgstr "Zavřít správce embedding modelů"
 
-#: src/features/project-instructions.ts:174
+#: src/features/project-instructions.ts:172
 msgid "Close project instructions"
 msgstr "Zavřít pokyny projektu"
 
@@ -1237,7 +1254,7 @@ msgstr "Kód"
 msgid "Code block actions"
 msgstr "Akce bloku kódu"
 
-#: src/features/export-dialog.ts:262
+#: src/features/export-dialog.ts:263
 msgid "Code blocks"
 msgstr "Bloky kódu"
 
@@ -1424,6 +1441,7 @@ msgid "Context window nearly full"
 msgstr "Kontextové okno téměř plné"
 
 #: src/features/onboarding.ts:461
+#: src/features/workflow-runner-panel.ts:322
 msgid "Continue"
 msgstr "Pokračovat"
 
@@ -1440,7 +1458,7 @@ msgstr "Větve konverzace"
 msgid "Conversation branches opened"
 msgstr "Větve konverzace otevřeny"
 
-#: src/features/export-dialog.ts:367
+#: src/features/export-dialog.ts:383
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "Konverzace exportována ({kb} KB)"
@@ -1621,6 +1639,10 @@ msgstr "CSV zkopírováno"
 msgid "Current tab"
 msgstr "Aktuální panel"
 
+#: src/features/workflow-runner-panel.ts:216
+msgid "Custom workflow (JSON)"
+msgstr "Vlastní postup (JSON)"
+
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Ladění a testování od začátku do konce"
@@ -1745,7 +1767,7 @@ msgstr "Náhled diffu: {0}"
 msgid "Dimension {0} · hashed word and character features"
 msgstr "Dimenze {0} · hashované slovní a znakové příznaky"
 
-#: src/features/project-instructions.ts:218
+#: src/features/project-instructions.ts:223
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Vypnuto — nedůvěryhodné pokyny vyžadují výslovné zapnutí."
 
@@ -1870,6 +1892,11 @@ msgstr "Povolit na tomto webu"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Povoleno — jednou znovu načtěte web, aby se tam Vexel spustil."
 
+#: src/features/workflow-runner-panel.ts:257
+#: src/features/workflow-runner-panel.ts:258
+msgid "End workflow"
+msgstr "Ukončit postup"
+
 #: src/features/embeddings-manager-panel.ts:141
 msgid "Engine"
 msgstr "Engine"
@@ -1915,6 +1942,10 @@ msgstr "Odhady jedou na on-device počítadle tokenů M42 (kalibrace ±20 % p95)
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "Každá akce stojí stranou, dokud ji nepotřebujete — otevřete přehled jednou a krok dokončíte."
 
+#: src/features/session-modes-bar.ts:211
+msgid "Every message"
+msgstr "Každá zpráva"
+
 #: src/options.ts:986
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Každá citlivá akce companionu — čtení, zápisy, příkazy, instalace a rozhodnutí o udělení — se zaznamenává do lokálního protokolu s hash-řetězcem, který můžete filtrovat, exportovat a ověřit."
@@ -1933,14 +1964,14 @@ msgstr "Všechno"
 msgid "expansion is all-or-nothing."
 msgstr "rozbalení je vše-nebo-nic."
 
-#: src/features/export-dialog.ts:278
+#: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "Export"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:333
+#: src/features/export-dialog.ts:349
 #: src/features/export-panel.ts:393
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -1976,7 +2007,7 @@ msgid "Export PNG"
 msgstr "Exportovat PNG"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:356
+#: src/features/export-dialog.ts:372
 #: src/features/export-panel.ts:412
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -1990,8 +2021,8 @@ msgstr "Exportovat nastavení"
 msgid "Export SVG"
 msgstr "Exportovat SVG"
 
-#: src/features/export-dialog.ts:146
-#: src/features/export-dialog.ts:152
+#: src/features/export-dialog.ts:147
+#: src/features/export-dialog.ts:153
 #: src/features/export-panel.ts:222
 msgid "Export thread"
 msgstr "Exportovat vlákno"
@@ -2012,7 +2043,7 @@ msgid "Exported {0} turns"
 msgstr "{0} tahů exportováno"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:362
+#: src/features/export-dialog.ts:378
 msgid "Exported with possible secrets: {0}"
 msgstr "Exportováno s možnými tajemstvími: {0}"
 
@@ -2035,8 +2066,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Neúspěšné požadavky"
 
-#: src/features/code-save.ts:638
-#: src/features/code-save.ts:827
+#: src/features/code-save.ts:651
+#: src/features/code-save.ts:840
 msgid "Failed to write file"
 msgstr "Soubor nebylo možné zapsat"
 
@@ -2087,7 +2118,7 @@ msgstr "Stahuje se…"
 msgid "file"
 msgstr "soubor"
 
-#: src/features/code-save.ts:573
+#: src/features/code-save.ts:586
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Soubor existuje — zkontrolujte diff, pak přepište:"
 
@@ -2160,6 +2191,10 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "Čtení dokončeno"
 
+#: src/features/session-modes-bar.ts:211
+msgid "First message"
+msgstr "Jen první zpráva"
+
 #: src/options.ts:111
 #: src/popup.ts:339
 msgid "First-run onboarding"
@@ -2185,7 +2220,7 @@ msgstr "Pokyn k opravě"
 msgid "Fix undone"
 msgstr "Oprava vrácena"
 
-#: src/features/code-save.ts:356
+#: src/features/code-save.ts:369
 msgid "Folder"
 msgstr "Složka"
 
@@ -2204,7 +2239,7 @@ msgstr "Složka nepřipojena — vyberte ji v popupu nebo v paletě"
 msgid "Folder permission lost"
 msgstr "Oprávnění ke složce ztraceno"
 
-#: src/features/code-save.ts:261
+#: src/features/code-save.ts:274
 msgid "folder/filename.ext"
 msgstr "složka/soubor.ext"
 
@@ -2232,8 +2267,8 @@ msgstr "Fork předchozího"
 msgid "Forked into a new prompt."
 msgstr "Vytvořen fork do nového promptu."
 
-#: src/features/export-dialog.ts:163
-#: src/features/export-dialog.ts:167
+#: src/features/export-dialog.ts:164
+#: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:231
 msgid "Format"
 msgstr "Formátovat"
@@ -2282,7 +2317,7 @@ msgstr "Podržte pro diktování"
 msgid "Hover any code block to write"
 msgstr "Najeďte na libovolný blok kódu pro psaní"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:237
 msgid "HTML"
 msgstr "HTML"
@@ -2366,7 +2401,7 @@ msgstr "{0} vláken importováno"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "Probíhá — krok {verified} z {total}"
 
-#: src/features/export-dialog.ts:252
+#: src/features/export-dialog.ts:253
 msgid "Include"
 msgstr "Zahrnout"
 
@@ -2386,6 +2421,10 @@ msgstr "Zahrnout citace"
 #: src/features/export-panel.ts:266
 msgid "Include code blocks"
 msgstr "Zahrnout bloky kódu"
+
+#: src/features/export-dialog.ts:272
+msgid "Include session-mode text"
+msgstr "Zahrnout text režimu"
 
 #: src/features/palette/view-rows.ts:65
 msgid "Inject staged + unstaged repository changes"
@@ -2435,11 +2474,11 @@ msgstr "Instalace selhala: {errMsg}"
 msgid "Instant preview cache"
 msgstr "Cache okamžitého náhledu"
 
-#: src/features/project-instructions.ts:203
+#: src/features/project-instructions.ts:208
 msgid "Instructions attached to the composer — nothing was sent."
 msgstr "Pokyny byly připojeny k editoru — nic nebylo odesláno."
 
-#: src/features/project-instructions.ts:181
+#: src/features/project-instructions.ts:182
 msgid "Instructions document"
 msgstr "Dokument pokynů"
 
@@ -2455,7 +2494,7 @@ msgstr "Interaktivní uvítací prohlídka a nastavení lokální složky"
 msgid "Invalid JSON — nothing applied"
 msgstr "Neplatný JSON — nic nebylo použito"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:238
 msgid "JSON"
 msgstr "JSON"
@@ -2509,7 +2548,7 @@ msgstr "Ponechat"
 msgid "Keep changes"
 msgstr "Zachovat změny"
 
-#: src/features/code-save.ts:607
+#: src/features/code-save.ts:620
 msgid "Keep current file"
 msgstr "Ponechat aktuální soubor"
 
@@ -2677,7 +2716,7 @@ msgstr "Spravovat modely AI"
 msgid "Manage embeddings"
 msgstr "Spravovat embeddingy"
 
-#: src/features/export-dialog.ts:176
+#: src/features/export-dialog.ts:177
 #: src/features/export-panel.ts:236
 msgid "Markdown"
 msgstr "Markdown"
@@ -2694,23 +2733,23 @@ msgstr "Shody"
 msgid "Math tools"
 msgstr "Nástroje matematiky"
 
-#: src/features/code-save.ts:685
+#: src/features/code-save.ts:698
 msgid "Merge"
 msgstr "Sloučit"
 
-#: src/features/code-save.ts:769
+#: src/features/code-save.ts:782
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Sloučení selhalo — soubor se na disku změnil; otevřete znovu a zkontrolujte"
 
-#: src/features/code-save.ts:702
+#: src/features/code-save.ts:715
 msgid "Merge preview ready"
 msgstr "Náhled sloučení připraven"
 
-#: src/features/code-save.ts:726
+#: src/features/code-save.ts:739
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Sloučeno do {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:696
+#: src/features/code-save.ts:709
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Sloučená verze (vaše úpravy na disku + tento blok):"
 
@@ -2801,11 +2840,11 @@ msgstr "Nikdy pro tento soubor"
 msgid "New"
 msgstr "Nový"
 
-#: src/features/code-save.ts:436
+#: src/features/code-save.ts:449
 msgid "new folder"
 msgstr "nová složka"
 
-#: src/features/code-save.ts:438
+#: src/features/code-save.ts:451
 msgid "New folder on save"
 msgstr "Nová složka při ukládání"
 
@@ -2871,11 +2910,19 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 msgid "No composer found — nothing is attached."
 msgstr "Nenalezen žádný skladatel — nic se nepřipojuje."
 
+#: src/features/session-modes-bar.ts:245
+msgid "No composer found — the mode text is on the clipboard."
+msgstr "Editor nebyl nalezen — text režimu je ve schránce."
+
+#: src/features/workflow-runner-panel.ts:116
+msgid "No composer found — the workflow prompt is on the clipboard."
+msgstr "Editor nebyl nalezen — prompt postupu je ve schránce."
+
 #: src/features/prompt-rewrite-panel.ts:105
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "Žádná omezení nenalezena — přidejte jazyk, verze nebo co se nesmí změnit."
 
-#: src/features/export-dialog.ts:131
+#: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:210
 #: src/features/thread-rail.ts:680
 #: src/features/thread-rail.ts:692
@@ -3016,6 +3063,10 @@ msgstr "nic se nevymýšlí jako struktura."
 msgid "No thread"
 msgstr "Bez vlákna"
 
+#: src/features/workflow-runner-panel.ts:372
+msgid "No thread found to attach the workflow to."
+msgstr "Nenaleno vlákno pro připojení postupu."
+
 #: src/features/export-panel.ts:383
 msgid "No turns selected"
 msgstr "Nejsou vybrány žádné tahy"
@@ -3122,6 +3173,10 @@ msgstr "Oznámení"
 #: src/features/embeddings-manager-panel.ts:107
 msgid "off"
 msgstr "off"
+
+#: src/features/session-modes-bar.ts:196
+msgid "Off"
+msgstr "Vypnuto"
 
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
@@ -3271,10 +3326,10 @@ msgstr "Výjimka uložena"
 msgid "Oversized"
 msgstr "Přerostlé"
 
-#: src/features/code-save.ts:356
-#: src/features/code-save.ts:602
-#: src/features/code-save.ts:625
-#: src/features/code-save.ts:637
+#: src/features/code-save.ts:369
+#: src/features/code-save.ts:615
+#: src/features/code-save.ts:638
+#: src/features/code-save.ts:650
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Přepsat"
@@ -3327,6 +3382,10 @@ msgstr "Párovací klíč vypršel"
 msgid "Paste a patch first"
 msgstr "Nejprve vložte záplatu"
 
+#: src/features/workflow-runner-panel.ts:217
+msgid "Paste a vexel.workflow/v1 JSON document"
+msgstr "Vložte JSON dokument vexel.workflow/v1"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Vložení zkopírováno do schránky — skladatel jej nepřijal"
@@ -3370,7 +3429,7 @@ msgstr "RL zdroje záplat"
 msgid "Patch hunks"
 msgstr "Hunky patche"
 
-#: src/features/code-save.ts:475
+#: src/features/code-save.ts:488
 msgid "Patch hunks ready for review"
 msgstr "Hunky patche připraveny ke kontrole"
 
@@ -3577,8 +3636,8 @@ msgstr "Profil odstraněn"
 msgid "Profiles & per-site settings"
 msgstr "Profily a nastavení pro weby"
 
-#: src/features/project-instructions.ts:165
-#: src/features/project-instructions.ts:170
+#: src/features/project-instructions.ts:163
+#: src/features/project-instructions.ts:168
 msgid "Project instructions"
 msgstr "Pokyny projektu"
 
@@ -3685,6 +3744,11 @@ msgstr "Re-embed odmítnut"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Re-embeduje se {0} z {1} ({2}%)"
 
+#: src/features/workflow-runner-panel.ts:337
+#: src/features/workflow-runner-panel.ts:338
+msgid "Re-insert prompt"
+msgstr "Vložit prompt znovu"
+
 #: src/features/prompt-history-panel.ts:440
 msgid "Re-run"
 msgstr "Spustit znovu"
@@ -3785,7 +3849,7 @@ msgstr "Znovuseskládáno z rozdělených bloků (není dostupná nativní kontr
 msgid "Recent files cache"
 msgstr "Cache nedávných souborů"
 
-#: src/features/code-save.ts:522
+#: src/features/code-save.ts:535
 msgid "Recent:"
 msgstr "Nedávné:"
 
@@ -3821,7 +3885,7 @@ msgstr "Rekurzivně zabalit soubory neoIgnorované gitem do kontextu"
 msgid "Redact personal data"
 msgstr "Redigovat osobní data"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:275
 msgid "Redact possible secrets (M18 scan)"
 msgstr "Redigovat možná tajemství (skenu M18)"
 
@@ -4052,8 +4116,8 @@ msgstr "Vrátit při selhání"
 msgid "reverted"
 msgstr "vráceno"
 
-#: src/features/code-save.ts:736
-#: src/features/code-save.ts:857
+#: src/features/code-save.ts:749
+#: src/features/code-save.ts:870
 msgid "Reverted {relPath}"
 msgstr "{relPath} vráceno"
 
@@ -4065,7 +4129,7 @@ msgstr "Zkontrolovat"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Projděte diff pomocí /review-pr"
 
-#: src/features/code-save.ts:468
+#: src/features/code-save.ts:481
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Zkontrolovat a použít tento patch hunk po hunku"
 
@@ -4159,7 +4223,7 @@ msgstr "rácení odmítnuto: {0}"
 msgid "Rolled back — {0}"
 msgstr "ráceno — {0}"
 
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "root"
 msgstr "kořen"
 
@@ -4236,9 +4300,9 @@ msgstr "Ukázka: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Skladatel v sandboxu — zkuste zde skill s lomítkem"
 
-#: src/features/code-save.ts:271
-#: src/features/code-save.ts:805
-#: src/features/code-save.ts:822
+#: src/features/code-save.ts:284
+#: src/features/code-save.ts:818
+#: src/features/code-save.ts:835
 msgid "Save"
 msgstr "Uložit"
 
@@ -4246,7 +4310,7 @@ msgstr "Uložit"
 msgid "Save anyway (override)"
 msgstr "Přesto uložit (přepsat)"
 
-#: src/features/code-save.ts:151
+#: src/features/code-save.ts:164
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Uložit blok kódu do lokálního souboru přes Vexel Bridge"
 
@@ -4258,9 +4322,9 @@ msgstr "Uložit kód do souboru"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:627
-#: src/features/code-save.ts:760
-#: src/features/code-save.ts:807
+#: src/features/code-save.ts:640
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:820
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Uložení odepřeno politikou workspace: {0}"
 
@@ -4282,7 +4346,7 @@ msgstr "Uložte aktuální nastavení jako pojmenovaný profil, přepínejte pro
 msgid "Save this thread's code blocks"
 msgstr "Uložit bloky kódu tohoto vlákna"
 
-#: src/features/code-save.ts:157
+#: src/features/code-save.ts:170
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Uložit do souboru"
@@ -4291,29 +4355,29 @@ msgstr "Uložit do souboru"
 msgid "Saved"
 msgstr "Uloženo"
 
-#: src/features/code-save.ts:619
-#: src/features/code-save.ts:848
+#: src/features/code-save.ts:632
+#: src/features/code-save.ts:861
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Uloženo {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:558
+#: src/features/code-save.ts:571
 msgid "Saved ✓"
 msgstr "Uloženo ✓"
 
-#: src/features/code-save.ts:646
-#: src/features/code-save.ts:836
+#: src/features/code-save.ts:659
+#: src/features/code-save.ts:849
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Uloženo lokálně: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:612
-#: src/features/code-save.ts:706
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:793
+#: src/features/code-save.ts:625
+#: src/features/code-save.ts:719
+#: src/features/code-save.ts:804
+#: src/features/code-save.ts:806
 msgid "Saving..."
 msgstr "Ukládá se..."
 
 #. placeholder {0}: s.scope
-#: src/features/project-instructions.ts:225
+#: src/features/project-instructions.ts:230
 msgid "scope {0}"
 msgstr "obor {0}"
 
@@ -4430,11 +4494,15 @@ msgstr "tajemství: neznámé"
 msgid "Select a branch leaf to annotate first."
 msgstr "Nejprve vyberte list větve k anotaci."
 
-#: src/features/export-dialog.ts:199
+#: src/features/session-modes-bar.ts:327
+msgid "Select a session mode first."
+msgstr "Nejprve vyberte režim sezení."
+
+#: src/features/export-dialog.ts:200
 msgid "Select all"
 msgstr "Vybrat vše"
 
-#: src/features/export-dialog.ts:203
+#: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "NeVybírat nic"
 
@@ -4465,6 +4533,35 @@ msgstr "Odeslání zablokováno — možná tajemství: {0}"
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Senior code review zaměřený na bugy, bezpečnostní okrajové případy, race conditions a udržovatelnost."
+
+#: src/features/workflow-runner-panel.ts:347
+msgid "Sent? Capture the answer, then continue."
+msgstr "Odesláno? Zachyťte odpověď a pokračujte."
+
+#: src/features/session-modes-bar.ts:284
+msgid "Session mode off."
+msgstr "Režim sezení vypnut."
+
+#. placeholder {0}: active.label
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: {0}"
+msgstr "Režim sezení: {0}"
+
+#: src/features/session-modes-bar.ts:269
+msgid "Session mode: none"
+msgstr "Režim sezení: žádný"
+
+#: src/features/session-modes-bar.ts:55
+msgid "Set the thread to Architect mode — systems and trade-offs before code."
+msgstr "Nastaví vlákno do režimu Architekt — systémy a kompromisy před kódem."
+
+#: src/features/session-modes-bar.ts:57
+msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
+msgstr "Nastaví vlákno do režimu Ladění — analýza kořene problému založená na důkazech."
+
+#: src/features/session-modes-bar.ts:56
+msgid "Set the thread to Reviewer mode — rigorous, structured code review."
+msgstr "Nastaví vlákno do režimu Recenzenta — důkladná a strukturovaná revize kódu."
 
 #: src/options.ts:650
 msgid "Settings exported"
@@ -4753,6 +4850,10 @@ msgstr "Připravení selhalo"
 msgid "Star on GitHub"
 msgstr "Dát hvězdičku na GitHubu"
 
+#: src/features/workflow-runner-panel.ts:221
+msgid "Start custom workflow"
+msgstr "Spustit vlastní postup"
+
 #: src/features/voice-dictation-panel.ts:350
 msgid "Start dictating"
 msgstr "Začít diktovat"
@@ -4765,11 +4866,16 @@ msgstr "Začít diktovat"
 msgid "Start using Vexel"
 msgstr "Začít používat Vexel"
 
-#. placeholder {0}: machine.stepIndex + 1
-#. placeholder {1}: def.steps.length
-#: src/features/tutorial-panel.ts:350
-#~ msgid "Step {0} of {1}"
-#~ msgstr ""
+#. placeholder {0}: doc.name
+#: src/features/workflow-runner-panel.ts:208
+msgid "Start workflow {0}"
+msgstr "Spustit postup {0}"
+
+#. placeholder {0}: String(stepIndex)
+#. placeholder {1}: String(workflow.steps.length)
+#: src/features/workflow-runner-panel.ts:244
+msgid "Step {0} of {1}"
+msgstr "Krok {0} z {1}"
 
 #: src/features/tutorial-panel.ts:359
 #~ msgid "Step {stepNo} of {total}"
@@ -5019,6 +5125,10 @@ msgstr "Log chyb odmítl čtení — je kontext rozšíření platný?"
 msgid "The log is empty."
 msgstr "Log je prázdný."
 
+#: src/features/session-modes-bar.ts:334
+msgid "The mode text applies to the first message of this thread."
+msgstr "Text režimu se vztahuje na první zprávu tohoto vlákna."
+
 #: src/devtools/panel.ts:585
 msgid "The relay refused the attach — is Vexel enabled on the tab?"
 msgstr "Relay odmítl připojení — je Vexel na panelu povolen?"
@@ -5047,7 +5157,11 @@ msgstr "Dovednost má validační chyby — uložte s přepsáním nebo je oprav
 msgid "The speech engine failed (network)."
 msgstr "Hlasový engine selhal (síť)."
 
-#: src/features/project-instructions.ts:264
+#: src/features/workflow-runner-panel.ts:391
+msgid "The stored workflow state is unavailable — start a workflow instead."
+msgstr "Uložený stav postupu není k dispozici — spusťte postup."
+
+#: src/features/project-instructions.ts:275
 msgid "The workspace could not be read."
 msgstr "Pracovní prostor nebylo možné přečíst."
 
@@ -5139,11 +5253,11 @@ msgstr "Osnova vlákna"
 msgid "Thread saved to the library"
 msgstr "Vlákno uloženo do knihovny"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: attached"
 msgstr "Vlákno: připojeno"
 
-#: src/features/project-instructions.ts:187
+#: src/features/project-instructions.ts:189
 msgid "Thread: paused"
 msgstr "Vlákno: pozastaveno"
 
@@ -5172,7 +5286,7 @@ msgstr "Na skill"
 msgid "TODO"
 msgstr "TODO"
 
-#: src/features/project-instructions.ts:188
+#: src/features/project-instructions.ts:190
 msgid "Toggle instructions for this thread"
 msgstr "Přepnout pokyny pro toto vlákno"
 
@@ -5234,7 +5348,7 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "Zkuste to v sandboxu níže — krok se dokončí, když vyvoláte skutečnou vestavěnou skill."
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:217
+#: src/features/export-dialog.ts:218
 msgid "Turn {0}"
 msgstr "Tah {0}"
 
@@ -5244,7 +5358,7 @@ msgstr "Tah {0}"
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "Tah {0}: ~ {1} tokenů"
 
-#: src/features/export-dialog.ts:191
+#: src/features/export-dialog.ts:192
 #: src/features/export-panel.ts:294
 msgid "Turns"
 msgstr "Tahy"
@@ -5295,8 +5409,8 @@ msgstr "Odarchivovat"
 msgid "unavailable"
 msgstr "nedostupné"
 
-#: src/features/code-save.ts:731
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:744
+#: src/features/code-save.ts:866
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Zpět"
@@ -5305,8 +5419,8 @@ msgstr "Zpět"
 msgid "Undo all"
 msgstr "Vrátit vše"
 
-#: src/features/code-save.ts:740
-#: src/features/code-save.ts:861
+#: src/features/code-save.ts:753
+#: src/features/code-save.ts:874
 msgid "Undo failed"
 msgstr "Zpět selhalo"
 
@@ -5454,9 +5568,21 @@ msgstr "Vexel — Skilly (/) a Soubory (@)"
 msgid "Vexel DevTools capture"
 msgstr "Zachytávání Vexel DevTools"
 
+#: src/features/session-modes-bar.ts:207
+msgid "Vexel mode placement"
+msgstr "Umístění režimu Vexel"
+
 #: src/fs-host/main.ts:281
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel čte soubory, které přikládáte, a zapisuje soubory, které ukládáte — jen uvnitř složky, kterou zde vyberete. Složku si pamatuje samo rozšíření, nikdy webová stránka."
+
+#: src/features/session-modes-bar.ts:193
+msgid "Vexel session mode"
+msgstr "Režim sezení Vexel"
+
+#: src/features/session-modes-bar.ts:185
+msgid "Vexel session modes"
+msgstr "Režimy sezení Vexel"
 
 #: src/options.ts:781
 msgid "Vexel settings"
@@ -5471,7 +5597,7 @@ msgstr "Vexel zůstává nečinný na originech, které jste neschválili — po
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel tutoriály"
 
-#: src/boot.ts:49
+#: src/boot.ts:56
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel byl aktualizován — znovu načtěte stránku, abyste jej znovu povolili."
 
@@ -5526,6 +5652,22 @@ msgstr "Co každý podporovaný web povoluje, generováno z registrovaných adap
 #: src/features/cheat-sheet.ts:47
 msgid "While the palette is open"
 msgstr "Zatímco je paleta otevřená"
+
+#: src/features/workflow-runner-panel.ts:273
+msgid "Workflow complete."
+msgstr "Postup dokončen."
+
+#: src/features/workflow-runner-panel.ts:265
+msgid "Workflow ended."
+msgstr "Postup ukončen."
+
+#: src/features/workflow-runner-panel.ts:176
+msgid "Workflow prompt inserted — review and send it yourself."
+msgstr "Prompt postupu vložen — zkontrolujte a odešlete sami."
+
+#: src/features/workflow-runner-panel.ts:198
+msgid "Workflows"
+msgstr "Pracovní postupy"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
