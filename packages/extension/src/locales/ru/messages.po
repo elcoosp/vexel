@@ -194,23 +194,23 @@ msgstr "{0} версий"
 msgid "{count} errors"
 msgstr "{count} ошибок"
 
-#: src/features/intake-drop.ts:507
+#: src/features/intake-drop.ts:533
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} и ещё {extra} не вписались в лимит токенов"
 
-#: src/features/intake-drop.ts:509
+#: src/features/intake-drop.ts:535
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} и ещё {extra}: архивы не прикрепляются по умолчанию"
 
-#: src/features/intake-drop.ts:511
+#: src/features/intake-drop.ts:537
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} и ещё {extra}: исполняемые файлы не прикрепляются по умолчанию"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:539
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} и ещё {extra}: превышен лимит размера файла"
 
-#: src/features/intake-drop.ts:514
+#: src/features/intake-drop.ts:540
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} и ещё {extra}: неизвестный тип файла"
 
@@ -222,23 +222,23 @@ msgstr "{localCount} локальных"
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} локальных • {remoteCount} на skills.sh"
 
-#: src/features/intake-drop.ts:265
+#: src/features/intake-drop.ts:266
 msgid "{name}: archives are not attached by default"
 msgstr "{name}: архивы не прикрепляются по умолчанию"
 
-#: src/features/intake-drop.ts:267
+#: src/features/intake-drop.ts:268
 msgid "{name}: executables are not attached by default"
 msgstr "{name}: исполняемые файлы не прикрепляются по умолчанию"
 
-#: src/features/intake-drop.ts:271
+#: src/features/intake-drop.ts:272
 msgid "{name}: over the per-file size limit"
 msgstr "{name}: превышен лимит размера файла"
 
-#: src/features/intake-drop.ts:273
+#: src/features/intake-drop.ts:274
 msgid "{name}: skipped"
 msgstr "{name}: пропущено"
 
-#: src/features/intake-drop.ts:269
+#: src/features/intake-drop.ts:270
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}: неизвестный тип файла — прикрепите текст, код или изображения"
 
@@ -299,7 +299,7 @@ msgid "✓ Done"
 msgstr "✓ Готово"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:86
+#: src/features/palette/effects.ts:81
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Навык \"{0}\" удален!"
 
@@ -360,6 +360,14 @@ msgstr "Добавить тег к этому обсуждению"
 msgid "Add tag…"
 msgstr "Добавить тег…"
 
+#: src/features/personalization.ts:580
+msgid "Adopt"
+msgstr "Принять"
+
+#: src/features/personalization.ts:578
+msgid "Adopt preference"
+msgstr "Принять предпочтение"
+
 #: src/options.ts:56
 msgid "Advanced"
 msgstr "Дополнительно"
@@ -397,6 +405,14 @@ msgstr "Все типы"
 #: src/audit/audit-surface.ts:105
 msgid "All outcomes"
 msgstr "Все результаты"
+
+#: src/features/personalization.ts:501
+msgid "All preference rules"
+msgstr "Все правила предпочтений"
+
+#: src/features/personalization.ts:500
+msgid "All rules (evidence and status)"
+msgstr "Все правила (свидетельства и статус)"
 
 #: src/features/thread-library-panel.ts:419
 msgid "All sites"
@@ -452,14 +468,30 @@ msgstr "Ответ захвачен — перейти к следующему �
 msgid "Answer to read"
 msgstr "Ответ для чтения"
 
+#: src/features/personalization.ts:571
+msgid "Application preview"
+msgstr "Предпросмотр применения"
+
 #: src/features/patch-pipeline-surface.ts:237
 msgid "applied"
 msgstr "применено"
+
+#: src/features/personalization.ts:496
+msgid "Applied (each preference is one memory note)"
+msgstr "Применены (каждое предпочтение — одна заметка памяти)"
 
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
 msgstr "Применено {0} файлов"
+
+#: src/features/personalization.ts:497
+msgid "Applied preferences"
+msgstr "Применённые предпочтения"
+
+#: src/features/personalization.ts:562
+msgid "applied via memory note"
+msgstr "применено через заметку памяти"
 
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
@@ -548,7 +580,7 @@ msgstr "архивирован"
 msgid "Archived"
 msgstr "Архивирован"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:800
 msgid "Arrow"
 msgstr "Стрелка"
 
@@ -589,7 +621,7 @@ msgstr "Прикрепить оба"
 msgid "Attach command output"
 msgstr "Прикрепить вывод команды"
 
-#: src/features/intake-drop.ts:779
+#: src/features/intake-drop.ts:805
 msgid "Attach crop"
 msgstr "Прикрепить вырезку"
 
@@ -775,11 +807,11 @@ msgstr "Пакная обработка завершилась ошибкой н
 msgid "Batch undone"
 msgstr "Пакная отмена изменений"
 
-#: src/features/intake-drop.ts:776
+#: src/features/intake-drop.ts:802
 msgid "Blur"
 msgstr "Размытие"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:801
 msgid "Box"
 msgstr "Коробка"
 
@@ -937,7 +969,7 @@ msgstr "Кэширован последний обмен ({0} реплик) • 
 #: src/features/code-save.ts:296
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:350
-#: src/features/intake-drop.ts:782
+#: src/features/intake-drop.ts:808
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -975,7 +1007,7 @@ msgstr "Не удалось захватить"
 msgid "Capture this thread"
 msgstr "Захватить этот тред"
 
-#: src/features/intake-drop.ts:741
+#: src/features/intake-drop.ts:767
 msgid "Captured screenshot"
 msgstr "Захваченный скриншот"
 
@@ -1188,7 +1220,7 @@ msgstr "Предпросмотр фрагмента — отредактируй
 msgid "Clip refused — no user gesture."
 msgstr "Фрагмент отклонен — нет действия пользователя."
 
-#: src/features/intake-drop.ts:692
+#: src/features/intake-drop.ts:718
 msgid "Clipboard image could not be normalized"
 msgstr "Изображение из буфера обмена не удалось нормализовать"
 
@@ -1224,7 +1256,7 @@ msgid "Clipboard write blocked"
 msgstr "Запись в буфер обмена заблокирована"
 
 #: src/features/cheat-sheet.ts:130
-#: src/features/notebook-panel.ts:346
+#: src/features/notebook-panel.ts:352
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 #: src/features/usage-insights.ts:374
@@ -1262,6 +1294,10 @@ msgstr "Закрыть менеджер эмбеддингов"
 #: src/features/memory-notes.ts:361
 msgid "Close memory notes"
 msgstr "Закрыть заметки"
+
+#: src/features/personalization.ts:479
+msgid "Close personalization"
+msgstr "Закрыть персонализацию"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1481,7 +1517,7 @@ msgstr "Подключить папку проекта"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:391
+#: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
 msgstr "Подключенная папка: {0}"
 
@@ -1715,14 +1751,14 @@ msgstr "Копировать с путём"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "Скопировать статистику использования в буфер обмена (JSON)"
 
-#: src/features/palette/knowledge-attach.ts:33
+#: src/features/palette/knowledge-attach.ts:38
 msgid "Could not load knowledge content"
 msgstr "Не удалось загрузить содержимое источника знаний"
 
+#: src/features/palette/effects.ts:175
 #: src/features/palette/effects.ts:180
-#: src/features/palette/effects.ts:185
-#: src/features/palette/effects.ts:200
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:195
+#: src/features/palette/effects.ts:219
 msgid "Could not load skill content"
 msgstr "Не удалось загрузить содержимое навыка"
 
@@ -1753,6 +1789,13 @@ msgstr "Текущая вкладка"
 #: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "Свой поток (JSON)"
+
+#. placeholder {0}: String(tabular.summary.rowCount)
+#. placeholder {1}: String(tabular.summaryTokens)
+#. placeholder {2}: String(tabular.rawTokens)
+#: src/features/intake-drop.ts:478
+msgid "Data summarized: {0} rows, {1} tokens instead of {2}"
+msgstr "Данные сведены: {0} строк, {1} токенов вместо {2}"
 
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
@@ -1899,9 +1942,14 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Отключено — недоверенные инструкции требуют явного включения."
 
 #: src/features/budget-panel.ts:302
+#: src/features/personalization.ts:586
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Доктор"
+
+#: src/features/personalization.ts:584
+msgid "Dismiss preference"
+msgstr "Отклонить предпочтение"
 
 #: src/features/memory-notes.ts:478
 msgid "Dismiss suggestion"
@@ -1924,7 +1972,7 @@ msgstr "Не существует"
 msgid "Done"
 msgstr "Done"
 
-#: src/features/notebook-panel.ts:349
+#: src/features/notebook-panel.ts:355
 msgid "Done."
 msgstr "Готово."
 
@@ -1964,24 +2012,24 @@ msgstr "скачивание"
 msgid "downloading"
 msgstr "Сначала выделите область на скриншоте"
 
-#: src/features/intake-drop.ts:873
+#: src/features/intake-drop.ts:899
 msgid "Drag a selection on the screenshot first"
 msgstr "Перетащите для выбора области, аннотируйте, затем прикрепите"
 
-#: src/features/intake-drop.ts:749
+#: src/features/intake-drop.ts:775
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Не удалось прикрепить перетаскиванием — попробуйте скрепку"
 
-#: src/features/intake-drop.ts:646
+#: src/features/intake-drop.ts:672
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Перетащите файлы, папки или изображения для прикрепления"
 
-#: src/features/intake-drop.ts:351
+#: src/features/intake-drop.ts:352
 msgid "Drop files, folders or images to attach"
 msgstr "Перетащите файлы, папки или изображения для прикрепления"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:493
+#: src/features/intake-drop.ts:519
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "План загрузки: {acceptedCount} прикреплено, {0} пропущено · {tokens} из {budget} токенов"
 
@@ -2112,6 +2160,7 @@ msgid "Everything"
 msgstr "Все"
 
 #: src/features/memory-notes.ts:466
+#: src/features/personalization.ts:552
 msgid "evidence"
 msgstr "основание"
 
@@ -2125,6 +2174,7 @@ msgstr "истекает"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:354
+#: src/features/personalization.ts:512
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "Экспорт"
@@ -2214,6 +2264,10 @@ msgstr "Экспортировано с возможными секретами:
 msgid "Extract"
 msgstr "Извлечь"
 
+#: src/features/personalization.ts:489
+msgid "Extract preferences"
+msgstr "Извлечь предпочтения"
+
 #: src/features/ai-manager-panel.ts:136
 #: src/features/command-run-surface.ts:116
 #: src/features/command-run-surface.ts:134
@@ -2235,7 +2289,7 @@ msgstr "Неудачные запросы"
 msgid "Failed to write file"
 msgstr "Не удалось записать файл"
 
-#: src/features/notebook-panel.ts:352
+#: src/features/notebook-panel.ts:358
 msgid "Failed."
 msgstr "Сбой."
 
@@ -2273,7 +2327,7 @@ msgstr "Функции"
 msgid "Features degraded"
 msgstr "Функции ограничены"
 
-#: src/features/palette/effects.ts:94
+#: src/features/palette/effects.ts:89
 msgid "Fetching {name} ({repo})..."
 msgstr "Загрузка {name} ({repo})..."
 
@@ -2404,14 +2458,14 @@ msgstr "Папка"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:622
+#: src/features/intake-drop.ts:648
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Контекст папки из {folderName}: {0} файлов, {1} пропущено · {2} токенов"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:617
+#: src/features/intake-drop.ts:643
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Контекст папки оптимизирован: {0} → {1} токенов, {2} исключено — каждое изменение перечислено во вложении"
 
@@ -2456,6 +2510,10 @@ msgstr "Создан fork нового запроса."
 #: src/features/export-panel.ts:232
 msgid "Format"
 msgstr "Формат"
+
+#: src/features/personalization.ts:540
+msgid "formatting"
+msgstr "форматирование"
 
 #: src/features/mcp-run-surface.ts:285
 msgid "Frequent:"
@@ -2555,22 +2613,22 @@ msgstr "Я согласен скачать эту модель на это ус�
 msgid "identical"
 msgstr "идентично"
 
-#: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:926
+#: src/features/intake-drop.ts:462
+#: src/features/intake-drop.ts:952
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Ошибка вложения изображения — композер отказался от файла"
 
-#: src/features/intake-drop.ts:432
+#: src/features/intake-drop.ts:441
 msgid "Image attach failed — the composer refused the files"
 msgstr "Ошибка вложения изображения — композер отказался от файлов"
 
-#: src/features/intake-drop.ts:704
+#: src/features/intake-drop.ts:730
 msgid "Image attached from clipboard"
 msgstr "Изображение вставлено из буфера обмена"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:450
+#: src/features/intake-drop.ts:459
 msgid "Image attached: {0}"
 msgstr "Вложено изображение: {0}"
 
@@ -2578,6 +2636,7 @@ msgstr "Вложено изображение: {0}"
 msgid "import"
 msgstr "import"
 
+#: src/features/personalization.ts:508
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
 msgstr "Импорт"
@@ -2586,9 +2645,14 @@ msgstr "Импорт"
 msgid "Import failed"
 msgstr "Ошибка импорта"
 
+#: src/features/personalization.ts:504
 #: src/features/snippet-panel.ts:229
 msgid "Import JSON"
 msgstr "Импорт JSON"
+
+#: src/features/personalization.ts:632
+msgid "Import JSON (exported payload filled in)"
+msgstr "Импорт JSON (экспортированные данные подставлены)"
 
 #: src/features/thread-library-panel.ts:844
 msgid "Import refused"
@@ -2689,12 +2753,12 @@ msgstr "Аналитика"
 msgid "Install"
 msgstr "Установить"
 
-#: src/features/palette/effects.ts:103
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:98
+#: src/features/palette/effects.ts:99
 msgid "install error"
 msgstr "ошибка установки"
 
-#: src/features/palette/effects.ts:105
+#: src/features/palette/effects.ts:100
 msgid "Install failed: {errMsg}"
 msgstr "Ошибка установки: {errMsg}"
 
@@ -2803,9 +2867,13 @@ msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Клавиатура: j/k перемещение · a принять · r отклонить"
 
 #. placeholder {0}: effect.relPath
-#: src/features/palette/knowledge-attach.ts:37
+#: src/features/palette/knowledge-attach.ts:42
 msgid "Knowledge from \"{0}\" attached"
 msgstr "Знания из «{0}» прикреплены"
+
+#: src/features/personalization.ts:541
+msgid "language"
+msgstr "язык"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3273,7 +3341,7 @@ msgstr "Нет совпадающих ошибок"
 msgid "No fix available for this finding."
 msgstr "Нет доступного исправления для этого замечания."
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:318
 msgid "No git repository found here"
 msgstr "Здесь не найден репозиторий git"
 
@@ -3357,6 +3425,10 @@ msgstr "Текст для чтения не найден."
 msgid "No remembered capability decisions."
 msgstr "Сохранённых решений о возможностях нет."
 
+#: src/features/personalization.ts:627
+msgid "No rules yet — paste text above to extract observations."
+msgstr "Правил пока нет — вставьте текст выше, чтобы извлечь наблюдения."
+
 #: src/features/skill-editor.ts:371
 msgid "No safe skills directory for this name."
 msgstr "Для этого имени нет безопасного каталога навыков."
@@ -3389,6 +3461,10 @@ msgstr "В этом контексте нет речевого движка."
 msgid "no structure is invented."
 msgstr "структура не придумана."
 
+#: src/features/personalization.ts:612
+msgid "No suggestions — evidence below the threshold."
+msgstr "Нет предложений — свидетельств ниже порога."
+
 #: src/features/memory-notes.ts:505
 msgid "No suggestions pending."
 msgstr "Ожидающих предложений нет."
@@ -3413,6 +3489,10 @@ msgstr "Не выбрано ни одного действия"
 msgid "None"
 msgstr "Нет"
 
+#: src/features/personalization.ts:562
+msgid "not applied"
+msgstr "не применено"
+
 #: src/features/ai-manager-panel.ts:134
 msgid "not downloaded"
 msgstr "не загружено"
@@ -3431,10 +3511,14 @@ msgstr "Не сейчас"
 msgid "Not verified yet"
 msgstr "Еще не проверено"
 
-#: src/features/notebook-panel.ts:270
-#: src/features/notebook-panel.ts:272
+#: src/features/notebook-panel.ts:276
+#: src/features/notebook-panel.ts:278
 msgid "Notebook cell"
 msgstr "Ячейка блокнота"
+
+#: src/features/personalization.ts:620
+msgid "Nothing applied yet."
+msgstr "Пока ничего не применено."
 
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
@@ -3672,7 +3756,7 @@ msgstr "Структура усечена после {0} записей."
 msgid "Output attached to composer"
 msgstr "Вывод прикреплён к composer"
 
-#: src/features/notebook-panel.ts:399
+#: src/features/notebook-panel.ts:413
 msgid "Output truncated to the cap."
 msgstr "Вывод усечён до лимита."
 
@@ -3714,19 +3798,19 @@ msgstr "Проверки пакетов"
 msgid "Package checks: {0}"
 msgstr "Проверки пакетов: {0}"
 
-#: src/features/palette/effects.ts:291
+#: src/features/palette/effects.ts:286
 msgid "Packed"
 msgstr "Упаковано"
 
-#: src/features/palette/effects.ts:327
+#: src/features/palette/effects.ts:322
 msgid "Packed Git diff (~"
 msgstr "Упакованный diff git (~"
 
-#: src/features/palette/effects.ts:277
+#: src/features/palette/effects.ts:272
 msgid "Packing {dirName}/..."
 msgstr "Упаковка {dirName}/..."
 
-#: src/features/palette/effects.ts:315
+#: src/features/palette/effects.ts:310
 msgid "Packing Git diff..."
 msgstr "Упаковка diff git..."
 
@@ -3766,6 +3850,10 @@ msgstr "Вставьте ветку, чтобы извлечь предложе�
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Вставьте JSON-документ vexel.workflow/v1"
 
+#: src/features/personalization.ts:505
+msgid "Paste an exported preferences JSON…"
+msgstr "Вставьте экспортированный JSON предпочтений…"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Текст скопирован в буфер — редактор его не принял"
@@ -3786,6 +3874,10 @@ msgstr "Перехват вставки"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "Текст восстановлен в редакторе"
+
+#: src/features/personalization.ts:486
+msgid "Paste text you wrote to extract preference observations…"
+msgstr "Вставьте написанный вами текст, чтобы извлечь наблюдения о предпочтениях…"
 
 #: src/features/patch-pipeline-surface.ts:106
 msgid "Paste the diff to apply"
@@ -3884,6 +3976,11 @@ msgstr "Обнаружены персональные данные — удал�
 #: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "персональные данные скрыты"
+
+#: src/features/personalization.ts:470
+#: src/features/personalization.ts:475
+msgid "Personalization"
+msgstr "Персонализация"
 
 #: src/fs-host/main.ts:322
 #: src/fs-host/main.ts:329
@@ -4101,7 +4198,7 @@ msgstr "Обрезать"
 msgid "Pruning applies to a branch leaf."
 msgstr "Обрезка применяется к ветке."
 
-#: src/features/notebook-panel.ts:154
+#: src/features/notebook-panel.ts:163
 msgid "Pyodide is not bundled — Python cells need the optional runtime."
 msgstr "Pyodide не входит в комплект — ячейкам Python нужна опциональная среда выполнения."
 
@@ -4304,8 +4401,8 @@ msgstr "Зачеркнуть этот результат"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:67
-#: src/features/palette/effects.ts:228
+#: src/features/palette/effects.ts:63
+#: src/features/palette/effects.ts:223
 msgid "Reference \"{0}\" added"
 msgstr "Ссылка \"{0}\" добавлена"
 
@@ -4314,8 +4411,8 @@ msgstr "Ссылка \"{0}\" добавлена"
 msgid "Refresh"
 msgstr "Обновить"
 
-#: src/features/notebook-panel.ts:351
-#: src/features/notebook-panel.ts:360
+#: src/features/notebook-panel.ts:357
+#: src/features/notebook-panel.ts:366
 msgid "Refused."
 msgstr "Отклонено."
 
@@ -4348,6 +4445,7 @@ msgstr "Переназначьте сочетания клавиш на стра
 
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
+#: src/features/personalization.ts:596
 #: src/options.ts:436
 msgid "Remove"
 msgstr "Удалить"
@@ -4362,12 +4460,12 @@ msgstr "Удалить {0}"
 msgid "Remove {0} from attached context"
 msgstr "Удалить {0} из прикрепленного контекста"
 
-#: src/features/palette/effects.ts:81
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:76
+#: src/features/palette/effects.ts:77
 msgid "remove error"
 msgstr "ошибка удаления"
 
-#: src/features/palette/effects.ts:83
+#: src/features/palette/effects.ts:78
 msgid "Remove failed: {errMsg}"
 msgstr "Не удалось удалить: {errMsg}"
 
@@ -4378,6 +4476,10 @@ msgstr "Удалить большие вложения"
 #: src/features/memory-notes.ts:451
 msgid "Remove note"
 msgstr "Удалить заметку"
+
+#: src/features/personalization.ts:594
+msgid "Remove preference"
+msgstr "Удалить предпочтение"
 
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
@@ -4483,7 +4585,11 @@ msgstr "Сбросить всё"
 msgid "Reset all counters"
 msgstr "Сбросить все счётчики"
 
-#: src/features/notebook-panel.ts:343
+#: src/features/personalization.ts:514
+msgid "Reset preferences"
+msgstr "Сбросить предпочтения"
+
+#: src/features/notebook-panel.ts:349
 msgid "Reset session"
 msgstr "Сбросить сеанс"
 
@@ -4674,8 +4780,12 @@ msgstr "ротация — читается новый файл"
 msgid "rows match"
 msgstr "строк совпадает"
 
+#: src/features/personalization.ts:634
+msgid "Rules:"
+msgstr "Правила:"
+
 #: src/features/command-run-surface.ts:267
-#: src/features/notebook-panel.ts:336
+#: src/features/notebook-panel.ts:342
 #: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
@@ -4721,7 +4831,7 @@ msgid "Running pipeline…"
 msgstr "Конвейер выполняется…"
 
 #: src/features/mcp-run-surface.ts:581
-#: src/features/notebook-panel.ts:367
+#: src/features/notebook-panel.ts:373
 msgid "Running…"
 msgstr "Выполняется…"
 
@@ -4838,25 +4948,25 @@ msgstr "Сохранение..."
 msgid "scope {0}"
 msgstr "область {0}"
 
-#: src/features/intake-drop.ts:364
+#: src/features/intake-drop.ts:365
 msgid "Screenshot"
 msgstr "Снимок экрана"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:941
+#: src/features/intake-drop.ts:967
 msgid "Screenshot attached ({0} ms)"
 msgstr "Снимок экрана прикреплён ({0} мс)"
 
-#: src/features/intake-drop.ts:973
+#: src/features/intake-drop.ts:999
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "В доступе к снимку экрана отказано — повторите после взаимодействия со страницей"
 
-#: src/features/intake-drop.ts:733
+#: src/features/intake-drop.ts:759
 msgid "Screenshot crop"
 msgstr "Обрезка снимка экрана"
 
-#: src/features/intake-drop.ts:882
-#: src/features/intake-drop.ts:947
+#: src/features/intake-drop.ts:908
+#: src/features/intake-drop.ts:973
 msgid "Screenshot crop failed on this device"
 msgstr "Обрезка снимка экрана не удалась на этом устройстве"
 
@@ -5043,7 +5153,7 @@ msgstr "Режим сеанса: {0}"
 msgid "Session mode: none"
 msgstr "Режим сеанса: нет"
 
-#: src/features/notebook-panel.ts:424
+#: src/features/notebook-panel.ts:439
 msgid "Session reset."
 msgstr "Сеанс сброшен."
 
@@ -5146,8 +5256,8 @@ msgstr "Происхождение сайта для включения"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:188
+#: src/features/palette/effects.ts:62
+#: src/features/palette/effects.ts:183
 msgid "Skill \"{0}\" added"
 msgstr "Навык \"{0}\" добавлен"
 
@@ -5156,11 +5266,11 @@ msgstr "Навык \"{0}\" добавлен"
 msgid "Skill \"{0}\" rejected and moved to trash"
 msgstr "Навык \"{0}\" отклонён и перемещён в корзину"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:103
 msgid "Skill \"{name}\" installed"
 msgstr "Навык \"{name}\" установлен"
 
-#: src/features/palette/effects.ts:109
+#: src/features/palette/effects.ts:104
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Навык \"{name}\" установлен — просмотрите его для включения"
 
@@ -5397,7 +5507,7 @@ msgstr "Шаг 2 из 3 · Рабочая область без сервера"
 msgid "Step 3 of 3 · Flow & Speed"
 msgstr "Шаг 3 из 3 · Поток и скорость"
 
-#: src/features/notebook-panel.ts:339
+#: src/features/notebook-panel.ts:345
 #: src/features/read-aloud-panel.ts:260
 #: src/features/voice-dictation-panel.ts:261
 msgid "Stop"
@@ -5450,9 +5560,17 @@ msgstr "Предложено из контекста сессии"
 msgid "Suggested notes"
 msgstr "Предложенные заметки"
 
+#: src/features/personalization.ts:493
+msgid "Suggested preferences"
+msgstr "Предложенные предпочтения"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "Предлагаемый исправленный diff"
+
+#: src/features/personalization.ts:492
+msgid "Suggestions (nothing applies without Adopt)"
+msgstr "Предложения (ничего не применяется без принятия)"
 
 #: src/features/memory-notes.ts:384
 msgid "Suggestions (nothing is stored without approval)"
@@ -5626,7 +5744,7 @@ msgstr "Компаньон отклонил проверку — запущен�
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "Компаньон отклоняет записи, запуск форматтеров и установку навыков без явного разрешения — решения запоминаются по области действия (один раз, сессия, навсегда), отзыв действует немедленно."
 
-#: src/features/notebook-panel.ts:168
+#: src/features/notebook-panel.ts:177
 msgid "The companion shell runner is not exposed to pages — run shell cells from the companion CLI."
 msgstr "Shell-раннер компаньона недоступен страницам — запускайте shell-ячейки из CLI компаньона."
 
@@ -5795,6 +5913,7 @@ msgid "Thread saved to the library"
 msgstr "Поток сохранён в библиотеке"
 
 #: src/features/memory-notes.ts:387
+#: src/features/personalization.ts:485
 msgid "Thread text to analyze"
 msgstr "Текст ветки для анализа"
 
@@ -5810,7 +5929,7 @@ msgstr "Ветка: приостановлено"
 msgid "Timed out"
 msgstr "Превышено время"
 
-#: src/features/notebook-panel.ts:350
+#: src/features/notebook-panel.ts:356
 msgid "Timed out."
 msgstr "Превышено время ожидания."
 
@@ -5960,12 +6079,12 @@ msgstr "Сначала введите аннотацию."
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "Введите навык в композер песочницы ниже — шаг завершается после вызова."
 
-#: src/features/palette/effects.ts:285
+#: src/features/palette/effects.ts:280
 msgid "Unable to pack folder"
 msgstr "Не удалось упаковать папку"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:251
+#: src/features/palette/effects.ts:246
 msgid "Unable to read {0}"
 msgstr "Не удалось прочитать {0}"
 
@@ -6122,6 +6241,10 @@ msgstr "Векторы актуальны"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Векторы актуальны ({0} тредов)."
 
+#: src/features/personalization.ts:542
+msgid "verbosity"
+msgstr "многословность"
+
 #: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "Проверка"
@@ -6261,6 +6384,10 @@ msgstr "Что разрешено для каждого поддерживаем
 msgid "While the palette is open"
 msgstr "Во время открытой палитры"
 
+#: src/features/personalization.ts:572
+msgid "Will attach as memory note:"
+msgstr "Будет приложено как заметка памяти:"
+
 #: src/features/memory-notes.ts:406
 msgid "Wipe all notes"
 msgstr "Стереть все заметки"
@@ -6269,7 +6396,7 @@ msgstr "Стереть все заметки"
 msgid "Wipe all usage counters on this device"
 msgstr "Очистить все счётчики использования на этом устройстве"
 
-#: src/features/notebook-panel.ts:108
+#: src/features/notebook-panel.ts:114
 msgid "Workers are unavailable in this context."
 msgstr "Воркеры недоступны в этом контексте."
 
