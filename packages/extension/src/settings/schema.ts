@@ -377,6 +377,25 @@ export interface VexelSettings {
      * requires an explicit human action.
      */
     workflows: boolean
+    /**
+     * M112: the context optimizer over the attach pipeline (relevance
+     * ranking, the compression ladder and the per-change explanation when
+     * a planned context bundle lands over budget). Default on — it engages
+     * ONLY when the M43 plan exceeds the budget, user selections are
+     * pinned (never dropped), the optimized attachment names every change
+     * and every excluded path, and the kill switch restores blind
+     * truncation verbatim.
+     */
+    contextOptimizer: boolean
+    /**
+     * M117: answer grounding checks over code answers (unknown paths,
+     * symbols and imports resolved against the workspace index and the
+     * declared dependencies). Default on — the annotations are
+     * non-blocking (they never alter or block the answer), a reference is
+     * flagged only on a definitive index miss (unknowns stay silent), and
+     * the footer carries the confidence labels and suggestions.
+     */
+    answerGrounding: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -634,6 +653,8 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     projectInstructions: false,
     sessionModes: true,
     workflows: true,
+    contextOptimizer: true,
+    answerGrounding: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1625,7 +1646,7 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'M111 kill switch: the memory notes store, editor panel, suggestion approval and the budgeted preamble attach. Default on — the store holds only what the user typed or approved, and nothing attaches that the panel does not render.',
-    since: '2.1.0',
+    since: '0.4.0',
     stability: 'stable',
   },
   {
@@ -1685,6 +1706,26 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'Kill switch: the workflow runner (M95) — multi-step prompt sequences defined as versioned workflow documents with branch-on-user-choice decision points; the runner inserts the next step prompt into the composer for YOU to send (never auto-sends), captures step answers into template variables, persists the run per thread so a reload resumes exactly where you were, and ships a small built-in library. Nothing runs without a human click.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.contextOptimizer',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the context optimizer (M112) — when a planned context bundle lands over the token budget it is repacked by relevance (query, symbols, recency, semantic similarity) through the compression ladder (full → comments stripped → signatures → summary) instead of blind truncation; your explicit selections are pinned and never dropped, the optimized attachment names every change and every excluded path, and the preview shows before/after token counts.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.answerGrounding',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: answer grounding checks (M117) — code answers are checked against the workspace index and the declared dependencies; references to files, symbols and imports that definitively do not exist get inline annotations with explanations, confidence labels and nearest-symbol suggestions. Annotations are non-blocking (the answer is never altered or held), unknown answers from a partial index stay silent, and the check runs under 200 ms per block.',
     since: '0.4.0',
     stability: 'experimental',
   },
