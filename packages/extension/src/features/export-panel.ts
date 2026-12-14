@@ -33,6 +33,7 @@ import {
   type ExportSourceTurn,
 } from '@vexel/core'
 import { t } from '@lingui/core/macro'
+import { recordActionUsage, USAGE_KEY_EXPORT } from './usage-insights'
 import '../i18n'
 import type { NotifyFn } from './notify'
 import { getSettingsSnapshot } from '../settings/store'
@@ -413,6 +414,10 @@ export function openExportPanel(deps: ExportPanelDeps): () => void {
             : t`Exported ${String(doc.turns.length)} turns`,
         kind: decision.findings.length > 0 ? 'info' : 'success',
       })
+      // M126: the opt-in usage counter rides every completed export —
+      // the repeated-step insight's real feed. Fail-silent: the counter
+      // never breaks the export it measures.
+      void recordActionUsage(USAGE_KEY_EXPORT)
       close()
     })()
   })
