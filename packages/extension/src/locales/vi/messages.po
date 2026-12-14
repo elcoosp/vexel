@@ -194,23 +194,23 @@ msgstr "{0} phiên bản"
 msgid "{count} errors"
 msgstr "{count} lỗi"
 
-#: src/features/intake-drop.ts:507
+#: src/features/intake-drop.ts:533
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} và {extra} khác không đủ token"
 
-#: src/features/intake-drop.ts:509
+#: src/features/intake-drop.ts:535
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} và {extra} khác: kho lưu trữ không được đính kèm theo mặc định"
 
-#: src/features/intake-drop.ts:511
+#: src/features/intake-drop.ts:537
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} và {extra} khác: tệp thực thi không được đính kèm theo mặc định"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:539
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} và {extra} khác: vượt quá giới hạn kích thước mỗi tệp"
 
-#: src/features/intake-drop.ts:514
+#: src/features/intake-drop.ts:540
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} và {extra} khác: loại tệp không xác định"
 
@@ -222,23 +222,23 @@ msgstr "{localCount} cục bộ"
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} cục bộ • {remoteCount} trên skills.sh"
 
-#: src/features/intake-drop.ts:265
+#: src/features/intake-drop.ts:266
 msgid "{name}: archives are not attached by default"
 msgstr "{name}: kho lưu trữ không được đính kèm theo mặc định"
 
-#: src/features/intake-drop.ts:267
+#: src/features/intake-drop.ts:268
 msgid "{name}: executables are not attached by default"
 msgstr "{name}: tệp thực thi không được đính kèm theo mặc định"
 
-#: src/features/intake-drop.ts:271
+#: src/features/intake-drop.ts:272
 msgid "{name}: over the per-file size limit"
 msgstr "{name}: vượt quá giới hạn kích thước mỗi tệp"
 
-#: src/features/intake-drop.ts:273
+#: src/features/intake-drop.ts:274
 msgid "{name}: skipped"
 msgstr "{name}: bị bỏ qua"
 
-#: src/features/intake-drop.ts:269
+#: src/features/intake-drop.ts:270
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}: loại tệp không xác định — đính kèm văn bản, mã hoặc hình ảnh"
 
@@ -299,7 +299,7 @@ msgid "✓ Done"
 msgstr "✓ Hoàn thành"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:86
+#: src/features/palette/effects.ts:81
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Kỹ năng \"{0}\" đã được xóa!"
 
@@ -360,6 +360,14 @@ msgstr "Thêm thẻ cho luồng này"
 msgid "Add tag…"
 msgstr "Thêm thẻ…"
 
+#: src/features/personalization.ts:580
+msgid "Adopt"
+msgstr "Áp dụng"
+
+#: src/features/personalization.ts:578
+msgid "Adopt preference"
+msgstr "Áp dụng ưu tiên"
+
 #: src/options.ts:56
 msgid "Advanced"
 msgstr "Nâng cao"
@@ -397,6 +405,14 @@ msgstr "Tất cả loại"
 #: src/audit/audit-surface.ts:105
 msgid "All outcomes"
 msgstr "Tất cả kết quả"
+
+#: src/features/personalization.ts:501
+msgid "All preference rules"
+msgstr "Tất cả quy tắc ưu tiên"
+
+#: src/features/personalization.ts:500
+msgid "All rules (evidence and status)"
+msgstr "Tất cả quy tắc (bằng chứng và trạng thái)"
 
 #: src/features/thread-library-panel.ts:419
 msgid "All sites"
@@ -452,14 +468,30 @@ msgstr "Đã ghi nhận câu trả lời — tiếp tục bước tiếp theo?"
 msgid "Answer to read"
 msgstr "Trả lời để đọc"
 
+#: src/features/personalization.ts:571
+msgid "Application preview"
+msgstr "Xem trước khi áp dụng"
+
 #: src/features/patch-pipeline-surface.ts:237
 msgid "applied"
 msgstr "đã áp dụng"
+
+#: src/features/personalization.ts:496
+msgid "Applied (each preference is one memory note)"
+msgstr "Đã áp dụng (mỗi ưu tiên là một ghi chú bộ nhớ)"
 
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
 msgstr "Đã áp dụng {0} tệp"
+
+#: src/features/personalization.ts:497
+msgid "Applied preferences"
+msgstr "Ưu tiên đã áp dụng"
+
+#: src/features/personalization.ts:562
+msgid "applied via memory note"
+msgstr "đã áp dụng qua ghi chú bộ nhớ"
 
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
@@ -548,7 +580,7 @@ msgstr "đã lưu trữ"
 msgid "Archived"
 msgstr "Đã lưu trữ"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:800
 msgid "Arrow"
 msgstr "Mũi tên"
 
@@ -589,7 +621,7 @@ msgstr "Đính kèm cả hai"
 msgid "Attach command output"
 msgstr "Đính kèm đầu ra lệnh"
 
-#: src/features/intake-drop.ts:779
+#: src/features/intake-drop.ts:805
 msgid "Attach crop"
 msgstr "Đính kèm cắt xén"
 
@@ -775,11 +807,11 @@ msgstr "Lô thất bại tại {0} — đã hoàn tác {1} tệp"
 msgid "Batch undone"
 msgstr "Đã hoàn tác lô"
 
-#: src/features/intake-drop.ts:776
+#: src/features/intake-drop.ts:802
 msgid "Blur"
 msgstr "Làm mờ"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:801
 msgid "Box"
 msgstr "Hộp"
 
@@ -937,7 +969,7 @@ msgstr "Đã lưu trữ trao đổi cuối ({0} lượt) • Đang đọc"
 #: src/features/code-save.ts:296
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:350
-#: src/features/intake-drop.ts:782
+#: src/features/intake-drop.ts:808
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -975,7 +1007,7 @@ msgstr "Bắt ảnh thất bại"
 msgid "Capture this thread"
 msgstr "Bắt ảnh cuộc hội thoại này"
 
-#: src/features/intake-drop.ts:741
+#: src/features/intake-drop.ts:767
 msgid "Captured screenshot"
 msgstr "Đã chụp ảnh màn hình"
 
@@ -1188,7 +1220,7 @@ msgstr "Xem trước clip — chỉnh sửa trước khi đính kèm"
 msgid "Clip refused — no user gesture."
 msgstr "Từ chối clip — không có thao tác của người dùng."
 
-#: src/features/intake-drop.ts:692
+#: src/features/intake-drop.ts:718
 msgid "Clipboard image could not be normalized"
 msgstr "Không thể chuẩn hóa ảnh từ clipboard"
 
@@ -1224,7 +1256,7 @@ msgid "Clipboard write blocked"
 msgstr "Ghi vào clipboard bị chặn"
 
 #: src/features/cheat-sheet.ts:130
-#: src/features/notebook-panel.ts:346
+#: src/features/notebook-panel.ts:352
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 #: src/features/usage-insights.ts:374
@@ -1262,6 +1294,10 @@ msgstr "Đóng quản lý mô hình nhúng"
 #: src/features/memory-notes.ts:361
 msgid "Close memory notes"
 msgstr "Đóng ghi nhớ"
+
+#: src/features/personalization.ts:479
+msgid "Close personalization"
+msgstr "Đóng cá nhân hóa"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1481,7 +1517,7 @@ msgstr "Kết nối một Thư mục Dự án"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:391
+#: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
 msgstr "Đã kết nối thư mục: {0}"
 
@@ -1715,14 +1751,14 @@ msgstr "Sao chép kèm đường dẫn"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "Sao chép số liệu sử dụng của bạn dưới dạng JSON vào bảng tạm"
 
-#: src/features/palette/knowledge-attach.ts:33
+#: src/features/palette/knowledge-attach.ts:38
 msgid "Could not load knowledge content"
 msgstr "Không thể tải nội dung tri thức"
 
+#: src/features/palette/effects.ts:175
 #: src/features/palette/effects.ts:180
-#: src/features/palette/effects.ts:185
-#: src/features/palette/effects.ts:200
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:195
+#: src/features/palette/effects.ts:219
 msgid "Could not load skill content"
 msgstr "Không thể tải nội dung kỹ năng"
 
@@ -1753,6 +1789,13 @@ msgstr "Tab hiện tại"
 #: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "Luồng tùy chỉnh (JSON)"
+
+#. placeholder {0}: String(tabular.summary.rowCount)
+#. placeholder {1}: String(tabular.summaryTokens)
+#. placeholder {2}: String(tabular.rawTokens)
+#: src/features/intake-drop.ts:478
+msgid "Data summarized: {0} rows, {1} tokens instead of {2}"
+msgstr "Đã tóm tắt dữ liệu: {0} hàng, {1} token thay vì {2}"
 
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
@@ -1899,9 +1942,14 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Đã tắt — hướng dẫn không đáng tin cần được bật rõ ràng."
 
 #: src/features/budget-panel.ts:302
+#: src/features/personalization.ts:586
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Bỏ qua"
+
+#: src/features/personalization.ts:584
+msgid "Dismiss preference"
+msgstr "Bỏ qua ưu tiên"
 
 #: src/features/memory-notes.ts:478
 msgid "Dismiss suggestion"
@@ -1924,7 +1972,7 @@ msgstr "Không tồn tại"
 msgid "Done"
 msgstr "Done"
 
-#: src/features/notebook-panel.ts:349
+#: src/features/notebook-panel.ts:355
 msgid "Done."
 msgstr "Xong."
 
@@ -1964,24 +2012,24 @@ msgstr "Được tải xuống và quản lý bởi trình duyệt — kích th�
 msgid "downloading"
 msgstr "đang tải xuống"
 
-#: src/features/intake-drop.ts:873
+#: src/features/intake-drop.ts:899
 msgid "Drag a selection on the screenshot first"
 msgstr "Kéo một lựa chọn trên ảnh chụp màn hình trước"
 
-#: src/features/intake-drop.ts:749
+#: src/features/intake-drop.ts:775
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Kéo để chọn một vùng, chú thích, sau đó đính kèm"
 
-#: src/features/intake-drop.ts:646
+#: src/features/intake-drop.ts:672
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Không thể đính kệp — hãy thử dùng kẹp giấy"
 
-#: src/features/intake-drop.ts:351
+#: src/features/intake-drop.ts:352
 msgid "Drop files, folders or images to attach"
 msgstr "Thả tệp, thư mục hoặc hình ảnh để đính kèm"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:493
+#: src/features/intake-drop.ts:519
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Kế hoạch thả: {acceptedCount} đã đính kệp, {0} bị bỏ qua · {tokens} của {budget} token"
 
@@ -2112,6 +2160,7 @@ msgid "Everything"
 msgstr "Tất cả"
 
 #: src/features/memory-notes.ts:466
+#: src/features/personalization.ts:552
 msgid "evidence"
 msgstr "bằng chứng"
 
@@ -2125,6 +2174,7 @@ msgstr "hết hạn"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:354
+#: src/features/personalization.ts:512
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "Export"
@@ -2214,6 +2264,10 @@ msgstr "Exported with possible secrets: {0}"
 msgid "Extract"
 msgstr "Extract"
 
+#: src/features/personalization.ts:489
+msgid "Extract preferences"
+msgstr "Trích xuất ưu tiên"
+
 #: src/features/ai-manager-panel.ts:136
 #: src/features/command-run-surface.ts:116
 #: src/features/command-run-surface.ts:134
@@ -2235,7 +2289,7 @@ msgstr "Failed requests"
 msgid "Failed to write file"
 msgstr "Failed to write file"
 
-#: src/features/notebook-panel.ts:352
+#: src/features/notebook-panel.ts:358
 msgid "Failed."
 msgstr "Thất bại."
 
@@ -2273,7 +2327,7 @@ msgstr "Features"
 msgid "Features degraded"
 msgstr "Features degraded"
 
-#: src/features/palette/effects.ts:94
+#: src/features/palette/effects.ts:89
 msgid "Fetching {name} ({repo})..."
 msgstr "Fetching {name} ({repo})..."
 
@@ -2404,14 +2458,14 @@ msgstr "Folder"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:622
+#: src/features/intake-drop.ts:648
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:617
+#: src/features/intake-drop.ts:643
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Ngữ cảnh thư mục đã tối ưu: {0} → {1} token, {2} loại trừ — mọi thay đổi đều được liệt kê trong tệp đính kèm"
 
@@ -2456,6 +2510,10 @@ msgstr "Forked into a new prompt."
 #: src/features/export-panel.ts:232
 msgid "Format"
 msgstr "Format"
+
+#: src/features/personalization.ts:540
+msgid "formatting"
+msgstr "định dạng"
 
 #: src/features/mcp-run-surface.ts:285
 msgid "Frequent:"
@@ -2555,22 +2613,22 @@ msgstr "I agree to download this model on this device"
 msgid "identical"
 msgstr "identical"
 
-#: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:926
+#: src/features/intake-drop.ts:462
+#: src/features/intake-drop.ts:952
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Image attach failed — the composer refused the file"
 
-#: src/features/intake-drop.ts:432
+#: src/features/intake-drop.ts:441
 msgid "Image attach failed — the composer refused the files"
 msgstr "Image attach failed — the composer refused the files"
 
-#: src/features/intake-drop.ts:704
+#: src/features/intake-drop.ts:730
 msgid "Image attached from clipboard"
 msgstr "Image attached from clipboard"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:450
+#: src/features/intake-drop.ts:459
 msgid "Image attached: {0}"
 msgstr "Image attached: {0}"
 
@@ -2578,6 +2636,7 @@ msgstr "Image attached: {0}"
 msgid "import"
 msgstr "nhập"
 
+#: src/features/personalization.ts:508
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
 msgstr "Import"
@@ -2586,9 +2645,14 @@ msgstr "Import"
 msgid "Import failed"
 msgstr "Import failed"
 
+#: src/features/personalization.ts:504
 #: src/features/snippet-panel.ts:229
 msgid "Import JSON"
 msgstr "Nhập JSON"
+
+#: src/features/personalization.ts:632
+msgid "Import JSON (exported payload filled in)"
+msgstr "Nhập JSON (đã điền dữ liệu xuất)"
 
 #: src/features/thread-library-panel.ts:844
 msgid "Import refused"
@@ -2689,12 +2753,12 @@ msgstr "Phân tích"
 msgid "Install"
 msgstr "Cài đặt"
 
-#: src/features/palette/effects.ts:103
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:98
+#: src/features/palette/effects.ts:99
 msgid "install error"
 msgstr "lỗi cài đặt"
 
-#: src/features/palette/effects.ts:105
+#: src/features/palette/effects.ts:100
 msgid "Install failed: {errMsg}"
 msgstr "Cài đặt thất bại: {errMsg}"
 
@@ -2803,9 +2867,13 @@ msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Bàn phím: j/k di chuyển · a chấp nhận · r từ chối"
 
 #. placeholder {0}: effect.relPath
-#: src/features/palette/knowledge-attach.ts:37
+#: src/features/palette/knowledge-attach.ts:42
 msgid "Knowledge from \"{0}\" attached"
 msgstr "Đã đính kèm tri thức từ \"{0}\""
+
+#: src/features/personalization.ts:541
+msgid "language"
+msgstr "ngôn ngữ"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3273,7 +3341,7 @@ msgstr "Không có lỗi nào khớp"
 msgid "No fix available for this finding."
 msgstr "Không có bản sửa lỗi cho vấn đề này."
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:318
 msgid "No git repository found here"
 msgstr "Không tìm thấy kho git ở đây"
 
@@ -3357,6 +3425,10 @@ msgstr "Không tìm thấy văn bản có thể đọc."
 msgid "No remembered capability decisions."
 msgstr "Không có quyết định cấp quyền nào được ghi nhớ."
 
+#: src/features/personalization.ts:627
+msgid "No rules yet — paste text above to extract observations."
+msgstr "Chưa có quy tắc — dán văn bản ở trên để trích xuất quan sát."
+
 #: src/features/skill-editor.ts:371
 msgid "No safe skills directory for this name."
 msgstr "Không có thư mục kỹ năng an toàn cho tên này."
@@ -3389,6 +3461,10 @@ msgstr "Không có công cụ giọng nói nào sẵn sàng trong ngữ cảnh n
 msgid "no structure is invented."
 msgstr "không có cấu trúc nào được phát minh."
 
+#: src/features/personalization.ts:612
+msgid "No suggestions — evidence below the threshold."
+msgstr "Không có đề xuất — bằng chứng dưới ngưỡng."
+
 #: src/features/memory-notes.ts:505
 msgid "No suggestions pending."
 msgstr "Không có đề xuất đang chờ."
@@ -3413,6 +3489,10 @@ msgstr "Không có lượt nào được chọn"
 msgid "None"
 msgstr "Không có"
 
+#: src/features/personalization.ts:562
+msgid "not applied"
+msgstr "chưa áp dụng"
+
 #: src/features/ai-manager-panel.ts:134
 msgid "not downloaded"
 msgstr "chưa tải xuống"
@@ -3431,10 +3511,14 @@ msgstr "Không phải bây giờ"
 msgid "Not verified yet"
 msgstr "Chưa được xác minh"
 
-#: src/features/notebook-panel.ts:270
-#: src/features/notebook-panel.ts:272
+#: src/features/notebook-panel.ts:276
+#: src/features/notebook-panel.ts:278
 msgid "Notebook cell"
 msgstr "Ô sổ ghi chép"
+
+#: src/features/personalization.ts:620
+msgid "Nothing applied yet."
+msgstr "Chưa áp dụng gì."
 
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
@@ -3672,7 +3756,7 @@ msgstr "Đã cắt dàn ý tại {0} mục."
 msgid "Output attached to composer"
 msgstr "Đầu ra đã đính kèm vào composer"
 
-#: src/features/notebook-panel.ts:399
+#: src/features/notebook-panel.ts:413
 msgid "Output truncated to the cap."
 msgstr "Đầu ra bị cắt theo giới hạn."
 
@@ -3714,19 +3798,19 @@ msgstr "Kiểm tra gói"
 msgid "Package checks: {0}"
 msgstr "Kiểm tra gói: {0}"
 
-#: src/features/palette/effects.ts:291
+#: src/features/palette/effects.ts:286
 msgid "Packed"
 msgstr "Đã đóng gói Git diff (~"
 
-#: src/features/palette/effects.ts:327
+#: src/features/palette/effects.ts:322
 msgid "Packed Git diff (~"
 msgstr "Packed Git diff (~"
 
-#: src/features/palette/effects.ts:277
+#: src/features/palette/effects.ts:272
 msgid "Packing {dirName}/..."
 msgstr "Đóng gói {dirName}/..."
 
-#: src/features/palette/effects.ts:315
+#: src/features/palette/effects.ts:310
 msgid "Packing Git diff..."
 msgstr "Trang đã được cắt — xem xét trước khi đính kèm"
 
@@ -3766,6 +3850,10 @@ msgstr "Dán một luồng để trích xuất đề xuất ưu tiên…"
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Dán tài liệu JSON vexel.workflow/v1"
 
+#: src/features/personalization.ts:505
+msgid "Paste an exported preferences JSON…"
+msgstr "Dán JSON ưu tiên đã xuất…"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Không thể dán — hãy sao chép lại từ nguồn"
@@ -3786,6 +3874,10 @@ msgstr "Đã khôi phục dán vào trình soạn thảo"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "Đã dán nội tuyến — đính kèm đã bị loại bỏ"
+
+#: src/features/personalization.ts:486
+msgid "Paste text you wrote to extract preference observations…"
+msgstr "Dán văn bản bạn viết để trích xuất quan sát ưu tiên…"
 
 #: src/features/patch-pipeline-surface.ts:106
 msgid "Paste the diff to apply"
@@ -3884,6 +3976,11 @@ msgstr "Chọn thất bại — hãy thử lại."
 #: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "đã ẩn dữ liệu cá nhân"
+
+#: src/features/personalization.ts:470
+#: src/features/personalization.ts:475
+msgid "Personalization"
+msgstr "Cá nhân hóa"
 
 #: src/fs-host/main.ts:322
 #: src/fs-host/main.ts:329
@@ -4101,7 +4198,7 @@ msgstr "Cắt tỉa"
 msgid "Pruning applies to a branch leaf."
 msgstr "Cắt tỉa áp dụng cho một nhánh lá."
 
-#: src/features/notebook-panel.ts:154
+#: src/features/notebook-panel.ts:163
 msgid "Pyodide is not bundled — Python cells need the optional runtime."
 msgstr "Pyodide không được đóng gói — ô Python cần runtime tùy chọn."
 
@@ -4304,8 +4401,8 @@ msgstr "Xóa phát hiện này"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:67
-#: src/features/palette/effects.ts:228
+#: src/features/palette/effects.ts:63
+#: src/features/palette/effects.ts:223
 msgid "Reference \"{0}\" added"
 msgstr "Tham chiếu \"{0}\" đã được thêm"
 
@@ -4314,8 +4411,8 @@ msgstr "Tham chiếu \"{0}\" đã được thêm"
 msgid "Refresh"
 msgstr "Làm mới"
 
-#: src/features/notebook-panel.ts:351
-#: src/features/notebook-panel.ts:360
+#: src/features/notebook-panel.ts:357
+#: src/features/notebook-panel.ts:366
 msgid "Refused."
 msgstr "Bị từ chối."
 
@@ -4348,6 +4445,7 @@ msgstr "Sắp xếp lại phím tắt trang trong trang tùy chọn; phím tắt
 
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
+#: src/features/personalization.ts:596
 #: src/options.ts:436
 msgid "Remove"
 msgstr "Xóa"
@@ -4362,12 +4460,12 @@ msgstr "Xóa {0}"
 msgid "Remove {0} from attached context"
 msgstr "Xóa {0} khỏi ngữ đính kèm"
 
-#: src/features/palette/effects.ts:81
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:76
+#: src/features/palette/effects.ts:77
 msgid "remove error"
 msgstr "xóa lỗi"
 
-#: src/features/palette/effects.ts:83
+#: src/features/palette/effects.ts:78
 msgid "Remove failed: {errMsg}"
 msgstr "Xóa không thành công: {errMsg}"
 
@@ -4378,6 +4476,10 @@ msgstr "Xóa tệp đính kèm lớn"
 #: src/features/memory-notes.ts:451
 msgid "Remove note"
 msgstr "Gỡ ghi nhớ"
+
+#: src/features/personalization.ts:594
+msgid "Remove preference"
+msgstr "Gỡ ưu tiên"
 
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
@@ -4483,7 +4585,11 @@ msgstr "Đặt lại tất cả"
 msgid "Reset all counters"
 msgstr "Xoá tất cả bộ đếm"
 
-#: src/features/notebook-panel.ts:343
+#: src/features/personalization.ts:514
+msgid "Reset preferences"
+msgstr "Đặt lại ưu tiên"
+
+#: src/features/notebook-panel.ts:349
 msgid "Reset session"
 msgstr "Đặt lại phiên"
 
@@ -4674,8 +4780,12 @@ msgstr "đã xoay — đang đọc tệp mới"
 msgid "rows match"
 msgstr "hàng khớp"
 
+#: src/features/personalization.ts:634
+msgid "Rules:"
+msgstr "Quy tắc:"
+
 #: src/features/command-run-surface.ts:267
-#: src/features/notebook-panel.ts:336
+#: src/features/notebook-panel.ts:342
 #: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
@@ -4721,7 +4831,7 @@ msgid "Running pipeline…"
 msgstr "Đang chạy quy trình…"
 
 #: src/features/mcp-run-surface.ts:581
-#: src/features/notebook-panel.ts:367
+#: src/features/notebook-panel.ts:373
 msgid "Running…"
 msgstr "Đang chạy…"
 
@@ -4838,25 +4948,25 @@ msgstr "Đang lưu..."
 msgid "scope {0}"
 msgstr "phạm vi {0}"
 
-#: src/features/intake-drop.ts:364
+#: src/features/intake-drop.ts:365
 msgid "Screenshot"
 msgstr "Ảnh chụp màn hình"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:941
+#: src/features/intake-drop.ts:967
 msgid "Screenshot attached ({0} ms)"
 msgstr "Screenshot đã được đính kèm ({0} ms)"
 
-#: src/features/intake-drop.ts:973
+#: src/features/intake-drop.ts:999
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "Chụp màn hình bị từ chối — hãy thử lại sau khi tương tác với trang"
 
-#: src/features/intake-drop.ts:733
+#: src/features/intake-drop.ts:759
 msgid "Screenshot crop"
 msgstr "Cắt screenshot"
 
-#: src/features/intake-drop.ts:882
-#: src/features/intake-drop.ts:947
+#: src/features/intake-drop.ts:908
+#: src/features/intake-drop.ts:973
 msgid "Screenshot crop failed on this device"
 msgstr "Cắt screenshot thất bại trên thiết bị này"
 
@@ -5043,7 +5153,7 @@ msgstr "Chế độ phiên: {0}"
 msgid "Session mode: none"
 msgstr "Chế độ phiên: không có"
 
-#: src/features/notebook-panel.ts:424
+#: src/features/notebook-panel.ts:439
 msgid "Session reset."
 msgstr "Đã đặt lại phiên."
 
@@ -5146,8 +5256,8 @@ msgstr "Nguồn gốc trang web để kích hoạt"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:188
+#: src/features/palette/effects.ts:62
+#: src/features/palette/effects.ts:183
 msgid "Skill \"{0}\" added"
 msgstr "Kỹ năng \"{0}\" đã được thêm"
 
@@ -5156,11 +5266,11 @@ msgstr "Kỹ năng \"{0}\" đã được thêm"
 msgid "Skill \"{0}\" rejected and moved to trash"
 msgstr "Kỹ năng \"{0}\" bị từ chối và chuyển vào thùng rác"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:103
 msgid "Skill \"{name}\" installed"
 msgstr "Kỹ năng \"{name}\" đã được cài đặt"
 
-#: src/features/palette/effects.ts:109
+#: src/features/palette/effects.ts:104
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Kỹ năng \"{name}\" đã được cài đặt — hãy xem xét để kích hoạt"
 
@@ -5397,7 +5507,7 @@ msgstr "Bước 2 trên 3 · Không gian làm việc không máy chủ"
 msgid "Step 3 of 3 · Flow & Speed"
 msgstr "Bước 3 trên 3 · Dòng chảy & Tốc độ"
 
-#: src/features/notebook-panel.ts:339
+#: src/features/notebook-panel.ts:345
 #: src/features/read-aloud-panel.ts:260
 #: src/features/voice-dictation-panel.ts:261
 msgid "Stop"
@@ -5450,9 +5560,17 @@ msgstr "Gợi ý từ ngữ cảnh phiên"
 msgid "Suggested notes"
 msgstr "Ghi nhớ được đề xuất"
 
+#: src/features/personalization.ts:493
+msgid "Suggested preferences"
+msgstr "Ưu tiên được đề xuất"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "Đề xuất sửa đổi diff"
+
+#: src/features/personalization.ts:492
+msgid "Suggestions (nothing applies without Adopt)"
+msgstr "Đề xuất (không áp dụng gì nếu không áp dụng)"
 
 #: src/features/memory-notes.ts:384
 msgid "Suggestions (nothing is stored without approval)"
@@ -5626,7 +5744,7 @@ msgstr "Companion đã từ chối việc xác minh — bề mặt audit của M
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "Companion từ chối ghi, chạy bộ định dạng và cài đặt kỹ năng khi chưa được cấp quyền rõ ràng — các quyết định được ghi nhớ theo phạm vi (một lần, phiên, luôn luôn) và việc thu hồi có hiệu lực ngay lập tức."
 
-#: src/features/notebook-panel.ts:168
+#: src/features/notebook-panel.ts:177
 msgid "The companion shell runner is not exposed to pages — run shell cells from the companion CLI."
 msgstr "Trình chạy shell của companion không lộ cho trang — chạy ô shell từ CLI của companion."
 
@@ -5795,6 +5913,7 @@ msgid "Thread saved to the library"
 msgstr "Đã lưu luồng vào thư viện"
 
 #: src/features/memory-notes.ts:387
+#: src/features/personalization.ts:485
 msgid "Thread text to analyze"
 msgstr "Văn bản luồng cần phân tích"
 
@@ -5810,7 +5929,7 @@ msgstr "Luồng: tạm dừng"
 msgid "Timed out"
 msgstr "Quá thời gian"
 
-#: src/features/notebook-panel.ts:350
+#: src/features/notebook-panel.ts:356
 msgid "Timed out."
 msgstr "Hết thời gian chờ."
 
@@ -5960,12 +6079,12 @@ msgstr "Hãy nhập chú thích trước."
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "Nhập kỹ năng vào bộ soạn sandbox bên dưới — bước hoàn tất khi bạn gọi nó."
 
-#: src/features/palette/effects.ts:285
+#: src/features/palette/effects.ts:280
 msgid "Unable to pack folder"
 msgstr "Không thể đóng gói thư mục"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:251
+#: src/features/palette/effects.ts:246
 msgid "Unable to read {0}"
 msgstr "Không thể đọc {0}"
 
@@ -6122,6 +6241,10 @@ msgstr "Vector đã cập nhật"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vector đã cập nhật ({0} chủ đề)."
 
+#: src/features/personalization.ts:542
+msgid "verbosity"
+msgstr "độ dài lời"
+
 #: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "Xác minh"
@@ -6261,6 +6384,10 @@ msgstr "Mỗi trang web được hỗ trợ cho phép gì, được tạo từ c
 msgid "While the palette is open"
 msgstr "Trong khi bảng màu đang mở"
 
+#: src/features/personalization.ts:572
+msgid "Will attach as memory note:"
+msgstr "Sẽ đính kèm như ghi chú bộ nhớ:"
+
 #: src/features/memory-notes.ts:406
 msgid "Wipe all notes"
 msgstr "Xoá mọi ghi nhớ"
@@ -6269,7 +6396,7 @@ msgstr "Xoá mọi ghi nhớ"
 msgid "Wipe all usage counters on this device"
 msgstr "Xoá tất cả bộ đếm sử dụng trên thiết bị này"
 
-#: src/features/notebook-panel.ts:108
+#: src/features/notebook-panel.ts:114
 msgid "Workers are unavailable in this context."
 msgstr "Worker không khả dụng trong ngữ cảnh này."
 
