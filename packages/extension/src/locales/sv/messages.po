@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
-#: src/features/answer-grounding.ts:127
+#: src/features/answer-grounding.ts:128
 msgid " (capped)"
 msgstr " (begränsad)"
 
@@ -465,6 +465,8 @@ msgstr "{0} filer applicerade"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
+#: src/features/verify-block.ts:181
+#: src/features/verify-block.ts:190
 msgid "Apply"
 msgstr "Applicera"
 
@@ -507,6 +509,10 @@ msgstr "Endast tillämpa"
 msgid "Apply patch"
 msgstr "Applicera patch"
 
+#: src/features/verify-block.ts:180
+msgid "Apply this block with the save flow"
+msgstr "Applicera detta block via sparflödet"
+
 #: src/features/skill-review.ts:285
 msgid "Apply update"
 msgstr "Applicera uppdatering"
@@ -542,7 +548,7 @@ msgstr "arkiverad"
 msgid "Archived"
 msgstr "Arkiverad"
 
-#: src/features/intake-drop.ts:773
+#: src/features/intake-drop.ts:774
 msgid "Arrow"
 msgstr "Pil"
 
@@ -583,7 +589,7 @@ msgstr "Bifoga båda"
 msgid "Attach command output"
 msgstr "Bifoga kommandoutdata"
 
-#: src/features/intake-drop.ts:778
+#: src/features/intake-drop.ts:779
 msgid "Attach crop"
 msgstr "Bifoga urklipp"
 
@@ -765,11 +771,11 @@ msgstr "Batchen misslyckades vid {0} — återställde {1} filer"
 msgid "Batch undone"
 msgstr "Batch ångrad"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:776
 msgid "Blur"
 msgstr "Oskärpa"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:775
 msgid "Box"
 msgstr "Ram"
 
@@ -904,6 +910,11 @@ msgstr "edföljande selektorer (ingen patch tillämpad)"
 msgid "Cache answers on this device"
 msgstr "Cacha svar på denna enhet"
 
+#: src/features/verify-block.ts:150
+#: src/features/verify-block.ts:152
+msgid "cached"
+msgstr "cachad"
+
 #: src/options.ts:103
 msgid "Cached answers expire after (days)"
 msgstr "Cachade svar upphör efter (dagar)"
@@ -921,7 +932,7 @@ msgstr "Cachad senaste utbyte ({0} turer) • Läser"
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:781
+#: src/features/intake-drop.ts:782
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -930,6 +941,10 @@ msgstr "Cachad senaste utbyte ({0} turer) • Läser"
 #: src/options.ts:833
 msgid "Cancel"
 msgstr "Avbryt"
+
+#: src/features/verify-block.ts:107
+msgid "Cancelled"
+msgstr "Avbröts"
 
 #: src/policy/policy-surface.ts:117
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
@@ -955,7 +970,7 @@ msgstr "Capturering misslyckades"
 msgid "Capture this thread"
 msgstr "Captura denna tråd"
 
-#: src/features/intake-drop.ts:740
+#: src/features/intake-drop.ts:741
 msgid "Captured screenshot"
 msgstr "Skärmdump tagen"
 
@@ -1144,7 +1159,7 @@ msgstr "Förhandsvisning av klipp — redigera före bifogning"
 msgid "Clip refused — no user gesture."
 msgstr "Klipp vägrat — inget användargest."
 
-#: src/features/intake-drop.ts:691
+#: src/features/intake-drop.ts:692
 msgid "Clipboard image could not be normalized"
 msgstr "Urklippsbilden kunde inte normaliseras"
 
@@ -1714,6 +1729,10 @@ msgstr "Raderad från historiken."
 msgid "Denied"
 msgstr "Nekad"
 
+#: src/features/package-sanity.ts:52
+msgid "Deprecated"
+msgstr "Utfasad"
+
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "Fallande"
@@ -1739,6 +1758,7 @@ msgstr "DevToolsreport bifogad till kompositören."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevToolsreport kopierad — ingen kompositör hittades på denna flik."
 
+#: src/features/verify-block.ts:160
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "Diagnostik"
@@ -1790,7 +1810,9 @@ msgid "Dictation transcript"
 msgstr "Dikteringstranskript"
 
 #. placeholder {0}: annotation.suggestion
-#: src/features/answer-grounding.ts:147
+#. placeholder {0}: finding.alternatives[0] ?? ''
+#: src/features/answer-grounding.ts:149
+#: src/features/package-sanity.ts:116
 msgid "did you mean {0}?"
 msgstr "menade du {0}?"
 
@@ -1829,6 +1851,10 @@ msgstr "Stäng förslaget"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
+
+#: src/features/package-sanity.ts:44
+msgid "Does not exist"
+msgstr "Existerar inte"
 
 #: src/features/command-run-surface.ts:122
 msgid "Done"
@@ -1870,15 +1896,15 @@ msgstr "Nedladdad och hanterad av din webbläsare — storlek rapporteras vid in
 msgid "downloading"
 msgstr "laddar ner"
 
-#: src/features/intake-drop.ts:872
+#: src/features/intake-drop.ts:873
 msgid "Drag a selection on the screenshot first"
 msgstr "Dra ett urval på skärmdumpen först"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:749
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Dra för att välja en region, annotera, bifoga sedan"
 
-#: src/features/intake-drop.ts:645
+#: src/features/intake-drop.ts:646
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Släpp kunde inte bifogas — prova det gemensamma gemet"
 
@@ -2112,6 +2138,7 @@ msgstr "misslyckades"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
+#: src/features/verify-block.ts:103
 msgid "Failed"
 msgstr "Failed"
 
@@ -2284,14 +2311,14 @@ msgstr "Mapp"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:621
+#: src/features/intake-drop.ts:622
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Mappkontext från {folderName}: {0} filer, {1} hoppade över · {2} tokens"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:616
+#: src/features/intake-drop.ts:617
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Mappkontext optimerad: {0} → {1} token, {2} exkluderade — varje ändring listas i bilagan"
 
@@ -2394,7 +2421,7 @@ msgstr "Dölj diff"
 msgid "Hide source"
 msgstr "Dölj källa"
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "high confidence"
 msgstr "hög säkerhet"
 
@@ -2428,7 +2455,7 @@ msgid "identical"
 msgstr "identiska"
 
 #: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:925
+#: src/features/intake-drop.ts:926
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Bifogning av bild misslyckades — kompositören vägrade filen"
@@ -2437,7 +2464,7 @@ msgstr "Bifogning av bild misslyckades — kompositören vägrade filen"
 msgid "Image attach failed — the composer refused the files"
 msgstr "Bifogning av bild misslyckades — kompositören vägrade filerna"
 
-#: src/features/intake-drop.ts:703
+#: src/features/intake-drop.ts:704
 msgid "Image attached from clipboard"
 msgstr "Bild bifogad från urklipp"
 
@@ -2446,7 +2473,7 @@ msgstr "Bild bifogad från urklipp"
 msgid "Image attached: {0}"
 msgstr "Bild bifogad: {0}"
 
-#: src/features/answer-grounding.ts:130
+#: src/features/answer-grounding.ts:131
 msgid "import"
 msgstr "import"
 
@@ -2725,6 +2752,10 @@ msgstr "Trådbibliotekets vektorer"
 msgid "License"
 msgstr "Licens"
 
+#: src/features/package-sanity.ts:54
+msgid "License blocked"
+msgstr "Licens blockerad"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2821,6 +2852,10 @@ msgstr "Långa uppgifter"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Lång tråd — modellen kan tappa tidigare detaljer"
 
+#: src/features/package-sanity.ts:50
+msgid "Low usage"
+msgstr "Låg användning"
+
 #: src/options.ts:878
 msgid "Manage AI models"
 msgstr "Hantera AI-modeller"
@@ -2867,7 +2902,7 @@ msgstr "MCP-verktyg (användaranropade)"
 msgid "MCP tools need the companion native host ("
 msgstr "MCP-verktyg kräver den nativa kompanjongvärden ("
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "medium confidence"
 msgstr "medel säkerhet"
 
@@ -3345,9 +3380,17 @@ msgstr "av"
 msgid "Off"
 msgstr "Av"
 
+#: src/features/package-sanity.ts:107
+msgid "offline"
+msgstr "offline"
+
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
 msgstr "Ok"
+
+#: src/features/package-sanity.ts:58
+msgid "OK"
+msgstr "OK"
 
 #: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
@@ -3505,6 +3548,15 @@ msgstr "Skriv över"
 msgid "Pack"
 msgstr "Pack"
 
+#: src/features/package-sanity.ts:104
+msgid "Package checks"
+msgstr "Paketkontroller"
+
+#. placeholder {0}: String(flagged.length)
+#: src/features/package-sanity.ts:107
+msgid "Package checks: {0}"
+msgstr "Paketkontroller: {0}"
+
 #: src/features/palette/effects.ts:287
 msgid "Packed"
 msgstr "Packat"
@@ -3617,7 +3669,7 @@ msgstr "Patchtext"
 msgid "Patched {0}"
 msgstr "Patchad {0}"
 
-#: src/features/answer-grounding.ts:131
+#: src/features/answer-grounding.ts:132
 msgid "path"
 msgstr "sökväg"
 
@@ -3745,6 +3797,10 @@ msgstr "Möjliga hemligheter upptäckta: {0}"
 #: src/features/paste-chip.ts:222
 msgid "Possible secrets: {0}"
 msgstr "Möjliga hemligheter: {0}"
+
+#: src/features/package-sanity.ts:46
+msgid "Possible typosquat"
+msgstr "Möjlig typosquat"
 
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
@@ -4533,6 +4589,10 @@ msgstr "Spara kod till fil"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Spara nekad av workspacepolicyn: {0}"
 
+#: src/features/verify-block.ts:189
+msgid "Save flow unavailable — enable code save to apply this block."
+msgstr "Sparflödet är inte tillgängligt — aktivera kodsparande för att applicera detta block."
+
 #: src/features/skill-editor.ts:252
 #: src/features/skill-editor.ts:253
 msgid "Save skill"
@@ -4591,20 +4651,20 @@ msgid "Screenshot"
 msgstr "Skärmdump"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:940
+#: src/features/intake-drop.ts:941
 msgid "Screenshot attached ({0} ms)"
 msgstr "Skärmdump bifogad ({0} ms)"
 
-#: src/features/intake-drop.ts:972
+#: src/features/intake-drop.ts:973
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "Skärmdumpcapturering nekad — försök igen efter att ha interagerat med sidan"
 
-#: src/features/intake-drop.ts:732
+#: src/features/intake-drop.ts:733
 msgid "Screenshot crop"
 msgstr "Skärmdumpsurklipp"
 
-#: src/features/intake-drop.ts:881
-#: src/features/intake-drop.ts:946
+#: src/features/intake-drop.ts:882
+#: src/features/intake-drop.ts:947
 msgid "Screenshot crop failed on this device"
 msgstr "Skärmdumpsurklipp misslyckades på denna enhet"
 
@@ -5198,7 +5258,7 @@ msgstr "Misstänkt sökväg"
 msgid "Switch folder"
 msgstr "Byt mapp"
 
-#: src/features/answer-grounding.ts:132
+#: src/features/answer-grounding.ts:133
 msgid "symbol"
 msgstr "symbol"
 
@@ -5510,6 +5570,10 @@ msgstr "Tråd: bifogad"
 msgid "Thread: paused"
 msgstr "Tråd: pausad"
 
+#: src/features/verify-block.ts:105
+msgid "Timed out"
+msgstr "Tidsgräns överskriden"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "Tips: exportera hela tråden som Markdown från trådtoolbarren"
@@ -5563,6 +5627,10 @@ msgstr "För många försök — generera en ny kod på bridgeen"
 #: src/features/mcp-run-surface.ts:405
 msgid "tool error · "
 msgstr "verktygsfel · "
+
+#: src/features/verify-block.ts:109
+msgid "Toolchain unavailable"
+msgstr "Verktygskedja inte tillgänglig"
 
 #: src/features/mcp-run-surface.ts:834
 msgid "Tools"
@@ -5716,6 +5784,10 @@ msgstr "Avinstallera skill"
 msgid "unique: {0} in A, {1} in B"
 msgstr "unika: {0} i A, {1} i B"
 
+#: src/features/package-sanity.ts:56
+msgid "Unknown"
+msgstr "Okänd"
+
 #: src/features/thread-library-panel.ts:646
 #: src/features/thread-library-panel.ts:779
 msgid "Unpin"
@@ -5797,17 +5869,31 @@ msgstr "Vektorer uppdaterade"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vektorer uppdaterade ({0} trådar)."
 
+#: src/features/verify-block.ts:144
+msgid "Verification"
+msgstr "Verifiering"
+
+#: src/features/verify-block.ts:101
+msgid "Verified"
+msgstr "Verifierad"
+
 #: src/features/palette/view-rows.ts:60
 msgid "Verified publisher"
 msgstr "Verifierad utgivare"
 
 #: src/features/ai-manager-panel.ts:316
+#: src/features/verify-block.ts:231
+#: src/features/verify-block.ts:252
 msgid "Verify"
 msgstr "Verifiera"
 
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "Verifiera kedjan"
+
+#: src/features/verify-block.ts:229
+msgid "Verify code block in a sandbox"
+msgstr "Verifiera kodblocket i en sandlåda"
 
 #: src/features/patch-pipeline-surface.ts:136
 msgid "verify command names, comma separated"
@@ -5816,6 +5902,14 @@ msgstr "namn på verifieringskommandon, kommaseparerade"
 #: src/features/patch-pipeline-surface.ts:135
 msgid "Verify commands"
 msgstr "Verifieringskommandon"
+
+#: src/features/verify-block.ts:239
+msgid "Verifying…"
+msgstr "Verifierar…"
+
+#: src/features/package-sanity.ts:48
+msgid "Very new"
+msgstr "Mycket nytt"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
