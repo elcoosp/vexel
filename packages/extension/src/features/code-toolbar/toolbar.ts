@@ -20,6 +20,7 @@ export function attachCodeToolbar(card: Element, deps: CodeToolbarDeps): void {
       collapse: t`Collapse`,
       lineNumbers: t`Line numbers`,
       saveSnippet: t`Save snippet`,
+      runCell: t`Run cell`,
     },
   })
 }
