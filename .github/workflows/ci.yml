@@ -91,6 +91,12 @@ jobs:
       # false positive; regenerates docs/repair-accuracy.md.
       - name: Repair accuracy gate (M51 corpus over the pure pipeline)
         run: pnpm repair:report
+      # M139 (milestones/M139.md): "Thresholds as CI gates" + "Reports
+      # published per release." Fails closed on any failed suite, missing
+      # coverage or licensing gap; regenerates docs/eval-report.md and the
+      # release trend ledger docs/eval-trends.json.
+      - name: Evaluation harness gate (M139 golden sets over the AI features)
+        run: pnpm eval:report
       - name: Performance lab gate (M27 budgets + baselines)
         run: pnpm perf:gate
       # M102 (milestones/M102.md): the hostile-fixture parity scenarios on
