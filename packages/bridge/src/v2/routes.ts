@@ -29,8 +29,14 @@ import {
   parseContextPack,
   validateContextPack,
   packContentHash,
+  RegexOutlineExtractor,
   runCodeSearch,
+  runSemanticSearch,
   SearchPatternError,
+  BoundedLruCache,
+  embedText,
+  fnv1a64Hex,
+  scoreFuzzyPath,
   planCommandRun,
   COMMAND_RUN_LIMITS,
   type CommandRunPlan,
@@ -975,6 +981,27 @@ function repoMapHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
 // companion `search.code` wire method; the same core/runCodeSearch seam).
 // ---------------------------------------------------------------------------
 
+// M107: the bounded in-process embedding cache for the semantic mode —
+// keyed by the content hash (fnv1a64Hex of the chunk text), refreshed on
+// re-read, capped at 2048 entries (2048 × 2 KiB float32 ≈ 4 MiB, the
+// memory-governor discipline). The bridge re-derives nothing it has seen
+// since the process started; the persistent half of the pipeline is the
+// companion's SQLite vector store.
+const SEMANTIC_EMBED_CACHE = new BoundedLruCache<string, Float32Array>({ capacity: 2048 })
+
+function cachedSemanticEmbed(text: string): Float32Array {
+  const key = fnv1a64Hex(text)
+  const hit = SEMANTIC_EMBED_CACHE.get(key)
+  if (hit) return hit
+  const vec = embedText(text)
+  SEMANTIC_EMBED_CACHE.set(key, vec)
+  return vec
+}
+
+/** Chunk boundaries only need symbol START lines — the bundled regex
+ * extractor answers without loading tree-sitter grammars. */
+const SEMANTIC_CHUNK_EXTRACTOR = new RegexOutlineExtractor()
+
 function codeSearchHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler {
   return async (ctx) => {
     try {
@@ -1009,6 +1036,94 @@ function codeSearchHandler(deps: RouteDeps, mode: 'v2' | 'legacy'): RouteHandler
       // M16 policy deny globs ride the engine's first filter (a denied
       // path never appears in any result group).
       const policy = await deps.guard.policyFor(resolved.workspace)
+
+      // M107 (milestones/M107.md): mode `semantic` rides the SAME route —
+      // the hybrid engine (core/runSemanticSearch) fuses path-fuzzy ranks
+      // with a bounded embedding scan. The bridge has no persistent index
+      // (that is the companion's M71 SQLite vector store), so its
+      // "incremental" embedding pipeline is the bounded in-process cache
+      // below: vectors are keyed by the content hash and die with the
+      // process; the workspace cap rides maxScans. Privacy: vector bytes
+      // exist only in process memory — nothing persists, nothing leaves
+      // the device ("embeddings stored locally").
+      if (body.mode === 'semantic') {
+        const semantic = await runSemanticSearch(
+          {
+            q,
+            // Lexical leg: the M36 path-fuzzy ranks (the bridge's
+            // index-free equivalent of the companion's trigram leg).
+            lexicalRanks: candidates.flatMap((rel) => {
+              const hit = scoreFuzzyPath(q, rel)
+              return hit ? [{ relPath: rel, score: hit.score }] : []
+            }),
+            includeGlobs: asStrings(body.include),
+            excludeGlobs: asStrings(body.exclude),
+            denyGlobs: policy.denyGlobs ?? [],
+            secretMode: deps.secrets.mode,
+            secretAllowlist: deps.secrets.listAllowlist(),
+            contextLines: asCount(body.context, 0, 10),
+            limit: asCount(body.limit, 1, 100),
+            maxScans: asCount(body.maxScans, 1, 100_000),
+          },
+          {
+            candidates: () => candidates,
+            read: async (rel) => {
+              // BUG-34 discipline: the listing already refuses symlinks; the
+              // read rides the same workspace confinement and a 512 KB cap.
+              const abs = path.join(resolved.workspace.path, rel)
+              try {
+                const st = await fs.stat(abs)
+                if (!st.isFile() || st.size > 512 * 1024) return null
+                const raw = await fs.readFile(abs, 'utf8')
+                if (raw.includes('\u0000')) return null
+                return raw
+              } catch {
+                // Vanished between listing and read — the search skips it.
+                return null
+              }
+            },
+            outline: (relPath, content) => {
+              try {
+                return SEMANTIC_CHUNK_EXTRACTOR.extract(relPath, content)
+              } catch {
+                // A hostile file degrades to no symbols, never an error.
+                return null
+              }
+            },
+            // The shared M106 engine through the content-hash-keyed cache:
+            // an unchanged chunk re-embeds at LRU-hit cost (O(1) Map ops).
+            embed: cachedSemanticEmbed,
+          },
+          ctx.signal
+        )
+        return ok({
+          ok: true,
+          dir,
+          q: semantic.q,
+          mode: 'text' as const,
+          pattern: q,
+          files: [],
+          symbols: [],
+          matches: semantic.hits.map((hit) => ({
+            relPath: hit.relPath,
+            line: hit.line,
+            endLine: hit.chunk.endLine,
+            col: 1,
+            lines: [hit.line],
+            snippet: hit.snippet,
+            ...(hit.omittedBefore !== undefined ? { omittedBefore: hit.omittedBefore } : {}),
+            ...(hit.omittedAfter !== undefined ? { omittedAfter: hit.omittedAfter } : {}),
+            explanation: hit.explanation,
+            chunk: hit.chunk,
+            ...(hit.secretFindings !== undefined && hit.secretFindings.length > 0
+              ? { secretFindings: hit.secretFindings }
+              : {}),
+          })),
+          truncated: semantic.truncated,
+          scans: semantic.scanned,
+          refinementHint: semantic.refinementHint,
+        })
+      }
 
       // The M44 loader seam feeds the symbols group (lazy, cached per
       // process; failures degrade those languages to regex).
