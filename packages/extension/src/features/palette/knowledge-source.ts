@@ -15,7 +15,7 @@ import type { SkillItem } from '../palette-ui.ts'
 
 /** The knowledge rows for the skills list (empty on any refusal). */
 export async function fetchKnowledgeRows(): Promise<SkillItem[]> {
-  const res = await rpc('knowledge.list', {})
+  const res = await rpc('knowledge.list', { ws: undefined })
   const raw = res.ok ? res.value?.docs : undefined
   const docs: KnowledgeDocRow[] = Array.isArray(raw) ? (raw as KnowledgeDocRow[]) : []
   return knowledgeSkillItems(docs) as SkillItem[]
