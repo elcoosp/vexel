@@ -206,6 +206,16 @@ export interface CodeSearchMatch {
   omittedBefore?: number
   /** Lines of the file after the window. */
   omittedAfter?: number
+  // M107: the hybrid search mode attaches the per-source explanation and
+  // the best chunk reference (the palette row subtitle and badge inputs).
+  /** e.g. "lex #2 · sem #1 — best chunk `runCodeSearch` L214–L268". */
+  explanation?: string
+  chunk?: {
+    startLine: number
+    endLine: number
+    symbol?: string | null
+    kind?: string | null
+  }
   /** M18 findings on lines inside the window (warn/redact modes). */
   secretFindings?: readonly SecretFinding[]
 }
