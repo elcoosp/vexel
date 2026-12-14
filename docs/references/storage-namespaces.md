@@ -21,6 +21,7 @@ docs-match-code test fails when this file drifts from the registry.
 | `vexel:thread-library:v1` | namespace | `chrome.storage key "vexel:thread-library:v1"` | M108 opt-in thread library — one sealed {iv, ct} envelope via the vault. |
 | `vexel:snippets:v1` | namespace | `chrome.storage key "vexel:snippets:v1"` | M127 snippet library — one sealed {iv, ct} envelope via the vault. |
 | `vexel:memory-notes:v1` | namespace | `chrome.storage key "vexel:memory-notes:v1"` | Storage key managed by the versioned storage facade. |
+| `vexel:personalization:v1` | namespace | `chrome.storage key "vexel:personalization:v1"` | Storage key managed by the versioned storage facade. |
 | `vexel:embeddings:v1` | namespace | `chrome.storage key "vexel:embeddings:v1"` | M106 int8-quantized embedding vectors for library threads (sealed envelope). |
 | `vexel:rewrite-feedback:v1` | namespace | `chrome.storage key "vexel:rewrite-feedback:v1"` | M113 accept/reject feedback ledger: finding codes only, never prompt text. |
 | `vexel:drift-patch:v1` | namespace | `chrome.storage key "vexel:drift-patch:v1"` | M188 applied drift hot-patch record: revision, overrides, verify verdict. |
