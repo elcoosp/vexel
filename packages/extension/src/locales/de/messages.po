@@ -278,19 +278,19 @@ msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ Zeilen · n/p Änderungen · c Code-Diffs · e kopieren · Esc schließt"
 
 #. placeholder {0}: String(pending)
-#: src/features/budget-panel.ts:327
+#: src/features/budget-panel.ts:323
 msgid "+{0} pending attachments"
 msgstr "+{0} ausstehende Anhänge"
 
 #. placeholder {0}: String(warning.tokens)
-#: src/features/budget-panel.ts:367
+#: src/features/budget-panel.ts:363
 msgid "~ {0} tokens"
 msgstr "≈ {0} Token"
 
 #. placeholder {0}: String(model.totalTokens)
 #. placeholder {1}: String(model.assumedContextTokens)
 #. placeholder {2}: String(pct)
-#: src/features/budget-panel.ts:326
+#: src/features/budget-panel.ts:322
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "≈ {0} von {1} Token ({2}%)"
 
@@ -377,7 +377,7 @@ msgstr "Aktivitätsprotokoll"
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: src/features/code-save.ts:816
+#: src/features/code-save.ts:855
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Füge zuerst eine Dateiendung hinzu (z. B. .{suggestedExt})"
 
@@ -498,8 +498,8 @@ msgstr "{0} Dateien angewendet"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
-#: src/features/verify-block.ts:181
-#: src/features/verify-block.ts:190
+#: src/features/verify-block.ts:187
+#: src/features/verify-block.ts:196
 msgid "Apply"
 msgstr "Anwenden"
 
@@ -524,9 +524,9 @@ msgstr "Alle Dateien dieser Antwort als einen atomaren Stapel anwenden"
 msgid "Apply import"
 msgstr "Import anwenden"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:788
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:827
+#: src/features/code-save.ts:837
 msgid "Apply merged"
 msgstr "Zusammenführung anwenden"
 
@@ -538,11 +538,11 @@ msgstr "Modustext anwenden"
 msgid "Apply only"
 msgstr "Nur anwenden"
 
-#: src/features/code-save.ts:484
+#: src/features/code-save.ts:523
 msgid "Apply patch"
 msgstr "Patch anwenden"
 
-#: src/features/verify-block.ts:180
+#: src/features/verify-block.ts:186
 msgid "Apply this block with the save flow"
 msgstr "Diesen Block über den Speicher-Ablauf übernehmen"
 
@@ -734,6 +734,10 @@ msgstr "Anhang umbenannt in {next}"
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Anhänge"
+
+#: src/features/carryover-panel.ts:264
+msgid "Attachments to re-attach in the new thread (names only)"
+msgstr "Anhänge für den neuen Thread (nur Namen)"
 
 #: src/features/mcp-run-surface.ts:497
 msgid "Attempt"
@@ -946,8 +950,8 @@ msgstr "ebündelte Selektoren (kein Patch angewandt)"
 msgid "Cache answers on this device"
 msgstr "Antworten auf diesem Gerät speichern"
 
-#: src/features/verify-block.ts:150
-#: src/features/verify-block.ts:152
+#: src/features/verify-block.ts:155
+#: src/features/verify-block.ts:158
 msgid "cached"
 msgstr "zwischengespeichert"
 
@@ -965,7 +969,8 @@ msgstr "Letzter Austausch aus dem Cache ({0} Runden)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Letzter Austausch aus dem Cache ({0} Runden) • Lesen"
 
-#: src/features/code-save.ts:292
+#: src/features/carryover-panel.ts:383
+#: src/features/code-save.ts:295
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:782
@@ -978,7 +983,7 @@ msgstr "Letzter Austausch aus dem Cache ({0} Runden) • Lesen"
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: src/features/verify-block.ts:107
+#: src/features/verify-block.ts:109
 msgid "Cancelled"
 msgstr "Abgebrochen"
 
@@ -1010,9 +1015,33 @@ msgstr "Diesen Thread erfassen"
 msgid "Captured screenshot"
 msgstr "Aufgenommener Screenshot"
 
-#: src/features/budget-panel.ts:266
+#. placeholder {0}: String(i + 1)
+#. placeholder {1}: item.language ?? 'plain'
+#: src/features/carryover-panel.ts:248
+msgid "Carry code block {0} ({1})"
+msgstr "Codeblock {0} übertragen ({1})"
+
+#: src/features/carryover-panel.ts:205
+#: src/features/carryover-panel.ts:207
+msgid "Carry over to a new thread"
+msgstr "In neuen Thread übertragen"
+
+#: src/features/carryover-panel.ts:325
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "Übernahme kopiert — im neuen Gespräch einfügen."
+
+#. placeholder {0}: pending.carriedFrom.title
+#: src/features/carryover-panel.ts:487
+msgid "Carry-over inserted from {0}"
+msgstr "Übertragung von {0} eingefügt"
+
+#: src/features/carryover-panel.ts:357
+msgid "Carry-over over budget — the panel keeps the editable sections; trim and retry."
+msgstr "Übertragung über dem Budget — der Bereich bleibt editierbar; kürzen und erneut versuchen."
+
+#: src/features/carryover-panel.ts:397
+msgid "Carry-over panel opened"
+msgstr "Übertragungsbereich geöffnet"
 
 #. placeholder {0}: String(verdict.brokenAt)
 #. placeholder {1}: verdict.reason ?? ''
@@ -1212,7 +1241,7 @@ msgstr "Zwischenablage nicht verfügbar — aus dem Editor kopieren."
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Zwischenablage nicht verfügbar — aus der Vorschau kopieren."
 
-#: src/features/budget-panel.ts:268
+#: src/features/carryover-panel.ts:328
 #: src/features/citations-panel.ts:236
 #: src/features/compare-panel.ts:672
 #: src/features/reading-panel.ts:562
@@ -1255,7 +1284,7 @@ msgstr "Clip-Vorschau schließen"
 msgid "Close compare panel"
 msgstr "Vergleichs-Panel schließen"
 
-#: src/features/budget-panel.ts:167
+#: src/features/budget-panel.ts:166
 msgid "Close context budget panel"
 msgstr "Kontextbudget-Panel schließen"
 
@@ -1522,12 +1551,12 @@ msgstr "Konsole"
 msgid "Context"
 msgstr "Kontext"
 
-#: src/features/budget-panel.ts:158
-#: src/features/budget-panel.ts:163
+#: src/features/budget-panel.ts:157
+#: src/features/budget-panel.ts:162
 msgid "Context budget"
 msgstr "Kontextbudget"
 
-#: src/features/budget-panel.ts:199
+#: src/features/budget-panel.ts:198
 msgid "Context budget opened"
 msgstr "Kontextbudget-Panel geöffnet"
 
@@ -1535,7 +1564,7 @@ msgstr "Kontextbudget-Panel geöffnet"
 msgid "Context token budget"
 msgstr "Token-Budget für Kontext"
 
-#: src/features/budget-panel.ts:360
+#: src/features/budget-panel.ts:356
 msgid "Context window nearly full"
 msgstr "Kontextfenster fast voll"
 
@@ -1684,6 +1713,10 @@ msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "Kopieren fehlgeschlagen — der Befehl ist: {COMPANION_UPDATE_COMMAND}"
 
+#: src/features/carryover-panel.ts:317
+msgid "Copy instead"
+msgstr "Stattdessen kopieren"
+
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
 msgid "Copy JSON"
@@ -1711,6 +1744,10 @@ msgstr "Eingabe kopieren"
 msgid "Copy report"
 msgstr "Bericht kopieren"
 
+#: src/features/carryover-panel.ts:318
+msgid "Copy the summary to the clipboard (manual carry-over)"
+msgstr "Zusammenfassung in die Zwischenablage kopieren (manuelle Übertragung)"
+
 #: src/features/copy-actions.ts:217
 msgid "Copy turn"
 msgstr "Abschnitt kopieren"
@@ -1725,6 +1762,10 @@ msgstr "Mit Pfad kopieren"
 #: src/features/palette/effects.ts:220
 msgid "Could not load skill content"
 msgstr "Skill-Inhalt konnte nicht geladen werden"
+
+#: src/features/carryover-panel.ts:377
+msgid "Could not persist the hand-off — use Copy instead."
+msgstr "Übergabe konnte nicht gespeichert werden — stattdessen kopieren."
 
 #: src/options.ts:1039
 msgid "Create from current settings"
@@ -1749,6 +1790,10 @@ msgstr "Eigener Workflow (JSON)"
 #: src/options.ts:115
 msgid "Debug logging"
 msgstr "Debug-Protokollierung"
+
+#: src/features/carryover-panel.ts:225
+msgid "Decisions (one per line)"
+msgstr "Entscheidungen (eine pro Zeile)"
 
 #: src/features/read-aloud-panel.ts:481
 msgid "Default voice"
@@ -1806,7 +1851,7 @@ msgstr "DevTools-Bericht in den Composer eingefügt."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools-Bericht kopiert — kein Composer auf diesem Tab gefunden."
 
-#: src/features/verify-block.ts:160
+#: src/features/verify-block.ts:166
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "Diagnose"
@@ -1860,7 +1905,7 @@ msgstr "Diktat-Transkript"
 #. placeholder {0}: annotation.suggestion
 #. placeholder {0}: finding.alternatives[0] ?? ''
 #: src/features/answer-grounding.ts:149
-#: src/features/package-sanity.ts:116
+#: src/features/package-sanity.ts:118
 msgid "did you mean {0}?"
 msgstr "meintest du {0}?"
 
@@ -1882,7 +1927,7 @@ msgstr "Dimension {0} · gehashte Wort- und Zeichenmerkmale"
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Deaktiviert — nicht vertrauenswürdige Anweisungen erfordern explizites Aktivieren."
 
-#: src/features/budget-panel.ts:306
+#: src/features/budget-panel.ts:302
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Ausblenden"
@@ -2052,11 +2097,23 @@ msgstr "Auf diesem Gerät erfasste Fehler — bereinigt (Pfade entfernt, Inhalts
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Auf diesem Gerät erfasste, gruppierte und bereinigte Fehler. Berichte werden lokal erstellt und von Ihnen selbst gesendet — nichts wird automatisch übertragen."
 
-#: src/features/budget-panel.ts:371
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String(plan.budgetTokens)
+#: src/features/carryover-panel.ts:298
+msgid "Estimated cost: {0} of {1} tokens — fits."
+msgstr "Geschätzte Kosten: {0} von {1} Token — passt."
+
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String( plan.budgetTokens )
+#: src/features/carryover-panel.ts:302
+msgid "Estimated cost: {0} of {1} tokens — over budget, trim the sections or the key code."
+msgstr "Geschätzte Kosten: {0} von {1} Token — über dem Budget, Abschnitte oder Schlüsselcode kürzen."
+
+#: src/features/budget-panel.ts:367
 msgid "estimated, never measured"
 msgstr "geschätzt, nie gemessen"
 
-#: src/features/budget-panel.ts:193
+#: src/features/budget-panel.ts:192
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "Schätzungen basieren auf dem geräteinternen M42-Token-Zähler (±20 % p95-Kalibrierung). Nichts verlässt das Gerät."
 
@@ -2201,7 +2258,7 @@ msgstr "fehlgeschlagen"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
-#: src/features/verify-block.ts:103
+#: src/features/verify-block.ts:105
 msgid "Failed"
 msgstr "Failed"
 
@@ -2209,8 +2266,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Fehlgeschlagene Anfragen"
 
-#: src/features/code-save.ts:669
-#: src/features/code-save.ts:858
+#: src/features/code-save.ts:708
+#: src/features/code-save.ts:897
 msgid "Failed to write file"
 msgstr "Datei konnte nicht geschrieben werden"
 
@@ -2267,7 +2324,7 @@ msgstr "Wird geladen…"
 msgid "file"
 msgstr "Datei"
 
-#: src/features/code-save.ts:604
+#: src/features/code-save.ts:643
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Datei existiert — Diff prüfen, dann überschreiben:"
 
@@ -2373,7 +2430,12 @@ msgstr "Reparaturanweisung"
 msgid "Fix undone"
 msgstr "Fix zurückgenommen"
 
-#: src/features/code-save.ts:373
+#. placeholder {0}: finding.fix
+#: src/features/security-lint.ts:166
+msgid "Fix: {0}"
+msgstr "Fix: {0}"
+
+#: src/features/code-save.ts:376
 msgid "Folder"
 msgstr "Ordner"
 
@@ -2399,7 +2461,7 @@ msgstr "Kein Ordner verbunden — im Popup oder in der Palette wählen"
 msgid "Folder permission lost"
 msgstr "Ordnerberechtigung verloren"
 
-#: src/features/code-save.ts:278
+#: src/features/code-save.ts:281
 msgid "folder/filename.ext"
 msgstr "ordner/dateiname.ext"
 
@@ -2437,6 +2499,10 @@ msgstr "Format"
 msgid "Frequent:"
 msgstr "Häufig:"
 
+#: src/features/carryover-panel.ts:210
+msgid "From: {title}"
+msgstr "Von: {title}"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "Allgemein"
@@ -2456,6 +2522,10 @@ msgstr "global"
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "Zum übergeordneten Ordner wechseln"
+
+#: src/features/carryover-panel.ts:224
+msgid "Goals (one per line)"
+msgstr "Ziele (einer pro Zeile)"
 
 #: src/features/mcp-run-surface.ts:617
 msgid "Grant denied — review the capability policy and try again"
@@ -2478,7 +2548,7 @@ msgstr "Fundierungs-Prüfungen: {0}"
 msgid "Group by thread"
 msgstr "Nach Thread gruppieren"
 
-#: src/features/budget-panel.ts:363
+#: src/features/budget-panel.ts:359
 msgid "Half the assumed context window used"
 msgstr "Halbes angenommenes Kontextfenster verbraucht"
 
@@ -2761,9 +2831,13 @@ msgstr "Behalten"
 msgid "Keep changes"
 msgstr "Änderungen behalten"
 
-#: src/features/code-save.ts:638
+#: src/features/code-save.ts:677
 msgid "Keep current file"
 msgstr "Aktuelle Datei behalten"
+
+#: src/features/carryover-panel.ts:230
+msgid "Key code (choose what to carry)"
+msgstr "Schlüsselcode (auswählen, was übertragen wird)"
 
 #: src/features/cheat-sheet.ts:93
 #: src/features/cheat-sheet.ts:95
@@ -2932,7 +3006,7 @@ msgstr "Log-Tail"
 msgid "Long tasks"
 msgstr "Lange Aufgaben"
 
-#: src/features/budget-panel.ts:362
+#: src/features/budget-panel.ts:358
 msgid "Long thread — the model may drop earlier details"
 msgstr "Langes Gespräch — das Modell könnte frühere Details verlieren"
 
@@ -3002,23 +3076,23 @@ msgstr "Notizen"
 msgid "Memory notes list"
 msgstr "Notizliste"
 
-#: src/features/code-save.ts:716
+#: src/features/code-save.ts:755
 msgid "Merge"
 msgstr "Zusammenführen"
 
-#: src/features/code-save.ts:800
+#: src/features/code-save.ts:839
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Zusammenführung fehlgeschlagen — die Datei hat sich auf dem Datenträger geändert; bitte neu öffnen und prüfen"
 
-#: src/features/code-save.ts:733
+#: src/features/code-save.ts:772
 msgid "Merge preview ready"
 msgstr "Vorschau der Zusammenführung bereit"
 
-#: src/features/code-save.ts:757
+#: src/features/code-save.ts:796
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Zusammengeführt in {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:727
+#: src/features/code-save.ts:766
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Zusammengeführte Version (Ihre Änderungen auf dem Datenträger + dieser Block):"
 
@@ -3109,11 +3183,11 @@ msgstr "Nie für diese Datei"
 msgid "New"
 msgstr "Neu"
 
-#: src/features/code-save.ts:453
+#: src/features/code-save.ts:456
 msgid "new folder"
 msgstr "neuer Ordner"
 
-#: src/features/code-save.ts:455
+#: src/features/code-save.ts:458
 msgid "New folder on save"
 msgstr "Neuer Ordner beim Speichern"
 
@@ -3126,7 +3200,11 @@ msgstr "Neuer Profilname"
 msgid "New tag for {0}"
 msgstr "Neues Tag für {0}"
 
-#: src/features/budget-panel.ts:304
+#: src/features/carryover-panel.ts:371
+msgid "New thread opening — the summary lands once the composer is ready."
+msgstr "Neuer Thread wird geöffnet — die Zusammenfassung landet, sobald der Editor bereit ist."
+
+#: src/features/budget-panel.ts:300
 msgid "New thread with carry-over"
 msgstr "Neues Gespräch mit Übernahme"
 
@@ -3171,11 +3249,15 @@ msgstr "Noch keine Zitate in diesem Thread gefunden."
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "Keine Klarheitsprobleme gefunden — nichts umzuschreiben."
 
+#: src/features/carryover-panel.ts:235
+msgid "No code blocks found in this thread."
+msgstr "Keine Codeblöcke in diesem Thread."
+
 #: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
-#: src/features/budget-panel.ts:440
+#: src/features/budget-panel.ts:436
 msgid "No composer found — nothing is attached."
 msgstr "Kein Eingabefeld gefunden — nichts angehängt."
 
@@ -3200,7 +3282,7 @@ msgstr "Keine Einschränkungen gefunden — ergänzen Sie Sprache, Versionen ode
 msgid "No conversation turns found"
 msgstr "Keine Gesprächsrunden gefunden"
 
-#: src/features/budget-panel.ts:349
+#: src/features/budget-panel.ts:345
 msgid "No conversation turns yet — the meter fills as the thread grows."
 msgstr "Noch keine Gesprächsrunden — die Anzeige füllt sich mit dem Gespräch."
 
@@ -3445,7 +3527,7 @@ msgstr "Noch nichts vorzulesen — öffnen Sie einen Thread mit Antworten."
 msgid "Nothing to summarize — this answer has no prose."
 msgstr "Nichts zusammenzufassen — diese Antwort enthält keinen Fließtext."
 
-#: src/features/budget-panel.ts:253
+#: src/features/budget-panel.ts:252
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Noch nichts zusammenzufassen — das Gespräch ist leer."
 
@@ -3470,7 +3552,7 @@ msgstr "aus"
 msgid "Off"
 msgstr "Aus"
 
-#: src/features/package-sanity.ts:107
+#: src/features/package-sanity.ts:108
 msgid "offline"
 msgstr "offline"
 
@@ -3550,11 +3632,19 @@ msgstr "Google AI Mode öffnen"
 msgid "Open Local Folder"
 msgstr "Lokalen Ordner öffnen"
 
+#: src/features/carryover-panel.ts:334
+msgid "Open new thread with this"
+msgstr "Neuen Thread damit öffnen"
+
+#: src/features/carryover-panel.ts:226
+msgid "Open questions (one per line)"
+msgstr "Offene Fragen (eine pro Zeile)"
+
 #: src/features/thread-library-panel.ts:788
 msgid "Open source page"
 msgstr "Quellseite öffnen"
 
-#: src/features/budget-panel.ts:297
+#: src/features/budget-panel.ts:293
 msgid "Open the attachment manager to remove large attachments."
 msgstr "Öffne den Anhang-Manager, um große Anhänge zu entfernen."
 
@@ -3626,10 +3716,10 @@ msgstr "Override gespeichert"
 msgid "Oversized"
 msgstr "Zu groß"
 
-#: src/features/code-save.ts:373
-#: src/features/code-save.ts:633
-#: src/features/code-save.ts:656
-#: src/features/code-save.ts:668
+#: src/features/code-save.ts:376
+#: src/features/code-save.ts:672
+#: src/features/code-save.ts:695
+#: src/features/code-save.ts:707
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Überschreiben"
@@ -3748,7 +3838,7 @@ msgstr "RL des Patch-Feeds"
 msgid "Patch hunks"
 msgstr "Patch-Hunks"
 
-#: src/features/code-save.ts:492
+#: src/features/code-save.ts:531
 msgid "Patch hunks ready for review"
 msgstr "Patch-Hunks zur Prüfung bereit"
 
@@ -3792,7 +3882,7 @@ msgstr "pausiert"
 msgid "Paused"
 msgstr "Pausiert"
 
-#: src/features/budget-panel.ts:190
+#: src/features/budget-panel.ts:189
 msgid "Per-turn cost"
 msgstr "Kosten pro Runde"
 
@@ -4053,13 +4143,13 @@ msgstr "In Quarantäne — dieser Skill kann nicht in Prompts injiziert werden, 
 
 #. placeholder {0}: String(warning.range.lo)
 #. placeholder {1}: String(warning.range.hi)
-#: src/features/budget-panel.ts:369
+#: src/features/budget-panel.ts:365
 msgid "range {0}–{1}"
 msgstr "Bereich {0}–{1}"
 
 #. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
 #. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
-#: src/features/budget-panel.ts:341
+#: src/features/budget-panel.ts:337
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "Bereich {0}–{1} Token (angenommenes Fenster)"
 
@@ -4188,7 +4278,7 @@ msgstr "Aus geteilten Blöcken zusammengesetzt (keine native Syntaxprüfung verf
 msgid "Recent files cache"
 msgstr "Cache der zuletzt verwendeten Dateien"
 
-#: src/features/code-save.ts:553
+#: src/features/code-save.ts:592
 msgid "Recent:"
 msgstr "Zuletzt:"
 
@@ -4303,7 +4393,7 @@ msgstr "Entfernungsfehler"
 msgid "Remove failed: {errMsg}"
 msgstr "Entfernen fehlgeschlagen: {errMsg}"
 
-#: src/features/budget-panel.ts:305
+#: src/features/budget-panel.ts:301
 msgid "Remove large attachments"
 msgstr "Große Anhänge entfernen"
 
@@ -4470,8 +4560,8 @@ msgstr "Bei Fehlschlag zurücksetzen"
 msgid "reverted"
 msgstr "zurückgesetzt"
 
-#: src/features/code-save.ts:767
-#: src/features/code-save.ts:888
+#: src/features/code-save.ts:806
+#: src/features/code-save.ts:927
 msgid "Reverted {relPath}"
 msgstr "{relPath} zurückgesetzt"
 
@@ -4483,7 +4573,7 @@ msgstr "Prüfen"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Diff mit /review-pr prüfen"
 
-#: src/features/code-save.ts:485
+#: src/features/code-save.ts:524
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Diesen Patch hunkweise prüfen und anwenden"
 
@@ -4666,9 +4756,9 @@ msgstr "Beispiel: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Sandbox-Composer — hier einen Slash-Skill ausprobieren"
 
-#: src/features/code-save.ts:288
-#: src/features/code-save.ts:836
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:291
+#: src/features/code-save.ts:875
+#: src/features/code-save.ts:892
 msgid "Save"
 msgstr "Speichern"
 
@@ -4676,7 +4766,7 @@ msgstr "Speichern"
 msgid "Save anyway (override)"
 msgstr "Trotzdem speichern (Übergehen)"
 
-#: src/features/code-save.ts:168
+#: src/features/code-save.ts:171
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Codeblock über Vexel Bridge in lokale Datei speichern"
 
@@ -4688,13 +4778,13 @@ msgstr "Code in Datei speichern"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:658
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:838
+#: src/features/code-save.ts:697
+#: src/features/code-save.ts:830
+#: src/features/code-save.ts:877
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Speichern durch die Workspace-Richtlinie verweigert: {0}"
 
-#: src/features/verify-block.ts:189
+#: src/features/verify-block.ts:195
 msgid "Save flow unavailable — enable code save to apply this block."
 msgstr "Speicher-Ablauf nicht verfügbar — aktiviere Code-Speichern, um diesen Block zu übernehmen."
 
@@ -4716,7 +4806,7 @@ msgstr "Speichere die aktuellen Einstellungen als benanntes Profil, wechsle Prof
 msgid "Save this thread's code blocks"
 msgstr "Die Code-Blöcke dieses Gesprächs speichern"
 
-#: src/features/code-save.ts:174
+#: src/features/code-save.ts:177
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "In Datei speichern"
@@ -4728,27 +4818,27 @@ msgstr "Gespeichert"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:650
-#: src/features/code-save.ts:879
+#: src/features/code-save.ts:689
+#: src/features/code-save.ts:918
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Gespeichert: {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:589
+#: src/features/code-save.ts:628
 msgid "Saved ✓"
 msgstr "Gespeichert ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:677
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:716
+#: src/features/code-save.ts:906
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Lokal gespeichert: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:643
-#: src/features/code-save.ts:737
-#: src/features/code-save.ts:822
-#: src/features/code-save.ts:824
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:776
+#: src/features/code-save.ts:861
+#: src/features/code-save.ts:863
 msgid "Saving..."
 msgstr "Wird gespeichert..."
 
@@ -4873,6 +4963,25 @@ msgstr "Geheimnisse: keine"
 #: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "Geheimnisse: unbekannt"
+
+#: src/features/security-lint.ts:135
+msgid "Security findings suppressed for this block."
+msgstr "Sicherheitsbefunde für diesen Block unterdrückt."
+
+#: src/features/security-lint.ts:134
+#: src/features/security-lint.ts:142
+msgid "Security lint"
+msgstr "Sicherheitsprüfung"
+
+#. placeholder {0}: String(report.findings.length)
+#: src/features/security-lint.ts:145
+msgid "Security lint: {0} finding(s)"
+msgstr "Sicherheitsprüfung: {0} Befund"
+
+#. placeholder {0}: String(warn.count)
+#: src/features/code-save.ts:502
+msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
+msgstr "Sicherheitsprüfung: {0} Befund in diesem Block — vor dem Anwenden prüfen (Hinweise in der Fußzeile)."
 
 #: src/features/branch-panel.ts:388
 msgid "Select a branch leaf to annotate first."
@@ -5251,6 +5360,10 @@ msgstr "Staging fehlgeschlagen"
 msgid "Star on GitHub"
 msgstr "Stern auf GitHub"
 
+#: src/features/carryover-panel.ts:335
+msgid "Start a new thread with the carry-over summary inserted"
+msgstr "Neuen Thread mit eingefügter Zusammenfassung starten"
+
 #: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "Eigener Workflow starten"
@@ -5354,7 +5467,7 @@ msgstr "Vorgeschlagener Umschreibungs-Diff"
 msgid "Suggestions (nothing is stored without approval)"
 msgstr "Vorschläge (ohne Genehmigung wird nichts gespeichert)"
 
-#: src/features/budget-panel.ts:303
+#: src/features/budget-panel.ts:299
 msgid "Summarize"
 msgstr "Zusammenfassen"
 
@@ -5369,6 +5482,14 @@ msgstr "Code zusammenfassen"
 #: src/features/reading-panel.ts:429
 msgid "Summarizing on-device…"
 msgstr "Zusammenfassung wird auf dem Gerät erstellt …"
+
+#: src/features/security-lint.ts:184
+msgid "Suppress for this block"
+msgstr "Für diesen Block unterdrücken"
+
+#: src/features/security-lint.ts:182
+msgid "Suppress these findings for this block (persisted)"
+msgstr "Diese Befunde für diesen Block unterdrücken (dauerhaft)"
 
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
@@ -5690,7 +5811,7 @@ msgstr "Thread: angehängt"
 msgid "Thread: paused"
 msgstr "Thread: pausiert"
 
-#: src/features/verify-block.ts:105
+#: src/features/verify-block.ts:107
 msgid "Timed out"
 msgstr "Zeitüberschreitung"
 
@@ -5748,7 +5869,7 @@ msgstr "Zu viele Versuche — erzeuge einen neuen Code auf dem Bridge"
 msgid "tool error · "
 msgstr "Werkzeugfehler · "
 
-#: src/features/verify-block.ts:109
+#: src/features/verify-block.ts:111
 msgid "Toolchain unavailable"
 msgstr "Toolchain nicht verfügbar"
 
@@ -5803,7 +5924,7 @@ msgstr "Abschnitt {0}"
 
 #. placeholder {0}: String(turn.ordinal + 1)
 #. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
-#: src/features/budget-panel.ts:396
+#: src/features/budget-panel.ts:392
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "Runde {0}: ≈ {1} Token"
 
@@ -5867,8 +5988,8 @@ msgstr "Wiederherstellen"
 msgid "unavailable"
 msgstr "nicht verfügbar"
 
-#: src/features/code-save.ts:762
-#: src/features/code-save.ts:884
+#: src/features/code-save.ts:801
+#: src/features/code-save.ts:923
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Rückgängig"
@@ -5877,8 +5998,8 @@ msgstr "Rückgängig"
 msgid "Undo all"
 msgstr "Alles zurücksetzen"
 
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:892
+#: src/features/code-save.ts:810
+#: src/features/code-save.ts:931
 msgid "Undo failed"
 msgstr "Rückgängig machen fehlgeschlagen"
 
@@ -5998,11 +6119,11 @@ msgstr "Vektoren aktuell"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vektoren aktuell ({0} Threads)."
 
-#: src/features/verify-block.ts:144
+#: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "Verifikation"
 
-#: src/features/verify-block.ts:101
+#: src/features/verify-block.ts:103
 msgid "Verified"
 msgstr "Verifiziert"
 
@@ -6011,8 +6132,8 @@ msgid "Verified publisher"
 msgstr "Verifizierter Herausgeber"
 
 #: src/features/ai-manager-panel.ts:316
-#: src/features/verify-block.ts:231
-#: src/features/verify-block.ts:252
+#: src/features/verify-block.ts:237
+#: src/features/verify-block.ts:258
 msgid "Verify"
 msgstr "Prüfen"
 
@@ -6020,7 +6141,7 @@ msgstr "Prüfen"
 msgid "Verify chain"
 msgstr "Kette prüfen"
 
-#: src/features/verify-block.ts:229
+#: src/features/verify-block.ts:235
 msgid "Verify code block in a sandbox"
 msgstr "Code-Block in einer Sandbox verifizieren"
 
@@ -6032,7 +6153,7 @@ msgstr "Namen der Prüfkommandos, kommagetrennt"
 msgid "Verify commands"
 msgstr "Prüfkommandos"
 
-#: src/features/verify-block.ts:239
+#: src/features/verify-block.ts:245
 msgid "Verifying…"
 msgstr "Verifiziere…"
 
