@@ -79,6 +79,10 @@ describe('protocol/catalog — message catalogue v1', () => {
         // visible, signing passthrough). Push has NO method on purpose.
         'git.branch',
         'git.commit',
+        // M117 (milestones/M117.md): the answer grounding check — one code
+        // block resolved against the M71 index and the declared root
+        // manifests; non-blocking annotations under the 200 ms budget.
+        'grounding.check',
         // M86 (milestones/M86.md): the OS keychain surface — set/delete
         // mutate the OS store behind the `secrets` capability, list
         // returns REFERENCES ONLY (never values), test probes reachability.
