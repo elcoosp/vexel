@@ -81,6 +81,19 @@ export interface LibraryThreadV1 {
    */
   siteId?: string | null
   /**
+   * M125 — the carry-over link ("Link preserved."): the OLD thread this
+   * one was started FROM (its library id when captured, its URL and its
+   * title). Undefined means a pre-M125 record or a thread not started by
+   * a carry-over (additive, fail-closed — the M161 siteId precedent);
+   * the background stamps it from the pending carry-over hand-off on the
+   * fresh thread's first capture, and the first link wins.
+   */
+  carriedFrom?: {
+    threadId: string | null
+    sourceUrl: string | null
+    title: string
+  } | null
+  /**
    * M110 provenance of `title`. Undefined = derived at capture (the M108
    * heuristic); `auto` = machine-generated (refreshable); `edited` = the
    * user wrote it and NO auto label may ever overwrite it.
@@ -566,6 +579,19 @@ function isLibraryThread(value: unknown): value is LibraryThreadV1 {
   if (value.siteId !== undefined && value.siteId !== null && typeof value.siteId !== 'string') {
     return false
   }
+  // M125: the carry-over link — optional, but a present value must carry
+  // the ref shape (fail-closed like every additive field).
+  if (value.carriedFrom !== undefined && value.carriedFrom !== null) {
+    const ref = value.carriedFrom as Record<string, unknown>
+    if (
+      typeof ref !== 'object' ||
+      (ref['threadId'] !== null && typeof ref['threadId'] !== 'string') ||
+      (ref['sourceUrl'] !== null && typeof ref['sourceUrl'] !== 'string') ||
+      typeof ref['title'] !== 'string'
+    ) {
+      return false
+    }
+  }
   return true
 }
 
@@ -659,6 +685,12 @@ export interface LibraryThreadSummary {
   tagsProvenance?: LabelProvenance | null
   /** M161 — the captured site (the AdapterId vocabulary; null = unknown). */
   siteId?: string | null
+  /** M125 — the carry-over link (the old thread's ref; null = none). */
+  carriedFrom?: {
+    threadId: string | null
+    sourceUrl: string | null
+    title: string
+  } | null
 }
 
 /** The list-route shape: everything except the turn bodies. */
@@ -684,5 +716,6 @@ export function threadSummary(thread: LibraryThreadV1): LibraryThreadSummary {
     ...(thread.autoTags !== undefined ? { autoTags: thread.autoTags } : {}),
     ...(thread.tagsProvenance !== undefined ? { tagsProvenance: thread.tagsProvenance } : {}),
     ...(thread.siteId !== undefined ? { siteId: thread.siteId } : {}),
+    ...(thread.carriedFrom !== undefined ? { carriedFrom: thread.carriedFrom } : {}),
   }
 }
