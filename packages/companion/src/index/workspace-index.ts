@@ -582,6 +582,34 @@ export class WorkspaceIndex {
     return hits.slice(0, Math.max(1, limit))
   }
 
+  /**
+   * M117 (milestones/M117.md): exact path existence for the answer
+   * grounding checks. `false` is definitive (the file is indexed-out or
+   * absent); an excluded row answers false — the grounding engine flags
+   * only on definitive misses, never on unknowns.
+   */
+  hasPath(relPath: string): boolean {
+    const row = this.db.prepare('SELECT excluded FROM files WHERE rel_path = ?').get(relPath) as
+      | { excluded: number }
+      | undefined
+    if (row === undefined) return false
+    return row.excluded === 0
+  }
+
+  /**
+   * M117: exact symbol existence over the M44 outline rows (case-sensitive,
+   * the grounding engine flags only on a definitive miss).
+   */
+  hasSymbol(name: string): boolean {
+    const row = this.db
+      .prepare(
+        `SELECT 1 FROM symbols s JOIN files f ON f.path_id = s.path_id
+         WHERE f.excluded = 0 AND s.name = ? LIMIT 1`
+      )
+      .get(name)
+    return row !== undefined
+  }
+
   /** Symbol search over the M44 outline rows (name fuzzy-ranked). */
   searchSymbols(query: string, kind?: string, limit = 20): SymbolHit[] {
     const q = query.trim()
