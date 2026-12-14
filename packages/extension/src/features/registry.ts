@@ -586,4 +586,19 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) =>
       lazyChunk(ctx, import('./carryover-panel.ts'), (m) => m.initThreadCarryover(ctx)),
   },
+  {
+    // M126: the local usage insights dashboard — the M60 rail header's
+    // Insights button dispatches `vexel-usage-insights-open` and this
+    // feature listens: the panel derives the three insight card kinds
+    // from the OPT-IN counters store plus the M91 suggester ledger and
+    // the composer's pending attachments, routes every card to the
+    // surface that fixes it (skill editor, M41 manager), and offers the
+    // one-click wipe and the JSON self-export. The M6 kill switch is
+    // `features.usageInsights`, default OFF — the plan's "Opt-in
+    // toggle.": nothing is recorded and nothing opens while disabled.
+    when: aiModeOnly,
+    id: 'usage-insights',
+    killSwitchPath: 'features.usageInsights',
+    init: (ctx) => lazyChunk(ctx, import('./usage-insights.ts'), (m) => m.initUsageInsights(ctx)),
+  },
 ]
