@@ -190,7 +190,7 @@ msgstr "{0} תורות"
 msgid "{0} versions"
 msgstr "{0} גרסאות"
 
-#: src/features/code-repair.ts:592
+#: src/features/code-repair.ts:593
 msgid "{count} errors"
 msgstr "{count} שגיאות"
 
@@ -1041,8 +1041,8 @@ msgstr "בדיקת עדכונים"
 msgid "Check link"
 msgstr "בדיקת קישור"
 
-#: src/features/code-repair.ts:592
-#: src/features/code-repair.ts:594
+#: src/features/code-repair.ts:593
+#: src/features/code-repair.ts:595
 msgid "Check syntax"
 msgstr "בדיקת תחביר"
 
@@ -1224,6 +1224,7 @@ msgid "Clipboard write blocked"
 msgstr "כתיבה ללוח נחסמה"
 
 #: src/features/cheat-sheet.ts:130
+#: src/features/notebook-panel.ts:346
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 #: src/features/usage-insights.ts:374
@@ -1480,7 +1481,7 @@ msgstr "חיבור תיקיית פרויקט"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:390
+#: src/features/palette/effects.ts:391
 msgid "Connected folder: {0}"
 msgstr "תיקייה מחוברת: {0}"
 
@@ -1565,7 +1566,7 @@ msgid "Copied ✓"
 msgstr "הועתק ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1401
+#: src/features/code-repair.ts:1402
 msgid "Copied repaired & formatted code ({0})"
 msgstr "הועתק קוד מתוקן ומעוצב ({0})"
 
@@ -1573,11 +1574,11 @@ msgstr "הועתק קוד מתוקן ומעוצב ({0})"
 msgid "Copied to clipboard ({kb} KB)"
 msgstr "הועתק ללוח ({kb} KB)"
 
-#: src/features/code-repair.ts:1398
+#: src/features/code-repair.ts:1399
 msgid "Copied with unverified syntax"
 msgstr "הועתק עם תחביר לא מאומת"
 
-#: src/features/code-repair.ts:1396
+#: src/features/code-repair.ts:1397
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "הועתק עם תחביר לא מאומת (שורה {errLine})"
 
@@ -1714,14 +1715,14 @@ msgstr "העתקה עם נתיב"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "העתקת נתוני השימוש שלך כ-JSON ללוח"
 
-#: src/features/palette/knowledge-attach.ts:36
+#: src/features/palette/knowledge-attach.ts:33
 msgid "Could not load knowledge content"
 msgstr "טעינת תוכן הידע נכשלה"
 
 #: src/features/palette/effects.ts:180
 #: src/features/palette/effects.ts:185
-#: src/features/palette/effects.ts:199
-#: src/features/palette/effects.ts:223
+#: src/features/palette/effects.ts:200
+#: src/features/palette/effects.ts:224
 msgid "Could not load skill content"
 msgstr "לא היה ניתן לטעון את תוכן ה-Skill"
 
@@ -1923,6 +1924,10 @@ msgstr "לא קיים"
 msgid "Done"
 msgstr "Done"
 
+#: src/features/notebook-panel.ts:349
+msgid "Done."
+msgstr "הסתיים."
+
 #: src/features/ai-manager-panel.ts:294
 msgid "Download"
 msgstr "הורדה"
@@ -1931,7 +1936,7 @@ msgstr "הורדה"
 msgid "Download refused"
 msgstr "ההורדה נדחתה"
 
-#: src/features/code-repair.ts:716
+#: src/features/code-repair.ts:717
 msgid "Download repair debug bundle (metadata + code)"
 msgstr "הורדת חבילת ניפוי שגיאות של התיקון (מטא-דאטה + קוד)"
 
@@ -1984,7 +1989,7 @@ msgstr "תוכנית השחרור: {acceptedCount} צורפו, {0} דולגו ·
 msgid "dropped"
 msgstr "נזרקו"
 
-#: src/features/code-repair.ts:1763
+#: src/features/code-repair.ts:1782
 msgid "Duplicate snippet — already stored"
 msgstr "סניפט כפול — כבר מאוחסן"
 
@@ -2230,6 +2235,10 @@ msgstr "בקשות שנכשלו"
 msgid "Failed to write file"
 msgstr "כתיבת הקובץ נכשלה"
 
+#: src/features/notebook-panel.ts:352
+msgid "Failed."
+msgstr "נכשל."
+
 #: src/features/patch-pipeline-surface.ts:203
 msgid "Failure context attached"
 msgstr "הקשר הכשל צורף"
@@ -2418,7 +2427,7 @@ msgstr "ההרשאה לתיקייה אבדה"
 msgid "folder/filename.ext"
 msgstr "תיקייה/קובץ.ext"
 
-#: src/features/code-repair.ts:1320
+#: src/features/code-repair.ts:1321
 msgid "Follow-up inserted"
 msgstr "ההמשך הוכנס"
 
@@ -2747,7 +2756,7 @@ msgstr "קפיצה"
 msgid "Jump to last user prompt"
 msgstr "קפיצה לפרומפט המשתמש האחרון"
 
-#: src/features/code-repair.ts:923
+#: src/features/code-repair.ts:924
 msgid "Jump to line"
 msgstr "קפיצה לשורה"
 
@@ -2794,9 +2803,9 @@ msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "מקלדת: j/k ניווט · a אישור · r דחייה"
 
 #. placeholder {0}: effect.relPath
-#: src/features/palette/knowledge-attach.ts:40
+#: src/features/palette/knowledge-attach.ts:37
 msgid "Knowledge from \"{0}\" attached"
-msgstr "ידע מ-"‎{0}‎" צורף"
+msgstr "ידע מ-\"‎{0}‎\" צורף"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3177,7 +3186,7 @@ msgstr "דיקה הבאה: {0}"
 msgid "Next code block"
 msgstr "בלוק הקוד הבא"
 
-#: src/features/code-repair.ts:915
+#: src/features/code-repair.ts:916
 msgid "Next error"
 msgstr "השגיאה הבאה"
 
@@ -3264,7 +3273,7 @@ msgstr "אין כשלי בדיקות תואמים"
 msgid "No fix available for this finding."
 msgstr "אין תיקון זמין לממצא הזה."
 
-#: src/features/palette/effects.ts:322
+#: src/features/palette/effects.ts:323
 msgid "No git repository found here"
 msgstr "לא נמצא כאן מאגר git"
 
@@ -3421,6 +3430,11 @@ msgstr "לא עכשיו"
 #: src/features/onboarding.ts:269
 msgid "Not verified yet"
 msgstr "עדיין לא אומת"
+
+#: src/features/notebook-panel.ts:270
+#: src/features/notebook-panel.ts:272
+msgid "Notebook cell"
+msgstr "תא מחברת"
 
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
@@ -3658,6 +3672,10 @@ msgstr "המתאר קוצר ל-{0} רשומות."
 msgid "Output attached to composer"
 msgstr "הפלט צורף ליוצר"
 
+#: src/features/notebook-panel.ts:399
+msgid "Output truncated to the cap."
+msgstr "הפלט קוצר למגבלה."
+
 #: src/features/command-attach-surface.ts:85
 #: src/features/log-tail-surface.ts:211
 msgid "over budget"
@@ -3696,19 +3714,19 @@ msgstr "בדיקות חבילות"
 msgid "Package checks: {0}"
 msgstr "בדיקות חבילות: {0}"
 
-#: src/features/palette/effects.ts:290
+#: src/features/palette/effects.ts:291
 msgid "Packed"
 msgstr "נארז"
 
-#: src/features/palette/effects.ts:326
+#: src/features/palette/effects.ts:327
 msgid "Packed Git diff (~"
 msgstr "דיפ Git ארוז (~"
 
-#: src/features/palette/effects.ts:276
+#: src/features/palette/effects.ts:277
 msgid "Packing {dirName}/..."
 msgstr "אורז את {dirName}/..."
 
-#: src/features/palette/effects.ts:314
+#: src/features/palette/effects.ts:315
 msgid "Packing Git diff..."
 msgstr "אורז דיפ Git..."
 
@@ -3982,7 +4000,7 @@ msgstr "הבלוק הקודם"
 msgid "Previous code block"
 msgstr "בלוק הקוד הקודם"
 
-#: src/features/code-repair.ts:914
+#: src/features/code-repair.ts:915
 msgid "Previous error"
 msgstr "השגיאה הקודמת"
 
@@ -4082,6 +4100,10 @@ msgstr "צימצום"
 #: src/features/branch-panel.ts:458
 msgid "Pruning applies to a branch leaf."
 msgstr "הצימצום חל על עלה של ענף."
+
+#: src/features/notebook-panel.ts:154
+msgid "Pyodide is not bundled — Python cells need the optional runtime."
+msgstr "Pyodide אינו מובנה — תאי Python זקוקים לסביבת הרצה אופציונלית."
 
 #: src/features/palette/view-rows.ts:198
 msgid "Quarantined — select to review"
@@ -4215,11 +4237,11 @@ msgstr "מוכן — {0} בלוקים"
 msgid "Really clear?"
 msgstr "לנקות באמת?"
 
-#: src/features/code-repair.ts:614
+#: src/features/code-repair.ts:615
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "הורכב מחדש ואומת באמצעות {engineLabel} ({durationMs} ms)"
 
-#: src/features/code-repair.ts:621
+#: src/features/code-repair.ts:622
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "הורכב מחדש מבלוקים מפוצלים (אין בדיקת תחביר מקורית זמינה)"
 
@@ -4283,7 +4305,7 @@ msgstr "השחרת הממצא הזה"
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
 #: src/features/palette/effects.ts:67
-#: src/features/palette/effects.ts:227
+#: src/features/palette/effects.ts:228
 msgid "Reference \"{0}\" added"
 msgstr "ההפניה \"{0}\" נוספה"
 
@@ -4291,6 +4313,11 @@ msgstr "ההפניה \"{0}\" נוספה"
 #: src/features/error-viewer-panel.ts:200
 msgid "Refresh"
 msgstr "רענון"
+
+#: src/features/notebook-panel.ts:351
+#: src/features/notebook-panel.ts:360
+msgid "Refused."
+msgstr "נדחה."
 
 #: src/features/prompt-rewrite-panel.ts:216
 #: src/features/review-changes-surface.ts:183
@@ -4390,8 +4417,8 @@ msgstr "תיקון"
 msgid "Repair scan interval (ms)"
 msgstr "מרווח סריקת תיקון (ms)"
 
-#: src/features/code-repair.ts:585
 #: src/features/code-repair.ts:586
+#: src/features/code-repair.ts:587
 msgid "Repaired"
 msgstr "תוקן"
 
@@ -4455,6 +4482,10 @@ msgstr "איפוס הכול"
 #: src/features/usage-insights.ts:318
 msgid "Reset all counters"
 msgstr "איפוס כל המונים"
+
+#: src/features/notebook-panel.ts:343
+msgid "Reset session"
+msgstr "איפוס הפעלה"
 
 #: src/options.ts:150
 msgid "Reset undone"
@@ -4644,6 +4675,7 @@ msgid "rows match"
 msgstr "שורות תואמות"
 
 #: src/features/command-run-surface.ts:267
+#: src/features/notebook-panel.ts:336
 #: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
@@ -4651,6 +4683,10 @@ msgstr "Run"
 #: src/features/palette/view.ts:94
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
+
+#: src/features/code-toolbar/toolbar.ts:23
+msgid "Run cell"
+msgstr "הפעלת תא"
 
 #: src/options.ts:864
 msgid "Run checks"
@@ -4685,6 +4721,7 @@ msgid "Running pipeline…"
 msgstr "הצינור פועל…"
 
 #: src/features/mcp-run-surface.ts:581
+#: src/features/notebook-panel.ts:367
 msgid "Running…"
 msgstr "מריץ…"
 
@@ -5006,6 +5043,10 @@ msgstr "מצב סשן: {0}"
 msgid "Session mode: none"
 msgstr "מצב סשן: ללא"
 
+#: src/features/notebook-panel.ts:424
+msgid "Session reset."
+msgstr "ההפעלה אופסה."
+
 #: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "מציב את השיחה במצב ארכיטקט — מערכות והיבטי מסחר לפני קוד."
@@ -5222,7 +5263,7 @@ msgstr "ספריית סניפטים"
 msgid "Snippet library opened"
 msgstr "ספריית הסניפטים נפתחה"
 
-#: src/features/code-repair.ts:1759
+#: src/features/code-repair.ts:1778
 msgid "Snippet save failed"
 msgstr "שמירת הסניפט נכשלה"
 
@@ -5230,7 +5271,7 @@ msgstr "שמירת הסניפט נכשלה"
 msgid "Snippet save refused — check the size caps."
 msgstr "שמירת הסניפט נדחתה — בדקו את מגבלות הגודל."
 
-#: src/features/code-repair.ts:1766
+#: src/features/code-repair.ts:1785
 msgid "Snippet saved to the library"
 msgstr "הסניפט נשמר לספרייה"
 
@@ -5356,6 +5397,7 @@ msgstr "שלב 2 מתוך 3 · Workspace ללא שרת"
 msgid "Step 3 of 3 · Flow & Speed"
 msgstr "שלב 3 מתוך 3 · זרימה ומהירות"
 
+#: src/features/notebook-panel.ts:339
 #: src/features/read-aloud-panel.ts:260
 #: src/features/voice-dictation-panel.ts:261
 msgid "Stop"
@@ -5456,11 +5498,11 @@ msgstr "סמל"
 msgid "Symbols"
 msgstr "סימנים"
 
-#: src/features/code-repair.ts:606
+#: src/features/code-repair.ts:607
 msgid "Syntax issue detected by native formatter"
 msgstr "בעיית תחביר אותרה על ידי מעצב מקורי"
 
-#: src/features/code-repair.ts:182
+#: src/features/code-repair.ts:183
 msgid "Syntax verified by parser"
 msgstr "תחביר אומת על ידי מנתח"
 
@@ -5583,6 +5625,10 @@ msgstr "המלווה סירב לבצע את האימות — האם ממשק ה-
 #: src/options.ts:964
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "המלווה מסרב לבצע כתיבות, הרצות מעצב והתקנות מיומנויות ללא הרשאה מפורשת — ההחלטות נזכרות לפי היקף (פעם אחת, הפעלה, תמיד) והביטול נכנס לתוקף מיד."
+
+#: src/features/notebook-panel.ts:168
+msgid "The companion shell runner is not exposed to pages — run shell cells from the companion CLI."
+msgstr "מריץ ה-shell של המלווה אינו חשוף לדפים — הריצו תאי shell מ-CLI המלווה."
 
 #: src/devtools/panel.ts:421
 msgid "The DevTools capture is disabled in Vexel settings — re-enable it to attach reports."
@@ -5764,6 +5810,10 @@ msgstr "שיחה: מושהה"
 msgid "Timed out"
 msgstr "פסק זמן"
 
+#: src/features/notebook-panel.ts:350
+msgid "Timed out."
+msgstr "פסק הזמן פג."
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "טיפ: ייצאו את האשכול כולו כ-Markdown מסרגל הכלים של האשכול"
@@ -5910,12 +5960,12 @@ msgstr "כתבו קודם הערה."
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "הקלידו את הכישור במלחין הארגז למטה — השלב מושלם כשמפעילים אותו."
 
-#: src/features/palette/effects.ts:284
+#: src/features/palette/effects.ts:285
 msgid "Unable to pack folder"
 msgstr "לא היה ניתן לארוז את התיקייה"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:250
+#: src/features/palette/effects.ts:251
 msgid "Unable to read {0}"
 msgstr "לא היה ניתן לקרוא את {0}"
 
@@ -6218,6 +6268,10 @@ msgstr "מחיקת כל ההערות"
 #: src/features/usage-insights.ts:319
 msgid "Wipe all usage counters on this device"
 msgstr "מחיקת כל מוני השימוש במכשיר זה"
+
+#: src/features/notebook-panel.ts:108
+msgid "Workers are unavailable in this context."
+msgstr "ה-Workers אינם זמינים בהקשר זה."
 
 #: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
