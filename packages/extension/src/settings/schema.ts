@@ -396,6 +396,31 @@ export interface VexelSettings {
      * the footer carries the confidence labels and suggestions.
      */
     answerGrounding: boolean
+    /**
+     * M118: the Verify action over code answers (typecheck/compile/lint
+     * in an isolated temp workspace through the companion). Default on —
+     * the spawn is USER-initiated (a click on the Verify trigger), the
+     * run never touches the real workspace (the snippet lands only in
+     * the temp copy), and the badge answers honestly (pass / fail /
+     * timeout / toolchain unavailable).
+     */
+    verifyBlock: boolean
+    /**
+     * M119: package sanity checks over suggested dependencies
+     * (nonexistent, very-new, typosquat, deprecated, license-blocked
+     * verdicts with evidence). Default on in OFFLINE mode — the checks
+     * run against local lockfiles and the built-in heuristics only; the
+     * registry network lookups ride the separate opt-in below.
+     */
+    packageSanity: boolean
+    /**
+     * M119: the explicit network opt-in for package sanity registry
+     * lookups. Default OFF ("No registry calls without opt-in") — the
+     * answers stay in offline mode (lockfiles + heuristics) until the
+     * user turns this on; when on, the request carries allowNetwork and
+     * the companion contacts the registries with caching.
+     */
+    packageSanityNetwork: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -655,6 +680,9 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     workflows: true,
     contextOptimizer: true,
     answerGrounding: true,
+    verifyBlock: true,
+    packageSanity: true,
+    packageSanityNetwork: false,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1726,6 +1754,36 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'Kill switch: answer grounding checks (M117) — code answers are checked against the workspace index and the declared dependencies; references to files, symbols and imports that definitively do not exist get inline annotations with explanations, confidence labels and nearest-symbol suggestions. Annotations are non-blocking (the answer is never altered or held), unknown answers from a partial index stay silent, and the check runs under 200 ms per block.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.verifyBlock',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the Verify action (M118) — a Verify trigger on supported code blocks typechecks/compiles/lints the snippet in an isolated temp workspace through the companion (real toolchains, workspace-local first then PATH) and answers a badge with expandable diagnostics and a link to apply. The spawn is user-initiated (a click), the real workspace is never touched or written (the snippet lands only in the temp copy, removed after every run), timeouts are enforced, and repeats ride the content-hash cache.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.packageSanity',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: package sanity checks (M119) — dependencies suggested in answers are checked against local lockfiles and the built-in heuristics; nonexistent, very-new, typosquat, deprecated and license-blocked packages get inline warnings with the evidence and safer alternatives. Offline by construction: no registry is contacted while this surface runs (the network lookups ride the separate opt-in below).',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.packageSanityNetwork',
+    section: 'features',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Opt-in (default OFF): network registry lookups for package sanity (M119). While off, the checks answer in offline mode — lockfiles and heuristics only, zero registry calls. Turning it on lets the companion contact the package registries for age, downloads, maintainers, deprecation and license data, cached per package with a TTL; the wire response names the mode it answered in.',
     since: '0.4.0',
     stability: 'experimental',
   },
