@@ -26,20 +26,53 @@
  *  - corruption recovery: a database that fails to open or fails the
  *    schema probe is quarantined next to the original and rebuilt fresh —
  *    never failing open with partial state.
+ *
+ * M107 (milestones/M107.md) adds the semantic layer to the SAME database,
+ * transactions and dedupe: every non-excluded file also derives syntax
+ * chunks (core chunkByOutline over the M44 outline) with int8-quantized
+ * vectors (the M106 engine, shared via core/embeddings.ts — PAT-09), one
+ * mean-pooled doc vector per file plus per-chunk rows for snippet
+ * targeting. "Incremental updates" ride the existing content-hash dedupe
+ * (a model-version bump re-derives on the file's next update even when
+ * the content did not change); the workspace cap IS the M71 maxFiles
+ * budget (one doc vector per indexed file); excluded paths derive no
+ * vector rows (privacy: "embeddings stored locally; excluded paths
+ * respected"). The hybrid query side fuses these ranks with the trigram
+ * ranks through core/runSemanticSearch (the services route).
  */
 import fsSync from 'node:fs'
 import path from 'node:path'
 import { DatabaseSync, type StatementSync } from 'node:sqlite'
 import {
-  fnv1a64Hex,
+  CURRENT_EMBEDDING_MODEL,
+  EMBEDDING_DIM,
   RegexOutlineExtractor,
+  cosineBytes,
+  embedText,
+  fnv1a64Hex,
+  poolVectors,
+  quantizeVectorBytes,
   scoreFuzzyPath,
   trigramSet,
+  chunkByOutline,
+  type EmbeddingModelId,
   type ExtractedOutline,
   type OutlineExtractor,
 } from '@vexel/core'
 import { INDEX_SCHEMA_VERSION, migrate, openIndexDatabase, tableExists } from './schema.ts'
 import { scanMatcher } from './scan.ts'
+
+/** The semantic-layer mount (M107). Disabled derives no vector rows. */
+export interface SemanticIndexOptions {
+  /** Default true — the derive rides the same update path. */
+  enabled?: boolean
+  /** The embedding model version the rows are derived with. */
+  model?: EmbeddingModelId
+  /** Vector dimension (default the core EMBEDDING_DIM). */
+  dim?: number
+  /** The embedding seam; defaults to the core bundled hashed engine. */
+  embed?: (text: string) => Float32Array
+}
 
 export interface WorkspaceIndexOptions {
   /** The per-workspace database path (usually `<ws>/.vexel/index.sqlite3`). */
@@ -52,6 +85,8 @@ export interface WorkspaceIndexOptions {
   extractor?: OutlineExtractor
   /** Extra deny globs honored inside the index (scanner + query time). */
   denyGlobs?: readonly string[]
+  /** M107: the semantic layer mount (default enabled). */
+  semantic?: SemanticIndexOptions
 }
 
 export interface IndexFileReport {
@@ -90,11 +125,25 @@ export interface TextHit {
   matched: number
 }
 
+/** One semantic (cosine) hit with its best chunk (M107). */
+export interface SemanticIndexHit {
+  relPath: string
+  /** Cosine of the query against the file's doc vector (0..1). */
+  score: number
+  chunk: {
+    startLine: number
+    endLine: number
+    symbol: string | null
+    kind: string | null
+  }
+}
+
 export interface IndexHealth {
   schemaVersion: number
   files: { total: number; excluded: number }
   symbols: number
   trigrams: number
+  semantic: { files: number; chunks: number }
   dbBytes: number
   capped: boolean
 }
@@ -112,6 +161,8 @@ const TEXT_PROBE_GRAMS = 32
 const TEXT_PROBE_PER_GRAM = 512
 /** The candidate pool a fuzzy rank works over. */
 const CANDIDATE_POOL = 512
+/** The M107 doc-vector dimension (the core engine's default). */
+const SEMANTIC_DIM = EMBEDDING_DIM
 
 interface FileRow {
   path_id: number
@@ -140,6 +191,20 @@ export class WorkspaceIndex {
   private readonly healthFiles: StatementSync
   private readonly healthSymbols: StatementSync
   private readonly healthTrigrams: StatementSync
+  // M107: the semantic layer (same database, same transactions).
+  private readonly semanticEnabled: boolean
+  private readonly semanticModel: EmbeddingModelId
+  private readonly semanticDim: number
+  private readonly semanticEmbed: (text: string) => Float32Array
+  private readonly deleteSemanticFiles: StatementSync
+  private readonly deleteSemanticChunks: StatementSync
+  private readonly getSemanticFile: StatementSync
+  private readonly insertSemanticFile: StatementSync
+  private readonly insertSemanticChunk: StatementSync
+  private readonly listSemanticDocs: StatementSync
+  private readonly listSemanticChunks: StatementSync
+  private readonly healthSemanticFiles: StatementSync
+  private readonly healthSemanticChunks: StatementSync
 
   private constructor(db: DatabaseSync, opts: WorkspaceIndexOptions) {
     this.db = db
@@ -179,6 +244,59 @@ export class WorkspaceIndex {
     )
     this.healthSymbols = db.prepare('SELECT COUNT(*) AS n FROM symbols')
     this.healthTrigrams = db.prepare('SELECT COUNT(*) AS n FROM trigrams')
+    // M107: the semantic statements. The foreign keys are ON DELETE
+    // CASCADE (schema v2), but the explicit delete keeps the derived-row
+    // discipline uniform (the files row is UPSERTed, never deleted, on a
+    // content change).
+    this.semanticEnabled = opts.semantic?.enabled !== false
+    this.semanticModel = opts.semantic?.model ?? CURRENT_EMBEDDING_MODEL
+    this.semanticDim = opts.semantic?.dim ?? SEMANTIC_DIM
+    this.semanticEmbed =
+      opts.semantic?.embed ?? ((text: string) => embedText(text, this.semanticDim))
+    this.deleteSemanticFiles = db.prepare('DELETE FROM semantic_files WHERE path_id = ?')
+    this.deleteSemanticChunks = db.prepare('DELETE FROM semantic_chunks WHERE path_id = ?')
+    this.getSemanticFile = db.prepare('SELECT model FROM semantic_files WHERE path_id = ?')
+    this.insertSemanticFile = db.prepare(
+      `INSERT INTO semantic_files (path_id, model, chunk_count, doc_vec, doc_norm, doc_scale, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(path_id) DO UPDATE SET
+         model = excluded.model,
+         chunk_count = excluded.chunk_count,
+         doc_vec = excluded.doc_vec,
+         doc_norm = excluded.doc_norm,
+         doc_scale = excluded.doc_scale,
+         updated_at = excluded.updated_at`
+    )
+    this.insertSemanticChunk = db.prepare(
+      `INSERT INTO semantic_chunks (path_id, chunk_index, start_line, end_line, symbol, kind, vec, norm, scale, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(path_id, chunk_index) DO UPDATE SET
+         start_line = excluded.start_line,
+         end_line = excluded.end_line,
+         symbol = excluded.symbol,
+         kind = excluded.kind,
+         vec = excluded.vec,
+         norm = excluded.norm,
+         scale = excluded.scale,
+         updated_at = excluded.updated_at`
+    )
+    this.listSemanticDocs = db.prepare(
+      `SELECT sf.path_id AS path_id, f.rel_path AS rel_path, sf.doc_vec AS doc_vec,
+              sf.doc_norm AS doc_norm, sf.doc_scale AS doc_scale
+       FROM semantic_files sf JOIN files f ON f.path_id = sf.path_id
+       WHERE f.excluded = 0 AND sf.model = ?`
+    )
+    this.listSemanticChunks = db.prepare(
+      `SELECT chunk_index, start_line, end_line, symbol, kind, vec, norm, scale
+       FROM semantic_chunks WHERE path_id = ? ORDER BY chunk_index`
+    )
+    this.healthSemanticFiles = db.prepare(
+      'SELECT COUNT(*) AS n FROM semantic_files WHERE model = ?'
+    )
+    this.healthSemanticChunks = db.prepare(
+      `SELECT COUNT(*) AS n FROM semantic_chunks
+       WHERE path_id IN (SELECT path_id FROM semantic_files WHERE model = ?)`
+    )
   }
 
   /**
@@ -194,7 +312,9 @@ export class WorkspaceIndex {
         if (
           !tableExists(db, 'files') ||
           !tableExists(db, 'trigrams') ||
-          !tableExists(db, 'symbols')
+          !tableExists(db, 'symbols') ||
+          !tableExists(db, 'semantic_files') ||
+          !tableExists(db, 'semantic_chunks')
         ) {
           throw new Error('schema probe failed after migration')
         }
@@ -273,7 +393,14 @@ export class WorkspaceIndex {
     }
     const existing = this.getFile.get(normalized) as FileRow | undefined
     const hash = fnv1a64Hex(content)
-    if (existing !== undefined && existing.content_hash === hash && existing.excluded === 0) {
+    if (
+      existing !== undefined &&
+      existing.content_hash === hash &&
+      existing.excluded === 0 &&
+      // M107: the semantic rows ride the same dedupe — a model-version
+      // bump counts as a change even when the content did not move.
+      this.semanticUpToDate(existing.path_id)
+    ) {
       return report // content-hash dedupe: nothing derived changed
     }
     if (existing === undefined) {
@@ -286,6 +413,7 @@ export class WorkspaceIndex {
     if (existing !== undefined) {
       this.deleteDerived.run(existing.path_id)
       this.deleteSymbols.run(existing.path_id)
+      this.deleteSemanticRows(existing.path_id)
     }
     this.insertFile.run(normalized, sizeBytes, hash, 0, null, Date.now())
     const inserted = this.getPathId.get(normalized) as { path_id: number }
@@ -306,6 +434,7 @@ export class WorkspaceIndex {
     if (existing !== undefined) {
       this.deleteDerived.run(existing.path_id)
       this.deleteSymbols.run(existing.path_id)
+      this.deleteSemanticRows(existing.path_id)
     }
     this.insertFile.run(normalized, Buffer.byteLength(content, 'utf8'), hash, 1, reason, Date.now())
     report.excluded = true
@@ -313,7 +442,20 @@ export class WorkspaceIndex {
     return report
   }
 
-  /** Symbols (M44 seam) + trigram rows for one file's content. */
+  /** The semantic dedupe half: rows exist AND carry the mounted model. */
+  private semanticUpToDate(pathId: number): boolean {
+    if (!this.semanticEnabled) return true
+    const row = this.getSemanticFile.get(pathId) as { model: string } | undefined
+    return row !== undefined && row.model === this.semanticModel
+  }
+
+  /** Drop both semantic tables' rows for one path (inside the caller's tx). */
+  private deleteSemanticRows(pathId: number): void {
+    this.deleteSemanticChunks.run(pathId)
+    this.deleteSemanticFiles.run(pathId)
+  }
+
+  /** Symbols (M44 seam) + trigram rows + M107 vectors for one file's content. */
   private insertDerivedRows(pathId: number, normalized: string, content: string): void {
     let outline: ExtractedOutline | undefined
     try {
@@ -335,6 +477,57 @@ export class WorkspaceIndex {
     }
     for (const gram of trigramSet(content)) {
       this.insertGram.run(pathId, gram)
+    }
+    if (this.semanticEnabled) this.insertSemanticRows(pathId, content, outline)
+  }
+
+  /**
+   * M107: the vector rows for one file — syntax chunks over the outline,
+   * one int8 chunk vector each, one mean-pooled doc vector for the file.
+   * Pure arithmetic over the shared core engine; a derivation fault
+   * skips the semantic rows for this update (the next content change
+   * re-derives) instead of failing the whole transaction.
+   */
+  private insertSemanticRows(
+    pathId: number,
+    content: string,
+    outline: ExtractedOutline | undefined
+  ): void {
+    try {
+      const chunks = chunkByOutline(content, outline?.symbols)
+      if (chunks.length === 0) return
+      const now = Date.now()
+      const vectors: Float32Array[] = []
+      for (const chunk of chunks) {
+        const vec = this.semanticEmbed(chunk.text)
+        vectors.push(vec)
+        const q = quantizeVectorBytes(vec, this.semanticModel)
+        this.insertSemanticChunk.run(
+          pathId,
+          chunk.index,
+          chunk.startLine,
+          chunk.endLine,
+          chunk.symbol,
+          chunk.kind,
+          q.bytes,
+          q.normQ,
+          q.scale,
+          now
+        )
+      }
+      const doc = quantizeVectorBytes(poolVectors(vectors, this.semanticDim), this.semanticModel)
+      this.insertSemanticFile.run(
+        pathId,
+        this.semanticModel,
+        chunks.length,
+        doc.bytes,
+        doc.normQ,
+        doc.scale,
+        now
+      )
+    } catch {
+      // A faulting embed seam must never fail the index update; the rows
+      // for this file simply stay absent until the next change.
     }
   }
 
@@ -486,6 +679,8 @@ export class WorkspaceIndex {
     const files = this.healthFiles.get() as { n: number; excluded: number }
     const symbols = this.healthSymbols.get() as { n: number }
     const trigrams = this.healthTrigrams.get() as { n: number }
+    const semanticFiles = this.healthSemanticFiles.get(this.semanticModel) as { n: number }
+    const semanticChunks = this.healthSemanticChunks.get(this.semanticModel) as { n: number }
     // Honest size: the main file plus its WAL/SHM sidecars (in WAL mode the
     // bulk of a freshly built index still lives in `-wal` until checkpoint).
     let dbBytes = 0
@@ -502,6 +697,10 @@ export class WorkspaceIndex {
       files: { total: fileCount, excluded: files?.excluded ?? 0 },
       symbols: symbols?.n ?? 0,
       trigrams: trigrams?.n ?? 0,
+      semantic: {
+        files: this.semanticEnabled ? (semanticFiles?.n ?? 0) : 0,
+        chunks: this.semanticEnabled ? (semanticChunks?.n ?? 0) : 0,
+      },
       dbBytes,
       capped: fileCount >= this.maxFiles,
     }
@@ -511,8 +710,69 @@ export class WorkspaceIndex {
   rebuild(entries: readonly IndexFileInput[]): IndexUpdateReport {
     this.db.exec('DELETE FROM trigrams')
     this.db.exec('DELETE FROM symbols')
+    this.db.exec('DELETE FROM semantic_files')
+    this.db.exec('DELETE FROM semantic_chunks')
     this.db.exec('DELETE FROM files')
     return this.updateFiles(entries)
+  }
+
+  /**
+   * M107: cosine search over the persisted doc vectors (the semantic rank
+   * list the services route feeds into the core hybrid fusion). Bounded
+   * by the per-workspace file cap; only rows carrying the mounted model
+   * answer (stale-model rows are skipped until their file updates); the
+   * best chunk per hit targets the snippet window. Excluded paths never
+   * answer — they carry no vector rows at all (defense in depth).
+   */
+  searchSemantic(q: string, limit = 20): SemanticIndexHit[] {
+    if (!this.semanticEnabled) return []
+    const trimmed = q.trim()
+    if (trimmed === '') return []
+    const queryVec = this.semanticEmbed(trimmed)
+    const queryQ = quantizeVectorBytes(queryVec, this.semanticModel)
+    const rows = this.listSemanticDocs.all(this.semanticModel) as Array<{
+      path_id: number
+      rel_path: string
+      doc_vec: Uint8Array
+      doc_norm: number
+    }>
+    const scored: Array<{ relPath: string; score: number; pathId: number }> = []
+    for (const row of rows) {
+      const score = cosineBytes(queryQ.bytes, queryQ.normQ, row.doc_vec, row.doc_norm)
+      if (score > 0) scored.push({ relPath: row.rel_path, score, pathId: row.path_id })
+    }
+    scored.sort((a, b) => b.score - a.score || a.relPath.localeCompare(b.relPath))
+    const hits: SemanticIndexHit[] = []
+    for (const hit of scored.slice(0, Math.max(1, limit))) {
+      const chunks = this.listSemanticChunks.all(hit.pathId) as Array<{
+        start_line: number
+        end_line: number
+        symbol: string | null
+        kind: string | null
+        vec: Uint8Array
+        norm: number
+      }>
+      let best: (typeof chunks)[number] | undefined
+      let bestScore = -1
+      for (const chunk of chunks) {
+        const score = cosineBytes(queryQ.bytes, queryQ.normQ, chunk.vec, chunk.norm)
+        if (score > bestScore) {
+          bestScore = score
+          best = chunk
+        }
+      }
+      hits.push({
+        relPath: hit.relPath,
+        score: hit.score,
+        chunk: {
+          startLine: best?.start_line ?? 1,
+          endLine: best?.end_line ?? 1,
+          symbol: best?.symbol ?? null,
+          kind: best?.kind ?? null,
+        },
+      })
+    }
+    return hits
   }
 
   /** Flush the WAL into the main database file (status size / shutdown). */
