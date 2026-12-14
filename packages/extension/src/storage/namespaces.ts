@@ -20,7 +20,14 @@
  * PRIVACY.md stay authoritative.
  */
 import { defaultLockRunner, defineStore, memoryAreaPort, promisifyChromeArea } from './store.ts'
-import { MCP_INVOCATIONS_MAX, MCP_INVOCATIONS_SCHEMA } from '@vexel/core'
+import {
+  MCP_INVOCATIONS_MAX,
+  MCP_INVOCATIONS_SCHEMA,
+  isUsageCounters,
+  newUsageCounters,
+} from '@vexel/core'
+import type { UsageCountersV1 } from '@vexel/core'
+export type { UsageCountersV1 } from '@vexel/core'
 export type { VersionedStore } from './store.ts'
 // M194: the progress TYPE rides the pure tutorial machine (a type-only
 // import is erased at runtime, so the docs-site generator chain that walks
@@ -151,6 +158,10 @@ export const STORAGE_KEYS = {
   // insert (a 5-minute TTL, one entry) and the link metadata is a URL and
   // a title, so it rides a plain versioned envelope like the M194 record.
   carryoverHandoff: 'vexel:carryover:v1',
+  // M126: the local usage counters — day buckets of `feature.action`
+  // counts, vocabulary only (never prompts, answers, paths or content);
+  // the OPT-IN dashboard's feed, wiped on demand, swept to 90 days.
+  usageInsights: 'vexel:usage-insights:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -213,6 +224,10 @@ export const NAMESPACE_BUDGETS = {
   // summary prompt + the link metadata, TTL 5 min — the prompt is bounded
   // by the carry-over budget, so 64 kB refuses pathological stores).
   carryover: 64 * 1024,
+  // M126: the usage counters (the retention sweep keeps the realistic
+  // store to ~90 day buckets × a handful of keys — a few KB; the budget
+  // refuses pathological stores instead of silently dropping counts).
+  usageInsights: 64 * 1024,
   session: 128 * 1024,
 } as const
 
@@ -744,6 +759,24 @@ export const CARRYOVER_HANDOFF_STORE_DEF: StoreDef<CarryoverHandoffV1> = {
 }
 
 /**
+ * M126: the local usage counters — the at-rest shape is the CORE's
+ * `UsageCountersV1` verbatim (day buckets of `feature.action` counts,
+ * validated by the core's structural validator, so the vocabulary
+ * refuses content-carrying keys at the boundary). The document is
+ * OPT-IN (the dashboard records only while `features.usageInsights` is
+ * on), swept to the 90-day retention window on use, and wiped on
+ * demand; the privacy inventory entry rides docs/privacy/inventory.yml.
+ */
+export const USAGE_INSIGHTS_STORE_DEF: StoreDef<UsageCountersV1> = {
+  key: STORAGE_KEYS.usageInsights,
+  version: 1,
+  validate: isUsageCounters,
+  migrations: {},
+  fallback: newUsageCounters(),
+  maxBytes: NAMESPACE_BUDGETS.usageInsights,
+}
+
+/**
  * M98: the MCP runner's frequent-invocation ledger — the at-rest shape of
  * the core `vexel.mcp-invocations/v1` document. METADATA ONLY: kebab
  * server/tool ids, bounded counts and timestamps (the core ledger parser
@@ -1015,6 +1048,10 @@ export interface VexelStores {
   carryover: {
     handoff: VersionedStore<CarryoverHandoffV1>
   }
+  /** `local` area — the M126 local usage counters (vocabulary only). */
+  usageInsights: {
+    counters: VersionedStore<UsageCountersV1>
+  }
   /** `session` area — cleared when the browser session ends. */
   session: {
     session: VersionedStore<Record<string, unknown>>
@@ -1125,6 +1162,10 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     carryover: {
       /** M125: the carry-over hand-off (ONE pending entry, TTL 5 min). */
       handoff: defineStore(CARRYOVER_HANDOFF_STORE_DEF, { area: local, ...ports }),
+    },
+    usageInsights: {
+      /** M126: the local usage counters (vocabulary only, opt-in). */
+      counters: defineStore(USAGE_INSIGHTS_STORE_DEF, { area: local, ...ports }),
     },
     session: {
       session: defineStore(SESSION_STORE_DEF, { area: session, ...ports }),
