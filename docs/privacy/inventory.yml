@@ -217,6 +217,18 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: 5-minute TTL, one entry, newest wins; cleared on insert/capture stamp; byte-budgeted (M3)
       userControl: 'Options "Context budget" carry-over panel; "Clear all Vexel data"'
+    - key: vexel:usage-insights:v1
+      purpose: >-
+        Only if you opted in (M126, default OFF): counts of which Vexel
+        ACTIONS you repeat (feature.action vocabulary keys — e.g.
+        apply.run, export.run — with counts and device-local day buckets).
+        NEVER prompts, answers, paths, file contents or any other content;
+        the insights dashboard derives its three card kinds from these
+        counters plus the M91 suggester ledger and the composer's pending
+        attachment names/sizes (read live, not stored here)
+      location: chrome.storage.local (extension origin)
+      retention: swept to the 90-day window on use; wiped on demand; byte-budgeted (M3)
+      userControl: 'Options "Features" usage insights toggle (opt-in); rail Insights panel "Reset all counters"; "Clear all Vexel data"'
     - key: vexel:workflow-runs:v1
       purpose: >-
         Only if you opted in (M94, default OFF): the prompts you sent, with
