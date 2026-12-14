@@ -44,12 +44,11 @@ import type { FeatureContext } from './host'
 import type { NotifyFn } from './notify-queue'
 import { UI_FONT_SANS, UI_RADII } from './ui-tokens'
 import { runExtractiveEngine } from './ai-engine.ts'
-import { newAiModeThreadUrl } from './ai-mode-url.ts'
 import { openAttachmentPanel } from './attachment-panel.ts'
+import { CARRYOVER_OPEN_EVENT } from './carryover-panel'
 import {
   buildBudgetModel,
   budgetBarFractions,
-  buildCarryOverText,
   planBudgetActions,
   planBudgetWarnings,
   type BudgetActionId,
@@ -257,16 +256,13 @@ export function openBudgetPanel(deps: BudgetPanelDeps): BudgetPanelHandle {
     summaryEl.hidden = false
   }
 
-  const doCarryOver = async (turns: readonly BudgetTurnInput[]): Promise<void> => {
-    if (summary === null) summary = extractiveFallback(turns)
-    const payload = buildCarryOverText(summary ?? '', turns.length)
-    try {
-      await navigator.clipboard.writeText(payload)
-      window.open(newAiModeThreadUrl(), '_blank')
-      deps.notify({ kind: 'success', title: t`Carry-over copied — paste it in the new thread.` })
-    } catch {
-      deps.notify({ kind: 'warning', title: t`Clipboard unavailable — select and copy instead.` })
-    }
+  const doCarryOver = async (_turns: readonly BudgetTurnInput[]): Promise<void> => {
+    // M125: the carry-over panel owns the flow now ("Generate a compact,
+    // editable state summary ... and start a new thread with it") — the
+    // manual clipboard path stays inside the panel as the explicit
+    // "Copy instead" fallback. The panel derives the draft from the live
+    // M49 response model and derives the sections there.
+    document.dispatchEvent(new CustomEvent(CARRYOVER_OPEN_EVENT))
   }
 
   const runAction = (
