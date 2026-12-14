@@ -45,6 +45,7 @@ bound that power, and none of them can be skipped from the page:
 | `secret.delete` | grant required | high | yes |
 | `mcp.connect` | grant required | high | yes |
 | `mcp.call` | grant required | high | yes |
+| `verify.block` | grant required | high | — |
 
 Read-shaped methods are not grant-gated (the M70/M74 rule) but still
 audited: `fs.read`, `fs.writeConfirm`, `fs.undo`, `git.diff`, `git.context`, `commands.list`, `workspace.trust`, `capability.grant`, `capability.revoke`, `capability.lock`, `checkpoint.snapshot`, `checkpoint.restore`, `checkpoint.prune`, `secret.list`, `secret.test`.
