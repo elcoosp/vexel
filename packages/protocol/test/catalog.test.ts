@@ -144,6 +144,16 @@ describe('protocol/catalog — message catalogue v1', () => {
         'update.apply',
         'update.check',
         'update.status',
+        // M118 (milestones/M118.md): the Verify action — one code block
+        // typechecked/compiled/linted in an isolated temp workspace; the
+        // badge vocabulary rides the response (timeout and unavailable
+        // included), the real workspace is never touched.
+        'verify.block',
+        // M119 (milestones/M119.md): the package sanity check — the
+        // suggested dependencies against lockfiles and the opt-in
+        // registries, verdicts with evidence and safer alternatives;
+        // the response names the mode (offline = zero registry calls).
+        'packages.check',
       ].sort()
     )
   })
