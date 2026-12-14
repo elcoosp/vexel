@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
-#: src/features/answer-grounding.ts:127
+#: src/features/answer-grounding.ts:128
 msgid " (capped)"
 msgstr " (sınırlandı)"
 
@@ -465,6 +465,8 @@ msgstr "{0} dosya uygulandı"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
+#: src/features/verify-block.ts:181
+#: src/features/verify-block.ts:190
 msgid "Apply"
 msgstr "Uygula"
 
@@ -507,6 +509,10 @@ msgstr "Yalnızca uygula"
 msgid "Apply patch"
 msgstr "Yamayı uygula"
 
+#: src/features/verify-block.ts:180
+msgid "Apply this block with the save flow"
+msgstr "Bu bloğu kaydetme akışıyla uygula"
+
 #: src/features/skill-review.ts:285
 msgid "Apply update"
 msgstr "Güncellemeyi uygula"
@@ -542,7 +548,7 @@ msgstr "arşivlendi"
 msgid "Archived"
 msgstr "Arşivlendi"
 
-#: src/features/intake-drop.ts:773
+#: src/features/intake-drop.ts:774
 msgid "Arrow"
 msgstr "Ok"
 
@@ -583,7 +589,7 @@ msgstr "İkisini de ekle"
 msgid "Attach command output"
 msgstr "Komut çıktısını ekle"
 
-#: src/features/intake-drop.ts:778
+#: src/features/intake-drop.ts:779
 msgid "Attach crop"
 msgstr "Kırpılmışı ekle"
 
@@ -765,11 +771,11 @@ msgstr "Toplu işlem {0} noktasında başarısız oldu — {1} dosya geri alınd
 msgid "Batch undone"
 msgstr "Toplam işlem geri alındı"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:776
 msgid "Blur"
 msgstr "Bulanıklaştırma"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:775
 msgid "Box"
 msgstr "Kutü"
 
@@ -904,6 +910,11 @@ msgstr "aketlenmiş seçiciler (uygulanmış yama yok)"
 msgid "Cache answers on this device"
 msgstr "Cevapları bu cihazda önbelleğe al"
 
+#: src/features/verify-block.ts:150
+#: src/features/verify-block.ts:152
+msgid "cached"
+msgstr "önbellekten"
+
 #: src/options.ts:103
 msgid "Cached answers expire after (days)"
 msgstr "Önbelleğe alınan cevaplar (gün) sonra süresi dolar"
@@ -921,7 +932,7 @@ msgstr "Son değişiklik önbelleğe alındı ({0} tur) • Okunuyor"
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:781
+#: src/features/intake-drop.ts:782
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -930,6 +941,10 @@ msgstr "Son değişiklik önbelleğe alındı ({0} tur) • Okunuyor"
 #: src/options.ts:833
 msgid "Cancel"
 msgstr "İptal"
+
+#: src/features/verify-block.ts:107
+msgid "Cancelled"
+msgstr "İptal edildi"
 
 #: src/policy/policy-surface.ts:117
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
@@ -955,7 +970,7 @@ msgstr "Yakalama başarısız"
 msgid "Capture this thread"
 msgstr "Bu tartışmayı yakala"
 
-#: src/features/intake-drop.ts:740
+#: src/features/intake-drop.ts:741
 msgid "Captured screenshot"
 msgstr "Ekran görüntüsü yakalandı"
 
@@ -1144,7 +1159,7 @@ msgstr "Kırpma önizleme — eklemeden önce düzenle"
 msgid "Clip refused — no user gesture."
 msgstr "Kırpma reddedildi — kullanıcı hareketi yok."
 
-#: src/features/intake-drop.ts:691
+#: src/features/intake-drop.ts:692
 msgid "Clipboard image could not be normalized"
 msgstr "Pano görüntüsü normalleştirilemedi"
 
@@ -1714,6 +1729,10 @@ msgstr "Geçmişten silindi."
 msgid "Denied"
 msgstr "Reddedildi"
 
+#: src/features/package-sanity.ts:52
+msgid "Deprecated"
+msgstr "Kullanımdan kaldırılmış"
+
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "Azalan"
@@ -1739,6 +1758,7 @@ msgstr "DevTools raporu, besteciye eklendi."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools raporu kopyalandı — bu sekmede besteci bulunamadı."
 
+#: src/features/verify-block.ts:160
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "Tanılama"
@@ -1790,7 +1810,9 @@ msgid "Dictation transcript"
 msgstr "Dikte metni"
 
 #. placeholder {0}: annotation.suggestion
-#: src/features/answer-grounding.ts:147
+#. placeholder {0}: finding.alternatives[0] ?? ''
+#: src/features/answer-grounding.ts:149
+#: src/features/package-sanity.ts:116
 msgid "did you mean {0}?"
 msgstr "{0} mi demek istediniz?"
 
@@ -1829,6 +1851,10 @@ msgstr "Öneriyi kapat"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
+
+#: src/features/package-sanity.ts:44
+msgid "Does not exist"
+msgstr "Yok"
 
 #: src/features/command-run-surface.ts:122
 msgid "Done"
@@ -1870,15 +1896,15 @@ msgstr "Tarayıcınız tarafından indirilir ve yönetilir — boyut kurulumda b
 msgid "downloading"
 msgstr "indiriliyor"
 
-#: src/features/intake-drop.ts:872
+#: src/features/intake-drop.ts:873
 msgid "Drag a selection on the screenshot first"
 msgstr "Önce ekran görüntüsünde bir seçim sürükleyin"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:749
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Bölgeyi sürükleyerek seçin, ekleyin, ardından ekleyin"
 
-#: src/features/intake-drop.ts:645
+#: src/features/intake-drop.ts:646
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Bırakma eklenemedi — kısayol simgesini deneyin"
 
@@ -2112,6 +2138,7 @@ msgstr "başarısız"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
+#: src/features/verify-block.ts:103
 msgid "Failed"
 msgstr "Failed"
 
@@ -2284,14 +2311,14 @@ msgstr "Klasör"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:621
+#: src/features/intake-drop.ts:622
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "{folderName} klasöründen bağlam: {0} dosya, {1} atıldı · {2} belirteç"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:616
+#: src/features/intake-drop.ts:617
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Klasör bağlamı optimize edildi: {0} → {1} token, {2} hariç — her değişiklik ekte listelenir"
 
@@ -2394,7 +2421,7 @@ msgstr "Diff'i gizle"
 msgid "Hide source"
 msgstr "Kaynağı gizle"
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "high confidence"
 msgstr "yüksek güven"
 
@@ -2428,7 +2455,7 @@ msgid "identical"
 msgstr "aynı"
 
 #: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:925
+#: src/features/intake-drop.ts:926
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Görsel eklenemedi — düzenleyici dosyayı reddetti"
@@ -2437,7 +2464,7 @@ msgstr "Görsel eklenemedi — düzenleyici dosyayı reddetti"
 msgid "Image attach failed — the composer refused the files"
 msgstr "Görsel eklenemedi — düzenleyici dosyaları reddetti"
 
-#: src/features/intake-drop.ts:703
+#: src/features/intake-drop.ts:704
 msgid "Image attached from clipboard"
 msgstr "Panodan görsel eklendi"
 
@@ -2446,7 +2473,7 @@ msgstr "Panodan görsel eklendi"
 msgid "Image attached: {0}"
 msgstr "Görsel eklendi: {0}"
 
-#: src/features/answer-grounding.ts:130
+#: src/features/answer-grounding.ts:131
 msgid "import"
 msgstr "import"
 
@@ -2725,6 +2752,10 @@ msgstr "Kütüphane konu vektörleri"
 msgid "License"
 msgstr "Lisans"
 
+#: src/features/package-sanity.ts:54
+msgid "License blocked"
+msgstr "Lisans engellendi"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2821,6 +2852,10 @@ msgstr "Uzun görevler"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Uzun konu — model daha önceki detayları atlayabilir"
 
+#: src/features/package-sanity.ts:50
+msgid "Low usage"
+msgstr "Düşük kullanım"
+
 #: src/options.ts:878
 msgid "Manage AI models"
 msgstr "AI modellerini yönet"
@@ -2867,7 +2902,7 @@ msgstr "MCP araçları (kullanıcı çağrımlı)"
 msgid "MCP tools need the companion native host ("
 msgstr "MCP araçları yardımcı yerel ana makinesini gerektirir ("
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "medium confidence"
 msgstr "orta güven"
 
@@ -3345,8 +3380,16 @@ msgstr "kapalı"
 msgid "Off"
 msgstr "Kapalı"
 
+#: src/features/package-sanity.ts:107
+msgid "offline"
+msgstr "çevrimdışı"
+
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
+msgstr "Tamam"
+
+#: src/features/package-sanity.ts:58
+msgid "OK"
 msgstr "Tamam"
 
 #: src/features/log-tail-surface.ts:190
@@ -3505,6 +3548,15 @@ msgstr "Üzerine yaz"
 msgid "Pack"
 msgstr "Paketle"
 
+#: src/features/package-sanity.ts:104
+msgid "Package checks"
+msgstr "Paket kontrolleri"
+
+#. placeholder {0}: String(flagged.length)
+#: src/features/package-sanity.ts:107
+msgid "Package checks: {0}"
+msgstr "Paket kontrolleri: {0}"
+
 #: src/features/palette/effects.ts:287
 msgid "Packed"
 msgstr "Paketlendi"
@@ -3617,7 +3669,7 @@ msgstr "Yama metni"
 msgid "Patched {0}"
 msgstr "{0} yamalandı"
 
-#: src/features/answer-grounding.ts:131
+#: src/features/answer-grounding.ts:132
 msgid "path"
 msgstr "yol"
 
@@ -3745,6 +3797,10 @@ msgstr "Olası gizli bilgiler tespit edildi: {0}"
 #: src/features/paste-chip.ts:222
 msgid "Possible secrets: {0}"
 msgstr "Olası gizli bilgiler: {0}"
+
+#: src/features/package-sanity.ts:46
+msgid "Possible typosquat"
+msgstr "Olası typosquat"
 
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
@@ -4533,6 +4589,10 @@ msgstr "Kodu dosyaya kaydet"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Kaydetme, çalışma alanı ilkesi tarafından engellendi: {0}"
 
+#: src/features/verify-block.ts:189
+msgid "Save flow unavailable — enable code save to apply this block."
+msgstr "Kaydetme akışı kullanılamıyor — bu bloğu uygulamak için kod kaydetmeyi etkinleştir."
+
 #: src/features/skill-editor.ts:252
 #: src/features/skill-editor.ts:253
 msgid "Save skill"
@@ -4591,20 +4651,20 @@ msgid "Screenshot"
 msgstr "Ekran Görüntüsü"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:940
+#: src/features/intake-drop.ts:941
 msgid "Screenshot attached ({0} ms)"
 msgstr "Ekran görüntüsü eklendi ({0} ms)"
 
-#: src/features/intake-drop.ts:972
+#: src/features/intake-drop.ts:973
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "Ekran görüntüsü kırpma"
 
-#: src/features/intake-drop.ts:732
+#: src/features/intake-drop.ts:733
 msgid "Screenshot crop"
 msgstr "Bu cihazda ekran görüntüsü kırpma başarısız oldu"
 
-#: src/features/intake-drop.ts:881
-#: src/features/intake-drop.ts:946
+#: src/features/intake-drop.ts:882
+#: src/features/intake-drop.ts:947
 msgid "Screenshot crop failed on this device"
 msgstr "Ekran görüntüsü metin tanıma"
 
@@ -5198,7 +5258,7 @@ msgstr "Şüpheli yol"
 msgid "Switch folder"
 msgstr "Klasör değiştir"
 
-#: src/features/answer-grounding.ts:132
+#: src/features/answer-grounding.ts:133
 msgid "symbol"
 msgstr "sembol"
 
@@ -5510,6 +5570,10 @@ msgstr "İş parçacığı: eklendi"
 msgid "Thread: paused"
 msgstr "İş parçacığı: duraklatıldı"
 
+#: src/features/verify-block.ts:105
+msgid "Timed out"
+msgstr "Zaman aşımı"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "İpucu: whole thread'i thread araç çubuğundan Markdown olarak dışa aktarın"
@@ -5563,6 +5627,10 @@ msgstr "Çok fazla deneme — köprüde yeni bir kod oluştur"
 #: src/features/mcp-run-surface.ts:405
 msgid "tool error · "
 msgstr "araç hatası · "
+
+#: src/features/verify-block.ts:109
+msgid "Toolchain unavailable"
+msgstr "Araç zinciri kullanılamıyor"
 
 #: src/features/mcp-run-surface.ts:834
 msgid "Tools"
@@ -5716,6 +5784,10 @@ msgstr "Beceri kaldır"
 msgid "unique: {0} in A, {1} in B"
 msgstr "benzersiz: A'da {0}, B'de {1}"
 
+#: src/features/package-sanity.ts:56
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
 #: src/features/thread-library-panel.ts:646
 #: src/features/thread-library-panel.ts:779
 msgid "Unpin"
@@ -5797,17 +5869,31 @@ msgstr "Vektörler güncel"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vektörler güncel ({0} konuşma)."
 
+#: src/features/verify-block.ts:144
+msgid "Verification"
+msgstr "Doğrulama"
+
+#: src/features/verify-block.ts:101
+msgid "Verified"
+msgstr "Doğrulandı"
+
 #: src/features/palette/view-rows.ts:60
 msgid "Verified publisher"
 msgstr "Doğrulanmış yayıncı"
 
 #: src/features/ai-manager-panel.ts:316
+#: src/features/verify-block.ts:231
+#: src/features/verify-block.ts:252
 msgid "Verify"
 msgstr "Doğrula"
 
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "Zinciri doğrula"
+
+#: src/features/verify-block.ts:229
+msgid "Verify code block in a sandbox"
+msgstr "Kod bloğunu bir korumalı alanda doğrula"
 
 #: src/features/patch-pipeline-surface.ts:136
 msgid "verify command names, comma separated"
@@ -5816,6 +5902,14 @@ msgstr "doğrulama komut adları, virgülle ayrılmış"
 #: src/features/patch-pipeline-surface.ts:135
 msgid "Verify commands"
 msgstr "Doğrulama komutları"
+
+#: src/features/verify-block.ts:239
+msgid "Verifying…"
+msgstr "Doğrulanıyor…"
+
+#: src/features/package-sanity.ts:48
+msgid "Very new"
+msgstr "Çok yeni"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
