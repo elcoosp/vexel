@@ -519,6 +519,23 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) => lazyChunk(ctx, import('./memory-notes.ts'), (m) => m.initMemoryNotes(ctx)),
   },
   {
+    // M138: the personalization surface — the preference rule store with
+    // evidence counts, the extraction over text the user explicitly pastes
+    // into the panel (the M111 consent model — never a background scan),
+    // the threshold-gated suggestions with the preview-equals-payload
+    // adopt, and the application THROUGH the M111 memory store (every
+    // applied preference is a visible, removable memory note; a note
+    // removed in the M111 editor detaches its rule — never a silent
+    // resurrection). The ONE sealed store (`vexel:personalization:v1`)
+    // holds the rules at rest. The M6 kill switch is
+    // `features.personalization`, default on: nothing runs without the
+    // user's explicit paste or click, and everything stays local.
+    id: 'personalization',
+    killSwitchPath: 'features.personalization',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./personalization.ts'), (m) => m.initPersonalization(ctx)),
+  },
+  {
     // M117: the answer grounding surface — completed turns' code cards
     // ride the `grounding.check` wire method (the companion resolves over
     // the M71 index and the root manifests) and answer with an inline
