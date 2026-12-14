@@ -3,13 +3,16 @@
  * provider). Same discipline as the files source: every call increments
  * the epoch, the answer carries its epoch, and the runner drops stale
  * answers — "Cancel on keystroke" rides the epoch plus the machine's
- * 90 ms re-armed debounce.
+ * 90 ms re-armed debounce. M107: the `semantic:` provider rides the same
+ * epoch-tagged call — mode passes through to the `search.code` method.
  */
 import { rpc } from '@vexel/protocol'
 import type { PaletteSearchResult } from './state.ts'
 
 export interface SearchQuery {
-  mode: 'text' | 'symbol'
+  // M107: the `semantic:` provider rides the same epoch-tagged source —
+  // mode passes straight through to the `search.code` wire method.
+  mode: 'text' | 'symbol' | 'semantic'
   term: string
   dir: string
 }
