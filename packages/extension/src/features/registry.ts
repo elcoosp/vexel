@@ -507,4 +507,15 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) =>
       lazyChunk(ctx, import('./project-instructions.ts'), (m) => m.initProjectInstructions(ctx)),
   },
+  {
+    // M111: the memory notes surface — the editor panel, the on-device
+    // suggestion approval and the budgeted preamble attach ride the ONE
+    // sealed store (`vexel:memory-notes:v1`). The M6 kill switch is
+    // `features.memoryNotes`, default on: the store holds only what the
+    // user typed or approved, and nothing attaches that the panel does
+    // not render (the visibility acceptance).
+    id: 'memory-notes',
+    killSwitchPath: 'features.memoryNotes',
+    init: (ctx) => lazyChunk(ctx, import('./memory-notes.ts'), (m) => m.initMemoryNotes(ctx)),
+  },
 ]
