@@ -26,7 +26,12 @@ interface ReadKnowledgeEffect {
 
 /** Fetch the attach blocks and insert the payload (async, fire-and-forget). */
 export function runKnowledgeAttach(effect: ReadKnowledgeEffect, deps: KnowledgeAttachDeps): void {
-  void rpc('knowledge.attach', { ws: undefined, path: effect.relPath, chunkIds: undefined, maxChunks: undefined }).then((rpcRes) => {
+  void rpc('knowledge.attach', {
+    ws: undefined,
+    path: effect.relPath,
+    chunkIds: undefined,
+    maxChunks: undefined,
+  }).then((rpcRes) => {
     const blocks = rpcRes.ok ? rpcRes.value?.blocks : undefined
     const payload = Array.isArray(blocks) ? knowledgeAttachPayload(blocks) : null
     if (!rpcRes.ok || payload === null) {
