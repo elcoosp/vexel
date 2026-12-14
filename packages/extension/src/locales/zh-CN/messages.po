@@ -278,19 +278,19 @@ msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ 行 · n/p 改动 · c 代码差异 · e 复制 · Esc 关闭"
 
 #. placeholder {0}: String(pending)
-#: src/features/budget-panel.ts:327
+#: src/features/budget-panel.ts:323
 msgid "+{0} pending attachments"
 msgstr "+{0} 个待发送附件"
 
 #. placeholder {0}: String(warning.tokens)
-#: src/features/budget-panel.ts:367
+#: src/features/budget-panel.ts:363
 msgid "~ {0} tokens"
 msgstr "≈ {0} 个 token"
 
 #. placeholder {0}: String(model.totalTokens)
 #. placeholder {1}: String(model.assumedContextTokens)
 #. placeholder {2}: String(pct)
-#: src/features/budget-panel.ts:326
+#: src/features/budget-panel.ts:322
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "≈ {0} / {1} 个 token（{2}%）"
 
@@ -377,7 +377,7 @@ msgstr "活动日志"
 msgid "Add"
 msgstr "添加"
 
-#: src/features/code-save.ts:816
+#: src/features/code-save.ts:855
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "请先添加文件扩展名（例如 .{suggestedExt}）"
 
@@ -498,8 +498,8 @@ msgstr "已应用 {0} 个文件"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
-#: src/features/verify-block.ts:181
-#: src/features/verify-block.ts:190
+#: src/features/verify-block.ts:187
+#: src/features/verify-block.ts:196
 msgid "Apply"
 msgstr "应用"
 
@@ -524,9 +524,9 @@ msgstr "将此回答的所有文件作为一个原子批次应用"
 msgid "Apply import"
 msgstr "应用导入"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:788
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:827
+#: src/features/code-save.ts:837
 msgid "Apply merged"
 msgstr "应用合并"
 
@@ -538,11 +538,11 @@ msgstr "应用模式文本"
 msgid "Apply only"
 msgstr "仅应用"
 
-#: src/features/code-save.ts:484
+#: src/features/code-save.ts:523
 msgid "Apply patch"
 msgstr "应用补丁"
 
-#: src/features/verify-block.ts:180
+#: src/features/verify-block.ts:186
 msgid "Apply this block with the save flow"
 msgstr "通过保存流程应用此代码块"
 
@@ -734,6 +734,10 @@ msgstr "附件已重命名为 {next}"
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "附件"
+
+#: src/features/carryover-panel.ts:264
+msgid "Attachments to re-attach in the new thread (names only)"
+msgstr "需在新对话中重新附加的文件（仅名称）"
 
 #: src/features/mcp-run-surface.ts:497
 msgid "Attempt"
@@ -946,8 +950,8 @@ msgstr "置选择器（未应用补丁）"
 msgid "Cache answers on this device"
 msgstr "在本机缓存回答"
 
-#: src/features/verify-block.ts:150
-#: src/features/verify-block.ts:152
+#: src/features/verify-block.ts:155
+#: src/features/verify-block.ts:158
 msgid "cached"
 msgstr "来自缓存"
 
@@ -965,7 +969,8 @@ msgstr "已缓存的最近一次对话（{0} 轮）"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 
-#: src/features/code-save.ts:292
+#: src/features/carryover-panel.ts:383
+#: src/features/code-save.ts:295
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:782
@@ -978,7 +983,7 @@ msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 msgid "Cancel"
 msgstr "取消"
 
-#: src/features/verify-block.ts:107
+#: src/features/verify-block.ts:109
 msgid "Cancelled"
 msgstr "已取消"
 
@@ -1010,9 +1015,33 @@ msgstr "捕获当前会话"
 msgid "Captured screenshot"
 msgstr "已捕获的截图"
 
-#: src/features/budget-panel.ts:266
+#. placeholder {0}: String(i + 1)
+#. placeholder {1}: item.language ?? 'plain'
+#: src/features/carryover-panel.ts:248
+msgid "Carry code block {0} ({1})"
+msgstr "携带代码块 {0}（{1}）"
+
+#: src/features/carryover-panel.ts:205
+#: src/features/carryover-panel.ts:207
+msgid "Carry over to a new thread"
+msgstr "接续到新对话"
+
+#: src/features/carryover-panel.ts:325
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "已复制衔接内容 — 请粘贴到新会话中。"
+
+#. placeholder {0}: pending.carriedFrom.title
+#: src/features/carryover-panel.ts:487
+msgid "Carry-over inserted from {0}"
+msgstr "已插入来自「{0}」的接续摘要"
+
+#: src/features/carryover-panel.ts:357
+msgid "Carry-over over budget — the panel keeps the editable sections; trim and retry."
+msgstr "接续内容超出预算——面板保留可编辑部分，请精简后重试。"
+
+#: src/features/carryover-panel.ts:397
+msgid "Carry-over panel opened"
+msgstr "已打开接续面板"
 
 #. placeholder {0}: String(verdict.brokenAt)
 #. placeholder {1}: verdict.reason ?? ''
@@ -1212,7 +1241,7 @@ msgstr "剪贴板不可用 — 请从编辑器中复制。"
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "剪贴板不可用 — 请从预览中复制。"
 
-#: src/features/budget-panel.ts:268
+#: src/features/carryover-panel.ts:328
 #: src/features/citations-panel.ts:236
 #: src/features/compare-panel.ts:672
 #: src/features/reading-panel.ts:562
@@ -1255,7 +1284,7 @@ msgstr "关闭剪藏预览"
 msgid "Close compare panel"
 msgstr "关闭比较面板"
 
-#: src/features/budget-panel.ts:167
+#: src/features/budget-panel.ts:166
 msgid "Close context budget panel"
 msgstr "关闭上下文预算面板"
 
@@ -1522,12 +1551,12 @@ msgstr "控制台"
 msgid "Context"
 msgstr "上下文"
 
-#: src/features/budget-panel.ts:158
-#: src/features/budget-panel.ts:163
+#: src/features/budget-panel.ts:157
+#: src/features/budget-panel.ts:162
 msgid "Context budget"
 msgstr "上下文预算"
 
-#: src/features/budget-panel.ts:199
+#: src/features/budget-panel.ts:198
 msgid "Context budget opened"
 msgstr "已打开上下文预算面板"
 
@@ -1535,7 +1564,7 @@ msgstr "已打开上下文预算面板"
 msgid "Context token budget"
 msgstr "上下文 token 预算"
 
-#: src/features/budget-panel.ts:360
+#: src/features/budget-panel.ts:356
 msgid "Context window nearly full"
 msgstr "上下文窗口即将用满"
 
@@ -1684,6 +1713,10 @@ msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "复制失败 — 命令为：{COMPANION_UPDATE_COMMAND}"
 
+#: src/features/carryover-panel.ts:317
+msgid "Copy instead"
+msgstr "改为复制"
+
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
 msgid "Copy JSON"
@@ -1711,6 +1744,10 @@ msgstr "复制提示词"
 msgid "Copy report"
 msgstr "复制报告"
 
+#: src/features/carryover-panel.ts:318
+msgid "Copy the summary to the clipboard (manual carry-over)"
+msgstr "将摘要复制到剪贴板（手动接续）"
+
 #: src/features/copy-actions.ts:217
 msgid "Copy turn"
 msgstr "复制整轮"
@@ -1725,6 +1762,10 @@ msgstr "含路径复制"
 #: src/features/palette/effects.ts:220
 msgid "Could not load skill content"
 msgstr "无法加载技能内容"
+
+#: src/features/carryover-panel.ts:377
+msgid "Could not persist the hand-off — use Copy instead."
+msgstr "无法保存交接内容——请改用复制。"
 
 #: src/options.ts:1039
 msgid "Create from current settings"
@@ -1749,6 +1790,10 @@ msgstr "自定义工作流（JSON）"
 #: src/options.ts:115
 msgid "Debug logging"
 msgstr "调试日志"
+
+#: src/features/carryover-panel.ts:225
+msgid "Decisions (one per line)"
+msgstr "已定决策（每行一个）"
 
 #: src/features/read-aloud-panel.ts:481
 msgid "Default voice"
@@ -1806,7 +1851,7 @@ msgstr "DevTools 报告已附加到输入框。"
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools 报告已复制 — 此标签页未找到输入框。"
 
-#: src/features/verify-block.ts:160
+#: src/features/verify-block.ts:166
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "诊断"
@@ -1860,7 +1905,7 @@ msgstr "听写转录文本"
 #. placeholder {0}: annotation.suggestion
 #. placeholder {0}: finding.alternatives[0] ?? ''
 #: src/features/answer-grounding.ts:149
-#: src/features/package-sanity.ts:116
+#: src/features/package-sanity.ts:118
 msgid "did you mean {0}?"
 msgstr "你是想用 {0} 吗？"
 
@@ -1882,7 +1927,7 @@ msgstr "维度 {0} · 哈希词与字符特征"
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "已禁用——不受信任的指令需要显式启用。"
 
-#: src/features/budget-panel.ts:306
+#: src/features/budget-panel.ts:302
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "忽略"
@@ -2052,11 +2097,23 @@ msgstr "在此设备上捕获的错误 — 已消毒（路径已抹除、内容�
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "在此设备上捕获、分组并消毒的错误。报告在本地生成并由您亲自提交 — 不会自动发送任何内容。"
 
-#: src/features/budget-panel.ts:371
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String(plan.budgetTokens)
+#: src/features/carryover-panel.ts:298
+msgid "Estimated cost: {0} of {1} tokens — fits."
+msgstr "预计占用：{1} 个 token 中的 {0} 个——可容纳。"
+
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String( plan.budgetTokens )
+#: src/features/carryover-panel.ts:302
+msgid "Estimated cost: {0} of {1} tokens — over budget, trim the sections or the key code."
+msgstr "预计占用：{1} 个 token 中的 {0} 个——超出预算，请精简各部分或关键代码。"
+
+#: src/features/budget-panel.ts:367
 msgid "estimated, never measured"
 msgstr "仅为估算，并非实测"
 
-#: src/features/budget-panel.ts:193
+#: src/features/budget-panel.ts:192
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "估算基于设备端的 M42 token 计数器（p95 校准误差 ±20%）。任何数据都不会离开设备。"
 
@@ -2201,7 +2258,7 @@ msgstr "失败"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
-#: src/features/verify-block.ts:103
+#: src/features/verify-block.ts:105
 msgid "Failed"
 msgstr "Failed"
 
@@ -2209,8 +2266,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "失败的请求"
 
-#: src/features/code-save.ts:669
-#: src/features/code-save.ts:858
+#: src/features/code-save.ts:708
+#: src/features/code-save.ts:897
 msgid "Failed to write file"
 msgstr "写入文件失败"
 
@@ -2267,7 +2324,7 @@ msgstr "获取中…"
 msgid "file"
 msgstr "文件"
 
-#: src/features/code-save.ts:604
+#: src/features/code-save.ts:643
 msgid "File exists — review the diff, then overwrite:"
 msgstr "文件已存在 — 请核对差异后再覆盖："
 
@@ -2373,7 +2430,12 @@ msgstr "修复指令"
 msgid "Fix undone"
 msgstr "已撤销修复"
 
-#: src/features/code-save.ts:373
+#. placeholder {0}: finding.fix
+#: src/features/security-lint.ts:166
+msgid "Fix: {0}"
+msgstr "修复：{0}"
+
+#: src/features/code-save.ts:376
 msgid "Folder"
 msgstr "文件夹"
 
@@ -2399,7 +2461,7 @@ msgstr "未连接文件夹 — 请从弹窗或面板中选择"
 msgid "Folder permission lost"
 msgstr "文件夹权限已丢失"
 
-#: src/features/code-save.ts:278
+#: src/features/code-save.ts:281
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -2437,6 +2499,10 @@ msgstr "格式"
 msgid "Frequent:"
 msgstr "常用:"
 
+#: src/features/carryover-panel.ts:210
+msgid "From: {title}"
+msgstr "来自：{title}"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "通用"
@@ -2456,6 +2522,10 @@ msgstr "全局"
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "转到上级文件夹"
+
+#: src/features/carryover-panel.ts:224
+msgid "Goals (one per line)"
+msgstr "目标（每行一个）"
 
 #: src/features/mcp-run-surface.ts:617
 msgid "Grant denied — review the capability policy and try again"
@@ -2478,7 +2548,7 @@ msgstr "落地校验：{0}"
 msgid "Group by thread"
 msgstr "按会话分组"
 
-#: src/features/budget-panel.ts:363
+#: src/features/budget-panel.ts:359
 msgid "Half the assumed context window used"
 msgstr "已用假定上下文窗口的一半"
 
@@ -2761,9 +2831,13 @@ msgstr "保持"
 msgid "Keep changes"
 msgstr "保留更改"
 
-#: src/features/code-save.ts:638
+#: src/features/code-save.ts:677
 msgid "Keep current file"
 msgstr "保留当前文件"
+
+#: src/features/carryover-panel.ts:230
+msgid "Key code (choose what to carry)"
+msgstr "关键代码（选择要携带的部分）"
 
 #: src/features/cheat-sheet.ts:93
 #: src/features/cheat-sheet.ts:95
@@ -2932,7 +3006,7 @@ msgstr "日志末尾"
 msgid "Long tasks"
 msgstr "长任务"
 
-#: src/features/budget-panel.ts:362
+#: src/features/budget-panel.ts:358
 msgid "Long thread — the model may drop earlier details"
 msgstr "会话较长 — 模型可能丢失较早的细节"
 
@@ -3002,23 +3076,23 @@ msgstr "记忆笔记"
 msgid "Memory notes list"
 msgstr "记忆笔记列表"
 
-#: src/features/code-save.ts:716
+#: src/features/code-save.ts:755
 msgid "Merge"
 msgstr "合并"
 
-#: src/features/code-save.ts:800
+#: src/features/code-save.ts:839
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "合并失败——磁盘上的文件已变更，请重新打开并检查"
 
-#: src/features/code-save.ts:733
+#: src/features/code-save.ts:772
 msgid "Merge preview ready"
 msgstr "合并预览已就绪"
 
-#: src/features/code-save.ts:757
+#: src/features/code-save.ts:796
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "已合并到 {relPath}（{mergedBytes} B）"
 
-#: src/features/code-save.ts:727
+#: src/features/code-save.ts:766
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "合并版本（磁盘上的编辑 + 本代码块）："
 
@@ -3109,11 +3183,11 @@ msgstr "此文件不再提醒"
 msgid "New"
 msgstr "新建"
 
-#: src/features/code-save.ts:453
+#: src/features/code-save.ts:456
 msgid "new folder"
 msgstr "新建文件夹"
 
-#: src/features/code-save.ts:455
+#: src/features/code-save.ts:458
 msgid "New folder on save"
 msgstr "保存时新建文件夹"
 
@@ -3126,7 +3200,11 @@ msgstr "新配置档案名称"
 msgid "New tag for {0}"
 msgstr "为 {0} 添加新标签"
 
-#: src/features/budget-panel.ts:304
+#: src/features/carryover-panel.ts:371
+msgid "New thread opening — the summary lands once the composer is ready."
+msgstr "正在打开新对话——编辑器就绪后即会插入摘要。"
+
+#: src/features/budget-panel.ts:300
 msgid "New thread with carry-over"
 msgstr "带衔接内容的新会话"
 
@@ -3171,11 +3249,15 @@ msgstr "该会话中尚未找到引用来源。"
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "未发现清晰度问题——无需改写。"
 
+#: src/features/carryover-panel.ts:235
+msgid "No code blocks found in this thread."
+msgstr "此对话中没有代码块。"
+
 #: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
-#: src/features/budget-panel.ts:440
+#: src/features/budget-panel.ts:436
 msgid "No composer found — nothing is attached."
 msgstr "未找到输入框 — 没有附件。"
 
@@ -3200,7 +3282,7 @@ msgstr "未找到约束——请补充语言、版本或不可更改的内容。
 msgid "No conversation turns found"
 msgstr "未找到对话轮次"
 
-#: src/features/budget-panel.ts:349
+#: src/features/budget-panel.ts:345
 msgid "No conversation turns yet — the meter fills as the thread grows."
 msgstr "还没有会话轮次 — 计量器会随会话增长而填充。"
 
@@ -3445,7 +3527,7 @@ msgstr "暂无可朗读内容 — 请打开包含回答的会话。"
 msgid "Nothing to summarize — this answer has no prose."
 msgstr "没有可总结的内容 — 此回答没有正文。"
 
-#: src/features/budget-panel.ts:253
+#: src/features/budget-panel.ts:252
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "还没有可总结的内容 — 会话为空。"
 
@@ -3470,7 +3552,7 @@ msgstr "关闭"
 msgid "Off"
 msgstr "关闭"
 
-#: src/features/package-sanity.ts:107
+#: src/features/package-sanity.ts:108
 msgid "offline"
 msgstr "离线"
 
@@ -3550,11 +3632,19 @@ msgstr "打开 Google AI 模式"
 msgid "Open Local Folder"
 msgstr "打开本地文件夹"
 
+#: src/features/carryover-panel.ts:334
+msgid "Open new thread with this"
+msgstr "用它打开新对话"
+
+#: src/features/carryover-panel.ts:226
+msgid "Open questions (one per line)"
+msgstr "待解问题（每行一个）"
+
 #: src/features/thread-library-panel.ts:788
 msgid "Open source page"
 msgstr "打开来源页面"
 
-#: src/features/budget-panel.ts:297
+#: src/features/budget-panel.ts:293
 msgid "Open the attachment manager to remove large attachments."
 msgstr "请打开附件管理器以移除大附件。"
 
@@ -3626,10 +3716,10 @@ msgstr "覆盖已保存"
 msgid "Oversized"
 msgstr "内容过大"
 
-#: src/features/code-save.ts:373
-#: src/features/code-save.ts:633
-#: src/features/code-save.ts:656
-#: src/features/code-save.ts:668
+#: src/features/code-save.ts:376
+#: src/features/code-save.ts:672
+#: src/features/code-save.ts:695
+#: src/features/code-save.ts:707
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "覆盖"
@@ -3748,7 +3838,7 @@ msgstr "丁源 URL"
 msgid "Patch hunks"
 msgstr "补丁块"
 
-#: src/features/code-save.ts:492
+#: src/features/code-save.ts:531
 msgid "Patch hunks ready for review"
 msgstr "补丁块已就绪，可检查"
 
@@ -3792,7 +3882,7 @@ msgstr "已暂停"
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/features/budget-panel.ts:190
+#: src/features/budget-panel.ts:189
 msgid "Per-turn cost"
 msgstr "每轮成本"
 
@@ -4053,13 +4143,13 @@ msgstr "已隔离 — 在你审查之前，此技能不会注入到提示词中�
 
 #. placeholder {0}: String(warning.range.lo)
 #. placeholder {1}: String(warning.range.hi)
-#: src/features/budget-panel.ts:369
+#: src/features/budget-panel.ts:365
 msgid "range {0}–{1}"
 msgstr "范围 {0}–{1}"
 
 #. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
 #. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
-#: src/features/budget-panel.ts:341
+#: src/features/budget-panel.ts:337
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "范围 {0}–{1} 个 token（假定窗口）"
 
@@ -4188,7 +4278,7 @@ msgstr "已从拆分代码块重组（无可用原生语法检查）"
 msgid "Recent files cache"
 msgstr "最近文件缓存"
 
-#: src/features/code-save.ts:553
+#: src/features/code-save.ts:592
 msgid "Recent:"
 msgstr "最近："
 
@@ -4303,7 +4393,7 @@ msgstr "移除错误"
 msgid "Remove failed: {errMsg}"
 msgstr "移除失败：{errMsg}"
 
-#: src/features/budget-panel.ts:305
+#: src/features/budget-panel.ts:301
 msgid "Remove large attachments"
 msgstr "移除大附件"
 
@@ -4470,8 +4560,8 @@ msgstr "失败时回滚"
 msgid "reverted"
 msgstr "项已回滚"
 
-#: src/features/code-save.ts:767
-#: src/features/code-save.ts:888
+#: src/features/code-save.ts:806
+#: src/features/code-save.ts:927
 msgid "Reverted {relPath}"
 msgstr "已回退 {relPath}"
 
@@ -4483,7 +4573,7 @@ msgstr "查看"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "用 /review-pr 审查 diff"
 
-#: src/features/code-save.ts:485
+#: src/features/code-save.ts:524
 msgid "Review and apply this patch hunk by hunk"
 msgstr "逐块检查并应用此补丁"
 
@@ -4666,9 +4756,9 @@ msgstr "示例：{0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "沙盒输入框 — 在此尝试斜杠技能"
 
-#: src/features/code-save.ts:288
-#: src/features/code-save.ts:836
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:291
+#: src/features/code-save.ts:875
+#: src/features/code-save.ts:892
 msgid "Save"
 msgstr "保存"
 
@@ -4676,7 +4766,7 @@ msgstr "保存"
 msgid "Save anyway (override)"
 msgstr "仍然保存（强制）"
 
-#: src/features/code-save.ts:168
+#: src/features/code-save.ts:171
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "通过 Vexel Bridge 将代码块保存到本地文件"
 
@@ -4688,13 +4778,13 @@ msgstr "代码保存为文件"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:658
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:838
+#: src/features/code-save.ts:697
+#: src/features/code-save.ts:830
+#: src/features/code-save.ts:877
 msgid "Save denied by the workspace policy: {0}"
 msgstr "保存被工作区策略拒绝：{0}"
 
-#: src/features/verify-block.ts:189
+#: src/features/verify-block.ts:195
 msgid "Save flow unavailable — enable code save to apply this block."
 msgstr "保存流程不可用 — 请启用代码保存以应用此代码块。"
 
@@ -4716,7 +4806,7 @@ msgstr "把当前设置保存为命名配置档案，切换配置档案，并固
 msgid "Save this thread's code blocks"
 msgstr "保存本会话的代码块"
 
-#: src/features/code-save.ts:174
+#: src/features/code-save.ts:177
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "保存到文件"
@@ -4728,27 +4818,27 @@ msgstr "已保存"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:650
-#: src/features/code-save.ts:879
+#: src/features/code-save.ts:689
+#: src/features/code-save.ts:918
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "已保存 {relPath}（{remoteBytes} B）"
 
-#: src/features/code-save.ts:589
+#: src/features/code-save.ts:628
 msgid "Saved ✓"
 msgstr "已保存 ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:677
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:716
+#: src/features/code-save.ts:906
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "已保存到本地：{relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:643
-#: src/features/code-save.ts:737
-#: src/features/code-save.ts:822
-#: src/features/code-save.ts:824
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:776
+#: src/features/code-save.ts:861
+#: src/features/code-save.ts:863
 msgid "Saving..."
 msgstr "正在保存..."
 
@@ -4873,6 +4963,25 @@ msgstr "密钥：无"
 #: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "密钥：未知"
+
+#: src/features/security-lint.ts:135
+msgid "Security findings suppressed for this block."
+msgstr "已隐藏此代码块的安全发现。"
+
+#: src/features/security-lint.ts:134
+#: src/features/security-lint.ts:142
+msgid "Security lint"
+msgstr "安全检查"
+
+#. placeholder {0}: String(report.findings.length)
+#: src/features/security-lint.ts:145
+msgid "Security lint: {0} finding(s)"
+msgstr "安全检查：{0} 项发现"
+
+#. placeholder {0}: String(warn.count)
+#: src/features/code-save.ts:502
+msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
+msgstr "安全检查：该代码块中有 {0} 项发现——应用前请先检查（修复建议见页脚）。"
 
 #: src/features/branch-panel.ts:388
 msgid "Select a branch leaf to annotate first."
@@ -5251,6 +5360,10 @@ msgstr "暂存失败"
 msgid "Star on GitHub"
 msgstr "在 GitHub 点星"
 
+#: src/features/carryover-panel.ts:335
+msgid "Start a new thread with the carry-over summary inserted"
+msgstr "以插入的摘要开始新对话"
+
 #: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "启动自定义工作流"
@@ -5354,7 +5467,7 @@ msgstr "建议改写的差异"
 msgid "Suggestions (nothing is stored without approval)"
 msgstr "建议（未经批准不会保存任何内容）"
 
-#: src/features/budget-panel.ts:303
+#: src/features/budget-panel.ts:299
 msgid "Summarize"
 msgstr "总结"
 
@@ -5369,6 +5482,14 @@ msgstr "概述代码"
 #: src/features/reading-panel.ts:429
 msgid "Summarizing on-device…"
 msgstr "正在端侧总结…"
+
+#: src/features/security-lint.ts:184
+msgid "Suppress for this block"
+msgstr "对此代码块不再提示"
+
+#: src/features/security-lint.ts:182
+msgid "Suppress these findings for this block (persisted)"
+msgstr "对这些发现不再提示此代码块（设置会保存）"
 
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
@@ -5690,7 +5811,7 @@ msgstr "会话：已附加"
 msgid "Thread: paused"
 msgstr "会话：已暂停"
 
-#: src/features/verify-block.ts:105
+#: src/features/verify-block.ts:107
 msgid "Timed out"
 msgstr "已超时"
 
@@ -5748,7 +5869,7 @@ msgstr "尝试次数过多 — 请在桥接端生成新配对码"
 msgid "tool error · "
 msgstr "工具错误 · "
 
-#: src/features/verify-block.ts:109
+#: src/features/verify-block.ts:111
 msgid "Toolchain unavailable"
 msgstr "工具链不可用"
 
@@ -5803,7 +5924,7 @@ msgstr "第 {0} 轮"
 
 #. placeholder {0}: String(turn.ordinal + 1)
 #. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
-#: src/features/budget-panel.ts:396
+#: src/features/budget-panel.ts:392
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "第 {0} 轮：≈ {1} 个 token"
 
@@ -5867,8 +5988,8 @@ msgstr "取消归档"
 msgid "unavailable"
 msgstr "不可用"
 
-#: src/features/code-save.ts:762
-#: src/features/code-save.ts:884
+#: src/features/code-save.ts:801
+#: src/features/code-save.ts:923
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "撤销"
@@ -5877,8 +5998,8 @@ msgstr "撤销"
 msgid "Undo all"
 msgstr "全部撤销"
 
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:892
+#: src/features/code-save.ts:810
+#: src/features/code-save.ts:931
 msgid "Undo failed"
 msgstr "撤销失败"
 
@@ -5998,11 +6119,11 @@ msgstr "向量已是最新"
 msgid "Vectors up to date ({0} threads)."
 msgstr "向量已是最新（{0} 个会话）。"
 
-#: src/features/verify-block.ts:144
+#: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "验证"
 
-#: src/features/verify-block.ts:101
+#: src/features/verify-block.ts:103
 msgid "Verified"
 msgstr "已验证"
 
@@ -6011,8 +6132,8 @@ msgid "Verified publisher"
 msgstr "已验证发布者"
 
 #: src/features/ai-manager-panel.ts:316
-#: src/features/verify-block.ts:231
-#: src/features/verify-block.ts:252
+#: src/features/verify-block.ts:237
+#: src/features/verify-block.ts:258
 msgid "Verify"
 msgstr "验证"
 
@@ -6020,7 +6141,7 @@ msgstr "验证"
 msgid "Verify chain"
 msgstr "验证链"
 
-#: src/features/verify-block.ts:229
+#: src/features/verify-block.ts:235
 msgid "Verify code block in a sandbox"
 msgstr "在沙箱中验证代码块"
 
@@ -6032,7 +6153,7 @@ msgstr "验证命令名，逗号分隔"
 msgid "Verify commands"
 msgstr "验证命令"
 
-#: src/features/verify-block.ts:239
+#: src/features/verify-block.ts:245
 msgid "Verifying…"
 msgstr "正在验证…"
 
