@@ -35,12 +35,18 @@ function stripComments(text: string): string {
     .join('\n')
 }
 
-/** Extension-origin IndexedDB seams: plan-owned modules only (M20/M21). */
+/**
+ * Extension-origin IndexedDB seams: plan-owned modules only (M20/M21).
+ * M141 adds the plugin sandbox bootstrap: it SHADOWS the worker-global
+ * primitives (it is the one module whose job is to remove them — it
+ * never opens or transacts on a database).
+ */
 const IDB_SEAMS = new Set([
   path.join('vault', 'main.ts'),
   path.join('fs-host', 'main.ts'),
   path.join('fs-host', 'page-purge.ts'),
   path.join('options.ts'),
+  path.join('plugins', 'plugin-worker-entry.ts'),
 ])
 
 describe('M3 — no page-origin storage in extension code', () => {
