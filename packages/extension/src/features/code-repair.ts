@@ -51,6 +51,7 @@ import type { NotifyFn } from './notify'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { rpc } from '@vexel/protocol'
+import { detectNotebookRuntime } from '@vexel/core'
 import { getSettingsSnapshot } from '../settings/store'
 import { createLucideIcon } from './icons'
 import { getSharedObserverHub } from './observer-hub'
@@ -1742,6 +1743,24 @@ async function repairBrokenSequenceFromCodeCard(
       getFormatted: record.engine !== 'local' ? () => record.code : undefined,
       loadPrefs: () => loadToolbarPrefs(),
       savePrefs: (map) => saveToolbarPrefs(map),
+      // M133: "Turn code blocks into runnable cells" — the Run affordance
+      // renders for a language with a planned runtime when the notebook
+      // kill switch is on; the click dispatches `vexel-notebook-run` and
+      // the notebook panel (its own kill switch re-checked live) opens
+      // the cell card. Nothing executes without the panel's plan gate.
+      runCell:
+        getSettingsSnapshot().features.notebook && detectNotebookRuntime(lang) !== null
+          ? () => {
+              document.dispatchEvent(
+                new CustomEvent('vexel-notebook-run', {
+                  detail: {
+                    language: lang,
+                    code: repairedCodeByContainer.get(codeCard as HTMLElement)?.code ?? '',
+                  },
+                })
+              )
+            }
+          : undefined,
       // M127: "Save from toolbar" — the exact source bytes ride
       // `snippets.save` (the background re-checks features.snippets and
       // flags duplicates); the result lands in the M33 notification centre.
