@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
-#: src/features/answer-grounding.ts:127
+#: src/features/answer-grounding.ts:128
 msgid " (capped)"
 msgstr " (dibatasi)"
 
@@ -465,6 +465,8 @@ msgstr "Menerapkan {0} berkas"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
+#: src/features/verify-block.ts:181
+#: src/features/verify-block.ts:190
 msgid "Apply"
 msgstr "Terapkan"
 
@@ -507,6 +509,10 @@ msgstr "Hanya terapkan"
 msgid "Apply patch"
 msgstr "Terapkan patch"
 
+#: src/features/verify-block.ts:180
+msgid "Apply this block with the save flow"
+msgstr "Terapkan blok ini melalui alur simpan"
+
 #: src/features/skill-review.ts:285
 msgid "Apply update"
 msgstr "Terapkan pembaruan"
@@ -542,7 +548,7 @@ msgstr "diarsipkan"
 msgid "Archived"
 msgstr "Diarsipkan"
 
-#: src/features/intake-drop.ts:773
+#: src/features/intake-drop.ts:774
 msgid "Arrow"
 msgstr "Panah"
 
@@ -583,7 +589,7 @@ msgstr "Lampirkan keduanya"
 msgid "Attach command output"
 msgstr "Lampirkan keluaran perintah"
 
-#: src/features/intake-drop.ts:778
+#: src/features/intake-drop.ts:779
 msgid "Attach crop"
 msgstr "Lampirkan potongan"
 
@@ -765,11 +771,11 @@ msgstr "Batch gagal pada {0} — {1} berkas dirollback"
 msgid "Batch undone"
 msgstr "Batch dibatalkan"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:776
 msgid "Blur"
 msgstr "Buram"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:775
 msgid "Box"
 msgstr "Kotak"
 
@@ -904,6 +910,11 @@ msgstr "elektor bawaan (tidak ada patch diterapkan)"
 msgid "Cache answers on this device"
 msgstr "Cache jawaban di perangkat ini"
 
+#: src/features/verify-block.ts:150
+#: src/features/verify-block.ts:152
+msgid "cached"
+msgstr "dari cache"
+
 #: src/options.ts:103
 msgid "Cached answers expire after (days)"
 msgstr "Cache jawaban kedaluwarsa setelah (hari)"
@@ -921,7 +932,7 @@ msgstr "Cache tukaran terakhir ({0} giliran) • Membaca"
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:781
+#: src/features/intake-drop.ts:782
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -930,6 +941,10 @@ msgstr "Cache tukaran terakhir ({0} giliran) • Membaca"
 #: src/options.ts:833
 msgid "Cancel"
 msgstr "Batal"
+
+#: src/features/verify-block.ts:107
+msgid "Cancelled"
+msgstr "Dibatalkan"
 
 #: src/policy/policy-surface.ts:117
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
@@ -955,7 +970,7 @@ msgstr "Pengambilan gagal"
 msgid "Capture this thread"
 msgstr "Ambil thread ini"
 
-#: src/features/intake-drop.ts:740
+#: src/features/intake-drop.ts:741
 msgid "Captured screenshot"
 msgstr "Screenshot terambil"
 
@@ -1144,7 +1159,7 @@ msgstr "Pratinjau clip — edit sebelum melampirkan"
 msgid "Clip refused — no user gesture."
 msgstr "Clip ditolak — tidak ada gerakan pengguna."
 
-#: src/features/intake-drop.ts:691
+#: src/features/intake-drop.ts:692
 msgid "Clipboard image could not be normalized"
 msgstr "Gambar clipboard tidak dapat dinormalisasi"
 
@@ -1714,6 +1729,10 @@ msgstr "Deleted from history."
 msgid "Denied"
 msgstr "Ditolak"
 
+#: src/features/package-sanity.ts:52
+msgid "Deprecated"
+msgstr "Tidak digunakan lagi"
+
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "Descending"
@@ -1739,6 +1758,7 @@ msgstr "DevTools report attached to the composer."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools report copied — no composer found on this tab."
 
+#: src/features/verify-block.ts:160
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "Diagnostics"
@@ -1790,7 +1810,9 @@ msgid "Dictation transcript"
 msgstr "Dictation transcript"
 
 #. placeholder {0}: annotation.suggestion
-#: src/features/answer-grounding.ts:147
+#. placeholder {0}: finding.alternatives[0] ?? ''
+#: src/features/answer-grounding.ts:149
+#: src/features/package-sanity.ts:116
 msgid "did you mean {0}?"
 msgstr "maksud Anda {0}?"
 
@@ -1829,6 +1851,10 @@ msgstr "Abaikan saran"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
+
+#: src/features/package-sanity.ts:44
+msgid "Does not exist"
+msgstr "Tidak ada"
 
 #: src/features/command-run-surface.ts:122
 msgid "Done"
@@ -1870,15 +1896,15 @@ msgstr "Downloaded and managed by your browser — size reported at install time
 msgid "downloading"
 msgstr "downloading"
 
-#: src/features/intake-drop.ts:872
+#: src/features/intake-drop.ts:873
 msgid "Drag a selection on the screenshot first"
 msgstr "Drag a selection on the screenshot first"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:749
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Drag to select a region, annotate, then attach"
 
-#: src/features/intake-drop.ts:645
+#: src/features/intake-drop.ts:646
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Drop could not be attached — try the paperclip"
 
@@ -2112,6 +2138,7 @@ msgstr "gagal"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
+#: src/features/verify-block.ts:103
 msgid "Failed"
 msgstr "Failed"
 
@@ -2284,14 +2311,14 @@ msgstr "Folder"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:621
+#: src/features/intake-drop.ts:622
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Konteks folder dari {folderName}: {0} file, {1} dilewati · {2} token"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:616
+#: src/features/intake-drop.ts:617
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Konteks folder dioptimalkan: {0} → {1} token, {2} dikecualikan — setiap perubahan tercantum dalam lampiran"
 
@@ -2394,7 +2421,7 @@ msgstr "Sembunyikan diff"
 msgid "Hide source"
 msgstr "Sembunyikan sumber"
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "high confidence"
 msgstr "keyakinan tinggi"
 
@@ -2428,7 +2455,7 @@ msgid "identical"
 msgstr "identik"
 
 #: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:925
+#: src/features/intake-drop.ts:926
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Gagal melampirkan gambar — composer menolak file"
@@ -2437,7 +2464,7 @@ msgstr "Gagal melampirkan gambar — composer menolak file"
 msgid "Image attach failed — the composer refused the files"
 msgstr "Gagal melampirkan gambar — composer menolak file"
 
-#: src/features/intake-drop.ts:703
+#: src/features/intake-drop.ts:704
 msgid "Image attached from clipboard"
 msgstr "Gambar dilampirkan dari papan klip"
 
@@ -2446,7 +2473,7 @@ msgstr "Gambar dilampirkan dari papan klip"
 msgid "Image attached: {0}"
 msgstr "Gambar dilampirkan: {0}"
 
-#: src/features/answer-grounding.ts:130
+#: src/features/answer-grounding.ts:131
 msgid "import"
 msgstr "impor"
 
@@ -2725,6 +2752,10 @@ msgstr "Vektor thread pustaka"
 msgid "License"
 msgstr "Lisensi"
 
+#: src/features/package-sanity.ts:54
+msgid "License blocked"
+msgstr "Lisensi diblokir"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2821,6 +2852,10 @@ msgstr "Tugas panjang"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Thread panjang — model mungkin mengabaikan detail sebelumnya"
 
+#: src/features/package-sanity.ts:50
+msgid "Low usage"
+msgstr "Penggunaan rendah"
+
 #: src/options.ts:878
 msgid "Manage AI models"
 msgstr "Kelola model AI"
@@ -2867,7 +2902,7 @@ msgstr "Alat MCP (dipanggil pengguna)"
 msgid "MCP tools need the companion native host ("
 msgstr "Alat MCP memerlukan host natif pendamping ("
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "medium confidence"
 msgstr "keyakinan sedang"
 
@@ -3345,9 +3380,17 @@ msgstr "mati"
 msgid "Off"
 msgstr "Nonaktif"
 
+#: src/features/package-sanity.ts:107
+msgid "offline"
+msgstr "luring"
+
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
 msgstr "Ok"
+
+#: src/features/package-sanity.ts:58
+msgid "OK"
+msgstr "OK"
 
 #: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
@@ -3505,6 +3548,15 @@ msgstr "Timpa"
 msgid "Pack"
 msgstr "Kemas"
 
+#: src/features/package-sanity.ts:104
+msgid "Package checks"
+msgstr "Pemeriksaan paket"
+
+#. placeholder {0}: String(flagged.length)
+#: src/features/package-sanity.ts:107
+msgid "Package checks: {0}"
+msgstr "Pemeriksaan paket: {0}"
+
 #: src/features/palette/effects.ts:287
 msgid "Packed"
 msgstr "Terkemas"
@@ -3617,7 +3669,7 @@ msgstr "Teks patch"
 msgid "Patched {0}"
 msgstr "Diperbaiki {0}"
 
-#: src/features/answer-grounding.ts:131
+#: src/features/answer-grounding.ts:132
 msgid "path"
 msgstr "jalur"
 
@@ -3745,6 +3797,10 @@ msgstr "Kemungkinan rahasia terdeteksi: {0}"
 #: src/features/paste-chip.ts:222
 msgid "Possible secrets: {0}"
 msgstr "Kemungkinan rahasia: {0}"
+
+#: src/features/package-sanity.ts:46
+msgid "Possible typosquat"
+msgstr "Kemungkinan typosquat"
 
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
@@ -4533,6 +4589,10 @@ msgstr "Simpan kode ke file"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Penyimpanan ditolak oleh kebijakan ruang kerja: {0}"
 
+#: src/features/verify-block.ts:189
+msgid "Save flow unavailable — enable code save to apply this block."
+msgstr "Alur simpan tidak tersedia — aktifkan simpan kode untuk menerapkan blok ini."
+
 #: src/features/skill-editor.ts:252
 #: src/features/skill-editor.ts:253
 msgid "Save skill"
@@ -4591,20 +4651,20 @@ msgid "Screenshot"
 msgstr "Screenshot"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:940
+#: src/features/intake-drop.ts:941
 msgid "Screenshot attached ({0} ms)"
 msgstr "Screenshot terlampir ({0} ms)"
 
-#: src/features/intake-drop.ts:972
+#: src/features/intake-drop.ts:973
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "Penangkapan screenshot ditolak — coba lagi setelah berinteraksi dengan halaman"
 
-#: src/features/intake-drop.ts:732
+#: src/features/intake-drop.ts:733
 msgid "Screenshot crop"
 msgstr "Potong screenshot"
 
-#: src/features/intake-drop.ts:881
-#: src/features/intake-drop.ts:946
+#: src/features/intake-drop.ts:882
+#: src/features/intake-drop.ts:947
 msgid "Screenshot crop failed on this device"
 msgstr "Pemotongan screenshot gagal di perangkat ini"
 
@@ -5198,7 +5258,7 @@ msgstr "Jalur mencurigakan"
 msgid "Switch folder"
 msgstr "Ganti folder"
 
-#: src/features/answer-grounding.ts:132
+#: src/features/answer-grounding.ts:133
 msgid "symbol"
 msgstr "simbol"
 
@@ -5510,6 +5570,10 @@ msgstr "Utas: terlampir"
 msgid "Thread: paused"
 msgstr "Utas: dijeda"
 
+#: src/features/verify-block.ts:105
+msgid "Timed out"
+msgstr "Waktu habis"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "Tip: ekspor seluruh thread sebagai Markdown dari toolbar thread"
@@ -5563,6 +5627,10 @@ msgstr "Terlalu banyak percobaan — buat kode baru di jembatan"
 #: src/features/mcp-run-surface.ts:405
 msgid "tool error · "
 msgstr "galat alat · "
+
+#: src/features/verify-block.ts:109
+msgid "Toolchain unavailable"
+msgstr "Toolchain tidak tersedia"
 
 #: src/features/mcp-run-surface.ts:834
 msgid "Tools"
@@ -5716,6 +5784,10 @@ msgstr "Hapus kemampuan"
 msgid "unique: {0} in A, {1} in B"
 msgstr "unik: {0} di A, {1} di B"
 
+#: src/features/package-sanity.ts:56
+msgid "Unknown"
+msgstr "Tidak diketahui"
+
 #: src/features/thread-library-panel.ts:646
 #: src/features/thread-library-panel.ts:779
 msgid "Unpin"
@@ -5797,17 +5869,31 @@ msgstr "Vektor sudah terbaru"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vektor sudah terbaru ({0} percakapan)."
 
+#: src/features/verify-block.ts:144
+msgid "Verification"
+msgstr "Verifikasi"
+
+#: src/features/verify-block.ts:101
+msgid "Verified"
+msgstr "Terverifikasi"
+
 #: src/features/palette/view-rows.ts:60
 msgid "Verified publisher"
 msgstr "Penerbit terverifikasi"
 
 #: src/features/ai-manager-panel.ts:316
+#: src/features/verify-block.ts:231
+#: src/features/verify-block.ts:252
 msgid "Verify"
 msgstr "Verifikasi"
 
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "Verifikasi rantai"
+
+#: src/features/verify-block.ts:229
+msgid "Verify code block in a sandbox"
+msgstr "Verifikasi blok kode dalam sandbox"
 
 #: src/features/patch-pipeline-surface.ts:136
 msgid "verify command names, comma separated"
@@ -5816,6 +5902,14 @@ msgstr "nama perintah verifikasi, dipisahkan koma"
 #: src/features/patch-pipeline-surface.ts:135
 msgid "Verify commands"
 msgstr "Perintah verifikasi"
+
+#: src/features/verify-block.ts:239
+msgid "Verifying…"
+msgstr "Memverifikasi…"
+
+#: src/features/package-sanity.ts:48
+msgid "Very new"
+msgstr "Sangat baru"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
