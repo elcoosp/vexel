@@ -8,6 +8,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
+#: src/features/answer-grounding.ts:127
+msgid " (capped)"
+msgstr "（上限）"
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " （復元されたターン）"
@@ -25,12 +29,12 @@ msgid "(optional)"
 msgstr "(任意)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:341
+#: src/features/palette/view.ts:337
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 件}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:326
+#: src/features/palette/view.ts:322
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, other {# 参照 — {skillTitle}}}"
 
@@ -149,7 +153,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{1} 件中 {0} 件のターンを選択中"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:313
+#: src/features/palette/view.ts:309
 msgid "{0} possible secrets"
 msgstr "機密情報の可能性 {0} 件"
 
@@ -190,54 +194,54 @@ msgstr "{0} 個のバージョン"
 msgid "{count} errors"
 msgstr "{count} 件のエラー"
 
-#: src/features/intake-drop.ts:506
+#: src/features/intake-drop.ts:507
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} と {extra} 件はトークン予算に収まりません"
 
-#: src/features/intake-drop.ts:508
+#: src/features/intake-drop.ts:509
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} と {extra} 件: アーカイブは既定では添付されません"
 
-#: src/features/intake-drop.ts:510
+#: src/features/intake-drop.ts:511
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} と {extra} 件: 実行ファイルは既定では添付されません"
 
-#: src/features/intake-drop.ts:512
+#: src/features/intake-drop.ts:513
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} と {extra} 件: 1 ファイルあたりの上限を超えています"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:514
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} と {extra} 件: 不明なファイル形式"
 
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} インストール"
 
-#: src/features/palette/view.ts:338
+#: src/features/palette/view.ts:334
 msgid "{localCount} local"
 msgstr "ローカル {localCount} 件"
 
-#: src/features/palette/view.ts:337
+#: src/features/palette/view.ts:333
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "ローカル {localCount} 件 • skills.sh {remoteCount} 件"
 
-#: src/features/intake-drop.ts:264
+#: src/features/intake-drop.ts:265
 msgid "{name}: archives are not attached by default"
 msgstr "{name}: アーカイブは既定では添付されません"
 
-#: src/features/intake-drop.ts:266
+#: src/features/intake-drop.ts:267
 msgid "{name}: executables are not attached by default"
 msgstr "{name}: 実行ファイルは既定では添付されません"
 
-#: src/features/intake-drop.ts:270
+#: src/features/intake-drop.ts:271
 msgid "{name}: over the per-file size limit"
 msgstr "{name}: 1 ファイルあたりの上限を超えています"
 
-#: src/features/intake-drop.ts:272
+#: src/features/intake-drop.ts:273
 msgid "{name}: skipped"
 msgstr "{name}: スキップしました"
 
-#: src/features/intake-drop.ts:268
+#: src/features/intake-drop.ts:269
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}: 不明なファイル形式 — テキスト・コード・画像を添付してください"
 
@@ -291,7 +295,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "≈ {0} / {1} トークン ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:311
 msgid "~{0} tok · {scan}"
 msgstr "約{0} トークン · {scan}"
 
@@ -549,6 +553,14 @@ msgstr "{0} 件のファイルを適用中…"
 msgid "Applying..."
 msgstr "適用中..."
 
+#: src/features/memory-notes.ts:472
+msgid "Approve"
+msgstr "承認"
+
+#: src/features/memory-notes.ts:470
+msgid "Approve suggestion"
+msgstr "提案を承認"
+
 #: src/features/thread-library-panel.ts:651
 #: src/features/thread-library-panel.ts:784
 msgid "Archive"
@@ -563,7 +575,7 @@ msgstr "アーカイブ済み"
 msgid "Archived"
 msgstr "アーカイブ済み"
 
-#: src/features/intake-drop.ts:743
+#: src/features/intake-drop.ts:773
 msgid "Arrow"
 msgstr "矢印"
 
@@ -604,7 +616,7 @@ msgstr "両方を添付"
 msgid "Attach command output"
 msgstr "コマンド出力を添付"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:778
 msgid "Attach crop"
 msgstr "切り抜きを添付"
 
@@ -627,6 +639,10 @@ msgstr "画像を添付"
 #: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "指示をコンポーザーに添付"
+
+#: src/features/memory-notes.ts:404
+msgid "Attach preamble"
+msgstr "前置きを添付"
 
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
@@ -771,7 +787,7 @@ msgstr "skills.sh で利用可能"
 msgid "Back"
 msgstr "戻る"
 
-#: src/features/palette/view.ts:143
+#: src/features/palette/view.ts:139
 msgid "Back to skills"
 msgstr "スキルに戻る"
 
@@ -785,11 +801,11 @@ msgstr "バッチが {0} で失敗 — {1} 件のファイルをロールバッ�
 msgid "Batch undone"
 msgstr "バッチを元に戻しました"
 
-#: src/features/intake-drop.ts:745
+#: src/features/intake-drop.ts:775
 msgid "Blur"
 msgstr "ぼかし"
 
-#: src/features/intake-drop.ts:744
+#: src/features/intake-drop.ts:774
 msgid "Box"
 msgstr "枠"
 
@@ -941,7 +957,7 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読�
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:751
+#: src/features/intake-drop.ts:781
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -975,7 +991,7 @@ msgstr "キャプチャに失敗しました"
 msgid "Capture this thread"
 msgstr "このスレッドをキャプチャ"
 
-#: src/features/intake-drop.ts:710
+#: src/features/intake-drop.ts:740
 msgid "Captured screenshot"
 msgstr "キャプチャしたスクリーンショット"
 
@@ -1106,7 +1122,7 @@ msgstr "すべて消去"
 msgid "Clear log"
 msgstr "ログを消去"
 
-#: src/features/palette/view.ts:162
+#: src/features/palette/view.ts:158
 msgid "Clear search"
 msgstr "検索をクリア"
 
@@ -1164,7 +1180,7 @@ msgstr "クリップのプレビュー — 添付前に編集"
 msgid "Clip refused — no user gesture."
 msgstr "クリップを拒否しました — ユーザー操作がありません。"
 
-#: src/features/intake-drop.ts:661
+#: src/features/intake-drop.ts:691
 msgid "Clipboard image could not be normalized"
 msgstr "クリップボードの画像を正規化できませんでした"
 
@@ -1231,6 +1247,10 @@ msgstr "コンテキスト予算パネルを閉じる"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "埋め込みモデルマネージャーを閉じる"
+
+#: src/features/memory-notes.ts:361
+msgid "Close memory notes"
+msgstr "メモを閉じる"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1817,6 +1837,11 @@ msgstr "音声入力を停止しました。"
 msgid "Dictation transcript"
 msgstr "書き起こし"
 
+#. placeholder {0}: annotation.suggestion
+#: src/features/answer-grounding.ts:147
+msgid "did you mean {0}?"
+msgstr "{0} のことですか？"
+
 #: src/features/prompt-history-panel.ts:455
 msgid "Diff"
 msgstr "差分"
@@ -1839,6 +1864,10 @@ msgstr "無効 — 信頼できない指示には明示的な有効化が必要�
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "閉じる"
+
+#: src/features/memory-notes.ts:478
+msgid "Dismiss suggestion"
+msgstr "提案を却下"
 
 #: src/features/skill-suggest.ts:159
 msgid "Dismiss the suggestion"
@@ -1892,24 +1921,24 @@ msgstr "お使いのブラウザがダウンロードして管理します — �
 msgid "downloading"
 msgstr "ダウンロード中"
 
-#: src/features/intake-drop.ts:842
+#: src/features/intake-drop.ts:872
 msgid "Drag a selection on the screenshot first"
 msgstr "まずスクリーンショットで範囲をドラッグしてください"
 
-#: src/features/intake-drop.ts:718
+#: src/features/intake-drop.ts:748
 msgid "Drag to select a region, annotate, then attach"
 msgstr "ドラッグで範囲を選び、注釈を付けてから添付します"
 
-#: src/features/intake-drop.ts:615
+#: src/features/intake-drop.ts:645
 msgid "Drop could not be attached — try the paperclip"
 msgstr "ドロップを添付できませんでした — クリップの利用をお試しください"
 
-#: src/features/intake-drop.ts:350
+#: src/features/intake-drop.ts:351
 msgid "Drop files, folders or images to attach"
 msgstr "ファイル・フォルダ・画像をドロップして添付"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:492
+#: src/features/intake-drop.ts:493
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "ドロップ計画: {acceptedCount} 件を添付、{0} 件をスキップ · {tokens} / {budget} トークン"
 
@@ -2033,9 +2062,17 @@ msgstr "調整できる Vexel のすべての動作と、ワンクリックで�
 msgid "Everything"
 msgstr "すべて"
 
+#: src/features/memory-notes.ts:466
+msgid "evidence"
+msgstr "根拠"
+
 #: src/features/snippet-panel.ts:378
 msgid "expansion is all-or-nothing."
 msgstr "展開は全か無かです。"
+
+#: src/features/memory-notes.ts:447
+msgid "expires"
+msgstr "期限切れ"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
@@ -2247,7 +2284,7 @@ msgstr "サイトで絞り込む"
 msgid "Filter failures"
 msgstr "失敗を絞り込み"
 
-#: src/features/palette/view.ts:223
+#: src/features/palette/view.ts:219
 msgid "Filter references..."
 msgstr "参照を絞り込み…"
 
@@ -2256,11 +2293,11 @@ msgstr "参照を絞り込み…"
 msgid "Filter rows"
 msgstr "行を絞り込み"
 
-#: src/features/palette/view.ts:226
+#: src/features/palette/view.ts:222
 msgid "Filter skills..."
 msgstr "スキルを絞り込み..."
 
-#: src/features/palette/view.ts:225
+#: src/features/palette/view.ts:221
 msgid "Filter this folder or search files..."
 msgstr "フォルダ内を絞り込み、またはファイルを検索..."
 
@@ -2316,9 +2353,16 @@ msgstr "フォルダ"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:591
+#: src/features/intake-drop.ts:621
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "{folderName} のフォルダコンテキスト: {0} ファイル、{1} 件スキップ · {2} トークン"
+
+#. placeholder {0}: optimized.beforeTokens
+#. placeholder {1}: optimized.afterTokens
+#. placeholder {2}: optimized.excludedCount
+#: src/features/intake-drop.ts:616
+msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
+msgstr "フォルダーコンテキストを最適化：{0} → {1} トークン、{2} 件を除外 — すべての変更は添付ファイルに一覧されています"
 
 #: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
@@ -2378,6 +2422,10 @@ msgstr "正常系・境界値・異常系を網羅した高品質な単体・統
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "生成された要約 — {engineLabel}。回答本文と照合してください。"
 
+#: src/features/memory-notes.ts:443
+msgid "global"
+msgstr "グローバル"
+
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "親フォルダへ移動"
@@ -2389,6 +2437,15 @@ msgstr "許可が拒否されました — ケイパビリティポリシーを�
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
 msgstr "許可されたサイト"
+
+#: src/features/answer-grounding.ts:124
+msgid "Grounding checks"
+msgstr "グラウンディング検証"
+
+#. placeholder {0}: String(result.annotations.length)
+#: src/features/answer-grounding.ts:127
+msgid "Grounding checks: {0}"
+msgstr "グラウンディング検証: {0}"
 
 #: src/audit/audit-surface.ts:119
 msgid "Group by thread"
@@ -2405,6 +2462,10 @@ msgstr "差分を隠す"
 #: src/features/structured-panel.ts:552
 msgid "Hide source"
 msgstr "ソースを隠す"
+
+#: src/features/answer-grounding.ts:137
+msgid "high confidence"
+msgstr "高確度"
 
 #: src/features/voice-dictation-panel.ts:350
 msgid "Hold to dictate"
@@ -2435,24 +2496,28 @@ msgstr "このデバイスにこのモデルをダウンロードすることに
 msgid "identical"
 msgstr "同一"
 
-#: src/features/intake-drop.ts:452
-#: src/features/intake-drop.ts:895
+#: src/features/intake-drop.ts:453
+#: src/features/intake-drop.ts:925
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "画像の添付に失敗しました — 入力欄がファイルを拒否しました"
 
-#: src/features/intake-drop.ts:431
+#: src/features/intake-drop.ts:432
 msgid "Image attach failed — the composer refused the files"
 msgstr "画像の添付に失敗しました — 入力欄がファイルを拒否しました"
 
-#: src/features/intake-drop.ts:673
+#: src/features/intake-drop.ts:703
 msgid "Image attached from clipboard"
 msgstr "クリップボードから画像を添付しました"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:449
+#: src/features/intake-drop.ts:450
 msgid "Image attached: {0}"
 msgstr "画像を添付しました: {0}"
+
+#: src/features/answer-grounding.ts:130
+msgid "import"
+msgstr "import"
 
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
@@ -2596,7 +2661,7 @@ msgstr "指示ドキュメント"
 msgid "Interactive tutorials"
 msgstr "インタラクティブチュートリアル"
 
-#: src/features/palette/view.ts:116
+#: src/features/palette/view.ts:113
 msgid "Interactive welcome tour & local folder setup"
 msgstr "インタラクティブガイドとローカルフォルダ設定"
 
@@ -2604,7 +2669,7 @@ msgstr "インタラクティブガイドとローカルフォルダ設定"
 msgid "Invalid JSON — nothing applied"
 msgstr "無効な JSON — 何も適用されません"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "MCPツールを呼び出す（M98 ユーザー起動ランナー）"
 
@@ -2868,12 +2933,12 @@ msgstr "一致"
 msgid "Math tools"
 msgstr "数式ツール"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:155
+#: src/features/palette.ts:143
 msgid "MCP result inserted"
 msgstr "MCP結果を挿入しました"
 
@@ -2888,6 +2953,19 @@ msgstr "MCPツール（ユーザー起動）"
 #: src/features/mcp-run-surface.ts:245
 msgid "MCP tools need the companion native host ("
 msgstr "MCPツールにはコンパニオンのネイティブホストが必要です ("
+
+#: src/features/answer-grounding.ts:137
+msgid "medium confidence"
+msgstr "中確度"
+
+#: src/features/memory-notes.ts:352
+#: src/features/memory-notes.ts:357
+msgid "Memory notes"
+msgstr "メモ"
+
+#: src/features/memory-notes.ts:382
+msgid "Memory notes list"
+msgstr "メモ一覧"
 
 #: src/features/code-save.ts:716
 msgid "Merge"
@@ -2972,11 +3050,11 @@ msgstr "名前"
 msgid "Name the profile first"
 msgstr "先にプロファイル名を入力してください"
 
-#: src/features/palette/view.ts:192
+#: src/features/palette/view.ts:188
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "移動: 矢印キー | 挿入: Enter | 上位フォルダ: 左矢印"
 
-#: src/features/palette/view.ts:191
+#: src/features/palette/view.ts:187
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "移動: 矢印 | 選択: Space | 添付: Enter | パック: Shift+Enter"
 
@@ -3160,6 +3238,10 @@ msgstr "マイクが見つかりません。"
 msgid "No models yet."
 msgstr "モデルはまだありません。"
 
+#: src/features/memory-notes.ts:498
+msgid "No notes yet — add one or approve a suggestion."
+msgstr "まだメモがありません — 追加するか提案を承認してください。"
+
 #: src/features/notify.ts:293
 #: src/popup.ts:90
 #: src/popup.ts:96
@@ -3191,11 +3273,11 @@ msgstr "記憶された機能の許可はありません。"
 msgid "No safe skills directory for this name."
 msgstr "この名前に安全なスキルディレクトリがありません。"
 
-#: src/features/palette/search-effects.ts:45
+#: src/features/palette/search-effects.ts:46
 msgid "No search matches to attach"
 msgstr "添付できる検索結果はありません"
 
-#: src/features/palette/view.ts:314
+#: src/features/palette/view.ts:310
 msgid "No secrets detected"
 msgstr "機密情報は検出されませんでした"
 
@@ -3218,6 +3300,10 @@ msgstr "このコンテキストで利用できる音声エンジンはありま
 #: src/features/ocr-preview-card.ts:321
 msgid "no structure is invented."
 msgstr "構造は一切でっち上げません。"
+
+#: src/features/memory-notes.ts:505
+msgid "No suggestions pending."
+msgstr "保留中の提案はありません。"
 
 #: src/audit/audit-surface.ts:192
 msgid "No thread"
@@ -3260,6 +3346,10 @@ msgstr "未検証"
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "添付はまだありません。"
+
+#: src/features/memory-notes.ts:510
+msgid "Nothing attaches — the store is empty or nothing matches this workspace."
+msgstr "何も添付されません — ストアが空か、このワークスペースに一致するものがありません。"
 
 #: src/features/branch-panel.ts:366
 msgid "Nothing captured yet — captured threads and their forks appear here."
@@ -3549,6 +3639,10 @@ msgstr "ペアリング鍵の有効期限が切れています"
 msgid "Paste a patch first"
 msgstr "まずパッチを貼り付けてください"
 
+#: src/features/memory-notes.ts:388
+msgid "Paste a thread to extract preference suggestions…"
+msgstr "スレッドを貼り付けて設定の提案を抽出…"
+
 #: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "vexel.workflow/v1 の JSON を貼り付け"
@@ -3618,6 +3712,10 @@ msgstr "パッチテキスト"
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "{0} にパッチを適用しました"
+
+#: src/features/answer-grounding.ts:131
+msgid "path"
+msgstr "パス"
 
 #: src/features/structured-panel.ts:264
 msgid "Path copied"
@@ -3747,6 +3845,15 @@ msgstr "秘密情報の可能性: {0}"
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
 #~ msgstr "解説済みの例で根本原因の特定とテスト作成を練習し、最後にショートカットを確認します。"
+
+#: src/features/memory-notes.ts:394
+#: src/features/memory-notes.ts:398
+msgid "Preamble preview"
+msgstr "前置きプレビュー"
+
+#: src/features/memory-notes.ts:512
+msgid "Preamble tokens:"
+msgstr "前置きトークン数:"
 
 #: src/options.ts:97
 msgid "Preferred voice"
@@ -4144,9 +4251,17 @@ msgstr "削除に失敗しました: {errMsg}"
 msgid "Remove large attachments"
 msgstr "大きな添付を取り除く"
 
+#: src/features/memory-notes.ts:451
+msgid "Remove note"
+msgstr "メモを削除"
+
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
 msgstr "記録を削除"
+
+#: src/features/memory-notes.ts:377
+msgid "Remove selected"
+msgstr "選択を削除"
 
 #. placeholder {0}: override.pattern
 #: src/options.ts:437
@@ -4423,11 +4538,11 @@ msgid "rows match"
 msgstr "行が一致"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4582,25 +4697,25 @@ msgstr "保存中..."
 msgid "scope {0}"
 msgstr "スコープ {0}"
 
-#: src/features/intake-drop.ts:363
+#: src/features/intake-drop.ts:364
 msgid "Screenshot"
 msgstr "スクリーンショット"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:910
+#: src/features/intake-drop.ts:940
 msgid "Screenshot attached ({0} ms)"
 msgstr "スクリーンショットを添付しました ({0} ms)"
 
-#: src/features/intake-drop.ts:942
+#: src/features/intake-drop.ts:972
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "スクリーンショットの取得が拒否されました — ページを操作してから再試行してください"
 
-#: src/features/intake-drop.ts:702
+#: src/features/intake-drop.ts:732
 msgid "Screenshot crop"
 msgstr "スクリーンショットの切り抜き"
 
-#: src/features/intake-drop.ts:851
-#: src/features/intake-drop.ts:916
+#: src/features/intake-drop.ts:881
+#: src/features/intake-drop.ts:946
 msgid "Screenshot crop failed on this device"
 msgstr "この端末ではスクリーンショットの切り抜きに失敗しました"
 
@@ -4616,7 +4731,7 @@ msgstr "最後のプロンプトへスクロール"
 msgid "Scroll to your last prompt"
 msgstr "直近のプロンプトへスクロール"
 
-#: src/features/palette/view.ts:155
+#: src/features/palette/view.ts:151
 msgid "Search a skill or file..."
 msgstr "スキルまたはファイルを検索..."
 
@@ -4627,6 +4742,10 @@ msgstr "JSON を検索"
 #: src/features/structured-panel.ts:195
 msgid "Search JSON keys and values"
 msgstr "JSON のキーと値を検索"
+
+#: src/features/memory-notes.ts:368
+msgid "Search memory notes"
+msgstr "メモを検索"
 
 #: src/features/prompt-history-panel.ts:307
 msgid "Search prompts"
@@ -4660,6 +4779,10 @@ msgstr "スレッドを検索"
 #: src/features/thread-library-panel.ts:375
 msgid "Search threads…"
 msgstr "スレッドを検索…"
+
+#: src/features/memory-notes.ts:369
+msgid "Search…"
+msgstr "検索…"
 
 #: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
@@ -4703,9 +4826,17 @@ msgstr "先にセッションモードを選択してください。"
 msgid "Select all"
 msgstr "すべて選択"
 
+#: src/features/memory-notes.ts:374
+msgid "Select all notes"
+msgstr "すべて選択"
+
 #: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "何も選択しない"
+
+#: src/features/memory-notes.ts:433
+msgid "Select note"
+msgstr "メモを選択"
 
 #: src/features/test-summary-surface.ts:179
 msgid "selected"
@@ -4925,7 +5056,7 @@ msgid "Skill write failed"
 msgstr "スキルの書き込みに失敗しました"
 
 #: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:146
+#: src/features/palette/view.ts:142
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "スキル"
@@ -5130,6 +5261,10 @@ msgstr "{1} MB 中 {0} MB のストレージを使用"
 msgid "Stored sealed on this device only."
 msgstr "この端末にのみ暗号化して保存します。"
 
+#: src/features/memory-notes.ts:391
+msgid "Suggest from text"
+msgstr "テキストから提案"
+
 #. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
 #: src/features/skill-suggest.ts:168
 msgid "Suggested because {0}"
@@ -5147,9 +5282,17 @@ msgstr "ローカルFAQからの修正の候補"
 msgid "Suggested from the session context"
 msgstr "セッションの文脈から提案"
 
+#: src/features/memory-notes.ts:385
+msgid "Suggested notes"
+msgstr "提案されたメモ"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "提案されたリライトの差分"
+
+#: src/features/memory-notes.ts:384
+msgid "Suggestions (nothing is stored without approval)"
+msgstr "提案（承認なしでは何も保存されません）"
 
 #: src/features/budget-panel.ts:303
 msgid "Summarize"
@@ -5174,6 +5317,10 @@ msgstr "疑わしいパス"
 #: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "フォルダを切り替え"
+
+#: src/features/answer-grounding.ts:132
+msgid "symbol"
+msgstr "シンボル"
 
 #: src/features/palette/view-rows.ts:229
 msgid "Symbols"
@@ -5470,6 +5617,10 @@ msgstr "スレッドのアウトライン"
 #: src/features/thread-library-panel.ts:820
 msgid "Thread saved to the library"
 msgstr "スレッドをライブラリに保存しました"
+
+#: src/features/memory-notes.ts:387
+msgid "Thread text to analyze"
+msgstr "分析するスレッドのテキスト"
 
 #: src/features/project-instructions.ts:189
 msgid "Thread: attached"
@@ -5895,6 +6046,10 @@ msgstr "対応している各サイトで有効になる機能 — 登録済み�
 msgid "While the palette is open"
 msgstr "パレットを開いている間"
 
+#: src/features/memory-notes.ts:406
+msgid "Wipe all notes"
+msgstr "すべてのメモを消去"
+
 #: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "ワークフロー完了。"
@@ -5910,6 +6065,10 @@ msgstr "ワークフローのプロンプトを挿入しました — 確認し�
 #: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "ワークフロー"
+
+#: src/features/memory-notes.ts:443
+msgid "workspace"
+msgstr "ワークスペース"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
