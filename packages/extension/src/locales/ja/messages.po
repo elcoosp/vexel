@@ -194,23 +194,23 @@ msgstr "{0} 個のバージョン"
 msgid "{count} errors"
 msgstr "{count} 件のエラー"
 
-#: src/features/intake-drop.ts:507
+#: src/features/intake-drop.ts:533
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} と {extra} 件はトークン予算に収まりません"
 
-#: src/features/intake-drop.ts:509
+#: src/features/intake-drop.ts:535
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} と {extra} 件: アーカイブは既定では添付されません"
 
-#: src/features/intake-drop.ts:511
+#: src/features/intake-drop.ts:537
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} と {extra} 件: 実行ファイルは既定では添付されません"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:539
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} と {extra} 件: 1 ファイルあたりの上限を超えています"
 
-#: src/features/intake-drop.ts:514
+#: src/features/intake-drop.ts:540
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} と {extra} 件: 不明なファイル形式"
 
@@ -225,23 +225,23 @@ msgstr "ローカル {localCount} 件"
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "ローカル {localCount} 件 • skills.sh {remoteCount} 件"
 
-#: src/features/intake-drop.ts:265
+#: src/features/intake-drop.ts:266
 msgid "{name}: archives are not attached by default"
 msgstr "{name}: アーカイブは既定では添付されません"
 
-#: src/features/intake-drop.ts:267
+#: src/features/intake-drop.ts:268
 msgid "{name}: executables are not attached by default"
 msgstr "{name}: 実行ファイルは既定では添付されません"
 
-#: src/features/intake-drop.ts:271
+#: src/features/intake-drop.ts:272
 msgid "{name}: over the per-file size limit"
 msgstr "{name}: 1 ファイルあたりの上限を超えています"
 
-#: src/features/intake-drop.ts:273
+#: src/features/intake-drop.ts:274
 msgid "{name}: skipped"
 msgstr "{name}: スキップしました"
 
-#: src/features/intake-drop.ts:269
+#: src/features/intake-drop.ts:270
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}: 不明なファイル形式 — テキスト・コード・画像を添付してください"
 
@@ -323,7 +323,7 @@ msgid "✓ Done"
 msgstr "✓ 完了"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:86
+#: src/features/palette/effects.ts:81
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" removed!"
 
@@ -393,6 +393,14 @@ msgstr "このスレッドにタグを追加"
 msgid "Add tag…"
 msgstr "タグを追加…"
 
+#: src/features/personalization.ts:580
+msgid "Adopt"
+msgstr "採用"
+
+#: src/features/personalization.ts:578
+msgid "Adopt preference"
+msgstr "設定を採用"
+
 #: src/options.ts:56
 msgid "Advanced"
 msgstr "詳細"
@@ -430,6 +438,14 @@ msgstr "すべての種類"
 #: src/audit/audit-surface.ts:105
 msgid "All outcomes"
 msgstr "すべての結果"
+
+#: src/features/personalization.ts:501
+msgid "All preference rules"
+msgstr "すべての設定ルール"
+
+#: src/features/personalization.ts:500
+msgid "All rules (evidence and status)"
+msgstr "すべてのルール（根拠と状態）"
 
 #: src/features/thread-library-panel.ts:419
 msgid "All sites"
@@ -485,14 +501,30 @@ msgstr "回答を取得しました — 次のステップへ進みますか？"
 msgid "Answer to read"
 msgstr "読む回答"
 
+#: src/features/personalization.ts:571
+msgid "Application preview"
+msgstr "適用プレビュー"
+
 #: src/features/patch-pipeline-surface.ts:237
 msgid "applied"
 msgstr "適用"
+
+#: src/features/personalization.ts:496
+msgid "Applied (each preference is one memory note)"
+msgstr "適用済み（各設定は 1 つのメモリノート）"
 
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
 msgstr "{0} 件のファイルを適用しました"
+
+#: src/features/personalization.ts:497
+msgid "Applied preferences"
+msgstr "適用済みの設定"
+
+#: src/features/personalization.ts:562
+msgid "applied via memory note"
+msgstr "メモリノート経由で適用"
 
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
@@ -581,7 +613,7 @@ msgstr "アーカイブ済み"
 msgid "Archived"
 msgstr "アーカイブ済み"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:800
 msgid "Arrow"
 msgstr "矢印"
 
@@ -622,7 +654,7 @@ msgstr "両方を添付"
 msgid "Attach command output"
 msgstr "コマンド出力を添付"
 
-#: src/features/intake-drop.ts:779
+#: src/features/intake-drop.ts:805
 msgid "Attach crop"
 msgstr "切り抜きを添付"
 
@@ -811,11 +843,11 @@ msgstr "バッチが {0} で失敗 — {1} 件のファイルをロールバッ�
 msgid "Batch undone"
 msgstr "バッチを元に戻しました"
 
-#: src/features/intake-drop.ts:776
+#: src/features/intake-drop.ts:802
 msgid "Blur"
 msgstr "ぼかし"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:801
 msgid "Box"
 msgstr "枠"
 
@@ -973,7 +1005,7 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読�
 #: src/features/code-save.ts:296
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:350
-#: src/features/intake-drop.ts:782
+#: src/features/intake-drop.ts:808
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -1011,7 +1043,7 @@ msgstr "キャプチャに失敗しました"
 msgid "Capture this thread"
 msgstr "このスレッドをキャプチャ"
 
-#: src/features/intake-drop.ts:741
+#: src/features/intake-drop.ts:767
 msgid "Captured screenshot"
 msgstr "キャプチャしたスクリーンショット"
 
@@ -1224,7 +1256,7 @@ msgstr "クリップのプレビュー — 添付前に編集"
 msgid "Clip refused — no user gesture."
 msgstr "クリップを拒否しました — ユーザー操作がありません。"
 
-#: src/features/intake-drop.ts:692
+#: src/features/intake-drop.ts:718
 msgid "Clipboard image could not be normalized"
 msgstr "クリップボードの画像を正規化できませんでした"
 
@@ -1260,7 +1292,7 @@ msgid "Clipboard write blocked"
 msgstr "クリップボードへの書き込みがブロックされました"
 
 #: src/features/cheat-sheet.ts:130
-#: src/features/notebook-panel.ts:346
+#: src/features/notebook-panel.ts:352
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 #: src/features/usage-insights.ts:374
@@ -1298,6 +1330,10 @@ msgstr "埋め込みモデルマネージャーを閉じる"
 #: src/features/memory-notes.ts:361
 msgid "Close memory notes"
 msgstr "メモを閉じる"
+
+#: src/features/personalization.ts:479
+msgid "Close personalization"
+msgstr "パーソナライズを閉じる"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1523,7 +1559,7 @@ msgstr "プロジェクトフォルダを接続"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:391
+#: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
 msgstr "接続されたフォルダー: {0}"
 
@@ -1763,14 +1799,14 @@ msgstr "パス付きでコピー"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "使用統計を JSON としてクリップボードにコピー"
 
-#: src/features/palette/knowledge-attach.ts:33
+#: src/features/palette/knowledge-attach.ts:38
 msgid "Could not load knowledge content"
 msgstr "ナレッジの内容を読み込めませんでした"
 
+#: src/features/palette/effects.ts:175
 #: src/features/palette/effects.ts:180
-#: src/features/palette/effects.ts:185
-#: src/features/palette/effects.ts:200
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:195
+#: src/features/palette/effects.ts:219
 msgid "Could not load skill content"
 msgstr "スキルの内容を読み込めませんでした"
 
@@ -1801,6 +1837,13 @@ msgstr "現在のタブ"
 #: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "カスタムワークフロー (JSON)"
+
+#. placeholder {0}: String(tabular.summary.rowCount)
+#. placeholder {1}: String(tabular.summaryTokens)
+#. placeholder {2}: String(tabular.rawTokens)
+#: src/features/intake-drop.ts:478
+msgid "Data summarized: {0} rows, {1} tokens instead of {2}"
+msgstr "データを要約しました: {0} 行、{2} の代わりに {1} トークン"
 
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
@@ -1947,9 +1990,14 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "無効 — 信頼できない指示には明示的な有効化が必要です。"
 
 #: src/features/budget-panel.ts:302
+#: src/features/personalization.ts:586
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "閉じる"
+
+#: src/features/personalization.ts:584
+msgid "Dismiss preference"
+msgstr "設定を却下"
 
 #: src/features/memory-notes.ts:478
 msgid "Dismiss suggestion"
@@ -1972,7 +2020,7 @@ msgstr "存在しません"
 msgid "Done"
 msgstr "Done"
 
-#: src/features/notebook-panel.ts:349
+#: src/features/notebook-panel.ts:355
 msgid "Done."
 msgstr "完了。"
 
@@ -2015,24 +2063,24 @@ msgstr "お使いのブラウザがダウンロードして管理します — �
 msgid "downloading"
 msgstr "ダウンロード中"
 
-#: src/features/intake-drop.ts:873
+#: src/features/intake-drop.ts:899
 msgid "Drag a selection on the screenshot first"
 msgstr "まずスクリーンショットで範囲をドラッグしてください"
 
-#: src/features/intake-drop.ts:749
+#: src/features/intake-drop.ts:775
 msgid "Drag to select a region, annotate, then attach"
 msgstr "ドラッグで範囲を選び、注釈を付けてから添付します"
 
-#: src/features/intake-drop.ts:646
+#: src/features/intake-drop.ts:672
 msgid "Drop could not be attached — try the paperclip"
 msgstr "ドロップを添付できませんでした — クリップの利用をお試しください"
 
-#: src/features/intake-drop.ts:351
+#: src/features/intake-drop.ts:352
 msgid "Drop files, folders or images to attach"
 msgstr "ファイル・フォルダ・画像をドロップして添付"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:493
+#: src/features/intake-drop.ts:519
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "ドロップ計画: {acceptedCount} 件を添付、{0} 件をスキップ · {tokens} / {budget} トークン"
 
@@ -2169,6 +2217,7 @@ msgid "Everything"
 msgstr "すべて"
 
 #: src/features/memory-notes.ts:466
+#: src/features/personalization.ts:552
 msgid "evidence"
 msgstr "根拠"
 
@@ -2182,6 +2231,7 @@ msgstr "期限切れ"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:354
+#: src/features/personalization.ts:512
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "エクスポート"
@@ -2277,6 +2327,10 @@ msgstr "機密情報の可能性があるまま書き出しました: {0}"
 msgid "Extract"
 msgstr "抽出"
 
+#: src/features/personalization.ts:489
+msgid "Extract preferences"
+msgstr "設定を抽出"
+
 #: src/features/ai-manager-panel.ts:136
 #: src/features/command-run-surface.ts:116
 #: src/features/command-run-surface.ts:134
@@ -2298,7 +2352,7 @@ msgstr "失敗したリクエスト"
 msgid "Failed to write file"
 msgstr "ファイルの書き込みに失敗しました"
 
-#: src/features/notebook-panel.ts:352
+#: src/features/notebook-panel.ts:358
 msgid "Failed."
 msgstr "失敗しました。"
 
@@ -2342,7 +2396,7 @@ msgstr "機能が劣化しています"
 #~ msgid "Fetching {instName} (pinned commit)..."
 #~ msgstr "{instName}（ピン留めされたコミット）を取得中…"
 
-#: src/features/palette/effects.ts:94
+#: src/features/palette/effects.ts:89
 msgid "Fetching {name} ({repo})..."
 msgstr "{name}（{repo}）を取得中…"
 
@@ -2473,14 +2527,14 @@ msgstr "フォルダ"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:622
+#: src/features/intake-drop.ts:648
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "{folderName} のフォルダコンテキスト: {0} ファイル、{1} 件スキップ · {2} トークン"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:617
+#: src/features/intake-drop.ts:643
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "フォルダーコンテキストを最適化：{0} → {1} トークン、{2} 件を除外 — すべての変更は添付ファイルに一覧されています"
 
@@ -2525,6 +2579,10 @@ msgstr "新しいプロンプトとしてフォークしました。"
 #: src/features/export-panel.ts:232
 msgid "Format"
 msgstr "フォーマット"
+
+#: src/features/personalization.ts:540
+msgid "formatting"
+msgstr "書式"
 
 #: src/features/mcp-run-surface.ts:285
 msgid "Frequent:"
@@ -2624,22 +2682,22 @@ msgstr "このデバイスにこのモデルをダウンロードすることに
 msgid "identical"
 msgstr "同一"
 
-#: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:926
+#: src/features/intake-drop.ts:462
+#: src/features/intake-drop.ts:952
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "画像の添付に失敗しました — 入力欄がファイルを拒否しました"
 
-#: src/features/intake-drop.ts:432
+#: src/features/intake-drop.ts:441
 msgid "Image attach failed — the composer refused the files"
 msgstr "画像の添付に失敗しました — 入力欄がファイルを拒否しました"
 
-#: src/features/intake-drop.ts:704
+#: src/features/intake-drop.ts:730
 msgid "Image attached from clipboard"
 msgstr "クリップボードから画像を添付しました"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:450
+#: src/features/intake-drop.ts:459
 msgid "Image attached: {0}"
 msgstr "画像を添付しました: {0}"
 
@@ -2647,6 +2705,7 @@ msgstr "画像を添付しました: {0}"
 msgid "import"
 msgstr "import"
 
+#: src/features/personalization.ts:508
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
 msgstr "インポート"
@@ -2655,9 +2714,14 @@ msgstr "インポート"
 msgid "Import failed"
 msgstr "インポートに失敗しました"
 
+#: src/features/personalization.ts:504
 #: src/features/snippet-panel.ts:229
 msgid "Import JSON"
 msgstr "JSON を取り込む"
+
+#: src/features/personalization.ts:632
+msgid "Import JSON (exported payload filled in)"
+msgstr "JSON を読み込み（書き出したペイロードを反映）"
 
 #: src/features/thread-library-panel.ts:844
 msgid "Import refused"
@@ -2761,12 +2825,12 @@ msgstr "インサイト"
 msgid "Install"
 msgstr "インストール"
 
-#: src/features/palette/effects.ts:103
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:98
+#: src/features/palette/effects.ts:99
 msgid "install error"
 msgstr "インストールエラー"
 
-#: src/features/palette/effects.ts:105
+#: src/features/palette/effects.ts:100
 msgid "Install failed: {errMsg}"
 msgstr "インストール失敗: {errMsg}"
 
@@ -2884,9 +2948,13 @@ msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "キーボード: j/k 移動 · a 承認 · r 却下"
 
 #. placeholder {0}: effect.relPath
-#: src/features/palette/knowledge-attach.ts:37
+#: src/features/palette/knowledge-attach.ts:42
 msgid "Knowledge from \"{0}\" attached"
 msgstr "「{0}」からナレッジを添付しました"
+
+#: src/features/personalization.ts:541
+msgid "language"
+msgstr "言語"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3360,7 +3428,7 @@ msgstr "一致するテスト失敗はありません"
 msgid "No fix available for this finding."
 msgstr "この指摘に利用できる修正はありません。"
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:318
 msgid "No git repository found here"
 msgstr "Git リポジトリが見つかりません"
 
@@ -3444,6 +3512,10 @@ msgstr "読み取れるテキストがありません。"
 msgid "No remembered capability decisions."
 msgstr "記憶された機能の許可はありません。"
 
+#: src/features/personalization.ts:627
+msgid "No rules yet — paste text above to extract observations."
+msgstr "ルールはまだありません — 上にテキストを貼り付けて観察を抽出してください。"
+
 #: src/features/skill-editor.ts:371
 msgid "No safe skills directory for this name."
 msgstr "この名前に安全なスキルディレクトリがありません。"
@@ -3476,6 +3548,10 @@ msgstr "このコンテキストで利用できる音声エンジンはありま
 msgid "no structure is invented."
 msgstr "構造は一切でっち上げません。"
 
+#: src/features/personalization.ts:612
+msgid "No suggestions — evidence below the threshold."
+msgstr "提案なし — 根拠がしきい値に達していません。"
+
 #: src/features/memory-notes.ts:505
 msgid "No suggestions pending."
 msgstr "保留中の提案はありません。"
@@ -3500,6 +3576,10 @@ msgstr "ターンが選択されていません"
 msgid "None"
 msgstr "なし"
 
+#: src/features/personalization.ts:562
+msgid "not applied"
+msgstr "未適用"
+
 #: src/features/ai-manager-panel.ts:134
 msgid "not downloaded"
 msgstr "未ダウンロード"
@@ -3518,10 +3598,14 @@ msgstr "後で"
 msgid "Not verified yet"
 msgstr "未検証"
 
-#: src/features/notebook-panel.ts:270
-#: src/features/notebook-panel.ts:272
+#: src/features/notebook-panel.ts:276
+#: src/features/notebook-panel.ts:278
 msgid "Notebook cell"
 msgstr "ノートブックセル"
+
+#: src/features/personalization.ts:620
+msgid "Nothing applied yet."
+msgstr "まだ何も適用されていません。"
 
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
@@ -3762,7 +3846,7 @@ msgstr "アウトラインは {0} 項目で打ち切りました。"
 msgid "Output attached to composer"
 msgstr "出力をコンポーザーへ添付しました"
 
-#: src/features/notebook-panel.ts:399
+#: src/features/notebook-panel.ts:413
 msgid "Output truncated to the cap."
 msgstr "出力は上限で切り詰められました。"
 
@@ -3804,19 +3888,19 @@ msgstr "パッケージチェック"
 msgid "Package checks: {0}"
 msgstr "パッケージチェック: {0}"
 
-#: src/features/palette/effects.ts:291
+#: src/features/palette/effects.ts:286
 msgid "Packed"
 msgstr "パック完了"
 
-#: src/features/palette/effects.ts:327
+#: src/features/palette/effects.ts:322
 msgid "Packed Git diff (~"
 msgstr "Git差分をパック (~"
 
-#: src/features/palette/effects.ts:277
+#: src/features/palette/effects.ts:272
 msgid "Packing {dirName}/..."
 msgstr "{dirName}/ をパック中..."
 
-#: src/features/palette/effects.ts:315
+#: src/features/palette/effects.ts:310
 msgid "Packing Git diff..."
 msgstr "Git diff をパック中..."
 
@@ -3856,6 +3940,10 @@ msgstr "スレッドを貼り付けて設定の提案を抽出…"
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "vexel.workflow/v1 の JSON を貼り付け"
 
+#: src/features/personalization.ts:505
+msgid "Paste an exported preferences JSON…"
+msgstr "書き出した設定 JSON を貼り付け…"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "ペーストをクリップボードにコピーしました — コンポーザが受け付けませんでした"
@@ -3879,6 +3967,10 @@ msgstr "ペーストの取り込み"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "テキストをコンポーザーに復元しました"
+
+#: src/features/personalization.ts:486
+msgid "Paste text you wrote to extract preference observations…"
+msgstr "自分が書いたテキストを貼り付けて設定の観察を抽出…"
 
 #: src/features/patch-pipeline-surface.ts:106
 msgid "Paste the diff to apply"
@@ -3980,6 +4072,11 @@ msgstr "個人データが検出されました。送信前にマスクするか
 #: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "個人データを編集しました"
+
+#: src/features/personalization.ts:470
+#: src/features/personalization.ts:475
+msgid "Personalization"
+msgstr "パーソナライズ"
 
 #: src/fs-host/main.ts:322
 #: src/fs-host/main.ts:329
@@ -4197,7 +4294,7 @@ msgstr "削除"
 msgid "Pruning applies to a branch leaf."
 msgstr "削除はリーフ ブランチにのみ適用されます。"
 
-#: src/features/notebook-panel.ts:154
+#: src/features/notebook-panel.ts:163
 msgid "Pyodide is not bundled — Python cells need the optional runtime."
 msgstr "Pyodide は同梱されていません — Python セルにはオプションのランタイムが必要です。"
 
@@ -4403,8 +4500,8 @@ msgstr "この指摘をマスク"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:67
-#: src/features/palette/effects.ts:228
+#: src/features/palette/effects.ts:63
+#: src/features/palette/effects.ts:223
 msgid "Reference \"{0}\" added"
 msgstr "参照「{0}」を追加しました"
 
@@ -4416,8 +4513,8 @@ msgstr "参照「{0}」を追加しました"
 msgid "Refresh"
 msgstr "更新"
 
-#: src/features/notebook-panel.ts:351
-#: src/features/notebook-panel.ts:360
+#: src/features/notebook-panel.ts:357
+#: src/features/notebook-panel.ts:366
 msgid "Refused."
 msgstr "拒否されました。"
 
@@ -4450,6 +4547,7 @@ msgstr "ページのショートカットはオプションページで変更し
 
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
+#: src/features/personalization.ts:596
 #: src/options.ts:436
 msgid "Remove"
 msgstr "削除"
@@ -4464,12 +4562,12 @@ msgstr "{0} を削除"
 msgid "Remove {0} from attached context"
 msgstr "{0} を添付済みコンテキストから削除"
 
-#: src/features/palette/effects.ts:81
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:76
+#: src/features/palette/effects.ts:77
 msgid "remove error"
 msgstr "削除エラー"
 
-#: src/features/palette/effects.ts:83
+#: src/features/palette/effects.ts:78
 msgid "Remove failed: {errMsg}"
 msgstr "削除に失敗しました: {errMsg}"
 
@@ -4480,6 +4578,10 @@ msgstr "大きな添付を取り除く"
 #: src/features/memory-notes.ts:451
 msgid "Remove note"
 msgstr "メモを削除"
+
+#: src/features/personalization.ts:594
+msgid "Remove preference"
+msgstr "設定を削除"
 
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
@@ -4588,7 +4690,11 @@ msgstr "すべてリセット"
 msgid "Reset all counters"
 msgstr "すべてのカウンターをリセット"
 
-#: src/features/notebook-panel.ts:343
+#: src/features/personalization.ts:514
+msgid "Reset preferences"
+msgstr "設定をリセット"
+
+#: src/features/notebook-panel.ts:349
 msgid "Reset session"
 msgstr "セッションをリセット"
 
@@ -4779,8 +4885,12 @@ msgstr "ローテーション — 新しいファイルを読み込んでいま�
 msgid "rows match"
 msgstr "行が一致"
 
+#: src/features/personalization.ts:634
+msgid "Rules:"
+msgstr "ルール:"
+
 #: src/features/command-run-surface.ts:267
-#: src/features/notebook-panel.ts:336
+#: src/features/notebook-panel.ts:342
 #: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
@@ -4826,7 +4936,7 @@ msgid "Running pipeline…"
 msgstr "パイプラインを実行中…"
 
 #: src/features/mcp-run-surface.ts:581
-#: src/features/notebook-panel.ts:367
+#: src/features/notebook-panel.ts:373
 msgid "Running…"
 msgstr "実行中…"
 
@@ -4949,25 +5059,25 @@ msgstr "保存中..."
 msgid "scope {0}"
 msgstr "スコープ {0}"
 
-#: src/features/intake-drop.ts:364
+#: src/features/intake-drop.ts:365
 msgid "Screenshot"
 msgstr "スクリーンショット"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:941
+#: src/features/intake-drop.ts:967
 msgid "Screenshot attached ({0} ms)"
 msgstr "スクリーンショットを添付しました ({0} ms)"
 
-#: src/features/intake-drop.ts:973
+#: src/features/intake-drop.ts:999
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "スクリーンショットの取得が拒否されました — ページを操作してから再試行してください"
 
-#: src/features/intake-drop.ts:733
+#: src/features/intake-drop.ts:759
 msgid "Screenshot crop"
 msgstr "スクリーンショットの切り抜き"
 
-#: src/features/intake-drop.ts:882
-#: src/features/intake-drop.ts:947
+#: src/features/intake-drop.ts:908
+#: src/features/intake-drop.ts:973
 msgid "Screenshot crop failed on this device"
 msgstr "この端末ではスクリーンショットの切り抜きに失敗しました"
 
@@ -5154,7 +5264,7 @@ msgstr "セッションモード: {0}"
 msgid "Session mode: none"
 msgstr "セッションモード: なし"
 
-#: src/features/notebook-panel.ts:424
+#: src/features/notebook-panel.ts:439
 msgid "Session reset."
 msgstr "セッションをリセットしました。"
 
@@ -5257,8 +5367,8 @@ msgstr "有効にするサイトのオリジン"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:188
+#: src/features/palette/effects.ts:62
+#: src/features/palette/effects.ts:183
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" added"
 
@@ -5276,11 +5386,11 @@ msgstr "スキル「{0}」を却下してゴミ箱へ移動しました"
 #~ msgid "Skill \"{doneName}\" installed — review it to enable"
 #~ msgstr "スキル「{doneName}」をインストールしました — レビューして有効化してください"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:103
 msgid "Skill \"{name}\" installed"
 msgstr "Skill \"{name}\" installed"
 
-#: src/features/palette/effects.ts:109
+#: src/features/palette/effects.ts:104
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
@@ -5517,7 +5627,7 @@ msgstr "ステップ 2 / 3 · ゼロサーバーワークスペース"
 msgid "Step 3 of 3 · Flow & Speed"
 msgstr "ステップ 3 / 3 · フロー＆スピード"
 
-#: src/features/notebook-panel.ts:339
+#: src/features/notebook-panel.ts:345
 #: src/features/read-aloud-panel.ts:260
 #: src/features/voice-dictation-panel.ts:261
 msgid "Stop"
@@ -5570,9 +5680,17 @@ msgstr "セッションの文脈から提案"
 msgid "Suggested notes"
 msgstr "提案されたメモ"
 
+#: src/features/personalization.ts:493
+msgid "Suggested preferences"
+msgstr "提案された設定"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "提案されたリライトの差分"
+
+#: src/features/personalization.ts:492
+msgid "Suggestions (nothing applies without Adopt)"
+msgstr "提案（採用しない限り何も適用されません）"
 
 #: src/features/memory-notes.ts:384
 msgid "Suggestions (nothing is stored without approval)"
@@ -5746,7 +5864,7 @@ msgstr "コンパニオンは検証を拒否しました — M75 の audit は�
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "コンパニオンは明示的な許可なしに書き込み、フォーマッタの実行、スキルのインストールを拒否します — 決定はスコープ別に記憶され（1 回、セッション、常に）、取り消しは直ちに有効になります。"
 
-#: src/features/notebook-panel.ts:168
+#: src/features/notebook-panel.ts:177
 msgid "The companion shell runner is not exposed to pages — run shell cells from the companion CLI."
 msgstr "コンパニオンのシェルランナーはページに公開されていません — シェルセルはコンパニオン CLI から実行してください。"
 
@@ -5915,6 +6033,7 @@ msgid "Thread saved to the library"
 msgstr "スレッドをライブラリに保存しました"
 
 #: src/features/memory-notes.ts:387
+#: src/features/personalization.ts:485
 msgid "Thread text to analyze"
 msgstr "分析するスレッドのテキスト"
 
@@ -5930,7 +6049,7 @@ msgstr "スレッド: 一時停止中"
 msgid "Timed out"
 msgstr "タイムアウト"
 
-#: src/features/notebook-panel.ts:350
+#: src/features/notebook-panel.ts:356
 msgid "Timed out."
 msgstr "タイムアウトしました。"
 
@@ -6086,12 +6205,12 @@ msgstr "まず注釈を入力してください。"
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "下のサンドボックスコンポーザーにスキルを入力 — 実行するとステップが完了します。"
 
-#: src/features/palette/effects.ts:285
+#: src/features/palette/effects.ts:280
 msgid "Unable to pack folder"
 msgstr "フォルダをパックできませんでした"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:251
+#: src/features/palette/effects.ts:246
 msgid "Unable to read {0}"
 msgstr "Unable to read {0}"
 
@@ -6251,6 +6370,10 @@ msgstr "ベクトルは最新です"
 msgid "Vectors up to date ({0} threads)."
 msgstr "ベクトルは最新です（{0} スレッド）。"
 
+#: src/features/personalization.ts:542
+msgid "verbosity"
+msgstr "詳しさ"
+
 #: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "検証"
@@ -6393,6 +6516,10 @@ msgstr "対応している各サイトで有効になる機能 — 登録済み�
 msgid "While the palette is open"
 msgstr "パレットを開いている間"
 
+#: src/features/personalization.ts:572
+msgid "Will attach as memory note:"
+msgstr "メモリノートとして添付されます:"
+
 #: src/features/memory-notes.ts:406
 msgid "Wipe all notes"
 msgstr "すべてのメモを消去"
@@ -6401,7 +6528,7 @@ msgstr "すべてのメモを消去"
 msgid "Wipe all usage counters on this device"
 msgstr "このデバイス上のすべての使用カウンターを消去"
 
-#: src/features/notebook-panel.ts:108
+#: src/features/notebook-panel.ts:114
 msgid "Workers are unavailable in this context."
 msgstr "このコンテキストではワーカーを利用できません。"
 
