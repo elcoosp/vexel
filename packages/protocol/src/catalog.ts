@@ -430,12 +430,18 @@ export const CATALOG = {
     // (runCodeSearch) behind POST /v1/search/code; the snippets carry
     // accurate 1-based line ranges and the truncated flag rides the
     // refinement hint.
+    // M107 (milestones/M107.md): mode `semantic` rides the SAME method —
+    // the hybrid engine (core/runSemanticSearch) fuses the transport's
+    // lexical ranks (the companion's M71 trigram index / the bridge's path
+    // fuzzy) with chunk-level embedding cosine through reciprocal rank
+    // fusion; semantic matches carry the per-source `explanation` and the
+    // best `chunk` (symbol + line range) the row and the pack render.
     type: 'SEARCH_CODE',
     request: s.object({
       ws: s.optional(s.string().max(200)),
       dir: s.optional(s.string().max(1024)),
       q: s.string().min(1).max(500),
-      mode: s.optional(s.union(s.literal('text'), s.literal('symbol'))),
+      mode: s.optional(s.union(s.literal('text'), s.literal('symbol'), s.literal('semantic'))),
       regex: s.optional(s.boolean()),
       caseSensitive: s.optional(s.boolean()),
       wholeWord: s.optional(s.boolean()),
@@ -476,6 +482,17 @@ export const CATALOG = {
           snippet: s.string(),
           omittedBefore: s.optional(s.number()),
           omittedAfter: s.optional(s.number()),
+          // M107: the hybrid explanation ("sem #1 — best chunk `runCodeSearch`
+          // L214–L268") and the best chunk reference the semantic mode adds.
+          explanation: s.optional(s.string()),
+          chunk: s.optional(
+            s.object({
+              startLine: s.number(),
+              endLine: s.number(),
+              symbol: s.optional(s.union(s.string(), s.literal(null))),
+              kind: s.optional(s.union(s.string(), s.literal(null))),
+            })
+          ),
           secretFindings: s.optional(
             s.array(
               s.object({
