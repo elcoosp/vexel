@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
-#: src/features/answer-grounding.ts:127
+#: src/features/answer-grounding.ts:128
 msgid " (capped)"
 msgstr "（上限）"
 
@@ -498,6 +498,8 @@ msgstr "{0} 件のファイルを適用しました"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
+#: src/features/verify-block.ts:181
+#: src/features/verify-block.ts:190
 msgid "Apply"
 msgstr "適用"
 
@@ -540,6 +542,10 @@ msgstr "適用のみ"
 msgid "Apply patch"
 msgstr "パッチを適用"
 
+#: src/features/verify-block.ts:180
+msgid "Apply this block with the save flow"
+msgstr "保存フローでこのブロックを適用"
+
 #: src/features/skill-review.ts:285
 msgid "Apply update"
 msgstr "更新を適用"
@@ -575,7 +581,7 @@ msgstr "アーカイブ済み"
 msgid "Archived"
 msgstr "アーカイブ済み"
 
-#: src/features/intake-drop.ts:773
+#: src/features/intake-drop.ts:774
 msgid "Arrow"
 msgstr "矢印"
 
@@ -616,7 +622,7 @@ msgstr "両方を添付"
 msgid "Attach command output"
 msgstr "コマンド出力を添付"
 
-#: src/features/intake-drop.ts:778
+#: src/features/intake-drop.ts:779
 msgid "Attach crop"
 msgstr "切り抜きを添付"
 
@@ -801,11 +807,11 @@ msgstr "バッチが {0} で失敗 — {1} 件のファイルをロールバッ�
 msgid "Batch undone"
 msgstr "バッチを元に戻しました"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:776
 msgid "Blur"
 msgstr "ぼかし"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:775
 msgid "Box"
 msgstr "枠"
 
@@ -940,6 +946,11 @@ msgstr "ンドルされたセレクター（パッチ未適用）"
 msgid "Cache answers on this device"
 msgstr "この端末に回答をキャッシュする"
 
+#: src/features/verify-block.ts:150
+#: src/features/verify-block.ts:152
+msgid "cached"
+msgstr "キャッシュ済み"
+
 #: src/options.ts:103
 msgid "Cached answers expire after (days)"
 msgstr "キャッシュした回答の有効期限（日）"
@@ -957,7 +968,7 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読�
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:781
+#: src/features/intake-drop.ts:782
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -966,6 +977,10 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読�
 #: src/options.ts:833
 msgid "Cancel"
 msgstr "キャンセル"
+
+#: src/features/verify-block.ts:107
+msgid "Cancelled"
+msgstr "キャンセルされました"
 
 #: src/policy/policy-surface.ts:117
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
@@ -991,7 +1006,7 @@ msgstr "キャプチャに失敗しました"
 msgid "Capture this thread"
 msgstr "このスレッドをキャプチャ"
 
-#: src/features/intake-drop.ts:740
+#: src/features/intake-drop.ts:741
 msgid "Captured screenshot"
 msgstr "キャプチャしたスクリーンショット"
 
@@ -1180,7 +1195,7 @@ msgstr "クリップのプレビュー — 添付前に編集"
 msgid "Clip refused — no user gesture."
 msgstr "クリップを拒否しました — ユーザー操作がありません。"
 
-#: src/features/intake-drop.ts:691
+#: src/features/intake-drop.ts:692
 msgid "Clipboard image could not be normalized"
 msgstr "クリップボードの画像を正規化できませんでした"
 
@@ -1762,6 +1777,10 @@ msgstr "履歴から削除しました。"
 msgid "Denied"
 msgstr "拒否"
 
+#: src/features/package-sanity.ts:52
+msgid "Deprecated"
+msgstr "非推奨"
+
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "降順"
@@ -1787,6 +1806,7 @@ msgstr "DevTools レポートをコンポーザーに添付しました。"
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools レポートをコピーしました — このタブにコンポーザーがありません。"
 
+#: src/features/verify-block.ts:160
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "診断"
@@ -1838,7 +1858,9 @@ msgid "Dictation transcript"
 msgstr "書き起こし"
 
 #. placeholder {0}: annotation.suggestion
-#: src/features/answer-grounding.ts:147
+#. placeholder {0}: finding.alternatives[0] ?? ''
+#: src/features/answer-grounding.ts:149
+#: src/features/package-sanity.ts:116
 msgid "did you mean {0}?"
 msgstr "{0} のことですか？"
 
@@ -1877,6 +1899,10 @@ msgstr "提案を閉じる"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
+
+#: src/features/package-sanity.ts:44
+msgid "Does not exist"
+msgstr "存在しません"
 
 #: src/features/command-run-surface.ts:122
 msgid "Done"
@@ -1921,15 +1947,15 @@ msgstr "お使いのブラウザがダウンロードして管理します — �
 msgid "downloading"
 msgstr "ダウンロード中"
 
-#: src/features/intake-drop.ts:872
+#: src/features/intake-drop.ts:873
 msgid "Drag a selection on the screenshot first"
 msgstr "まずスクリーンショットで範囲をドラッグしてください"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:749
 msgid "Drag to select a region, annotate, then attach"
 msgstr "ドラッグで範囲を選び、注釈を付けてから添付します"
 
-#: src/features/intake-drop.ts:645
+#: src/features/intake-drop.ts:646
 msgid "Drop could not be attached — try the paperclip"
 msgstr "ドロップを添付できませんでした — クリップの利用をお試しください"
 
@@ -2175,6 +2201,7 @@ msgstr "失敗"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
+#: src/features/verify-block.ts:103
 msgid "Failed"
 msgstr "Failed"
 
@@ -2353,14 +2380,14 @@ msgstr "フォルダ"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:621
+#: src/features/intake-drop.ts:622
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "{folderName} のフォルダコンテキスト: {0} ファイル、{1} 件スキップ · {2} トークン"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:616
+#: src/features/intake-drop.ts:617
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "フォルダーコンテキストを最適化：{0} → {1} トークン、{2} 件を除外 — すべての変更は添付ファイルに一覧されています"
 
@@ -2463,7 +2490,7 @@ msgstr "差分を隠す"
 msgid "Hide source"
 msgstr "ソースを隠す"
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "high confidence"
 msgstr "高確度"
 
@@ -2497,7 +2524,7 @@ msgid "identical"
 msgstr "同一"
 
 #: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:925
+#: src/features/intake-drop.ts:926
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "画像の添付に失敗しました — 入力欄がファイルを拒否しました"
@@ -2506,7 +2533,7 @@ msgstr "画像の添付に失敗しました — 入力欄がファイルを拒�
 msgid "Image attach failed — the composer refused the files"
 msgstr "画像の添付に失敗しました — 入力欄がファイルを拒否しました"
 
-#: src/features/intake-drop.ts:703
+#: src/features/intake-drop.ts:704
 msgid "Image attached from clipboard"
 msgstr "クリップボードから画像を添付しました"
 
@@ -2515,7 +2542,7 @@ msgstr "クリップボードから画像を添付しました"
 msgid "Image attached: {0}"
 msgstr "画像を添付しました: {0}"
 
-#: src/features/answer-grounding.ts:130
+#: src/features/answer-grounding.ts:131
 msgid "import"
 msgstr "import"
 
@@ -2806,6 +2833,10 @@ msgstr "ライブラリスレッドのベクトル"
 msgid "License"
 msgstr "ライセンス"
 
+#: src/features/package-sanity.ts:54
+msgid "License blocked"
+msgstr "ライセンスがブロックされました"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2905,6 +2936,10 @@ msgstr "長いタスク"
 msgid "Long thread — the model may drop earlier details"
 msgstr "スレッドが長いです — モデルは前の詳細を落とす可能性があります"
 
+#: src/features/package-sanity.ts:50
+msgid "Low usage"
+msgstr "利用が少ない"
+
 #: src/options.ts:878
 msgid "Manage AI models"
 msgstr "AIモデルを管理"
@@ -2954,7 +2989,7 @@ msgstr "MCPツール（ユーザー起動）"
 msgid "MCP tools need the companion native host ("
 msgstr "MCPツールにはコンパニオンのネイティブホストが必要です ("
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "medium confidence"
 msgstr "中確度"
 
@@ -3435,8 +3470,16 @@ msgstr "オフ"
 msgid "Off"
 msgstr "オフ"
 
+#: src/features/package-sanity.ts:107
+msgid "offline"
+msgstr "オフライン"
+
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
+msgstr "OK"
+
+#: src/features/package-sanity.ts:58
+msgid "OK"
 msgstr "OK"
 
 #: src/features/log-tail-surface.ts:190
@@ -3595,6 +3638,15 @@ msgstr "上書き"
 msgid "Pack"
 msgstr "パック"
 
+#: src/features/package-sanity.ts:104
+msgid "Package checks"
+msgstr "パッケージチェック"
+
+#. placeholder {0}: String(flagged.length)
+#: src/features/package-sanity.ts:107
+msgid "Package checks: {0}"
+msgstr "パッケージチェック: {0}"
+
 #: src/features/palette/effects.ts:287
 msgid "Packed"
 msgstr "パック完了"
@@ -3713,7 +3765,7 @@ msgstr "パッチテキスト"
 msgid "Patched {0}"
 msgstr "{0} にパッチを適用しました"
 
-#: src/features/answer-grounding.ts:131
+#: src/features/answer-grounding.ts:132
 msgid "path"
 msgstr "パス"
 
@@ -3841,6 +3893,10 @@ msgstr "機密情報の可能性を検出: {0}"
 #: src/features/paste-chip.ts:222
 msgid "Possible secrets: {0}"
 msgstr "秘密情報の可能性: {0}"
+
+#: src/features/package-sanity.ts:46
+msgid "Possible typosquat"
+msgstr "タイポスクワットの可能性"
 
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
@@ -4638,6 +4694,10 @@ msgstr "コードをファイルに保存"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "ワークスペースのポリシーにより保存が拒否されました: {0}"
 
+#: src/features/verify-block.ts:189
+msgid "Save flow unavailable — enable code save to apply this block."
+msgstr "保存フローが利用できません — このブロックを適用するにはコード保存を有効にしてください。"
+
 #: src/features/skill-editor.ts:252
 #: src/features/skill-editor.ts:253
 msgid "Save skill"
@@ -4702,20 +4762,20 @@ msgid "Screenshot"
 msgstr "スクリーンショット"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:940
+#: src/features/intake-drop.ts:941
 msgid "Screenshot attached ({0} ms)"
 msgstr "スクリーンショットを添付しました ({0} ms)"
 
-#: src/features/intake-drop.ts:972
+#: src/features/intake-drop.ts:973
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "スクリーンショットの取得が拒否されました — ページを操作してから再試行してください"
 
-#: src/features/intake-drop.ts:732
+#: src/features/intake-drop.ts:733
 msgid "Screenshot crop"
 msgstr "スクリーンショットの切り抜き"
 
-#: src/features/intake-drop.ts:881
-#: src/features/intake-drop.ts:946
+#: src/features/intake-drop.ts:882
+#: src/features/intake-drop.ts:947
 msgid "Screenshot crop failed on this device"
 msgstr "この端末ではスクリーンショットの切り抜きに失敗しました"
 
@@ -5318,7 +5378,7 @@ msgstr "疑わしいパス"
 msgid "Switch folder"
 msgstr "フォルダを切り替え"
 
-#: src/features/answer-grounding.ts:132
+#: src/features/answer-grounding.ts:133
 msgid "symbol"
 msgstr "シンボル"
 
@@ -5630,6 +5690,10 @@ msgstr "スレッド: アタッチ済み"
 msgid "Thread: paused"
 msgstr "スレッド: 一時停止中"
 
+#: src/features/verify-block.ts:105
+msgid "Timed out"
+msgstr "タイムアウト"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "ヒント: スレッドのツールバーからスレッド全体を Markdown で書き出せます"
@@ -5683,6 +5747,10 @@ msgstr "試行回数が多すぎます — ブリッジで新しいコードを�
 #: src/features/mcp-run-surface.ts:405
 msgid "tool error · "
 msgstr "ツールエラー · "
+
+#: src/features/verify-block.ts:109
+msgid "Toolchain unavailable"
+msgstr "ツールチェーンが利用できません"
 
 #: src/features/mcp-run-surface.ts:834
 msgid "Tools"
@@ -5845,6 +5913,10 @@ msgstr "スキルをアンインストール"
 msgid "unique: {0} in A, {1} in B"
 msgstr "固有: A に {0} 件、B に {1} 件"
 
+#: src/features/package-sanity.ts:56
+msgid "Unknown"
+msgstr "不明"
+
 #: src/features/thread-library-panel.ts:646
 #: src/features/thread-library-panel.ts:779
 msgid "Unpin"
@@ -5926,17 +5998,31 @@ msgstr "ベクトルは最新です"
 msgid "Vectors up to date ({0} threads)."
 msgstr "ベクトルは最新です（{0} スレッド）。"
 
+#: src/features/verify-block.ts:144
+msgid "Verification"
+msgstr "検証"
+
+#: src/features/verify-block.ts:101
+msgid "Verified"
+msgstr "検証済み"
+
 #: src/features/palette/view-rows.ts:60
 msgid "Verified publisher"
 msgstr "検証済みパブリッシャー"
 
 #: src/features/ai-manager-panel.ts:316
+#: src/features/verify-block.ts:231
+#: src/features/verify-block.ts:252
 msgid "Verify"
 msgstr "検証"
 
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "チェーンを検証"
+
+#: src/features/verify-block.ts:229
+msgid "Verify code block in a sandbox"
+msgstr "コードブロックをサンドボックスで検証"
 
 #: src/features/patch-pipeline-surface.ts:136
 msgid "verify command names, comma separated"
@@ -5945,6 +6031,14 @@ msgstr "検証コマンド名をカンマ区切りで入力"
 #: src/features/patch-pipeline-surface.ts:135
 msgid "Verify commands"
 msgstr "検証コマンド"
+
+#: src/features/verify-block.ts:239
+msgid "Verifying…"
+msgstr "検証中…"
+
+#: src/features/package-sanity.ts:48
+msgid "Very new"
+msgstr "非常に新しい"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
