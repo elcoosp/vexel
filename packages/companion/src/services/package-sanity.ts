@@ -118,9 +118,7 @@ export function createRegistryPort(opts: {
     ((url, init) => {
       const controller = new AbortController()
       const timer = setTimeout(() => controller.abort(), REGISTRY_TIMEOUT_MS)
-      return fetch(url, { ...init, signal: controller.signal }).finally(() =>
-        clearTimeout(timer)
-      )
+      return fetch(url, { ...init, signal: controller.signal }).finally(() => clearTimeout(timer))
     })
 
   async function fetchJson(url: string): Promise<{ status: number; body: unknown } | null> {
