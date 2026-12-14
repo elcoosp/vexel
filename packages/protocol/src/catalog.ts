@@ -2437,6 +2437,59 @@ export const CATALOG = {
     timeoutMs: 120_000,
     idempotent: false,
   },
+  'grounding.check': {
+    // M117 (milestones/M117.md): "Check code answers against the workspace
+    // index and flag references to files, symbols and imports that do not
+    // exist." One code block per call — the companion resolves over the
+    // M71 index (exact hasPath/hasSymbol) and the declared root manifests,
+    // answering non-blocking annotations with confidence labels and
+    // nearest-symbol suggestions under the plan's 200 ms per-block budget
+    // (the response carries the measured elapsedMs). The engine flags only
+    // definitive misses: a partial index degrades to silence, never to
+    // false alarms.
+    type: 'GROUNDING_CHECK',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      path: s.optional(s.string().max(1024)),
+      code: s.string().min(1).max(200_000),
+    }),
+    response: s.object({
+      ok: s.optional(s.boolean()),
+      language: s.union(
+        s.union(
+          s.union(s.literal('ts'), s.literal('js')),
+          s.union(s.literal('python'), s.literal('rust'))
+        ),
+        s.union(s.literal('go'), s.literal(null))
+      ),
+      skipped: s.boolean(),
+      skipReason: s.union(
+        s.literal('language-unsupported'),
+        s.literal('no-index'),
+        s.literal(null)
+      ),
+      checked: s.number(),
+      annotations: s.array(
+        s.object({
+          kind: s.union(
+            s.literal('unknown-path'),
+            s.literal('unknown-import'),
+            s.literal('unknown-symbol')
+          ),
+          line: s.number(),
+          text: s.string(),
+          message: s.string(),
+          confidence: s.union(s.literal('high'), s.literal('medium')),
+          suggestion: s.union(s.string(), s.literal(null)),
+        })
+      ),
+      truncated: s.boolean(),
+      elapsedMs: s.number(),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 12_000,
+    idempotent: true,
+  },
   'secret.set': {
     // M86 (milestones/M86.md): "Store tokens (GitHub, registries,
     // providers) in the OS keychain via the companion and expose only
