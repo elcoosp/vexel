@@ -102,6 +102,11 @@ export const STORAGE_KEYS = {
   // M108 library: the plaintext snippets live only in memory and on the
   // extension-internal rpc wire; at rest the key holds ciphertext only.
   snippets: 'vexel:snippets:v1',
+  // M111: the memory notes store — ONE sealed envelope ({iv, ct}) like the
+  // M108 library: user-curated facts are user content, so the plaintext
+  // notes live only in memory and on the extension-internal rpc wire; at
+  // rest the key holds ciphertext only.
+  memoryNotes: 'vexel:memory-notes:v1',
   // M106: the local embedding vectors for library threads — ONE sealed
   // envelope ({iv, ct}, AES-GCM through the offscreen vault). Vectors are
   // DERIVED user content, so they follow the same at-rest discipline as the
@@ -164,6 +169,10 @@ export const NAMESPACE_BUDGETS = {
   // content cap at the store limit — the envelope carries the ciphertext,
   // which is slightly larger; 16 MiB mirrors the M108 budget).
   snippets: 16 * 1024 * 1024,
+  // M111: the sealed memory-notes envelope (curated facts, ≤ 2000 chars
+  // each — a few KB at any realistic cap; the budget refuses pathological
+  // stores instead of silently evicting user data).
+  memoryNotes: 256 * 1024,
   // M106: the sealed embeddings envelope (≤ 500 threads × 512 int8 bytes ≈
   // 256 KB of vectors; the budget refuses pathological stores — the vectors
   // are rebuildable, but they are derived user content, not a cache).
@@ -484,6 +493,31 @@ export const EMBEDDINGS_STORE_DEF: StoreDef<EmbeddingsEnvelopeV1> = {
   migrations: { 0: () => ({ enc: { iv: '', ct: '' }, updatedAt: 0 }) },
   fallback: { enc: { iv: '', ct: '' }, updatedAt: 0 },
   maxBytes: NAMESPACE_BUDGETS.embeddings,
+}
+
+/** M111: the at-rest shape — ONE sealed envelope, no plaintext at rest. */
+export interface MemoryNotesEnvelopeV1 {
+  enc: { iv: string; ct: string }
+  updatedAt: number
+}
+
+const isMemoryNotesEnvelope = (raw: unknown): raw is MemoryNotesEnvelopeV1 =>
+  isRecord(raw) &&
+  isRecord(raw.enc) &&
+  typeof raw.enc.iv === 'string' &&
+  typeof raw.enc.ct === 'string' &&
+  typeof raw.updatedAt === 'number'
+
+export const MEMORY_NOTES_STORE_DEF: StoreDef<MemoryNotesEnvelopeV1> = {
+  key: STORAGE_KEYS.memoryNotes,
+  version: 1,
+  validate: isMemoryNotesEnvelope,
+  // An absent envelope is the store's empty state (the M108 discipline):
+  // iv/ct '' = no notes yet; a raw non-envelope value is corruption and
+  // is dropped (the plaintext shape was never stored at any version).
+  migrations: { 0: () => ({ enc: { iv: '', ct: '' }, updatedAt: 0 }) },
+  fallback: { enc: { iv: '', ct: '' }, updatedAt: 0 },
+  maxBytes: NAMESPACE_BUDGETS.memoryNotes,
 }
 
 /** M113: the at-rest shape — ONE sealed envelope, no plaintext at rest. */
@@ -813,6 +847,10 @@ export interface VexelStores {
   rewrite: {
     feedback: VersionedStore<RewriteFeedbackEnvelopeV1>
   }
+  /** `local` area — the M111 memory notes (sealed envelope at rest). */
+  memory: {
+    notes: VersionedStore<MemoryNotesEnvelopeV1>
+  }
   /** `local` area — the M105 AI model manager's metadata records. */
   ai: {
     models: VersionedStore<Record<string, AiModelRecordV1>>
@@ -911,6 +949,10 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     rewrite: {
       /** M113: the rewrite accept/reject feedback ledger (sealed envelope). */
       feedback: defineStore(REWRITE_FEEDBACK_STORE_DEF, { area: local, ...ports }),
+    },
+    memory: {
+      /** M111: the user-curated memory notes (sealed envelope at rest). */
+      notes: defineStore(MEMORY_NOTES_STORE_DEF, { area: local, ...ports }),
     },
     ai: {
       /** M105: the AI model manager's metadata records. */
