@@ -557,4 +557,33 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     killSwitchPath: 'features.packageSanity',
     init: (ctx) => lazyChunk(ctx, import('./package-sanity.ts'), (m) => m.initPackageSanity(ctx)),
   },
+  {
+    // M120: the security lint surface — completed turns' code cards are
+    // scanned LOCALLY (the core's bundled pattern rules for common CWE
+    // classes; pure string work, no spawn, no cloud, no companion round
+    // trip) and flagged blocks answer an inline findings footer with the
+    // severity, the explanation and the fix hint, plus the per-block
+    // suppress action persisted through the `vexel:security-lint:v1`
+    // store. The save/apply drawer (code-save) warns on unsuppressed
+    // findings — warn, never block. The M6 kill switch is
+    // `features.securityLint`, default on; a clean block renders nothing.
+    id: 'security-lint',
+    killSwitchPath: 'features.securityLint',
+    init: (ctx) => lazyChunk(ctx, import('./security-lint.ts'), (m) => m.initSecurityLint(ctx)),
+  },
+  {
+    // M125: the thread carry-over surface — the budget panel's carry-over
+    // action opens the editable summary panel (goals / decisions / open
+    // questions / key code, derived on device from the M49 response
+    // model) and hands it to a fresh thread through the persisted pending
+    // envelope: the fresh page's own instance consumes it once the
+    // adapter's composer answers ready, and the fresh thread's first
+    // library capture stamps the additive carriedFrom link in the
+    // background. The M6 kill switch is `features.threadCarryover`,
+    // default on; the manual clipboard copy stays as the fallback.
+    id: 'thread-carryover',
+    killSwitchPath: 'features.threadCarryover',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./carryover-panel.ts'), (m) => m.initThreadCarryover(ctx)),
+  },
 ]
