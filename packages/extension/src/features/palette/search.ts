@@ -19,6 +19,8 @@ import type { PaletteSearchResult, PaletteState, SearchQueryParse } from './stat
 
 export const SEARCH_PREFIX_TEXT = 'search:'
 export const SEARCH_PREFIX_SYMBOL = 'symbol:'
+/** M107: the hybrid semantic provider (mode `semantic` on `search.code`). */
+export const SEMANTIC_PREFIX = 'semantic:'
 
 /** Parse the files-slot query into the provider intent (no prefix → browse). */
 export function parseSearchQuery(query: string): SearchQueryParse {
@@ -29,6 +31,9 @@ export function parseSearchQuery(query: string): SearchQueryParse {
   }
   if (lower.startsWith(SEARCH_PREFIX_SYMBOL)) {
     return { kind: 'search', mode: 'symbol', term: trimmed.slice(SEARCH_PREFIX_SYMBOL.length) }
+  }
+  if (lower.startsWith(SEMANTIC_PREFIX)) {
+    return { kind: 'search', mode: 'semantic', term: trimmed.slice(SEMANTIC_PREFIX.length) }
   }
   return { kind: 'browse' }
 }
@@ -174,6 +179,9 @@ function symbolToMatch(
     snippet: sym.snippet,
     omittedBefore: before,
     omittedAfter: 0,
+    // M107 fields (the semantic mode only) — absent for symbol rows.
+    explanation: undefined,
+    chunk: undefined,
     secretFindings: undefined,
   }
 }
