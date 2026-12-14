@@ -8,6 +8,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
+#: src/features/answer-grounding.ts:127
+msgid " (capped)"
+msgstr " (plafonné)"
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (tour restauré)"
@@ -25,12 +29,12 @@ msgid "(optional)"
 msgstr "(facultatif)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:341
+#: src/features/palette/view.ts:337
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# élément} many {# éléments} other {# éléments}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:326
+#: src/features/palette/view.ts:322
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# référence — {skillTitle}} many {# références — {skillTitle}} other {# références — {skillTitle}}}"
 
@@ -149,7 +153,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} sur {1} tours sélectionnés"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:313
+#: src/features/palette/view.ts:309
 msgid "{0} possible secrets"
 msgstr "{0} secrets possibles"
 
@@ -190,54 +194,54 @@ msgstr "{0} versions"
 msgid "{count} errors"
 msgstr "{count} erreurs"
 
-#: src/features/intake-drop.ts:506
+#: src/features/intake-drop.ts:507
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} et {extra} autres ne tiennent pas dans le budget de tokens"
 
-#: src/features/intake-drop.ts:508
+#: src/features/intake-drop.ts:509
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} et {extra} autres : les archives ne sont pas jointes par défaut"
 
-#: src/features/intake-drop.ts:510
+#: src/features/intake-drop.ts:511
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} et {extra} autres : les exécutables ne sont pas joints par défaut"
 
-#: src/features/intake-drop.ts:512
+#: src/features/intake-drop.ts:513
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} et {extra} autres : au-delà de la limite par fichier"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:514
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} et {extra} autres : type de fichier inconnu"
 
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} installations"
 
-#: src/features/palette/view.ts:338
+#: src/features/palette/view.ts:334
 msgid "{localCount} local"
 msgstr "{localCount} locaux"
 
-#: src/features/palette/view.ts:337
+#: src/features/palette/view.ts:333
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} locaux • {remoteCount} sur skills.sh"
 
-#: src/features/intake-drop.ts:264
+#: src/features/intake-drop.ts:265
 msgid "{name}: archives are not attached by default"
 msgstr "{name} : les archives ne sont pas jointes par défaut"
 
-#: src/features/intake-drop.ts:266
+#: src/features/intake-drop.ts:267
 msgid "{name}: executables are not attached by default"
 msgstr "{name} : les exécutables ne sont pas joints par défaut"
 
-#: src/features/intake-drop.ts:270
+#: src/features/intake-drop.ts:271
 msgid "{name}: over the per-file size limit"
 msgstr "{name} : au-delà de la limite par fichier"
 
-#: src/features/intake-drop.ts:272
+#: src/features/intake-drop.ts:273
 msgid "{name}: skipped"
 msgstr "{name} : ignoré"
 
-#: src/features/intake-drop.ts:268
+#: src/features/intake-drop.ts:269
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name} : type de fichier inconnu — joignez du texte, du code ou des images"
 
@@ -291,7 +295,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "≈ {0} tokens sur {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:311
 msgid "~{0} tok · {scan}"
 msgstr "~{0} jetons · {scan}"
 
@@ -549,6 +553,14 @@ msgstr "Application de {0} fichiers…"
 msgid "Applying..."
 msgstr "Application..."
 
+#: src/features/memory-notes.ts:472
+msgid "Approve"
+msgstr "Approuver"
+
+#: src/features/memory-notes.ts:470
+msgid "Approve suggestion"
+msgstr "Approuver la suggestion"
+
 #: src/features/thread-library-panel.ts:651
 #: src/features/thread-library-panel.ts:784
 msgid "Archive"
@@ -563,7 +575,7 @@ msgstr "archivé"
 msgid "Archived"
 msgstr "Archivés"
 
-#: src/features/intake-drop.ts:743
+#: src/features/intake-drop.ts:773
 msgid "Arrow"
 msgstr "Flèche"
 
@@ -604,7 +616,7 @@ msgstr "Joindre les deux"
 msgid "Attach command output"
 msgstr "Joindre la sortie de la commande"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:778
 msgid "Attach crop"
 msgstr "Joindre le recadrage"
 
@@ -627,6 +639,10 @@ msgstr "Joindre l’image"
 #: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "Joindre les instructions au composer"
+
+#: src/features/memory-notes.ts:404
+msgid "Attach preamble"
+msgstr "Joindre le préambule"
 
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
@@ -771,7 +787,7 @@ msgstr "Disponible sur skills.sh"
 msgid "Back"
 msgstr "Retour"
 
-#: src/features/palette/view.ts:143
+#: src/features/palette/view.ts:139
 msgid "Back to skills"
 msgstr "Retour aux skills"
 
@@ -785,11 +801,11 @@ msgstr "Échec du lot à {0} — {1} fichiers annulés"
 msgid "Batch undone"
 msgstr "Lot annulé"
 
-#: src/features/intake-drop.ts:745
+#: src/features/intake-drop.ts:775
 msgid "Blur"
 msgstr "Flou"
 
-#: src/features/intake-drop.ts:744
+#: src/features/intake-drop.ts:774
 msgid "Box"
 msgstr "Cadre"
 
@@ -941,7 +957,7 @@ msgstr "Dernier échange en cache ({0} tours) • Lecture"
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:751
+#: src/features/intake-drop.ts:781
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -975,7 +991,7 @@ msgstr "Échec de la capture"
 msgid "Capture this thread"
 msgstr "Capturer ce fil"
 
-#: src/features/intake-drop.ts:710
+#: src/features/intake-drop.ts:740
 msgid "Captured screenshot"
 msgstr "Capture d'écran prise"
 
@@ -1106,7 +1122,7 @@ msgstr "Tout effacer"
 msgid "Clear log"
 msgstr "Vider le journal"
 
-#: src/features/palette/view.ts:162
+#: src/features/palette/view.ts:158
 msgid "Clear search"
 msgstr "Effacer la recherche"
 
@@ -1164,7 +1180,7 @@ msgstr "Aperçu de l’extrait — modifier avant de joindre"
 msgid "Clip refused — no user gesture."
 msgstr "Extrait refusé — aucun geste de l’utilisateur."
 
-#: src/features/intake-drop.ts:661
+#: src/features/intake-drop.ts:691
 msgid "Clipboard image could not be normalized"
 msgstr "Impossible de normaliser l’image du presse-papiers"
 
@@ -1231,6 +1247,10 @@ msgstr "Fermer le panneau de budget de contexte"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "Fermer le gestionnaire de modèles d’embeddings"
+
+#: src/features/memory-notes.ts:361
+msgid "Close memory notes"
+msgstr "Fermer les notes"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1817,6 +1837,11 @@ msgstr "Dictée arrêtée."
 msgid "Dictation transcript"
 msgstr "Transcription de la dictée"
 
+#. placeholder {0}: annotation.suggestion
+#: src/features/answer-grounding.ts:147
+msgid "did you mean {0}?"
+msgstr "vouliez-vous dire {0} ?"
+
 #: src/features/prompt-history-panel.ts:455
 msgid "Diff"
 msgstr "Diff"
@@ -1839,6 +1864,10 @@ msgstr "Désactivé — les instructions non fiables exigent une activation expl
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Fermer"
+
+#: src/features/memory-notes.ts:478
+msgid "Dismiss suggestion"
+msgstr "Rejeter la suggestion"
 
 #: src/features/skill-suggest.ts:159
 msgid "Dismiss the suggestion"
@@ -1892,24 +1921,24 @@ msgstr "Téléchargé et géré par votre navigateur — la taille est indiquée
 msgid "downloading"
 msgstr "téléchargement"
 
-#: src/features/intake-drop.ts:842
+#: src/features/intake-drop.ts:872
 msgid "Drag a selection on the screenshot first"
 msgstr "Tracez d'abord une sélection sur la capture"
 
-#: src/features/intake-drop.ts:718
+#: src/features/intake-drop.ts:748
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Tracez une sélection, annotez, puis joignez"
 
-#: src/features/intake-drop.ts:615
+#: src/features/intake-drop.ts:645
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Le dépôt n’a pas pu être joint — essayez le trombone"
 
-#: src/features/intake-drop.ts:350
+#: src/features/intake-drop.ts:351
 msgid "Drop files, folders or images to attach"
 msgstr "Déposez des fichiers, des dossiers ou des images pour les joindre"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:492
+#: src/features/intake-drop.ts:493
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Plan du dépôt : {acceptedCount} joints, {0} ignorés · {tokens} sur {budget} tokens"
 
@@ -2033,9 +2062,17 @@ msgstr "Chaque comportement réglable de Vexel, avec sa valeur par défaut à un
 msgid "Everything"
 msgstr "Tout"
 
+#: src/features/memory-notes.ts:466
+msgid "evidence"
+msgstr "preuve"
+
 #: src/features/snippet-panel.ts:378
 msgid "expansion is all-or-nothing."
 msgstr "l'expansion est tout-ou-rien."
+
+#: src/features/memory-notes.ts:447
+msgid "expires"
+msgstr "expire"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
@@ -2247,7 +2284,7 @@ msgstr "Filtrer par site"
 msgid "Filter failures"
 msgstr "Filtrer les échecs"
 
-#: src/features/palette/view.ts:223
+#: src/features/palette/view.ts:219
 msgid "Filter references..."
 msgstr "Filtrer les références…"
 
@@ -2256,11 +2293,11 @@ msgstr "Filtrer les références…"
 msgid "Filter rows"
 msgstr "Filtrer les lignes"
 
-#: src/features/palette/view.ts:226
+#: src/features/palette/view.ts:222
 msgid "Filter skills..."
 msgstr "Filtrer les skills..."
 
-#: src/features/palette/view.ts:225
+#: src/features/palette/view.ts:221
 msgid "Filter this folder or search files..."
 msgstr "Filtrer ce dossier ou rechercher des fichiers..."
 
@@ -2316,9 +2353,16 @@ msgstr "Dossier"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:591
+#: src/features/intake-drop.ts:621
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Contexte du dossier {folderName} : {0} fichiers, {1} ignorés · {2} tokens"
+
+#. placeholder {0}: optimized.beforeTokens
+#. placeholder {1}: optimized.afterTokens
+#. placeholder {2}: optimized.excludedCount
+#: src/features/intake-drop.ts:616
+msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
+msgstr "Contexte du dossier optimisé : {0} → {1} jetons, {2} exclus — chaque changement est listé dans la pièce jointe"
 
 #: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
@@ -2378,6 +2422,10 @@ msgstr "Générer des tests unitaires et d'intégration couvrant les cas normaux
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "Résumé généré — {engineLabel}, à vérifier face à la réponse."
 
+#: src/features/memory-notes.ts:443
+msgid "global"
+msgstr "global"
+
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "Aller au dossier parent"
@@ -2389,6 +2437,15 @@ msgstr "Autorisation refusée — vérifiez la politique de capacités et réess
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
 msgstr "Sites autorisés"
+
+#: src/features/answer-grounding.ts:124
+msgid "Grounding checks"
+msgstr "Vérifications d'ancrage"
+
+#. placeholder {0}: String(result.annotations.length)
+#: src/features/answer-grounding.ts:127
+msgid "Grounding checks: {0}"
+msgstr "Vérifications d'ancrage : {0}"
 
 #: src/audit/audit-surface.ts:119
 msgid "Group by thread"
@@ -2405,6 +2462,10 @@ msgstr "Masquer le diff"
 #: src/features/structured-panel.ts:552
 msgid "Hide source"
 msgstr "Masquer la source"
+
+#: src/features/answer-grounding.ts:137
+msgid "high confidence"
+msgstr "confiance élevée"
 
 #: src/features/voice-dictation-panel.ts:350
 msgid "Hold to dictate"
@@ -2435,24 +2496,28 @@ msgstr "J'accepte de télécharger ce modèle sur cet appareil"
 msgid "identical"
 msgstr "identique"
 
-#: src/features/intake-drop.ts:452
-#: src/features/intake-drop.ts:895
+#: src/features/intake-drop.ts:453
+#: src/features/intake-drop.ts:925
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Impossible de joindre l’image — le composeur a refusé le fichier"
 
-#: src/features/intake-drop.ts:431
+#: src/features/intake-drop.ts:432
 msgid "Image attach failed — the composer refused the files"
 msgstr "Impossible de joindre les images — le composeur a refusé les fichiers"
 
-#: src/features/intake-drop.ts:673
+#: src/features/intake-drop.ts:703
 msgid "Image attached from clipboard"
 msgstr "Image jointe depuis le presse-papiers"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:449
+#: src/features/intake-drop.ts:450
 msgid "Image attached: {0}"
 msgstr "Image jointe : {0}"
+
+#: src/features/answer-grounding.ts:130
+msgid "import"
+msgstr "import"
 
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
@@ -2596,7 +2661,7 @@ msgstr "Document des instructions"
 msgid "Interactive tutorials"
 msgstr "Tutoriels interactifs"
 
-#: src/features/palette/view.ts:116
+#: src/features/palette/view.ts:113
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Visite guidée interactive et configuration du dossier local"
 
@@ -2604,7 +2669,7 @@ msgstr "Visite guidée interactive et configuration du dossier local"
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON invalide — rien d'appliqué"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "Invoquer un outil MCP (exécuteur invoqué par l’utilisateur M98)"
 
@@ -2868,12 +2933,12 @@ msgstr "Correspondances"
 msgid "Math tools"
 msgstr "Outils mathématiques"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:155
+#: src/features/palette.ts:143
 msgid "MCP result inserted"
 msgstr "Résultat MCP inséré"
 
@@ -2888,6 +2953,19 @@ msgstr "Outils MCP (invoqués par l’utilisateur)"
 #: src/features/mcp-run-surface.ts:245
 msgid "MCP tools need the companion native host ("
 msgstr "Les outils MCP nécessitent l’hôte natif du compagnon ("
+
+#: src/features/answer-grounding.ts:137
+msgid "medium confidence"
+msgstr "confiance moyenne"
+
+#: src/features/memory-notes.ts:352
+#: src/features/memory-notes.ts:357
+msgid "Memory notes"
+msgstr "Notes"
+
+#: src/features/memory-notes.ts:382
+msgid "Memory notes list"
+msgstr "Liste des notes"
 
 #: src/features/code-save.ts:716
 msgid "Merge"
@@ -2972,11 +3050,11 @@ msgstr "Nom"
 msgid "Name the profile first"
 msgstr "Nommez d’abord le profil"
 
-#: src/features/palette/view.ts:192
+#: src/features/palette/view.ts:188
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Naviguer : flèches | Insérer : Entrée | Parent : gauche"
 
-#: src/features/palette/view.ts:191
+#: src/features/palette/view.ts:187
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Naviguer : flèches | Sélectionner : Espace | Joindre : Entrée | Empaqueter : Maj+Entrée"
 
@@ -3160,6 +3238,10 @@ msgstr "Aucun micro n’a été trouvé."
 msgid "No models yet."
 msgstr "Aucun modèle pour l'instant."
 
+#: src/features/memory-notes.ts:498
+msgid "No notes yet — add one or approve a suggestion."
+msgstr "Aucune note — ajoutez-en une ou approuvez une suggestion."
+
 #: src/features/notify.ts:293
 #: src/popup.ts:90
 #: src/popup.ts:96
@@ -3191,11 +3273,11 @@ msgstr "Aucune décision de capacité mémorisée."
 msgid "No safe skills directory for this name."
 msgstr "Aucun répertoire de compétences sûr pour ce nom."
 
-#: src/features/palette/search-effects.ts:45
+#: src/features/palette/search-effects.ts:46
 msgid "No search matches to attach"
 msgstr "Aucune correspondance à joindre"
 
-#: src/features/palette/view.ts:314
+#: src/features/palette/view.ts:310
 msgid "No secrets detected"
 msgstr "Aucun secret détecté"
 
@@ -3218,6 +3300,10 @@ msgstr "Aucun moteur de reconnaissance vocale n’est disponible dans ce context
 #: src/features/ocr-preview-card.ts:321
 msgid "no structure is invented."
 msgstr "aucune structure n’est inventée."
+
+#: src/features/memory-notes.ts:505
+msgid "No suggestions pending."
+msgstr "Aucune suggestion en attente."
 
 #: src/audit/audit-surface.ts:192
 msgid "No thread"
@@ -3260,6 +3346,10 @@ msgstr "Pas encore vérifié"
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "Rien n'est attaché pour l'instant."
+
+#: src/features/memory-notes.ts:510
+msgid "Nothing attaches — the store is empty or nothing matches this workspace."
+msgstr "Rien ne s'attache — le magasin est vide ou rien ne correspond à cet espace de travail."
 
 #: src/features/branch-panel.ts:366
 msgid "Nothing captured yet — captured threads and their forks appear here."
@@ -3549,6 +3639,10 @@ msgstr "Clé d'appairage expirée"
 msgid "Paste a patch first"
 msgstr "Collez d’abord un correctif"
 
+#: src/features/memory-notes.ts:388
+msgid "Paste a thread to extract preference suggestions…"
+msgstr "Collez un fil pour extraire des suggestions de préférences…"
+
 #: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Collez un document JSON vexel.workflow/v1"
@@ -3618,6 +3712,10 @@ msgstr "Texte du correctif"
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "{0} patché"
+
+#: src/features/answer-grounding.ts:131
+msgid "path"
+msgstr "chemin"
 
 #: src/features/structured-panel.ts:264
 msgid "Path copied"
@@ -3747,6 +3845,15 @@ msgstr "Secrets possibles : {0}"
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
 #~ msgstr "Entraînez-vous aux causes racines et à l’écriture de tests sur un exemple guidé, puis consultez les raccourcis."
+
+#: src/features/memory-notes.ts:394
+#: src/features/memory-notes.ts:398
+msgid "Preamble preview"
+msgstr "Aperçu du préambule"
+
+#: src/features/memory-notes.ts:512
+msgid "Preamble tokens:"
+msgstr "Jetons du préambule :"
 
 #: src/options.ts:97
 msgid "Preferred voice"
@@ -4144,9 +4251,17 @@ msgstr "Échec de la suppression : {errMsg}"
 msgid "Remove large attachments"
 msgstr "Retirer les pièces jointes volumineuses"
 
+#: src/features/memory-notes.ts:451
+msgid "Remove note"
+msgstr "Supprimer la note"
+
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
 msgstr "Supprimer l'entrée"
+
+#: src/features/memory-notes.ts:377
+msgid "Remove selected"
+msgstr "Supprimer la sélection"
 
 #. placeholder {0}: override.pattern
 #: src/options.ts:437
@@ -4423,11 +4538,11 @@ msgid "rows match"
 msgstr "lignes correspondent"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4582,25 +4697,25 @@ msgstr "Enregistrement..."
 msgid "scope {0}"
 msgstr "périmètre {0}"
 
-#: src/features/intake-drop.ts:363
+#: src/features/intake-drop.ts:364
 msgid "Screenshot"
 msgstr "Capture"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:910
+#: src/features/intake-drop.ts:940
 msgid "Screenshot attached ({0} ms)"
 msgstr "Capture jointe ({0} ms)"
 
-#: src/features/intake-drop.ts:942
+#: src/features/intake-drop.ts:972
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "La capture a été refusée — réessayez après avoir interagi avec la page"
 
-#: src/features/intake-drop.ts:702
+#: src/features/intake-drop.ts:732
 msgid "Screenshot crop"
 msgstr "Recadrage de la capture"
 
-#: src/features/intake-drop.ts:851
-#: src/features/intake-drop.ts:916
+#: src/features/intake-drop.ts:881
+#: src/features/intake-drop.ts:946
 msgid "Screenshot crop failed on this device"
 msgstr "Le recadrage de la capture a échoué sur cet appareil"
 
@@ -4616,7 +4731,7 @@ msgstr "Aller au dernier prompt"
 msgid "Scroll to your last prompt"
 msgstr "Aller à votre dernier prompt"
 
-#: src/features/palette/view.ts:155
+#: src/features/palette/view.ts:151
 msgid "Search a skill or file..."
 msgstr "Rechercher un skill ou un fichier..."
 
@@ -4627,6 +4742,10 @@ msgstr "Rechercher dans le JSON"
 #: src/features/structured-panel.ts:195
 msgid "Search JSON keys and values"
 msgstr "Rechercher des clés et valeurs JSON"
+
+#: src/features/memory-notes.ts:368
+msgid "Search memory notes"
+msgstr "Rechercher dans les notes"
 
 #: src/features/prompt-history-panel.ts:307
 msgid "Search prompts"
@@ -4660,6 +4779,10 @@ msgstr "Rechercher des fils"
 #: src/features/thread-library-panel.ts:375
 msgid "Search threads…"
 msgstr "Rechercher des fils…"
+
+#: src/features/memory-notes.ts:369
+msgid "Search…"
+msgstr "Rechercher…"
 
 #: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
@@ -4703,9 +4826,17 @@ msgstr "Sélectionnez d'abord un mode de session."
 msgid "Select all"
 msgstr "Tout sélectionner"
 
+#: src/features/memory-notes.ts:374
+msgid "Select all notes"
+msgstr "Tout sélectionner"
+
 #: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "Tout désélectionner"
+
+#: src/features/memory-notes.ts:433
+msgid "Select note"
+msgstr "Sélectionner la note"
 
 #: src/features/test-summary-surface.ts:179
 msgid "selected"
@@ -4925,7 +5056,7 @@ msgid "Skill write failed"
 msgstr "Échec de l'écriture de la skill"
 
 #: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:146
+#: src/features/palette/view.ts:142
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Skills"
@@ -5130,6 +5261,10 @@ msgstr "{0} Mo utilisés sur {1} Mo"
 msgid "Stored sealed on this device only."
 msgstr "Stocké chiffré sur cet appareil uniquement."
 
+#: src/features/memory-notes.ts:391
+msgid "Suggest from text"
+msgstr "Suggérer depuis le texte"
+
 #. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
 #: src/features/skill-suggest.ts:168
 msgid "Suggested because {0}"
@@ -5147,9 +5282,17 @@ msgstr "Correctifs suggérés depuis la FAQ locale"
 msgid "Suggested from the session context"
 msgstr "Suggéré depuis le contexte de la session"
 
+#: src/features/memory-notes.ts:385
+msgid "Suggested notes"
+msgstr "Notes suggérées"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "Diff de la réécriture suggérée"
+
+#: src/features/memory-notes.ts:384
+msgid "Suggestions (nothing is stored without approval)"
+msgstr "Suggestions (rien n'est stocké sans approbation)"
 
 #: src/features/budget-panel.ts:303
 msgid "Summarize"
@@ -5174,6 +5317,10 @@ msgstr "Chemin suspect"
 #: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "Changer de dossier"
+
+#: src/features/answer-grounding.ts:132
+msgid "symbol"
+msgstr "symbole"
 
 #: src/features/palette/view-rows.ts:229
 msgid "Symbols"
@@ -5470,6 +5617,10 @@ msgstr "Plan du fil"
 #: src/features/thread-library-panel.ts:820
 msgid "Thread saved to the library"
 msgstr "Fil enregistré dans la bibliothèque"
+
+#: src/features/memory-notes.ts:387
+msgid "Thread text to analyze"
+msgstr "Texte du fil à analyser"
 
 #: src/features/project-instructions.ts:189
 msgid "Thread: attached"
@@ -5895,6 +6046,10 @@ msgstr "Ce que chaque site pris en charge active, généré à partir des adapta
 msgid "While the palette is open"
 msgstr "Quand la palette est ouverte"
 
+#: src/features/memory-notes.ts:406
+msgid "Wipe all notes"
+msgstr "Effacer toutes les notes"
+
 #: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "Flux terminé."
@@ -5910,6 +6065,10 @@ msgstr "Invite du flux insérée — relisez-la et envoyez-la vous-même."
 #: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "Workflows"
+
+#: src/features/memory-notes.ts:443
+msgid "workspace"
+msgstr "espace de travail"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
