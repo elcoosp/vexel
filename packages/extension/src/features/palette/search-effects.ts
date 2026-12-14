@@ -26,7 +26,8 @@ export function createSearchEffects(deps: SearchEffectsDeps) {
   const { machine, search, inserter, notify } = deps
   const dispatch = machine.dispatch.bind(machine)
 
-  function searchCode(mode: 'text' | 'symbol', term: string, dir: string): void {
+  // M107: the `semantic` mode rides the same epoch-tagged call.
+  function searchCode(mode: 'text' | 'symbol' | 'semantic', term: string, dir: string): void {
     const req = search.query({ mode, term, dir })
     void req.result.then((res) => {
       if (!search.isCurrent(res.epoch)) return
@@ -58,7 +59,7 @@ export function createSearchEffects(deps: SearchEffectsDeps) {
 
   function run(
     effect:
-      | { kind: 'searchCode'; mode: 'text' | 'symbol'; term: string; dir: string }
+      | { kind: 'searchCode'; mode: 'text' | 'symbol' | 'semantic'; term: string; dir: string }
       | {
           kind: 'attachMatches'
           matches: ReadonlyArray<SearchMatch>
