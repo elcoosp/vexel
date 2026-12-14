@@ -64,8 +64,7 @@ export function createSkillsSource(): SkillsSource {
     load() {
       const mine = ++epoch
       // M127: the /snippet rows ride the same list (see ./snippets-source.ts).
-      // M128: the knowledge rows ride it too (see ./knowledge-source.ts) —
-      // their rpc refuses independently and degrades to zero rows.
+      // M128: the knowledge rows too — their rpc refuses independently, degrading to zero rows.
       return {
         epoch: mine,
         result: Promise.all([
@@ -179,11 +178,10 @@ export function createFilesSource(): FilesSource {
 }
 
 /**
- * M36 (milestones/M36.md): rank file queries through the fuzzy worker when
- * the index is warm, falling back to the authoritative walk when the index
- * is cold or too thin. Index-backed answers carry highlight ranges; every
- * authoritative answer feeds the index (incremental updates) and records
- * the workspace label so index-backed answers keep a coherent header.
+ * M36 (milestones/M36.md): rank file queries through the fuzzy worker when the
+ * index is warm, falling back to the authoritative walk when cold or thin.
+ * Index-backed answers carry highlight ranges; every authoritative answer feeds
+ * the index and records the workspace label so headers stay coherent.
  */
 export function createFuzzyFilesSource(
   inner: FilesSource,
@@ -385,7 +383,9 @@ export function createPackSource(): PackSource {
               epoch: mine,
               result: {
                 ok: false,
-                message: localPackMessage(local, res),
+                // The ternary narrows `res` to the rpc-error member, so the
+                // union access the old helper papered over typechecks inline.
+                message: local.error || (res.ok ? undefined : res.error.message) || 'pack failed',
               } as PackResult,
             }
           }
@@ -395,11 +395,4 @@ export function createPackSource(): PackSource {
     },
     isCurrent: (e) => e === epoch,
   }
-}
-
-function localPackMessage(
-  local: { error?: string },
-  res: { ok: boolean; error?: { message?: string } }
-): string {
-  return local.error || (res.ok ? undefined : res.error?.message) || 'pack failed'
 }
