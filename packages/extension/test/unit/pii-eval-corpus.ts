@@ -20,9 +20,11 @@
  * only when a model is provided, so the scored rule corpus stays honest.
  */
 
-import type { PiiEvalSample } from '../../src/features/pii-redact.ts'
+import type { PiiEvalSample, PiiKind } from '../../src/features/pii-redact.ts'
 
-const P = (kind: string, value: string) => ({ kind, value }) as const
+// The kind is the PiiKind vocabulary (not a bare string): this corpus is
+// compiled by the root tsconfig now that the M139 harness binds it.
+const P = (kind: PiiKind, value: string) => ({ kind, value }) as const
 
 export const PII_EVAL_SAMPLES: readonly PiiEvalSample[] = [
   // --- emails ---------------------------------------------------------------
