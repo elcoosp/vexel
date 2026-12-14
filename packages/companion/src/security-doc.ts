@@ -21,6 +21,9 @@ function sampleRequestForMethod(method: string): GrantRequest {
   if (method.startsWith('commands.')) {
     return { cap: 'exec', wsId: '*', command: method }
   }
+  if (method.startsWith('verify.')) {
+    return { cap: 'exec', wsId: '*', command: 'verify:ts' }
+  }
   if (method.startsWith('skills.')) {
     return { cap: 'fs.write', wsId: '*', command: 'skills:' + method }
   }
