@@ -441,6 +441,15 @@ export interface VexelSettings {
      * thread is linked back to the old one in the library.
      */
     threadCarryover: boolean
+    /**
+     * M126: the local usage insights dashboard (the opt-in counter feed
+     * and the insight cards). Default OFF — the plan's "Opt-in toggle."
+     * and its mitigation for the perceived-surveillance risk: nothing is
+     * recorded until you turn this on, everything stays in
+     * chrome.storage.local (vocabulary-only counters, never content), a
+     * wipe and a JSON self-export are one click each.
+     */
+    usageInsights: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -705,6 +714,9 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     packageSanityNetwork: false,
     securityLint: true,
     threadCarryover: true,
+    // M126: the usage dashboard is OPT-IN (default OFF — the plan's
+    // mitigation for the perceived-surveillance risk; see ADR 0098).
+    usageInsights: false,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1826,6 +1838,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       "Kill switch: the thread carry-over (M125) — the budget panel's carry-over action opens a panel that derives a compact, editable state summary (goals, decisions, open questions, key code) from the current thread on device, costs it against your assumed context window, and hands it to a fresh thread: the summary lands in the composer once the new page is ready, the manual copy stays as the fallback, and the fresh thread links back to the old one in the thread library.",
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.usageInsights',
+    section: 'features',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Optin (default OFF): the local usage insights dashboard (M126). While off, nothing about your actions is recorded. Turning it on keeps counters of which Vexel actions you repeat (apply, export, dashboard opens) on this device only — vocabulary-only feature.action counts in chrome.storage.local, never prompts, answers, paths or file contents. The rail Insights button then opens a dashboard that derives three kinds of cards (repeated manual steps worth recording as skills, skills gone unused for 30+ days, large pending attachments), routes every card to the surface that fixes it, and offers a one-click counter wipe and a JSON self-export.',
     since: '0.4.0',
     stability: 'experimental',
   },
