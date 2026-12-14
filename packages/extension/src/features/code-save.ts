@@ -19,6 +19,7 @@ import {
 import { browseLocalFs, writeLocalFsFile } from './local-fs'
 import { looksLikePatch } from '@vexel/core'
 import { securityLintBlockKey } from '@vexel/core'
+import { recordActionUsage, USAGE_KEY_APPLY } from './usage-insights'
 import { mountPatchApply } from './apply-patch'
 import { mountCommandRunner } from './command-run-surface'
 import { mountMcpDrawerButton } from './mcp-run-surface'
@@ -626,6 +627,10 @@ export function initCodeSave(notify: NotifyFn): () => void {
       const markSaved = (): void => {
         saveBtn.setAttribute('variant', 'soft')
         saveBtn.textContent = t`Saved ✓`
+        // M126: the opt-in usage counter rides every successful apply —
+        // the repeated-step insight's real feed. Fail-silent: the counter
+        // never breaks the apply it measures.
+        void recordActionUsage(USAGE_KEY_APPLY)
       }
 
       /**
