@@ -68,6 +68,10 @@ export const POLICY_ENFORCED_METHODS = [
   // according to M74"); mcp.status/disconnect/tools stay read-shaped.
   'mcp.connect',
   'mcp.call',
+  // M118: the Verify action spawns a toolchain process (tsc/py_compile/
+  // cargo check/go vet) — exec power needs a matching grant before the
+  // temp workspace is materialized, exactly like commands.run.
+  'verify.block',
 ] as const
 
 /** How long a granted decision lasts. */
@@ -370,6 +374,18 @@ export function grantTargetForMethod(
       cap: 'exec',
       wsId: wsId ?? str(params.ws),
       target: 'pipeline:' + preset,
+      targetKind: 'command',
+    }
+  }
+  // M118: the verify target names the language recipe — the grant covers
+  // the one toolchain spawn the recipe runs (the argv comes from the
+  // planner's recipe table, never from the request).
+  if (method === 'verify.block') {
+    const language = str(params.language).trim() || 'block'
+    return {
+      cap: 'exec',
+      wsId: wsId ?? str(params.ws),
+      target: 'verify:' + language.slice(0, 40),
       targetKind: 'command',
     }
   }
