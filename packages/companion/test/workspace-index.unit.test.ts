@@ -59,11 +59,11 @@ const SAMPLE = [
 ].join('\n')
 
 describe('M71 schema — WAL, migrations, tables', () => {
-  it('creates the files/symbols/trigrams tables at schema version 1 in WAL mode', () => {
+  it('creates the files/symbols/trigrams tables at schema version 2 in WAL mode', () => {
     const { idx, dbPath } = openIndex()
     expect(fs.existsSync(dbPath)).toBe(true)
     const health = idx.health()
-    expect(health.schemaVersion).toBe(1)
+    expect(health.schemaVersion).toBe(2)
     expect(health.files.total).toBe(0)
     expect(health.symbols).toBe(0)
     expect(health.trigrams).toBe(0)
@@ -265,7 +265,7 @@ describe('M71 corruption recovery', () => {
     fs.writeFileSync(dbPath, 'definitely not a SQLite database'.repeat(10))
     idx = WorkspaceIndex.open({ dbPath })
     const health = idx.health()
-    expect(health.schemaVersion).toBe(1)
+    expect(health.schemaVersion).toBe(2)
     expect(health.files.total).toBe(0)
     // The corrupt bytes are preserved next to the fresh database.
     const quarantined = fs.readdirSync(path.dirname(dbPath)).filter((f) => f.includes('corrupt'))
