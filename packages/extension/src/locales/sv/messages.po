@@ -8,6 +8,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
+#: src/features/answer-grounding.ts:127
+msgid " (capped)"
+msgstr " (begränsad)"
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (återställd tur)"
@@ -25,12 +29,12 @@ msgid "(optional)"
 msgstr "(valfritt)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:341
+#: src/features/palette/view.ts:337
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# objekt} other {# objekt}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:326
+#: src/features/palette/view.ts:322
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# referens — {skillTitle}} other {# referenser — {skillTitle}}}"
 
@@ -149,7 +153,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} av {1} turer valda"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:313
+#: src/features/palette/view.ts:309
 msgid "{0} possible secrets"
 msgstr "{0} möjliga hemligheter"
 
@@ -190,51 +194,51 @@ msgstr "{0} versioner"
 msgid "{count} errors"
 msgstr "{count} fel"
 
-#: src/features/intake-drop.ts:506
+#: src/features/intake-drop.ts:507
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} och {extra} fler fick inte plats i tokenbudgeten"
 
-#: src/features/intake-drop.ts:508
+#: src/features/intake-drop.ts:509
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} och {extra} fler: arkiv bifogas inte som standard"
 
-#: src/features/intake-drop.ts:510
+#: src/features/intake-drop.ts:511
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} och {extra} fler: körbara filer bifogas inte som standard"
 
-#: src/features/intake-drop.ts:512
+#: src/features/intake-drop.ts:513
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} och {extra} fler: över storleksgränsen per fil"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:514
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} och {extra} fler: okänd filtyp"
 
-#: src/features/palette/view.ts:338
+#: src/features/palette/view.ts:334
 msgid "{localCount} local"
 msgstr "{localCount} lokala"
 
-#: src/features/palette/view.ts:337
+#: src/features/palette/view.ts:333
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} lokala • {remoteCount} på skills.sh"
 
-#: src/features/intake-drop.ts:264
+#: src/features/intake-drop.ts:265
 msgid "{name}: archives are not attached by default"
 msgstr "{name}: arkiv bifogas inte som standard"
 
-#: src/features/intake-drop.ts:266
+#: src/features/intake-drop.ts:267
 msgid "{name}: executables are not attached by default"
 msgstr "{name}: körbara filer bifogas inte som standard"
 
-#: src/features/intake-drop.ts:270
+#: src/features/intake-drop.ts:271
 msgid "{name}: over the per-file size limit"
 msgstr "{name}: över storleksgränsen per fil"
 
-#: src/features/intake-drop.ts:272
+#: src/features/intake-drop.ts:273
 msgid "{name}: skipped"
 msgstr "{name}: hoppades över"
 
-#: src/features/intake-drop.ts:268
+#: src/features/intake-drop.ts:269
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}: okänd filtyp — bifoga text, kod eller bilder"
 
@@ -276,7 +280,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} tokens av {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:311
 msgid "~{0} tok · {scan}"
 msgstr "~{0} tok · {scan}"
 
@@ -516,6 +520,14 @@ msgstr "Applicerar {0} filer…"
 msgid "Applying..."
 msgstr "Applicerar..."
 
+#: src/features/memory-notes.ts:472
+msgid "Approve"
+msgstr "Godkänn"
+
+#: src/features/memory-notes.ts:470
+msgid "Approve suggestion"
+msgstr "Godkänn förslag"
+
 #: src/features/thread-library-panel.ts:651
 #: src/features/thread-library-panel.ts:784
 msgid "Archive"
@@ -530,7 +542,7 @@ msgstr "arkiverad"
 msgid "Archived"
 msgstr "Arkiverad"
 
-#: src/features/intake-drop.ts:743
+#: src/features/intake-drop.ts:773
 msgid "Arrow"
 msgstr "Pil"
 
@@ -571,7 +583,7 @@ msgstr "Bifoga båda"
 msgid "Attach command output"
 msgstr "Bifoga kommandoutdata"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:778
 msgid "Attach crop"
 msgstr "Bifoga urklipp"
 
@@ -594,6 +606,10 @@ msgstr "Bifoga bild"
 #: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "Bifoga instruktioner till composer-fältet"
+
+#: src/features/memory-notes.ts:404
+msgid "Attach preamble"
+msgstr "Bifoga preambel"
 
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
@@ -735,7 +751,7 @@ msgstr "Tillgänglig på skills.sh"
 msgid "Back"
 msgstr "Tillbaka"
 
-#: src/features/palette/view.ts:143
+#: src/features/palette/view.ts:139
 msgid "Back to skills"
 msgstr "Tillbaka till skills"
 
@@ -749,11 +765,11 @@ msgstr "Batchen misslyckades vid {0} — återställde {1} filer"
 msgid "Batch undone"
 msgstr "Batch ångrad"
 
-#: src/features/intake-drop.ts:745
+#: src/features/intake-drop.ts:775
 msgid "Blur"
 msgstr "Oskärpa"
 
-#: src/features/intake-drop.ts:744
+#: src/features/intake-drop.ts:774
 msgid "Box"
 msgstr "Ram"
 
@@ -905,7 +921,7 @@ msgstr "Cachad senaste utbyte ({0} turer) • Läser"
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:751
+#: src/features/intake-drop.ts:781
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -939,7 +955,7 @@ msgstr "Capturering misslyckades"
 msgid "Capture this thread"
 msgstr "Captura denna tråd"
 
-#: src/features/intake-drop.ts:710
+#: src/features/intake-drop.ts:740
 msgid "Captured screenshot"
 msgstr "Skärmdump tagen"
 
@@ -1070,7 +1086,7 @@ msgstr "Rensa allt"
 msgid "Clear log"
 msgstr "Rensa logg"
 
-#: src/features/palette/view.ts:162
+#: src/features/palette/view.ts:158
 msgid "Clear search"
 msgstr "Rensa sökning"
 
@@ -1128,7 +1144,7 @@ msgstr "Förhandsvisning av klipp — redigera före bifogning"
 msgid "Clip refused — no user gesture."
 msgstr "Klipp vägrat — inget användargest."
 
-#: src/features/intake-drop.ts:661
+#: src/features/intake-drop.ts:691
 msgid "Clipboard image could not be normalized"
 msgstr "Urklippsbilden kunde inte normaliseras"
 
@@ -1195,6 +1211,10 @@ msgstr "Stäng kontextbudgetpanelen"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "Stäng embeddingmodellhanteraren"
+
+#: src/features/memory-notes.ts:361
+msgid "Close memory notes"
+msgstr "Stäng anteckningar"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1769,6 +1789,11 @@ msgstr "Dikttering stoppad."
 msgid "Dictation transcript"
 msgstr "Dikteringstranskript"
 
+#. placeholder {0}: annotation.suggestion
+#: src/features/answer-grounding.ts:147
+msgid "did you mean {0}?"
+msgstr "menade du {0}?"
+
 #: src/features/prompt-history-panel.ts:455
 msgid "Diff"
 msgstr "Diff"
@@ -1791,6 +1816,10 @@ msgstr "Inaktiverat — opålitliga instruktioner kräver uttrycklig aktivering.
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Avfärda"
+
+#: src/features/memory-notes.ts:478
+msgid "Dismiss suggestion"
+msgstr "Avvisa förslag"
 
 #: src/features/skill-suggest.ts:159
 msgid "Dismiss the suggestion"
@@ -1841,24 +1870,24 @@ msgstr "Nedladdad och hanterad av din webbläsare — storlek rapporteras vid in
 msgid "downloading"
 msgstr "laddar ner"
 
-#: src/features/intake-drop.ts:842
+#: src/features/intake-drop.ts:872
 msgid "Drag a selection on the screenshot first"
 msgstr "Dra ett urval på skärmdumpen först"
 
-#: src/features/intake-drop.ts:718
+#: src/features/intake-drop.ts:748
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Dra för att välja en region, annotera, bifoga sedan"
 
-#: src/features/intake-drop.ts:615
+#: src/features/intake-drop.ts:645
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Släpp kunde inte bifogas — prova det gemensamma gemet"
 
-#: src/features/intake-drop.ts:350
+#: src/features/intake-drop.ts:351
 msgid "Drop files, folders or images to attach"
 msgstr "Släpp filer, mappar eller bilder för att bifoga"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:492
+#: src/features/intake-drop.ts:493
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Släppplan: {acceptedCount} bifogade, {0} hoppade över · {tokens} av {budget} tokens"
 
@@ -1976,9 +2005,17 @@ msgstr "Varje Vexelbeteende du kan ställa in, med standardvärdet ett klick bor
 msgid "Everything"
 msgstr "Allt"
 
+#: src/features/memory-notes.ts:466
+msgid "evidence"
+msgstr "belägg"
+
 #: src/features/snippet-panel.ts:378
 msgid "expansion is all-or-nothing."
 msgstr "expansion är allt-eller-inget."
+
+#: src/features/memory-notes.ts:447
+msgid "expires"
+msgstr "upphör"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
@@ -2178,7 +2215,7 @@ msgstr "Filtrera per webbplats"
 msgid "Filter failures"
 msgstr "Filtrera fel"
 
-#: src/features/palette/view.ts:223
+#: src/features/palette/view.ts:219
 msgid "Filter references..."
 msgstr "Filtrera referenser..."
 
@@ -2187,11 +2224,11 @@ msgstr "Filtrera referenser..."
 msgid "Filter rows"
 msgstr "Filtrera rader"
 
-#: src/features/palette/view.ts:226
+#: src/features/palette/view.ts:222
 msgid "Filter skills..."
 msgstr "Filtrera skills..."
 
-#: src/features/palette/view.ts:225
+#: src/features/palette/view.ts:221
 msgid "Filter this folder or search files..."
 msgstr "Filtrera denna mapp eller sök filer..."
 
@@ -2247,9 +2284,16 @@ msgstr "Mapp"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:591
+#: src/features/intake-drop.ts:621
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Mappkontext från {folderName}: {0} filer, {1} hoppade över · {2} tokens"
+
+#. placeholder {0}: optimized.beforeTokens
+#. placeholder {1}: optimized.afterTokens
+#. placeholder {2}: optimized.excludedCount
+#: src/features/intake-drop.ts:616
+msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
+msgstr "Mappkontext optimerad: {0} → {1} token, {2} exkluderade — varje ändring listas i bilagan"
 
 #: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
@@ -2309,6 +2353,10 @@ msgstr "Generera hög Signal unit- och integrationstester som täcker lyckoväga
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "Genererad sammanfattning — {engineLabel}, verifiera mot svaret."
 
+#: src/features/memory-notes.ts:443
+msgid "global"
+msgstr "global"
+
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "Gå till överordnad mapp"
@@ -2320,6 +2368,15 @@ msgstr "Behörighet nekad — granska kapacitetspolicyn och försök igen"
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
 msgstr "Beviljade webbplatser"
+
+#: src/features/answer-grounding.ts:124
+msgid "Grounding checks"
+msgstr "Förankringskontroller"
+
+#. placeholder {0}: String(result.annotations.length)
+#: src/features/answer-grounding.ts:127
+msgid "Grounding checks: {0}"
+msgstr "Förankringskontroller: {0}"
 
 #: src/audit/audit-surface.ts:119
 msgid "Group by thread"
@@ -2336,6 +2393,10 @@ msgstr "Dölj diff"
 #: src/features/structured-panel.ts:552
 msgid "Hide source"
 msgstr "Dölj källa"
+
+#: src/features/answer-grounding.ts:137
+msgid "high confidence"
+msgstr "hög säkerhet"
 
 #: src/features/voice-dictation-panel.ts:350
 msgid "Hold to dictate"
@@ -2366,24 +2427,28 @@ msgstr "Jag godkänner att ladda ner denna modell på denna enhet"
 msgid "identical"
 msgstr "identiska"
 
-#: src/features/intake-drop.ts:452
-#: src/features/intake-drop.ts:895
+#: src/features/intake-drop.ts:453
+#: src/features/intake-drop.ts:925
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Bifogning av bild misslyckades — kompositören vägrade filen"
 
-#: src/features/intake-drop.ts:431
+#: src/features/intake-drop.ts:432
 msgid "Image attach failed — the composer refused the files"
 msgstr "Bifogning av bild misslyckades — kompositören vägrade filerna"
 
-#: src/features/intake-drop.ts:673
+#: src/features/intake-drop.ts:703
 msgid "Image attached from clipboard"
 msgstr "Bild bifogad från urklipp"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:449
+#: src/features/intake-drop.ts:450
 msgid "Image attached: {0}"
 msgstr "Bild bifogad: {0}"
+
+#: src/features/answer-grounding.ts:130
+msgid "import"
+msgstr "import"
 
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
@@ -2518,7 +2583,7 @@ msgstr "Instruktionsdokument"
 msgid "Interactive tutorials"
 msgstr "Interaktiva guider"
 
-#: src/features/palette/view.ts:116
+#: src/features/palette/view.ts:113
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Interaktiv välkomsttur och lokal mappkonfiguration"
 
@@ -2526,7 +2591,7 @@ msgstr "Interaktiv välkomsttur och lokal mappkonfiguration"
 msgid "Invalid JSON — nothing applied"
 msgstr "Ogiltig JSON — inget applicerat"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "Anropa ett MCP-verktyg (M98 användaranropad körare)"
 
@@ -2781,12 +2846,12 @@ msgstr "Träffar"
 msgid "Math tools"
 msgstr "Matematikverktyg"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:155
+#: src/features/palette.ts:143
 msgid "MCP result inserted"
 msgstr "MCP-resultat infogat"
 
@@ -2801,6 +2866,19 @@ msgstr "MCP-verktyg (användaranropade)"
 #: src/features/mcp-run-surface.ts:245
 msgid "MCP tools need the companion native host ("
 msgstr "MCP-verktyg kräver den nativa kompanjongvärden ("
+
+#: src/features/answer-grounding.ts:137
+msgid "medium confidence"
+msgstr "medel säkerhet"
+
+#: src/features/memory-notes.ts:352
+#: src/features/memory-notes.ts:357
+msgid "Memory notes"
+msgstr "Anteckningar"
+
+#: src/features/memory-notes.ts:382
+msgid "Memory notes list"
+msgstr "Anteckningslista"
 
 #: src/features/code-save.ts:716
 msgid "Merge"
@@ -2885,11 +2963,11 @@ msgstr "Namn"
 msgid "Name the profile first"
 msgstr "Namnge profilen först"
 
-#: src/features/palette/view.ts:192
+#: src/features/palette/view.ts:188
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Navigera: pilar | Infoga: Enter | Förälder: vänster"
 
-#: src/features/palette/view.ts:191
+#: src/features/palette/view.ts:187
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Navigera: pilar | Välj: mellanslag | Bifoga: Enter | Pack: Shift+Enter"
 
@@ -3073,6 +3151,10 @@ msgstr "Ingen mikrofon hittades."
 msgid "No models yet."
 msgstr "Inga modeller än."
 
+#: src/features/memory-notes.ts:498
+msgid "No notes yet — add one or approve a suggestion."
+msgstr "Inga anteckningar än — lägg till en eller godkänn ett förslag."
+
 #: src/features/notify.ts:293
 #: src/popup.ts:90
 #: src/popup.ts:96
@@ -3104,11 +3186,11 @@ msgstr "Inga sparade funktionsbeslut."
 msgid "No safe skills directory for this name."
 msgstr "Ingen säker färdighetskatalog för detta namn."
 
-#: src/features/palette/search-effects.ts:45
+#: src/features/palette/search-effects.ts:46
 msgid "No search matches to attach"
 msgstr "Inga sökträffar att bifoga"
 
-#: src/features/palette/view.ts:314
+#: src/features/palette/view.ts:310
 msgid "No secrets detected"
 msgstr "Inga hemligheter upptäckta"
 
@@ -3131,6 +3213,10 @@ msgstr "Ingen talengine tillgänglig i detta sammanhang."
 #: src/features/ocr-preview-card.ts:321
 msgid "no structure is invented."
 msgstr "ingen struktur hittas på."
+
+#: src/features/memory-notes.ts:505
+msgid "No suggestions pending."
+msgstr "Inga väntande förslag."
 
 #: src/audit/audit-surface.ts:192
 msgid "No thread"
@@ -3173,6 +3259,10 @@ msgstr "Inte verifierad än"
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "Inget bifogat än."
+
+#: src/features/memory-notes.ts:510
+msgid "Nothing attaches — the store is empty or nothing matches this workspace."
+msgstr "Ingenting bifogas — lagret är tomt eller inget matchar denna arbetsyta."
 
 #: src/features/branch-panel.ts:366
 msgid "Nothing captured yet — captured threads and their forks appear here."
@@ -3459,6 +3549,10 @@ msgstr "Parningsnyckel utgången"
 msgid "Paste a patch first"
 msgstr "Klistra in en patch först"
 
+#: src/features/memory-notes.ts:388
+msgid "Paste a thread to extract preference suggestions…"
+msgstr "Klistra in en tråd för att hämta preferensförslag…"
+
 #: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Klistra in ett vexel.workflow/v1-JSON-dokument"
@@ -3522,6 +3616,10 @@ msgstr "Patchtext"
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "Patchad {0}"
+
+#: src/features/answer-grounding.ts:131
+msgid "path"
+msgstr "sökväg"
 
 #: src/features/structured-panel.ts:264
 msgid "Path copied"
@@ -3651,6 +3749,15 @@ msgstr "Möjliga hemligheter: {0}"
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
 #~ msgstr "Öva grundorsaker och testförfattande på ett genomarbetat exempel och titta sedan på genvägarna."
+
+#: src/features/memory-notes.ts:394
+#: src/features/memory-notes.ts:398
+msgid "Preamble preview"
+msgstr "Preamble-förhandsvisning"
+
+#: src/features/memory-notes.ts:512
+msgid "Preamble tokens:"
+msgstr "Preamble-token:"
 
 #: src/options.ts:97
 msgid "Preferred voice"
@@ -4042,9 +4149,17 @@ msgstr "Borttagning misslyckades: {errMsg}"
 msgid "Remove large attachments"
 msgstr "Ta bort stora bilagor"
 
+#: src/features/memory-notes.ts:451
+msgid "Remove note"
+msgstr "Ta bort anteckning"
+
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
 msgstr "Ta bort post"
+
+#: src/features/memory-notes.ts:377
+msgid "Remove selected"
+msgstr "Ta bort valda"
 
 #. placeholder {0}: override.pattern
 #: src/options.ts:437
@@ -4318,11 +4433,11 @@ msgid "rows match"
 msgstr "rader matchar"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4471,25 +4586,25 @@ msgstr "Sparar..."
 msgid "scope {0}"
 msgstr "omfång {0}"
 
-#: src/features/intake-drop.ts:363
+#: src/features/intake-drop.ts:364
 msgid "Screenshot"
 msgstr "Skärmdump"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:910
+#: src/features/intake-drop.ts:940
 msgid "Screenshot attached ({0} ms)"
 msgstr "Skärmdump bifogad ({0} ms)"
 
-#: src/features/intake-drop.ts:942
+#: src/features/intake-drop.ts:972
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "Skärmdumpcapturering nekad — försök igen efter att ha interagerat med sidan"
 
-#: src/features/intake-drop.ts:702
+#: src/features/intake-drop.ts:732
 msgid "Screenshot crop"
 msgstr "Skärmdumpsurklipp"
 
-#: src/features/intake-drop.ts:851
-#: src/features/intake-drop.ts:916
+#: src/features/intake-drop.ts:881
+#: src/features/intake-drop.ts:946
 msgid "Screenshot crop failed on this device"
 msgstr "Skärmdumpsurklipp misslyckades på denna enhet"
 
@@ -4505,7 +4620,7 @@ msgstr "Skrolla till senaste prompt"
 msgid "Scroll to your last prompt"
 msgstr "Skrolla till din senaste prompt"
 
-#: src/features/palette/view.ts:155
+#: src/features/palette/view.ts:151
 msgid "Search a skill or file..."
 msgstr "Sök en skill eller fil..."
 
@@ -4516,6 +4631,10 @@ msgstr "Sök JSON"
 #: src/features/structured-panel.ts:195
 msgid "Search JSON keys and values"
 msgstr "Sök JSON-nycklar och värden"
+
+#: src/features/memory-notes.ts:368
+msgid "Search memory notes"
+msgstr "Sök i anteckningar"
 
 #: src/features/prompt-history-panel.ts:307
 msgid "Search prompts"
@@ -4549,6 +4668,10 @@ msgstr "Sök trådar"
 #: src/features/thread-library-panel.ts:375
 msgid "Search threads…"
 msgstr "Sök trådar…"
+
+#: src/features/memory-notes.ts:369
+msgid "Search…"
+msgstr "Sök…"
 
 #: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
@@ -4592,9 +4715,17 @@ msgstr "Välj först ett sessionsläge."
 msgid "Select all"
 msgstr "Markera alla"
 
+#: src/features/memory-notes.ts:374
+msgid "Select all notes"
+msgstr "Markera alla"
+
 #: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "Markera ingen"
+
+#: src/features/memory-notes.ts:433
+msgid "Select note"
+msgstr "Markera anteckning"
 
 #: src/features/test-summary-surface.ts:179
 msgid "selected"
@@ -4805,7 +4936,7 @@ msgid "Skill write failed"
 msgstr "Skill-skrivning misslyckades"
 
 #: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:146
+#: src/features/palette/view.ts:142
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Skills"
@@ -5010,6 +5141,10 @@ msgstr "Lagringsanvändning {0} MB av {1} MB"
 msgid "Stored sealed on this device only."
 msgstr "Lagrat förseglat endast på denna enhet."
 
+#: src/features/memory-notes.ts:391
+msgid "Suggest from text"
+msgstr "Föreslå från text"
+
 #. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
 #: src/features/skill-suggest.ts:168
 msgid "Suggested because {0}"
@@ -5027,9 +5162,17 @@ msgstr "Föreslagna åtgärder från den lokala FAQ-en"
 msgid "Suggested from the session context"
 msgstr "Föreslaget från sessionskontexten"
 
+#: src/features/memory-notes.ts:385
+msgid "Suggested notes"
+msgstr "Föreslagna anteckningar"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "Föreslagen omskrivningsdiff"
+
+#: src/features/memory-notes.ts:384
+msgid "Suggestions (nothing is stored without approval)"
+msgstr "Förslag (inget sparas utan godkännande)"
 
 #: src/features/budget-panel.ts:303
 msgid "Summarize"
@@ -5054,6 +5197,10 @@ msgstr "Misstänkt sökväg"
 #: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "Byt mapp"
+
+#: src/features/answer-grounding.ts:132
+msgid "symbol"
+msgstr "symbol"
 
 #: src/features/palette/view-rows.ts:229
 msgid "Symbols"
@@ -5350,6 +5497,10 @@ msgstr "Trådöversikt"
 #: src/features/thread-library-panel.ts:820
 msgid "Thread saved to the library"
 msgstr "Tråd sparad i biblioteket"
+
+#: src/features/memory-notes.ts:387
+msgid "Thread text to analyze"
+msgstr "Trådtext att analysera"
 
 #: src/features/project-instructions.ts:189
 msgid "Thread: attached"
@@ -5763,6 +5914,10 @@ msgstr "Vad varje stödd webbplats aktiverar, genererat från de registrerade ad
 msgid "While the palette is open"
 msgstr "Medan paletten är öppen"
 
+#: src/features/memory-notes.ts:406
+msgid "Wipe all notes"
+msgstr "Rensa alla anteckningar"
+
 #: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "Flödet är klart."
@@ -5778,6 +5933,10 @@ msgstr "Flödesprompt infogad — granska och skicka själv."
 #: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "Flöden"
+
+#: src/features/memory-notes.ts:443
+msgid "workspace"
+msgstr "arbetsyta"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
