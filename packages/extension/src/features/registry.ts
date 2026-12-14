@@ -530,4 +530,31 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     init: (ctx) =>
       lazyChunk(ctx, import('./answer-grounding.ts'), (m) => m.initAnswerGrounding(ctx)),
   },
+  {
+    // M118: the Verify action surface — supported code cards get a Verify
+    // trigger (USER-initiated spawn) that rides the `verify.block` wire
+    // method (the companion verifies the snippet in an isolated temp
+    // workspace under the resource limits) and answers with a result
+    // badge, expandable diagnostics and a link to apply. The M6 kill
+    // switch is `features.verifyBlock`, default on; the real workspace is
+    // never touched and a missing companion degrades to the honest
+    // `unavailable` badge.
+    id: 'verify-block',
+    killSwitchPath: 'features.verifyBlock',
+    init: (ctx) => lazyChunk(ctx, import('./verify-block.ts'), (m) => m.initVerifyBlock(ctx)),
+  },
+  {
+    // M119: the package sanity surface — completed turns' answer text
+    // rides the `packages.check` wire method (the companion reads the
+    // local lockfiles and owns the registry port with its offline mode)
+    // and flagged packages answer an inline warnings footer with the
+    // evidence and the safer alternatives. The M6 kill switch is
+    // `features.packageSanity`, default on; the network registry
+    // lookups ride the separate `features.packageSanityNetwork` opt-in
+    // (default OFF — zero registry calls without it) and a failed call
+    // degrades to silence.
+    id: 'package-sanity',
+    killSwitchPath: 'features.packageSanity',
+    init: (ctx) => lazyChunk(ctx, import('./package-sanity.ts'), (m) => m.initPackageSanity(ctx)),
+  },
 ]
