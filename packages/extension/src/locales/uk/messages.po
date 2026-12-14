@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
-#: src/features/answer-grounding.ts:127
+#: src/features/answer-grounding.ts:128
 msgid " (capped)"
 msgstr " (обмежено)"
 
@@ -465,6 +465,8 @@ msgstr "{0} файлів застосовано"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
+#: src/features/verify-block.ts:181
+#: src/features/verify-block.ts:190
 msgid "Apply"
 msgstr "Застосувати"
 
@@ -507,6 +509,10 @@ msgstr "Лише застосувати"
 msgid "Apply patch"
 msgstr "Застосувати патч"
 
+#: src/features/verify-block.ts:180
+msgid "Apply this block with the save flow"
+msgstr "Застосувати цей блок через потік збереження"
+
 #: src/features/skill-review.ts:285
 msgid "Apply update"
 msgstr "Застосувати оновлення"
@@ -542,7 +548,7 @@ msgstr "заархівовано"
 msgid "Archived"
 msgstr "Заархівовано"
 
-#: src/features/intake-drop.ts:773
+#: src/features/intake-drop.ts:774
 msgid "Arrow"
 msgstr "Стрілка"
 
@@ -583,7 +589,7 @@ msgstr "Додати обидва"
 msgid "Attach command output"
 msgstr "Прикріпити вивід команди"
 
-#: src/features/intake-drop.ts:778
+#: src/features/intake-drop.ts:779
 msgid "Attach crop"
 msgstr "Додати викрійку"
 
@@ -765,11 +771,11 @@ msgstr "Пакет зазнав невдачі на {0} — відкочован
 msgid "Batch undone"
 msgstr "Пакет відкочовано"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:776
 msgid "Blur"
 msgstr "Розмиття"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:775
 msgid "Box"
 msgstr "Рамка"
 
@@ -904,6 +910,11 @@ msgstr "будовані селектори (виправлення не зас�
 msgid "Cache answers on this device"
 msgstr "Кешувати відповіді на цьому пристрої"
 
+#: src/features/verify-block.ts:150
+#: src/features/verify-block.ts:152
+msgid "cached"
+msgstr "з кешу"
+
 #: src/options.ts:103
 msgid "Cached answers expire after (days)"
 msgstr "Кешовані відповіді спливають після (днів)"
@@ -921,7 +932,7 @@ msgstr "Останній обмін у кеші ({0} ходів) • Читан�
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:781
+#: src/features/intake-drop.ts:782
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -930,6 +941,10 @@ msgstr "Останній обмін у кеші ({0} ходів) • Читан�
 #: src/options.ts:833
 msgid "Cancel"
 msgstr "Скасувати"
+
+#: src/features/verify-block.ts:107
+msgid "Cancelled"
+msgstr "Скасовано"
 
 #: src/policy/policy-surface.ts:117
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
@@ -955,7 +970,7 @@ msgstr "Фіксація не вдалася"
 msgid "Capture this thread"
 msgstr "Зафіксувати цю гілку"
 
-#: src/features/intake-drop.ts:740
+#: src/features/intake-drop.ts:741
 msgid "Captured screenshot"
 msgstr "Скріншот зафіксовано"
 
@@ -1144,7 +1159,7 @@ msgstr "Попередній перегляд вирізку — відреда�
 msgid "Clip refused — no user gesture."
 msgstr "Вирізок відхилено — без жесту користувача."
 
-#: src/features/intake-drop.ts:691
+#: src/features/intake-drop.ts:692
 msgid "Clipboard image could not be normalized"
 msgstr "Зображення з буфера не вдалося нормалізувати"
 
@@ -1714,6 +1729,10 @@ msgstr "Видалено з історії."
 msgid "Denied"
 msgstr "Відмовлено"
 
+#: src/features/package-sanity.ts:52
+msgid "Deprecated"
+msgstr "Застарілий"
+
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "За спаданням"
@@ -1739,6 +1758,7 @@ msgstr "Звіт DevTools додано до композитора."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "Звіт DevTools скопійовано — на цій вкладці немає композитора."
 
+#: src/features/verify-block.ts:160
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "Діагностика"
@@ -1790,7 +1810,9 @@ msgid "Dictation transcript"
 msgstr "Транскрипт диктовки"
 
 #. placeholder {0}: annotation.suggestion
-#: src/features/answer-grounding.ts:147
+#. placeholder {0}: finding.alternatives[0] ?? ''
+#: src/features/answer-grounding.ts:149
+#: src/features/package-sanity.ts:116
 msgid "did you mean {0}?"
 msgstr "мали на увазі {0}?"
 
@@ -1829,6 +1851,10 @@ msgstr "Закрити пропозицію"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
+
+#: src/features/package-sanity.ts:44
+msgid "Does not exist"
+msgstr "Не існує"
 
 #: src/features/command-run-surface.ts:122
 msgid "Done"
@@ -1870,15 +1896,15 @@ msgstr "Завантажено та керується вашим браузер
 msgid "downloading"
 msgstr "завантаження"
 
-#: src/features/intake-drop.ts:872
+#: src/features/intake-drop.ts:873
 msgid "Drag a selection on the screenshot first"
 msgstr "Спершу перетягніть виділення на скріншоті"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:749
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Перетягніть, щоб виділити регіон, анотуйте, потім додайте"
 
-#: src/features/intake-drop.ts:645
+#: src/features/intake-drop.ts:646
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Drop не вдалося додати — спробуйте скріпку"
 
@@ -2112,6 +2138,7 @@ msgstr "не вдалося"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
+#: src/features/verify-block.ts:103
 msgid "Failed"
 msgstr "Failed"
 
@@ -2284,14 +2311,14 @@ msgstr "Папка"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:621
+#: src/features/intake-drop.ts:622
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Контекст папки з {folderName}: {0} файлів, {1} пропущено · {2} токенів"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:616
+#: src/features/intake-drop.ts:617
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Контекст теки оптимізовано: {0} → {1} токенів, {2} виключено — кожна зміна перелічена у вкладенні"
 
@@ -2394,7 +2421,7 @@ msgstr "Сховати диф"
 msgid "Hide source"
 msgstr "Сховати джерело"
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "high confidence"
 msgstr "висока впевненість"
 
@@ -2428,7 +2455,7 @@ msgid "identical"
 msgstr "ідентичні"
 
 #: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:925
+#: src/features/intake-drop.ts:926
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Додавання зображення не вдалося — композитор відмовив файл"
@@ -2437,7 +2464,7 @@ msgstr "Додавання зображення не вдалося — комп
 msgid "Image attach failed — the composer refused the files"
 msgstr "Додавання зображення не вдалося — композитор відмовив файли"
 
-#: src/features/intake-drop.ts:703
+#: src/features/intake-drop.ts:704
 msgid "Image attached from clipboard"
 msgstr "Зображення додано з буфера обміну"
 
@@ -2446,7 +2473,7 @@ msgstr "Зображення додано з буфера обміну"
 msgid "Image attached: {0}"
 msgstr "Зображення додано: {0}"
 
-#: src/features/answer-grounding.ts:130
+#: src/features/answer-grounding.ts:131
 msgid "import"
 msgstr "import"
 
@@ -2725,6 +2752,10 @@ msgstr "Вектори гілок бібліотеки"
 msgid "License"
 msgstr "Ліцензія"
 
+#: src/features/package-sanity.ts:54
+msgid "License blocked"
+msgstr "Ліцензію заблоковано"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2821,6 +2852,10 @@ msgstr "Довгі задачі"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Довга гілка — модель може втратити ранішні деталі"
 
+#: src/features/package-sanity.ts:50
+msgid "Low usage"
+msgstr "Низька популярність"
+
 #: src/options.ts:878
 msgid "Manage AI models"
 msgstr "Керувати моделями AI"
@@ -2867,7 +2902,7 @@ msgstr "Інструменти MCP (викликані користувачем)
 msgid "MCP tools need the companion native host ("
 msgstr "Інструментам MCP потрібен нативний хост-компаньон ("
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "medium confidence"
 msgstr "середня впевненість"
 
@@ -3345,9 +3380,17 @@ msgstr "off"
 msgid "Off"
 msgstr "Вимк."
 
+#: src/features/package-sanity.ts:107
+msgid "offline"
+msgstr "офлайн"
+
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
 msgstr "Успішно"
+
+#: src/features/package-sanity.ts:58
+msgid "OK"
+msgstr "Гаразд"
 
 #: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
@@ -3505,6 +3548,15 @@ msgstr "Перезаписати"
 msgid "Pack"
 msgstr "Pack"
 
+#: src/features/package-sanity.ts:104
+msgid "Package checks"
+msgstr "Перевірки пакетів"
+
+#. placeholder {0}: String(flagged.length)
+#: src/features/package-sanity.ts:107
+msgid "Package checks: {0}"
+msgstr "Перевірки пакетів: {0}"
+
 #: src/features/palette/effects.ts:287
 msgid "Packed"
 msgstr "Запаковано"
@@ -3617,7 +3669,7 @@ msgstr "Текст патчу"
 msgid "Patched {0}"
 msgstr "Патч застосовано до {0}"
 
-#: src/features/answer-grounding.ts:131
+#: src/features/answer-grounding.ts:132
 msgid "path"
 msgstr "шлях"
 
@@ -3745,6 +3797,10 @@ msgstr "Можливі секрети виявлено: {0}"
 #: src/features/paste-chip.ts:222
 msgid "Possible secrets: {0}"
 msgstr "Можливі секрети: {0}"
+
+#: src/features/package-sanity.ts:46
+msgid "Possible typosquat"
+msgstr "Можливий тайпсквот"
 
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
@@ -4533,6 +4589,10 @@ msgstr "Зберегти код у файл"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Збереження відмовлено політикою робочого простору: {0}"
 
+#: src/features/verify-block.ts:189
+msgid "Save flow unavailable — enable code save to apply this block."
+msgstr "Потік збереження недоступний — увімкніть збереження коду, щоб застосувати цей блок."
+
 #: src/features/skill-editor.ts:252
 #: src/features/skill-editor.ts:253
 msgid "Save skill"
@@ -4591,20 +4651,20 @@ msgid "Screenshot"
 msgstr "Скріншот"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:940
+#: src/features/intake-drop.ts:941
 msgid "Screenshot attached ({0} ms)"
 msgstr "Скріншот додано ({0} мс)"
 
-#: src/features/intake-drop.ts:972
+#: src/features/intake-drop.ts:973
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "Фіксацію скріншота відмовлено — спробуйте знову після взаємодії зі сторінкою"
 
-#: src/features/intake-drop.ts:732
+#: src/features/intake-drop.ts:733
 msgid "Screenshot crop"
 msgstr "Викрійка скріншота"
 
-#: src/features/intake-drop.ts:881
-#: src/features/intake-drop.ts:946
+#: src/features/intake-drop.ts:882
+#: src/features/intake-drop.ts:947
 msgid "Screenshot crop failed on this device"
 msgstr "Викрійка скріншота не вдалася на цьому пристрої"
 
@@ -5198,7 +5258,7 @@ msgstr "Підозрілий шлях"
 msgid "Switch folder"
 msgstr "Перемкнути папку"
 
-#: src/features/answer-grounding.ts:132
+#: src/features/answer-grounding.ts:133
 msgid "symbol"
 msgstr "символ"
 
@@ -5510,6 +5570,10 @@ msgstr "Гілка: долучено"
 msgid "Thread: paused"
 msgstr "Гілка: призупинено"
 
+#: src/features/verify-block.ts:105
+msgid "Timed out"
+msgstr "Час вичерпано"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "Порада: експортуйте цілу гілку як Markdown із тулбару гілки"
@@ -5563,6 +5627,10 @@ msgstr "Занадто багато спроб — згенеруйте нови
 #: src/features/mcp-run-surface.ts:405
 msgid "tool error · "
 msgstr "помилка інструменту · "
+
+#: src/features/verify-block.ts:109
+msgid "Toolchain unavailable"
+msgstr "Інструментарій недоступний"
 
 #: src/features/mcp-run-surface.ts:834
 msgid "Tools"
@@ -5716,6 +5784,10 @@ msgstr "Деінсталювати skill"
 msgid "unique: {0} in A, {1} in B"
 msgstr "унікальні: {0} в A, {1} в B"
 
+#: src/features/package-sanity.ts:56
+msgid "Unknown"
+msgstr "Невідомо"
+
 #: src/features/thread-library-panel.ts:646
 #: src/features/thread-library-panel.ts:779
 msgid "Unpin"
@@ -5797,17 +5869,31 @@ msgstr "Вектори актуальні"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Вектори актуальні ({0} гілок)."
 
+#: src/features/verify-block.ts:144
+msgid "Verification"
+msgstr "Перевірка"
+
+#: src/features/verify-block.ts:101
+msgid "Verified"
+msgstr "Перевірено"
+
 #: src/features/palette/view-rows.ts:60
 msgid "Verified publisher"
 msgstr "Перевірений видавець"
 
 #: src/features/ai-manager-panel.ts:316
+#: src/features/verify-block.ts:231
+#: src/features/verify-block.ts:252
 msgid "Verify"
 msgstr "Перевірити"
 
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "Перевірити ланцюг"
+
+#: src/features/verify-block.ts:229
+msgid "Verify code block in a sandbox"
+msgstr "Перевірити блок коду в пісочниці"
 
 #: src/features/patch-pipeline-surface.ts:136
 msgid "verify command names, comma separated"
@@ -5816,6 +5902,14 @@ msgstr "імена команд перевірки, через кому"
 #: src/features/patch-pipeline-surface.ts:135
 msgid "Verify commands"
 msgstr "Команди перевірки"
+
+#: src/features/verify-block.ts:239
+msgid "Verifying…"
+msgstr "Перевірка…"
+
+#: src/features/package-sanity.ts:48
+msgid "Very new"
+msgstr "Зовсім новий"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
