@@ -18,6 +18,13 @@
  *     answers done/total/percent progress (the manager drives it end-to-end
  *     over injected ports; pinned by the unit suite).
  *
+ * M107 note: the pure engine math (tokenizer, chunker, hashing embedder,
+ * int8 quantization, cosine) moved to `@vexel/core` (core/embeddings.ts)
+ * so the companion's workspace index shares the ONE engine (PAT-09);
+ * this module keeps the extension-side store, batching, gating, re-embed
+ * planning, retrieval eval and the thread→text seam, and re-exports the
+ * moved names — the M106 public API and every import path are unchanged.
+ *
  * Pure logic only (no chrome.*, no DOM, no Worker construction — exactly
  * the ai-capability.ts/thread-library.ts discipline): the background
  * routes, the manager (embeddings-manager.ts) and the model-manager panel
@@ -37,35 +44,55 @@
  * the re-embed migration is the same plan regardless of the engine class.
  */
 import { decideGovernor, type GovernorInputs } from './ai-capability.ts'
+import {
+  chunkText,
+  cosineQuantized,
+  embedChunks,
+  embedDocument,
+  embedText,
+  tokenizeForEmbedding,
+  quantizeEmbedding,
+  CURRENT_EMBEDDING_MODEL,
+  EMBEDDING_CHUNK_CHARS,
+  EMBEDDING_CHUNKS_MAX,
+  EMBEDDING_DIM,
+  EMBEDDING_MAX_TOKENS,
+  type CosineShape,
+  type EmbeddingEngineId,
+  type EmbeddingModelId,
+  type QuantizedVector,
+} from '@vexel/core'
+
+// M107: the pure engine primitives (tokenizer, chunker, hashing embedder,
+// int8 quantization, cosine) moved to @vexel/core so the companion's
+// workspace index shares the ONE engine (PAT-09); this module re-exports
+// them — the M106 public API and every import path are unchanged.
+export {
+  chunkText,
+  cosineQuantized,
+  embedChunks,
+  embedDocument,
+  embedText,
+  tokenizeForEmbedding,
+  quantizeEmbedding,
+  CURRENT_EMBEDDING_MODEL,
+  EMBEDDING_CHUNK_CHARS,
+  EMBEDDING_CHUNKS_MAX,
+  EMBEDDING_DIM,
+  EMBEDDING_MAX_TOKENS,
+  type CosineShape,
+  type EmbeddingEngineId,
+  type EmbeddingModelId,
+  type QuantizedVector,
+}
 
 // ---------------------------------------------------------------------------
-// Vocabulary + budgets
+// The versioned store (`vexel.embeddings/v1`) — plaintext in memory/wire
+// only; at rest it rides the sealed `vexel:embeddings:v1` envelope
 // ---------------------------------------------------------------------------
-
-/** The bundled deterministic engine — the only engine class shipped today. */
-export type EmbeddingEngineId = 'bundled-hashed-v1'
-
-/** Model versions are open strings: upgrades (bundled-hashed-v2, a neural
- * tier the maintainer gates in) ride the same version-tagged store. */
-export type EmbeddingModelId = string
-
-/** The engine this extension package currently embeds with. */
-export const CURRENT_EMBEDDING_MODEL: EmbeddingEngineId = 'bundled-hashed-v1'
-
-/** Hashing-trick dimension (int8-quantized: 512 B per vector at rest). */
-export const EMBEDDING_DIM = 512
 
 /** The store schema (M106 scope: "versioned embeddings"). */
 export const EMBEDDING_SCHEMA = 'vexel.embeddings/v1'
-
-/** Feature emissions per document (words + trigrams + CJK bigrams). */
-export const EMBEDDING_MAX_TOKENS = 1024
-
-/** Chunk size for long documents (paragraph/sentence aware). */
-export const EMBEDDING_CHUNK_CHARS = 1200
-
-/** Chunks pooled per document (the rest is truncated, never silently). */
-export const EMBEDDING_CHUNKS_MAX = 16
 
 /** Worker batch caps: items per batch and total chars per batch. */
 export const EMBEDDING_BATCH_MAX_ITEMS = 32
@@ -113,241 +140,6 @@ export const EMBEDDING_ENGINE: EmbeddingEngineInfo = {
   tier: 'fast',
   dim: EMBEDDING_DIM,
   bundled: true,
-}
-
-// ---------------------------------------------------------------------------
-// Local FNV-1a 32-bit (numeric hashing for the feature-hashing trick; the
-// M44 fnv1a64Hex answers hex strings and is heavier than a vector inner
-// loop needs)
-// ---------------------------------------------------------------------------
-
-function fnv1a32(str: string): number {
-  let h = 0x811c9dc5
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i)
-    h = Math.imul(h, 16777619) >>> 0
-  }
-  return h >>> 0
-}
-
-// ---------------------------------------------------------------------------
-// Tokenizer: words + boundary trigrams (morphology-lite) + CJK bigrams
-// ---------------------------------------------------------------------------
-
-const WORD_RE = /[\p{L}\p{N}]+/gu
-
-function hasIdeograph(word: string): boolean {
-  return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(word)
-}
-
-/**
- * Unicode-aware tokenizer for the hashing embedder:
- * - Latin/Greek/Cyrillic words → the word token plus boundary trigrams of
- *   `^word$` (a stemmer-lite that survives inflection: "tuning"/"tuned"
- *   share `tun` features),
- * - Han/Hiragana/Katakana/Hangul runs → overlapping character bigrams
- *   (no whitespace to split on),
- * - feature emissions capped at EMBEDDING_MAX_TOKENS.
- */
-export function tokenizeForEmbedding(
-  text: string,
-  maxTokens: number = EMBEDDING_MAX_TOKENS
-): string[] {
-  const lowered = text.toLowerCase()
-  const tokens: string[] = []
-  for (const match of lowered.matchAll(WORD_RE)) {
-    if (tokens.length >= maxTokens) break
-    const word = match[0]
-    if (word === undefined) continue
-    if (hasIdeograph(word)) {
-      if (word.length === 1) {
-        tokens.push(word)
-        continue
-      }
-      for (let i = 0; i + 1 < word.length && tokens.length < maxTokens; i++) {
-        tokens.push(word.slice(i, i + 2))
-      }
-      continue
-    }
-    tokens.push(word)
-    if (word.length < 2) continue
-    const padded = '^' + word + '$'
-    for (let i = 0; i + 3 <= padded.length && tokens.length < maxTokens; i++) {
-      tokens.push(padded.slice(i, i + 3))
-    }
-  }
-  return tokens
-}
-
-// ---------------------------------------------------------------------------
-// Chunking (long documents pool EMBEDDING_CHUNKS_MAX chunk vectors)
-// ---------------------------------------------------------------------------
-
-const SENTENCE_RE = /(?<=[.!?。！？])\s+/
-
-/**
- * Split a document into ≤ EMBEDDING_CHUNK_CHARS chunks on paragraph, then
- * sentence, then hard boundaries. Paragraph separators never survive
- * inside a chunk (blank lines carry no tokens — they only cost chars).
- */
-export function chunkText(text: string, maxChars: number = EMBEDDING_CHUNK_CHARS): string[] {
-  const trimmed = text.trim()
-  if (trimmed === '') return []
-  if (trimmed.length <= maxChars) return [trimmed]
-  const chunks: string[] = []
-  let current = ''
-  const paragraphs = trimmed.split(/\n{2,}/)
-  for (const paragraph of paragraphs) {
-    const pieces: string[] = []
-    if (paragraph.length > maxChars) {
-      for (const sentence of paragraph.split(SENTENCE_RE)) {
-        if (sentence.length > maxChars) {
-          for (let i = 0; i < sentence.length; i += maxChars) {
-            pieces.push(sentence.slice(i, i + maxChars))
-          }
-        } else {
-          pieces.push(sentence)
-        }
-      }
-    } else {
-      pieces.push(paragraph)
-    }
-    for (const piece of pieces) {
-      if (current === '') current = piece
-      else if (current.length + 2 + piece.length <= maxChars) current += '\n\n' + piece
-      else {
-        chunks.push(current)
-        current = piece
-      }
-    }
-  }
-  if (current !== '') chunks.push(current)
-  return chunks
-}
-
-// ---------------------------------------------------------------------------
-// The hashing embedder
-// ---------------------------------------------------------------------------
-
-function hashInto(vec: Float32Array, token: string): void {
-  const h = fnv1a32(token)
-  const index = h % vec.length
-  // A second, decorrelated bit decides the sign (unbiased hashing trick).
-  const sign = ((h >>> 8) ^ h) & 1 ? 1 : -1
-  vec[index] = (vec[index] ?? 0) + sign
-}
-
-/** One chunk → one L2-normalized sparse hash vector. */
-export function embedText(text: string, dim: number = EMBEDDING_DIM): Float32Array {
-  const vec = new Float32Array(dim)
-  for (const token of tokenizeForEmbedding(text)) hashInto(vec, token)
-  let norm = 0
-  for (let i = 0; i < dim; i++) norm += (vec[i] ?? 0) * (vec[i] ?? 0)
-  norm = Math.sqrt(norm)
-  if (norm > 0) {
-    for (let i = 0; i < dim; i++) vec[i] = (vec[i] ?? 0) / norm
-  }
-  return vec
-}
-
-/**
- * One document → one vector: chunk, embed each chunk, mean-pool (empty
- * chunks contribute nothing) and re-normalize.
- */
-export function embedChunks(chunks: readonly string[], dim: number = EMBEDDING_DIM): Float32Array {
-  const pooled = new Float32Array(dim)
-  const bounded = chunks.slice(0, EMBEDDING_CHUNKS_MAX)
-  let used = 0
-  for (const chunk of bounded) {
-    const vec = embedText(chunk, dim)
-    for (let i = 0; i < dim; i++) pooled[i] = (pooled[i] ?? 0) + (vec[i] ?? 0)
-    used += 1
-  }
-  if (used > 0) {
-    for (let i = 0; i < dim; i++) pooled[i] = (pooled[i] ?? 0) / used
-  }
-  let norm = 0
-  for (let i = 0; i < dim; i++) norm += (pooled[i] ?? 0) * (pooled[i] ?? 0)
-  norm = Math.sqrt(norm)
-  if (norm > 0) {
-    for (let i = 0; i < dim; i++) pooled[i] = (pooled[i] ?? 0) / norm
-  }
-  return pooled
-}
-
-/** Convenience: one text through the document pipeline. */
-export function embedDocument(text: string, dim: number = EMBEDDING_DIM): Float32Array {
-  return embedChunks(chunkText(text), dim)
-}
-
-// ---------------------------------------------------------------------------
-// int8 quantization (M106 scope: "quantization (int8)")
-// ---------------------------------------------------------------------------
-
-export interface QuantizedVector {
-  model: EmbeddingModelId
-  dim: number
-  /** int8 quantized, stored base64 as (q + 128) unsigned bytes. */
-  vec: string
-  /** ‖q‖₂ of the SIGNED int8 vector (the cosine normalizer). */
-  normQ: number
-  /** Dequantization step: value ≈ (byte − 128) · scale. */
-  scale: number
-}
-
-function bytesToBase64(bytes: Uint8Array): string {
-  let bin = ''
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]!)
-  return btoa(bin)
-}
-
-function base64ToBytes(b64: string): Uint8Array {
-  const bin = atob(b64)
-  const out = new Uint8Array(bin.length)
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
-  return out
-}
-
-/** Symmetric per-vector int8 quantization (sign-safe: no −128 asymmetry). */
-export function quantizeEmbedding(vec: Float32Array, model: EmbeddingModelId): QuantizedVector {
-  const dim = vec.length
-  let maxAbs = 0
-  for (let i = 0; i < dim; i++) maxAbs = Math.max(maxAbs, Math.abs(vec[i] ?? 0))
-  const scale = maxAbs === 0 ? 0 : maxAbs / 127
-  const bytes = new Uint8Array(dim)
-  let normQ = 0
-  if (scale > 0) {
-    for (let i = 0; i < dim; i++) {
-      const q = Math.max(-127, Math.min(127, Math.round((vec[i] ?? 0) / scale)))
-      bytes[i] = q + 128
-      normQ += q * q
-    }
-  } else {
-    bytes.fill(128)
-  }
-  return { model, dim, vec: bytesToBase64(bytes), normQ: Math.sqrt(normQ), scale }
-}
-
-export interface CosineShape {
-  vec: string
-  normQ: number
-}
-
-/**
- * Cosine over two quantized vectors: with symmetric per-vector scales the
- * dequantization steps cancel exactly — dotQ / (‖q_a‖·‖q_b‖). Zero-norm
- * (empty) vectors answer 0, never NaN.
- */
-export function cosineQuantized(a: CosineShape, b: CosineShape): number {
-  if (a.normQ <= 0 || b.normQ <= 0) return 0
-  const bytesA = base64ToBytes(a.vec)
-  const bytesB = base64ToBytes(b.vec)
-  const len = Math.min(bytesA.length, bytesB.length)
-  let dot = 0
-  for (let i = 0; i < len; i++) {
-    dot += (bytesA[i]! - 128) * (bytesB[i]! - 128)
-  }
-  return dot / (a.normQ * b.normQ)
 }
 
 // ---------------------------------------------------------------------------
