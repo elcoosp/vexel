@@ -271,7 +271,11 @@ function buildSearchRows(s: PaletteState): PaletteRow[] {
         id: 'match:' + match.relPath + ':' + match.line,
         index: itemIndex++,
         title: match.relPath + ' (L' + match.line + '-L' + match.endLine + ')',
-        sub: match.snippet.split('\n')[0]?.trim().slice(0, 120),
+        // M107: a semantic match leads with its hybrid explanation (the
+        // "why" — per-source ranks + the best chunk); the raw snippet's
+        // first line stays the subtitle for plain text/symbol matches.
+        sub: match.explanation ?? match.snippet.split('\n')[0]?.trim().slice(0, 120),
+        badge: match.chunk?.kind ?? undefined,
         icon: 'file',
         isDir: false,
         selected: itemIndex - 1 === s.selectedIndex,
