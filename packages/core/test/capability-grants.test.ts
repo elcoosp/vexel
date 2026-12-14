@@ -184,6 +184,11 @@ describe('M74 — the enforced-method table (companion-side gate)', () => {
       // read-shaped behind the capability alone (the M70 rule).
       'mcp.connect',
       'mcp.call',
+      // M118: the Verify action spawns a toolchain process (tsc/
+      // py_compile/cargo check/go vet) over an isolated temp workspace —
+      // exec power needs a matching grant before the temp root is
+      // materialized, exactly like commands.run.
+      'verify.block',
     ])
   })
 
