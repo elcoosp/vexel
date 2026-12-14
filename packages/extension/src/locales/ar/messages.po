@@ -8,6 +8,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
+#: src/features/answer-grounding.ts:127
+msgid " (capped)"
+msgstr " (محدود)"
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (الدور المُستعاد)"
@@ -25,12 +29,12 @@ msgid "(optional)"
 msgstr "(اختياري)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:341
+#: src/features/palette/view.ts:337
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, zero {# عنصر} one {# عنصر واحد} two {# عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:326
+#: src/features/palette/view.ts:322
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, zero {# مرجع — {skillTitle}} one {# مرجع واحد — {skillTitle}} two {# مرجعان — {skillTitle}} few {# مراجع — {skillTitle}} many {# مرجعًا — {skillTitle}} other {# مرجع — {skillTitle}}}"
 
@@ -149,7 +153,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} من {1} دور محدد"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:313
+#: src/features/palette/view.ts:309
 msgid "{0} possible secrets"
 msgstr "{0} أسرار محتملة"
 
@@ -190,51 +194,51 @@ msgstr "{0} إصدارات"
 msgid "{count} errors"
 msgstr "{count} أخطاء"
 
-#: src/features/intake-drop.ts:506
+#: src/features/intake-drop.ts:507
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} و{extra} إضافية لم تتسع في ميزانية الرموز"
 
-#: src/features/intake-drop.ts:508
+#: src/features/intake-drop.ts:509
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} و{extra} إضافية: الأرشيفات لا تُرفق افتراضيًا"
 
-#: src/features/intake-drop.ts:510
+#: src/features/intake-drop.ts:511
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} و{extra} إضافية: الملفات التنفيذية لا تُرفق افتراضيًا"
 
-#: src/features/intake-drop.ts:512
+#: src/features/intake-drop.ts:513
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} و{extra} إضافية: تجاوز حد الحجم للملف"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:514
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} و{extra} إضافية: نوع ملف غير معروف"
 
-#: src/features/palette/view.ts:338
+#: src/features/palette/view.ts:334
 msgid "{localCount} local"
 msgstr "{localCount} محلي"
 
-#: src/features/palette/view.ts:337
+#: src/features/palette/view.ts:333
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} محلي • {remoteCount} على skills.sh"
 
-#: src/features/intake-drop.ts:264
+#: src/features/intake-drop.ts:265
 msgid "{name}: archives are not attached by default"
 msgstr "{name}: الأرشيفات لا تُرفق افتراضيًا"
 
-#: src/features/intake-drop.ts:266
+#: src/features/intake-drop.ts:267
 msgid "{name}: executables are not attached by default"
 msgstr "{name}: الملفات التنفيذية لا تُرفق افتراضيًا"
 
-#: src/features/intake-drop.ts:270
+#: src/features/intake-drop.ts:271
 msgid "{name}: over the per-file size limit"
 msgstr "{name}: تجاوز حد الحجم للملف"
 
-#: src/features/intake-drop.ts:272
+#: src/features/intake-drop.ts:273
 msgid "{name}: skipped"
 msgstr "{name}: تم تخطيه"
 
-#: src/features/intake-drop.ts:268
+#: src/features/intake-drop.ts:269
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}: نوع ملف غير معروف — أرفق نصًا أو شيفرة أو صورًا"
 
@@ -276,7 +280,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} من {1} رمز ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:311
 msgid "~{0} tok · {scan}"
 msgstr "~{0} رمز · {scan}"
 
@@ -516,6 +520,14 @@ msgstr "تُطبَّق {0} ملفات…"
 msgid "Applying..."
 msgstr "جارٍ التطبيق..."
 
+#: src/features/memory-notes.ts:472
+msgid "Approve"
+msgstr "موافقة"
+
+#: src/features/memory-notes.ts:470
+msgid "Approve suggestion"
+msgstr "الموافقة على الاقتراح"
+
 #: src/features/thread-library-panel.ts:651
 #: src/features/thread-library-panel.ts:784
 msgid "Archive"
@@ -530,7 +542,7 @@ msgstr "مؤرشف"
 msgid "Archived"
 msgstr "مؤرشف"
 
-#: src/features/intake-drop.ts:743
+#: src/features/intake-drop.ts:773
 msgid "Arrow"
 msgstr "سهم"
 
@@ -571,7 +583,7 @@ msgstr "إرفاق كليهما"
 msgid "Attach command output"
 msgstr "إرفاق مخرجات الأمر"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:778
 msgid "Attach crop"
 msgstr "إرفاق القصاصة"
 
@@ -594,6 +606,10 @@ msgstr "إرفاق صورة"
 #: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "إرفاق التعليمات بالمُحرِّر"
+
+#: src/features/memory-notes.ts:404
+msgid "Attach preamble"
+msgstr "إرفاق الديباجة"
 
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
@@ -735,7 +751,7 @@ msgstr "متاح على skills.sh"
 msgid "Back"
 msgstr "رجوع"
 
-#: src/features/palette/view.ts:143
+#: src/features/palette/view.ts:139
 msgid "Back to skills"
 msgstr "رجوع إلى المهارات"
 
@@ -749,11 +765,11 @@ msgstr "فشلت الدفعة عند {0} — تُراجع {1} ملفات"
 msgid "Batch undone"
 msgstr "أُلغيت الدفعة"
 
-#: src/features/intake-drop.ts:745
+#: src/features/intake-drop.ts:775
 msgid "Blur"
 msgstr "تشويش"
 
-#: src/features/intake-drop.ts:744
+#: src/features/intake-drop.ts:774
 msgid "Box"
 msgstr "إطار"
 
@@ -905,7 +921,7 @@ msgstr "آخر تبادل مخزَّن ({0} أدوار) • قراءة"
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:751
+#: src/features/intake-drop.ts:781
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -939,7 +955,7 @@ msgstr "فشل الالتقاط"
 msgid "Capture this thread"
 msgstr "التقاط هذه المحادثة"
 
-#: src/features/intake-drop.ts:710
+#: src/features/intake-drop.ts:740
 msgid "Captured screenshot"
 msgstr "التُقطت لقطة الشاشة"
 
@@ -1070,7 +1086,7 @@ msgstr "مسح كل شيء"
 msgid "Clear log"
 msgstr "مسح السجل"
 
-#: src/features/palette/view.ts:162
+#: src/features/palette/view.ts:158
 msgid "Clear search"
 msgstr "مسح البحث"
 
@@ -1128,7 +1144,7 @@ msgstr "معاينة القصاصة — عدّل قبل الإرفاق"
 msgid "Clip refused — no user gesture."
 msgstr "رُفضت القصاصة — لا إيماءة مستخدم."
 
-#: src/features/intake-drop.ts:661
+#: src/features/intake-drop.ts:691
 msgid "Clipboard image could not be normalized"
 msgstr "تعذر تطبيع صورة الحافظة"
 
@@ -1195,6 +1211,10 @@ msgstr "إغلاق لوحة ميزانية السياق"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "إغلاق مدير نماذج التضمين"
+
+#: src/features/memory-notes.ts:361
+msgid "Close memory notes"
+msgstr "إغلاق الملاحظات"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1769,6 +1789,11 @@ msgstr "توقف الإملاء."
 msgid "Dictation transcript"
 msgstr "نص الإملاء"
 
+#. placeholder {0}: annotation.suggestion
+#: src/features/answer-grounding.ts:147
+msgid "did you mean {0}?"
+msgstr "هل تقصد {0}؟"
+
 #: src/features/prompt-history-panel.ts:455
 msgid "Diff"
 msgstr "فرق"
@@ -1791,6 +1816,10 @@ msgstr "معطّل — التعليمات غير الموثوقة تتطلب ت�
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "تجاهل"
+
+#: src/features/memory-notes.ts:478
+msgid "Dismiss suggestion"
+msgstr "تجاهل الاقتراح"
 
 #: src/features/skill-suggest.ts:159
 msgid "Dismiss the suggestion"
@@ -1841,24 +1870,24 @@ msgstr "منزَّل ويديره متصفحك — يذكر الحجم وقت ا
 msgid "downloading"
 msgstr "جارٍ التنزيل"
 
-#: src/features/intake-drop.ts:842
+#: src/features/intake-drop.ts:872
 msgid "Drag a selection on the screenshot first"
 msgstr "اسحب تحديدًا على لقطة الشاشة أولًا"
 
-#: src/features/intake-drop.ts:718
+#: src/features/intake-drop.ts:748
 msgid "Drag to select a region, annotate, then attach"
 msgstr "اسحب لتحديد منطقة، وضّح، ثم أرفق"
 
-#: src/features/intake-drop.ts:615
+#: src/features/intake-drop.ts:645
 msgid "Drop could not be attached — try the paperclip"
 msgstr "تعذر إرفاق الإسقاط — جرب المشبك"
 
-#: src/features/intake-drop.ts:350
+#: src/features/intake-drop.ts:351
 msgid "Drop files, folders or images to attach"
 msgstr "أفلِت ملفات أو مجلدات أو صورًا للإرفاق"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:492
+#: src/features/intake-drop.ts:493
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "خطة الإسقاط: {acceptedCount} مرفقة، {0} متخطاة · {tokens} من {budget} رمز"
 
@@ -1976,9 +2005,17 @@ msgstr "كل سلوك في Vexel يمكنك ضبطه، مع الافتراضي �
 msgid "Everything"
 msgstr "كل شيء"
 
+#: src/features/memory-notes.ts:466
+msgid "evidence"
+msgstr "الدليل"
+
 #: src/features/snippet-panel.ts:378
 msgid "expansion is all-or-nothing."
 msgstr "التوسيع كله أو لا شيء."
+
+#: src/features/memory-notes.ts:447
+msgid "expires"
+msgstr "ينتهي"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
@@ -2178,7 +2215,7 @@ msgstr "تصفية حسب الموقع"
 msgid "Filter failures"
 msgstr "تصفية الإخفاقات"
 
-#: src/features/palette/view.ts:223
+#: src/features/palette/view.ts:219
 msgid "Filter references..."
 msgstr "تصفية المراجع..."
 
@@ -2187,11 +2224,11 @@ msgstr "تصفية المراجع..."
 msgid "Filter rows"
 msgstr "تصفية الصفوف"
 
-#: src/features/palette/view.ts:226
+#: src/features/palette/view.ts:222
 msgid "Filter skills..."
 msgstr "تصفية المهارات..."
 
-#: src/features/palette/view.ts:225
+#: src/features/palette/view.ts:221
 msgid "Filter this folder or search files..."
 msgstr "صفِّ هذا المجلد أو ابحث في الملفات..."
 
@@ -2247,9 +2284,16 @@ msgstr "مجلد"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:591
+#: src/features/intake-drop.ts:621
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "سياق المجلد من {folderName}: {0} ملفات، {1} متخطاة · {2} رمز"
+
+#. placeholder {0}: optimized.beforeTokens
+#. placeholder {1}: optimized.afterTokens
+#. placeholder {2}: optimized.excludedCount
+#: src/features/intake-drop.ts:616
+msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
+msgstr "تم تحسين سياق المجلد: {0} → {1} رمزة، {2} مستبعدة — كل تغيير مُدرج في المرفق"
 
 #: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
@@ -2309,6 +2353,10 @@ msgstr "أنشئ اختبارات وحدة وتكامل عالية الدلال�
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "ملخص مولَّد — {engineLabel}، تحقق منه مقابل الإجابة."
 
+#: src/features/memory-notes.ts:443
+msgid "global"
+msgstr "عام"
+
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "اذهب إلى المجلد الأصل"
@@ -2320,6 +2368,15 @@ msgstr "تم رفض الإذن — راجع سياسة الإمكانيات وح
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
 msgstr "المواقع المصرح بها"
+
+#: src/features/answer-grounding.ts:124
+msgid "Grounding checks"
+msgstr "فحوصات التأسيس"
+
+#. placeholder {0}: String(result.annotations.length)
+#: src/features/answer-grounding.ts:127
+msgid "Grounding checks: {0}"
+msgstr "فحوصات التأسيس: {0}"
 
 #: src/audit/audit-surface.ts:119
 msgid "Group by thread"
@@ -2336,6 +2393,10 @@ msgstr "إخفاء الفرق"
 #: src/features/structured-panel.ts:552
 msgid "Hide source"
 msgstr "إخفاء المصدر"
+
+#: src/features/answer-grounding.ts:137
+msgid "high confidence"
+msgstr "ثقة عالية"
 
 #: src/features/voice-dictation-panel.ts:350
 msgid "Hold to dictate"
@@ -2366,24 +2427,28 @@ msgstr "أوافق على تنزيل هذا النموذج على هذا الج�
 msgid "identical"
 msgstr "مطابق"
 
-#: src/features/intake-drop.ts:452
-#: src/features/intake-drop.ts:895
+#: src/features/intake-drop.ts:453
+#: src/features/intake-drop.ts:925
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "فشل إرفاق الصورة — رفض المُركِّب الملف"
 
-#: src/features/intake-drop.ts:431
+#: src/features/intake-drop.ts:432
 msgid "Image attach failed — the composer refused the files"
 msgstr "فشل إرفاق الصورة — رفض المُركِّب الملفات"
 
-#: src/features/intake-drop.ts:673
+#: src/features/intake-drop.ts:703
 msgid "Image attached from clipboard"
 msgstr "لُصقت صورة من الحافظة"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:449
+#: src/features/intake-drop.ts:450
 msgid "Image attached: {0}"
 msgstr "لُصقت صورة: {0}"
+
+#: src/features/answer-grounding.ts:130
+msgid "import"
+msgstr "استيراد"
 
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
@@ -2518,7 +2583,7 @@ msgstr "مستند التعليمات"
 msgid "Interactive tutorials"
 msgstr "دروس تفاعلية"
 
-#: src/features/palette/view.ts:116
+#: src/features/palette/view.ts:113
 msgid "Interactive welcome tour & local folder setup"
 msgstr "جولة ترحيب تفاعلية وإعداد مجلد محلي"
 
@@ -2526,7 +2591,7 @@ msgstr "جولة ترحيب تفاعلية وإعداد مجلد محلي"
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON غير صالح — لم يُطبق شيء"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "استدعاء أداة MCP (مشغّل باستدعاء المستخدم M98)"
 
@@ -2781,12 +2846,12 @@ msgstr "التطابقات"
 msgid "Math tools"
 msgstr "أدوات الرياضيات"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:155
+#: src/features/palette.ts:143
 msgid "MCP result inserted"
 msgstr "تم إدراج نتيجة MCP"
 
@@ -2801,6 +2866,19 @@ msgstr "أدوات MCP (باستدعاء المستخدم)"
 #: src/features/mcp-run-surface.ts:245
 msgid "MCP tools need the companion native host ("
 msgstr "أدوات MCP تحتاج مضيف المرافق الأصلي ("
+
+#: src/features/answer-grounding.ts:137
+msgid "medium confidence"
+msgstr "ثقة متوسطة"
+
+#: src/features/memory-notes.ts:352
+#: src/features/memory-notes.ts:357
+msgid "Memory notes"
+msgstr "الملاحظات"
+
+#: src/features/memory-notes.ts:382
+msgid "Memory notes list"
+msgstr "قائمة الملاحظات"
 
 #: src/features/code-save.ts:716
 msgid "Merge"
@@ -2885,11 +2963,11 @@ msgstr "الاسم"
 msgid "Name the profile first"
 msgstr "سمِّ الملف الشخصي أولًا"
 
-#: src/features/palette/view.ts:192
+#: src/features/palette/view.ts:188
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "تنقّل: الأسهم | إدراج: Enter | الأصل: يسار"
 
-#: src/features/palette/view.ts:191
+#: src/features/palette/view.ts:187
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "تنقّل: الأسهم | تحديد: مسافة | إرفاق: Enter | Pack: Shift+Enter"
 
@@ -3073,6 +3151,10 @@ msgstr "لا ميكروفون."
 msgid "No models yet."
 msgstr "لا نماذج بعد."
 
+#: src/features/memory-notes.ts:498
+msgid "No notes yet — add one or approve a suggestion."
+msgstr "لا ملاحظات بعد — أضف واحدة أو وافق على اقتراح."
+
 #: src/features/notify.ts:293
 #: src/popup.ts:90
 #: src/popup.ts:96
@@ -3104,11 +3186,11 @@ msgstr "لا توجد قرارات صلاحيات محفوظة."
 msgid "No safe skills directory for this name."
 msgstr "لا يوجد دليل مهارات آمن لهذا الاسم."
 
-#: src/features/palette/search-effects.ts:45
+#: src/features/palette/search-effects.ts:46
 msgid "No search matches to attach"
 msgstr "لا توجد نتائج بحث لإرفاقها"
 
-#: src/features/palette/view.ts:314
+#: src/features/palette/view.ts:310
 msgid "No secrets detected"
 msgstr "لم يُكشف أسرار"
 
@@ -3131,6 +3213,10 @@ msgstr "لا محرك كلام متاح في هذا السياق."
 #: src/features/ocr-preview-card.ts:321
 msgid "no structure is invented."
 msgstr "لا تُبتكر أي بنية."
+
+#: src/features/memory-notes.ts:505
+msgid "No suggestions pending."
+msgstr "لا اقتراحات معلقة."
 
 #: src/audit/audit-surface.ts:192
 msgid "No thread"
@@ -3173,6 +3259,10 @@ msgstr "لم يُوثق بعد"
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "لا شيء مرفق بعد."
+
+#: src/features/memory-notes.ts:510
+msgid "Nothing attaches — the store is empty or nothing matches this workspace."
+msgstr "لا يُرفق شيء — المخزن فارغ أو لا شيء يطابق مساحة العمل هذه."
 
 #: src/features/branch-panel.ts:366
 msgid "Nothing captured yet — captured threads and their forks appear here."
@@ -3459,6 +3549,10 @@ msgstr "انتهت صلاحية مفتاح المزاوجة"
 msgid "Paste a patch first"
 msgstr "الصق رقعة أولاً"
 
+#: src/features/memory-notes.ts:388
+msgid "Paste a thread to extract preference suggestions…"
+msgstr "الصق محادثة لاستخراج اقتراحات التفضيلات…"
+
 #: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "الصق مستند JSON بصيغة vexel.workflow/v1"
@@ -3522,6 +3616,10 @@ msgstr "نص الرقعة"
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "طُبقت الرقعة على {0}"
+
+#: src/features/answer-grounding.ts:131
+msgid "path"
+msgstr "مسار"
 
 #: src/features/structured-panel.ts:264
 msgid "Path copied"
@@ -3651,6 +3749,15 @@ msgstr "أسرار محتملة: {0}"
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
 #~ msgstr "تدرّب على مهارتي السبب الجذري وكتابة الاختبارات على مثال محلول، ثم تحقق من الاختصارات."
+
+#: src/features/memory-notes.ts:394
+#: src/features/memory-notes.ts:398
+msgid "Preamble preview"
+msgstr "معاينة الديباجة"
+
+#: src/features/memory-notes.ts:512
+msgid "Preamble tokens:"
+msgstr "رمزات الديباجة:"
 
 #: src/options.ts:97
 msgid "Preferred voice"
@@ -4042,9 +4149,17 @@ msgstr "فشل الإزالة: {errMsg}"
 msgid "Remove large attachments"
 msgstr "إزالة المرفقات الكبيرة"
 
+#: src/features/memory-notes.ts:451
+msgid "Remove note"
+msgstr "إزالة الملاحظة"
+
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
 msgstr "إزالة السجل"
+
+#: src/features/memory-notes.ts:377
+msgid "Remove selected"
+msgstr "إزالة المحدد"
 
 #. placeholder {0}: override.pattern
 #: src/options.ts:437
@@ -4318,11 +4433,11 @@ msgid "rows match"
 msgstr "صفوف مطابقة"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4471,25 +4586,25 @@ msgstr "جارٍ الحفظ..."
 msgid "scope {0}"
 msgstr "النطاق {0}"
 
-#: src/features/intake-drop.ts:363
+#: src/features/intake-drop.ts:364
 msgid "Screenshot"
 msgstr "لقطة شاشة"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:910
+#: src/features/intake-drop.ts:940
 msgid "Screenshot attached ({0} ms)"
 msgstr "لُصقت لقطة الشاشة ({0} مللي ثانية)"
 
-#: src/features/intake-drop.ts:942
+#: src/features/intake-drop.ts:972
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "رُفض التقاط لقطة الشاشة — أعد المحاولة بعد التفاعل مع الصفحة"
 
-#: src/features/intake-drop.ts:702
+#: src/features/intake-drop.ts:732
 msgid "Screenshot crop"
 msgstr "قص لقطة الشاشة"
 
-#: src/features/intake-drop.ts:851
-#: src/features/intake-drop.ts:916
+#: src/features/intake-drop.ts:881
+#: src/features/intake-drop.ts:946
 msgid "Screenshot crop failed on this device"
 msgstr "فشل قص لقطة الشاشة على هذا الجهاز"
 
@@ -4505,7 +4620,7 @@ msgstr "مرر إلى آخر برومبت"
 msgid "Scroll to your last prompt"
 msgstr "مرر إلى آخر برومبت لك"
 
-#: src/features/palette/view.ts:155
+#: src/features/palette/view.ts:151
 msgid "Search a skill or file..."
 msgstr "ابحث عن مهارة أو ملف..."
 
@@ -4516,6 +4631,10 @@ msgstr "ابحث في JSON"
 #: src/features/structured-panel.ts:195
 msgid "Search JSON keys and values"
 msgstr "ابحث في مفاتيح وقيم JSON"
+
+#: src/features/memory-notes.ts:368
+msgid "Search memory notes"
+msgstr "البحث في الملاحظات"
 
 #: src/features/prompt-history-panel.ts:307
 msgid "Search prompts"
@@ -4549,6 +4668,10 @@ msgstr "ابحث في المحادثات"
 #: src/features/thread-library-panel.ts:375
 msgid "Search threads…"
 msgstr "ابحث في المحادثات…"
+
+#: src/features/memory-notes.ts:369
+msgid "Search…"
+msgstr "بحث…"
 
 #: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
@@ -4592,9 +4715,17 @@ msgstr "اختر نمط جلسة أولاً."
 msgid "Select all"
 msgstr "تحديد الكل"
 
+#: src/features/memory-notes.ts:374
+msgid "Select all notes"
+msgstr "تحديد الكل"
+
 #: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "لا تحدد شيئًا"
+
+#: src/features/memory-notes.ts:433
+msgid "Select note"
+msgstr "تحديد الملاحظة"
 
 #: src/features/test-summary-surface.ts:179
 msgid "selected"
@@ -4805,7 +4936,7 @@ msgid "Skill write failed"
 msgstr "فشل كتابة المهارة"
 
 #: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:146
+#: src/features/palette/view.ts:142
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "المهارات"
@@ -5010,6 +5141,10 @@ msgstr "استُخدم {0} ميجابايت من {1} ميجابايت"
 msgid "Stored sealed on this device only."
 msgstr "محفوظ مختوم على هذا الجهاز فقط."
 
+#: src/features/memory-notes.ts:391
+msgid "Suggest from text"
+msgstr "اقتراح من النص"
+
 #. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
 #: src/features/skill-suggest.ts:168
 msgid "Suggested because {0}"
@@ -5027,9 +5162,17 @@ msgstr "إصلاحات مقترحة من الأسئلة الشائعة المح�
 msgid "Suggested from the session context"
 msgstr "مُقترَح من سياق الجلسة"
 
+#: src/features/memory-notes.ts:385
+msgid "Suggested notes"
+msgstr "الملاحظات المقترحة"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "فرق إعادة الكتابة المقترحة"
+
+#: src/features/memory-notes.ts:384
+msgid "Suggestions (nothing is stored without approval)"
+msgstr "الاقتراحات (لا يُحفظ شيء دون موافقة)"
 
 #: src/features/budget-panel.ts:303
 msgid "Summarize"
@@ -5054,6 +5197,10 @@ msgstr "مسار مريب"
 #: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "تبديل المجلد"
+
+#: src/features/answer-grounding.ts:132
+msgid "symbol"
+msgstr "رمز"
 
 #: src/features/palette/view-rows.ts:229
 msgid "Symbols"
@@ -5350,6 +5497,10 @@ msgstr "مخطط المحادثة"
 #: src/features/thread-library-panel.ts:820
 msgid "Thread saved to the library"
 msgstr "حُفظت المحادثة إلى المكتبة"
+
+#: src/features/memory-notes.ts:387
+msgid "Thread text to analyze"
+msgstr "نص المحادثة للتحليل"
 
 #: src/features/project-instructions.ts:189
 msgid "Thread: attached"
@@ -5763,6 +5914,10 @@ msgstr "ما تفعله كل موقع مدعوم، مولّد من المحول�
 msgid "While the palette is open"
 msgstr "أثناء فتح اللوحة"
 
+#: src/features/memory-notes.ts:406
+msgid "Wipe all notes"
+msgstr "مسح كل الملاحظات"
+
 #: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "اكتمل سير العمل."
@@ -5778,6 +5933,10 @@ msgstr "تم إدراج مطالبة سير العمل — راجعها وأرس
 #: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "سير العمل"
+
+#: src/features/memory-notes.ts:443
+msgid "workspace"
+msgstr "مساحة العمل"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
