@@ -98,6 +98,14 @@ export interface CodeToolbarDeps {
    * no button renders (the benches/examples stubs stay label-complete).
    */
   saveSnippet?(content: string, lang: string, path?: string): void
+  /**
+   * M133 (milestones/M133.md): "Turn code blocks into runnable cells" —
+   * the notebook seam the wired entry provides for a runnable language
+   * when the kill switch is on: dispatching opens the notebook panel with
+   * the card's source. Absent → no button renders (the benches/examples
+   * stubs stay label-complete).
+   */
+  runCell?(): void
 }
 
 /**
@@ -115,6 +123,8 @@ export interface ToolbarLabels {
   lineNumbers: string
   /** M127: the snippet-library save action (rendered when the dep exists). */
   saveSnippet: string
+  /** M133: the notebook run action (rendered when the dep exists). */
+  runCell?: string
 }
 
 export interface CodeToolbarCoreDeps extends CodeToolbarDeps {
@@ -189,9 +199,18 @@ export function attachCodeToolbarCore(card: Element, deps: CodeToolbarCoreDeps):
     typeof deps.saveSnippet === 'function'
       ? makeButton('save-snippet', deps.labels.saveSnippet)
       : null
+  // M133: the notebook run renders ONLY when the dep exists — a toolbar
+  // without the notebook seam stays honest (the wired entry passes it for
+  // a runnable language with the kill switch on; the benches/examples
+  // stubs omit it).
+  const runCellBtn =
+    typeof deps.runCell === 'function' && deps.labels.runCell !== undefined
+      ? makeButton('run-cell', deps.labels.runCell)
+      : null
 
   bar.append(copyRaw, copyFence)
   if (copyPath) bar.appendChild(copyPath)
+  if (runCellBtn) bar.appendChild(runCellBtn)
   if (saveSnippetBtn) bar.appendChild(saveSnippetBtn)
   bar.append(wrapBtn, collapseBtn, lineNumbersBtn)
 
@@ -250,6 +269,12 @@ export function attachCodeToolbarCore(card: Element, deps: CodeToolbarCoreDeps):
   if (saveSnippetBtn) {
     saveSnippetBtn.addEventListener('click', () => {
       deps.saveSnippet?.(deps.getSource(), deps.lang, deps.path)
+    })
+  }
+
+  if (runCellBtn) {
+    runCellBtn.addEventListener('click', () => {
+      deps.runCell?.()
     })
   }
 
