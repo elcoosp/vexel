@@ -114,6 +114,11 @@ export const STORAGE_KEYS = {
   // notes live only in memory and on the extension-internal rpc wire; at
   // rest the key holds ciphertext only.
   memoryNotes: 'vexel:memory-notes:v1',
+  // M138: the personalization preference rules — ONE sealed envelope ({iv,
+  // ct}) like the M111 memory notes: learned preferences are user content,
+  // so the plaintext rules live only in memory and on the
+  // extension-internal rpc wire; at rest the key holds ciphertext only.
+  personalization: 'vexel:personalization:v1',
   // M106: the local embedding vectors for library threads — ONE sealed
   // envelope ({iv, ct}, AES-GCM through the offscreen vault). Vectors are
   // DERIVED user content, so they follow the same at-rest discipline as the
@@ -196,6 +201,10 @@ export const NAMESPACE_BUDGETS = {
   // each — a few KB at any realistic cap; the budget refuses pathological
   // stores instead of silently evicting user data).
   memoryNotes: 256 * 1024,
+  // M138: the sealed personalization envelope (≤ 200 rules of ≤ 240-char
+  // text + bounded evidence — a few KB at the cap; the budget refuses
+  // pathological stores instead of silently evicting user data).
+  personalization: 64 * 1024,
   // M106: the sealed embeddings envelope (≤ 500 threads × 512 int8 bytes ≈
   // 256 KB of vectors; the budget refuses pathological stores — the vectors
   // are rebuildable, but they are derived user content, not a cache).
@@ -553,6 +562,31 @@ export const MEMORY_NOTES_STORE_DEF: StoreDef<MemoryNotesEnvelopeV1> = {
   migrations: { 0: () => ({ enc: { iv: '', ct: '' }, updatedAt: 0 }) },
   fallback: { enc: { iv: '', ct: '' }, updatedAt: 0 },
   maxBytes: NAMESPACE_BUDGETS.memoryNotes,
+}
+
+/** M138: the at-rest shape — ONE sealed envelope, no plaintext at rest. */
+export interface PersonalizationEnvelopeV1 {
+  enc: { iv: string; ct: string }
+  updatedAt: number
+}
+
+const isPersonalizationEnvelope = (raw: unknown): raw is PersonalizationEnvelopeV1 =>
+  isRecord(raw) &&
+  isRecord(raw.enc) &&
+  typeof raw.enc.iv === 'string' &&
+  typeof raw.enc.ct === 'string' &&
+  typeof raw.updatedAt === 'number'
+
+export const PERSONALIZATION_STORE_DEF: StoreDef<PersonalizationEnvelopeV1> = {
+  key: STORAGE_KEYS.personalization,
+  version: 1,
+  validate: isPersonalizationEnvelope,
+  // An absent envelope is the store's empty state (the M108 discipline):
+  // iv/ct '' = no rules yet; a raw non-envelope value is corruption and
+  // is dropped (the plaintext shape was never stored at any version).
+  migrations: { 0: () => ({ enc: { iv: '', ct: '' }, updatedAt: 0 }) },
+  fallback: { enc: { iv: '', ct: '' }, updatedAt: 0 },
+  maxBytes: NAMESPACE_BUDGETS.personalization,
 }
 
 /** M113: the at-rest shape — ONE sealed envelope, no plaintext at rest. */
@@ -1010,6 +1044,10 @@ export interface VexelStores {
   memory: {
     notes: VersionedStore<MemoryNotesEnvelopeV1>
   }
+  /** `local` area — the M138 personalization preference rules (sealed envelope at rest). */
+  personalization: {
+    rules: VersionedStore<PersonalizationEnvelopeV1>
+  }
   /** `local` area — the M105 AI model manager's metadata records. */
   ai: {
     models: VersionedStore<Record<string, AiModelRecordV1>>
@@ -1124,6 +1162,10 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     memory: {
       /** M111: the user-curated memory notes (sealed envelope at rest). */
       notes: defineStore(MEMORY_NOTES_STORE_DEF, { area: local, ...ports }),
+    },
+    personalization: {
+      /** M138: the learned preference rules (sealed envelope at rest). */
+      rules: defineStore(PERSONALIZATION_STORE_DEF, { area: local, ...ports }),
     },
     ai: {
       /** M105: the AI model manager's metadata records. */
