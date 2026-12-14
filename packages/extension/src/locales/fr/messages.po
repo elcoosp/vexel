@@ -194,23 +194,23 @@ msgstr "{0} versions"
 msgid "{count} errors"
 msgstr "{count} erreurs"
 
-#: src/features/intake-drop.ts:507
+#: src/features/intake-drop.ts:533
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} et {extra} autres ne tiennent pas dans le budget de tokens"
 
-#: src/features/intake-drop.ts:509
+#: src/features/intake-drop.ts:535
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} et {extra} autres : les archives ne sont pas jointes par défaut"
 
-#: src/features/intake-drop.ts:511
+#: src/features/intake-drop.ts:537
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} et {extra} autres : les exécutables ne sont pas joints par défaut"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:539
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} et {extra} autres : au-delà de la limite par fichier"
 
-#: src/features/intake-drop.ts:514
+#: src/features/intake-drop.ts:540
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} et {extra} autres : type de fichier inconnu"
 
@@ -225,23 +225,23 @@ msgstr "{localCount} locaux"
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} locaux • {remoteCount} sur skills.sh"
 
-#: src/features/intake-drop.ts:265
+#: src/features/intake-drop.ts:266
 msgid "{name}: archives are not attached by default"
 msgstr "{name} : les archives ne sont pas jointes par défaut"
 
-#: src/features/intake-drop.ts:267
+#: src/features/intake-drop.ts:268
 msgid "{name}: executables are not attached by default"
 msgstr "{name} : les exécutables ne sont pas joints par défaut"
 
-#: src/features/intake-drop.ts:271
+#: src/features/intake-drop.ts:272
 msgid "{name}: over the per-file size limit"
 msgstr "{name} : au-delà de la limite par fichier"
 
-#: src/features/intake-drop.ts:273
+#: src/features/intake-drop.ts:274
 msgid "{name}: skipped"
 msgstr "{name} : ignoré"
 
-#: src/features/intake-drop.ts:269
+#: src/features/intake-drop.ts:270
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name} : type de fichier inconnu — joignez du texte, du code ou des images"
 
@@ -323,7 +323,7 @@ msgid "✓ Done"
 msgstr "✓ Terminé"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:86
+#: src/features/palette/effects.ts:81
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" removed!"
 
@@ -393,6 +393,14 @@ msgstr "Ajouter une étiquette à ce fil"
 msgid "Add tag…"
 msgstr "Ajouter une étiquette…"
 
+#: src/features/personalization.ts:580
+msgid "Adopt"
+msgstr "Adopter"
+
+#: src/features/personalization.ts:578
+msgid "Adopt preference"
+msgstr "Adopter la préférence"
+
 #: src/options.ts:56
 msgid "Advanced"
 msgstr "Avancé"
@@ -430,6 +438,14 @@ msgstr "Tous les types"
 #: src/audit/audit-surface.ts:105
 msgid "All outcomes"
 msgstr "Tous les résultats"
+
+#: src/features/personalization.ts:501
+msgid "All preference rules"
+msgstr "Toutes les règles de préférence"
+
+#: src/features/personalization.ts:500
+msgid "All rules (evidence and status)"
+msgstr "Toutes les règles (preuves et statut)"
 
 #: src/features/thread-library-panel.ts:419
 msgid "All sites"
@@ -485,14 +501,30 @@ msgstr "Réponse capturée — passer à l'étape suivante ?"
 msgid "Answer to read"
 msgstr "Réponse à lire"
 
+#: src/features/personalization.ts:571
+msgid "Application preview"
+msgstr "Aperçu de l’application"
+
 #: src/features/patch-pipeline-surface.ts:237
 msgid "applied"
 msgstr "appliqués"
+
+#: src/features/personalization.ts:496
+msgid "Applied (each preference is one memory note)"
+msgstr "Appliquées (chaque préférence est une note de mémoire)"
 
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
 msgstr "{0} fichiers appliqués"
+
+#: src/features/personalization.ts:497
+msgid "Applied preferences"
+msgstr "Préférences appliquées"
+
+#: src/features/personalization.ts:562
+msgid "applied via memory note"
+msgstr "appliquée via une note de mémoire"
 
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
@@ -581,7 +613,7 @@ msgstr "archivé"
 msgid "Archived"
 msgstr "Archivés"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:800
 msgid "Arrow"
 msgstr "Flèche"
 
@@ -622,7 +654,7 @@ msgstr "Joindre les deux"
 msgid "Attach command output"
 msgstr "Joindre la sortie de la commande"
 
-#: src/features/intake-drop.ts:779
+#: src/features/intake-drop.ts:805
 msgid "Attach crop"
 msgstr "Joindre le recadrage"
 
@@ -811,11 +843,11 @@ msgstr "Échec du lot à {0} — {1} fichiers annulés"
 msgid "Batch undone"
 msgstr "Lot annulé"
 
-#: src/features/intake-drop.ts:776
+#: src/features/intake-drop.ts:802
 msgid "Blur"
 msgstr "Flou"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:801
 msgid "Box"
 msgstr "Cadre"
 
@@ -973,7 +1005,7 @@ msgstr "Dernier échange en cache ({0} tours) • Lecture"
 #: src/features/code-save.ts:296
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:350
-#: src/features/intake-drop.ts:782
+#: src/features/intake-drop.ts:808
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -1011,7 +1043,7 @@ msgstr "Échec de la capture"
 msgid "Capture this thread"
 msgstr "Capturer ce fil"
 
-#: src/features/intake-drop.ts:741
+#: src/features/intake-drop.ts:767
 msgid "Captured screenshot"
 msgstr "Capture d'écran prise"
 
@@ -1224,7 +1256,7 @@ msgstr "Aperçu de l’extrait — modifier avant de joindre"
 msgid "Clip refused — no user gesture."
 msgstr "Extrait refusé — aucun geste de l’utilisateur."
 
-#: src/features/intake-drop.ts:692
+#: src/features/intake-drop.ts:718
 msgid "Clipboard image could not be normalized"
 msgstr "Impossible de normaliser l’image du presse-papiers"
 
@@ -1260,7 +1292,7 @@ msgid "Clipboard write blocked"
 msgstr "Impossible d'écrire dans le presse-papiers"
 
 #: src/features/cheat-sheet.ts:130
-#: src/features/notebook-panel.ts:346
+#: src/features/notebook-panel.ts:352
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 #: src/features/usage-insights.ts:374
@@ -1298,6 +1330,10 @@ msgstr "Fermer le gestionnaire de modèles d’embeddings"
 #: src/features/memory-notes.ts:361
 msgid "Close memory notes"
 msgstr "Fermer les notes"
+
+#: src/features/personalization.ts:479
+msgid "Close personalization"
+msgstr "Fermer la personnalisation"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1523,7 +1559,7 @@ msgstr "Connecter un dossier de projet"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:391
+#: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
 msgstr "Dossier connecté : {0}"
 
@@ -1763,14 +1799,14 @@ msgstr "Copier avec le chemin"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "Copier vos statistiques d'utilisation en JSON dans le presse-papiers"
 
-#: src/features/palette/knowledge-attach.ts:33
+#: src/features/palette/knowledge-attach.ts:38
 msgid "Could not load knowledge content"
 msgstr "Impossible de charger le contenu de la source de savoir"
 
+#: src/features/palette/effects.ts:175
 #: src/features/palette/effects.ts:180
-#: src/features/palette/effects.ts:185
-#: src/features/palette/effects.ts:200
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:195
+#: src/features/palette/effects.ts:219
 msgid "Could not load skill content"
 msgstr "Impossible de charger le contenu du skill"
 
@@ -1801,6 +1837,13 @@ msgstr "Onglet actuel"
 #: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "Flux personnalisé (JSON)"
+
+#. placeholder {0}: String(tabular.summary.rowCount)
+#. placeholder {1}: String(tabular.summaryTokens)
+#. placeholder {2}: String(tabular.rawTokens)
+#: src/features/intake-drop.ts:478
+msgid "Data summarized: {0} rows, {1} tokens instead of {2}"
+msgstr "Données résumées : {0} lignes, {1} jetons au lieu de {2}"
 
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
@@ -1947,9 +1990,14 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Désactivé — les instructions non fiables exigent une activation explicite."
 
 #: src/features/budget-panel.ts:302
+#: src/features/personalization.ts:586
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Fermer"
+
+#: src/features/personalization.ts:584
+msgid "Dismiss preference"
+msgstr "Rejeter la préférence"
 
 #: src/features/memory-notes.ts:478
 msgid "Dismiss suggestion"
@@ -1972,7 +2020,7 @@ msgstr "N'existe pas"
 msgid "Done"
 msgstr "Done"
 
-#: src/features/notebook-panel.ts:349
+#: src/features/notebook-panel.ts:355
 msgid "Done."
 msgstr "Terminé."
 
@@ -2015,24 +2063,24 @@ msgstr "Téléchargé et géré par votre navigateur — la taille est indiquée
 msgid "downloading"
 msgstr "téléchargement"
 
-#: src/features/intake-drop.ts:873
+#: src/features/intake-drop.ts:899
 msgid "Drag a selection on the screenshot first"
 msgstr "Tracez d'abord une sélection sur la capture"
 
-#: src/features/intake-drop.ts:749
+#: src/features/intake-drop.ts:775
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Tracez une sélection, annotez, puis joignez"
 
-#: src/features/intake-drop.ts:646
+#: src/features/intake-drop.ts:672
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Le dépôt n’a pas pu être joint — essayez le trombone"
 
-#: src/features/intake-drop.ts:351
+#: src/features/intake-drop.ts:352
 msgid "Drop files, folders or images to attach"
 msgstr "Déposez des fichiers, des dossiers ou des images pour les joindre"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:493
+#: src/features/intake-drop.ts:519
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Plan du dépôt : {acceptedCount} joints, {0} ignorés · {tokens} sur {budget} tokens"
 
@@ -2169,6 +2217,7 @@ msgid "Everything"
 msgstr "Tout"
 
 #: src/features/memory-notes.ts:466
+#: src/features/personalization.ts:552
 msgid "evidence"
 msgstr "preuve"
 
@@ -2182,6 +2231,7 @@ msgstr "expire"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:354
+#: src/features/personalization.ts:512
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "Exporter"
@@ -2277,6 +2327,10 @@ msgstr "Exporté avec d’éventuels secrets : {0}"
 msgid "Extract"
 msgstr "Extraire"
 
+#: src/features/personalization.ts:489
+msgid "Extract preferences"
+msgstr "Extraire les préférences"
+
 #: src/features/ai-manager-panel.ts:136
 #: src/features/command-run-surface.ts:116
 #: src/features/command-run-surface.ts:134
@@ -2298,7 +2352,7 @@ msgstr "Requêtes échouées"
 msgid "Failed to write file"
 msgstr "Échec de l'écriture du fichier"
 
-#: src/features/notebook-panel.ts:352
+#: src/features/notebook-panel.ts:358
 msgid "Failed."
 msgstr "Échec."
 
@@ -2342,7 +2396,7 @@ msgstr "Fonctionnalités dégradées"
 #~ msgid "Fetching {instName} (pinned commit)..."
 #~ msgstr "Récupération de {instName} (commit épinglé)…"
 
-#: src/features/palette/effects.ts:94
+#: src/features/palette/effects.ts:89
 msgid "Fetching {name} ({repo})..."
 msgstr "Récupération de {name} ({repo})…"
 
@@ -2473,14 +2527,14 @@ msgstr "Dossier"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:622
+#: src/features/intake-drop.ts:648
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Contexte du dossier {folderName} : {0} fichiers, {1} ignorés · {2} tokens"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:617
+#: src/features/intake-drop.ts:643
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Contexte du dossier optimisé : {0} → {1} jetons, {2} exclus — chaque changement est listé dans la pièce jointe"
 
@@ -2525,6 +2579,10 @@ msgstr "Dupliqué dans un nouveau prompt."
 #: src/features/export-panel.ts:232
 msgid "Format"
 msgstr "Format"
+
+#: src/features/personalization.ts:540
+msgid "formatting"
+msgstr "formatage"
 
 #: src/features/mcp-run-surface.ts:285
 msgid "Frequent:"
@@ -2624,22 +2682,22 @@ msgstr "J'accepte de télécharger ce modèle sur cet appareil"
 msgid "identical"
 msgstr "identique"
 
-#: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:926
+#: src/features/intake-drop.ts:462
+#: src/features/intake-drop.ts:952
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Impossible de joindre l’image — le composeur a refusé le fichier"
 
-#: src/features/intake-drop.ts:432
+#: src/features/intake-drop.ts:441
 msgid "Image attach failed — the composer refused the files"
 msgstr "Impossible de joindre les images — le composeur a refusé les fichiers"
 
-#: src/features/intake-drop.ts:704
+#: src/features/intake-drop.ts:730
 msgid "Image attached from clipboard"
 msgstr "Image jointe depuis le presse-papiers"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:450
+#: src/features/intake-drop.ts:459
 msgid "Image attached: {0}"
 msgstr "Image jointe : {0}"
 
@@ -2647,6 +2705,7 @@ msgstr "Image jointe : {0}"
 msgid "import"
 msgstr "import"
 
+#: src/features/personalization.ts:508
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
 msgstr "Importer"
@@ -2655,9 +2714,14 @@ msgstr "Importer"
 msgid "Import failed"
 msgstr "Échec de l'importation"
 
+#: src/features/personalization.ts:504
 #: src/features/snippet-panel.ts:229
 msgid "Import JSON"
 msgstr "Importer JSON"
+
+#: src/features/personalization.ts:632
+msgid "Import JSON (exported payload filled in)"
+msgstr "Importer JSON (données exportées remplies)"
 
 #: src/features/thread-library-panel.ts:844
 msgid "Import refused"
@@ -2761,12 +2825,12 @@ msgstr "Analyses"
 msgid "Install"
 msgstr "Installer"
 
-#: src/features/palette/effects.ts:103
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:98
+#: src/features/palette/effects.ts:99
 msgid "install error"
 msgstr "erreur d’installation"
 
-#: src/features/palette/effects.ts:105
+#: src/features/palette/effects.ts:100
 msgid "Install failed: {errMsg}"
 msgstr "Échec de l'installation : {errMsg}"
 
@@ -2884,9 +2948,13 @@ msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Clavier : j/k déplacer · a accepter · r rejeter"
 
 #. placeholder {0}: effect.relPath
-#: src/features/palette/knowledge-attach.ts:37
+#: src/features/palette/knowledge-attach.ts:42
 msgid "Knowledge from \"{0}\" attached"
 msgstr "Savoir attaché depuis « {0} »"
+
+#: src/features/personalization.ts:541
+msgid "language"
+msgstr "langue"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3360,7 +3428,7 @@ msgstr "Aucun échec correspondant"
 msgid "No fix available for this finding."
 msgstr "Aucune correction disponible pour ce constat."
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:318
 msgid "No git repository found here"
 msgstr "Aucun dépôt Git trouvé ici"
 
@@ -3444,6 +3512,10 @@ msgstr "Aucun texte lisible trouvé."
 msgid "No remembered capability decisions."
 msgstr "Aucune décision de capacité mémorisée."
 
+#: src/features/personalization.ts:627
+msgid "No rules yet — paste text above to extract observations."
+msgstr "Aucune règle pour l’instant — collez du texte ci-dessus pour extraire des observations."
+
 #: src/features/skill-editor.ts:371
 msgid "No safe skills directory for this name."
 msgstr "Aucun répertoire de compétences sûr pour ce nom."
@@ -3476,6 +3548,10 @@ msgstr "Aucun moteur de reconnaissance vocale n’est disponible dans ce context
 msgid "no structure is invented."
 msgstr "aucune structure n’est inventée."
 
+#: src/features/personalization.ts:612
+msgid "No suggestions — evidence below the threshold."
+msgstr "Aucune suggestion — preuves sous le seuil."
+
 #: src/features/memory-notes.ts:505
 msgid "No suggestions pending."
 msgstr "Aucune suggestion en attente."
@@ -3500,6 +3576,10 @@ msgstr "Aucun message sélectionné"
 msgid "None"
 msgstr "Aucun"
 
+#: src/features/personalization.ts:562
+msgid "not applied"
+msgstr "non appliquée"
+
 #: src/features/ai-manager-panel.ts:134
 msgid "not downloaded"
 msgstr "non téléchargé"
@@ -3518,10 +3598,14 @@ msgstr "Pas maintenant"
 msgid "Not verified yet"
 msgstr "Pas encore vérifié"
 
-#: src/features/notebook-panel.ts:270
-#: src/features/notebook-panel.ts:272
+#: src/features/notebook-panel.ts:276
+#: src/features/notebook-panel.ts:278
 msgid "Notebook cell"
 msgstr "Cellule de carnet"
+
+#: src/features/personalization.ts:620
+msgid "Nothing applied yet."
+msgstr "Rien n’est encore appliqué."
 
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
@@ -3762,7 +3846,7 @@ msgstr "Plan tronqué à {0} entrées."
 msgid "Output attached to composer"
 msgstr "Sortie jointe au composer"
 
-#: src/features/notebook-panel.ts:399
+#: src/features/notebook-panel.ts:413
 msgid "Output truncated to the cap."
 msgstr "Sortie tronquée à la limite."
 
@@ -3804,19 +3888,19 @@ msgstr "Vérifications de paquets"
 msgid "Package checks: {0}"
 msgstr "Vérifications de paquets : {0}"
 
-#: src/features/palette/effects.ts:291
+#: src/features/palette/effects.ts:286
 msgid "Packed"
 msgstr "Empaqueté"
 
-#: src/features/palette/effects.ts:327
+#: src/features/palette/effects.ts:322
 msgid "Packed Git diff (~"
 msgstr "Diff Git empaqueté (~"
 
-#: src/features/palette/effects.ts:277
+#: src/features/palette/effects.ts:272
 msgid "Packing {dirName}/..."
 msgstr "Empaquetage de {dirName}/..."
 
-#: src/features/palette/effects.ts:315
+#: src/features/palette/effects.ts:310
 msgid "Packing Git diff..."
 msgstr "Empaquetage du diff Git..."
 
@@ -3856,6 +3940,10 @@ msgstr "Collez un fil pour extraire des suggestions de préférences…"
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Collez un document JSON vexel.workflow/v1"
 
+#: src/features/personalization.ts:505
+msgid "Paste an exported preferences JSON…"
+msgstr "Collez un JSON de préférences exporté…"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Collage copié dans le presse-papiers — le composeur ne l'a pas accepté"
@@ -3879,6 +3967,10 @@ msgstr "Interception des collages"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "Texte restauré dans le composeur"
+
+#: src/features/personalization.ts:486
+msgid "Paste text you wrote to extract preference observations…"
+msgstr "Collez du texte que vous avez écrit pour extraire des observations de préférences…"
 
 #: src/features/patch-pipeline-surface.ts:106
 msgid "Paste the diff to apply"
@@ -3980,6 +4072,11 @@ msgstr "Données personnelles détectées — censurez ou vérifiez avant d'envo
 #: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "données personnelles masquées"
+
+#: src/features/personalization.ts:470
+#: src/features/personalization.ts:475
+msgid "Personalization"
+msgstr "Personnalisation"
 
 #: src/fs-host/main.ts:322
 #: src/fs-host/main.ts:329
@@ -4197,7 +4294,7 @@ msgstr "Élaguer"
 msgid "Pruning applies to a branch leaf."
 msgstr "L'élagage s'applique aux feuilles des branches."
 
-#: src/features/notebook-panel.ts:154
+#: src/features/notebook-panel.ts:163
 msgid "Pyodide is not bundled — Python cells need the optional runtime."
 msgstr "Pyodide n’est pas intégré — les cellules Python nécessitent le runtime optionnel."
 
@@ -4403,8 +4500,8 @@ msgstr "Censurer ce constat"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:67
-#: src/features/palette/effects.ts:228
+#: src/features/palette/effects.ts:63
+#: src/features/palette/effects.ts:223
 msgid "Reference \"{0}\" added"
 msgstr "Référence \"{0}\" ajoutée"
 
@@ -4416,8 +4513,8 @@ msgstr "Référence \"{0}\" ajoutée"
 msgid "Refresh"
 msgstr "Actualiser"
 
-#: src/features/notebook-panel.ts:351
-#: src/features/notebook-panel.ts:360
+#: src/features/notebook-panel.ts:357
+#: src/features/notebook-panel.ts:366
 msgid "Refused."
 msgstr "Refusé."
 
@@ -4450,6 +4547,7 @@ msgstr "Modifiez les raccourcis de la page dans la page d'options ; le raccourci
 
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
+#: src/features/personalization.ts:596
 #: src/options.ts:436
 msgid "Remove"
 msgstr "Supprimer"
@@ -4464,12 +4562,12 @@ msgstr "Supprimer {0}"
 msgid "Remove {0} from attached context"
 msgstr "Retirer {0} du contexte joint"
 
-#: src/features/palette/effects.ts:81
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:76
+#: src/features/palette/effects.ts:77
 msgid "remove error"
 msgstr "erreur de suppression"
 
-#: src/features/palette/effects.ts:83
+#: src/features/palette/effects.ts:78
 msgid "Remove failed: {errMsg}"
 msgstr "Échec de la suppression : {errMsg}"
 
@@ -4480,6 +4578,10 @@ msgstr "Retirer les pièces jointes volumineuses"
 #: src/features/memory-notes.ts:451
 msgid "Remove note"
 msgstr "Supprimer la note"
+
+#: src/features/personalization.ts:594
+msgid "Remove preference"
+msgstr "Supprimer la préférence"
 
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
@@ -4588,7 +4690,11 @@ msgstr "Tout réinitialiser"
 msgid "Reset all counters"
 msgstr "Réinitialiser tous les compteurs"
 
-#: src/features/notebook-panel.ts:343
+#: src/features/personalization.ts:514
+msgid "Reset preferences"
+msgstr "Réinitialiser les préférences"
+
+#: src/features/notebook-panel.ts:349
 msgid "Reset session"
 msgstr "Réinitialiser la session"
 
@@ -4779,8 +4885,12 @@ msgstr "roté — lecture du nouveau fichier"
 msgid "rows match"
 msgstr "lignes correspondent"
 
+#: src/features/personalization.ts:634
+msgid "Rules:"
+msgstr "Règles :"
+
 #: src/features/command-run-surface.ts:267
-#: src/features/notebook-panel.ts:336
+#: src/features/notebook-panel.ts:342
 #: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
@@ -4826,7 +4936,7 @@ msgid "Running pipeline…"
 msgstr "Pipeline en cours…"
 
 #: src/features/mcp-run-surface.ts:581
-#: src/features/notebook-panel.ts:367
+#: src/features/notebook-panel.ts:373
 msgid "Running…"
 msgstr "En cours…"
 
@@ -4949,25 +5059,25 @@ msgstr "Enregistrement..."
 msgid "scope {0}"
 msgstr "périmètre {0}"
 
-#: src/features/intake-drop.ts:364
+#: src/features/intake-drop.ts:365
 msgid "Screenshot"
 msgstr "Capture"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:941
+#: src/features/intake-drop.ts:967
 msgid "Screenshot attached ({0} ms)"
 msgstr "Capture jointe ({0} ms)"
 
-#: src/features/intake-drop.ts:973
+#: src/features/intake-drop.ts:999
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "La capture a été refusée — réessayez après avoir interagi avec la page"
 
-#: src/features/intake-drop.ts:733
+#: src/features/intake-drop.ts:759
 msgid "Screenshot crop"
 msgstr "Recadrage de la capture"
 
-#: src/features/intake-drop.ts:882
-#: src/features/intake-drop.ts:947
+#: src/features/intake-drop.ts:908
+#: src/features/intake-drop.ts:973
 msgid "Screenshot crop failed on this device"
 msgstr "Le recadrage de la capture a échoué sur cet appareil"
 
@@ -5154,7 +5264,7 @@ msgstr "Mode de session : {0}"
 msgid "Session mode: none"
 msgstr "Mode de session : aucun"
 
-#: src/features/notebook-panel.ts:424
+#: src/features/notebook-panel.ts:439
 msgid "Session reset."
 msgstr "Session réinitialisée."
 
@@ -5257,8 +5367,8 @@ msgstr "Origine du site à activer"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:188
+#: src/features/palette/effects.ts:62
+#: src/features/palette/effects.ts:183
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" added"
 
@@ -5276,11 +5386,11 @@ msgstr "Skill « {0} » rejeté et déplacé à la corbeille"
 #~ msgid "Skill \"{doneName}\" installed — review it to enable"
 #~ msgstr "Skill « {doneName} » installé — examinez-le pour l’activer"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:103
 msgid "Skill \"{name}\" installed"
 msgstr "Skill \"{name}\" installed"
 
-#: src/features/palette/effects.ts:109
+#: src/features/palette/effects.ts:104
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
@@ -5517,7 +5627,7 @@ msgstr "Étape 2 sur 3 · Espace sans serveur"
 msgid "Step 3 of 3 · Flow & Speed"
 msgstr "Étape 3 sur 3 · Flux et vitesse"
 
-#: src/features/notebook-panel.ts:339
+#: src/features/notebook-panel.ts:345
 #: src/features/read-aloud-panel.ts:260
 #: src/features/voice-dictation-panel.ts:261
 msgid "Stop"
@@ -5570,9 +5680,17 @@ msgstr "Suggéré depuis le contexte de la session"
 msgid "Suggested notes"
 msgstr "Notes suggérées"
 
+#: src/features/personalization.ts:493
+msgid "Suggested preferences"
+msgstr "Préférences suggérées"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "Diff de la réécriture suggérée"
+
+#: src/features/personalization.ts:492
+msgid "Suggestions (nothing applies without Adopt)"
+msgstr "Suggestions (rien ne s’applique sans Adopter)"
 
 #: src/features/memory-notes.ts:384
 msgid "Suggestions (nothing is stored without approval)"
@@ -5746,7 +5864,7 @@ msgstr "Le compagnon a refusé la vérification — la surface audit de M75 est-
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "Le compagnon refuse les écritures, les exécutions de formateurs et les installations de skills sans autorisation explicite — les décisions sont mémorisées par portée (une fois, session, toujours) et la révocation est immédiate."
 
-#: src/features/notebook-panel.ts:168
+#: src/features/notebook-panel.ts:177
 msgid "The companion shell runner is not exposed to pages — run shell cells from the companion CLI."
 msgstr "Le runner shell du compagnon n’est pas exposé aux pages — exécutez les cellules shell depuis la CLI du compagnon."
 
@@ -5915,6 +6033,7 @@ msgid "Thread saved to the library"
 msgstr "Fil enregistré dans la bibliothèque"
 
 #: src/features/memory-notes.ts:387
+#: src/features/personalization.ts:485
 msgid "Thread text to analyze"
 msgstr "Texte du fil à analyser"
 
@@ -5930,7 +6049,7 @@ msgstr "Fil : en pause"
 msgid "Timed out"
 msgstr "Délai dépassé"
 
-#: src/features/notebook-panel.ts:350
+#: src/features/notebook-panel.ts:356
 msgid "Timed out."
 msgstr "Délai dépassé."
 
@@ -6086,12 +6205,12 @@ msgstr "Tapez d'abord une annotation."
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "Tapez la compétence dans le composeur bac à sable ci-dessous — l’étape se valide dès que vous l’appelez."
 
-#: src/features/palette/effects.ts:285
+#: src/features/palette/effects.ts:280
 msgid "Unable to pack folder"
 msgstr "Impossible d'empaqueter le dossier"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:251
+#: src/features/palette/effects.ts:246
 msgid "Unable to read {0}"
 msgstr "Unable to read {0}"
 
@@ -6251,6 +6370,10 @@ msgstr "Vecteurs à jour"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vecteurs à jour ({0} fils)."
 
+#: src/features/personalization.ts:542
+msgid "verbosity"
+msgstr "verbosité"
+
 #: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "Vérification"
@@ -6393,6 +6516,10 @@ msgstr "Ce que chaque site pris en charge active, généré à partir des adapta
 msgid "While the palette is open"
 msgstr "Quand la palette est ouverte"
 
+#: src/features/personalization.ts:572
+msgid "Will attach as memory note:"
+msgstr "Sera joint comme note de mémoire :"
+
 #: src/features/memory-notes.ts:406
 msgid "Wipe all notes"
 msgstr "Effacer toutes les notes"
@@ -6401,7 +6528,7 @@ msgstr "Effacer toutes les notes"
 msgid "Wipe all usage counters on this device"
 msgstr "Réinitialiser tous les compteurs d'utilisation sur cet appareil"
 
-#: src/features/notebook-panel.ts:108
+#: src/features/notebook-panel.ts:114
 msgid "Workers are unavailable in this context."
 msgstr "Les workers ne sont pas disponibles dans ce contexte."
 
