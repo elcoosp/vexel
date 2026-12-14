@@ -518,4 +518,16 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     killSwitchPath: 'features.memoryNotes',
     init: (ctx) => lazyChunk(ctx, import('./memory-notes.ts'), (m) => m.initMemoryNotes(ctx)),
   },
+  {
+    // M117: the answer grounding surface — completed turns' code cards
+    // ride the `grounding.check` wire method (the companion resolves over
+    // the M71 index and the root manifests) and answer with an inline
+    // annotation footer. The M6 kill switch is `features.answerGrounding`,
+    // default on; the checks are strictly non-blocking (they never alter
+    // or hold the answer) and a missing companion degrades to silence.
+    id: 'answer-grounding',
+    killSwitchPath: 'features.answerGrounding',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./answer-grounding.ts'), (m) => m.initAnswerGrounding(ctx)),
+  },
 ]
