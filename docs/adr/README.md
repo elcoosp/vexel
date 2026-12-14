@@ -79,6 +79,8 @@
 | [0091](0091-memory-notes.md) | M111 memory notes: one sealed curated store, store-derived preamble, approval-gated suggestions | Accepted |
 | [0092](0092-context-optimizer.md) | M112 context optimizer: one deterministic rank-then-ladder pack, pinned-never-dropped reconciled honestly, a per-change explanation | Accepted |
 | [0093](0093-answer-grounding.md) | M117 answer grounding: flag only on definitive misses, resolve through the M71 index and root manifests, annotate non-blocking | Accepted |
+| [0094](0094-verify-block.md) | M118 verify action: plan in the core, spawn in the temp root, the workspace stays the spawn's blind spot | Accepted |
+| [0095](0095-package-sanity.md) | M119 package sanity: the engine never fetches, offline is the default posture, the opt-in buys registry facts | Accepted |
 
 
 ## How to add an ADR
