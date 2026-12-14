@@ -321,6 +321,14 @@ export interface VexelSettings {
      */
     tutorials: boolean
     /**
+     * M111: the memory notes store, editor panel, suggestion approval and
+     * the budgeted preamble attachment (the M6 default kill switch).
+     * Default on — the store holds only what the user typed or approved,
+     * the preamble is derived from the visible store (nothing attaches
+     * unseen), and every value stays local.
+     */
+    memoryNotes: boolean
+    /**
      * M87: the prompt template insertion (the `vexel-template-insert`
      * seam over the M87 engine). Default on — the engine is pure string
      * logic (no code execution), the values ride the snapshot the surface
@@ -619,6 +627,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     devtools: true,
     errorLog: true,
     tutorials: true,
+    memoryNotes: true,
     promptTemplates: true,
     skillEditor: true,
     skillSuggest: true,
@@ -1597,6 +1606,26 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     description:
       'Kill switch: the interactive tutorials (M194) — step-by-step walkthroughs verified through the sandbox composer, with progress stored locally (step states only, never prompt or answer content). The panel is user-invoked from the popup.',
     since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.tutorials',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the interactive tutorials (M194) — step-by-step walkthroughs verified through the sandbox composer, with progress stored locally (step states only, never prompt or answer content). The panel is user-invoked from the popup.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.memoryNotes',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'M111 kill switch: the memory notes store, editor panel, suggestion approval and the budgeted preamble attach. Default on — the store holds only what the user typed or approved, and nothing attaches that the panel does not render.',
+    since: '2.1.0',
     stability: 'stable',
   },
   {
