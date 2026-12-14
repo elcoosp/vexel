@@ -2490,6 +2490,104 @@ export const CATALOG = {
     timeoutMs: 12_000,
     idempotent: true,
   },
+  'verify.block': {
+    // M118 (milestones/M118.md): "Offer a Verify action that
+    // typechecks/compiles/lints a snippet in an isolated temp workspace
+    // and reports results next to the block." One block per call — the
+    // companion materializes a fresh temp root (the snippet and the
+    // recipe scaffold land ONLY there; the real workspace is never the
+    // spawn root and never written), resolves the toolchain
+    // workspace-local first then PATH, and spawns it through the
+    // M76/M77 engine under the plan's resource and time limits. The
+    // response carries the honest badge vocabulary (pass / fail /
+    // timeout / unavailable / error), the bounded findings and the
+    // cache provenance ("Caching by content hash" — the second
+    // identical run answers cached without spawning).
+    type: 'VERIFY_BLOCK',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      language: s.optional(s.string().max(40)),
+      path: s.optional(s.string().max(1024)),
+      code: s.string().min(1).max(200_000),
+      timeoutMs: s.optional(s.number()),
+    }),
+    response: s.object({
+      ok: s.optional(s.boolean()),
+      language: s.union(
+        s.union(
+          s.union(s.literal('ts'), s.literal('js')),
+          s.union(s.literal('python'), s.literal('rust'))
+        ),
+        s.union(s.literal('go'), s.literal(null))
+      ),
+      status: s.union(
+        s.union(
+          s.union(s.literal('pass'), s.literal('fail')),
+          s.union(s.literal('timeout'), s.literal('unavailable'))
+        ),
+        s.union(s.literal('error'), s.literal(null))
+      ),
+      exitCode: s.union(s.number(), s.literal(null)),
+      findings: s.array(s.string().max(400)),
+      truncated: s.boolean(),
+      cached: s.boolean(),
+      durationMs: s.number(),
+      elapsedMs: s.number(),
+      toolchain: s.union(s.string(), s.literal(null)),
+      message: s.optional(s.string()),
+    }),
+    maxBytes: 512 * 1024,
+    timeoutMs: 150_000,
+    idempotent: false,
+  },
+  'packages.check': {
+    // M119 (milestones/M119.md): "Check dependencies suggested in
+    // answers against registries and local lockfiles, flagging
+    // nonexistent, very new, typosquatted, deprecated or
+    // incompatible-license packages." One answer per call — the
+    // companion parses the suggestions, reads the local lockfiles from
+    // the trusted, registered workspace root and answers the verdicts
+    // with the evidence lines and the safer alternatives. "No registry
+    // calls without opt-in": allowNetwork absent keeps the offline port
+    // (zero network I/O; the shape typosquats and the lockfile facts
+    // still answer) and the response names the mode it answered in.
+    type: 'PACKAGES_CHECK',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      text: s.string().min(1).max(200_000),
+      allowNetwork: s.optional(s.boolean()),
+    }),
+    response: s.object({
+      ok: s.optional(s.boolean()),
+      mode: s.union(s.literal('offline'), s.literal('network')),
+      checked: s.number(),
+      flagged: s.number(),
+      findings: s.array(
+        s.object({
+          name: s.string(),
+          ecosystem: s.union(
+            s.union(s.literal('npm'), s.literal('pypi')),
+            s.union(s.literal('crates'), s.literal('go'))
+          ),
+          verdict: s.union(
+            s.union(
+              s.union(s.literal('ok'), s.literal('nonexistent')),
+              s.union(s.literal('typosquat'), s.literal('very-new'))
+            ),
+            s.union(
+              s.union(s.literal('low-usage'), s.literal('deprecated')),
+              s.union(s.literal('license-blocked'), s.literal('unknown'))
+            )
+          ),
+          evidence: s.array(s.string()),
+          alternatives: s.array(s.string()),
+        })
+      ),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 20_000,
+    idempotent: true,
+  },
   'secret.set': {
     // M86 (milestones/M86.md): "Store tokens (GitHub, registries,
     // providers) in the OS keychain via the companion and expose only
