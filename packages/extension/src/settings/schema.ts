@@ -452,6 +452,15 @@ export interface VexelSettings {
      * wipe and a JSON self-export are one click each.
      */
     usageInsights: boolean
+    /**
+     * M133: notebook mode (runnable cells from answers). Default OFF —
+     * running code is the command-runner risk class (M76's opt-in
+     * precedent): nothing executes until you turn this on, and every cell
+     * still passes the plan gate (exec grants for shell cells, the M77
+     * no-network sandbox profile, the dependency allowlists, the timeout
+     * and byte caps, sanitized outputs).
+     */
+    notebook: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -720,6 +729,9 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     // M126: the usage dashboard is OPT-IN (default OFF — the plan's
     // mitigation for the perceived-surveillance risk; see ADR 0098).
     usageInsights: false,
+    // M133: notebook mode is OPT-IN (default OFF — running code is the
+    // command-runner risk class, M76's precedent; see ADR 0100).
+    notebook: false,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1861,6 +1873,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: false,
     description:
       'Optin (default OFF): the local usage insights dashboard (M126). While off, nothing about your actions is recorded. Turning it on keeps counters of which Vexel actions you repeat (apply, export, dashboard opens) on this device only — vocabulary-only feature.action counts in chrome.storage.local, never prompts, answers, paths or file contents. The rail Insights button then opens a dashboard that derives three kinds of cards (repeated manual steps worth recording as skills, skills gone unused for 30+ days, large pending attachments), routes every card to the surface that fixes it, and offers a one-click counter wipe and a JSON self-export.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.notebook',
+    section: 'features',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Optin (default OFF): notebook mode (M133) — run answer code blocks as sandboxed cells. While off, nothing executes and no cell UI appears. Turning it on offers Run/Reset on JS (dedicated Worker, no page DOM handles), Python (Pyodide seam) and shell cells (the companion sandboxed runner under the M77 no-network profile, only with the exec capability grant); every run passes the plan gate first — dependency allowlists (preapproved packages only), timeout and output byte caps, shell chaining refused — and every output lands sanitized (allowlist-cleaned SVG displays, line/byte-capped streams).',
     since: '0.4.0',
     stability: 'experimental',
   },
