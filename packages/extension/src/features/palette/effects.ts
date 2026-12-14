@@ -32,7 +32,6 @@ import type { SearchSource } from './search-source.ts'
 import { createSearchEffects } from './search-effects.ts'
 import { mergeBridgeSkills } from './providers.ts'
 import type { Inserter } from './inserter.ts'
-
 export interface PaletteEffectsDeps {
   machine: PaletteMachine
   /** M35: successful attaches surface as composer chips (chips.ts ledger). */
@@ -51,22 +50,18 @@ export interface PaletteEffectsDeps {
   /** M36: the fuzzy search service — selections feed the frecency ledger. */
   fuzzy?: FuzzySearchService
 }
-
 export type PaletteEffects = ReturnType<typeof createPaletteEffects>
-
 export function createPaletteEffects(deps: PaletteEffectsDeps) {
   const { machine, sources, inserter, notify } = deps
   const dispatch = machine.dispatch.bind(machine)
   const attachRunner = createAttachRunner({ ...deps, content: sources.content })
   const searchEffects = createSearchEffects({ ...deps, search: sources.search })
   const reviewRunner = createReviewRunner({ machine, notify })
-
   function toastFor(label: Extract<PaletteEffect, { kind: 'insertInline' }>['label']): string {
     return label.key === 'skill-added'
       ? t`Skill "${label.name}" added`
       : t`Reference "${label.relPath}" added`
   }
-
   function skillNameById(skillId: string): string {
     return machine.getState().skills.find((s) => s.id === skillId)?.name ?? skillId
   }
