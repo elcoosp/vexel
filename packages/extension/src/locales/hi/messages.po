@@ -263,19 +263,19 @@ msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ पंक्तियाँ · n/p बदलाव · c कोड डिफ़ · e कॉपी · Esc बंद करता है"
 
 #. placeholder {0}: String(pending)
-#: src/features/budget-panel.ts:327
+#: src/features/budget-panel.ts:323
 msgid "+{0} pending attachments"
 msgstr "+{0} लंबित अटैचमेंट"
 
 #. placeholder {0}: String(warning.tokens)
-#: src/features/budget-panel.ts:367
+#: src/features/budget-panel.ts:363
 msgid "~ {0} tokens"
 msgstr "~ {0} टोकन"
 
 #. placeholder {0}: String(model.totalTokens)
 #. placeholder {1}: String(model.assumedContextTokens)
 #. placeholder {2}: String(pct)
-#: src/features/budget-panel.ts:326
+#: src/features/budget-panel.ts:322
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} / {1} टोकन ({2}%)"
 
@@ -344,7 +344,7 @@ msgstr "गतिविधि लॉग"
 msgid "Add"
 msgstr "जोड़ें"
 
-#: src/features/code-save.ts:816
+#: src/features/code-save.ts:855
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "पहले फ़ाइल एक्सटेंशन जोड़ें (जैसे .{suggestedExt})"
 
@@ -465,8 +465,8 @@ msgstr "{0} फ़ाइलें लागू कीं"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
-#: src/features/verify-block.ts:181
-#: src/features/verify-block.ts:190
+#: src/features/verify-block.ts:187
+#: src/features/verify-block.ts:196
 msgid "Apply"
 msgstr "लागू करें"
 
@@ -491,9 +491,9 @@ msgstr "इस उत्तर की हर फ़ाइल को एक प�
 msgid "Apply import"
 msgstr "इंपोर्ट लागू करें"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:788
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:827
+#: src/features/code-save.ts:837
 msgid "Apply merged"
 msgstr "विलीन लागू करें"
 
@@ -505,11 +505,11 @@ msgstr "मोड टेक्स्ट लागू करें"
 msgid "Apply only"
 msgstr "केवल लागू करें"
 
-#: src/features/code-save.ts:484
+#: src/features/code-save.ts:523
 msgid "Apply patch"
 msgstr "पैच लागू करें"
 
-#: src/features/verify-block.ts:180
+#: src/features/verify-block.ts:186
 msgid "Apply this block with the save flow"
 msgstr "इस ब्लॉक को सेव फ़्लो से लागू करें"
 
@@ -698,6 +698,10 @@ msgstr "अटैचमेंट का नाम बदलकर {next} कि�
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "अटैचमेंट"
+
+#: src/features/carryover-panel.ts:264
+msgid "Attachments to re-attach in the new thread (names only)"
+msgstr "नई थ्रेड में फिर से जोड़ने के लिए अनुलग्नक (केवल नाम)"
 
 #: src/features/mcp-run-surface.ts:497
 msgid "Attempt"
@@ -910,8 +914,8 @@ msgstr "ंडल किए गए सेलेक्टर (कोई पैच
 msgid "Cache answers on this device"
 msgstr "इस डिवाइस पर उत्तर कैश करें"
 
-#: src/features/verify-block.ts:150
-#: src/features/verify-block.ts:152
+#: src/features/verify-block.ts:155
+#: src/features/verify-block.ts:158
 msgid "cached"
 msgstr "कैश से"
 
@@ -929,7 +933,8 @@ msgstr "कैश किया गया अंतिम आदान-प्र�
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "कैश किया गया अंतिम आदान-प्रदान ({0} टर्न) • पढ़ा जा रहा है"
 
-#: src/features/code-save.ts:292
+#: src/features/carryover-panel.ts:383
+#: src/features/code-save.ts:295
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:782
@@ -942,7 +947,7 @@ msgstr "कैश किया गया अंतिम आदान-प्र�
 msgid "Cancel"
 msgstr "रद्द करें"
 
-#: src/features/verify-block.ts:107
+#: src/features/verify-block.ts:109
 msgid "Cancelled"
 msgstr "रद्द किया गया"
 
@@ -974,9 +979,33 @@ msgstr "यह थ्रेड कैप्चर करें"
 msgid "Captured screenshot"
 msgstr "स्क्रीनशॉट कैप्चर किया"
 
-#: src/features/budget-panel.ts:266
+#. placeholder {0}: String(i + 1)
+#. placeholder {1}: item.language ?? 'plain'
+#: src/features/carryover-panel.ts:248
+msgid "Carry code block {0} ({1})"
+msgstr "कोड ब्लॉक {0} ले जाएँ ({1})"
+
+#: src/features/carryover-panel.ts:205
+#: src/features/carryover-panel.ts:207
+msgid "Carry over to a new thread"
+msgstr "नई थ्रेड में आगे बढ़ाएँ"
+
+#: src/features/carryover-panel.ts:325
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "कैरी-ओवर कॉपी हुआ — नए थ्रेड में पेस्ट करें."
+
+#. placeholder {0}: pending.carriedFrom.title
+#: src/features/carryover-panel.ts:487
+msgid "Carry-over inserted from {0}"
+msgstr "{0} से कैरी-ओवर डाला गया"
+
+#: src/features/carryover-panel.ts:357
+msgid "Carry-over over budget — the panel keeps the editable sections; trim and retry."
+msgstr "कैरी-ओवर बजट से अधिक — पैनल संपादन योग्य अनुभाग रखता है; छोटा करके फिर कोशिश करें।"
+
+#: src/features/carryover-panel.ts:397
+msgid "Carry-over panel opened"
+msgstr "कैरी-ओवर पैनल खुला"
 
 #. placeholder {0}: String(verdict.brokenAt)
 #. placeholder {1}: verdict.reason ?? ''
@@ -1176,7 +1205,7 @@ msgstr "क्लिपबोर्ड अनुपलब्ध — एडिट
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "क्लिपबोर्ड अनुपलब्ध — प्रीव्यू से कॉपी करें."
 
-#: src/features/budget-panel.ts:268
+#: src/features/carryover-panel.ts:328
 #: src/features/citations-panel.ts:236
 #: src/features/compare-panel.ts:672
 #: src/features/reading-panel.ts:562
@@ -1219,7 +1248,7 @@ msgstr "क्लिप प्रीव्यू बंद करें"
 msgid "Close compare panel"
 msgstr "तुलना पैनल बंद करें"
 
-#: src/features/budget-panel.ts:167
+#: src/features/budget-panel.ts:166
 msgid "Close context budget panel"
 msgstr "संदर्भ बजट पैनल बंद करें"
 
@@ -1474,12 +1503,12 @@ msgstr "कंसोल"
 msgid "Context"
 msgstr "संदर्भ"
 
-#: src/features/budget-panel.ts:158
-#: src/features/budget-panel.ts:163
+#: src/features/budget-panel.ts:157
+#: src/features/budget-panel.ts:162
 msgid "Context budget"
 msgstr "संदर्भ बजट"
 
-#: src/features/budget-panel.ts:199
+#: src/features/budget-panel.ts:198
 msgid "Context budget opened"
 msgstr "संदर्भ बजट खुला"
 
@@ -1487,7 +1516,7 @@ msgstr "संदर्भ बजट खुला"
 msgid "Context token budget"
 msgstr "संदर्भ टोकन बजट"
 
-#: src/features/budget-panel.ts:360
+#: src/features/budget-panel.ts:356
 msgid "Context window nearly full"
 msgstr "संदर्भ विंडो लगभग पूर्ण"
 
@@ -1636,6 +1665,10 @@ msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "कॉपी विफल — कमांड है: {COMPANION_UPDATE_COMMAND}"
 
+#: src/features/carryover-panel.ts:317
+msgid "Copy instead"
+msgstr "इसके बजाय कॉपी करें"
+
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
 msgid "Copy JSON"
@@ -1663,6 +1696,10 @@ msgstr "प्रॉम्प्ट कॉपी करें"
 msgid "Copy report"
 msgstr "रिपोर्ट कॉपी करें"
 
+#: src/features/carryover-panel.ts:318
+msgid "Copy the summary to the clipboard (manual carry-over)"
+msgstr "सारांश को क्लिपबोर्ड पर कॉपी करें (मैनुअल आगे बढ़ाना)"
+
 #: src/features/copy-actions.ts:217
 msgid "Copy turn"
 msgstr "टर्न कॉपी करें"
@@ -1677,6 +1714,10 @@ msgstr "पथ सहित कॉपी करें"
 #: src/features/palette/effects.ts:220
 msgid "Could not load skill content"
 msgstr "Skill सामग्री लोड नहीं हो सकी"
+
+#: src/features/carryover-panel.ts:377
+msgid "Could not persist the hand-off — use Copy instead."
+msgstr "हैंड-ऑफ़ सहेजा नहीं जा सका — इसके बजाय कॉपी करें।"
 
 #: src/options.ts:1039
 msgid "Create from current settings"
@@ -1701,6 +1742,10 @@ msgstr "कस्टम वर्कफ़्लो (JSON)"
 #: src/options.ts:115
 msgid "Debug logging"
 msgstr "डिबग लॉगिंग"
+
+#: src/features/carryover-panel.ts:225
+msgid "Decisions (one per line)"
+msgstr "निर्णय (प्रति पंक्ति एक)"
 
 #: src/features/read-aloud-panel.ts:481
 msgid "Default voice"
@@ -1758,7 +1803,7 @@ msgstr "DevTools रिपोर्ट कंपोज़र से जुड़
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools रिपोर्ट कॉपी हुआ — इस टैब पर कंपोज़र नहीं मिला."
 
-#: src/features/verify-block.ts:160
+#: src/features/verify-block.ts:166
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "डायग्नोस्टिक्स"
@@ -1812,7 +1857,7 @@ msgstr "डिक्टेशन ट्रांसक्रिप्ट"
 #. placeholder {0}: annotation.suggestion
 #. placeholder {0}: finding.alternatives[0] ?? ''
 #: src/features/answer-grounding.ts:149
-#: src/features/package-sanity.ts:116
+#: src/features/package-sanity.ts:118
 msgid "did you mean {0}?"
 msgstr "आपका मतलब {0} था?"
 
@@ -1834,7 +1879,7 @@ msgstr "आयाम {0} · हैश किए गए शब्द और व�
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "अक्षम — अविश्वसनीय निर्देशों को स्पष्ट सक्षम चाहिए।"
 
-#: src/features/budget-panel.ts:306
+#: src/features/budget-panel.ts:302
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "खारिज करें"
@@ -2001,11 +2046,23 @@ msgstr "इस डिवाइस पर कैप्चर की गई त्
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "इस डिवाइस पर कैप्चर की गई त्रुटियाँ, समूहीकृत और सैनिटाइज़्ड. रिपोर्ट स्थानीय रूप से बनती हैं और आप स्वयं जमा करते हैं — कुछ भी स्वतः नहीं भेजा जाता."
 
-#: src/features/budget-panel.ts:371
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String(plan.budgetTokens)
+#: src/features/carryover-panel.ts:298
+msgid "Estimated cost: {0} of {1} tokens — fits."
+msgstr "अनुमानित लागत: {1} में से {0} टोकन — समा जाएगा।"
+
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String( plan.budgetTokens )
+#: src/features/carryover-panel.ts:302
+msgid "Estimated cost: {0} of {1} tokens — over budget, trim the sections or the key code."
+msgstr "अनुमानित लागत: {1} में से {0} टोकन — बजट से अधिक; अनुभाग या मुख्य कोड छोटा करें।"
+
+#: src/features/budget-panel.ts:367
 msgid "estimated, never measured"
 msgstr "अनुमानित, कभी मापा नहीं गया"
 
-#: src/features/budget-panel.ts:193
+#: src/features/budget-panel.ts:192
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "अनुमान ऑन-डिवाइस M42 टोकन काउंटर से आते हैं (±20% p95 कैलिब्रेशन). डिवाइस से कुछ नहीं जाता."
 
@@ -2138,7 +2195,7 @@ msgstr "विफल"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
-#: src/features/verify-block.ts:103
+#: src/features/verify-block.ts:105
 msgid "Failed"
 msgstr "Failed"
 
@@ -2146,8 +2203,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "विफल अनुरोध"
 
-#: src/features/code-save.ts:669
-#: src/features/code-save.ts:858
+#: src/features/code-save.ts:708
+#: src/features/code-save.ts:897
 msgid "Failed to write file"
 msgstr "फ़ाइल लिखना विफल"
 
@@ -2198,7 +2255,7 @@ msgstr "लाया जा रहा है…"
 msgid "file"
 msgstr "फ़ाइल"
 
-#: src/features/code-save.ts:604
+#: src/features/code-save.ts:643
 msgid "File exists — review the diff, then overwrite:"
 msgstr "फ़ाइल मौजूद है — डिफ़ देखें, फिर अध्यारोपित करें:"
 
@@ -2304,7 +2361,12 @@ msgstr "समाधान निर्देश"
 msgid "Fix undone"
 msgstr "सुधार पूर्ववत"
 
-#: src/features/code-save.ts:373
+#. placeholder {0}: finding.fix
+#: src/features/security-lint.ts:166
+msgid "Fix: {0}"
+msgstr "सुधार: {0}"
+
+#: src/features/code-save.ts:376
 msgid "Folder"
 msgstr "फ़ोल्डर"
 
@@ -2330,7 +2392,7 @@ msgstr "फ़ोल्डर जुड़ा नहीं — पॉपअप �
 msgid "Folder permission lost"
 msgstr "फ़ोल्डर अनुमति खो गई"
 
-#: src/features/code-save.ts:278
+#: src/features/code-save.ts:281
 msgid "folder/filename.ext"
 msgstr "फ़ोल्डर/फ़ाइल.ext"
 
@@ -2368,6 +2430,10 @@ msgstr "फ़ॉर्मेट"
 msgid "Frequent:"
 msgstr "बारंबार:"
 
+#: src/features/carryover-panel.ts:210
+msgid "From: {title}"
+msgstr "से: {title}"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "सामान्य"
@@ -2387,6 +2453,10 @@ msgstr "ग्लोबल"
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "मूल फ़ोल्डर पर जाएँ"
+
+#: src/features/carryover-panel.ts:224
+msgid "Goals (one per line)"
+msgstr "लक्ष्य (प्रति पंक्ति एक)"
 
 #: src/features/mcp-run-surface.ts:617
 msgid "Grant denied — review the capability policy and try again"
@@ -2409,7 +2479,7 @@ msgstr "ग्राउंडिंग जाँच: {0}"
 msgid "Group by thread"
 msgstr "थ्रेड के अनुसार समूहित करें"
 
-#: src/features/budget-panel.ts:363
+#: src/features/budget-panel.ts:359
 msgid "Half the assumed context window used"
 msgstr "मानी गई संदर्भ विंडो का आधा उपयोग हुआ"
 
@@ -2680,9 +2750,13 @@ msgstr "रखें"
 msgid "Keep changes"
 msgstr "परिवर्तन रखें"
 
-#: src/features/code-save.ts:638
+#: src/features/code-save.ts:677
 msgid "Keep current file"
 msgstr "वर्तमान फ़ाइल रखें"
+
+#: src/features/carryover-panel.ts:230
+msgid "Key code (choose what to carry)"
+msgstr "मुख्य कोड (चुनें क्या ले जाना है)"
 
 #: src/features/cheat-sheet.ts:93
 #: src/features/cheat-sheet.ts:95
@@ -2848,7 +2922,7 @@ msgstr "लॉग टेल"
 msgid "Long tasks"
 msgstr "लंबे कार्य"
 
-#: src/features/budget-panel.ts:362
+#: src/features/budget-panel.ts:358
 msgid "Long thread — the model may drop earlier details"
 msgstr "लंबा थ्रेड — मॉडल पहले के विवरण छोड़ सकता है"
 
@@ -2915,23 +2989,23 @@ msgstr "नोट्स"
 msgid "Memory notes list"
 msgstr "नोट्स सूची"
 
-#: src/features/code-save.ts:716
+#: src/features/code-save.ts:755
 msgid "Merge"
 msgstr "मिलाएँ"
 
-#: src/features/code-save.ts:800
+#: src/features/code-save.ts:839
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "मिलान विफल — फ़ाइल डिस्क पर बदल गई; फिर खोलें और समीक्षा करें"
 
-#: src/features/code-save.ts:733
+#: src/features/code-save.ts:772
 msgid "Merge preview ready"
 msgstr "मिलान प्रीव्यू तैयार"
 
-#: src/features/code-save.ts:757
+#: src/features/code-save.ts:796
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath} में मिलाया ({mergedBytes} B)"
 
-#: src/features/code-save.ts:727
+#: src/features/code-save.ts:766
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "मिला संस्करण (आपके डिस्क संपादन + यह ब्लॉक):"
 
@@ -3022,11 +3096,11 @@ msgstr "इस फ़ाइल के लिए कभी नहीं"
 msgid "New"
 msgstr "नया"
 
-#: src/features/code-save.ts:453
+#: src/features/code-save.ts:456
 msgid "new folder"
 msgstr "नया फ़ोल्डर"
 
-#: src/features/code-save.ts:455
+#: src/features/code-save.ts:458
 msgid "New folder on save"
 msgstr "सहेजते समय नया फ़ोल्डर"
 
@@ -3039,7 +3113,11 @@ msgstr "नए प्रोफ़ाइल का नाम"
 msgid "New tag for {0}"
 msgstr "{0} के लिए नया टैग"
 
-#: src/features/budget-panel.ts:304
+#: src/features/carryover-panel.ts:371
+msgid "New thread opening — the summary lands once the composer is ready."
+msgstr "नई थ्रेड खुल रही है — कंपोज़र तैयार होते ही सारांश आ जाएगा।"
+
+#: src/features/budget-panel.ts:300
 msgid "New thread with carry-over"
 msgstr "कैरी-ओवर के साथ नया थ्रेड"
 
@@ -3084,11 +3162,15 @@ msgstr "इस थ्रेड में अभी कोई साइटेश�
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "कोई स्पष्टता समस्या नहीं मिली — फिर से लिखने को कुछ नहीं."
 
+#: src/features/carryover-panel.ts:235
+msgid "No code blocks found in this thread."
+msgstr "इस थ्रेड में कोई कोड ब्लॉक नहीं मिला।"
+
 #: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
-#: src/features/budget-panel.ts:440
+#: src/features/budget-panel.ts:436
 msgid "No composer found — nothing is attached."
 msgstr "कोई कंपोज़र नहीं मिला — कुछ भी जुड़ता नहीं."
 
@@ -3113,7 +3195,7 @@ msgstr "कोई बाधा नहीं मिली — भाषा, स�
 msgid "No conversation turns found"
 msgstr "कोई बातचीत टर्न नहीं मिले"
 
-#: src/features/budget-panel.ts:349
+#: src/features/budget-panel.ts:345
 msgid "No conversation turns yet — the meter fills as the thread grows."
 msgstr "अभी कोई बातचीत टर्न नहीं — थ्रेड बढ़ने पर मीटर भरता है."
 
@@ -3358,7 +3440,7 @@ msgstr "पढ़ने के लिए कुछ नहीं — उत्त
 msgid "Nothing to summarize — this answer has no prose."
 msgstr "सारांश के लिए कुछ नहीं — इस उत्तर में गद्य नहीं."
 
-#: src/features/budget-panel.ts:253
+#: src/features/budget-panel.ts:252
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "अभी सारांश के लिए कुछ नहीं — थ्रेड खाली है."
 
@@ -3380,7 +3462,7 @@ msgstr "off"
 msgid "Off"
 msgstr "बंद"
 
-#: src/features/package-sanity.ts:107
+#: src/features/package-sanity.ts:108
 msgid "offline"
 msgstr "ऑफ़लाइन"
 
@@ -3460,11 +3542,19 @@ msgstr "Google AI Mode खोलें"
 msgid "Open Local Folder"
 msgstr "स्थानीय फ़ोल्डर खोलें"
 
+#: src/features/carryover-panel.ts:334
+msgid "Open new thread with this"
+msgstr "इसके साथ नई थ्रेड खोलें"
+
+#: src/features/carryover-panel.ts:226
+msgid "Open questions (one per line)"
+msgstr "खुले प्रश्न (प्रति पंक्ति एक)"
+
 #: src/features/thread-library-panel.ts:788
 msgid "Open source page"
 msgstr "स्रोत पेज खोलें"
 
-#: src/features/budget-panel.ts:297
+#: src/features/budget-panel.ts:293
 msgid "Open the attachment manager to remove large attachments."
 msgstr "बड़े अटैचमेंट हटाने के लिए अटैचमेंट मैनेजर खोलें."
 
@@ -3536,10 +3626,10 @@ msgstr "अधिरोप सहेजा गया"
 msgid "Oversized"
 msgstr "अत्यधिक आकार"
 
-#: src/features/code-save.ts:373
-#: src/features/code-save.ts:633
-#: src/features/code-save.ts:656
-#: src/features/code-save.ts:668
+#: src/features/code-save.ts:376
+#: src/features/code-save.ts:672
+#: src/features/code-save.ts:695
+#: src/features/code-save.ts:707
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "अध्यारोपित करें"
@@ -3652,7 +3742,7 @@ msgstr "ैच फ़ीड URL"
 msgid "Patch hunks"
 msgstr "पैच हंक"
 
-#: src/features/code-save.ts:492
+#: src/features/code-save.ts:531
 msgid "Patch hunks ready for review"
 msgstr "पैच हंक समीक्षा के लिए तैयार"
 
@@ -3696,7 +3786,7 @@ msgstr "रुका हुआ"
 msgid "Paused"
 msgstr "विरामित"
 
-#: src/features/budget-panel.ts:190
+#: src/features/budget-panel.ts:189
 msgid "Per-turn cost"
 msgstr "प्रति-टर्न लागत"
 
@@ -3954,13 +4044,13 @@ msgstr "क्वारंटाइन — आपकी समीक्षा �
 
 #. placeholder {0}: String(warning.range.lo)
 #. placeholder {1}: String(warning.range.hi)
-#: src/features/budget-panel.ts:369
+#: src/features/budget-panel.ts:365
 msgid "range {0}–{1}"
 msgstr "सीमा {0}–{1}"
 
 #. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
 #. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
-#: src/features/budget-panel.ts:341
+#: src/features/budget-panel.ts:337
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "सीमा {0}–{1} टोकन (मानी गई विंडो)"
 
@@ -4089,7 +4179,7 @@ msgstr "विभाजित ब्लॉकों से पुनःसंय
 msgid "Recent files cache"
 msgstr "हाल की फ़ाइलें कैश"
 
-#: src/features/code-save.ts:553
+#: src/features/code-save.ts:592
 msgid "Recent:"
 msgstr "हाल की:"
 
@@ -4201,7 +4291,7 @@ msgstr "हटाने की त्रुटि"
 msgid "Remove failed: {errMsg}"
 msgstr "हटाना विफल: {errMsg}"
 
-#: src/features/budget-panel.ts:305
+#: src/features/budget-panel.ts:301
 msgid "Remove large attachments"
 msgstr "बड़े अटैचमेंट हटाएँ"
 
@@ -4365,8 +4455,8 @@ msgstr "विफलता पर पुनर्स्थापित करे
 msgid "reverted"
 msgstr "पुनर्स्थापित"
 
-#: src/features/code-save.ts:767
-#: src/features/code-save.ts:888
+#: src/features/code-save.ts:806
+#: src/features/code-save.ts:927
 msgid "Reverted {relPath}"
 msgstr "{relPath} पूर्ववत"
 
@@ -4378,7 +4468,7 @@ msgstr "समीक्षा करें"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "/review-pr से डिफ़ समीक्षा करें"
 
-#: src/features/code-save.ts:485
+#: src/features/code-save.ts:524
 msgid "Review and apply this patch hunk by hunk"
 msgstr "यह पैच हंक-दर-हंक समीक्षा और लागू करें"
 
@@ -4561,9 +4651,9 @@ msgstr "नमूना: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "सैंडबॉक्स कंपोज़र — यहाँ slash skill आज़माएँ"
 
-#: src/features/code-save.ts:288
-#: src/features/code-save.ts:836
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:291
+#: src/features/code-save.ts:875
+#: src/features/code-save.ts:892
 msgid "Save"
 msgstr "सहेजें"
 
@@ -4571,7 +4661,7 @@ msgstr "सहेजें"
 msgid "Save anyway (override)"
 msgstr "फिर भी सहेजें (ओवरराइड)"
 
-#: src/features/code-save.ts:168
+#: src/features/code-save.ts:171
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge से कोड ब्लॉक स्थानीय फ़ाइल में सहेजें"
 
@@ -4583,13 +4673,13 @@ msgstr "कोड फ़ाइल में सहेजें"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:658
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:838
+#: src/features/code-save.ts:697
+#: src/features/code-save.ts:830
+#: src/features/code-save.ts:877
 msgid "Save denied by the workspace policy: {0}"
 msgstr "workspace नीति द्वारा सहेजना अस्वीकृत: {0}"
 
-#: src/features/verify-block.ts:189
+#: src/features/verify-block.ts:195
 msgid "Save flow unavailable — enable code save to apply this block."
 msgstr "सेव फ़्लो उपलब्ध नहीं — यह ब्लॉक लागू करने के लिए कोड सेव सक्षम करें।"
 
@@ -4611,7 +4701,7 @@ msgstr "वर्तमान सेटिंग्स को नामित �
 msgid "Save this thread's code blocks"
 msgstr "इस थ्रेड के कोड ब्लॉक सहेजें"
 
-#: src/features/code-save.ts:174
+#: src/features/code-save.ts:177
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "फ़ाइल में सहेजें"
@@ -4620,24 +4710,24 @@ msgstr "फ़ाइल में सहेजें"
 msgid "Saved"
 msgstr "सहेजा गया"
 
-#: src/features/code-save.ts:650
-#: src/features/code-save.ts:879
+#: src/features/code-save.ts:689
+#: src/features/code-save.ts:918
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "सहेजा {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:589
+#: src/features/code-save.ts:628
 msgid "Saved ✓"
 msgstr "सहेजा गया ✓"
 
-#: src/features/code-save.ts:677
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:716
+#: src/features/code-save.ts:906
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "स्थानीय रूप से सहेजा: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:643
-#: src/features/code-save.ts:737
-#: src/features/code-save.ts:822
-#: src/features/code-save.ts:824
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:776
+#: src/features/code-save.ts:861
+#: src/features/code-save.ts:863
 msgid "Saving..."
 msgstr "सहेजा जा रहा है..."
 
@@ -4762,6 +4852,25 @@ msgstr "सीक्रेट: कोई नहीं"
 #: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "सीक्रेट: अज्ञात"
+
+#: src/features/security-lint.ts:135
+msgid "Security findings suppressed for this block."
+msgstr "इस ब्लॉक के लिए सुरक्षा निष्कर्ष दबा दिए गए।"
+
+#: src/features/security-lint.ts:134
+#: src/features/security-lint.ts:142
+msgid "Security lint"
+msgstr "सुरक्षा जाँच"
+
+#. placeholder {0}: String(report.findings.length)
+#: src/features/security-lint.ts:145
+msgid "Security lint: {0} finding(s)"
+msgstr "सुरक्षा जाँच: {0} निष्कर्ष"
+
+#. placeholder {0}: String(warn.count)
+#: src/features/code-save.ts:502
+msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
+msgstr "सुरक्षा जाँच: इस ब्लॉक में {0} निष्कर्ष — लागू करने से पहले समीक्षा करें (सुधार संकेत फ़ुटर में)।"
 
 #: src/features/branch-panel.ts:388
 msgid "Select a branch leaf to annotate first."
@@ -5131,6 +5240,10 @@ msgstr "स्टेजिंग विफल"
 msgid "Star on GitHub"
 msgstr "GitHub पर तारा दें"
 
+#: src/features/carryover-panel.ts:335
+msgid "Start a new thread with the carry-over summary inserted"
+msgstr "सारांश डालकर नई थ्रेड शुरू करें"
+
 #: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "कस्टम वर्कफ़्लो शुरू करें"
@@ -5234,7 +5347,7 @@ msgstr "सुझाया रीराइट डिफ़"
 msgid "Suggestions (nothing is stored without approval)"
 msgstr "सुझाव (स्वीकृति के बिना कुछ भी सहेजा नहीं जाता)"
 
-#: src/features/budget-panel.ts:303
+#: src/features/budget-panel.ts:299
 msgid "Summarize"
 msgstr "सारांश दें"
 
@@ -5249,6 +5362,14 @@ msgstr "कोड सारांश दें"
 #: src/features/reading-panel.ts:429
 msgid "Summarizing on-device…"
 msgstr "ऑन-डिवाइस सारांश हो रहा है…"
+
+#: src/features/security-lint.ts:184
+msgid "Suppress for this block"
+msgstr "इस ब्लॉक के लिए दबाएँ"
+
+#: src/features/security-lint.ts:182
+msgid "Suppress these findings for this block (persisted)"
+msgstr "इस ब्लॉक के लिए इन निष्कर्षों को दबाएँ (सहेजा गया)"
 
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
@@ -5570,7 +5691,7 @@ msgstr "थ्रेड: संलग्न"
 msgid "Thread: paused"
 msgstr "थ्रेड: रुका हुआ"
 
-#: src/features/verify-block.ts:105
+#: src/features/verify-block.ts:107
 msgid "Timed out"
 msgstr "समय समाप्त"
 
@@ -5628,7 +5749,7 @@ msgstr "बहुत अधिक प्रयास — bridge पर नया
 msgid "tool error · "
 msgstr "टूल त्रुटि · "
 
-#: src/features/verify-block.ts:109
+#: src/features/verify-block.ts:111
 msgid "Toolchain unavailable"
 msgstr "टूलचेन उपलब्ध नहीं"
 
@@ -5683,7 +5804,7 @@ msgstr "टर्न {0}"
 
 #. placeholder {0}: String(turn.ordinal + 1)
 #. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
-#: src/features/budget-panel.ts:396
+#: src/features/budget-panel.ts:392
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "टर्न {0}: ~ {1} टोकन"
 
@@ -5738,8 +5859,8 @@ msgstr "संग्रह से बाहर"
 msgid "unavailable"
 msgstr "अनुपलब्ध"
 
-#: src/features/code-save.ts:762
-#: src/features/code-save.ts:884
+#: src/features/code-save.ts:801
+#: src/features/code-save.ts:923
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "पूर्ववत करें"
@@ -5748,8 +5869,8 @@ msgstr "पूर्ववत करें"
 msgid "Undo all"
 msgstr "सब पूर्ववत करें"
 
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:892
+#: src/features/code-save.ts:810
+#: src/features/code-save.ts:931
 msgid "Undo failed"
 msgstr "पूर्ववत विफल"
 
@@ -5869,11 +5990,11 @@ msgstr "वेक्टर अद्यतित"
 msgid "Vectors up to date ({0} threads)."
 msgstr "वेक्टर अद्यतित ({0} थ्रेड)."
 
-#: src/features/verify-block.ts:144
+#: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "सत्यापन"
 
-#: src/features/verify-block.ts:101
+#: src/features/verify-block.ts:103
 msgid "Verified"
 msgstr "सत्यापित"
 
@@ -5882,8 +6003,8 @@ msgid "Verified publisher"
 msgstr "सत्यापित प्रकाशक"
 
 #: src/features/ai-manager-panel.ts:316
-#: src/features/verify-block.ts:231
-#: src/features/verify-block.ts:252
+#: src/features/verify-block.ts:237
+#: src/features/verify-block.ts:258
 msgid "Verify"
 msgstr "सत्यापित करें"
 
@@ -5891,7 +6012,7 @@ msgstr "सत्यापित करें"
 msgid "Verify chain"
 msgstr "श्रृंखला सत्यापित करें"
 
-#: src/features/verify-block.ts:229
+#: src/features/verify-block.ts:235
 msgid "Verify code block in a sandbox"
 msgstr "कोड ब्लॉक को सैंडबॉक्स में सत्यापित करें"
 
@@ -5903,7 +6024,7 @@ msgstr "सत्यापन कमांड नाम, अल्पविर�
 msgid "Verify commands"
 msgstr "सत्यापन कमांड"
 
-#: src/features/verify-block.ts:239
+#: src/features/verify-block.ts:245
 msgid "Verifying…"
 msgstr "सत्यापित हो रहा है…"
 
