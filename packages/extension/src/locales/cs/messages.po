@@ -263,19 +263,19 @@ msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ řádky · n/p změny · c diffy kódu · e kopírovat · Esc zavírá"
 
 #. placeholder {0}: String(pending)
-#: src/features/budget-panel.ts:327
+#: src/features/budget-panel.ts:323
 msgid "+{0} pending attachments"
 msgstr "+{0} čekajících příloh"
 
 #. placeholder {0}: String(warning.tokens)
-#: src/features/budget-panel.ts:367
+#: src/features/budget-panel.ts:363
 msgid "~ {0} tokens"
 msgstr "~ {0} tokenů"
 
 #. placeholder {0}: String(model.totalTokens)
 #. placeholder {1}: String(model.assumedContextTokens)
 #. placeholder {2}: String(pct)
-#: src/features/budget-panel.ts:326
+#: src/features/budget-panel.ts:322
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} tokenů z {1} ({2}%)"
 
@@ -344,7 +344,7 @@ msgstr "Protokol aktivit"
 msgid "Add"
 msgstr "Přidat"
 
-#: src/features/code-save.ts:816
+#: src/features/code-save.ts:855
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Nejprve přidejte příponu souboru (např. .{suggestedExt})"
 
@@ -465,8 +465,8 @@ msgstr "{0} souborů aplikováno"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
-#: src/features/verify-block.ts:181
-#: src/features/verify-block.ts:190
+#: src/features/verify-block.ts:187
+#: src/features/verify-block.ts:196
 msgid "Apply"
 msgstr "Použít"
 
@@ -491,9 +491,9 @@ msgstr "Použít všechny soubory této odpovědi jako jeden atomický batch"
 msgid "Apply import"
 msgstr "Použít import"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:788
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:827
+#: src/features/code-save.ts:837
 msgid "Apply merged"
 msgstr "Použít sloučené"
 
@@ -505,11 +505,11 @@ msgstr "Použít text režimu"
 msgid "Apply only"
 msgstr "Pouze použít"
 
-#: src/features/code-save.ts:484
+#: src/features/code-save.ts:523
 msgid "Apply patch"
 msgstr "Použít patch"
 
-#: src/features/verify-block.ts:180
+#: src/features/verify-block.ts:186
 msgid "Apply this block with the save flow"
 msgstr "Použít tento blok prostřednictvím ukládání"
 
@@ -698,6 +698,10 @@ msgstr "Příloha přejmenována na {next}"
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Přílohy"
+
+#: src/features/carryover-panel.ts:264
+msgid "Attachments to re-attach in the new thread (names only)"
+msgstr "Přílohy k opětovnému připojení v nové konverzaci (jen názvy)"
 
 #: src/features/mcp-run-surface.ts:497
 msgid "Attempt"
@@ -910,8 +914,8 @@ msgstr "estavěné selektory (bez záplaty)"
 msgid "Cache answers on this device"
 msgstr "Ukládat odpovědi do cache na tomto zařízení"
 
-#: src/features/verify-block.ts:150
-#: src/features/verify-block.ts:152
+#: src/features/verify-block.ts:155
+#: src/features/verify-block.ts:158
 msgid "cached"
 msgstr "z mezipaměti"
 
@@ -929,7 +933,8 @@ msgstr "Poslední výměna v cache ({0} tahů)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Poslední výměna v cache ({0} tahů) • Čtení"
 
-#: src/features/code-save.ts:292
+#: src/features/carryover-panel.ts:383
+#: src/features/code-save.ts:295
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:782
@@ -942,7 +947,7 @@ msgstr "Poslední výměna v cache ({0} tahů) • Čtení"
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: src/features/verify-block.ts:107
+#: src/features/verify-block.ts:109
 msgid "Cancelled"
 msgstr "Zrušeno"
 
@@ -974,9 +979,33 @@ msgstr "Zachytit toto vlákno"
 msgid "Captured screenshot"
 msgstr "Screenshot zachycen"
 
-#: src/features/budget-panel.ts:266
+#. placeholder {0}: String(i + 1)
+#. placeholder {1}: item.language ?? 'plain'
+#: src/features/carryover-panel.ts:248
+msgid "Carry code block {0} ({1})"
+msgstr "Přenést blok kódu {0} ({1})"
+
+#: src/features/carryover-panel.ts:205
+#: src/features/carryover-panel.ts:207
+msgid "Carry over to a new thread"
+msgstr "Přenést do nové konverzace"
+
+#: src/features/carryover-panel.ts:325
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "Carry-over zkopírován — vložte jej do nového vlákna."
+
+#. placeholder {0}: pending.carriedFrom.title
+#: src/features/carryover-panel.ts:487
+msgid "Carry-over inserted from {0}"
+msgstr "Shrnutí přeneseno z {0}"
+
+#: src/features/carryover-panel.ts:357
+msgid "Carry-over over budget — the panel keeps the editable sections; trim and retry."
+msgstr "Přenos nad limit — panel ponechává upravitelné sekce; zkraťte a zkuste znovu."
+
+#: src/features/carryover-panel.ts:397
+msgid "Carry-over panel opened"
+msgstr "Panel přenosu otevřen"
 
 #. placeholder {0}: String(verdict.brokenAt)
 #. placeholder {1}: verdict.reason ?? ''
@@ -1176,7 +1205,7 @@ msgstr "Schránka nedostupná — zkopírujte z editoru."
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Schránka nedostupná — zkopírujte z náhledu."
 
-#: src/features/budget-panel.ts:268
+#: src/features/carryover-panel.ts:328
 #: src/features/citations-panel.ts:236
 #: src/features/compare-panel.ts:672
 #: src/features/reading-panel.ts:562
@@ -1219,7 +1248,7 @@ msgstr "Zavřít náhled výstřižku"
 msgid "Close compare panel"
 msgstr "Zavřít porovnávací panel"
 
-#: src/features/budget-panel.ts:167
+#: src/features/budget-panel.ts:166
 msgid "Close context budget panel"
 msgstr "Zavřít panel rozpočtu kontextu"
 
@@ -1474,12 +1503,12 @@ msgstr "Konzole"
 msgid "Context"
 msgstr "Kontext"
 
-#: src/features/budget-panel.ts:158
-#: src/features/budget-panel.ts:163
+#: src/features/budget-panel.ts:157
+#: src/features/budget-panel.ts:162
 msgid "Context budget"
 msgstr "Rozpočet kontextu"
 
-#: src/features/budget-panel.ts:199
+#: src/features/budget-panel.ts:198
 msgid "Context budget opened"
 msgstr "Rozpočet kontextu otevřen"
 
@@ -1487,7 +1516,7 @@ msgstr "Rozpočet kontextu otevřen"
 msgid "Context token budget"
 msgstr "Tokenový rozpočet kontextu"
 
-#: src/features/budget-panel.ts:360
+#: src/features/budget-panel.ts:356
 msgid "Context window nearly full"
 msgstr "Kontextové okno téměř plné"
 
@@ -1636,6 +1665,10 @@ msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "Kopírování selhalo — příkaz je: {COMPANION_UPDATE_COMMAND}"
 
+#: src/features/carryover-panel.ts:317
+msgid "Copy instead"
+msgstr "Radši zkopírovat"
+
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
 msgid "Copy JSON"
@@ -1663,6 +1696,10 @@ msgstr "Kopírovat prompt"
 msgid "Copy report"
 msgstr "Kopírovat report"
 
+#: src/features/carryover-panel.ts:318
+msgid "Copy the summary to the clipboard (manual carry-over)"
+msgstr "Zkopírovat shrnutí do schránky (ruční přenos)"
+
 #: src/features/copy-actions.ts:217
 msgid "Copy turn"
 msgstr "Kopírovat tah"
@@ -1677,6 +1714,10 @@ msgstr "Kopírovat s cestou"
 #: src/features/palette/effects.ts:220
 msgid "Could not load skill content"
 msgstr "Nelze načíst obsah skillu"
+
+#: src/features/carryover-panel.ts:377
+msgid "Could not persist the hand-off — use Copy instead."
+msgstr "Předání se nepodařilo uložit — použijte radši kopírování."
 
 #: src/options.ts:1039
 msgid "Create from current settings"
@@ -1701,6 +1742,10 @@ msgstr "Vlastní postup (JSON)"
 #: src/options.ts:115
 msgid "Debug logging"
 msgstr "Debug logování"
+
+#: src/features/carryover-panel.ts:225
+msgid "Decisions (one per line)"
+msgstr "Rozhodnutí (jedno na řádek)"
 
 #: src/features/read-aloud-panel.ts:481
 msgid "Default voice"
@@ -1758,7 +1803,7 @@ msgstr "Report DevTools připojen ke skladateli."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "Report DevTools zkopírován — na tomto panelu není žádný skladatel."
 
-#: src/features/verify-block.ts:160
+#: src/features/verify-block.ts:166
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "Diagnostika"
@@ -1812,7 +1857,7 @@ msgstr "Transkript diktace"
 #. placeholder {0}: annotation.suggestion
 #. placeholder {0}: finding.alternatives[0] ?? ''
 #: src/features/answer-grounding.ts:149
-#: src/features/package-sanity.ts:116
+#: src/features/package-sanity.ts:118
 msgid "did you mean {0}?"
 msgstr "měl jste na mysli {0}?"
 
@@ -1834,7 +1879,7 @@ msgstr "Dimenze {0} · hashované slovní a znakové příznaky"
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Vypnuto — nedůvěryhodné pokyny vyžadují výslovné zapnutí."
 
-#: src/features/budget-panel.ts:306
+#: src/features/budget-panel.ts:302
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Zavřít"
@@ -2001,11 +2046,23 @@ msgstr "Chyby zachycené na tomto zařízení — sanitizovány (cesty odstraně
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Chyby zachycené na tomto zařízení, seskupené a sanitizované. Reporty se sestavují lokálně a odesíláte je sami — nic se neposílá automaticky."
 
-#: src/features/budget-panel.ts:371
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String(plan.budgetTokens)
+#: src/features/carryover-panel.ts:298
+msgid "Estimated cost: {0} of {1} tokens — fits."
+msgstr "Odhad: {0} z {1} tokenů — v limitu."
+
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String( plan.budgetTokens )
+#: src/features/carryover-panel.ts:302
+msgid "Estimated cost: {0} of {1} tokens — over budget, trim the sections or the key code."
+msgstr "Odhad: {0} z {1} tokenů — nad limitem, zkraťte sekce nebo klíčový kód."
+
+#: src/features/budget-panel.ts:367
 msgid "estimated, never measured"
 msgstr "odhadováno, nikdy měřeno"
 
-#: src/features/budget-panel.ts:193
+#: src/features/budget-panel.ts:192
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "Odhady jedou na on-device počítadle tokenů M42 (kalibrace ±20 % p95). Nic neopouští zařízení."
 
@@ -2138,7 +2195,7 @@ msgstr "selhalo"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
-#: src/features/verify-block.ts:103
+#: src/features/verify-block.ts:105
 msgid "Failed"
 msgstr "Failed"
 
@@ -2146,8 +2203,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Neúspěšné požadavky"
 
-#: src/features/code-save.ts:669
-#: src/features/code-save.ts:858
+#: src/features/code-save.ts:708
+#: src/features/code-save.ts:897
 msgid "Failed to write file"
 msgstr "Soubor nebylo možné zapsat"
 
@@ -2198,7 +2255,7 @@ msgstr "Stahuje se…"
 msgid "file"
 msgstr "soubor"
 
-#: src/features/code-save.ts:604
+#: src/features/code-save.ts:643
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Soubor existuje — zkontrolujte diff, pak přepište:"
 
@@ -2304,7 +2361,12 @@ msgstr "Pokyn k opravě"
 msgid "Fix undone"
 msgstr "Oprava vrácena"
 
-#: src/features/code-save.ts:373
+#. placeholder {0}: finding.fix
+#: src/features/security-lint.ts:166
+msgid "Fix: {0}"
+msgstr "Náprava: {0}"
+
+#: src/features/code-save.ts:376
 msgid "Folder"
 msgstr "Složka"
 
@@ -2330,7 +2392,7 @@ msgstr "Složka nepřipojena — vyberte ji v popupu nebo v paletě"
 msgid "Folder permission lost"
 msgstr "Oprávnění ke složce ztraceno"
 
-#: src/features/code-save.ts:278
+#: src/features/code-save.ts:281
 msgid "folder/filename.ext"
 msgstr "složka/soubor.ext"
 
@@ -2368,6 +2430,10 @@ msgstr "Formátovat"
 msgid "Frequent:"
 msgstr "Časté:"
 
+#: src/features/carryover-panel.ts:210
+msgid "From: {title}"
+msgstr "Z: {title}"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "Obecné"
@@ -2387,6 +2453,10 @@ msgstr "globální"
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "Přejít do nadřazené složky"
+
+#: src/features/carryover-panel.ts:224
+msgid "Goals (one per line)"
+msgstr "Cíle (jeden na řádek)"
 
 #: src/features/mcp-run-surface.ts:617
 msgid "Grant denied — review the capability policy and try again"
@@ -2409,7 +2479,7 @@ msgstr "Kontroly ukotvení: {0}"
 msgid "Group by thread"
 msgstr "Seskupit podle vlákna"
 
-#: src/features/budget-panel.ts:363
+#: src/features/budget-panel.ts:359
 msgid "Half the assumed context window used"
 msgstr "Polovina předpokládaného kontextového okna použita"
 
@@ -2680,9 +2750,13 @@ msgstr "Ponechat"
 msgid "Keep changes"
 msgstr "Zachovat změny"
 
-#: src/features/code-save.ts:638
+#: src/features/code-save.ts:677
 msgid "Keep current file"
 msgstr "Ponechat aktuální soubor"
+
+#: src/features/carryover-panel.ts:230
+msgid "Key code (choose what to carry)"
+msgstr "Klíčový kód (vyberte, co přenést)"
 
 #: src/features/cheat-sheet.ts:93
 #: src/features/cheat-sheet.ts:95
@@ -2848,7 +2922,7 @@ msgstr "Konec logu"
 msgid "Long tasks"
 msgstr "Dlouhé úlohy"
 
-#: src/features/budget-panel.ts:362
+#: src/features/budget-panel.ts:358
 msgid "Long thread — the model may drop earlier details"
 msgstr "Dlouhé vlákno — model může zahodit dřívější detaily"
 
@@ -2915,23 +2989,23 @@ msgstr "Poznámky"
 msgid "Memory notes list"
 msgstr "Seznam poznámek"
 
-#: src/features/code-save.ts:716
+#: src/features/code-save.ts:755
 msgid "Merge"
 msgstr "Sloučit"
 
-#: src/features/code-save.ts:800
+#: src/features/code-save.ts:839
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Sloučení selhalo — soubor se na disku změnil; otevřete znovu a zkontrolujte"
 
-#: src/features/code-save.ts:733
+#: src/features/code-save.ts:772
 msgid "Merge preview ready"
 msgstr "Náhled sloučení připraven"
 
-#: src/features/code-save.ts:757
+#: src/features/code-save.ts:796
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Sloučeno do {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:727
+#: src/features/code-save.ts:766
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Sloučená verze (vaše úpravy na disku + tento blok):"
 
@@ -3022,11 +3096,11 @@ msgstr "Nikdy pro tento soubor"
 msgid "New"
 msgstr "Nový"
 
-#: src/features/code-save.ts:453
+#: src/features/code-save.ts:456
 msgid "new folder"
 msgstr "nová složka"
 
-#: src/features/code-save.ts:455
+#: src/features/code-save.ts:458
 msgid "New folder on save"
 msgstr "Nová složka při ukládání"
 
@@ -3039,7 +3113,11 @@ msgstr "Název nového profilu"
 msgid "New tag for {0}"
 msgstr "Nový štítek pro {0}"
 
-#: src/features/budget-panel.ts:304
+#: src/features/carryover-panel.ts:371
+msgid "New thread opening — the summary lands once the composer is ready."
+msgstr "Otevírá se nová konverzace — shrnutí se vloží, jakmile bude editor připraven."
+
+#: src/features/budget-panel.ts:300
 msgid "New thread with carry-over"
 msgstr "Nové vlákno s carry-over"
 
@@ -3084,11 +3162,15 @@ msgstr "V tomto vlákně zatím nejsou žádné citace."
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "Nenalezeny žádné problémy s jasností — nic k přepsání."
 
+#: src/features/carryover-panel.ts:235
+msgid "No code blocks found in this thread."
+msgstr "V této konverzaci nejsou žádné bloky kódu."
+
 #: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
-#: src/features/budget-panel.ts:440
+#: src/features/budget-panel.ts:436
 msgid "No composer found — nothing is attached."
 msgstr "Nenalezen žádný skladatel — nic se nepřipojuje."
 
@@ -3113,7 +3195,7 @@ msgstr "Žádná omezení nenalezena — přidejte jazyk, verze nebo co se nesm�
 msgid "No conversation turns found"
 msgstr "Žádné tahy konverzace nenalezeny"
 
-#: src/features/budget-panel.ts:349
+#: src/features/budget-panel.ts:345
 msgid "No conversation turns yet — the meter fills as the thread grows."
 msgstr "Zatím žádné tahy konverzace — měřič se plní, jak vlákno roste."
 
@@ -3358,7 +3440,7 @@ msgstr "Zatím nic ke čtení — otevřete vlákno s odpověďmi."
 msgid "Nothing to summarize — this answer has no prose."
 msgstr "Nic k shrnutí — tato odpověď nemá prózu."
 
-#: src/features/budget-panel.ts:253
+#: src/features/budget-panel.ts:252
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Zatím nic k shrnutí — vlákno je prázdné."
 
@@ -3380,7 +3462,7 @@ msgstr "off"
 msgid "Off"
 msgstr "Vypnuto"
 
-#: src/features/package-sanity.ts:107
+#: src/features/package-sanity.ts:108
 msgid "offline"
 msgstr "offline"
 
@@ -3460,11 +3542,19 @@ msgstr "Otevřít Google AI Mode"
 msgid "Open Local Folder"
 msgstr "Otevřít lokální složku"
 
+#: src/features/carryover-panel.ts:334
+msgid "Open new thread with this"
+msgstr "Otevřít novou konverzaci s tímto"
+
+#: src/features/carryover-panel.ts:226
+msgid "Open questions (one per line)"
+msgstr "Otevřené otázky (jedna na řádek)"
+
 #: src/features/thread-library-panel.ts:788
 msgid "Open source page"
 msgstr "Otevřít zdrojovou stránku"
 
-#: src/features/budget-panel.ts:297
+#: src/features/budget-panel.ts:293
 msgid "Open the attachment manager to remove large attachments."
 msgstr "Otevřete správce příloh k odstranění velkých příloh."
 
@@ -3536,10 +3626,10 @@ msgstr "Výjimka uložena"
 msgid "Oversized"
 msgstr "Přerostlé"
 
-#: src/features/code-save.ts:373
-#: src/features/code-save.ts:633
-#: src/features/code-save.ts:656
-#: src/features/code-save.ts:668
+#: src/features/code-save.ts:376
+#: src/features/code-save.ts:672
+#: src/features/code-save.ts:695
+#: src/features/code-save.ts:707
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Přepsat"
@@ -3652,7 +3742,7 @@ msgstr "RL zdroje záplat"
 msgid "Patch hunks"
 msgstr "Hunky patche"
 
-#: src/features/code-save.ts:492
+#: src/features/code-save.ts:531
 msgid "Patch hunks ready for review"
 msgstr "Hunky patche připraveny ke kontrole"
 
@@ -3696,7 +3786,7 @@ msgstr "pozastaveno"
 msgid "Paused"
 msgstr "Pauza"
 
-#: src/features/budget-panel.ts:190
+#: src/features/budget-panel.ts:189
 msgid "Per-turn cost"
 msgstr "Náklady na tah"
 
@@ -3954,13 +4044,13 @@ msgstr "V karanténě — tato skill nemůže být vstřikována do promptů, do
 
 #. placeholder {0}: String(warning.range.lo)
 #. placeholder {1}: String(warning.range.hi)
-#: src/features/budget-panel.ts:369
+#: src/features/budget-panel.ts:365
 msgid "range {0}–{1}"
 msgstr "rozsah {0}–{1}"
 
 #. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
 #. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
-#: src/features/budget-panel.ts:341
+#: src/features/budget-panel.ts:337
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "rozsah {0}–{1} tokenů (předpokládané okno)"
 
@@ -4089,7 +4179,7 @@ msgstr "Znovuseskládáno z rozdělených bloků (není dostupná nativní kontr
 msgid "Recent files cache"
 msgstr "Cache nedávných souborů"
 
-#: src/features/code-save.ts:553
+#: src/features/code-save.ts:592
 msgid "Recent:"
 msgstr "Nedávné:"
 
@@ -4201,7 +4291,7 @@ msgstr "chyba odstranění"
 msgid "Remove failed: {errMsg}"
 msgstr "Odstranění selhalo: {errMsg}"
 
-#: src/features/budget-panel.ts:305
+#: src/features/budget-panel.ts:301
 msgid "Remove large attachments"
 msgstr "Odstranit velké přílohy"
 
@@ -4365,8 +4455,8 @@ msgstr "Vrátit při selhání"
 msgid "reverted"
 msgstr "vráceno"
 
-#: src/features/code-save.ts:767
-#: src/features/code-save.ts:888
+#: src/features/code-save.ts:806
+#: src/features/code-save.ts:927
 msgid "Reverted {relPath}"
 msgstr "{relPath} vráceno"
 
@@ -4378,7 +4468,7 @@ msgstr "Zkontrolovat"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Projděte diff pomocí /review-pr"
 
-#: src/features/code-save.ts:485
+#: src/features/code-save.ts:524
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Zkontrolovat a použít tento patch hunk po hunku"
 
@@ -4561,9 +4651,9 @@ msgstr "Ukázka: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Skladatel v sandboxu — zkuste zde skill s lomítkem"
 
-#: src/features/code-save.ts:288
-#: src/features/code-save.ts:836
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:291
+#: src/features/code-save.ts:875
+#: src/features/code-save.ts:892
 msgid "Save"
 msgstr "Uložit"
 
@@ -4571,7 +4661,7 @@ msgstr "Uložit"
 msgid "Save anyway (override)"
 msgstr "Přesto uložit (přepsat)"
 
-#: src/features/code-save.ts:168
+#: src/features/code-save.ts:171
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Uložit blok kódu do lokálního souboru přes Vexel Bridge"
 
@@ -4583,13 +4673,13 @@ msgstr "Uložit kód do souboru"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:658
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:838
+#: src/features/code-save.ts:697
+#: src/features/code-save.ts:830
+#: src/features/code-save.ts:877
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Uložení odepřeno politikou workspace: {0}"
 
-#: src/features/verify-block.ts:189
+#: src/features/verify-block.ts:195
 msgid "Save flow unavailable — enable code save to apply this block."
 msgstr "Ukládání není k dispozici — povolte ukládání kódu pro použití tohoto bloku."
 
@@ -4611,7 +4701,7 @@ msgstr "Uložte aktuální nastavení jako pojmenovaný profil, přepínejte pro
 msgid "Save this thread's code blocks"
 msgstr "Uložit bloky kódu tohoto vlákna"
 
-#: src/features/code-save.ts:174
+#: src/features/code-save.ts:177
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Uložit do souboru"
@@ -4620,24 +4710,24 @@ msgstr "Uložit do souboru"
 msgid "Saved"
 msgstr "Uloženo"
 
-#: src/features/code-save.ts:650
-#: src/features/code-save.ts:879
+#: src/features/code-save.ts:689
+#: src/features/code-save.ts:918
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Uloženo {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:589
+#: src/features/code-save.ts:628
 msgid "Saved ✓"
 msgstr "Uloženo ✓"
 
-#: src/features/code-save.ts:677
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:716
+#: src/features/code-save.ts:906
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Uloženo lokálně: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:643
-#: src/features/code-save.ts:737
-#: src/features/code-save.ts:822
-#: src/features/code-save.ts:824
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:776
+#: src/features/code-save.ts:861
+#: src/features/code-save.ts:863
 msgid "Saving..."
 msgstr "Ukládá se..."
 
@@ -4762,6 +4852,25 @@ msgstr "tajemství: žádná"
 #: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "tajemství: neznámé"
+
+#: src/features/security-lint.ts:135
+msgid "Security findings suppressed for this block."
+msgstr "Bezpečnostní zjištění pro tento blok byly potlačeny."
+
+#: src/features/security-lint.ts:134
+#: src/features/security-lint.ts:142
+msgid "Security lint"
+msgstr "Bezpečnostní kontrola"
+
+#. placeholder {0}: String(report.findings.length)
+#: src/features/security-lint.ts:145
+msgid "Security lint: {0} finding(s)"
+msgstr "Bezpečnostní kontrola: {0} zjištění"
+
+#. placeholder {0}: String(warn.count)
+#: src/features/code-save.ts:502
+msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
+msgstr "Bezpečnostní kontrola: {0} zjištění v tomto bloku — před použitím zkontrolujte (nápravy viz patička)."
 
 #: src/features/branch-panel.ts:388
 msgid "Select a branch leaf to annotate first."
@@ -5131,6 +5240,10 @@ msgstr "Připravení selhalo"
 msgid "Star on GitHub"
 msgstr "Dát hvězdičku na GitHubu"
 
+#: src/features/carryover-panel.ts:335
+msgid "Start a new thread with the carry-over summary inserted"
+msgstr "Založit novou konverzaci se vloženým shrnutím"
+
 #: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "Spustit vlastní postup"
@@ -5234,7 +5347,7 @@ msgstr "Diff navrženého přepisování"
 msgid "Suggestions (nothing is stored without approval)"
 msgstr "Návrhy (bez schválení se nic neukládá)"
 
-#: src/features/budget-panel.ts:303
+#: src/features/budget-panel.ts:299
 msgid "Summarize"
 msgstr "Shrnout"
 
@@ -5249,6 +5362,14 @@ msgstr "Shrnout kód"
 #: src/features/reading-panel.ts:429
 msgid "Summarizing on-device…"
 msgstr "Shrnuje se na zařízení…"
+
+#: src/features/security-lint.ts:184
+msgid "Suppress for this block"
+msgstr "Potlačit pro tento blok"
+
+#: src/features/security-lint.ts:182
+msgid "Suppress these findings for this block (persisted)"
+msgstr "Potlačit tato zjištění pro tento blok (trvale)"
 
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
@@ -5570,7 +5691,7 @@ msgstr "Vlákno: připojeno"
 msgid "Thread: paused"
 msgstr "Vlákno: pozastaveno"
 
-#: src/features/verify-block.ts:105
+#: src/features/verify-block.ts:107
 msgid "Timed out"
 msgstr "Vypršel časový limit"
 
@@ -5628,7 +5749,7 @@ msgstr "Příliš mnoho pokusů — vygenerujte na bridgeu nový kód"
 msgid "tool error · "
 msgstr "chyba nástroje · "
 
-#: src/features/verify-block.ts:109
+#: src/features/verify-block.ts:111
 msgid "Toolchain unavailable"
 msgstr "Toolchain není k dispozici"
 
@@ -5683,7 +5804,7 @@ msgstr "Tah {0}"
 
 #. placeholder {0}: String(turn.ordinal + 1)
 #. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
-#: src/features/budget-panel.ts:396
+#: src/features/budget-panel.ts:392
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "Tah {0}: ~ {1} tokenů"
 
@@ -5738,8 +5859,8 @@ msgstr "Odarchivovat"
 msgid "unavailable"
 msgstr "nedostupné"
 
-#: src/features/code-save.ts:762
-#: src/features/code-save.ts:884
+#: src/features/code-save.ts:801
+#: src/features/code-save.ts:923
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Zpět"
@@ -5748,8 +5869,8 @@ msgstr "Zpět"
 msgid "Undo all"
 msgstr "Vrátit vše"
 
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:892
+#: src/features/code-save.ts:810
+#: src/features/code-save.ts:931
 msgid "Undo failed"
 msgstr "Zpět selhalo"
 
@@ -5869,11 +5990,11 @@ msgstr "Vektory aktuální"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vektory aktuální ({0} vláken)."
 
-#: src/features/verify-block.ts:144
+#: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "Ověření"
 
-#: src/features/verify-block.ts:101
+#: src/features/verify-block.ts:103
 msgid "Verified"
 msgstr "Ověřeno"
 
@@ -5882,8 +6003,8 @@ msgid "Verified publisher"
 msgstr "Ověřený vydavatel"
 
 #: src/features/ai-manager-panel.ts:316
-#: src/features/verify-block.ts:231
-#: src/features/verify-block.ts:252
+#: src/features/verify-block.ts:237
+#: src/features/verify-block.ts:258
 msgid "Verify"
 msgstr "Ověřit"
 
@@ -5891,7 +6012,7 @@ msgstr "Ověřit"
 msgid "Verify chain"
 msgstr "Ověřit řetězec"
 
-#: src/features/verify-block.ts:229
+#: src/features/verify-block.ts:235
 msgid "Verify code block in a sandbox"
 msgstr "Ověřit blok kódu v sandboxu"
 
@@ -5903,7 +6024,7 @@ msgstr "názvy ověřovacích příkazů, oddělené čárkami"
 msgid "Verify commands"
 msgstr "Ověřovací příkazy"
 
-#: src/features/verify-block.ts:239
+#: src/features/verify-block.ts:245
 msgid "Verifying…"
 msgstr "Ověřování…"
 
