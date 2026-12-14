@@ -194,23 +194,23 @@ msgstr "{0} versi"
 msgid "{count} errors"
 msgstr "{count} kesalahan"
 
-#: src/features/intake-drop.ts:507
+#: src/features/intake-drop.ts:533
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} dan {extra} lainnya tidak memenuhi batas token"
 
-#: src/features/intake-drop.ts:509
+#: src/features/intake-drop.ts:535
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} dan {extra} lainnya: arsip tidak dilampirkan secara default"
 
-#: src/features/intake-drop.ts:511
+#: src/features/intake-drop.ts:537
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} dan {extra} lainnya: melebihi batas ukuran per berkas"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:539
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} dan {extra} lainnya: melebihi batas ukuran per berkas"
 
-#: src/features/intake-drop.ts:514
+#: src/features/intake-drop.ts:540
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} dan {extra} lainnya: tipe berkas tidak dikenal"
 
@@ -222,23 +222,23 @@ msgstr "{localCount} lokal"
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} lokal • {remoteCount} di skills.sh"
 
-#: src/features/intake-drop.ts:265
+#: src/features/intake-drop.ts:266
 msgid "{name}: archives are not attached by default"
 msgstr "{name}: arsip tidak dilampirkan secara default"
 
-#: src/features/intake-drop.ts:267
+#: src/features/intake-drop.ts:268
 msgid "{name}: executables are not attached by default"
 msgstr "{name}: eksekutabel tidak dilampirkan secara default"
 
-#: src/features/intake-drop.ts:271
+#: src/features/intake-drop.ts:272
 msgid "{name}: over the per-file size limit"
 msgstr "{name}: melebihi batas ukuran per berkas"
 
-#: src/features/intake-drop.ts:273
+#: src/features/intake-drop.ts:274
 msgid "{name}: skipped"
 msgstr "{name}: dilewati"
 
-#: src/features/intake-drop.ts:269
+#: src/features/intake-drop.ts:270
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}: tipe berkas tidak dikenal — lampirkan teks, kode atau gambar"
 
@@ -299,7 +299,7 @@ msgid "✓ Done"
 msgstr "✓ Selesai"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:86
+#: src/features/palette/effects.ts:81
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" dihapus!"
 
@@ -360,6 +360,14 @@ msgstr "Tambah tag ke thread ini"
 msgid "Add tag…"
 msgstr "Tambah tag…"
 
+#: src/features/personalization.ts:580
+msgid "Adopt"
+msgstr "Adopsi"
+
+#: src/features/personalization.ts:578
+msgid "Adopt preference"
+msgstr "Adopsi preferensi"
+
 #: src/options.ts:56
 msgid "Advanced"
 msgstr "Tingkat lanjut"
@@ -397,6 +405,14 @@ msgstr "Semua jenis"
 #: src/audit/audit-surface.ts:105
 msgid "All outcomes"
 msgstr "Semua hasil"
+
+#: src/features/personalization.ts:501
+msgid "All preference rules"
+msgstr "Semua aturan preferensi"
+
+#: src/features/personalization.ts:500
+msgid "All rules (evidence and status)"
+msgstr "Semua aturan (bukti dan status)"
 
 #: src/features/thread-library-panel.ts:419
 msgid "All sites"
@@ -452,14 +468,30 @@ msgstr "Jawaban ditangkap — lanjut ke langkah berikutnya?"
 msgid "Answer to read"
 msgstr "Jawaban untuk dibaca"
 
+#: src/features/personalization.ts:571
+msgid "Application preview"
+msgstr "Pratinjau penerapan"
+
 #: src/features/patch-pipeline-surface.ts:237
 msgid "applied"
 msgstr "diterapkan"
+
+#: src/features/personalization.ts:496
+msgid "Applied (each preference is one memory note)"
+msgstr "Diterapkan (setiap preferensi adalah satu catatan memori)"
 
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
 msgstr "Menerapkan {0} berkas"
+
+#: src/features/personalization.ts:497
+msgid "Applied preferences"
+msgstr "Preferensi yang diterapkan"
+
+#: src/features/personalization.ts:562
+msgid "applied via memory note"
+msgstr "diterapkan lewat catatan memori"
 
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
@@ -548,7 +580,7 @@ msgstr "diarsipkan"
 msgid "Archived"
 msgstr "Diarsipkan"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:800
 msgid "Arrow"
 msgstr "Panah"
 
@@ -589,7 +621,7 @@ msgstr "Lampirkan keduanya"
 msgid "Attach command output"
 msgstr "Lampirkan keluaran perintah"
 
-#: src/features/intake-drop.ts:779
+#: src/features/intake-drop.ts:805
 msgid "Attach crop"
 msgstr "Lampirkan potongan"
 
@@ -775,11 +807,11 @@ msgstr "Batch gagal pada {0} — {1} berkas dirollback"
 msgid "Batch undone"
 msgstr "Batch dibatalkan"
 
-#: src/features/intake-drop.ts:776
+#: src/features/intake-drop.ts:802
 msgid "Blur"
 msgstr "Buram"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:801
 msgid "Box"
 msgstr "Kotak"
 
@@ -937,7 +969,7 @@ msgstr "Cache tukaran terakhir ({0} giliran) • Membaca"
 #: src/features/code-save.ts:296
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:350
-#: src/features/intake-drop.ts:782
+#: src/features/intake-drop.ts:808
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -975,7 +1007,7 @@ msgstr "Pengambilan gagal"
 msgid "Capture this thread"
 msgstr "Ambil thread ini"
 
-#: src/features/intake-drop.ts:741
+#: src/features/intake-drop.ts:767
 msgid "Captured screenshot"
 msgstr "Screenshot terambil"
 
@@ -1188,7 +1220,7 @@ msgstr "Pratinjau clip — edit sebelum melampirkan"
 msgid "Clip refused — no user gesture."
 msgstr "Clip ditolak — tidak ada gerakan pengguna."
 
-#: src/features/intake-drop.ts:692
+#: src/features/intake-drop.ts:718
 msgid "Clipboard image could not be normalized"
 msgstr "Gambar clipboard tidak dapat dinormalisasi"
 
@@ -1224,7 +1256,7 @@ msgid "Clipboard write blocked"
 msgstr "Penulisan clipboard diblokir"
 
 #: src/features/cheat-sheet.ts:130
-#: src/features/notebook-panel.ts:346
+#: src/features/notebook-panel.ts:352
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 #: src/features/usage-insights.ts:374
@@ -1262,6 +1294,10 @@ msgstr "Tutup manajer model embedding"
 #: src/features/memory-notes.ts:361
 msgid "Close memory notes"
 msgstr "Tutup catatan"
+
+#: src/features/personalization.ts:479
+msgid "Close personalization"
+msgstr "Tutup personalisasi"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1481,7 +1517,7 @@ msgstr "Connect a Project Folder"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:391
+#: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
 msgstr "Connected folder: {0}"
 
@@ -1715,14 +1751,14 @@ msgstr "Copy with path"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "Salin statistik penggunaan Anda sebagai JSON ke papan klip"
 
-#: src/features/palette/knowledge-attach.ts:33
+#: src/features/palette/knowledge-attach.ts:38
 msgid "Could not load knowledge content"
 msgstr "Tidak dapat memuat konten pengetahuan"
 
+#: src/features/palette/effects.ts:175
 #: src/features/palette/effects.ts:180
-#: src/features/palette/effects.ts:185
-#: src/features/palette/effects.ts:200
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:195
+#: src/features/palette/effects.ts:219
 msgid "Could not load skill content"
 msgstr "Could not load skill content"
 
@@ -1753,6 +1789,13 @@ msgstr "Current tab"
 #: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "Alur kustom (JSON)"
+
+#. placeholder {0}: String(tabular.summary.rowCount)
+#. placeholder {1}: String(tabular.summaryTokens)
+#. placeholder {2}: String(tabular.rawTokens)
+#: src/features/intake-drop.ts:478
+msgid "Data summarized: {0} rows, {1} tokens instead of {2}"
+msgstr "Data diringkas: {0} baris, {1} token alih-alih {2}"
 
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
@@ -1899,9 +1942,14 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Nonaktif — instruksi yang tidak tepercaya memerlukan pengaktifan eksplisit."
 
 #: src/features/budget-panel.ts:302
+#: src/features/personalization.ts:586
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Dismiss"
+
+#: src/features/personalization.ts:584
+msgid "Dismiss preference"
+msgstr "Abaikan preferensi"
 
 #: src/features/memory-notes.ts:478
 msgid "Dismiss suggestion"
@@ -1924,7 +1972,7 @@ msgstr "Tidak ada"
 msgid "Done"
 msgstr "Done"
 
-#: src/features/notebook-panel.ts:349
+#: src/features/notebook-panel.ts:355
 msgid "Done."
 msgstr "Selesai."
 
@@ -1964,24 +2012,24 @@ msgstr "Downloaded and managed by your browser — size reported at install time
 msgid "downloading"
 msgstr "downloading"
 
-#: src/features/intake-drop.ts:873
+#: src/features/intake-drop.ts:899
 msgid "Drag a selection on the screenshot first"
 msgstr "Drag a selection on the screenshot first"
 
-#: src/features/intake-drop.ts:749
+#: src/features/intake-drop.ts:775
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Drag to select a region, annotate, then attach"
 
-#: src/features/intake-drop.ts:646
+#: src/features/intake-drop.ts:672
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Drop could not be attached — try the paperclip"
 
-#: src/features/intake-drop.ts:351
+#: src/features/intake-drop.ts:352
 msgid "Drop files, folders or images to attach"
 msgstr "Drop files, folders or images to attach"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:493
+#: src/features/intake-drop.ts:519
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 
@@ -2112,6 +2160,7 @@ msgid "Everything"
 msgstr "Everything"
 
 #: src/features/memory-notes.ts:466
+#: src/features/personalization.ts:552
 msgid "evidence"
 msgstr "bukti"
 
@@ -2125,6 +2174,7 @@ msgstr "kedaluwarsa"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:354
+#: src/features/personalization.ts:512
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "Ekspor"
@@ -2214,6 +2264,10 @@ msgstr "Diekspor dengan kemungkinan rahasia: {0}"
 msgid "Extract"
 msgstr "Ekstrak"
 
+#: src/features/personalization.ts:489
+msgid "Extract preferences"
+msgstr "Ekstrak preferensi"
+
 #: src/features/ai-manager-panel.ts:136
 #: src/features/command-run-surface.ts:116
 #: src/features/command-run-surface.ts:134
@@ -2235,7 +2289,7 @@ msgstr "Permintaan yang gagal"
 msgid "Failed to write file"
 msgstr "Gagal menulis file"
 
-#: src/features/notebook-panel.ts:352
+#: src/features/notebook-panel.ts:358
 msgid "Failed."
 msgstr "Gagal."
 
@@ -2273,7 +2327,7 @@ msgstr "Fitur"
 msgid "Features degraded"
 msgstr "Fitur terdegradasi"
 
-#: src/features/palette/effects.ts:94
+#: src/features/palette/effects.ts:89
 msgid "Fetching {name} ({repo})..."
 msgstr "Mengambil {name} ({repo})..."
 
@@ -2404,14 +2458,14 @@ msgstr "Folder"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:622
+#: src/features/intake-drop.ts:648
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Konteks folder dari {folderName}: {0} file, {1} dilewati · {2} token"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:617
+#: src/features/intake-drop.ts:643
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Konteks folder dioptimalkan: {0} → {1} token, {2} dikecualikan — setiap perubahan tercantum dalam lampiran"
 
@@ -2456,6 +2510,10 @@ msgstr "Difork ke prompt baru."
 #: src/features/export-panel.ts:232
 msgid "Format"
 msgstr "Format"
+
+#: src/features/personalization.ts:540
+msgid "formatting"
+msgstr "pemformatan"
 
 #: src/features/mcp-run-surface.ts:285
 msgid "Frequent:"
@@ -2555,22 +2613,22 @@ msgstr "Saya setuju untuk mengunduh model ini di perangkat ini"
 msgid "identical"
 msgstr "identik"
 
-#: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:926
+#: src/features/intake-drop.ts:462
+#: src/features/intake-drop.ts:952
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Gagal melampirkan gambar — composer menolak file"
 
-#: src/features/intake-drop.ts:432
+#: src/features/intake-drop.ts:441
 msgid "Image attach failed — the composer refused the files"
 msgstr "Gagal melampirkan gambar — composer menolak file"
 
-#: src/features/intake-drop.ts:704
+#: src/features/intake-drop.ts:730
 msgid "Image attached from clipboard"
 msgstr "Gambar dilampirkan dari papan klip"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:450
+#: src/features/intake-drop.ts:459
 msgid "Image attached: {0}"
 msgstr "Gambar dilampirkan: {0}"
 
@@ -2578,6 +2636,7 @@ msgstr "Gambar dilampirkan: {0}"
 msgid "import"
 msgstr "impor"
 
+#: src/features/personalization.ts:508
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
 msgstr "Impor"
@@ -2586,9 +2645,14 @@ msgstr "Impor"
 msgid "Import failed"
 msgstr "Impor gagal"
 
+#: src/features/personalization.ts:504
 #: src/features/snippet-panel.ts:229
 msgid "Import JSON"
 msgstr "Impor JSON"
+
+#: src/features/personalization.ts:632
+msgid "Import JSON (exported payload filled in)"
+msgstr "Impor JSON (payload ekspor terisi)"
 
 #: src/features/thread-library-panel.ts:844
 msgid "Import refused"
@@ -2689,12 +2753,12 @@ msgstr "Wawasan"
 msgid "Install"
 msgstr "Pasang"
 
-#: src/features/palette/effects.ts:103
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:98
+#: src/features/palette/effects.ts:99
 msgid "install error"
 msgstr "kesalahan instalasi"
 
-#: src/features/palette/effects.ts:105
+#: src/features/palette/effects.ts:100
 msgid "Install failed: {errMsg}"
 msgstr "Instalasi gagal: {errMsg}"
 
@@ -2803,9 +2867,13 @@ msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Papan tombol: j/k pindah · a terima · r tolak"
 
 #. placeholder {0}: effect.relPath
-#: src/features/palette/knowledge-attach.ts:37
+#: src/features/palette/knowledge-attach.ts:42
 msgid "Knowledge from \"{0}\" attached"
 msgstr "Pengetahuan dari \"{0}\" dilampirkan"
+
+#: src/features/personalization.ts:541
+msgid "language"
+msgstr "bahasa"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3273,7 +3341,7 @@ msgstr "Tidak ada kegagalan yang cocok"
 msgid "No fix available for this finding."
 msgstr "Tidak ada perbaikan untuk temuan ini."
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:318
 msgid "No git repository found here"
 msgstr "Tidak ada repositori git yang ditemukan di sini"
 
@@ -3357,6 +3425,10 @@ msgstr "Tidak ada teks yang dapat dibaca."
 msgid "No remembered capability decisions."
 msgstr "Tidak ada keputusan kemampuan yang diingat."
 
+#: src/features/personalization.ts:627
+msgid "No rules yet — paste text above to extract observations."
+msgstr "Belum ada aturan — tempel teks di atas untuk mengekstrak observasi."
+
 #: src/features/skill-editor.ts:371
 msgid "No safe skills directory for this name."
 msgstr "Tidak ada direktori keahlian yang aman untuk nama ini."
@@ -3389,6 +3461,10 @@ msgstr "Tidak ada mesin ucapan yang tersedia dalam konteks ini."
 msgid "no structure is invented."
 msgstr "tidak ada struktur yang diciptakan."
 
+#: src/features/personalization.ts:612
+msgid "No suggestions — evidence below the threshold."
+msgstr "Tidak ada saran — bukti di bawah ambang."
+
 #: src/features/memory-notes.ts:505
 msgid "No suggestions pending."
 msgstr "Tidak ada saran yang menunggu."
@@ -3413,6 +3489,10 @@ msgstr "Tidak ada putaran yang dipilih"
 msgid "None"
 msgstr "Tidak ada"
 
+#: src/features/personalization.ts:562
+msgid "not applied"
+msgstr "tidak diterapkan"
+
 #: src/features/ai-manager-panel.ts:134
 msgid "not downloaded"
 msgstr "tidak diunduh"
@@ -3431,10 +3511,14 @@ msgstr "Sekarang bukan waktu"
 msgid "Not verified yet"
 msgstr "Belum diverifikasi"
 
-#: src/features/notebook-panel.ts:270
-#: src/features/notebook-panel.ts:272
+#: src/features/notebook-panel.ts:276
+#: src/features/notebook-panel.ts:278
 msgid "Notebook cell"
 msgstr "Sel buku catatan"
+
+#: src/features/personalization.ts:620
+msgid "Nothing applied yet."
+msgstr "Belum ada yang diterapkan."
 
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
@@ -3672,7 +3756,7 @@ msgstr "Outline terpotong pada {0} entri."
 msgid "Output attached to composer"
 msgstr "Keluaran dilampirkan ke composer"
 
-#: src/features/notebook-panel.ts:399
+#: src/features/notebook-panel.ts:413
 msgid "Output truncated to the cap."
 msgstr "Keluaran dipotong ke batas."
 
@@ -3714,19 +3798,19 @@ msgstr "Pemeriksaan paket"
 msgid "Package checks: {0}"
 msgstr "Pemeriksaan paket: {0}"
 
-#: src/features/palette/effects.ts:291
+#: src/features/palette/effects.ts:286
 msgid "Packed"
 msgstr "Terkemas"
 
-#: src/features/palette/effects.ts:327
+#: src/features/palette/effects.ts:322
 msgid "Packed Git diff (~"
 msgstr "Git diff terkemas (~"
 
-#: src/features/palette/effects.ts:277
+#: src/features/palette/effects.ts:272
 msgid "Packing {dirName}/..."
 msgstr "Mengemas {dirName}/..."
 
-#: src/features/palette/effects.ts:315
+#: src/features/palette/effects.ts:310
 msgid "Packing Git diff..."
 msgstr "Mengemas Git diff..."
 
@@ -3766,6 +3850,10 @@ msgstr "Tempelkan utas untuk mengekstrak saran preferensi…"
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Tempel dokumen JSON vexel.workflow/v1"
 
+#: src/features/personalization.ts:505
+msgid "Paste an exported preferences JSON…"
+msgstr "Tempel JSON preferensi yang diekspor…"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "Teks salinan disalin ke clipboard — komposer tidak menerimanya"
@@ -3786,6 +3874,10 @@ msgstr "Intersepsi tempel"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "Teks tempelan dikembalikan ke komposer"
+
+#: src/features/personalization.ts:486
+msgid "Paste text you wrote to extract preference observations…"
+msgstr "Tempel teks yang Anda tulis untuk mengekstrak observasi preferensi…"
 
 #: src/features/patch-pipeline-surface.ts:106
 msgid "Paste the diff to apply"
@@ -3884,6 +3976,11 @@ msgstr "Data pribadi terdeteksi — hapus atau tinjau sebelum mengirim."
 #: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "data pribadi disensor"
+
+#: src/features/personalization.ts:470
+#: src/features/personalization.ts:475
+msgid "Personalization"
+msgstr "Personalisasi"
 
 #: src/fs-host/main.ts:322
 #: src/fs-host/main.ts:329
@@ -4101,7 +4198,7 @@ msgstr "Prune"
 msgid "Pruning applies to a branch leaf."
 msgstr "Pruning berlaku untuk daun cabang."
 
-#: src/features/notebook-panel.ts:154
+#: src/features/notebook-panel.ts:163
 msgid "Pyodide is not bundled — Python cells need the optional runtime."
 msgstr "Pyodide tidak disertakan — sel Python memerlukan runtime opsional."
 
@@ -4304,8 +4401,8 @@ msgstr "Sembunyikan temuan ini"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:67
-#: src/features/palette/effects.ts:228
+#: src/features/palette/effects.ts:63
+#: src/features/palette/effects.ts:223
 msgid "Reference \"{0}\" added"
 msgstr "Referensi \"{0}\" ditambahkan"
 
@@ -4314,8 +4411,8 @@ msgstr "Referensi \"{0}\" ditambahkan"
 msgid "Refresh"
 msgstr "Segarkan"
 
-#: src/features/notebook-panel.ts:351
-#: src/features/notebook-panel.ts:360
+#: src/features/notebook-panel.ts:357
+#: src/features/notebook-panel.ts:366
 msgid "Refused."
 msgstr "Ditolak."
 
@@ -4348,6 +4445,7 @@ msgstr "Petakan pintas halaman di halaman opsi; pintas tingkat browser dikelola 
 
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
+#: src/features/personalization.ts:596
 #: src/options.ts:436
 msgid "Remove"
 msgstr "Hapus"
@@ -4362,12 +4460,12 @@ msgstr "Hapus {0}"
 msgid "Remove {0} from attached context"
 msgstr "Hapus {0} dari konteks terlampir"
 
-#: src/features/palette/effects.ts:81
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:76
+#: src/features/palette/effects.ts:77
 msgid "remove error"
 msgstr "hapus error"
 
-#: src/features/palette/effects.ts:83
+#: src/features/palette/effects.ts:78
 msgid "Remove failed: {errMsg}"
 msgstr "Penghapusan gagal: {errMsg}"
 
@@ -4378,6 +4476,10 @@ msgstr "Hapus lampiran besar"
 #: src/features/memory-notes.ts:451
 msgid "Remove note"
 msgstr "Hapus catatan"
+
+#: src/features/personalization.ts:594
+msgid "Remove preference"
+msgstr "Hapus preferensi"
 
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
@@ -4483,7 +4585,11 @@ msgstr "Atur ulang semua"
 msgid "Reset all counters"
 msgstr "Atur ulang semua penghitung"
 
-#: src/features/notebook-panel.ts:343
+#: src/features/personalization.ts:514
+msgid "Reset preferences"
+msgstr "Atur ulang preferensi"
+
+#: src/features/notebook-panel.ts:349
 msgid "Reset session"
 msgstr "Atur ulang sesi"
 
@@ -4674,8 +4780,12 @@ msgstr "dirotasi — membaca berkas baru"
 msgid "rows match"
 msgstr "baris cocok"
 
+#: src/features/personalization.ts:634
+msgid "Rules:"
+msgstr "Aturan:"
+
 #: src/features/command-run-surface.ts:267
-#: src/features/notebook-panel.ts:336
+#: src/features/notebook-panel.ts:342
 #: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
@@ -4721,7 +4831,7 @@ msgid "Running pipeline…"
 msgstr "Menjalankan pipeline…"
 
 #: src/features/mcp-run-surface.ts:581
-#: src/features/notebook-panel.ts:367
+#: src/features/notebook-panel.ts:373
 msgid "Running…"
 msgstr "Menjalankan…"
 
@@ -4838,25 +4948,25 @@ msgstr "Menyimpan..."
 msgid "scope {0}"
 msgstr "cakupan {0}"
 
-#: src/features/intake-drop.ts:364
+#: src/features/intake-drop.ts:365
 msgid "Screenshot"
 msgstr "Screenshot"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:941
+#: src/features/intake-drop.ts:967
 msgid "Screenshot attached ({0} ms)"
 msgstr "Screenshot terlampir ({0} ms)"
 
-#: src/features/intake-drop.ts:973
+#: src/features/intake-drop.ts:999
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "Penangkapan screenshot ditolak — coba lagi setelah berinteraksi dengan halaman"
 
-#: src/features/intake-drop.ts:733
+#: src/features/intake-drop.ts:759
 msgid "Screenshot crop"
 msgstr "Potong screenshot"
 
-#: src/features/intake-drop.ts:882
-#: src/features/intake-drop.ts:947
+#: src/features/intake-drop.ts:908
+#: src/features/intake-drop.ts:973
 msgid "Screenshot crop failed on this device"
 msgstr "Pemotongan screenshot gagal di perangkat ini"
 
@@ -5043,7 +5153,7 @@ msgstr "Mode sesi: {0}"
 msgid "Session mode: none"
 msgstr "Mode sesi: tidak ada"
 
-#: src/features/notebook-panel.ts:424
+#: src/features/notebook-panel.ts:439
 msgid "Session reset."
 msgstr "Sesi diatur ulang."
 
@@ -5146,8 +5256,8 @@ msgstr "Asal situs untuk diaktifkan"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:188
+#: src/features/palette/effects.ts:62
+#: src/features/palette/effects.ts:183
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" ditambahkan"
 
@@ -5156,11 +5266,11 @@ msgstr "Skill \"{0}\" ditambahkan"
 msgid "Skill \"{0}\" rejected and moved to trash"
 msgstr "Skill \"{0}\" ditolak dan dipindahkan ke sampah"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:103
 msgid "Skill \"{name}\" installed"
 msgstr "Skill \"{name}\" terpasang"
 
-#: src/features/palette/effects.ts:109
+#: src/features/palette/effects.ts:104
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" terpasang — tinjau untuk mengaktifkan"
 
@@ -5397,7 +5507,7 @@ msgstr "Langkah 2 dari 3 · Ruang Kerja Tanpa Server"
 msgid "Step 3 of 3 · Flow & Speed"
 msgstr "Langkah 3 dari 3 · Alur & Kecepatan"
 
-#: src/features/notebook-panel.ts:339
+#: src/features/notebook-panel.ts:345
 #: src/features/read-aloud-panel.ts:260
 #: src/features/voice-dictation-panel.ts:261
 msgid "Stop"
@@ -5450,9 +5560,17 @@ msgstr "Disarankan dari konteks sesi"
 msgid "Suggested notes"
 msgstr "Catatan yang disarankan"
 
+#: src/features/personalization.ts:493
+msgid "Suggested preferences"
+msgstr "Preferensi yang disarankan"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "Perbaikan ulang yang disarankan"
+
+#: src/features/personalization.ts:492
+msgid "Suggestions (nothing applies without Adopt)"
+msgstr "Saran (tidak ada yang diterapkan tanpa Adopsi)"
 
 #: src/features/memory-notes.ts:384
 msgid "Suggestions (nothing is stored without approval)"
@@ -5626,7 +5744,7 @@ msgstr "Companion menolak verifikasi itu — apakah permukaan audit M75 sedang b
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "Companion menolak penulisan, eksekusi formatter, dan instalasi skill tanpa pemberian izin eksplisit — keputusan diingat per cakupan (sekali, sesi, selalu) dan pencabutan langsung berlaku."
 
-#: src/features/notebook-panel.ts:168
+#: src/features/notebook-panel.ts:177
 msgid "The companion shell runner is not exposed to pages — run shell cells from the companion CLI."
 msgstr "Shell runner companion tidak diekspos ke halaman — jalankan sel shell dari CLI companion."
 
@@ -5795,6 +5913,7 @@ msgid "Thread saved to the library"
 msgstr "Thread disimpan ke pustaka"
 
 #: src/features/memory-notes.ts:387
+#: src/features/personalization.ts:485
 msgid "Thread text to analyze"
 msgstr "Teks utas untuk dianalisis"
 
@@ -5810,7 +5929,7 @@ msgstr "Utas: dijeda"
 msgid "Timed out"
 msgstr "Waktu habis"
 
-#: src/features/notebook-panel.ts:350
+#: src/features/notebook-panel.ts:356
 msgid "Timed out."
 msgstr "Waktu habis."
 
@@ -5960,12 +6079,12 @@ msgstr "Ketik anotasi terlebih dahulu."
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "Ketik keterampilan di penyusun sandbox di bawah — langkah selesai saat dipanggil."
 
-#: src/features/palette/effects.ts:285
+#: src/features/palette/effects.ts:280
 msgid "Unable to pack folder"
 msgstr "Tidak dapat mengemas folder"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:251
+#: src/features/palette/effects.ts:246
 msgid "Unable to read {0}"
 msgstr "Tidak dapat membaca {0}"
 
@@ -6122,6 +6241,10 @@ msgstr "Vektor sudah terbaru"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vektor sudah terbaru ({0} percakapan)."
 
+#: src/features/personalization.ts:542
+msgid "verbosity"
+msgstr "verbositas"
+
 #: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "Verifikasi"
@@ -6261,6 +6384,10 @@ msgstr "Apa yang diaktifkan oleh setiap situk yang didukung, dihasilkan dari ada
 msgid "While the palette is open"
 msgstr "Saat palet terbuka"
 
+#: src/features/personalization.ts:572
+msgid "Will attach as memory note:"
+msgstr "Akan dilampirkan sebagai catatan memori:"
+
 #: src/features/memory-notes.ts:406
 msgid "Wipe all notes"
 msgstr "Hapus semua catatan"
@@ -6269,7 +6396,7 @@ msgstr "Hapus semua catatan"
 msgid "Wipe all usage counters on this device"
 msgstr "Hapus semua penghitung penggunaan di perangkat ini"
 
-#: src/features/notebook-panel.ts:108
+#: src/features/notebook-panel.ts:114
 msgid "Workers are unavailable in this context."
 msgstr "Worker tidak tersedia dalam konteks ini."
 
