@@ -102,6 +102,7 @@ import {
   threadSummary,
   type LibraryThreadV1,
 } from './features/thread-library'
+import { matchPendingCarryOver, withCarriedFrom } from './features/thread-carryover'
 import { getAutoLabelManager, initAutoLabelManager } from './features/autolabel-manager'
 import { buildBranchTree } from './features/branch-tree'
 import {
@@ -770,7 +771,35 @@ const handlers: RpcHandlerMap = {
       { now: Date.now() }
     )
     if ('refused' in res) return { ok: true, refused: res.refused, duplicates: 0 }
-    const pruned = applyLibraryRetention(res.threads, limits)
+    // M125 ("Link preserved."): a live carry-over hand-off stamps the
+    // additive carriedFrom ref onto the fresh capture and is consumed —
+    // the TTL gate lives in the pure layer, so a stale hand-off never
+    // links an unrelated later thread. The first capture after the
+    // carry-over wins; the hand-off is cleared on the stamp.
+    let threadsOut = res.threads
+    try {
+      const handoffStore = getVexelStores().carryover.handoff
+      const doc = await handoffStore.get()
+      const pending = doc.ok ? doc.value.pending : null
+      const live = pending !== null ? matchPendingCarryOver(pending, { now: Date.now() }) : null
+      if (live !== null) {
+        const stampedIds = new Set(res.added.map((thread) => thread.id))
+        threadsOut = res.threads.map((thread) =>
+          stampedIds.has(thread.id)
+            ? withCarriedFrom(thread, {
+                threadId: live.carriedFrom.threadId,
+                sourceUrl: live.carriedFrom.sourceUrl,
+                title: live.carriedFrom.title,
+              })
+            : thread
+        )
+        await handoffStore.set({ version: 1, pending: null })
+      }
+    } catch {
+      // A hand-off store failure must never fail the capture — the link
+      // is additive, the capture itself is the user data.
+    }
+    const pruned = applyLibraryRetention(threadsOut, limits)
     if (!(await sealLibrary(store, pruned))) {
       throw new RpcHandlerError('BRIDGE_DOWN', 'Privacy vault unavailable')
     }
