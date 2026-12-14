@@ -75,6 +75,8 @@
 | [0087](0087-mcp-user-invocation.md) M98 MCP tools as user-invoked context: pure planners, the provenance header format, and the bounded caller-driven retry (M98) | M98 MCP tools as user-invoked context: pure planners, the provenance header format, and the bounded caller-driven retry | Accepted |
 | [0088](0088-vexel-mcp-server.md) | Vexel as an MCP server: stdio-first, the read-only floor, and dispatch through the real service host (M99) | Accepted |
 | [0089](0089-live-context.md) | M100 live context: the daemon-scoped registry, the byte-exact delta format, and the ignore-first detection | Accepted |
+| [0090](0090-semantic-workspace-search.md) | M107 semantic workspace search: one hybrid engine, chunk-level vectors in the workspace index, a bounded bridge cache | Accepted |
+| [0091](0091-memory-notes.md) | M111 memory notes: one sealed curated store, store-derived preamble, approval-gated suggestions | Accepted |
 
 
 ## How to add an ADR
