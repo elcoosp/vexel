@@ -194,23 +194,23 @@ msgstr "{0} 个版本"
 msgid "{count} errors"
 msgstr "{count} 个错误"
 
-#: src/features/intake-drop.ts:507
+#: src/features/intake-drop.ts:533
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} 等 {extra} 项不符合 token 预算"
 
-#: src/features/intake-drop.ts:509
+#: src/features/intake-drop.ts:535
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} 等 {extra} 项：压缩包默认不予附加"
 
-#: src/features/intake-drop.ts:511
+#: src/features/intake-drop.ts:537
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} 等 {extra} 项：可执行文件默认不予附加"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:539
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} 等 {extra} 项：超过单文件大小上限"
 
-#: src/features/intake-drop.ts:514
+#: src/features/intake-drop.ts:540
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} 等 {extra} 项：未知文件类型"
 
@@ -225,23 +225,23 @@ msgstr "{localCount} 个本地"
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} 个本地 • skills.sh 上 {remoteCount} 个"
 
-#: src/features/intake-drop.ts:265
+#: src/features/intake-drop.ts:266
 msgid "{name}: archives are not attached by default"
 msgstr "{name}：压缩包默认不予附加"
 
-#: src/features/intake-drop.ts:267
+#: src/features/intake-drop.ts:268
 msgid "{name}: executables are not attached by default"
 msgstr "{name}：可执行文件默认不予附加"
 
-#: src/features/intake-drop.ts:271
+#: src/features/intake-drop.ts:272
 msgid "{name}: over the per-file size limit"
 msgstr "{name}：超过单文件大小上限"
 
-#: src/features/intake-drop.ts:273
+#: src/features/intake-drop.ts:274
 msgid "{name}: skipped"
 msgstr "{name}：已跳过"
 
-#: src/features/intake-drop.ts:269
+#: src/features/intake-drop.ts:270
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}：未知文件类型——请附加文本、代码或图片"
 
@@ -323,7 +323,7 @@ msgid "✓ Done"
 msgstr "✓ 完成"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:86
+#: src/features/palette/effects.ts:81
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" removed!"
 
@@ -393,6 +393,14 @@ msgstr "为此会话添加标签"
 msgid "Add tag…"
 msgstr "添加标签…"
 
+#: src/features/personalization.ts:580
+msgid "Adopt"
+msgstr "采用"
+
+#: src/features/personalization.ts:578
+msgid "Adopt preference"
+msgstr "采用偏好"
+
 #: src/options.ts:56
 msgid "Advanced"
 msgstr "高级"
@@ -430,6 +438,14 @@ msgstr "全部类型"
 #: src/audit/audit-surface.ts:105
 msgid "All outcomes"
 msgstr "全部结果"
+
+#: src/features/personalization.ts:501
+msgid "All preference rules"
+msgstr "全部偏好规则"
+
+#: src/features/personalization.ts:500
+msgid "All rules (evidence and status)"
+msgstr "全部规则（证据与状态）"
 
 #: src/features/thread-library-panel.ts:419
 msgid "All sites"
@@ -485,14 +501,30 @@ msgstr "已捕获回答 — 是否继续下一步？"
 msgid "Answer to read"
 msgstr "要阅读的回答"
 
+#: src/features/personalization.ts:571
+msgid "Application preview"
+msgstr "应用预览"
+
 #: src/features/patch-pipeline-surface.ts:237
 msgid "applied"
 msgstr "项已应用"
+
+#: src/features/personalization.ts:496
+msgid "Applied (each preference is one memory note)"
+msgstr "已应用（每条偏好就是一条记忆笔记）"
 
 #. placeholder {0}: outcome.committed.length
 #: src/features/multi-file.ts:422
 msgid "Applied {0} files"
 msgstr "已应用 {0} 个文件"
+
+#: src/features/personalization.ts:497
+msgid "Applied preferences"
+msgstr "已应用的偏好"
+
+#: src/features/personalization.ts:562
+msgid "applied via memory note"
+msgstr "经记忆笔记应用"
 
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
@@ -581,7 +613,7 @@ msgstr "已归档"
 msgid "Archived"
 msgstr "已归档"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:800
 msgid "Arrow"
 msgstr "箭头"
 
@@ -622,7 +654,7 @@ msgstr "两者都附加"
 msgid "Attach command output"
 msgstr "附加命令输出"
 
-#: src/features/intake-drop.ts:779
+#: src/features/intake-drop.ts:805
 msgid "Attach crop"
 msgstr "附加裁剪"
 
@@ -811,11 +843,11 @@ msgstr "批次在 {0} 处失败 — 已回滚 {1} 个文件"
 msgid "Batch undone"
 msgstr "批次已撤销"
 
-#: src/features/intake-drop.ts:776
+#: src/features/intake-drop.ts:802
 msgid "Blur"
 msgstr "模糊"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:801
 msgid "Box"
 msgstr "方框"
 
@@ -973,7 +1005,7 @@ msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 #: src/features/code-save.ts:296
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:350
-#: src/features/intake-drop.ts:782
+#: src/features/intake-drop.ts:808
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -1011,7 +1043,7 @@ msgstr "捕获失败"
 msgid "Capture this thread"
 msgstr "捕获当前会话"
 
-#: src/features/intake-drop.ts:741
+#: src/features/intake-drop.ts:767
 msgid "Captured screenshot"
 msgstr "已捕获的截图"
 
@@ -1224,7 +1256,7 @@ msgstr "剪藏预览 — 附加前先编辑"
 msgid "Clip refused — no user gesture."
 msgstr "剪藏被拒绝 — 没有用户操作。"
 
-#: src/features/intake-drop.ts:692
+#: src/features/intake-drop.ts:718
 msgid "Clipboard image could not be normalized"
 msgstr "无法规范化剪贴板图片"
 
@@ -1260,7 +1292,7 @@ msgid "Clipboard write blocked"
 msgstr "剪贴板写入被阻止"
 
 #: src/features/cheat-sheet.ts:130
-#: src/features/notebook-panel.ts:346
+#: src/features/notebook-panel.ts:352
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
 #: src/features/usage-insights.ts:374
@@ -1298,6 +1330,10 @@ msgstr "关闭嵌入模型管理器"
 #: src/features/memory-notes.ts:361
 msgid "Close memory notes"
 msgstr "关闭记忆笔记"
+
+#: src/features/personalization.ts:479
+msgid "Close personalization"
+msgstr "关闭个性化"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1523,7 +1559,7 @@ msgstr "连接项目文件夹"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:391
+#: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
 msgstr "已连接文件夹：{0}"
 
@@ -1763,14 +1799,14 @@ msgstr "含路径复制"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "将你的使用统计以 JSON 复制到剪贴板"
 
-#: src/features/palette/knowledge-attach.ts:33
+#: src/features/palette/knowledge-attach.ts:38
 msgid "Could not load knowledge content"
 msgstr "无法加载知识内容"
 
+#: src/features/palette/effects.ts:175
 #: src/features/palette/effects.ts:180
-#: src/features/palette/effects.ts:185
-#: src/features/palette/effects.ts:200
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:195
+#: src/features/palette/effects.ts:219
 msgid "Could not load skill content"
 msgstr "无法加载技能内容"
 
@@ -1801,6 +1837,13 @@ msgstr "当前标签页"
 #: src/features/workflow-runner-panel.ts:214
 msgid "Custom workflow (JSON)"
 msgstr "自定义工作流（JSON）"
+
+#. placeholder {0}: String(tabular.summary.rowCount)
+#. placeholder {1}: String(tabular.summaryTokens)
+#. placeholder {2}: String(tabular.rawTokens)
+#: src/features/intake-drop.ts:478
+msgid "Data summarized: {0} rows, {1} tokens instead of {2}"
+msgstr "已汇总数据：{0} 行、{1} 个 token（原为 {2}）"
 
 #: src/features/tutorial-panel.ts:100
 #~ msgid "Debug and test, end to end"
@@ -1947,9 +1990,14 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "已禁用——不受信任的指令需要显式启用。"
 
 #: src/features/budget-panel.ts:302
+#: src/features/personalization.ts:586
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "忽略"
+
+#: src/features/personalization.ts:584
+msgid "Dismiss preference"
+msgstr "忽略偏好"
 
 #: src/features/memory-notes.ts:478
 msgid "Dismiss suggestion"
@@ -1972,7 +2020,7 @@ msgstr "不存在"
 msgid "Done"
 msgstr "Done"
 
-#: src/features/notebook-panel.ts:349
+#: src/features/notebook-panel.ts:355
 msgid "Done."
 msgstr "已完成。"
 
@@ -2015,24 +2063,24 @@ msgstr "由您的浏览器下载并管理 — 大小在安装时显示。"
 msgid "downloading"
 msgstr "下载中"
 
-#: src/features/intake-drop.ts:873
+#: src/features/intake-drop.ts:899
 msgid "Drag a selection on the screenshot first"
 msgstr "请先在截图上拖出选区"
 
-#: src/features/intake-drop.ts:749
+#: src/features/intake-drop.ts:775
 msgid "Drag to select a region, annotate, then attach"
 msgstr "拖拽选择区域、添加标注，然后附加"
 
-#: src/features/intake-drop.ts:646
+#: src/features/intake-drop.ts:672
 msgid "Drop could not be attached — try the paperclip"
 msgstr "拖放内容无法附加——请改用回形针"
 
-#: src/features/intake-drop.ts:351
+#: src/features/intake-drop.ts:352
 msgid "Drop files, folders or images to attach"
 msgstr "拖放文件、文件夹或图片即可附加"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:493
+#: src/features/intake-drop.ts:519
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "拖放计划：附加 {acceptedCount} 项，跳过 {0} 项 · {tokens} / {budget} token"
 
@@ -2169,6 +2217,7 @@ msgid "Everything"
 msgstr "全部"
 
 #: src/features/memory-notes.ts:466
+#: src/features/personalization.ts:552
 msgid "evidence"
 msgstr "依据"
 
@@ -2182,6 +2231,7 @@ msgstr "过期"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:354
+#: src/features/personalization.ts:512
 #: src/features/thread-library-panel.ts:675
 msgid "Export"
 msgstr "导出"
@@ -2277,6 +2327,10 @@ msgstr "已导出，可能包含机密信息：{0}"
 msgid "Extract"
 msgstr "提取"
 
+#: src/features/personalization.ts:489
+msgid "Extract preferences"
+msgstr "提取偏好"
+
 #: src/features/ai-manager-panel.ts:136
 #: src/features/command-run-surface.ts:116
 #: src/features/command-run-surface.ts:134
@@ -2298,7 +2352,7 @@ msgstr "失败的请求"
 msgid "Failed to write file"
 msgstr "写入文件失败"
 
-#: src/features/notebook-panel.ts:352
+#: src/features/notebook-panel.ts:358
 msgid "Failed."
 msgstr "失败。"
 
@@ -2342,7 +2396,7 @@ msgstr "功能已降级"
 #~ msgid "Fetching {instName} (pinned commit)..."
 #~ msgstr "正在获取 {instName}（已固定提交）…"
 
-#: src/features/palette/effects.ts:94
+#: src/features/palette/effects.ts:89
 msgid "Fetching {name} ({repo})..."
 msgstr "正在获取 {name}（{repo}）…"
 
@@ -2473,14 +2527,14 @@ msgstr "文件夹"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:622
+#: src/features/intake-drop.ts:648
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "来自 {folderName} 的文件夹上下文：{0} 个文件，跳过 {1} 个 · {2} token"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:617
+#: src/features/intake-drop.ts:643
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "文件夹上下文已优化：{0} → {1} tokens，排除 {2} 项 — 每项变更都列在附件中"
 
@@ -2524,6 +2578,10 @@ msgstr "已派生为新提示词。"
 #: src/features/export-dialog.ts:168
 #: src/features/export-panel.ts:232
 msgid "Format"
+msgstr "格式"
+
+#: src/features/personalization.ts:540
+msgid "formatting"
 msgstr "格式"
 
 #: src/features/mcp-run-surface.ts:285
@@ -2624,22 +2682,22 @@ msgstr "我同意在此设备上下载此模型"
 msgid "identical"
 msgstr "相同"
 
-#: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:926
+#: src/features/intake-drop.ts:462
+#: src/features/intake-drop.ts:952
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "附加图片失败——输入框拒绝了该文件"
 
-#: src/features/intake-drop.ts:432
+#: src/features/intake-drop.ts:441
 msgid "Image attach failed — the composer refused the files"
 msgstr "附加图片失败——输入框拒绝了这些文件"
 
-#: src/features/intake-drop.ts:704
+#: src/features/intake-drop.ts:730
 msgid "Image attached from clipboard"
 msgstr "已从剪贴板附加图片"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:450
+#: src/features/intake-drop.ts:459
 msgid "Image attached: {0}"
 msgstr "已附加图片：{0}"
 
@@ -2647,6 +2705,7 @@ msgstr "已附加图片：{0}"
 msgid "import"
 msgstr "导入"
 
+#: src/features/personalization.ts:508
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
 msgstr "导入"
@@ -2655,9 +2714,14 @@ msgstr "导入"
 msgid "Import failed"
 msgstr "导入失败"
 
+#: src/features/personalization.ts:504
 #: src/features/snippet-panel.ts:229
 msgid "Import JSON"
 msgstr "导入 JSON"
+
+#: src/features/personalization.ts:632
+msgid "Import JSON (exported payload filled in)"
+msgstr "导入 JSON（已填入导出的内容）"
 
 #: src/features/thread-library-panel.ts:844
 msgid "Import refused"
@@ -2761,12 +2825,12 @@ msgstr "洞察"
 msgid "Install"
 msgstr "安装"
 
-#: src/features/palette/effects.ts:103
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:98
+#: src/features/palette/effects.ts:99
 msgid "install error"
 msgstr "安装错误"
 
-#: src/features/palette/effects.ts:105
+#: src/features/palette/effects.ts:100
 msgid "Install failed: {errMsg}"
 msgstr "安装失败：{errMsg}"
 
@@ -2884,9 +2948,13 @@ msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "键盘：j/k 移动 · a 接受 · r 拒绝"
 
 #. placeholder {0}: effect.relPath
-#: src/features/palette/knowledge-attach.ts:37
+#: src/features/palette/knowledge-attach.ts:42
 msgid "Knowledge from \"{0}\" attached"
 msgstr "已附加来自“{0}”的知识"
+
+#: src/features/personalization.ts:541
+msgid "language"
+msgstr "语言"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3360,7 +3428,7 @@ msgstr "没有匹配的测试失败"
 msgid "No fix available for this finding."
 msgstr "该发现没有可用的修复。"
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:318
 msgid "No git repository found here"
 msgstr "此处未找到 Git 仓库"
 
@@ -3444,6 +3512,10 @@ msgstr "未找到可读文本。"
 msgid "No remembered capability decisions."
 msgstr "没有已记住的能力决策。"
 
+#: src/features/personalization.ts:627
+msgid "No rules yet — paste text above to extract observations."
+msgstr "尚无规则 — 在上方粘贴文本以提取观察。"
+
 #: src/features/skill-editor.ts:371
 msgid "No safe skills directory for this name."
 msgstr "该名称没有安全的技能目录。"
@@ -3476,6 +3548,10 @@ msgstr "此环境中没有可用的语音引擎。"
 msgid "no structure is invented."
 msgstr "不会杜撰任何结构。"
 
+#: src/features/personalization.ts:612
+msgid "No suggestions — evidence below the threshold."
+msgstr "暂无建议 — 证据未达阈值。"
+
 #: src/features/memory-notes.ts:505
 msgid "No suggestions pending."
 msgstr "没有待处理的建议。"
@@ -3500,6 +3576,10 @@ msgstr "未选择任何回合"
 msgid "None"
 msgstr "全不选"
 
+#: src/features/personalization.ts:562
+msgid "not applied"
+msgstr "未应用"
+
 #: src/features/ai-manager-panel.ts:134
 msgid "not downloaded"
 msgstr "未下载"
@@ -3518,10 +3598,14 @@ msgstr "暂不"
 msgid "Not verified yet"
 msgstr "尚未验证"
 
-#: src/features/notebook-panel.ts:270
-#: src/features/notebook-panel.ts:272
+#: src/features/notebook-panel.ts:276
+#: src/features/notebook-panel.ts:278
 msgid "Notebook cell"
 msgstr "笔记本单元格"
+
+#: src/features/personalization.ts:620
+msgid "Nothing applied yet."
+msgstr "尚未应用任何内容。"
 
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
@@ -3762,7 +3846,7 @@ msgstr "大纲已在 {0} 条处截断。"
 msgid "Output attached to composer"
 msgstr "输出已附加到输入框"
 
-#: src/features/notebook-panel.ts:399
+#: src/features/notebook-panel.ts:413
 msgid "Output truncated to the cap."
 msgstr "输出已按上限截断。"
 
@@ -3804,19 +3888,19 @@ msgstr "包检查"
 msgid "Package checks: {0}"
 msgstr "包检查:{0}"
 
-#: src/features/palette/effects.ts:291
+#: src/features/palette/effects.ts:286
 msgid "Packed"
 msgstr "已打包"
 
-#: src/features/palette/effects.ts:327
+#: src/features/palette/effects.ts:322
 msgid "Packed Git diff (~"
 msgstr "已打包 Git diff（~"
 
-#: src/features/palette/effects.ts:277
+#: src/features/palette/effects.ts:272
 msgid "Packing {dirName}/..."
 msgstr "正在打包 {dirName}/..."
 
-#: src/features/palette/effects.ts:315
+#: src/features/palette/effects.ts:310
 msgid "Packing Git diff..."
 msgstr "正在打包 Git diff..."
 
@@ -3856,6 +3940,10 @@ msgstr "粘贴对话以提取偏好建议…"
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "粘贴 vexel.workflow/v1 JSON 文档"
 
+#: src/features/personalization.ts:505
+msgid "Paste an exported preferences JSON…"
+msgstr "粘贴导出的偏好 JSON…"
+
 #: src/features/file-upload.ts:474
 msgid "Paste copied to clipboard — the composer did not accept it"
 msgstr "粘贴内容已复制到剪贴板 — 输入框未接受"
@@ -3879,6 +3967,10 @@ msgstr "粘贴拦截"
 #: src/features/file-upload.ts:593
 msgid "Paste restored to the composer"
 msgstr "文本已恢复到输入框"
+
+#: src/features/personalization.ts:486
+msgid "Paste text you wrote to extract preference observations…"
+msgstr "粘贴你自己写的文本以提取偏好观察…"
 
 #: src/features/patch-pipeline-surface.ts:106
 msgid "Paste the diff to apply"
@@ -3980,6 +4072,11 @@ msgstr "检测到个人数据——发送前请先遮盖或检查。"
 #: src/features/log-tail-surface.ts:188
 msgid "personal values redacted"
 msgstr "已隐藏个人信息"
+
+#: src/features/personalization.ts:470
+#: src/features/personalization.ts:475
+msgid "Personalization"
+msgstr "个性化"
 
 #: src/fs-host/main.ts:322
 #: src/fs-host/main.ts:329
@@ -4197,7 +4294,7 @@ msgstr "剪枝"
 msgid "Pruning applies to a branch leaf."
 msgstr "剪枝仅适用于叶子分支。"
 
-#: src/features/notebook-panel.ts:154
+#: src/features/notebook-panel.ts:163
 msgid "Pyodide is not bundled — Python cells need the optional runtime."
 msgstr "未内置 Pyodide — Python 单元格需要可选运行时。"
 
@@ -4403,8 +4500,8 @@ msgstr "遮盖此项"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:67
-#: src/features/palette/effects.ts:228
+#: src/features/palette/effects.ts:63
+#: src/features/palette/effects.ts:223
 msgid "Reference \"{0}\" added"
 msgstr "已添加引用 “{0}”"
 
@@ -4416,8 +4513,8 @@ msgstr "已添加引用 “{0}”"
 msgid "Refresh"
 msgstr "刷新"
 
-#: src/features/notebook-panel.ts:351
-#: src/features/notebook-panel.ts:360
+#: src/features/notebook-panel.ts:357
+#: src/features/notebook-panel.ts:366
 msgid "Refused."
 msgstr "已拒绝。"
 
@@ -4450,6 +4547,7 @@ msgstr "在选项页中重新映射页面快捷键；浏览器级快捷键在扩
 
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
+#: src/features/personalization.ts:596
 #: src/options.ts:436
 msgid "Remove"
 msgstr "移除"
@@ -4464,12 +4562,12 @@ msgstr "移除 {0}"
 msgid "Remove {0} from attached context"
 msgstr "从已附加的上下文中移除 {0}"
 
-#: src/features/palette/effects.ts:81
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:76
+#: src/features/palette/effects.ts:77
 msgid "remove error"
 msgstr "移除错误"
 
-#: src/features/palette/effects.ts:83
+#: src/features/palette/effects.ts:78
 msgid "Remove failed: {errMsg}"
 msgstr "移除失败：{errMsg}"
 
@@ -4480,6 +4578,10 @@ msgstr "移除大附件"
 #: src/features/memory-notes.ts:451
 msgid "Remove note"
 msgstr "删除笔记"
+
+#: src/features/personalization.ts:594
+msgid "Remove preference"
+msgstr "移除偏好"
 
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
@@ -4588,7 +4690,11 @@ msgstr "全部重置"
 msgid "Reset all counters"
 msgstr "清空所有计数器"
 
-#: src/features/notebook-panel.ts:343
+#: src/features/personalization.ts:514
+msgid "Reset preferences"
+msgstr "重置偏好"
+
+#: src/features/notebook-panel.ts:349
 msgid "Reset session"
 msgstr "重置会话"
 
@@ -4779,8 +4885,12 @@ msgstr "已轮转 — 正在读取新文件"
 msgid "rows match"
 msgstr "行匹配"
 
+#: src/features/personalization.ts:634
+msgid "Rules:"
+msgstr "规则："
+
 #: src/features/command-run-surface.ts:267
-#: src/features/notebook-panel.ts:336
+#: src/features/notebook-panel.ts:342
 #: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
@@ -4826,7 +4936,7 @@ msgid "Running pipeline…"
 msgstr "流水线运行中…"
 
 #: src/features/mcp-run-surface.ts:581
-#: src/features/notebook-panel.ts:367
+#: src/features/notebook-panel.ts:373
 msgid "Running…"
 msgstr "运行中…"
 
@@ -4949,25 +5059,25 @@ msgstr "正在保存..."
 msgid "scope {0}"
 msgstr "范围 {0}"
 
-#: src/features/intake-drop.ts:364
+#: src/features/intake-drop.ts:365
 msgid "Screenshot"
 msgstr "截图"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:941
+#: src/features/intake-drop.ts:967
 msgid "Screenshot attached ({0} ms)"
 msgstr "截图已附加（{0} 毫秒）"
 
-#: src/features/intake-drop.ts:973
+#: src/features/intake-drop.ts:999
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "截图捕获被拒绝——与页面交互后重试"
 
-#: src/features/intake-drop.ts:733
+#: src/features/intake-drop.ts:759
 msgid "Screenshot crop"
 msgstr "截图裁剪"
 
-#: src/features/intake-drop.ts:882
-#: src/features/intake-drop.ts:947
+#: src/features/intake-drop.ts:908
+#: src/features/intake-drop.ts:973
 msgid "Screenshot crop failed on this device"
 msgstr "此设备上截图裁剪失败"
 
@@ -5154,7 +5264,7 @@ msgstr "会话模式:{0}"
 msgid "Session mode: none"
 msgstr "会话模式:无"
 
-#: src/features/notebook-panel.ts:424
+#: src/features/notebook-panel.ts:439
 msgid "Session reset."
 msgstr "会话已重置。"
 
@@ -5257,8 +5367,8 @@ msgstr "要启用的网站来源"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:188
+#: src/features/palette/effects.ts:62
+#: src/features/palette/effects.ts:183
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" added"
 
@@ -5276,11 +5386,11 @@ msgstr "技能\"{0}\"已拒绝并移入回收站"
 #~ msgid "Skill \"{doneName}\" installed — review it to enable"
 #~ msgstr "技能\"{doneName}\"已安装 — 审查后启用"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:103
 msgid "Skill \"{name}\" installed"
 msgstr "Skill \"{name}\" installed"
 
-#: src/features/palette/effects.ts:109
+#: src/features/palette/effects.ts:104
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
@@ -5517,7 +5627,7 @@ msgstr "第 2 步，共 3 步 · 无服务器工作区"
 msgid "Step 3 of 3 · Flow & Speed"
 msgstr "第 3 步，共 3 步 · 流畅与速度"
 
-#: src/features/notebook-panel.ts:339
+#: src/features/notebook-panel.ts:345
 #: src/features/read-aloud-panel.ts:260
 #: src/features/voice-dictation-panel.ts:261
 msgid "Stop"
@@ -5570,9 +5680,17 @@ msgstr "根据会话上下文建议"
 msgid "Suggested notes"
 msgstr "建议的笔记"
 
+#: src/features/personalization.ts:493
+msgid "Suggested preferences"
+msgstr "建议的偏好"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "建议改写的差异"
+
+#: src/features/personalization.ts:492
+msgid "Suggestions (nothing applies without Adopt)"
+msgstr "建议（未采用则不应用任何内容）"
 
 #: src/features/memory-notes.ts:384
 msgid "Suggestions (nothing is stored without approval)"
@@ -5746,7 +5864,7 @@ msgstr "伴侣验证拒绝了 — M75 的audit界面是否在运行？"
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "伴侣拒绝在没有明确授权的情况下执行写入、格式化器运行和技能安装 — 决策按范围记忆（一次、会话、始终），撤销立即生效。"
 
-#: src/features/notebook-panel.ts:168
+#: src/features/notebook-panel.ts:177
 msgid "The companion shell runner is not exposed to pages — run shell cells from the companion CLI."
 msgstr "伴生进程的 shell 运行器不向页面开放 — 请从伴生 CLI 运行 shell 单元格。"
 
@@ -5915,6 +6033,7 @@ msgid "Thread saved to the library"
 msgstr "会话已保存到库"
 
 #: src/features/memory-notes.ts:387
+#: src/features/personalization.ts:485
 msgid "Thread text to analyze"
 msgstr "要分析的对话文本"
 
@@ -5930,7 +6049,7 @@ msgstr "会话：已暂停"
 msgid "Timed out"
 msgstr "已超时"
 
-#: src/features/notebook-panel.ts:350
+#: src/features/notebook-panel.ts:356
 msgid "Timed out."
 msgstr "已超时。"
 
@@ -6086,12 +6205,12 @@ msgstr "请先输入批注。"
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "在下方沙盒编辑器里输入技能——调用后该步骤即完成。"
 
-#: src/features/palette/effects.ts:285
+#: src/features/palette/effects.ts:280
 msgid "Unable to pack folder"
 msgstr "无法打包文件夹"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:251
+#: src/features/palette/effects.ts:246
 msgid "Unable to read {0}"
 msgstr "Unable to read {0}"
 
@@ -6251,6 +6370,10 @@ msgstr "向量已是最新"
 msgid "Vectors up to date ({0} threads)."
 msgstr "向量已是最新（{0} 个会话）。"
 
+#: src/features/personalization.ts:542
+msgid "verbosity"
+msgstr "详略"
+
 #: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "验证"
@@ -6393,6 +6516,10 @@ msgstr "每个受支持网站启用的功能，由已注册的适配器生成。
 msgid "While the palette is open"
 msgstr "面板打开时"
 
+#: src/features/personalization.ts:572
+msgid "Will attach as memory note:"
+msgstr "将作为记忆笔记附加："
+
 #: src/features/memory-notes.ts:406
 msgid "Wipe all notes"
 msgstr "清空所有笔记"
@@ -6401,7 +6528,7 @@ msgstr "清空所有笔记"
 msgid "Wipe all usage counters on this device"
 msgstr "清空本设备上的所有使用计数器"
 
-#: src/features/notebook-panel.ts:108
+#: src/features/notebook-panel.ts:114
 msgid "Workers are unavailable in this context."
 msgstr "此环境中无法使用 Worker。"
 
