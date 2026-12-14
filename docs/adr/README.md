@@ -77,6 +77,8 @@
 | [0089](0089-live-context.md) | M100 live context: the daemon-scoped registry, the byte-exact delta format, and the ignore-first detection | Accepted |
 | [0090](0090-semantic-workspace-search.md) | M107 semantic workspace search: one hybrid engine, chunk-level vectors in the workspace index, a bounded bridge cache | Accepted |
 | [0091](0091-memory-notes.md) | M111 memory notes: one sealed curated store, store-derived preamble, approval-gated suggestions | Accepted |
+| [0092](0092-context-optimizer.md) | M112 context optimizer: one deterministic rank-then-ladder pack, pinned-never-dropped reconciled honestly, a per-change explanation | Accepted |
+| [0093](0093-answer-grounding.md) | M117 answer grounding: flag only on definitive misses, resolve through the M71 index and root manifests, annotate non-blocking | Accepted |
 
 
 ## How to add an ADR
