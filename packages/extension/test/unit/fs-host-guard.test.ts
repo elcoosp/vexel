@@ -38,12 +38,17 @@ function stripComments(text: string): string {
     .join('\n')
 }
 
-/** Extension-origin seams only — content-script modules are NOT on this list. */
+/**
+ * Extension-origin seams only — content-script modules are NOT on this
+ * list. M141 adds the plugin sandbox bootstrap (shadows the worker-global
+ * primitives; never opens or transacts on a database).
+ */
 const IDB_SEAMS = new Set([
   path.join('vault', 'main.ts'),
   path.join('fs-host', 'main.ts'),
   path.join('fs-host', 'page-purge.ts'),
   path.join('options.ts'),
+  path.join('plugins', 'plugin-worker-entry.ts'),
 ])
 
 describe('M21 — no IndexedDB / no picker / no snapshot in content scripts', () => {
