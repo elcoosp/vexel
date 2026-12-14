@@ -139,6 +139,18 @@ export const STORAGE_KEYS = {
   // tool output, no arguments, no results), so it rides a plain versioned
   // envelope like the M91 suggester state.
   mcpInvocations: 'vexel:mcp-invocations:v1',
+  // M120: the per-block security-lint suppressions (block content hash →
+  // suppressed rule ids + timestamp) — rule vocabulary only, never code
+  // text or findings, so it rides a plain versioned envelope like the M93
+  // session-mode memory.
+  securityLintSuppressions: 'vexel:security-lint:v1',
+  // M125: the thread carry-over hand-off — ONE pending entry ({prompt,
+  // carriedFrom, createdAt}) that survives the new-thread navigation so
+  // the fresh page's content script can insert it after the adapter is
+  // ready; the prompt IS user content, but it exists only until the
+  // insert (a 5-minute TTL, one entry) and the link metadata is a URL and
+  // a title, so it rides a plain versioned envelope like the M194 record.
+  carryoverHandoff: 'vexel:carryover:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -193,6 +205,14 @@ export const NAMESPACE_BUDGETS = {
   // at the wire limit; the budget refuses pathological stores instead of
   // silently evicting an in-flight run).
   workflowRuns: 512 * 1024,
+  // M120: the security-lint suppressions (content-hash keys → rule id
+  // lists — a few bytes per suppressed block; the budget refuses
+  // pathological stores instead of silently dropping user decisions).
+  securityLint: 16 * 1024,
+  // M125: the carry-over hand-off (ONE pending entry: the composed
+  // summary prompt + the link metadata, TTL 5 min — the prompt is bounded
+  // by the carry-over budget, so 64 kB refuses pathological stores).
+  carryover: 64 * 1024,
   session: 128 * 1024,
 } as const
 
@@ -618,6 +638,112 @@ export const WORKFLOW_RUNS_STORE_DEF: StoreDef<WorkflowRunsEnvelopeV1> = {
 }
 
 /**
+ * M120: the per-block security-lint suppressions — the at-rest shape of
+ * "Suppress per block. / Suppressions persisted." (milestones/M120.md).
+ * Keys are the core's stable per-block content keys
+ * (securityLintBlockKey — a hash, never code text); values name the
+ * suppressed rule ids plus the decision timestamp. Vocabulary only, no
+ * user content, so a plain envelope like the M93 session-mode memory.
+ */
+export interface SecurityLintSuppressionEntryV1 {
+  rules: string[]
+  updatedAt: number
+}
+
+export type SecurityLintSuppressionsV1 = Record<string, SecurityLintSuppressionEntryV1>
+
+/** Structural validator: every entry carries a string[] + timestamp. */
+const isSecurityLintSuppressions = (raw: unknown): raw is SecurityLintSuppressionsV1 => {
+  if (raw === null || typeof raw !== 'object') return false
+  for (const entry of Object.values(raw as Record<string, unknown>)) {
+    if (entry === null || typeof entry !== 'object') return false
+    const value = entry as { rules?: unknown; updatedAt?: unknown }
+    if (!Array.isArray(value.rules)) return false
+    for (const rule of value.rules) {
+      if (typeof rule !== 'string' || rule === '') return false
+    }
+    if (typeof value.updatedAt !== 'number' || value.updatedAt < 0) return false
+  }
+  return true
+}
+
+export const SECURITY_LINT_SUPPRESSIONS_STORE_DEF: StoreDef<SecurityLintSuppressionsV1> = {
+  key: STORAGE_KEYS.securityLintSuppressions,
+  version: 1,
+  validate: isSecurityLintSuppressions,
+  migrations: {},
+  fallback: {},
+  maxBytes: NAMESPACE_BUDGETS.securityLint,
+}
+
+/**
+ * M125: the thread carry-over hand-off — the ONE pending entry that
+ * survives the new-thread navigation ("Open new thread via URL and insert
+ * after adapter ready", milestones/M125.md). The fresh page's content
+ * script consumes it once the adapter answers ready and then clears it;
+ * the 5-minute TTL keeps a stale prompt from surprising a later session.
+ */
+export interface CarryOverFromRefV1 {
+  /** The old thread's library id when it was captured, else null. */
+  threadId: string | null
+  /** The old thread's URL (the library link back). */
+  sourceUrl: string | null
+  /** The old thread's title (rendered as the provenance line). */
+  title: string
+}
+
+export interface PendingCarryOverV1 {
+  /** The composed carry-over prompt (the sections + the hand-off note). */
+  prompt: string
+  /** The old-thread link the fresh capture must carry. */
+  carriedFrom: CarryOverFromRefV1
+  createdAt: number
+  /**
+   * When the fresh page consumed the PROMPT (the composer draft landed).
+   * The link metadata stays alive past this moment so the fresh thread's
+   * first library capture still stamps `carriedFrom` (until the TTL).
+   */
+  insertedAt?: number | null
+}
+
+export interface CarryoverHandoffV1 {
+  version: 1
+  pending: PendingCarryOverV1 | null
+}
+
+/** Structural validator for the carry-over hand-off envelope. */
+const isCarryoverHandoff = (raw: unknown): raw is CarryoverHandoffV1 => {
+  if (raw === null || typeof raw !== 'object') return false
+  const candidate = raw as { version?: unknown; pending?: unknown }
+  if (candidate.version !== 1) return false
+  if (candidate.pending === null) return true
+  if (typeof candidate.pending !== 'object') return false
+  const pending = candidate.pending as Record<string, unknown>
+  const insertedAtOk =
+    pending['insertedAt'] === undefined ||
+    pending['insertedAt'] === null ||
+    typeof pending['insertedAt'] === 'number'
+  return (
+    typeof pending['prompt'] === 'string' &&
+    typeof pending['createdAt'] === 'number' &&
+    insertedAtOk &&
+    pending['carriedFrom'] !== null &&
+    typeof pending['carriedFrom'] === 'object'
+  )
+}
+
+export const emptyCarryoverHandoff = (): CarryoverHandoffV1 => ({ version: 1, pending: null })
+
+export const CARRYOVER_HANDOFF_STORE_DEF: StoreDef<CarryoverHandoffV1> = {
+  key: STORAGE_KEYS.carryoverHandoff,
+  version: 1,
+  validate: isCarryoverHandoff,
+  migrations: {},
+  fallback: { version: 1, pending: null },
+  maxBytes: NAMESPACE_BUDGETS.carryover,
+}
+
+/**
  * M98: the MCP runner's frequent-invocation ledger — the at-rest shape of
  * the core `vexel.mcp-invocations/v1` document. METADATA ONLY: kebab
  * server/tool ids, bounded counts and timestamps (the core ledger parser
@@ -881,6 +1007,14 @@ export interface VexelStores {
   workflows: {
     runs: VersionedStore<WorkflowRunsEnvelopeV1>
   }
+  /** `local` area — the M120 per-block security-lint suppressions. */
+  securityLint: {
+    suppressions: VersionedStore<SecurityLintSuppressionsV1>
+  }
+  /** `local` area — the M125 carry-over hand-off (ONE pending entry). */
+  carryover: {
+    handoff: VersionedStore<CarryoverHandoffV1>
+  }
   /** `session` area — cleared when the browser session ends. */
   session: {
     session: VersionedStore<Record<string, unknown>>
@@ -980,6 +1114,17 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     workflows: {
       /** M95: the workflow runs (sealed envelope; ciphertext at rest). */
       runs: defineStore(WORKFLOW_RUNS_STORE_DEF, { area: local, ...ports }),
+    },
+    securityLint: {
+      /** M120: the per-block suppressions (rule vocabulary only). */
+      suppressions: defineStore(SECURITY_LINT_SUPPRESSIONS_STORE_DEF, {
+        area: local,
+        ...ports,
+      }),
+    },
+    carryover: {
+      /** M125: the carry-over hand-off (ONE pending entry, TTL 5 min). */
+      handoff: defineStore(CARRYOVER_HANDOFF_STORE_DEF, { area: local, ...ports }),
     },
     session: {
       session: defineStore(SESSION_STORE_DEF, { area: session, ...ports }),
