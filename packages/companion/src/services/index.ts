@@ -20,6 +20,8 @@
  *   update.{status,check,apply} (M69 — the auto-update surface) ·
  *   format.code · logs.{tail,attach} (M80) · checkpoint.{snapshot,list,restore,prune} (M81) ·
  *   grounding.check (M117 — the answer grounding resolution over the M71 index) ·
+ *   verify.block (M118 — the sandboxed code verification in a temp workspace) ·
+ *   packages.check (M119 — the package sanity over lockfiles + the opt-in registries) ·
  *   commands.{list,run} (M76) · skills.{list,get,ref,search,install,review,updateCheck,
  *   update,remove} · secrets.allow · privacy.forget
  *
@@ -128,6 +130,10 @@ import { detectSandboxTools } from '@vexel/bridge/src/sandbox/detect.ts'
 import { runGit, runGitWithHooks } from '@vexel/bridge/src/git-runner.ts'
 // M117: the answer grounding port (the M71 index + the root manifests).
 import { runGroundingCheck } from './grounding.ts'
+// M118: the sandboxed code verification executor (the temp-root runner).
+import { runVerifyBlock, toVerifyWireResult } from './verify.ts'
+// M119: the package sanity service (lockfiles + the opt-in registry port).
+import { runPackageCheck } from './package-sanity.ts'
 // M86: the OS keychain backends (core/secret-refs.ts is the pure half).
 import type { KeychainBackend } from '../keychain.ts'
 // M97: the MCP connection manager (the mcp.* wire surface).
@@ -2159,6 +2165,75 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
           annotations: result.annotations,
           truncated: result.truncated,
           elapsedMs: result.elapsedMs,
+        }
+      },
+    },
+
+    /**
+     * M118 (milestones/M118.md): "Offer a Verify action that
+     * typechecks/compiles/lints a snippet in an isolated temp workspace
+     * and reports results next to the block." One block per call: the
+     * core planVerifyRun planner decides (overlay path grammar, limits,
+     * recipes), this service materializes the temp root and the M76/M77
+     * engine spawns the workspace-local-then-PATH toolchain under the
+     * resource limits. The real workspace is never the spawn root and
+     * never written — the snippet lands only in the temp copy, which is
+     * removed on every exit path.
+     */
+    'verify.block': {
+      cap: 'exec',
+      handle: async (p) => {
+        const params = body(p)
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        requireGrant(p, 'verify.block', params, ws)
+        const startedAt = Date.now()
+        const outcome = await runVerifyBlock({
+          wsRoot: ws.path,
+          code: str(params['code']),
+          ...(typeof params['language'] === 'string' ? { language: str(params['language']) } : {}),
+          ...(typeof params['path'] === 'string' ? { path: str(params['path']) } : {}),
+          ...(typeof params['timeoutMs'] === 'number' ? { timeoutMs: params['timeoutMs'] } : {}),
+          ...(typeof params['consent'] === 'boolean' ? { consent: params['consent'] } : {}),
+          probe: await getSandboxProbe(),
+          signal: p.signal,
+        })
+        if (!outcome.ok) {
+          throw new BridgeError('E_DENIED', 403, outcome.reason, outcome.code)
+        }
+        return toVerifyWireResult(outcome, startedAt)
+      },
+    },
+
+    /**
+     * M119 (milestones/M119.md): "Check dependencies suggested in
+     * answers against registries and local lockfiles, flagging
+     * nonexistent, very new, typosquatted, deprecated or
+     * incompatible-license packages." One answer per call: the core
+     * parseSuggestedPackages + checkPackageSanity engine decides; this
+     * route wires the local lockfiles (read only from the trusted,
+     * registered workspace root) and the registry port. "No registry
+     * calls without opt-in" is structural: with the request's
+     * allowNetwork absent the offline port performs ZERO network I/O
+     * and still answers the shape typosquats + the lockfile facts; the
+     * network port fires ONLY on the explicit opt-in (TTL-cached,
+     * timeout-bounded, a 404 = the definitive nonexistent).
+     */
+    'packages.check': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        const ws = await requireWorkspace(p, str(params['ws']))
+        const result = await runPackageCheck({
+          wsRoot: ws.path,
+          text: str(params['text']),
+          ...(params['allowNetwork'] === true ? { allowNetwork: true } : {}),
+        })
+        return {
+          ok: true,
+          mode: result.mode,
+          checked: result.checked,
+          flagged: result.flagged,
+          findings: result.findings,
         }
       },
     },
