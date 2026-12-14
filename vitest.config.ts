@@ -19,6 +19,9 @@ export default defineConfig({
             'packages/extension/test/unit/**/*.test.{js,mjs,ts}',
             'packages/testkit/test/**/*.test.{js,mjs,ts}',
             'packages/ui/test/**/*.test.{js,mjs,ts}',
+            // M142 (milestones/M142.md): the plugin API contract suite —
+            // "Contract tests that run against host mocks and the real host."
+            'packages/plugin-api/test/**/*.test.{js,mjs,ts}',
           ],
           exclude: ['packages/ui/test/components/**/*.test.{js,mjs,ts}'],
         },
