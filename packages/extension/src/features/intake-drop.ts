@@ -4,6 +4,7 @@ import { planContext, sha256Hex } from '@vexel/core'
 import type { SiteAdapter } from '../adapters/types'
 import { getSettingsSnapshot } from '../settings/store.ts'
 import { findComposerFileInput, uploadAsTextFile } from './file-upload'
+import { optimizeBundleForAttach } from './context-optimizer'
 import {
   FOLDER_MAX_DEPTH,
   FOLDER_MAX_ENTRIES,
@@ -560,11 +561,21 @@ export function initIntakeDrop(ctx: FeatureContext, ports?: IntakeDropPorts): ()
     }
     const plan = planFolderIntake(folderSpecs)
     const paths = plan.candidates.map((c) => c.path)
+    // Read each candidate at most once (the intake Files are one-shot in
+    // tests and cheaper to hold once): the M43 io streams from this cache
+    // and the M112 optimizer reuses the same feed (every candidate is read
+    // by the planner before the budget check, so the feed is complete).
+    const texts = new Map<string, string>()
     const io = {
-      read: (relPath: string, cap: number): Promise<string | null> => {
-        const file = files.get(relPath)
-        if (!file) return Promise.resolve(null)
-        return file.text().then((body) => body.slice(0, cap))
+      read: async (relPath: string, cap: number): Promise<string | null> => {
+        let body = texts.get(relPath)
+        if (body === undefined) {
+          const file = files.get(relPath)
+          if (!file) return null
+          body = await file.text()
+          texts.set(relPath, body)
+        }
+        return body.slice(0, cap)
       },
     }
     const bundle = await planContext(
@@ -579,14 +590,34 @@ export function initIntakeDrop(ctx: FeatureContext, ports?: IntakeDropPorts): ()
       },
       io
     )
+    // M112 (milestones/M112.md): a plan that had to budget-skip files rides
+    // the context optimizer (relevance ranking + the compression ladder +
+    // a per-change explanation) instead of blind whole-file skips; the kill
+    // switch (`features.contextOptimizer`) or a clean plan keeps the M43
+    // document untouched.
+    const optimized = optimizeBundleForAttach({
+      bundle,
+      enabled: settings.features?.contextOptimizer ?? true,
+      query: paths[0]?.split('/')[0] ?? '',
+      candidates: paths.map((relPath) => ({
+        id: relPath,
+        path: relPath,
+        content: texts.get(relPath) ?? '',
+      })),
+    })
     const folderName = paths[0]?.split('/')[0] ?? 'folder'
-    const digest = await sha256Hex(bundle.doc)
+    const digest = await sha256Hex(optimized.doc)
     const fileName =
       'folder-' + folderName.replace(/[^a-zA-Z0-9._-]+/g, '-') + '-' + digest.slice(0, 8) + '.md'
-    const attached = await uploadAsTextFile(bundle.doc, composerEl, ctx.ui.notify, fileName, {
+    const attached = await uploadAsTextFile(optimized.doc, composerEl, ctx.ui.notify, fileName, {
       adapter,
     })
-    if (attached) {
+    if (attached && optimized.applied) {
+      void ctx.ui.notify({
+        title: t`Folder context optimized: ${optimized.beforeTokens} → ${optimized.afterTokens} tokens, ${optimized.excludedCount} excluded — every change is listed in the attachment`,
+        kind: 'success',
+      })
+    } else if (attached) {
       void ctx.ui.notify({
         title: t`Folder context from ${folderName}: ${bundle.included.length} files, ${plan.skipped.length} skipped · ${bundle.totalTokens} tokens`,
         kind: 'success',
