@@ -59,7 +59,9 @@ import {
   ALLOWED_CODE_EXT,
   GitContextRequestError,
   RegexOutlineExtractor,
+  embedText,
   runCodeSearch,
+  runSemanticSearch,
   SearchPatternError,
   selectWorkspace,
   trustAllows,
@@ -2133,6 +2135,15 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
      * maxScans cap spends its read budget on likely matches. Reads are
      * never trust-gated (the M70 rule) and the M18 policy rides
      * p.secrets like every other surface.
+     *
+     * M107 (milestones/M107.md): mode `semantic` rides the same method —
+     * the hybrid engine (core/runSemanticSearch) fuses the M71 trigram
+     * ranks (lexical leg) with the persisted chunk vectors (cosine leg,
+     * "Add semantic search over the workspace in the companion, fused
+     * with trigram/BM25 using reciprocal rank fusion") and answers
+     * matches with the per-source explanation and the best chunk. The
+     * denied paths never enter either leg (the index derives no vectors
+     * for them AND the route filters through the policy deny globs).
      */
     'search.code': {
       cap: 'search',
@@ -2142,7 +2153,8 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
           const ws = await requireWorkspace(p, str(b['ws']))
           const idx = await requireIndex(p, ws.id)
           const q = str(b['q'])
-          const mode = b['mode'] === 'symbol' ? 'symbol' : 'text'
+          const mode =
+            b['mode'] === 'symbol' ? 'symbol' : b['mode'] === 'semantic' ? 'semantic' : 'text'
           const regex = b['regex'] === true
 
           // Candidate order: trigram affinity first for literal queries
@@ -2151,6 +2163,87 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
           const affinity = regex ? [] : idx.searchText(q, 512).map((h) => h.relPath)
           const seen = new Set(affinity)
           const candidates = [...affinity, ...idx.listPaths().filter((r) => !seen.has(r))]
+
+          if (mode === 'semantic') {
+            const semantic = await runSemanticSearch(
+              {
+                q,
+                // Lexical leg: the M71 trigram containment ranks (the
+                // plan's "trigram/BM25" signal).
+                lexicalRanks: idx.searchText(q, 512).map((h) => ({
+                  relPath: h.relPath,
+                  score: h.score,
+                })),
+                includeGlobs: strArray(b['include']),
+                excludeGlobs: strArray(b['exclude']),
+                denyGlobs: p.loadConfig(ws).denyGlobs ?? [],
+                secretMode: p.secrets.mode,
+                secretAllowlist: p.secrets.listAllowlist(),
+                contextLines: num(b['context'], 0, 10, 3),
+                limit: num(b['limit'], 1, 100, 10),
+              },
+              {
+                candidates: () => candidates,
+                read: async (rel) => {
+                  const abs = path.join(ws.path, rel)
+                  try {
+                    const st = await fs.stat(abs)
+                    if (!st.isFile() || st.size > 512 * 1024) return null
+                    const raw = await fs.readFile(abs, 'utf8')
+                    if (raw.includes('\u0000')) return null
+                    return raw
+                  } catch {
+                    return null
+                  }
+                },
+                outline: (relPath, content) => {
+                  try {
+                    return SEARCH_OUTLINE_EXTRACTOR.extract(relPath, content)
+                  } catch {
+                    return null
+                  }
+                },
+                // The shared M106 engine (core/embeddings.ts) — the same
+                // model id the index rows carry.
+                embed: (text) => embedText(text),
+                // The persisted-index bypass: cosine over the SQLite doc
+                // vectors (no per-query embed scan), best chunk attached.
+                semanticRanks: (query) =>
+                  idx.searchSemantic(query, 512).map((h) => ({
+                    relPath: h.relPath,
+                    score: h.score,
+                    chunk: h.chunk,
+                  })),
+              },
+              p.signal
+            )
+            return {
+              ok: true,
+              q: semantic.q,
+              mode: 'text' as const,
+              pattern: q,
+              files: [],
+              symbols: [],
+              matches: semantic.hits.map((hit) => ({
+                relPath: hit.relPath,
+                line: hit.line,
+                endLine: hit.chunk.endLine,
+                col: 1,
+                lines: [hit.line],
+                snippet: hit.snippet,
+                ...(hit.omittedBefore !== undefined ? { omittedBefore: hit.omittedBefore } : {}),
+                ...(hit.omittedAfter !== undefined ? { omittedAfter: hit.omittedAfter } : {}),
+                explanation: hit.explanation,
+                chunk: hit.chunk,
+                ...(hit.secretFindings !== undefined && hit.secretFindings.length > 0
+                  ? { secretFindings: hit.secretFindings }
+                  : {}),
+              })),
+              truncated: semantic.truncated,
+              scans: semantic.scanned,
+              refinementHint: semantic.refinementHint,
+            }
+          }
 
           const result = await runCodeSearch(
             {
