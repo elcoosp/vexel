@@ -343,17 +343,30 @@ chromeStorage:
       userControl: 'Options "On-device AI" → "Manage embeddings" (Re-embed, "Clear vectors"); options "Local embeddings" opt-in toggle; library "Clear all"; "Clear all Vexel data"'
     - key: vexel:memory-notes:v1
       purpose: >-
-        Only if you opted in (M106, default OFF): int8-quantized embedding
-        vectors of YOUR captured library threads, computed on-device by the
-        bundled engine so library search can rank semantically. DERIVED
-        user content, ENCRYPTED AT REST: one AES-GCM ciphertext envelope
-        (base64 IV + ct) sealing the whole vector map; plaintext vectors
-        exist only in memory and on the extension-internal rpc wire, never
-        in storage. The decryption key is a non-extractable CryptoKey held
-        in extension IndexedDB (vexel-vault-db)
+        M111: YOUR curated memory notes — the facts you typed or approved in
+        the memory editor, attached as the budgeted preamble. USER content,
+        ENCRYPTED AT REST: one AES-GCM ciphertext envelope (base64 IV + ct)
+        sealing the whole note map; plaintext notes exist only in memory and
+        on the extension-internal rpc wire, never in storage. The decryption
+        key is a non-extractable CryptoKey held in extension IndexedDB
+        (vexel-vault-db)
       location: chrome.storage.local (extension origin)
-      retention: Until the source thread is deleted/cleared or the vectors are cleared; capped at the library's thread maximum, byte-budgeted (M3)
-      userControl: 'Options "On-device AI" → "Manage embeddings" (Re-embed, "Clear vectors"); options "Local embeddings" opt-in toggle; library "Clear all"; "Clear all Vexel data"'
+      retention: Until you remove the note, wipe the store, or "Clear all Vexel data"; byte-budgeted (M3)
+      userControl: 'Rail/panel "Memory notes" (edit, remove, wipe all, export/import); "Clear all Vexel data"'
+    - key: vexel:personalization:v1
+      purpose: >-
+        M138: YOUR learned preference rules (formatting, language, verbosity)
+        with their evidence tallies — extracted ONLY from text you explicitly
+        paste into the personalization panel, applied only through the M111
+        memory store (each applied preference is one visible, removable
+        memory note). USER content, ENCRYPTED AT REST: one AES-GCM ciphertext
+        envelope (base64 IV + ct) sealing the whole rule map; plaintext rules
+        exist only in memory and on the extension-internal rpc wire, never in
+        storage. The decryption key is a non-extractable CryptoKey held in
+        extension IndexedDB (vexel-vault-db)
+      location: chrome.storage.local (extension origin)
+      retention: Until you remove the rule, reset preferences, or "Clear all Vexel data"; byte-budgeted (M3)
+      userControl: 'Personalization panel (extract, adopt, dismiss, remove, reset, export/import); "Clear all Vexel data"'
     - key: 'vexel:page-fs-purge-done'
       purpose: >-
         M21: boolean flag recording that the one-time migration purged the
@@ -476,17 +489,16 @@ chromeStorage:
       userControl: 'Options "On-device AI" → "Manage embeddings" (Re-embed, "Clear vectors"); options "Local embeddings" opt-in toggle; library "Clear all"; "Clear all Vexel data"'
     - key: vexel:memory-notes:v1
       purpose: >-
-        Only if you opted in (M106, default OFF): int8-quantized embedding
-        vectors of YOUR captured library threads, computed on-device by the
-        bundled engine so library search can rank semantically. DERIVED
-        user content, ENCRYPTED AT REST: one AES-GCM ciphertext envelope
-        (base64 IV + ct) sealing the whole vector map; plaintext vectors
-        exist only in memory and on the extension-internal rpc wire, never
-        in storage. The decryption key is a non-extractable CryptoKey held
-        in extension IndexedDB (vexel-vault-db)
+        M111: YOUR curated memory notes — the facts you typed or approved in
+        the memory editor, attached as the budgeted preamble. USER content,
+        ENCRYPTED AT REST: one AES-GCM ciphertext envelope (base64 IV + ct)
+        sealing the whole note map; plaintext notes exist only in memory and
+        on the extension-internal rpc wire, never in storage. The decryption
+        key is a non-extractable CryptoKey held in extension IndexedDB
+        (vexel-vault-db)
       location: chrome.storage.local (extension origin)
-      retention: Until the source thread is deleted/cleared or the vectors are cleared; capped at the library's thread maximum, byte-budgeted (M3)
-      userControl: 'Options "On-device AI" → "Manage embeddings" (Re-embed, "Clear vectors"); options "Local embeddings" opt-in toggle; library "Clear all"; "Clear all Vexel data"'
+      retention: Until you remove the note, wipe the store, or "Clear all Vexel data"; byte-budgeted (M3)
+      userControl: 'Rail/panel "Memory notes" (edit, remove, wipe all, export/import); "Clear all Vexel data"'
     - key: 'vexel:page-fs-purge-done'
       purpose: >-
         M21: boolean flag recording that the one-time migration purged the
