@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
-#: src/features/answer-grounding.ts:127
+#: src/features/answer-grounding.ts:128
 msgid " (capped)"
 msgstr " (จำกัดแล้ว)"
 
@@ -465,6 +465,8 @@ msgstr "นำไปใช้แล้ว {0} ไฟล์"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
+#: src/features/verify-block.ts:181
+#: src/features/verify-block.ts:190
 msgid "Apply"
 msgstr "นำไปใช้"
 
@@ -507,6 +509,10 @@ msgstr "ใช้อย่างเดียว"
 msgid "Apply patch"
 msgstr "นำแพตช์ไปใช้"
 
+#: src/features/verify-block.ts:180
+msgid "Apply this block with the save flow"
+msgstr "ใช้บล็อกนี้ผ่านขั้นตอนการบันทึก"
+
 #: src/features/skill-review.ts:285
 msgid "Apply update"
 msgstr "นำการอัปเดตไปใช้"
@@ -542,7 +548,7 @@ msgstr "ถูกเก็บถาวรแล้ว"
 msgid "Archived"
 msgstr "ถูกเก็บถาวร"
 
-#: src/features/intake-drop.ts:773
+#: src/features/intake-drop.ts:774
 msgid "Arrow"
 msgstr "ลูกศร"
 
@@ -583,7 +589,7 @@ msgstr "แนบทั้งสอง"
 msgid "Attach command output"
 msgstr "แนบเอาต์พุตคำสั่ง"
 
-#: src/features/intake-drop.ts:778
+#: src/features/intake-drop.ts:779
 msgid "Attach crop"
 msgstr "แนบที่ตัดเฉพาะส่วน"
 
@@ -765,11 +771,11 @@ msgstr "กลุ่มล้มเหลวที่ {0} — ยกเลิก
 msgid "Batch undone"
 msgstr "ยกเลิกกลุ่มแล้ว"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:776
 msgid "Blur"
 msgstr "เบลอ"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:775
 msgid "Box"
 msgstr "กล่อง"
 
@@ -904,6 +910,11 @@ msgstr "ัวเลือกในตัว (ไม่มีแพตช์ท�
 msgid "Cache answers on this device"
 msgstr "Cache answers on this device"
 
+#: src/features/verify-block.ts:150
+#: src/features/verify-block.ts:152
+msgid "cached"
+msgstr "จากแคช"
+
 #: src/options.ts:103
 msgid "Cached answers expire after (days)"
 msgstr "Cached answers expire after (days)"
@@ -921,7 +932,7 @@ msgstr "Cached last exchange ({0} turns) • Reading"
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:781
+#: src/features/intake-drop.ts:782
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -930,6 +941,10 @@ msgstr "Cached last exchange ({0} turns) • Reading"
 #: src/options.ts:833
 msgid "Cancel"
 msgstr "Cancel"
+
+#: src/features/verify-block.ts:107
+msgid "Cancelled"
+msgstr "ยกเลิกแล้ว"
 
 #: src/policy/policy-surface.ts:117
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
@@ -955,7 +970,7 @@ msgstr "Capture failed"
 msgid "Capture this thread"
 msgstr "Capture this thread"
 
-#: src/features/intake-drop.ts:740
+#: src/features/intake-drop.ts:741
 msgid "Captured screenshot"
 msgstr "Captured screenshot"
 
@@ -1144,7 +1159,7 @@ msgstr "Clip preview — edit before attaching"
 msgid "Clip refused — no user gesture."
 msgstr "Clip refused — no user gesture."
 
-#: src/features/intake-drop.ts:691
+#: src/features/intake-drop.ts:692
 msgid "Clipboard image could not be normalized"
 msgstr "Clipboard image could not be normalized"
 
@@ -1714,6 +1729,10 @@ msgstr "ลบจากประวัติแล้ว"
 msgid "Denied"
 msgstr "ถูกปฏิเสธ"
 
+#: src/features/package-sanity.ts:52
+msgid "Deprecated"
+msgstr "เลิกใช้แล้ว"
+
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "จากมากไปน้อย"
@@ -1739,6 +1758,7 @@ msgstr "แนบรายงาน DevTools ไปยังตัวแก้�
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "คัดลอกรายงาน DevTools — ไม่พบตัวแก้ไขในแท็บนี้"
 
+#: src/features/verify-block.ts:160
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "การวินิจฉัย"
@@ -1790,7 +1810,9 @@ msgid "Dictation transcript"
 msgstr "บันทึกการพูดคุย"
 
 #. placeholder {0}: annotation.suggestion
-#: src/features/answer-grounding.ts:147
+#. placeholder {0}: finding.alternatives[0] ?? ''
+#: src/features/answer-grounding.ts:149
+#: src/features/package-sanity.ts:116
 msgid "did you mean {0}?"
 msgstr "คุณหมายถึง {0} หรือไม่?"
 
@@ -1829,6 +1851,10 @@ msgstr "ปิดข้อเสนอ"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
+
+#: src/features/package-sanity.ts:44
+msgid "Does not exist"
+msgstr "ไม่มีอยู่"
 
 #: src/features/command-run-surface.ts:122
 msgid "Done"
@@ -1870,15 +1896,15 @@ msgstr "ดาวน์โหลดและจัดการโดยเบร
 msgid "downloading"
 msgstr "กำลังดาวน์โหลด"
 
-#: src/features/intake-drop.ts:872
+#: src/features/intake-drop.ts:873
 msgid "Drag a selection on the screenshot first"
 msgstr "ลากเลือกบนภาพหน้าจอก่อน"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:749
 msgid "Drag to select a region, annotate, then attach"
 msgstr "ลากเพื่อเลือกพื้นที่ ทำคำอธิบาย แล้วแนบ"
 
-#: src/features/intake-drop.ts:645
+#: src/features/intake-drop.ts:646
 msgid "Drop could not be attached — try the paperclip"
 msgstr "ไม่สามารถแนบไฟล์ที่วางได้ — ลองใช้ปุ่มหมุดกระดาษ"
 
@@ -2112,6 +2138,7 @@ msgstr "ล้มเหลว"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
+#: src/features/verify-block.ts:103
 msgid "Failed"
 msgstr "Failed"
 
@@ -2284,14 +2311,14 @@ msgstr "โฟลเดอร์"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:621
+#: src/features/intake-drop.ts:622
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "บริบทโฟลเดอร์จาก {folderName}: {0} ไฟล์, {1} ข้าม · {2} โทเคน"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:616
+#: src/features/intake-drop.ts:617
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "บริบทโฟลเดอร์ถูกปรับแต่ง: {0} → {1} โทเคน, {2} รายการถูกตัดออก — ทุกการเปลี่ยนแปลงระบุไว้ในไฟล์แนบ"
 
@@ -2394,7 +2421,7 @@ msgstr "ซ่อน diff"
 msgid "Hide source"
 msgstr "ซ่อนแหล่งที่มา"
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "high confidence"
 msgstr "ความมั่นใจสูง"
 
@@ -2428,7 +2455,7 @@ msgid "identical"
 msgstr "เหมือนกัน"
 
 #: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:925
+#: src/features/intake-drop.ts:926
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "แนบรูปล้มเหลว — ตัวแก้ไขปฏิเสธไฟล์"
@@ -2437,7 +2464,7 @@ msgstr "แนบรูปล้มเหลว — ตัวแก้ไขป�
 msgid "Image attach failed — the composer refused the files"
 msgstr "แนบรูปล้มเหลว — ตัวแก้ไขปฏิเสธไฟล์"
 
-#: src/features/intake-drop.ts:703
+#: src/features/intake-drop.ts:704
 msgid "Image attached from clipboard"
 msgstr "แนบรูปจากคลิปบอร์ด"
 
@@ -2446,7 +2473,7 @@ msgstr "แนบรูปจากคลิปบอร์ด"
 msgid "Image attached: {0}"
 msgstr "แนบรูป: {0}"
 
-#: src/features/answer-grounding.ts:130
+#: src/features/answer-grounding.ts:131
 msgid "import"
 msgstr "อิมพอร์ต"
 
@@ -2725,6 +2752,10 @@ msgstr "Library thread vectors"
 msgid "License"
 msgstr "สัญญาอนุญาต"
 
+#: src/features/package-sanity.ts:54
+msgid "License blocked"
+msgstr "สัญญาอนุญาตถูกบล็อก"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2821,6 +2852,10 @@ msgstr "Long tasks"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Long thread — the model may drop earlier details"
 
+#: src/features/package-sanity.ts:50
+msgid "Low usage"
+msgstr "การใช้งานต่ำ"
+
 #: src/options.ts:878
 msgid "Manage AI models"
 msgstr "Manage AI models"
@@ -2867,7 +2902,7 @@ msgstr "เครื่องมือ MCP (ผู้ใช้เรียกใ
 msgid "MCP tools need the companion native host ("
 msgstr "เครื่องมือ MCP ต้องการโฮสต์เนทีฟของคอมแพเนียน ("
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "medium confidence"
 msgstr "ความมั่นใจปานกลาง"
 
@@ -3345,9 +3380,17 @@ msgstr "ปิด"
 msgid "Off"
 msgstr "ปิด"
 
+#: src/features/package-sanity.ts:107
+msgid "offline"
+msgstr "ออฟไลน์"
+
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
 msgstr "สำเร็จ"
+
+#: src/features/package-sanity.ts:58
+msgid "OK"
+msgstr "ตกลง"
 
 #: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
@@ -3505,6 +3548,15 @@ msgstr "เขียนทับ"
 msgid "Pack"
 msgstr "บีบอัด"
 
+#: src/features/package-sanity.ts:104
+msgid "Package checks"
+msgstr "การตรวจสอบแพ็กเกจ"
+
+#. placeholder {0}: String(flagged.length)
+#: src/features/package-sanity.ts:107
+msgid "Package checks: {0}"
+msgstr "การตรวจสอบแพ็กเกจ: {0}"
+
 #: src/features/palette/effects.ts:287
 msgid "Packed"
 msgstr "บีบอัดแล้ว"
@@ -3617,7 +3669,7 @@ msgstr "ข้อความแพตช์"
 msgid "Patched {0}"
 msgstr "แก้ไข {0}"
 
-#: src/features/answer-grounding.ts:131
+#: src/features/answer-grounding.ts:132
 msgid "path"
 msgstr "เส้นทาง"
 
@@ -3745,6 +3797,10 @@ msgstr "ตรวจพบข้อมูลลับที่เป็นไป
 #: src/features/paste-chip.ts:222
 msgid "Possible secrets: {0}"
 msgstr "ข้อมูลลับที่เป็นไปได้: {0}"
+
+#: src/features/package-sanity.ts:46
+msgid "Possible typosquat"
+msgstr "อาจเป็น typosquat"
 
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
@@ -4533,6 +4589,10 @@ msgstr "บันทึกโค้ดลงไฟล์"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "บันทึกถูกปฏิเสธโดยนโยบายของเวิร์กสเปซ: {0}"
 
+#: src/features/verify-block.ts:189
+msgid "Save flow unavailable — enable code save to apply this block."
+msgstr "ขั้นตอนการบันทึกไม่พร้อมใช้งาน — เปิดใช้การบันทึกโค้ดเพื่อใช้บล็อกนี้"
+
 #: src/features/skill-editor.ts:252
 #: src/features/skill-editor.ts:253
 msgid "Save skill"
@@ -4591,20 +4651,20 @@ msgid "Screenshot"
 msgstr "ภาพหน้าจอ"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:940
+#: src/features/intake-drop.ts:941
 msgid "Screenshot attached ({0} ms)"
 msgstr "ภาพหน้าจอแนบแล้ว ({0} มิลลิวินาที)"
 
-#: src/features/intake-drop.ts:972
+#: src/features/intake-drop.ts:973
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "การจับภาพหน้าจอถูกปฏิเสธ — ลองใหม่หลังจากโต้ตอบกับหน้าเว็บ"
 
-#: src/features/intake-drop.ts:732
+#: src/features/intake-drop.ts:733
 msgid "Screenshot crop"
 msgstr "ครอปภาพหน้าจอ"
 
-#: src/features/intake-drop.ts:881
-#: src/features/intake-drop.ts:946
+#: src/features/intake-drop.ts:882
+#: src/features/intake-drop.ts:947
 msgid "Screenshot crop failed on this device"
 msgstr "การครอปภาพหน้าจอล้มเหลวในอุปกรณ์นี้"
 
@@ -5198,7 +5258,7 @@ msgstr "พาธ suspecious"
 msgid "Switch folder"
 msgstr "สลับโฟลเดอร์"
 
-#: src/features/answer-grounding.ts:132
+#: src/features/answer-grounding.ts:133
 msgid "symbol"
 msgstr "สัญลักษณ์"
 
@@ -5510,6 +5570,10 @@ msgstr "เธรด: แนบแล้ว"
 msgid "Thread: paused"
 msgstr "เธรด: หยุดชั่วคราว"
 
+#: src/features/verify-block.ts:105
+msgid "Timed out"
+msgstr "หมดเวลา"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "เคล็ดลับ: ส่งออก thread ทั้งหมดเป็น Markdown จากแถบเครื่องมือ thread"
@@ -5563,6 +5627,10 @@ msgstr "พยายามมากเกินไป — สร้าง code �
 #: src/features/mcp-run-surface.ts:405
 msgid "tool error · "
 msgstr "ข้อผิดพลาดของเครื่องมือ · "
+
+#: src/features/verify-block.ts:109
+msgid "Toolchain unavailable"
+msgstr "ชุดเครื่องมือไม่พร้อมใช้งาน"
 
 #: src/features/mcp-run-surface.ts:834
 msgid "Tools"
@@ -5716,6 +5784,10 @@ msgstr "ถอนการติดตั้ง skill"
 msgid "unique: {0} in A, {1} in B"
 msgstr "ไม่ซ้ำกัน: {0} ใน A, {1} ใน B"
 
+#: src/features/package-sanity.ts:56
+msgid "Unknown"
+msgstr "ไม่ทราบ"
+
 #: src/features/thread-library-panel.ts:646
 #: src/features/thread-library-panel.ts:779
 msgid "Unpin"
@@ -5797,17 +5869,31 @@ msgstr "Vectors อัปเดตแล้ว"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vectors อัปเดตแล้ว ({0} threads)."
 
+#: src/features/verify-block.ts:144
+msgid "Verification"
+msgstr "การตรวจสอบ"
+
+#: src/features/verify-block.ts:101
+msgid "Verified"
+msgstr "ตรวจสอบแล้ว"
+
 #: src/features/palette/view-rows.ts:60
 msgid "Verified publisher"
 msgstr "ผู้เผยแพร่ที่ผ่านการตรวจสอบ"
 
 #: src/features/ai-manager-panel.ts:316
+#: src/features/verify-block.ts:231
+#: src/features/verify-block.ts:252
 msgid "Verify"
 msgstr "ตรวจสอบ"
 
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "ตรวจสอบโซ่"
+
+#: src/features/verify-block.ts:229
+msgid "Verify code block in a sandbox"
+msgstr "ตรวจสอบบล็อกโค้ดในแซนด์บ็อกซ์"
 
 #: src/features/patch-pipeline-surface.ts:136
 msgid "verify command names, comma separated"
@@ -5816,6 +5902,14 @@ msgstr "ชื่อคำสั่งตรวจสอบ คั่นด้�
 #: src/features/patch-pipeline-surface.ts:135
 msgid "Verify commands"
 msgstr "คำสั่งตรวจสอบ"
+
+#: src/features/verify-block.ts:239
+msgid "Verifying…"
+msgstr "กำลังตรวจสอบ…"
+
+#: src/features/package-sanity.ts:48
+msgid "Very new"
+msgstr "ใหม่มาก"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
