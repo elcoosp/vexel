@@ -278,19 +278,19 @@ msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ 행 · n/p 변경 · c 코드 diff · e 복사 · Esc 닫기"
 
 #. placeholder {0}: String(pending)
-#: src/features/budget-panel.ts:327
+#: src/features/budget-panel.ts:323
 msgid "+{0} pending attachments"
 msgstr "+{0}개 대기 중 첨부 파일"
 
 #. placeholder {0}: String(warning.tokens)
-#: src/features/budget-panel.ts:367
+#: src/features/budget-panel.ts:363
 msgid "~ {0} tokens"
 msgstr "≈ {0} 토큰"
 
 #. placeholder {0}: String(model.totalTokens)
 #. placeholder {1}: String(model.assumedContextTokens)
 #. placeholder {2}: String(pct)
-#: src/features/budget-panel.ts:326
+#: src/features/budget-panel.ts:322
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "≈ {0} / {1} 토큰 ({2}%)"
 
@@ -377,7 +377,7 @@ msgstr "활동 로그"
 msgid "Add"
 msgstr "추가"
 
-#: src/features/code-save.ts:816
+#: src/features/code-save.ts:855
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "먼저 파일 확장자를 입력하세요 (예: .{suggestedExt})"
 
@@ -498,8 +498,8 @@ msgstr "파일 {0}개를 적용했습니다"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
-#: src/features/verify-block.ts:181
-#: src/features/verify-block.ts:190
+#: src/features/verify-block.ts:187
+#: src/features/verify-block.ts:196
 msgid "Apply"
 msgstr "적용"
 
@@ -524,9 +524,9 @@ msgstr "이 답변의 모든 파일을 하나의 원자적 배치로 적용"
 msgid "Apply import"
 msgstr "가져오기 적용"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:788
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:827
+#: src/features/code-save.ts:837
 msgid "Apply merged"
 msgstr "병합 적용"
 
@@ -538,11 +538,11 @@ msgstr "모드 텍스트 적용"
 msgid "Apply only"
 msgstr "적용만"
 
-#: src/features/code-save.ts:484
+#: src/features/code-save.ts:523
 msgid "Apply patch"
 msgstr "패치 적용"
 
-#: src/features/verify-block.ts:180
+#: src/features/verify-block.ts:186
 msgid "Apply this block with the save flow"
 msgstr "저장 플로로 이 블록 적용"
 
@@ -734,6 +734,10 @@ msgstr "첨부 이름이 {next}(으)로 변경되었습니다"
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "첨부 파일"
+
+#: src/features/carryover-panel.ts:264
+msgid "Attachments to re-attach in the new thread (names only)"
+msgstr "새 스레드에서 다시 첨부할 파일(이름만)"
 
 #: src/features/mcp-run-surface.ts:497
 msgid "Attempt"
@@ -946,8 +950,8 @@ msgstr "들 셀렉터 (적용된 패치 없음)"
 msgid "Cache answers on this device"
 msgstr "이 기기에 답변 캐시"
 
-#: src/features/verify-block.ts:150
-#: src/features/verify-block.ts:152
+#: src/features/verify-block.ts:155
+#: src/features/verify-block.ts:158
 msgid "cached"
 msgstr "캐시됨"
 
@@ -965,7 +969,8 @@ msgstr "캐시된 마지막 대화 ({0}턴)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "캐시된 마지막 대화 ({0}턴) • 읽는 중"
 
-#: src/features/code-save.ts:292
+#: src/features/carryover-panel.ts:383
+#: src/features/code-save.ts:295
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:782
@@ -978,7 +983,7 @@ msgstr "캐시된 마지막 대화 ({0}턴) • 읽는 중"
 msgid "Cancel"
 msgstr "취소"
 
-#: src/features/verify-block.ts:107
+#: src/features/verify-block.ts:109
 msgid "Cancelled"
 msgstr "취소됨"
 
@@ -1010,9 +1015,33 @@ msgstr "이 스레드 캡처"
 msgid "Captured screenshot"
 msgstr "캡처한 스크린샷"
 
-#: src/features/budget-panel.ts:266
+#. placeholder {0}: String(i + 1)
+#. placeholder {1}: item.language ?? 'plain'
+#: src/features/carryover-panel.ts:248
+msgid "Carry code block {0} ({1})"
+msgstr "코드 블록 {0} 가져오기({1})"
+
+#: src/features/carryover-panel.ts:205
+#: src/features/carryover-panel.ts:207
+msgid "Carry over to a new thread"
+msgstr "새 스레드로 이어가기"
+
+#: src/features/carryover-panel.ts:325
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "인계 내용을 복사했습니다 — 새 대화에 붙여넣으세요."
+
+#. placeholder {0}: pending.carriedFrom.title
+#: src/features/carryover-panel.ts:487
+msgid "Carry-over inserted from {0}"
+msgstr "{0}에서 이어간 요약이 삽입되었습니다"
+
+#: src/features/carryover-panel.ts:357
+msgid "Carry-over over budget — the panel keeps the editable sections; trim and retry."
+msgstr "이어가기가 예산을 초과했습니다 — 패널은 편집 가능한 섹션을 유지합니다. 줄인 뒤 다시 시도하세요."
+
+#: src/features/carryover-panel.ts:397
+msgid "Carry-over panel opened"
+msgstr "이어가기 패널이 열렸습니다"
 
 #. placeholder {0}: String(verdict.brokenAt)
 #. placeholder {1}: verdict.reason ?? ''
@@ -1212,7 +1241,7 @@ msgstr "클립보드를 사용할 수 없습니다 — 편집기에서 복사하
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "클립보드를 사용할 수 없습니다 — 미리보기에서 복사하세요."
 
-#: src/features/budget-panel.ts:268
+#: src/features/carryover-panel.ts:328
 #: src/features/citations-panel.ts:236
 #: src/features/compare-panel.ts:672
 #: src/features/reading-panel.ts:562
@@ -1255,7 +1284,7 @@ msgstr "클립 미리보기 닫기"
 msgid "Close compare panel"
 msgstr "비교 패널 닫기"
 
-#: src/features/budget-panel.ts:167
+#: src/features/budget-panel.ts:166
 msgid "Close context budget panel"
 msgstr "컨텍스트 예산 패널 닫기"
 
@@ -1522,12 +1551,12 @@ msgstr "콘솔"
 msgid "Context"
 msgstr "컨텍스트"
 
-#: src/features/budget-panel.ts:158
-#: src/features/budget-panel.ts:163
+#: src/features/budget-panel.ts:157
+#: src/features/budget-panel.ts:162
 msgid "Context budget"
 msgstr "컨텍스트 예산"
 
-#: src/features/budget-panel.ts:199
+#: src/features/budget-panel.ts:198
 msgid "Context budget opened"
 msgstr "컨텍스트 예산 패널이 열렸습니다"
 
@@ -1535,7 +1564,7 @@ msgstr "컨텍스트 예산 패널이 열렸습니다"
 msgid "Context token budget"
 msgstr "컨텍스트 토큰 예산"
 
-#: src/features/budget-panel.ts:360
+#: src/features/budget-panel.ts:356
 msgid "Context window nearly full"
 msgstr "컨텍스트 창이 거의 찼습니다"
 
@@ -1684,6 +1713,10 @@ msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "복사 실패 — 명령은: {COMPANION_UPDATE_COMMAND}"
 
+#: src/features/carryover-panel.ts:317
+msgid "Copy instead"
+msgstr "대신 복사"
+
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
 msgid "Copy JSON"
@@ -1711,6 +1744,10 @@ msgstr "프롬프트 복사"
 msgid "Copy report"
 msgstr "보고서 복사"
 
+#: src/features/carryover-panel.ts:318
+msgid "Copy the summary to the clipboard (manual carry-over)"
+msgstr "요약을 클립보드에 복사(수동 이어가기)"
+
 #: src/features/copy-actions.ts:217
 msgid "Copy turn"
 msgstr "턴 복사"
@@ -1725,6 +1762,10 @@ msgstr "경로 포함 복사"
 #: src/features/palette/effects.ts:220
 msgid "Could not load skill content"
 msgstr "스킬 콘텐츠를 불러올 수 없습니다"
+
+#: src/features/carryover-panel.ts:377
+msgid "Could not persist the hand-off — use Copy instead."
+msgstr "인계 데이터를 저장하지 못했습니다 — 대신 복사를 사용하세요."
 
 #: src/options.ts:1039
 msgid "Create from current settings"
@@ -1749,6 +1790,10 @@ msgstr "사용자 지정 워크플로 (JSON)"
 #: src/options.ts:115
 msgid "Debug logging"
 msgstr "디버그 로깅"
+
+#: src/features/carryover-panel.ts:225
+msgid "Decisions (one per line)"
+msgstr "결정 사항(한 줄에 하나)"
 
 #: src/features/read-aloud-panel.ts:481
 msgid "Default voice"
@@ -1806,7 +1851,7 @@ msgstr "DevTools 보고서를 컴포저에 첨부했습니다."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools 보고서를 복사했습니다 — 이 탭에서 컴포저를 찾지 못했습니다."
 
-#: src/features/verify-block.ts:160
+#: src/features/verify-block.ts:166
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "진단"
@@ -1860,7 +1905,7 @@ msgstr "받아쓰기 전사"
 #. placeholder {0}: annotation.suggestion
 #. placeholder {0}: finding.alternatives[0] ?? ''
 #: src/features/answer-grounding.ts:149
-#: src/features/package-sanity.ts:116
+#: src/features/package-sanity.ts:118
 msgid "did you mean {0}?"
 msgstr "{0}을(를) 의미하셨나요?"
 
@@ -1882,7 +1927,7 @@ msgstr "차원 {0} · 단어·문자 해시 특징"
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "비활성 — 신뢰할 수 없는 지침은 명시적 활성화가 필요합니다."
 
-#: src/features/budget-panel.ts:306
+#: src/features/budget-panel.ts:302
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "닫기"
@@ -2052,11 +2097,23 @@ msgstr "이 기기에서 캡처한 오류 — 삭제 처리(경로 제거, 내�
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "이 기기에서 캡처되어 그룹화·삭제 처리된 오류입니다. 보고서는 로컬에서 작성되며 직접 제출합니다 — 자동 전송은 없습니다."
 
-#: src/features/budget-panel.ts:371
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String(plan.budgetTokens)
+#: src/features/carryover-panel.ts:298
+msgid "Estimated cost: {0} of {1} tokens — fits."
+msgstr "예상 비용: {1}토큰 중 {0} — 들어갑니다."
+
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String( plan.budgetTokens )
+#: src/features/carryover-panel.ts:302
+msgid "Estimated cost: {0} of {1} tokens — over budget, trim the sections or the key code."
+msgstr "예상 비용: {1}토큰 중 {0} — 예산 초과. 섹션이나 핵심 코드를 줄이세요."
+
+#: src/features/budget-panel.ts:367
 msgid "estimated, never measured"
 msgstr "추정치이며 실측이 아님"
 
-#: src/features/budget-panel.ts:193
+#: src/features/budget-panel.ts:192
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "추정치는 온디바이스 M42 토큰 카운터를 사용합니다(p95 보정 ±20%). 어떤 데이터도 기기를 벗어나지 않습니다."
 
@@ -2201,7 +2258,7 @@ msgstr "실패"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
-#: src/features/verify-block.ts:103
+#: src/features/verify-block.ts:105
 msgid "Failed"
 msgstr "Failed"
 
@@ -2209,8 +2266,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "실패한 요청"
 
-#: src/features/code-save.ts:669
-#: src/features/code-save.ts:858
+#: src/features/code-save.ts:708
+#: src/features/code-save.ts:897
 msgid "Failed to write file"
 msgstr "파일 쓰기 실패"
 
@@ -2267,7 +2324,7 @@ msgstr "가져오는 중…"
 msgid "file"
 msgstr "파일"
 
-#: src/features/code-save.ts:604
+#: src/features/code-save.ts:643
 msgid "File exists — review the diff, then overwrite:"
 msgstr "파일이 존재합니다 — diff를 확인한 뒤 덮어쓰세요:"
 
@@ -2373,7 +2430,12 @@ msgstr "수정 지시"
 msgid "Fix undone"
 msgstr "수정을 되돌렸습니다"
 
-#: src/features/code-save.ts:373
+#. placeholder {0}: finding.fix
+#: src/features/security-lint.ts:166
+msgid "Fix: {0}"
+msgstr "수정: {0}"
+
+#: src/features/code-save.ts:376
 msgid "Folder"
 msgstr "폴더"
 
@@ -2399,7 +2461,7 @@ msgstr "연결된 폴더 없음 — 팝업 또는 팔레트에서 선택하세�
 msgid "Folder permission lost"
 msgstr "폴더 권한이 상실되었습니다"
 
-#: src/features/code-save.ts:278
+#: src/features/code-save.ts:281
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -2437,6 +2499,10 @@ msgstr "형식"
 msgid "Frequent:"
 msgstr "자주 사용:"
 
+#: src/features/carryover-panel.ts:210
+msgid "From: {title}"
+msgstr "원본: {title}"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "일반"
@@ -2456,6 +2522,10 @@ msgstr "전역"
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "상위 폴더로 이동"
+
+#: src/features/carryover-panel.ts:224
+msgid "Goals (one per line)"
+msgstr "목표(한 줄에 하나)"
 
 #: src/features/mcp-run-surface.ts:617
 msgid "Grant denied — review the capability policy and try again"
@@ -2478,7 +2548,7 @@ msgstr "그라운딩 검사: {0}"
 msgid "Group by thread"
 msgstr "스레드로 그룹화"
 
-#: src/features/budget-panel.ts:363
+#: src/features/budget-panel.ts:359
 msgid "Half the assumed context window used"
 msgstr "가정한 컨텍스트 창의 절반을 사용했습니다"
 
@@ -2761,9 +2831,13 @@ msgstr "유지"
 msgid "Keep changes"
 msgstr "변경 유지"
 
-#: src/features/code-save.ts:638
+#: src/features/code-save.ts:677
 msgid "Keep current file"
 msgstr "현재 파일 유지"
+
+#: src/features/carryover-panel.ts:230
+msgid "Key code (choose what to carry)"
+msgstr "핵심 코드(가져올 항목 선택)"
 
 #: src/features/cheat-sheet.ts:93
 #: src/features/cheat-sheet.ts:95
@@ -2932,7 +3006,7 @@ msgstr "로그 꼬리"
 msgid "Long tasks"
 msgstr "긴 작업"
 
-#: src/features/budget-panel.ts:362
+#: src/features/budget-panel.ts:358
 msgid "Long thread — the model may drop earlier details"
 msgstr "긴 대화 — 모델이 이전 세부 정보를 놓칠 수 있습니다"
 
@@ -3002,23 +3076,23 @@ msgstr "메모"
 msgid "Memory notes list"
 msgstr "메모 목록"
 
-#: src/features/code-save.ts:716
+#: src/features/code-save.ts:755
 msgid "Merge"
 msgstr "병합"
 
-#: src/features/code-save.ts:800
+#: src/features/code-save.ts:839
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "병합 실패 — 디스크의 파일이 변경되었습니다. 다시 열어 확인하세요"
 
-#: src/features/code-save.ts:733
+#: src/features/code-save.ts:772
 msgid "Merge preview ready"
 msgstr "병합 미리보기 준비 완료"
 
-#: src/features/code-save.ts:757
+#: src/features/code-save.ts:796
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath}에 병합됨 ({mergedBytes} B)"
 
-#: src/features/code-save.ts:727
+#: src/features/code-save.ts:766
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "병합 버전(디스크 편집 + 이 블록):"
 
@@ -3109,11 +3183,11 @@ msgstr "이 파일에서는 다시 묻지 않기"
 msgid "New"
 msgstr "새 파일"
 
-#: src/features/code-save.ts:453
+#: src/features/code-save.ts:456
 msgid "new folder"
 msgstr "새 폴더"
 
-#: src/features/code-save.ts:455
+#: src/features/code-save.ts:458
 msgid "New folder on save"
 msgstr "저장 시 새 폴더 생성"
 
@@ -3126,7 +3200,11 @@ msgstr "새 프로필 이름"
 msgid "New tag for {0}"
 msgstr "{0}의 새 태그"
 
-#: src/features/budget-panel.ts:304
+#: src/features/carryover-panel.ts:371
+msgid "New thread opening — the summary lands once the composer is ready."
+msgstr "새 스레드를 여는 중 — 편집기가 준비되면 요약이 들어갑니다."
+
+#: src/features/budget-panel.ts:300
 msgid "New thread with carry-over"
 msgstr "인계와 함께 새 대화 시작"
 
@@ -3171,11 +3249,15 @@ msgstr "이 스레드에는 아직 인용이 없습니다."
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "명확성 문제가 없습니다. 재작성할 것이 없습니다."
 
+#: src/features/carryover-panel.ts:235
+msgid "No code blocks found in this thread."
+msgstr "이 스레드에는 코드 블록이 없습니다."
+
 #: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
-#: src/features/budget-panel.ts:440
+#: src/features/budget-panel.ts:436
 msgid "No composer found — nothing is attached."
 msgstr "컴포저를 찾을 수 없습니다 — 첨부된 것이 없습니다."
 
@@ -3200,7 +3282,7 @@ msgstr "제약 조건이 없습니다. 언어, 버전 또는 변경하면 안 �
 msgid "No conversation turns found"
 msgstr "대화 턴을 찾을 수 없습니다"
 
-#: src/features/budget-panel.ts:349
+#: src/features/budget-panel.ts:345
 msgid "No conversation turns yet — the meter fills as the thread grows."
 msgstr "아직 턴이 없습니다 — 대화가 길어지면 계량기가 채워집니다."
 
@@ -3445,7 +3527,7 @@ msgstr "아직 읽을 것이 없습니다 — 답변이 있는 스레드를 여�
 msgid "Nothing to summarize — this answer has no prose."
 msgstr "요약할 내용이 없습니다 — 이 답변에는 본문이 없습니다."
 
-#: src/features/budget-panel.ts:253
+#: src/features/budget-panel.ts:252
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "아직 요약할 것이 없습니다 — 대화가 비어 있습니다."
 
@@ -3470,7 +3552,7 @@ msgstr "꺼짐"
 msgid "Off"
 msgstr "끄기"
 
-#: src/features/package-sanity.ts:107
+#: src/features/package-sanity.ts:108
 msgid "offline"
 msgstr "오프라인"
 
@@ -3550,11 +3632,19 @@ msgstr "Google AI 모드 열기"
 msgid "Open Local Folder"
 msgstr "로컬 폴더 열기"
 
+#: src/features/carryover-panel.ts:334
+msgid "Open new thread with this"
+msgstr "이 내용으로 새 스레드 열기"
+
+#: src/features/carryover-panel.ts:226
+msgid "Open questions (one per line)"
+msgstr "미해결 질문(한 줄에 하나)"
+
 #: src/features/thread-library-panel.ts:788
 msgid "Open source page"
 msgstr "원본 페이지 열기"
 
-#: src/features/budget-panel.ts:297
+#: src/features/budget-panel.ts:293
 msgid "Open the attachment manager to remove large attachments."
 msgstr "첨부 관리자를 열어 큰 첨부 파일을 제거하세요."
 
@@ -3626,10 +3716,10 @@ msgstr "재정의가 저장되었습니다"
 msgid "Oversized"
 msgstr "크기 초과"
 
-#: src/features/code-save.ts:373
-#: src/features/code-save.ts:633
-#: src/features/code-save.ts:656
-#: src/features/code-save.ts:668
+#: src/features/code-save.ts:376
+#: src/features/code-save.ts:672
+#: src/features/code-save.ts:695
+#: src/features/code-save.ts:707
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "덮어쓰기"
@@ -3748,7 +3838,7 @@ msgstr "치 피드 URL"
 msgid "Patch hunks"
 msgstr "패치 hunk"
 
-#: src/features/code-save.ts:492
+#: src/features/code-save.ts:531
 msgid "Patch hunks ready for review"
 msgstr "패치 hunk 검토 준비 완료"
 
@@ -3792,7 +3882,7 @@ msgstr "일시중지"
 msgid "Paused"
 msgstr "일시정지"
 
-#: src/features/budget-panel.ts:190
+#: src/features/budget-panel.ts:189
 msgid "Per-turn cost"
 msgstr "턴별 비용"
 
@@ -4053,13 +4143,13 @@ msgstr "검역 중 — 검토할 때까지 이 스킬은 프롬프트에 삽입�
 
 #. placeholder {0}: String(warning.range.lo)
 #. placeholder {1}: String(warning.range.hi)
-#: src/features/budget-panel.ts:369
+#: src/features/budget-panel.ts:365
 msgid "range {0}–{1}"
 msgstr "범위 {0}–{1}"
 
 #. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
 #. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
-#: src/features/budget-panel.ts:341
+#: src/features/budget-panel.ts:337
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "범위 {0}–{1} 토큰(가정한 창)"
 
@@ -4188,7 +4278,7 @@ msgstr "분할된 블록에서 재조립됨 (네이티브 구문 검사 불가)"
 msgid "Recent files cache"
 msgstr "최근 파일 캐시"
 
-#: src/features/code-save.ts:553
+#: src/features/code-save.ts:592
 msgid "Recent:"
 msgstr "최근:"
 
@@ -4303,7 +4393,7 @@ msgstr "제거 오류"
 msgid "Remove failed: {errMsg}"
 msgstr "제거 실패: {errMsg}"
 
-#: src/features/budget-panel.ts:305
+#: src/features/budget-panel.ts:301
 msgid "Remove large attachments"
 msgstr "큰 첨부 파일 제거"
 
@@ -4470,8 +4560,8 @@ msgstr "실패 시 되돌리기"
 msgid "reverted"
 msgstr "되돌려짐"
 
-#: src/features/code-save.ts:767
-#: src/features/code-save.ts:888
+#: src/features/code-save.ts:806
+#: src/features/code-save.ts:927
 msgid "Reverted {relPath}"
 msgstr "{relPath} 되돌림"
 
@@ -4483,7 +4573,7 @@ msgstr "검토"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "/review-pr로 diff 검토"
 
-#: src/features/code-save.ts:485
+#: src/features/code-save.ts:524
 msgid "Review and apply this patch hunk by hunk"
 msgstr "이 패치를 hunk 단위로 검토하여 적용"
 
@@ -4666,9 +4756,9 @@ msgstr "샘플: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "샌드박스 컴포저 — 여기서 슬래시 스킬을 시도해 보세요"
 
-#: src/features/code-save.ts:288
-#: src/features/code-save.ts:836
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:291
+#: src/features/code-save.ts:875
+#: src/features/code-save.ts:892
 msgid "Save"
 msgstr "저장"
 
@@ -4676,7 +4766,7 @@ msgstr "저장"
 msgid "Save anyway (override)"
 msgstr "그래도 저장(무시)"
 
-#: src/features/code-save.ts:168
+#: src/features/code-save.ts:171
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge를 통해 코드 블록을 로컬 파일로 저장"
 
@@ -4688,13 +4778,13 @@ msgstr "코드를 파일로 저장"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:658
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:838
+#: src/features/code-save.ts:697
+#: src/features/code-save.ts:830
+#: src/features/code-save.ts:877
 msgid "Save denied by the workspace policy: {0}"
 msgstr "워크스페이스 정책이 저장을 거부했습니다: {0}"
 
-#: src/features/verify-block.ts:189
+#: src/features/verify-block.ts:195
 msgid "Save flow unavailable — enable code save to apply this block."
 msgstr "저장 플로를 사용할 수 없습니다 — 이 블록을 적용하려면 코드 저장을 활성화하세요."
 
@@ -4716,7 +4806,7 @@ msgstr "현재 설정을 이름 있는 프로필로 저장하고, 프로필을 �
 msgid "Save this thread's code blocks"
 msgstr "이 대화의 코드 블록 저장"
 
-#: src/features/code-save.ts:174
+#: src/features/code-save.ts:177
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "파일로 저장"
@@ -4728,27 +4818,27 @@ msgstr "저장됨"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:650
-#: src/features/code-save.ts:879
+#: src/features/code-save.ts:689
+#: src/features/code-save.ts:918
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} 저장됨 ({remoteBytes} B)"
 
-#: src/features/code-save.ts:589
+#: src/features/code-save.ts:628
 msgid "Saved ✓"
 msgstr "저장됨 ✓"
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:677
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:716
+#: src/features/code-save.ts:906
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "로컬에 저장됨: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:643
-#: src/features/code-save.ts:737
-#: src/features/code-save.ts:822
-#: src/features/code-save.ts:824
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:776
+#: src/features/code-save.ts:861
+#: src/features/code-save.ts:863
 msgid "Saving..."
 msgstr "저장 중..."
 
@@ -4873,6 +4963,25 @@ msgstr "시크릿: 없음"
 #: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "시크릿: 알 수 없음"
+
+#: src/features/security-lint.ts:135
+msgid "Security findings suppressed for this block."
+msgstr "이 블록의 보안 발견 항목이 표시되지 않도록 설정되었습니다."
+
+#: src/features/security-lint.ts:134
+#: src/features/security-lint.ts:142
+msgid "Security lint"
+msgstr "보안 검사"
+
+#. placeholder {0}: String(report.findings.length)
+#: src/features/security-lint.ts:145
+msgid "Security lint: {0} finding(s)"
+msgstr "보안 검사: {0}건 발견"
+
+#. placeholder {0}: String(warn.count)
+#: src/features/code-save.ts:502
+msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
+msgstr "보안 검사: 이 블록에서 {0}건 발견 — 적용 전에 검토하세요(수정 힌트는 바닥글에)."
 
 #: src/features/branch-panel.ts:388
 msgid "Select a branch leaf to annotate first."
@@ -5251,6 +5360,10 @@ msgstr "스테이징 실패"
 msgid "Star on GitHub"
 msgstr "GitHub 스타"
 
+#: src/features/carryover-panel.ts:335
+msgid "Start a new thread with the carry-over summary inserted"
+msgstr "요약을 삽입하여 새 스레드 시작"
+
 #: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "사용자 지정 워크플로 시작"
@@ -5354,7 +5467,7 @@ msgstr "제안된 재작성 차이"
 msgid "Suggestions (nothing is stored without approval)"
 msgstr "제안 (승인 없이는 아무것도 저장되지 않습니다)"
 
-#: src/features/budget-panel.ts:303
+#: src/features/budget-panel.ts:299
 msgid "Summarize"
 msgstr "요약"
 
@@ -5369,6 +5482,14 @@ msgstr "코드 요약"
 #: src/features/reading-panel.ts:429
 msgid "Summarizing on-device…"
 msgstr "온디바이스에서 요약 중…"
+
+#: src/features/security-lint.ts:184
+msgid "Suppress for this block"
+msgstr "이 블록에 대해 표시 안 함"
+
+#: src/features/security-lint.ts:182
+msgid "Suppress these findings for this block (persisted)"
+msgstr "이 블록에 대해 이 발견 항목들을 표시하지 않기(저장됨)"
 
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
@@ -5690,7 +5811,7 @@ msgstr "스레드: 첨부됨"
 msgid "Thread: paused"
 msgstr "스레드: 일시중지"
 
-#: src/features/verify-block.ts:105
+#: src/features/verify-block.ts:107
 msgid "Timed out"
 msgstr "시간 초과"
 
@@ -5748,7 +5869,7 @@ msgstr "시도가 너무 많습니다 — 브리지에서 새 코드를 생성�
 msgid "tool error · "
 msgstr "도구 오류 · "
 
-#: src/features/verify-block.ts:109
+#: src/features/verify-block.ts:111
 msgid "Toolchain unavailable"
 msgstr "툴체인을 사용할 수 없음"
 
@@ -5803,7 +5924,7 @@ msgstr "턴 {0}"
 
 #. placeholder {0}: String(turn.ordinal + 1)
 #. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
-#: src/features/budget-panel.ts:396
+#: src/features/budget-panel.ts:392
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "턴 {0}: ≈ {1} 토큰"
 
@@ -5867,8 +5988,8 @@ msgstr "보관 해제"
 msgid "unavailable"
 msgstr "사용 불가"
 
-#: src/features/code-save.ts:762
-#: src/features/code-save.ts:884
+#: src/features/code-save.ts:801
+#: src/features/code-save.ts:923
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "실행 취소"
@@ -5877,8 +5998,8 @@ msgstr "실행 취소"
 msgid "Undo all"
 msgstr "모두 되돌리기"
 
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:892
+#: src/features/code-save.ts:810
+#: src/features/code-save.ts:931
 msgid "Undo failed"
 msgstr "되돌리기 실패"
 
@@ -5998,11 +6119,11 @@ msgstr "벡터가 최신 상태입니다"
 msgid "Vectors up to date ({0} threads)."
 msgstr "벡터가 최신 상태입니다({0}개 스레드)."
 
-#: src/features/verify-block.ts:144
+#: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "검증"
 
-#: src/features/verify-block.ts:101
+#: src/features/verify-block.ts:103
 msgid "Verified"
 msgstr "검증됨"
 
@@ -6011,8 +6132,8 @@ msgid "Verified publisher"
 msgstr "검증된 퍼블리셔"
 
 #: src/features/ai-manager-panel.ts:316
-#: src/features/verify-block.ts:231
-#: src/features/verify-block.ts:252
+#: src/features/verify-block.ts:237
+#: src/features/verify-block.ts:258
 msgid "Verify"
 msgstr "검증"
 
@@ -6020,7 +6141,7 @@ msgstr "검증"
 msgid "Verify chain"
 msgstr "체인 검증"
 
-#: src/features/verify-block.ts:229
+#: src/features/verify-block.ts:235
 msgid "Verify code block in a sandbox"
 msgstr "샌드박스에서 코드 블록 검증"
 
@@ -6032,7 +6153,7 @@ msgstr "검증 명령 이름(쉼표로 구분)"
 msgid "Verify commands"
 msgstr "검증 명령"
 
-#: src/features/verify-block.ts:239
+#: src/features/verify-block.ts:245
 msgid "Verifying…"
 msgstr "검증 중…"
 
