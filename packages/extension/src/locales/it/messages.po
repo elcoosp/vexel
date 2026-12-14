@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
-#: src/features/answer-grounding.ts:127
+#: src/features/answer-grounding.ts:128
 msgid " (capped)"
 msgstr " (limitato)"
 
@@ -465,6 +465,8 @@ msgstr "Applicati {0} file"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
+#: src/features/verify-block.ts:181
+#: src/features/verify-block.ts:190
 msgid "Apply"
 msgstr "Applica"
 
@@ -507,6 +509,10 @@ msgstr "Solo applicazione"
 msgid "Apply patch"
 msgstr "Applica patch"
 
+#: src/features/verify-block.ts:180
+msgid "Apply this block with the save flow"
+msgstr "Applica questo blocco con il flusso di salvataggio"
+
 #: src/features/skill-review.ts:285
 msgid "Apply update"
 msgstr "Applica aggiornamento"
@@ -542,7 +548,7 @@ msgstr "archiviato"
 msgid "Archived"
 msgstr "Archiviato"
 
-#: src/features/intake-drop.ts:773
+#: src/features/intake-drop.ts:774
 msgid "Arrow"
 msgstr "Freccia"
 
@@ -583,7 +589,7 @@ msgstr "Allega entrambi"
 msgid "Attach command output"
 msgstr "Allega output del comando"
 
-#: src/features/intake-drop.ts:778
+#: src/features/intake-drop.ts:779
 msgid "Attach crop"
 msgstr "Allega ritaglio"
 
@@ -765,11 +771,11 @@ msgstr "Batch fallito a {0} — ripristinate {1} file"
 msgid "Batch undone"
 msgstr "Batch annullato"
 
-#: src/features/intake-drop.ts:775
+#: src/features/intake-drop.ts:776
 msgid "Blur"
 msgstr "Sfocatura"
 
-#: src/features/intake-drop.ts:774
+#: src/features/intake-drop.ts:775
 msgid "Box"
 msgstr "Riquadro"
 
@@ -904,6 +910,11 @@ msgstr "elettori integrati (nessuna patch applicata)"
 msgid "Cache answers on this device"
 msgstr "Metti in cache le risposte su questo dispositivo"
 
+#: src/features/verify-block.ts:150
+#: src/features/verify-block.ts:152
+msgid "cached"
+msgstr "in cache"
+
 #: src/options.ts:103
 msgid "Cached answers expire after (days)"
 msgstr "Le risposte in cache scadono dopo (giorni)"
@@ -921,7 +932,7 @@ msgstr "Ultimo scambio in cache ({0} turni) • Lettura"
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:781
+#: src/features/intake-drop.ts:782
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -930,6 +941,10 @@ msgstr "Ultimo scambio in cache ({0} turni) • Lettura"
 #: src/options.ts:833
 msgid "Cancel"
 msgstr "Annulla"
+
+#: src/features/verify-block.ts:107
+msgid "Cancelled"
+msgstr "Annullato"
 
 #: src/policy/policy-surface.ts:117
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
@@ -955,7 +970,7 @@ msgstr "Acquisizione fallita"
 msgid "Capture this thread"
 msgstr "Acquisisci questa discussione"
 
-#: src/features/intake-drop.ts:740
+#: src/features/intake-drop.ts:741
 msgid "Captured screenshot"
 msgstr "Screenshot acquisito"
 
@@ -1144,7 +1159,7 @@ msgstr "Anteprima clip — modifica prima di allegare"
 msgid "Clip refused — no user gesture."
 msgstr "Clip rifiutato — nessun gesto dell'utente."
 
-#: src/features/intake-drop.ts:691
+#: src/features/intake-drop.ts:692
 msgid "Clipboard image could not be normalized"
 msgstr "Immagine degli appunti non normalizzabile"
 
@@ -1714,6 +1729,10 @@ msgstr "Eliminato dalla cronologia."
 msgid "Denied"
 msgstr "Negato"
 
+#: src/features/package-sanity.ts:52
+msgid "Deprecated"
+msgstr "Deprecato"
+
 #: src/features/structured-panel.ts:444
 msgid "Descending"
 msgstr "Decrescente"
@@ -1739,6 +1758,7 @@ msgstr "Report DevTools allegato al compositore."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "Report DevTools copiato — nessun compositore trovato su questa scheda."
 
+#: src/features/verify-block.ts:160
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "Diagnostica"
@@ -1790,7 +1810,9 @@ msgid "Dictation transcript"
 msgstr "Trascrizione dettatura"
 
 #. placeholder {0}: annotation.suggestion
-#: src/features/answer-grounding.ts:147
+#. placeholder {0}: finding.alternatives[0] ?? ''
+#: src/features/answer-grounding.ts:149
+#: src/features/package-sanity.ts:116
 msgid "did you mean {0}?"
 msgstr "intendevi {0}?"
 
@@ -1829,6 +1851,10 @@ msgstr "Ignora il suggerimento"
 #: src/options.ts:856
 msgid "Doctor"
 msgstr "Doctor"
+
+#: src/features/package-sanity.ts:44
+msgid "Does not exist"
+msgstr "Non esiste"
 
 #: src/features/command-run-surface.ts:122
 msgid "Done"
@@ -1870,15 +1896,15 @@ msgstr "Scaricato e gestito dal tuo browser — dimensione segnalata al momento 
 msgid "downloading"
 msgstr "scaricamento"
 
-#: src/features/intake-drop.ts:872
+#: src/features/intake-drop.ts:873
 msgid "Drag a selection on the screenshot first"
 msgstr "Trascina prima una selezione sullo screenshot"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:749
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Trascina per selezionare una regione, annota, poi allega"
 
-#: src/features/intake-drop.ts:645
+#: src/features/intake-drop.ts:646
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Impossibile allegare il trascinamento — prova la graffetta"
 
@@ -2112,6 +2138,7 @@ msgstr "fallito"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
+#: src/features/verify-block.ts:103
 msgid "Failed"
 msgstr "Failed"
 
@@ -2284,14 +2311,14 @@ msgstr "Cartella"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:621
+#: src/features/intake-drop.ts:622
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Contesto della cartella da {folderName}: {0} file, {1} saltati · {2} token"
 
 #. placeholder {0}: optimized.beforeTokens
 #. placeholder {1}: optimized.afterTokens
 #. placeholder {2}: optimized.excludedCount
-#: src/features/intake-drop.ts:616
+#: src/features/intake-drop.ts:617
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Contesto cartella ottimizzato: {0} → {1} token, {2} esclusi — ogni modifica è elencata nell'allegato"
 
@@ -2394,7 +2421,7 @@ msgstr "Nascondi diff"
 msgid "Hide source"
 msgstr "Nascondi sorgente"
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "high confidence"
 msgstr "affidabilità alta"
 
@@ -2428,7 +2455,7 @@ msgid "identical"
 msgstr "identico"
 
 #: src/features/intake-drop.ts:453
-#: src/features/intake-drop.ts:925
+#: src/features/intake-drop.ts:926
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Allegato immagine fallito — il compositore ha rifiutato il file"
@@ -2437,7 +2464,7 @@ msgstr "Allegato immagine fallito — il compositore ha rifiutato il file"
 msgid "Image attach failed — the composer refused the files"
 msgstr "Allegato immagine fallito — il compositore ha rifiutato i file"
 
-#: src/features/intake-drop.ts:703
+#: src/features/intake-drop.ts:704
 msgid "Image attached from clipboard"
 msgstr "Immagine allegata dagli appunti"
 
@@ -2446,7 +2473,7 @@ msgstr "Immagine allegata dagli appunti"
 msgid "Image attached: {0}"
 msgstr "Immagine allegata: {0}"
 
-#: src/features/answer-grounding.ts:130
+#: src/features/answer-grounding.ts:131
 msgid "import"
 msgstr "import"
 
@@ -2725,6 +2752,10 @@ msgstr "Vettori thread libreria"
 msgid "License"
 msgstr "Licenza"
 
+#: src/features/package-sanity.ts:54
+msgid "License blocked"
+msgstr "Licenza bloccata"
+
 #. placeholder {0}: String(diagram.labels.length)
 #: src/features/ocr-preview-card.ts:319
 msgid "Likely a diagram — labels recognized: {0}"
@@ -2821,6 +2852,10 @@ msgstr "Task lunghi"
 msgid "Long thread — the model may drop earlier details"
 msgstr "Thread lungo — il modello potrebbe tralasciare dettagli precedenti"
 
+#: src/features/package-sanity.ts:50
+msgid "Low usage"
+msgstr "Utilizzo basso"
+
 #: src/options.ts:878
 msgid "Manage AI models"
 msgstr "Gestisci modelli AI"
@@ -2867,7 +2902,7 @@ msgstr "Strumenti MCP (invocati dall’utente)"
 msgid "MCP tools need the companion native host ("
 msgstr "Gli strumenti MCP richiedono l’host nativo del companion ("
 
-#: src/features/answer-grounding.ts:137
+#: src/features/answer-grounding.ts:138
 msgid "medium confidence"
 msgstr "affidabilità media"
 
@@ -3345,9 +3380,17 @@ msgstr "disattivate"
 msgid "Off"
 msgstr "Disattivato"
 
+#: src/features/package-sanity.ts:107
+msgid "offline"
+msgstr "offline"
+
 #: src/audit/audit-surface.ts:107
 msgid "Ok"
 msgstr "Ok"
+
+#: src/features/package-sanity.ts:58
+msgid "OK"
+msgstr "OK"
 
 #: src/features/log-tail-surface.ts:190
 msgid "older lines behind the window cap"
@@ -3505,6 +3548,15 @@ msgstr "Comprimi"
 msgid "Pack"
 msgstr "Compresso"
 
+#: src/features/package-sanity.ts:104
+msgid "Package checks"
+msgstr "Controlli dei pacchetti"
+
+#. placeholder {0}: String(flagged.length)
+#: src/features/package-sanity.ts:107
+msgid "Package checks: {0}"
+msgstr "Controlli dei pacchetti: {0}"
+
 #: src/features/palette/effects.ts:287
 msgid "Packed"
 msgstr "Diff Git compresso (~"
@@ -3617,7 +3669,7 @@ msgstr "Testo della patch"
 msgid "Patched {0}"
 msgstr "Patchato {0}"
 
-#: src/features/answer-grounding.ts:131
+#: src/features/answer-grounding.ts:132
 msgid "path"
 msgstr "percorso"
 
@@ -3745,6 +3797,10 @@ msgstr "Segreti possibili rilevati: {0}"
 #: src/features/paste-chip.ts:222
 msgid "Possible secrets: {0}"
 msgstr "Segreti possibili: {0}"
+
+#: src/features/package-sanity.ts:46
+msgid "Possible typosquat"
+msgstr "Possibile typosquat"
 
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
@@ -4533,6 +4589,10 @@ msgstr "Salva codice in file"
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Salvo negato dalla policy della workspace: {0}"
 
+#: src/features/verify-block.ts:189
+msgid "Save flow unavailable — enable code save to apply this block."
+msgstr "Flusso di salvataggio non disponibile — abilita il salvataggio del codice per applicare questo blocco."
+
 #: src/features/skill-editor.ts:252
 #: src/features/skill-editor.ts:253
 msgid "Save skill"
@@ -4591,20 +4651,20 @@ msgid "Screenshot"
 msgstr "Screenshot"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:940
+#: src/features/intake-drop.ts:941
 msgid "Screenshot attached ({0} ms)"
 msgstr "Screenshot allegato ({0} ms)"
 
-#: src/features/intake-drop.ts:972
+#: src/features/intake-drop.ts:973
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "Acquisizione screenshot negata — riprova dopo aver interagito con la pagina"
 
-#: src/features/intake-drop.ts:732
+#: src/features/intake-drop.ts:733
 msgid "Screenshot crop"
 msgstr "Ritaglia screenshot"
 
-#: src/features/intake-drop.ts:881
-#: src/features/intake-drop.ts:946
+#: src/features/intake-drop.ts:882
+#: src/features/intake-drop.ts:947
 msgid "Screenshot crop failed on this device"
 msgstr "Ritaglio screenshot fallito su questo dispositivo"
 
@@ -5198,7 +5258,7 @@ msgstr "Percorso sospetto"
 msgid "Switch folder"
 msgstr "Cambia cartella"
 
-#: src/features/answer-grounding.ts:132
+#: src/features/answer-grounding.ts:133
 msgid "symbol"
 msgstr "simbolo"
 
@@ -5510,6 +5570,10 @@ msgstr "Thread: allegato"
 msgid "Thread: paused"
 msgstr "Thread: in pausa"
 
+#: src/features/verify-block.ts:105
+msgid "Timed out"
+msgstr "Tempo scaduto"
+
 #: src/features/onboarding.ts:98
 msgid "Tip: export the whole thread as Markdown from the thread toolbar"
 msgstr "Consiglio: esporta l'intero thread come Markdown dalla toolbar del thread"
@@ -5563,6 +5627,10 @@ msgstr "Troppi tentativi — genera un nuovo codice sul bridge"
 #: src/features/mcp-run-surface.ts:405
 msgid "tool error · "
 msgstr "errore strumento · "
+
+#: src/features/verify-block.ts:109
+msgid "Toolchain unavailable"
+msgstr "Toolchain non disponibile"
 
 #: src/features/mcp-run-surface.ts:834
 msgid "Tools"
@@ -5716,6 +5784,10 @@ msgstr "Disinstalla skill"
 msgid "unique: {0} in A, {1} in B"
 msgstr "univoco: {0} in A, {1} in B"
 
+#: src/features/package-sanity.ts:56
+msgid "Unknown"
+msgstr "Sconosciuto"
+
 #: src/features/thread-library-panel.ts:646
 #: src/features/thread-library-panel.ts:779
 msgid "Unpin"
@@ -5797,17 +5869,31 @@ msgstr "Vettori aggiornati"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vettori aggiornati ({0} thread)."
 
+#: src/features/verify-block.ts:144
+msgid "Verification"
+msgstr "Verifica"
+
+#: src/features/verify-block.ts:101
+msgid "Verified"
+msgstr "Verificato"
+
 #: src/features/palette/view-rows.ts:60
 msgid "Verified publisher"
 msgstr "Editore verificato"
 
 #: src/features/ai-manager-panel.ts:316
+#: src/features/verify-block.ts:231
+#: src/features/verify-block.ts:252
 msgid "Verify"
 msgstr "Verifica"
 
 #: src/audit/audit-surface.ts:122
 msgid "Verify chain"
 msgstr "Verifica catena"
+
+#: src/features/verify-block.ts:229
+msgid "Verify code block in a sandbox"
+msgstr "Verifica il blocco di codice in una sandbox"
 
 #: src/features/patch-pipeline-surface.ts:136
 msgid "verify command names, comma separated"
@@ -5816,6 +5902,14 @@ msgstr "nomi dei comandi di verifica, separati da virgole"
 #: src/features/patch-pipeline-surface.ts:135
 msgid "Verify commands"
 msgstr "Comandi di verifica"
+
+#: src/features/verify-block.ts:239
+msgid "Verifying…"
+msgstr "Verifica in corso…"
+
+#: src/features/package-sanity.ts:48
+msgid "Very new"
+msgstr "Molto nuovo"
 
 #: src/fs-host/main.ts:259
 msgid "Vexel — Connect a folder"
