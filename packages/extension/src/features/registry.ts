@@ -601,4 +601,17 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     killSwitchPath: 'features.usageInsights',
     init: (ctx) => lazyChunk(ctx, import('./usage-insights.ts'), (m) => m.initUsageInsights(ctx)),
   },
+  {
+    // M133: notebook mode — the code toolbar's Run affordance dispatches
+    // `vexel-notebook-run` and this feature listens: the panel opens the
+    // cell card, plans every run through the core gate (grants, the M77
+    // no-network profile, dependency allowlists, caps), executes JS cells
+    // on a dedicated Worker and renders capped, sanitized outputs. The M6
+    // kill switch is `features.notebook`, default OFF — running code is
+    // the command-runner risk class (M76's opt-in precedent): nothing
+    // executes and no card opens while disabled.
+    id: 'notebook',
+    killSwitchPath: 'features.notebook',
+    init: (ctx) => lazyChunk(ctx, import('./notebook-panel.ts'), (m) => m.initNotebook(ctx)),
+  },
 ]
