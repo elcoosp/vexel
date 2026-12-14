@@ -18,6 +18,7 @@ import {
 } from '@vexel/core'
 import { browseLocalFs, writeLocalFsFile } from './local-fs'
 import { looksLikePatch } from '@vexel/core'
+import { securityLintBlockKey } from '@vexel/core'
 import { mountPatchApply } from './apply-patch'
 import { mountCommandRunner } from './command-run-surface'
 import { mountMcpDrawerButton } from './mcp-run-surface'
@@ -29,6 +30,8 @@ import { animate } from './waapi'
 import { createLucideIcon, createFileOrFolderIcon } from './icons'
 import { loadRecentFiles, initRecentFilesCache } from './palette-files'
 import type { BrowseEntry } from './palette-ui'
+import { applyGateWarning, settingsBackedSuppressionStore } from './security-lint'
+import { getSettingsSnapshot } from '../settings/store.ts'
 
 function getRecentFolderPaths(): string[] {
   // PRIV-02 (M0.2): hydrate the chrome.storage-backed recents cache before
@@ -474,6 +477,42 @@ export function initCodeSave(notify: NotifyFn): () => void {
         }, 90)
       }
       drawer.appendChild(acList)
+      // M120 (milestones/M120.md): "Hook into Apply gate (warn)." The
+      // block's bytes ride the same local lint the card footer uses —
+      // unsuppressed findings render ONE warning line in the drawer with
+      // the count and the top rule. Warn, never block: the write stays
+      // the user's explicit decision, and a suppressed (or clean) block
+      // keeps the drawer silent.
+      if (getSettingsSnapshot().features.securityLint) {
+        const secLintStore = settingsBackedSuppressionStore()
+        void secLintStore
+          .load()
+          .then((suppressions) => {
+            const blockKey = securityLintBlockKey({
+              language: lang ?? null,
+              code: currentCode,
+            })
+            const suppressed = suppressions[blockKey]?.rules ?? []
+            const warn = applyGateWarning({ lang: lang ?? null, code: currentCode }, suppressed)
+            if (warn === null) return
+            const secWarn = document.createElement('div')
+            secWarn.className = 'vexel-security-gate'
+            secWarn.setAttribute('data-vexel-ui', 'true')
+            secWarn.setAttribute('role', 'alert')
+            secWarn.textContent = t`Security lint: ${String(warn.count)} finding(s) in this block — review before applying (see the footer for the fix hints).`
+            Object.assign(secWarn.style, {
+              fontSize: '11px',
+              fontWeight: '600',
+              color: '#b3261e',
+              marginTop: '8px',
+            })
+            drawer.insertBefore(secWarn, drawer.firstChild)
+          })
+          .catch(() => {
+            // A failed suppression load must never block the save path —
+            // the gate degrades to the card footer only.
+          })
+      }
       // M55 (milestones/M55.md): a block that IS a patch gets the hunk
       // review flow — per-hunk accept/reject and a policy-checked apply
       // through the M17 pipeline, right in the same drawer.
