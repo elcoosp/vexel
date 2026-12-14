@@ -421,6 +421,26 @@ export interface VexelSettings {
      * the companion contacts the registries with caching.
      */
     packageSanityNetwork: boolean
+    /**
+     * M120: the security lint over code answers (bundled lightweight
+     * rules for common CWE classes). Default on — the scan is pure
+     * pattern matching that runs locally in the page (no cloud, no
+     * spawn, comfortably under the plan's 300 ms-per-block budget);
+     * findings carry severity, an explanation and a fix hint; the user
+     * can suppress per block (persisted) and the Apply gate warns
+     * (never blocks) on unsuppressed findings.
+     */
+    securityLint: boolean
+    /**
+     * M125: the thread carry-over surface (the compact, editable state
+     * summary — goals, decisions, open questions, key code — handed to a
+     * fresh thread). Default on — the summary is generated on device
+     * (heuristic extraction; the AI tier lands in the same editable
+     * fields), the user reviews and edits it BEFORE it moves, the budget
+     * gate refuses an over-window hand-off explicitly, and the fresh
+     * thread is linked back to the old one in the library.
+     */
+    threadCarryover: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -683,6 +703,8 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     verifyBlock: true,
     packageSanity: true,
     packageSanityNetwork: false,
+    securityLint: true,
+    threadCarryover: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1783,7 +1805,27 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     kind: 'boolean',
     default: false,
     description:
-      'Opt-in (default OFF): network registry lookups for package sanity (M119). While off, the checks answer in offline mode — lockfiles and heuristics only, zero registry calls. Turning it on lets the companion contact the package registries for age, downloads, maintainers, deprecation and license data, cached per package with a TTL; the wire response names the mode it answered in.',
+      'Optin (default OFF): network registry lookups for package sanity (M119). While off, the checks answer in offline mode — lockfiles and heuristics only, zero registry calls. Turning it on lets the companion contact the package registries for age, downloads, maintainers, deprecation and license data, cached per package with a TTL; the wire response names the mode it answered in.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.securityLint',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the security lint of AI code (M120) — code answers are scanned locally (pure pattern rules for common CWE classes: injection, weak crypto, unsafe deserialization, hardcoded secrets, disabled TLS) and flagged findings carry a severity, an explanation and a fix hint. The scan runs in the page with no cloud and no spawn, well under 300 ms per block; suppressions are per block (keyed by the block content hash) and persisted; the save/apply drawer warns on unsuppressed findings and never blocks.',
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.threadCarryover',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      "Kill switch: the thread carry-over (M125) — the budget panel's carry-over action opens a panel that derives a compact, editable state summary (goals, decisions, open questions, key code) from the current thread on device, costs it against your assumed context window, and hands it to a fresh thread: the summary lands in the composer once the new page is ready, the manual copy stays as the fallback, and the fresh thread links back to the old one in the thread library.",
     since: '0.4.0',
     stability: 'experimental',
   },
