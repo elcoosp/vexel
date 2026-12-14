@@ -31,7 +31,9 @@ export type PaletteSearchResult = CatalogData<'search.code'>
 
 export type SearchQueryParse =
   | { kind: 'browse' }
-  | { kind: 'search'; mode: 'text' | 'symbol'; term: string }
+  // M107: the third provider prefix (`semantic:`) rides the same parse —
+  // the machine and the epoch-tagged source treat it like the other two.
+  | { kind: 'search'; mode: 'text' | 'symbol' | 'semantic'; term: string }
 
 export interface RecentEntry extends RecentFileEntry {}
 
@@ -139,7 +141,7 @@ export type PaletteEffect =
   | { kind: 'requestBridgePairing' }
   | { kind: 'previewFile'; relPath: string }
   | { kind: 'attachFiles'; entries: BrowseEntry[]; pack: boolean; charsToStrip: number }
-  | { kind: 'searchCode'; mode: 'text' | 'symbol'; term: string; dir: string }
+  | { kind: 'searchCode'; mode: 'text' | 'symbol' | 'semantic'; term: string; dir: string }
   | {
       kind: 'attachMatches'
       matches: PaletteSearchResult['matches']
