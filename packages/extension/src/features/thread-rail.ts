@@ -341,6 +341,16 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
   readingBtn.addEventListener('click', () => {
     document.dispatchEvent(new CustomEvent('vexel-reading-open'))
   })
+  const insightsBtn = document.createElement('button')
+  insightsBtn.type = 'button'
+  insightsBtn.className = 'rail-btn'
+  // M126: the local usage insights dashboard (the registered feature
+  // listens; a disabled feature — the default, opt-in — makes this an
+  // honest no-op).
+  insightsBtn.textContent = t`Insights`
+  insightsBtn.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('vexel-usage-insights-open'))
+  })
   const collapseBtn = document.createElement('button')
   collapseBtn.type = 'button'
   collapseBtn.className = 'rail-btn'
@@ -353,6 +363,7 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
     budgetBtn,
     snippetsBtn,
     readingBtn,
+    insightsBtn,
     exportBtn,
     collapseBtn
   )
