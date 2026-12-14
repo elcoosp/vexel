@@ -21,6 +21,7 @@ import {
   type IntakeRect,
   type IntakeReason,
 } from './intake'
+import { planTabularAttach } from './data-intake.ts'
 import type { OcrPreviewDeps } from './ocr-preview-card'
 import type { FeatureContext } from './host'
 
@@ -424,6 +425,14 @@ export function initIntakeDrop(ctx: FeatureContext, ports?: IntakeDropPorts): ()
         const file = files.find((f) => f.name === decision.name)
         if (!file) continue
         const text = await file.text()
+        // M134: the tabular summarize transform (see the single-file path).
+        const tabular = await planTabularAttach({ name: decision.name, text, tokenBudget })
+        if (tabular.mode === 'summary') {
+          await uploadAsTextFile(tabular.payload, composerEl, ctx.ui.notify, decision.name, {
+            adapter,
+          })
+          continue
+        }
         await uploadAsTextFile(text, composerEl, ctx.ui.notify, decision.name, { adapter })
       }
       if (attachedImages.length > 0) {
@@ -457,6 +466,23 @@ export function initIntakeDrop(ctx: FeatureContext, ports?: IntakeDropPorts): ()
       return
     }
     const text = await file.text()
+    // M134: "Attach tabular data as schema + sample + statistics instead
+    // of raw dumps" — a tabular file summarizes (flagged columns ride the
+    // redaction plan) whenever the raw dump would dominate the budget; a
+    // failed summary degrades to the raw attach verbatim.
+    const tabular = await planTabularAttach({ name: file.name, text, tokenBudget })
+    if (tabular.mode === 'summary') {
+      await uploadAsTextFile(tabular.payload, composerEl, ctx.ui.notify, file.name, { adapter })
+      void ctx.ui.notify({
+        title:
+          t`Data summarized: ${String(tabular.summary.rowCount)} rows, ${String(tabular.summaryTokens)} tokens instead of ${String(tabular.rawTokens)}` +
+          (tabular.redactedColumns.length > 0
+            ? ' · ' + String(tabular.redactedColumns.length) + ' redacted'
+            : ''),
+        kind: 'success',
+      })
+      return
+    }
     await uploadAsTextFile(text, composerEl, ctx.ui.notify, file.name, { adapter })
   }
 
