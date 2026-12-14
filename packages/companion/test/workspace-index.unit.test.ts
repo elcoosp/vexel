@@ -469,3 +469,72 @@ describe('M71 wire methods — index.{files,symbols,text,health,rebuild}', () =>
     ).rejects.toMatchObject({ code: 'E_INVALID' })
   })
 })
+
+describe('M117 exact lookups — hasPath / hasSymbol (the answer-grounding port)', () => {
+  it('answers definitive existence for indexed and absent paths and symbols', () => {
+    const { idx } = openIndex()
+    idx.updateFile('src/index.ts', SAMPLE)
+    expect(idx.hasPath('src/index.ts')).toBe(true)
+    expect(idx.hasPath('src/ghost.ts')).toBe(false)
+    expect(idx.hasPath('')).toBe(false)
+    expect(idx.hasSymbol('buildWorkspaceIndex')).toBe(true)
+    expect(idx.hasSymbol('buildWorkspaceIndez')).toBe(false)
+    expect(idx.hasSymbol('')).toBe(false)
+    idx.close()
+  })
+
+  it('the grounding.check route resolves over the index and the root manifests', async () => {
+    const { createServiceHost } = await import('../src/services/index.ts')
+    const { makeSkillsDir, tempDir: helperTempDir } = await import('./helpers.ts')
+    const wsRoot = helperTempDir('vexel-grounding-ws-')
+    const skillsDir = makeSkillsDir()
+    cleanups.push(() => {
+      fs.rmSync(wsRoot, { recursive: true, force: true })
+      fs.rmSync(skillsDir, { recursive: true, force: true })
+    })
+    fs.mkdirSync(path.join(wsRoot, 'src'), { recursive: true })
+    fs.writeFileSync(
+      path.join(wsRoot, 'package.json'),
+      JSON.stringify({ name: 'ws-fixture', dependencies: { leftpad: '^1.0.0' } })
+    )
+    fs.writeFileSync(path.join(wsRoot, 'src', 'index.ts'), SAMPLE)
+    const dbPath = path.join(wsRoot, '.vexel', 'index.sqlite3')
+    fs.mkdirSync(path.dirname(dbPath), { recursive: true })
+    const realIndex = WorkspaceIndex.open({ dbPath })
+    realIndex.updateFile('src/index.ts', SAMPLE)
+    cleanups.push(() => realIndex.close())
+    const host = createServiceHost({
+      workspaces: [{ id: 'ws-grounding', name: 'grounding', path: wsRoot }],
+      skillsDir,
+      indexes: {
+        open: async () => realIndex,
+        applyChange: async () => {},
+      },
+    })
+    const dispatch = (
+      code: string
+    ): Promise<{ skipped: boolean; annotations: Array<{ kind: string; text: string }> }> =>
+      host.dispatch({
+        method: 'grounding.check',
+        params: { ws: 'ws-grounding', path: 'src/index.ts', code },
+        caps: ['index'],
+        signal: new AbortController().signal,
+      }) as Promise<{ skipped: boolean; annotations: Array<{ kind: string; text: string }> }>
+    // The unknown relative import resolves against the block path and misses.
+    const missing = await dispatch("import { ghost } from './ghost-util.ts'")
+    expect(missing.skipped).toBe(false)
+    expect(
+      missing.annotations.some(
+        (a) => a.kind === 'unknown-import' && a.text.includes('ghost-util.ts')
+      )
+    ).toBe(true)
+    // The declared package import is honored through the parsed manifest.
+    const declared = await dispatch("import { thing } from 'leftpad'")
+    expect(declared.annotations).toEqual([])
+    // An undeclared package import flags against the parsed manifest.
+    const undeclared = await dispatch("import { thing } from 'not-a-dep'")
+    expect(
+      undeclared.annotations.some((a) => a.kind === 'unknown-import' && a.text === 'not-a-dep')
+    ).toBe(true)
+  })
+})
