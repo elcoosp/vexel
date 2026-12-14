@@ -81,6 +81,8 @@
 | [0093](0093-answer-grounding.md) | M117 answer grounding: flag only on definitive misses, resolve through the M71 index and root manifests, annotate non-blocking | Accepted |
 | [0094](0094-verify-block.md) | M118 verify action: plan in the core, spawn in the temp root, the workspace stays the spawn's blind spot | Accepted |
 | [0095](0095-package-sanity.md) | M119 package sanity: the engine never fetches, offline is the default posture, the opt-in buys registry facts | Accepted |
+| [0100](0100-notebook-mode.md) | Notebook mode: worker isolation first, honest runtime seams, in-memory sessions (M133) | Accepted |
+| [0101](0101-data-intake.md) | Data intake: text readers in-repo, Parquet behind a seam, safe-by-default summaries (M134) | Accepted |
 
 
 ## How to add an ADR
