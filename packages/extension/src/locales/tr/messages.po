@@ -263,19 +263,19 @@ msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ satırlar · n/p değişiklikler · c kod farkları · e kopyala · Esc kapatır"
 
 #. placeholder {0}: String(pending)
-#: src/features/budget-panel.ts:327
+#: src/features/budget-panel.ts:323
 msgid "+{0} pending attachments"
 msgstr "+{0} bekleyen ekler"
 
 #. placeholder {0}: String(warning.tokens)
-#: src/features/budget-panel.ts:367
+#: src/features/budget-panel.ts:363
 msgid "~ {0} tokens"
 msgstr "~ {0} belirteç"
 
 #. placeholder {0}: String(model.totalTokens)
 #. placeholder {1}: String(model.assumedContextTokens)
 #. placeholder {2}: String(pct)
-#: src/features/budget-panel.ts:326
+#: src/features/budget-panel.ts:322
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} belirteç / {1} ({2}%)"
 
@@ -344,7 +344,7 @@ msgstr "Etkinlik günlüğü"
 msgid "Add"
 msgstr "Ekle"
 
-#: src/features/code-save.ts:816
+#: src/features/code-save.ts:855
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Önce bir dosya uzantısı ekleyin (örn. .{suggestedExt})"
 
@@ -465,8 +465,8 @@ msgstr "{0} dosya uygulandı"
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
 #: src/features/session-modes-bar.ts:219
-#: src/features/verify-block.ts:181
-#: src/features/verify-block.ts:190
+#: src/features/verify-block.ts:187
+#: src/features/verify-block.ts:196
 msgid "Apply"
 msgstr "Uygula"
 
@@ -491,9 +491,9 @@ msgstr "Bu cevabın tüm dosyalarını tek atomik toplu olarak uygula"
 msgid "Apply import"
 msgstr "İçe aktarmayı uygula"
 
-#: src/features/code-save.ts:732
-#: src/features/code-save.ts:788
-#: src/features/code-save.ts:798
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:827
+#: src/features/code-save.ts:837
 msgid "Apply merged"
 msgstr "Birleştirilmişi uygula"
 
@@ -505,11 +505,11 @@ msgstr "Mod metnini uygula"
 msgid "Apply only"
 msgstr "Yalnızca uygula"
 
-#: src/features/code-save.ts:484
+#: src/features/code-save.ts:523
 msgid "Apply patch"
 msgstr "Yamayı uygula"
 
-#: src/features/verify-block.ts:180
+#: src/features/verify-block.ts:186
 msgid "Apply this block with the save flow"
 msgstr "Bu bloğu kaydetme akışıyla uygula"
 
@@ -698,6 +698,10 @@ msgstr "Ekli dosya {next} olarak yeniden adlandırıldı"
 #: src/features/export-dialog.ts:264
 msgid "Attachments"
 msgstr "Ekler"
+
+#: src/features/carryover-panel.ts:264
+msgid "Attachments to re-attach in the new thread (names only)"
+msgstr "Yeni sohbette yeniden eklenecek ekler (yalnızca adlar)"
 
 #: src/features/mcp-run-surface.ts:497
 msgid "Attempt"
@@ -910,8 +914,8 @@ msgstr "aketlenmiş seçiciler (uygulanmış yama yok)"
 msgid "Cache answers on this device"
 msgstr "Cevapları bu cihazda önbelleğe al"
 
-#: src/features/verify-block.ts:150
-#: src/features/verify-block.ts:152
+#: src/features/verify-block.ts:155
+#: src/features/verify-block.ts:158
 msgid "cached"
 msgstr "önbellekten"
 
@@ -929,7 +933,8 @@ msgstr "Son değişiklik önbelleğe alındı ({0} tur)"
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Son değişiklik önbelleğe alındı ({0} tur) • Okunuyor"
 
-#: src/features/code-save.ts:292
+#: src/features/carryover-panel.ts:383
+#: src/features/code-save.ts:295
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
 #: src/features/intake-drop.ts:782
@@ -942,7 +947,7 @@ msgstr "Son değişiklik önbelleğe alındı ({0} tur) • Okunuyor"
 msgid "Cancel"
 msgstr "İptal"
 
-#: src/features/verify-block.ts:107
+#: src/features/verify-block.ts:109
 msgid "Cancelled"
 msgstr "İptal edildi"
 
@@ -974,9 +979,33 @@ msgstr "Bu tartışmayı yakala"
 msgid "Captured screenshot"
 msgstr "Ekran görüntüsü yakalandı"
 
-#: src/features/budget-panel.ts:266
+#. placeholder {0}: String(i + 1)
+#. placeholder {1}: item.language ?? 'plain'
+#: src/features/carryover-panel.ts:248
+msgid "Carry code block {0} ({1})"
+msgstr "{0} kod bloğunu taşı ({1})"
+
+#: src/features/carryover-panel.ts:205
+#: src/features/carryover-panel.ts:207
+msgid "Carry over to a new thread"
+msgstr "Yeni sohbete taşı"
+
+#: src/features/carryover-panel.ts:325
 msgid "Carry-over copied — paste it in the new thread."
 msgstr "Taşınan kopyalandı — yeni tartışmaya yapıştırın."
+
+#. placeholder {0}: pending.carriedFrom.title
+#: src/features/carryover-panel.ts:487
+msgid "Carry-over inserted from {0}"
+msgstr "{0} taşındı ve eklendi"
+
+#: src/features/carryover-panel.ts:357
+msgid "Carry-over over budget — the panel keeps the editable sections; trim and retry."
+msgstr "Taşıma bütçeyi aşıyor — panel düzenlenebilir bölümleri koruyor; kısaltıp yeniden deneyin."
+
+#: src/features/carryover-panel.ts:397
+msgid "Carry-over panel opened"
+msgstr "Taşıma paneli açıldı"
 
 #. placeholder {0}: String(verdict.brokenAt)
 #. placeholder {1}: verdict.reason ?? ''
@@ -1176,7 +1205,7 @@ msgstr "Pano kullanılamaz — editörden kopyala."
 msgid "Clipboard unavailable — copy from the preview."
 msgstr "Pano kullanılamaz — önizlemeden kopyala."
 
-#: src/features/budget-panel.ts:268
+#: src/features/carryover-panel.ts:328
 #: src/features/citations-panel.ts:236
 #: src/features/compare-panel.ts:672
 #: src/features/reading-panel.ts:562
@@ -1219,7 +1248,7 @@ msgstr "Kırpma önizlemesini kapat"
 msgid "Close compare panel"
 msgstr "Karşılaştırma panelini kapat"
 
-#: src/features/budget-panel.ts:167
+#: src/features/budget-panel.ts:166
 msgid "Close context budget panel"
 msgstr "Bağlam bütçesi panelini kapat"
 
@@ -1474,12 +1503,12 @@ msgstr "Konsol"
 msgid "Context"
 msgstr "Bağlam"
 
-#: src/features/budget-panel.ts:158
-#: src/features/budget-panel.ts:163
+#: src/features/budget-panel.ts:157
+#: src/features/budget-panel.ts:162
 msgid "Context budget"
 msgstr "Bağlam bütçesi"
 
-#: src/features/budget-panel.ts:199
+#: src/features/budget-panel.ts:198
 msgid "Context budget opened"
 msgstr "Bağlam bütçesi açıldı"
 
@@ -1487,7 +1516,7 @@ msgstr "Bağlam bütçesi açıldı"
 msgid "Context token budget"
 msgstr "Bağlam belirteci bütçesi"
 
-#: src/features/budget-panel.ts:360
+#: src/features/budget-panel.ts:356
 msgid "Context window nearly full"
 msgstr "Bağlam penceresi neredeyse dolu"
 
@@ -1636,6 +1665,10 @@ msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "Kopyalama başarısız — komut: {COMPANION_UPDATE_COMMAND}"
 
+#: src/features/carryover-panel.ts:317
+msgid "Copy instead"
+msgstr "Bunun yerine kopyala"
+
 #: src/features/structured-panel.ts:200
 #: src/features/structured-panel.ts:201
 msgid "Copy JSON"
@@ -1663,6 +1696,10 @@ msgstr "İstemeyi kopyala"
 msgid "Copy report"
 msgstr "Raporu kopyala"
 
+#: src/features/carryover-panel.ts:318
+msgid "Copy the summary to the clipboard (manual carry-over)"
+msgstr "Özeti panoya kopyala (elle taşıma)"
+
 #: src/features/copy-actions.ts:217
 msgid "Copy turn"
 msgstr "Dönüşü kopyala"
@@ -1677,6 +1714,10 @@ msgstr "Yol ile kopyala"
 #: src/features/palette/effects.ts:220
 msgid "Could not load skill content"
 msgstr "Beceri içeriği yüklenemedi"
+
+#: src/features/carryover-panel.ts:377
+msgid "Could not persist the hand-off — use Copy instead."
+msgstr "Devir kaydedilemedi — bunun yerine kopyalamayı kullanın."
 
 #: src/options.ts:1039
 msgid "Create from current settings"
@@ -1701,6 +1742,10 @@ msgstr "Özel akış (JSON)"
 #: src/options.ts:115
 msgid "Debug logging"
 msgstr "Hata ayıklama günlüğü"
+
+#: src/features/carryover-panel.ts:225
+msgid "Decisions (one per line)"
+msgstr "Kararlar (satır başına bir)"
 
 #: src/features/read-aloud-panel.ts:481
 msgid "Default voice"
@@ -1758,7 +1803,7 @@ msgstr "DevTools raporu, besteciye eklendi."
 msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools raporu kopyalandı — bu sekmede besteci bulunamadı."
 
-#: src/features/verify-block.ts:160
+#: src/features/verify-block.ts:166
 #: src/options.ts:896
 msgid "Diagnostics"
 msgstr "Tanılama"
@@ -1812,7 +1857,7 @@ msgstr "Dikte metni"
 #. placeholder {0}: annotation.suggestion
 #. placeholder {0}: finding.alternatives[0] ?? ''
 #: src/features/answer-grounding.ts:149
-#: src/features/package-sanity.ts:116
+#: src/features/package-sanity.ts:118
 msgid "did you mean {0}?"
 msgstr "{0} mi demek istediniz?"
 
@@ -1834,7 +1879,7 @@ msgstr "Boyut {0} · hashlenmiş kelime ve karakter özellikleri"
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Devre dışı — güvenilmeyen talimatlar açık etkinleştirme gerektirir."
 
-#: src/features/budget-panel.ts:306
+#: src/features/budget-panel.ts:302
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Dismiss"
@@ -2001,11 +2046,23 @@ msgstr "Bu cihazda yakalanan hatalar — temizlenmiş (yollar silinmiş, içerik
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Bu cihazda yakalanan hatalar, gruplandırılmış ve temizlenmiş. Raporlar yerel olarak oluşturulur ve siz kendiniz gönderirsiniz — hiçbir şey otomatik olarak gönderilmez."
 
-#: src/features/budget-panel.ts:371
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String(plan.budgetTokens)
+#: src/features/carryover-panel.ts:298
+msgid "Estimated cost: {0} of {1} tokens — fits."
+msgstr "Tahmini maliyet: {1} tokenin {0} tanesi — sığıyor."
+
+#. placeholder {0}: String(plan.tokens)
+#. placeholder {1}: String( plan.budgetTokens )
+#: src/features/carryover-panel.ts:302
+msgid "Estimated cost: {0} of {1} tokens — over budget, trim the sections or the key code."
+msgstr "Tahmini maliyet: {1} tokenin {0} tanesi — bütçe aşımı; bölümleri veya anahtar kodu kısaltın."
+
+#: src/features/budget-panel.ts:367
 msgid "estimated, never measured"
 msgstr "tahmini, hiç ölçülmedi"
 
-#: src/features/budget-panel.ts:193
+#: src/features/budget-panel.ts:192
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "Tahminler cihaz üzerindeki M42 token sayaç dayanır (yaklaşık +/-%20 p95 kalibrasyon). Hiçbir şey cihazdan ayrılmaz."
 
@@ -2138,7 +2195,7 @@ msgstr "başarısız"
 
 #: src/features/command-run-surface.ts:115
 #: src/features/command-run-surface.ts:133
-#: src/features/verify-block.ts:103
+#: src/features/verify-block.ts:105
 msgid "Failed"
 msgstr "Failed"
 
@@ -2146,8 +2203,8 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Başarısız istekler"
 
-#: src/features/code-save.ts:669
-#: src/features/code-save.ts:858
+#: src/features/code-save.ts:708
+#: src/features/code-save.ts:897
 msgid "Failed to write file"
 msgstr "Dosyaya yazma başarısız oldu"
 
@@ -2198,7 +2255,7 @@ msgstr "Alınıyor..."
 msgid "file"
 msgstr "dosya"
 
-#: src/features/code-save.ts:604
+#: src/features/code-save.ts:643
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Dosya mevcut — diff'i gözden geçir, ardından üzerine yaz:"
 
@@ -2304,7 +2361,12 @@ msgstr "Düzeltme komutu"
 msgid "Fix undone"
 msgstr "Düzeltme geri alındı"
 
-#: src/features/code-save.ts:373
+#. placeholder {0}: finding.fix
+#: src/features/security-lint.ts:166
+msgid "Fix: {0}"
+msgstr "Düzeltme: {0}"
+
+#: src/features/code-save.ts:376
 msgid "Folder"
 msgstr "Klasör"
 
@@ -2330,7 +2392,7 @@ msgstr "Klasör bağlı değil — açılır menüden veya paletten birini seçi
 msgid "Folder permission lost"
 msgstr "Klasör izni kayboldu"
 
-#: src/features/code-save.ts:278
+#: src/features/code-save.ts:281
 msgid "folder/filename.ext"
 msgstr "klasör/dosyaadı.uzantı"
 
@@ -2368,6 +2430,10 @@ msgstr "Biçimlendir"
 msgid "Frequent:"
 msgstr "Sık kullanılan:"
 
+#: src/features/carryover-panel.ts:210
+msgid "From: {title}"
+msgstr "Kaynak: {title}"
+
 #: src/options.ts:45
 msgid "General"
 msgstr "Genel"
@@ -2387,6 +2453,10 @@ msgstr "global"
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "Üst klasöre git"
+
+#: src/features/carryover-panel.ts:224
+msgid "Goals (one per line)"
+msgstr "Hedefler (satır başına bir)"
 
 #: src/features/mcp-run-surface.ts:617
 msgid "Grant denied — review the capability policy and try again"
@@ -2409,7 +2479,7 @@ msgstr "Temellendirme kontrolleri: {0}"
 msgid "Group by thread"
 msgstr "Konuya göre grupla"
 
-#: src/features/budget-panel.ts:363
+#: src/features/budget-panel.ts:359
 msgid "Half the assumed context window used"
 msgstr "Varsayılan bağlam penceresinin yarısı kullanıldı"
 
@@ -2680,9 +2750,13 @@ msgstr "Tut"
 msgid "Keep changes"
 msgstr "Değişiklikleri koru"
 
-#: src/features/code-save.ts:638
+#: src/features/code-save.ts:677
 msgid "Keep current file"
 msgstr "Mevcut dosyayı tut"
+
+#: src/features/carryover-panel.ts:230
+msgid "Key code (choose what to carry)"
+msgstr "Anahtar kod (taşınacakları seç)"
 
 #: src/features/cheat-sheet.ts:93
 #: src/features/cheat-sheet.ts:95
@@ -2848,7 +2922,7 @@ msgstr "Günlük kuyruğu"
 msgid "Long tasks"
 msgstr "Uzun görevler"
 
-#: src/features/budget-panel.ts:362
+#: src/features/budget-panel.ts:358
 msgid "Long thread — the model may drop earlier details"
 msgstr "Uzun konu — model daha önceki detayları atlayabilir"
 
@@ -2915,23 +2989,23 @@ msgstr "Notlar"
 msgid "Memory notes list"
 msgstr "Not listesi"
 
-#: src/features/code-save.ts:716
+#: src/features/code-save.ts:755
 msgid "Merge"
 msgstr "Birleştir"
 
-#: src/features/code-save.ts:800
+#: src/features/code-save.ts:839
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Birleştirme başarısız — dosya diskte değiştiği için yeniden açın ve inceleyin"
 
-#: src/features/code-save.ts:733
+#: src/features/code-save.ts:772
 msgid "Merge preview ready"
 msgstr "Birleştirme önizlemesi hazır"
 
-#: src/features/code-save.ts:757
+#: src/features/code-save.ts:796
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath} ile birleştirildi ({mergedBytes} B)"
 
-#: src/features/code-save.ts:727
+#: src/features/code-save.ts:766
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Birleştirilmiş sürüm (disk üzerindeki düzenlemeleriniz + bu blok):"
 
@@ -3022,11 +3096,11 @@ msgstr "Bu dosya için asla"
 msgid "New"
 msgstr "Yeni"
 
-#: src/features/code-save.ts:453
+#: src/features/code-save.ts:456
 msgid "new folder"
 msgstr "yeni klasör"
 
-#: src/features/code-save.ts:455
+#: src/features/code-save.ts:458
 msgid "New folder on save"
 msgstr "Kaydetmede yeni klasör"
 
@@ -3039,7 +3113,11 @@ msgstr "Yeni profil adı"
 msgid "New tag for {0}"
 msgstr "{0} için yeni etiket"
 
-#: src/features/budget-panel.ts:304
+#: src/features/carryover-panel.ts:371
+msgid "New thread opening — the summary lands once the composer is ready."
+msgstr "Yeni sohbet açılıyor — özet, düzenleyici hazır olunca yerleşecek."
+
+#: src/features/budget-panel.ts:300
 msgid "New thread with carry-over"
 msgstr "Devam ile yeni konuşma"
 
@@ -3084,11 +3162,15 @@ msgstr "Bu konuşma henüz alıntı içermedi."
 msgid "No clarity issues found — nothing to rewrite."
 msgstr "Netlik sorunu bulunamadı — yeniden yazacak bir şey yok."
 
+#: src/features/carryover-panel.ts:235
+msgid "No code blocks found in this thread."
+msgstr "Bu sohbette kod bloğu yok."
+
 #: src/features/command-run-surface.ts:197
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
-#: src/features/budget-panel.ts:440
+#: src/features/budget-panel.ts:436
 msgid "No composer found — nothing is attached."
 msgstr "Besteci bulunamadı — hiçbir şey eklenmedi."
 
@@ -3113,7 +3195,7 @@ msgstr "Kısıtlama bulunamadı — dil, sürümler veya değişmemesi gerekenle
 msgid "No conversation turns found"
 msgstr "Konuşma dönüşü bulunamadı"
 
-#: src/features/budget-panel.ts:349
+#: src/features/budget-panel.ts:345
 msgid "No conversation turns yet — the meter fills as the thread grows."
 msgstr "Henüz konuşma dönüşü yok — metin konuşma büyüdükçe doluyor."
 
@@ -3358,7 +3440,7 @@ msgstr "Henüz okunacak bir şey yok — cevapları olan bir konuyu açın."
 msgid "Nothing to summarize — this answer has no prose."
 msgstr "Özetlenecek bir şey yok — bu cevabın düz metni yok."
 
-#: src/features/budget-panel.ts:253
+#: src/features/budget-panel.ts:252
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Henüz özetlenecek bir şey yok — konu boş."
 
@@ -3380,7 +3462,7 @@ msgstr "kapalı"
 msgid "Off"
 msgstr "Kapalı"
 
-#: src/features/package-sanity.ts:107
+#: src/features/package-sanity.ts:108
 msgid "offline"
 msgstr "çevrimdışı"
 
@@ -3460,11 +3542,19 @@ msgstr "Google AI Modunu Aç"
 msgid "Open Local Folder"
 msgstr "Yerel Klasörü Aç"
 
+#: src/features/carryover-panel.ts:334
+msgid "Open new thread with this"
+msgstr "Bununla yeni sohbet aç"
+
+#: src/features/carryover-panel.ts:226
+msgid "Open questions (one per line)"
+msgstr "Açık sorular (satır başına bir)"
+
 #: src/features/thread-library-panel.ts:788
 msgid "Open source page"
 msgstr "Kaynak kodu sayfasını aç"
 
-#: src/features/budget-panel.ts:297
+#: src/features/budget-panel.ts:293
 msgid "Open the attachment manager to remove large attachments."
 msgstr "Büyük eklemeleri kaldırmak için ek yöneticisini açın."
 
@@ -3536,10 +3626,10 @@ msgstr "Geçersiz kılma kaydedildi"
 msgid "Oversized"
 msgstr "Boyut aşımlı"
 
-#: src/features/code-save.ts:373
-#: src/features/code-save.ts:633
-#: src/features/code-save.ts:656
-#: src/features/code-save.ts:668
+#: src/features/code-save.ts:376
+#: src/features/code-save.ts:672
+#: src/features/code-save.ts:695
+#: src/features/code-save.ts:707
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Üzerine yaz"
@@ -3652,7 +3742,7 @@ msgstr "ama akışı URL'si"
 msgid "Patch hunks"
 msgstr "Yama parçaları"
 
-#: src/features/code-save.ts:492
+#: src/features/code-save.ts:531
 msgid "Patch hunks ready for review"
 msgstr "Yama parçaları incelenmek üzere hazır"
 
@@ -3696,7 +3786,7 @@ msgstr "duraklatıldı"
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: src/features/budget-panel.ts:190
+#: src/features/budget-panel.ts:189
 msgid "Per-turn cost"
 msgstr "Tur başına maliyet"
 
@@ -3954,13 +4044,13 @@ msgstr "Karantinaya alındı — bu yeteneği inceleyene kadar istemlere enjekte
 
 #. placeholder {0}: String(warning.range.lo)
 #. placeholder {1}: String(warning.range.hi)
-#: src/features/budget-panel.ts:369
+#: src/features/budget-panel.ts:365
 msgid "range {0}–{1}"
 msgstr "aralık {0}–{1}"
 
 #. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
 #. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
-#: src/features/budget-panel.ts:341
+#: src/features/budget-panel.ts:337
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "aralık {0}–{1} belirteci (varsayılan pencere)"
 
@@ -4089,7 +4179,7 @@ msgstr "Bölünmüş bloklardan yeniden birleştirildi (yerel sözdizimi kontrol
 msgid "Recent files cache"
 msgstr "Son dosyalar önbelleği"
 
-#: src/features/code-save.ts:553
+#: src/features/code-save.ts:592
 msgid "Recent:"
 msgstr "Son kullanılan:"
 
@@ -4201,7 +4291,7 @@ msgstr "hatayı kaldır"
 msgid "Remove failed: {errMsg}"
 msgstr "Kaldırma başarısız: {errMsg}"
 
-#: src/features/budget-panel.ts:305
+#: src/features/budget-panel.ts:301
 msgid "Remove large attachments"
 msgstr "Büyük ekleri kaldır"
 
@@ -4365,8 +4455,8 @@ msgstr "Başarısızlıkta geri al"
 msgid "reverted"
 msgstr "geri alındı"
 
-#: src/features/code-save.ts:767
-#: src/features/code-save.ts:888
+#: src/features/code-save.ts:806
+#: src/features/code-save.ts:927
 msgid "Reverted {relPath}"
 msgstr "{relPath} geri alındı"
 
@@ -4378,7 +4468,7 @@ msgstr "İncele"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "/review-pr ile diff inceleyin"
 
-#: src/features/code-save.ts:485
+#: src/features/code-save.ts:524
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Bu yama parçasını parça parça inceleyip uygulayın"
 
@@ -4561,9 +4651,9 @@ msgstr "Örnek: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Kum besteci — burada bir eğik çizgi becerisi deneyin"
 
-#: src/features/code-save.ts:288
-#: src/features/code-save.ts:836
-#: src/features/code-save.ts:853
+#: src/features/code-save.ts:291
+#: src/features/code-save.ts:875
+#: src/features/code-save.ts:892
 msgid "Save"
 msgstr "Kaydet"
 
@@ -4571,7 +4661,7 @@ msgstr "Kaydet"
 msgid "Save anyway (override)"
 msgstr "Yine de kaydet (geçersiz kıl)"
 
-#: src/features/code-save.ts:168
+#: src/features/code-save.ts:171
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Kod bloğunu Vexel Bridge üzerinden yerel dosyaya kaydet"
 
@@ -4583,13 +4673,13 @@ msgstr "Kodu dosyaya kaydet"
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:658
-#: src/features/code-save.ts:791
-#: src/features/code-save.ts:838
+#: src/features/code-save.ts:697
+#: src/features/code-save.ts:830
+#: src/features/code-save.ts:877
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Kaydetme, çalışma alanı ilkesi tarafından engellendi: {0}"
 
-#: src/features/verify-block.ts:189
+#: src/features/verify-block.ts:195
 msgid "Save flow unavailable — enable code save to apply this block."
 msgstr "Kaydetme akışı kullanılamıyor — bu bloğu uygulamak için kod kaydetmeyi etkinleştir."
 
@@ -4611,7 +4701,7 @@ msgstr "Mevcut ayarları adlandırılmış bir profil olarak kaydedin, profiller
 msgid "Save this thread's code blocks"
 msgstr "Bu konuşmanın kod bloklarını kaydet"
 
-#: src/features/code-save.ts:174
+#: src/features/code-save.ts:177
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Dosyaya kaydet"
@@ -4620,24 +4710,24 @@ msgstr "Dosyaya kaydet"
 msgid "Saved"
 msgstr "Kaydedildi"
 
-#: src/features/code-save.ts:650
-#: src/features/code-save.ts:879
+#: src/features/code-save.ts:689
+#: src/features/code-save.ts:918
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} kaydedildi ({remoteBytes} B)"
 
-#: src/features/code-save.ts:589
+#: src/features/code-save.ts:628
 msgid "Saved ✓"
 msgstr "Kaydedildi ✓"
 
-#: src/features/code-save.ts:677
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:716
+#: src/features/code-save.ts:906
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Yerel olarak kaydedildi: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:643
-#: src/features/code-save.ts:737
-#: src/features/code-save.ts:822
-#: src/features/code-save.ts:824
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:776
+#: src/features/code-save.ts:861
+#: src/features/code-save.ts:863
 msgid "Saving..."
 msgstr "Kaydediliyor..."
 
@@ -4762,6 +4852,25 @@ msgstr "gizlilik: yok"
 #: src/features/attachment-panel.ts:325
 msgid "secrets: unknown"
 msgstr "gizlilik: bilinmiyor"
+
+#: src/features/security-lint.ts:135
+msgid "Security findings suppressed for this block."
+msgstr "Bu blok için güvenlik bulguları gizlendi."
+
+#: src/features/security-lint.ts:134
+#: src/features/security-lint.ts:142
+msgid "Security lint"
+msgstr "Güvenlik taraması"
+
+#. placeholder {0}: String(report.findings.length)
+#: src/features/security-lint.ts:145
+msgid "Security lint: {0} finding(s)"
+msgstr "Güvenlik taraması: {0} bulgu"
+
+#. placeholder {0}: String(warn.count)
+#: src/features/code-save.ts:502
+msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
+msgstr "Güvenlik taraması: bu blokta {0} bulgu — uygulamadan önce gözden geçirin (düzeltme ipuçları altbilgide)."
 
 #: src/features/branch-panel.ts:388
 msgid "Select a branch leaf to annotate first."
@@ -5131,6 +5240,10 @@ msgstr "Hazırlama başarısız"
 msgid "Star on GitHub"
 msgstr "GitHub'da yıldızla"
 
+#: src/features/carryover-panel.ts:335
+msgid "Start a new thread with the carry-over summary inserted"
+msgstr "Özet eklenmiş yeni sohbet başlat"
+
 #: src/features/workflow-runner-panel.ts:219
 msgid "Start custom workflow"
 msgstr "Özel akış başlat"
@@ -5234,7 +5347,7 @@ msgstr "Önerilen yeniden yazma farkı"
 msgid "Suggestions (nothing is stored without approval)"
 msgstr "Öneriler (onay olmadan hiçbir şey saklanmaz)"
 
-#: src/features/budget-panel.ts:303
+#: src/features/budget-panel.ts:299
 msgid "Summarize"
 msgstr "Özetle"
 
@@ -5249,6 +5362,14 @@ msgstr "Kodu özetle"
 #: src/features/reading-panel.ts:429
 msgid "Summarizing on-device…"
 msgstr "Cihazda özetleniyor…"
+
+#: src/features/security-lint.ts:184
+msgid "Suppress for this block"
+msgstr "Bu blok için gizle"
+
+#: src/features/security-lint.ts:182
+msgid "Suppress these findings for this block (persisted)"
+msgstr "Bu bulguları bu blok için gizle (kalıcı)"
 
 #: src/features/multi-file.ts:217
 msgid "Suspicious path"
@@ -5570,7 +5691,7 @@ msgstr "İş parçacığı: eklendi"
 msgid "Thread: paused"
 msgstr "İş parçacığı: duraklatıldı"
 
-#: src/features/verify-block.ts:105
+#: src/features/verify-block.ts:107
 msgid "Timed out"
 msgstr "Zaman aşımı"
 
@@ -5628,7 +5749,7 @@ msgstr "Çok fazla deneme — köprüde yeni bir kod oluştur"
 msgid "tool error · "
 msgstr "araç hatası · "
 
-#: src/features/verify-block.ts:109
+#: src/features/verify-block.ts:111
 msgid "Toolchain unavailable"
 msgstr "Araç zinciri kullanılamıyor"
 
@@ -5683,7 +5804,7 @@ msgstr "{0} devre dışı bırak"
 
 #. placeholder {0}: String(turn.ordinal + 1)
 #. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
-#: src/features/budget-panel.ts:396
+#: src/features/budget-panel.ts:392
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "{0}: ~ {1} jeton"
 
@@ -5738,8 +5859,8 @@ msgstr "Arşivden çıkar"
 msgid "unavailable"
 msgstr "kullanılamaz"
 
-#: src/features/code-save.ts:762
-#: src/features/code-save.ts:884
+#: src/features/code-save.ts:801
+#: src/features/code-save.ts:923
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Geri al"
@@ -5748,8 +5869,8 @@ msgstr "Geri al"
 msgid "Undo all"
 msgstr "Tümünü geri al"
 
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:892
+#: src/features/code-save.ts:810
+#: src/features/code-save.ts:931
 msgid "Undo failed"
 msgstr "Geri alınamadı"
 
@@ -5869,11 +5990,11 @@ msgstr "Vektörler güncel"
 msgid "Vectors up to date ({0} threads)."
 msgstr "Vektörler güncel ({0} konuşma)."
 
-#: src/features/verify-block.ts:144
+#: src/features/verify-block.ts:146
 msgid "Verification"
 msgstr "Doğrulama"
 
-#: src/features/verify-block.ts:101
+#: src/features/verify-block.ts:103
 msgid "Verified"
 msgstr "Doğrulandı"
 
@@ -5882,8 +6003,8 @@ msgid "Verified publisher"
 msgstr "Doğrulanmış yayıncı"
 
 #: src/features/ai-manager-panel.ts:316
-#: src/features/verify-block.ts:231
-#: src/features/verify-block.ts:252
+#: src/features/verify-block.ts:237
+#: src/features/verify-block.ts:258
 msgid "Verify"
 msgstr "Doğrula"
 
@@ -5891,7 +6012,7 @@ msgstr "Doğrula"
 msgid "Verify chain"
 msgstr "Zinciri doğrula"
 
-#: src/features/verify-block.ts:229
+#: src/features/verify-block.ts:235
 msgid "Verify code block in a sandbox"
 msgstr "Kod bloğunu bir korumalı alanda doğrula"
 
@@ -5903,7 +6024,7 @@ msgstr "doğrulama komut adları, virgülle ayrılmış"
 msgid "Verify commands"
 msgstr "Doğrulama komutları"
 
-#: src/features/verify-block.ts:239
+#: src/features/verify-block.ts:245
 msgid "Verifying…"
 msgstr "Doğrulanıyor…"
 
