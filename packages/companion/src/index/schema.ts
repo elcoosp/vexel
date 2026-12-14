@@ -11,11 +11,19 @@
  * INTEGER key (`path_id`) so the trigram table stays inside the M71 size
  * budget (a 100k-file tree carries millions of gram rows; repeating the
  * path string per row would blow the 400 MB cap).
+ *
+ * M107 (milestones/M107.md) adds the semantic layer in the same database:
+ * `semantic_files` (one mean-pooled doc vector per indexed file) and
+ * `semantic_chunks` (one int8 vector per syntax chunk) — the "Embedding
+ * pipeline with incremental updates" rides the files table's content-hash
+ * dedupe and the same transactions, and the vectors stay local to the
+ * workspace (privacy: "embeddings stored locally; excluded paths
+ * respected" — a deny-glob path never derives vector rows).
  */
 import { DatabaseSync } from 'node:sqlite'
 
 /** Current schema version — bump and append a migration on a change. */
-export const INDEX_SCHEMA_VERSION = 1
+export const INDEX_SCHEMA_VERSION = 2
 
 /**
  * One migration per version step. migrations[0] upgrades user_version 0 → 1.
@@ -51,6 +59,37 @@ export const MIGRATIONS: readonly string[][] = [
     'CREATE INDEX IF NOT EXISTS idx_symbols_path ON symbols(path_id)',
     'CREATE INDEX IF NOT EXISTS idx_trigrams_gram ON trigrams(gram)',
     'CREATE INDEX IF NOT EXISTS idx_trigrams_path ON trigrams(path_id)',
+  ],
+  [
+    // M107: the semantic layer. Vectors are int8-quantized 512-byte BLOBs
+    // (the core quantizeVectorBytes shape: bytes, ‖q‖₂ and the
+    // dequantization scale ride the row) keyed by the interned path_id.
+    // `model` is the embedding model version the row was derived with — a
+    // version bump re-derives on the file's next update even when the
+    // content hash did not change.
+    `CREATE TABLE IF NOT EXISTS semantic_files (
+      path_id INTEGER PRIMARY KEY REFERENCES files(path_id) ON DELETE CASCADE,
+      model TEXT NOT NULL,
+      chunk_count INTEGER NOT NULL,
+      doc_vec BLOB NOT NULL,
+      doc_norm REAL NOT NULL,
+      doc_scale REAL NOT NULL,
+      updated_at INTEGER NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS semantic_chunks (
+      path_id INTEGER NOT NULL REFERENCES files(path_id) ON DELETE CASCADE,
+      chunk_index INTEGER NOT NULL,
+      start_line INTEGER NOT NULL,
+      end_line INTEGER NOT NULL,
+      symbol TEXT,
+      kind TEXT,
+      vec BLOB NOT NULL,
+      norm REAL NOT NULL,
+      scale REAL NOT NULL,
+      updated_at INTEGER NOT NULL,
+      PRIMARY KEY (path_id, chunk_index)
+    )`,
+    'CREATE INDEX IF NOT EXISTS idx_semantic_chunks_path ON semantic_chunks(path_id)',
   ],
 ]
 
