@@ -127,6 +127,9 @@ export type PaletteEffect =
       label: { key: 'skill-added'; name: string } | { key: 'ref-added'; relPath: string }
     }
   | { kind: 'readSkill'; skillId: string; full: boolean; charsToStrip: number }
+  // M128: the knowledge row's lazy attach — one `knowledge.attach` fetch,
+  // then the same inline insert the readSkill effect answers with.
+  | { kind: 'readKnowledge'; relPath: string; charsToStrip: number }
   | { kind: 'reviewSkill'; skillId: string }
   | { kind: 'readRef'; skillId: string; skillName: string; refPath: string; charsToStrip: number }
   | { kind: 'installSkill'; repo: string; name: string }

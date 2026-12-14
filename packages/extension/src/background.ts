@@ -204,6 +204,10 @@ const ENDPOINTS = {
   // M72: the code-search route is v2-only (one core engine, also the
   // companion `search.code` wire method).
   'search.code': { v1: '/v1/search/code', legacy: null },
+  // M128: the knowledge library (v2-only, paired wire — the workspace
+  // store is companion-side; no legacy alias).
+  'knowledge.list': { v1: '/v1/knowledge/list', legacy: null },
+  'knowledge.attach': { v1: '/v1/knowledge/attach', legacy: null },
   // M76: the opt-in command runner is v2-only (one core planner + engine,
   // also the companion `commands.*` wire methods).
   'commands.list': { v1: '/v1/commands', legacy: null },
@@ -359,6 +363,9 @@ const CAPABILITIES = [
   'driftPatch.status',
   'driftPatch.sync',
   'driftPatch.rollback',
+  // M128: the knowledge library (palette rows + provenance attach).
+  'knowledge.list',
+  'knowledge.attach',
 ]
 
 const handlers: RpcHandlerMap = {
@@ -429,6 +436,21 @@ const handlers: RpcHandlerMap = {
    */
   'search.code': (req: CatalogRequest<'search.code'>) =>
     postBridgeData('search.code', { ...req }, 8000),
+  // M128 (milestones/M128.md): the knowledge library — the palette's
+  // knowledge rows ride `knowledge.list` (metadata only, lazy content)
+  // and the activation attaches through `knowledge.attach` (the M18
+  // outbound scan ran daemon-side; the kill switch re-checks here like
+  // every snippets.* route).
+  'knowledge.list': async () => {
+    if (!(await knowledgeEnabled()))
+      throw new RpcHandlerError('DENIED', 'The knowledge library is disabled')
+    return postBridgeData('knowledge.list', {}, 8000)
+  },
+  'knowledge.attach': async (req: CatalogRequest<'knowledge.attach'>) => {
+    if (!(await knowledgeEnabled()))
+      throw new RpcHandlerError('DENIED', 'The knowledge library is disabled')
+    return postBridgeData('knowledge.attach', { ...req }, 30000)
+  },
   /**
    * M76 (milestones/M76.md): the opt-in command runner — the registry read
    * and the by-name run over the signed /v1 wire. The name is the only
@@ -1821,6 +1843,18 @@ async function snippetsEnabled(): Promise<boolean> {
     return effective.features.snippets === true
   } catch {
     // Settings unavailable (cold start) — fail closed like the opt-ins.
+    return false
+  }
+}
+
+/** M128: the knowledge sources kill switch (fail closed, like the opt-ins). */
+async function knowledgeEnabled(): Promise<boolean> {
+  try {
+    const controller = getSettingsController()
+    await controller.ready()
+    const effective = await controller.getEffective()
+    return effective.features.knowledge === true
+  } catch {
     return false
   }
 }

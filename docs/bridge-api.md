@@ -39,6 +39,11 @@ served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
 | GET | `/v1/commands` | credentialed | — | v1.2.0 | List the workspace command definitions from .vexel/config.toml (M76: name, argv, cwd, env allowlist, timeout) |
 | POST | `/v1/commands/run` | credentialed | 4 KB | v1.2.0 | Run a configured command by name (M76: no shell, config argv only, env allowlist, tree-kill timeout, output caps) |
 | POST | `/v1/search/code` | credentialed | 16 KB | v1.1.0 | Search workspace code: text or symbol mode, glob filters, snippet windows with line ranges, deny + secret-scan respect (M72 engine) |
+| POST | `/v1/knowledge/list` | credentialed | 16 KB | v2.5.0 | List the workspace knowledge library (M128: one metadata row per stored document, lazy content) |
+| POST | `/v1/knowledge/index` | credentialed | 16 KB | v2.5.0 | Ingest one workspace document into the knowledge store (M128: guard + ingest gate + extract + chunk + embed) |
+| POST | `/v1/knowledge/attach` | credentialed | 64 KB | v2.5.0 | Attach selected knowledge chunks with provenance (M128: citation blocks, M18 outbound scan) |
+| POST | `/v1/knowledge/search` | credentialed | 16 KB | v2.5.0 | Fused semantic + lexical search over the stored knowledge chunks (M128: M106 vectors + core trigram) |
+| POST | `/v1/knowledge/remove` | credentialed | 16 KB | v2.5.0 | Remove one document and its derived knowledge chunks (M128: cascading delete) |
 | POST | `/v1/packs` | credentialed | 2 MB | v0.8.0 | Save or update a named context pack (M45: validated v1 schema, workspace-local .vexel/packs storage) |
 | GET | `/v1/packs` | credentialed | — | v0.8.0 | List the workspace context packs (M45) with selection counts and attach state |
 | GET | `/v1/packs/:id` | credentialed | — | v0.8.0 | Read one validated context pack (M45 v1 schema) for re-attach |

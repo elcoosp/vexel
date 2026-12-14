@@ -299,7 +299,7 @@ msgid "✓ Done"
 msgstr "✓ Hoàn thành"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:85
+#: src/features/palette/effects.ts:86
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Kỹ năng \"{0}\" đã được xóa!"
 
@@ -1214,7 +1214,7 @@ msgid "Clipboard unavailable — select and copy instead."
 msgstr "Clipboard không sẵn có — chọn và sao chép thay thế."
 
 #: src/features/prompt-history-panel.ts:449
-#: src/features/usage-insights.ts:364
+#: src/features/usage-insights.ts:366
 msgid "Clipboard unavailable."
 msgstr "Clipboard không sẵn có."
 
@@ -1226,7 +1226,7 @@ msgstr "Ghi vào clipboard bị chặn"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
-#: src/features/usage-insights.ts:372
+#: src/features/usage-insights.ts:374
 msgid "Close"
 msgstr "Đóng"
 
@@ -1480,7 +1480,7 @@ msgstr "Kết nối một Thư mục Dự án"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:387
+#: src/features/palette/effects.ts:390
 msgid "Connected folder: {0}"
 msgstr "Đã kết nối thư mục: {0}"
 
@@ -1710,14 +1710,18 @@ msgstr "Sao chép lượt"
 msgid "Copy with path"
 msgstr "Sao chép kèm đường dẫn"
 
-#: src/features/usage-insights.ts:339
+#: src/features/usage-insights.ts:341
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "Sao chép số liệu sử dụng của bạn dưới dạng JSON vào bảng tạm"
 
-#: src/features/palette/effects.ts:179
-#: src/features/palette/effects.ts:184
-#: src/features/palette/effects.ts:196
-#: src/features/palette/effects.ts:220
+#: src/features/palette/knowledge-attach.ts:36
+msgid "Could not load knowledge content"
+msgstr "Không thể tải nội dung tri thức"
+
+#: src/features/palette/effects.ts:180
+#: src/features/palette/effects.ts:185
+#: src/features/palette/effects.ts:199
+#: src/features/palette/effects.ts:223
 msgid "Could not load skill content"
 msgstr "Không thể tải nội dung kỹ năng"
 
@@ -1725,11 +1729,11 @@ msgstr "Không thể tải nội dung kỹ năng"
 msgid "Could not persist the hand-off — use Copy instead."
 msgstr "Không thể lưu bàn giao — hãy dùng Sao chép thay vào đó."
 
-#: src/features/usage-insights.ts:330
+#: src/features/usage-insights.ts:332
 msgid "Could not wipe the counters."
 msgstr "Không thể xoá bộ đếm."
 
-#: src/features/usage-insights.ts:327
+#: src/features/usage-insights.ts:329
 msgid "Counters wiped."
 msgstr "Đã xoá bộ đếm."
 
@@ -2167,7 +2171,7 @@ msgstr "Export redacted: {0}"
 msgid "Export settings"
 msgstr "Export settings"
 
-#: src/features/usage-insights.ts:338
+#: src/features/usage-insights.ts:340
 msgid "Export stats"
 msgstr "Xuất số liệu"
 
@@ -2260,7 +2264,7 @@ msgstr "Features"
 msgid "Features degraded"
 msgstr "Features degraded"
 
-#: src/features/palette/effects.ts:93
+#: src/features/palette/effects.ts:94
 msgid "Fetching {name} ({repo})..."
 msgstr "Fetching {name} ({repo})..."
 
@@ -2676,12 +2680,12 @@ msgstr "Phân tích"
 msgid "Install"
 msgstr "Cài đặt"
 
-#: src/features/palette/effects.ts:102
 #: src/features/palette/effects.ts:103
+#: src/features/palette/effects.ts:104
 msgid "install error"
 msgstr "lỗi cài đặt"
 
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:105
 msgid "Install failed: {errMsg}"
 msgstr "Cài đặt thất bại: {errMsg}"
 
@@ -2788,6 +2792,11 @@ msgstr "Phím tắt"
 #: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Bàn phím: j/k di chuyển · a chấp nhận · r từ chối"
+
+#. placeholder {0}: effect.relPath
+#: src/features/palette/knowledge-attach.ts:40
+msgid "Knowledge from \"{0}\" attached"
+msgstr "Đã đính kèm tri thức từ "{0}""
 
 #: src/options.ts:61
 msgid "Language"
@@ -3206,7 +3215,7 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 
 #: src/features/budget-panel.ts:436
 #: src/features/usage-insights.ts:279
-#: src/features/usage-insights.ts:452
+#: src/features/usage-insights.ts:453
 msgid "No composer found — nothing is attached."
 msgstr "Không tìm thấy trình soạn thảo — không có gì được đính kèm."
 
@@ -3255,7 +3264,7 @@ msgstr "Không có lỗi nào khớp"
 msgid "No fix available for this finding."
 msgstr "Không có bản sửa lỗi cho vấn đề này."
 
-#: src/features/palette/effects.ts:319
+#: src/features/palette/effects.ts:322
 msgid "No git repository found here"
 msgstr "Không tìm thấy kho git ở đây"
 
@@ -3687,19 +3696,19 @@ msgstr "Kiểm tra gói"
 msgid "Package checks: {0}"
 msgstr "Kiểm tra gói: {0}"
 
-#: src/features/palette/effects.ts:287
+#: src/features/palette/effects.ts:290
 msgid "Packed"
 msgstr "Đã đóng gói Git diff (~"
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:326
 msgid "Packed Git diff (~"
 msgstr "Packed Git diff (~"
 
-#: src/features/palette/effects.ts:273
+#: src/features/palette/effects.ts:276
 msgid "Packing {dirName}/..."
 msgstr "Đóng gói {dirName}/..."
 
-#: src/features/palette/effects.ts:311
+#: src/features/palette/effects.ts:314
 msgid "Packing Git diff..."
 msgstr "Trang đã được cắt — xem xét trước khi đính kèm"
 
@@ -4273,8 +4282,8 @@ msgstr "Xóa phát hiện này"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:67
+#: src/features/palette/effects.ts:227
 msgid "Reference \"{0}\" added"
 msgstr "Tham chiếu \"{0}\" đã được thêm"
 
@@ -4326,12 +4335,12 @@ msgstr "Xóa {0}"
 msgid "Remove {0} from attached context"
 msgstr "Xóa {0} khỏi ngữ đính kèm"
 
-#: src/features/palette/effects.ts:80
 #: src/features/palette/effects.ts:81
+#: src/features/palette/effects.ts:82
 msgid "remove error"
 msgstr "xóa lỗi"
 
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:83
 msgid "Remove failed: {errMsg}"
 msgstr "Xóa không thành công: {errMsg}"
 
@@ -5096,8 +5105,8 @@ msgstr "Nguồn gốc trang web để kích hoạt"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:65
-#: src/features/palette/effects.ts:187
+#: src/features/palette/effects.ts:66
+#: src/features/palette/effects.ts:188
 msgid "Skill \"{0}\" added"
 msgstr "Kỹ năng \"{0}\" đã được thêm"
 
@@ -5106,11 +5115,11 @@ msgstr "Kỹ năng \"{0}\" đã được thêm"
 msgid "Skill \"{0}\" rejected and moved to trash"
 msgstr "Kỹ năng \"{0}\" bị từ chối và chuyển vào thùng rác"
 
-#: src/features/palette/effects.ts:107
+#: src/features/palette/effects.ts:108
 msgid "Skill \"{name}\" installed"
 msgstr "Kỹ năng \"{name}\" đã được cài đặt"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:109
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Kỹ năng \"{name}\" đã được cài đặt — hãy xem xét để kích hoạt"
 
@@ -5321,7 +5330,7 @@ msgstr "Bắt đầu sử dụng Vexel"
 msgid "Start workflow {0}"
 msgstr "Bắt đầu luồng {0}"
 
-#: src/features/usage-insights.ts:361
+#: src/features/usage-insights.ts:363
 msgid "Stats copied to the clipboard as JSON."
 msgstr "Đã sao chép số liệu vào bảng tạm dưới dạng JSON."
 
@@ -5901,12 +5910,12 @@ msgstr "Hãy nhập chú thích trước."
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "Nhập kỹ năng vào bộ soạn sandbox bên dưới — bước hoàn tất khi bạn gọi nó."
 
-#: src/features/palette/effects.ts:281
+#: src/features/palette/effects.ts:284
 msgid "Unable to pack folder"
 msgstr "Không thể đóng gói thư mục"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:247
+#: src/features/palette/effects.ts:250
 msgid "Unable to read {0}"
 msgstr "Không thể đọc {0}"
 
@@ -6020,7 +6029,7 @@ msgstr "Cập nhật trình duyệt lên phiên bản mới nhất và chạy l�
 msgid "Usage insights"
 msgstr "Phân tích sử dụng"
 
-#: src/features/usage-insights.ts:388
+#: src/features/usage-insights.ts:390
 msgid "Usage insights panel opened"
 msgstr "Đã mở bảng phân tích sử dụng"
 

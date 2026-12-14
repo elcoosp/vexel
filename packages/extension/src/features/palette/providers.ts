@@ -16,6 +16,7 @@ import { saveSkillIndexCache, type CachedSkillMeta } from '../skill-cache.ts'
 import { browseLocalFs, packLocalFsFolder, readLocalFsFile } from '../local-fs.ts'
 import { hitToBrowseEntry, type FuzzySearchService } from '../fuzzy-search.ts'
 import { fetchSnippetRows } from './snippets-source.ts'
+import { fetchKnowledgeRows } from './knowledge-source.ts'
 import type { BrowseEntry, RemoteSkill, SkillItem } from '../palette-ui.ts'
 
 /** Merge bridge metadata over the builtins — parity with the closure's M24 merge. */
@@ -63,24 +64,31 @@ export function createSkillsSource(): SkillsSource {
     load() {
       const mine = ++epoch
       // M127: the /snippet rows ride the same list (see ./snippets-source.ts).
+      // M128: the knowledge rows ride it too (see ./knowledge-source.ts) —
+      // their rpc refuses independently and degrades to zero rows.
       return {
         epoch: mine,
-        result: Promise.all([rpc('skills.list', {}), fetchSnippetRows()]).then(
-          ([skillsRes, snippetRows]) => {
-            if (!skillsRes.ok) {
-              return {
-                epoch: mine,
-                result: { ok: false, message: skillsRes.error.message } as SkillsLoadResult,
-              }
-            }
-            const list = (skillsRes.value?.skills as CachedSkillMeta[] | undefined) || []
-            saveSkillIndexCache(list)
+        result: Promise.all([
+          rpc('skills.list', {}),
+          fetchSnippetRows(),
+          fetchKnowledgeRows(),
+        ]).then(([skillsRes, snippetRows, knowledgeRows]) => {
+          if (!skillsRes.ok) {
             return {
               epoch: mine,
-              result: { ok: true, skills: [...mergeBridgeSkills(list), ...snippetRows] },
+              result: { ok: false, message: skillsRes.error.message } as SkillsLoadResult,
             }
           }
-        ),
+          const list = (skillsRes.value?.skills as CachedSkillMeta[] | undefined) || []
+          saveSkillIndexCache(list)
+          return {
+            epoch: mine,
+            result: {
+              ok: true,
+              skills: [...mergeBridgeSkills(list), ...snippetRows, ...knowledgeRows],
+            },
+          }
+        }),
       }
     },
     isCurrent: (e) => e === epoch,

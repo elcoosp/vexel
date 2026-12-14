@@ -16,6 +16,7 @@ import { createAttachRunner } from './attach.ts'
 import { createReviewRunner } from './review.ts'
 import { bumpRecentEntry, orderRecentsByFrecency } from '../palette-files.ts'
 import { guardOutboundDocument, type OutboundReport } from './outbound-guard.ts'
+import { runKnowledgeAttach } from './knowledge-attach.ts'
 import { BT1, BT3 } from '../palette-ui.ts'
 import type { FuzzySearchService } from '../fuzzy-search.ts'
 import type { PaletteEffect, PaletteMachine } from './machine.ts'
@@ -189,6 +190,9 @@ export function createPaletteEffects(deps: PaletteEffectsDeps) {
         })
         break
       }
+      case 'readKnowledge':
+        runKnowledgeAttach(effect, { inserter, notify })
+        break // M128 — see ./knowledge-attach.ts
       case 'reviewSkill': {
         void rpc('skills.get', { id: effect.skillId }).then((rpcRes) => {
           const full = rpcRes.ok ? rpcRes.value?.skill : undefined

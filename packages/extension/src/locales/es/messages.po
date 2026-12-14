@@ -323,7 +323,7 @@ msgid "✓ Done"
 msgstr "✓ Hecho"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:85
+#: src/features/palette/effects.ts:86
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" removed!"
 
@@ -1250,7 +1250,7 @@ msgid "Clipboard unavailable — select and copy instead."
 msgstr "Portapapeles no disponible: selecciona y copia manualmente."
 
 #: src/features/prompt-history-panel.ts:449
-#: src/features/usage-insights.ts:364
+#: src/features/usage-insights.ts:366
 msgid "Clipboard unavailable."
 msgstr "El portapapeles no está disponible."
 
@@ -1262,7 +1262,7 @@ msgstr "Escritura en el portapapeles bloqueada"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
-#: src/features/usage-insights.ts:372
+#: src/features/usage-insights.ts:374
 msgid "Close"
 msgstr "Cerrar"
 
@@ -1522,7 +1522,7 @@ msgstr "Conectar una carpeta de proyecto"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:387
+#: src/features/palette/effects.ts:390
 msgid "Connected folder: {0}"
 msgstr "Carpeta conectada: {0}"
 
@@ -1758,14 +1758,18 @@ msgstr "Copiar turno"
 msgid "Copy with path"
 msgstr "Copiar con ruta"
 
-#: src/features/usage-insights.ts:339
+#: src/features/usage-insights.ts:341
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "Copia tus estadísticas de uso como JSON al portapapeles"
 
-#: src/features/palette/effects.ts:179
-#: src/features/palette/effects.ts:184
-#: src/features/palette/effects.ts:196
-#: src/features/palette/effects.ts:220
+#: src/features/palette/knowledge-attach.ts:36
+msgid "Could not load knowledge content"
+msgstr "No se pudo cargar el contenido de conocimiento"
+
+#: src/features/palette/effects.ts:180
+#: src/features/palette/effects.ts:185
+#: src/features/palette/effects.ts:199
+#: src/features/palette/effects.ts:223
 msgid "Could not load skill content"
 msgstr "No se pudo cargar el contenido del skill"
 
@@ -1773,11 +1777,11 @@ msgstr "No se pudo cargar el contenido del skill"
 msgid "Could not persist the hand-off — use Copy instead."
 msgstr "No se pudo guardar la entrega — usa Copiar en su lugar."
 
-#: src/features/usage-insights.ts:330
+#: src/features/usage-insights.ts:332
 msgid "Could not wipe the counters."
 msgstr "No se pudieron borrar los contadores."
 
-#: src/features/usage-insights.ts:327
+#: src/features/usage-insights.ts:329
 msgid "Counters wiped."
 msgstr "Contadores borrados."
 
@@ -2227,7 +2231,7 @@ msgstr "Exportación censurada: {0}"
 msgid "Export settings"
 msgstr "Exportar ajustes"
 
-#: src/features/usage-insights.ts:338
+#: src/features/usage-insights.ts:340
 msgid "Export stats"
 msgstr "Exportar estadísticas"
 
@@ -2329,7 +2333,7 @@ msgstr "Funciones degradadas"
 #~ msgid "Fetching {instName} (pinned commit)..."
 #~ msgstr "Obteniendo {instName} (commit fijado)…"
 
-#: src/features/palette/effects.ts:93
+#: src/features/palette/effects.ts:94
 msgid "Fetching {name} ({repo})..."
 msgstr "Obteniendo {name} ({repo})…"
 
@@ -2748,12 +2752,12 @@ msgstr "Perspectivas"
 msgid "Install"
 msgstr "Instalar"
 
-#: src/features/palette/effects.ts:102
 #: src/features/palette/effects.ts:103
+#: src/features/palette/effects.ts:104
 msgid "install error"
 msgstr "error de instalación"
 
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:105
 msgid "Install failed: {errMsg}"
 msgstr "Error de instalación: {errMsg}"
 
@@ -2869,6 +2873,11 @@ msgstr "Atajos de teclado"
 #: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Teclado: j/k mover · a aceptar · r rechazar"
+
+#. placeholder {0}: effect.relPath
+#: src/features/palette/knowledge-attach.ts:40
+msgid "Knowledge from \"{0}\" attached"
+msgstr "Conocimiento adjuntado desde «{0}»"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3293,7 +3302,7 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 
 #: src/features/budget-panel.ts:436
 #: src/features/usage-insights.ts:279
-#: src/features/usage-insights.ts:452
+#: src/features/usage-insights.ts:453
 msgid "No composer found — nothing is attached."
 msgstr "No se encontró el compositor — no hay nada adjunto."
 
@@ -3342,7 +3351,7 @@ msgstr "Ningún fallo coincide"
 msgid "No fix available for this finding."
 msgstr "No hay corrección disponible para este hallazgo."
 
-#: src/features/palette/effects.ts:319
+#: src/features/palette/effects.ts:322
 msgid "No git repository found here"
 msgstr "No se encontró ningún repositorio Git aquí"
 
@@ -3777,19 +3786,19 @@ msgstr "Comprobaciones de paquetes"
 msgid "Package checks: {0}"
 msgstr "Comprobaciones de paquetes: {0}"
 
-#: src/features/palette/effects.ts:287
+#: src/features/palette/effects.ts:290
 msgid "Packed"
 msgstr "Empaquetado"
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:326
 msgid "Packed Git diff (~"
 msgstr "Diff de Git empaquetado (~"
 
-#: src/features/palette/effects.ts:273
+#: src/features/palette/effects.ts:276
 msgid "Packing {dirName}/..."
 msgstr "Empaquetando {dirName}/..."
 
-#: src/features/palette/effects.ts:311
+#: src/features/palette/effects.ts:314
 msgid "Packing Git diff..."
 msgstr "Empaquetando diff de Git..."
 
@@ -4372,8 +4381,8 @@ msgstr "Censurar este hallazgo"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:67
+#: src/features/palette/effects.ts:227
 msgid "Reference \"{0}\" added"
 msgstr "Referencia \"{0}\" añadida"
 
@@ -4428,12 +4437,12 @@ msgstr "Quitar {0}"
 msgid "Remove {0} from attached context"
 msgstr "Quitar {0} del contexto adjunto"
 
-#: src/features/palette/effects.ts:80
 #: src/features/palette/effects.ts:81
+#: src/features/palette/effects.ts:82
 msgid "remove error"
 msgstr "error al eliminar"
 
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:83
 msgid "Remove failed: {errMsg}"
 msgstr "Error al eliminar: {errMsg}"
 
@@ -5207,8 +5216,8 @@ msgstr "Origen del sitio a activar"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:65
-#: src/features/palette/effects.ts:187
+#: src/features/palette/effects.ts:66
+#: src/features/palette/effects.ts:188
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" added"
 
@@ -5226,11 +5235,11 @@ msgstr "Skill \"{0}\" rechazado y movido a la papelera"
 #~ msgid "Skill \"{doneName}\" installed — review it to enable"
 #~ msgstr "Skill \"{doneName}\" instalado — revísalo para habilitarlo"
 
-#: src/features/palette/effects.ts:107
+#: src/features/palette/effects.ts:108
 msgid "Skill \"{name}\" installed"
 msgstr "Skill \"{name}\" installed"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:109
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
@@ -5441,7 +5450,7 @@ msgstr "Empezar a usar Vexel"
 msgid "Start workflow {0}"
 msgstr "Iniciar el flujo {0}"
 
-#: src/features/usage-insights.ts:361
+#: src/features/usage-insights.ts:363
 msgid "Stats copied to the clipboard as JSON."
 msgstr "Estadísticas copiadas al portapapeles como JSON."
 
@@ -6027,12 +6036,12 @@ msgstr "Escribe primero una anotación."
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "Escribe la habilidad en el compositor de prueba de abajo — el paso se completa al invocarla."
 
-#: src/features/palette/effects.ts:281
+#: src/features/palette/effects.ts:284
 msgid "Unable to pack folder"
 msgstr "No se pudo empaquetar la carpeta"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:247
+#: src/features/palette/effects.ts:250
 msgid "Unable to read {0}"
 msgstr "Unable to read {0}"
 
@@ -6149,7 +6158,7 @@ msgstr "Actualiza tu navegador a la última versión y repite las comprobaciones
 msgid "Usage insights"
 msgstr "Perspectivas de uso"
 
-#: src/features/usage-insights.ts:388
+#: src/features/usage-insights.ts:390
 msgid "Usage insights panel opened"
 msgstr "Panel de perspectivas de uso abierto"
 

@@ -122,6 +122,9 @@ import { getSharedFormatterService } from '@vexel/bridge/src/formatter-service.t
 // transports (PAT-09) — the companion service mirrors the bridge's
 // /v1/commands routes over the same core/command-runner decision table.
 import { runCommandEngine } from '@vexel/bridge/src/command-engine.ts'
+// M128 (milestones/M128.md): the knowledge engine — ONE implementation
+// shared with the bridge's /v1/knowledge routes (PAT-09).
+import { runKnowledgeAction } from '@vexel/bridge/src/knowledge/service.ts'
 import { COMMAND_RUN_LIMITS, planCommandRun, type CommandRunPlan } from '@vexel/core'
 import { detectSandboxTools } from '@vexel/bridge/src/sandbox/detect.ts'
 // M83: the partial-staging apply runs through the M19 hardened runner —
@@ -468,6 +471,11 @@ function str(value: unknown): string {
 }
 function strArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []
+}
+function numArray(value: unknown): number[] {
+  return Array.isArray(value)
+    ? value.filter((v): v is number => typeof v === 'number' && Number.isInteger(v))
+    : []
 }
 function num(value: unknown, min: number, max: number, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value)
@@ -2218,6 +2226,89 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
      * network port fires ONLY on the explicit opt-in (TTL-cached,
      * timeout-bounded, a 404 = the definitive nonexistent).
      */
+    /**
+     * M128 (milestones/M128.md): "Index and attach local documents (PDF,
+     * Markdown, HTML, DOCX, EPUB) using companion-side extractors with
+     * chunking and semantic retrieval." The daemon half of the shared
+     * engine (bridge/knowledge/service.ts, PAT-09 with the /v1/knowledge
+     * routes): the M16 guard resolves every path (realpath confinement),
+     * the ingest gate refuses BEFORE any byte of the document is read,
+     * the attach text rides the M18 outbound scan, and the store lives at
+     * `<ws>/.vexel/knowledge.sqlite3` (own file — the M71 index schema
+     * stays untouched).
+     */
+    'knowledge.list': {
+      cap: 'index',
+      handle: async (p) => {
+        const ws = await requireWorkspace(p, str(body(p)['ws']))
+        return runKnowledgeAction('list', {}, knowledgeEnv(p, ws, ''))
+      },
+    },
+    'knowledge.index': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        const ws = await requireWorkspace(p, str(params['ws']))
+        const relPath = str(params['path'])
+        const resolved = await p.guard.resolve(str(params['ws']), relPath, 'read')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        return runKnowledgeAction(
+          'index',
+          { path: relPath, absPath: resolved.abs },
+          knowledgeEnv(p, ws, relPath)
+        )
+      },
+    },
+    'knowledge.attach': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        const ws = await requireWorkspace(p, str(params['ws']))
+        const relPath = str(params['path'])
+        const resolved = await p.guard.resolve(str(params['ws']), relPath, 'read')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        return runKnowledgeAction(
+          'attach',
+          {
+            path: relPath,
+            absPath: resolved.abs,
+            ...(Array.isArray(params['chunkIds'])
+              ? { chunkIds: numArray(params['chunkIds']) }
+              : {}),
+            ...(params['maxChunks'] !== undefined
+              ? { maxChunks: num(params['maxChunks'], 1, 12, 12) }
+              : {}),
+          },
+          knowledgeEnv(p, ws, relPath)
+        )
+      },
+    },
+    'knowledge.search': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        const ws = await requireWorkspace(p, str(params['ws']))
+        const rawMode = params['mode']
+        const mode = rawMode === 'semantic' || rawMode === 'text' ? rawMode : 'auto'
+        return runKnowledgeAction(
+          'search',
+          { q: str(params['q']), limit: num(params['limit'], 1, 50, 8), mode },
+          knowledgeEnv(p, ws, '')
+        )
+      },
+    },
+    'knowledge.remove': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        const ws = await requireWorkspace(p, str(params['ws']))
+        const relPath = str(params['path'])
+        const resolved = await p.guard.resolve(str(params['ws']), relPath, 'read')
+        if (!resolved.ok) throw deniedGuard(resolved)
+        return runKnowledgeAction('remove', { path: relPath }, knowledgeEnv(p, ws, relPath))
+      },
+    },
+
     'packages.check': {
       cap: 'index',
       handle: async (p) => {
@@ -3055,6 +3146,22 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
       throw new BridgeError('E_DENIED', 403, 'Unknown workspace')
     }
     return ws
+  }
+
+  /**
+   * M128: the shared knowledge engine's environment adapter — the M16
+   * policy deny globs from the workspace config and the M18 outbound
+   * scan, exactly like the HTTP routes' adapter.
+   */
+  function knowledgeEnv(p: HostParams, ws: WorkspaceRecord, relPath: string) {
+    return {
+      workspacePath: ws.path,
+      denyGlobs: p.loadConfig(ws).denyGlobs ?? [],
+      scanOutboundText: (content: string, rel: string): { content: string } => {
+        const scanned = scanOutbound(p, content, rel === '' ? relPath : rel)
+        return { content: scanned.content }
+      },
+    }
   }
 
   /** The bridge wire rule: saved files carry an extension (400 otherwise). */

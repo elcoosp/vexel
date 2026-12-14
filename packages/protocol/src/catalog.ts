@@ -515,6 +515,139 @@ export const CATALOG = {
     timeoutMs: 8000,
     idempotent: true,
   },
+  'knowledge.list': {
+    // M128 (milestones/M128.md): "Index and attach local documents (PDF,
+    // Markdown, HTML, DOCX, EPUB) using companion-side extractors with
+    // chunking and semantic retrieval." The library rows — one per stored
+    // document, metadata only (the M24 lazy-content discipline: the
+    // palette rows carry no chunk text; attach fetches it on demand).
+    // Gated on the features.knowledge kill switch like every knowledge.*
+    // route; the store lives in the workspace's .vexel/knowledge.sqlite3.
+    type: 'KNOWLEDGE_LIST',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      docs: s.array(
+        s.object({
+          relPath: s.string().max(1024),
+          format: s.union(
+            s.union(
+              s.union(s.literal('markdown'), s.literal('html')),
+              s.union(s.literal('epub'), s.literal('docx'))
+            ),
+            s.union(s.literal('pdf'), s.literal('text'))
+          ),
+          title: s.union(s.string().max(300), s.literal(null)),
+          sizeBytes: s.number(),
+          sectionCount: s.number(),
+          chunkCount: s.number(),
+          indexedAt: s.number(),
+        })
+      ),
+    }),
+    maxBytes: 256 * 1024,
+    timeoutMs: 8000,
+    idempotent: true,
+  },
+  'knowledge.attach': {
+    // M128: "Attach selected chunks with provenance." Default: the
+    // document's leading chunks (bounded by the core attach caps — the
+    // natural "attach this document, trimmed" semantic); explicit
+    // chunkIds select exact chunks (the knowledge.search rows carry them).
+    // Every block answers with its citation string; the composer block
+    // renderer fences the text collision-safely (the M47 fence).
+    type: 'KNOWLEDGE_ATTACH',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      path: s.string().min(1).max(1024),
+      chunkIds: s.optional(s.array(s.number())),
+      maxChunks: s.optional(s.number()),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      refused: s.optional(s.string()),
+      blocks: s.array(
+        s.object({
+          citation: s.string().max(600),
+          text: s.string().max(65536),
+        })
+      ),
+      citations: s.array(s.string().max(600)),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 30000,
+    idempotent: true,
+  },
+  'knowledge.search': {
+    // M128: "chunking and semantic retrieval" — the fused search over the
+    // stored chunks (the semantic leg rides the M106 quantized vectors,
+    // the lexical leg the core trigram overlap). The hits carry their
+    // chunkId for the explicit attach path plus the full provenance.
+    type: 'KNOWLEDGE_SEARCH',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      q: s.string().min(1).max(500),
+      limit: s.optional(s.number()),
+      mode: s.optional(s.union(s.literal('auto'), s.literal('semantic'), s.literal('text'))),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      hits: s.array(
+        s.object({
+          chunkId: s.number(),
+          relPath: s.string().max(1024),
+          chunkIndex: s.number(),
+          headingPath: s.array(s.string().max(300)),
+          page: s.union(s.number(), s.literal(null)),
+          text: s.string().max(8192),
+          semantic: s.number(),
+          lexical: s.number(),
+          score: s.number(),
+        })
+      ),
+    }),
+    maxBytes: 1024 * 1024,
+    timeoutMs: 15000,
+    idempotent: true,
+  },
+  'knowledge.index': {
+    // M128: ingest one workspace document — read through the M16 guard,
+    // gate-checked (planKnowledgeIngest refuses before extraction), then
+    // extracted (bridge extractors), chunked and embedded (M106 engine)
+    // into the workspace store.
+    type: 'KNOWLEDGE_INDEX',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      path: s.string().min(1).max(1024),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      refused: s.optional(s.string()),
+      changed: s.optional(s.boolean()),
+      chunks: s.optional(s.number()),
+      removed: s.optional(s.boolean()),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 60000,
+    idempotent: false,
+  },
+  'knowledge.remove': {
+    // M128: drop one document and its derived chunks from the store.
+    type: 'KNOWLEDGE_REMOVE',
+    request: s.object({
+      ws: s.optional(s.string().max(200)),
+      path: s.string().min(1).max(1024),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      removed: s.boolean(),
+    }),
+    maxBytes: 16 * 1024,
+    timeoutMs: 8000,
+    idempotent: false,
+  },
   'commands.list': {
     // M76 (milestones/M76.md): "Commands defined only in trusted
     // `.vexel/config.toml` (name, argv array, cwd, env allowlist, timeout)."

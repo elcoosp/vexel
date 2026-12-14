@@ -291,6 +291,8 @@ export interface VexelSettings {
     budget: boolean
     /** M127: the snippet library, its toolbar save and its palette rows (the M6 default kill switch). */
     snippets: boolean
+    /** M128: the knowledge sources — the palette rows and the provenance attach (the M6 default kill switch). */
+    knowledge: boolean
     /** M129: the web clipper (the `clip-page` command's preview card; the M6 default kill switch). */
     clipper: boolean
     /** M132: the read-aloud card (the M6 default kill switch — on; it speaks only on an explicit action). */
@@ -692,6 +694,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     branches: true,
     budget: true,
     snippets: true,
+    knowledge: true,
     clipper: true,
     readAloud: true,
     diagrams: true,
@@ -1608,6 +1611,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       "Kill switch: the snippet library (M127) — save code blocks and prompt fragments from the code toolbar or the panel, search and insert them via the palette's /snippet rows with {{variable}} expansion; every write is an explicit save, sealed at rest.",
+    since: '0.4.0',
+    stability: 'experimental',
+  },
+  {
+    path: 'features.knowledge',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the knowledge sources (M128) — attach local documents (PDF, Markdown, HTML, DOCX, EPUB) into the conversation with section/page provenance via the palette rows; extraction, chunking and embeddings run in the companion/bridge locally, nothing leaves the device.',
     since: '0.4.0',
     stability: 'experimental',
   },

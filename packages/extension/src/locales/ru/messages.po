@@ -299,7 +299,7 @@ msgid "✓ Done"
 msgstr "✓ Готово"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:85
+#: src/features/palette/effects.ts:86
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Навык \"{0}\" удален!"
 
@@ -1214,7 +1214,7 @@ msgid "Clipboard unavailable — select and copy instead."
 msgstr "Буфер обмена недоступен — выберите и скопируйте вручную."
 
 #: src/features/prompt-history-panel.ts:449
-#: src/features/usage-insights.ts:364
+#: src/features/usage-insights.ts:366
 msgid "Clipboard unavailable."
 msgstr "Буфер обмена недоступен."
 
@@ -1226,7 +1226,7 @@ msgstr "Запись в буфер обмена заблокирована"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
-#: src/features/usage-insights.ts:372
+#: src/features/usage-insights.ts:374
 msgid "Close"
 msgstr "Закрыть"
 
@@ -1480,7 +1480,7 @@ msgstr "Подключить папку проекта"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:387
+#: src/features/palette/effects.ts:390
 msgid "Connected folder: {0}"
 msgstr "Подключенная папка: {0}"
 
@@ -1710,14 +1710,18 @@ msgstr "Копировать шаг"
 msgid "Copy with path"
 msgstr "Копировать с путём"
 
-#: src/features/usage-insights.ts:339
+#: src/features/usage-insights.ts:341
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "Скопировать статистику использования в буфер обмена (JSON)"
 
-#: src/features/palette/effects.ts:179
-#: src/features/palette/effects.ts:184
-#: src/features/palette/effects.ts:196
-#: src/features/palette/effects.ts:220
+#: src/features/palette/knowledge-attach.ts:36
+msgid "Could not load knowledge content"
+msgstr "Не удалось загрузить содержимое источника знаний"
+
+#: src/features/palette/effects.ts:180
+#: src/features/palette/effects.ts:185
+#: src/features/palette/effects.ts:199
+#: src/features/palette/effects.ts:223
 msgid "Could not load skill content"
 msgstr "Не удалось загрузить содержимое навыка"
 
@@ -1725,11 +1729,11 @@ msgstr "Не удалось загрузить содержимое навыка
 msgid "Could not persist the hand-off — use Copy instead."
 msgstr "Не удалось сохранить передачу — используйте копирование."
 
-#: src/features/usage-insights.ts:330
+#: src/features/usage-insights.ts:332
 msgid "Could not wipe the counters."
 msgstr "Не удалось очистить счётчики."
 
-#: src/features/usage-insights.ts:327
+#: src/features/usage-insights.ts:329
 msgid "Counters wiped."
 msgstr "Счётчики очищены."
 
@@ -2167,7 +2171,7 @@ msgstr "Экспорт с удалением: {0}"
 msgid "Export settings"
 msgstr "Настройки экспорта"
 
-#: src/features/usage-insights.ts:338
+#: src/features/usage-insights.ts:340
 msgid "Export stats"
 msgstr "Экспорт статистики"
 
@@ -2260,7 +2264,7 @@ msgstr "Функции"
 msgid "Features degraded"
 msgstr "Функции ограничены"
 
-#: src/features/palette/effects.ts:93
+#: src/features/palette/effects.ts:94
 msgid "Fetching {name} ({repo})..."
 msgstr "Загрузка {name} ({repo})..."
 
@@ -2676,12 +2680,12 @@ msgstr "Аналитика"
 msgid "Install"
 msgstr "Установить"
 
-#: src/features/palette/effects.ts:102
 #: src/features/palette/effects.ts:103
+#: src/features/palette/effects.ts:104
 msgid "install error"
 msgstr "ошибка установки"
 
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:105
 msgid "Install failed: {errMsg}"
 msgstr "Ошибка установки: {errMsg}"
 
@@ -2788,6 +2792,11 @@ msgstr "Сочетания клавиш"
 #: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "Клавиатура: j/k перемещение · a принять · r отклонить"
+
+#. placeholder {0}: effect.relPath
+#: src/features/palette/knowledge-attach.ts:40
+msgid "Knowledge from \"{0}\" attached"
+msgstr "Знания из «{0}» прикреплены"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3206,7 +3215,7 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 
 #: src/features/budget-panel.ts:436
 #: src/features/usage-insights.ts:279
-#: src/features/usage-insights.ts:452
+#: src/features/usage-insights.ts:453
 msgid "No composer found — nothing is attached."
 msgstr "Композитор не найден — ничего не прикреплено."
 
@@ -3255,7 +3264,7 @@ msgstr "Нет совпадающих ошибок"
 msgid "No fix available for this finding."
 msgstr "Нет доступного исправления для этого замечания."
 
-#: src/features/palette/effects.ts:319
+#: src/features/palette/effects.ts:322
 msgid "No git repository found here"
 msgstr "Здесь не найден репозиторий git"
 
@@ -3687,19 +3696,19 @@ msgstr "Проверки пакетов"
 msgid "Package checks: {0}"
 msgstr "Проверки пакетов: {0}"
 
-#: src/features/palette/effects.ts:287
+#: src/features/palette/effects.ts:290
 msgid "Packed"
 msgstr "Упаковано"
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:326
 msgid "Packed Git diff (~"
 msgstr "Упакованный diff git (~"
 
-#: src/features/palette/effects.ts:273
+#: src/features/palette/effects.ts:276
 msgid "Packing {dirName}/..."
 msgstr "Упаковка {dirName}/..."
 
-#: src/features/palette/effects.ts:311
+#: src/features/palette/effects.ts:314
 msgid "Packing Git diff..."
 msgstr "Упаковка diff git..."
 
@@ -4273,8 +4282,8 @@ msgstr "Зачеркнуть этот результат"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:67
+#: src/features/palette/effects.ts:227
 msgid "Reference \"{0}\" added"
 msgstr "Ссылка \"{0}\" добавлена"
 
@@ -4326,12 +4335,12 @@ msgstr "Удалить {0}"
 msgid "Remove {0} from attached context"
 msgstr "Удалить {0} из прикрепленного контекста"
 
-#: src/features/palette/effects.ts:80
 #: src/features/palette/effects.ts:81
+#: src/features/palette/effects.ts:82
 msgid "remove error"
 msgstr "ошибка удаления"
 
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:83
 msgid "Remove failed: {errMsg}"
 msgstr "Не удалось удалить: {errMsg}"
 
@@ -5096,8 +5105,8 @@ msgstr "Происхождение сайта для включения"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:65
-#: src/features/palette/effects.ts:187
+#: src/features/palette/effects.ts:66
+#: src/features/palette/effects.ts:188
 msgid "Skill \"{0}\" added"
 msgstr "Навык \"{0}\" добавлен"
 
@@ -5106,11 +5115,11 @@ msgstr "Навык \"{0}\" добавлен"
 msgid "Skill \"{0}\" rejected and moved to trash"
 msgstr "Навык \"{0}\" отклонён и перемещён в корзину"
 
-#: src/features/palette/effects.ts:107
+#: src/features/palette/effects.ts:108
 msgid "Skill \"{name}\" installed"
 msgstr "Навык \"{name}\" установлен"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:109
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Навык \"{name}\" установлен — просмотрите его для включения"
 
@@ -5321,7 +5330,7 @@ msgstr "Начать использовать Vexel"
 msgid "Start workflow {0}"
 msgstr "Запустить поток {0}"
 
-#: src/features/usage-insights.ts:361
+#: src/features/usage-insights.ts:363
 msgid "Stats copied to the clipboard as JSON."
 msgstr "Статистика скопирована в буфер обмена в формате JSON."
 
@@ -5901,12 +5910,12 @@ msgstr "Сначала введите аннотацию."
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "Введите навык в композер песочницы ниже — шаг завершается после вызова."
 
-#: src/features/palette/effects.ts:281
+#: src/features/palette/effects.ts:284
 msgid "Unable to pack folder"
 msgstr "Не удалось упаковать папку"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:247
+#: src/features/palette/effects.ts:250
 msgid "Unable to read {0}"
 msgstr "Не удалось прочитать {0}"
 
@@ -6020,7 +6029,7 @@ msgstr "Обновите браузер до последней версии и 
 msgid "Usage insights"
 msgstr "Аналитика использования"
 
-#: src/features/usage-insights.ts:388
+#: src/features/usage-insights.ts:390
 msgid "Usage insights panel opened"
 msgstr "Панель аналитики использования открыта"
 

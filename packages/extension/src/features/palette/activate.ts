@@ -8,6 +8,7 @@
  * state object exactly as the reducer does.
  */
 import type { BrowseEntry } from '../palette-ui.ts'
+import { knowledgeRowPath } from '../knowledge.ts'
 import { RECENT_FILES_MAX } from './state.ts'
 import type { PaletteEffect, PaletteState, RecentEntry } from './state.ts'
 import { fileItems } from './selection.ts'
@@ -59,6 +60,16 @@ export function activateEntry(s: PaletteState, idx: number, meta: boolean): Pale
       // M23: an unreviewed skill cannot inject — the runner opens the
       // review dialog (fetching the on-demand review payload first).
       return [{ kind: 'closePanel' }, { kind: 'reviewSkill', skillId: skill.id }]
+    }
+    // M128: knowledge rows attach lazily — one `knowledge.attach` fetch
+    // of the document's leading chunks (the provenance blocks), inserted
+    // verbatim by the same Inserter seam.
+    const knowledgePath = knowledgeRowPath(skill.id)
+    if (knowledgePath !== null) {
+      return [
+        { kind: 'closePanel' },
+        { kind: 'readKnowledge', relPath: knowledgePath, charsToStrip },
+      ]
     }
     if (typeof skill.smartContent === 'string') {
       const payload = meta ? (skill.fullContent ?? skill.smartContent) : skill.smartContent

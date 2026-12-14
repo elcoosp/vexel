@@ -58,6 +58,10 @@ import {
 // bridge, so parallel format.code requests never exceed 2 processes and a
 // streaming replay is answered from the cache.
 import { getSharedFormatterService } from '../formatter-service.ts'
+// M128 (milestones/M128.md): the knowledge routes ride the bridge-side
+// extractors and store — one engine shared with the companion daemon's
+// knowledge.* service methods (PAT-09).
+import { knowledgeRouteHandler } from './knowledge-routes.ts'
 import {
   GitRepoError,
   bridgeVersion,
@@ -161,12 +165,12 @@ function wsFromQuery(url: URL): string {
   return url.searchParams.get('ws') ?? ''
 }
 
-function wsFromBody(body: Record<string, unknown>): string {
+export function wsFromBody(body: Record<string, unknown>): string {
   return typeof body.ws === 'string' ? body.ws : ''
 }
 
 /** A guard denial (unknown workspace, symlink escape, platform or policy) → 403 E_DENIED. */
-function deniedGuard(res: GuardResult): BridgeError {
+export function deniedGuard(res: GuardResult): BridgeError {
   if (res.ok) throw new Error('deniedGuard called on an ok resolution')
   return new BridgeError('E_DENIED', 403, res.detail)
 }
@@ -179,7 +183,7 @@ function deniedGuard(res: GuardResult): BridgeError {
  * so the bytes never reach the page (the M18 canary criterion, structural).
  * The detail message carries only the finding count, never a secret.
  */
-function scanOutbound(
+export function scanOutbound(
   deps: RouteDeps,
   content: string,
   relPath: string
@@ -197,7 +201,7 @@ function scanOutbound(
   return { content: outcome.content, secrets: outcome.report }
 }
 
-function ok(json: unknown): RouteResult {
+export function ok(json: unknown): RouteResult {
   return { status: 200, json }
 }
 
@@ -206,7 +210,7 @@ function ok(json: unknown): RouteResult {
  * BridgeError back to its compat wire code and keeps the M0 `ok:false`
  * envelope for unexpected 500s.
  */
-function failure(err: unknown, deps: RouteDeps, mode: 'v2' | 'legacy'): RouteResult {
+export function failure(err: unknown, deps: RouteDeps, mode: 'v2' | 'legacy'): RouteResult {
   const message = getErrorMessage(err)
   if (err instanceof BridgeError) {
     const code = mode === 'legacy' && err.legacyCode ? err.legacyCode : err.code
@@ -2237,6 +2241,65 @@ const ROUTE_DEFS: RouteDefSpec[] = [
       since: 'v1.1.0',
     },
     make: (deps, mode) => codeSearchHandler(deps, mode),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/knowledge/list',
+      summary:
+        'List the workspace knowledge library (M128: one metadata row per stored document, lazy content)',
+      auth: 'credentialed',
+      maxBodyBytes: 16 * 1024,
+      since: 'v2.5.0',
+    },
+    make: (deps, mode) => knowledgeRouteHandler(deps, mode, 'list'),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/knowledge/index',
+      summary:
+        'Ingest one workspace document into the knowledge store (M128: guard + ingest gate + extract + chunk + embed)',
+      auth: 'credentialed',
+      maxBodyBytes: 16 * 1024,
+      since: 'v2.5.0',
+    },
+    make: (deps, mode) => knowledgeRouteHandler(deps, mode, 'index'),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/knowledge/attach',
+      summary:
+        'Attach selected knowledge chunks with provenance (M128: citation blocks, M18 outbound scan)',
+      auth: 'credentialed',
+      maxBodyBytes: 64 * 1024,
+      since: 'v2.5.0',
+    },
+    make: (deps, mode) => knowledgeRouteHandler(deps, mode, 'attach'),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/knowledge/search',
+      summary:
+        'Fused semantic + lexical search over the stored knowledge chunks (M128: M106 vectors + core trigram)',
+      auth: 'credentialed',
+      maxBodyBytes: 16 * 1024,
+      since: 'v2.5.0',
+    },
+    make: (deps, mode) => knowledgeRouteHandler(deps, mode, 'search'),
+  },
+  {
+    descriptor: {
+      method: 'POST',
+      path: '/v1/knowledge/remove',
+      summary: 'Remove one document and its derived knowledge chunks (M128: cascading delete)',
+      auth: 'credentialed',
+      maxBodyBytes: 16 * 1024,
+      since: 'v2.5.0',
+    },
+    make: (deps, mode) => knowledgeRouteHandler(deps, mode, 'remove'),
   },
   {
     descriptor: {

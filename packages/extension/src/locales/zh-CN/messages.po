@@ -323,7 +323,7 @@ msgid "✓ Done"
 msgstr "✓ 完成"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:85
+#: src/features/palette/effects.ts:86
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" removed!"
 
@@ -1250,7 +1250,7 @@ msgid "Clipboard unavailable — select and copy instead."
 msgstr "剪贴板不可用 — 请手动选择并复制。"
 
 #: src/features/prompt-history-panel.ts:449
-#: src/features/usage-insights.ts:364
+#: src/features/usage-insights.ts:366
 msgid "Clipboard unavailable."
 msgstr "剪贴板不可用。"
 
@@ -1262,7 +1262,7 @@ msgstr "剪贴板写入被阻止"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
-#: src/features/usage-insights.ts:372
+#: src/features/usage-insights.ts:374
 msgid "Close"
 msgstr "关闭"
 
@@ -1522,7 +1522,7 @@ msgstr "连接项目文件夹"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:387
+#: src/features/palette/effects.ts:390
 msgid "Connected folder: {0}"
 msgstr "已连接文件夹：{0}"
 
@@ -1758,14 +1758,18 @@ msgstr "复制整轮"
 msgid "Copy with path"
 msgstr "含路径复制"
 
-#: src/features/usage-insights.ts:339
+#: src/features/usage-insights.ts:341
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "将你的使用统计以 JSON 复制到剪贴板"
 
-#: src/features/palette/effects.ts:179
-#: src/features/palette/effects.ts:184
-#: src/features/palette/effects.ts:196
-#: src/features/palette/effects.ts:220
+#: src/features/palette/knowledge-attach.ts:36
+msgid "Could not load knowledge content"
+msgstr "无法加载知识内容"
+
+#: src/features/palette/effects.ts:180
+#: src/features/palette/effects.ts:185
+#: src/features/palette/effects.ts:199
+#: src/features/palette/effects.ts:223
 msgid "Could not load skill content"
 msgstr "无法加载技能内容"
 
@@ -1773,11 +1777,11 @@ msgstr "无法加载技能内容"
 msgid "Could not persist the hand-off — use Copy instead."
 msgstr "无法保存交接内容——请改用复制。"
 
-#: src/features/usage-insights.ts:330
+#: src/features/usage-insights.ts:332
 msgid "Could not wipe the counters."
 msgstr "无法清空计数器。"
 
-#: src/features/usage-insights.ts:327
+#: src/features/usage-insights.ts:329
 msgid "Counters wiped."
 msgstr "计数器已清空。"
 
@@ -2227,7 +2231,7 @@ msgstr "脱敏后导出：{0}"
 msgid "Export settings"
 msgstr "导出设置"
 
-#: src/features/usage-insights.ts:338
+#: src/features/usage-insights.ts:340
 msgid "Export stats"
 msgstr "导出统计"
 
@@ -2329,7 +2333,7 @@ msgstr "功能已降级"
 #~ msgid "Fetching {instName} (pinned commit)..."
 #~ msgstr "正在获取 {instName}（已固定提交）…"
 
-#: src/features/palette/effects.ts:93
+#: src/features/palette/effects.ts:94
 msgid "Fetching {name} ({repo})..."
 msgstr "正在获取 {name}（{repo}）…"
 
@@ -2748,12 +2752,12 @@ msgstr "洞察"
 msgid "Install"
 msgstr "安装"
 
-#: src/features/palette/effects.ts:102
 #: src/features/palette/effects.ts:103
+#: src/features/palette/effects.ts:104
 msgid "install error"
 msgstr "安装错误"
 
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:105
 msgid "Install failed: {errMsg}"
 msgstr "安装失败：{errMsg}"
 
@@ -2869,6 +2873,11 @@ msgstr "键盘快捷键"
 #: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "键盘：j/k 移动 · a 接受 · r 拒绝"
+
+#. placeholder {0}: effect.relPath
+#: src/features/palette/knowledge-attach.ts:40
+msgid "Knowledge from \"{0}\" attached"
+msgstr "已附加来自“{0}”的知识"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3293,7 +3302,7 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 
 #: src/features/budget-panel.ts:436
 #: src/features/usage-insights.ts:279
-#: src/features/usage-insights.ts:452
+#: src/features/usage-insights.ts:453
 msgid "No composer found — nothing is attached."
 msgstr "未找到输入框 — 没有附件。"
 
@@ -3342,7 +3351,7 @@ msgstr "没有匹配的测试失败"
 msgid "No fix available for this finding."
 msgstr "该发现没有可用的修复。"
 
-#: src/features/palette/effects.ts:319
+#: src/features/palette/effects.ts:322
 msgid "No git repository found here"
 msgstr "此处未找到 Git 仓库"
 
@@ -3777,19 +3786,19 @@ msgstr "包检查"
 msgid "Package checks: {0}"
 msgstr "包检查:{0}"
 
-#: src/features/palette/effects.ts:287
+#: src/features/palette/effects.ts:290
 msgid "Packed"
 msgstr "已打包"
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:326
 msgid "Packed Git diff (~"
 msgstr "已打包 Git diff（~"
 
-#: src/features/palette/effects.ts:273
+#: src/features/palette/effects.ts:276
 msgid "Packing {dirName}/..."
 msgstr "正在打包 {dirName}/..."
 
-#: src/features/palette/effects.ts:311
+#: src/features/palette/effects.ts:314
 msgid "Packing Git diff..."
 msgstr "正在打包 Git diff..."
 
@@ -4372,8 +4381,8 @@ msgstr "遮盖此项"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:67
+#: src/features/palette/effects.ts:227
 msgid "Reference \"{0}\" added"
 msgstr "已添加引用 “{0}”"
 
@@ -4428,12 +4437,12 @@ msgstr "移除 {0}"
 msgid "Remove {0} from attached context"
 msgstr "从已附加的上下文中移除 {0}"
 
-#: src/features/palette/effects.ts:80
 #: src/features/palette/effects.ts:81
+#: src/features/palette/effects.ts:82
 msgid "remove error"
 msgstr "移除错误"
 
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:83
 msgid "Remove failed: {errMsg}"
 msgstr "移除失败：{errMsg}"
 
@@ -5207,8 +5216,8 @@ msgstr "要启用的网站来源"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:65
-#: src/features/palette/effects.ts:187
+#: src/features/palette/effects.ts:66
+#: src/features/palette/effects.ts:188
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" added"
 
@@ -5226,11 +5235,11 @@ msgstr "技能\"{0}\"已拒绝并移入回收站"
 #~ msgid "Skill \"{doneName}\" installed — review it to enable"
 #~ msgstr "技能\"{doneName}\"已安装 — 审查后启用"
 
-#: src/features/palette/effects.ts:107
+#: src/features/palette/effects.ts:108
 msgid "Skill \"{name}\" installed"
 msgstr "Skill \"{name}\" installed"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:109
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
@@ -5441,7 +5450,7 @@ msgstr "开始使用 Vexel"
 msgid "Start workflow {0}"
 msgstr "启动工作流 {0}"
 
-#: src/features/usage-insights.ts:361
+#: src/features/usage-insights.ts:363
 msgid "Stats copied to the clipboard as JSON."
 msgstr "统计已以 JSON 复制到剪贴板。"
 
@@ -6027,12 +6036,12 @@ msgstr "请先输入批注。"
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "在下方沙盒编辑器里输入技能——调用后该步骤即完成。"
 
-#: src/features/palette/effects.ts:281
+#: src/features/palette/effects.ts:284
 msgid "Unable to pack folder"
 msgstr "无法打包文件夹"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:247
+#: src/features/palette/effects.ts:250
 msgid "Unable to read {0}"
 msgstr "Unable to read {0}"
 
@@ -6149,7 +6158,7 @@ msgstr "请将浏览器更新到最新版本后重新运行检查"
 msgid "Usage insights"
 msgstr "使用洞察"
 
-#: src/features/usage-insights.ts:388
+#: src/features/usage-insights.ts:390
 msgid "Usage insights panel opened"
 msgstr "已打开使用洞察面板"
 

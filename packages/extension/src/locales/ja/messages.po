@@ -323,7 +323,7 @@ msgid "✓ Done"
 msgstr "✓ 完了"
 
 #. placeholder {0}: skillNameById(skillId)
-#: src/features/palette/effects.ts:85
+#: src/features/palette/effects.ts:86
 msgid "✓ Skill \"{0}\" removed!"
 msgstr "✓ Skill \"{0}\" removed!"
 
@@ -1250,7 +1250,7 @@ msgid "Clipboard unavailable — select and copy instead."
 msgstr "クリップボードを利用できません — 選択して手動でコピーしてください。"
 
 #: src/features/prompt-history-panel.ts:449
-#: src/features/usage-insights.ts:364
+#: src/features/usage-insights.ts:366
 msgid "Clipboard unavailable."
 msgstr "クリップボードを利用できません。"
 
@@ -1262,7 +1262,7 @@ msgstr "クリップボードへの書き込みがブロックされました"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notify.ts:282
 #: src/features/skill-review.ts:324
-#: src/features/usage-insights.ts:372
+#: src/features/usage-insights.ts:374
 msgid "Close"
 msgstr "閉じる"
 
@@ -1522,7 +1522,7 @@ msgstr "プロジェクトフォルダを接続"
 #. placeholder {0}: res.value.name
 #: src/doctor/surface.ts:231
 #: src/features/onboarding.ts:342
-#: src/features/palette/effects.ts:387
+#: src/features/palette/effects.ts:390
 msgid "Connected folder: {0}"
 msgstr "接続されたフォルダー: {0}"
 
@@ -1758,14 +1758,18 @@ msgstr "ターンをコピー"
 msgid "Copy with path"
 msgstr "パス付きでコピー"
 
-#: src/features/usage-insights.ts:339
+#: src/features/usage-insights.ts:341
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "使用統計を JSON としてクリップボードにコピー"
 
-#: src/features/palette/effects.ts:179
-#: src/features/palette/effects.ts:184
-#: src/features/palette/effects.ts:196
-#: src/features/palette/effects.ts:220
+#: src/features/palette/knowledge-attach.ts:36
+msgid "Could not load knowledge content"
+msgstr "ナレッジの内容を読み込めませんでした"
+
+#: src/features/palette/effects.ts:180
+#: src/features/palette/effects.ts:185
+#: src/features/palette/effects.ts:199
+#: src/features/palette/effects.ts:223
 msgid "Could not load skill content"
 msgstr "スキルの内容を読み込めませんでした"
 
@@ -1773,11 +1777,11 @@ msgstr "スキルの内容を読み込めませんでした"
 msgid "Could not persist the hand-off — use Copy instead."
 msgstr "引き継ぎデータを保存できませんでした — 代わりにコピーしてください。"
 
-#: src/features/usage-insights.ts:330
+#: src/features/usage-insights.ts:332
 msgid "Could not wipe the counters."
 msgstr "カウンターを消去できませんでした。"
 
-#: src/features/usage-insights.ts:327
+#: src/features/usage-insights.ts:329
 msgid "Counters wiped."
 msgstr "カウンターを消去しました。"
 
@@ -2227,7 +2231,7 @@ msgstr "マスクしてエクスポート: {0}"
 msgid "Export settings"
 msgstr "設定をエクスポート"
 
-#: src/features/usage-insights.ts:338
+#: src/features/usage-insights.ts:340
 msgid "Export stats"
 msgstr "統計をエクスポート"
 
@@ -2329,7 +2333,7 @@ msgstr "機能が劣化しています"
 #~ msgid "Fetching {instName} (pinned commit)..."
 #~ msgstr "{instName}（ピン留めされたコミット）を取得中…"
 
-#: src/features/palette/effects.ts:93
+#: src/features/palette/effects.ts:94
 msgid "Fetching {name} ({repo})..."
 msgstr "{name}（{repo}）を取得中…"
 
@@ -2748,12 +2752,12 @@ msgstr "インサイト"
 msgid "Install"
 msgstr "インストール"
 
-#: src/features/palette/effects.ts:102
 #: src/features/palette/effects.ts:103
+#: src/features/palette/effects.ts:104
 msgid "install error"
 msgstr "インストールエラー"
 
-#: src/features/palette/effects.ts:104
+#: src/features/palette/effects.ts:105
 msgid "Install failed: {errMsg}"
 msgstr "インストール失敗: {errMsg}"
 
@@ -2869,6 +2873,11 @@ msgstr "キーボードショートカット"
 #: src/features/review-changes-surface.ts:147
 msgid "Keyboard: j/k move · a accept · r reject"
 msgstr "キーボード: j/k 移動 · a 承認 · r 却下"
+
+#. placeholder {0}: effect.relPath
+#: src/features/palette/knowledge-attach.ts:40
+msgid "Knowledge from \"{0}\" attached"
+msgstr "「{0}」からナレッジを添付しました"
 
 #: src/options.ts:61
 msgid "Language"
@@ -3293,7 +3302,7 @@ msgstr "No commands configured — add command_<name> entries to the workspace .
 
 #: src/features/budget-panel.ts:436
 #: src/features/usage-insights.ts:279
-#: src/features/usage-insights.ts:452
+#: src/features/usage-insights.ts:453
 msgid "No composer found — nothing is attached."
 msgstr "コンポーザーが見つかりません — 何も添付されていません。"
 
@@ -3342,7 +3351,7 @@ msgstr "一致するテスト失敗はありません"
 msgid "No fix available for this finding."
 msgstr "この指摘に利用できる修正はありません。"
 
-#: src/features/palette/effects.ts:319
+#: src/features/palette/effects.ts:322
 msgid "No git repository found here"
 msgstr "Git リポジトリが見つかりません"
 
@@ -3777,19 +3786,19 @@ msgstr "パッケージチェック"
 msgid "Package checks: {0}"
 msgstr "パッケージチェック: {0}"
 
-#: src/features/palette/effects.ts:287
+#: src/features/palette/effects.ts:290
 msgid "Packed"
 msgstr "パック完了"
 
-#: src/features/palette/effects.ts:323
+#: src/features/palette/effects.ts:326
 msgid "Packed Git diff (~"
 msgstr "Git差分をパック (~"
 
-#: src/features/palette/effects.ts:273
+#: src/features/palette/effects.ts:276
 msgid "Packing {dirName}/..."
 msgstr "{dirName}/ をパック中..."
 
-#: src/features/palette/effects.ts:311
+#: src/features/palette/effects.ts:314
 msgid "Packing Git diff..."
 msgstr "Git diff をパック中..."
 
@@ -4372,8 +4381,8 @@ msgstr "この指摘をマスク"
 
 #. placeholder {0}: label.relPath
 #. placeholder {0}: ref.relPath
-#: src/features/palette/effects.ts:66
-#: src/features/palette/effects.ts:224
+#: src/features/palette/effects.ts:67
+#: src/features/palette/effects.ts:227
 msgid "Reference \"{0}\" added"
 msgstr "参照「{0}」を追加しました"
 
@@ -4428,12 +4437,12 @@ msgstr "{0} を削除"
 msgid "Remove {0} from attached context"
 msgstr "{0} を添付済みコンテキストから削除"
 
-#: src/features/palette/effects.ts:80
 #: src/features/palette/effects.ts:81
+#: src/features/palette/effects.ts:82
 msgid "remove error"
 msgstr "削除エラー"
 
-#: src/features/palette/effects.ts:82
+#: src/features/palette/effects.ts:83
 msgid "Remove failed: {errMsg}"
 msgstr "削除に失敗しました: {errMsg}"
 
@@ -5207,8 +5216,8 @@ msgstr "有効にするサイトのオリジン"
 
 #. placeholder {0}: label.name
 #. placeholder {0}: skillNameById(effect.skillId)
-#: src/features/palette/effects.ts:65
-#: src/features/palette/effects.ts:187
+#: src/features/palette/effects.ts:66
+#: src/features/palette/effects.ts:188
 msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" added"
 
@@ -5226,11 +5235,11 @@ msgstr "スキル「{0}」を却下してゴミ箱へ移動しました"
 #~ msgid "Skill \"{doneName}\" installed — review it to enable"
 #~ msgstr "スキル「{doneName}」をインストールしました — レビューして有効化してください"
 
-#: src/features/palette/effects.ts:107
+#: src/features/palette/effects.ts:108
 msgid "Skill \"{name}\" installed"
 msgstr "Skill \"{name}\" installed"
 
-#: src/features/palette/effects.ts:108
+#: src/features/palette/effects.ts:109
 msgid "Skill \"{name}\" installed — review it to enable"
 msgstr "Skill \"{name}\" installed — review it to enable"
 
@@ -5441,7 +5450,7 @@ msgstr "Vexel を使いはじめる"
 msgid "Start workflow {0}"
 msgstr "ワークフロー {0} を開始"
 
-#: src/features/usage-insights.ts:361
+#: src/features/usage-insights.ts:363
 msgid "Stats copied to the clipboard as JSON."
 msgstr "統計を JSON としてクリップボードにコピーしました。"
 
@@ -6027,12 +6036,12 @@ msgstr "まず注釈を入力してください。"
 #~ msgid "Type the skill in the sandbox composer below — the step completes when you invoke it."
 #~ msgstr "下のサンドボックスコンポーザーにスキルを入力 — 実行するとステップが完了します。"
 
-#: src/features/palette/effects.ts:281
+#: src/features/palette/effects.ts:284
 msgid "Unable to pack folder"
 msgstr "フォルダをパックできませんでした"
 
 #. placeholder {0}: effect.entry.relPath
-#: src/features/palette/effects.ts:247
+#: src/features/palette/effects.ts:250
 msgid "Unable to read {0}"
 msgstr "Unable to read {0}"
 
@@ -6149,7 +6158,7 @@ msgstr "ブラウザを最新版に更新してから、チェックを再実行
 msgid "Usage insights"
 msgstr "使用インサイト"
 
-#: src/features/usage-insights.ts:388
+#: src/features/usage-insights.ts:390
 msgid "Usage insights panel opened"
 msgstr "使用インサイトパネルを開きました"
 

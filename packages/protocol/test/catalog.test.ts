@@ -45,6 +45,14 @@ describe('protocol/catalog — message catalogue v1', () => {
         'embeddings.reembed',
         'embeddings.status',
         'format.code',
+        // M128 (milestones/M128.md): the knowledge sources — the
+        // library rows, the provenance attach, the fused search and the
+        // ingest/remove over the workspace store.
+        'knowledge.attach',
+        'knowledge.index',
+        'knowledge.list',
+        'knowledge.remove',
+        'knowledge.search',
         // M127: the snippet library (query with content, save with the
         // duplicate verdict, panel/palette mutations, the v1 bundle sync).
         'snippets.act',
