@@ -19,6 +19,7 @@
  *   cross back out) ·
  *   update.{status,check,apply} (M69 — the auto-update surface) ·
  *   format.code · logs.{tail,attach} (M80) · checkpoint.{snapshot,list,restore,prune} (M81) ·
+ *   grounding.check (M117 — the answer grounding resolution over the M71 index) ·
  *   commands.{list,run} (M76) · skills.{list,get,ref,search,install,review,updateCheck,
  *   update,remove} · secrets.allow · privacy.forget
  *
@@ -125,6 +126,8 @@ import { detectSandboxTools } from '@vexel/bridge/src/sandbox/detect.ts'
 // repo-local config can never enable fsmonitor/hooks/protocol helpers on
 // the user's own repo.
 import { runGit, runGitWithHooks } from '@vexel/bridge/src/git-runner.ts'
+// M117: the answer grounding port (the M71 index + the root manifests).
+import { runGroundingCheck } from './grounding.ts'
 // M86: the OS keychain backends (core/secret-refs.ts is the pure half).
 import type { KeychainBackend } from '../keychain.ts'
 // M97: the MCP connection manager (the mcp.* wire surface).
@@ -2123,6 +2126,40 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         }))
         const report = idx.rebuild(entries)
         return { ok: true, report }
+      },
+    },
+
+    /**
+     * M117 (milestones/M117.md): "Check code answers against the workspace
+     * index and flag references to files, symbols and imports that do not
+     * exist." One block per call: the core groundCodeBlock engine resolves
+     * over the M71 index (exact hasPath/hasSymbol) and the root manifests
+     * (declared dependencies), answering non-blocking annotations under
+     * the plan's 200 ms per-block budget. The port flags only definitive
+     * misses — a partial index degrades to silence, never to false alarms.
+     */
+    'grounding.check': {
+      cap: 'index',
+      handle: async (p) => {
+        const params = body(p)
+        const ws = await requireWorkspace(p, str(params['ws']))
+        const idx = await requireIndex(p, ws.id)
+        const result = runGroundingCheck({
+          wsRoot: ws.path,
+          index: idx,
+          path: str(params['path']) === '' ? undefined : str(params['path']),
+          code: str(params['code']),
+        })
+        return {
+          ok: true,
+          language: result.language,
+          skipped: result.skipped,
+          skipReason: result.skipReason,
+          checked: result.checked,
+          annotations: result.annotations,
+          truncated: result.truncated,
+          elapsedMs: result.elapsedMs,
+        }
       },
     },
 
