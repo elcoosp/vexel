@@ -8,6 +8,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
+#: src/features/answer-grounding.ts:127
+msgid " (capped)"
+msgstr "（已截断）"
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr "（已恢复的对话轮）"
@@ -25,12 +29,12 @@ msgid "(optional)"
 msgstr "(可选)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:341
+#: src/features/palette/view.ts:337
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 项}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:326
+#: src/features/palette/view.ts:322
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, other {# 个引用 — {skillTitle}}}"
 
@@ -149,7 +153,7 @@ msgid "{0} of {1} turns selected"
 msgstr "已选 {1} 轮中的 {0} 轮"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:313
+#: src/features/palette/view.ts:309
 msgid "{0} possible secrets"
 msgstr "{0} 个疑似密钥"
 
@@ -190,54 +194,54 @@ msgstr "{0} 个版本"
 msgid "{count} errors"
 msgstr "{count} 个错误"
 
-#: src/features/intake-drop.ts:506
+#: src/features/intake-drop.ts:507
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} 等 {extra} 项不符合 token 预算"
 
-#: src/features/intake-drop.ts:508
+#: src/features/intake-drop.ts:509
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} 等 {extra} 项：压缩包默认不予附加"
 
-#: src/features/intake-drop.ts:510
+#: src/features/intake-drop.ts:511
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} 等 {extra} 项：可执行文件默认不予附加"
 
-#: src/features/intake-drop.ts:512
+#: src/features/intake-drop.ts:513
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} 等 {extra} 项：超过单文件大小上限"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:514
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} 等 {extra} 项：未知文件类型"
 
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} 次安装"
 
-#: src/features/palette/view.ts:338
+#: src/features/palette/view.ts:334
 msgid "{localCount} local"
 msgstr "{localCount} 个本地"
 
-#: src/features/palette/view.ts:337
+#: src/features/palette/view.ts:333
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} 个本地 • skills.sh 上 {remoteCount} 个"
 
-#: src/features/intake-drop.ts:264
+#: src/features/intake-drop.ts:265
 msgid "{name}: archives are not attached by default"
 msgstr "{name}：压缩包默认不予附加"
 
-#: src/features/intake-drop.ts:266
+#: src/features/intake-drop.ts:267
 msgid "{name}: executables are not attached by default"
 msgstr "{name}：可执行文件默认不予附加"
 
-#: src/features/intake-drop.ts:270
+#: src/features/intake-drop.ts:271
 msgid "{name}: over the per-file size limit"
 msgstr "{name}：超过单文件大小上限"
 
-#: src/features/intake-drop.ts:272
+#: src/features/intake-drop.ts:273
 msgid "{name}: skipped"
 msgstr "{name}：已跳过"
 
-#: src/features/intake-drop.ts:268
+#: src/features/intake-drop.ts:269
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}：未知文件类型——请附加文本、代码或图片"
 
@@ -291,7 +295,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "≈ {0} / {1} 个 token（{2}%）"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:311
 msgid "~{0} tok · {scan}"
 msgstr "约 {0} token · {scan}"
 
@@ -549,6 +553,14 @@ msgstr "正在应用 {0} 个文件…"
 msgid "Applying..."
 msgstr "应用中…"
 
+#: src/features/memory-notes.ts:472
+msgid "Approve"
+msgstr "批准"
+
+#: src/features/memory-notes.ts:470
+msgid "Approve suggestion"
+msgstr "批准建议"
+
 #: src/features/thread-library-panel.ts:651
 #: src/features/thread-library-panel.ts:784
 msgid "Archive"
@@ -563,7 +575,7 @@ msgstr "已归档"
 msgid "Archived"
 msgstr "已归档"
 
-#: src/features/intake-drop.ts:743
+#: src/features/intake-drop.ts:773
 msgid "Arrow"
 msgstr "箭头"
 
@@ -604,7 +616,7 @@ msgstr "两者都附加"
 msgid "Attach command output"
 msgstr "附加命令输出"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:778
 msgid "Attach crop"
 msgstr "附加裁剪"
 
@@ -627,6 +639,10 @@ msgstr "附加图片"
 #: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "将指令附加到输入框"
+
+#: src/features/memory-notes.ts:404
+msgid "Attach preamble"
+msgstr "附加前置摘要"
 
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
@@ -771,7 +787,7 @@ msgstr "可在 skills.sh 获取"
 msgid "Back"
 msgstr "返回"
 
-#: src/features/palette/view.ts:143
+#: src/features/palette/view.ts:139
 msgid "Back to skills"
 msgstr "返回技能"
 
@@ -785,11 +801,11 @@ msgstr "批次在 {0} 处失败 — 已回滚 {1} 个文件"
 msgid "Batch undone"
 msgstr "批次已撤销"
 
-#: src/features/intake-drop.ts:745
+#: src/features/intake-drop.ts:775
 msgid "Blur"
 msgstr "模糊"
 
-#: src/features/intake-drop.ts:744
+#: src/features/intake-drop.ts:774
 msgid "Box"
 msgstr "方框"
 
@@ -941,7 +957,7 @@ msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:751
+#: src/features/intake-drop.ts:781
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -975,7 +991,7 @@ msgstr "捕获失败"
 msgid "Capture this thread"
 msgstr "捕获当前会话"
 
-#: src/features/intake-drop.ts:710
+#: src/features/intake-drop.ts:740
 msgid "Captured screenshot"
 msgstr "已捕获的截图"
 
@@ -1106,7 +1122,7 @@ msgstr "全部清除"
 msgid "Clear log"
 msgstr "清空日志"
 
-#: src/features/palette/view.ts:162
+#: src/features/palette/view.ts:158
 msgid "Clear search"
 msgstr "清除搜索"
 
@@ -1164,7 +1180,7 @@ msgstr "剪藏预览 — 附加前先编辑"
 msgid "Clip refused — no user gesture."
 msgstr "剪藏被拒绝 — 没有用户操作。"
 
-#: src/features/intake-drop.ts:661
+#: src/features/intake-drop.ts:691
 msgid "Clipboard image could not be normalized"
 msgstr "无法规范化剪贴板图片"
 
@@ -1231,6 +1247,10 @@ msgstr "关闭上下文预算面板"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "关闭嵌入模型管理器"
+
+#: src/features/memory-notes.ts:361
+msgid "Close memory notes"
+msgstr "关闭记忆笔记"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1817,6 +1837,11 @@ msgstr "听写已停止。"
 msgid "Dictation transcript"
 msgstr "听写转录文本"
 
+#. placeholder {0}: annotation.suggestion
+#: src/features/answer-grounding.ts:147
+msgid "did you mean {0}?"
+msgstr "你是想用 {0} 吗？"
+
 #: src/features/prompt-history-panel.ts:455
 msgid "Diff"
 msgstr "差异"
@@ -1839,6 +1864,10 @@ msgstr "已禁用——不受信任的指令需要显式启用。"
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "忽略"
+
+#: src/features/memory-notes.ts:478
+msgid "Dismiss suggestion"
+msgstr "忽略建议"
 
 #: src/features/skill-suggest.ts:159
 msgid "Dismiss the suggestion"
@@ -1892,24 +1921,24 @@ msgstr "由您的浏览器下载并管理 — 大小在安装时显示。"
 msgid "downloading"
 msgstr "下载中"
 
-#: src/features/intake-drop.ts:842
+#: src/features/intake-drop.ts:872
 msgid "Drag a selection on the screenshot first"
 msgstr "请先在截图上拖出选区"
 
-#: src/features/intake-drop.ts:718
+#: src/features/intake-drop.ts:748
 msgid "Drag to select a region, annotate, then attach"
 msgstr "拖拽选择区域、添加标注，然后附加"
 
-#: src/features/intake-drop.ts:615
+#: src/features/intake-drop.ts:645
 msgid "Drop could not be attached — try the paperclip"
 msgstr "拖放内容无法附加——请改用回形针"
 
-#: src/features/intake-drop.ts:350
+#: src/features/intake-drop.ts:351
 msgid "Drop files, folders or images to attach"
 msgstr "拖放文件、文件夹或图片即可附加"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:492
+#: src/features/intake-drop.ts:493
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "拖放计划：附加 {acceptedCount} 项，跳过 {0} 项 · {tokens} / {budget} token"
 
@@ -2033,9 +2062,17 @@ msgstr "Vexel 的每一项可调行为，一键即可恢复默认。"
 msgid "Everything"
 msgstr "全部"
 
+#: src/features/memory-notes.ts:466
+msgid "evidence"
+msgstr "依据"
+
 #: src/features/snippet-panel.ts:378
 msgid "expansion is all-or-nothing."
 msgstr "展开是全有或全无。"
+
+#: src/features/memory-notes.ts:447
+msgid "expires"
+msgstr "过期"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
@@ -2247,7 +2284,7 @@ msgstr "按网站筛选"
 msgid "Filter failures"
 msgstr "筛选失败"
 
-#: src/features/palette/view.ts:223
+#: src/features/palette/view.ts:219
 msgid "Filter references..."
 msgstr "筛选引用…"
 
@@ -2256,11 +2293,11 @@ msgstr "筛选引用…"
 msgid "Filter rows"
 msgstr "筛选行"
 
-#: src/features/palette/view.ts:226
+#: src/features/palette/view.ts:222
 msgid "Filter skills..."
 msgstr "筛选技能..."
 
-#: src/features/palette/view.ts:225
+#: src/features/palette/view.ts:221
 msgid "Filter this folder or search files..."
 msgstr "筛选此文件夹或搜索文件..."
 
@@ -2316,9 +2353,16 @@ msgstr "文件夹"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:591
+#: src/features/intake-drop.ts:621
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "来自 {folderName} 的文件夹上下文：{0} 个文件，跳过 {1} 个 · {2} token"
+
+#. placeholder {0}: optimized.beforeTokens
+#. placeholder {1}: optimized.afterTokens
+#. placeholder {2}: optimized.excludedCount
+#: src/features/intake-drop.ts:616
+msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
+msgstr "文件夹上下文已优化：{0} → {1} tokens，排除 {2} 项 — 每项变更都列在附件中"
 
 #: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
@@ -2378,6 +2422,10 @@ msgstr "生成高价值的单元测试和集成测试，覆盖正常路径、边
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "已生成摘要 — {engineLabel}，请对照原回答核实。"
 
+#: src/features/memory-notes.ts:443
+msgid "global"
+msgstr "全局"
+
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "转到上级文件夹"
@@ -2389,6 +2437,15 @@ msgstr "授权被拒绝 — 请检查能力策略后重试"
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
 msgstr "已授权的网站"
+
+#: src/features/answer-grounding.ts:124
+msgid "Grounding checks"
+msgstr "落地校验"
+
+#. placeholder {0}: String(result.annotations.length)
+#: src/features/answer-grounding.ts:127
+msgid "Grounding checks: {0}"
+msgstr "落地校验：{0}"
 
 #: src/audit/audit-surface.ts:119
 msgid "Group by thread"
@@ -2405,6 +2462,10 @@ msgstr "收起差异"
 #: src/features/structured-panel.ts:552
 msgid "Hide source"
 msgstr "隐藏源码"
+
+#: src/features/answer-grounding.ts:137
+msgid "high confidence"
+msgstr "高置信"
 
 #: src/features/voice-dictation-panel.ts:350
 msgid "Hold to dictate"
@@ -2435,24 +2496,28 @@ msgstr "我同意在此设备上下载此模型"
 msgid "identical"
 msgstr "相同"
 
-#: src/features/intake-drop.ts:452
-#: src/features/intake-drop.ts:895
+#: src/features/intake-drop.ts:453
+#: src/features/intake-drop.ts:925
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "附加图片失败——输入框拒绝了该文件"
 
-#: src/features/intake-drop.ts:431
+#: src/features/intake-drop.ts:432
 msgid "Image attach failed — the composer refused the files"
 msgstr "附加图片失败——输入框拒绝了这些文件"
 
-#: src/features/intake-drop.ts:673
+#: src/features/intake-drop.ts:703
 msgid "Image attached from clipboard"
 msgstr "已从剪贴板附加图片"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:449
+#: src/features/intake-drop.ts:450
 msgid "Image attached: {0}"
 msgstr "已附加图片：{0}"
+
+#: src/features/answer-grounding.ts:130
+msgid "import"
+msgstr "导入"
 
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
@@ -2596,7 +2661,7 @@ msgstr "指令文档"
 msgid "Interactive tutorials"
 msgstr "交互式教程"
 
-#: src/features/palette/view.ts:116
+#: src/features/palette/view.ts:113
 msgid "Interactive welcome tour & local folder setup"
 msgstr "交互式欢迎导览与本地文件夹设置"
 
@@ -2604,7 +2669,7 @@ msgstr "交互式欢迎导览与本地文件夹设置"
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON 无效 — 未应用任何更改"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "调用 MCP 工具（M98 用户调用运行器）"
 
@@ -2868,12 +2933,12 @@ msgstr "匹配"
 msgid "Math tools"
 msgstr "数学工具"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:155
+#: src/features/palette.ts:143
 msgid "MCP result inserted"
 msgstr "已插入 MCP 结果"
 
@@ -2888,6 +2953,19 @@ msgstr "MCP 工具（用户调用）"
 #: src/features/mcp-run-surface.ts:245
 msgid "MCP tools need the companion native host ("
 msgstr "MCP 工具需要伴随程序的本地宿主 ("
+
+#: src/features/answer-grounding.ts:137
+msgid "medium confidence"
+msgstr "中置信"
+
+#: src/features/memory-notes.ts:352
+#: src/features/memory-notes.ts:357
+msgid "Memory notes"
+msgstr "记忆笔记"
+
+#: src/features/memory-notes.ts:382
+msgid "Memory notes list"
+msgstr "记忆笔记列表"
 
 #: src/features/code-save.ts:716
 msgid "Merge"
@@ -2972,11 +3050,11 @@ msgstr "名称"
 msgid "Name the profile first"
 msgstr "请先为配置档案命名"
 
-#: src/features/palette/view.ts:192
+#: src/features/palette/view.ts:188
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "导航：方向键 | 插入：Enter | 上级目录：左方向键"
 
-#: src/features/palette/view.ts:191
+#: src/features/palette/view.ts:187
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "导航：方向键 | 选择：空格 | 附加：回车 | 打包：Shift+回车"
 
@@ -3160,6 +3238,10 @@ msgstr "未找到麦克风。"
 msgid "No models yet."
 msgstr "暂无模型。"
 
+#: src/features/memory-notes.ts:498
+msgid "No notes yet — add one or approve a suggestion."
+msgstr "还没有笔记 — 添加一条或批准一条建议。"
+
 #: src/features/notify.ts:293
 #: src/popup.ts:90
 #: src/popup.ts:96
@@ -3191,11 +3273,11 @@ msgstr "没有已记住的能力决策。"
 msgid "No safe skills directory for this name."
 msgstr "该名称没有安全的技能目录。"
 
-#: src/features/palette/search-effects.ts:45
+#: src/features/palette/search-effects.ts:46
 msgid "No search matches to attach"
 msgstr "没有可附加的搜索匹配"
 
-#: src/features/palette/view.ts:314
+#: src/features/palette/view.ts:310
 msgid "No secrets detected"
 msgstr "未检测到密钥"
 
@@ -3218,6 +3300,10 @@ msgstr "此环境中没有可用的语音引擎。"
 #: src/features/ocr-preview-card.ts:321
 msgid "no structure is invented."
 msgstr "不会杜撰任何结构。"
+
+#: src/features/memory-notes.ts:505
+msgid "No suggestions pending."
+msgstr "没有待处理的建议。"
 
 #: src/audit/audit-surface.ts:192
 msgid "No thread"
@@ -3260,6 +3346,10 @@ msgstr "尚未验证"
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "还没有附加任何内容。"
+
+#: src/features/memory-notes.ts:510
+msgid "Nothing attaches — the store is empty or nothing matches this workspace."
+msgstr "不会附加任何内容 — 存储为空或没有匹配此工作区的内容。"
 
 #: src/features/branch-panel.ts:366
 msgid "Nothing captured yet — captured threads and their forks appear here."
@@ -3549,6 +3639,10 @@ msgstr "配对密钥已过期"
 msgid "Paste a patch first"
 msgstr "请先粘贴补丁"
 
+#: src/features/memory-notes.ts:388
+msgid "Paste a thread to extract preference suggestions…"
+msgstr "粘贴对话以提取偏好建议…"
+
 #: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "粘贴 vexel.workflow/v1 JSON 文档"
@@ -3618,6 +3712,10 @@ msgstr "补丁文本"
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "已修补 {0}"
+
+#: src/features/answer-grounding.ts:131
+msgid "path"
+msgstr "路径"
 
 #: src/features/structured-panel.ts:264
 msgid "Path copied"
@@ -3747,6 +3845,15 @@ msgstr "疑似密钥：{0}"
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
 #~ msgstr "在示例上练习根因分析与测试编写技能，然后熟悉快捷键。"
+
+#: src/features/memory-notes.ts:394
+#: src/features/memory-notes.ts:398
+msgid "Preamble preview"
+msgstr "前置摘要预览"
+
+#: src/features/memory-notes.ts:512
+msgid "Preamble tokens:"
+msgstr "前置摘要 tokens："
 
 #: src/options.ts:97
 msgid "Preferred voice"
@@ -4144,9 +4251,17 @@ msgstr "移除失败：{errMsg}"
 msgid "Remove large attachments"
 msgstr "移除大附件"
 
+#: src/features/memory-notes.ts:451
+msgid "Remove note"
+msgstr "删除笔记"
+
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
 msgstr "删除记录"
+
+#: src/features/memory-notes.ts:377
+msgid "Remove selected"
+msgstr "删除所选"
 
 #. placeholder {0}: override.pattern
 #: src/options.ts:437
@@ -4423,11 +4538,11 @@ msgid "rows match"
 msgstr "行匹配"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4582,25 +4697,25 @@ msgstr "正在保存..."
 msgid "scope {0}"
 msgstr "范围 {0}"
 
-#: src/features/intake-drop.ts:363
+#: src/features/intake-drop.ts:364
 msgid "Screenshot"
 msgstr "截图"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:910
+#: src/features/intake-drop.ts:940
 msgid "Screenshot attached ({0} ms)"
 msgstr "截图已附加（{0} 毫秒）"
 
-#: src/features/intake-drop.ts:942
+#: src/features/intake-drop.ts:972
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "截图捕获被拒绝——与页面交互后重试"
 
-#: src/features/intake-drop.ts:702
+#: src/features/intake-drop.ts:732
 msgid "Screenshot crop"
 msgstr "截图裁剪"
 
-#: src/features/intake-drop.ts:851
-#: src/features/intake-drop.ts:916
+#: src/features/intake-drop.ts:881
+#: src/features/intake-drop.ts:946
 msgid "Screenshot crop failed on this device"
 msgstr "此设备上截图裁剪失败"
 
@@ -4616,7 +4731,7 @@ msgstr "滚动到最后一条提问"
 msgid "Scroll to your last prompt"
 msgstr "滚动到你最后一条提问"
 
-#: src/features/palette/view.ts:155
+#: src/features/palette/view.ts:151
 msgid "Search a skill or file..."
 msgstr "搜索技能或文件..."
 
@@ -4627,6 +4742,10 @@ msgstr "搜索 JSON"
 #: src/features/structured-panel.ts:195
 msgid "Search JSON keys and values"
 msgstr "搜索 JSON 键和值"
+
+#: src/features/memory-notes.ts:368
+msgid "Search memory notes"
+msgstr "搜索记忆笔记"
 
 #: src/features/prompt-history-panel.ts:307
 msgid "Search prompts"
@@ -4660,6 +4779,10 @@ msgstr "搜索会话"
 #: src/features/thread-library-panel.ts:375
 msgid "Search threads…"
 msgstr "搜索会话…"
+
+#: src/features/memory-notes.ts:369
+msgid "Search…"
+msgstr "搜索…"
 
 #: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
@@ -4703,9 +4826,17 @@ msgstr "请先选择一个会话模式。"
 msgid "Select all"
 msgstr "全选"
 
+#: src/features/memory-notes.ts:374
+msgid "Select all notes"
+msgstr "全选笔记"
+
 #: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "全不选"
+
+#: src/features/memory-notes.ts:433
+msgid "Select note"
+msgstr "选择笔记"
 
 #: src/features/test-summary-surface.ts:179
 msgid "selected"
@@ -4925,7 +5056,7 @@ msgid "Skill write failed"
 msgstr "技能写入失败"
 
 #: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:146
+#: src/features/palette/view.ts:142
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "技能"
@@ -5130,6 +5261,10 @@ msgstr "已使用 {0} MB / 共 {1} MB"
 msgid "Stored sealed on this device only."
 msgstr "仅在本地加密存储。"
 
+#: src/features/memory-notes.ts:391
+msgid "Suggest from text"
+msgstr "从文本建议"
+
 #. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
 #: src/features/skill-suggest.ts:168
 msgid "Suggested because {0}"
@@ -5147,9 +5282,17 @@ msgstr "来自本地 FAQ 的建议修复"
 msgid "Suggested from the session context"
 msgstr "根据会话上下文建议"
 
+#: src/features/memory-notes.ts:385
+msgid "Suggested notes"
+msgstr "建议的笔记"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "建议改写的差异"
+
+#: src/features/memory-notes.ts:384
+msgid "Suggestions (nothing is stored without approval)"
+msgstr "建议（未经批准不会保存任何内容）"
 
 #: src/features/budget-panel.ts:303
 msgid "Summarize"
@@ -5174,6 +5317,10 @@ msgstr "可疑路径"
 #: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "切换文件夹"
+
+#: src/features/answer-grounding.ts:132
+msgid "symbol"
+msgstr "符号"
 
 #: src/features/palette/view-rows.ts:229
 msgid "Symbols"
@@ -5470,6 +5617,10 @@ msgstr "对话大纲"
 #: src/features/thread-library-panel.ts:820
 msgid "Thread saved to the library"
 msgstr "会话已保存到库"
+
+#: src/features/memory-notes.ts:387
+msgid "Thread text to analyze"
+msgstr "要分析的对话文本"
 
 #: src/features/project-instructions.ts:189
 msgid "Thread: attached"
@@ -5895,6 +6046,10 @@ msgstr "每个受支持网站启用的功能，由已注册的适配器生成。
 msgid "While the palette is open"
 msgstr "面板打开时"
 
+#: src/features/memory-notes.ts:406
+msgid "Wipe all notes"
+msgstr "清空所有笔记"
+
 #: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "工作流已完成。"
@@ -5910,6 +6065,10 @@ msgstr "已插入工作流提示词 — 请自行检查并发送。"
 #: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "工作流"
+
+#: src/features/memory-notes.ts:443
+msgid "workspace"
+msgstr "工作区"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
