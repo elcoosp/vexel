@@ -8,6 +8,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 
+#: src/features/answer-grounding.ts:127
+msgid " (capped)"
+msgstr " (обмежено)"
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (відновлений хід)"
@@ -25,12 +29,12 @@ msgid "(optional)"
 msgstr "(необов’язково)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:341
+#: src/features/palette/view.ts:337
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# елемент} few {# елементи} many {# елементів} other {# елемента}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:326
+#: src/features/palette/view.ts:322
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# посилання — {skillTitle}} few {# посилання — {skillTitle}} many {# посилань — {skillTitle}} other {# посилання — {skillTitle}}}"
 
@@ -149,7 +153,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} з {1} ходів вибрано"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:313
+#: src/features/palette/view.ts:309
 msgid "{0} possible secrets"
 msgstr "{0} можливих секретів"
 
@@ -190,51 +194,51 @@ msgstr "{0} версій"
 msgid "{count} errors"
 msgstr "{count} помилок"
 
-#: src/features/intake-drop.ts:506
+#: src/features/intake-drop.ts:507
 msgid "{first} and {extra} more did not fit the token budget"
 msgstr "{first} та ще {extra} не вмістилися в токенний бюджет"
 
-#: src/features/intake-drop.ts:508
+#: src/features/intake-drop.ts:509
 msgid "{first} and {extra} more: archives are not attached by default"
 msgstr "{first} та ще {extra}: архіви не додаються за замовчуванням"
 
-#: src/features/intake-drop.ts:510
+#: src/features/intake-drop.ts:511
 msgid "{first} and {extra} more: executables are not attached by default"
 msgstr "{first} та ще {extra}: виконувані файли не додаються за замовчуванням"
 
-#: src/features/intake-drop.ts:512
+#: src/features/intake-drop.ts:513
 msgid "{first} and {extra} more: over the per-file size limit"
 msgstr "{first} та ще {extra}: понад ліміт розміру на файл"
 
-#: src/features/intake-drop.ts:513
+#: src/features/intake-drop.ts:514
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} та ще {extra}: невідомий тип файлу"
 
-#: src/features/palette/view.ts:338
+#: src/features/palette/view.ts:334
 msgid "{localCount} local"
 msgstr "{localCount} локальних"
 
-#: src/features/palette/view.ts:337
+#: src/features/palette/view.ts:333
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} локальних • {remoteCount} на skills.sh"
 
-#: src/features/intake-drop.ts:264
+#: src/features/intake-drop.ts:265
 msgid "{name}: archives are not attached by default"
 msgstr "{name}: архіви не додаються за замовчуванням"
 
-#: src/features/intake-drop.ts:266
+#: src/features/intake-drop.ts:267
 msgid "{name}: executables are not attached by default"
 msgstr "{name}: виконувані файли не додаються за замовчуванням"
 
-#: src/features/intake-drop.ts:270
+#: src/features/intake-drop.ts:271
 msgid "{name}: over the per-file size limit"
 msgstr "{name}: понад ліміт розміру на файл"
 
-#: src/features/intake-drop.ts:272
+#: src/features/intake-drop.ts:273
 msgid "{name}: skipped"
 msgstr "{name}: пропущено"
 
-#: src/features/intake-drop.ts:268
+#: src/features/intake-drop.ts:269
 msgid "{name}: unknown file type — attach text, code or images"
 msgstr "{name}: невідомий тип файлу — додавайте текст, код або зображення"
 
@@ -276,7 +280,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} токенів з {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:315
+#: src/features/palette/view.ts:311
 msgid "~{0} tok · {scan}"
 msgstr "~{0} ток · {scan}"
 
@@ -516,6 +520,14 @@ msgstr "Застосування {0} файлів…"
 msgid "Applying..."
 msgstr "Застосування..."
 
+#: src/features/memory-notes.ts:472
+msgid "Approve"
+msgstr "Схвалити"
+
+#: src/features/memory-notes.ts:470
+msgid "Approve suggestion"
+msgstr "Схвалити пропозицію"
+
 #: src/features/thread-library-panel.ts:651
 #: src/features/thread-library-panel.ts:784
 msgid "Archive"
@@ -530,7 +542,7 @@ msgstr "заархівовано"
 msgid "Archived"
 msgstr "Заархівовано"
 
-#: src/features/intake-drop.ts:743
+#: src/features/intake-drop.ts:773
 msgid "Arrow"
 msgstr "Стрілка"
 
@@ -571,7 +583,7 @@ msgstr "Додати обидва"
 msgid "Attach command output"
 msgstr "Прикріпити вивід команди"
 
-#: src/features/intake-drop.ts:748
+#: src/features/intake-drop.ts:778
 msgid "Attach crop"
 msgstr "Додати викрійку"
 
@@ -594,6 +606,10 @@ msgstr "Додати зображення"
 #: src/features/project-instructions.ts:201
 msgid "Attach instructions to the composer"
 msgstr "Долучити інструкції до композера"
+
+#: src/features/memory-notes.ts:404
+msgid "Attach preamble"
+msgstr "Прикріпити преамбулу"
 
 #: src/features/secrets-dialog.ts:145
 msgid "Attach redacted"
@@ -735,7 +751,7 @@ msgstr "Доступно на skills.sh"
 msgid "Back"
 msgstr "Назад"
 
-#: src/features/palette/view.ts:143
+#: src/features/palette/view.ts:139
 msgid "Back to skills"
 msgstr "Назад до skill-ів"
 
@@ -749,11 +765,11 @@ msgstr "Пакет зазнав невдачі на {0} — відкочован
 msgid "Batch undone"
 msgstr "Пакет відкочовано"
 
-#: src/features/intake-drop.ts:745
+#: src/features/intake-drop.ts:775
 msgid "Blur"
 msgstr "Розмиття"
 
-#: src/features/intake-drop.ts:744
+#: src/features/intake-drop.ts:774
 msgid "Box"
 msgstr "Рамка"
 
@@ -905,7 +921,7 @@ msgstr "Останній обмін у кеші ({0} ходів) • Читан�
 #: src/features/code-save.ts:292
 #: src/features/export-dialog.ts:284
 #: src/features/export-panel.ts:349
-#: src/features/intake-drop.ts:751
+#: src/features/intake-drop.ts:781
 #: src/features/ocr-preview-card.ts:233
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
@@ -939,7 +955,7 @@ msgstr "Фіксація не вдалася"
 msgid "Capture this thread"
 msgstr "Зафіксувати цю гілку"
 
-#: src/features/intake-drop.ts:710
+#: src/features/intake-drop.ts:740
 msgid "Captured screenshot"
 msgstr "Скріншот зафіксовано"
 
@@ -1070,7 +1086,7 @@ msgstr "Очистити все"
 msgid "Clear log"
 msgstr "Очистити журнал"
 
-#: src/features/palette/view.ts:162
+#: src/features/palette/view.ts:158
 msgid "Clear search"
 msgstr "Очистити пошук"
 
@@ -1128,7 +1144,7 @@ msgstr "Попередній перегляд вирізку — відреда�
 msgid "Clip refused — no user gesture."
 msgstr "Вирізок відхилено — без жесту користувача."
 
-#: src/features/intake-drop.ts:661
+#: src/features/intake-drop.ts:691
 msgid "Clipboard image could not be normalized"
 msgstr "Зображення з буфера не вдалося нормалізувати"
 
@@ -1195,6 +1211,10 @@ msgstr "Закрити панель бюджету контексту"
 #: src/features/embeddings-manager-panel.ts:132
 msgid "Close embedding model manager"
 msgstr "Закрити менеджер моделей embedding"
+
+#: src/features/memory-notes.ts:361
+msgid "Close memory notes"
+msgstr "Закрити нотатки"
 
 #: src/features/project-instructions.ts:172
 msgid "Close project instructions"
@@ -1769,6 +1789,11 @@ msgstr "Диктовку зупинено."
 msgid "Dictation transcript"
 msgstr "Транскрипт диктовки"
 
+#. placeholder {0}: annotation.suggestion
+#: src/features/answer-grounding.ts:147
+msgid "did you mean {0}?"
+msgstr "мали на увазі {0}?"
+
 #: src/features/prompt-history-panel.ts:455
 msgid "Diff"
 msgstr "Диф"
@@ -1791,6 +1816,10 @@ msgstr "Вимкнено — недовірені інструкції потр�
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
 msgstr "Відхилити"
+
+#: src/features/memory-notes.ts:478
+msgid "Dismiss suggestion"
+msgstr "Відхилити пропозицію"
 
 #: src/features/skill-suggest.ts:159
 msgid "Dismiss the suggestion"
@@ -1841,24 +1870,24 @@ msgstr "Завантажено та керується вашим браузер
 msgid "downloading"
 msgstr "завантаження"
 
-#: src/features/intake-drop.ts:842
+#: src/features/intake-drop.ts:872
 msgid "Drag a selection on the screenshot first"
 msgstr "Спершу перетягніть виділення на скріншоті"
 
-#: src/features/intake-drop.ts:718
+#: src/features/intake-drop.ts:748
 msgid "Drag to select a region, annotate, then attach"
 msgstr "Перетягніть, щоб виділити регіон, анотуйте, потім додайте"
 
-#: src/features/intake-drop.ts:615
+#: src/features/intake-drop.ts:645
 msgid "Drop could not be attached — try the paperclip"
 msgstr "Drop не вдалося додати — спробуйте скріпку"
 
-#: src/features/intake-drop.ts:350
+#: src/features/intake-drop.ts:351
 msgid "Drop files, folders or images to attach"
 msgstr "Перетягуйте файли, папки або зображення, щоб додати"
 
 #. placeholder {0}: rejected.length
-#: src/features/intake-drop.ts:492
+#: src/features/intake-drop.ts:493
 msgid "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget} tokens"
 msgstr "План drop: {acceptedCount} додано, {0} пропущено · {tokens} з {budget} токенів"
 
@@ -1976,9 +2005,17 @@ msgstr "Кожна поведінка Vexel, яку ви можете налаш
 msgid "Everything"
 msgstr "Все"
 
+#: src/features/memory-notes.ts:466
+msgid "evidence"
+msgstr "підстава"
+
 #: src/features/snippet-panel.ts:378
 msgid "expansion is all-or-nothing."
 msgstr "розгортання — все-або-нічого."
+
+#: src/features/memory-notes.ts:447
+msgid "expires"
+msgstr "спливає"
 
 #: src/features/export-dialog.ts:288
 #: src/features/export-panel.ts:353
@@ -2178,7 +2215,7 @@ msgstr "Фільтрувати за сайтом"
 msgid "Filter failures"
 msgstr "Фільтр помилок"
 
-#: src/features/palette/view.ts:223
+#: src/features/palette/view.ts:219
 msgid "Filter references..."
 msgstr "Фільтрувати посилання..."
 
@@ -2187,11 +2224,11 @@ msgstr "Фільтрувати посилання..."
 msgid "Filter rows"
 msgstr "Фільтрувати рядки"
 
-#: src/features/palette/view.ts:226
+#: src/features/palette/view.ts:222
 msgid "Filter skills..."
 msgstr "Фільтрувати skill-и..."
 
-#: src/features/palette/view.ts:225
+#: src/features/palette/view.ts:221
 msgid "Filter this folder or search files..."
 msgstr "Фільтруйте цю папку або шукайте файли..."
 
@@ -2247,9 +2284,16 @@ msgstr "Папка"
 #. placeholder {0}: bundle.included.length
 #. placeholder {1}: plan.skipped.length
 #. placeholder {2}: bundle.totalTokens
-#: src/features/intake-drop.ts:591
+#: src/features/intake-drop.ts:621
 msgid "Folder context from {folderName}: {0} files, {1} skipped · {2} tokens"
 msgstr "Контекст папки з {folderName}: {0} файлів, {1} пропущено · {2} токенів"
+
+#. placeholder {0}: optimized.beforeTokens
+#. placeholder {1}: optimized.afterTokens
+#. placeholder {2}: optimized.excludedCount
+#: src/features/intake-drop.ts:616
+msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
+msgstr "Контекст теки оптимізовано: {0} → {1} токенів, {2} виключено — кожна зміна перелічена у вкладенні"
 
 #: src/doctor/surface.ts:234
 msgid "Folder not connected — pick one from the popup or the palette"
@@ -2309,6 +2353,10 @@ msgstr "Генеруйте високосигнальні unit- та integration
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "Згенероване резюме — {engineLabel}, перевірте за відповіддю."
 
+#: src/features/memory-notes.ts:443
+msgid "global"
+msgstr "глобальна"
+
 #: src/features/cheat-sheet.ts:40
 msgid "Go to the parent folder"
 msgstr "Перейти до батьківської папки"
@@ -2320,6 +2368,15 @@ msgstr "У дозволі відмовлено — перегляньте пол
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
 msgstr "Схвалені сайти"
+
+#: src/features/answer-grounding.ts:124
+msgid "Grounding checks"
+msgstr "Перевірки заземлення"
+
+#. placeholder {0}: String(result.annotations.length)
+#: src/features/answer-grounding.ts:127
+msgid "Grounding checks: {0}"
+msgstr "Перевірки заземлення: {0}"
 
 #: src/audit/audit-surface.ts:119
 msgid "Group by thread"
@@ -2336,6 +2393,10 @@ msgstr "Сховати диф"
 #: src/features/structured-panel.ts:552
 msgid "Hide source"
 msgstr "Сховати джерело"
+
+#: src/features/answer-grounding.ts:137
+msgid "high confidence"
+msgstr "висока впевненість"
 
 #: src/features/voice-dictation-panel.ts:350
 msgid "Hold to dictate"
@@ -2366,24 +2427,28 @@ msgstr "Я погоджуюся завантажити цю модель на ц
 msgid "identical"
 msgstr "ідентичні"
 
-#: src/features/intake-drop.ts:452
-#: src/features/intake-drop.ts:895
+#: src/features/intake-drop.ts:453
+#: src/features/intake-drop.ts:925
 #: src/features/ocr-preview-card.ts:357
 msgid "Image attach failed — the composer refused the file"
 msgstr "Додавання зображення не вдалося — композитор відмовив файл"
 
-#: src/features/intake-drop.ts:431
+#: src/features/intake-drop.ts:432
 msgid "Image attach failed — the composer refused the files"
 msgstr "Додавання зображення не вдалося — композитор відмовив файли"
 
-#: src/features/intake-drop.ts:673
+#: src/features/intake-drop.ts:703
 msgid "Image attached from clipboard"
 msgstr "Зображення додано з буфера обміну"
 
 #. placeholder {0}: file.name
-#: src/features/intake-drop.ts:449
+#: src/features/intake-drop.ts:450
 msgid "Image attached: {0}"
 msgstr "Зображення додано: {0}"
+
+#: src/features/answer-grounding.ts:130
+msgid "import"
+msgstr "import"
 
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
@@ -2518,7 +2583,7 @@ msgstr "Документ інструкцій"
 msgid "Interactive tutorials"
 msgstr "Інтерактивне навчання"
 
-#: src/features/palette/view.ts:116
+#: src/features/palette/view.ts:113
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Інтерактивний вітальний тур і налаштування локальної папки"
 
@@ -2526,7 +2591,7 @@ msgstr "Інтерактивний вітальний тур і налаштув
 msgid "Invalid JSON — nothing applied"
 msgstr "Невалідний JSON — нічого не застосовано"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "Викликати інструмент MCP (запускач за викликом користувача M98)"
 
@@ -2781,12 +2846,12 @@ msgstr "Збіги"
 msgid "Math tools"
 msgstr "Інструменти математики"
 
-#: src/features/palette/view.ts:106
+#: src/features/palette/view.ts:103
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:155
+#: src/features/palette.ts:143
 msgid "MCP result inserted"
 msgstr "Результат MCP вставлено"
 
@@ -2801,6 +2866,19 @@ msgstr "Інструменти MCP (викликані користувачем)
 #: src/features/mcp-run-surface.ts:245
 msgid "MCP tools need the companion native host ("
 msgstr "Інструментам MCP потрібен нативний хост-компаньон ("
+
+#: src/features/answer-grounding.ts:137
+msgid "medium confidence"
+msgstr "середня впевненість"
+
+#: src/features/memory-notes.ts:352
+#: src/features/memory-notes.ts:357
+msgid "Memory notes"
+msgstr "Нотатки"
+
+#: src/features/memory-notes.ts:382
+msgid "Memory notes list"
+msgstr "Список нотаток"
 
 #: src/features/code-save.ts:716
 msgid "Merge"
@@ -2885,11 +2963,11 @@ msgstr "Назва"
 msgid "Name the profile first"
 msgstr "Спочатку назвіть профіль"
 
-#: src/features/palette/view.ts:192
+#: src/features/palette/view.ts:188
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Навігація: стрілки | Вставити: Enter | Батько: ліворуч"
 
-#: src/features/palette/view.ts:191
+#: src/features/palette/view.ts:187
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Навігація: стрілки | Вибір: Пробіл | Додати: Enter | Pack: Shift+Enter"
 
@@ -3073,6 +3151,10 @@ msgstr "Мікрофон не знайдено."
 msgid "No models yet."
 msgstr "Ще немає моделей."
 
+#: src/features/memory-notes.ts:498
+msgid "No notes yet — add one or approve a suggestion."
+msgstr "Нотаток ще немає — додайте одну або схваліть пропозицію."
+
 #: src/features/notify.ts:293
 #: src/popup.ts:90
 #: src/popup.ts:96
@@ -3104,11 +3186,11 @@ msgstr "Збережених рішень щодо можливостей нем
 msgid "No safe skills directory for this name."
 msgstr "Для цієї назви немає безпечного каталогу навичок."
 
-#: src/features/palette/search-effects.ts:45
+#: src/features/palette/search-effects.ts:46
 msgid "No search matches to attach"
 msgstr "Немає збігів для додавання"
 
-#: src/features/palette/view.ts:314
+#: src/features/palette/view.ts:310
 msgid "No secrets detected"
 msgstr "Секретів не виявлено"
 
@@ -3131,6 +3213,10 @@ msgstr "У цьому контексті немає доступного гол�
 #: src/features/ocr-preview-card.ts:321
 msgid "no structure is invented."
 msgstr "нічого не вигадується як структура."
+
+#: src/features/memory-notes.ts:505
+msgid "No suggestions pending."
+msgstr "Очікуваних пропозицій немає."
 
 #: src/audit/audit-surface.ts:192
 msgid "No thread"
@@ -3173,6 +3259,10 @@ msgstr "Ще не перевірено"
 #: src/features/attachment-panel.ts:304
 msgid "Nothing attached yet."
 msgstr "Ще нічого не додано."
+
+#: src/features/memory-notes.ts:510
+msgid "Nothing attaches — the store is empty or nothing matches this workspace."
+msgstr "Нічого не прикріплюється — сховище порожнє або нічого не відповідає цій робочій області."
 
 #: src/features/branch-panel.ts:366
 msgid "Nothing captured yet — captured threads and their forks appear here."
@@ -3459,6 +3549,10 @@ msgstr "Ключ парування прострочений"
 msgid "Paste a patch first"
 msgstr "Спочатку вставте патч"
 
+#: src/features/memory-notes.ts:388
+msgid "Paste a thread to extract preference suggestions…"
+msgstr "Вставте гілку, щоб витягти пропозиції щодо уподобань…"
+
 #: src/features/workflow-runner-panel.ts:215
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Вставте JSON-документ vexel.workflow/v1"
@@ -3522,6 +3616,10 @@ msgstr "Текст патчу"
 #: src/features/apply-patch.ts:258
 msgid "Patched {0}"
 msgstr "Патч застосовано до {0}"
+
+#: src/features/answer-grounding.ts:131
+msgid "path"
+msgstr "шлях"
 
 #: src/features/structured-panel.ts:264
 msgid "Path copied"
@@ -3651,6 +3749,15 @@ msgstr "Можливі секрети: {0}"
 #: src/features/tutorial-panel.ts:101
 #~ msgid "Practice the root-cause and test-writing skills on a worked example, then check the shortcuts."
 #~ msgstr "Відпрацюйте пошук першопричин і написання тестів на розібраному прикладі, потім перегляньте гарячі клавіші."
+
+#: src/features/memory-notes.ts:394
+#: src/features/memory-notes.ts:398
+msgid "Preamble preview"
+msgstr "Перегляд преамбули"
+
+#: src/features/memory-notes.ts:512
+msgid "Preamble tokens:"
+msgstr "Токени преамбули:"
 
 #: src/options.ts:97
 msgid "Preferred voice"
@@ -4042,9 +4149,17 @@ msgstr "Видалення не вдалося: {errMsg}"
 msgid "Remove large attachments"
 msgstr "Видалити великі вкладення"
 
+#: src/features/memory-notes.ts:451
+msgid "Remove note"
+msgstr "Вилучити нотатку"
+
 #: src/features/ai-manager-panel.ts:334
 msgid "Remove record"
 msgstr "Видалити запис"
+
+#: src/features/memory-notes.ts:377
+msgid "Remove selected"
+msgstr "Вилучити вибрані"
 
 #. placeholder {0}: override.pattern
 #: src/options.ts:437
@@ -4318,11 +4433,11 @@ msgid "rows match"
 msgstr "рядків збігається"
 
 #: src/features/command-run-surface.ts:267
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:94
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -4471,25 +4586,25 @@ msgstr "Зберігаємо..."
 msgid "scope {0}"
 msgstr "область {0}"
 
-#: src/features/intake-drop.ts:363
+#: src/features/intake-drop.ts:364
 msgid "Screenshot"
 msgstr "Скріншот"
 
 #. placeholder {0}: String(elapsed)
-#: src/features/intake-drop.ts:910
+#: src/features/intake-drop.ts:940
 msgid "Screenshot attached ({0} ms)"
 msgstr "Скріншот додано ({0} мс)"
 
-#: src/features/intake-drop.ts:942
+#: src/features/intake-drop.ts:972
 msgid "Screenshot capture was denied — retry after interacting with the page"
 msgstr "Фіксацію скріншота відмовлено — спробуйте знову після взаємодії зі сторінкою"
 
-#: src/features/intake-drop.ts:702
+#: src/features/intake-drop.ts:732
 msgid "Screenshot crop"
 msgstr "Викрійка скріншота"
 
-#: src/features/intake-drop.ts:851
-#: src/features/intake-drop.ts:916
+#: src/features/intake-drop.ts:881
+#: src/features/intake-drop.ts:946
 msgid "Screenshot crop failed on this device"
 msgstr "Викрійка скріншота не вдалася на цьому пристрої"
 
@@ -4505,7 +4620,7 @@ msgstr "Прокрутіть до останнього промпта"
 msgid "Scroll to your last prompt"
 msgstr "Прокрутіть до вашого останнього промпта"
 
-#: src/features/palette/view.ts:155
+#: src/features/palette/view.ts:151
 msgid "Search a skill or file..."
 msgstr "Шукайте skill або файл..."
 
@@ -4516,6 +4631,10 @@ msgstr "Шукати в JSON"
 #: src/features/structured-panel.ts:195
 msgid "Search JSON keys and values"
 msgstr "Шукати ключі та значення JSON"
+
+#: src/features/memory-notes.ts:368
+msgid "Search memory notes"
+msgstr "Шукати в нотатках"
 
 #: src/features/prompt-history-panel.ts:307
 msgid "Search prompts"
@@ -4549,6 +4668,10 @@ msgstr "Шукати гілки"
 #: src/features/thread-library-panel.ts:375
 msgid "Search threads…"
 msgstr "Шукати гілки…"
+
+#: src/features/memory-notes.ts:369
+msgid "Search…"
+msgstr "Пошук…"
 
 #: src/features/palette/view-rows.ts:216
 msgid "Searching skills.sh..."
@@ -4592,9 +4715,17 @@ msgstr "Спочатку виберіть режим сеансу."
 msgid "Select all"
 msgstr "Вибрати все"
 
+#: src/features/memory-notes.ts:374
+msgid "Select all notes"
+msgstr "Вибрати всі"
+
 #: src/features/export-dialog.ts:204
 msgid "Select none"
 msgstr "Нічого не вибирати"
+
+#: src/features/memory-notes.ts:433
+msgid "Select note"
+msgstr "Вибрати нотатку"
 
 #: src/features/test-summary-surface.ts:179
 msgid "selected"
@@ -4805,7 +4936,7 @@ msgid "Skill write failed"
 msgstr "Запис skill не вдався"
 
 #: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:146
+#: src/features/palette/view.ts:142
 #: src/popup.ts:256
 msgid "Skills"
 msgstr "Skill-и"
@@ -5010,6 +5141,10 @@ msgstr "Використано сховище {0} МБ з {1} МБ"
 msgid "Stored sealed on this device only."
 msgstr "Зберігається запечатано лише на цьому пристрої."
 
+#: src/features/memory-notes.ts:391
+msgid "Suggest from text"
+msgstr "Запропонувати з тексту"
+
 #. placeholder {0}: suggestion.reasons.map((r) => r.detail).join('; ')
 #: src/features/skill-suggest.ts:168
 msgid "Suggested because {0}"
@@ -5027,9 +5162,17 @@ msgstr "Запропоновані виправлення з локальної 
 msgid "Suggested from the session context"
 msgstr "Запропоновано з контексту сесії"
 
+#: src/features/memory-notes.ts:385
+msgid "Suggested notes"
+msgstr "Запропоновані нотатки"
+
 #: src/features/prompt-rewrite-panel.ts:201
 msgid "Suggested rewrite diff"
 msgstr "Диф запропонованого переписування"
+
+#: src/features/memory-notes.ts:384
+msgid "Suggestions (nothing is stored without approval)"
+msgstr "Пропозиції (нічого не зберігається без схвалення)"
 
 #: src/features/budget-panel.ts:303
 msgid "Summarize"
@@ -5054,6 +5197,10 @@ msgstr "Підозрілий шлях"
 #: src/features/palette/view-rows.ts:277
 msgid "Switch folder"
 msgstr "Перемкнути папку"
+
+#: src/features/answer-grounding.ts:132
+msgid "symbol"
+msgstr "символ"
 
 #: src/features/palette/view-rows.ts:229
 msgid "Symbols"
@@ -5350,6 +5497,10 @@ msgstr "Схема гілки"
 #: src/features/thread-library-panel.ts:820
 msgid "Thread saved to the library"
 msgstr "Гілку збережено до бібліотеки"
+
+#: src/features/memory-notes.ts:387
+msgid "Thread text to analyze"
+msgstr "Текст гілки для аналізу"
 
 #: src/features/project-instructions.ts:189
 msgid "Thread: attached"
@@ -5763,6 +5914,10 @@ msgstr "Що вмикає кожен підтримуваний сайт — з�
 msgid "While the palette is open"
 msgstr "Доки палітра відкрита"
 
+#: src/features/memory-notes.ts:406
+msgid "Wipe all notes"
+msgstr "Стерти всі нотатки"
+
 #: src/features/workflow-runner-panel.ts:271
 msgid "Workflow complete."
 msgstr "Потік завершено."
@@ -5778,6 +5933,10 @@ msgstr "Промпт потоку вставлено — перевірте та
 #: src/features/workflow-runner-panel.ts:196
 msgid "Workflows"
 msgstr "Потоки"
+
+#: src/features/memory-notes.ts:443
+msgid "workspace"
+msgstr "робоча область"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
