@@ -99,6 +99,8 @@ docs-match-code test fails when this file drifts from the registry.
 | `git.branch` | method | `"GIT_BRANCH" · ≤ 16384 B · 60000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `git.commit` | method | `"GIT_COMMIT" · ≤ 65536 B · 120000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `grounding.check` | method | `"GROUNDING_CHECK" · ≤ 1048576 B · 12000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `verify.block` | method | `"VERIFY_BLOCK" · ≤ 524288 B · 150000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `packages.check` | method | `"PACKAGES_CHECK" · ≤ 1048576 B · 20000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `secret.set` | method | `"SECRET_SET" · ≤ 16384 B · 30000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `secret.delete` | method | `"SECRET_DELETE" · ≤ 16384 B · 30000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `secret.list` | method | `"SECRET_LIST" · ≤ 16384 B · 15000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
