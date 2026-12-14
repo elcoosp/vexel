@@ -44,12 +44,15 @@ function stripComments(text: string): string {
 }
 
 /** M21: the only modules allowed to touch IndexedDB (extension-origin
- *  service contexts; content scripts have ZERO usage now). */
+ *  service contexts; content scripts have ZERO usage now). M141 adds the
+ *  plugin sandbox bootstrap, which SHADOWS the worker-global primitives
+ *  and never opens or transacts on a database. */
 const IDB_ALLOWED = new Set([
   'vault' + path.sep + 'main.ts',
   'fs-host' + path.sep + 'main.ts',
   'fs-host' + path.sep + 'page-purge.ts',
   'options.ts',
+  'plugins' + path.sep + 'plugin-worker-entry.ts',
 ])
 
 describe('PRIV-02/SEC-10 — page-origin storage guards', () => {
