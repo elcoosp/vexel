@@ -331,6 +331,17 @@ export interface VexelSettings {
      */
     memoryNotes: boolean
     /**
+     * M138: the personalization engine — the preference rule store with
+     * evidence counts, the extraction over text the user explicitly offers
+     * (the M111 consent model), the threshold-gated suggestions with the
+     * preview, and the adoption that rides the M111 memory store (the
+     * M6 default kill switch). Default on — nothing runs without the
+     * user's explicit paste or click: no background scan, no hidden
+     * application (adopt is the only path), every applied preference is
+     * a visible, removable M111 memory note, and everything stays local.
+     */
+    personalization: boolean
+    /**
      * M87: the prompt template insertion (the `vexel-template-insert`
      * seam over the M87 engine). Default on — the engine is pure string
      * logic (no code execution), the values ride the snapshot the surface
@@ -713,6 +724,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     errorLog: true,
     tutorials: true,
     memoryNotes: true,
+    personalization: true,
     promptTemplates: true,
     skillEditor: true,
     skillSuggest: true,
@@ -1733,6 +1745,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'M111 kill switch: the memory notes store, editor panel, suggestion approval and the budgeted preamble attach. Default on — the store holds only what the user typed or approved, and nothing attaches that the panel does not render.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.personalization',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'M138 kill switch: the personalization engine — the preference rule store with evidence counts, the extraction over text you explicitly paste into the panel (never a background scan), the threshold-gated suggestions with the preview-equals-payload adopt, and the application through the M111 memory store (every applied preference is a visible, removable memory note; local-only, one sealed envelope at rest).',
     since: '0.4.0',
     stability: 'stable',
   },
