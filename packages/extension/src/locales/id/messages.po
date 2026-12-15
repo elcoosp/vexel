@@ -157,6 +157,11 @@ msgstr "{0} dari {1} turn dipilih"
 msgid "{0} possible secrets"
 msgstr "{0} rahasia yang mungkin"
 
+#. placeholder {0}: String(preview.suppressed)
+#: src/features/metrics-transparency.ts:66
+msgid "{0} small buckets stay local (below the threshold)"
+msgstr "{0} kelompok kecil tetap lokal (di bawah ambang batas)"
+
 #. placeholder {0}: String(status.entries)
 #. placeholder {1}: status.model
 #: src/features/embeddings-manager-panel.ts:257
@@ -332,11 +337,11 @@ msgstr "Diterima"
 msgid "active patch revision {0}"
 msgstr "evisi patch aktif {0}"
 
-#: src/options.ts:1033
+#: src/options.ts:1048
 msgid "Active profile"
 msgstr "Profil aktif"
 
-#: src/options.ts:981
+#: src/options.ts:996
 msgid "Activity log"
 msgstr "Log aktivitas"
 
@@ -368,9 +373,13 @@ msgstr "Adopsi"
 msgid "Adopt preference"
 msgstr "Adopsi preferensi"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Advanced"
 msgstr "Tingkat lanjut"
+
+#: src/options.ts:931
+msgid "Aggregate metrics"
+msgstr "Metrik agregat"
 
 #: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
@@ -422,7 +431,7 @@ msgstr "Semua situs"
 msgid "All systems normal"
 msgstr "Semua sistem normal"
 
-#: src/options.ts:90
+#: src/options.ts:91
 msgid "Allow cloud speech engines"
 msgstr "Izinkan mesin ucapan cloud"
 
@@ -519,7 +528,7 @@ msgstr "Penerapan semua diblokir kebijakan: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Terapkan setiap berkas dari jawaban ini sebagai satu batch atomik"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Apply import"
 msgstr "Terapkan impor"
 
@@ -721,7 +730,7 @@ msgstr "Berkas yang dilampirkan: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "Lampiran tidak dapat dihapus"
 
-#: src/options.ts:106
+#: src/options.ts:107
 msgid "Attachment manager panel"
 msgstr "Panel manajer lampiran"
 
@@ -771,7 +780,7 @@ msgid "auto"
 msgstr "otomatis"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:252
+#: src/options.ts:253
 msgid "Auto"
 msgstr "Otomatis"
 
@@ -788,7 +797,7 @@ msgstr "Aturan otomatis"
 msgid "Auto rule attached {0}."
 msgstr "Aturan otomatis melampirkan {0}."
 
-#: src/options.ts:81
+#: src/options.ts:82
 msgid "Auto-format repaired code"
 msgstr "Kode yang diformat ulang otomatis"
 
@@ -854,11 +863,11 @@ msgstr "Titik cabang"
 msgid "Branches"
 msgstr "Cabang"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Bridge"
 msgstr "Jembatan"
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Bridge journal purged"
 msgstr "Jurnal jembatan dibersihkan"
 
@@ -888,7 +897,7 @@ msgstr "Jembatan dipasangkan"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Jembatan dipasangkan — permintaan tanda tangan diaktifkan"
 
-#: src/options.ts:114
+#: src/options.ts:115
 msgid "Bridge pairing"
 msgstr "Pemasantian jembatan"
 
@@ -900,7 +909,7 @@ msgstr "Pemasantian jembatan kedaluwarsa — pasangkan lagi"
 msgid "Bridge running"
 msgstr "Jembatan berjalan"
 
-#: src/options.ts:758
+#: src/options.ts:759
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge tidak dapat dijangkau — jurnal tersimpan"
 
@@ -928,7 +937,7 @@ msgstr "Browser tidak didukung"
 msgid "Budget"
 msgstr "Anggaran"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Budget warn threshold (%)"
 msgstr "Batas peringatan anggaran (%)"
 
@@ -968,7 +977,7 @@ msgstr "Mesin lokal terbundel"
 msgid "bundled selectors (no patch applied)"
 msgstr "elektor bawaan (tidak ada patch diterapkan)"
 
-#: src/options.ts:102
+#: src/options.ts:103
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "Cache jawaban di perangkat ini"
@@ -978,7 +987,7 @@ msgstr "Cache jawaban di perangkat ini"
 msgid "cached"
 msgstr "dari cache"
 
-#: src/options.ts:103
+#: src/options.ts:104
 msgid "Cached answers expire after (days)"
 msgstr "Cache jawaban kedaluwarsa setelah (hari)"
 
@@ -1001,8 +1010,8 @@ msgstr "Cache tukaran terakhir ({0} giliran) • Membaca"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:802
-#: src/options.ts:833
+#: src/options.ts:803
+#: src/options.ts:834
 msgid "Cancel"
 msgstr "Batal"
 
@@ -1014,7 +1023,7 @@ msgstr "Dibatalkan"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "Keputusan kemampuan dikelola oleh kebijakan organisasi Anda — permintaan dan izin yang diingat dinonaktifkan."
 
-#: src/options.ts:959
+#: src/options.ts:974
 msgid "Capability grants"
 msgstr "Pemberian kemampuan"
 
@@ -1076,8 +1085,8 @@ msgstr "Rantai putus di posisi {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "Rantai terverifikasi — setiap entri yang dicatat utuh."
 
-#: src/options.ts:183
-#: src/options.ts:214
+#: src/options.ts:184
+#: src/options.ts:215
 msgid "Change"
 msgstr "Ubah"
 
@@ -1090,6 +1099,15 @@ msgstr "diubah"
 #: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "anal {state} (opt-in)"
+
+#: src/features/metrics-transparency.ts:63
+msgid "Channel off — nothing is collected or sent"
+msgstr "Salur mati — tidak ada yang dikumpulkan atau dikirim"
+
+#. placeholder {0}: String(status.dayCount)
+#: src/features/metrics-transparency.ts:62
+msgid "Channel on — {0} buckets above the anonymity threshold"
+msgstr "Salur nyala — {0} kelompok di atas ambang anonimitas"
 
 #: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
@@ -1167,11 +1185,11 @@ msgstr "Bersihkan"
 msgid "Clear all"
 msgstr "Bersihkan semua"
 
-#: src/options.ts:829
+#: src/options.ts:830
 msgid "Clear all Vexel data"
 msgstr "Bersihkan semua data Vexel"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear all Vexel data?"
 msgstr "Bersihkan semua data Vexel?"
 
@@ -1180,7 +1198,7 @@ msgstr "Bersihkan semua data Vexel?"
 msgid "Clear cached threads"
 msgstr "Bersihkan thread tercache"
 
-#: src/options.ts:836
+#: src/options.ts:837
 msgid "Clear everything"
 msgstr "Bersihkan semua"
 
@@ -1198,7 +1216,7 @@ msgid "Clear vectors"
 msgstr "Bersihkan vektor"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:759
+#: src/options.ts:760
 msgid "Cleared {0} storage entries"
 msgstr "Dibersihkan {0} entri penyimpanan"
 
@@ -1418,11 +1436,11 @@ msgid "Code only"
 msgstr "Code only"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:95
+#: src/options.ts:96
 msgid "Code reading"
 msgstr "Code reading"
 
-#: src/options.ts:80
+#: src/options.ts:81
 msgid "Code repair"
 msgstr "Code repair"
 
@@ -1461,7 +1479,7 @@ msgstr "Collecting failed — the inspected page refused the collector."
 msgid "Command"
 msgstr "Command"
 
-#: src/options.ts:107
+#: src/options.ts:108
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "Command palette"
@@ -1569,7 +1587,7 @@ msgstr "Connected: {name} (click to switch)"
 msgid "Console"
 msgstr "Console"
 
-#: src/options.ts:48
+#: src/options.ts:49
 msgid "Context"
 msgstr "Context"
 
@@ -1582,7 +1600,7 @@ msgstr "Context budget"
 msgid "Context budget opened"
 msgstr "Context budget opened"
 
-#: src/options.ts:77
+#: src/options.ts:78
 msgid "Context token budget"
 msgstr "Context token budget"
 
@@ -1818,7 +1836,7 @@ msgstr "Tidak dapat menghapus penghitung."
 msgid "Counters wiped."
 msgstr "Penghitung dihapus."
 
-#: src/options.ts:1039
+#: src/options.ts:1054
 msgid "Create from current settings"
 msgstr "Create from current settings"
 
@@ -1845,7 +1863,7 @@ msgstr "Data diringkas: {0} baris, {1} token alih-alih {2}"
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Debug dan uji, dari awal hingga akhir"
 
-#: src/options.ts:115
+#: src/options.ts:116
 msgid "Debug logging"
 msgstr "Debug logging"
 
@@ -1864,7 +1882,7 @@ msgstr "Default voice"
 msgid "Delete"
 msgstr "Delete"
 
-#: src/options.ts:1042
+#: src/options.ts:1057
 msgid "Delete active profile"
 msgstr "Delete active profile"
 
@@ -1910,7 +1928,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools report copied — no composer found on this tab."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:896
+#: src/options.ts:897
 msgid "Diagnostics"
 msgstr "Diagnostics"
 
@@ -1936,11 +1954,11 @@ msgstr "Dictation idle"
 msgid "Dictation is off — enable it in settings first."
 msgstr "Dictation is off — enable it in settings first."
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Dictation language"
 msgstr "Dictation language"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Dictation mode"
 msgstr "Dictation mode"
 
@@ -2004,7 +2022,7 @@ msgid "Dismiss the suggestion"
 msgstr "Abaikan saran"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:856
+#: src/options.ts:857
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2132,6 +2150,10 @@ msgstr "Akhiri alur"
 msgid "Engine"
 msgstr "Engine"
 
+#: src/features/metrics-transparency.ts:148
+msgid "Erase everything"
+msgstr "Hapus semuanya"
+
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "Kesalahan"
@@ -2157,7 +2179,7 @@ msgstr "Errors and warnings"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 
-#: src/options.ts:901
+#: src/options.ts:902
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 
@@ -2189,11 +2211,11 @@ msgstr "Estimates ride the on-device M42 token counter (+/-20% p95 calibration).
 msgid "Every message"
 msgstr "Setiap pesan"
 
-#: src/options.ts:986
+#: src/options.ts:1001
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Setiap tindakan companion yang sensitif — baca, tulis, perintah, instalasi, dan keputusan pemberian izin — dicatat dalam log berantai hash lokal yang dapat Anda filter, ekspor, dan verifikasi."
 
-#: src/options.ts:786
+#: src/options.ts:787
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Every Vexel behavior you can tune, with its default one click away."
 
@@ -2266,7 +2288,7 @@ msgstr "Ekspor PNG"
 msgid "Export redacted: {0}"
 msgstr "Ekspor diedit: {0}"
 
-#: src/options.ts:797
+#: src/options.ts:798
 msgid "Export settings"
 msgstr "Pengaturan ekspor"
 
@@ -2362,7 +2384,7 @@ msgstr "Favorit"
 msgid "Favorites apply to a branch leaf."
 msgstr "Favorit berlaku untuk cabang daun."
 
-#: src/options.ts:54
+#: src/options.ts:55
 #: src/popup.ts:346
 msgid "Features"
 msgstr "Fitur"
@@ -2465,7 +2487,7 @@ msgstr "Selesai membaca"
 msgid "First message"
 msgstr "Hanya pesan pertama"
 
-#: src/options.ts:111
+#: src/options.ts:112
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "Pemulaan saat pertama kali"
@@ -2575,7 +2597,7 @@ msgstr "Sering:"
 msgid "From: {title}"
 msgstr "Dari: {title}"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "General"
 msgstr "Umum"
 
@@ -2744,8 +2766,8 @@ msgstr "Impor ditolak — bundel tidak dikenal atau rusak."
 msgid "Import review opened"
 msgstr "Tinjauan impor dibuka"
 
-#: src/options.ts:794
-#: src/options.ts:801
+#: src/options.ts:795
+#: src/options.ts:802
 msgid "Import settings"
 msgstr "Impor pengaturan"
 
@@ -2801,7 +2823,7 @@ msgstr "Sertakan teks mode"
 msgid "Inject staged + unstaged repository changes"
 msgstr "Masukkan perubahan repositori yang di-staging + tidak di-staging"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Input"
 msgstr "Input"
 
@@ -2848,7 +2870,7 @@ msgstr "kesalahan instalasi"
 msgid "Install failed: {errMsg}"
 msgstr "Instalasi gagal: {errMsg}"
 
-#: src/options.ts:110
+#: src/options.ts:111
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Cache pratinjau instan"
@@ -2861,7 +2883,7 @@ msgstr "Instruksi dilampirkan ke composer — tidak ada yang dikirim."
 msgid "Instructions document"
 msgstr "Dokumen instruksi"
 
-#: src/options.ts:113
+#: src/options.ts:114
 msgid "Interactive tutorials"
 msgstr "Tutorial interaktif"
 
@@ -2869,7 +2891,7 @@ msgstr "Tutorial interaktif"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Tur sambutan interaktif & pengaturan folder lokal"
 
-#: src/options.ts:586
+#: src/options.ts:587
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON tidak valid — tidak ada yang diterapkan"
 
@@ -2961,7 +2983,7 @@ msgstr "Pengetahuan dari \"{0}\" dilampirkan"
 msgid "language"
 msgstr "bahasa"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Language"
 msgstr "Bahasa"
 
@@ -2977,9 +2999,14 @@ msgstr "Penempelan besar disimpan sebagai teks di komposer"
 msgid "Large paste restored partially as text"
 msgstr "Penempelan besar dipulihkan sebagian sebagai teks"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Large paste threshold"
 msgstr "Ambang penempelan besar"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:73
+msgid "Last attempt {at}: {0}"
+msgstr "Percobaan terakhir {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -2989,6 +3016,11 @@ msgstr "emeriksaan terakhir: {0}"
 #: src/popup.ts:260
 msgid "Last prompt"
 msgstr "Prompt terakhir"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:72
+msgid "Last send {at}: {0}"
+msgstr "Kirim terakhir {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3100,7 +3132,7 @@ msgstr "Jembatan Lokal Terhubung"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr "Embedding lokal bersifat opsional — aktifkan di pengaturan di bawah."
 
-#: src/options.ts:87
+#: src/options.ts:88
 msgid "Local engines only"
 msgstr "Hanya mesin lokal"
 
@@ -3132,11 +3164,11 @@ msgstr "Thread panjang — model mungkin mengabaikan detail sebelumnya"
 msgid "Low usage"
 msgstr "Penggunaan rendah"
 
-#: src/options.ts:878
+#: src/options.ts:879
 msgid "Manage AI models"
 msgstr "Kelola model AI"
 
-#: src/options.ts:886
+#: src/options.ts:887
 msgid "Manage embeddings"
 msgstr "Kelola embedding"
 
@@ -3274,7 +3306,7 @@ msgstr "Dibisukan — saran ini tidak akan muncul lagi."
 msgid "Name"
 msgstr "Nama"
 
-#: src/options.ts:532
+#: src/options.ts:533
 msgid "Name the profile first"
 msgstr "Berikan nama profil terlebih dahulu"
 
@@ -3310,7 +3342,7 @@ msgstr "folder baru"
 msgid "New folder on save"
 msgstr "Folder baru saat simpan"
 
-#: src/options.ts:1036
+#: src/options.ts:1051
 msgid "New profile name"
 msgstr "Nama profil baru"
 
@@ -3336,7 +3368,7 @@ msgstr "Blok berikutnya"
 msgid "next check: {0}"
 msgstr "emeriksaan berikutnya: {0}"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Next code block"
 msgstr "Blok kode berikutnya"
 
@@ -3344,7 +3376,7 @@ msgstr "Blok kode berikutnya"
 msgid "Next error"
 msgstr "Kesalahan berikutnya"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Next prompt"
 msgstr "Prompt berikutnya"
 
@@ -3361,7 +3393,7 @@ msgstr "Tab asisten tidak ditemukan — buka asisten Anda dan coba lagi."
 msgid "No audit entries match the current filters."
 msgstr "Tidak ada entri log yang cocok dengan filter saat ini."
 
-#: src/options.ts:604
+#: src/options.ts:605
 msgid "No changes"
 msgstr "Tidak ada perubahan"
 
@@ -3503,11 +3535,11 @@ msgstr "Belum ada notifikasi"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Tidak ada kerangka — jawaban ini tidak memiliki heading, daftar, atau kode."
 
-#: src/options.ts:447
+#: src/options.ts:448
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Belum ada override per-site — pin profil ke situs di bawah."
 
-#: src/options.ts:401
+#: src/options.ts:402
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "Tidak ada profil"
@@ -3677,6 +3709,14 @@ msgstr "Belum ada yang dibandingkan — pilih dua jawaban atau thread."
 msgid "Nothing to compare yet."
 msgstr "Belum ada yang dibandingkan."
 
+#: src/features/metrics-transparency.ts:125
+msgid "Nothing to preview — the channel is off or every bucket is below the anonymity threshold."
+msgstr "Tidak ada untuk pratinjau — salur mati atau semua kelompok di bawah ambang anonimitas."
+
+#: src/features/metrics-transparency.ts:128
+msgid "Nothing to preview yet — use a feature first."
+msgstr "Belum ada untuk pratinjau — gunakan fitur dulu."
+
 #: src/features/read-aloud-panel.ts:580
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "Belum ada yang dibaca — buka thread dengan jawaban."
@@ -3690,7 +3730,7 @@ msgstr "Tidak ada yang bisa ringkas — jawaban ini tidak berisi teks biasa."
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Belum ada yang bisa diringkas — percakapan masih kosong."
 
-#: src/options.ts:74
+#: src/options.ts:75
 msgid "Notification history"
 msgstr "Riwayat notifikasi"
 
@@ -3736,7 +3776,7 @@ msgstr "Saat gagal"
 msgid "On the page (never while typing)"
 msgstr "Di halaman (tidak saat mengetik)"
 
-#: src/options.ts:868
+#: src/options.ts:869
 msgid "On-device AI"
 msgstr "AI perangkat"
 
@@ -3744,7 +3784,7 @@ msgstr "AI perangkat"
 msgid "on-device model"
 msgstr "model perangkat"
 
-#: src/options.ts:96
+#: src/options.ts:97
 msgid "On-device voices only"
 msgstr "Hanya suara perangkat"
 
@@ -3812,7 +3852,7 @@ msgstr "Buka log error"
 msgid "Open the Doctor page"
 msgstr "Buka halaman Doctor"
 
-#: src/options.ts:906
+#: src/options.ts:907
 msgid "Open the error log"
 msgstr "Buka laci riwayat notifikasi"
 
@@ -3841,6 +3881,10 @@ msgstr "Optimalkan query SQL lambat, indeks komposit, dan rencana eksekusi."
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Outline"
 
+#: src/options.ts:936
+msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
+msgstr "Penghitung opsional khusus agregat — mati secara bawaan, tanpa pengidentifikasi, kelompok di bawah ambang anonimitas tidak pernah keluar dari perangkat, dan pratinjau muatan persis seperti yang dikirim. Arahkan ke kolektor Anda sendiri untuk meng-host sendiri."
+
 #: src/features/reading-panel.ts:232
 msgid "Outline"
 msgstr "Outline"
@@ -3868,7 +3912,7 @@ msgstr "melebihi anggaran"
 msgid "Override and save skill"
 msgstr "Timpa dan simpan keahlian"
 
-#: src/options.ts:521
+#: src/options.ts:522
 msgid "Override saved"
 msgstr "Timpa yang tersimpan"
 
@@ -3970,7 +4014,7 @@ msgstr "Teks tempelan tidak dapat dikirim — salin lagi dari sumbernya"
 msgid "Paste inline"
 msgstr "Tempel di tempat"
 
-#: src/options.ts:105
+#: src/options.ts:106
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "Intersepsi tempel"
@@ -3997,7 +4041,7 @@ msgstr "Teks ditempel di tempat — lampiran dihapus"
 msgid "Patch failed: {relPath}"
 msgstr "Pembenaran gagal: {relPath}"
 
-#: src/options.ts:89
+#: src/options.ts:90
 msgid "Patch feed URL"
 msgstr "RL umpan patch"
 
@@ -4037,7 +4081,7 @@ msgstr "Path disalin"
 msgid "Pause"
 msgstr "Jeda"
 
-#: src/options.ts:94
+#: src/options.ts:95
 msgid "Pause between blocks (ms)"
 msgstr "Jeda antar blok (ms)"
 
@@ -4100,7 +4144,7 @@ msgstr "Pilih folder"
 msgid "Pin"
 msgstr "Sematkan"
 
-#: src/options.ts:1049
+#: src/options.ts:1064
 msgid "Pin override"
 msgstr "Timpa sematan"
 
@@ -4113,7 +4157,7 @@ msgstr "disematkan"
 msgid "Pinned"
 msgstr "Disematkan"
 
-#: src/options.ts:319
+#: src/options.ts:320
 msgid "Pinned by policy"
 msgstr "Disematkan oleh kebijakan"
 
@@ -4173,11 +4217,11 @@ msgstr "Pratinjau pembuka"
 msgid "Preamble tokens:"
 msgstr "Token pembuka:"
 
-#: src/options.ts:97
+#: src/options.ts:98
 msgid "Preferred voice"
 msgstr "Suara yang diinginkan"
 
-#: src/options.ts:191
+#: src/options.ts:192
 msgid "Press keys…"
 msgstr "Tekan tombol…"
 
@@ -4197,7 +4241,7 @@ msgstr "Pratinjau file yang dipilih"
 msgid "Previous block"
 msgstr "Blok sebelumnya"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Previous code block"
 msgstr "Blok kode sebelumnya"
 
@@ -4205,32 +4249,32 @@ msgstr "Blok kode sebelumnya"
 msgid "Previous error"
 msgstr "Kesalahan sebelumnya"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Previous prompt"
 msgstr "Prompt sebelumnya"
 
-#: src/options.ts:53
+#: src/options.ts:54
 msgid "Privacy"
 msgstr "Privasi"
 
-#: src/options.ts:1048
+#: src/options.ts:1063
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Profil"
 
-#: src/options.ts:483
+#: src/options.ts:484
 msgid "Profile applied"
 msgstr "Profil diterapkan"
 
-#: src/options.ts:541
+#: src/options.ts:542
 msgid "Profile created from current settings"
 msgstr "Profil dibuat dari pengaturan saat ini"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Profile deleted"
 msgstr "Profil dihapus"
 
-#: src/options.ts:1023
+#: src/options.ts:1038
 msgid "Profiles & per-site settings"
 msgstr "Profil & pengaturan per-situs"
 
@@ -4361,12 +4405,12 @@ msgstr "Baca"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:52
-#: src/options.ts:99
+#: src/options.ts:53
+#: src/options.ts:100
 msgid "Read aloud"
 msgstr "Baca lantang"
 
-#: src/options.ts:98
+#: src/options.ts:99
 msgid "Read aloud card"
 msgstr "Kartu baca lantang"
 
@@ -4446,7 +4490,7 @@ msgstr "Dijalin ulang dan diverifikasi dengan {engineLabel} ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Dijalin ulang dari blok terpisah (pemeriksaan sintaks asli tidak tersedia)"
 
-#: src/options.ts:112
+#: src/options.ts:113
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "Cache file terbaru"
@@ -4550,7 +4594,7 @@ msgstr "Petakan pintas halaman di halaman opsi; pintas tingkat browser dikelola 
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:436
+#: src/options.ts:437
 msgid "Remove"
 msgstr "Hapus"
 
@@ -4594,7 +4638,7 @@ msgid "Remove selected"
 msgstr "Hapus yang dipilih"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:437
+#: src/options.ts:438
 msgid "Remove the override for {0}"
 msgstr "Hapus override untuk {0}"
 
@@ -4615,11 +4659,11 @@ msgstr "Ubah nama"
 msgid "Rendered skill inserted into the composer — nothing was sent."
 msgstr "Keahlian yang dirender disisipkan ke composer — tidak ada yang dikirim."
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Repair"
 msgstr "Perbaiki"
 
-#: src/options.ts:82
+#: src/options.ts:83
 msgid "Repair scan interval (ms)"
 msgstr "Interval pemindaian perbaikan (ms)"
 
@@ -4672,16 +4716,16 @@ msgstr "Paket repro dibuat — tinjau pratinjau, lalu salin atau unduh."
 msgid "Requesting microphone…"
 msgstr "Meminta mikrofon…"
 
-#: src/options.ts:327
+#: src/options.ts:328
 msgid "Reset"
 msgstr "Atur ulang"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:328
+#: src/options.ts:329
 msgid "Reset {0} to its default"
 msgstr "Atur ulang {0} ke default"
 
-#: src/options.ts:798
+#: src/options.ts:799
 msgid "Reset all"
 msgstr "Atur ulang semua"
 
@@ -4697,7 +4741,7 @@ msgstr "Atur ulang preferensi"
 msgid "Reset session"
 msgstr "Atur ulang sesi"
 
-#: src/options.ts:150
+#: src/options.ts:151
 msgid "Reset undone"
 msgstr "Pengaturan ulang dibatalkan"
 
@@ -4705,7 +4749,7 @@ msgstr "Pengaturan ulang dibatalkan"
 msgid "Reset view"
 msgstr "Atur ulang tampilan"
 
-#: src/options.ts:76
+#: src/options.ts:77
 msgid "Respect ignore rules"
 msgstr "Hormati aturan abaikan"
 
@@ -4714,7 +4758,7 @@ msgstr "Hormati aturan abaikan"
 msgid "Restore"
 msgstr "Pulihkan"
 
-#: src/options.ts:140
+#: src/options.ts:141
 msgid "Restore the settings from before the reset"
 msgstr "Pulihkan pengaturan dari sebelum pengaturan ulang"
 
@@ -4907,7 +4951,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "Jalankan sel"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "Run checks"
 msgstr "Jalankan pemeriksaan"
 
@@ -4919,7 +4963,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "Jalankan pipeline"
 
-#: src/options.ts:861
+#: src/options.ts:862
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Jalankan pemeriksaan koneksi dan penyimpanan — setiap masalah yang ditemukan datang dengan perbaikan."
 
@@ -4986,7 +5030,7 @@ msgstr "Simpan saja (timpa)"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Simpan blok kode ke file lokal melalui Vexel Bridge"
 
-#: src/options.ts:108
+#: src/options.ts:109
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "Simpan kode ke file"
@@ -5014,7 +5058,7 @@ msgstr "Simpan keahlian"
 msgid "Save snippet"
 msgstr "Simpan cuplikan"
 
-#: src/options.ts:1028
+#: src/options.ts:1043
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Simpan pengaturan saat ini sebagai profil bernama, beralih antar profil, dan sematkan satu ke situs."
 
@@ -5027,7 +5071,7 @@ msgstr "Simpan blok kode dari percakapan ini"
 msgid "Save to file"
 msgstr "Simpan ke file"
 
-#: src/options.ts:288
+#: src/options.ts:289
 msgid "Saved"
 msgstr "Disimpan"
 
@@ -5083,7 +5127,7 @@ msgstr "Pemotongan screenshot gagal di perangkat ini"
 msgid "Screenshot text recognition"
 msgstr "Pengenalan teks screenshot"
 
-#: src/options.ts:69
+#: src/options.ts:70
 msgid "Scroll to last prompt"
 msgstr "Gulir ke prompt terakhir"
 
@@ -5115,7 +5159,7 @@ msgstr "Cari prompt"
 msgid "Search prompts…"
 msgstr "Cari prompt…"
 
-#: src/options.ts:791
+#: src/options.ts:792
 msgid "Search settings"
 msgstr "Cari pengaturan"
 
@@ -5221,8 +5265,8 @@ msgstr "Pilih catatan"
 msgid "selected"
 msgstr "dipilih"
 
-#: src/options.ts:57
-#: src/options.ts:916
+#: src/options.ts:58
+#: src/options.ts:917
 msgid "Selector hot-patches"
 msgstr "ot-patch selektor"
 
@@ -5240,6 +5284,10 @@ msgstr "Kirim saja"
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "Pengiriman diblokir — kemungkinan rahasia: {0}"
+
+#: src/features/metrics-transparency.ts:139
+msgid "Send now"
+msgstr "Kirim sekarang"
 
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
@@ -5266,6 +5314,10 @@ msgstr "Mode sesi: tidak ada"
 msgid "Session reset."
 msgstr "Sesi diatur ulang."
 
+#: src/features/metrics-transparency.ts:127
+msgid "Set an https collection endpoint to preview the payload."
+msgstr "Atur titik pengumpulan https untuk pratinjau muatan."
+
 #: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "Mengubah utas ke mode Arsitek — sistem dan trade-off sebelum kode."
@@ -5278,15 +5330,15 @@ msgstr "Mengubah utas ke mode Debugger — analisis akar masalah berbasis bukti.
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Mengubah utas ke mode Pengulas — tinjauan kode yang ketat dan terstruktur."
 
-#: src/options.ts:650
+#: src/options.ts:651
 msgid "Settings exported"
 msgstr "Pengaturan diekspor"
 
-#: src/options.ts:637
+#: src/options.ts:638
 msgid "Settings imported"
 msgstr "Pengaturan diimpor"
 
-#: src/options.ts:814
+#: src/options.ts:815
 msgid "Settings reset — defaults restored"
 msgstr "Pengaturan direset — pengaturan default dipulihkan"
 
@@ -5299,11 +5351,11 @@ msgstr "Tautan berbagi disalin — penerima meninjau sebelum memasang."
 msgid "Share link refused: {0}"
 msgstr "Tautan berbagi ditolak: {0}"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Shortcut cheat sheet"
 msgstr "Cheat sheet shortcut"
 
-#: src/options.ts:47
+#: src/options.ts:48
 msgid "Shortcuts"
 msgstr "Shortcut"
 
@@ -5353,11 +5405,11 @@ msgstr "Masuk ke {0} di gantungan kunci Vexel terlebih dahulu."
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "Masuk ke GitHub di keychain Vexel terlebih dahulu."
 
-#: src/options.ts:88
+#: src/options.ts:89
 msgid "Signed selector hot-patches"
 msgstr "ot-patch selektor bertanda tangan"
 
-#: src/options.ts:921
+#: src/options.ts:922
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "embaruan selektor bertanda tangan, hanya data, untuk drift situs — mati secara bawaan, diverifikasi terhadap kunci yang dipinkan, dan selektor bawaan selalu berfungsi."
 
@@ -5365,15 +5417,15 @@ msgstr "embaruan selektor bertanda tangan, hanya data, untuk drift situs — mat
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Sederhanakan fungsi kompleks, hapus kode mati, dan tingkatkan keamanan tipe tanpa perubahan perilaku."
 
-#: src/options.ts:1045
+#: src/options.ts:1060
 msgid "Site (host or *.suffix)"
 msgstr "Situs (host atau *.suffix)"
 
-#: src/options.ts:933
+#: src/options.ts:948
 msgid "Site access"
 msgstr "Akses situs"
 
-#: src/options.ts:1004
+#: src/options.ts:1019
 msgid "Site capability matrix"
 msgstr "Matriks kemampuan situs"
 
@@ -5480,7 +5532,7 @@ msgstr "Melewati {0} path tidak aman: {1}"
 msgid "Smart paste attachment"
 msgstr "Lampiran paste pintar"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Smart paste confidence (%)"
 msgstr "Keyakinan paste pintar (%)"
 
@@ -5564,7 +5616,7 @@ msgid "Sources copied as Markdown."
 msgstr "Sumber disalin sebagai Markdown."
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:93
+#: src/options.ts:94
 msgid "Speech rate"
 msgstr "Kecepatan ucapan"
 
@@ -5651,7 +5703,7 @@ msgstr "Hentikan"
 msgid "Storage quota tight"
 msgstr "Kuota penyimpanan menipis"
 
-#: src/options.ts:677
+#: src/options.ts:678
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Penyimpanan tidak tersedia — tidak ada yang dihapus"
 
@@ -5838,7 +5890,7 @@ msgstr "Pohon cabang memerlukan pustaka thread — aktifkan di pengaturan terleb
 msgid "The browser refused the request — nothing was changed."
 msgstr "Browser menolak permintaan — tidak ada yang diubah."
 
-#: src/options.ts:873
+#: src/options.ts:874
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Model browser bawaan dan mesin lokal terbundel — semuanya berjalan di perangkat ini."
 
@@ -5878,7 +5930,7 @@ msgstr "Companion menolak pencabutan itu — apakah permukaan policy M74 sedang 
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "Companion menolak verifikasi itu — apakah permukaan audit M75 sedang berjalan?"
 
-#: src/options.ts:964
+#: src/options.ts:979
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "Companion menolak penulisan, eksekusi formatter, dan instalasi skill tanpa pemberian izin eksplisit — keputusan diingat per cakupan (sekali, sesi, selalu) dan pencabutan langsung berlaku."
 
@@ -5914,6 +5966,10 @@ msgstr "Log error menolak pembacaan — apakah kontensi ekstensi valid?"
 msgid "The log is empty."
 msgstr "Log kosong."
 
+#: src/features/metrics-transparency.ts:108
+msgid "The metrics channel status is unavailable in this context."
+msgstr "Status salur metrik tidak tersedia dalam konteks ini."
+
 #: src/features/session-modes-bar.ts:334
 msgid "The mode text applies to the first message of this thread."
 msgstr "Teks mode berlaku untuk pesan pertama utas ini."
@@ -5933,6 +5989,10 @@ msgstr "Paket repro terlalu besar untuk diekspor."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "embatalan gagal — patch yang diterapkan tetap tercatat."
+
+#: src/features/metrics-transparency.ts:144
+msgid "The send was refused."
+msgstr "Pengiriman ditolak."
 
 #: src/features/skill-suggest.ts:368
 msgid "The skill content could not be loaded."
@@ -5958,7 +6018,7 @@ msgstr "Alat melaporkan galat"
 msgid "The workspace could not be read."
 msgstr "Ruang kerja tidak dapat dibaca."
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Theme"
 msgstr "Tema"
 
@@ -6008,7 +6068,7 @@ msgstr "Halaman ini terlihat seperti portal kesehatan atau medis."
 msgid "This page looks like an email inbox."
 msgstr "Halaman ini terlihat seperti kotak masuk email."
 
-#: src/options.ts:841
+#: src/options.ts:842
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Ini menghapus secara permanen setiap entri penyimpanan Vexel, cache jawaban terenkripsi dan kuncinya, kredensial folder terhubung, file yang di-cache, dan kunci pasangan bridge di perangkat ini. Pengaturan kembali ke default. Ini tidak dapat dibatalkan."
 
@@ -6028,7 +6088,7 @@ msgstr "Alat ini tidak menerima argumen"
 msgid "Thread captured"
 msgstr "Thread tertangkap"
 
-#: src/options.ts:109
+#: src/options.ts:110
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "Ekspor thread & Daftar isi"
@@ -6114,7 +6174,7 @@ msgstr "Alihkan instruksi untuk utas ini"
 msgid "Toggle multi-select on the selected rows"
 msgstr "Aktifkan multi-pilih pada baris yang dipilih"
 
-#: src/options.ts:79
+#: src/options.ts:80
 msgid "Token calibration (%)"
 msgstr "Kalibrasi token (%)"
 
@@ -6151,11 +6211,11 @@ msgstr "Transkrip disisipkan"
 msgid "Tree truncated to fit the render budget"
 msgstr "Pohon dipotong agar sesuai dengan anggaran render"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Trigger characters"
 msgstr "Karakter pemicu"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Trigger mode"
 msgstr "Mode pemicu"
 
@@ -6199,7 +6259,7 @@ msgstr "Aktifkan {0}: ~ {1} token"
 msgid "Turns"
 msgstr "Putaran"
 
-#: src/options.ts:101
+#: src/options.ts:102
 msgid "Turns to keep rendered"
 msgstr "Putaran yang akan ditampilkan"
 
@@ -6268,7 +6328,7 @@ msgstr "Pembatalan gagal untuk beberapa file"
 msgid "Undo fix"
 msgstr "Urungkan perbaikan"
 
-#: src/options.ts:139
+#: src/options.ts:140
 msgid "Undo reset"
 msgstr "Urungkan atur ulang"
 
@@ -6471,11 +6531,11 @@ msgstr "Mode sesi Vexel"
 msgid "Vexel session modes"
 msgstr "Mode sesi Vexel"
 
-#: src/options.ts:781
+#: src/options.ts:782
 msgid "Vexel settings"
 msgstr "Pengaturan Vexel"
 
-#: src/options.ts:938
+#: src/options.ts:953
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel tetap tidak aktif di asal yang belum Anda berikan — mengaktifkan situs membawa prompt permissan eksplisit per-asal dan dapat dibatalkan kapan saja."
 
@@ -6488,11 +6548,11 @@ msgstr "Vexel tetap tidak aktif di asal yang belum Anda berikan — mengaktifkan
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel diperbarui — muat ulang halaman untuk mengaktifkannya kembali."
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Virtualization"
 msgstr "Virtualisasi"
 
-#: src/options.ts:100
+#: src/options.ts:101
 msgid "Virtualize long threads"
 msgstr "Virtualisasi percakapan panjang"
 
@@ -6502,9 +6562,9 @@ msgstr "Suara"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:51
-#: src/options.ts:84
-#: src/options.ts:91
+#: src/options.ts:52
+#: src/options.ts:85
+#: src/options.ts:92
 msgid "Voice dictation"
 msgstr "Dikte suara"
 
@@ -6532,7 +6592,7 @@ msgstr "Pengintip web"
 msgid "Welcome to Vexel"
 msgstr "Selamat datang di Vexel"
 
-#: src/options.ts:1009
+#: src/options.ts:1024
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Apa yang diaktifkan oleh setiap situk yang didukung, dihasilkan dari adaptor terdaftar."
 
