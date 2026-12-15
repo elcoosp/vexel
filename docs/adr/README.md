@@ -93,6 +93,8 @@
 | [0117](0117-github-context.md) | GitHub context: the page is the API, privacy fails closed (M166) | Accepted |
 | [0118](0118-forge-context-providers.md) | Forge context providers: one interface, three forges, visibility fails closed (M167) | Accepted |
 | [0119](0119-issue-tracker-plugins.md) | Issue tracker providers: the plugin API is the proof, the keychain is the token holder (M168) | Accepted |
+| [0120](0120-docs-providers.md) | Docs providers: the budgeted attach is the contract, revocation purges the cache (M169) | Accepted |
+| [0121](0121-aggregate-metrics.md) | Aggregate metrics: thresholds over noise, the user-triggered send, the human stays the gate (M172) | Accepted |
 
 
 ## How to add an ADR
