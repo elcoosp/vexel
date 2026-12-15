@@ -11,16 +11,27 @@
  *   through @vexel/core's calibrated engine (an O(n) scan measured at
  *   ~1.3 ms p95 for 100 kB — under the Worker budget itself, so the
  *   offload only pays above the threshold);
- * - larger inputs go to the Worker: lazy spawn on the first big count,
- *   keep-warm window, terminated on idle; the reply carries the request
- *   id so late answers for replaced renders are dropped;
+ * - larger inputs go to the Worker: M179 (milestones/M179.md) routes the
+ *   dispatch through the shared worker pool (features/worker-pool.ts) —
+ *   one warm worker per executor page-wide ("Worker startup amortized"),
+ *   lane-ordered queueing, abort propagation and the fail-closed
+ *   main-thread fallback live in the pool now; the service keeps its API
+ *   and its spawn escape hatch (`deps.spawn` builds a dedicated pool when
+ *   no shared pool is registered, the pre-M179 shape);
  * - `countStream` exposes the Worker's incremental estimator for chunked
- *   inputs (M48-era rich intake): chunks go out as `countChunk`, the
- *   flush returns the exact batch-equivalent total.
+ *   inputs (M48-era rich intake): chunks go out as `countChunk` (pool
+ *   `post` — settled when SENT), the flush awaits the exact
+ *   batch-equivalent total.
  */
 
 import { estimateTokens } from '@vexel/core'
 import type { TokenWorkerRequest, TokenWorkerResponse } from './token-worker.ts'
+import {
+  createWorkerPool,
+  getSharedWorkerPool,
+  type PoolWorkerPort,
+  type WorkerPool,
+} from './worker-pool.ts'
 
 /** Content lengths above this go to the Worker (M42 scope: "> 200 kB"). */
 export const TOKEN_WORKER_THRESHOLD = 200_000
@@ -40,15 +51,12 @@ export function spawnTokenWorker(): TokenWorkerLike {
 }
 
 export interface TokenCounterDeps {
+  /** Pre-M179 escape hatch: spawns a dedicated one-executor pool. */
   spawn?: SpawnTokenWorker
-  /** Keep-warm idle window (mirrors the M36 fuzzy service's 30 s). */
+  /** Explicit pool injection (tests); defaults to the shared M179 pool. */
+  pool?: WorkerPool
+  /** Keep-warm idle window for the dedicated pool (shared pool owns its own). */
   warmMs?: number
-}
-
-interface PendingCount {
-  resolve(tokens: number): void
-  /** Main-thread fallback for fail-closed error recovery. */
-  fallback: () => number
 }
 
 export interface TokenCounterService {
@@ -64,58 +72,45 @@ export interface TokenCounterService {
   dispose(): void
 }
 
+/** The executor key this service owns inside the shared pool. */
+const TOKEN_EXECUTOR = 'token'
+
+const isResultFor = (reply: unknown, id: number): reply is TokenWorkerResponse =>
+  typeof reply === 'object' &&
+  reply !== null &&
+  'kind' in reply &&
+  (reply as TokenWorkerResponse).kind === 'result' &&
+  'id' in reply &&
+  (reply as TokenWorkerResponse).id === id
+
 export function createTokenCounterService(deps?: TokenCounterDeps): TokenCounterService {
   const spawn: SpawnTokenWorker = deps?.spawn ?? spawnTokenWorker
   const warmMs = deps?.warmMs ?? 30_000
-  let worker: TokenWorkerLike | null = null
-  let pending = new Map<number, PendingCount>()
+  // M179: the shared pool is the default route (worker startup amortized
+  // page-wide); an explicit `deps.pool` wins for tests; the legacy
+  // `deps.spawn` builds a dedicated pool so existing injectors keep the
+  // exact same behavior.
+  const owned = deps?.pool ?? getSharedWorkerPool()
+  const pool: WorkerPool =
+    owned ??
+    createWorkerPool({
+      factory: () => spawn() as unknown as PoolWorkerPort,
+      warmMs,
+    })
+  const ownsPool = owned === undefined
   let nextId = 1
-  let warmTimer: ReturnType<typeof setTimeout> | null = null
-
-  const scheduleTerminate = (): void => {
-    if (warmTimer !== null) clearTimeout(warmTimer)
-    warmTimer = setTimeout(() => {
-      if (pending.size === 0 && worker !== null) {
-        worker.terminate()
-        worker = null
-      }
-    }, warmMs)
-  }
-
-  const ensureWorker = (): TokenWorkerLike => {
-    if (worker === null) {
-      worker = spawn()
-      worker.onmessage = (ev: { data: TokenWorkerResponse }) => {
-        const wait = pending.get(ev.data.id)
-        if (!wait) return // late answer for a dropped/replaced request
-        pending.delete(ev.data.id)
-        wait.resolve(ev.data.tokens)
-        scheduleTerminate()
-      }
-      worker.onerror = (): void => {
-        // Fail closed to the synchronous estimator: every pending count
-        // resolves with the main-thread result so the meter never stalls.
-        const failed = pending
-        pending = new Map()
-        for (const [, wait] of failed) wait.resolve(wait.fallback())
-        failed.clear()
-      }
-    }
-    return worker
-  }
 
   const countInWorker = (text: string, hint?: string): Promise<number> => {
-    const w = ensureWorker()
     const id = nextId++
-    const result = new Promise<number>((resolve) => {
-      pending.set(id, {
-        resolve,
-        fallback: () => estimateTokens(text, hint),
-      })
+    return pool.run<number>({
+      executor: TOKEN_EXECUTOR,
+      message: { kind: 'count', id, text, hint } satisfies TokenWorkerRequest,
+      completes: (reply) => isResultFor(reply, id),
+      decode: (reply) => (reply as TokenWorkerResponse).tokens,
+      // Fail closed to the synchronous estimator: every degraded count
+      // resolves with the main-thread result so the meter never stalls.
+      fallback: () => estimateTokens(text, hint),
     })
-    w.postMessage({ kind: 'count', id, text, hint })
-    scheduleTerminate()
-    return result
   }
 
   return {
@@ -124,34 +119,34 @@ export function createTokenCounterService(deps?: TokenCounterDeps): TokenCounter
       return countInWorker(text, hint)
     },
     countStream(id: number, chunk: string, hint?: string): void {
-      ensureWorker().postMessage({ kind: 'countChunk', id, chunk, hint })
-      scheduleTerminate()
+      // Fire-and-forget push through the pool: settles when SENT, keeping
+      // the one-in-flight ordering with a concurrent flush round trip.
+      void pool
+        .post({
+          executor: TOKEN_EXECUTOR,
+          message: { kind: 'countChunk', id, chunk, hint } satisfies TokenWorkerRequest,
+        })
+        .catch(() => {
+          // A disposed/cancelled push loses nothing: the flush fallback
+          // answers the honest 1-token floor (chunks are never retained
+          // main-thread side).
+        })
     },
     flushStream(id: number): Promise<number> {
-      const w = ensureWorker()
-      const result = new Promise<number>((resolve) => {
-        pending.set(id, {
-          resolve,
-          // Worker died mid-stream: the chunks are not retained main-thread
-          // side, so the honest floor is the 1-token minimum, not a guess.
-          fallback: () => 1,
-        })
+      return pool.run<number>({
+        executor: TOKEN_EXECUTOR,
+        message: { kind: 'flush', id } satisfies TokenWorkerRequest,
+        completes: (reply) => isResultFor(reply, id),
+        decode: (reply) => (reply as TokenWorkerResponse).tokens,
+        // Worker degraded mid-stream: the chunks are not retained
+        // main-thread side, so the honest floor is the 1-token minimum.
+        fallback: () => 1,
       })
-      w.postMessage({ kind: 'flush', id })
-      scheduleTerminate()
-      return result
     },
     dispose(): void {
-      if (warmTimer !== null) clearTimeout(warmTimer)
-      warmTimer = null
-      const dropped = pending
-      pending = new Map()
-      for (const [, wait] of dropped) wait.resolve(wait.fallback())
-      dropped.clear()
-      if (worker !== null) {
-        worker.terminate()
-        worker = null
-      }
+      // Only a service-owned pool dies with the service: the shared pool
+      // outlives individual features (that is the amortization point).
+      if (ownsPool) pool.dispose()
     },
   }
 }
