@@ -49,6 +49,20 @@ import type { TasksCaptureDetail } from './task-capture.ts'
 const aiModeOnly = (ctx: FeatureContext): boolean => ctx.adapter?.detect() ?? true
 
 /**
+ * M166 (milestones/M166.md): the GitHub pages get the Ask-AI menu — the
+ * content.js loader boots there, the page-modifying features stay
+ * AI-Mode-only (the M7 discipline), and this menu is the ONLY github.com
+ * surface (canary-anchored; a missing shape stays inactive).
+ */
+const githubOnly = (_ctx: FeatureContext): boolean => {
+  try {
+    return new URL(location.href).hostname === 'github.com'
+  } catch {
+    return false
+  }
+}
+
+/**
  * The M11 chunk-load seam. Resolves `chunk`, runs the feature's real init,
  * and hands the host a synchronous dispose that works in both orderings.
  * Chunk/module failures land in the M5 logger under the feature id.
@@ -337,6 +351,24 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     when: aiModeOnly,
     id: 'clipper',
     init: (ctx) => lazyChunk(ctx, import('./clipper-panel.ts'), (m) => m.initClipper(ctx)),
+  },
+  {
+    // M166: the GitHub context menu (the kill switch
+    // `features.githubContext`, default on) — the canary-anchored Ask-AI
+    // actions on github.com; a click rides the background's github-net
+    // handler (the ONLY producer seam). GitHub pages only.
+    when: githubOnly,
+    id: 'githubContext',
+    init: (ctx) => lazyChunk(ctx, import('./github-buttons.ts'), (m) => m.initGithubButtons(ctx)),
+  },
+  {
+    // M166: the AI-Mode-side receiver — the background focuses (or opens)
+    // the assistant tab and broadcasts the composed payload; THIS feature
+    // inserts it at append through the clipper card's insert path. The
+    // composer must exist, so AI-Mode only.
+    when: aiModeOnly,
+    id: 'githubReceiver',
+    init: (ctx) => lazyChunk(ctx, import('./github-receiver.ts'), (m) => m.initGithubReceiver(ctx)),
   },
   {
     // M170: the DevTools panel's content-side receiver — the panel composes
