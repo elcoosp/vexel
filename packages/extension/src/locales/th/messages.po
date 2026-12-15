@@ -600,6 +600,7 @@ msgstr "จากน้อยไปหามาก"
 msgid "Attach"
 msgstr "แนบ"
 
+#: src/features/github-buttons.ts:154
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "แนบอยู่ดี"
@@ -670,9 +671,29 @@ msgstr "แนบท้ายล็อก"
 msgid "Attach text"
 msgstr "แนบข้อความ"
 
+#: src/features/github-buttons.ts:62
+msgid "Attach the commit to the composer"
+msgstr "แนบคอมมิตไปยังคอมโพเซอร์"
+
+#: src/features/github-buttons.ts:52
+msgid "Attach the diff to the composer"
+msgstr "แนบ diff ไปยังคอมโพเซอร์"
+
+#: src/features/github-buttons.ts:70
+msgid "Attach the failing logs to the composer"
+msgstr "แนบล็อกที่ล้มเหลวไปยังคอมโพเซอร์"
+
+#: src/features/github-buttons.ts:66
+msgid "Attach the file to the composer"
+msgstr "แนบไฟล์ไปยังคอมโพเซอร์"
+
 #: src/features/cheat-sheet.ts:41
 msgid "Attach the selected entry"
 msgstr "แนบรายการที่เลือก"
+
+#: src/features/github-buttons.ts:58
+msgid "Attach the thread to the composer"
+msgstr "แนบเธรดไปยังคอมโพเซอร์"
 
 #: src/devtools/panel.ts:475
 #: src/features/clipper-panel.ts:204
@@ -1763,6 +1784,10 @@ msgstr "คัดลอกพร้อมเส้นทาง"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "คัดลอกสถิติการใช้งานของคุณเป็น JSON ไปยังคลิปบอร์ด"
 
+#: src/features/github-buttons.ts:173
+msgid "Could not attach this context."
+msgstr "ไม่สามารถแนบบริบทนี้ได้"
+
 #: src/features/palette/knowledge-attach.ts:38
 msgid "Could not load knowledge content"
 msgstr "ไม่สามารถโหลดเนื้อหาความรู้ได้"
@@ -2547,6 +2572,14 @@ msgstr "สร้างทดสอบหน่วยและการรวม
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "สรุปที่สร้างขึ้น — {engineLabel}, ตรวจสอบกับคำตอบ"
 
+#: src/features/github-receiver.ts:47
+msgid "GitHub context attached to the composer (not sent)."
+msgstr "แนบบริบท GitHub ไปยังคอมโพเซอร์แล้ว (ไม่ได้ส่ง)"
+
+#: src/features/github-receiver.ts:48
+msgid "GitHub context copied — no composer found on this tab."
+msgstr "คัดลอกบริบท GitHub แล้ว — ไม่พบคอมโพเซอร์ในแท็บนี้"
+
 #: src/features/memory-notes.ts:443
 msgid "global"
 msgstr "ส่วนกลาง"
@@ -2562,6 +2595,10 @@ msgstr "เป้าหมาย (บรรทัดละหนึ่งรา�
 #: src/features/mcp-run-surface.ts:617
 msgid "Grant denied — review the capability policy and try again"
 msgstr "การอนุญาตถูกปฏิเสธ — ตรวจสอบนโยบายความสามารถแล้วลองอีกครั้ง"
+
+#: src/features/github-buttons.ts:162
+msgid "Grant the github.com permission in Vexel settings first."
+msgstr "ให้สิทธิ์ github.com ในการตั้งค่า Vexel ก่อน"
 
 #: src/adapters/site-access-surface.ts:93
 msgid "Granted sites"
@@ -3294,6 +3331,10 @@ msgstr "Next prompt"
 #: src/features/reading-panel.ts:417
 msgid "No answers yet — ask something first."
 msgstr "No answers yet — ask something first."
+
+#: src/features/github-buttons.ts:170
+msgid "No assistant tab found — open your assistant and try again."
+msgstr "ไม่พบแท็บผู้ช่วย — เปิดผู้ช่วยของคุณแล้วลองอีกครั้ง"
 
 #: src/audit/audit-surface.ts:165
 msgid "No audit entries match the current filters."
@@ -4724,6 +4765,10 @@ msgstr "ตรวจทานการเปลี่ยนแปลง"
 msgid "Review failed"
 msgstr "ตรวจสอบไม่สำเร็จ"
 
+#: src/features/github-buttons.ts:53
+msgid "Review mode: draft the review checklist"
+msgstr "โหมดรีวิว: ร่างเช็กลิสต์รีวิว"
+
 #. placeholder {0}: model.name
 #: src/features/skill-review.ts:180
 msgid "Review skill \"{0}\""
@@ -5276,6 +5321,10 @@ msgstr "ด้าน B"
 #: src/features/compare-panel.ts:291
 msgid "Side B answer"
 msgstr "คำตอบด้าน B"
+
+#: src/features/github-buttons.ts:166
+msgid "Sign in to GitHub in the Vexel keychain first."
+msgstr "ล็อกอิน GitHub ในพวงกุญแจ Vexel ก่อน"
 
 #: src/options.ts:88
 msgid "Signed selector hot-patches"
@@ -5910,6 +5959,10 @@ msgstr "แผนนี้ไม่สามารถแสดงผลได้
 msgid "This engine may send audio off this device while dictating."
 msgstr "เอ็นจินนี้อาจส่งข้อมูลเสียงออกจากอุปกรณ์ขณะพูดคำสั่ง"
 
+#: src/features/github-buttons.ts:151
+msgid "This is a private repository — its content would be attached to your assistant tab."
+msgstr "นี่คือที่เก็บส่วนตัว — เนื้อหาจะถูกแนบไปยังแท็บผู้ช่วยของคุณ"
+
 #. placeholder {0}: verdict.message
 #: src/features/deep-links.ts:227
 msgid "This link was refused: {0}"
@@ -6365,6 +6418,10 @@ msgstr "Vexel — Skills (/) & Files (@)"
 #: src/devtools/panel.ts:413
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools capture"
+
+#: src/features/github-buttons.ts:108
+msgid "Vexel GitHub context"
+msgstr "บริบท GitHub ของ Vexel"
 
 #: src/features/session-modes-bar.ts:207
 msgid "Vexel mode placement"
