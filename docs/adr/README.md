@@ -83,6 +83,7 @@
 | [0095](0095-package-sanity.md) | M119 package sanity: the engine never fetches, offline is the default posture, the opt-in buys registry facts | Accepted |
 | [0100](0100-notebook-mode.md) | Notebook mode: worker isolation first, honest runtime seams, in-memory sessions (M133) | Accepted |
 | [0101](0101-data-intake.md) | Data intake: text readers in-repo, Parquet behind a seam, safe-by-default summaries (M134) | Accepted |
+| [0110](0110-deep-links-review-gate.md) | Deep links: one scheme, existing validators, auth before schema, and a fingerprint-gated confirm (M147) | Accepted |
 
 
 ## How to add an ADR
