@@ -600,7 +600,8 @@ msgstr "Tăng dần"
 msgid "Attach"
 msgstr "Đính kèm"
 
-#: src/features/github-buttons.ts:154
+#: src/features/forge-buttons.ts:158
+#: src/features/github-buttons.ts:150
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "Vẫn đính kèm"
@@ -671,19 +672,23 @@ msgstr "Đính kèm cuối nhật ký"
 msgid "Attach text"
 msgstr "Đính kèm văn bản"
 
-#: src/features/github-buttons.ts:62
+#: src/features/forge-buttons.ts:63
+#: src/features/github-buttons.ts:56
 msgid "Attach the commit to the composer"
 msgstr "Đính kèm commit vào bộ soạn"
 
-#: src/features/github-buttons.ts:52
+#: src/features/forge-buttons.ts:58
+#: src/features/github-buttons.ts:51
 msgid "Attach the diff to the composer"
 msgstr "Đính kèm diff vào bộ soạn"
 
-#: src/features/github-buttons.ts:70
+#: src/features/forge-buttons.ts:65
+#: src/features/github-buttons.ts:58
 msgid "Attach the failing logs to the composer"
 msgstr "Đính kèm log lỗi vào bộ soạn"
 
-#: src/features/github-buttons.ts:66
+#: src/features/forge-buttons.ts:64
+#: src/features/github-buttons.ts:57
 msgid "Attach the file to the composer"
 msgstr "Đính kèm tệp vào bộ soạn"
 
@@ -691,7 +696,8 @@ msgstr "Đính kèm tệp vào bộ soạn"
 msgid "Attach the selected entry"
 msgstr "Đính kèm mục đã chọn"
 
-#: src/features/github-buttons.ts:58
+#: src/features/forge-buttons.ts:62
+#: src/features/github-buttons.ts:55
 msgid "Attach the thread to the composer"
 msgstr "Đính kèm chuỗi vào bộ soạn"
 
@@ -1425,7 +1431,7 @@ msgid "Collapse"
 msgstr "Thu gọn"
 
 #: src/features/thread-rail.ts:357
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Collapse outline"
 msgstr "Thu gọn dàn ý"
 
@@ -1784,7 +1790,8 @@ msgstr "Sao chép kèm đường dẫn"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "Sao chép số liệu sử dụng của bạn dưới dạng JSON vào bảng tạm"
 
-#: src/features/github-buttons.ts:173
+#: src/features/forge-buttons.ts:177
+#: src/features/github-buttons.ts:169
 msgid "Could not attach this context."
 msgstr "Không thể đính kèm ngữ cảnh này."
 
@@ -2522,6 +2529,14 @@ msgstr "folder/filename.ext"
 msgid "Follow-up inserted"
 msgstr "Follow-up inserted"
 
+#: src/features/forge-receiver.ts:50
+msgid "Forge context attached to the composer (not sent)."
+msgstr "Đã đính kèm ngữ cảnh forge vào trình soạn (chưa gửi)."
+
+#: src/features/forge-receiver.ts:51
+msgid "Forge context copied — no composer found on this tab."
+msgstr "Đã sao chép ngữ cảnh forge — không tìm thấy trình soạn trên thẻ này."
+
 #: src/popup.ts:218
 msgid "Forget bridge"
 msgstr "Forget bridge"
@@ -2572,11 +2587,11 @@ msgstr "Generate high-signal unit and integration tests covering happy paths, bo
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "Generated summary — {engineLabel}, verify against the answer."
 
-#: src/features/github-receiver.ts:47
+#: src/features/github-receiver.ts:49
 msgid "GitHub context attached to the composer (not sent)."
 msgstr "Ngữ cảnh GitHub đã đính kèm vào bộ soạn (không gửi)."
 
-#: src/features/github-receiver.ts:48
+#: src/features/github-receiver.ts:50
 msgid "GitHub context copied — no composer found on this tab."
 msgstr "Đã sao chép ngữ cảnh GitHub — không có bộ soạn trên tab này."
 
@@ -2596,7 +2611,12 @@ msgstr "Mục tiêu (mỗi dòng một mục)"
 msgid "Grant denied — review the capability policy and try again"
 msgstr "Quyền bị từ chối — hãy xem lại chính sách năng lực và thử lại"
 
-#: src/features/github-buttons.ts:162
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:166
+msgid "Grant the {0} permission in Vexel settings first."
+msgstr "Cấp quyền {0} trong cài đặt Vexel trước."
+
+#: src/features/github-buttons.ts:158
 msgid "Grant the github.com permission in Vexel settings first."
 msgstr "Cấp quyền github.com trong cài đặt Vexel trước."
 
@@ -3332,7 +3352,8 @@ msgstr "Yêu cầu tiếp"
 msgid "No answers yet — ask something first."
 msgstr "Chưa có câu trả lời — hãy hỏi điều gì đó trước."
 
-#: src/features/github-buttons.ts:170
+#: src/features/forge-buttons.ts:174
+#: src/features/github-buttons.ts:166
 msgid "No assistant tab found — open your assistant and try again."
 msgstr "Không tìm thấy tab trợ lý — mở trợ lý của bạn và thử lại."
 
@@ -4765,7 +4786,8 @@ msgstr "Xem xét thay đổi"
 msgid "Review failed"
 msgstr "Xem xét không thành công"
 
-#: src/features/github-buttons.ts:53
+#: src/features/forge-buttons.ts:59
+#: src/features/github-buttons.ts:52
 msgid "Review mode: draft the review checklist"
 msgstr "Chế độ review: bản nháp danh mục kiểm tra"
 
@@ -5286,7 +5308,7 @@ msgid "Shortcuts"
 msgstr "Phím tắt"
 
 #: src/features/thread-rail.ts:275
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Show outline"
 msgstr "Hiển thị dàn ý"
 
@@ -5322,7 +5344,12 @@ msgstr "Mặt B"
 msgid "Side B answer"
 msgstr "Câu trả lời Mặt B"
 
-#: src/features/github-buttons.ts:166
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:170
+msgid "Sign in to {0} in the Vexel keychain first."
+msgstr "Đăng nhập vào {0} trong móc khóa Vexel trước."
+
+#: src/features/github-buttons.ts:162
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "Đăng nhập GitHub trong chuỗi khóa Vexel trước."
 
@@ -5959,7 +5986,8 @@ msgstr "Sơ đồ này không thể được hiển thị cục bộ"
 msgid "This engine may send audio off this device while dictating."
 msgstr "Trình này có thể gửi âm thanh ra khỏi thiết bị khi nói."
 
-#: src/features/github-buttons.ts:151
+#: src/features/forge-buttons.ts:155
+#: src/features/github-buttons.ts:147
 msgid "This is a private repository — its content would be attached to your assistant tab."
 msgstr "Đây là kho lưu trữ riêng — nội dung sẽ được đính kèm vào tab trợ lý của bạn."
 
@@ -6419,7 +6447,11 @@ msgstr "Vexel — Kỹ năng (/) & Tệp (@)"
 msgid "Vexel DevTools capture"
 msgstr "Bắt Vexel DevTools"
 
-#: src/features/github-buttons.ts:108
+#: src/features/forge-buttons.ts:112
+msgid "Vexel forge context"
+msgstr "Ngữ cảnh forge của Vexel"
+
+#: src/features/github-buttons.ts:104
 msgid "Vexel GitHub context"
 msgstr "Ngữ cảnh GitHub của Vexel"
 
