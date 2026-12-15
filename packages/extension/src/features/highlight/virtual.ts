@@ -19,6 +19,7 @@
 import { fragmentFromTokenizedLines, renderHighlightedFragment } from './render.ts'
 import type { HighlightLineTokens } from './tokenizer.ts'
 import type { HighlightServiceLike } from './service.ts'
+import { createRenderAheadBuffer } from '../stream-stability.ts'
 
 /** Blocks at or above this line count render through the window. */
 export const VIRTUALIZE_LINE_THRESHOLD = 2000
@@ -97,6 +98,11 @@ export interface VirtualCodeView {
   /** Re-tokenize grown content (streaming tail / replacement). */
   update(code: string): void
   dispose(): void
+  /**
+   * M180 (milestones/M180.md): the render-ahead buffer's honest counters —
+   * built / committed / dropped / coalesced refine windows.
+   */
+  renderAheadStats(): { built: number; committed: number; dropped: number; coalesced: number }
 }
 
 export interface VirtualViewOptions {
@@ -175,6 +181,42 @@ export function mountVirtualCodeView(
     codeEl.replaceChildren(spacerTop, frag, spacerBottom)
   }
 
+  // M180 (milestones/M180.md) scope task 3: "Render-ahead for tails with
+  // double-buffering." The service-refined windows (the streaming tail's
+  // worker results) build OFF the live tree through the render-ahead
+  // buffer and swap in ONE replaceChildren on the next frame — a superseded
+  // refine drops instead of painting twice, and the scroll-frame paint
+  // below stays synchronous (the first-paint contract).
+  const buildWindow = (): Node[] => {
+    const plan = planWindow({
+      scrollTop: pre.scrollTop || 0,
+      viewportHeight: readViewport(),
+      lineHeight,
+      totalLines: totalCount,
+    })
+    if (plan.end <= plan.start) return []
+    let frag: DocumentFragment
+    const cacheSlice = cache ? cache.slice(plan.start, plan.end) : null
+    if (cacheSlice && cacheSlice.length === plan.end - plan.start) {
+      frag = fragmentFromTokenizedLines(doc, cacheSlice, rawLines)
+    } else {
+      const text = sliceLines(currentCode, plan.start, Math.max(plan.start, plan.end - 1))
+      frag = renderHighlightedFragment(doc, text, lang, true)
+    }
+    const spacerTop = doc.createElement('span')
+    spacerTop.style.display = 'block'
+    spacerTop.style.height = plan.padTopPx + 'px'
+    const spacerBottom = doc.createElement('span')
+    spacerBottom.style.display = 'block'
+    spacerBottom.style.height = plan.padBottomPx + 'px'
+    return [spacerTop, frag, spacerBottom]
+  }
+  const renderAhead = createRenderAheadBuffer({ onFrame, host: () => codeEl })
+  const paintAhead = (): void => {
+    if (disposed) return
+    renderAhead.beginNext(buildWindow)
+  }
+
   const onScroll = (): void => {
     onFrame(paint)
   }
@@ -190,7 +232,7 @@ export function mountVirtualCodeView(
         if (disposed || res.lines.length < totalCount) return
         cache = res.lines
         serviceId = res.id
-        paint()
+        paintAhead()
       })
       .catch(() => {
         // Worker/fallback failure keeps the synchronous first paint
@@ -227,7 +269,7 @@ export function mountVirtualCodeView(
               if (line.line < cache!.length) cache![line.line] = line
               else cache!.push(line)
             }
-            paint()
+            paintAhead()
           })
           .catch(() => paint())
       } else {
@@ -240,7 +282,7 @@ export function mountVirtualCodeView(
             if (disposed || res.lines.length < totalCount) return
             cache = res.lines
             serviceId = res.id
-            paint()
+            paintAhead()
           })
           .catch(() => undefined)
       }
@@ -248,9 +290,13 @@ export function mountVirtualCodeView(
     dispose(): void {
       if (disposed) return
       disposed = true
+      renderAhead.dispose()
       pre.removeEventListener('scroll', onScroll)
       virtualSources.delete(registeredOn)
       cache = null
+    },
+    renderAheadStats() {
+      return renderAhead.stats()
     },
   }
 }
