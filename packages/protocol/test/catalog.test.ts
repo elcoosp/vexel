@@ -68,6 +68,14 @@ describe('protocol/catalog — message catalogue v1', () => {
         'driftPatch.status',
         'driftPatch.sync',
         'driftPatch.rollback',
+        // M172: the opt-in aggregate metrics channel (default off; the
+        // ONE egress is syncNow and it refuses without consent).
+        'metrics.status',
+        'metrics.setConsent',
+        'metrics.record',
+        'metrics.preview',
+        'metrics.syncNow',
+        'metrics.purge',
         'fs.browse',
         'fs.forget',
         'fs.list',
