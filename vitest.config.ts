@@ -22,6 +22,9 @@ export default defineConfig({
             // M142 (milestones/M142.md): the plugin API contract suite —
             // "Contract tests that run against host mocks and the real host."
             'packages/plugin-api/test/**/*.test.{js,mjs,ts}',
+            // M168 (milestones/M168.md): the tracker provider plugins —
+            // "Provider plugins using the plugin API as proof of the SDK."
+            'packages/plugin-trackers/test/**/*.test.{js,mjs,ts}',
           ],
           exclude: ['packages/ui/test/components/**/*.test.{js,mjs,ts}'],
         },
