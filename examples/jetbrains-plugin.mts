@@ -44,7 +44,9 @@ for (const target of [...EDITOR_TARGETS.map((t) => t.id), 'intellij', 'pycharm',
   const verdict = resolveIdeSessionTarget(target)
   if (verdict.ok) console.log('   ' + target.padEnd(12) + verdict.family)
 }
-console.log('   emacs refused:', !resolveIdeSessionTarget('emacs').ok)
+// M165 landed the terminal family (nvim/emacs/helix speak the same wire),
+// so the unknown-editor probe uses an id from no family.
+console.log('   textpad refused:', !resolveIdeSessionTarget('textpad').ok)
 
 // 2. The build grammar and the compatibility decision.
 console.log('\n2. compat across IDE versions')
