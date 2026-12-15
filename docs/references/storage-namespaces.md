@@ -32,5 +32,7 @@ docs-match-code test fails when this file drifts from the registry.
 | `vexel:security-lint:v1` | namespace | `chrome.storage key "vexel:security-lint:v1"` | Storage key managed by the versioned storage facade. |
 | `vexel:carryover:v1` | namespace | `chrome.storage key "vexel:carryover:v1"` | Storage key managed by the versioned storage facade. |
 | `vexel:usage-insights:v1` | namespace | `chrome.storage key "vexel:usage-insights:v1"` | Storage key managed by the versioned storage facade. |
+| `vexel:context-packs:v1` | namespace | `chrome.storage key "vexel:context-packs:v1"` | Storage key managed by the versioned storage facade. |
+| `vexel:imported-workflows:v1` | namespace | `chrome.storage key "vexel:imported-workflows:v1"` | Storage key managed by the versioned storage facade. |
 | `bridgeToken` | namespace | `chrome.storage key "bridgeToken"` | Legacy bridge pairing token (loopback HMAC fallback, M15). |
 | `vexel:session` | namespace | `chrome.storage key "vexel:session"` | M3 session namespace scratch state (cleared with the browsing session). |
