@@ -50,6 +50,7 @@ import {
 } from '@vexel/core'
 import { rpc } from '@vexel/protocol'
 import type { FeatureContext } from './host'
+import { generateSkillShareLink } from './deep-links'
 import { TEMPLATE_INSERT_EVENT, type TemplateInsertDetail } from './prompt-template'
 
 /** The DOM event any surface (palette, popup, options) can dispatch. */
@@ -256,7 +257,29 @@ export function openSkillEditor(deps: SkillEditorDeps, initialRaw?: string): Ski
     'aria-label': t`Test run (insert without sending)`,
   })
   testRunBtn.textContent = t`Test run`
-  actions.append(saveBtn, testRunBtn)
+  // M147 ("Link generator in UI."): the share link is built from the
+  // CURRENT editor text through the core generator — an invalid skill
+  // refuses with the named reason instead of emitting an unparsable
+  // link; the exact URL lands on the clipboard.
+  const shareBtn = el('button', {
+    type: 'button',
+    'aria-label': t`Copy share link (web+vexel://)`,
+  })
+  shareBtn.textContent = t`Copy share link`
+  shareBtn.addEventListener('click', () => {
+    const raw = assembleSkillMarkdown(draft)
+    void generateSkillShareLink(raw).then((res) => {
+      if (!res.ok) {
+        notify('warning', t`Share link refused: ${res.error}`)
+        return
+      }
+      void navigator.clipboard
+        ?.writeText(res.url)
+        .then(() => notify('success', t`Share link copied — the receiver reviews before install.`))
+        .catch(() => notify('warning', t`The clipboard refused the share link.`))
+    })
+  })
+  actions.append(saveBtn, testRunBtn, shareBtn)
 
   panel.append(head, formRow, bodyField, palette, sampleRow, lint, preview, meterRow, actions)
   shadow.append(style, panel)
