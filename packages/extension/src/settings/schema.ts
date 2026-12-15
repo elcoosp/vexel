@@ -356,6 +356,7 @@ export interface VexelSettings {
      * test-run never sends.
      */
     skillEditor: boolean
+    githubContext: boolean
     /**
      * M91: the context-aware skill suggestion chip (the core
      * skill-suggest engine over the installed catalog and the
@@ -727,6 +728,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     personalization: true,
     promptTemplates: true,
     skillEditor: true,
+    githubContext: true,
     skillSuggest: true,
     projectInstructions: false,
     sessionModes: true,
@@ -1767,6 +1769,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
       'Kill switch: the prompt template insertion (M87) — templates with variables, conditionals, includes and workspace values resolve through the pure M87 engine (no code execution, hard expansion limits) and insert with the preview-equals-payload guarantee; the workspace values ride the snapshot the surface already holds.',
     since: '0.4.0',
     stability: 'experimental',
+  },
+  {
+    path: 'features.githubContext',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the GitHub context menu (M166) — Ask AI about PR diffs, issue threads, commits, files and failing Actions logs, attached to your assistant composer (never sent).',
+    since: '0.4.0',
+    stability: 'stable',
   },
   {
     path: 'features.skillEditor',
