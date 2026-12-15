@@ -455,6 +455,44 @@
         <button id="drift-rollback" type="button">Roll back</button>
       </div>
     </section>
+    <section
+      id="metrics-section"
+      aria-labelledby="metrics-title"
+      data-search="aggregate metrics telemetry consent transparency privacy opt-in"
+    >
+      <h2 id="metrics-title">Aggregate metrics</h2>
+      <p class="doctor-sub" id="metrics-sub">
+        Optional, aggregate-only counters — off by default, no identifiers, buckets below the
+        anonymity threshold never leave the device, and the payload preview is exactly what a send
+        transmits. Point it at your own collector to self-host.
+      </p>
+      <div id="metrics-consent" role="group" aria-label="Metrics consent">
+        <div class="row">
+          <label><input type="checkbox" id="metrics-enabled" /> Send aggregate counters</label>
+        </div>
+        <div class="row">
+          <label><input type="checkbox" id="metrics-family-usage" /> Feature usage counters</label>
+          <label
+            ><input type="checkbox" id="metrics-family-reliability" /> Reliability counters</label
+          >
+        </div>
+        <div class="row">
+          <label
+            >Collection endpoint (https)
+            <input
+              type="url"
+              id="metrics-endpoint"
+              placeholder="https://metrics.example.com/ingest"
+          /></label>
+        </div>
+      </div>
+      <div id="metrics-status" role="status" aria-live="polite"></div>
+      <pre id="metrics-preview" aria-label="Payload preview"></pre>
+      <div class="row">
+        <button id="metrics-send" type="button">Send now</button>
+        <button id="metrics-purge" type="button">Erase everything</button>
+      </div>
+    </section>
     <section id="site-access-section" aria-labelledby="site-access-title">
       <h2 id="site-access-title">Site access</h2>
       <p class="doctor-sub" id="site-access-sub">
