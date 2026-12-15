@@ -21,6 +21,7 @@ import os from 'node:os'
 import path from 'node:path'
 import type { CompanionTransport, ProtoVersion } from '@vexel/protocol'
 import { serveCompanionSession, type CompanionService } from './host-session.ts'
+import { createAutomationService } from './services/automation.ts'
 import { createServiceHost, type ServiceHostDeps } from './services/index.ts'
 import { acquireDaemonLock } from './lock.ts'
 import { companionDirs, liveCompanionEnv, type CompanionDirs } from './config.ts'
@@ -329,6 +330,11 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     // and the audit store use; delivery stays session-gated (minor >= 1
     // + the `workspace` capability).
     events: broker,
+    // M146: ONE automation service per daemon lifetime — the pending
+    // queue the extension executor claims, the send guardrail, the rate
+    // limit and the caller-consent path (<state>/automation-callers.json).
+    automation: createAutomationService({}),
+    automationCallersPath: path.join(dirs.stateDir, 'automation-callers.json'),
     ...(checkpointStore !== null ? { checkpoints: checkpointStore } : {}),
     ...(indexStore !== undefined && indexStore !== null
       ? {
@@ -415,6 +421,7 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
         'policy',
         'search',
         'workspace',
+        'automation',
       ],
       capabilityFor: (method) => serviceHost.capabilityFor(method),
       services: opts.extraServices
