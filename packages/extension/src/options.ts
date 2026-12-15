@@ -24,6 +24,7 @@ import { openAiManagerPanel } from './features/ai-manager-panel'
 import { openEmbeddingsManagerPanel } from './features/embeddings-manager-panel'
 import { openCrashViewer } from './features/error-viewer-panel'
 import { mountDriftDashboard } from './adapters/drift-surface'
+import { mountMetricsTransparency } from './features/metrics-transparency'
 
 /**
  * M4 (milestones/M4.md) — the extension options page.
@@ -921,7 +922,22 @@ document.addEventListener('DOMContentLoaded', () => {
         t`Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work.`
       )
     )
+  // M172 (milestones/M172.md): the aggregate-metrics transparency page
+  // — the consent toggles, the payload preview (THE transmitted bytes)
+  // and the wipe, over the metrics.* routes (the background owns the
+  // ONE egress path; nothing fetches on page load).
+  document
+    .querySelector('#metrics-title')
+    ?.replaceChildren(document.createTextNode(t`Aggregate metrics`))
+  document
+    .querySelector('#metrics-sub')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host.`
+      )
+    )
   mountDriftDashboard()
+  mountMetricsTransparency()
 
   // M160 (milestones/M160.md): the site-access section — the per-origin
   // opt-in + permission prompts for new origins ("User-facing opt-in per
