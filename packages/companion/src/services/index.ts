@@ -59,6 +59,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { randomBytes } from 'node:crypto'
 import {
+  resolveAutomationMethod,
   ALLOWED_CODE_EXT,
   GitContextRequestError,
   RegexOutlineExtractor,
@@ -172,6 +173,12 @@ import {
   type SecretsWireReport,
 } from '@vexel/bridge/src/v2/secrets.ts'
 import { BridgeError } from '@vexel/bridge/src/v2/errors.ts'
+import { type AutomationOutcome, type AutomationService } from './automation.ts'
+import {
+  planCallerStoreChange,
+  readAutomationCallers,
+  writeAutomationCallers,
+} from '../automation-callers.ts'
 import { FsGuard, type GuardResult } from '@vexel/bridge/src/v2/workspaces.ts'
 import { WritePipeline } from '@vexel/bridge/src/v2/write-pipeline.ts'
 import {
@@ -273,6 +280,14 @@ export interface ServiceHostDeps {
   mcp?: McpManager
   /** M100: the live-context host (the live.* wire surface + nudge emission). */
   liveContexts?: LiveContextHost
+  /**
+   * M146: mount the automation service (the automation.* wire methods +
+   * the pending queue the extension executor claims). The daemon mounts
+   * one per lifetime; a host without one answers the honest degradation.
+   */
+  automation?: AutomationService
+  /** M146: the automation caller-consent store path (the callers gate). */
+  automationCallersPath?: string
 }
 
 export interface ServiceCallContext {
@@ -338,6 +353,10 @@ interface HostParams {
   mcp: McpManager | null
   /** M100: the live-context host (the live.* wire surface). */
   liveContexts: LiveContextHost | null
+  /** M146: the automation service (the pending queue + rate limiter). */
+  automation: AutomationService | null
+  /** M146: the caller-consent store path (<state>/automation-callers.json). */
+  automationCallersPath: string | null
 }
 
 /**
@@ -2905,6 +2924,106 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
       },
     },
 
+    // -- M146 automation -----------------------------------------------------
+    //
+    // The public automation surface rides the `automation` capability (the
+    // negotiation gates it — sessions that never request it never see the
+    // methods). Submit rides the core send guardrail FIRST, then the
+    // per-surface rate limit, then the pending queue the extension
+    // executor claims (`automation.pending` / `automation.claim`) and
+    // answers through `automation.result`. There is no send method
+    // ("Scripts cannot trigger sending."). All three actions are audited
+    // (core AUDITED_METHODS) with the automation targets. Caller consent
+    // management rides the `policy` capability (the M74 discipline).
+
+    'automation.open': {
+      cap: 'automation',
+      handle: (p) => runAutomation(p, 'automation.open'),
+    },
+
+    'automation.attach': {
+      cap: 'automation',
+      handle: (p) => runAutomation(p, 'automation.attach'),
+    },
+
+    'automation.insert': {
+      cap: 'automation',
+      handle: (p) => runAutomation(p, 'automation.insert'),
+    },
+
+    'automation.pending': {
+      cap: 'automation',
+      handle: (p) => {
+        if (!p.automation) throw notMounted()
+        return { requests: p.automation.pending(Date.now()) }
+      },
+    },
+
+    'automation.claim': {
+      cap: 'automation',
+      handle: (p) => {
+        if (!p.automation) throw notMounted()
+        const params = body(p)
+        const id = params['id'] !== undefined ? str(params['id']) : undefined
+        const claimed = p.automation.claim({ ...(id !== undefined ? { id } : {}), now: Date.now() })
+        return { request: claimed }
+      },
+    },
+
+    'automation.result': {
+      cap: 'automation',
+      handle: (p) => {
+        if (!p.automation) throw notMounted()
+        const params = body(p)
+        const id = str(params['id'])
+        if (id === '') throw new BridgeError('E_INVALID', 400, 'id required')
+        const ok = params['ok'] === true
+        const detail = typeof params['detail'] === 'string' ? params['detail'] : undefined
+        const code = typeof params['code'] === 'string' ? params['code'] : 'E_INTERNAL'
+        const outcome: AutomationOutcome = ok
+          ? { ok: true, ...(detail !== undefined ? { detail } : {}) }
+          : { ok: false, code, detail: detail ?? 'the automation action failed' }
+        const settled = p.automation.resolve({ id, outcome, now: Date.now() })
+        if (!settled) throw new BridgeError('E_NOT_FOUND', 404, 'unknown automation request: ' + id)
+        return { ok: true }
+      },
+    },
+
+    'automation.callers': {
+      cap: 'automation',
+      handle: (p) => {
+        if (p.automationCallersPath === null) throw notMounted()
+        const state = readAutomationCallers(p.automationCallersPath)
+        return { allowlist: state.allowlist, consented: state.consented }
+      },
+    },
+
+    'automation.authorize': {
+      cap: 'policy',
+      handle: (p) => {
+        if (p.automationCallersPath === null) throw notMounted()
+        const params = body(p)
+        const action = str(params['action'])
+        const callerId = str(params['callerId'])
+        if (action !== 'authorize' && action !== 'revoke') {
+          throw new BridgeError('E_INVALID', 400, 'action must be authorize|revoke')
+        }
+        const state = readAutomationCallers(p.automationCallersPath)
+        const plan = planCallerStoreChange({
+          action: action as 'authorize' | 'revoke',
+          callerId,
+          state,
+        })
+        if (!plan.ok) throw new BridgeError('E_INVALID', 400, plan.reason)
+        const nextState = {
+          allowlist: plan.allowlistAfter ?? state.allowlist,
+          consented: plan.consented,
+        }
+        writeAutomationCallers(p.automationCallersPath, nextState)
+        return { ok: true, ...nextState }
+      },
+    },
+
     // -- M100 live context ---------------------------------------------------
     //
     // The subscription surface rides the `workspace` capability:
@@ -3180,6 +3299,29 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
 
 const METHODS = buildMethods()
 
+/** M146: the honest degradation of a host without the automation mount. */
+function notMounted(): BridgeError {
+  return new BridgeError('E_INVALID', 400, 'automation service not mounted')
+}
+
+/** M146: submit one automation request on behalf of the wire caller. */
+function runAutomation(
+  p: HostParams,
+  method: 'automation.open' | 'automation.attach' | 'automation.insert'
+): Promise<unknown> {
+  if (!p.automation) throw notMounted()
+  const params = body(p)
+  return p.automation.submit({
+    method,
+    params,
+    // The daemon-side limiter keys the wire surface as one caller; the
+    // per-caller granularity is enforced on the external chrome surface
+    // (background/external-api.ts keys by sender.id).
+    actor: 'automation-wire',
+    now: Date.now(),
+  })
+}
+
 /** M72: the symbols-group outline source (the M44 regex seam — the same
  * default the M71 index uses; the bridge rides its tree-sitter loader). */
 const SEARCH_OUTLINE_EXTRACTOR = new RegexOutlineExtractor()
@@ -3230,6 +3372,8 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     keychain: deps.keychain ?? null,
     mcp: deps.mcp ?? null,
     liveContexts: deps.liveContexts ?? null,
+    automation: deps.automation ?? null,
+    automationCallersPath: deps.automationCallersPath ?? null,
   })
 
   const services: Record<string, CompanionService> = {}
@@ -3287,6 +3431,17 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
 
   return {
     dispatch: async (ctx: ServiceCallContext) => {
+      // M146: the send guardrail is legible on the wire — a send-shaped
+      // method name is refused with the named no-send reason BEFORE the
+      // generic unknown-method answer ("Scripts cannot trigger sending.").
+      const sendVerdict = resolveAutomationMethod(ctx.method)
+      if (!sendVerdict.ok && sendVerdict.reason === 'send-refused') {
+        throw new BridgeError(
+          'E_DENIED',
+          403,
+          'the automation API has no send method (M146/M96) — scripts cannot trigger sending'
+        )
+      }
       const entry = METHODS[ctx.method]
       if (!entry) {
         throw new BridgeError('E_INVALID', 400, 'unknown method: ' + ctx.method)
