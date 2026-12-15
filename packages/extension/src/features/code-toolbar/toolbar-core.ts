@@ -1,5 +1,11 @@
 import { buildCopyVariants, commentTokenFor, type CopyVariantId } from './variants.ts'
 import { patchPrefs, prefsForLanguage, type ToolbarPrefs, type ToolbarPrefsMap } from './prefs.ts'
+import {
+  recordSurfaceHeight,
+  releaseSurface,
+  reservedHeightFor,
+  reserveSurface,
+} from '../stream-stability.ts'
 
 /**
  * M53 (milestones/M53.md) — the code block toolbar.
@@ -301,6 +307,19 @@ export function attachCodeToolbarCore(card: Element, deps: CodeToolbarCoreDeps):
   })
 
   shadow.append(style, bar, body)
+  // M180 (milestones/M180.md) scope task 2: "Reserve space for
+  // toolbars/pills; swap atomically." The mount reserves the bar height
+  // recorded from a prior mount (a streaming wave renders many
+  // near-identical bars — every mount after the first is shift-free) and
+  // releases it in the SAME synchronous pass as the insertion, so the two
+  // writes land in one layout pass. The FIRST mount reserves nothing — an
+  // unknown height never guesses. The measured bar height feeds the next
+  // reservation; linkedom/degenerate DOMs measure 0 and record nothing.
+  const reserved = reservedHeightFor('code-toolbar')
+  if (reserved !== null) reserveSurface(host, reserved)
   card.insertBefore(host, pre)
   host.appendChild(pre)
+  const barHeight = bar.getBoundingClientRect?.().height ?? bar.offsetHeight ?? 0
+  if (barHeight > 0) recordSurfaceHeight('code-toolbar', barHeight)
+  if (reserved !== null) releaseSurface(host)
 }
