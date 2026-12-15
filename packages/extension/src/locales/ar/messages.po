@@ -157,6 +157,11 @@ msgstr "{0} من {1} دور محدد"
 msgid "{0} possible secrets"
 msgstr "{0} أسرار محتملة"
 
+#. placeholder {0}: String(preview.suppressed)
+#: src/features/metrics-transparency.ts:66
+msgid "{0} small buckets stay local (below the threshold)"
+msgstr "{0} مجموعات صغيرة تبقى محليًا (تحت الحد المجهول)"
+
 #. placeholder {0}: String(status.entries)
 #. placeholder {1}: status.model
 #: src/features/embeddings-manager-panel.ts:257
@@ -332,11 +337,11 @@ msgstr "تم القبول"
 msgid "active patch revision {0}"
 msgstr "سخة التصحيح النشطة {0}"
 
-#: src/options.ts:1033
+#: src/options.ts:1048
 msgid "Active profile"
 msgstr "الملف الشخصي النشط"
 
-#: src/options.ts:981
+#: src/options.ts:996
 msgid "Activity log"
 msgstr "سجل النشاط"
 
@@ -368,9 +373,13 @@ msgstr "اعتماد"
 msgid "Adopt preference"
 msgstr "اعتماد التفضيل"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Advanced"
 msgstr "متقدم"
+
+#: src/options.ts:931
+msgid "Aggregate metrics"
+msgstr "الإحصاءات المجمعة"
 
 #: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
@@ -422,7 +431,7 @@ msgstr "كل المواقع"
 msgid "All systems normal"
 msgstr "كل الأنظمة طبيعية"
 
-#: src/options.ts:90
+#: src/options.ts:91
 msgid "Allow cloud speech engines"
 msgstr "السماح بمحركات الكلام السحابية"
 
@@ -519,7 +528,7 @@ msgstr "تطبيق الكل محجوب بالسياسة: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "تطبيق كل ملفات هذه الإجابة كدفعة ذرية واحدة"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Apply import"
 msgstr "تطبيق الاستيراد"
 
@@ -721,7 +730,7 @@ msgstr "الملف المرفق: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "تعذر إزالة المرفق"
 
-#: src/options.ts:106
+#: src/options.ts:107
 msgid "Attachment manager panel"
 msgstr "لوحة إدارة المرفقات"
 
@@ -771,7 +780,7 @@ msgid "auto"
 msgstr "تلقائي"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:252
+#: src/options.ts:253
 msgid "Auto"
 msgstr "تلقائي"
 
@@ -788,7 +797,7 @@ msgstr "قاعدة تلقائية"
 msgid "Auto rule attached {0}."
 msgstr "ألحقت القاعدة التلقائية {0}."
 
-#: src/options.ts:81
+#: src/options.ts:82
 msgid "Auto-format repaired code"
 msgstr "تنسيق الشيفرة المُصلحة تلقائيًا"
 
@@ -854,11 +863,11 @@ msgstr "نقطة تفريع"
 msgid "Branches"
 msgstr "الفروع"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Bridge journal purged"
 msgstr "أُفرغ سجل الـBridge"
 
@@ -888,7 +897,7 @@ msgstr "الـBridge مُزاوج"
 msgid "Bridge paired — signed requests enabled"
 msgstr "الـBridge مُزاوج — الطلبات الموقعة مفعلة"
 
-#: src/options.ts:114
+#: src/options.ts:115
 msgid "Bridge pairing"
 msgstr "مزاوجة الـBridge"
 
@@ -900,7 +909,7 @@ msgstr "انتهت صلاحية مزاوجة الـBridge — زاوج مجدد�
 msgid "Bridge running"
 msgstr "الـBridge يعمل"
 
-#: src/options.ts:758
+#: src/options.ts:759
 msgid "Bridge unreachable — journal kept"
 msgstr "الـBridge غير قابل للوصول — سُجل محفوظ"
 
@@ -928,7 +937,7 @@ msgstr "المتصفح غير مدعوم"
 msgid "Budget"
 msgstr "الميزانية"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Budget warn threshold (%)"
 msgstr "عتبة تحذير الميزانية (%)"
 
@@ -968,7 +977,7 @@ msgstr "محرك محلي مدمج"
 msgid "bundled selectors (no patch applied)"
 msgstr "لمحددات المدمجة (لا تصحيح مطبق)"
 
-#: src/options.ts:102
+#: src/options.ts:103
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "تخزين الإجابات في ذاكرة مؤقتة على هذا الجهاز"
@@ -978,7 +987,7 @@ msgstr "تخزين الإجابات في ذاكرة مؤقتة على هذا ا�
 msgid "cached"
 msgstr "من ذاكرة التخزين المؤقت"
 
-#: src/options.ts:103
+#: src/options.ts:104
 msgid "Cached answers expire after (days)"
 msgstr "انتهاء صلاحية الإجابات المخزنة بعد (أيام)"
 
@@ -1001,8 +1010,8 @@ msgstr "آخر تبادل مخزَّن ({0} أدوار) • قراءة"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:802
-#: src/options.ts:833
+#: src/options.ts:803
+#: src/options.ts:834
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -1014,7 +1023,7 @@ msgstr "أُلغي"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "تتم إدارة قرارات الصلاحيات بواسطة سياسة مؤسستك — المطالبات والمنح المحفوظة معطلة."
 
-#: src/options.ts:959
+#: src/options.ts:974
 msgid "Capability grants"
 msgstr "منح الصلاحيات"
 
@@ -1076,8 +1085,8 @@ msgstr "السلسلة مكسورة عند الموضع {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "تم التحقق من السلسلة — كل قيد مسجل سليم."
 
-#: src/options.ts:183
-#: src/options.ts:214
+#: src/options.ts:184
+#: src/options.ts:215
 msgid "Change"
 msgstr "تغيير"
 
@@ -1090,6 +1099,15 @@ msgstr "متغير"
 #: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "لقناة {state} (اختيارية)"
+
+#: src/features/metrics-transparency.ts:63
+msgid "Channel off — nothing is collected or sent"
+msgstr "القناة متوقفة — لا شيء يُجمع أو يُرسل"
+
+#. placeholder {0}: String(status.dayCount)
+#: src/features/metrics-transparency.ts:62
+msgid "Channel on — {0} buckets above the anonymity threshold"
+msgstr "القناة مفعلة — {0} مجموعات فوق حد المجهولية"
 
 #: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
@@ -1167,11 +1185,11 @@ msgstr "مسح"
 msgid "Clear all"
 msgstr "مسح الكل"
 
-#: src/options.ts:829
+#: src/options.ts:830
 msgid "Clear all Vexel data"
 msgstr "مسح كل بيانات Vexel"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear all Vexel data?"
 msgstr "مسح كل بيانات Vexel؟"
 
@@ -1180,7 +1198,7 @@ msgstr "مسح كل بيانات Vexel؟"
 msgid "Clear cached threads"
 msgstr "مسح المحادثات المخزنة"
 
-#: src/options.ts:836
+#: src/options.ts:837
 msgid "Clear everything"
 msgstr "مسح كل شيء"
 
@@ -1198,7 +1216,7 @@ msgid "Clear vectors"
 msgstr "مسح المتجهات"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:759
+#: src/options.ts:760
 msgid "Cleared {0} storage entries"
 msgstr "مُسحت {0} إدخالات تخزين"
 
@@ -1418,11 +1436,11 @@ msgid "Code only"
 msgstr "الشيفرة فقط"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:95
+#: src/options.ts:96
 msgid "Code reading"
 msgstr "قراءة الشيفرة"
 
-#: src/options.ts:80
+#: src/options.ts:81
 msgid "Code repair"
 msgstr "إصلاح الشيفرة"
 
@@ -1461,7 +1479,7 @@ msgstr "فشل الجمع — رفضت الصفحة المفحوصة المجم�
 msgid "Command"
 msgstr "أمر"
 
-#: src/options.ts:107
+#: src/options.ts:108
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "لوحة الأوامر"
@@ -1569,7 +1587,7 @@ msgstr "موصول: {name} (انقر للتبديل)"
 msgid "Console"
 msgstr "وحدة التحكم"
 
-#: src/options.ts:48
+#: src/options.ts:49
 msgid "Context"
 msgstr "السياق"
 
@@ -1582,7 +1600,7 @@ msgstr "ميزانية السياق"
 msgid "Context budget opened"
 msgstr "فتحت ميزانية السياق"
 
-#: src/options.ts:77
+#: src/options.ts:78
 msgid "Context token budget"
 msgstr "ميزانية رموز السياق"
 
@@ -1818,7 +1836,7 @@ msgstr "تعذّر مسح العدادات."
 msgid "Counters wiped."
 msgstr "تم مسح العدادات."
 
-#: src/options.ts:1039
+#: src/options.ts:1054
 msgid "Create from current settings"
 msgstr "إنشاء من الإعدادات الحالية"
 
@@ -1845,7 +1863,7 @@ msgstr "تم تلخيص البيانات: {0} صفًا و{1} رمزًا بدلً
 #~ msgid "Debug and test, end to end"
 #~ msgstr "التصحيح والاختبار من البداية إلى النهاية"
 
-#: src/options.ts:115
+#: src/options.ts:116
 msgid "Debug logging"
 msgstr "تسجيل التصحيح"
 
@@ -1864,7 +1882,7 @@ msgstr "الصوت الافتراضي"
 msgid "Delete"
 msgstr "حذف"
 
-#: src/options.ts:1042
+#: src/options.ts:1057
 msgid "Delete active profile"
 msgstr "حذف الملف الشخصي النشط"
 
@@ -1910,7 +1928,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "نُسخ تقرير DevTools — لا يوجد مُركِّب في هذه التبويبة."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:896
+#: src/options.ts:897
 msgid "Diagnostics"
 msgstr "التشخيص"
 
@@ -1936,11 +1954,11 @@ msgstr "الإملاء خاملاً"
 msgid "Dictation is off — enable it in settings first."
 msgstr "الإملاء متوقف — فعّله أولًا في الإعدادات."
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Dictation language"
 msgstr "لغة الإملاء"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Dictation mode"
 msgstr "وضع الإملاء"
 
@@ -2004,7 +2022,7 @@ msgid "Dismiss the suggestion"
 msgstr "تجاهل الاقتراح"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:856
+#: src/options.ts:857
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2132,6 +2150,10 @@ msgstr "إنهاء سير العمل"
 msgid "Engine"
 msgstr "المحرك"
 
+#: src/features/metrics-transparency.ts:148
+msgid "Erase everything"
+msgstr "امسح كل شيء"
+
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "خطأ"
@@ -2157,7 +2179,7 @@ msgstr "الأخطاء والتحذيرات"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "أخطاء مُلتقطة على هذا الجهاز — منقّاة (مسارات ممسوحة، حقول المحتوى محذوفة)، مجمعة حسب التوقيع. لا شيء يغادر هذا الجهاز إلا إذا صدّرت وأرسلت تقريرًا بنفسك."
 
-#: src/options.ts:901
+#: src/options.ts:902
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "أخطاء مُلتقطة على هذا الجهاز، مجمعة ومنقّاة. تُبنى التقارير محليًا وتقدمها بنفسك — لا شيء يُرسل تلقائيًا."
 
@@ -2189,11 +2211,11 @@ msgstr "تعتمد التقديرات على عدّاد رموز M42 على ال
 msgid "Every message"
 msgstr "كل رسالة"
 
-#: src/options.ts:986
+#: src/options.ts:1001
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "كل إجراء حساس للرفيق — القراءات والكتابات والأوامر والتثبيتات وقرارات المنح — يُسجل في سجل محلي بسلسلة تجزئة يمكنك تصفيته وتصديره والتحقق منه."
 
-#: src/options.ts:786
+#: src/options.ts:787
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "كل سلوك في Vexel يمكنك ضبطه، مع الافتراضي على بُعد نقرة واحدة."
 
@@ -2266,7 +2288,7 @@ msgstr "تصدير PNG"
 msgid "Export redacted: {0}"
 msgstr "تصدير منقًى: {0}"
 
-#: src/options.ts:797
+#: src/options.ts:798
 msgid "Export settings"
 msgstr "تصدير الإعدادات"
 
@@ -2362,7 +2384,7 @@ msgstr "المفضلة"
 msgid "Favorites apply to a branch leaf."
 msgstr "تنطبق المفضلة على ورقة فرع."
 
-#: src/options.ts:54
+#: src/options.ts:55
 #: src/popup.ts:346
 msgid "Features"
 msgstr "الميزات"
@@ -2465,7 +2487,7 @@ msgstr "انتهت القراءة"
 msgid "First message"
 msgstr "الرسالة الأولى فقط"
 
-#: src/options.ts:111
+#: src/options.ts:112
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "تهيئة أول تشغيل"
@@ -2575,7 +2597,7 @@ msgstr "شائع:"
 msgid "From: {title}"
 msgstr "من: {title}"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "General"
 msgstr "عام"
 
@@ -2744,8 +2766,8 @@ msgstr "رُفض الاستيراد — حزمة غير معروفة أو تال
 msgid "Import review opened"
 msgstr "تم فتح مراجعة الاستيراد"
 
-#: src/options.ts:794
-#: src/options.ts:801
+#: src/options.ts:795
+#: src/options.ts:802
 msgid "Import settings"
 msgstr "استيراد الإعدادات"
 
@@ -2801,7 +2823,7 @@ msgstr "تضمين نص النمط"
 msgid "Inject staged + unstaged repository changes"
 msgstr "حقن تغييرات المستودع المجهزة وغير المجهزة"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Input"
 msgstr "إدخال"
 
@@ -2848,7 +2870,7 @@ msgstr "خطأ تثبيت"
 msgid "Install failed: {errMsg}"
 msgstr "فشل التثبيت: {errMsg}"
 
-#: src/options.ts:110
+#: src/options.ts:111
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "ذاكرة المعاينة الفورية"
@@ -2861,7 +2883,7 @@ msgstr "تم إرفاق التعليمات بالمُحرِّر — لم يُر�
 msgid "Instructions document"
 msgstr "مستند التعليمات"
 
-#: src/options.ts:113
+#: src/options.ts:114
 msgid "Interactive tutorials"
 msgstr "دروس تفاعلية"
 
@@ -2869,7 +2891,7 @@ msgstr "دروس تفاعلية"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "جولة ترحيب تفاعلية وإعداد مجلد محلي"
 
-#: src/options.ts:586
+#: src/options.ts:587
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON غير صالح — لم يُطبق شيء"
 
@@ -2961,7 +2983,7 @@ msgstr "تم إرفاق المعرفة من \"{0}\""
 msgid "language"
 msgstr "اللغة"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Language"
 msgstr "اللغة"
 
@@ -2977,9 +2999,14 @@ msgstr "اللصق الكبير محفوظ كنص في المُركِّب"
 msgid "Large paste restored partially as text"
 msgstr "اللصق الكبير استُعاد جزئيًا كنص"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Large paste threshold"
 msgstr "عتبة اللصق الكبير"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:73
+msgid "Last attempt {at}: {0}"
+msgstr "آخر محاولة {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -2989,6 +3016,11 @@ msgstr "خر فحص: {0}"
 #: src/popup.ts:260
 msgid "Last prompt"
 msgstr "آخر برومبت"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:72
+msgid "Last send {at}: {0}"
+msgstr "آخر إرسال {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3100,7 +3132,7 @@ msgstr "الـBridge المحلي موصول"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr " التضمينات المحلية اختيارية — فعّلها في الإعدادات أدناه."
 
-#: src/options.ts:87
+#: src/options.ts:88
 msgid "Local engines only"
 msgstr "المحركات المحلية فقط"
 
@@ -3132,11 +3164,11 @@ msgstr "محادثة طويلة — قد يتخلى النموذج عن التف
 msgid "Low usage"
 msgstr "استخدام منخفض"
 
-#: src/options.ts:878
+#: src/options.ts:879
 msgid "Manage AI models"
 msgstr "إدارة نماذج الذكاء الاصطناعي"
 
-#: src/options.ts:886
+#: src/options.ts:887
 msgid "Manage embeddings"
 msgstr "إدارة التضمينات"
 
@@ -3274,7 +3306,7 @@ msgstr "تم الكتم — لن يعود هذا الاقتراح."
 msgid "Name"
 msgstr "الاسم"
 
-#: src/options.ts:532
+#: src/options.ts:533
 msgid "Name the profile first"
 msgstr "سمِّ الملف الشخصي أولًا"
 
@@ -3310,7 +3342,7 @@ msgstr "مجلد جديد"
 msgid "New folder on save"
 msgstr "مجلد جديد عند الحفظ"
 
-#: src/options.ts:1036
+#: src/options.ts:1051
 msgid "New profile name"
 msgstr "اسم الملف الشخصي الجديد"
 
@@ -3336,7 +3368,7 @@ msgstr "الكتلة التالية"
 msgid "next check: {0}"
 msgstr "لفحص التالي: {0}"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Next code block"
 msgstr "كتلة الشيفرة التالية"
 
@@ -3344,7 +3376,7 @@ msgstr "كتلة الشيفرة التالية"
 msgid "Next error"
 msgstr "الخطأ التالي"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Next prompt"
 msgstr "البرومبت التالي"
 
@@ -3361,7 +3393,7 @@ msgstr "لم يتم العثور على تبويب مساعد — افتح مس�
 msgid "No audit entries match the current filters."
 msgstr "لا توجد قيود في السجل تطابق عوامل التصفية الحالية."
 
-#: src/options.ts:604
+#: src/options.ts:605
 msgid "No changes"
 msgstr "لا تغييرات"
 
@@ -3503,11 +3535,11 @@ msgstr "لا إشعارات بعد"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "لا مخطط — هذه الإجابة بلا عناوين أو قوائم أو شيفرة."
 
-#: src/options.ts:447
+#: src/options.ts:448
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "لا تجاوزات لكل موقع بعد — ثبّت ملفًا شخصيًا على موقع أدناه."
 
-#: src/options.ts:401
+#: src/options.ts:402
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "لا ملف شخصي"
@@ -3677,6 +3709,14 @@ msgstr "لا شيء للمقارنة بعد — اختر إجابتين أو م�
 msgid "Nothing to compare yet."
 msgstr "لا شيء للمقارنة بعد."
 
+#: src/features/metrics-transparency.ts:125
+msgid "Nothing to preview — the channel is off or every bucket is below the anonymity threshold."
+msgstr "لا شيء للمعاينة — القناة متوقفة أو كل المجموعات تحت حد المجهولية."
+
+#: src/features/metrics-transparency.ts:128
+msgid "Nothing to preview yet — use a feature first."
+msgstr "لا شيء للمعاينة بعد — استخدم ميزة أولًا."
+
 #: src/features/read-aloud-panel.ts:580
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "لا شيء للقراءة بعد — افتح محادثة بإجابات."
@@ -3690,7 +3730,7 @@ msgstr "لا شيء للتلخيص — هذه الإجابة بلا نثر."
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "لا شيء للتلخيص بعد — المحادثة فارغة."
 
-#: src/options.ts:74
+#: src/options.ts:75
 msgid "Notification history"
 msgstr "سجل الإشعارات"
 
@@ -3736,7 +3776,7 @@ msgstr "عند الفشل"
 msgid "On the page (never while typing)"
 msgstr "على الصفحة (أبدًا أثناء الكتابة)"
 
-#: src/options.ts:868
+#: src/options.ts:869
 msgid "On-device AI"
 msgstr "ذكاء اصطناعي على الجهاز"
 
@@ -3744,7 +3784,7 @@ msgstr "ذكاء اصطناعي على الجهاز"
 msgid "on-device model"
 msgstr "نموذج على الجهاز"
 
-#: src/options.ts:96
+#: src/options.ts:97
 msgid "On-device voices only"
 msgstr "أصوات على الجهاز فقط"
 
@@ -3812,7 +3852,7 @@ msgstr "افتح ورقة الغش مرة واحدة لإكمال الخطوة �
 msgid "Open the Doctor page"
 msgstr "افتح صفحة Doctor"
 
-#: src/options.ts:906
+#: src/options.ts:907
 msgid "Open the error log"
 msgstr "فتح سجل الأخطاء"
 
@@ -3841,6 +3881,10 @@ msgstr "افتح نافذة Vexel المنبثقة لمزاوجة الـBridge"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "حسّن استعلامات SQL البطيئة والفهارس المركبة وخطط التنفيذ."
 
+#: src/options.ts:936
+msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
+msgstr "عدّادات مجمعة فقط واختيارية — متوقفة افتراضيًا، بلا معرّفات، والمجموعات تحت حد المجهولية لا تترك الجهاز أبدًا، ومعاينة الحمولة هي بالضبط ما يُرسل. وجّهها إلى جامعك الخاص لاستضافتها بنفسك."
+
 #: src/features/reading-panel.ts:232
 msgid "Outline"
 msgstr "المخطط"
@@ -3868,7 +3912,7 @@ msgstr "تجاوز الميزانية"
 msgid "Override and save skill"
 msgstr "التجاوز وحفظ المهارة"
 
-#: src/options.ts:521
+#: src/options.ts:522
 msgid "Override saved"
 msgstr "حُفظ التجاوز"
 
@@ -3970,7 +4014,7 @@ msgstr "تعذر تسليم اللصق — انسخه مجددًا من المص
 msgid "Paste inline"
 msgstr "لصق داخلي"
 
-#: src/options.ts:105
+#: src/options.ts:106
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "اعتراض اللصق"
@@ -3997,7 +4041,7 @@ msgstr "لُصق داخليًا — أُزيل المرفق"
 msgid "Patch failed: {relPath}"
 msgstr "فشل الرقعة: {relPath}"
 
-#: src/options.ts:89
+#: src/options.ts:90
 msgid "Patch feed URL"
 msgstr "نوان URL لمصدر التصحيحات"
 
@@ -4037,7 +4081,7 @@ msgstr "نُسخ المسار"
 msgid "Pause"
 msgstr "إيقاف مؤقت"
 
-#: src/options.ts:94
+#: src/options.ts:95
 msgid "Pause between blocks (ms)"
 msgstr "توقف بين الكتل (مللي ثانية)"
 
@@ -4100,7 +4144,7 @@ msgstr "اختيار مجلد"
 msgid "Pin"
 msgstr "تثبيت"
 
-#: src/options.ts:1049
+#: src/options.ts:1064
 msgid "Pin override"
 msgstr "تثبيت تجاوز"
 
@@ -4113,7 +4157,7 @@ msgstr "مثبت"
 msgid "Pinned"
 msgstr "مثبت"
 
-#: src/options.ts:319
+#: src/options.ts:320
 msgid "Pinned by policy"
 msgstr "مثبت بالسياسة"
 
@@ -4173,11 +4217,11 @@ msgstr "معاينة الديباجة"
 msgid "Preamble tokens:"
 msgstr "رمزات الديباجة:"
 
-#: src/options.ts:97
+#: src/options.ts:98
 msgid "Preferred voice"
 msgstr "الصوت المفضل"
 
-#: src/options.ts:191
+#: src/options.ts:192
 msgid "Press keys…"
 msgstr "اضغط المفاتيح…"
 
@@ -4197,7 +4241,7 @@ msgstr "معاينة الملف المحدد"
 msgid "Previous block"
 msgstr "الكتلة السابقة"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Previous code block"
 msgstr "كتلة الشيفرة السابقة"
 
@@ -4205,32 +4249,32 @@ msgstr "كتلة الشيفرة السابقة"
 msgid "Previous error"
 msgstr "الخطأ السابق"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Previous prompt"
 msgstr "البرومبت السابق"
 
-#: src/options.ts:53
+#: src/options.ts:54
 msgid "Privacy"
 msgstr "الخصوصية"
 
-#: src/options.ts:1048
+#: src/options.ts:1063
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "ملف شخصي"
 
-#: src/options.ts:483
+#: src/options.ts:484
 msgid "Profile applied"
 msgstr "طُبق الملف الشخصي"
 
-#: src/options.ts:541
+#: src/options.ts:542
 msgid "Profile created from current settings"
 msgstr "أُنشئ ملف شخصي من الإعدادات الحالية"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Profile deleted"
 msgstr "حُذف الملف الشخصي"
 
-#: src/options.ts:1023
+#: src/options.ts:1038
 msgid "Profiles & per-site settings"
 msgstr "الملفات الشخصية والإعدادات لكل موقع"
 
@@ -4361,12 +4405,12 @@ msgstr "قراءة"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:52
-#: src/options.ts:99
+#: src/options.ts:53
+#: src/options.ts:100
 msgid "Read aloud"
 msgstr "قراءة بصوت عالٍ"
 
-#: src/options.ts:98
+#: src/options.ts:99
 msgid "Read aloud card"
 msgstr "بطاقة القراءة بصوت عالٍ"
 
@@ -4446,7 +4490,7 @@ msgstr "أُعيد التجميع ووثق عبر {engineLabel} ({durationMs} م
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "أُعيد التجميع من كتل مقسمة (لا فحص صياغة أصلي متاح)"
 
-#: src/options.ts:112
+#: src/options.ts:113
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "ذاكرة الملفات الأخيرة"
@@ -4550,7 +4594,7 @@ msgstr "أعد تعيين اختصارات الصفحة في صفحة الخيا
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:436
+#: src/options.ts:437
 msgid "Remove"
 msgstr "إزالة"
 
@@ -4594,7 +4638,7 @@ msgid "Remove selected"
 msgstr "إزالة المحدد"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:437
+#: src/options.ts:438
 msgid "Remove the override for {0}"
 msgstr "إزالة تجاوز {0}"
 
@@ -4615,11 +4659,11 @@ msgstr "إعادة تسمية"
 msgid "Rendered skill inserted into the composer — nothing was sent."
 msgstr "تم إدراج المهارة المصيّرة في المحرر — لم يُرسل شيء."
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Repair"
 msgstr "إصلاح"
 
-#: src/options.ts:82
+#: src/options.ts:83
 msgid "Repair scan interval (ms)"
 msgstr "فاصل مسح الإصلاح (مللي ثانية)"
 
@@ -4672,16 +4716,16 @@ msgstr "تم إنشاء حزمة repro — راجع المعاينة ثم انس
 msgid "Requesting microphone…"
 msgstr "طلب الميكروفون…"
 
-#: src/options.ts:327
+#: src/options.ts:328
 msgid "Reset"
 msgstr "إعادة تعيين"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:328
+#: src/options.ts:329
 msgid "Reset {0} to its default"
 msgstr "إعادة تعيين {0} إلى الافتراضي"
 
-#: src/options.ts:798
+#: src/options.ts:799
 msgid "Reset all"
 msgstr "إعادة تعيين الكل"
 
@@ -4697,7 +4741,7 @@ msgstr "إعادة تعيين التفضيلات"
 msgid "Reset session"
 msgstr "إعادة تعيين الجلسة"
 
-#: src/options.ts:150
+#: src/options.ts:151
 msgid "Reset undone"
 msgstr "أُلغيت إعادة التعيين"
 
@@ -4705,7 +4749,7 @@ msgstr "أُلغيت إعادة التعيين"
 msgid "Reset view"
 msgstr "إعادة تعيين العرض"
 
-#: src/options.ts:76
+#: src/options.ts:77
 msgid "Respect ignore rules"
 msgstr "احترام قواعد التجاهل"
 
@@ -4714,7 +4758,7 @@ msgstr "احترام قواعد التجاهل"
 msgid "Restore"
 msgstr "استعادة"
 
-#: src/options.ts:140
+#: src/options.ts:141
 msgid "Restore the settings from before the reset"
 msgstr "استعادة الإعدادات من قبل إعادة التعيين"
 
@@ -4907,7 +4951,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "تشغيل الخلية"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "Run checks"
 msgstr "تشغيل الفحوصات"
 
@@ -4919,7 +4963,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "تشغيل خط الأنابيب"
 
-#: src/options.ts:861
+#: src/options.ts:862
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "شغّل فحوصات الاتصال والتخزين — كل مشكلة تجدها تأتي مع إصلاح."
 
@@ -4986,7 +5030,7 @@ msgstr "الحفظ على أي حال (تجاوز)"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "حفظ كتلة الشيفرة إلى ملف محلي عبر Vexel Bridge"
 
-#: src/options.ts:108
+#: src/options.ts:109
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "حفظ الشيفرة إلى ملف"
@@ -5014,7 +5058,7 @@ msgstr "حفظ المهارة"
 msgid "Save snippet"
 msgstr "حفظ المقتطف"
 
-#: src/options.ts:1028
+#: src/options.ts:1043
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "احفظ الإعدادات الحالية كملف شخصي مسمى، بدّل الملفات الشخصية وثبّت واحدًا على موقع."
 
@@ -5027,7 +5071,7 @@ msgstr "حفظ كتل الشيفرة لهذه المحادثة"
 msgid "Save to file"
 msgstr "حفظ إلى ملف"
 
-#: src/options.ts:288
+#: src/options.ts:289
 msgid "Saved"
 msgstr "حُفظ"
 
@@ -5083,7 +5127,7 @@ msgstr "فشل قص لقطة الشاشة على هذا الجهاز"
 msgid "Screenshot text recognition"
 msgstr "التعرف على نص لقطة الشاشة"
 
-#: src/options.ts:69
+#: src/options.ts:70
 msgid "Scroll to last prompt"
 msgstr "مرر إلى آخر برومبت"
 
@@ -5115,7 +5159,7 @@ msgstr "ابحث في البرومبتات"
 msgid "Search prompts…"
 msgstr "ابحث في البرومبتات…"
 
-#: src/options.ts:791
+#: src/options.ts:792
 msgid "Search settings"
 msgstr "ابحث في الإعدادات"
 
@@ -5221,8 +5265,8 @@ msgstr "تحديد الملاحظة"
 msgid "selected"
 msgstr "محدد"
 
-#: src/options.ts:57
-#: src/options.ts:916
+#: src/options.ts:58
+#: src/options.ts:917
 msgid "Selector hot-patches"
 msgstr "لتصحيحات السريعة للمحددات"
 
@@ -5240,6 +5284,10 @@ msgstr "إرسال على أي حال"
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "الإرسال محجوب — أسرار محتملة: {0}"
+
+#: src/features/metrics-transparency.ts:139
+msgid "Send now"
+msgstr "أرسل الآن"
 
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
@@ -5266,6 +5314,10 @@ msgstr "نمط الجلسة: لا شيء"
 msgid "Session reset."
 msgstr "تمت إعادة تعيين الجلسة."
 
+#: src/features/metrics-transparency.ts:127
+msgid "Set an https collection endpoint to preview the payload."
+msgstr "عيّن نقطة جمع https لمعاينة الحمولة."
+
 #: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "يضع المحادثة في نمط المهندس المعماري — الأنظمة والمقايضات قبل الكود."
@@ -5278,15 +5330,15 @@ msgstr "يضع المحادثة في نمط مصحح الأخطاء — تحلي
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "يضع المحادثة في نمط المراجع — مراجعة كود صارمة ومنظمة."
 
-#: src/options.ts:650
+#: src/options.ts:651
 msgid "Settings exported"
 msgstr "صُدّرت الإعدادات"
 
-#: src/options.ts:637
+#: src/options.ts:638
 msgid "Settings imported"
 msgstr "استُوردت الإعدادات"
 
-#: src/options.ts:814
+#: src/options.ts:815
 msgid "Settings reset — defaults restored"
 msgstr "أُعيدت الإعدادات — استُعيدت الافتراضات"
 
@@ -5299,11 +5351,11 @@ msgstr "تم نسخ رابط المشاركة — يراجع المستقبِل 
 msgid "Share link refused: {0}"
 msgstr "تم رفض رابط المشاركة: {0}"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Shortcut cheat sheet"
 msgstr "ورقة غش الاختصارات"
 
-#: src/options.ts:47
+#: src/options.ts:48
 msgid "Shortcuts"
 msgstr "الاختصارات"
 
@@ -5353,11 +5405,11 @@ msgstr "سجّل الدخول إلى {0} في حزمة مفاتيح Vexel أول
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "سجّل الدخول إلى GitHub في حلقة مفاتيح Vexel أولاً."
 
-#: src/options.ts:88
+#: src/options.ts:89
 msgid "Signed selector hot-patches"
 msgstr "لتصحيحات السريعة الموقعة للمحددات"
 
-#: src/options.ts:921
+#: src/options.ts:922
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "حديثات موقعة للبيانات فقط لمحددات الموقع عند تغيّره — معطلة افتراضياً، يتم التحقق منها بمفتاح مثبت، والمحددات المدمجة تعمل دائماً."
 
@@ -5365,15 +5417,15 @@ msgstr "حديثات موقعة للبيانات فقط لمحددات المو�
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "بسّط الدوال المعقدة، أزل الشيفرة الميتة، وحسّن أمان الأنواع دون تغيير السلوك."
 
-#: src/options.ts:1045
+#: src/options.ts:1060
 msgid "Site (host or *.suffix)"
 msgstr "الموقع (مضيف أو *.لاحقة)"
 
-#: src/options.ts:933
+#: src/options.ts:948
 msgid "Site access"
 msgstr "وصول المواقع"
 
-#: src/options.ts:1004
+#: src/options.ts:1019
 msgid "Site capability matrix"
 msgstr "مصفوفة قدرات المواقع"
 
@@ -5480,7 +5532,7 @@ msgstr "تُخطى {0} مسار(ات) غير آمنة: {1}"
 msgid "Smart paste attachment"
 msgstr "مرفق اللصق الذكي"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Smart paste confidence (%)"
 msgstr "ثقة اللصق الذكي (%)"
 
@@ -5564,7 +5616,7 @@ msgid "Sources copied as Markdown."
 msgstr "نُسخت المصادر بصيغة Markdown."
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:93
+#: src/options.ts:94
 msgid "Speech rate"
 msgstr "سرعة الكلام"
 
@@ -5651,7 +5703,7 @@ msgstr "إيقاف"
 msgid "Storage quota tight"
 msgstr "حصة التخزين ضيقة"
 
-#: src/options.ts:677
+#: src/options.ts:678
 msgid "Storage unavailable — nothing was cleared"
 msgstr "التخزين غير متاح — لم يُمسح شيء"
 
@@ -5838,7 +5890,7 @@ msgstr "تحتاج شجرة التفريعات إلى مكتبة المحادث�
 msgid "The browser refused the request — nothing was changed."
 msgstr "رفض المتصفح الطلب — لم يتغير شيء."
 
-#: src/options.ts:873
+#: src/options.ts:874
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "نماذج المتصفح المدمجة والمحرك المحلي المدمج — كل شيء يعمل على هذا الجهاز."
 
@@ -5878,7 +5930,7 @@ msgstr "رفض الرفيق الإلغاء — هل تعمل واجهة السي
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "رفض الرفيق التحقق — هل تعمل واجهة التدقيق الخاصة بـ M75؟"
 
-#: src/options.ts:964
+#: src/options.ts:979
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "يرفض الرفيق الكتابات وتشغيل المنسقات وتثبيت المهارات دون منح صريح — تُحفظ القرارات لكل نطاق (مرة، جلسة، دائماً) والإلغاء يسري فوراً."
 
@@ -5914,6 +5966,10 @@ msgstr "رفض سجل الأخطاء القراءة — هل سياق الإضا
 msgid "The log is empty."
 msgstr "السجل فارغ."
 
+#: src/features/metrics-transparency.ts:108
+msgid "The metrics channel status is unavailable in this context."
+msgstr "حالة قناة المقاييس غير متاحة في هذا السياق."
+
 #: src/features/session-modes-bar.ts:334
 msgid "The mode text applies to the first message of this thread."
 msgstr "ينطبق نص النمط على الرسالة الأولى من هذه المحادثة."
@@ -5933,6 +5989,10 @@ msgstr "حزمة repro كبيرة جدًا بحيث لا يمكن تصديرها
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "شل التراجع — التصحيح المطبق يبقى مسجلاً."
+
+#: src/features/metrics-transparency.ts:144
+msgid "The send was refused."
+msgstr "رُفض الإرسال."
 
 #: src/features/skill-suggest.ts:368
 msgid "The skill content could not be loaded."
@@ -5958,7 +6018,7 @@ msgstr "أبلغت الأداة عن خطأ"
 msgid "The workspace could not be read."
 msgstr "تعذر قراءة مساحة العمل."
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Theme"
 msgstr "السمة"
 
@@ -6008,7 +6068,7 @@ msgstr "تبدو هذه الصفحة بوابة صحية أو طبية."
 msgid "This page looks like an email inbox."
 msgstr "تبدو هذه الصفحة صندوق بريد إلكتروني."
 
-#: src/options.ts:841
+#: src/options.ts:842
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "يحذف هذا نهائيًا كل إدخالات تخزين Vexel، وذاكرة الإجابات المشفرة ومفتاحها، وبيانات اعتماد المجلد الموصول، والملفات المخزنة، ومفتاح مزاوجة الـBridge على هذا الجهاز. تعود الإعدادات إلى الافتراضات. لا يمكن التراجع عن هذا."
 
@@ -6028,7 +6088,7 @@ msgstr "هذه الأداة لا تأخذ وسيطات"
 msgid "Thread captured"
 msgstr "التُقطت المحادثة"
 
-#: src/options.ts:109
+#: src/options.ts:110
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "تصدير المحادثة وجدول المحتويات"
@@ -6114,7 +6174,7 @@ msgstr "تبديل التعليمات لهذه الجلسة"
 msgid "Toggle multi-select on the selected rows"
 msgstr "تبديل التحديد المتعدد على الصفوف المحددة"
 
-#: src/options.ts:79
+#: src/options.ts:80
 msgid "Token calibration (%)"
 msgstr "معايرة الرموز (%)"
 
@@ -6151,11 +6211,11 @@ msgstr "أُدرج النص"
 msgid "Tree truncated to fit the render budget"
 msgstr "قُصّت الشجرة لتناسب ميزانية الرسم"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Trigger characters"
 msgstr "أحرف التشغيل"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Trigger mode"
 msgstr "وضع التشغيل"
 
@@ -6199,7 +6259,7 @@ msgstr "الدور {0}: ~ {1} رمز"
 msgid "Turns"
 msgstr "الأدوار"
 
-#: src/options.ts:101
+#: src/options.ts:102
 msgid "Turns to keep rendered"
 msgstr "الأدوار المُبقاة مرسومة"
 
@@ -6268,7 +6328,7 @@ msgstr "فشل التراجع عن بعض الملفات"
 msgid "Undo fix"
 msgstr "تراجع عن الإصلاح"
 
-#: src/options.ts:139
+#: src/options.ts:140
 msgid "Undo reset"
 msgstr "تراجع عن إعادة التعيين"
 
@@ -6471,11 +6531,11 @@ msgstr "نمط جلسة Vexel"
 msgid "Vexel session modes"
 msgstr "أنماط جلسة Vexel"
 
-#: src/options.ts:781
+#: src/options.ts:782
 msgid "Vexel settings"
 msgstr "إعدادات Vexel"
 
-#: src/options.ts:938
+#: src/options.ts:953
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "يبقى Vexel خاملًا على الأصول التي لم تصرح بها — تفعيل موقع يعني مطالبة إذن صريحة لكل أصل ويمكن إبطالها في أي وقت."
 
@@ -6488,11 +6548,11 @@ msgstr "يبقى Vexel خاملًا على الأصول التي لم تصرح �
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "حُدث Vexel — أعد تحميل الصفحة لإعادة تفعيله."
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Virtualization"
 msgstr "التخيل الافتراضي"
 
-#: src/options.ts:100
+#: src/options.ts:101
 msgid "Virtualize long threads"
 msgstr "تخيل المحادثات الطويلة"
 
@@ -6502,9 +6562,9 @@ msgstr "الصوت"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:51
-#: src/options.ts:84
-#: src/options.ts:91
+#: src/options.ts:52
+#: src/options.ts:85
+#: src/options.ts:92
 msgid "Voice dictation"
 msgstr "الإملاء الصوتي"
 
@@ -6532,7 +6592,7 @@ msgstr "قاطع الويب"
 msgid "Welcome to Vexel"
 msgstr "مرحبًا بك في Vexel"
 
-#: src/options.ts:1009
+#: src/options.ts:1024
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "ما تفعله كل موقع مدعوم، مولّد من المحولات المسجلة."
 
