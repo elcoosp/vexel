@@ -63,6 +63,20 @@ const githubOnly = (_ctx: FeatureContext): boolean => {
 }
 
 /**
+ * M167 (milestones/M167.md): the three forge hosts get the same Ask-AI
+ * menu — the content.js loader boots there, the page-modifying features
+ * stay AI-Mode-only (the M7 discipline), and this menu is the ONLY forge
+ * surface (canary-anchored; a missing shape stays inactive).
+ */
+const forgeOnly = (_ctx: FeatureContext): boolean => {
+  try {
+    return ['gitlab.com', 'bitbucket.org', 'gitea.com'].includes(new URL(location.href).hostname)
+  } catch {
+    return false
+  }
+}
+
+/**
  * The M11 chunk-load seam. Resolves `chunk`, runs the feature's real init,
  * and hands the host a synchronous dispose that works in both orderings.
  * Chunk/module failures land in the M5 logger under the feature id.
@@ -369,6 +383,25 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     when: aiModeOnly,
     id: 'githubReceiver',
     init: (ctx) => lazyChunk(ctx, import('./github-receiver.ts'), (m) => m.initGithubReceiver(ctx)),
+  },
+  {
+    // M167: the forge context menu (the kill switch
+    // `features.forgeContext`, default on) — the canary-anchored Ask-AI
+    // actions on gitlab.com / bitbucket.org / gitea.com; a click rides
+    // the background's forge-net handler (the ONLY producer seam). The
+    // three forge hosts only.
+    when: forgeOnly,
+    id: 'forgeContext',
+    init: (ctx) => lazyChunk(ctx, import('./forge-buttons.ts'), (m) => m.initForgeButtons(ctx)),
+  },
+  {
+    // M167: the AI-Mode-side forge receiver — the background focuses (or
+    // opens) the assistant tab and broadcasts the composed payload; THIS
+    // feature inserts it at append through the clipper card's insert
+    // path. The composer must exist, so AI-Mode only.
+    when: aiModeOnly,
+    id: 'forgeReceiver',
+    init: (ctx) => lazyChunk(ctx, import('./forge-receiver.ts'), (m) => m.initForgeReceiver(ctx)),
   },
   {
     // M170: the DevTools panel's content-side receiver — the panel composes
