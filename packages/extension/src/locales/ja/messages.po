@@ -633,7 +633,8 @@ msgstr "昇順"
 msgid "Attach"
 msgstr "添付"
 
-#: src/features/github-buttons.ts:154
+#: src/features/forge-buttons.ts:158
+#: src/features/github-buttons.ts:150
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "それでも添付"
@@ -704,19 +705,23 @@ msgstr "ログの末尾を添付"
 msgid "Attach text"
 msgstr "テキストを添付"
 
-#: src/features/github-buttons.ts:62
+#: src/features/forge-buttons.ts:63
+#: src/features/github-buttons.ts:56
 msgid "Attach the commit to the composer"
 msgstr "コミットをコンポーザーに添付"
 
-#: src/features/github-buttons.ts:52
+#: src/features/forge-buttons.ts:58
+#: src/features/github-buttons.ts:51
 msgid "Attach the diff to the composer"
 msgstr "diff をコンポーザーに添付"
 
-#: src/features/github-buttons.ts:70
+#: src/features/forge-buttons.ts:65
+#: src/features/github-buttons.ts:58
 msgid "Attach the failing logs to the composer"
 msgstr "失敗ログをコンポーザーに添付"
 
-#: src/features/github-buttons.ts:66
+#: src/features/forge-buttons.ts:64
+#: src/features/github-buttons.ts:57
 msgid "Attach the file to the composer"
 msgstr "ファイルをコンポーザーに添付"
 
@@ -724,7 +729,8 @@ msgstr "ファイルをコンポーザーに添付"
 msgid "Attach the selected entry"
 msgstr "選択した項目を添付"
 
-#: src/features/github-buttons.ts:58
+#: src/features/forge-buttons.ts:62
+#: src/features/github-buttons.ts:55
 msgid "Attach the thread to the composer"
 msgstr "スレッドをコンポーザーに添付"
 
@@ -1461,7 +1467,7 @@ msgid "Collapse"
 msgstr "折りたたむ"
 
 #: src/features/thread-rail.ts:357
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Collapse outline"
 msgstr "アウトラインを折りたたむ"
 
@@ -1832,7 +1838,8 @@ msgstr "パス付きでコピー"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "使用統計を JSON としてクリップボードにコピー"
 
-#: src/features/github-buttons.ts:173
+#: src/features/forge-buttons.ts:177
+#: src/features/github-buttons.ts:169
 msgid "Could not attach this context."
 msgstr "このコンテキストを添付できませんでした。"
 
@@ -2591,6 +2598,14 @@ msgstr "folder/filename.ext"
 msgid "Follow-up inserted"
 msgstr "フォローアップを挿入しました"
 
+#: src/features/forge-receiver.ts:50
+msgid "Forge context attached to the composer (not sent)."
+msgstr "Forge のコンテキストをコンポーザーに添付しました（送信はしていません）。"
+
+#: src/features/forge-receiver.ts:51
+msgid "Forge context copied — no composer found on this tab."
+msgstr "Forge のコンテキストをコピーしました — このタブにコンポーザーが見つかりません。"
+
 #: src/popup.ts:218
 msgid "Forget bridge"
 msgstr "ブリッジを削除"
@@ -2641,11 +2656,11 @@ msgstr "正常系・境界値・異常系を網羅した高品質な単体・統
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "生成された要約 — {engineLabel}。回答本文と照合してください。"
 
-#: src/features/github-receiver.ts:47
+#: src/features/github-receiver.ts:49
 msgid "GitHub context attached to the composer (not sent)."
 msgstr "GitHub コンテキストをコンポーザーに添付しました（未送信）。"
 
-#: src/features/github-receiver.ts:48
+#: src/features/github-receiver.ts:50
 msgid "GitHub context copied — no composer found on this tab."
 msgstr "GitHub コンテキストをコピーしました — このタブにコンポーザーはありません。"
 
@@ -2665,7 +2680,12 @@ msgstr "目標（1行に1つ）"
 msgid "Grant denied — review the capability policy and try again"
 msgstr "許可が拒否されました — ケイパビリティポリシーを確認して再試行してください"
 
-#: src/features/github-buttons.ts:162
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:166
+msgid "Grant the {0} permission in Vexel settings first."
+msgstr "先に Vexel の設定で {0} の権限を許可してください。"
+
+#: src/features/github-buttons.ts:158
 msgid "Grant the github.com permission in Vexel settings first."
 msgstr "先に Vexel の設定で github.com の権限を付与してください。"
 
@@ -3419,7 +3439,8 @@ msgstr "次のプロンプト"
 msgid "No answers yet — ask something first."
 msgstr "まだ回答がありません — まず質問してください。"
 
-#: src/features/github-buttons.ts:170
+#: src/features/forge-buttons.ts:174
+#: src/features/github-buttons.ts:166
 msgid "No assistant tab found — open your assistant and try again."
 msgstr "アシスタントタブが見つかりません — アシスタントを開いて再試行してください。"
 
@@ -4870,7 +4891,8 @@ msgstr "変更をレビュー"
 msgid "Review failed"
 msgstr "レビューに失敗しました"
 
-#: src/features/github-buttons.ts:53
+#: src/features/forge-buttons.ts:59
+#: src/features/github-buttons.ts:52
 msgid "Review mode: draft the review checklist"
 msgstr "レビューモード: レビュー checklist の下書き"
 
@@ -5397,7 +5419,7 @@ msgid "Shortcuts"
 msgstr "ショートカット"
 
 #: src/features/thread-rail.ts:275
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Show outline"
 msgstr "アウトラインを表示"
 
@@ -5433,7 +5455,12 @@ msgstr "サイド B"
 msgid "Side B answer"
 msgstr "サイド B の回答"
 
-#: src/features/github-buttons.ts:166
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:170
+msgid "Sign in to {0} in the Vexel keychain first."
+msgstr "まず Vexel キーチェーンで {0} にサインインしてください。"
+
+#: src/features/github-buttons.ts:162
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "先に Vexel キーチェーンで GitHub にサインインしてください。"
 
@@ -6079,7 +6106,8 @@ msgstr "この図はローカルでは描画できません"
 msgid "This engine may send audio off this device while dictating."
 msgstr "このエンジンは音声入力中、端末の外へ音声を送信する可能性があります。"
 
-#: src/features/github-buttons.ts:151
+#: src/features/forge-buttons.ts:155
+#: src/features/github-buttons.ts:147
 msgid "This is a private repository — its content would be attached to your assistant tab."
 msgstr "これはプライベートリポジトリです — その内容はアシスタントタブに添付されます。"
 
@@ -6548,7 +6576,11 @@ msgstr "Vexel — スキル (/) & ファイル (@)"
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools 収集"
 
-#: src/features/github-buttons.ts:108
+#: src/features/forge-buttons.ts:112
+msgid "Vexel forge context"
+msgstr "Vexel フォージコンテキスト"
+
+#: src/features/github-buttons.ts:104
 msgid "Vexel GitHub context"
 msgstr "Vexel GitHub コンテキスト"
 
