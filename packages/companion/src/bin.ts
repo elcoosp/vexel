@@ -13,6 +13,11 @@
  *   vexel-companion skills lint <dir>       # validate every skill dir (M88)
  *   vexel-companion skills migrate <dir> [--apply]  # legacy layouts (M88)
  *   vexel-companion skills save <dir> <skill.md> [--force]  # editor save (M89)
+ *   vexel-companion attach <files...>          # automation: attach files (M146)
+ *   vexel-companion insert (--text S | --file P)  # automation: insert, never send (M146)
+ *   vexel-companion open (--thread ID | --url U)  # automation: open a thread (M146)
+ *   vexel-companion pack <dir> [--json]        # automation: pack + attach a dir (M146)
+ *   vexel-companion callers [authorize ID | revoke ID | list]  # consent (M146)
  *
  * Workspaces register exactly as on the HTTP bridge (M16): the
  * `~/.config/vexel/workspaces.json` registry. `--root <dir>` provides the
@@ -343,6 +348,22 @@ async function main(argv: readonly string[]): Promise<number> {
       const { runSkillsCommand } = await import('./skills-cli.ts')
       return runSkillsCommand(argv.slice(1))
     }
+    case 'attach':
+    case 'insert':
+    case 'open':
+    case 'pack':
+    case 'callers': {
+      // M146: the public automation surface — the verbs are planned by
+      // core planAutomationCli and executed over the daemon socket with
+      // the M65 client session; callers manages the consent store.
+      const { runAutomationCommand } = await import('./automation-cli.ts')
+      return runAutomationCommand([command, ...argv.slice(1)], {
+        log: (line) => console.log(line),
+        error: (line) => console.error(line),
+        socketPath: () => dirs.socketPath,
+        stateDir: () => dirs.stateDir,
+      })
+    }
     case 'migrate-from-bridge': {
       // M104: the bridge→companion migration ("Migration tool from bridge
       // config and skills to companion"). Dry-run plan by default; --apply
@@ -392,7 +413,7 @@ async function main(argv: readonly string[]): Promise<number> {
     }
     default:
       console.error(
-        'usage: vexel-companion <daemon|host|status|stop|install|repair|uninstall|registration-status|doctor|logs|workspaces|permissions|skills|migrate-from-bridge|version|completions> [--socket P] [--root DIR] [--json]'
+        'usage: vexel-companion <daemon|host|status|stop|install|repair|uninstall|registration-status|doctor|logs|workspaces|permissions|skills|attach|insert|open|pack|callers|migrate-from-bridge|version|completions> [--socket P] [--root DIR] [--json]'
       )
       return 2
   }
