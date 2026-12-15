@@ -32,6 +32,7 @@ import { registerGithubContext } from './background/github-net'
 import { registerForgeContext } from './background/forge-net'
 import { handleDevtoolsAttachRelay, productionRelayPorts } from './background/devtools-net'
 import { errorLogHandlers, installBackgroundErrorCapture } from './background/error-log-net'
+import { getMetricsStore, metricsHandlers } from './background/metrics-net'
 import { driftPatchHandlers, hydrateDriftOverrides } from './background/drift-net'
 import { installBridgeResilienceMonitor } from './background/resilience-net'
 import {
@@ -361,6 +362,14 @@ const CAPABILITIES = [
   'errorLog.record',
   'errorLog.groups',
   'errorLog.clear',
+  // M172: the opt-in aggregate metrics channel (default off; the ONLY
+  // egress is metrics.syncNow and it refuses without consent).
+  'metrics.status',
+  'metrics.setConsent',
+  'metrics.record',
+  'metrics.preview',
+  'metrics.syncNow',
+  'metrics.purge',
   // M170: the DevTools panel's attach relay (the ONE producer is the
   // background; the panel hands the gated report over the M2 wire).
   'devtools.attach',
@@ -528,6 +537,16 @@ const handlers: RpcHandlerMap = {
   'errorLog.record': errorLogHandlers['errorLog.record'],
   'errorLog.groups': errorLogHandlers['errorLog.groups'],
   'errorLog.clear': errorLogHandlers['errorLog.clear'],
+  // M172 (milestones/M172.md): the aggregate metrics channel — the
+  // preview IS the payload ("Payload preview matches transmitted
+  // bytes."), the sender is the ONE egress path and it refuses
+  // structurally without consent + an https endpoint.
+  'metrics.status': metricsHandlers['metrics.status'],
+  'metrics.setConsent': metricsHandlers['metrics.setConsent'],
+  'metrics.record': metricsHandlers['metrics.record'],
+  'metrics.preview': metricsHandlers['metrics.preview'],
+  'metrics.syncNow': metricsHandlers['metrics.syncNow'],
+  'metrics.purge': metricsHandlers['metrics.purge'],
   // M188 (milestones/M188.md): the drift channel — the decision table
   // lives in @vexel/core; the background is the ONLY fetcher and the
   // ONLY writer of the adapter override seam.
@@ -644,6 +663,9 @@ const handlers: RpcHandlerMap = {
   'fs.packLocal': async ({ relPath }: CatalogRequest<'fs.packLocal'>) => {
     const result = await fsHostPack(relPath)
     if (!result) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host is unavailable')
+    // M172: the local counter for the consented aggregates channel
+    // (recording is a local day bucket; nothing moves without consent).
+    void getMetricsStore().record('pack.created')
     return result
   },
   'fs.forget': async () => {
