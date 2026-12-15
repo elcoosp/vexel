@@ -24,6 +24,13 @@ import {
   setActiveStartupLedger,
   type IdleDeadline,
 } from './boot/startup-plan'
+import {
+  createWorkerPool,
+  getSharedWorkerPool,
+  setSharedWorkerPool,
+  type PoolWorkerFactory,
+  type PoolWorkerPort,
+} from './features/worker-pool'
 
 /**
  * M11 (milestones/M11.md): boot.ts is the AI-Mode boot module — the chunk
@@ -177,6 +184,21 @@ void (async () => {
   startupLedger.endPhase('adapter')
 
   startupLedger.beginPhase('services')
+  // M179 (milestones/M179.md): ONE shared worker pool — the executor
+  // factory maps executor ids to their worker modules (the M42 token
+  // executor first). Features route through the registered pool
+  // (getSharedWorkerPool), so worker startup is amortized page-wide and
+  // the long-task audit (evaluatePoolRecords) sees every dispatch. A
+  // degenerate environment without Workers degrades every task to its
+  // caller's main-thread fallback (the M179 fallback scope) instead of
+  // failing boot.
+  const sharedPoolFactory: PoolWorkerFactory = (executor) => {
+    if (executor !== 'token' || typeof Worker === 'undefined') return null
+    return new Worker(new URL('./features/token-worker.ts', import.meta.url), {
+      type: 'module',
+    }) as unknown as PoolWorkerPort
+  }
+  setSharedWorkerPool(createWorkerPool({ factory: sharedPoolFactory }))
   const ctx: FeatureContext = {
     settings: getSettingsController(),
     log: logger,
@@ -224,6 +246,11 @@ void (async () => {
     host.dispose()
     adapter.dispose()
     startupStager.dispose()
+    // M179: the shared pool's workers die with the invalidated context —
+    // terminate them explicitly and unregister so no feature routes a task
+    // into a dead pool while the reload notice is up.
+    getSharedWorkerPool()?.dispose()
+    setSharedWorkerPool(undefined)
     if (activeHealthMirror) {
       activeHealthMirror.dispose()
       activeHealthMirror = null
@@ -278,6 +305,15 @@ void (async () => {
       {
         id: 'keyboard-inset',
         run: () => bindKeyboardInset(),
+      },
+      {
+        // M179: pre-spawn the shared pool's token executor in idle — the
+        // first large count pays dispatch, never the Worker cold start
+        // ("Worker startup amortized", M179.md §Acceptance criteria).
+        id: 'worker-warm',
+        run: () => {
+          getSharedWorkerPool()?.warm('token')
+        },
       },
     ])
     // M4: the settings snapshot must exist before features read it; the async
