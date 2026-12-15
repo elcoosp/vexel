@@ -41,6 +41,10 @@ export default defineConfig({
             // panel) and the panel UI page (the capture report surface).
             devtools: resolve(import.meta.dirname, 'src/devtools/main.ts'),
             'devtools-panel': resolve(import.meta.dirname, 'src/devtools/panel.ts'),
+            // M147 (milestones/M147.md): the web+vexel:// deep-link review
+            // page — the Firefox protocol_handlers landing surface (ADR
+            // 0110); the card rides the shared deep-links feature module.
+            'deep-link': resolve(import.meta.dirname, 'src/deep-link/main.ts'),
           },
       output: {
         entryFileNames: '[name].js',
