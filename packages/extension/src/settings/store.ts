@@ -85,6 +85,7 @@ export const SETTINGS_STORE_DEF: StoreDef<VexelSettings> = {
 /** Ports a controller needs; tests build them from plain objects. */
 export interface SettingsControllerPorts {
   area: StorageAreaPort
+  managedWatch?: (cb: () => void) => () => void
   managedArea?: StorageAreaPort
   now?: () => number
 }
@@ -118,32 +119,54 @@ export interface SettingsController {
 }
 
 export function createSettingsController(ports?: SettingsControllerPorts): SettingsController {
-  const chromeApi = (
+  const chromeRoot = (
     globalThis as unknown as {
-      chrome?: { storage?: { local?: StorageAreaLike; managed?: StorageAreaLike } }
+      chrome?: {
+        storage?: { local?: StorageAreaLike; managed?: StorageAreaLike }
+        onChanged?: {
+          addListener?(cb: (changes: unknown, area: string) => void): void
+          removeListener?(cb: (changes: unknown, area: string) => void): void
+        }
+      }
     }
-  ).chrome?.storage
+  ).chrome
+  const chromeApi = chromeRoot?.storage
   const area: StorageAreaPort =
     ports?.area ??
     (chromeApi?.local ? promisifyChromeArea(chromeApi.local, 'local') : memoryAreaPort())
   const managedArea: StorageAreaPort | undefined =
     ports?.managedArea ??
     (chromeApi?.managed ? promisifyChromeArea(chromeApi.managed, 'managed') : undefined)
+  // M149: "Policy changes apply live." — the managed area is watched, so
+  // an admin policy update re-runs the M4 overlay without a reload. Tests
+  // inject a plain callback port.
+  const managedWatch: ((cb: () => void) => () => void) | undefined =
+    ports?.managedWatch ??
+    (chromeRoot?.onChanged?.addListener === undefined
+      ? undefined
+      : (cb) => {
+          const listener = (_changes: unknown, areaName: string): void => {
+            if (areaName === 'managed') cb()
+          }
+          chromeRoot?.onChanged?.addListener?.(listener)
+          return () => chromeRoot?.onChanged?.removeListener?.(listener)
+        })
   const store: VersionedStore<VexelSettings> = defineStore(SETTINGS_STORE_DEF, {
     area,
     locks: defaultLockRunner(),
     now: ports?.now,
   })
-  return buildController({ area, managedArea, now: ports?.now, store })
+  return buildController({ area, managedArea, managedWatch, now: ports?.now, store })
 }
 
 function buildController(ports: {
   area: StorageAreaPort
   managedArea?: StorageAreaPort
+  managedWatch?: (cb: () => void) => () => void
   now?: () => number
   store: VersionedStore<VexelSettings>
 }): SettingsController {
-  const { managedArea, store } = ports
+  const { managedArea, managedWatch, store } = ports
   let hydrated = false
   let current: VexelSettings = cloneSettings(DEFAULT_SETTINGS)
   let managedOverlay: Record<string, unknown> | null = null
@@ -234,6 +257,10 @@ function buildController(ports: {
       // Cross-context propagation (options page / popup / background).
       store.watch((next) => {
         void refreshFromStore(next)
+      })
+      // M149: a managed-policy change re-applies the overlay live.
+      managedWatch?.(() => {
+        void refreshFromStore()
       })
       return current
     },
