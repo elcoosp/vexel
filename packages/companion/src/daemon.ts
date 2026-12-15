@@ -22,6 +22,7 @@ import path from 'node:path'
 import type { CompanionTransport, ProtoVersion } from '@vexel/protocol'
 import { serveCompanionSession, type CompanionService } from './host-session.ts'
 import { createAutomationService } from './services/automation.ts'
+import { createEditorService } from './services/editor.ts'
 import { createServiceHost, type ServiceHostDeps } from './services/index.ts'
 import { acquireDaemonLock } from './lock.ts'
 import { companionDirs, liveCompanionEnv, type CompanionDirs } from './config.ts'
@@ -335,6 +336,7 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
       ? createMcpManagerFromFile(opts.mcpPath ?? path.join(dirs.stateDir, 'mcp.json'), opts.log)
       : undefined)
 
+  const automationService = createAutomationService({})
   const serviceHost = createServiceHost({
     workspaces: opts.workspaces,
     ...(opts.skillsDir !== undefined ? { skillsDir: opts.skillsDir } : {}),
@@ -352,7 +354,10 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     // M146: ONE automation service per daemon lifetime — the pending
     // queue the extension executor claims, the send guardrail, the rate
     // limit and the caller-consent path (<state>/automation-callers.json).
-    automation: createAutomationService({}),
+    // M163: the editor bridge rides the SAME queue (one executor) plus
+    // its own apply-request ledger.
+    automation: automationService,
+    editor: createEditorService(automationService),
     automationCallersPath: path.join(dirs.stateDir, 'automation-callers.json'),
     ...(checkpointStore !== null ? { checkpoints: checkpointStore } : {}),
     ...(indexStore !== undefined && indexStore !== null
