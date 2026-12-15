@@ -10,11 +10,28 @@
  * carries file content). `vexel callers` manages the external-caller
  * consent store (authorize/revoke/list).
  *
+ * M165 (milestones/M165.md) adds the `vexel editor` verb group — the
+ * CLI/LSP-style protocol the terminal editors shell out to (Neovim Lua
+ * plugin, Emacs package, Helix recipes). The attach verbs plan through
+ * core `planTerminalEditorCommand` (byte-identical to the M163 wire
+ * plan, the `automation` capability); the apply-flow verbs sequence the
+ * M163 ide.apply.* methods (the `ide` capability — granted only for the
+ * editor verbs, least privilege).
+ *
  * Exit codes: 0 ok · 2 usage · 3 daemon down · 1 refused/failed.
  */
 import net from 'node:net'
 import { createCompanionSession, FrameDecoder, type CompanionTransport } from '@vexel/protocol'
-import { planAutomationCli, type AutomationCliPlan, type AutomationCliError } from '@vexel/core'
+import {
+  planAutomationCli,
+  planTerminalApplyPatch,
+  planTerminalApplyWire,
+  planTerminalEditorCommand,
+  parseTerminalEditorArgv,
+  type AutomationCliPlan,
+  type AutomationCliError,
+  type IdeApplyRequest,
+} from '@vexel/core'
 import {
   automationCallersPath,
   planCallerStoreChange,
@@ -55,7 +72,7 @@ function socketTransport(socket: net.Socket): CompanionTransport {
 
 async function withSession<T>(
   socketPath: string,
-  caps: ('automation' | 'policy' | 'fs.read')[],
+  caps: ('automation' | 'policy' | 'fs.read' | 'ide')[],
   run: (session: {
     request(
       method: string,
@@ -122,6 +139,131 @@ export async function runAutomationCommand(argv: readonly string[], io: CliIo): 
       })
     )
     return 0
+  }
+
+  // M165: the terminal-editor verb group. The attach verbs ride the
+  // thin-client plan (automation.*); the apply-flow verbs sequence the
+  // ide.apply.* ledger methods — the `ide` capability is granted ONLY
+  // here (least privilege).
+  if (verb === 'editor') {
+    const parsed = parseTerminalEditorArgv(argv as string[])
+    if (!parsed.ok) {
+      io.error(parsed.reason)
+      return 2
+    }
+    if (socketPath === null) {
+      io.error(
+        'the companion daemon is not running (no lockfile) — start it with `vexel-companion daemon`'
+      )
+      return 3
+    }
+    const isApplyVerb = parsed.command.startsWith('apply-')
+    const caps: ('automation' | 'fs.read' | 'ide')[] = isApplyVerb
+      ? ['automation', 'fs.read', 'ide']
+      : ['automation', 'fs.read']
+    try {
+      return await withSession(socketPath, caps, async (session) => {
+        if (!isApplyVerb) {
+          const planned = planTerminalEditorCommand(parsed.command, parsed.params)
+          if (!planned.ok) {
+            io.error(planned.reason)
+            return 2
+          }
+          const outcome = await session.request(planned.wire.method, planned.wire.params, {
+            timeoutMs: 30_000,
+          })
+          if (!outcome.ok) {
+            io.error(outcome.error?.message ?? 'the attach failed')
+            return 1
+          }
+          const value = outcome.value as { ok?: boolean; detail?: string } | undefined
+          if (parsed.json) {
+            io.log(
+              JSON.stringify({
+                ok: value?.ok === true,
+                verb: 'editor:' + parsed.command,
+                ...(planned.payloadTokens !== undefined
+                  ? { payloadTokens: planned.payloadTokens }
+                  : {}),
+              })
+            )
+          } else {
+            io.log('ok' + (value?.detail !== undefined ? ' — ' + value.detail : ''))
+          }
+          return value?.ok === true ? 0 : 1
+        }
+        // The apply flow: pending lists, patch claims + renders, resolve
+        // confirms (the SAME ack gate) and settles.
+        const wirePlan = planTerminalApplyWire(parsed.command, parsed.params)
+        if (!wirePlan.ok) {
+          io.error(wirePlan.reason)
+          return 2
+        }
+        let claimed: IdeApplyRequest | null = null
+        let pendingRequests: IdeApplyRequest[] = []
+        for (const step of wirePlan.steps) {
+          const outcome = await session.request(step.method, step.params, { timeoutMs: 30_000 })
+          if (!outcome.ok) {
+            io.error(outcome.error?.message ?? 'the apply step failed')
+            return 1
+          }
+          if (step.method === 'ide.apply.claim') {
+            claimed =
+              (outcome.value as { request: IdeApplyRequest | null } | undefined)?.request ?? null
+          }
+          if (step.method === 'ide.apply.pending') {
+            pendingRequests =
+              (outcome.value as { requests: IdeApplyRequest[] } | undefined)?.requests ?? []
+          }
+        }
+        if (parsed.command === 'apply-pending') {
+          if (parsed.json) {
+            io.log(JSON.stringify({ ok: true, requests: pendingRequests }))
+          } else if (pendingRequests.length === 0) {
+            io.log('no pending apply requests')
+          } else {
+            for (const request of pendingRequests) {
+              io.log(
+                request.id +
+                  '  ' +
+                  request.workspace +
+                  '  ' +
+                  (request.summary ?? '') +
+                  '  fingerprint ' +
+                  request.fingerprint
+              )
+            }
+          }
+          return 0
+        }
+        if (parsed.command === 'apply-patch') {
+          if (claimed === null) {
+            io.error('no pending request under that id (expired, or already claimed)')
+            return 1
+          }
+          const rendered = planTerminalApplyPatch(claimed)
+          if (!rendered.ok) {
+            io.error(rendered.reason)
+            return 1
+          }
+          io.log(rendered.patch)
+          return 0
+        }
+        if (parsed.json) {
+          io.log(JSON.stringify({ ok: true, verb: 'editor:' + parsed.command }))
+        } else {
+          io.log('ok')
+        }
+        return 0
+      })
+    } catch (err: unknown) {
+      io.error(
+        err instanceof Error
+          ? 'the companion is unreachable: ' + err.message
+          : 'the companion is unreachable'
+      )
+      return 3
+    }
   }
 
   const plan = planAutomationCli(argv as string[])
