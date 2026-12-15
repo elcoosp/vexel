@@ -150,7 +150,14 @@ export type GithubIntentVerdict =
 
 export function resolveGithubIntent(name: string): GithubIntentVerdict {
   const normalized = name.trim().toLowerCase()
-  const intents = [
+  const intents: readonly (
+    | 'attach-diff'
+    | 'attach-thread'
+    | 'attach-commit'
+    | 'attach-file'
+    | 'attach-log'
+    | 'review-mode'
+  )[] = [
     'attach-diff',
     'attach-thread',
     'attach-commit',
@@ -158,7 +165,7 @@ export function resolveGithubIntent(name: string): GithubIntentVerdict {
     'attach-log',
     'review-mode',
   ]
-  if ((intents as readonly string[]).includes(normalized)) {
+  if (intents.includes(normalized as (typeof intents)[number])) {
     return { ok: true, intent: normalized as (typeof intents)[number] }
   }
   if (/\bsend|submit|post|comment|press|enter\b/i.test(normalized)) {
@@ -436,7 +443,9 @@ export type GithubApiPlan =
       authorization: string
       accept: string
     }
-  | { ok: false; reason: 'unknown-kind' | 'auth-required' }
+  // The router's refusal reasons ride through verbatim (the M167 forge
+  // planner types the same union with `| string`).
+  | { ok: false; reason: 'unknown-kind' | 'auth-required' | string }
 
 export function planGithubApiRequest(input: {
   url: string
