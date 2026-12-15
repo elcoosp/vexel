@@ -375,8 +375,12 @@ export interface CliCall {
 export interface AutomationCliPlan {
   ok: true
   call: CliCall
-  /** The second step for two-step flows (pack → attach). */
-  then?: CliCall
+  /**
+   * The second step for two-step flows (pack → attach). Named `followUp`
+   * deliberately: a `then` key makes the plan object THENABLE — awaiting
+   * it would recurse into the wire call (unicorn/no-thenable).
+   */
+  followUp?: CliCall
   json: boolean
 }
 
@@ -473,7 +477,7 @@ export function planAutomationCli(argv: readonly string[]): AutomationCliPlan | 
     return {
       ok: true,
       call: { method: 'fs.pack', params: { path: dir } },
-      then: { method: 'automation.attach', params: attachParams.params },
+      followUp: { method: 'automation.attach', params: attachParams.params },
       json,
     }
   }
