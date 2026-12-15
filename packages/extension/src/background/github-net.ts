@@ -462,10 +462,10 @@ async function defaultFocusAssistantTab(): Promise<boolean> {
       }
     | undefined
   if (api?.tabs === undefined) return false
-  const tabs = (await api.tabs.query({})) ?? []
+  const tabs = (await api.tabs.query?.({})) ?? []
   const assistant = tabs.find((t) => ASSISTANT_ORIGIN_RE.test(t.url ?? ''))
   if (assistant?.id !== undefined) {
-    await api.tabs.update(assistant.id, { active: true })
+    await api.tabs.update?.(assistant.id, { active: true })
     return true
   }
   // No assistant tab found — the menu surfaces the honest status; the
