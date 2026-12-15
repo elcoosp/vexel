@@ -18,6 +18,8 @@
  *   vexel-companion open (--thread ID | --url U)  # automation: open a thread (M146)
  *   vexel-companion pack <dir> [--json]        # automation: pack + attach a dir (M146)
  *   vexel-companion callers [authorize ID | revoke ID | list]  # consent (M146)
+ *   vexel-companion dist --artifacts D --out D --version V [--mode M]  # release tree (M68)
+ *   vexel-companion license status | activate <f> | deactivate  # offline license (M150)
  *
  * Workspaces register exactly as on the HTTP bridge (M16): the
  * `~/.config/vexel/workspaces.json` registry. `--root <dir>` provides the
@@ -362,6 +364,23 @@ async function main(argv: readonly string[]): Promise<number> {
         error: (line) => console.error(line),
         socketPath: () => dirs.socketPath,
         stateDir: () => dirs.stateDir,
+      })
+    }
+    case 'dist': {
+      // M68: the distribution release tree — plan + write the channels
+      // (checksums, install script, cask, winget, scoop, deb/rpm, AUR,
+      // npm shim, provenance, SBOM) from the artifacts directory.
+      const { runDistCommand } = await import('./dist-cli.ts')
+      return runDistCommand(argv.slice(1))
+    }
+    case 'license': {
+      // M150: the offline license surface — status / activate /
+      // deactivate over the state dir, Ed25519-verified, no network.
+      const { runLicenseCommand } = await import('./license.ts')
+      return runLicenseCommand(argv.slice(1), {
+        stateDir: dirs.stateDir,
+        log: (line) => console.log(line),
+        error: (line) => console.error(line),
       })
     }
     case 'migrate-from-bridge': {
