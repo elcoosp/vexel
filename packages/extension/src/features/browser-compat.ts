@@ -99,6 +99,10 @@ export function probeParityFeatures(env: ParityProbeEnv): Record<ParityFeatureId
       : ('unavailable' as const),
     'web-accessible-resources': env.hasGetURL ? ('native' as const) : ('unavailable' as const),
     'visual-viewport': env.hasVisualViewport ? ('native' as const) : ('unavailable' as const),
+    // M147: the manifest-level protocol_handlers key is Firefox-only (the
+    // derivation adds it; Chromium extensions cannot register handlers) —
+    // the UA probe mirrors the documented matrix row.
+    'protocol-handlers': firefox ? ('native' as const) : ('unavailable' as const),
   } satisfies Record<ParityFeatureId, ParityStatus>
   return results
 }
