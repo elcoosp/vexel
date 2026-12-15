@@ -18,6 +18,7 @@
  */
 import { redactSecrets } from './secrets.ts'
 import { sha256Hex } from './bridge-auth.ts'
+import { automationAuditTarget } from './public-api.ts'
 
 /** Entry schema version (`audit.jsonl`, bumped on breaking change). */
 export const AUDIT_VERSION = 1
@@ -108,6 +109,15 @@ export const AUDITED_METHODS = [
   // server (or server/tool) target.
   'mcp.connect',
   'mcp.call',
+  // M146: the automation surface — every CLI/external automation action
+  // (open/attach/insert) is audited with its target; there is no send
+  // method to audit ("Scripts cannot trigger sending."). The consent
+  // ceremony (authorize/revoke) is a policy decision — audited like the
+  // M74 capability grants.
+  'automation.open',
+  'automation.attach',
+  'automation.insert',
+  'automation.authorize',
 ] as const
 
 const ACTORS: ReadonlySet<string> = new Set(['extension', 'companion', 'cli'])
@@ -414,5 +424,10 @@ export function auditTargetForMethod(
     const tool = str(params.tool)
     return server !== '' ? 'mcp:' + server + (tool !== '' ? '/' + tool : '') : null
   }
+  // M146: the automation targets — session/thread, attachment count and
+  // the composer (the inserted TEXT never rides the target; it may carry
+  // arbitrary user content the audit timeline must not duplicate).
+  const automationTarget = automationAuditTarget(method, params)
+  if (automationTarget !== null) return automationTarget
   return null
 }
