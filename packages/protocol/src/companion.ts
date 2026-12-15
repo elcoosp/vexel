@@ -67,6 +67,10 @@ export const COMPANION_CAPABILITIES = [
   // it explicitly; sessions that never request it never see the methods
   // (the negotiation intersects the capability sets).
   'automation',
+  // M163 (milestones/M163.md): the editor-bridge surface — the IDE
+  // extension asks for it explicitly; the attach commands ride the
+  // automation queue, the apply round trip rides the pending ledger.
+  'ide',
 ] as const
 
 export type CompanionCapability = (typeof COMPANION_CAPABILITIES)[number]
