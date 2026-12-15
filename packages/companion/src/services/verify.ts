@@ -64,11 +64,21 @@ interface CacheEntry {
  */
 class VerifyResultCache implements VerifyCachePort {
   private readonly entries = new Map<string, CacheEntry>()
+  // Explicit fields (no parameter properties): the bench chain runs the
+  // sources through node's strip-only TypeScript mode, which rejects the
+  // constructor-property shorthand.
+  private readonly ttlMs: number
+  private readonly capacity: number
+  private readonly now: () => number
   constructor(
-    private readonly ttlMs: number = CACHE_TTL_MS,
-    private readonly capacity: number = CACHE_CAPACITY,
-    private readonly now: () => number = () => Date.now()
-  ) {}
+    ttlMs: number = CACHE_TTL_MS,
+    capacity: number = CACHE_CAPACITY,
+    now: () => number = () => Date.now()
+  ) {
+    this.ttlMs = ttlMs
+    this.capacity = capacity
+    this.now = now
+  }
 
   get(key: string): VerifyReport | null {
     const entry = this.entries.get(key)
