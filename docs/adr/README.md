@@ -84,6 +84,12 @@
 | [0100](0100-notebook-mode.md) | Notebook mode: worker isolation first, honest runtime seams, in-memory sessions (M133) | Accepted |
 | [0101](0101-data-intake.md) | Data intake: text readers in-repo, Parquet behind a seam, safe-by-default summaries (M134) | Accepted |
 | [0110](0110-deep-links-review-gate.md) | Deep links: one scheme, existing validators, auth before schema, and a fingerprint-gated confirm (M147) | Accepted |
+| [0111](0111-team-skill-repos.md) | Team skill repositories: staged sync, documented precedence, M23-shared installs | Accepted |
+| [0112](0112-managed-policy-templates.md) | Managed policy: one curated vocabulary, four deterministic projections, an M74-shared lock | Accepted |
+| [0113](0113-companion-distribution.md) | Companion distribution: one target table, deterministic channel projections, maintainer-gated signing CI | Accepted |
+| [0114](0114-offline-licensing.md) | Offline licensing: an empty paid vocabulary, device-local seats, no phone-home (M150) | Accepted |
+| [0115](0115-editor-integrations.md) | Editor integrations: one companion protocol, thin clients, an ack-gated apply round trip (M163, M164) | Accepted |
+| [0116](0116-terminal-editor-clients.md) | Terminal editor clients: the CLI is the protocol, the flows are the contract (M165) | Accepted |
 
 
 ## How to add an ADR
