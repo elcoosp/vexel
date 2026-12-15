@@ -30,7 +30,8 @@
  * Pure logic only: no node imports, no DOM, no network.
  */
 
-import { EDITOR_TARGETS, type IdeApplyRequest } from './editor-bridge.ts'
+import { type IdeApplyRequest } from './editor-bridge.ts'
+import { planIdeSessionTargetAll } from './terminal-editors.ts'
 
 // ---------------------------------------------------------------------------
 // The JetBrains target vocabulary (acceptance: "Works on IntelliJ,
@@ -309,20 +310,16 @@ export function planJetBrainsFlows(declared: readonly string[]): JetBrainsFlowsP
 // ---------------------------------------------------------------------------
 
 export type IdeSessionTarget =
-  | { ok: true; target: string; family: 'vscode' | 'jetbrains' }
+  | { ok: true; target: string; family: 'vscode' | 'jetbrains' | 'terminal' }
   | { ok: false; reason: 'unknown-editor' }
 
 /**
- * One wire surface, two editor flavors: the session target field
- * resolves over the M163 editor targets (the VS Code family) AND the
- * JetBrains targets — an IDE identifies itself with a validated target,
- * never with a second protocol.
+ * One wire surface, three editor flavors: the session target field
+ * resolves over the M163 editor targets (the VS Code family), the
+ * JetBrains targets AND the M165 terminal editors (the delegation is
+ * the shared union in terminal-editors.ts) — an IDE identifies itself
+ * with a validated target, never with a second protocol.
  */
 export function resolveIdeSessionTarget(targetId: string): IdeSessionTarget {
-  const trimmed = targetId.trim()
-  const vscode = EDITOR_TARGETS.find((t) => t.id === trimmed)
-  if (vscode !== undefined) return { ok: true, target: vscode.id, family: 'vscode' }
-  const jetbrains = JETBRAINS_TARGETS.find((t) => t.id === trimmed)
-  if (jetbrains !== undefined) return { ok: true, target: jetbrains.id, family: 'jetbrains' }
-  return { ok: false, reason: 'unknown-editor' }
+  return planIdeSessionTargetAll(targetId)
 }
