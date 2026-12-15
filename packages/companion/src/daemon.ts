@@ -29,6 +29,7 @@ import { sanitizeErrorText } from '@vexel/bridge/src/security.ts'
 import { createEventBroker } from './events.ts'
 import { createTrustStore, type WorkspaceTrustStore } from './trust.ts'
 import { createPolicyStore, type PolicyStore } from './policy.ts'
+import { applyManagedPolicyFile } from './services/managed-policy.ts'
 import { createAuditStore, type AuditStore } from './audit.ts'
 import { WorkspaceWatcher } from './watch/workspace-watch.ts'
 import { WorkspaceIndexStore, type WorkspaceIndexStoreOptions } from './index/store.ts'
@@ -286,6 +287,24 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     (opts.policy === true
       ? createPolicyStore(opts.policyPath ?? path.join(dirs.stateDir, 'policy.json'), broker)
       : undefined)
+
+  // M149: "Companion honors the same policy file." — a valid
+  // vexel-managed-policy.json in the state dir engages the M74 managed
+  // lock at daemon start; a malformed file answers the honest error and
+  // stays unlocked (never an accidental lock).
+  if (policyStore !== undefined) {
+    const managed = applyManagedPolicyFile(policyStore, dirs.stateDir)
+    if (managed.applied) {
+      broker?.emit('policy.changed', {
+        action: 'managed-policy-applied',
+        grantId: '',
+        cap: 'policy',
+        wsId: '',
+        duration: null,
+        detail: String(managed.locks?.length ?? 0) + ' pinned paths',
+      })
+    }
+  }
 
   // M75: the audit store mounts behind the `policy` capability; every
   // audited action appends a hash-chained entry and forwards an
