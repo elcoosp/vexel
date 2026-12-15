@@ -29,6 +29,7 @@ import { createAutomationExecutor } from './background/automation-executor.ts'
 import { registerCitationsNetListener } from './background/citations-net'
 import { registerClipperCommands } from './background/clipper-net'
 import { registerGithubContext } from './background/github-net'
+import { registerForgeContext } from './background/forge-net'
 import { handleDevtoolsAttachRelay, productionRelayPorts } from './background/devtools-net'
 import { errorLogHandlers, installBackgroundErrorCapture } from './background/error-log-net'
 import { driftPatchHandlers, hydrateDriftOverrides } from './background/drift-net'
@@ -2009,6 +2010,16 @@ registerClipperCommands()
 // grant, harvests the fixture-shaped DOM, fails closed on visibility and
 // broadcasts the composed payload to the focused assistant tab.
 registerGithubContext()
+
+// M167 (milestones/M167.md): the forge context (GitLab, Bitbucket,
+// Gitea) — the `forge-ask-ai` command and the page menu's runtime
+// message are the ONLY producers (no schedule, no egress beyond the
+// user's own forge session): the handler gates on
+// `features.forgeContext`, checks the per-host optional origin grant,
+// harvests the fixture-shaped DOM through the provider recipes, fails
+// closed on visibility and broadcasts the composed payload to the
+// focused assistant tab. Tokens ride the keychain BY REFERENCE only.
+registerForgeContext()
 
 // M171 (milestones/M171.md): the worker's own error hooks feed the local
 // error store directly (the service worker has no window; the hooks bind
