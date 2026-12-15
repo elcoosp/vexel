@@ -85,10 +85,11 @@ with `VERSION`) so the extension can render the specific fix instead of a
 generic refusal (core's `describeVersionMismatch`; ADR 0075).
 
 **Capability rule.** The vocabulary is `fs.read`, `fs.write`, `exec`, `git`,
-`index`, `mcp`, `workspace`, `search`, `policy`, `secrets`, `automation`
+`index`, `mcp`, `workspace`, `search`, `policy`, `secrets`, `automation`, `ide`
 (`COMPANION_CAPABILITIES`; M70 adds `workspace` for the registry/trust/watch
 surface, M86 adds `secrets` for the OS keychain surface, M146 adds
-`automation` for the public automation surface). The negotiated set is the
+`automation` for the public automation surface, M163 adds `ide` for the
+editor-bridge surface). The negotiated set is the
 intersection of what the client requested and what the host provided. The
 host enforces capabilities per workspace at request time (M66/M74); the
 handshake intersection is the client's honest view of what it may call.
@@ -207,6 +208,22 @@ bridge). Params are JSON; GET-derived routes take them as fields.
 | `checkpoint.snapshot` / `checkpoint.list` | `git` | M81 the shadow-git checkpoint timeline (manual snapshots, newest-first listing) |
 | `checkpoint.restore` | `git` | M81 the restore (dryRun = the diff preview; full or per-file exact-byte writes) |
 | `checkpoint.prune` | `git` | M81 the retention prune (count + age budget, pin/unpin) |
+
+M163 (milestones/M163.md) adds the editor-bridge surface behind the `ide`
+capability: `ide.attach` (the four commands — attach-selection /
+attach-file / attach-diagnostics / attach-diff — planned onto the M146
+automation queue by core `planIdeAttach`, with the optional `target`
+field resolving the editor session over the M163/M164 vocabulary),
+`ide.apply.create` (the browser-side apply plan behind the M70 trust
+gate), `ide.apply.pending` / `ide.apply.claim` (the editor's poll and
+one-claim claim), `ide.apply.confirm` (the ack gate — id + fingerprint,
+or the `editor.autoApply` setting; the refusals are named
+ACK_REQUIRED / ID_MISMATCH / FINGERPRINT_MISMATCH / ACK_EXPIRED),
+`ide.apply.resolve` (settle after the M17 write) and `ide.workspaces`
+(folders ↔ the M16 registry sync plan, rows built daemon-side). The
+`ide.attach` / `ide.apply.confirm` / `ide.apply.resolve` methods audit
+(`ide-attach:<kind>` / `ide-apply:<id>` targets); the payload text and
+the patch bytes never ride the target.
 
 M74 (milestones/M74.md) adds the `policy` capability and the grant gate:
 the enforced methods (`fs.write`, `format.code`, `skills.install` /
