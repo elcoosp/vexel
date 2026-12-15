@@ -191,6 +191,12 @@ describe('M75 — the audited-method table and targets', () => {
       // call arguments never ride the target.
       'mcp.connect',
       'mcp.call',
+      // M146: the automation surface — every CLI/external automation
+      // action is audited with its target; there is no send method.
+      'automation.open',
+      'automation.attach',
+      'automation.insert',
+      'automation.authorize',
     ])
   })
 
