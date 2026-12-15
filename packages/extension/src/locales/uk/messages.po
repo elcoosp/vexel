@@ -157,6 +157,11 @@ msgstr "{0} з {1} ходів вибрано"
 msgid "{0} possible secrets"
 msgstr "{0} можливих секретів"
 
+#. placeholder {0}: String(preview.suppressed)
+#: src/features/metrics-transparency.ts:66
+msgid "{0} small buckets stay local (below the threshold)"
+msgstr "{0} малих груп залишається локально (нижче порога)"
+
 #. placeholder {0}: String(status.entries)
 #. placeholder {1}: status.model
 #: src/features/embeddings-manager-panel.ts:257
@@ -332,11 +337,11 @@ msgstr "Прийнято"
 msgid "active patch revision {0}"
 msgstr "ктивна ревізія виправлення {0}"
 
-#: src/options.ts:1033
+#: src/options.ts:1048
 msgid "Active profile"
 msgstr "Активний профіль"
 
-#: src/options.ts:981
+#: src/options.ts:996
 msgid "Activity log"
 msgstr "Журнал активності"
 
@@ -368,9 +373,13 @@ msgstr "Прийняти"
 msgid "Adopt preference"
 msgstr "Прийняти уподобання"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Advanced"
 msgstr "Розширені"
+
+#: src/options.ts:931
+msgid "Aggregate metrics"
+msgstr "Агреговані метрики"
 
 #: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
@@ -422,7 +431,7 @@ msgstr "Усі сайти"
 msgid "All systems normal"
 msgstr "Усі системи в нормі"
 
-#: src/options.ts:90
+#: src/options.ts:91
 msgid "Allow cloud speech engines"
 msgstr "Дозволити хмарні голосові рушії"
 
@@ -519,7 +528,7 @@ msgstr "Застосувати всі заблоковано політикою:
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Застосувати всі файли цієї відповіді одним атомарним пакетом"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Apply import"
 msgstr "Застосувати імпорт"
 
@@ -721,7 +730,7 @@ msgstr "Доданий файл: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "Вкладення не вдалося видалити"
 
-#: src/options.ts:106
+#: src/options.ts:107
 msgid "Attachment manager panel"
 msgstr "Панель менеджера вкладень"
 
@@ -771,7 +780,7 @@ msgid "auto"
 msgstr "авто"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:252
+#: src/options.ts:253
 msgid "Auto"
 msgstr "Авто"
 
@@ -788,7 +797,7 @@ msgstr "Автоправило"
 msgid "Auto rule attached {0}."
 msgstr "Автоправило долучило {0}."
 
-#: src/options.ts:81
+#: src/options.ts:82
 msgid "Auto-format repaired code"
 msgstr "Автоформатувати виправлений код"
 
@@ -854,11 +863,11 @@ msgstr "Точка розгалуження"
 msgid "Branches"
 msgstr "Гілки"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Bridge journal purged"
 msgstr "Журнал bridge очищено"
 
@@ -888,7 +897,7 @@ msgstr "Bridge спарований"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Bridge спарований — підписані запити увімкнено"
 
-#: src/options.ts:114
+#: src/options.ts:115
 msgid "Bridge pairing"
 msgstr "Парування bridge"
 
@@ -900,7 +909,7 @@ msgstr "Парування bridge прострочене — спаруйте з
 msgid "Bridge running"
 msgstr "Bridge працює"
 
-#: src/options.ts:758
+#: src/options.ts:759
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge недосяжний — журнал збережено"
 
@@ -928,7 +937,7 @@ msgstr "Браузер не підтримується"
 msgid "Budget"
 msgstr "Бюджет"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Budget warn threshold (%)"
 msgstr "Поріг попередження бюджету (%)"
 
@@ -968,7 +977,7 @@ msgstr "Вбудований локальний рушій"
 msgid "bundled selectors (no patch applied)"
 msgstr "будовані селектори (виправлення не застосовано)"
 
-#: src/options.ts:102
+#: src/options.ts:103
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "Кешувати відповіді на цьому пристрої"
@@ -978,7 +987,7 @@ msgstr "Кешувати відповіді на цьому пристрої"
 msgid "cached"
 msgstr "з кешу"
 
-#: src/options.ts:103
+#: src/options.ts:104
 msgid "Cached answers expire after (days)"
 msgstr "Кешовані відповіді спливають після (днів)"
 
@@ -1001,8 +1010,8 @@ msgstr "Останній обмін у кеші ({0} ходів) • Читан�
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:802
-#: src/options.ts:833
+#: src/options.ts:803
+#: src/options.ts:834
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -1014,7 +1023,7 @@ msgstr "Скасовано"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "Рішення щодо можливостей керує політика вашої організації — запити та збережені надання вимкнено."
 
-#: src/options.ts:959
+#: src/options.ts:974
 msgid "Capability grants"
 msgstr "Надання можливостей"
 
@@ -1076,8 +1085,8 @@ msgstr "Ланцюг порушено на позиції {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "Ланцюг перевірено — кожен запис цілий."
 
-#: src/options.ts:183
-#: src/options.ts:214
+#: src/options.ts:184
+#: src/options.ts:215
 msgid "Change"
 msgstr "Змінити"
 
@@ -1090,6 +1099,15 @@ msgstr "змінено"
 #: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "анал {state} (за згодою)"
+
+#: src/features/metrics-transparency.ts:63
+msgid "Channel off — nothing is collected or sent"
+msgstr "Канал вимкнено — нічого не збирається і не надсилається"
+
+#. placeholder {0}: String(status.dayCount)
+#: src/features/metrics-transparency.ts:62
+msgid "Channel on — {0} buckets above the anonymity threshold"
+msgstr "Канал увімкнено — {0} груп вище порога анонімності"
 
 #: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
@@ -1167,11 +1185,11 @@ msgstr "Очистити"
 msgid "Clear all"
 msgstr "Очистити все"
 
-#: src/options.ts:829
+#: src/options.ts:830
 msgid "Clear all Vexel data"
 msgstr "Очистити всі дані Vexel"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear all Vexel data?"
 msgstr "Очистити всі дані Vexel?"
 
@@ -1180,7 +1198,7 @@ msgstr "Очистити всі дані Vexel?"
 msgid "Clear cached threads"
 msgstr "Очистити кешовані гілки"
 
-#: src/options.ts:836
+#: src/options.ts:837
 msgid "Clear everything"
 msgstr "Очистити все"
 
@@ -1198,7 +1216,7 @@ msgid "Clear vectors"
 msgstr "Очистити вектори"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:759
+#: src/options.ts:760
 msgid "Cleared {0} storage entries"
 msgstr "{0} записів сховища очищено"
 
@@ -1418,11 +1436,11 @@ msgid "Code only"
 msgstr "Лише код"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:95
+#: src/options.ts:96
 msgid "Code reading"
 msgstr "Читання коду"
 
-#: src/options.ts:80
+#: src/options.ts:81
 msgid "Code repair"
 msgstr "Ремонт коду"
 
@@ -1461,7 +1479,7 @@ msgstr "Збір не вдався — інспекована сторінка �
 msgid "Command"
 msgstr "Команда"
 
-#: src/options.ts:107
+#: src/options.ts:108
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "Палітра команд"
@@ -1569,7 +1587,7 @@ msgstr "Під'єднано: {name} (клацніть, щоб перемкнут
 msgid "Console"
 msgstr "Консоль"
 
-#: src/options.ts:48
+#: src/options.ts:49
 msgid "Context"
 msgstr "Контекст"
 
@@ -1582,7 +1600,7 @@ msgstr "Бюджет контексту"
 msgid "Context budget opened"
 msgstr "Бюджет контексту відкрито"
 
-#: src/options.ts:77
+#: src/options.ts:78
 msgid "Context token budget"
 msgstr "Токенний бюджет контексту"
 
@@ -1818,7 +1836,7 @@ msgstr "Не вдалося очистити лічильники."
 msgid "Counters wiped."
 msgstr "Лічильники очищено."
 
-#: src/options.ts:1039
+#: src/options.ts:1054
 msgid "Create from current settings"
 msgstr "Створити з поточних налаштувань"
 
@@ -1845,7 +1863,7 @@ msgstr "Дані підсумовано: {0} рядків, {1} токенів з
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Налагодження й тестування від початку до кінця"
 
-#: src/options.ts:115
+#: src/options.ts:116
 msgid "Debug logging"
 msgstr "Логування налагодження"
 
@@ -1864,7 +1882,7 @@ msgstr "Голос за замовчуванням"
 msgid "Delete"
 msgstr "Видалити"
 
-#: src/options.ts:1042
+#: src/options.ts:1057
 msgid "Delete active profile"
 msgstr "Видалити активний профіль"
 
@@ -1910,7 +1928,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "Звіт DevTools скопійовано — на цій вкладці немає композитора."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:896
+#: src/options.ts:897
 msgid "Diagnostics"
 msgstr "Діагностика"
 
@@ -1936,11 +1954,11 @@ msgstr "Диктовка бездіє"
 msgid "Dictation is off — enable it in settings first."
 msgstr "Диктовку вимкнено — спершу увімкніть її в налаштуваннях."
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Dictation language"
 msgstr "Мова диктовки"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Dictation mode"
 msgstr "Режим диктовки"
 
@@ -2004,7 +2022,7 @@ msgid "Dismiss the suggestion"
 msgstr "Закрити пропозицію"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:856
+#: src/options.ts:857
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2132,6 +2150,10 @@ msgstr "Завершити потік"
 msgid "Engine"
 msgstr "Рушій"
 
+#: src/features/metrics-transparency.ts:148
+msgid "Erase everything"
+msgstr "Стерти все"
+
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "Помилка"
@@ -2157,7 +2179,7 @@ msgstr "Помилки та попередження"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Помилки, зафіксовані на цьому пристрої — санітизовані (шляхи стерті, поля вмісту відкинуті), згруповані за підписом. Нічого не залишає цей пристрій, доки ви самі не експортуєте й не надішлете звіт."
 
-#: src/options.ts:901
+#: src/options.ts:902
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Помилки, зафіксовані на цьому пристрої, згруповані та санітизовані. Звіти будуються локально, і ви надсилаєте їх самі — нічого не надсилається автоматично."
 
@@ -2189,11 +2211,11 @@ msgstr "Оцінки використовують лічильник токен�
 msgid "Every message"
 msgstr "Кожне повідомлення"
 
-#: src/options.ts:986
+#: src/options.ts:1001
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Кожна чутлива дія компаньйона — читання, запис, команди, встановлення та рішення про надання — записується в локальний журнал із хеш-ланцюгом, який можна фільтрувати, експортувати й перевіряти."
 
-#: src/options.ts:786
+#: src/options.ts:787
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Кожна поведінка Vexel, яку ви можете налаштувати, зі стандартним значенням за один клік."
 
@@ -2266,7 +2288,7 @@ msgstr "Експортувати PNG"
 msgid "Export redacted: {0}"
 msgstr "Експорт з редагуваннями: {0}"
 
-#: src/options.ts:797
+#: src/options.ts:798
 msgid "Export settings"
 msgstr "Експортувати налаштування"
 
@@ -2362,7 +2384,7 @@ msgstr "Обране"
 msgid "Favorites apply to a branch leaf."
 msgstr "Обране стосується листка гілки."
 
-#: src/options.ts:54
+#: src/options.ts:55
 #: src/popup.ts:346
 msgid "Features"
 msgstr "Функції"
@@ -2465,7 +2487,7 @@ msgstr "Читання завершено"
 msgid "First message"
 msgstr "Лише перше повідомлення"
 
-#: src/options.ts:111
+#: src/options.ts:112
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "Онбордінг першого запуску"
@@ -2575,7 +2597,7 @@ msgstr "Часті:"
 msgid "From: {title}"
 msgstr "З: {title}"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "General"
 msgstr "Загальні"
 
@@ -2744,8 +2766,8 @@ msgstr "Імпорт відхилено — невідомий або пошко
 msgid "Import review opened"
 msgstr "Перевірку імпорту відкрито"
 
-#: src/options.ts:794
-#: src/options.ts:801
+#: src/options.ts:795
+#: src/options.ts:802
 msgid "Import settings"
 msgstr "Імпортувати налаштування"
 
@@ -2801,7 +2823,7 @@ msgstr "Включити текст режиму"
 msgid "Inject staged + unstaged repository changes"
 msgstr "Ін'єктувати staged і unstaged зміни репозиторію"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Input"
 msgstr "Ввід"
 
@@ -2848,7 +2870,7 @@ msgstr "помилка встановлення"
 msgid "Install failed: {errMsg}"
 msgstr "Встановлення не вдалося: {errMsg}"
 
-#: src/options.ts:110
+#: src/options.ts:111
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Кеш миттєвого перегляду"
@@ -2861,7 +2883,7 @@ msgstr "Інструкції долучено до композера — ніч
 msgid "Instructions document"
 msgstr "Документ інструкцій"
 
-#: src/options.ts:113
+#: src/options.ts:114
 msgid "Interactive tutorials"
 msgstr "Інтерактивне навчання"
 
@@ -2869,7 +2891,7 @@ msgstr "Інтерактивне навчання"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Інтерактивний вітальний тур і налаштування локальної папки"
 
-#: src/options.ts:586
+#: src/options.ts:587
 msgid "Invalid JSON — nothing applied"
 msgstr "Невалідний JSON — нічого не застосовано"
 
@@ -2961,7 +2983,7 @@ msgstr "Знання з «{0}» прикріплено"
 msgid "language"
 msgstr "мова"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Language"
 msgstr "Мова"
 
@@ -2977,9 +2999,14 @@ msgstr "Велика вставка збережена як текст у ком
 msgid "Large paste restored partially as text"
 msgstr "Велика вставка частково відновлена як текст"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Large paste threshold"
 msgstr "Поріг великої вставки"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:73
+msgid "Last attempt {at}: {0}"
+msgstr "Остання спроба {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -2989,6 +3016,11 @@ msgstr "стання перевірка: {0}"
 #: src/popup.ts:260
 msgid "Last prompt"
 msgstr "Останній промпт"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:72
+msgid "Last send {at}: {0}"
+msgstr "Останнє надсилання {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3100,7 +3132,7 @@ msgstr "Локальний bridge під'єднано"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr " Локальні embedding — opt-in; увімкніть їх у налаштуваннях нижче."
 
-#: src/options.ts:87
+#: src/options.ts:88
 msgid "Local engines only"
 msgstr "Лише локальні рушії"
 
@@ -3132,11 +3164,11 @@ msgstr "Довга гілка — модель може втратити ран�
 msgid "Low usage"
 msgstr "Низька популярність"
 
-#: src/options.ts:878
+#: src/options.ts:879
 msgid "Manage AI models"
 msgstr "Керувати моделями AI"
 
-#: src/options.ts:886
+#: src/options.ts:887
 msgid "Manage embeddings"
 msgstr "Керувати embedding"
 
@@ -3274,7 +3306,7 @@ msgstr "Приховано — ця пропозиція більше не з’
 msgid "Name"
 msgstr "Назва"
 
-#: src/options.ts:532
+#: src/options.ts:533
 msgid "Name the profile first"
 msgstr "Спочатку назвіть профіль"
 
@@ -3310,7 +3342,7 @@ msgstr "нова папка"
 msgid "New folder on save"
 msgstr "Нова папка при збереженні"
 
-#: src/options.ts:1036
+#: src/options.ts:1051
 msgid "New profile name"
 msgstr "Назва нового профілю"
 
@@ -3336,7 +3368,7 @@ msgstr "Наступний блок"
 msgid "next check: {0}"
 msgstr "аступна перевірка: {0}"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Next code block"
 msgstr "Наступний блок коду"
 
@@ -3344,7 +3376,7 @@ msgstr "Наступний блок коду"
 msgid "Next error"
 msgstr "Наступна помилка"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Next prompt"
 msgstr "Наступний промпт"
 
@@ -3361,7 +3393,7 @@ msgstr "Вкладку асистента не знайдено — відкри
 msgid "No audit entries match the current filters."
 msgstr "Немає записів журналу, що відповідають поточним фільтрам."
 
-#: src/options.ts:604
+#: src/options.ts:605
 msgid "No changes"
 msgstr "Без змін"
 
@@ -3503,11 +3535,11 @@ msgstr "Ще немає повідомлень"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Немає схеми — ця відповідь не має заголовків, списків або коду."
 
-#: src/options.ts:447
+#: src/options.ts:448
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Ще немає винятків для сайтів — закріпіть профіль за сайтом нижче."
 
-#: src/options.ts:401
+#: src/options.ts:402
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "Немає профілю"
@@ -3677,6 +3709,14 @@ msgstr "Ще немає чого порівнювати — виберіть д�
 msgid "Nothing to compare yet."
 msgstr "Ще немає чого порівнювати."
 
+#: src/features/metrics-transparency.ts:125
+msgid "Nothing to preview — the channel is off or every bucket is below the anonymity threshold."
+msgstr "Немає чого показувати — канал вимкнено або всі групи нижче порога анонімності."
+
+#: src/features/metrics-transparency.ts:128
+msgid "Nothing to preview yet — use a feature first."
+msgstr "Поки немає чого показувати — спершу скористайтеся функцією."
+
 #: src/features/read-aloud-panel.ts:580
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "Ще немає чого читати — відкрийте гілку з відповідями."
@@ -3690,7 +3730,7 @@ msgstr "Немає чого резюмувати — ця відповідь н�
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Ще немає чого резюмувати — гілка порожня."
 
-#: src/options.ts:74
+#: src/options.ts:75
 msgid "Notification history"
 msgstr "Історія повідомлень"
 
@@ -3736,7 +3776,7 @@ msgstr "У разі збою"
 msgid "On the page (never while typing)"
 msgstr "На сторінці (ніколи під час писання)"
 
-#: src/options.ts:868
+#: src/options.ts:869
 msgid "On-device AI"
 msgstr "AI на пристрої"
 
@@ -3744,7 +3784,7 @@ msgstr "AI на пристрої"
 msgid "on-device model"
 msgstr "модель на пристрої"
 
-#: src/options.ts:96
+#: src/options.ts:97
 msgid "On-device voices only"
 msgstr "Лише голоси на пристрої"
 
@@ -3812,7 +3852,7 @@ msgstr "Відкрийте один раз шпаргалку, щоб завер
 msgid "Open the Doctor page"
 msgstr "Відкрити сторінку Doctor"
 
-#: src/options.ts:906
+#: src/options.ts:907
 msgid "Open the error log"
 msgstr "Відкрити журнал помилок"
 
@@ -3841,6 +3881,10 @@ msgstr "Відкрийте попап Vexel, щоб спарувати bridge"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Оптимізуйте повільні SQL-запити, композитні індекси та плани виконання."
 
+#: src/options.ts:936
+msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
+msgstr "Необов’язкові лічильники лише в агрегатах — типово вимкнено, без ідентифікаторів, групи нижче порога ніколи не залишають пристрій, а попередній перегляд даних — це точно те, що надсилає передача. Укажіть власний колектор для самостійного хостингу."
+
 #: src/features/reading-panel.ts:232
 msgid "Outline"
 msgstr "Схема"
@@ -3868,7 +3912,7 @@ msgstr "понад бюджет"
 msgid "Override and save skill"
 msgstr "Примусово зберегти навичку"
 
-#: src/options.ts:521
+#: src/options.ts:522
 msgid "Override saved"
 msgstr "Виняток збережено"
 
@@ -3970,7 +4014,7 @@ msgstr "Вставку не вдалося доставити — скопіюй
 msgid "Paste inline"
 msgstr "Вставити inline"
 
-#: src/options.ts:105
+#: src/options.ts:106
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "Перехоплення вставки"
@@ -3997,7 +4041,7 @@ msgstr "Вставлено inline — вкладення видалено"
 msgid "Patch failed: {relPath}"
 msgstr "Патч не вдався: {relPath}"
 
-#: src/options.ts:89
+#: src/options.ts:90
 msgid "Patch feed URL"
 msgstr "RL канала виправлень"
 
@@ -4037,7 +4081,7 @@ msgstr "Шлях скопійовано"
 msgid "Pause"
 msgstr "Пауза"
 
-#: src/options.ts:94
+#: src/options.ts:95
 msgid "Pause between blocks (ms)"
 msgstr "Пауза між блоками (мс)"
 
@@ -4100,7 +4144,7 @@ msgstr "Вибрати папку"
 msgid "Pin"
 msgstr "Закріпити"
 
-#: src/options.ts:1049
+#: src/options.ts:1064
 msgid "Pin override"
 msgstr "Закріпити виняток"
 
@@ -4113,7 +4157,7 @@ msgstr "закріплено"
 msgid "Pinned"
 msgstr "Закріплено"
 
-#: src/options.ts:319
+#: src/options.ts:320
 msgid "Pinned by policy"
 msgstr "Закріплено політикою"
 
@@ -4173,11 +4217,11 @@ msgstr "Перегляд преамбули"
 msgid "Preamble tokens:"
 msgstr "Токени преамбули:"
 
-#: src/options.ts:97
+#: src/options.ts:98
 msgid "Preferred voice"
 msgstr "Бажаний голос"
 
-#: src/options.ts:191
+#: src/options.ts:192
 msgid "Press keys…"
 msgstr "Натисніть клавіші…"
 
@@ -4197,7 +4241,7 @@ msgstr "Переглянути вибраний файл"
 msgid "Previous block"
 msgstr "Попередній блок"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Previous code block"
 msgstr "Попередній блок коду"
 
@@ -4205,32 +4249,32 @@ msgstr "Попередній блок коду"
 msgid "Previous error"
 msgstr "Попередня помилка"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Previous prompt"
 msgstr "Попередній промпт"
 
-#: src/options.ts:53
+#: src/options.ts:54
 msgid "Privacy"
 msgstr "Приватність"
 
-#: src/options.ts:1048
+#: src/options.ts:1063
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Профіль"
 
-#: src/options.ts:483
+#: src/options.ts:484
 msgid "Profile applied"
 msgstr "Профіль застосовано"
 
-#: src/options.ts:541
+#: src/options.ts:542
 msgid "Profile created from current settings"
 msgstr "Профіль створено з поточних налаштувань"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Profile deleted"
 msgstr "Профіль видалено"
 
-#: src/options.ts:1023
+#: src/options.ts:1038
 msgid "Profiles & per-site settings"
 msgstr "Профілі та налаштування для сайтів"
 
@@ -4361,12 +4405,12 @@ msgstr "Читати"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:52
-#: src/options.ts:99
+#: src/options.ts:53
+#: src/options.ts:100
 msgid "Read aloud"
 msgstr "Читати вголос"
 
-#: src/options.ts:98
+#: src/options.ts:99
 msgid "Read aloud card"
 msgstr "Картка читання вголос"
 
@@ -4446,7 +4490,7 @@ msgstr "Повторно зібрано та перевірено за допо�
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Повторно зібрано з розділених блоків (немає доступної нативної перевірки синтаксису)"
 
-#: src/options.ts:112
+#: src/options.ts:113
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "Кеш недавніх файлів"
@@ -4550,7 +4594,7 @@ msgstr "Перемапте скорочення сторінки на сторі
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:436
+#: src/options.ts:437
 msgid "Remove"
 msgstr "Видалити"
 
@@ -4594,7 +4638,7 @@ msgid "Remove selected"
 msgstr "Вилучити вибрані"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:437
+#: src/options.ts:438
 msgid "Remove the override for {0}"
 msgstr "Видалити виняток для {0}"
 
@@ -4615,11 +4659,11 @@ msgstr "Перейменувати"
 msgid "Rendered skill inserted into the composer — nothing was sent."
 msgstr "Відрендерений навичку вставлено в композер — нічого не надіслано."
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Repair"
 msgstr "Ремонтувати"
 
-#: src/options.ts:82
+#: src/options.ts:83
 msgid "Repair scan interval (ms)"
 msgstr "Інтервал сканування ремонту (мс)"
 
@@ -4672,16 +4716,16 @@ msgstr "Repro-пакет створено — перевірте поперед�
 msgid "Requesting microphone…"
 msgstr "Запит мікрофона…"
 
-#: src/options.ts:327
+#: src/options.ts:328
 msgid "Reset"
 msgstr "Скинути"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:328
+#: src/options.ts:329
 msgid "Reset {0} to its default"
 msgstr "Скинути {0} до стандартного"
 
-#: src/options.ts:798
+#: src/options.ts:799
 msgid "Reset all"
 msgstr "Скинути все"
 
@@ -4697,7 +4741,7 @@ msgstr "Скинути уподобання"
 msgid "Reset session"
 msgstr "Скинути сеанс"
 
-#: src/options.ts:150
+#: src/options.ts:151
 msgid "Reset undone"
 msgstr "Скидання відкочовано"
 
@@ -4705,7 +4749,7 @@ msgstr "Скидання відкочовано"
 msgid "Reset view"
 msgstr "Скинути вигляд"
 
-#: src/options.ts:76
+#: src/options.ts:77
 msgid "Respect ignore rules"
 msgstr "Поважати правила ignore"
 
@@ -4714,7 +4758,7 @@ msgstr "Поважати правила ignore"
 msgid "Restore"
 msgstr "Відновити"
 
-#: src/options.ts:140
+#: src/options.ts:141
 msgid "Restore the settings from before the reset"
 msgstr "Відновити налаштування з перед скиданням"
 
@@ -4907,7 +4951,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "Запустити клітинку"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "Run checks"
 msgstr "Запустити перевірки"
 
@@ -4919,7 +4963,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "Запустити конвеєр"
 
-#: src/options.ts:861
+#: src/options.ts:862
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Запустіть перевірки з'єднання та сховища — кожна знайдена проблема постає з виправленням."
 
@@ -4986,7 +5030,7 @@ msgstr "Усе одно зберегти (примусово)"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Зберегти блок коду в локальний файл через Vexel Bridge"
 
-#: src/options.ts:108
+#: src/options.ts:109
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "Зберегти код у файл"
@@ -5014,7 +5058,7 @@ msgstr "Зберегти навичку"
 msgid "Save snippet"
 msgstr "Зберегти сніпет"
 
-#: src/options.ts:1028
+#: src/options.ts:1043
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Збережіть поточні налаштування як іменований профіль, перемикайте профілі та закріпіть один за сайтом."
 
@@ -5027,7 +5071,7 @@ msgstr "Зберегти блоки коду цієї гілки"
 msgid "Save to file"
 msgstr "Зберегти у файл"
 
-#: src/options.ts:288
+#: src/options.ts:289
 msgid "Saved"
 msgstr "Збережено"
 
@@ -5083,7 +5127,7 @@ msgstr "Викрійка скріншота не вдалася на цьому 
 msgid "Screenshot text recognition"
 msgstr "Розпізнавання тексту скріншота"
 
-#: src/options.ts:69
+#: src/options.ts:70
 msgid "Scroll to last prompt"
 msgstr "Прокрутіть до останнього промпта"
 
@@ -5115,7 +5159,7 @@ msgstr "Шукати промпти"
 msgid "Search prompts…"
 msgstr "Шукати промпти…"
 
-#: src/options.ts:791
+#: src/options.ts:792
 msgid "Search settings"
 msgstr "Шукати в налаштуваннях"
 
@@ -5221,8 +5265,8 @@ msgstr "Вибрати нотатку"
 msgid "selected"
 msgstr "вибрано"
 
-#: src/options.ts:57
-#: src/options.ts:916
+#: src/options.ts:58
+#: src/options.ts:917
 msgid "Selector hot-patches"
 msgstr "видкі виправлення селекторів"
 
@@ -5240,6 +5284,10 @@ msgstr "Все одно надіслати"
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "Надсилання заблоковано — можливі секрети: {0}"
+
+#: src/features/metrics-transparency.ts:139
+msgid "Send now"
+msgstr "Надіслати зараз"
 
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
@@ -5266,6 +5314,10 @@ msgstr "Режим сеансу: немає"
 msgid "Session reset."
 msgstr "Сеанс скинуто."
 
+#: src/features/metrics-transparency.ts:127
+msgid "Set an https collection endpoint to preview the payload."
+msgstr "Укажіть https-ендпоінт збору, щоб побачити дані."
+
 #: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "Переводить гілку в режим Архітектора — системи й компроміси до коду."
@@ -5278,15 +5330,15 @@ msgstr "Переводить гілку в режим Зневадника — �
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Переводить гілку в режим Ревʼюера — суворий структурований огляд коду."
 
-#: src/options.ts:650
+#: src/options.ts:651
 msgid "Settings exported"
 msgstr "Налаштування експортовано"
 
-#: src/options.ts:637
+#: src/options.ts:638
 msgid "Settings imported"
 msgstr "Налаштування імпортовано"
 
-#: src/options.ts:814
+#: src/options.ts:815
 msgid "Settings reset — defaults restored"
 msgstr "Налаштування скинуто — стандартні значення відновлено"
 
@@ -5299,11 +5351,11 @@ msgstr "Посилання для поширення скопійовано — 
 msgid "Share link refused: {0}"
 msgstr "Посилання для поширення відхилено: {0}"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Shortcut cheat sheet"
 msgstr "Шпаргалка скорочень"
 
-#: src/options.ts:47
+#: src/options.ts:48
 msgid "Shortcuts"
 msgstr "Скорочення"
 
@@ -5353,11 +5405,11 @@ msgstr "Спочатку увійдіть до {0} у зв'язці ключів
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "Спочатку увійдіть у GitHub у зв’язці ключів Vexel."
 
-#: src/options.ts:88
+#: src/options.ts:89
 msgid "Signed selector hot-patches"
 msgstr "ідписані швидкі виправлення селекторів"
 
-#: src/options.ts:921
+#: src/options.ts:922
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ідписані оновлення селекторів (лише дані) на випадок дрейфу сайту — типово вимкнені, перевіряються закріпленим ключем; вбудовані селектори працюють завжди."
 
@@ -5365,15 +5417,15 @@ msgstr "ідписані оновлення селекторів (лише да�
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Спростіть складні функції, видаліть мертвий код і поліпшіть типобезпеку без зміни поведінки."
 
-#: src/options.ts:1045
+#: src/options.ts:1060
 msgid "Site (host or *.suffix)"
 msgstr "Сайт (хост або *.суфікс)"
 
-#: src/options.ts:933
+#: src/options.ts:948
 msgid "Site access"
 msgstr "Доступ до сайтів"
 
-#: src/options.ts:1004
+#: src/options.ts:1019
 msgid "Site capability matrix"
 msgstr "Матриця можливостей сайтів"
 
@@ -5480,7 +5532,7 @@ msgstr "{0} небезпечних шляхів пропущено: {1}"
 msgid "Smart paste attachment"
 msgstr "Вкладення розумної вставки"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Smart paste confidence (%)"
 msgstr "Впевненість розумної вставки (%)"
 
@@ -5564,7 +5616,7 @@ msgid "Sources copied as Markdown."
 msgstr "Джерела скопійовано як Markdown."
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:93
+#: src/options.ts:94
 msgid "Speech rate"
 msgstr "Швидкість мовлення"
 
@@ -5651,7 +5703,7 @@ msgstr "Зупинити"
 msgid "Storage quota tight"
 msgstr "Квота сховища обмежена"
 
-#: src/options.ts:677
+#: src/options.ts:678
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Сховище недоступне — нічого не очищено"
 
@@ -5838,7 +5890,7 @@ msgstr "Дереву розгалужень потрібна бібліотек�
 msgid "The browser refused the request — nothing was changed."
 msgstr "Браузер відмовив запит — нічого не змінено."
 
-#: src/options.ts:873
+#: src/options.ts:874
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Вбудовані моделі браузера та вбудований локальний рушій — усе працює на цьому пристрої."
 
@@ -5878,7 +5930,7 @@ msgstr "Компаньйон відмовив відкликання — чи з
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "Компаньйон відмовив перевірку — чи запущено поверхню audit M75?"
 
-#: src/options.ts:964
+#: src/options.ts:979
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "Компаньйон відмовляє записам, запускам форматувальників і встановленню навичок без явного надання — рішення запам'ятовуються за областю (один раз, сеанс, завжди), а відкликання діє негайно."
 
@@ -5914,6 +5966,10 @@ msgstr "Журнал помилок відмовив читання — чи д�
 msgid "The log is empty."
 msgstr "Журнал порожній."
 
+#: src/features/metrics-transparency.ts:108
+msgid "The metrics channel status is unavailable in this context."
+msgstr "Статус каналу метрик недоступний у цьому контексті."
+
 #: src/features/session-modes-bar.ts:334
 msgid "The mode text applies to the first message of this thread."
 msgstr "Текст режиму застосовується до першого повідомлення цієї гілки."
@@ -5933,6 +5989,10 @@ msgstr "Repro-пакет завеликий для експорту."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "ідкат не вдався — застосоване виправлення залишається в записі."
+
+#: src/features/metrics-transparency.ts:144
+msgid "The send was refused."
+msgstr "Надсилання було відхилено."
 
 #: src/features/skill-suggest.ts:368
 msgid "The skill content could not be loaded."
@@ -5958,7 +6018,7 @@ msgstr "Інструмент повідомив про помилку"
 msgid "The workspace could not be read."
 msgstr "Не вдалося прочитати робочий простір."
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Theme"
 msgstr "Тема"
 
@@ -6008,7 +6068,7 @@ msgstr "Ця сторінка схожа на портал охорони здо
 msgid "This page looks like an email inbox."
 msgstr "Ця сторінка схожа на поштову скриньку."
 
-#: src/options.ts:841
+#: src/options.ts:842
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Це назавжди видаляє всі записи сховища Vexel, зашифрований кеш відповідей і його ключ, облікові дані під'єднаної папки, кешовані файли та ключ парування bridge на цьому пристрої. Налаштування повертаються до стандартних. Це неможливо скасувати."
 
@@ -6028,7 +6088,7 @@ msgstr "Цей інструмент не приймає аргументів"
 msgid "Thread captured"
 msgstr "Гілку зафіксовано"
 
-#: src/options.ts:109
+#: src/options.ts:110
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "Експорт гілки та TOC"
@@ -6114,7 +6174,7 @@ msgstr "Перемкнути інструкції для цієї гілки"
 msgid "Toggle multi-select on the selected rows"
 msgstr "Перемкнути мультивибір на вибраних рядках"
 
-#: src/options.ts:79
+#: src/options.ts:80
 msgid "Token calibration (%)"
 msgstr "Калібрування токенів (%)"
 
@@ -6151,11 +6211,11 @@ msgstr "Транскрипт вставлено"
 msgid "Tree truncated to fit the render budget"
 msgstr "Дерево обрізано, щоб вміститися в бюджет рендерингу"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Trigger characters"
 msgstr "Символи запуску"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Trigger mode"
 msgstr "Режим запуску"
 
@@ -6199,7 +6259,7 @@ msgstr "Хід {0}: ~ {1} токенів"
 msgid "Turns"
 msgstr "Ходи"
 
-#: src/options.ts:101
+#: src/options.ts:102
 msgid "Turns to keep rendered"
 msgstr "Ходи, які тримати відрендерені"
 
@@ -6268,7 +6328,7 @@ msgstr "Скасування не вдалося для деяких файлі�
 msgid "Undo fix"
 msgstr "Скасувати виправлення"
 
-#: src/options.ts:139
+#: src/options.ts:140
 msgid "Undo reset"
 msgstr "Скасувати скидання"
 
@@ -6471,11 +6531,11 @@ msgstr "Режим сеансу Vexel"
 msgid "Vexel session modes"
 msgstr "Режими сеансу Vexel"
 
-#: src/options.ts:781
+#: src/options.ts:782
 msgid "Vexel settings"
 msgstr "Налаштування Vexel"
 
-#: src/options.ts:938
+#: src/options.ts:953
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel дрімає на origins, які ви не схвалили — увімкнення сайту означає явний запит дозволу для цього origin і його можна відкликати будь-коли."
 
@@ -6488,11 +6548,11 @@ msgstr "Vexel дрімає на origins, які ви не схвалили — �
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel оновлено — перезавантажте сторінку, щоб знову його ввімкнути."
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Virtualization"
 msgstr "Віртуалізація"
 
-#: src/options.ts:100
+#: src/options.ts:101
 msgid "Virtualize long threads"
 msgstr "Віртуалізувати довгі гілки"
 
@@ -6502,9 +6562,9 @@ msgstr "Голос"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:51
-#: src/options.ts:84
-#: src/options.ts:91
+#: src/options.ts:52
+#: src/options.ts:85
+#: src/options.ts:92
 msgid "Voice dictation"
 msgstr "Голосова диктовка"
 
@@ -6532,7 +6592,7 @@ msgstr "Web clipper"
 msgid "Welcome to Vexel"
 msgstr "Вітаємо у Vexel"
 
-#: src/options.ts:1009
+#: src/options.ts:1024
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Що вмикає кожен підтримуваний сайт — згенеровано із зареєстрованих адаптерів."
 
