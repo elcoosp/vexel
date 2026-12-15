@@ -157,6 +157,11 @@ msgstr "{1} 件中 {0} 件のターンを選択中"
 msgid "{0} possible secrets"
 msgstr "機密情報の可能性 {0} 件"
 
+#. placeholder {0}: String(preview.suppressed)
+#: src/features/metrics-transparency.ts:66
+msgid "{0} small buckets stay local (below the threshold)"
+msgstr "しきい値未満の小さなグループ {0} 件は端末内に留まります"
+
 #. placeholder {0}: String(status.entries)
 #. placeholder {1}: status.model
 #: src/features/embeddings-manager-panel.ts:257
@@ -365,11 +370,11 @@ msgstr "承認済み"
 msgid "active patch revision {0}"
 msgstr "用中のパッチリビジョン {0}"
 
-#: src/options.ts:1033
+#: src/options.ts:1048
 msgid "Active profile"
 msgstr "現在のプロファイル"
 
-#: src/options.ts:981
+#: src/options.ts:996
 msgid "Activity log"
 msgstr "アクティビティ ログ"
 
@@ -401,9 +406,13 @@ msgstr "採用"
 msgid "Adopt preference"
 msgstr "設定を採用"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Advanced"
 msgstr "詳細"
+
+#: src/options.ts:931
+msgid "Aggregate metrics"
+msgstr "集計メトリクス"
 
 #: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
@@ -455,7 +464,7 @@ msgstr "すべてのサイト"
 msgid "All systems normal"
 msgstr "すべて正常"
 
-#: src/options.ts:90
+#: src/options.ts:91
 msgid "Allow cloud speech engines"
 msgstr "クラウド音声エンジンを許可"
 
@@ -552,7 +561,7 @@ msgstr "すべて適用はポリシーでブロックされました: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "この回答のすべてのファイルを 1 つのアトミックなバッチとして適用"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Apply import"
 msgstr "インポートを適用"
 
@@ -757,7 +766,7 @@ msgstr "ファイルを添付しました: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "添付を削除できませんでした"
 
-#: src/options.ts:106
+#: src/options.ts:107
 msgid "Attachment manager panel"
 msgstr "添付マネージャーパネル"
 
@@ -807,7 +816,7 @@ msgid "auto"
 msgstr "自動"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:252
+#: src/options.ts:253
 msgid "Auto"
 msgstr "自動"
 
@@ -824,7 +833,7 @@ msgstr "自動ルール"
 msgid "Auto rule attached {0}."
 msgstr "自動ルールが {0} を適用しました。"
 
-#: src/options.ts:81
+#: src/options.ts:82
 msgid "Auto-format repaired code"
 msgstr "修復したコードを自動整形"
 
@@ -890,11 +899,11 @@ msgstr "分岐点"
 msgid "Branches"
 msgstr "ブランチ"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Bridge"
 msgstr "ブリッジ"
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Bridge journal purged"
 msgstr "ブリッジのジャーナルを消去しました"
 
@@ -924,7 +933,7 @@ msgstr "ブリッジとペアリング済み"
 msgid "Bridge paired — signed requests enabled"
 msgstr "ブリッジ ペアリング済み — 署名付きリクエストが有効"
 
-#: src/options.ts:114
+#: src/options.ts:115
 msgid "Bridge pairing"
 msgstr "ブリッジのペアリング"
 
@@ -936,7 +945,7 @@ msgstr "ブリッジのペアリングが期限切れです — 再ペアリン�
 msgid "Bridge running"
 msgstr "ブリッジ実行中"
 
-#: src/options.ts:758
+#: src/options.ts:759
 msgid "Bridge unreachable — journal kept"
 msgstr "ブリッジに接続できません — ジャーナルは保持されました"
 
@@ -964,7 +973,7 @@ msgstr "ブラウザ非対応"
 msgid "Budget"
 msgstr "予算"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Budget warn threshold (%)"
 msgstr "予算警告しきい値（%）"
 
@@ -1004,7 +1013,7 @@ msgstr "バンドルされたローカルエンジン"
 msgid "bundled selectors (no patch applied)"
 msgstr "ンドルされたセレクター（パッチ未適用）"
 
-#: src/options.ts:102
+#: src/options.ts:103
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "この端末に回答をキャッシュする"
@@ -1014,7 +1023,7 @@ msgstr "この端末に回答をキャッシュする"
 msgid "cached"
 msgstr "キャッシュ済み"
 
-#: src/options.ts:103
+#: src/options.ts:104
 msgid "Cached answers expire after (days)"
 msgstr "キャッシュした回答の有効期限（日）"
 
@@ -1037,8 +1046,8 @@ msgstr "キャッシュされた最後のやり取り（{0} ターン）• 読�
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:802
-#: src/options.ts:833
+#: src/options.ts:803
+#: src/options.ts:834
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -1050,7 +1059,7 @@ msgstr "キャンセルされました"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "機能の許可は組織のポリシーで管理されています — プロンプトと記憶された許可は無効です。"
 
-#: src/options.ts:959
+#: src/options.ts:974
 msgid "Capability grants"
 msgstr "機能の許可"
 
@@ -1112,8 +1121,8 @@ msgstr "チェーンが位置 {0} で破損: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "チェーンを検証しました — 記録されたエントリはすべて完全です。"
 
-#: src/options.ts:183
-#: src/options.ts:214
+#: src/options.ts:184
+#: src/options.ts:215
 msgid "Change"
 msgstr "変更"
 
@@ -1126,6 +1135,15 @@ msgstr "変更"
 #: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "ャネル {state}（オプトイン）"
+
+#: src/features/metrics-transparency.ts:63
+msgid "Channel off — nothing is collected or sent"
+msgstr "チャネルはオフ — 収集も送信も行いません"
+
+#. placeholder {0}: String(status.dayCount)
+#: src/features/metrics-transparency.ts:62
+msgid "Channel on — {0} buckets above the anonymity threshold"
+msgstr "チャネルはオン — 匿名しきい値を超えるグループ {0} 件"
 
 #: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
@@ -1203,11 +1221,11 @@ msgstr "クリア"
 msgid "Clear all"
 msgstr "すべて消去"
 
-#: src/options.ts:829
+#: src/options.ts:830
 msgid "Clear all Vexel data"
 msgstr "Vexel のデータをすべて消去"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear all Vexel data?"
 msgstr "Vexel のデータをすべて消去しますか？"
 
@@ -1216,7 +1234,7 @@ msgstr "Vexel のデータをすべて消去しますか？"
 msgid "Clear cached threads"
 msgstr "キャッシュしたスレッドを削除"
 
-#: src/options.ts:836
+#: src/options.ts:837
 msgid "Clear everything"
 msgstr "すべて消去"
 
@@ -1234,7 +1252,7 @@ msgid "Clear vectors"
 msgstr "ベクトルを消去"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:759
+#: src/options.ts:760
 msgid "Cleared {0} storage entries"
 msgstr "{0} 件のストレージエントリを消去しました"
 
@@ -1454,11 +1472,11 @@ msgid "Code only"
 msgstr "コードのみ"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:95
+#: src/options.ts:96
 msgid "Code reading"
 msgstr "コードの読み方"
 
-#: src/options.ts:80
+#: src/options.ts:81
 msgid "Code repair"
 msgstr "コード修復"
 
@@ -1497,7 +1515,7 @@ msgstr "収集に失敗しました — 検査中のページがコレクター�
 msgid "Command"
 msgstr "コマンド"
 
-#: src/options.ts:107
+#: src/options.ts:108
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "コマンドパレット"
@@ -1617,7 +1635,7 @@ msgstr "接続済み: {name}（クリックで切り替え）"
 msgid "Console"
 msgstr "コンソール"
 
-#: src/options.ts:48
+#: src/options.ts:49
 msgid "Context"
 msgstr "コンテキスト"
 
@@ -1630,7 +1648,7 @@ msgstr "コンテキスト予算"
 msgid "Context budget opened"
 msgstr "コンテキスト予算パネルを開きました"
 
-#: src/options.ts:77
+#: src/options.ts:78
 msgid "Context token budget"
 msgstr "コンテキストのトークン予算"
 
@@ -1866,7 +1884,7 @@ msgstr "カウンターを消去できませんでした。"
 msgid "Counters wiped."
 msgstr "カウンターを消去しました。"
 
-#: src/options.ts:1039
+#: src/options.ts:1054
 msgid "Create from current settings"
 msgstr "現在の設定から作成"
 
@@ -1893,7 +1911,7 @@ msgstr "データを要約しました: {0} 行、{2} の代わりに {1} トー
 #~ msgid "Debug and test, end to end"
 #~ msgstr "デバッグとテストをエンドツーエンドで"
 
-#: src/options.ts:115
+#: src/options.ts:116
 msgid "Debug logging"
 msgstr "デバッグログ"
 
@@ -1912,7 +1930,7 @@ msgstr "既定の音声"
 msgid "Delete"
 msgstr "削除"
 
-#: src/options.ts:1042
+#: src/options.ts:1057
 msgid "Delete active profile"
 msgstr "現在のプロファイルを削除"
 
@@ -1958,7 +1976,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools レポートをコピーしました — このタブにコンポーザーがありません。"
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:896
+#: src/options.ts:897
 msgid "Diagnostics"
 msgstr "診断"
 
@@ -1984,11 +2002,11 @@ msgstr "音声入力は待機中"
 msgid "Dictation is off — enable it in settings first."
 msgstr "音声入力はオフです — 先に設定で有効にしてください。"
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Dictation language"
 msgstr "音声入力の言語"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Dictation mode"
 msgstr "音声入力モード"
 
@@ -2052,7 +2070,7 @@ msgid "Dismiss the suggestion"
 msgstr "提案を閉じる"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:856
+#: src/options.ts:857
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2183,6 +2201,10 @@ msgstr "ワークフローを終了"
 msgid "Engine"
 msgstr "エンジン"
 
+#: src/features/metrics-transparency.ts:148
+msgid "Erase everything"
+msgstr "すべて消去"
+
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "エラー"
@@ -2208,7 +2230,7 @@ msgstr "エラーと警告"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "このデバイスで捕捉したエラー — 消毒済み（パスは伏せ字、内容フィールドは除外）、シグネチャでグループ化。あなた自身がレポートを書き出して送信しない限り、何もこのデバイスから出ていきません。"
 
-#: src/options.ts:901
+#: src/options.ts:902
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "このデバイスで捕捉し、グループ化して消毒したエラー。レポートはローカルで生成され、あなたが自分で送信します — 自動送信は一切ありません。"
 
@@ -2246,11 +2268,11 @@ msgstr "推定はデバイス内 M42 トークンカウンタに基づきます�
 msgid "Every message"
 msgstr "毎回のメッセージ"
 
-#: src/options.ts:986
+#: src/options.ts:1001
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "コンパニオンの機密性の高い操作（読み取り、書き込み、コマンド、インストール、許可の決定）はすべて、フィルタリング・エクスポート・検証できるローカルのハッシュチェーン ログに記録されます。"
 
-#: src/options.ts:786
+#: src/options.ts:787
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "調整できる Vexel のすべての動作と、ワンクリックで戻せる既定値。"
 
@@ -2326,7 +2348,7 @@ msgstr "PNG をエクスポート"
 msgid "Export redacted: {0}"
 msgstr "マスクしてエクスポート: {0}"
 
-#: src/options.ts:797
+#: src/options.ts:798
 msgid "Export settings"
 msgstr "設定をエクスポート"
 
@@ -2425,7 +2447,7 @@ msgstr "お気に入り"
 msgid "Favorites apply to a branch leaf."
 msgstr "お気に入りはリーフ ブランチにのみ適用されます。"
 
-#: src/options.ts:54
+#: src/options.ts:55
 #: src/popup.ts:346
 msgid "Features"
 msgstr "機能"
@@ -2534,7 +2556,7 @@ msgstr "読み上げが完了しました"
 msgid "First message"
 msgstr "最初のメッセージ"
 
-#: src/options.ts:111
+#: src/options.ts:112
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "初回オンボーディング"
@@ -2644,7 +2666,7 @@ msgstr "よく使う:"
 msgid "From: {title}"
 msgstr "元スレッド: {title}"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "General"
 msgstr "一般"
 
@@ -2813,8 +2835,8 @@ msgstr "取り込みを拒否しました — 不明または破損したバン�
 msgid "Import review opened"
 msgstr "インポートレビューを開きました"
 
-#: src/options.ts:794
-#: src/options.ts:801
+#: src/options.ts:795
+#: src/options.ts:802
 msgid "Import settings"
 msgstr "設定をインポート"
 
@@ -2873,7 +2895,7 @@ msgstr "ステージ済みおよび未ステージの Git 変更を挿入"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "シニアレベルのコードレビューチェックリスト（エッジケース、非同期競合、セキュリティ、最小パッチ）を挿入します。"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Input"
 msgstr "入力"
 
@@ -2926,7 +2948,7 @@ msgstr "インストール失敗: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "npx で {instName} をインストール中..."
 
-#: src/options.ts:110
+#: src/options.ts:111
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "インスタントプレビューのキャッシュ"
@@ -2939,7 +2961,7 @@ msgstr "指示をコンポーザーに添付しました — 何も送信して�
 msgid "Instructions document"
 msgstr "指示ドキュメント"
 
-#: src/options.ts:113
+#: src/options.ts:114
 msgid "Interactive tutorials"
 msgstr "インタラクティブチュートリアル"
 
@@ -2947,7 +2969,7 @@ msgstr "インタラクティブチュートリアル"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "インタラクティブガイドとローカルフォルダ設定"
 
-#: src/options.ts:586
+#: src/options.ts:587
 msgid "Invalid JSON — nothing applied"
 msgstr "無効な JSON — 何も適用されません"
 
@@ -3042,7 +3064,7 @@ msgstr "「{0}」からナレッジを添付しました"
 msgid "language"
 msgstr "言語"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Language"
 msgstr "言語"
 
@@ -3058,9 +3080,14 @@ msgstr "大きなペーストをコンポーザ内にテキストで保持しま
 msgid "Large paste restored partially as text"
 msgstr "大きなペーストを一部テキストとして復元しました"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Large paste threshold"
 msgstr "大きな貼り付けのしきい値"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:73
+msgid "Last attempt {at}: {0}"
+msgstr "最終送信 {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3070,6 +3097,11 @@ msgstr "終チェック: {0}"
 #: src/popup.ts:260
 msgid "Last prompt"
 msgstr "最後のプロンプト"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:72
+msgid "Last send {at}: {0}"
+msgstr "前回の送信 {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3184,7 +3216,7 @@ msgstr "ローカルブリッジ接続済み"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr "ローカル埋め込みはオプトインです — 下の設定で有効にしてください。"
 
-#: src/options.ts:87
+#: src/options.ts:88
 msgid "Local engines only"
 msgstr "ローカルエンジンのみ"
 
@@ -3216,11 +3248,11 @@ msgstr "スレッドが長いです — モデルは前の詳細を落とす可�
 msgid "Low usage"
 msgstr "利用が少ない"
 
-#: src/options.ts:878
+#: src/options.ts:879
 msgid "Manage AI models"
 msgstr "AIモデルを管理"
 
-#: src/options.ts:886
+#: src/options.ts:887
 msgid "Manage embeddings"
 msgstr "埋め込みを管理"
 
@@ -3361,7 +3393,7 @@ msgstr "ミュートしました — この提案は再度表示されません�
 msgid "Name"
 msgstr "名前"
 
-#: src/options.ts:532
+#: src/options.ts:533
 msgid "Name the profile first"
 msgstr "先にプロファイル名を入力してください"
 
@@ -3397,7 +3429,7 @@ msgstr "新規フォルダ"
 msgid "New folder on save"
 msgstr "保存時に新規フォルダ作成"
 
-#: src/options.ts:1036
+#: src/options.ts:1051
 msgid "New profile name"
 msgstr "新しいプロファイル名"
 
@@ -3423,7 +3455,7 @@ msgstr "次のブロック"
 msgid "next check: {0}"
 msgstr "のチェック: {0}"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Next code block"
 msgstr "次のコードブロック"
 
@@ -3431,7 +3463,7 @@ msgstr "次のコードブロック"
 msgid "Next error"
 msgstr "次のエラー"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Next prompt"
 msgstr "次のプロンプト"
 
@@ -3448,7 +3480,7 @@ msgstr "アシスタントタブが見つかりません — アシスタント�
 msgid "No audit entries match the current filters."
 msgstr "現在のフィルタに一致するログエントリはありません。"
 
-#: src/options.ts:604
+#: src/options.ts:605
 msgid "No changes"
 msgstr "変更なし"
 
@@ -3590,11 +3622,11 @@ msgstr "まだ通知はありません"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "アウトラインなし — この回答に見出し・リスト・コードはありません。"
 
-#: src/options.ts:447
+#: src/options.ts:448
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "サイト別のオーバーライドはまだありません — 下でプロファイルをサイトに固定してください。"
 
-#: src/options.ts:401
+#: src/options.ts:402
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "プロファイルなし"
@@ -3764,6 +3796,14 @@ msgstr "まだ比較するものがありません — 2 つの回答または�
 msgid "Nothing to compare yet."
 msgstr "まだ比較するものがありません。"
 
+#: src/features/metrics-transparency.ts:125
+msgid "Nothing to preview — the channel is off or every bucket is below the anonymity threshold."
+msgstr "プレビューするものがありません — チャネルがオフか、すべてのグループが匿名しきい値未満です。"
+
+#: src/features/metrics-transparency.ts:128
+msgid "Nothing to preview yet — use a feature first."
+msgstr "まだプレビューするものがありません — 先に機能を使ってください。"
+
 #: src/features/read-aloud-panel.ts:580
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "読み上げるものはまだありません — 回答のあるスレッドを開いてください。"
@@ -3777,7 +3817,7 @@ msgstr "要約するものがありません — この回答には本文があ�
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "まだ要約するものがありません — スレッドは空です。"
 
-#: src/options.ts:74
+#: src/options.ts:75
 msgid "Notification history"
 msgstr "通知履歴"
 
@@ -3826,7 +3866,7 @@ msgstr "失敗時"
 msgid "On the page (never while typing)"
 msgstr "ページ上（入力中は無効）"
 
-#: src/options.ts:868
+#: src/options.ts:869
 msgid "On-device AI"
 msgstr "デバイス上の AI"
 
@@ -3834,7 +3874,7 @@ msgstr "デバイス上の AI"
 msgid "on-device model"
 msgstr "オンデバイスモデル"
 
-#: src/options.ts:96
+#: src/options.ts:97
 msgid "On-device voices only"
 msgstr "端末内の音声のみ"
 
@@ -3902,7 +3942,7 @@ msgstr "チートシートを一度開くとステップが完了します — �
 msgid "Open the Doctor page"
 msgstr "Doctorページを開く"
 
-#: src/options.ts:906
+#: src/options.ts:907
 msgid "Open the error log"
 msgstr "エラーログを開く"
 
@@ -3931,6 +3971,10 @@ msgstr "ブリッジをペアリングするには Vexel のポップアップ�
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "低速な SQL クエリ、複合インデックス、実行計画を最適化します。"
 
+#: src/options.ts:936
+msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
+msgstr "オプションの集計専用カウンタ — 既定ではオフ、識別子なし、しきい値未満のグループは端末の外に出ません。プレビューが送信されるバイト列と完全に一致します。自分のコレクタに向ければセルフホストできます。"
+
 #: src/features/reading-panel.ts:232
 msgid "Outline"
 msgstr "アウトライン"
@@ -3958,7 +4002,7 @@ msgstr "予算超過"
 msgid "Override and save skill"
 msgstr "強制してスキルを保存"
 
-#: src/options.ts:521
+#: src/options.ts:522
 msgid "Override saved"
 msgstr "オーバーライドを保存しました"
 
@@ -4060,7 +4104,7 @@ msgstr "ペーストを配信できませんでした — 元から再コピー�
 msgid "Paste inline"
 msgstr "インラインで貼り付け"
 
-#: src/options.ts:105
+#: src/options.ts:106
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "ペーストの取り込み"
@@ -4093,7 +4137,7 @@ msgstr "パッチ失敗: {relPath}"
 #~ msgid "Patch failed: {targetPath}"
 #~ msgstr ""
 
-#: src/options.ts:89
+#: src/options.ts:90
 msgid "Patch feed URL"
 msgstr "ッチフィードのURL"
 
@@ -4133,7 +4177,7 @@ msgstr "パスをコピーしました"
 msgid "Pause"
 msgstr "一時停止"
 
-#: src/options.ts:94
+#: src/options.ts:95
 msgid "Pause between blocks (ms)"
 msgstr "ブロック間の一時停止 (ms)"
 
@@ -4196,7 +4240,7 @@ msgstr "フォルダを選択"
 msgid "Pin"
 msgstr "ピン留め"
 
-#: src/options.ts:1049
+#: src/options.ts:1064
 msgid "Pin override"
 msgstr "オーバーライドを固定"
 
@@ -4209,7 +4253,7 @@ msgstr "ピン留め"
 msgid "Pinned"
 msgstr "ピン留め"
 
-#: src/options.ts:319
+#: src/options.ts:320
 msgid "Pinned by policy"
 msgstr "ポリシーにより固定"
 
@@ -4269,11 +4313,11 @@ msgstr "前置きプレビュー"
 msgid "Preamble tokens:"
 msgstr "前置きトークン数:"
 
-#: src/options.ts:97
+#: src/options.ts:98
 msgid "Preferred voice"
 msgstr "優先する音声"
 
-#: src/options.ts:191
+#: src/options.ts:192
 msgid "Press keys…"
 msgstr "キーを押してください…"
 
@@ -4293,7 +4337,7 @@ msgstr "選択したファイルをプレビュー"
 msgid "Previous block"
 msgstr "前のブロック"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Previous code block"
 msgstr "前のコードブロック"
 
@@ -4301,32 +4345,32 @@ msgstr "前のコードブロック"
 msgid "Previous error"
 msgstr "前のエラー"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Previous prompt"
 msgstr "前のプロンプト"
 
-#: src/options.ts:53
+#: src/options.ts:54
 msgid "Privacy"
 msgstr "プライバシー"
 
-#: src/options.ts:1048
+#: src/options.ts:1063
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "プロファイル"
 
-#: src/options.ts:483
+#: src/options.ts:484
 msgid "Profile applied"
 msgstr "プロファイルを適用しました"
 
-#: src/options.ts:541
+#: src/options.ts:542
 msgid "Profile created from current settings"
 msgstr "現在の設定からプロファイルを作成しました"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Profile deleted"
 msgstr "プロファイルを削除しました"
 
-#: src/options.ts:1023
+#: src/options.ts:1038
 msgid "Profiles & per-site settings"
 msgstr "プロファイルとサイト別設定"
 
@@ -4460,12 +4504,12 @@ msgstr "読む"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:52
-#: src/options.ts:99
+#: src/options.ts:53
+#: src/options.ts:100
 msgid "Read aloud"
 msgstr "読み上げ"
 
-#: src/options.ts:98
+#: src/options.ts:99
 msgid "Read aloud card"
 msgstr "読み上げカード"
 
@@ -4545,7 +4589,7 @@ msgstr "{engineLabel} で再結合・検証済み（{durationMs} ms）"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "分割ブロックから再結合済み（ネイティブ構文チェック不可）"
 
-#: src/options.ts:112
+#: src/options.ts:113
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "最近のファイルのキャッシュ"
@@ -4652,7 +4696,7 @@ msgstr "ページのショートカットはオプションページで変更し
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:436
+#: src/options.ts:437
 msgid "Remove"
 msgstr "削除"
 
@@ -4696,7 +4740,7 @@ msgid "Remove selected"
 msgstr "選択を削除"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:437
+#: src/options.ts:438
 msgid "Remove the override for {0}"
 msgstr "{0} のオーバーライドを削除"
 
@@ -4720,11 +4764,11 @@ msgstr "名前を変更"
 msgid "Rendered skill inserted into the composer — nothing was sent."
 msgstr "レンダリング済みスキルをコンポーザーに挿入しました — 送信はされていません。"
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Repair"
 msgstr "修復"
 
-#: src/options.ts:82
+#: src/options.ts:83
 msgid "Repair scan interval (ms)"
 msgstr "修復スキャン間隔（ミリ秒）"
 
@@ -4777,16 +4821,16 @@ msgstr "Reproバンドルを作成しました — プレビューを確認し�
 msgid "Requesting microphone…"
 msgstr "マイクを要求中…"
 
-#: src/options.ts:327
+#: src/options.ts:328
 msgid "Reset"
 msgstr "リセット"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:328
+#: src/options.ts:329
 msgid "Reset {0} to its default"
 msgstr "{0} を既定値にリセット"
 
-#: src/options.ts:798
+#: src/options.ts:799
 msgid "Reset all"
 msgstr "すべてリセット"
 
@@ -4802,7 +4846,7 @@ msgstr "設定をリセット"
 msgid "Reset session"
 msgstr "セッションをリセット"
 
-#: src/options.ts:150
+#: src/options.ts:151
 msgid "Reset undone"
 msgstr "リセットを元に戻しました"
 
@@ -4810,7 +4854,7 @@ msgstr "リセットを元に戻しました"
 msgid "Reset view"
 msgstr "表示をリセット"
 
-#: src/options.ts:76
+#: src/options.ts:77
 msgid "Respect ignore rules"
 msgstr "無視ルールを尊重"
 
@@ -4819,7 +4863,7 @@ msgstr "無視ルールを尊重"
 msgid "Restore"
 msgstr "復元"
 
-#: src/options.ts:140
+#: src/options.ts:141
 msgid "Restore the settings from before the reset"
 msgstr "リセット前の設定を復元"
 
@@ -5012,7 +5056,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "セルを実行"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "Run checks"
 msgstr "チェックを実行"
 
@@ -5024,7 +5068,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "パイプラインを実行"
 
-#: src/options.ts:861
+#: src/options.ts:862
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "接続とストレージのチェックを実行 — 見つかった問題にはすべて修正手段が付きます。"
 
@@ -5091,7 +5135,7 @@ msgstr "強制保存（上書き）"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge 経由でコードブロックをローカルに保存"
 
-#: src/options.ts:108
+#: src/options.ts:109
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "コードをファイルに保存"
@@ -5119,7 +5163,7 @@ msgstr "スキルを保存"
 msgid "Save snippet"
 msgstr "スニペットを保存"
 
-#: src/options.ts:1028
+#: src/options.ts:1043
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "現在の設定に名前を付けて保存し、プロファイルを切り替え、サイトに固定できます。"
 
@@ -5132,7 +5176,7 @@ msgstr "このスレッドのコードブロックを保存"
 msgid "Save to file"
 msgstr "ファイルに保存"
 
-#: src/options.ts:288
+#: src/options.ts:289
 msgid "Saved"
 msgstr "保存しました"
 
@@ -5194,7 +5238,7 @@ msgstr "この端末ではスクリーンショットの切り抜きに失敗し
 msgid "Screenshot text recognition"
 msgstr "スクリーンショットのテキスト認識"
 
-#: src/options.ts:69
+#: src/options.ts:70
 msgid "Scroll to last prompt"
 msgstr "最後のプロンプトへスクロール"
 
@@ -5226,7 +5270,7 @@ msgstr "プロンプトを検索"
 msgid "Search prompts…"
 msgstr "プロンプトを検索…"
 
-#: src/options.ts:791
+#: src/options.ts:792
 msgid "Search settings"
 msgstr "設定を検索"
 
@@ -5332,8 +5376,8 @@ msgstr "メモを選択"
 msgid "selected"
 msgstr "選択中"
 
-#: src/options.ts:57
-#: src/options.ts:916
+#: src/options.ts:58
+#: src/options.ts:917
 msgid "Selector hot-patches"
 msgstr "レクターのホットパッチ"
 
@@ -5351,6 +5395,10 @@ msgstr "それでも送信"
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "送信をブロック — 機密情報の可能性: {0}"
+
+#: src/features/metrics-transparency.ts:139
+msgid "Send now"
+msgstr "今すぐ送信"
 
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
@@ -5377,6 +5425,10 @@ msgstr "セッションモード: なし"
 msgid "Session reset."
 msgstr "セッションをリセットしました。"
 
+#: src/features/metrics-transparency.ts:127
+msgid "Set an https collection endpoint to preview the payload."
+msgstr "ペイロードをプレビューするには https の収集エンドポイントを設定してください。"
+
 #: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "スレッドをアーキテクトモードにします — コードの前にシステムとトレードオフを検討します。"
@@ -5389,15 +5441,15 @@ msgstr "スレッドをデバッガーモードにします — 証拠に基づ�
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "スレッドをレビュアーモードにします — 厳密で構造化されたコードレビューです。"
 
-#: src/options.ts:650
+#: src/options.ts:651
 msgid "Settings exported"
 msgstr "設定をエクスポートしました"
 
-#: src/options.ts:637
+#: src/options.ts:638
 msgid "Settings imported"
 msgstr "設定をインポートしました"
 
-#: src/options.ts:814
+#: src/options.ts:815
 msgid "Settings reset — defaults restored"
 msgstr "設定をリセットしました — 既定値に戻りました"
 
@@ -5410,11 +5462,11 @@ msgstr "共有リンクをコピーしました — 受け手はインストー�
 msgid "Share link refused: {0}"
 msgstr "共有リンクが拒否されました: {0}"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Shortcut cheat sheet"
 msgstr "ショートカット一覧"
 
-#: src/options.ts:47
+#: src/options.ts:48
 msgid "Shortcuts"
 msgstr "ショートカット"
 
@@ -5464,11 +5516,11 @@ msgstr "まず Vexel キーチェーンで {0} にサインインしてくださ
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "先に Vexel キーチェーンで GitHub にサインインしてください。"
 
-#: src/options.ts:88
+#: src/options.ts:89
 msgid "Signed selector hot-patches"
 msgstr "名済みセレクターホットパッチ"
 
-#: src/options.ts:921
+#: src/options.ts:922
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "イトのドリフトに対する署名済み・データのみのセレクター更新 — 既定ではオフ、固定キーで検証され、バンドルされたセレクターは常に機能します。"
 
@@ -5476,15 +5528,15 @@ msgstr "イトのドリフトに対する署名済み・データのみのセレ
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "振る舞いを変えずに複雑な関数をクリーンでテストしやすいモジュールへリファクタリングします。"
 
-#: src/options.ts:1045
+#: src/options.ts:1060
 msgid "Site (host or *.suffix)"
 msgstr "サイト（ホストまたは *.サフィックス）"
 
-#: src/options.ts:933
+#: src/options.ts:948
 msgid "Site access"
 msgstr "サイトへのアクセス"
 
-#: src/options.ts:1004
+#: src/options.ts:1019
 msgid "Site capability matrix"
 msgstr "サイト別機能マトリクス"
 
@@ -5600,7 +5652,7 @@ msgstr "安全でないパス {0} 件をスキップ: {1}"
 msgid "Smart paste attachment"
 msgstr "スマート貼り付けの添付"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Smart paste confidence (%)"
 msgstr "スマート貼り付けの信頼度 (%)"
 
@@ -5684,7 +5736,7 @@ msgid "Sources copied as Markdown."
 msgstr "ソースを Markdown としてコピーしました。"
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:93
+#: src/options.ts:94
 msgid "Speech rate"
 msgstr "読み上げ速度"
 
@@ -5771,7 +5823,7 @@ msgstr "停止"
 msgid "Storage quota tight"
 msgstr "ストレージの空きが少なくなっています"
 
-#: src/options.ts:677
+#: src/options.ts:678
 msgid "Storage unavailable — nothing was cleared"
 msgstr "ストレージを利用できません — 何も消去されていません"
 
@@ -5958,7 +6010,7 @@ msgstr "ブランチツリーにはスレッド ライブラリが必要です �
 msgid "The browser refused the request — nothing was changed."
 msgstr "ブラウザーがリクエストを拒否しました — 何も変更されていません。"
 
-#: src/options.ts:873
+#: src/options.ts:874
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "ブラウザの組み込みモデルとバンドルされたローカルエンジン — すべてこのデバイス上で実行されます。"
 
@@ -5998,7 +6050,7 @@ msgstr "コンパニオンは取り消しを拒否しました — M74 の polic
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "コンパニオンは検証を拒否しました — M75 の audit は実行されていますか？"
 
-#: src/options.ts:964
+#: src/options.ts:979
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "コンパニオンは明示的な許可なしに書き込み、フォーマッタの実行、スキルのインストールを拒否します — 決定はスコープ別に記憶され（1 回、セッション、常に）、取り消しは直ちに有効になります。"
 
@@ -6034,6 +6086,10 @@ msgstr "エラーログが読み取りを拒否しました — 拡張機能の�
 msgid "The log is empty."
 msgstr "ログは空です。"
 
+#: src/features/metrics-transparency.ts:108
+msgid "The metrics channel status is unavailable in this context."
+msgstr "このコンテキストではメトリクスチャネルの状態を利用できません。"
+
 #: src/features/session-modes-bar.ts:334
 msgid "The mode text applies to the first message of this thread."
 msgstr "モードテキストはこのスレッドの最初のメッセージに適用されます。"
@@ -6053,6 +6109,10 @@ msgstr "Reproバンドルが大きすぎてエクスポートできません。"
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "ールバックに失敗しました — 適用済みのパッチは記録に残ります。"
+
+#: src/features/metrics-transparency.ts:144
+msgid "The send was refused."
+msgstr "送信は拒否されました。"
 
 #: src/features/skill-suggest.ts:368
 msgid "The skill content could not be loaded."
@@ -6078,7 +6138,7 @@ msgstr "ツールがエラーを報告しました"
 msgid "The workspace could not be read."
 msgstr "ワークスペースを読み取れませんでした。"
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Theme"
 msgstr "テーマ"
 
@@ -6128,7 +6188,7 @@ msgstr "このページは健康・医療ポータルのようです。"
 msgid "This page looks like an email inbox."
 msgstr "このページはメール受信トレイのようです。"
 
-#: src/options.ts:841
+#: src/options.ts:842
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "この操作により、この端末上のすべての Vexel ストレージエントリ、暗号化された回答キャッシュとその鍵、接続フォルダの資格情報、キャッシュされたファイル、ブリッジのペアリング鍵が完全に削除されます。設定は既定値に戻ります。この操作は元に戻せません。"
 
@@ -6148,7 +6208,7 @@ msgstr "このツールは引数を取りません"
 msgid "Thread captured"
 msgstr "スレッドをキャプチャしました"
 
-#: src/options.ts:109
+#: src/options.ts:110
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "スレッド書き出しと目次"
@@ -6234,7 +6294,7 @@ msgstr "このスレッドの指示を切り替える"
 msgid "Toggle multi-select on the selected rows"
 msgstr "選択行の複数選択を切り替え"
 
-#: src/options.ts:79
+#: src/options.ts:80
 msgid "Token calibration (%)"
 msgstr "トークン較正（%）"
 
@@ -6271,11 +6331,11 @@ msgstr "書き起こしを挿入しました"
 msgid "Tree truncated to fit the render budget"
 msgstr "描画バジェットに合わせてツリーを切り詰めました"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Trigger characters"
 msgstr "トリガー文字"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Trigger mode"
 msgstr "トリガーモード"
 
@@ -6325,7 +6385,7 @@ msgstr "ターン {0}: ≈ {1} トークン"
 msgid "Turns"
 msgstr "ターン"
 
-#: src/options.ts:101
+#: src/options.ts:102
 msgid "Turns to keep rendered"
 msgstr "描画を維持するターン数"
 
@@ -6397,7 +6457,7 @@ msgstr "一部のファイルを元に戻せませんでした"
 msgid "Undo fix"
 msgstr "修正を元に戻す"
 
-#: src/options.ts:139
+#: src/options.ts:140
 msgid "Undo reset"
 msgstr "リセットを元に戻す"
 
@@ -6600,11 +6660,11 @@ msgstr "Vexel セッションモード"
 msgid "Vexel session modes"
 msgstr "Vexel セッションモード"
 
-#: src/options.ts:781
+#: src/options.ts:782
 msgid "Vexel settings"
 msgstr "Vexel 設定"
 
-#: src/options.ts:938
+#: src/options.ts:953
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "許可していないオリジンでは Vexel は起動しません — サイトの有効化にはオリジンごとの明示的な権限リクエストが表示され、いつでも取り消せます。"
 
@@ -6620,11 +6680,11 @@ msgstr "Vexel が更新されました。再度有効にするにはページを
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel: {message}"
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Virtualization"
 msgstr "仮想化"
 
-#: src/options.ts:100
+#: src/options.ts:101
 msgid "Virtualize long threads"
 msgstr "長いスレッドを仮想化"
 
@@ -6634,9 +6694,9 @@ msgstr "音声"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:51
-#: src/options.ts:84
-#: src/options.ts:91
+#: src/options.ts:52
+#: src/options.ts:85
+#: src/options.ts:92
 msgid "Voice dictation"
 msgstr "音声入力"
 
@@ -6664,7 +6724,7 @@ msgstr "Web クリッパー"
 msgid "Welcome to Vexel"
 msgstr "Vexel へようこそ"
 
-#: src/options.ts:1009
+#: src/options.ts:1024
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "対応している各サイトで有効になる機能 — 登録済みアダプターから生成されます。"
 
