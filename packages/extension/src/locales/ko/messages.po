@@ -157,6 +157,11 @@ msgstr "{1}개 턴 중 {0}개 선택됨"
 msgid "{0} possible secrets"
 msgstr "가능한 비밀 {0}건"
 
+#. placeholder {0}: String(preview.suppressed)
+#: src/features/metrics-transparency.ts:66
+msgid "{0} small buckets stay local (below the threshold)"
+msgstr "임계값 미만의 작은 버킷 {0}개는 기기에 머무릅니다"
+
 #. placeholder {0}: String(status.entries)
 #. placeholder {1}: status.model
 #: src/features/embeddings-manager-panel.ts:257
@@ -365,11 +370,11 @@ msgstr "수락됨"
 msgid "active patch revision {0}"
 msgstr "성 패치 리비전 {0}"
 
-#: src/options.ts:1033
+#: src/options.ts:1048
 msgid "Active profile"
 msgstr "활성 프로필"
 
-#: src/options.ts:981
+#: src/options.ts:996
 msgid "Activity log"
 msgstr "활동 로그"
 
@@ -401,9 +406,13 @@ msgstr "채택"
 msgid "Adopt preference"
 msgstr "선호 채택"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Advanced"
 msgstr "고급"
+
+#: src/options.ts:931
+msgid "Aggregate metrics"
+msgstr "집계 메트릭"
 
 #: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
@@ -455,7 +464,7 @@ msgstr "모든 사이트"
 msgid "All systems normal"
 msgstr "모두 정상"
 
-#: src/options.ts:90
+#: src/options.ts:91
 msgid "Allow cloud speech engines"
 msgstr "클라우드 음성 엔진 허용"
 
@@ -552,7 +561,7 @@ msgstr "모두 적용이 정책에 의해 차단되었습니다: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "이 답변의 모든 파일을 하나의 원자적 배치로 적용"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Apply import"
 msgstr "가져오기 적용"
 
@@ -757,7 +766,7 @@ msgstr "파일 첨부됨: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "첨부를 제거할 수 없습니다"
 
-#: src/options.ts:106
+#: src/options.ts:107
 msgid "Attachment manager panel"
 msgstr "첨부 파일 관리 패널"
 
@@ -807,7 +816,7 @@ msgid "auto"
 msgstr "자동"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:252
+#: src/options.ts:253
 msgid "Auto"
 msgstr "자동"
 
@@ -824,7 +833,7 @@ msgstr "자동 규칙"
 msgid "Auto rule attached {0}."
 msgstr "자동 규칙이 {0}을(를) 적용했습니다."
 
-#: src/options.ts:81
+#: src/options.ts:82
 msgid "Auto-format repaired code"
 msgstr "복구된 코드 자동 포맷"
 
@@ -890,11 +899,11 @@ msgstr "분기 지점"
 msgid "Branches"
 msgstr "분기"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Bridge"
 msgstr "브리지"
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Bridge journal purged"
 msgstr "브리지 저널을 비웠습니다"
 
@@ -924,7 +933,7 @@ msgstr "브리지 페어링됨"
 msgid "Bridge paired — signed requests enabled"
 msgstr "브리지 페어링됨 — 서명된 요청 활성화됨"
 
-#: src/options.ts:114
+#: src/options.ts:115
 msgid "Bridge pairing"
 msgstr "브리지 페어링"
 
@@ -936,7 +945,7 @@ msgstr "브리지 페어링이 만료되었습니다 — 다시 페어링하세�
 msgid "Bridge running"
 msgstr "브리지 실행 중"
 
-#: src/options.ts:758
+#: src/options.ts:759
 msgid "Bridge unreachable — journal kept"
 msgstr "브리지에 연결할 수 없음 — 저널이 유지되었습니다"
 
@@ -964,7 +973,7 @@ msgstr "브라우저 미지원"
 msgid "Budget"
 msgstr "예산"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Budget warn threshold (%)"
 msgstr "예산 경고 임계값(%)"
 
@@ -1004,7 +1013,7 @@ msgstr "번들 로컬 엔진"
 msgid "bundled selectors (no patch applied)"
 msgstr "들 셀렉터 (적용된 패치 없음)"
 
-#: src/options.ts:102
+#: src/options.ts:103
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "이 기기에 답변 캐시"
@@ -1014,7 +1023,7 @@ msgstr "이 기기에 답변 캐시"
 msgid "cached"
 msgstr "캐시됨"
 
-#: src/options.ts:103
+#: src/options.ts:104
 msgid "Cached answers expire after (days)"
 msgstr "캐시된 답변 만료 (일)"
 
@@ -1037,8 +1046,8 @@ msgstr "캐시된 마지막 대화 ({0}턴) • 읽는 중"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:802
-#: src/options.ts:833
+#: src/options.ts:803
+#: src/options.ts:834
 msgid "Cancel"
 msgstr "취소"
 
@@ -1050,7 +1059,7 @@ msgstr "취소됨"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "기능 권한 결정은 조직의 정책이 관리합니다 — 프롬프트와 저장된 권한은 비활성화됩니다."
 
-#: src/options.ts:959
+#: src/options.ts:974
 msgid "Capability grants"
 msgstr "기능 권한"
 
@@ -1112,8 +1121,8 @@ msgstr "{0} 위치에서 체인 손상: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "체인 검증 완료 — 기록된 항목이 모두 온전합니다."
 
-#: src/options.ts:183
-#: src/options.ts:214
+#: src/options.ts:184
+#: src/options.ts:215
 msgid "Change"
 msgstr "변경"
 
@@ -1126,6 +1135,15 @@ msgstr "변경"
 #: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "널 {state} (옵트인)"
+
+#: src/features/metrics-transparency.ts:63
+msgid "Channel off — nothing is collected or sent"
+msgstr "채널 꺼짐 — 아무것도 수집하거나 보내지 않습니다"
+
+#. placeholder {0}: String(status.dayCount)
+#: src/features/metrics-transparency.ts:62
+msgid "Channel on — {0} buckets above the anonymity threshold"
+msgstr "채널 켜짐 — 익명 임계값을 넘는 버킷 {0}개"
 
 #: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
@@ -1203,11 +1221,11 @@ msgstr "지우기"
 msgid "Clear all"
 msgstr "모두 지우기"
 
-#: src/options.ts:829
+#: src/options.ts:830
 msgid "Clear all Vexel data"
 msgstr "Vexel 데이터 모두 지우기"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear all Vexel data?"
 msgstr "Vexel 데이터를 모두 지울까요?"
 
@@ -1216,7 +1234,7 @@ msgstr "Vexel 데이터를 모두 지울까요?"
 msgid "Clear cached threads"
 msgstr "캐시된 스레드 지우기"
 
-#: src/options.ts:836
+#: src/options.ts:837
 msgid "Clear everything"
 msgstr "모두 지우기"
 
@@ -1234,7 +1252,7 @@ msgid "Clear vectors"
 msgstr "벡터 지우기"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:759
+#: src/options.ts:760
 msgid "Cleared {0} storage entries"
 msgstr "저장소 항목 {0}개를 지웠습니다"
 
@@ -1454,11 +1472,11 @@ msgid "Code only"
 msgstr "코드만"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:95
+#: src/options.ts:96
 msgid "Code reading"
 msgstr "코드 읽기"
 
-#: src/options.ts:80
+#: src/options.ts:81
 msgid "Code repair"
 msgstr "코드 복구"
 
@@ -1497,7 +1515,7 @@ msgstr "수집 실패 — 검사 중인 페이지가 수집기를 거부했습�
 msgid "Command"
 msgstr "명령"
 
-#: src/options.ts:107
+#: src/options.ts:108
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "명령 팔레트"
@@ -1617,7 +1635,7 @@ msgstr "연결됨: {name} (클릭하여 변경)"
 msgid "Console"
 msgstr "콘솔"
 
-#: src/options.ts:48
+#: src/options.ts:49
 msgid "Context"
 msgstr "컨텍스트"
 
@@ -1630,7 +1648,7 @@ msgstr "컨텍스트 예산"
 msgid "Context budget opened"
 msgstr "컨텍스트 예산 패널이 열렸습니다"
 
-#: src/options.ts:77
+#: src/options.ts:78
 msgid "Context token budget"
 msgstr "컨텍스트 토큰 예산"
 
@@ -1866,7 +1884,7 @@ msgstr "카운터를 지울 수 없습니다."
 msgid "Counters wiped."
 msgstr "카운터를 지웠습니다."
 
-#: src/options.ts:1039
+#: src/options.ts:1054
 msgid "Create from current settings"
 msgstr "현재 설정으로 만들기"
 
@@ -1893,7 +1911,7 @@ msgstr "데이터 요약됨: {0}행, {2} 대신 {1} 토큰"
 #~ msgid "Debug and test, end to end"
 #~ msgstr "디버그와 테스트, 처음부터 끝까지"
 
-#: src/options.ts:115
+#: src/options.ts:116
 msgid "Debug logging"
 msgstr "디버그 로깅"
 
@@ -1912,7 +1930,7 @@ msgstr "기본 음성"
 msgid "Delete"
 msgstr "삭제"
 
-#: src/options.ts:1042
+#: src/options.ts:1057
 msgid "Delete active profile"
 msgstr "활성 프로필 삭제"
 
@@ -1958,7 +1976,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools 보고서를 복사했습니다 — 이 탭에서 컴포저를 찾지 못했습니다."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:896
+#: src/options.ts:897
 msgid "Diagnostics"
 msgstr "진단"
 
@@ -1984,11 +2002,11 @@ msgstr "받아쓰기 대기 중"
 msgid "Dictation is off — enable it in settings first."
 msgstr "받아쓰기가 꺼져 있습니다 — 먼저 설정에서 켜세요."
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Dictation language"
 msgstr "받아쓰기 언어"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Dictation mode"
 msgstr "받아쓰기 모드"
 
@@ -2052,7 +2070,7 @@ msgid "Dismiss the suggestion"
 msgstr "제안 닫기"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:856
+#: src/options.ts:857
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2183,6 +2201,10 @@ msgstr "워크플로 종료"
 msgid "Engine"
 msgstr "엔진"
 
+#: src/features/metrics-transparency.ts:148
+msgid "Erase everything"
+msgstr "모두 지우기"
+
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "오류"
@@ -2208,7 +2230,7 @@ msgstr "오류 및 경고"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "이 기기에서 캡처한 오류 — 삭제 처리(경로 제거, 내용 필드 제외), 시그니처별 그룹화. 직접 보고서를 내보내 제출하지 않는 한 아무 것도 이 기기를 떠나지 않습니다."
 
-#: src/options.ts:901
+#: src/options.ts:902
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "이 기기에서 캡처되어 그룹화·삭제 처리된 오류입니다. 보고서는 로컬에서 작성되며 직접 제출합니다 — 자동 전송은 없습니다."
 
@@ -2246,11 +2268,11 @@ msgstr "추정치는 온디바이스 M42 토큰 카운터를 사용합니다(p95
 msgid "Every message"
 msgstr "모든 메시지"
 
-#: src/options.ts:986
+#: src/options.ts:1001
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "컴패니언의 민감한 모든 작업(읽기, 쓰기, 명령, 설치, 권한 결정)은 필터링·내보내기·검증할 수 있는 로컬 해시 체인 로그에 기록됩니다."
 
-#: src/options.ts:786
+#: src/options.ts:787
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "조정 가능한 모든 Vexel 동작과 클릭 한 번으로 복원되는 기본값."
 
@@ -2326,7 +2348,7 @@ msgstr "PNG 내보내기"
 msgid "Export redacted: {0}"
 msgstr "가려서 내보냄: {0}"
 
-#: src/options.ts:797
+#: src/options.ts:798
 msgid "Export settings"
 msgstr "설정 내보내기"
 
@@ -2425,7 +2447,7 @@ msgstr "즐겨찾기"
 msgid "Favorites apply to a branch leaf."
 msgstr "즐겨찾기는 리프 분기에만 적용됩니다."
 
-#: src/options.ts:54
+#: src/options.ts:55
 #: src/popup.ts:346
 msgid "Features"
 msgstr "기능"
@@ -2534,7 +2556,7 @@ msgstr "읽기 완료"
 msgid "First message"
 msgstr "첫 메시지"
 
-#: src/options.ts:111
+#: src/options.ts:112
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "첫 실행 안내"
@@ -2644,7 +2666,7 @@ msgstr "자주 사용:"
 msgid "From: {title}"
 msgstr "원본: {title}"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "General"
 msgstr "일반"
 
@@ -2813,8 +2835,8 @@ msgstr "가져오기 거부됨 — 알 수 없거나 손상된 번들입니다."
 msgid "Import review opened"
 msgstr "가져오기 검토가 열렸습니다"
 
-#: src/options.ts:794
-#: src/options.ts:801
+#: src/options.ts:795
+#: src/options.ts:802
 msgid "Import settings"
 msgstr "설정 가져오기"
 
@@ -2873,7 +2895,7 @@ msgstr "스테이징된 변경사항 및 미스테이징 변경사항 삽입"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "시니어 코드 리뷰 체크리스트(엣지 케이스, 비동기 경쟁 상태, 보안 및 최소 패치)를 삽입합니다."
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Input"
 msgstr "입력"
 
@@ -2926,7 +2948,7 @@ msgstr "설치 실패: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "npx로 {instName} 설치 중..."
 
-#: src/options.ts:110
+#: src/options.ts:111
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "인스턴트 미리보기 캐시"
@@ -2939,7 +2961,7 @@ msgstr "지침을 컴포저에 첨부했습니다 — 아무것도 전송하지 
 msgid "Instructions document"
 msgstr "지침 문서"
 
-#: src/options.ts:113
+#: src/options.ts:114
 msgid "Interactive tutorials"
 msgstr "인터랙티브 튜토리얼"
 
@@ -2947,7 +2969,7 @@ msgstr "인터랙티브 튜토리얼"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "대화형 시작 가이드 및 로컬 폴더 설정"
 
-#: src/options.ts:586
+#: src/options.ts:587
 msgid "Invalid JSON — nothing applied"
 msgstr "잘못된 JSON — 적용된 내용 없음"
 
@@ -3042,7 +3064,7 @@ msgstr "\"{0}\"에서 지식을 첨부했습니다"
 msgid "language"
 msgstr "언어"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Language"
 msgstr "언어"
 
@@ -3058,9 +3080,14 @@ msgstr "큰 붙여넣기가 컴포저에 텍스트로 유지되었습니다"
 msgid "Large paste restored partially as text"
 msgstr "큰 붙여넣기가 부분적으로 텍스트로 복원되었습니다"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Large paste threshold"
 msgstr "큰 붙여넣기 임계값"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:73
+msgid "Last attempt {at}: {0}"
+msgstr "마지막 시도 {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3070,6 +3097,11 @@ msgstr "지막 확인: {0}"
 #: src/popup.ts:260
 msgid "Last prompt"
 msgstr "마지막 프롬프트"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:72
+msgid "Last send {at}: {0}"
+msgstr "마지막 전송 {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3184,7 +3216,7 @@ msgstr "로컬 브리지 연결됨"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr "로컬 임베딩은 옵트인입니다 — 아래 설정에서 사용하세요."
 
-#: src/options.ts:87
+#: src/options.ts:88
 msgid "Local engines only"
 msgstr "로컬 엔진만"
 
@@ -3216,11 +3248,11 @@ msgstr "긴 대화 — 모델이 이전 세부 정보를 놓칠 수 있습니다
 msgid "Low usage"
 msgstr "사용량 낮음"
 
-#: src/options.ts:878
+#: src/options.ts:879
 msgid "Manage AI models"
 msgstr "AI 모델 관리"
 
-#: src/options.ts:886
+#: src/options.ts:887
 msgid "Manage embeddings"
 msgstr "임베딩 관리"
 
@@ -3361,7 +3393,7 @@ msgstr "뮤트했습니다 — 이 제안은 다시 나타나지 않습니다."
 msgid "Name"
 msgstr "이름"
 
-#: src/options.ts:532
+#: src/options.ts:533
 msgid "Name the profile first"
 msgstr "먼저 프로필 이름을 입력하세요"
 
@@ -3397,7 +3429,7 @@ msgstr "새 폴더"
 msgid "New folder on save"
 msgstr "저장 시 새 폴더 생성"
 
-#: src/options.ts:1036
+#: src/options.ts:1051
 msgid "New profile name"
 msgstr "새 프로필 이름"
 
@@ -3423,7 +3455,7 @@ msgstr "다음 블록"
 msgid "next check: {0}"
 msgstr "음 확인: {0}"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Next code block"
 msgstr "다음 코드 블록"
 
@@ -3431,7 +3463,7 @@ msgstr "다음 코드 블록"
 msgid "Next error"
 msgstr "다음 오류"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Next prompt"
 msgstr "다음 프롬프트"
 
@@ -3448,7 +3480,7 @@ msgstr "어시스턴트 탭을 찾을 수 없음 — 어시스턴트를 열고 �
 msgid "No audit entries match the current filters."
 msgstr "현재 필터와 일치하는 로그 항목이 없습니다."
 
-#: src/options.ts:604
+#: src/options.ts:605
 msgid "No changes"
 msgstr "변경 없음"
 
@@ -3590,11 +3622,11 @@ msgstr "아직 알림이 없습니다"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "개요 없음 — 이 답변에는 제목, 목록, 코드가 없습니다."
 
-#: src/options.ts:447
+#: src/options.ts:448
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "아직 사이트별 재정의가 없습니다 — 아래에서 사이트에 프로필을 고정하세요."
 
-#: src/options.ts:401
+#: src/options.ts:402
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "프로필 없음"
@@ -3764,6 +3796,14 @@ msgstr "아직 비교할 것이 없습니다 — 두 개의 답변이나 대화�
 msgid "Nothing to compare yet."
 msgstr "아직 비교할 것이 없습니다."
 
+#: src/features/metrics-transparency.ts:125
+msgid "Nothing to preview — the channel is off or every bucket is below the anonymity threshold."
+msgstr "미리볼 내용이 없습니다 — 채널이 꺼져 있거나 모든 버킷이 익명 임계값 미만입니다."
+
+#: src/features/metrics-transparency.ts:128
+msgid "Nothing to preview yet — use a feature first."
+msgstr "아직 미리볼 내용이 없습니다 — 먼저 기능을 사용해 보세요."
+
 #: src/features/read-aloud-panel.ts:580
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "아직 읽을 것이 없습니다 — 답변이 있는 스레드를 여세요."
@@ -3777,7 +3817,7 @@ msgstr "요약할 내용이 없습니다 — 이 답변에는 본문이 없습�
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "아직 요약할 것이 없습니다 — 대화가 비어 있습니다."
 
-#: src/options.ts:74
+#: src/options.ts:75
 msgid "Notification history"
 msgstr "알림 기록"
 
@@ -3826,7 +3866,7 @@ msgstr "실패 시"
 msgid "On the page (never while typing)"
 msgstr "페이지에서(입력 중에는 없음)"
 
-#: src/options.ts:868
+#: src/options.ts:869
 msgid "On-device AI"
 msgstr "온디바이스 AI"
 
@@ -3834,7 +3874,7 @@ msgstr "온디바이스 AI"
 msgid "on-device model"
 msgstr "온디바이스 모델"
 
-#: src/options.ts:96
+#: src/options.ts:97
 msgid "On-device voices only"
 msgstr "기기 내 음성만"
 
@@ -3902,7 +3942,7 @@ msgstr "치트 시트를 한 번 열면 단계가 완료됩니다 — 모든 기
 msgid "Open the Doctor page"
 msgstr "Doctor 페이지 열기"
 
-#: src/options.ts:906
+#: src/options.ts:907
 msgid "Open the error log"
 msgstr "오류 로그 열기"
 
@@ -3931,6 +3971,10 @@ msgstr "브리지를 페어링하려면 Vexel 팝업을 여세요"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "느린 SQL 쿼리, 복합 인덱스 및 실행 계획을 최적화합니다."
 
+#: src/options.ts:936
+msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
+msgstr "선택적 집계 전용 카운터 — 기본값은 꺼짐, 식별자 없음, 임계값 미만 버킷은 기기를 떠나지 않으며, 페이로드 미리보기가 전송되는 내용과 정확히 일치합니다. 자체 수집기를 가리켜 직접 호스팅하세요."
+
 #: src/features/reading-panel.ts:232
 msgid "Outline"
 msgstr "개요"
@@ -3958,7 +4002,7 @@ msgstr "예산 초과"
 msgid "Override and save skill"
 msgstr "무시하고 스킬 저장"
 
-#: src/options.ts:521
+#: src/options.ts:522
 msgid "Override saved"
 msgstr "재정의가 저장되었습니다"
 
@@ -4060,7 +4104,7 @@ msgstr "붙여넣기를 전달할 수 없습니다 — 원본에서 다시 복�
 msgid "Paste inline"
 msgstr "인라인으로 붙여넣기"
 
-#: src/options.ts:105
+#: src/options.ts:106
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "붙여넣기 가로채기"
@@ -4093,7 +4137,7 @@ msgstr "패치 실패: {relPath}"
 #~ msgid "Patch failed: {targetPath}"
 #~ msgstr ""
 
-#: src/options.ts:89
+#: src/options.ts:90
 msgid "Patch feed URL"
 msgstr "치 피드 URL"
 
@@ -4133,7 +4177,7 @@ msgstr "경로 복사됨"
 msgid "Pause"
 msgstr "일시정지"
 
-#: src/options.ts:94
+#: src/options.ts:95
 msgid "Pause between blocks (ms)"
 msgstr "블록 사이 대기 (ms)"
 
@@ -4196,7 +4240,7 @@ msgstr "폴더 선택"
 msgid "Pin"
 msgstr "고정"
 
-#: src/options.ts:1049
+#: src/options.ts:1064
 msgid "Pin override"
 msgstr "재정의 고정"
 
@@ -4209,7 +4253,7 @@ msgstr "고정됨"
 msgid "Pinned"
 msgstr "고정됨"
 
-#: src/options.ts:319
+#: src/options.ts:320
 msgid "Pinned by policy"
 msgstr "정책에 의해 고정됨"
 
@@ -4269,11 +4313,11 @@ msgstr "머리말 미리보기"
 msgid "Preamble tokens:"
 msgstr "머리말 토큰:"
 
-#: src/options.ts:97
+#: src/options.ts:98
 msgid "Preferred voice"
 msgstr "선호하는 음성"
 
-#: src/options.ts:191
+#: src/options.ts:192
 msgid "Press keys…"
 msgstr "키를 누르세요…"
 
@@ -4293,7 +4337,7 @@ msgstr "선택한 파일 미리 보기"
 msgid "Previous block"
 msgstr "이전 블록"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Previous code block"
 msgstr "이전 코드 블록"
 
@@ -4301,32 +4345,32 @@ msgstr "이전 코드 블록"
 msgid "Previous error"
 msgstr "이전 오류"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Previous prompt"
 msgstr "이전 프롬프트"
 
-#: src/options.ts:53
+#: src/options.ts:54
 msgid "Privacy"
 msgstr "개인정보"
 
-#: src/options.ts:1048
+#: src/options.ts:1063
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "프로필"
 
-#: src/options.ts:483
+#: src/options.ts:484
 msgid "Profile applied"
 msgstr "프로필이 적용되었습니다"
 
-#: src/options.ts:541
+#: src/options.ts:542
 msgid "Profile created from current settings"
 msgstr "현재 설정으로 프로필을 만들었습니다"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Profile deleted"
 msgstr "프로필이 삭제되었습니다"
 
-#: src/options.ts:1023
+#: src/options.ts:1038
 msgid "Profiles & per-site settings"
 msgstr "프로필 및 사이트별 설정"
 
@@ -4460,12 +4504,12 @@ msgstr "읽기"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:52
-#: src/options.ts:99
+#: src/options.ts:53
+#: src/options.ts:100
 msgid "Read aloud"
 msgstr "소리 내어 읽기"
 
-#: src/options.ts:98
+#: src/options.ts:99
 msgid "Read aloud card"
 msgstr "읽기 카드"
 
@@ -4545,7 +4589,7 @@ msgstr "{engineLabel}로 재조립 및 검증 완료 ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "분할된 블록에서 재조립됨 (네이티브 구문 검사 불가)"
 
-#: src/options.ts:112
+#: src/options.ts:113
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "최근 파일 캐시"
@@ -4652,7 +4696,7 @@ msgstr "페이지 단축키는 옵션 페이지에서 변경하고, 브라우저
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:436
+#: src/options.ts:437
 msgid "Remove"
 msgstr "제거"
 
@@ -4696,7 +4740,7 @@ msgid "Remove selected"
 msgstr "선택 항목 제거"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:437
+#: src/options.ts:438
 msgid "Remove the override for {0}"
 msgstr "{0}에 대한 재정의 제거"
 
@@ -4720,11 +4764,11 @@ msgstr "이름 변경"
 msgid "Rendered skill inserted into the composer — nothing was sent."
 msgstr "렌더링된 스킬이 컴포저에 삽입되었습니다 — 아무것도 전송되지 않았습니다."
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Repair"
 msgstr "복구"
 
-#: src/options.ts:82
+#: src/options.ts:83
 msgid "Repair scan interval (ms)"
 msgstr "복구 검사 간격 (ms)"
 
@@ -4777,16 +4821,16 @@ msgstr "재현 번들이 만들어졌습니다 — 미리보기를 확인한 뒤
 msgid "Requesting microphone…"
 msgstr "마이크 요청 중…"
 
-#: src/options.ts:327
+#: src/options.ts:328
 msgid "Reset"
 msgstr "초기화"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:328
+#: src/options.ts:329
 msgid "Reset {0} to its default"
 msgstr "{0}을(를) 기본값으로 초기화"
 
-#: src/options.ts:798
+#: src/options.ts:799
 msgid "Reset all"
 msgstr "모두 초기화"
 
@@ -4802,7 +4846,7 @@ msgstr "선호 초기화"
 msgid "Reset session"
 msgstr "세션 초기화"
 
-#: src/options.ts:150
+#: src/options.ts:151
 msgid "Reset undone"
 msgstr "초기화가 되돌려졌습니다"
 
@@ -4810,7 +4854,7 @@ msgstr "초기화가 되돌려졌습니다"
 msgid "Reset view"
 msgstr "보기 초기화"
 
-#: src/options.ts:76
+#: src/options.ts:77
 msgid "Respect ignore rules"
 msgstr "무시 규칙 준수"
 
@@ -4819,7 +4863,7 @@ msgstr "무시 규칙 준수"
 msgid "Restore"
 msgstr "복원"
 
-#: src/options.ts:140
+#: src/options.ts:141
 msgid "Restore the settings from before the reset"
 msgstr "초기화 이전 설정 복원"
 
@@ -5012,7 +5056,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "셀 실행"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "Run checks"
 msgstr "검사 실행"
 
@@ -5024,7 +5068,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "파이프라인 실행"
 
-#: src/options.ts:861
+#: src/options.ts:862
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "연결 및 저장소 검사를 실행하세요 — 발견된 모든 문제에 수정 방법이 따라옵니다."
 
@@ -5091,7 +5135,7 @@ msgstr "그래도 저장(무시)"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge를 통해 코드 블록을 로컬 파일로 저장"
 
-#: src/options.ts:108
+#: src/options.ts:109
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "코드를 파일로 저장"
@@ -5119,7 +5163,7 @@ msgstr "스킬 저장"
 msgid "Save snippet"
 msgstr "스니펫 저장"
 
-#: src/options.ts:1028
+#: src/options.ts:1043
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "현재 설정을 이름 있는 프로필로 저장하고, 프로필을 전환하고, 사이트에 고정하세요."
 
@@ -5132,7 +5176,7 @@ msgstr "이 대화의 코드 블록 저장"
 msgid "Save to file"
 msgstr "파일로 저장"
 
-#: src/options.ts:288
+#: src/options.ts:289
 msgid "Saved"
 msgstr "저장됨"
 
@@ -5194,7 +5238,7 @@ msgstr "이 기기에서 스크린샷 크롭에 실패했습니다"
 msgid "Screenshot text recognition"
 msgstr "스크린샷 텍스트 인식"
 
-#: src/options.ts:69
+#: src/options.ts:70
 msgid "Scroll to last prompt"
 msgstr "마지막 프롬프트로 이동"
 
@@ -5226,7 +5270,7 @@ msgstr "프롬프트 검색"
 msgid "Search prompts…"
 msgstr "프롬프트 검색…"
 
-#: src/options.ts:791
+#: src/options.ts:792
 msgid "Search settings"
 msgstr "설정 검색"
 
@@ -5332,8 +5376,8 @@ msgstr "메모 선택"
 msgid "selected"
 msgstr "선택됨"
 
-#: src/options.ts:57
-#: src/options.ts:916
+#: src/options.ts:58
+#: src/options.ts:917
 msgid "Selector hot-patches"
 msgstr "렉터 핫패치"
 
@@ -5351,6 +5395,10 @@ msgstr "그래도 보내기"
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "전송 차단 — 비밀 정보 가능성: {0}"
+
+#: src/features/metrics-transparency.ts:139
+msgid "Send now"
+msgstr "지금 보내기"
 
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
@@ -5377,6 +5425,10 @@ msgstr "세션 모드: 없음"
 msgid "Session reset."
 msgstr "세션이 초기화되었습니다."
 
+#: src/features/metrics-transparency.ts:127
+msgid "Set an https collection endpoint to preview the payload."
+msgstr "페이로드를 미리 보려면 https 수집 엔드포인트를 설정하세요."
+
 #: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "스레드를 아키텍트 모드로 전환합니다 — 코드 전에 시스템과 트레이드오프를 검토합니다."
@@ -5389,15 +5441,15 @@ msgstr "스레드를 디버거 모드로 전환합니다 — 증거 기반의 �
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "스레드를 리뷰어 모드로 전환합니다 — 엄밀하고 구조화된 코드 리뷰입니다."
 
-#: src/options.ts:650
+#: src/options.ts:651
 msgid "Settings exported"
 msgstr "설정을 내보냈습니다"
 
-#: src/options.ts:637
+#: src/options.ts:638
 msgid "Settings imported"
 msgstr "설정을 가져왔습니다"
 
-#: src/options.ts:814
+#: src/options.ts:815
 msgid "Settings reset — defaults restored"
 msgstr "설정이 초기화되었습니다 — 기본값이 복원되었습니다"
 
@@ -5410,11 +5462,11 @@ msgstr "공유 링크가 복사되었습니다 — 받는 사람이 설치 전�
 msgid "Share link refused: {0}"
 msgstr "공유 링크 거부됨: {0}"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Shortcut cheat sheet"
 msgstr "단축키 안내"
 
-#: src/options.ts:47
+#: src/options.ts:48
 msgid "Shortcuts"
 msgstr "단축키"
 
@@ -5464,11 +5516,11 @@ msgstr "먼저 Vexel 키체인에서 {0}에 로그인하세요."
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "먼저 Vexel 키체인에서 GitHub에 로그인하세요."
 
-#: src/options.ts:88
+#: src/options.ts:89
 msgid "Signed selector hot-patches"
 msgstr "명된 셀렉터 핫패치"
 
-#: src/options.ts:921
+#: src/options.ts:922
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "이트 드리프트에 대응하는 서명된 데이터 전용 셀렉터 업데이트 — 기본적으로 꺼져 있고 고정 키로 검증되며 번들 셀렉터는 항상 작동합니다."
 
@@ -5476,15 +5528,15 @@ msgstr "이트 드리프트에 대응하는 서명된 데이터 전용 셀렉터
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "동작을 변경하지 않고 복잡한 함수를 깔끔하고 관용적이며 테스트 가능한 모듈로 변환합니다."
 
-#: src/options.ts:1045
+#: src/options.ts:1060
 msgid "Site (host or *.suffix)"
 msgstr "사이트(호스트 또는 *.접미사)"
 
-#: src/options.ts:933
+#: src/options.ts:948
 msgid "Site access"
 msgstr "사이트 접근"
 
-#: src/options.ts:1004
+#: src/options.ts:1019
 msgid "Site capability matrix"
 msgstr "사이트별 기능 매트릭스"
 
@@ -5600,7 +5652,7 @@ msgstr "안전하지 않은 경로 {0}개를 건너뜀: {1}"
 msgid "Smart paste attachment"
 msgstr "스마트 붙여넣기 첨부"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Smart paste confidence (%)"
 msgstr "스마트 붙여넣기 신뢰도 (%)"
 
@@ -5684,7 +5736,7 @@ msgid "Sources copied as Markdown."
 msgstr "출처를 Markdown으로 복사했습니다."
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:93
+#: src/options.ts:94
 msgid "Speech rate"
 msgstr "말하기 속도"
 
@@ -5771,7 +5823,7 @@ msgstr "중지"
 msgid "Storage quota tight"
 msgstr "저장소 할당량이 부족합니다"
 
-#: src/options.ts:677
+#: src/options.ts:678
 msgid "Storage unavailable — nothing was cleared"
 msgstr "저장소를 사용할 수 없음 — 아무것도 지워지지 않았습니다"
 
@@ -5958,7 +6010,7 @@ msgstr "분기 트리에는 스레드 라이브러리가 필요합니다 — 설
 msgid "The browser refused the request — nothing was changed."
 msgstr "브라우저가 요청을 거부했습니다 — 아무것도 변경되지 않았습니다."
 
-#: src/options.ts:873
+#: src/options.ts:874
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "브라우저의 내장 모델과 번들된 로컬 엔진 — 모두 이 기기에서 실행됩니다."
 
@@ -5998,7 +6050,7 @@ msgstr "컴패니언이 철회을(를) 거부했습니다 — M74 policy이(가)
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "컴패니언이 검증을(를) 거부했습니다 — M75 audit이(가) 실행 중인가요?"
 
-#: src/options.ts:964
+#: src/options.ts:979
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "컴패니언은 명시적 권한 없이 쓰기, 포맷터 실행, 스킬 설치를 거부합니다 — 결정은 범위별로 기억되고(1회, 세션, 항상) 철회는 즉시 적용됩니다."
 
@@ -6034,6 +6086,10 @@ msgstr "오류 로그가 읽기를 거부했습니다 — 확장 프로그램 �
 msgid "The log is empty."
 msgstr "로그가 비어 있습니다."
 
+#: src/features/metrics-transparency.ts:108
+msgid "The metrics channel status is unavailable in this context."
+msgstr "이 컨텍스트에서는 메트릭 채널 상태를 사용할 수 없습니다."
+
 #: src/features/session-modes-bar.ts:334
 msgid "The mode text applies to the first message of this thread."
 msgstr "모드 텍스트는 이 스레드의 첫 메시지에 적용됩니다."
@@ -6053,6 +6109,10 @@ msgstr "재현 번들이 너무 커서 내보낼 수 없습니다."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "백에 실패했습니다 — 적용된 패치가 기록에 유지됩니다."
+
+#: src/features/metrics-transparency.ts:144
+msgid "The send was refused."
+msgstr "전송이 거부되었습니다."
 
 #: src/features/skill-suggest.ts:368
 msgid "The skill content could not be loaded."
@@ -6078,7 +6138,7 @@ msgstr "도구에서 오류가 보고되었습니다"
 msgid "The workspace could not be read."
 msgstr "워크스페이스를 읽을 수 없습니다."
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Theme"
 msgstr "테마"
 
@@ -6128,7 +6188,7 @@ msgstr "이 페이지는 건강 또는 의료 포털로 보입니다."
 msgid "This page looks like an email inbox."
 msgstr "이 페이지는 이메일 수신함으로 보입니다."
 
-#: src/options.ts:841
+#: src/options.ts:842
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "이 작업은 이 기기의 모든 Vexel 저장소 항목, 암호화된 답변 캐시와 그 키, 연결된 폴더 자격 증명, 캐시된 파일, 브리지 페어링 키를 영구적으로 제거합니다. 설정은 기본값으로 돌아갑니다. 되돌릴 수 없습니다."
 
@@ -6148,7 +6208,7 @@ msgstr "이 도구는 인수를 받지 않습니다"
 msgid "Thread captured"
 msgstr "스레드가 캡처되었습니다"
 
-#: src/options.ts:109
+#: src/options.ts:110
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "스레드 내보내기 및 목차"
@@ -6234,7 +6294,7 @@ msgstr "이 스레드의 지침 전환"
 msgid "Toggle multi-select on the selected rows"
 msgstr "선택 행의 다중 선택 전환"
 
-#: src/options.ts:79
+#: src/options.ts:80
 msgid "Token calibration (%)"
 msgstr "토큰 보정(%)"
 
@@ -6271,11 +6331,11 @@ msgstr "전사가 삽입되었습니다"
 msgid "Tree truncated to fit the render budget"
 msgstr "렌더링 예산에 맞추어 트리를 잘랐습니다"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Trigger characters"
 msgstr "트리거 문자"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Trigger mode"
 msgstr "트리거 모드"
 
@@ -6325,7 +6385,7 @@ msgstr "턴 {0}: ≈ {1} 토큰"
 msgid "Turns"
 msgstr "턴"
 
-#: src/options.ts:101
+#: src/options.ts:102
 msgid "Turns to keep rendered"
 msgstr "렌더링 유지할 턴 수"
 
@@ -6397,7 +6457,7 @@ msgstr "일부 파일을 되돌리지 못했습니다"
 msgid "Undo fix"
 msgstr "수정 되돌리기"
 
-#: src/options.ts:139
+#: src/options.ts:140
 msgid "Undo reset"
 msgstr "초기화 되돌리기"
 
@@ -6600,11 +6660,11 @@ msgstr "Vexel 세션 모드"
 msgid "Vexel session modes"
 msgstr "Vexel 세션 모드"
 
-#: src/options.ts:781
+#: src/options.ts:782
 msgid "Vexel settings"
 msgstr "Vexel 설정"
 
-#: src/options.ts:938
+#: src/options.ts:953
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "허용하지 않은 출처에서는 Vexel이 작동하지 않습니다 — 사이트를 사용 설정하면 출처별 명시적 권한 요청이 표시되며 언제든지 철회할 수 있습니다."
 
@@ -6620,11 +6680,11 @@ msgstr "Vexel이 업데이트되었습니다. 다시 활성화하려면 페이�
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel: {message}"
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Virtualization"
 msgstr "가상화"
 
-#: src/options.ts:100
+#: src/options.ts:101
 msgid "Virtualize long threads"
 msgstr "긴 스레드 가상화"
 
@@ -6634,9 +6694,9 @@ msgstr "음성"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:51
-#: src/options.ts:84
-#: src/options.ts:91
+#: src/options.ts:52
+#: src/options.ts:85
+#: src/options.ts:92
 msgid "Voice dictation"
 msgstr "음성 받아쓰기"
 
@@ -6664,7 +6724,7 @@ msgstr "웹 클리퍼"
 msgid "Welcome to Vexel"
 msgstr "Vexel에 오신 것을 환영합니다"
 
-#: src/options.ts:1009
+#: src/options.ts:1024
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "지원되는 각 사이트에서 활성화되는 기능 — 등록된 어댑터에서 생성됩니다."
 
