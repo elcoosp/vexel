@@ -157,6 +157,11 @@ msgstr "{0} av {1} turer valda"
 msgid "{0} possible secrets"
 msgstr "{0} möjliga hemligheter"
 
+#. placeholder {0}: String(preview.suppressed)
+#: src/features/metrics-transparency.ts:66
+msgid "{0} small buckets stay local (below the threshold)"
+msgstr "{0} små grupper stannar lokalt (under tröskelvärdet)"
+
 #. placeholder {0}: String(status.entries)
 #. placeholder {1}: status.model
 #: src/features/embeddings-manager-panel.ts:257
@@ -332,11 +337,11 @@ msgstr "Accepterad"
 msgid "active patch revision {0}"
 msgstr "ktiv patchrevision {0}"
 
-#: src/options.ts:1033
+#: src/options.ts:1048
 msgid "Active profile"
 msgstr "Aktiv profil"
 
-#: src/options.ts:981
+#: src/options.ts:996
 msgid "Activity log"
 msgstr "Aktivitetslogg"
 
@@ -368,9 +373,13 @@ msgstr "Adoptera"
 msgid "Adopt preference"
 msgstr "Adoptera preferens"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Advanced"
 msgstr "Avancerat"
+
+#: src/options.ts:931
+msgid "Aggregate metrics"
+msgstr "Aggregerade mätvärden"
 
 #: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
@@ -422,7 +431,7 @@ msgstr "Alla webbplatser"
 msgid "All systems normal"
 msgstr "Alla system normala"
 
-#: src/options.ts:90
+#: src/options.ts:91
 msgid "Allow cloud speech engines"
 msgstr "Tillåta molnbaserade talengineer"
 
@@ -519,7 +528,7 @@ msgstr "Applicera alla blockerad av policyn: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Applicera alla filer i detta svar som en atominbatch"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Apply import"
 msgstr "Applicera import"
 
@@ -721,7 +730,7 @@ msgstr "Bifogad fil: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "Bilagan kunde inte tas bort"
 
-#: src/options.ts:106
+#: src/options.ts:107
 msgid "Attachment manager panel"
 msgstr "Panel för bilagor"
 
@@ -771,7 +780,7 @@ msgid "auto"
 msgstr "auto"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:252
+#: src/options.ts:253
 msgid "Auto"
 msgstr "Auto"
 
@@ -788,7 +797,7 @@ msgstr "Automatregel"
 msgid "Auto rule attached {0}."
 msgstr "Automatregeln bifogade {0}."
 
-#: src/options.ts:81
+#: src/options.ts:82
 msgid "Auto-format repaired code"
 msgstr "Formatera reparera kod automatiskt"
 
@@ -854,11 +863,11 @@ msgstr "Förgreningspunkt"
 msgid "Branches"
 msgstr "Grenar"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Bridge journal purged"
 msgstr "Bridgejournal rensad"
 
@@ -888,7 +897,7 @@ msgstr "Bridge parade"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Bridge parade — signerade anrop aktiverade"
 
-#: src/options.ts:114
+#: src/options.ts:115
 msgid "Bridge pairing"
 msgstr "Bridge-parning"
 
@@ -900,7 +909,7 @@ msgstr "Bridge-parning utgången — para igen"
 msgid "Bridge running"
 msgstr "Bridge kör"
 
-#: src/options.ts:758
+#: src/options.ts:759
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge onåbar — journal behållen"
 
@@ -928,7 +937,7 @@ msgstr "Webbläsare stöds inte"
 msgid "Budget"
 msgstr "Budget"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Budget warn threshold (%)"
 msgstr "Budgetvarningsgräns (%)"
 
@@ -968,7 +977,7 @@ msgstr "Medföljande lokal motor"
 msgid "bundled selectors (no patch applied)"
 msgstr "edföljande selektorer (ingen patch tillämpad)"
 
-#: src/options.ts:102
+#: src/options.ts:103
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "Cacha svar på denna enhet"
@@ -978,7 +987,7 @@ msgstr "Cacha svar på denna enhet"
 msgid "cached"
 msgstr "cachad"
 
-#: src/options.ts:103
+#: src/options.ts:104
 msgid "Cached answers expire after (days)"
 msgstr "Cachade svar upphör efter (dagar)"
 
@@ -1001,8 +1010,8 @@ msgstr "Cachad senaste utbyte ({0} turer) • Läser"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:802
-#: src/options.ts:833
+#: src/options.ts:803
+#: src/options.ts:834
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -1014,7 +1023,7 @@ msgstr "Avbröts"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "Funktionsbeslut hanteras av din organisations policy — frågor och sparade beviljanden är inaktiverade."
 
-#: src/options.ts:959
+#: src/options.ts:974
 msgid "Capability grants"
 msgstr "Funktionsbeviljanden"
 
@@ -1076,8 +1085,8 @@ msgstr "Kedjan bruten på position {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "Kedjan verifierad — varje registrerad post är intakt."
 
-#: src/options.ts:183
-#: src/options.ts:214
+#: src/options.ts:184
+#: src/options.ts:215
 msgid "Change"
 msgstr "Ändra"
 
@@ -1090,6 +1099,15 @@ msgstr "ändrad"
 #: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "anal {state} (opt-in)"
+
+#: src/features/metrics-transparency.ts:63
+msgid "Channel off — nothing is collected or sent"
+msgstr "Kanalen av — inget samlas in eller skickas"
+
+#. placeholder {0}: String(status.dayCount)
+#: src/features/metrics-transparency.ts:62
+msgid "Channel on — {0} buckets above the anonymity threshold"
+msgstr "Kanalen på — {0} grupper över anonymitetströskeln"
 
 #: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
@@ -1167,11 +1185,11 @@ msgstr "Rensa"
 msgid "Clear all"
 msgstr "Rensa allt"
 
-#: src/options.ts:829
+#: src/options.ts:830
 msgid "Clear all Vexel data"
 msgstr "Rensa all Vexeldata"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear all Vexel data?"
 msgstr "Rensa all Vexeldata?"
 
@@ -1180,7 +1198,7 @@ msgstr "Rensa all Vexeldata?"
 msgid "Clear cached threads"
 msgstr "Rensa cachade trådar"
 
-#: src/options.ts:836
+#: src/options.ts:837
 msgid "Clear everything"
 msgstr "Rensa allt"
 
@@ -1198,7 +1216,7 @@ msgid "Clear vectors"
 msgstr "Rensa vektorer"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:759
+#: src/options.ts:760
 msgid "Cleared {0} storage entries"
 msgstr "{0} lagringsposter rensade"
 
@@ -1418,11 +1436,11 @@ msgid "Code only"
 msgstr "Endast kod"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:95
+#: src/options.ts:96
 msgid "Code reading"
 msgstr "Kodläsning"
 
-#: src/options.ts:80
+#: src/options.ts:81
 msgid "Code repair"
 msgstr "Kodreparation"
 
@@ -1461,7 +1479,7 @@ msgstr "Insamling misslyckades — den inspekterade sidan vägrade collectorn."
 msgid "Command"
 msgstr "Kommando"
 
-#: src/options.ts:107
+#: src/options.ts:108
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "Kommandopalett"
@@ -1569,7 +1587,7 @@ msgstr "Ansluten: {name} (klicka för att byta)"
 msgid "Console"
 msgstr "Konsol"
 
-#: src/options.ts:48
+#: src/options.ts:49
 msgid "Context"
 msgstr "Kontext"
 
@@ -1582,7 +1600,7 @@ msgstr "Kontextbudget"
 msgid "Context budget opened"
 msgstr "Kontextbudget öppnad"
 
-#: src/options.ts:77
+#: src/options.ts:78
 msgid "Context token budget"
 msgstr "Kontexttokenbudget"
 
@@ -1818,7 +1836,7 @@ msgstr "Kunde inte räknarna."
 msgid "Counters wiped."
 msgstr "Räknarna rensade."
 
-#: src/options.ts:1039
+#: src/options.ts:1054
 msgid "Create from current settings"
 msgstr "Skapa från nuvarande inställningar"
 
@@ -1845,7 +1863,7 @@ msgstr "Data sammanfattad: {0} rader, {1} token istället för {2}"
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Felsök och testa, från start till mål"
 
-#: src/options.ts:115
+#: src/options.ts:116
 msgid "Debug logging"
 msgstr "Debugloggning"
 
@@ -1864,7 +1882,7 @@ msgstr "Standardröst"
 msgid "Delete"
 msgstr "Radera"
 
-#: src/options.ts:1042
+#: src/options.ts:1057
 msgid "Delete active profile"
 msgstr "Radera aktiv profil"
 
@@ -1910,7 +1928,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevToolsreport kopierad — ingen kompositör hittades på denna flik."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:896
+#: src/options.ts:897
 msgid "Diagnostics"
 msgstr "Diagnostik"
 
@@ -1936,11 +1954,11 @@ msgstr "Dikttering inaktiv"
 msgid "Dictation is off — enable it in settings first."
 msgstr "Dikttering är av — aktivera den i inställningarna först."
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Dictation language"
 msgstr "Dikteringsspråk"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Dictation mode"
 msgstr "Dikteringsläge"
 
@@ -2004,7 +2022,7 @@ msgid "Dismiss the suggestion"
 msgstr "Stäng förslaget"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:856
+#: src/options.ts:857
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2132,6 +2150,10 @@ msgstr "Avsluta flödet"
 msgid "Engine"
 msgstr "Motor"
 
+#: src/features/metrics-transparency.ts:148
+msgid "Erase everything"
+msgstr "Radera allt"
+
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "Fel"
@@ -2157,7 +2179,7 @@ msgstr "Fel och varningar"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Fel fångade på denna enhet — sanerade (sökvägar skrubbade, innehållsfält kastade), grupperade per signatur. Inget lämnar denna enhet om du inte själv exporterar och skickar en report."
 
-#: src/options.ts:901
+#: src/options.ts:902
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Fel fångade på denna enhet, grupperade och sanerade. Reports byggs lokalt och du skickar dem själv — inget skickas automatiskt."
 
@@ -2189,11 +2211,11 @@ msgstr "Uppskattningar använder den on-device-tokenräknaren M42 (±20 % p95-ka
 msgid "Every message"
 msgstr "Varje meddelande"
 
-#: src/options.ts:986
+#: src/options.ts:1001
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Varje känslig companion-åtgärd — läsningar, skrivningar, kommandon, installationer och beviljandebeslut — registreras i en lokal hashkedjad logg som du kan filtrera, exportera och verifiera."
 
-#: src/options.ts:786
+#: src/options.ts:787
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Varje Vexelbeteende du kan ställa in, med standardvärdet ett klick bort."
 
@@ -2266,7 +2288,7 @@ msgstr "Exportera PNG"
 msgid "Export redacted: {0}"
 msgstr "Export redigerad: {0}"
 
-#: src/options.ts:797
+#: src/options.ts:798
 msgid "Export settings"
 msgstr "Exportera inställningar"
 
@@ -2362,7 +2384,7 @@ msgstr "Favoriter"
 msgid "Favorites apply to a branch leaf."
 msgstr "Favoriter gäller ett grenblad."
 
-#: src/options.ts:54
+#: src/options.ts:55
 #: src/popup.ts:346
 msgid "Features"
 msgstr "Funktioner"
@@ -2465,7 +2487,7 @@ msgstr "Klar med läsning"
 msgid "First message"
 msgstr "Endast första meddelandet"
 
-#: src/options.ts:111
+#: src/options.ts:112
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "Första-gång-onboarding"
@@ -2575,7 +2597,7 @@ msgstr "Vanliga:"
 msgid "From: {title}"
 msgstr "Från: {title}"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "General"
 msgstr "Allmänt"
 
@@ -2744,8 +2766,8 @@ msgstr "Import vägrad — okänt eller korrupt paket."
 msgid "Import review opened"
 msgstr "Importgranskningen öppnades"
 
-#: src/options.ts:794
-#: src/options.ts:801
+#: src/options.ts:795
+#: src/options.ts:802
 msgid "Import settings"
 msgstr "Importera inställningar"
 
@@ -2801,7 +2823,7 @@ msgstr "Inkludera modustext"
 msgid "Inject staged + unstaged repository changes"
 msgstr "Injicera staged- och unstaged-repoändringar"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Input"
 msgstr "Inmatning"
 
@@ -2848,7 +2870,7 @@ msgstr "installationsfel"
 msgid "Install failed: {errMsg}"
 msgstr "Installation misslyckades: {errMsg}"
 
-#: src/options.ts:110
+#: src/options.ts:111
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Snabbförhandsvisningscache"
@@ -2861,7 +2883,7 @@ msgstr "Instruktioner bifogade till composer-fältet — inget skickades."
 msgid "Instructions document"
 msgstr "Instruktionsdokument"
 
-#: src/options.ts:113
+#: src/options.ts:114
 msgid "Interactive tutorials"
 msgstr "Interaktiva guider"
 
@@ -2869,7 +2891,7 @@ msgstr "Interaktiva guider"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Interaktiv välkomsttur och lokal mappkonfiguration"
 
-#: src/options.ts:586
+#: src/options.ts:587
 msgid "Invalid JSON — nothing applied"
 msgstr "Ogiltig JSON — inget applicerat"
 
@@ -2961,7 +2983,7 @@ msgstr "Kunskap från \"{0}\" bifogad"
 msgid "language"
 msgstr "språk"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Language"
 msgstr "Språk"
 
@@ -2977,9 +2999,14 @@ msgstr "Stor klistra in behöllen som text i kompositören"
 msgid "Large paste restored partially as text"
 msgstr "Stor klistra in delvis återställd som text"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Large paste threshold"
 msgstr "Tröskel för stor klistra in"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:73
+msgid "Last attempt {at}: {0}"
+msgstr "Senaste försök {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -2989,6 +3016,11 @@ msgstr "enaste kontroll: {0}"
 #: src/popup.ts:260
 msgid "Last prompt"
 msgstr "Senaste prompt"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:72
+msgid "Last send {at}: {0}"
+msgstr "Senaste sändning {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3100,7 +3132,7 @@ msgstr "Lokal bridge ansluten"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr " Lokala embeddings är opt-in — aktivera dem i inställningarna nedan."
 
-#: src/options.ts:87
+#: src/options.ts:88
 msgid "Local engines only"
 msgstr "Endast lokala motorer"
 
@@ -3132,11 +3164,11 @@ msgstr "Lång tråd — modellen kan tappa tidigare detaljer"
 msgid "Low usage"
 msgstr "Låg användning"
 
-#: src/options.ts:878
+#: src/options.ts:879
 msgid "Manage AI models"
 msgstr "Hantera AI-modeller"
 
-#: src/options.ts:886
+#: src/options.ts:887
 msgid "Manage embeddings"
 msgstr "Hantera embeddings"
 
@@ -3274,7 +3306,7 @@ msgstr "Döljt — detta förslag kommer inte tillbaka."
 msgid "Name"
 msgstr "Namn"
 
-#: src/options.ts:532
+#: src/options.ts:533
 msgid "Name the profile first"
 msgstr "Namnge profilen först"
 
@@ -3310,7 +3342,7 @@ msgstr "ny mapp"
 msgid "New folder on save"
 msgstr "Ny mapp vid sparning"
 
-#: src/options.ts:1036
+#: src/options.ts:1051
 msgid "New profile name"
 msgstr "Nytt profilnamn"
 
@@ -3336,7 +3368,7 @@ msgstr "Nästa block"
 msgid "next check: {0}"
 msgstr "ästa kontroll: {0}"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Next code block"
 msgstr "Nästa kodblock"
 
@@ -3344,7 +3376,7 @@ msgstr "Nästa kodblock"
 msgid "Next error"
 msgstr "Nästa fel"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Next prompt"
 msgstr "Nästa prompt"
 
@@ -3361,7 +3393,7 @@ msgstr "Ingen assistentflik hittades — öppna din assistent och försök igen.
 msgid "No audit entries match the current filters."
 msgstr "Inga loggposter matchar de aktuella filtren."
 
-#: src/options.ts:604
+#: src/options.ts:605
 msgid "No changes"
 msgstr "Inga ändringar"
 
@@ -3503,11 +3535,11 @@ msgstr "Inga notifieringar än"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Ingen översikt — detta svar har inga rubriker, listor eller kod."
 
-#: src/options.ts:447
+#: src/options.ts:448
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Inga per-webbplats-övertäckningar än — fäst en profil till en webbplats nedan."
 
-#: src/options.ts:401
+#: src/options.ts:402
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "Ingen profil"
@@ -3677,6 +3709,14 @@ msgstr "Inget att jämföra än — välj två svar eller trådar."
 msgid "Nothing to compare yet."
 msgstr "Inget att jämföra än."
 
+#: src/features/metrics-transparency.ts:125
+msgid "Nothing to preview — the channel is off or every bucket is below the anonymity threshold."
+msgstr "Inget att förhandsvisa — kanalen är av eller alla grupper ligger under tröskelvärdet."
+
+#: src/features/metrics-transparency.ts:128
+msgid "Nothing to preview yet — use a feature first."
+msgstr "Inget att förhandsvisa ännu — använd en funktion först."
+
 #: src/features/read-aloud-panel.ts:580
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "Inget att läsa än — öppna en tråd med svar."
@@ -3690,7 +3730,7 @@ msgstr "Inget att sammanfatta — detta svar har ingen prosa."
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Inget att sammanfatta än — tråden är tom."
 
-#: src/options.ts:74
+#: src/options.ts:75
 msgid "Notification history"
 msgstr "Notifieringshistorik"
 
@@ -3736,7 +3776,7 @@ msgstr "Vid fel"
 msgid "On the page (never while typing)"
 msgstr "På sidan (aldrig medan du skriver)"
 
-#: src/options.ts:868
+#: src/options.ts:869
 msgid "On-device AI"
 msgstr "AI på enheten"
 
@@ -3744,7 +3784,7 @@ msgstr "AI på enheten"
 msgid "on-device model"
 msgstr "modell på enheten"
 
-#: src/options.ts:96
+#: src/options.ts:97
 msgid "On-device voices only"
 msgstr "Endast röster på enheten"
 
@@ -3812,7 +3852,7 @@ msgstr "Öppna fusklappen en gång för att fullgöra steget — varje åtgärd 
 msgid "Open the Doctor page"
 msgstr "Öppna Doctor-sidan"
 
-#: src/options.ts:906
+#: src/options.ts:907
 msgid "Open the error log"
 msgstr "Öppna felloggen"
 
@@ -3841,6 +3881,10 @@ msgstr "Öppna Vexelpoppen för att para bridgeen"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Optimera långsamma SQL-frågor, sammansatta index och exekveringsplaner."
 
+#: src/options.ts:936
+msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
+msgstr "Valfria räknare, endast aggregerade — av som standard, inga identifierare, grupper under tröskelvärdet lämnar aldrig enheten, och nyttolastförhandsvisningen är exakt vad en sändning överför. Rikta den mot din egen insamlare för egen drift."
+
 #: src/features/reading-panel.ts:232
 msgid "Outline"
 msgstr "Översikt"
@@ -3868,7 +3912,7 @@ msgstr "över budget"
 msgid "Override and save skill"
 msgstr "Åsidosätt och spara färdighet"
 
-#: src/options.ts:521
+#: src/options.ts:522
 msgid "Override saved"
 msgstr "Undantag sparat"
 
@@ -3970,7 +4014,7 @@ msgstr "Klistra in kunde inte levereras — kopiera det igen från källan"
 msgid "Paste inline"
 msgstr "Klistra in inline"
 
-#: src/options.ts:105
+#: src/options.ts:106
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "Klippboard-interception"
@@ -3997,7 +4041,7 @@ msgstr "Klistrat in inline — bilaga borttagen"
 msgid "Patch failed: {relPath}"
 msgstr "Patch misslyckades: {relPath}"
 
-#: src/options.ts:89
+#: src/options.ts:90
 msgid "Patch feed URL"
 msgstr "RL för patchflödet"
 
@@ -4037,7 +4081,7 @@ msgstr "Sökväg kopierad"
 msgid "Pause"
 msgstr "Pausa"
 
-#: src/options.ts:94
+#: src/options.ts:95
 msgid "Pause between blocks (ms)"
 msgstr "Paus mellan block (ms)"
 
@@ -4100,7 +4144,7 @@ msgstr "Välj mapp"
 msgid "Pin"
 msgstr "Fäst"
 
-#: src/options.ts:1049
+#: src/options.ts:1064
 msgid "Pin override"
 msgstr "Fäst undantag"
 
@@ -4113,7 +4157,7 @@ msgstr "fäst"
 msgid "Pinned"
 msgstr "Fäst"
 
-#: src/options.ts:319
+#: src/options.ts:320
 msgid "Pinned by policy"
 msgstr "Fäst av policy"
 
@@ -4173,11 +4217,11 @@ msgstr "Preamble-förhandsvisning"
 msgid "Preamble tokens:"
 msgstr "Preamble-token:"
 
-#: src/options.ts:97
+#: src/options.ts:98
 msgid "Preferred voice"
 msgstr "Föredragen röst"
 
-#: src/options.ts:191
+#: src/options.ts:192
 msgid "Press keys…"
 msgstr "Tryck tangenter…"
 
@@ -4197,7 +4241,7 @@ msgstr "Förhandsgranska vald fil"
 msgid "Previous block"
 msgstr "Föregående block"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Previous code block"
 msgstr "Föregående kodblock"
 
@@ -4205,32 +4249,32 @@ msgstr "Föregående kodblock"
 msgid "Previous error"
 msgstr "Föregående fel"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Previous prompt"
 msgstr "Föregående prompt"
 
-#: src/options.ts:53
+#: src/options.ts:54
 msgid "Privacy"
 msgstr "Integritet"
 
-#: src/options.ts:1048
+#: src/options.ts:1063
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Profil"
 
-#: src/options.ts:483
+#: src/options.ts:484
 msgid "Profile applied"
 msgstr "Profil applicerad"
 
-#: src/options.ts:541
+#: src/options.ts:542
 msgid "Profile created from current settings"
 msgstr "Profil skapad från nuvarande inställningar"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Profile deleted"
 msgstr "Profil raderad"
 
-#: src/options.ts:1023
+#: src/options.ts:1038
 msgid "Profiles & per-site settings"
 msgstr "Profiler och per-webbplats-inställningar"
 
@@ -4361,12 +4405,12 @@ msgstr "Läs"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:52
-#: src/options.ts:99
+#: src/options.ts:53
+#: src/options.ts:100
 msgid "Read aloud"
 msgstr "Läs upp"
 
-#: src/options.ts:98
+#: src/options.ts:99
 msgid "Read aloud card"
 msgstr "Uppläsningskort"
 
@@ -4446,7 +4490,7 @@ msgstr "Återsammanställt och verifierat med {engineLabel} ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Återsammanställt från delade block (ingen inbyggd syntaxkontroll tillgänglig)"
 
-#: src/options.ts:112
+#: src/options.ts:113
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "Senaste filers cache"
@@ -4550,7 +4594,7 @@ msgstr "Remappa sidans genvägar på inställningssidan; genvägen på webbläsa
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:436
+#: src/options.ts:437
 msgid "Remove"
 msgstr "Ta bort"
 
@@ -4594,7 +4638,7 @@ msgid "Remove selected"
 msgstr "Ta bort valda"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:437
+#: src/options.ts:438
 msgid "Remove the override for {0}"
 msgstr "Ta bort undantaget för {0}"
 
@@ -4615,11 +4659,11 @@ msgstr "Byt namn"
 msgid "Rendered skill inserted into the composer — nothing was sent."
 msgstr "Den renderade färdigheten infogades i composerfältet — inget skickades."
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Repair"
 msgstr "Reparera"
 
-#: src/options.ts:82
+#: src/options.ts:83
 msgid "Repair scan interval (ms)"
 msgstr "Reparationskannintervall (ms)"
 
@@ -4672,16 +4716,16 @@ msgstr "Repro-paket skapat — granska förhandsvisningen och kopiera eller häm
 msgid "Requesting microphone…"
 msgstr "Begär mikrofon…"
 
-#: src/options.ts:327
+#: src/options.ts:328
 msgid "Reset"
 msgstr "Återställ"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:328
+#: src/options.ts:329
 msgid "Reset {0} to its default"
 msgstr "Återställ {0} till standard"
 
-#: src/options.ts:798
+#: src/options.ts:799
 msgid "Reset all"
 msgstr "Återställ allt"
 
@@ -4697,7 +4741,7 @@ msgstr "Återställ preferenser"
 msgid "Reset session"
 msgstr "Återställ session"
 
-#: src/options.ts:150
+#: src/options.ts:151
 msgid "Reset undone"
 msgstr "Återställning ångrad"
 
@@ -4705,7 +4749,7 @@ msgstr "Återställning ångrad"
 msgid "Reset view"
 msgstr "Återställ vy"
 
-#: src/options.ts:76
+#: src/options.ts:77
 msgid "Respect ignore rules"
 msgstr "Respektera ignore-regler"
 
@@ -4714,7 +4758,7 @@ msgstr "Respektera ignore-regler"
 msgid "Restore"
 msgstr "Återställ"
 
-#: src/options.ts:140
+#: src/options.ts:141
 msgid "Restore the settings from before the reset"
 msgstr "Återställ inställningarna från före återställningen"
 
@@ -4907,7 +4951,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "Kör cell"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "Run checks"
 msgstr "Kör kontroller"
 
@@ -4919,7 +4963,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "Kör pipeline"
 
-#: src/options.ts:861
+#: src/options.ts:862
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Kör anslutnings- och lagringskontrollerna — varenda problem den hittar kommer med en fix."
 
@@ -4986,7 +5030,7 @@ msgstr "Spara ändå (åsidosätt)"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Spara kodblock till lokal fil via Vexel Bridge"
 
-#: src/options.ts:108
+#: src/options.ts:109
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "Spara kod till fil"
@@ -5014,7 +5058,7 @@ msgstr "Spara färdighet"
 msgid "Save snippet"
 msgstr "Spara snippet"
 
-#: src/options.ts:1028
+#: src/options.ts:1043
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Spara nuvarande inställningar som en namngiven profil, byt profiler och fäst en till en webbplats."
 
@@ -5027,7 +5071,7 @@ msgstr "Spara denna tråds kodblock"
 msgid "Save to file"
 msgstr "Spara till fil"
 
-#: src/options.ts:288
+#: src/options.ts:289
 msgid "Saved"
 msgstr "Sparat"
 
@@ -5083,7 +5127,7 @@ msgstr "Skärmdumpsurklipp misslyckades på denna enhet"
 msgid "Screenshot text recognition"
 msgstr "Skärmdumpstextigenkänning"
 
-#: src/options.ts:69
+#: src/options.ts:70
 msgid "Scroll to last prompt"
 msgstr "Skrolla till senaste prompt"
 
@@ -5115,7 +5159,7 @@ msgstr "Sök prompts"
 msgid "Search prompts…"
 msgstr "Sök prompts…"
 
-#: src/options.ts:791
+#: src/options.ts:792
 msgid "Search settings"
 msgstr "Sök i inställningar"
 
@@ -5221,8 +5265,8 @@ msgstr "Markera anteckning"
 msgid "selected"
 msgstr "valda"
 
-#: src/options.ts:57
-#: src/options.ts:916
+#: src/options.ts:58
+#: src/options.ts:917
 msgid "Selector hot-patches"
 msgstr "nabbpatchar för selektorer"
 
@@ -5240,6 +5284,10 @@ msgstr "Skicka ändå"
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "Sändning blockerad — möjliga hemligheter: {0}"
+
+#: src/features/metrics-transparency.ts:139
+msgid "Send now"
+msgstr "Skicka nu"
 
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
@@ -5266,6 +5314,10 @@ msgstr "Sessionsläge: inget"
 msgid "Session reset."
 msgstr "Sessionen återställd."
 
+#: src/features/metrics-transparency.ts:127
+msgid "Set an https collection endpoint to preview the payload."
+msgstr "Ställ in en https-insamlingsslutpunkt för att förhandsvisa nyttolasten."
+
 #: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "Sätter tråden i Arkitektläge — system och avvägningar före koden."
@@ -5278,15 +5330,15 @@ msgstr "Sätter tråden i Felsökningsläge — evidensbaserad rotorsaksanalys."
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Sätter tråden i Granskningsläge — noggrann och strukturerad kodgranskning."
 
-#: src/options.ts:650
+#: src/options.ts:651
 msgid "Settings exported"
 msgstr "Inställningar exporterade"
 
-#: src/options.ts:637
+#: src/options.ts:638
 msgid "Settings imported"
 msgstr "Inställningar importerade"
 
-#: src/options.ts:814
+#: src/options.ts:815
 msgid "Settings reset — defaults restored"
 msgstr "Inställningar återställda — standardvärden återställda"
 
@@ -5299,11 +5351,11 @@ msgstr "Delningslänk kopierad — mottagaren granskar före installation."
 msgid "Share link refused: {0}"
 msgstr "Delningslänk nekades: {0}"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Shortcut cheat sheet"
 msgstr "Genvägsfusklapp"
 
-#: src/options.ts:47
+#: src/options.ts:48
 msgid "Shortcuts"
 msgstr "Genvägar"
 
@@ -5353,11 +5405,11 @@ msgstr "Logga först in på {0} i Vexels nyckelring."
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "Logga in på GitHub i Vexels nyckelring först."
 
-#: src/options.ts:88
+#: src/options.ts:89
 msgid "Signed selector hot-patches"
 msgstr "ignerade snabbpatchar för selektorer"
 
-#: src/options.ts:921
+#: src/options.ts:922
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ignerade, enbart data-selektoruppdateringar vid webbplatsdrift — av som standard, verifierade mot en fast nyckel; de medföljande selektorerna fungerar alltid."
 
@@ -5365,15 +5417,15 @@ msgstr "ignerade, enbart data-selektoruppdateringar vid webbplatsdrift — av so
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Förenkla komplexa funktioner, ta bort död kod och förbättra typsäkerhet utan beteendeändringar."
 
-#: src/options.ts:1045
+#: src/options.ts:1060
 msgid "Site (host or *.suffix)"
 msgstr "Webbplats (värd eller *.suffix)"
 
-#: src/options.ts:933
+#: src/options.ts:948
 msgid "Site access"
 msgstr "Webbplatsåtkomst"
 
-#: src/options.ts:1004
+#: src/options.ts:1019
 msgid "Site capability matrix"
 msgstr "Matris av webbplatskapabiliteter"
 
@@ -5480,7 +5532,7 @@ msgstr "{0} osäkra sökvägar hoppade över: {1}"
 msgid "Smart paste attachment"
 msgstr "Smart-klistra-in-bilaga"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Smart paste confidence (%)"
 msgstr "Smart-klistra-in-konfidens (%)"
 
@@ -5564,7 +5616,7 @@ msgid "Sources copied as Markdown."
 msgstr "Källor kopierade som Markdown."
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:93
+#: src/options.ts:94
 msgid "Speech rate"
 msgstr "Talhastighet"
 
@@ -5651,7 +5703,7 @@ msgstr "Stoppa"
 msgid "Storage quota tight"
 msgstr "Lagringskvot trång"
 
-#: src/options.ts:677
+#: src/options.ts:678
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Lagring otillgänglig — inget rensades"
 
@@ -5838,7 +5890,7 @@ msgstr "Grenträdet behöver trådbiblioteket — aktivera det i inställningarn
 msgid "The browser refused the request — nothing was changed."
 msgstr "Webbläsaren vägrade anropet — inget ändrades."
 
-#: src/options.ts:873
+#: src/options.ts:874
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Webbläsarens inbyggda modeller och den medföljande lokala motorn — allt körs på denna enhet."
 
@@ -5878,7 +5930,7 @@ msgstr "Companion nekade indragningen — körs M74:s policy-yta?"
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "Companion nekade verifieringen — körs M75:s audit-yta?"
 
-#: src/options.ts:964
+#: src/options.ts:979
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "Companion vägrar skrivningar, formatterarkörningar och skill-installationer utan ett uttryckligt beviljande — beslut minns per omfattning (en gång, session, alltid) och indragning verkar omedelbart."
 
@@ -5914,6 +5966,10 @@ msgstr "Felloggen vägrade läsningen — är utökningens kontext giltig?"
 msgid "The log is empty."
 msgstr "Loggen är tom."
 
+#: src/features/metrics-transparency.ts:108
+msgid "The metrics channel status is unavailable in this context."
+msgstr "Statusen för metrikkanalen är inte tillgänglig i detta sammanhang."
+
 #: src/features/session-modes-bar.ts:334
 msgid "The mode text applies to the first message of this thread."
 msgstr "Modustexten gäller trådens första meddelande."
@@ -5933,6 +5989,10 @@ msgstr "Repro-paketet är för stort för att exporteras."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "illbakarullningen misslyckades — den tillämpade patchen finns kvar i protokollet."
+
+#: src/features/metrics-transparency.ts:144
+msgid "The send was refused."
+msgstr "Sändningen vägrades."
 
 #: src/features/skill-suggest.ts:368
 msgid "The skill content could not be loaded."
@@ -5958,7 +6018,7 @@ msgstr "Verktyget rapporterade ett fel"
 msgid "The workspace could not be read."
 msgstr "Arbetsytan kunde inte läsas."
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Theme"
 msgstr "Tema"
 
@@ -6008,7 +6068,7 @@ msgstr "Denna sida ser ut som en hälso- eller medicinsk portal."
 msgid "This page looks like an email inbox."
 msgstr "Denna sida ser ut som en e-postinkorg."
 
-#: src/options.ts:841
+#: src/options.ts:842
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Detta tar permanent bort alla Vexellagringsposter, den krypterade svarscachen och dess nyckel, den anslutna mappens autentiseringsuppgift, cachade filer och bridgeens parningsnyckel på denna enhet. Inställningar återgår till standard. Detta kan inte ångras."
 
@@ -6028,7 +6088,7 @@ msgstr "Detta verktyg tar inga argument"
 msgid "Thread captured"
 msgstr "Tråd fångad"
 
-#: src/options.ts:109
+#: src/options.ts:110
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "Trådexport & TOC"
@@ -6114,7 +6174,7 @@ msgstr "Växla instruktioner för denna tråd"
 msgid "Toggle multi-select on the selected rows"
 msgstr "Växla multival på valda rader"
 
-#: src/options.ts:79
+#: src/options.ts:80
 msgid "Token calibration (%)"
 msgstr "Tokenkalibrering (%)"
 
@@ -6151,11 +6211,11 @@ msgstr "Transkript infogat"
 msgid "Tree truncated to fit the render budget"
 msgstr "Träd trunkerat för att passa renderingsbudgeten"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Trigger characters"
 msgstr "Utlösartecken"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Trigger mode"
 msgstr "Utlösningsläge"
 
@@ -6199,7 +6259,7 @@ msgstr "Tur {0}: ~ {1} tokens"
 msgid "Turns"
 msgstr "Turer"
 
-#: src/options.ts:101
+#: src/options.ts:102
 msgid "Turns to keep rendered"
 msgstr "Turer att behålla renderade"
 
@@ -6268,7 +6328,7 @@ msgstr "Ångra misslyckades för vissa filer"
 msgid "Undo fix"
 msgstr "Ångra fix"
 
-#: src/options.ts:139
+#: src/options.ts:140
 msgid "Undo reset"
 msgstr "Ångra återställning"
 
@@ -6471,11 +6531,11 @@ msgstr "Vexel sessionsläge"
 msgid "Vexel session modes"
 msgstr "Vexel sessionslägen"
 
-#: src/options.ts:781
+#: src/options.ts:782
 msgid "Vexel settings"
 msgstr "Vexelinställningar"
 
-#: src/options.ts:938
+#: src/options.ts:953
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel vilar på origo du inte beviljat — att aktivera en webbplats innebär en explicit behörighetsprompt per origo och kan återkallas när som helst."
 
@@ -6488,11 +6548,11 @@ msgstr "Vexel vilar på origo du inte beviljat — att aktivera en webbplats inn
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel uppdaterades — ladda om sidan för att återaktivera det."
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Virtualization"
 msgstr "Virtualisering"
 
-#: src/options.ts:100
+#: src/options.ts:101
 msgid "Virtualize long threads"
 msgstr "Virtualisera långa trådar"
 
@@ -6502,9 +6562,9 @@ msgstr "Röst"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:51
-#: src/options.ts:84
-#: src/options.ts:91
+#: src/options.ts:52
+#: src/options.ts:85
+#: src/options.ts:92
 msgid "Voice dictation"
 msgstr "Röstdikttering"
 
@@ -6532,7 +6592,7 @@ msgstr "Web clipper"
 msgid "Welcome to Vexel"
 msgstr "Välkommen till Vexel"
 
-#: src/options.ts:1009
+#: src/options.ts:1024
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Vad varje stödd webbplats aktiverar, genererat från de registrerade adapterna."
 
