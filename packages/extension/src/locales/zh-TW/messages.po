@@ -633,7 +633,8 @@ msgstr "升冪"
 msgid "Attach"
 msgstr "附加"
 
-#: src/features/github-buttons.ts:154
+#: src/features/forge-buttons.ts:158
+#: src/features/github-buttons.ts:150
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "仍然附加"
@@ -704,19 +705,23 @@ msgstr "附加日誌結尾"
 msgid "Attach text"
 msgstr "附加文字"
 
-#: src/features/github-buttons.ts:62
+#: src/features/forge-buttons.ts:63
+#: src/features/github-buttons.ts:56
 msgid "Attach the commit to the composer"
 msgstr "將提交附加到輸入框"
 
-#: src/features/github-buttons.ts:52
+#: src/features/forge-buttons.ts:58
+#: src/features/github-buttons.ts:51
 msgid "Attach the diff to the composer"
 msgstr "將 diff 附加到輸入框"
 
-#: src/features/github-buttons.ts:70
+#: src/features/forge-buttons.ts:65
+#: src/features/github-buttons.ts:58
 msgid "Attach the failing logs to the composer"
 msgstr "將失敗日誌附加到輸入框"
 
-#: src/features/github-buttons.ts:66
+#: src/features/forge-buttons.ts:64
+#: src/features/github-buttons.ts:57
 msgid "Attach the file to the composer"
 msgstr "將檔案附加到輸入框"
 
@@ -724,7 +729,8 @@ msgstr "將檔案附加到輸入框"
 msgid "Attach the selected entry"
 msgstr "附加所選項目"
 
-#: src/features/github-buttons.ts:58
+#: src/features/forge-buttons.ts:62
+#: src/features/github-buttons.ts:55
 msgid "Attach the thread to the composer"
 msgstr "將討論串附加到輸入框"
 
@@ -1461,7 +1467,7 @@ msgid "Collapse"
 msgstr "摺疊"
 
 #: src/features/thread-rail.ts:357
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Collapse outline"
 msgstr "摺疊大綱"
 
@@ -1832,7 +1838,8 @@ msgstr "含路徑複製"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "將你的使用統計以 JSON 複製到剪貼簿"
 
-#: src/features/github-buttons.ts:173
+#: src/features/forge-buttons.ts:177
+#: src/features/github-buttons.ts:169
 msgid "Could not attach this context."
 msgstr "無法附加此上下文。"
 
@@ -2591,6 +2598,14 @@ msgstr "folder/filename.ext"
 msgid "Follow-up inserted"
 msgstr "已插入跟進提示"
 
+#: src/features/forge-receiver.ts:50
+msgid "Forge context attached to the composer (not sent)."
+msgstr "已將 Forge 上下文插入輸入框（未發送）。"
+
+#: src/features/forge-receiver.ts:51
+msgid "Forge context copied — no composer found on this tab."
+msgstr "已複製 Forge 上下文——此分頁未找到輸入框。"
+
 #: src/popup.ts:218
 msgid "Forget bridge"
 msgstr "取消配對"
@@ -2641,11 +2656,11 @@ msgstr "產生高價值的單元測試和整合測試，涵蓋正常路徑、邊
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "已產生摘要 — {engineLabel}，請對照原回答核實。"
 
-#: src/features/github-receiver.ts:47
+#: src/features/github-receiver.ts:49
 msgid "GitHub context attached to the composer (not sent)."
 msgstr "GitHub 上下文已附加到輸入框（未發送）。"
 
-#: src/features/github-receiver.ts:48
+#: src/features/github-receiver.ts:50
 msgid "GitHub context copied — no composer found on this tab."
 msgstr "GitHub 上下文已複製——此分頁沒有輸入框。"
 
@@ -2665,7 +2680,12 @@ msgstr "目標（每行一個）"
 msgid "Grant denied — review the capability policy and try again"
 msgstr "授權被拒絕 — 請檢查能力政策後重試"
 
-#: src/features/github-buttons.ts:162
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:166
+msgid "Grant the {0} permission in Vexel settings first."
+msgstr "請先在 Vexel 設定中授予 {0} 權限。"
+
+#: src/features/github-buttons.ts:158
 msgid "Grant the github.com permission in Vexel settings first."
 msgstr "請先在 Vexel 設定中授予 github.com 權限。"
 
@@ -3410,7 +3430,8 @@ msgstr "下一個提示詞"
 msgid "No answers yet — ask something first."
 msgstr "還沒有回答 — 先提問吧。"
 
-#: src/features/github-buttons.ts:170
+#: src/features/forge-buttons.ts:174
+#: src/features/github-buttons.ts:166
 msgid "No assistant tab found — open your assistant and try again."
 msgstr "未找到助手分頁——請打開您的助手後重試。"
 
@@ -4861,7 +4882,8 @@ msgstr "審查變更"
 msgid "Review failed"
 msgstr "審查失敗"
 
-#: src/features/github-buttons.ts:53
+#: src/features/forge-buttons.ts:59
+#: src/features/github-buttons.ts:52
 msgid "Review mode: draft the review checklist"
 msgstr "評審模式：起草評審清單"
 
@@ -5388,7 +5410,7 @@ msgid "Shortcuts"
 msgstr "快速鍵"
 
 #: src/features/thread-rail.ts:275
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Show outline"
 msgstr "顯示大綱"
 
@@ -5424,7 +5446,12 @@ msgstr "B 側"
 msgid "Side B answer"
 msgstr "B 側回答"
 
-#: src/features/github-buttons.ts:166
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:170
+msgid "Sign in to {0} in the Vexel keychain first."
+msgstr "請先在 Vexel 鑰匙圈中登入 {0}。"
+
+#: src/features/github-buttons.ts:162
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "請先在 Vexel 鑰匙圈中登入 GitHub。"
 
@@ -6070,7 +6097,8 @@ msgstr "此圖表無法在本機渲染"
 msgid "This engine may send audio off this device while dictating."
 msgstr "聽寫期間，此引擎可能會把音訊傳送到本裝置之外。"
 
-#: src/features/github-buttons.ts:151
+#: src/features/forge-buttons.ts:155
+#: src/features/github-buttons.ts:147
 msgid "This is a private repository — its content would be attached to your assistant tab."
 msgstr "這是私有儲存庫——其內容將附加到您的助手分頁。"
 
@@ -6539,7 +6567,11 @@ msgstr "Vexel — 技能 (/) 與檔案 (@)"
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools 收集"
 
-#: src/features/github-buttons.ts:108
+#: src/features/forge-buttons.ts:112
+msgid "Vexel forge context"
+msgstr "Vexel Forge 上下文"
+
+#: src/features/github-buttons.ts:104
 msgid "Vexel GitHub context"
 msgstr "Vexel GitHub 上下文"
 
