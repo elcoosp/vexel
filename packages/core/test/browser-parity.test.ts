@@ -39,6 +39,7 @@ import { resolve } from 'node:path'
 
 import {
   BROWSER_TARGETS,
+  FIREFOX_DEEP_LINK_URI_TEMPLATE,
   FIREFOX_GECKO_ID,
   FIREFOX_STRICT_MIN_VERSION,
   PARITY_FEATURES,
@@ -84,11 +85,15 @@ describe('M151 — deriveBrowserManifest (one source, per browser)', () => {
     }
   })
 
-  it('derives Firefox with the gecko block and the background.scripts swap', () => {
+  it('derives Firefox with the gecko block, the background.scripts swap and the M147 protocol_handlers entry', () => {
     const result = deriveBrowserManifest(BASE_MANIFEST, 'firefox')
     expect(result.ok).toBe(true)
     if (!result.ok) return
-    expect(result.changed).toEqual(['browser_specific_settings.gecko', 'background'])
+    expect(result.changed).toEqual([
+      'browser_specific_settings.gecko',
+      'background',
+      'protocol_handlers',
+    ])
     expect(result.manifest.browser_specific_settings?.gecko).toEqual({
       id: FIREFOX_GECKO_ID,
       strict_min_version: FIREFOX_STRICT_MIN_VERSION,
@@ -97,6 +102,11 @@ describe('M151 — deriveBrowserManifest (one source, per browser)', () => {
     // MDN: Firefox MV3 runs non-persistent background scripts; the service
     // worker entry never reaches the Firefox package.
     expect(result.manifest.background).toEqual({ scripts: ['background.js'], type: 'module' })
+    // M147 (ADR 0110): the web+vexel scheme lands on the review page; the
+    // base manifest stays Chrome-clean (Chromium cannot register handlers).
+    expect(result.manifest.protocol_handlers).toEqual([
+      { protocol: 'web+vexel', name: 'Vexel', uriTemplate: FIREFOX_DEEP_LINK_URI_TEMPLATE },
+    ])
     // Everything else is byte-identical to the base (the one-source rule).
     expect(result.manifest.name).toBe(BASE_MANIFEST.name)
     expect(result.manifest.version).toBe(BASE_MANIFEST.version)
@@ -111,7 +121,7 @@ describe('M151 — deriveBrowserManifest (one source, per browser)', () => {
     expect(result.ok).toBe(true)
     if (!result.ok) return
     expect(result.manifest.background).toEqual({ scripts: ['bg.js'] })
-    expect(result.changed).toEqual(['browser_specific_settings.gecko'])
+    expect(result.changed).toEqual(['browser_specific_settings.gecko', 'protocol_handlers'])
   })
 
   it('refuses a Firefox base without a background key rather than inventing one', () => {
