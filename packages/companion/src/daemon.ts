@@ -446,6 +446,11 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
         'search',
         'workspace',
         'automation',
+        // M163/M165: the editor surface is mounted below — the ide.*
+        // methods can only negotiate when the server offers the
+        // capability (the terminal editors grant it per-session, the
+        // CLI only for its editor verbs).
+        'ide',
       ],
       capabilityFor: (method) => serviceHost.capabilityFor(method),
       services: opts.extraServices
