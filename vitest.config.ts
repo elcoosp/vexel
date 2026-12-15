@@ -25,6 +25,9 @@ export default defineConfig({
             // M168 (milestones/M168.md): the tracker provider plugins —
             // "Provider plugins using the plugin API as proof of the SDK."
             'packages/plugin-trackers/test/**/*.test.{js,mjs,ts}',
+            // M169 (milestones/M169.md): the docs-provider plugins —
+            // "Providers via plugin API."
+            'packages/plugin-docs/test/**/*.test.{js,mjs,ts}',
           ],
           exclude: ['packages/ui/test/components/**/*.test.{js,mjs,ts}'],
         },
