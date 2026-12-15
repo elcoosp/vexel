@@ -29,13 +29,31 @@
     "git-diff-parse-200-entries": {
       "medianMs": 0.05,
       "origin": "measured 0.010 ms median (M27 lab run, this runner class) with headroom"
+    },
+    "worker-pool-dispatch": {
+      "medianMs": 1,
+      "origin": "plan-pinned: M179 acceptance 'No main-thread task > 16 ms from Vexel during scroll.' — the pool's own main-thread dispatch slice is pinned at 1 ms p95 (measured 0.007 ms p95 on this runner, ~100x headroom)"
+    },
+    "worker-pool-lane-drain": {
+      "medianMs": 1,
+      "origin": "measured 0.009 ms p95 (M179 lab run, this runner class) — the lane-ordered drain of 10 queued posts behind an in-flight blocker"
+    },
+    "stream-stability-evaluator": {
+      "medianMs": 0.1,
+      "origin": "measured (M180 lab run, this runner class) — the session-window CLS evaluator over a 300-entry streaming fixture, the shared math behind the stream-5k-tokens vexelCls enforcement"
+    },
+    "stream-stability-buffer": {
+      "medianMs": 0.1,
+      "origin": "measured (M180 lab run, this runner class) — the render-ahead build+commit round (3×40-node off-tree builds, one swap each)"
     }
   },
   "pageScenarios": {
     "stream-5k-tokens": {
       "inpP95Ms": 100,
       "cls": 0.01,
-      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms while streaming' + 'CLS = 0 from Vexel' (0.01 = float-sum tolerance); ROADMAP §9 streaming row pins 0 long tasks — enforced from M180; M27 records counts"
+      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms while streaming' + 'CLS = 0 from Vexel' (0.01 = float-sum tolerance); M180 (milestones/M180.md) lands the enforcement — vexelCls attributes shifts to data-vexel-ui sources (evaluateStreamCls in features/stream-stability.ts) and vexelLongTaskCount 0 pins the ROADMAP §9 streaming row",
+      "vexelCls": 0.01,
+      "vexelLongTaskCount": 0
     },
     "load-100-turns": {
       "heapMb": 40,
