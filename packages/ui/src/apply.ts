@@ -72,51 +72,75 @@ interface StyleSheetHandle {
  */
 function buildStyleSheet(doc: Document): StyleSheetHandle {
   const css = generateTokensCss()
+  const owner = doc
+
+  // The `<style>` fallback, injected at most once per root: adoption is
+  // re-run on every theme refresh, and an unguarded append grew a fresh
+  // tokens sheet per settings change in fallback realms.
+  const injectStyle = (root: Document | ShadowRoot): void => {
+    if (root.querySelector?.('style[data-vexel-theme-sheet]')) return
+    const style = owner.createElement('style')
+    style.setAttribute('data-vexel-theme-sheet', '')
+    style.textContent = css
+    // Documents get the stylesheet in <head> (where a <style> belongs);
+    // prepending to the document itself would also defeat DOM
+    // implementations whose `documentElement` is positional (linkedom).
+    // Shadow roots APPEND so first-child assumptions in existing hosts
+    // (and tests) keep seeing the content node first — cascade order is
+    // unaffected by position.
+    const target =
+      'head' in root && 'body' in root
+        ? ((root as Document).head ?? (root as Document).documentElement)
+        : root
+    target.append(style)
+  }
+
   const view = doc.defaultView
   const viewWithSheet = view as unknown as
     | { CSSStyleSheet?: new () => { replaceSync(css: string): void } }
     | undefined
   if (viewWithSheet && typeof viewWithSheet.CSSStyleSheet === 'function') {
-    const sheet = new viewWithSheet.CSSStyleSheet()
-    sheet.replaceSync(css)
-    return {
-      adoptInto(root: Document | ShadowRoot): void {
-        // Assignment (not push): the adoptedStyleSheets getter is a live
-        // array in browsers but a fresh copy (or unset) in some test
-        // realms, where a push would be silently lost.
-        const holder = root as { adoptedStyleSheets?: unknown[] }
-        if (Array.isArray(holder.adoptedStyleSheets)) {
-          if (holder.adoptedStyleSheets.includes(sheet)) return
-          holder.adoptedStyleSheets = [...holder.adoptedStyleSheets, sheet]
-          return
-        }
-        try {
-          holder.adoptedStyleSheets = [sheet]
-        } catch {
-          // Realm without settable adoptedStyleSheets: the theme then rides
-          // the tokens-scoped <style> fallback (the CSS var names are
-          // identical), so behavior is unchanged.
-        }
-      },
+    try {
+      const sheet = new viewWithSheet.CSSStyleSheet()
+      sheet.replaceSync(css)
+      return {
+        adoptInto(root: Document | ShadowRoot): void {
+          // Assignment (not push): the adoptedStyleSheets getter is a live
+          // array in browsers but a fresh copy (or unset) in some test
+          // realms, where a push would be silently lost.
+          const holder = root as { adoptedStyleSheets?: unknown[] }
+          try {
+            if (Array.isArray(holder.adoptedStyleSheets)) {
+              if (holder.adoptedStyleSheets.includes(sheet)) return
+              holder.adoptedStyleSheets = [...holder.adoptedStyleSheets, sheet]
+            } else {
+              holder.adoptedStyleSheets = [sheet]
+            }
+            // Verify the adoption landed: realms with a read-only or
+            // copy-on-read adoptedStyleSheets silently drop the write,
+            // and the tokens would never apply anywhere (every surface
+            // falls back to its hardcoded light colors). Only trust the
+            // sheet when it reads back; otherwise inject the <style>.
+            if (
+              Array.isArray(holder.adoptedStyleSheets) &&
+              holder.adoptedStyleSheets.includes(sheet)
+            ) {
+              return
+            }
+          } catch {
+            // Unsettable adoptedStyleSheets: fall through to the <style>.
+          }
+          injectStyle(root)
+        },
+      }
+    } catch {
+      // Constructable sheets exist but refuse construction/replaceSync
+      // here: the <style> path below carries the same text.
     }
   }
-  const owner = doc
   return {
     adoptInto(root: Document | ShadowRoot): void {
-      const style = owner.createElement('style')
-      style.setAttribute('data-vexel-theme-sheet', '')
-      style.textContent = css
-      // Documents get the stylesheet in <head> (where a <style> belongs);
-      // prepending to the document itself would also defeat DOM
-      // implementations whose `documentElement` is positional (linkedom).
-      // Shadow roots APPEND so first-child assumptions in existing hosts
-      // (and tests) keep seeing the content node first — cascade order is
-      // unaffected by position.
-      const target =
-        'head' in root && 'body' in root
-          ? ((root as Document).head ?? (root as Document).documentElement)
-          : root
-      target.append(style)
+      injectStyle(root)
     },
   }
 }
@@ -194,11 +218,18 @@ export function initPageTheme(deps: ThemeEngineDeps): ThemeEngine {
   const resolve = (): ResolvedTheme => {
     const darkMq = matchMedia?.('(prefers-color-scheme: dark)')
     const forcedMq = matchMedia?.('(forced-colors: active)')
+    const forcedColors = forcedMq?.matches === true
+    const preference = deps.preference()
+    // Luminance is only consulted for the `system` preference on a
+    // non-forced page (resolveTheme short-circuits otherwise); sampling
+    // it unconditionally forced a getComputedStyle style flush on every
+    // settings change for explicit-theme users.
+    const pageLuminance = preference === 'system' && !forcedColors ? readPageLuminance() : 0.5
     return resolveTheme({
-      preference: deps.preference(),
+      preference,
       prefersDark: darkMq?.matches === true,
-      pageLuminance: readPageLuminance(),
-      forcedColors: forcedMq?.matches === true,
+      pageLuminance,
+      forcedColors,
     })
   }
 
@@ -333,6 +364,13 @@ export function initPageViewport(deps: ViewportEngineDeps): ViewportEngine {
   let keyboardInset = 0
   const unsubs: (() => void)[] = []
 
+  // Last published values: a resize storm at one width resolves to the
+  // same plan, and re-stamping identical attributes on <html> needlessly
+  // invalidates style across the page and every shadow tree.
+  let publishedTier: string | null = null
+  let publishedDensity: string | null = null
+  let publishedMotion: string | null = null
+
   const refresh = (): ViewportPlan => {
     current = resolveViewportPlan({
       width: size.width(),
@@ -341,9 +379,18 @@ export function initPageViewport(deps: ViewportEngineDeps): ViewportEngine {
       visualViewport: size.hasVisualViewport,
     })
     const root = deps.doc.documentElement
-    root.setAttribute(TIER_ATTRIBUTE, current.tier)
-    root.setAttribute(DENSITY_ATTRIBUTE, current.density)
-    root.setAttribute(MOTION_ATTRIBUTE, current.motion)
+    if (publishedTier !== current.tier) {
+      publishedTier = current.tier
+      root.setAttribute(TIER_ATTRIBUTE, current.tier)
+    }
+    if (publishedDensity !== current.density) {
+      publishedDensity = current.density
+      root.setAttribute(DENSITY_ATTRIBUTE, current.density)
+    }
+    if (publishedMotion !== current.motion) {
+      publishedMotion = current.motion
+      root.setAttribute(MOTION_ATTRIBUTE, current.motion)
+    }
     return current
   }
 

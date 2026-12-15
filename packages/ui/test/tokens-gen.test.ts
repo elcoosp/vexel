@@ -37,6 +37,16 @@ describe('M29 — tokens.css is generated from the palette (docs-match-code)', (
     expect(css).toMatch(/\[data-vexel-theme='high-contrast'\]/)
     expect(css).toMatch(/forced-colors/)
   })
+
+  it('carries shadow-tree selectors so adopted sheets theme shadow roots directly', () => {
+    const css = generateTokensCss()
+    // Inside a shadow tree `:root`/`[data-vexel-theme]` on <html> cannot
+    // match, so the adopted sheet needs `:host` (light defaults) and
+    // `:host-context(...)` (the html attribute, seen from the host).
+    expect(css).toContain(':host-context(')
+    expect(css).toMatch(/:host-context\(\[data-vexel-theme='dark'\]\)/)
+    expect(css).toMatch(/:host[,\s{]/)
+  })
 })
 
 describe('M29 — docs/design-tokens.md swatch page (docs-match-code)', () => {

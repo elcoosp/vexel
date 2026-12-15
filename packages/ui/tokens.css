@@ -6,7 +6,8 @@
  */
 
 :root,
-[data-vexel-theme='light'] {
+[data-vexel-theme='light'],
+:host {
   --vx-accent: #1a73e8;
   --vx-accent-hover: #1557b0;
   --vx-accent-text: #1967d2;
@@ -31,7 +32,8 @@
   --vx-danger-soft: #fce8e6;
 }
 
-[data-vexel-theme='dark'] {
+[data-vexel-theme='dark'],
+:host-context([data-vexel-theme='dark']) {
   --vx-accent: #8ab4f8;
   --vx-accent-hover: #aecbfa;
   --vx-accent-text: #a8c7fa;
@@ -56,7 +58,8 @@
   --vx-danger-soft: #3c2622;
 }
 
-[data-vexel-theme='high-contrast'] {
+[data-vexel-theme='high-contrast'],
+:host-context([data-vexel-theme='high-contrast']) {
   --vx-accent: #0b57d0;
   --vx-accent-hover: #0842a0;
   --vx-accent-text: #0842a0;
@@ -82,7 +85,8 @@
 }
 
 /* M32: motion presets — durations/easings as tokens (source: src/motion.ts). */
-:root {
+:root,
+:host {
   --vx-motion-press-duration: 160ms;
   --vx-motion-press-ease: cubic-bezier(0, 0, 0.58, 1);
   --vx-motion-release-duration: 433ms;
@@ -100,13 +104,15 @@
  * viewport engine publishes on [data-vexel-density=touch] enforces the
  * 44 px floor ("Touch targets ≥ 44 px"). Tier breakpoints mirror
  * src/responsive.ts (compact ≤ 600px, regular ≤ 1024px, wide above). */
-:root {
+:root,
+:host {
   --vx-touch-min: 0px;
   --vx-touch-target-min: 44px;
   --vx-viewport-compact-max: 600px;
   --vx-viewport-regular-max: 1024px;
 }
-[data-vexel-density='touch'] {
+[data-vexel-density='touch'],
+:host-context([data-vexel-density='touch']) {
   --vx-touch-min: 44px;
 }
 
@@ -115,7 +121,8 @@
   :root,
   [data-vexel-theme='light'],
   [data-vexel-theme='dark'],
-  [data-vexel-theme='high-contrast'] {
+  [data-vexel-theme='high-contrast'],
+  :host {
     --vx-surface: Canvas;
     --vx-surface-solid: Canvas;
     --vx-surface-subtle: Canvas;

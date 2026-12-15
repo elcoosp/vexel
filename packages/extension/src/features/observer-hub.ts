@@ -141,6 +141,27 @@ export function createObserverHub(ports: ObserverHubPorts): ObserverHub {
   const isElement = (node: Node): boolean => node.nodeType === 1
   const resolveRoot =
     ports.resolveRoot ?? ((node: Node) => (isElement(node) ? (node as unknown as Element) : null))
+  // Dirty-root resolution walks ancestors (the adapter's closest() turn
+  // lookup) — during streaming the same elements mutate dozens of times
+  // per second, so cache the verdict per element. Turn roots are stable
+  // for an element's lifetime in place (nodes append inside their turn,
+  // they do not migrate across turns); a cached root that has since been
+  // disconnected is re-resolved rather than trusted. The WeakMap key
+  // dies with the element, so detached subtrees cost no memory.
+  const rootCache = new WeakMap<Element, Element | null>()
+  const resolveCached = (node: Node): Element | null => {
+    const keyEl = isElement(node)
+      ? (node as unknown as Element)
+      : (((node as Node & { parentElement?: Element | null }).parentElement ??
+          node) as unknown as Element)
+    if (rootCache.has(keyEl)) {
+      const cached = rootCache.get(keyEl) ?? null
+      if (cached === null || cached.isConnected !== false) return cached
+    }
+    const root = resolveRoot(node)
+    rootCache.set(keyEl, root)
+    return root
+  }
   const requestFrame = ports.requestFrame ?? defaultFrameScheduler().requestFrame
   const cancelFrame = ports.cancelFrame ?? defaultFrameScheduler().cancelFrame
   const scheduleIdle = ports.scheduleIdle ?? defaultIdleScheduler().scheduleIdle
@@ -213,10 +234,8 @@ export function createObserverHub(ports: ObserverHubPorts): ObserverHub {
       // attribute/characterData flips. linkedom-style implementations
       // report the observed node as `target`, so the moved nodes are the
       // reliable signal in every environment.
-      const moved = [...(record.addedNodes ?? []), ...(record.removedNodes ?? [])]
-      const probes = moved.length > 0 ? moved : [record.target]
-      for (const node of probes) {
-        const root = resolveRoot(node)
+      const consider = (node: Node): void => {
+        const root = resolveCached(node)
         const candidate =
           root ??
           (isElement(node)
@@ -230,6 +249,16 @@ export function createObserverHub(ports: ObserverHubPorts): ObserverHub {
           added = true
         }
       }
+      let sawMoved = false
+      for (const node of record.addedNodes ?? []) {
+        sawMoved = true
+        consider(node)
+      }
+      for (const node of record.removedNodes ?? []) {
+        sawMoved = true
+        consider(node)
+      }
+      if (!sawMoved) consider(record.target)
     }
     if (!added || !frameBatch) return
     stats.dirtyMax = Math.max(stats.dirtyMax, frameBatch.roots.size)

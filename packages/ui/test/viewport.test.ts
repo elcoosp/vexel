@@ -142,6 +142,47 @@ describe('M154 — initPageViewport: attribute publication', () => {
   })
 })
 
+describe('M154 — initPageViewport: cheap refresh', () => {
+  it('writes no attributes when a resize refresh resolves to the same plan', () => {
+    let sets = 0
+    const attrs = new Map<string, string>()
+    const documentElement = {
+      setAttribute(name: string, value: string): void {
+        sets++
+        attrs.set(name, value)
+      },
+      style: {
+        setProperty(): void {},
+      },
+    }
+    const doc = { documentElement } as unknown as Document
+    let resizeCb: (() => void) | undefined
+    const engine = initPageViewport({
+      doc,
+      matchMedia: fakeMatchMedia({ [COARSE]: { matches: false, listeners: new Set() } }),
+      size: {
+        width: () => 1280,
+        hasVisualViewport: true,
+        onResize(cb: () => void) {
+          resizeCb = cb
+          return () => {
+            resizeCb = undefined
+          }
+        },
+      },
+    })
+    const afterInit = sets
+    expect(afterInit).toBeGreaterThan(0)
+    // A resize storm at the same width must not re-stamp <html> (each
+    // write invalidates style across the page and every shadow tree).
+    resizeCb?.()
+    resizeCb?.()
+    resizeCb?.()
+    expect(sets).toBe(afterInit)
+    engine.dispose()
+  })
+})
+
 describe('M154 — initPageViewport: virtual keyboard handling', () => {
   it('publishes --vx-keyboard-inset while tracking and resets on close', () => {
     const { doc, styles } = fakeDoc()

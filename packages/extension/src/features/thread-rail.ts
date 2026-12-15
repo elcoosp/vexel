@@ -717,8 +717,13 @@ export function initThreadRail(adapter?: SiteAdapter, notify?: NotifyFn): (() =>
   )
 
   // --- observer-driven refresh (M10 hub; no timers) -----------------------
+  // The idle lane, deliberately not user-visible: refresh() rebuilds the
+  // outline + budget bars over the whole thread, so running it on the
+  // per-frame lane made every streaming token pay a full-thread rebuild
+  // (the signature changes with every token). Idle deliveries still land
+  // promptly between frames — the rail is a navigation aid, not paint.
   const hub = getSharedObserverHub()
-  const unsubHub = hub?.subscribe({ priority: 'user-visible', label: 'thread-rail' }, () => {
+  const unsubHub = hub?.subscribe({ priority: 'idle', label: 'thread-rail' }, () => {
     refresh()
   })
 

@@ -122,6 +122,34 @@ describe('M29 — the shared tokens stylesheet (one parse, every root)', () => {
     expect(sheet?.textContent).toContain("[data-vexel-theme='dark']")
   })
 
+  it('never duplicates the fallback <style> on repeated refresh/adopt', () => {
+    const e = engine()
+    e.refresh()
+    e.refresh()
+    expect(doc.querySelectorAll('style[data-vexel-theme-sheet]').length).toBe(1)
+    const host = doc.createElement('div')
+    const shadow = host.attachShadow({ mode: 'open' })
+    adoptVexelTheme(shadow)
+    adoptVexelTheme(shadow)
+    e.adopt(shadow)
+    expect(shadow.querySelectorAll('style[data-vexel-theme-sheet]').length).toBe(1)
+  })
+
+  it('does not sample page luminance for an explicit preference (no style flush)', () => {
+    preference = 'dark'
+    let samples = 0
+    initPageTheme({
+      doc,
+      matchMedia: () => undefined,
+      preference: () => preference,
+      readPageLuminance: () => {
+        samples++
+        return 0.9
+      },
+    })
+    expect(samples).toBe(0)
+  })
+
   it('adopts into shadow roots via adoptVexelTheme (single shared sheet)', () => {
     engine()
     const host = doc.createElement('div')

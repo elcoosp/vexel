@@ -270,6 +270,37 @@ describe('M10 — hints are accelerators, never the sole trigger', () => {
   })
 })
 
+describe('M10 — dirty-root resolution is cached per element', () => {
+  it('resolves the same mutated element once across batches (streaming storms)', () => {
+    const env = makeEnv()
+    const t1 = { name: 'turn-1' } as unknown as Element
+    const inner = { name: 'inner' } as unknown as Element
+    let resolveCalls = 0
+    const hub = createObserverHub({
+      ...env.ports,
+      resolveRoot: (node) => {
+        resolveCalls++
+        return node === inner ? t1 : null
+      },
+    })
+    const delivered: Array<Set<Element>> = []
+    const unsub = hub.subscribe({ priority: 'user-visible' }, (dirty) =>
+      delivered.push(new Set(dirty))
+    )
+    // Three separate streaming batches all mutate the same inner element:
+    // the expensive closest()-walk must run once, not per record.
+    for (let i = 0; i < 3; i++) {
+      env.emit([{ target: inner }])
+      env.flushFrame()
+    }
+    expect(resolveCalls).toBe(1)
+    expect(delivered.length).toBe(3)
+    for (const dirty of delivered) expect(dirty.has(t1)).toBe(true)
+    unsub()
+    hub.dispose()
+  })
+})
+
 describe('M10 — perf counters (the lab hooks)', () => {
   it('counts observer callbacks, deliveries, dirty-set peak and delivery time', () => {
     const env = makeEnv()

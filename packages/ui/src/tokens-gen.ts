@@ -9,7 +9,9 @@
  *   [data-vexel-theme="high-contrast"]  → high-contrast roles
  *   @media (forced-colors: active)      → let the UA palette take over
  * (the attribute scopes make shadow roots usable: the host attribute
- * inherits into every shadow tree, one parse for all of them).
+ * inherits into every shadow tree, one parse for all of them; the
+ * `:host` / `:host-context(...)` arms theme adopted sheets inside
+ * shadow trees, where `:root` and ancestor attributes cannot match).
  *
  * Regenerate after palette changes: node scripts/generate-tokens.ts
  */
@@ -56,10 +58,17 @@ const ROLE_TO_CSS_VAR: Record<keyof ColorPalette, string> = {
 
 // oxfmt-stable: single-quoted attribute selectors, one blank line between
 // blocks (the committed bytes are pinned by tests AND by `pnpm fmt:check`).
+// The `:host` / `:host-context(...)` arms are the shadow-tree forms: inside
+// a shadow root neither `:root` nor an ancestor's `[data-vexel-theme]`
+// attribute can match, so an adopted sheet needs `:host` for the light
+// defaults and `:host-context(<html attribute>)` for the scoped themes
+// (`:host-context` out-specifies `:host`, so dark still wins over the
+// light defaults on a dark page).
 const THEME_SELECTORS: Record<VexelTheme, string> = {
-  light: ":root,\n[data-vexel-theme='light']",
-  dark: "[data-vexel-theme='dark']",
-  'high-contrast': "[data-vexel-theme='high-contrast']",
+  light: ":root,\n[data-vexel-theme='light'],\n:host",
+  dark: "[data-vexel-theme='dark'],\n:host-context([data-vexel-theme='dark'])",
+  'high-contrast':
+    "[data-vexel-theme='high-contrast'],\n:host-context([data-vexel-theme='high-contrast'])",
 }
 
 const TOKEN_ROLES = Object.keys(ROLE_TO_CSS_VAR) as (keyof ColorPalette)[]
@@ -89,7 +98,8 @@ export function generateTokensCss(): string {
   blocks.push(
     [
       '/* M32: motion presets — durations/easings as tokens (source: src/motion.ts). */',
-      ':root {',
+      ':root,',
+      ':host {',
       motionPresetCssVars(),
       '}',
     ].join('\n')
@@ -102,13 +112,15 @@ export function generateTokensCss(): string {
       ' * viewport engine publishes on [data-vexel-density=touch] enforces the',
       ' * 44 px floor ("Touch targets ≥ 44 px"). Tier breakpoints mirror',
       ' * src/responsive.ts (compact ≤ 600px, regular ≤ 1024px, wide above). */',
-      ':root {',
+      ':root,',
+      ':host {',
       '  --vx-touch-min: 0px;',
       '  --vx-touch-target-min: ' + String(TOUCH_TARGET_MIN_PX) + 'px;',
       '  --vx-viewport-compact-max: ' + String(COMPACT_MAX_WIDTH) + 'px;',
       '  --vx-viewport-regular-max: ' + String(REGULAR_MAX_WIDTH) + 'px;',
       '}',
-      "[data-vexel-density='touch'] {",
+      "[data-vexel-density='touch'],",
+      ":host-context([data-vexel-density='touch']) {",
       '  --vx-touch-min: ' + String(TOUCH_TARGET_MIN_PX) + 'px;',
       '}',
     ].join('\n')
@@ -117,7 +129,7 @@ export function generateTokensCss(): string {
     [
       '/* M29: forced-colors users get the user agent palette, not ours. */',
       '@media (forced-colors: active) {',
-      "  :root,\n  [data-vexel-theme='light'],\n  [data-vexel-theme='dark'],\n  [data-vexel-theme='high-contrast'] {",
+      "  :root,\n  [data-vexel-theme='light'],\n  [data-vexel-theme='dark'],\n  [data-vexel-theme='high-contrast'],\n  :host {",
       '    --vx-surface: Canvas;',
       '    --vx-surface-solid: Canvas;',
       '    --vx-surface-subtle: Canvas;',
