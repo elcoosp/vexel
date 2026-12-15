@@ -210,7 +210,9 @@ describe('M164 — the session target rides the same wire (one protocol, two fla
       editor.attach({
         command: 'attach-selection',
         params: selectionParams(),
-        target: 'emacs',
+        // M165 landed the terminal family, so emacs is a known target
+        // now — an id from NO family still refuses.
+        target: 'textpad',
         actor: 'ide-unknown',
         now: NOW,
       })
