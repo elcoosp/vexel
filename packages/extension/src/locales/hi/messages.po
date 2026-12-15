@@ -600,7 +600,8 @@ msgstr "आरोही"
 msgid "Attach"
 msgstr "संलग्न करें"
 
-#: src/features/github-buttons.ts:154
+#: src/features/forge-buttons.ts:158
+#: src/features/github-buttons.ts:150
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "फिर भी अटैच करें"
@@ -671,19 +672,23 @@ msgstr "लॉग टेल संलग्न करें"
 msgid "Attach text"
 msgstr "टेक्स्ट अटैच करें"
 
-#: src/features/github-buttons.ts:62
+#: src/features/forge-buttons.ts:63
+#: src/features/github-buttons.ts:56
 msgid "Attach the commit to the composer"
 msgstr "कंपोज़र में कमिट संलग्न करें"
 
-#: src/features/github-buttons.ts:52
+#: src/features/forge-buttons.ts:58
+#: src/features/github-buttons.ts:51
 msgid "Attach the diff to the composer"
 msgstr "कंपोज़र में डिफ़ संलग्न करें"
 
-#: src/features/github-buttons.ts:70
+#: src/features/forge-buttons.ts:65
+#: src/features/github-buttons.ts:58
 msgid "Attach the failing logs to the composer"
 msgstr "कंपोज़र में विफल लॉग संलग्न करें"
 
-#: src/features/github-buttons.ts:66
+#: src/features/forge-buttons.ts:64
+#: src/features/github-buttons.ts:57
 msgid "Attach the file to the composer"
 msgstr "कंपोज़र में फ़ाइल संलग्न करें"
 
@@ -691,7 +696,8 @@ msgstr "कंपोज़र में फ़ाइल संलग्न क�
 msgid "Attach the selected entry"
 msgstr "चयनित प्रविष्टि अटैच करें"
 
-#: src/features/github-buttons.ts:58
+#: src/features/forge-buttons.ts:62
+#: src/features/github-buttons.ts:55
 msgid "Attach the thread to the composer"
 msgstr "कंपोज़र में थ्रेड संलग्न करें"
 
@@ -1425,7 +1431,7 @@ msgid "Collapse"
 msgstr "समेटें"
 
 #: src/features/thread-rail.ts:357
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Collapse outline"
 msgstr "रूपरेखा समेटें"
 
@@ -1784,7 +1790,8 @@ msgstr "पथ सहित कॉपी करें"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "अपने उपयोग आंकड़े JSON के रूप में क्लिपबोर्ड पर कॉपी करें"
 
-#: src/features/github-buttons.ts:173
+#: src/features/forge-buttons.ts:177
+#: src/features/github-buttons.ts:169
 msgid "Could not attach this context."
 msgstr "इस संदर्भ को संलग्न नहीं किया जा सका।"
 
@@ -2522,6 +2529,14 @@ msgstr "फ़ोल्डर/फ़ाइल.ext"
 msgid "Follow-up inserted"
 msgstr "फ़ॉलो-अप डाला गया"
 
+#: src/features/forge-receiver.ts:50
+msgid "Forge context attached to the composer (not sent)."
+msgstr "फोर्ज संदर्भ संगीतकार में जोड़ा गया (नहीं भेजा गया)।"
+
+#: src/features/forge-receiver.ts:51
+msgid "Forge context copied — no composer found on this tab."
+msgstr "फोर्ज संदर्भ कॉपी किया गया — इस टैब पर संगीतकार नहीं मिला।"
+
 #: src/popup.ts:218
 msgid "Forget bridge"
 msgstr "Bridge भूलें"
@@ -2572,11 +2587,11 @@ msgstr "खुश पथ, सीमाएँ और विफलताओं क
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "बनाया गया सारांश — {engineLabel}, उत्तर से मिलाकर सत्यापित करें."
 
-#: src/features/github-receiver.ts:47
+#: src/features/github-receiver.ts:49
 msgid "GitHub context attached to the composer (not sent)."
 msgstr "GitHub संदर्भ कंपोज़र में संलग्न (नहीं भेजा गया)।"
 
-#: src/features/github-receiver.ts:48
+#: src/features/github-receiver.ts:50
 msgid "GitHub context copied — no composer found on this tab."
 msgstr "GitHub संदर्भ कॉपी किया — इस टैब पर कंपोज़र नहीं मिला।"
 
@@ -2596,7 +2611,12 @@ msgstr "लक्ष्य (प्रति पंक्ति एक)"
 msgid "Grant denied — review the capability policy and try again"
 msgstr "अनुमति अस्वीकृत — क्षमता नीति की समीक्षा करें और फिर से प्रयास करें"
 
-#: src/features/github-buttons.ts:162
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:166
+msgid "Grant the {0} permission in Vexel settings first."
+msgstr "पहले Vexel सेटिंग्स में {0} अनुमति दें।"
+
+#: src/features/github-buttons.ts:158
 msgid "Grant the github.com permission in Vexel settings first."
 msgstr "पहले Vexel सेटिंग्स में github.com अनुमति दें।"
 
@@ -3332,7 +3352,8 @@ msgstr "अगला प्रॉम्प्ट"
 msgid "No answers yet — ask something first."
 msgstr "अभी कोई उत्तर नहीं — पहले कुछ पूछें."
 
-#: src/features/github-buttons.ts:170
+#: src/features/forge-buttons.ts:174
+#: src/features/github-buttons.ts:166
 msgid "No assistant tab found — open your assistant and try again."
 msgstr "कोई असिस्टेंट टैब नहीं मिला — अपना असिस्टेंट खोलें और फिर से प्रयास करें।"
 
@@ -4765,7 +4786,8 @@ msgstr "बदलाव समीक्षा"
 msgid "Review failed"
 msgstr "समीक्षा विफल"
 
-#: src/features/github-buttons.ts:53
+#: src/features/forge-buttons.ts:59
+#: src/features/github-buttons.ts:52
 msgid "Review mode: draft the review checklist"
 msgstr "समीक्षा मोड: समीक्षा चेकलिस्ट ड्राफ़्ट"
 
@@ -5286,7 +5308,7 @@ msgid "Shortcuts"
 msgstr "शॉर्टकट"
 
 #: src/features/thread-rail.ts:275
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Show outline"
 msgstr "रूपरेखा दिखाएँ"
 
@@ -5322,7 +5344,12 @@ msgstr "पक्ष B"
 msgid "Side B answer"
 msgstr "पक्ष B उत्तर"
 
-#: src/features/github-buttons.ts:166
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:170
+msgid "Sign in to {0} in the Vexel keychain first."
+msgstr "पहले Vexel कीचेन में {0} में साइन इन करें।"
+
+#: src/features/github-buttons.ts:162
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "पहले Vexel कीचेन में GitHub में साइन इन करें।"
 
@@ -5959,7 +5986,8 @@ msgstr "यह डायग्राम स्थानीय रूप से �
 msgid "This engine may send audio off this device while dictating."
 msgstr "डिक्टेट करते समय यह इंजन ऑडियो इस डिवाइस से बाहर भेज सकता है."
 
-#: src/features/github-buttons.ts:151
+#: src/features/forge-buttons.ts:155
+#: src/features/github-buttons.ts:147
 msgid "This is a private repository — its content would be attached to your assistant tab."
 msgstr "यह एक निजी रिपॉज़िटरी है — इसकी सामग्री आपके असिस्टेंट टैब में संलग्न होगी।"
 
@@ -6419,7 +6447,11 @@ msgstr "Vexel — Skills (/) और फ़ाइलें (@)"
 msgid "Vexel DevTools capture"
 msgstr "Vexel DevTools कैप्चर"
 
-#: src/features/github-buttons.ts:108
+#: src/features/forge-buttons.ts:112
+msgid "Vexel forge context"
+msgstr "Vexel फोर्ज संदर्भ"
+
+#: src/features/github-buttons.ts:104
 msgid "Vexel GitHub context"
 msgstr "Vexel GitHub संदर्भ"
 
