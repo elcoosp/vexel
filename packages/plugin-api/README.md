@@ -83,6 +83,18 @@ transport — exported only for the local diagnostics bundle and wipeable.
 capability call through the REAL M141 runtime — grants, budgets and
 audits are the production code, only the sandbox boundary is in-process.
 
+## The M143 test harness
+
+`createSimulatedPage` builds the host state a plugin author tests against:
+a composer (insert/read/selection), threads (code blocks), a workspace
+(context files), plugin-scoped storage budgeted through the M141 write
+plan, recorded notifications and fetches. `createPluginTestHarness` binds
+it to the REAL runtime over the M142 mock host: explicit grant helpers
+(`grantAll` never grants `network.fetch`; `grantOnly`; `revokeAll`), a
+default scaffold-fixture module activated exactly once, `assertNoDrift`
+and the usage ledger. See `test/harness.test.ts` and
+`examples/plugin-kit.mts`.
+
 ## The five reference plugins
 
 - `examples/ref-hello-command.ts` — a command inserting text via `composer.insert`
