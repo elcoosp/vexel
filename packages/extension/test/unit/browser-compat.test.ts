@@ -83,9 +83,16 @@ describe('M151 — isFirefox', () => {
 })
 
 describe('M151 — probeParityFeatures (the automated feature probes)', () => {
-  it('Chrome answers native across the whole table', () => {
+  it('Chrome answers native across the whole table (M149: handlers stay Firefox-only)', () => {
     const probes = probeParityFeatures(CHROME)
     for (const feature of PARITY_FEATURES) {
+      if (feature.id === 'protocol-handlers') {
+        // M147/ADR 0110: Chromium extensions cannot register protocol
+        // handlers — the derived Firefox manifest carries the key and the
+        // parity row documents the gap.
+        expect(probes[feature.id], feature.id).toBe('unavailable')
+        continue
+      }
       expect(probes[feature.id], feature.id).toBe('native')
     }
   })
@@ -169,7 +176,7 @@ describe('M152 — the Safari probe profile (the app-extension shape)', () => {
   it('summarizeParity over the Safari shape feeds the doctor platform.compat input', () => {
     const summary = summarizeParity(SAFARI)
     expect(summary.degraded).toEqual(['optional-host-permissions', 'native-messaging'])
-    expect(summary.missing).toEqual(['file-system-access', 'offscreen-documents'])
+    expect(summary.missing).toEqual(['file-system-access', 'offscreen-documents', 'protocol-handlers'])
   })
 
   it('the probe verdicts match the core table for every feature id', () => {
