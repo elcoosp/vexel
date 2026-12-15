@@ -157,6 +157,11 @@ msgstr "{0} of {1} turns selected"
 msgid "{0} possible secrets"
 msgstr "{0} possible secrets"
 
+#. placeholder {0}: String(preview.suppressed)
+#: src/features/metrics-transparency.ts:66
+msgid "{0} small buckets stay local (below the threshold)"
+msgstr "{0} small buckets stay local (below the threshold)"
+
 #. placeholder {0}: String(status.entries)
 #. placeholder {1}: status.model
 #: src/features/embeddings-manager-panel.ts:257
@@ -365,11 +370,11 @@ msgstr "Accepted"
 msgid "active patch revision {0}"
 msgstr "active patch revision {0}"
 
-#: src/options.ts:1033
+#: src/options.ts:1048
 msgid "Active profile"
 msgstr "Active profile"
 
-#: src/options.ts:981
+#: src/options.ts:996
 msgid "Activity log"
 msgstr "Activity log"
 
@@ -401,9 +406,13 @@ msgstr "Adopt"
 msgid "Adopt preference"
 msgstr "Adopt preference"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Advanced"
 msgstr "Advanced"
+
+#: src/options.ts:931
+msgid "Aggregate metrics"
+msgstr "Aggregate metrics"
 
 #: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
@@ -455,7 +464,7 @@ msgstr "All sites"
 msgid "All systems normal"
 msgstr "All systems normal"
 
-#: src/options.ts:90
+#: src/options.ts:91
 msgid "Allow cloud speech engines"
 msgstr "Allow cloud speech engines"
 
@@ -552,7 +561,7 @@ msgstr "Apply all blocked by policy: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Apply every file of this answer as one atomic batch"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Apply import"
 msgstr "Apply import"
 
@@ -757,7 +766,7 @@ msgstr "Attached file: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "Attachment could not be removed"
 
-#: src/options.ts:106
+#: src/options.ts:107
 msgid "Attachment manager panel"
 msgstr "Attachment manager panel"
 
@@ -807,7 +816,7 @@ msgid "auto"
 msgstr "auto"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:252
+#: src/options.ts:253
 msgid "Auto"
 msgstr "Auto"
 
@@ -824,7 +833,7 @@ msgstr "Auto rule"
 msgid "Auto rule attached {0}."
 msgstr "Auto rule attached {0}."
 
-#: src/options.ts:81
+#: src/options.ts:82
 msgid "Auto-format repaired code"
 msgstr "Auto-format repaired code"
 
@@ -890,11 +899,11 @@ msgstr "Branch point"
 msgid "Branches"
 msgstr "Branches"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Bridge journal purged"
 msgstr "Bridge journal purged"
 
@@ -924,7 +933,7 @@ msgstr "Bridge paired"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Bridge paired — signed requests enabled"
 
-#: src/options.ts:114
+#: src/options.ts:115
 msgid "Bridge pairing"
 msgstr "Bridge pairing"
 
@@ -936,7 +945,7 @@ msgstr "Bridge pairing expired — pair again"
 msgid "Bridge running"
 msgstr "Bridge running"
 
-#: src/options.ts:758
+#: src/options.ts:759
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge unreachable — journal kept"
 
@@ -964,7 +973,7 @@ msgstr "Browser unsupported"
 msgid "Budget"
 msgstr "Budget"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Budget warn threshold (%)"
 msgstr "Budget warn threshold (%)"
 
@@ -1004,7 +1013,7 @@ msgstr "Bundled local engine"
 msgid "bundled selectors (no patch applied)"
 msgstr "bundled selectors (no patch applied)"
 
-#: src/options.ts:102
+#: src/options.ts:103
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "Cache answers on this device"
@@ -1014,7 +1023,7 @@ msgstr "Cache answers on this device"
 msgid "cached"
 msgstr "cached"
 
-#: src/options.ts:103
+#: src/options.ts:104
 msgid "Cached answers expire after (days)"
 msgstr "Cached answers expire after (days)"
 
@@ -1037,8 +1046,8 @@ msgstr "Cached last exchange ({0} turns) • Reading"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:802
-#: src/options.ts:833
+#: src/options.ts:803
+#: src/options.ts:834
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -1050,7 +1059,7 @@ msgstr "Cancelled"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 
-#: src/options.ts:959
+#: src/options.ts:974
 msgid "Capability grants"
 msgstr "Capability grants"
 
@@ -1112,8 +1121,8 @@ msgstr "Chain broken at position {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "Chain verified — every recorded entry is intact."
 
-#: src/options.ts:183
-#: src/options.ts:214
+#: src/options.ts:184
+#: src/options.ts:215
 msgid "Change"
 msgstr "Change"
 
@@ -1126,6 +1135,15 @@ msgstr "changed"
 #: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "Channel {state} (opt-in)"
+
+#: src/features/metrics-transparency.ts:63
+msgid "Channel off — nothing is collected or sent"
+msgstr "Channel off — nothing is collected or sent"
+
+#. placeholder {0}: String(status.dayCount)
+#: src/features/metrics-transparency.ts:62
+msgid "Channel on — {0} buckets above the anonymity threshold"
+msgstr "Channel on — {0} buckets above the anonymity threshold"
 
 #: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
@@ -1203,11 +1221,11 @@ msgstr "Clear"
 msgid "Clear all"
 msgstr "Clear all"
 
-#: src/options.ts:829
+#: src/options.ts:830
 msgid "Clear all Vexel data"
 msgstr "Clear all Vexel data"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear all Vexel data?"
 msgstr "Clear all Vexel data?"
 
@@ -1216,7 +1234,7 @@ msgstr "Clear all Vexel data?"
 msgid "Clear cached threads"
 msgstr "Clear cached threads"
 
-#: src/options.ts:836
+#: src/options.ts:837
 msgid "Clear everything"
 msgstr "Clear everything"
 
@@ -1234,7 +1252,7 @@ msgid "Clear vectors"
 msgstr "Clear vectors"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:759
+#: src/options.ts:760
 msgid "Cleared {0} storage entries"
 msgstr "Cleared {0} storage entries"
 
@@ -1454,11 +1472,11 @@ msgid "Code only"
 msgstr "Code only"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:95
+#: src/options.ts:96
 msgid "Code reading"
 msgstr "Code reading"
 
-#: src/options.ts:80
+#: src/options.ts:81
 msgid "Code repair"
 msgstr "Code repair"
 
@@ -1497,7 +1515,7 @@ msgstr "Collecting failed — the inspected page refused the collector."
 msgid "Command"
 msgstr "Command"
 
-#: src/options.ts:107
+#: src/options.ts:108
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "Command palette"
@@ -1617,7 +1635,7 @@ msgstr "Connected: {name} (click to switch)"
 msgid "Console"
 msgstr "Console"
 
-#: src/options.ts:48
+#: src/options.ts:49
 msgid "Context"
 msgstr "Context"
 
@@ -1630,7 +1648,7 @@ msgstr "Context budget"
 msgid "Context budget opened"
 msgstr "Context budget opened"
 
-#: src/options.ts:77
+#: src/options.ts:78
 msgid "Context token budget"
 msgstr "Context token budget"
 
@@ -1866,7 +1884,7 @@ msgstr "Could not wipe the counters."
 msgid "Counters wiped."
 msgstr "Counters wiped."
 
-#: src/options.ts:1039
+#: src/options.ts:1054
 msgid "Create from current settings"
 msgstr "Create from current settings"
 
@@ -1893,7 +1911,7 @@ msgstr "Data summarized: {0} rows, {1} tokens instead of {2}"
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Debug and test, end to end"
 
-#: src/options.ts:115
+#: src/options.ts:116
 msgid "Debug logging"
 msgstr "Debug logging"
 
@@ -1912,7 +1930,7 @@ msgstr "Default voice"
 msgid "Delete"
 msgstr "Delete"
 
-#: src/options.ts:1042
+#: src/options.ts:1057
 msgid "Delete active profile"
 msgstr "Delete active profile"
 
@@ -1958,7 +1976,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools report copied — no composer found on this tab."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:896
+#: src/options.ts:897
 msgid "Diagnostics"
 msgstr "Diagnostics"
 
@@ -1984,11 +2002,11 @@ msgstr "Dictation idle"
 msgid "Dictation is off — enable it in settings first."
 msgstr "Dictation is off — enable it in settings first."
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Dictation language"
 msgstr "Dictation language"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Dictation mode"
 msgstr "Dictation mode"
 
@@ -2052,7 +2070,7 @@ msgid "Dismiss the suggestion"
 msgstr "Dismiss the suggestion"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:856
+#: src/options.ts:857
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2183,6 +2201,10 @@ msgstr "End workflow"
 msgid "Engine"
 msgstr "Engine"
 
+#: src/features/metrics-transparency.ts:148
+msgid "Erase everything"
+msgstr "Erase everything"
+
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "Error"
@@ -2208,7 +2230,7 @@ msgstr "Errors and warnings"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 
-#: src/options.ts:901
+#: src/options.ts:902
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 
@@ -2246,11 +2268,11 @@ msgstr "Estimates ride the on-device M42 token counter (+/-20% p95 calibration).
 msgid "Every message"
 msgstr "Every message"
 
-#: src/options.ts:986
+#: src/options.ts:1001
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 
-#: src/options.ts:786
+#: src/options.ts:787
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Every Vexel behavior you can tune, with its default one click away."
 
@@ -2326,7 +2348,7 @@ msgstr "Export PNG"
 msgid "Export redacted: {0}"
 msgstr "Export redacted: {0}"
 
-#: src/options.ts:797
+#: src/options.ts:798
 msgid "Export settings"
 msgstr "Export settings"
 
@@ -2425,7 +2447,7 @@ msgstr "Favorites"
 msgid "Favorites apply to a branch leaf."
 msgstr "Favorites apply to a branch leaf."
 
-#: src/options.ts:54
+#: src/options.ts:55
 #: src/popup.ts:346
 msgid "Features"
 msgstr "Features"
@@ -2534,7 +2556,7 @@ msgstr "Finished reading"
 msgid "First message"
 msgstr "First message"
 
-#: src/options.ts:111
+#: src/options.ts:112
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "First-run onboarding"
@@ -2644,7 +2666,7 @@ msgstr "Frequent:"
 msgid "From: {title}"
 msgstr "From: {title}"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "General"
 msgstr "General"
 
@@ -2813,8 +2835,8 @@ msgstr "Import refused — unknown or corrupt bundle."
 msgid "Import review opened"
 msgstr "Import review opened"
 
-#: src/options.ts:794
-#: src/options.ts:801
+#: src/options.ts:795
+#: src/options.ts:802
 msgid "Import settings"
 msgstr "Import settings"
 
@@ -2873,7 +2895,7 @@ msgstr "Inject staged + unstaged repository changes"
 #~ msgid "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 #~ msgstr "Injects a senior code review checklist: edge cases, async race conditions, security & minimal patches."
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Input"
 msgstr "Input"
 
@@ -2926,7 +2948,7 @@ msgstr "Install failed: {errMsg}"
 #~ msgid "Installing {instName} via npx..."
 #~ msgstr "Installing {instName} via npx..."
 
-#: src/options.ts:110
+#: src/options.ts:111
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Instant preview cache"
@@ -2939,7 +2961,7 @@ msgstr "Instructions attached to the composer — nothing was sent."
 msgid "Instructions document"
 msgstr "Instructions document"
 
-#: src/options.ts:113
+#: src/options.ts:114
 msgid "Interactive tutorials"
 msgstr "Interactive tutorials"
 
@@ -2947,7 +2969,7 @@ msgstr "Interactive tutorials"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Interactive welcome tour & local folder setup"
 
-#: src/options.ts:586
+#: src/options.ts:587
 msgid "Invalid JSON — nothing applied"
 msgstr "Invalid JSON — nothing applied"
 
@@ -3042,7 +3064,7 @@ msgstr "Knowledge from \"{0}\" attached"
 msgid "language"
 msgstr "language"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Language"
 msgstr "Language"
 
@@ -3058,9 +3080,14 @@ msgstr "Large paste kept as text in the composer"
 msgid "Large paste restored partially as text"
 msgstr "Large paste restored partially as text"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Large paste threshold"
 msgstr "Large paste threshold"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:73
+msgid "Last attempt {at}: {0}"
+msgstr "Last attempt {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3070,6 +3097,11 @@ msgstr "last check: {0}"
 #: src/popup.ts:260
 msgid "Last prompt"
 msgstr "Last prompt"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:72
+msgid "Last send {at}: {0}"
+msgstr "Last send {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3184,7 +3216,7 @@ msgstr "Local Bridge Connected"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr "Local embeddings are opt-in — enable them in the settings below."
 
-#: src/options.ts:87
+#: src/options.ts:88
 msgid "Local engines only"
 msgstr "Local engines only"
 
@@ -3216,11 +3248,11 @@ msgstr "Long thread — the model may drop earlier details"
 msgid "Low usage"
 msgstr "Low usage"
 
-#: src/options.ts:878
+#: src/options.ts:879
 msgid "Manage AI models"
 msgstr "Manage AI models"
 
-#: src/options.ts:886
+#: src/options.ts:887
 msgid "Manage embeddings"
 msgstr "Manage embeddings"
 
@@ -3361,7 +3393,7 @@ msgstr "Muted — the suggestion will not come back."
 msgid "Name"
 msgstr "Name"
 
-#: src/options.ts:532
+#: src/options.ts:533
 msgid "Name the profile first"
 msgstr "Name the profile first"
 
@@ -3397,7 +3429,7 @@ msgstr "new folder"
 msgid "New folder on save"
 msgstr "New folder on save"
 
-#: src/options.ts:1036
+#: src/options.ts:1051
 msgid "New profile name"
 msgstr "New profile name"
 
@@ -3423,7 +3455,7 @@ msgstr "Next block"
 msgid "next check: {0}"
 msgstr "next check: {0}"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Next code block"
 msgstr "Next code block"
 
@@ -3431,7 +3463,7 @@ msgstr "Next code block"
 msgid "Next error"
 msgstr "Next error"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Next prompt"
 msgstr "Next prompt"
 
@@ -3448,7 +3480,7 @@ msgstr "No assistant tab found — open your assistant and try again."
 msgid "No audit entries match the current filters."
 msgstr "No audit entries match the current filters."
 
-#: src/options.ts:604
+#: src/options.ts:605
 msgid "No changes"
 msgstr "No changes"
 
@@ -3590,11 +3622,11 @@ msgstr "No notifications yet"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "No outline — this answer has no headings, lists or code."
 
-#: src/options.ts:447
+#: src/options.ts:448
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "No per-site overrides yet — pin a profile to a site below."
 
-#: src/options.ts:401
+#: src/options.ts:402
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "No profile"
@@ -3764,6 +3796,14 @@ msgstr "Nothing to compare yet — pick two answers or threads."
 msgid "Nothing to compare yet."
 msgstr "Nothing to compare yet."
 
+#: src/features/metrics-transparency.ts:125
+msgid "Nothing to preview — the channel is off or every bucket is below the anonymity threshold."
+msgstr "Nothing to preview — the channel is off or every bucket is below the anonymity threshold."
+
+#: src/features/metrics-transparency.ts:128
+msgid "Nothing to preview yet — use a feature first."
+msgstr "Nothing to preview yet — use a feature first."
+
 #: src/features/read-aloud-panel.ts:580
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "Nothing to read yet — open a thread with answers."
@@ -3777,7 +3817,7 @@ msgstr "Nothing to summarize — this answer has no prose."
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Nothing to summarize yet — the thread is empty."
 
-#: src/options.ts:74
+#: src/options.ts:75
 msgid "Notification history"
 msgstr "Notification history"
 
@@ -3826,7 +3866,7 @@ msgstr "On failure"
 msgid "On the page (never while typing)"
 msgstr "On the page (never while typing)"
 
-#: src/options.ts:868
+#: src/options.ts:869
 msgid "On-device AI"
 msgstr "On-device AI"
 
@@ -3834,7 +3874,7 @@ msgstr "On-device AI"
 msgid "on-device model"
 msgstr "on-device model"
 
-#: src/options.ts:96
+#: src/options.ts:97
 msgid "On-device voices only"
 msgstr "On-device voices only"
 
@@ -3902,7 +3942,7 @@ msgstr "Open the cheat sheet once to complete the step — every action stays ou
 msgid "Open the Doctor page"
 msgstr "Open the Doctor page"
 
-#: src/options.ts:906
+#: src/options.ts:907
 msgid "Open the error log"
 msgstr "Open the error log"
 
@@ -3931,6 +3971,10 @@ msgstr "Open the Vexel popup to pair the bridge"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Optimize slow SQL queries, composite indexes, and execution plans."
 
+#: src/options.ts:936
+msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
+msgstr "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
+
 #: src/features/reading-panel.ts:232
 msgid "Outline"
 msgstr "Outline"
@@ -3958,7 +4002,7 @@ msgstr "over budget"
 msgid "Override and save skill"
 msgstr "Override and save skill"
 
-#: src/options.ts:521
+#: src/options.ts:522
 msgid "Override saved"
 msgstr "Override saved"
 
@@ -4060,7 +4104,7 @@ msgstr "Paste could not be delivered — copy it again from the source"
 msgid "Paste inline"
 msgstr "Paste inline"
 
-#: src/options.ts:105
+#: src/options.ts:106
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "Paste interception"
@@ -4093,7 +4137,7 @@ msgstr "Patch failed: {relPath}"
 #~ msgid "Patch failed: {targetPath}"
 #~ msgstr "Patch failed: {targetPath}"
 
-#: src/options.ts:89
+#: src/options.ts:90
 msgid "Patch feed URL"
 msgstr "Patch feed URL"
 
@@ -4133,7 +4177,7 @@ msgstr "Path copied"
 msgid "Pause"
 msgstr "Pause"
 
-#: src/options.ts:94
+#: src/options.ts:95
 msgid "Pause between blocks (ms)"
 msgstr "Pause between blocks (ms)"
 
@@ -4196,7 +4240,7 @@ msgstr "Pick folder"
 msgid "Pin"
 msgstr "Pin"
 
-#: src/options.ts:1049
+#: src/options.ts:1064
 msgid "Pin override"
 msgstr "Pin override"
 
@@ -4209,7 +4253,7 @@ msgstr "pinned"
 msgid "Pinned"
 msgstr "Pinned"
 
-#: src/options.ts:319
+#: src/options.ts:320
 msgid "Pinned by policy"
 msgstr "Pinned by policy"
 
@@ -4269,11 +4313,11 @@ msgstr "Preamble preview"
 msgid "Preamble tokens:"
 msgstr "Preamble tokens:"
 
-#: src/options.ts:97
+#: src/options.ts:98
 msgid "Preferred voice"
 msgstr "Preferred voice"
 
-#: src/options.ts:191
+#: src/options.ts:192
 msgid "Press keys…"
 msgstr "Press keys…"
 
@@ -4293,7 +4337,7 @@ msgstr "Preview the selected file"
 msgid "Previous block"
 msgstr "Previous block"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Previous code block"
 msgstr "Previous code block"
 
@@ -4301,32 +4345,32 @@ msgstr "Previous code block"
 msgid "Previous error"
 msgstr "Previous error"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Previous prompt"
 msgstr "Previous prompt"
 
-#: src/options.ts:53
+#: src/options.ts:54
 msgid "Privacy"
 msgstr "Privacy"
 
-#: src/options.ts:1048
+#: src/options.ts:1063
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Profile"
 
-#: src/options.ts:483
+#: src/options.ts:484
 msgid "Profile applied"
 msgstr "Profile applied"
 
-#: src/options.ts:541
+#: src/options.ts:542
 msgid "Profile created from current settings"
 msgstr "Profile created from current settings"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Profile deleted"
 msgstr "Profile deleted"
 
-#: src/options.ts:1023
+#: src/options.ts:1038
 msgid "Profiles & per-site settings"
 msgstr "Profiles & per-site settings"
 
@@ -4460,12 +4504,12 @@ msgstr "Read"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:52
-#: src/options.ts:99
+#: src/options.ts:53
+#: src/options.ts:100
 msgid "Read aloud"
 msgstr "Read aloud"
 
-#: src/options.ts:98
+#: src/options.ts:99
 msgid "Read aloud card"
 msgstr "Read aloud card"
 
@@ -4545,7 +4589,7 @@ msgstr "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Reassembled from split blocks (no native syntax check available)"
 
-#: src/options.ts:112
+#: src/options.ts:113
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "Recent files cache"
@@ -4652,7 +4696,7 @@ msgstr "Remap the page shortcuts in the options page; the browser-level shortcut
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:436
+#: src/options.ts:437
 msgid "Remove"
 msgstr "Remove"
 
@@ -4696,7 +4740,7 @@ msgid "Remove selected"
 msgstr "Remove selected"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:437
+#: src/options.ts:438
 msgid "Remove the override for {0}"
 msgstr "Remove the override for {0}"
 
@@ -4720,11 +4764,11 @@ msgstr "Rename"
 msgid "Rendered skill inserted into the composer — nothing was sent."
 msgstr "Rendered skill inserted into the composer — nothing was sent."
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Repair"
 msgstr "Repair"
 
-#: src/options.ts:82
+#: src/options.ts:83
 msgid "Repair scan interval (ms)"
 msgstr "Repair scan interval (ms)"
 
@@ -4777,16 +4821,16 @@ msgstr "Repro bundle built — review the preview, then copy or download it."
 msgid "Requesting microphone…"
 msgstr "Requesting microphone…"
 
-#: src/options.ts:327
+#: src/options.ts:328
 msgid "Reset"
 msgstr "Reset"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:328
+#: src/options.ts:329
 msgid "Reset {0} to its default"
 msgstr "Reset {0} to its default"
 
-#: src/options.ts:798
+#: src/options.ts:799
 msgid "Reset all"
 msgstr "Reset all"
 
@@ -4802,7 +4846,7 @@ msgstr "Reset preferences"
 msgid "Reset session"
 msgstr "Reset session"
 
-#: src/options.ts:150
+#: src/options.ts:151
 msgid "Reset undone"
 msgstr "Reset undone"
 
@@ -4810,7 +4854,7 @@ msgstr "Reset undone"
 msgid "Reset view"
 msgstr "Reset view"
 
-#: src/options.ts:76
+#: src/options.ts:77
 msgid "Respect ignore rules"
 msgstr "Respect ignore rules"
 
@@ -4819,7 +4863,7 @@ msgstr "Respect ignore rules"
 msgid "Restore"
 msgstr "Restore"
 
-#: src/options.ts:140
+#: src/options.ts:141
 msgid "Restore the settings from before the reset"
 msgstr "Restore the settings from before the reset"
 
@@ -5012,7 +5056,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "Run cell"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "Run checks"
 msgstr "Run checks"
 
@@ -5024,7 +5068,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "Run pipeline"
 
-#: src/options.ts:861
+#: src/options.ts:862
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Run the connection and storage checks — every problem it finds comes with a fix."
 
@@ -5091,7 +5135,7 @@ msgstr "Save anyway (override)"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Save code block to local file via Vexel Bridge"
 
-#: src/options.ts:108
+#: src/options.ts:109
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "Save code to file"
@@ -5119,7 +5163,7 @@ msgstr "Save skill"
 msgid "Save snippet"
 msgstr "Save snippet"
 
-#: src/options.ts:1028
+#: src/options.ts:1043
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Save the current settings as a named profile, switch profiles, and pin one to a site."
 
@@ -5132,7 +5176,7 @@ msgstr "Save this thread's code blocks"
 msgid "Save to file"
 msgstr "Save to file"
 
-#: src/options.ts:288
+#: src/options.ts:289
 msgid "Saved"
 msgstr "Saved"
 
@@ -5194,7 +5238,7 @@ msgstr "Screenshot crop failed on this device"
 msgid "Screenshot text recognition"
 msgstr "Screenshot text recognition"
 
-#: src/options.ts:69
+#: src/options.ts:70
 msgid "Scroll to last prompt"
 msgstr "Scroll to last prompt"
 
@@ -5226,7 +5270,7 @@ msgstr "Search prompts"
 msgid "Search prompts…"
 msgstr "Search prompts…"
 
-#: src/options.ts:791
+#: src/options.ts:792
 msgid "Search settings"
 msgstr "Search settings"
 
@@ -5332,8 +5376,8 @@ msgstr "Select note"
 msgid "selected"
 msgstr "selected"
 
-#: src/options.ts:57
-#: src/options.ts:916
+#: src/options.ts:58
+#: src/options.ts:917
 msgid "Selector hot-patches"
 msgstr "Selector hot-patches"
 
@@ -5351,6 +5395,10 @@ msgstr "Send anyway"
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "Send blocked — possible secrets: {0}"
+
+#: src/features/metrics-transparency.ts:139
+msgid "Send now"
+msgstr "Send now"
 
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
@@ -5377,6 +5425,10 @@ msgstr "Session mode: none"
 msgid "Session reset."
 msgstr "Session reset."
 
+#: src/features/metrics-transparency.ts:127
+msgid "Set an https collection endpoint to preview the payload."
+msgstr "Set an https collection endpoint to preview the payload."
+
 #: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "Set the thread to Architect mode — systems and trade-offs before code."
@@ -5389,15 +5441,15 @@ msgstr "Set the thread to Debugger mode — evidence-first root-cause analysis."
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Set the thread to Reviewer mode — rigorous, structured code review."
 
-#: src/options.ts:650
+#: src/options.ts:651
 msgid "Settings exported"
 msgstr "Settings exported"
 
-#: src/options.ts:637
+#: src/options.ts:638
 msgid "Settings imported"
 msgstr "Settings imported"
 
-#: src/options.ts:814
+#: src/options.ts:815
 msgid "Settings reset — defaults restored"
 msgstr "Settings reset — defaults restored"
 
@@ -5410,11 +5462,11 @@ msgstr "Share link copied — the receiver reviews before install."
 msgid "Share link refused: {0}"
 msgstr "Share link refused: {0}"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Shortcut cheat sheet"
 msgstr "Shortcut cheat sheet"
 
-#: src/options.ts:47
+#: src/options.ts:48
 msgid "Shortcuts"
 msgstr "Shortcuts"
 
@@ -5464,11 +5516,11 @@ msgstr "Sign in to {0} in the Vexel keychain first."
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "Sign in to GitHub in the Vexel keychain first."
 
-#: src/options.ts:88
+#: src/options.ts:89
 msgid "Signed selector hot-patches"
 msgstr "Signed selector hot-patches"
 
-#: src/options.ts:921
+#: src/options.ts:922
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 
@@ -5476,15 +5528,15 @@ msgstr "Signed, data-only selector updates for site drift — off by default, ve
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 
-#: src/options.ts:1045
+#: src/options.ts:1060
 msgid "Site (host or *.suffix)"
 msgstr "Site (host or *.suffix)"
 
-#: src/options.ts:933
+#: src/options.ts:948
 msgid "Site access"
 msgstr "Site access"
 
-#: src/options.ts:1004
+#: src/options.ts:1019
 msgid "Site capability matrix"
 msgstr "Site capability matrix"
 
@@ -5600,7 +5652,7 @@ msgstr "Skipped {0} unsafe path(s): {1}"
 msgid "Smart paste attachment"
 msgstr "Smart paste attachment"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Smart paste confidence (%)"
 msgstr "Smart paste confidence (%)"
 
@@ -5684,7 +5736,7 @@ msgid "Sources copied as Markdown."
 msgstr "Sources copied as Markdown."
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:93
+#: src/options.ts:94
 msgid "Speech rate"
 msgstr "Speech rate"
 
@@ -5771,7 +5823,7 @@ msgstr "Stop"
 msgid "Storage quota tight"
 msgstr "Storage quota tight"
 
-#: src/options.ts:677
+#: src/options.ts:678
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Storage unavailable — nothing was cleared"
 
@@ -5958,7 +6010,7 @@ msgstr "The branch tree needs the thread library — enable it in settings first
 msgid "The browser refused the request — nothing was changed."
 msgstr "The browser refused the request — nothing was changed."
 
-#: src/options.ts:873
+#: src/options.ts:874
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "The built-in browser models and the bundled local engine — everything runs on this device."
 
@@ -5998,7 +6050,7 @@ msgstr "The companion refused the revocation — is it running the M74 policy su
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "The companion refused the verification — is it running the M75 audit surface?"
 
-#: src/options.ts:964
+#: src/options.ts:979
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 
@@ -6034,6 +6086,10 @@ msgstr "The error log refused the read — is the extension context valid?"
 msgid "The log is empty."
 msgstr "The log is empty."
 
+#: src/features/metrics-transparency.ts:108
+msgid "The metrics channel status is unavailable in this context."
+msgstr "The metrics channel status is unavailable in this context."
+
 #: src/features/session-modes-bar.ts:334
 msgid "The mode text applies to the first message of this thread."
 msgstr "The mode text applies to the first message of this thread."
@@ -6053,6 +6109,10 @@ msgstr "The repro bundle is too large to export."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "The rollback failed — the applied patch stays recorded."
+
+#: src/features/metrics-transparency.ts:144
+msgid "The send was refused."
+msgstr "The send was refused."
 
 #: src/features/skill-suggest.ts:368
 msgid "The skill content could not be loaded."
@@ -6078,7 +6138,7 @@ msgstr "The tool reported an error"
 msgid "The workspace could not be read."
 msgstr "The workspace could not be read."
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Theme"
 msgstr "Theme"
 
@@ -6128,7 +6188,7 @@ msgstr "This page looks like a health or medical portal."
 msgid "This page looks like an email inbox."
 msgstr "This page looks like an email inbox."
 
-#: src/options.ts:841
+#: src/options.ts:842
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 
@@ -6148,7 +6208,7 @@ msgstr "This tool takes no arguments"
 msgid "Thread captured"
 msgstr "Thread captured"
 
-#: src/options.ts:109
+#: src/options.ts:110
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "Thread export & TOC"
@@ -6234,7 +6294,7 @@ msgstr "Toggle instructions for this thread"
 msgid "Toggle multi-select on the selected rows"
 msgstr "Toggle multi-select on the selected rows"
 
-#: src/options.ts:79
+#: src/options.ts:80
 msgid "Token calibration (%)"
 msgstr "Token calibration (%)"
 
@@ -6271,11 +6331,11 @@ msgstr "Transcript inserted"
 msgid "Tree truncated to fit the render budget"
 msgstr "Tree truncated to fit the render budget"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Trigger characters"
 msgstr "Trigger characters"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Trigger mode"
 msgstr "Trigger mode"
 
@@ -6325,7 +6385,7 @@ msgstr "Turn {0}: ~ {1} tokens"
 msgid "Turns"
 msgstr "Turns"
 
-#: src/options.ts:101
+#: src/options.ts:102
 msgid "Turns to keep rendered"
 msgstr "Turns to keep rendered"
 
@@ -6397,7 +6457,7 @@ msgstr "Undo failed for some files"
 msgid "Undo fix"
 msgstr "Undo fix"
 
-#: src/options.ts:139
+#: src/options.ts:140
 msgid "Undo reset"
 msgstr "Undo reset"
 
@@ -6600,11 +6660,11 @@ msgstr "Vexel session mode"
 msgid "Vexel session modes"
 msgstr "Vexel session modes"
 
-#: src/options.ts:781
+#: src/options.ts:782
 msgid "Vexel settings"
 msgstr "Vexel settings"
 
-#: src/options.ts:938
+#: src/options.ts:953
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 
@@ -6620,11 +6680,11 @@ msgstr "Vexel was updated — reload the page to re-enable it."
 #~ msgid "Vexel: {message}"
 #~ msgstr "Vexel: {message}"
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Virtualization"
 msgstr "Virtualization"
 
-#: src/options.ts:100
+#: src/options.ts:101
 msgid "Virtualize long threads"
 msgstr "Virtualize long threads"
 
@@ -6634,9 +6694,9 @@ msgstr "Voice"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:51
-#: src/options.ts:84
-#: src/options.ts:91
+#: src/options.ts:52
+#: src/options.ts:85
+#: src/options.ts:92
 msgid "Voice dictation"
 msgstr "Voice dictation"
 
@@ -6664,7 +6724,7 @@ msgstr "Web clipper"
 msgid "Welcome to Vexel"
 msgstr "Welcome to Vexel"
 
-#: src/options.ts:1009
+#: src/options.ts:1024
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "What each supported site enables, generated from the registered adapters."
 
