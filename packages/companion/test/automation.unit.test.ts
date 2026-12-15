@@ -25,7 +25,14 @@ import {
   type CompanionCapability,
   type CompanionTransport,
 } from '@vexel/protocol'
-import { planAutomationCli, type AutomationCliPlan } from '@vexel/core'
+import {
+  planAutomationCli,
+  planTerminalApplyPatch,
+  planTerminalApplyWire,
+  planTerminalEditorCommand,
+  parseTerminalEditorArgv,
+  type AutomationCliPlan,
+} from '@vexel/core'
 import { socketTransport, startCompanionDaemon, type CompanionDaemon } from '../src/daemon.ts'
 import {
   automationCallersPath,
@@ -234,4 +241,135 @@ describe('M146 — the caller-consent store (companion side)', () => {
     expect(mode).toBe(0o600)
     expect(readAutomationCallers(storePath).consented).toEqual([CALLER])
   })
+})
+
+describe('M165 — the terminal editors over the live daemon (CLI/LSP-style protocol)', () => {
+  it('attach-buffer rides the SAME automation.insert wire the M163 flavor uses', async () => {
+    const { daemon } = await startStack()
+    const parsed = parseTerminalEditorArgv([
+      'editor',
+      'attach-buffer',
+      '--path',
+      'notes.md',
+      '--text',
+      '# notes\n',
+    ])
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) return
+    const planned = planTerminalEditorCommand(parsed.command, parsed.params)
+    expect(planned.ok).toBe(true)
+    if (!planned.ok) return
+    // The thin-client plan: automation.insert, position append — the
+    // M163 wire surface, no second protocol.
+    expect(planned.wire.method).toBe('automation.insert')
+    expect((planned.wire.params as Record<string, unknown>)['position']).toBe('append')
+
+    const cli = connect(daemon.socketPath, ['automation'])
+    const exec = connect(daemon.socketPath, ['automation'])
+    const pending = cli.request(planned.wire.method, planned.wire.params)
+    const listed = await exec.request('automation.pending')
+    expect(listed.ok).toBe(true)
+    const requests = (listed.ok ? listed.value : { requests: [] }) as {
+      requests: { id: string }[]
+    }
+    expect(requests.requests.length).toBe(1)
+    await exec.request('automation.result', {
+      id: requests.requests[0]!.id,
+      ok: true,
+      detail: 'inserted at caret',
+    })
+    const submitted = await pending
+    expect(submitted.ok).toBe(true)
+    if (submitted.ok) {
+      expect(submitted.value).toMatchObject({ ok: true, detail: 'inserted at caret' })
+    }
+    cli.close()
+    exec.close()
+  }, 20_000)
+
+  it('the apply round trip: create → pending → claim → patch → confirm → resolve', async () => {
+    const { daemon } = await startStack()
+    // M70: the fixture workspace rides the trust ledger — trust it once
+    // (the interactive ceremony the daemon owns), then run the apply flow.
+    const trustCli = connect(daemon.socketPath, ['workspace'])
+    const trusted = await trustCli.request('workspace.trust', { ws: 'ws-auto', decision: 'trust' })
+    expect(trusted.ok).toBe(true)
+    trustCli.close()
+    const cli = connect(daemon.socketPath, ['ide'])
+    const created = await cli.request('ide.apply.create', {
+      ws: 'ws-auto',
+      files: [{ path: 'notes.md', base: '# notes\n', head: '# notes\n\nadded\n' }],
+      summary: 'the M165 apply round trip',
+    })
+    expect(created.ok).toBe(true)
+    const request = (created.ok ? created.value : { request: null }) as {
+      request: { id: string; fingerprint: string }
+    }
+    expect(request.request).not.toBeNull()
+
+    // pending (the editor polls)
+    const pendingPlan = planTerminalApplyWire('apply-pending', {})
+    expect(pendingPlan.ok).toBe(true)
+    if (!pendingPlan.ok) return
+    const listed = await cli.request(pendingPlan.steps[0]!.method, pendingPlan.steps[0]!.params)
+    expect(listed.ok).toBe(true)
+    const pending = (listed.ok ? listed.value : { requests: [] }) as {
+      requests: { id: string }[]
+    }
+    expect(pending.requests.map((r) => r.id)).toContain(request.request!.id)
+
+    // patch (claim + render the unified patch)
+    const patchPlan = planTerminalApplyWire('apply-patch', { id: request.request!.id })
+    expect(patchPlan.ok).toBe(true)
+    if (!patchPlan.ok) return
+    const claimed = await cli.request(patchPlan.steps[0]!.method, patchPlan.steps[0]!.params)
+    expect(claimed.ok).toBe(true)
+    const claimedRequest = (claimed.ok ? claimed.value : { request: null }) as {
+      request: Parameters<typeof planTerminalApplyPatch>[0] | null
+    }
+    expect(claimedRequest.request).not.toBeNull()
+    const rendered = planTerminalApplyPatch(claimedRequest.request!)
+    expect(rendered.ok).toBe(true)
+    if (!rendered.ok) return
+    expect(rendered.patch).toContain('# vexel apply-patch ' + request.request!.id)
+    expect(rendered.patch).toContain('--- a/notes.md')
+    expect(rendered.patch).toContain('+added')
+
+    // resolve (confirm with the SAME ack gate, then settle) — the
+    // fingerprint IS the editor ack.
+    const resolvePlan = planTerminalApplyWire('apply-resolve', {
+      id: request.request!.id,
+      ok: true,
+      fingerprint: rendered.ack.fingerprint,
+    })
+    expect(resolvePlan.ok).toBe(true)
+    if (!resolvePlan.ok) return
+    for (const step of resolvePlan.steps) {
+      const answer = await cli.request(step.method, step.params)
+      expect(answer.ok, step.method + ' must accept the ack').toBe(true)
+    }
+
+    // The M147 stale-plan discipline: a confirm against a WRONG
+    // fingerprint refuses (the editor acked a different request); a
+    // missing id claims honestly null, so the refusal lives in confirm.
+    const stale = await cli.request('ide.apply.create', {
+      ws: 'ws-auto',
+      files: [{ path: 'notes.md', base: 'a\n', head: 'b\n' }],
+    })
+    expect(stale.ok).toBe(true)
+    const staleRequest = (stale.ok ? stale.value : { request: null }) as {
+      request: { id: string } | null
+    }
+    const claimedStale = await cli.request('ide.apply.claim', { id: staleRequest.request!.id })
+    expect(claimedStale.ok).toBe(true)
+    const wrongFp = await cli.request('ide.apply.confirm', {
+      id: staleRequest.request!.id,
+      ackId: staleRequest.request!.id,
+      ackFingerprint: 'deadbeefdeadbeef',
+      autoApply: false,
+    })
+    expect(wrongFp.ok).toBe(false)
+    if (!wrongFp.ok) expect(wrongFp.error.message).toContain('FINGERPRINT_MISMATCH')
+    cli.close()
+  }, 20_000)
 })
