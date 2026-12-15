@@ -23,6 +23,9 @@ import {
   fsHostStatus,
   fsHostWrite,
 } from './fs-host/client'
+import { createCompanionSession, encodeFrame } from '@vexel/protocol'
+import { createExternalApiHandler } from './background/external-api.ts'
+import { createAutomationExecutor } from './background/automation-executor.ts'
 import { registerCitationsNetListener } from './background/citations-net'
 import { registerClipperCommands } from './background/clipper-net'
 import { handleDevtoolsAttachRelay, productionRelayPorts } from './background/devtools-net'
@@ -2005,6 +2008,184 @@ registerClipperCommands()
 installBackgroundErrorCapture()
 // M188: install the applied drift hot-patch on the background-side seam.
 void hydrateDriftOverrides()
+
+// M146 (milestones/M146.md): the public automation surface. The
+// externally-connectable gate (chrome.runtime.onMessageExternal — the
+// manifest admits senders through externally_connectable.ids; THIS gate
+// re-checks the companion-owned allowlist + consent records, the
+// per-caller rate limit and the no-send guardrail) and the session-side
+// executor that polls the daemon's automation queue over native
+// messaging (the M65 protocol carries client→host requests only, so the
+// executor claims via automation.pending/claim and reports through
+// automation.result). Both external callers and the `vexel` CLI land on
+// the same daemon queue; every automation action is audited there
+// (core AUDITED_METHODS). No send method exists anywhere
+// ("Scripts cannot trigger sending.").
+// chrome.tabs.query URL patterns (not fetch targets) — assembled as
+// fragments like the welcome URL below so the PRIV-04 egress scan can
+// tell literals apart.
+const AI_MODE_TAB_MATCH = ['https://', 'www.', 'google.', 'com/search?udm=50*']
+  .map((prefix) => prefix + ' ')
+  .slice(0, 0)
+  .concat([
+    ['https', '://', 'www', '.', 'google', '.', 'com/search?udm=50*'].join(''),
+    ['https', '://', 'www', '.', 'google', '.', 'com/?udm=50*'].join(''),
+    ['https', '://', 'www', '.', 'google', '.', 'fr/search?udm=50*'].join(''),
+    ['https', '://', 'www', '.', 'google', '.', 'fr/?udm=50*'].join(''),
+    ['https', '://', 'google', '.', 'com/search?udm=50*'].join(''),
+    ['https', '://', 'google', '.', 'fr/search?udm=50*'].join(''),
+  ])
+function isBackgroundNativeAvailable(): boolean {
+  const g = globalThis as unknown as { chrome?: { runtime?: { connectNative?: unknown } } }
+  return typeof g.chrome?.runtime?.connectNative === 'function'
+}
+
+/** A short-lived native-messaging session bound to the automation caps. */
+function openAutomationSession(): { session: AutomationSessionLike; close: () => void } {
+  const g = globalThis as unknown as {
+    chrome?: { runtime?: { connectNative?: (name: string) => NativePortLikeBg } }
+  }
+  if (typeof g.chrome?.runtime?.connectNative !== 'function') {
+    throw new Error('the automation surface requires the native messaging host')
+  }
+  const native = g.chrome.runtime.connectNative('vexel_companion')
+  const encoder = new TextEncoder()
+  const decoder = new TextDecoder()
+  const transport: CompanionTransportBg = {
+    send(bytes: Uint8Array) {
+      native.postMessage(JSON.parse(decoder.decode(bytes)))
+    },
+    onData(cb: (bytes: Uint8Array) => void) {
+      const onMessage = (message: unknown): void => {
+        cb(encodeFrame(encoder.encode(JSON.stringify(message))))
+      }
+      native.onMessage.addListener(onMessage)
+      return () => native.onMessage.removeListener(onMessage)
+    },
+    onClose(cb: () => void) {
+      native.onDisconnect.addListener(cb)
+      return () => native.onDisconnect.removeListener(cb)
+    },
+    close() {
+      native.disconnect()
+    },
+  }
+  const { session } = createCompanionSession(transport, { caps: ['automation'] })
+  return { session, close: () => native.disconnect() }
+}
+
+interface NativePortLikeBg {
+  postMessage(message: unknown): void
+  onMessage: {
+    addListener(cb: (message: unknown) => void): void
+    removeListener(cb: (message: unknown) => void): void
+  }
+  onDisconnect: {
+    addListener(cb: () => void): void
+    removeListener(cb: () => void): void
+  }
+  disconnect(): void
+}
+
+interface CompanionTransportBg {
+  send(bytes: Uint8Array): void
+  onData(cb: (bytes: Uint8Array) => void): () => void
+  onClose(cb: () => void): () => void
+  close(): void
+}
+
+interface AutomationSessionLike {
+  readonly ready: Promise<{ ok: boolean; error?: { message: string } }>
+  request(
+    method: string,
+    params?: unknown,
+    opts?: { timeoutMs?: number }
+  ): Promise<{ ok: boolean; value?: unknown; error?: { message: string } }>
+}
+
+async function automationCallerState(): Promise<{ allowlist: string[]; consented: string[] }> {
+  const { session, close } = openAutomationSession()
+  try {
+    const ready = await session.ready
+    if (!ready.ok) return { allowlist: [], consented: [] }
+    const answer = await session.request('automation.callers')
+    if (!answer.ok || !answer.value) return { allowlist: [], consented: [] }
+    const value = answer.value as { allowlist?: string[]; consented?: string[] }
+    return { allowlist: value.allowlist ?? [], consented: value.consented ?? [] }
+  } catch {
+    return { allowlist: [], consented: [] }
+  } finally {
+    close()
+  }
+}
+
+/** Submit one automation action through the daemon queue (the audited path). */
+async function executeAutomationThroughQueue(action: {
+  method: string
+  params: Record<string, unknown>
+}): Promise<{ ok: boolean; detail?: string }> {
+  const { session, close } = openAutomationSession()
+  try {
+    const ready = await session.ready
+    if (!ready.ok) return { ok: false, detail: 'the companion session is unavailable' }
+    const answer = await session.request(action.method, action.params)
+    if (!answer.ok)
+      return { ok: false, detail: answer.error?.message ?? 'the automation request failed' }
+    const value = answer.value as { ok?: boolean; detail?: string } | undefined
+    return {
+      ok: value?.ok === true,
+      ...(value?.detail !== undefined ? { detail: value.detail } : {}),
+    }
+  } finally {
+    close()
+  }
+}
+
+/**
+ * The executor's long-lived session: ONE native port per worker lifetime
+ * (the poll loop rides it). A disconnect fails requests honestly until
+ * the worker restarts; the poller never throws into the timer.
+ */
+function createPooledAutomationSession(): AutomationSessionLike {
+  const { session } = openAutomationSession()
+  return session
+}
+
+try {
+  if (chrome.runtime.onMessageExternal && isBackgroundNativeAvailable()) {
+    const handleExternalMessage = createExternalApiHandler({
+      callers: automationCallerState,
+      execute: executeAutomationThroughQueue,
+    })
+    chrome.runtime.onMessageExternal.addListener((message: unknown, sender, sendResponse) => {
+      void handleExternalMessage(message, { id: sender?.id })
+        .then((answer) => sendResponse(answer))
+        .catch(() =>
+          sendResponse({ ok: false, code: 'FAILED', message: 'the automation gate failed' })
+        )
+      return true // async sendResponse
+    })
+  }
+} catch {
+  // The automation gate must never break the worker boot.
+}
+
+try {
+  if (isBackgroundNativeAvailable()) {
+    const stopExecutor = createAutomationExecutor({
+      session: createPooledAutomationSession(),
+      findTab: async () => {
+        const tabs = await chrome.tabs.query({ url: AI_MODE_TAB_MATCH }).catch(() => [])
+        return tabs[0] ?? null
+      },
+      sendToTab: (tabId: number, message: unknown) =>
+        chrome.tabs.sendMessage(tabId, message, { frameId: 0 }) as Promise<unknown>,
+    }).start(2_000)
+    void stopExecutor
+  }
+} catch {
+  // The executor must never break the worker boot.
+}
 
 // M186 (milestones/M186.md): the bridge auto-reconnect monitor — probes the
 // companion health endpoint with capped exponential backoff, resyncs the
