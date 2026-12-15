@@ -259,7 +259,10 @@ describe("M166 acceptance: 'No data leaves except into the user's chosen assista
       visibility: 'public',
       tokenRef: 'keychain:github-token',
       facts: {
-        diff: 'diff --git a/.env b/.env\n+SECRET=' + ["sk_live_", "aB3cD4eF5gH6iJ7kL8mN9oP0qR1sT2u"].join('') + '\n',
+        diff:
+          'diff --git a/.env b/.env\n+SECRET=' +
+          ['sk_live_', 'aB3cD4eF5gH6iJ7kL8mN9oP0qR1sT2u'].join('') +
+          '\n',
       },
       confirmedPrivate: false,
       now: 1_700_000_000_000,
@@ -268,7 +271,7 @@ describe("M166 acceptance: 'No data leaves except into the user's chosen assista
     if (!plan.ok) return
     expect(plan.secretFindings.length).toBeGreaterThan(0)
     expect(plan.payload).toContain('<REDACTED:')
-    expect(plan.payload).not.toContain(["sk_live_", "aB3cD4eF5gH6iJ7"].join(''))
+    expect(plan.payload).not.toContain(['sk_live_', 'aB3cD4eF5gH6iJ7'].join(''))
   })
 
   it('over-budget context refuses honestly instead of truncating silently', () => {
