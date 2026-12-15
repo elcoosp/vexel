@@ -95,6 +95,10 @@ export const STARTUP_PHASES: readonly StartupPhase[] = Object.freeze([
   { id: 'health-mirror', stage: 'idle', deadlineMs: 40 },
   { id: 'page-purge', stage: 'idle', deadlineMs: 40 },
   { id: 'keyboard-inset', stage: 'idle', deadlineMs: 40 },
+  // M179 (milestones/M179.md): the shared worker pool's token executor
+  // pre-spawns in idle ("Worker startup amortized") — the first large
+  // count pays dispatch, never the Worker cold start.
+  { id: 'worker-warm', stage: 'idle', deadlineMs: 40 },
 ] as const)
 
 export type NowFn = () => number
