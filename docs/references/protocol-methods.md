@@ -93,6 +93,12 @@ docs-match-code test fails when this file drifts from the registry.
 | `driftPatch.status` | method | `"VEXEL_DRIFT_PATCH_STATUS" · ≤ 65536 B · 3000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `driftPatch.sync` | method | `"VEXEL_DRIFT_PATCH_SYNC" · ≤ 8192 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `driftPatch.rollback` | method | `"VEXEL_DRIFT_PATCH_ROLLBACK" · ≤ 8192 B · 3000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `metrics.status` | method | `"VEXEL_METRICS_STATUS" · ≤ 8192 B · 3000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `metrics.setConsent` | method | `"VEXEL_METRICS_CONSENT" · ≤ 2048 B · 3000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `metrics.record` | method | `"VEXEL_METRICS_RECORD" · ≤ 1024 B · 3000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `metrics.preview` | method | `"VEXEL_METRICS_PREVIEW" · ≤ 65536 B · 3000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `metrics.syncNow` | method | `"VEXEL_METRICS_SYNC" · ≤ 2048 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `metrics.purge` | method | `"VEXEL_METRICS_PURGE" · ≤ 1024 B · 3000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `patch.pipeline.run` | method | `"PATCH_PIPELINE_RUN" · ≤ 1048576 B · 620000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `patch.pipeline.status` | method | `"PATCH_PIPELINE_STATUS" · ≤ 1048576 B · 8000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `checkpoint.diff` | method | `"CHECKPOINT_DIFF" · ≤ 1048576 B · 60000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
