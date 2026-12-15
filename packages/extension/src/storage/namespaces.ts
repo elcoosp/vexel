@@ -25,8 +25,10 @@ import {
   MCP_INVOCATIONS_SCHEMA,
   isUsageCounters,
   newUsageCounters,
+  parseWorkflow,
+  validateContextPack,
 } from '@vexel/core'
-import type { UsageCountersV1 } from '@vexel/core'
+import type { ContextPackV1, UsageCountersV1 } from '@vexel/core'
 export type { UsageCountersV1 } from '@vexel/core'
 export type { VersionedStore } from './store.ts'
 // M194: the progress TYPE rides the pure tutorial machine (a type-only
@@ -167,6 +169,12 @@ export const STORAGE_KEYS = {
   // counts, vocabulary only (never prompts, answers, paths or content);
   // the OPT-IN dashboard's feed, wiped on demand, swept to 90 days.
   usageInsights: 'vexel:usage-insights:v1',
+  // M147: the imported context packs (validated M45 ContextPackV1 docs
+  // — reviews through the deep-link dialog before anything lands here).
+  contextPacks: 'vexel:context-packs:v1',
+  // M147: the imported workflows (validated vexel.workflow/v1 documents
+  // — the runner panel lists them beside the built-ins).
+  importedWorkflows: 'vexel:imported-workflows:v1',
   bridgeToken: 'bridgeToken',
   session: 'vexel:session',
 } as const
@@ -237,6 +245,13 @@ export const NAMESPACE_BUDGETS = {
   // store to ~90 day buckets × a handful of keys — a few KB; the budget
   // refuses pathological stores instead of silently dropping counts).
   usageInsights: 64 * 1024,
+  // M147: the imported context packs (each pack is the M45 schema — the
+  // wire cap is 64 kB per link payload; the budget holds a realistic
+  // library of named packs and refuses pathological stores).
+  contextPacks: 512 * 1024,
+  // M147: the imported workflows (each entry is a validated
+  // vexel.workflow/v1 document ≤ 32 kB — a handful of named rows).
+  importedWorkflows: 256 * 1024,
   session: 128 * 1024,
 } as const
 
@@ -810,6 +825,70 @@ export const USAGE_INSIGHTS_STORE_DEF: StoreDef<UsageCountersV1> = {
   maxBytes: NAMESPACE_BUDGETS.usageInsights,
 }
 
+// ---------------------------------------------------------------------------
+// M147: the imported deep-link artifacts (packs + workflows)
+// ---------------------------------------------------------------------------
+
+/**
+ * M147: one imported workflow. The at-rest `source` is the exact validated
+ * `vexel.workflow/v1` JSON text the deep-link review confirmed — re-validated
+ * through the core parser on every read, so a hand-edited store can never
+ * surface an invalid workflow.
+ */
+export interface ImportedWorkflowV1 {
+  readonly id: string
+  readonly name: string
+  readonly source: string
+  readonly importedAt: string
+}
+
+export const IMPORTED_WORKFLOWS_MAX = 50
+
+const isImportedWorkflow = (raw: unknown): raw is ImportedWorkflowV1 => {
+  if (typeof raw !== 'object' || raw === null) return false
+  const rec = raw as Record<string, unknown>
+  if (typeof rec['id'] !== 'string' || rec['id'] === '') return false
+  if (typeof rec['name'] !== 'string' || rec['name'] === '') return false
+  if (typeof rec['source'] !== 'string' || rec['source'] === '') return false
+  if (typeof rec['importedAt'] !== 'string' || Number.isNaN(Date.parse(rec['importedAt']))) {
+    return false
+  }
+  return parseWorkflow(rec['source']).ok
+}
+
+export const IMPORTED_WORKFLOWS_STORE_DEF: StoreDef<ImportedWorkflowV1[]> = {
+  key: STORAGE_KEYS.importedWorkflows,
+  version: 1,
+  validate: (raw): raw is ImportedWorkflowV1[] =>
+    Array.isArray(raw) && raw.length <= IMPORTED_WORKFLOWS_MAX && raw.every(isImportedWorkflow),
+  migrations: { 0: (raw) => (Array.isArray(raw) ? raw.filter(isImportedWorkflow) : []) },
+  fallback: [],
+  maxBytes: NAMESPACE_BUDGETS.importedWorkflows,
+}
+
+/**
+ * M147: the imported context packs — the at-rest shape is the core M45
+ * `ContextPackV1` verbatim, re-validated through `validateContextPack` on
+ * every read (fail-closed: a malformed entry drops, never renders).
+ */
+const isImportedPack = (raw: unknown): raw is ContextPackV1 => {
+  try {
+    validateContextPack(raw)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export const CONTEXT_PACKS_STORE_DEF: StoreDef<ContextPackV1[]> = {
+  key: STORAGE_KEYS.contextPacks,
+  version: 1,
+  validate: (raw): raw is ContextPackV1[] => Array.isArray(raw) && raw.every(isImportedPack),
+  migrations: { 0: (raw) => (Array.isArray(raw) ? raw.filter(isImportedPack) : []) },
+  fallback: [],
+  maxBytes: NAMESPACE_BUDGETS.contextPacks,
+}
+
 /**
  * M98: the MCP runner's frequent-invocation ledger — the at-rest shape of
  * the core `vexel.mcp-invocations/v1` document. METADATA ONLY: kebab
@@ -1090,6 +1169,11 @@ export interface VexelStores {
   usageInsights: {
     counters: VersionedStore<UsageCountersV1>
   }
+  /** `local` area — the M147 imported deep-link artifacts (reviewed). */
+  deepLinks: {
+    packs: VersionedStore<ContextPackV1[]>
+    workflows: VersionedStore<ImportedWorkflowV1[]>
+  }
   /** `session` area — cleared when the browser session ends. */
   session: {
     session: VersionedStore<Record<string, unknown>>
@@ -1208,6 +1292,12 @@ export function createVexelStores(opts: VexelStoresOptions): VexelStores {
     usageInsights: {
       /** M126: the local usage counters (vocabulary only, opt-in). */
       counters: defineStore(USAGE_INSIGHTS_STORE_DEF, { area: local, ...ports }),
+    },
+    deepLinks: {
+      /** M147: the imported context packs (M45 schema, re-validated). */
+      packs: defineStore(CONTEXT_PACKS_STORE_DEF, { area: local, ...ports }),
+      /** M147: the imported workflows (re-validated v1 documents). */
+      workflows: defineStore(IMPORTED_WORKFLOWS_STORE_DEF, { area: local, ...ports }),
     },
     session: {
       session: defineStore(SESSION_STORE_DEF, { area: session, ...ports }),
