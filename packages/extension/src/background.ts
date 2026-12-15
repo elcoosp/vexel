@@ -28,6 +28,7 @@ import { createExternalApiHandler } from './background/external-api.ts'
 import { createAutomationExecutor } from './background/automation-executor.ts'
 import { registerCitationsNetListener } from './background/citations-net'
 import { registerClipperCommands } from './background/clipper-net'
+import { registerGithubContext } from './background/github-net'
 import { handleDevtoolsAttachRelay, productionRelayPorts } from './background/devtools-net'
 import { errorLogHandlers, installBackgroundErrorCapture } from './background/error-log-net'
 import { driftPatchHandlers, hydrateDriftOverrides } from './background/drift-net'
@@ -2000,6 +2001,14 @@ chrome.commands?.onCommand?.addListener((command: string) => {
 // the outline rides the extension-internal wire to the AI-Mode preview
 // card. No host permission at rest, no schedule, no egress.
 registerClipperCommands()
+
+// M166 (milestones/M166.md): the GitHub context — the `github-ask-ai`
+// command and the page menu's runtime message are the ONLY producers
+// (no schedule, no egress beyond the user's own github session): the
+// handler gates on `features.githubContext`, checks the optional origin
+// grant, harvests the fixture-shaped DOM, fails closed on visibility and
+// broadcasts the composed payload to the focused assistant tab.
+registerGithubContext()
 
 // M171 (milestones/M171.md): the worker's own error hooks feed the local
 // error store directly (the service worker has no window; the hooks bind
