@@ -22,7 +22,10 @@
  *   Firefox MV3 does not support `background.service_worker` (bug 1573659)
  *   — non-persistent `background.scripts` (event pages) are the supported
  *   form; `background.type: 'module'` is supported from Firefox 112, under
- *   the manifest's `strict_min_version` floor (121.0). Nothing else moves.
+ *   the manifest's `strict_min_version` floor (121.0). M147 (ADR 0110)
+ *   adds the WebExtensions `protocol_handlers` transform for the
+ *   `web+vexel://` share links (Firefox-only — Chromium extensions cannot
+ *   register protocol handlers; the parity row documents the gap).
  * - `PARITY_FEATURES` is the automated feature-probe vocabulary: every row
  *   names what degrades on which browser and the codebase seam that owns
  *   the degradation (fs-host picker.supported(), vault-client's null-seal
@@ -55,6 +58,13 @@ export type BrowserTarget = (typeof BROWSER_TARGETS)[number]
 export const FIREFOX_GECKO_ID = 'vexel@elcoosp.dev'
 /** AMO floor: Firefox 121 starts the background page reliably (MDN). */
 export const FIREFOX_STRICT_MIN_VERSION = '121.0'
+/**
+ * M147 (ADR 0110): the Firefox `protocol_handlers` entry for the
+ * `web+vexel://` share links — `%s` receives the full percent-encoded
+ * link and lands on the review page.
+ */
+export const FIREFOX_DEEP_LINK_PROTOCOL = 'web+vexel'
+export const FIREFOX_DEEP_LINK_URI_TEMPLATE = '/deep-link.html?link=%s'
 /**
  * Safari floor for the base manifest: `background.type` ('module') is
  * supported from Safari 16.4 — the strictest manifest key the base uses,
@@ -93,6 +103,7 @@ export type ManifestChange =
   | 'browser_specific_settings.gecko'
   | 'browser_specific_settings.safari'
   | 'background'
+  | 'protocol_handlers'
 
 export type ManifestDeriveResult =
   | { ok: true; manifest: BrowserManifest; changed: readonly ManifestChange[] }
@@ -147,6 +158,14 @@ export function deriveBrowserManifest(
     manifest.background = { scripts: [worker], type: manifest.background?.type ?? 'module' }
     changed.push('background')
   }
+  // M147 (ADR 0110): the `web+vexel://` share links register through the
+  // WebExtensions `protocol_handlers` key — Firefox-only (Chromium
+  // extensions cannot register protocol handlers); the handler page is
+  // the shared review surface and the parity row documents the gap.
+  manifest.protocol_handlers = [
+    { protocol: 'web+vexel', name: 'Vexel', uriTemplate: FIREFOX_DEEP_LINK_URI_TEMPLATE },
+  ]
+  changed.push('protocol_handlers')
   return { ok: true, manifest, changed }
 }
 
@@ -162,6 +181,7 @@ export type ParityFeatureId =
   | 'scripting.register-content-scripts'
   | 'web-accessible-resources'
   | 'visual-viewport'
+  | 'protocol-handlers'
 
 export interface ParityFeature {
   id: ParityFeatureId
@@ -258,6 +278,18 @@ export const PARITY_FEATURES: readonly ParityFeature[] = [
     status: { chrome: 'native', edge: 'native', firefox: 'native', safari: 'native' },
     gap: '',
     seam: 'packages/ui/src/apply.ts (the M154 viewport engine publishes the keyboard inset)',
+  },
+  {
+    id: 'protocol-handlers',
+    label: 'Protocol handler registration (web+vexel://)',
+    status: {
+      chrome: 'unavailable',
+      edge: 'unavailable',
+      firefox: 'native',
+      safari: 'unavailable',
+    },
+    gap: 'Chromium and Safari extensions cannot register protocol handlers (the Chrome Apps key never ported to MV3) — the derived Firefox manifest carries `protocol_handlers` (ADR 0110); on other browsers a `web+vexel://` link is pasted into the extension and the same review page consumes the ?link= param.',
+    seam: 'packages/core/src/browser-parity.ts (deriveBrowserManifest) + packages/extension/src/deep-link/main.ts',
   },
 ]
 
