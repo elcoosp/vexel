@@ -600,7 +600,8 @@ msgstr "Vzestupně"
 msgid "Attach"
 msgstr "Připojit"
 
-#: src/features/github-buttons.ts:154
+#: src/features/forge-buttons.ts:158
+#: src/features/github-buttons.ts:150
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "Přesto připojit"
@@ -671,19 +672,23 @@ msgstr "Připojit konec logu"
 msgid "Attach text"
 msgstr "Připojit text"
 
-#: src/features/github-buttons.ts:62
+#: src/features/forge-buttons.ts:63
+#: src/features/github-buttons.ts:56
 msgid "Attach the commit to the composer"
 msgstr "Připojit commit ke skladači"
 
-#: src/features/github-buttons.ts:52
+#: src/features/forge-buttons.ts:58
+#: src/features/github-buttons.ts:51
 msgid "Attach the diff to the composer"
 msgstr "Připojit diff ke skladači"
 
-#: src/features/github-buttons.ts:70
+#: src/features/forge-buttons.ts:65
+#: src/features/github-buttons.ts:58
 msgid "Attach the failing logs to the composer"
 msgstr "Připojit chybové logy ke skladači"
 
-#: src/features/github-buttons.ts:66
+#: src/features/forge-buttons.ts:64
+#: src/features/github-buttons.ts:57
 msgid "Attach the file to the composer"
 msgstr "Připojit soubor ke skladači"
 
@@ -691,7 +696,8 @@ msgstr "Připojit soubor ke skladači"
 msgid "Attach the selected entry"
 msgstr "Připojit vybranou položku"
 
-#: src/features/github-buttons.ts:58
+#: src/features/forge-buttons.ts:62
+#: src/features/github-buttons.ts:55
 msgid "Attach the thread to the composer"
 msgstr "Připojit vlákno ke skladači"
 
@@ -1425,7 +1431,7 @@ msgid "Collapse"
 msgstr "Sbalit"
 
 #: src/features/thread-rail.ts:357
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Collapse outline"
 msgstr "Sbalit osnovu"
 
@@ -1784,7 +1790,8 @@ msgstr "Kopírovat s cestou"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "Zkopírujte své statistiky použití jako JSON do schránky"
 
-#: src/features/github-buttons.ts:173
+#: src/features/forge-buttons.ts:177
+#: src/features/github-buttons.ts:169
 msgid "Could not attach this context."
 msgstr "Tento kontext se nepodařilo připojit."
 
@@ -2522,6 +2529,14 @@ msgstr "složka/soubor.ext"
 msgid "Follow-up inserted"
 msgstr "Doplňující otázka vložena"
 
+#: src/features/forge-receiver.ts:50
+msgid "Forge context attached to the composer (not sent)."
+msgstr "Kontext forge byl připojen do editoru (neodesláno)."
+
+#: src/features/forge-receiver.ts:51
+msgid "Forge context copied — no composer found on this tab."
+msgstr "Kontext forge zkopírován — v této kartě nebyl nalezen editor."
+
 #: src/popup.ts:218
 msgid "Forget bridge"
 msgstr "Zapomenout bridge"
@@ -2572,11 +2587,11 @@ msgstr "Generujte vysokosignální unit a integration testy pokrývající šťa
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "Vygenerované shrnutí — {engineLabel}, ověřte proti odpovědi."
 
-#: src/features/github-receiver.ts:47
+#: src/features/github-receiver.ts:49
 msgid "GitHub context attached to the composer (not sent)."
 msgstr "Kontext GitHub připojen ke skladači (neodesláno)."
 
-#: src/features/github-receiver.ts:48
+#: src/features/github-receiver.ts:50
 msgid "GitHub context copied — no composer found on this tab."
 msgstr "Kontext GitHub zkopírován — na této kartě není skladač."
 
@@ -2596,7 +2611,12 @@ msgstr "Cíle (jeden na řádek)"
 msgid "Grant denied — review the capability policy and try again"
 msgstr "Oprávnění zamítnuto — zkontrolujte politiku schopností a zkuste to znovu"
 
-#: src/features/github-buttons.ts:162
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:166
+msgid "Grant the {0} permission in Vexel settings first."
+msgstr "Nejprve udělte oprávnění {0} v nastavení Vexel."
+
+#: src/features/github-buttons.ts:158
 msgid "Grant the github.com permission in Vexel settings first."
 msgstr "Nejprve udělte oprávnění github.com v nastavení Vexel."
 
@@ -3332,7 +3352,8 @@ msgstr "Další prompt"
 msgid "No answers yet — ask something first."
 msgstr "Zatím žádné odpovědi — nejdřív se na něco zeptejte."
 
-#: src/features/github-buttons.ts:170
+#: src/features/forge-buttons.ts:174
+#: src/features/github-buttons.ts:166
 msgid "No assistant tab found — open your assistant and try again."
 msgstr "Karta asistenta nenalezena — otevřete svého asistenta a zkuste to znovu."
 
@@ -4765,7 +4786,8 @@ msgstr "Kontroly změn"
 msgid "Review failed"
 msgstr "Kontrola selhala"
 
-#: src/features/github-buttons.ts:53
+#: src/features/forge-buttons.ts:59
+#: src/features/github-buttons.ts:52
 msgid "Review mode: draft the review checklist"
 msgstr "Režim recenze: koncept kontrolního seznamu"
 
@@ -5286,7 +5308,7 @@ msgid "Shortcuts"
 msgstr "Zkratky"
 
 #: src/features/thread-rail.ts:275
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Show outline"
 msgstr "Zobrazit osnovu"
 
@@ -5322,7 +5344,12 @@ msgstr "Strana B"
 msgid "Side B answer"
 msgstr "Odpověď strany B"
 
-#: src/features/github-buttons.ts:166
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:170
+msgid "Sign in to {0} in the Vexel keychain first."
+msgstr "Nejprve se přihlaste ke {0} ve svazku klíčů Vexel."
+
+#: src/features/github-buttons.ts:162
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "Nejprve se přihlaste ke GitHubu v klíčence Vexel."
 
@@ -5959,7 +5986,8 @@ msgstr "Tento diagram není možné renderovat lokálně"
 msgid "This engine may send audio off this device while dictating."
 msgstr "Tento engine může při diktování posílat audio mimo toto zařízení."
 
-#: src/features/github-buttons.ts:151
+#: src/features/forge-buttons.ts:155
+#: src/features/github-buttons.ts:147
 msgid "This is a private repository — its content would be attached to your assistant tab."
 msgstr "Toto je soukromé úložiště — jeho obsah by byl připojen ke kartě vašeho asistenta."
 
@@ -6419,7 +6447,11 @@ msgstr "Vexel — Skilly (/) a Soubory (@)"
 msgid "Vexel DevTools capture"
 msgstr "Zachytávání Vexel DevTools"
 
-#: src/features/github-buttons.ts:108
+#: src/features/forge-buttons.ts:112
+msgid "Vexel forge context"
+msgstr "Kontext forge Vexel"
+
+#: src/features/github-buttons.ts:104
 msgid "Vexel GitHub context"
 msgstr "Vexel GitHub kontext"
 
