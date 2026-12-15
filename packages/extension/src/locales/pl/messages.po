@@ -600,7 +600,8 @@ msgstr "Rosnąco"
 msgid "Attach"
 msgstr "Dołącz"
 
-#: src/features/github-buttons.ts:154
+#: src/features/forge-buttons.ts:158
+#: src/features/github-buttons.ts:150
 #: src/features/secrets-dialog.ts:146
 msgid "Attach anyway"
 msgstr "Załącz mimo to"
@@ -671,19 +672,23 @@ msgstr "Załącz końcówkę dziennika"
 msgid "Attach text"
 msgstr "Dołącz tekst"
 
-#: src/features/github-buttons.ts:62
+#: src/features/forge-buttons.ts:63
+#: src/features/github-buttons.ts:56
 msgid "Attach the commit to the composer"
 msgstr "Dołącz commit do kompozytora"
 
-#: src/features/github-buttons.ts:52
+#: src/features/forge-buttons.ts:58
+#: src/features/github-buttons.ts:51
 msgid "Attach the diff to the composer"
 msgstr "Dołącz diff do kompozytora"
 
-#: src/features/github-buttons.ts:70
+#: src/features/forge-buttons.ts:65
+#: src/features/github-buttons.ts:58
 msgid "Attach the failing logs to the composer"
 msgstr "Dołącz logi błędów do kompozytora"
 
-#: src/features/github-buttons.ts:66
+#: src/features/forge-buttons.ts:64
+#: src/features/github-buttons.ts:57
 msgid "Attach the file to the composer"
 msgstr "Dołącz plik do kompozytora"
 
@@ -691,7 +696,8 @@ msgstr "Dołącz plik do kompozytora"
 msgid "Attach the selected entry"
 msgstr "Dołącz wybrany wpis"
 
-#: src/features/github-buttons.ts:58
+#: src/features/forge-buttons.ts:62
+#: src/features/github-buttons.ts:55
 msgid "Attach the thread to the composer"
 msgstr "Dołącz wątek do kompozytora"
 
@@ -1425,7 +1431,7 @@ msgid "Collapse"
 msgstr "Zwiń"
 
 #: src/features/thread-rail.ts:357
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Collapse outline"
 msgstr "Zwiń konspekt"
 
@@ -1784,7 +1790,8 @@ msgstr "Kopiuj ze ścieżką"
 msgid "Copy your usage stats as JSON to the clipboard"
 msgstr "Skopiuj statystyki użycia jako JSON do schowka"
 
-#: src/features/github-buttons.ts:173
+#: src/features/forge-buttons.ts:177
+#: src/features/github-buttons.ts:169
 msgid "Could not attach this context."
 msgstr "Nie udało się dołączyć tego kontekstu."
 
@@ -2522,6 +2529,14 @@ msgstr "folder/nazwa_pliku.ext"
 msgid "Follow-up inserted"
 msgstr "Wstawiono dalsze pytanie"
 
+#: src/features/forge-receiver.ts:50
+msgid "Forge context attached to the composer (not sent)."
+msgstr "Kontein forge dodany do kompozytora (nie wysłano)."
+
+#: src/features/forge-receiver.ts:51
+msgid "Forge context copied — no composer found on this tab."
+msgstr "Skopiowano kontein forge — nie znaleziono kompozytora w tej karcie."
+
 #: src/popup.ts:218
 msgid "Forget bridge"
 msgstr "Zapomnij most"
@@ -2572,11 +2587,11 @@ msgstr "Wygeneruj wysokiej jakości testy jednostkowe i integracyjne obejmujące
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "Wygenerowano podsumowanie — {engineLabel}, sprawdź zgodność z odpowiedzią."
 
-#: src/features/github-receiver.ts:47
+#: src/features/github-receiver.ts:49
 msgid "GitHub context attached to the composer (not sent)."
 msgstr "Kontekst GitHub dołączony do kompozytora (nie wysłano)."
 
-#: src/features/github-receiver.ts:48
+#: src/features/github-receiver.ts:50
 msgid "GitHub context copied — no composer found on this tab."
 msgstr "Kontekst GitHub skopiowany — brak kompozytora na tej karcie."
 
@@ -2596,7 +2611,12 @@ msgstr "Cele (jeden w wierszu)"
 msgid "Grant denied — review the capability policy and try again"
 msgstr "Odmowa uprawnienia — sprawdź politykę zdolności i spróbuj ponownie"
 
-#: src/features/github-buttons.ts:162
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:166
+msgid "Grant the {0} permission in Vexel settings first."
+msgstr "Najpierw nadaj uprawnienie {0} w ustawieniach Vexel."
+
+#: src/features/github-buttons.ts:158
 msgid "Grant the github.com permission in Vexel settings first."
 msgstr "Najpierw nadaj uprawnienie github.com w ustawieniach Vexel."
 
@@ -3332,7 +3352,8 @@ msgstr "Next prompt"
 msgid "No answers yet — ask something first."
 msgstr "No answers yet — ask something first."
 
-#: src/features/github-buttons.ts:170
+#: src/features/forge-buttons.ts:174
+#: src/features/github-buttons.ts:166
 msgid "No assistant tab found — open your assistant and try again."
 msgstr "Nie znaleziono karty asystenta — otwórz asystenta i spróbuj ponownie."
 
@@ -4765,7 +4786,8 @@ msgstr "Przegląd zmian"
 msgid "Review failed"
 msgstr "Przegląd nie powiódł się"
 
-#: src/features/github-buttons.ts:53
+#: src/features/forge-buttons.ts:59
+#: src/features/github-buttons.ts:52
 msgid "Review mode: draft the review checklist"
 msgstr "Tryb recenzji: wersja robocza listy kontrolnej"
 
@@ -5286,7 +5308,7 @@ msgid "Shortcuts"
 msgstr "Skróty"
 
 #: src/features/thread-rail.ts:275
-#: src/features/thread-rail.ts:744
+#: src/features/thread-rail.ts:749
 msgid "Show outline"
 msgstr "Pokaż konspekt"
 
@@ -5322,7 +5344,12 @@ msgstr "Strona B"
 msgid "Side B answer"
 msgstr "Odpowiedź ze strony B"
 
-#: src/features/github-buttons.ts:166
+#. placeholder {0}: page.provider
+#: src/features/forge-buttons.ts:170
+msgid "Sign in to {0} in the Vexel keychain first."
+msgstr "Najpierw zaloguj się do {0} w breloku Vexel."
+
+#: src/features/github-buttons.ts:162
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "Najpierw zaloguj się do GitHuba w breloku Vexel."
 
@@ -5959,7 +5986,8 @@ msgstr "Ten diagram nie może być wyrenderowany lokalnie"
 msgid "This engine may send audio off this device while dictating."
 msgstr "Ten silnik może wysyłać audio poza to urządzenie podczas dyktowania."
 
-#: src/features/github-buttons.ts:151
+#: src/features/forge-buttons.ts:155
+#: src/features/github-buttons.ts:147
 msgid "This is a private repository — its content would be attached to your assistant tab."
 msgstr "To jest prywatne repozytorium — jego zawartość zostałaby dołączona do karty asystenta."
 
@@ -6419,7 +6447,11 @@ msgstr "Vexel — Umiejętności (/) i Pliki (@)"
 msgid "Vexel DevTools capture"
 msgstr "Przechwytywanie Vexel DevTools"
 
-#: src/features/github-buttons.ts:108
+#: src/features/forge-buttons.ts:112
+msgid "Vexel forge context"
+msgstr "Kontekst forge Vexel"
+
+#: src/features/github-buttons.ts:104
 msgid "Vexel GitHub context"
 msgstr "Kontekst GitHub Vexel"
 
