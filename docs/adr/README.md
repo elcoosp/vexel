@@ -95,6 +95,8 @@
 | [0119](0119-issue-tracker-plugins.md) | Issue tracker providers: the plugin API is the proof, the keychain is the token holder (M168) | Accepted |
 | [0120](0120-docs-providers.md) | Docs providers: the budgeted attach is the contract, revocation purges the cache (M169) | Accepted |
 | [0121](0121-aggregate-metrics.md) | Aggregate metrics: thresholds over noise, the user-triggered send, the human stays the gate (M172) | Accepted |
+| [0122](0122-worker-pool.md) | The shared worker pool: one warm worker per executor, the pool owns lifecycle and audit (M179) | Accepted |
+| [0123](0123-stream-stability.md) | Streaming stability: measured reservations, frame-coalesced render-ahead, one compensation write (M180) | Accepted |
 
 
 ## How to add an ADR
