@@ -157,6 +157,11 @@ msgstr "{0} trên {1} lượt được chọn"
 msgid "{0} possible secrets"
 msgstr "{0} bí mật có thể có"
 
+#. placeholder {0}: String(preview.suppressed)
+#: src/features/metrics-transparency.ts:66
+msgid "{0} small buckets stay local (below the threshold)"
+msgstr "{0} nhóm nhỏ vẫn giữ tại máy (dưới ngưỡng)"
+
 #. placeholder {0}: String(status.entries)
 #. placeholder {1}: status.model
 #: src/features/embeddings-manager-panel.ts:257
@@ -332,11 +337,11 @@ msgstr "Đã chấp nhận"
 msgid "active patch revision {0}"
 msgstr "ản vá đang hoạt động bản sửa đổi {0}"
 
-#: src/options.ts:1033
+#: src/options.ts:1048
 msgid "Active profile"
 msgstr "Hồ sơ hoạt động"
 
-#: src/options.ts:981
+#: src/options.ts:996
 msgid "Activity log"
 msgstr "Nhật ký hoạt động"
 
@@ -368,9 +373,13 @@ msgstr "Áp dụng"
 msgid "Adopt preference"
 msgstr "Áp dụng ưu tiên"
 
-#: src/options.ts:56
+#: src/options.ts:57
 msgid "Advanced"
 msgstr "Nâng cao"
+
+#: src/options.ts:931
+msgid "Aggregate metrics"
+msgstr "Số liệu tổng hợp"
 
 #: src/features/ai-manager-panel.ts:231
 msgid "AI layer is unavailable"
@@ -422,7 +431,7 @@ msgstr "Tất cả trang"
 msgid "All systems normal"
 msgstr "Tất cả hệ thống bình thường"
 
-#: src/options.ts:90
+#: src/options.ts:91
 msgid "Allow cloud speech engines"
 msgstr "Cho phép công cụ nhận dạng giọng nói đám mây"
 
@@ -519,7 +528,7 @@ msgstr "Không thể áp dụng tất cả do chính sách: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Áp dụng mọi tệp của câu trả lời này như một lô duy nhất"
 
-#: src/options.ts:803
+#: src/options.ts:804
 msgid "Apply import"
 msgstr "Áp dụng nhập khẩu"
 
@@ -721,7 +730,7 @@ msgstr "Tệp đã đính kèm: {fileName}"
 msgid "Attachment could not be removed"
 msgstr "Không thể xóa tệp đính kèm"
 
-#: src/options.ts:106
+#: src/options.ts:107
 msgid "Attachment manager panel"
 msgstr "Bảng quản lý tệp đính kèm"
 
@@ -771,7 +780,7 @@ msgid "auto"
 msgstr "tự động"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:252
+#: src/options.ts:253
 msgid "Auto"
 msgstr "Tự động"
 
@@ -788,7 +797,7 @@ msgstr "Quy tắc tự động"
 msgid "Auto rule attached {0}."
 msgstr "Quy tắc tự động đã đính kèm {0}."
 
-#: src/options.ts:81
+#: src/options.ts:82
 msgid "Auto-format repaired code"
 msgstr "Tự động định dạng sửa mã"
 
@@ -854,11 +863,11 @@ msgstr "Điểm nhánh"
 msgid "Branches"
 msgstr "Các nhánh"
 
-#: src/options.ts:55
+#: src/options.ts:56
 msgid "Bridge"
 msgstr "Cầu nối"
 
-#: src/options.ts:757
+#: src/options.ts:758
 msgid "Bridge journal purged"
 msgstr "Nhật ký cầu nối đã được xóa"
 
@@ -888,7 +897,7 @@ msgstr "Cầu nối đã được ghép cặp"
 msgid "Bridge paired — signed requests enabled"
 msgstr "Cầu nối đã được ghép cặp — yêu cầu đã được bật"
 
-#: src/options.ts:114
+#: src/options.ts:115
 msgid "Bridge pairing"
 msgstr "Đang ghép cặp cầu nối"
 
@@ -900,7 +909,7 @@ msgstr "Thời gian ghép cặp cầu nối đã hết — ghép lại"
 msgid "Bridge running"
 msgstr "Cầu nối đang chạy"
 
-#: src/options.ts:758
+#: src/options.ts:759
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge không thể truy cập — nhật ký được lưu"
 
@@ -928,7 +937,7 @@ msgstr "Trình duyệt không được hỗ trợ"
 msgid "Budget"
 msgstr "Ngân sách"
 
-#: src/options.ts:78
+#: src/options.ts:79
 msgid "Budget warn threshold (%)"
 msgstr "Ngưỡng cảnh báo ngân sách (%)"
 
@@ -968,7 +977,7 @@ msgstr "Công cụ cục bộ được đóng gói"
 msgid "bundled selectors (no patch applied)"
 msgstr "ộ chọn tích hợp (chưa áp dụng bản vá)"
 
-#: src/options.ts:102
+#: src/options.ts:103
 #: src/popup.ts:271
 msgid "Cache answers on this device"
 msgstr "Lưu trữ câu trả lời trên thiết bị này"
@@ -978,7 +987,7 @@ msgstr "Lưu trữ câu trả lời trên thiết bị này"
 msgid "cached"
 msgstr "từ bộ nhớ đệm"
 
-#: src/options.ts:103
+#: src/options.ts:104
 msgid "Cached answers expire after (days)"
 msgstr "Câu trả lời đã lưu trữ hết hạn sau (ngày)"
 
@@ -1001,8 +1010,8 @@ msgstr "Đã lưu trữ trao đổi cuối ({0} lượt) • Đang đọc"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:802
-#: src/options.ts:833
+#: src/options.ts:803
+#: src/options.ts:834
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -1014,7 +1023,7 @@ msgstr "Đã hủy"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "Các quyết định cấp quyền do chính sách tổ chức của bạn quản lý — lời nhắc và quyền đã ghi nhớ bị tắt."
 
-#: src/options.ts:959
+#: src/options.ts:974
 msgid "Capability grants"
 msgstr "Cấp quyền năng lực"
 
@@ -1076,8 +1085,8 @@ msgstr "Chuỗi đứt tại vị trí {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "Đã xác minh chuỗi — mọi mục đã ghi đều nguyên vẹn."
 
-#: src/options.ts:183
-#: src/options.ts:214
+#: src/options.ts:184
+#: src/options.ts:215
 msgid "Change"
 msgstr "Thay đổi"
 
@@ -1090,6 +1099,15 @@ msgstr "đã thay đổi"
 #: src/adapters/drift-surface.ts:41
 msgid "Channel {state} (opt-in)"
 msgstr "ênh {state} (chọn tham gia)"
+
+#: src/features/metrics-transparency.ts:63
+msgid "Channel off — nothing is collected or sent"
+msgstr "Kênh đang tắt — không thu thập hay gửi gì"
+
+#. placeholder {0}: String(status.dayCount)
+#: src/features/metrics-transparency.ts:62
+msgid "Channel on — {0} buckets above the anonymity threshold"
+msgstr "Kênh đang bật — {0} nhóm trên ngưỡng ẩn danh"
 
 #: src/adapters/drift-surface.ts:60
 #: src/features/skill-review.ts:299
@@ -1167,11 +1185,11 @@ msgstr "Xóa"
 msgid "Clear all"
 msgstr "Xóa tất cả"
 
-#: src/options.ts:829
+#: src/options.ts:830
 msgid "Clear all Vexel data"
 msgstr "Xóa tất cả dữ liệu Vexel"
 
-#: src/options.ts:832
+#: src/options.ts:833
 msgid "Clear all Vexel data?"
 msgstr "Xóa tất cả dữ liệu Vexel?"
 
@@ -1180,7 +1198,7 @@ msgstr "Xóa tất cả dữ liệu Vexel?"
 msgid "Clear cached threads"
 msgstr "Xóa các cuộc hội thoại đã lưu"
 
-#: src/options.ts:836
+#: src/options.ts:837
 msgid "Clear everything"
 msgstr "Xóa mọi thứ"
 
@@ -1198,7 +1216,7 @@ msgid "Clear vectors"
 msgstr "Xóa vector"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:759
+#: src/options.ts:760
 msgid "Cleared {0} storage entries"
 msgstr "Đã xóa {0} mục lưu trữ"
 
@@ -1418,11 +1436,11 @@ msgid "Code only"
 msgstr "Chỉ mã"
 
 #: src/features/read-aloud-panel.ts:270
-#: src/options.ts:95
+#: src/options.ts:96
 msgid "Code reading"
 msgstr "Đọc mã"
 
-#: src/options.ts:80
+#: src/options.ts:81
 msgid "Code repair"
 msgstr "Sửa mã"
 
@@ -1461,7 +1479,7 @@ msgstr "Thu thập thất bại — trang bị kiểm tra từ chối trình thu
 msgid "Command"
 msgstr "Lệnh"
 
-#: src/options.ts:107
+#: src/options.ts:108
 #: src/popup.ts:335
 msgid "Command palette"
 msgstr "Bảng màu lệnh"
@@ -1569,7 +1587,7 @@ msgstr "Đã kết nối: {name} (nhấp để chuyển đổi)"
 msgid "Console"
 msgstr "Console"
 
-#: src/options.ts:48
+#: src/options.ts:49
 msgid "Context"
 msgstr "Ngữ cảnh"
 
@@ -1582,7 +1600,7 @@ msgstr "Ngân sách ngữ cảnh"
 msgid "Context budget opened"
 msgstr "Đã mở ngân sách ngữ cảnh"
 
-#: src/options.ts:77
+#: src/options.ts:78
 msgid "Context token budget"
 msgstr "Ngân ngữ ngữ cảnh"
 
@@ -1818,7 +1836,7 @@ msgstr "Không thể xoá bộ đếm."
 msgid "Counters wiped."
 msgstr "Đã xoá bộ đếm."
 
-#: src/options.ts:1039
+#: src/options.ts:1054
 msgid "Create from current settings"
 msgstr "Tạo từ cài đặt hiện tại"
 
@@ -1845,7 +1863,7 @@ msgstr "Đã tóm tắt dữ liệu: {0} hàng, {1} token thay vì {2}"
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Gỡ lỗi và kiểm thử trọn vẹn từ đầu đến cuối"
 
-#: src/options.ts:115
+#: src/options.ts:116
 msgid "Debug logging"
 msgstr "Ghi log gỡ lỗi"
 
@@ -1864,7 +1882,7 @@ msgstr "Giọng nói mặc định"
 msgid "Delete"
 msgstr "Xóa"
 
-#: src/options.ts:1042
+#: src/options.ts:1057
 msgid "Delete active profile"
 msgstr "Xóa hồ sơ đang hoạt động"
 
@@ -1910,7 +1928,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "Đã sao chép báo cáo DevTools — không tìm thấy trình soạn thảo trên tab này."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:896
+#: src/options.ts:897
 msgid "Diagnostics"
 msgstr "Chẩn đoán"
 
@@ -1936,11 +1954,11 @@ msgstr "Đang chờ ghi âm"
 msgid "Dictation is off — enable it in settings first."
 msgstr "Ghi âm đã tắt — hãy bật nó trong cài đặt trước."
 
-#: src/options.ts:86
+#: src/options.ts:87
 msgid "Dictation language"
 msgstr "Ngôn ngữ ghi âm"
 
-#: src/options.ts:85
+#: src/options.ts:86
 msgid "Dictation mode"
 msgstr "Chế độ ghi âm"
 
@@ -2004,7 +2022,7 @@ msgid "Dismiss the suggestion"
 msgstr "Đóng gợi ý"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:856
+#: src/options.ts:857
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2132,6 +2150,10 @@ msgstr "Kết thúc luồng"
 msgid "Engine"
 msgstr "Động cơ"
 
+#: src/features/metrics-transparency.ts:148
+msgid "Erase everything"
+msgstr "Xóa tất cả"
+
 #: src/audit/audit-surface.ts:110
 msgid "Error"
 msgstr "Lỗi"
@@ -2157,7 +2179,7 @@ msgstr "Lỗi và cảnh báo"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Lỗi được ghi lại trên thiết bị này — đã được làm sạch (đường dẫn đã được xóa, các trường nội dung đã bị bỏ qua), được nhóm theo chữ ký. Không có gì rời khỏi thiết bị này trừ khi bạn xuất và gửi báo cáo của riêng mình."
 
-#: src/options.ts:901
+#: src/options.ts:902
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Lỗi được ghi lại trên thiết bị này, được nhóm và làm sạch. Báo cáo được xây dựng cục bộ và bạn tự gửi chúng — không có gì được gửi tự động."
 
@@ -2189,11 +2211,11 @@ msgstr "Ước tính dựa trên bộ đếm token M42 trên thiết bị (+/-20
 msgid "Every message"
 msgstr "Mỗi tin nhắn"
 
-#: src/options.ts:986
+#: src/options.ts:1001
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Mọi hành động nhạy cảm của companion — đọc, ghi, lệnh, cài đặt và quyết định cấp quyền — đều được ghi vào nhật ký chuỗi băm cục bộ mà bạn có thể lọc, xuất và xác minh."
 
-#: src/options.ts:786
+#: src/options.ts:787
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Mọi hành vi Vexel bạn có thể điều chỉnh, với cài đặt mặc định chỉ một cú nhấp chuột."
 
@@ -2266,7 +2288,7 @@ msgstr "Export PNG"
 msgid "Export redacted: {0}"
 msgstr "Export redacted: {0}"
 
-#: src/options.ts:797
+#: src/options.ts:798
 msgid "Export settings"
 msgstr "Export settings"
 
@@ -2362,7 +2384,7 @@ msgstr "Favorites"
 msgid "Favorites apply to a branch leaf."
 msgstr "Favorites apply to a branch leaf."
 
-#: src/options.ts:54
+#: src/options.ts:55
 #: src/popup.ts:346
 msgid "Features"
 msgstr "Features"
@@ -2465,7 +2487,7 @@ msgstr "Finished reading"
 msgid "First message"
 msgstr "Chỉ tin nhắn đầu tiên"
 
-#: src/options.ts:111
+#: src/options.ts:112
 #: src/popup.ts:339
 msgid "First-run onboarding"
 msgstr "First-run onboarding"
@@ -2575,7 +2597,7 @@ msgstr "Thường dùng:"
 msgid "From: {title}"
 msgstr "Từ: {title}"
 
-#: src/options.ts:45
+#: src/options.ts:46
 msgid "General"
 msgstr "General"
 
@@ -2744,8 +2766,8 @@ msgstr "Từ chối nhập — gói không xác định hoặc bị hỏng."
 msgid "Import review opened"
 msgstr "Đã mở phần xem xét nhập"
 
-#: src/options.ts:794
-#: src/options.ts:801
+#: src/options.ts:795
+#: src/options.ts:802
 msgid "Import settings"
 msgstr "Nhập cài đặt"
 
@@ -2801,7 +2823,7 @@ msgstr "Bao gồm văn bản chế độ"
 msgid "Inject staged + unstaged repository changes"
 msgstr "Chèn thay đổi kho đã lưu + chưa lưu"
 
-#: src/options.ts:46
+#: src/options.ts:47
 msgid "Input"
 msgstr "Đầu vào"
 
@@ -2848,7 +2870,7 @@ msgstr "lỗi cài đặt"
 msgid "Install failed: {errMsg}"
 msgstr "Cài đặt thất bại: {errMsg}"
 
-#: src/options.ts:110
+#: src/options.ts:111
 #: src/popup.ts:338
 msgid "Instant preview cache"
 msgstr "Bộ đệm xem trước tức thì"
@@ -2861,7 +2883,7 @@ msgstr "Đã đính kèm hướng dẫn vào trình soạn thảo — không g�
 msgid "Instructions document"
 msgstr "Tài liệu hướng dẫn"
 
-#: src/options.ts:113
+#: src/options.ts:114
 msgid "Interactive tutorials"
 msgstr "Hướng dẫn tương tác"
 
@@ -2869,7 +2891,7 @@ msgstr "Hướng dẫn tương tác"
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Hướng dẫn chào mừng tương tác & thiết lập thư mục cục bộ"
 
-#: src/options.ts:586
+#: src/options.ts:587
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON không hợp lệ — không áp dụng gì"
 
@@ -2961,7 +2983,7 @@ msgstr "Đã đính kèm tri thức từ \"{0}\""
 msgid "language"
 msgstr "ngôn ngữ"
 
-#: src/options.ts:61
+#: src/options.ts:62
 msgid "Language"
 msgstr "Ngôn ngữ"
 
@@ -2977,9 +2999,14 @@ msgstr "Dán lớn được giữ dưới dạng văn bản trong trình soạn 
 msgid "Large paste restored partially as text"
 msgstr "Dán lớn được khôi phục một phần dưới dạng văn bản"
 
-#: src/options.ts:63
+#: src/options.ts:64
 msgid "Large paste threshold"
 msgstr "Ngưỡng dán lớn"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:73
+msgid "Last attempt {at}: {0}"
+msgstr "Lần thử cuối {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -2989,6 +3016,11 @@ msgstr "iểm tra lần trước: {0}"
 #: src/popup.ts:260
 msgid "Last prompt"
 msgstr "Gợi ý cuối cùng"
+
+#. placeholder {0}: status.lastSync.detail
+#: src/features/metrics-transparency.ts:72
+msgid "Last send {at}: {0}"
+msgstr "Lần gửi cuối {at}: {0}"
 
 #. placeholder {0}: verdict.reason
 #: src/adapters/drift-surface.ts:49
@@ -3100,7 +3132,7 @@ msgstr "Cầu nối Cục bộ đã Kết nối"
 msgid "Local embeddings are opt-in — enable them in the settings below."
 msgstr "Nhúng cục bộ là tùy chọn — hãy bật chúng trong cài đặt dưới đây."
 
-#: src/options.ts:87
+#: src/options.ts:88
 msgid "Local engines only"
 msgstr "Chỉ dùng cục bộ"
 
@@ -3132,11 +3164,11 @@ msgstr "Chuỗi hội thoại dài — mô hình có thể bỏ qua chi tiết s
 msgid "Low usage"
 msgstr "Mức sử dụng thấp"
 
-#: src/options.ts:878
+#: src/options.ts:879
 msgid "Manage AI models"
 msgstr "Quản lý mô hình AI"
 
-#: src/options.ts:886
+#: src/options.ts:887
 msgid "Manage embeddings"
 msgstr "Quản lý nhúng"
 
@@ -3274,7 +3306,7 @@ msgstr "Đã ẩn — gợi ý này sẽ không quay lại."
 msgid "Name"
 msgstr "Tên"
 
-#: src/options.ts:532
+#: src/options.ts:533
 msgid "Name the profile first"
 msgstr "Đặt tên hồ sơ trước"
 
@@ -3310,7 +3342,7 @@ msgstr "thư mục mới"
 msgid "New folder on save"
 msgstr "Thư mục mới khi lưu"
 
-#: src/options.ts:1036
+#: src/options.ts:1051
 msgid "New profile name"
 msgstr "Tên hồ sơ mới"
 
@@ -3336,7 +3368,7 @@ msgstr "Khối tiếp"
 msgid "next check: {0}"
 msgstr "iểm tra lần tới: {0}"
 
-#: src/options.ts:72
+#: src/options.ts:73
 msgid "Next code block"
 msgstr "Khối mã tiếp"
 
@@ -3344,7 +3376,7 @@ msgstr "Khối mã tiếp"
 msgid "Next error"
 msgstr "Lỗi tiếp"
 
-#: src/options.ts:70
+#: src/options.ts:71
 msgid "Next prompt"
 msgstr "Yêu cầu tiếp"
 
@@ -3361,7 +3393,7 @@ msgstr "Không tìm thấy tab trợ lý — mở trợ lý của bạn và th�
 msgid "No audit entries match the current filters."
 msgstr "Không có mục nhật ký nào khớp với bộ lọc hiện tại."
 
-#: src/options.ts:604
+#: src/options.ts:605
 msgid "No changes"
 msgstr "Không có thay đổi"
 
@@ -3503,11 +3535,11 @@ msgstr "Chưa có thông báo nào"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Không có dàn ý — câu trả lời này không có tiêu đề, danh sách hoặc mã."
 
-#: src/options.ts:447
+#: src/options.ts:448
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Chưa có ghi đè theo trang nào — ghim hồ sơ vào một trang bên dưới."
 
-#: src/options.ts:401
+#: src/options.ts:402
 #: src/popup.ts:373
 msgid "No profile"
 msgstr "Không có hồ sơ"
@@ -3677,6 +3709,14 @@ msgstr "Chưa có gì để so sánh — hãy chọn hai câu trả lời hoặc
 msgid "Nothing to compare yet."
 msgstr "Chưa có gì để so sánh."
 
+#: src/features/metrics-transparency.ts:125
+msgid "Nothing to preview — the channel is off or every bucket is below the anonymity threshold."
+msgstr "Không có gì để xem trước — kênh đang tắt hoặc mọi nhóm đều dưới ngưỡng ẩn danh."
+
+#: src/features/metrics-transparency.ts:128
+msgid "Nothing to preview yet — use a feature first."
+msgstr "Chưa có gì để xem trước — hãy dùng một tính năng trước."
+
 #: src/features/read-aloud-panel.ts:580
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "Chưa có gì để đọc — hãy mở một chuỗi với câu trả lời."
@@ -3690,7 +3730,7 @@ msgstr "Không có gì để tóm tắt — câu trả lời này không có vă
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Chưa có gì để tóm tắt — chuỗi trống."
 
-#: src/options.ts:74
+#: src/options.ts:75
 msgid "Notification history"
 msgstr "Lịch sử thông báo"
 
@@ -3736,7 +3776,7 @@ msgstr "Khi thất bại"
 msgid "On the page (never while typing)"
 msgstr "Trang (không bao giờ khi gõ)"
 
-#: src/options.ts:868
+#: src/options.ts:869
 msgid "On-device AI"
 msgstr "AI trên thiết bị"
 
@@ -3744,7 +3784,7 @@ msgstr "AI trên thiết bị"
 msgid "on-device model"
 msgstr "mô hình trên thiết bị"
 
-#: src/options.ts:96
+#: src/options.ts:97
 msgid "On-device voices only"
 msgstr "Chỉ giọng nói trên thiết bị"
 
@@ -3812,7 +3852,7 @@ msgstr "Mở bảng ghi lỗi"
 msgid "Open the Doctor page"
 msgstr "Mở trang Doctor"
 
-#: src/options.ts:906
+#: src/options.ts:907
 msgid "Open the error log"
 msgstr "Mở ngăn lịch sử thông báo"
 
@@ -3841,6 +3881,10 @@ msgstr "Tối ưu hóa truy vấn SQL chậm, chỉ mục ghép và kế hoạch
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Dàn ý"
 
+#: src/options.ts:936
+msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
+msgstr "Bộ đếm tùy chọn chỉ dạng tổng hợp — mặc định tắt, không định danh, nhóm dưới ngưỡng không bao giờ rời máy, và bản xem trước dữ liệu chính xác là những gì lần gửi truyền đi. Trỏ về bộ thu của bạn để tự lưu trữ."
+
 #: src/features/reading-panel.ts:232
 msgid "Outline"
 msgstr "Dàn ý"
@@ -3868,7 +3912,7 @@ msgstr "vượt ngân sách"
 msgid "Override and save skill"
 msgstr "Ghi đè và lưu kỹ năng"
 
-#: src/options.ts:521
+#: src/options.ts:522
 msgid "Override saved"
 msgstr "Quá kích thước"
 
@@ -3970,7 +4014,7 @@ msgstr "Dán nội tuyến"
 msgid "Paste inline"
 msgstr "Chặn dán"
 
-#: src/options.ts:105
+#: src/options.ts:106
 #: src/popup.ts:334
 msgid "Paste interception"
 msgstr "Đã khôi phục dán vào trình soạn thảo"
@@ -3997,7 +4041,7 @@ msgstr "Đã dán nội tuyến — tệp đính kèm đã bị xóa"
 msgid "Patch failed: {relPath}"
 msgstr "Patch thất bại: {relPath}"
 
-#: src/options.ts:89
+#: src/options.ts:90
 msgid "Patch feed URL"
 msgstr "RL nguồn vá"
 
@@ -4037,7 +4081,7 @@ msgstr "Tạm dừng"
 msgid "Pause"
 msgstr "Tạm dừng giữa các khối (ms)"
 
-#: src/options.ts:94
+#: src/options.ts:95
 msgid "Pause between blocks (ms)"
 msgstr "Đã tạm dừng"
 
@@ -4100,7 +4144,7 @@ msgstr "Ghim"
 msgid "Pin"
 msgstr "Ghi đè ghim"
 
-#: src/options.ts:1049
+#: src/options.ts:1064
 msgid "Pin override"
 msgstr "Đã ghim"
 
@@ -4113,7 +4157,7 @@ msgstr "đã ghim"
 msgid "Pinned"
 msgstr "Được ghim theo chính sách"
 
-#: src/options.ts:319
+#: src/options.ts:320
 msgid "Pinned by policy"
 msgstr "Đã ghim vào mục ưa thích."
 
@@ -4173,11 +4217,11 @@ msgstr "Xem trước lời dẫn"
 msgid "Preamble tokens:"
 msgstr "Token lời dẫn:"
 
-#: src/options.ts:97
+#: src/options.ts:98
 msgid "Preferred voice"
 msgstr "Giọng nói ưa thích"
 
-#: src/options.ts:191
+#: src/options.ts:192
 msgid "Press keys…"
 msgstr "Nhấn phím..."
 
@@ -4197,7 +4241,7 @@ msgstr "Xem trước tệp đã chọn"
 msgid "Previous block"
 msgstr "Khối trước"
 
-#: src/options.ts:73
+#: src/options.ts:74
 msgid "Previous code block"
 msgstr "Khối mã trước"
 
@@ -4205,32 +4249,32 @@ msgstr "Khối mã trước"
 msgid "Previous error"
 msgstr "Lỗi trước"
 
-#: src/options.ts:71
+#: src/options.ts:72
 msgid "Previous prompt"
 msgstr "Lời nhắc trước"
 
-#: src/options.ts:53
+#: src/options.ts:54
 msgid "Privacy"
 msgstr "Quyền riêng tư"
 
-#: src/options.ts:1048
+#: src/options.ts:1063
 #: src/popup.ts:388
 msgid "Profile"
 msgstr "Hồ sơ"
 
-#: src/options.ts:483
+#: src/options.ts:484
 msgid "Profile applied"
 msgstr "Hồ sơ đã áp dụng"
 
-#: src/options.ts:541
+#: src/options.ts:542
 msgid "Profile created from current settings"
 msgstr "Hồ sơ đã tạo từ cài đặt hiện tại"
 
-#: src/options.ts:503
+#: src/options.ts:504
 msgid "Profile deleted"
 msgstr "Hồ sơ đã xóa"
 
-#: src/options.ts:1023
+#: src/options.ts:1038
 msgid "Profiles & per-site settings"
 msgstr "Hồ sơ & cài đặt theo trang"
 
@@ -4361,12 +4405,12 @@ msgstr "Đọc"
 
 #: src/features/read-aloud-panel.ts:231
 #: src/features/read-aloud-panel.ts:236
-#: src/options.ts:52
-#: src/options.ts:99
+#: src/options.ts:53
+#: src/options.ts:100
 msgid "Read aloud"
 msgstr "Đọc to"
 
-#: src/options.ts:98
+#: src/options.ts:99
 msgid "Read aloud card"
 msgstr "Thẻ đọc to"
 
@@ -4446,7 +4490,7 @@ msgstr "Tái lập và xác minh với {engineLabel} ({durationMs} ms)"
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Tái lập từ các khối chia (không có kiểm tra cú pháp gốc khả dụng)"
 
-#: src/options.ts:112
+#: src/options.ts:113
 #: src/popup.ts:340
 msgid "Recent files cache"
 msgstr "Bộ nhớ cache tệp gần đây"
@@ -4550,7 +4594,7 @@ msgstr "Sắp xếp lại phím tắt trang trong trang tùy chọn; phím tắt
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:436
+#: src/options.ts:437
 msgid "Remove"
 msgstr "Xóa"
 
@@ -4594,7 +4638,7 @@ msgid "Remove selected"
 msgstr "Gỡ mục đã chọn"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:437
+#: src/options.ts:438
 msgid "Remove the override for {0}"
 msgstr "Xóa ghi đè cho {0}"
 
@@ -4615,11 +4659,11 @@ msgstr "Đổi tên"
 msgid "Rendered skill inserted into the composer — nothing was sent."
 msgstr "Kỹ năng đã kết xuất được chèn vào bộ soạn — không có gì được gửi."
 
-#: src/options.ts:49
+#: src/options.ts:50
 msgid "Repair"
 msgstr "Sửa chữa"
 
-#: src/options.ts:82
+#: src/options.ts:83
 msgid "Repair scan interval (ms)"
 msgstr "Khoảng quét sửa chữa (ms)"
 
@@ -4672,16 +4716,16 @@ msgstr "Đã tạo gói repro — xem lại bản xem trước, rồi sao chép 
 msgid "Requesting microphone…"
 msgstr "Đang yêu cầu microphone…"
 
-#: src/options.ts:327
+#: src/options.ts:328
 msgid "Reset"
 msgstr "Đặt lại"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:328
+#: src/options.ts:329
 msgid "Reset {0} to its default"
 msgstr "Đặt lại {0} về mặc định"
 
-#: src/options.ts:798
+#: src/options.ts:799
 msgid "Reset all"
 msgstr "Đặt lại tất cả"
 
@@ -4697,7 +4741,7 @@ msgstr "Đặt lại ưu tiên"
 msgid "Reset session"
 msgstr "Đặt lại phiên"
 
-#: src/options.ts:150
+#: src/options.ts:151
 msgid "Reset undone"
 msgstr "Đặt lại không thành công"
 
@@ -4705,7 +4749,7 @@ msgstr "Đặt lại không thành công"
 msgid "Reset view"
 msgstr "Đặt lại chế độ xem"
 
-#: src/options.ts:76
+#: src/options.ts:77
 msgid "Respect ignore rules"
 msgstr "Tôn trọng quy tắc bỏ qua"
 
@@ -4714,7 +4758,7 @@ msgstr "Tôn trọng quy tắc bỏ qua"
 msgid "Restore"
 msgstr "Khôi phục"
 
-#: src/options.ts:140
+#: src/options.ts:141
 msgid "Restore the settings from before the reset"
 msgstr "Khôi phục cài đặt từ trước khi đặt lại"
 
@@ -4907,7 +4951,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "Chạy ô"
 
-#: src/options.ts:864
+#: src/options.ts:865
 msgid "Run checks"
 msgstr "Chạy kiểm tra"
 
@@ -4919,7 +4963,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "Chạy quy trình"
 
-#: src/options.ts:861
+#: src/options.ts:862
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Chạy kiểm tra kết nối và lưu trữ — mọi vấn đề nó tìm thấy đều có cách khắc phục."
 
@@ -4986,7 +5030,7 @@ msgstr "Vẫn lưu (ghi đè)"
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Lưu khối mã vào tệp cục bộ qua Vexel Bridge"
 
-#: src/options.ts:108
+#: src/options.ts:109
 #: src/popup.ts:336
 msgid "Save code to file"
 msgstr "Lưu mã vào tệp"
@@ -5014,7 +5058,7 @@ msgstr "Lưu kỹ năng"
 msgid "Save snippet"
 msgstr "Lưu đoạn mã"
 
-#: src/options.ts:1028
+#: src/options.ts:1043
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Lưu cài đặt hiện tại dưới dạng hồ sơ có tên, chuyển đổi hồ sơ, và ghim một hồ sơ vào một trang."
 
@@ -5027,7 +5071,7 @@ msgstr "Lưu các khối mã của cuộc trò chuyện này"
 msgid "Save to file"
 msgstr "Lưu vào tệp"
 
-#: src/options.ts:288
+#: src/options.ts:289
 msgid "Saved"
 msgstr "Đã lưu"
 
@@ -5083,7 +5127,7 @@ msgstr "Cắt screenshot thất bại trên thiết bị này"
 msgid "Screenshot text recognition"
 msgstr "Nhận dạng văn bản trên screenshot"
 
-#: src/options.ts:69
+#: src/options.ts:70
 msgid "Scroll to last prompt"
 msgstr "Cuộn đến prompt cuối cùng"
 
@@ -5115,7 +5159,7 @@ msgstr "Tìm kiếm prompt"
 msgid "Search prompts…"
 msgstr "Tìm kiếm prompt…"
 
-#: src/options.ts:791
+#: src/options.ts:792
 msgid "Search settings"
 msgstr "Tìm kiếm cài đặt"
 
@@ -5221,8 +5265,8 @@ msgstr "Chọn ghi nhớ"
 msgid "selected"
 msgstr "đã chọn"
 
-#: src/options.ts:57
-#: src/options.ts:916
+#: src/options.ts:58
+#: src/options.ts:917
 msgid "Selector hot-patches"
 msgstr "ản vá nhanh bộ chọn"
 
@@ -5240,6 +5284,10 @@ msgstr "Vẫn gửi"
 #: src/features/palette/outbound-guard.ts:54
 msgid "Send blocked — possible secrets: {0}"
 msgstr "Gửi bị chặn — có thể chứa bí mật: {0}"
+
+#: src/features/metrics-transparency.ts:139
+msgid "Send now"
+msgstr "Gửi ngay"
 
 #: src/features/builtin-skills.ts:23
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
@@ -5266,6 +5314,10 @@ msgstr "Chế độ phiên: không có"
 msgid "Session reset."
 msgstr "Đã đặt lại phiên."
 
+#: src/features/metrics-transparency.ts:127
+msgid "Set an https collection endpoint to preview the payload."
+msgstr "Đặt điểm thu thập https để xem trước dữ liệu."
+
 #: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "Chuyển luồng sang chế độ Kiến trúc sư — hệ thống và đánh đổi trước khi viết mã."
@@ -5278,15 +5330,15 @@ msgstr "Chuyển luồng sang chế độ Gỡ lỗi — phân tích nguyên nh�
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Chuyển luồng sang chế độ Đánh giá — xem xét mã nghiêm ngặt và có cấu trúc."
 
-#: src/options.ts:650
+#: src/options.ts:651
 msgid "Settings exported"
 msgstr "Cài đặt đã được xuất"
 
-#: src/options.ts:637
+#: src/options.ts:638
 msgid "Settings imported"
 msgstr "Cài đặt đã được nhập"
 
-#: src/options.ts:814
+#: src/options.ts:815
 msgid "Settings reset — defaults restored"
 msgstr "Cài đặt đã được đặt lại — khôi phục về mặc định"
 
@@ -5299,11 +5351,11 @@ msgstr "Đã sao chép liên kết chia sẻ — người nhận xem xét trư�
 msgid "Share link refused: {0}"
 msgstr "Liên kết chia sẻ bị từ chối: {0}"
 
-#: src/options.ts:75
+#: src/options.ts:76
 msgid "Shortcut cheat sheet"
 msgstr "Bảng tóm tắt phím tắt"
 
-#: src/options.ts:47
+#: src/options.ts:48
 msgid "Shortcuts"
 msgstr "Phím tắt"
 
@@ -5353,11 +5405,11 @@ msgstr "Đăng nhập vào {0} trong móc khóa Vexel trước."
 msgid "Sign in to GitHub in the Vexel keychain first."
 msgstr "Đăng nhập GitHub trong chuỗi khóa Vexel trước."
 
-#: src/options.ts:88
+#: src/options.ts:89
 msgid "Signed selector hot-patches"
 msgstr "ản vá nhanh bộ chọn đã ký"
 
-#: src/options.ts:921
+#: src/options.ts:922
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ập nhật bộ chọn đã ký, chỉ gồm dữ liệu, cho trôi trang web — tắt theo mặc định, được xác minh bằng khóa ghim, và bộ chọn tích hợp luôn hoạt động."
 
@@ -5365,15 +5417,15 @@ msgstr "ập nhật bộ chọn đã ký, chỉ gồm dữ liệu, cho trôi tra
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Đơn giản hóa hàm phức tạp, loại bỏ mã chết và cải thiện an toàn kiểu dữ liệu mà không thay đổi hành vi."
 
-#: src/options.ts:1045
+#: src/options.ts:1060
 msgid "Site (host or *.suffix)"
 msgstr "Trang web (chủ hoặc *.tên miền)"
 
-#: src/options.ts:933
+#: src/options.ts:948
 msgid "Site access"
 msgstr "Truy cập trang web"
 
-#: src/options.ts:1004
+#: src/options.ts:1019
 msgid "Site capability matrix"
 msgstr "Ma trận năng lực trang web"
 
@@ -5480,7 +5532,7 @@ msgstr "Đã bỏ qua {0} đường dẫn không an toàn: {1}"
 msgid "Smart paste attachment"
 msgstr "Đính kèm thông minh"
 
-#: src/options.ts:65
+#: src/options.ts:66
 msgid "Smart paste confidence (%)"
 msgstr "Độ tin cậy paste thông minh (%)"
 
@@ -5564,7 +5616,7 @@ msgid "Sources copied as Markdown."
 msgstr "Đã sao chép nguồn dưới dạng Markdown."
 
 #: src/features/read-aloud-panel.ts:262
-#: src/options.ts:93
+#: src/options.ts:94
 msgid "Speech rate"
 msgstr "Tốc độ nói"
 
@@ -5651,7 +5703,7 @@ msgstr "Dừng"
 msgid "Storage quota tight"
 msgstr "Hạn mức lưu trữ gần đầy"
 
-#: src/options.ts:677
+#: src/options.ts:678
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Lưu trữ không khả dụng — không có gì được xóa"
 
@@ -5838,7 +5890,7 @@ msgstr "Cây nhánh cần thư viện luồng — hãy bật nó trong cài đ�
 msgid "The browser refused the request — nothing was changed."
 msgstr "Trình duyệt đã từ chối yêu cầu — không có gì thay đổi."
 
-#: src/options.ts:873
+#: src/options.ts:874
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Các mô hình trình duyệt tích hợp và trình cục bộ bundled — mọi thứ chạy trên thiết bị này."
 
@@ -5878,7 +5930,7 @@ msgstr "Companion đã từ chối việc thu hồi — bề mặt policy của 
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "Companion đã từ chối việc xác minh — bề mặt audit của M75 có đang chạy không?"
 
-#: src/options.ts:964
+#: src/options.ts:979
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "Companion từ chối ghi, chạy bộ định dạng và cài đặt kỹ năng khi chưa được cấp quyền rõ ràng — các quyết định được ghi nhớ theo phạm vi (một lần, phiên, luôn luôn) và việc thu hồi có hiệu lực ngay lập tức."
 
@@ -5914,6 +5966,10 @@ msgstr "Nhật ký lỗi đã từ chối việc đọc — ngữ cảnh tiện 
 msgid "The log is empty."
 msgstr "Nhật ký trống."
 
+#: src/features/metrics-transparency.ts:108
+msgid "The metrics channel status is unavailable in this context."
+msgstr "Trạng thái kênh số liệu không khả dụng trong ngữ cảnh này."
+
 #: src/features/session-modes-bar.ts:334
 msgid "The mode text applies to the first message of this thread."
 msgstr "Văn bản chế độ áp dụng cho tin nhắn đầu tiên của luồng này."
@@ -5933,6 +5989,10 @@ msgstr "Gói repro quá lớn để xuất."
 #: src/adapters/drift-surface.ts:94
 msgid "The rollback failed — the applied patch stays recorded."
 msgstr "oàn tác thất bại — bản vá đã áp dụng vẫn được ghi nhận."
+
+#: src/features/metrics-transparency.ts:144
+msgid "The send was refused."
+msgstr "Lần gửi đã bị từ chối."
 
 #: src/features/skill-suggest.ts:368
 msgid "The skill content could not be loaded."
@@ -5958,7 +6018,7 @@ msgstr "Công cụ báo lỗi"
 msgid "The workspace could not be read."
 msgstr "Không thể đọc không gian làm việc."
 
-#: src/options.ts:62
+#: src/options.ts:63
 msgid "Theme"
 msgstr "Chủ đề"
 
@@ -6008,7 +6068,7 @@ msgstr "Trang này trông giống một cổng thông tin sức khỏe hoặc y 
 msgid "This page looks like an email inbox."
 msgstr "Trang này trông giống một hộp thư đến email."
 
-#: src/options.ts:841
+#: src/options.ts:842
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Điều này sẽ vĩnh viễn xóa mọi mục nhập lưu trữ Vexel, bộ nhớ cache câu trả lời được mã hóa và khóa của nó, thông tin xác thực thư mục đã kết nối, tệp đã lưu trong bộ nhớ đệm và khóa ghép nối cầu trên thiết bị này. Cài đặt trở về mặc định. Điều này không thể được hoàn tác."
 
@@ -6028,7 +6088,7 @@ msgstr "Công cụ này không nhận đối số"
 msgid "Thread captured"
 msgstr "Đã bắt luồng"
 
-#: src/options.ts:109
+#: src/options.ts:110
 #: src/popup.ts:337
 msgid "Thread export & TOC"
 msgstr "Xuất luồng & Mục lục"
@@ -6114,7 +6174,7 @@ msgstr "Bật/tắt hướng dẫn cho luồng này"
 msgid "Toggle multi-select on the selected rows"
 msgstr "Bật/tắt chọn nhiều trên các hàng đã chọn"
 
-#: src/options.ts:79
+#: src/options.ts:80
 msgid "Token calibration (%)"
 msgstr "Điều chỉnh token (%)"
 
@@ -6151,11 +6211,11 @@ msgstr "Bản ghi chèn đã được chèn"
 msgid "Tree truncated to fit the render budget"
 msgstr "Cây đã bị cắt bớt để phù hợp với ngân sách kết xuất"
 
-#: src/options.ts:66
+#: src/options.ts:67
 msgid "Trigger characters"
 msgstr "Ký tự kích hoạt"
 
-#: src/options.ts:67
+#: src/options.ts:68
 msgid "Trigger mode"
 msgstr "Chế độ kích hoạt"
 
@@ -6199,7 +6259,7 @@ msgstr "Bật {0}: ~ {1} token"
 msgid "Turns"
 msgstr "Lượt"
 
-#: src/options.ts:101
+#: src/options.ts:102
 msgid "Turns to keep rendered"
 msgstr "Số lượt cần giữ để kết xuất"
 
@@ -6268,7 +6328,7 @@ msgstr "Hoàn tác thất bại với một số tệp"
 msgid "Undo fix"
 msgstr "Hoàn tác sửa"
 
-#: src/options.ts:139
+#: src/options.ts:140
 msgid "Undo reset"
 msgstr "Hoàn tác đặt lại"
 
@@ -6471,11 +6531,11 @@ msgstr "Chế độ phiên Vexel"
 msgid "Vexel session modes"
 msgstr "Các chế độ phiên Vexel"
 
-#: src/options.ts:781
+#: src/options.ts:782
 msgid "Vexel settings"
 msgstr "Cài đặt Vexel"
 
-#: src/options.ts:938
+#: src/options.ts:953
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel ở trạng thái không hoạt động trên các nguồn gốc bạn chưa cấp quyền — kích hoạt một trang web sẽ hiển thị lời nhắc cấp quyền theo nguồn gốc rõ ràng và có thể bị thu hồi bất kỳ lúc nào."
 
@@ -6488,11 +6548,11 @@ msgstr "Vexel ở trạng thái không hoạt động trên các nguồn gốc b
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel đã được cập nhật — tải lại trang để kích hoạt lại nó."
 
-#: src/options.ts:50
+#: src/options.ts:51
 msgid "Virtualization"
 msgstr "Ảo hóa"
 
-#: src/options.ts:100
+#: src/options.ts:101
 msgid "Virtualize long threads"
 msgstr "Ảo hóa các chủ đề dài"
 
@@ -6502,9 +6562,9 @@ msgstr "Giọng nói"
 
 #: src/features/voice-dictation-panel.ts:222
 #: src/features/voice-dictation-panel.ts:227
-#: src/options.ts:51
-#: src/options.ts:84
-#: src/options.ts:91
+#: src/options.ts:52
+#: src/options.ts:85
+#: src/options.ts:92
 msgid "Voice dictation"
 msgstr "Dịch giọng nói"
 
@@ -6532,7 +6592,7 @@ msgstr "Trình cắt web"
 msgid "Welcome to Vexel"
 msgstr "Chào mừng đến với Vexel"
 
-#: src/options.ts:1009
+#: src/options.ts:1024
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Mỗi trang web được hỗ trợ cho phép gì, được tạo từ các bộ điều hợp đã đăng ký."
 
