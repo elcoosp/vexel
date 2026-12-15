@@ -228,6 +228,11 @@ describe('M164 the session target vocabulary (scope: plugin using the companion 
     expect(resolveIdeSessionTarget('intellij')).toMatchObject({ ok: true, family: 'jetbrains' })
     expect(resolveIdeSessionTarget('pycharm')).toMatchObject({ ok: true, family: 'jetbrains' })
     expect(resolveIdeSessionTarget('webstorm')).toMatchObject({ ok: true, family: 'jetbrains' })
-    expect(resolveIdeSessionTarget('emacs')).toMatchObject({ ok: false, reason: 'unknown-editor' })
+    // M165 landed the terminal family, so emacs is a known editor now —
+    // an id from NO family still refuses.
+    expect(resolveIdeSessionTarget('textpad')).toMatchObject({
+      ok: false,
+      reason: 'unknown-editor',
+    })
   })
 })
