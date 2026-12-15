@@ -358,6 +358,15 @@ export interface VexelSettings {
     skillEditor: boolean
     githubContext: boolean
     /**
+     * M167: the forge context menu over the generalized provider
+     * interface (the `forgeContext` registry entry, default on). Default
+     * on — the same M166 chain: canary-anchored menu, the optional
+     * per-host origin grant, the fail-closed visibility, the M18
+     * outbound scan and the no-send insert; the M86 keychain reference
+     * is the only token shape.
+     */
+    forgeContext: boolean
+    /**
      * M91: the context-aware skill suggestion chip (the core
      * skill-suggest engine over the installed catalog and the
      * `.vexel/rules/*.md` auto-rules). Default on — the chip is read-only
@@ -729,6 +738,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     promptTemplates: true,
     skillEditor: true,
     githubContext: true,
+    forgeContext: true,
     skillSuggest: true,
     projectInstructions: false,
     sessionModes: true,
@@ -1777,6 +1787,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'Kill switch: the GitHub context menu (M166) — Ask AI about PR diffs, issue threads, commits, files and failing Actions logs, attached to your assistant composer (never sent).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'features.forgeContext',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the forge context menu (M167) — the M166 Ask-AI actions generalized to GitLab, Bitbucket and Gitea (diffs, threads, commits, files, failing CI logs), attached to your assistant composer (never sent), tokens riding the keychain by reference.',
     since: '0.4.0',
     stability: 'stable',
   },
