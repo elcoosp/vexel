@@ -217,6 +217,27 @@ chromeStorage:
       location: chrome.storage.local (extension origin)
       retention: 5-minute TTL, one entry, newest wins; cleared on insert/capture stamp; byte-budgeted (M3)
       userControl: 'Options "Context budget" carry-over panel; "Clear all Vexel data"'
+    - key: vexel:context-packs:v1
+      purpose: >-
+        M147 (deep links): context packs the user imported through the
+        web+vexel:// review dialog — the M45 ContextPackV1 documents
+        themselves (ids, names, workspace-relative file SELECTIONS and
+        glob patterns). No file contents, no prompts, no answers; every
+        entry re-validates through the core parser on read and an entry
+        only lands here after the review dialog's explicit Import.
+      location: chrome.storage.local (extension origin)
+      retention: replaced on re-import of the same pack id; byte-budgeted (M3)
+      userControl: 'Imported only via the deep-link review dialog; "Clear all Vexel data"'
+    - key: vexel:imported-workflows:v1
+      purpose: >-
+        M147 (deep links): workflows the user imported through the
+        web+vexel:// review dialog — the vexel.workflow/v1 documents
+        (ids, names, step prompts). No thread content; every entry
+        re-validates through the core parser on read and the M95 runner
+        panel lists them beside the built-ins.
+      location: chrome.storage.local (extension origin)
+      retention: replaced on re-import of the same workflow id; byte-budgeted (M3)
+      userControl: 'Imported only via the deep-link review dialog; runner panel rows; "Clear all Vexel data"'
     - key: vexel:usage-insights:v1
       purpose: >-
         Only if you opted in (M126, default OFF): counts of which Vexel
