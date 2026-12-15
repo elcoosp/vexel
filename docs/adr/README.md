@@ -90,6 +90,9 @@
 | [0114](0114-offline-licensing.md) | Offline licensing: an empty paid vocabulary, device-local seats, no phone-home (M150) | Accepted |
 | [0115](0115-editor-integrations.md) | Editor integrations: one companion protocol, thin clients, an ack-gated apply round trip (M163, M164) | Accepted |
 | [0116](0116-terminal-editor-clients.md) | Terminal editor clients: the CLI is the protocol, the flows are the contract (M165) | Accepted |
+| [0117](0117-github-context.md) | GitHub context: the page is the API, privacy fails closed (M166) | Accepted |
+| [0118](0118-forge-context-providers.md) | Forge context providers: one interface, three forges, visibility fails closed (M167) | Accepted |
+| [0119](0119-issue-tracker-plugins.md) | Issue tracker providers: the plugin API is the proof, the keychain is the token holder (M168) | Accepted |
 
 
 ## How to add an ADR
