@@ -25,6 +25,7 @@ import {
   type ProtoVersion,
 } from '@vexel/protocol'
 import { sanitizeErrorText } from '@vexel/bridge/src/security.ts'
+import { resolveAutomationMethod } from '@vexel/core'
 import type { CompanionEventBroker } from './events.ts'
 
 export interface CompanionServiceRequest {
@@ -210,6 +211,23 @@ export function serveCompanionSession(
                 code: 'CAPABILITY',
                 message:
                   'CAPABILITY — method ' + env.method + ' requires the ' + required + ' capability',
+              },
+            })
+            continue
+          }
+          // M146: the send guardrail is legible on the wire — a send-shaped
+          // method name is refused with the named no-send reason BEFORE the
+          // generic unknown-method answer ("Scripts cannot trigger sending.").
+          const sendVerdict = resolveAutomationMethod(env.method)
+          if (!sendVerdict.ok && sendVerdict.reason === 'send-refused') {
+            sendEnvelope({
+              type: 'res',
+              id: env.id,
+              ok: false,
+              error: {
+                code: 'E_DENIED',
+                message:
+                  'E_DENIED — the automation API has no send method (M146/M96) — scripts cannot trigger sending',
               },
             })
             continue
