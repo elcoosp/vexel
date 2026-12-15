@@ -43,10 +43,10 @@ import {
 } from './repair/pure'
 import {
   captureRemovals,
-  commitRemovals,
   replaceElementTransactionally,
   rollbackRemovals,
 } from './repair/transaction'
+import { commitRemovalsWithScrollStability, documentScrollStabilityPorts } from './stream-stability'
 import type { NotifyFn } from './notify'
 import { t } from '@lingui/core/macro'
 import '../i18n'
@@ -1679,7 +1679,16 @@ async function repairBrokenSequenceFromCodeCard(
           }
         }
         // Tail rendered successfully — now commit the sibling removals.
-        commitRemovals(removalAnchors)
+        // M180 (milestones/M180.md) scope task 4: "Avoid scroll jumps with
+        // anchoring." The commit measures the scroll container before and
+        // after and compensates ONCE over the M59 math, keeping the card
+        // being repaired at its viewport position when the removals shrank
+        // heights above the reading position. A degenerate environment
+        // (no scrolling element) degrades to the plain transaction.
+        commitRemovalsWithScrollStability(
+          removalAnchors,
+          documentScrollStabilityPorts(document, codeCard)
+        )
       } catch (renderErr) {
         rollbackRemovals(removalAnchors)
         throw renderErr
