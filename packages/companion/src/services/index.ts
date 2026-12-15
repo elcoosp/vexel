@@ -106,6 +106,7 @@ import {
   type GrantScope,
   type WorkspaceConfig,
   type WorkspaceRecord,
+  type IdeApplyFile,
 } from '@vexel/core'
 import {
   GitRepoError,
@@ -174,6 +175,7 @@ import {
 } from '@vexel/bridge/src/v2/secrets.ts'
 import { BridgeError } from '@vexel/bridge/src/v2/errors.ts'
 import { type AutomationOutcome, type AutomationService } from './automation.ts'
+import { type EditorService } from './editor.ts'
 import {
   planCallerStoreChange,
   readAutomationCallers,
@@ -288,6 +290,13 @@ export interface ServiceHostDeps {
   automation?: AutomationService
   /** M146: the automation caller-consent store path (the callers gate). */
   automationCallersPath?: string
+  /**
+   * M163: mount the editor-bridge service (the ide.* wire methods — the
+   * IDE attach commands ride the automation queue, the apply round trip
+   * rides the pending ledger). Absent, the surface answers "editor
+   * bridge not mounted" — the honest degradation.
+   */
+  editor?: EditorService
 }
 
 export interface ServiceCallContext {
@@ -357,6 +366,8 @@ interface HostParams {
   automation: AutomationService | null
   /** M146: the caller-consent store path (<state>/automation-callers.json). */
   automationCallersPath: string | null
+  /** M163: the editor-bridge service (the ide.* wire surface). */
+  editor: EditorService | null
 }
 
 /**
@@ -484,6 +495,10 @@ function body(p: HostParams): Record<string, unknown> {
   return (
     p.params && typeof p.params === 'object' && !Array.isArray(p.params) ? p.params : {}
   ) as Record<string, unknown>
+}
+/** M163: a plain JSON object (the nested ide.attach command params). */
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 function str(value: unknown): string {
   return typeof value === 'string' ? value : ''
@@ -3024,6 +3039,142 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
       },
     },
 
+    // -- M163 editor bridge --------------------------------------------------
+    //
+    // The IDE surface rides the `ide` capability (the editor extension
+    // asks for it explicitly in the handshake). The attach commands are
+    // planned onto the EXISTING M146 automation queue (core planIdeAttach
+    // — one executor, one rate limit, the send guardrail still applies),
+    // and the apply-from-browser round trip is the pending ledger the
+    // editor polls (`ide.apply.pending` / `ide.apply.claim`), confirms
+    // in-editor (`ide.apply.confirm` — the core ack gate: id +
+    // fingerprint, or the editor.autoApply setting) and settles
+    // (`ide.apply.resolve`). The write itself rides fs.writeConfirm —
+    // the M17 pipeline — exactly like a browser-side apply.
+
+    'ide.attach': {
+      cap: 'ide',
+      handle: async (p) => {
+        if (!p.editor) throw notMounted()
+        const params = body(p)
+        const command = str(params['command'])
+        if (command === '') throw new BridgeError('E_INVALID', 400, 'command required')
+        const inner = isRecord(params['params']) ? params['params'] : {}
+        const target = typeof params['target'] === 'string' ? params['target'] : undefined
+        const outcome = await p.editor.attach({
+          command,
+          params: inner,
+          ...(target !== undefined ? { target } : {}),
+          actor: 'automation-wire',
+          now: Date.now(),
+        })
+        return outcome.ok ? { ok: true } : { ok: false, code: outcome.code, detail: outcome.detail }
+      },
+    },
+
+    'ide.apply.create': {
+      cap: 'ide',
+      handle: (p) => {
+        if (!p.editor) throw notMounted()
+        const params = body(p)
+        // The trust state comes from the daemon's M70 ledger — the
+        // client cannot declare a workspace trusted.
+        const ws = requireTrustedWorkspace(p, str(params['ws']))
+        const files = Array.isArray(params['files']) ? params['files'] : []
+        const summary = typeof params['summary'] === 'string' ? params['summary'] : undefined
+        const request = p.editor.createApply({
+          workspaceRoot: ws.path,
+          workspaceTrusted: true,
+          files: files as IdeApplyFile[],
+          ...(summary !== undefined ? { summary } : {}),
+          now: Date.now(),
+        })
+        return { request }
+      },
+    },
+
+    'ide.apply.pending': {
+      cap: 'ide',
+      handle: (p) => {
+        if (!p.editor) throw notMounted()
+        return { requests: p.editor.pendingApply(Date.now()) }
+      },
+    },
+
+    'ide.apply.claim': {
+      cap: 'ide',
+      handle: (p) => {
+        if (!p.editor) throw notMounted()
+        const params = body(p)
+        const id = params['id'] !== undefined ? str(params['id']) : undefined
+        const claimed = p.editor.claimApply({
+          ...(id !== undefined ? { id } : {}),
+          now: Date.now(),
+        })
+        return { request: claimed }
+      },
+    },
+
+    'ide.apply.confirm': {
+      cap: 'ide',
+      handle: (p) => {
+        if (!p.editor) throw notMounted()
+        const params = body(p)
+        const id = str(params['id'])
+        if (id === '') throw new BridgeError('E_INVALID', 400, 'id required')
+        const ackId = typeof params['ackId'] === 'string' ? params['ackId'] : undefined
+        const ackFingerprint =
+          typeof params['ackFingerprint'] === 'string' ? params['ackFingerprint'] : undefined
+        const autoApply = params['autoApply'] === true
+        const confirmed = p.editor.confirmApply({
+          id,
+          ...(ackId !== undefined ? { ackId } : {}),
+          ...(ackFingerprint !== undefined ? { ackFingerprint } : {}),
+          autoApply,
+          now: Date.now(),
+        })
+        return confirmed
+      },
+    },
+
+    'ide.apply.resolve': {
+      cap: 'ide',
+      handle: (p) => {
+        if (!p.editor) throw notMounted()
+        const params = body(p)
+        const id = str(params['id'])
+        if (id === '') throw new BridgeError('E_INVALID', 400, 'id required')
+        const ok = params['ok'] === true
+        const detail = typeof params['detail'] === 'string' ? params['detail'] : undefined
+        const code = typeof params['code'] === 'string' ? params['code'] : 'E_INTERNAL'
+        const outcome: AutomationOutcome = ok
+          ? { ok: true, ...(detail !== undefined ? { detail } : {}) }
+          : { ok: false, code, detail: detail ?? 'the editor apply failed' }
+        const settled = p.editor.resolveApply({ id, outcome })
+        if (!settled)
+          throw new BridgeError('E_NOT_FOUND', 404, 'unknown editor apply request: ' + id)
+        return { ok: true }
+      },
+    },
+
+    'ide.workspaces': {
+      cap: 'ide',
+      handle: (p) => {
+        if (!p.editor) throw notMounted()
+        const params = body(p)
+        const folders = Array.isArray(params['editorFolders'])
+          ? (params['editorFolders'] as unknown[]).filter((v): v is string => typeof v === 'string')
+          : []
+        // The workspace rows come from the daemon's own M16 registry and
+        // the M70 trust ledger — never from the client.
+        const rows = p.workspaces.map((ws) => ({
+          root: ws.path,
+          trusted: p.trust ? trustAllows(p.trust.state(ws.id), 'write') : false,
+        }))
+        return p.editor.syncWorkspaces({ editorFolders: folders, workspaces: rows })
+      },
+    },
+
     // -- M100 live context ---------------------------------------------------
     //
     // The subscription surface rides the `workspace` capability:
@@ -3374,6 +3525,7 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     liveContexts: deps.liveContexts ?? null,
     automation: deps.automation ?? null,
     automationCallersPath: deps.automationCallersPath ?? null,
+    editor: deps.editor ?? null,
   })
 
   const services: Record<string, CompanionService> = {}
