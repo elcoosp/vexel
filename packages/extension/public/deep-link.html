@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- M147: the `web+vexel://` deep-link landing page. The derived Firefox
+     manifest registers the scheme through `protocol_handlers`
+     (uriTemplate /deep-link.html?link=%s — ADR 0110); Chrome extensions
+     cannot register protocol handlers, so this page is the honest Firefox
+     surface and any other entry point hands over the same ?link= param.
+     The card renders the review BEFORE anything installs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vexel import review</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #f4f7fb;
+        font-family: system-ui, sans-serif;
+        color: #1f1f1f;
+      }
+      .hint {
+        max-width: 420px;
+        padding: 16px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="refusal" class="hint" hidden>
+      <p id="refusal-text"></p>
+    </div>
+    <script type="module" src="./deep-link.js"></script>
+  </body>
+</html>
