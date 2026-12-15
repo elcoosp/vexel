@@ -2263,6 +2263,88 @@ export const CATALOG = {
     timeoutMs: 3000,
     idempotent: false,
   },
+  // M172 (milestones/M172.md): the opt-in aggregate metrics channel —
+  // the transparency surface reads the consent/status/preview (the
+  // preview IS the payload), the sender is the ONE egress path and it
+  // refuses structurally without consent + an https endpoint. The wire
+  // carries counters and verdicts only — never content.
+  'metrics.status': {
+    type: 'VEXEL_METRICS_STATUS',
+    request: s.object({}),
+    response: s.object({
+      consent: s.object({
+        enabled: s.boolean(),
+        families: s.object({ usage: s.boolean(), reliability: s.boolean() }),
+        endpoint: s.string().max(200),
+      }),
+      dayCount: s.number(),
+      lastSync: s.optional(
+        s.object({
+          at: s.number(),
+          ok: s.boolean(),
+          status: s.optional(s.number()),
+          detail: s.string().max(200),
+        })
+      ),
+    }),
+    maxBytes: 8 * 1024,
+    timeoutMs: 3000,
+    idempotent: true,
+  },
+  'metrics.setConsent': {
+    type: 'VEXEL_METRICS_CONSENT',
+    request: s.object({
+      enabled: s.boolean(),
+      families: s.object({ usage: s.boolean(), reliability: s.boolean() }),
+      endpoint: s.string().max(200),
+    }),
+    response: s.object({ ok: s.boolean(), reason: s.optional(s.string().max(60)) }),
+    maxBytes: 2 * 1024,
+    timeoutMs: 3000,
+    idempotent: false,
+  },
+  'metrics.record': {
+    type: 'VEXEL_METRICS_RECORD',
+    request: s.object({ eventId: s.string().min(1).max(64) }),
+    response: s.object({ ok: s.boolean(), reason: s.optional(s.string().max(40)) }),
+    maxBytes: 1024,
+    timeoutMs: 3000,
+    idempotent: true,
+  },
+  'metrics.preview': {
+    type: 'VEXEL_METRICS_PREVIEW',
+    request: s.object({}),
+    response: s.object({
+      ok: s.boolean(),
+      payload: s.optional(s.string().max(64 * 1024)),
+      suppressed: s.optional(s.number()),
+      reason: s.optional(s.string().max(60)),
+    }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 3000,
+    idempotent: true,
+  },
+  'metrics.syncNow': {
+    type: 'VEXEL_METRICS_SYNC',
+    request: s.object({}),
+    response: s.object({
+      ok: s.boolean(),
+      status: s.optional(s.number()),
+      bytes: s.optional(s.number()),
+      reason: s.optional(s.string().max(60)),
+    }),
+    maxBytes: 2 * 1024,
+    timeoutMs: 15_000,
+    idempotent: false,
+  },
+  'metrics.purge': {
+    type: 'VEXEL_METRICS_PURGE',
+    request: s.object({}),
+    response: s.object({ ok: s.boolean() }),
+    maxBytes: 1024,
+    timeoutMs: 3000,
+    idempotent: false,
+  },
   'patch.pipeline.run': {
     // M82 (milestones/M82.md): "Compose apply → format → lint/test →
     // report as one pipeline with optional automatic revert when
