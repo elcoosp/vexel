@@ -197,6 +197,12 @@ describe('M75 — the audited-method table and targets', () => {
       'automation.attach',
       'automation.insert',
       'automation.authorize',
+      // M163: the editor-bridge surface — the IDE attach commands ride
+      // the automation queue and the apply round trip audits with the
+      // request id (the write audits as fs.write with its path).
+      'ide.attach',
+      'ide.apply.confirm',
+      'ide.apply.resolve',
     ])
   })
 
