@@ -140,8 +140,8 @@ export async function runAutomationCommand(argv: readonly string[], io: CliIo): 
       }
       // The two-step pack flow: pack rode fs.pack; the attach rides the
       // queue (the executor fetches the bytes itself over fs.read).
-      if (good.then !== undefined) {
-        const second = await session.request(good.then.method, good.then.params, {
+      if (good.followUp !== undefined) {
+        const second = await session.request(good.followUp.method, good.followUp.params, {
           timeoutMs: 30_000,
         })
         if (!second.ok) {
