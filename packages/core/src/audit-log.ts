@@ -19,6 +19,7 @@
 import { redactSecrets } from './secrets.ts'
 import { sha256Hex } from './bridge-auth.ts'
 import { automationAuditTarget } from './public-api.ts'
+import { ideAuditTarget } from './editor-bridge.ts'
 
 /** Entry schema version (`audit.jsonl`, bumped on breaking change). */
 export const AUDIT_VERSION = 1
@@ -118,6 +119,13 @@ export const AUDITED_METHODS = [
   'automation.attach',
   'automation.insert',
   'automation.authorize',
+  // M163: the editor-bridge surface — the IDE attach commands ride the
+  // automation queue (their automation leg audits as automation.*) and
+  // the apply round trip audits with the request id (the write itself
+  // audits as fs.write with its path).
+  'ide.attach',
+  'ide.apply.confirm',
+  'ide.apply.resolve',
 ] as const
 
 const ACTORS: ReadonlySet<string> = new Set(['extension', 'companion', 'cli'])
@@ -429,5 +437,10 @@ export function auditTargetForMethod(
   // arbitrary user content the audit timeline must not duplicate).
   const automationTarget = automationAuditTarget(method, params)
   if (automationTarget !== null) return automationTarget
+  // M163: the editor-bridge targets — the attach command kind and the
+  // apply request id (the payload text and the patch bytes never ride
+  // the target, same discipline as the automation surface).
+  const ideTarget = ideAuditTarget(method, params)
+  if (ideTarget !== null) return ideTarget
   return null
 }
