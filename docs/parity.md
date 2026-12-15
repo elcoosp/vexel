@@ -15,7 +15,7 @@ Vexel ships four store packages from ONE committed Chromium manifest
 - Firefox AMO: derived in memory by `deriveBrowserManifest`
   (`@vexel/core`, `packages/core/src/browser-parity.ts`) inside
   `buildFirefoxZipFromDist` (`@vexel/testkit`). The derivation makes
-  exactly two changes, both MDN-pinned
+  exactly three changes, all MDN-pinned
   ([manifest.json/background](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background)):
   1. `browser_specific_settings.gecko` is added — id `vexel@elcoosp.dev`,
      `strict_min_version` `121.0` (Firefox 121 starts the background page
@@ -24,6 +24,12 @@ Vexel ships four store packages from ONE committed Chromium manifest
      runs non-persistent event pages and does not support service workers
      (bug 1573659); `background.type: 'module'` is kept (supported from
      Firefox 112, above the 121 floor).
+  3. `protocol_handlers` is added (M147, ADR 0110) — the
+     [WebExtensions key](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/protocol_handlers)
+     registers the `web+vexel` scheme against `/deep-link.html?link=%s`,
+     landing share links on the review page. Chromium extensions cannot
+     register protocol handlers, so this is a documented Firefox-only
+     capability (the matrix row below).
 - Safari (macOS/iOS, M152 — ADR 0064): derived in memory by
   `deriveBrowserManifest` with exactly ONE change:
   `browser_specific_settings.safari` is added with
@@ -58,6 +64,7 @@ documented gap and an owning seam fails `buildParityMatrix`, so
 | scripting.registerContentScripts | native | native | native | native | — |
 | web_accessible_resources (MV3 object form) | native | native | native | native | — |
 | visualViewport (keyboard tracking) | native | native | native | native | — |
+| Protocol handler registration (web+vexel://) | unavailable | unavailable | native | unavailable | Chromium and Safari extensions cannot register protocol handlers (the Chrome Apps key never ported to MV3) — the derived Firefox manifest carries `protocol_handlers` (ADR 0110); on other browsers a `web+vexel://` link is pasted into the extension and the same review page consumes the ?link= param. |
 
 Sources opened for this table: the MDN
 [manifest.json/background](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background),
