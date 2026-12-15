@@ -381,6 +381,68 @@ export async function installRemoteSkill(
   }
 }
 
+/**
+ * M148 — install skills from a TEAM-REPO snapshot through the SAME M23
+ * staging as remote installs: real owner/name + pinned-commit provenance
+ * in the receipt, born quarantined, explicit `reviewRemoteSkill('trust')`
+ * is the only path out. Nothing auto-applies; the companion service
+ * (services/skill-repos.ts) calls this only through the fingerprint-gated
+ * accept verdict.
+ */
+export async function installTeamSkillFiles(
+  repo: string,
+  commit: string,
+  files: readonly { path: string; content: string }[],
+  deps: InstallerDeps = {}
+): Promise<InstallResult | { ok: false; error: string }> {
+  if (!REPO_PROVENANCE_RE.test(repo)) {
+    return {
+      ok: false,
+      error: 'team-repo provenance must be owner/name — got: ' + JSON.stringify(repo),
+    }
+  }
+  if (!/^[0-9a-f]{40}$/.test(commit)) {
+    return { ok: false, error: 'team-repo commit must be a 40-hex sha' }
+  }
+  if (files.length === 0) {
+    return { ok: false, error: 'team-repo install carries no files' }
+  }
+  const now = deps.now ?? (() => new Date())
+  const id = (files[0]?.path.match(/^skills\/([a-z0-9][a-z0-9-]*)\//) ?? [])[1] ?? ''
+  if (id === '') {
+    return { ok: false, error: 'team-repo files must ride skills/<name>/ paths' }
+  }
+  const extracted = {
+    name: id,
+    files: files.map((f) => ({
+      path: f.path.replace(/^skills\/[a-z0-9-]+\//, ''),
+      content: f.content,
+    })),
+    mainContent: files.find((f) => f.path.endsWith('/SKILL.md'))?.content ?? '',
+  }
+  const treeHash = computeTreeHash(extracted.files)
+  const receipt: SkillReceipt = {
+    receiptVersion: 2,
+    installedBy: 'vexel-bridge',
+    repo,
+    commit,
+    treeHash,
+    installedAt: now().toISOString(),
+    reviewedAt: null,
+    files: extracted.files.map((f) => f.path),
+  }
+  for (const root of rootsOf(deps)) {
+    stageAndSwap(root, id, extracted.files, receipt)
+  }
+  return {
+    ok: true,
+    output: `Installed ${repo}@${commit.slice(0, 12)} — quarantined until review`,
+    review: buildReviewPayload(id, repo, commit, extracted, treeHash, null),
+  }
+}
+
+const REPO_PROVENANCE_RE = /^[a-zA-Z0-9][a-zA-Z0-9-]*\/[a-zA-Z0-9][a-zA-Z0-9_.-]*$/
+
 export interface ReviewOptions {
   dir?: string
   decision: 'trust' | 'reject'
