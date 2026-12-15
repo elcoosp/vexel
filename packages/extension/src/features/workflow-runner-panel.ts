@@ -25,6 +25,7 @@ import { BUILTIN_WORKFLOWS, createWorkflowTemplateContext, type TemplateContext 
 import type { NotifyFn } from './notify-queue.ts'
 import type { FeatureContext } from './host.ts'
 import { findVisibleInput } from './palette/composer.ts'
+import { listImportedWorkflows } from './deep-links.ts'
 import { UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens.ts'
 import { threadKeyFromUrl } from './session-modes.ts'
 import {
@@ -223,6 +224,28 @@ export function initWorkflowRunner(
         onStart({ source })
       })
       library.append(custom, startCustom)
+      // M147: the imported workflows (deep-link imports reviewed in the
+      // share dialog) start like the custom paste — the stored, re-validated
+      // source rides the same onStart({ source }) path.
+      void listImportedWorkflows().then((rows) => {
+        if (rows.length === 0 || !library.isConnected) return
+        const imported = document.createElement('div')
+        imported.className = 'imported'
+        imported.setAttribute('role', 'group')
+        imported.setAttribute('aria-label', t`Imported workflows`)
+        for (const row of rows) {
+          const btn = document.createElement('button')
+          btn.type = 'button'
+          btn.className = 'panel-btn'
+          btn.textContent = row.name
+          btn.setAttribute('aria-label', t`Start workflow ${row.name}`)
+          btn.addEventListener('click', () => {
+            onStart({ source: row.source })
+          })
+          imported.append(btn)
+        }
+        library.append(imported)
+      })
       overlay.append(library)
       return
     }
