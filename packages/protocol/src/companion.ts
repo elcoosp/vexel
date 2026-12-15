@@ -63,6 +63,10 @@ export const COMPANION_CAPABILITIES = [
   'search',
   'secrets',
   'workspace',
+  // M146 (milestones/M146.md): the automation surface — the CLI asks for
+  // it explicitly; sessions that never request it never see the methods
+  // (the negotiation intersects the capability sets).
+  'automation',
 ] as const
 
 export type CompanionCapability = (typeof COMPANION_CAPABILITIES)[number]
