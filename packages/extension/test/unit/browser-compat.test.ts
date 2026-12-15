@@ -176,7 +176,11 @@ describe('M152 — the Safari probe profile (the app-extension shape)', () => {
   it('summarizeParity over the Safari shape feeds the doctor platform.compat input', () => {
     const summary = summarizeParity(SAFARI)
     expect(summary.degraded).toEqual(['optional-host-permissions', 'native-messaging'])
-    expect(summary.missing).toEqual(['file-system-access', 'offscreen-documents', 'protocol-handlers'])
+    expect(summary.missing).toEqual([
+      'file-system-access',
+      'offscreen-documents',
+      'protocol-handlers',
+    ])
   })
 
   it('the probe verdicts match the core table for every feature id', () => {
