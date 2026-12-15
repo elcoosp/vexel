@@ -255,7 +255,7 @@ describe('M146 — the CLI plan (vexel attach|insert|open|pack)', () => {
     expect(plan.ok).toBe(true)
     if (plan.ok) {
       expect(plan.call).toEqual({ method: 'fs.pack', params: { path: 'reports' } })
-      expect(plan.then).toEqual({
+      expect(plan.followUp).toEqual({
         method: 'automation.attach',
         params: { paths: ['reports'], note: 'packed archive' },
       })
