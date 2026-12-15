@@ -39,6 +39,26 @@ The verbs are planned by core `planAutomationCli` and executed over the
 companion socket with the M65 client session (`automation` capability).
 Exit codes: 0 ok · 2 usage · 3 daemon down · 1 refused/failed.
 
+### The editor verb group (M165)
+
+The CLI/LSP-style protocol the terminal editors drive (the Neovim Lua
+plugin, the Emacs package, the Helix recipes —
+`docs/editor-integrations.md`). The attach verbs plan through core
+`planTerminalEditorCommand` onto the SAME wire methods (one executor,
+one rate limit, one audit trail); the apply verbs sequence the M163
+`ide.apply.*` ledger (the `ide` capability, granted only for this verb
+group). There is still no send command.
+
+```
+vexel editor attach-selection --path p --start l:c --end l:c --text s
+vexel editor attach-buffer --path p --text s
+vexel editor attach-diagnostics --params <json>
+vexel editor attach-diff --path p --mode unstaged|staged|range [--ref r]
+vexel editor apply-pending                  # the ide.apply ledger view
+vexel editor apply-patch --id <id>          # claim + print the unified patch
+vexel editor apply-resolve --id <id> (--ok | --fail) [--fingerprint fp]
+```
+
 ## How a CLI request reaches the page
 
 1. The CLI plans the verb and submits the wire call to the daemon's
