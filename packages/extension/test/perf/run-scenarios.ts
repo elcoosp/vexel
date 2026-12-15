@@ -43,6 +43,7 @@ interface PageMetrics {
   longTaskTotalMs: number
   longTaskCount: number
   cls: number
+  vexelCls: number
   inpSamples: readonly number[]
   inpP95Ms: number
   inpMaxMs: number
@@ -144,11 +145,12 @@ const INSTALL_METRICS = (): void => {
     __vexelMetrics?: {
       longTasks: Array<{ start: number; duration: number }>
       cls: number
+      vexelCls: number
       inpSamples: number[]
       measures: Array<{ name: string; start: number; duration: number }>
     }
   }
-  w.__vexelMetrics = { longTasks: [], cls: 0, inpSamples: [], measures: [] }
+  w.__vexelMetrics = { longTasks: [], cls: 0, vexelCls: 0, inpSamples: [], measures: [] }
   const metrics = w.__vexelMetrics
   try {
     new PerformanceObserver((list) => {
@@ -179,8 +181,24 @@ const INSTALL_METRICS = (): void => {
   try {
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
-        const shift = entry as PerformanceEntry & { hadRecentInput?: boolean; value?: number }
-        if (!shift.hadRecentInput) metrics.cls += shift.value ?? 0
+        const shift = entry as PerformanceEntry & {
+          hadRecentInput?: boolean
+          value?: number
+          // M180 (milestones/M180.md) AC 1 attribution: a shift is Vexel's
+          // when a shifted source sits inside a data-vexel-ui wrapper.
+          sources?: Array<{ node?: Node | null }>
+        }
+        if (shift.hadRecentInput) continue
+        metrics.cls += shift.value ?? 0
+        const attributable = (shift.sources ?? []).some((source) => {
+          const node = source.node
+          if (node === null || node === undefined) return false
+          const element = 'closest' in node ? (node as Element) : node.parentElement
+          return (
+            element !== null && element !== undefined && element.closest('[data-vexel-ui]') !== null
+          )
+        })
+        if (attributable) metrics.vexelCls += shift.value ?? 0
       }
     }).observe({ type: 'layout-shift', buffered: true })
   } catch (err) {
@@ -214,15 +232,23 @@ async function collectMetrics(page: Page): Promise<PageMetrics> {
       __vexelMetrics?: {
         longTasks: Array<{ start: number; duration: number }>
         cls: number
+        vexelCls: number
         inpSamples: number[]
         measures: Array<{ name: string; start: number; duration: number }>
       }
     }
-    const m = w.__vexelMetrics ?? { longTasks: [], cls: 0, inpSamples: [], measures: [] }
+    const m = w.__vexelMetrics ?? {
+      longTasks: [],
+      cls: 0,
+      vexelCls: 0,
+      inpSamples: [],
+      measures: [],
+    }
     const perf = performance as Performance & { memory?: { usedJSHeapSize: number } }
     return {
       longTasks: m.longTasks,
       cls: m.cls,
+      vexelCls: m.vexelCls,
       inpSamples: m.inpSamples,
       measures: m.measures,
       heapMb: perf.memory ? perf.memory.usedJSHeapSize / (1024 * 1024) : 0,
@@ -250,6 +276,7 @@ async function collectMetrics(page: Page): Promise<PageMetrics> {
     longTaskCount: raw.longTasks.length,
     longTaskTotalMs: raw.longTasks.reduce((sum, t) => sum + t.duration, 0),
     cls: raw.cls,
+    vexelCls: raw.vexelCls,
     inpSamples: raw.inpSamples,
     inpP95Ms: percentile(sortedInp, 0.95),
     inpMaxMs: sortedInp[sortedInp.length - 1] ?? 0,
@@ -518,6 +545,9 @@ async function evaluateAndReport(): Promise<void> {
     const checks: Array<[string, number, number | undefined]> = [
       ['inp-p95', r.metrics.inpP95Ms, budget?.['inpP95Ms'] as number | undefined],
       ['cls', r.metrics.cls, budget?.['cls'] as number | undefined],
+      // M180 (milestones/M180.md) AC 1: "CLS = 0 attributable to Vexel
+      // across fixtures." — the attributed score enforced per scenario.
+      ['vexel-cls', r.metrics.vexelCls, budget?.['vexelCls'] as number | undefined],
       ['long-task-count', r.metrics.longTaskCount, budget?.['longTaskCount'] as number | undefined],
       [
         'long-task-total',
