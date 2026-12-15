@@ -424,7 +424,7 @@ async function main(argv: readonly string[]): Promise<number> {
       })
       if (args['apply'] === 'true') {
         const applied = applyBridgeMigration(plan, fsPorts)
-        console.log(JSON.stringify({ ok: applied.ok, applied: true, ...applied, plan }))
+        console.log(JSON.stringify({ applied: true, ...applied, plan }))
         return applied.ok ? 0 : 1
       }
       console.log(JSON.stringify({ ok: true, applied: false, plan }))

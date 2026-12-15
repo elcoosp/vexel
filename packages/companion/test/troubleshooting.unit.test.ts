@@ -59,7 +59,7 @@ describe('M103 troubleshooting decision trees ("Troubleshooting decision trees l
       for (const status of ['warn', 'fail'] as const) {
         const link = troubleshootingLinkForFinding({ id, status, reason: 'probe', fix: 'none' })
         expect(link, `${id} ${status}`).toMatch(/^docs\/companion\/troubleshooting\.md#/)
-        const anchor = link.slice('docs/companion/troubleshooting.md#'.length)
+        const anchor = link!.slice('docs/companion/troubleshooting.md#'.length)
         expect(docAnchorForCheck(id), `${id} anchor`).toBe(anchor)
       }
     }

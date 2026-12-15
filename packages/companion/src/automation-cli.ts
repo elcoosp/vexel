@@ -35,13 +35,19 @@ function socketTransport(socket: net.Socket): CompanionTransport {
   return {
     send: (bytes) => socket.write(bytes),
     onData: (cb) => {
-      socket.on('data', (chunk) => {
+      const onChunk = (chunk: Buffer): void => {
         for (const frame of decoder.push(new Uint8Array(Buffer.from(chunk)))) cb(frame)
-      })
+      }
+      socket.on('data', onChunk)
+      return () => socket.off('data', onChunk)
     },
     onClose: (cb) => {
       socket.on('close', cb)
       socket.on('error', cb)
+      return () => {
+        socket.off('close', cb)
+        socket.off('error', cb)
+      }
     },
     close: () => socket.destroy(),
   }

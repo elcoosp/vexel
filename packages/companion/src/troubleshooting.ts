@@ -24,7 +24,12 @@
  * M67 registration derivations.
  */
 
-import { DOCTOR_CHECK_IDS, type DoctorCheckId } from './doctor.ts'
+import {
+  DOCTOR_CHECK_IDS,
+  type CompanionDoctorFix,
+  type DoctorCheckId,
+  type DoctorStatus,
+} from './doctor.ts'
 
 /** The top doc locales — en plus the highest-traffic catalog locales. */
 export const COMPANION_DOC_TOP_LOCALES = ['en', 'fr', 'de', 'es', 'ja'] as const
@@ -507,7 +512,11 @@ function slugify(text: string): string {
 
 export interface TroubleshootFindingShape {
   id: string
-  status: 'ok' | 'warn' | 'fail'
+  status: DoctorStatus
+  /** The doctor finding's technical reason (rides along; unused here). */
+  reason?: string
+  /** The doctor finding's canonical fix (rides along; unused here). */
+  fix?: CompanionDoctorFix
 }
 
 /**

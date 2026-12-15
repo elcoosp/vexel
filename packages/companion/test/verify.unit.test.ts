@@ -29,8 +29,20 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createServiceHost } from '../src/services/index.ts'
-import { runVerifyBlock, resolveToolchainFile } from '../src/services/verify.ts'
+import {
+  runVerifyBlock,
+  resolveToolchainFile,
+  type VerifyOutcome,
+  type VerifyRan,
+} from '../src/services/verify.ts'
 import { makeWorkspace, tempDir } from './helpers.ts'
+
+/** Narrow a verify outcome to the ran variant (a denial fails the corpus test). */
+function ran(outcome: VerifyOutcome): VerifyRan {
+  if (!outcome.ok)
+    throw new Error('expected verify to run, got denial ' + outcome.code + ': ' + outcome.reason)
+  return outcome
+}
 
 const cleanups: Array<() => void> = []
 afterEach(() => {
@@ -228,8 +240,8 @@ describe('M118 corpus ("Results correct on the corpus for TS/Python/Rust/Go")', 
       pathEnv: '/usr/bin:/bin:/usr/sbin:/sbin',
       toolchainOverride: realTsc ?? undefined,
     })
-    cleanups.push(() => fs.rmSync(good.tempRoot, { recursive: true, force: true }))
-    expect(good.result.status).toBe('pass')
+    cleanups.push(() => fs.rmSync(ran(good).tempRoot, { recursive: true, force: true }))
+    expect(ran(good).result.status).toBe('pass')
     const bad = await runVerifyBlock({
       wsRoot: tempDir('vexel-m118-bad-'),
       language: 'ts',
@@ -237,9 +249,9 @@ describe('M118 corpus ("Results correct on the corpus for TS/Python/Rust/Go")', 
       pathEnv: '/usr/bin:/bin:/usr/sbin:/sbin',
       toolchainOverride: realTsc ?? undefined,
     })
-    cleanups.push(() => fs.rmSync(bad.tempRoot, { recursive: true, force: true }))
-    expect(bad.result.status).toBe('fail')
-    expect(bad.result.findings.join(' ')).toMatch(/TS\d+/)
+    cleanups.push(() => fs.rmSync(ran(bad).tempRoot, { recursive: true, force: true }))
+    expect(ran(bad).result.status).toBe('fail')
+    expect(ran(bad).result.findings.join(' ')).toMatch(/TS\d+/)
   }, 30_000)
 
   it('the REAL python3 compiles a clean snippet and rejects a syntax error', async () => {
@@ -249,17 +261,17 @@ describe('M118 corpus ("Results correct on the corpus for TS/Python/Rust/Go")', 
       code: 'x: int = 1\n',
       pathEnv: os.tmpdir() + '/empty-path-for-test:/usr/bin:/bin',
     })
-    cleanups.push(() => fs.rmSync(good.tempRoot, { recursive: true, force: true }))
-    expect(good.result.status).toBe('pass')
+    cleanups.push(() => fs.rmSync(ran(good).tempRoot, { recursive: true, force: true }))
+    expect(ran(good).result.status).toBe('pass')
     const bad = await runVerifyBlock({
       wsRoot: tempDir('vexel-m118-pybad-'),
       language: 'python',
       code: 'def broken(:\n',
       pathEnv: os.tmpdir() + '/empty-path-for-test:/usr/bin:/bin',
     })
-    cleanups.push(() => fs.rmSync(bad.tempRoot, { recursive: true, force: true }))
-    expect(bad.result.status).toBe('fail')
-    expect(bad.result.findings.join(' ')).toContain('SyntaxError')
+    cleanups.push(() => fs.rmSync(ran(bad).tempRoot, { recursive: true, force: true }))
+    expect(ran(bad).result.status).toBe('fail')
+    expect(ran(bad).result.findings.join(' ')).toContain('SyntaxError')
   }, 30_000)
 
   it('missing toolchains answer the honest unavailable badge (cargo/go on this host)', async () => {
@@ -269,12 +281,12 @@ describe('M118 corpus ("Results correct on the corpus for TS/Python/Rust/Go")', 
       code: 'fn main() {}\n',
       pathEnv: os.tmpdir() + '/vexel-empty-path',
     })
-    cleanups.push(() => fs.rmSync(res.tempRoot, { recursive: true, force: true }))
-    if (resolveToolchainFile('cargo', res.tempRoot) === null) {
-      expect(res.result.status).toBe('unavailable')
-      expect(res.result.findings[0]).toContain('cargo')
+    cleanups.push(() => fs.rmSync(ran(res).tempRoot, { recursive: true, force: true }))
+    if (resolveToolchainFile('cargo', ran(res).tempRoot) === null) {
+      expect(ran(res).result.status).toBe('unavailable')
+      expect(ran(res).result.findings[0]).toContain('cargo')
     } else {
-      expect(['pass', 'fail']).toContain(res.result.status)
+      expect(['pass', 'fail']).toContain(ran(res).result.status)
     }
   }, 30_000)
 })

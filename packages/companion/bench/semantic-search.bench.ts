@@ -108,7 +108,7 @@ for (let i = 0; i < 30; i++) {
 
 const candidates = idx.listPaths()
 const candidatesFiltered = candidates.filter((rel) => rel.startsWith('src/'))
-const lexical = query.split(' ').map((token) => {
+const lexical = query.split(' ').flatMap((token) => {
   const grams = trigramSet(token)
   return candidatesFiltered
     .map((rel) => ({

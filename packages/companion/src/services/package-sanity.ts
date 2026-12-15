@@ -34,6 +34,7 @@ import {
   parseManifestDependencies,
   parseSuggestedPackages,
   type PackageEcosystem,
+  type PackageLicensePolicy,
   type PackageRegistryInfo,
   type PackageRegistryPort,
   type PackageSanityFinding,
@@ -261,7 +262,7 @@ export interface PackageCheckInput {
    * registry calls, the acceptance criterion). */
   allowNetwork?: boolean
   fetchImpl?: RegistryFetch
-  licensePolicy?: Parameters<typeof checkPackageSanity>[2]['licensePolicy']
+  licensePolicy?: PackageLicensePolicy
 }
 
 export interface PackageCheckResult {

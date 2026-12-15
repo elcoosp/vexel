@@ -62,8 +62,8 @@ describe('M149 — the companion honors the managed policy file', () => {
       store.grant({
         cap: 'fs.write',
         wsId: 'ws-1',
+        scope: { kind: 'workspace' },
         duration: 'always',
-        requestedAt: Date.now(),
       })
     ).toThrow(/E_LOCKED/)
   })

@@ -538,7 +538,8 @@ function scanOutbound(
 
 const READ_LIMIT = 512 * 1024
 
-type Handler = (p: HostParams) => Promise<unknown>
+/** A sync or async handler; the dispatch call site awaits the result. */
+type Handler = (p: HostParams) => Promise<unknown> | unknown
 
 // ---------------------------------------------------------------------------
 // M80 — log and stream tails (core/log-tails.ts is the engine; ADR 0071)

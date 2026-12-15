@@ -30,6 +30,7 @@ import {
   parseTeamRepoConfig,
   parseTeamSkillPolicy,
   planRepoSync,
+  type RepoCacheEntry,
   type TeamSkillPolicy,
   type TeamRepoSettings,
 } from '@vexel/core'
@@ -45,7 +46,7 @@ export interface SkillRepoServiceOptions {
   readonly stateDir?: string
   /** The M23 managed skills root override (tests point at a temp dir). */
   readonly skillsRoot?: string
-  readonly now?: () => Date
+  readonly now?: () => number
 }
 
 /** Read a 0600 JSON config file; missing → null, malformed → null (fail-closed). */
@@ -231,7 +232,8 @@ export function createSkillRepoService(opts: SkillRepoServiceOptions = {}): Skil
           [{ path: step.path, content: step.content }],
           {
             skillsRoot: opts.skillsRoot,
-            now: opts.now,
+            // The installer's clock is Date-shaped; the sync clock is epoch ms.
+            now: () => new Date(now()),
           }
         )
         if (!res.ok) return { ok: false, error: res.error }

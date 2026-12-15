@@ -25,7 +25,7 @@ import {
   type AuditEntry,
   type ManagedLockRow,
 } from '@vexel/core'
-import type { PolicyStore } from './policy.ts'
+import type { PolicyStore } from '../policy.ts'
 
 export const MANAGED_POLICY_FILE = 'vexel-managed-policy.json'
 

@@ -106,7 +106,10 @@ describe('M148 — the companion team-repo service over real local remotes', () 
     const sync = (await service.sync()) as {
       ok: boolean
       outcome?: {
-        repos: Array<{ pending: Array<{ name: string; status: string; diff: string | null }> }>
+        repos: Array<{
+          fingerprint: string
+          pending: Array<{ name: string; status: string; diff: string | null }>
+        }>
       }
     }
     expect(sync.ok).toBe(true)
