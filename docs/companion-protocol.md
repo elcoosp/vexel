@@ -85,9 +85,10 @@ with `VERSION`) so the extension can render the specific fix instead of a
 generic refusal (core's `describeVersionMismatch`; ADR 0075).
 
 **Capability rule.** The vocabulary is `fs.read`, `fs.write`, `exec`, `git`,
-`index`, `mcp`, `workspace`, `search`, `policy`, `secrets`
+`index`, `mcp`, `workspace`, `search`, `policy`, `secrets`, `automation`
 (`COMPANION_CAPABILITIES`; M70 adds `workspace` for the registry/trust/watch
-surface, M86 adds `secrets` for the OS keychain surface). The negotiated set is the
+surface, M86 adds `secrets` for the OS keychain surface, M146 adds
+`automation` for the public automation surface). The negotiated set is the
 intersection of what the client requested and what the host provided. The
 host enforces capabilities per workspace at request time (M66/M74); the
 handshake intersection is the client's honest view of what it may call.
@@ -278,6 +279,17 @@ precedent keeps the data local to the project):
   `trigrams` (per-path gram rows), versioned through `PRAGMA user_version`
   migrations; `node:sqlite` is built into the runtime (zero new
   dependencies).
+M146 adds the automation surface behind the `automation` capability:
+`automation.{open,attach,insert}` (the send guardrail refuses every
+send-shaped method name with `E_DENIED` BEFORE the unknown-method answer
+— there is no send method anywhere), `automation.{pending,claim,result}`
+(the extension executor's poll → claim → report cycle; the M65 protocol
+carries client→host requests only, so the host never pushes), and
+`automation.{callers,authorize}` (the external-caller consent store —
+authorize rides the `policy` capability). Every automation action is
+audited (M75, `automation.open|attach|insert|authorize` in
+`AUDITED_METHODS`).
+
 - **Updates are incremental and content-hash deduped**: the M70 watcher's
   `workspace.changed` batches become one `updateFile` per path — unchanged
   content is a no-op, a changed file rebuilds only its derived rows, a
