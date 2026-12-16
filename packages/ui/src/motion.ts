@@ -56,10 +56,16 @@ export type MotionPresetName = 'press' | 'release' | 'enter' | 'exit' | 'slide' 
  * The six M32 presets. Values consolidate the previously hand-rolled
  * durations/springs per inventoried shape (visual parity: every preset is
  * within the range the call sites already used for that shape).
+ *
+ * M181 retune: the release spring settled in 433 ms — outside the M181
+ * interactive band (motion-spec.ts MOTION_DURATION_BUDGET_MS, 120–320 ms);
+ * damping 28 → 32 brings the settle to 313 ms (same stiffness/mass, same
+ * visual character, no call-site change). Before/after recorded in
+ * docs/motion-audit.md.
  */
 export const MOTION_PRESETS: Readonly<Record<MotionPresetName, MotionPreset>> = {
   press: { kind: 'tween', duration: 0.16, ease: [0, 0, 0.58, 1] },
-  release: { kind: 'spring', spring: { stiffness: 550, damping: 28, mass: 1 } },
+  release: { kind: 'spring', spring: { stiffness: 550, damping: 32, mass: 1 } },
   enter: { kind: 'spring', spring: { stiffness: 520, damping: 34, mass: 0.7 } },
   exit: { kind: 'tween', duration: 0.15, ease: [0.4, 0, 1, 1] },
   slide: { kind: 'spring', spring: { stiffness: 500, damping: 36, mass: 0.75 } },
