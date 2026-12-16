@@ -97,6 +97,8 @@
 | [0121](0121-aggregate-metrics.md) | Aggregate metrics: thresholds over noise, the user-triggered send, the human stays the gate (M172) | Accepted |
 | [0122](0122-worker-pool.md) | The shared worker pool: one warm worker per executor, the pool owns lifecycle and audit (M179) | Accepted |
 | [0123](0123-stream-stability.md) | Streaming stability: measured reservations, frame-coalesced render-ahead, one compensation write (M180) | Accepted |
+| [0124](0124-motion-language.md) | The motion language: the spec as data, the audit as code, one spring retune (M181) | Accepted |
+| [0125](0125-design-language-v2.md) | Design language v2: one icon catalog, state figures from the same vocabulary, the copy lint as review tooling (M182) | Accepted |
 
 
 ## How to add an ADR
