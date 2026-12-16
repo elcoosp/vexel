@@ -45,6 +45,26 @@
     "stream-stability-buffer": {
       "medianMs": 0.1,
       "origin": "measured (M180 lab run, this runner class) — the render-ahead build+commit round (3×40-node off-tree builds, one swap each)"
+    },
+    "motion-spec-audit": {
+      "medianMs": 0.1,
+      "origin": "measured (M181 bench, this runner class) — auditMotionInteractions over the shipped 14-interaction registry: 0.016–0.043 ms p95 across runs; the checklist audit the M181 acceptance criterion names must stay noise so the spec is consulted freely (packages/ui/bench/motion-spec.bench.ts)"
+    },
+    "motion-spec-checklist": {
+      "medianMs": 0.1,
+      "origin": "measured (M181 bench, this runner class) — motionAuditChecklist over the shipped registry (audit + per-surface rows): 0.030 ms p95 measured"
+    },
+    "icon-sprite-build": {
+      "medianMs": 0.5,
+      "origin": "measured (M182 bench, this runner class) — iconSprite() over the 17-glyph catalog: 0.12 ms p95 measured (packages/ui/bench/design-language.bench.ts)"
+    },
+    "icon-sprite-audit": {
+      "medianMs": 0.5,
+      "origin": "measured (M182 bench, this runner class) — auditIconSprite() consistency check: 0.14–0.22 ms p95 measured"
+    },
+    "microcopy-lint-sweep": {
+      "medianMs": 2,
+      "origin": "measured (M182 bench, this runner class) — lintMicrocopy over a 500-entry 24-locale sweep: 0.80 ms p95 measured after compiling the term matchers once (was 3.3 ms per-entry)"
     }
   },
   "pageScenarios": {
