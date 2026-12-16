@@ -46,6 +46,53 @@ export {
   type MotionTweenPreset,
 } from './motion.ts'
 export {
+  COMPOSITOR_SAFE_CHANNELS,
+  INTERACTION_STATES,
+  MOTION_DURATION_BUDGET_MS,
+  MOTION_INTERACTIONS,
+  auditMotionInteractions,
+  motionAuditChecklist,
+  reducedMotionFallback,
+  type InteractionState,
+  type MotionAuditViolation,
+  type MotionChannel,
+  type MotionChecklistRow,
+  type MotionInteraction,
+  type MotionViolationKind,
+  type ReducedFallback,
+  type ReducedFallbackKind,
+} from './motion-spec.ts'
+export {
+  ICON_NAMES,
+  ICON_SPRITE_MARKER,
+  LUCIDE_SHAPES,
+  auditIconSprite,
+  createIcon,
+  iconSprite,
+  iconSymbolId,
+  iconUse,
+  mountIconSprite,
+  type IconName,
+  type IconSpriteAudit,
+  type IconSpriteAuditIssue,
+} from './icons.ts'
+export {
+  STATE_ILLUSTRATION_IDS,
+  createStateIllustration,
+  type StateIllustrationId,
+  type StateIllustrationOptions,
+} from './state-illustrations.ts'
+export {
+  BRAND_VOICE,
+  MICROCOPY_KIND_BUDGETS,
+  MICROCOPY_RULES,
+  lintMicrocopy,
+  type MicrocopyEntry,
+  type MicrocopyKind,
+  type MicrocopyRuleId,
+  type MicrocopyViolation,
+} from './microcopy.ts'
+export {
   initPageTheme,
   adoptVexelTheme,
   initPageViewport,
