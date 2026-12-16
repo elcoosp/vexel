@@ -177,7 +177,7 @@ The six inventoried animation presets (`packages/ui/src/motion.ts`); tween durat
 | Preset | Kind | Duration | Ease / spring | Used by |
 |---|---|---|---|---|
 | `press` | tween | 160 ms | `cubic-bezier(0, 0, 0.58, 1)` | buttons, chips, dock icon tap |
-| `release` | spring | 433 ms | `stiffness 550, damping 28, mass 1` | spring-back after a tap |
+| `release` | spring | 313 ms | `stiffness 550, damping 32, mass 1` | spring-back after a tap |
 | `enter` | spring | 213 ms | `stiffness 520, damping 34, mass 0.7` | surface entrance (drawer, notice, dock reveal) |
 | `exit` | tween | 150 ms | `cubic-bezier(0.4, 0, 1, 1)` | surface dismissal (overlay, drawer close) |
 | `slide` | spring | 271 ms | `stiffness 500, damping 36, mass 0.75` | positional moves (rail pill, row highlight) |
