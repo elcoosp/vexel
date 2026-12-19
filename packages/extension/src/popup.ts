@@ -27,6 +27,8 @@ import { getVexelStores } from './storage/namespaces'
 import { THREAD_CACHE_ENABLED_KEY, THREAD_CACHE_STORAGE_KEY } from './features/preview-cache'
 import { readHealthReport } from './logging/health'
 import { buildDiagnosticsBundle, serializeDiagnostics } from './logging/diagnostics'
+// M183: the settings entry point composes through the IA resolver.
+import { settingsEntryHref } from './ia/entry-points'
 
 function makeSvgIcon(kind: 'star' | 'alert-circle'): SVGElement {
   // BUG-02 (M0.3, fixed here because the PRIV-04 egress guard requires the
@@ -653,4 +655,17 @@ document.addEventListener('DOMContentLoaded', () => {
     ev.preventDefault()
     void chrome.tabs.create({ url: ISSUES_URL })
   })
+  // M183: the consistent settings entry point — the href is built through
+  // the IA resolver (settingsEntryHref) and opens the options page on the
+  // essentials group.
+  const linkSettings = document.querySelector('#link-settings')
+  if (linkSettings) {
+    const settingsUrl = chrome.runtime.getURL(settingsEntryHref())
+    linkSettings.setAttribute('href', settingsUrl)
+    linkSettings.replaceChildren(document.createTextNode(t`Open settings`))
+    linkSettings.addEventListener('click', (ev) => {
+      ev.preventDefault()
+      void chrome.tabs.create({ url: settingsUrl })
+    })
+  }
 })
