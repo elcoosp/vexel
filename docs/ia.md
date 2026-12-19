@@ -43,3 +43,18 @@ Anchors resolve through `resolveIaAnchor`: `#setting=<path>` for one settings ro
 ## Power-user mode
 
 `advanced.powerMode` (default off) reveals the `power` groups, switches the page to its dense layout (`data-density="dense"`) and activates the keyboard layer: `/` focuses search, `[` and `]` move between groups, `Alt+P` toggles power mode, `Escape` clears the search. Editable and IME-composing targets are guarded (the M37 BUG-07 discipline).
+
+## Side panel workspace (M184)
+
+The side panel (`side-panel.html` — the MV3 `side_panel` default path AND the fallback tab) renders from `packages/extension/src/side-panel/registry.ts`. Cross-tab state sync rides ONE versioned `chrome.storage.session` envelope; without a session area the controller degrades to echo-only ("Graceful fallback where unsupported."). The keyboard layer: `[` and `]` (or the arrow keys) move between views, `1`–`6` jump to a view, `Escape` is a no-op announcement — editable and IME-composing targets are guarded (the BUG-07 discipline).
+
+| View | Data source |
+|---|---|
+| `files` | storage `vexel:recent-files` |
+| `packs` | storage `vexel:context-packs:v1` |
+| `library` | storage `vexel:thread-library:v1` |
+| `tasks` | wire `fs.read` → `TODO.md` |
+| `checkpoints` | wire `checkpoint.list` |
+| `audit` | wire `audit.tail` |
+
+Keyboard combos published by `resolveWorkspaceKey` (the surface renders this table): `[`, `]`, `1..6`, `Escape`.
