@@ -25,6 +25,9 @@ import { openEmbeddingsManagerPanel } from './features/embeddings-manager-panel'
 import { openCrashViewer } from './features/error-viewer-panel'
 import { mountDriftDashboard } from './adapters/drift-surface'
 import { mountMetricsTransparency } from './features/metrics-transparency'
+// M183: the IA registry surface — nav rail, disclosure tiers, power mode,
+// the keyboard layer and the one redirect-aware deep-link resolver.
+import { applyIaDeepLink, mountIaNavigation, type IaMountDeps } from './ia/options-ia'
 
 /**
  * M4 (milestones/M4.md) — the extension options page.
@@ -114,6 +117,21 @@ const fieldLabels: Record<string, () => string> = {
   'features.tutorials': () => t`Interactive tutorials`,
   'bridge.pairingStatus': () => t`Bridge pairing`,
   'advanced.debugLogging': () => t`Debug logging`,
+  // M183: the power-user mode (the maintenance group's switch).
+  'advanced.powerMode': () => t`Power-user mode`,
+}
+
+// M183: the IA group titles (the registry owns the structure; the page
+// owns the copy — the same split as sectionLabels).
+const iaGroupLabels: Record<string, () => string> = {
+  essentials: () => t`Essentials`,
+  context: () => t`Context & repair`,
+  privacy: () => t`Privacy & redaction`,
+  intelligence: () => t`Intelligence`,
+  connectivity: () => t`Connectivity`,
+  companion: () => t`Companion`,
+  transparency: () => t`Transparency`,
+  maintenance: () => t`Maintenance`,
 }
 
 const controller = getSettingsController()
@@ -339,6 +357,27 @@ function renderSection(sectionKey: string, fields: SettingsField[]): HTMLElement
   return section
 }
 
+/** M183: the IA mount deps — one wired bundle reused by render + deep links. */
+function iaDeps(): IaMountDeps {
+  return {
+    doc: document,
+    fields: SETTINGS_FIELDS,
+    getPowerMode: () => getSettingsSnapshot().advanced.powerMode === true,
+    setPowerMode: async (next: boolean) => {
+      const res = await controller.applyPatch({ advanced: { powerMode: next } })
+      if (!res.ok) {
+        setStatus(res.issues[0]?.message ?? 'Invalid settings', true)
+        return
+      }
+      setStatus(next ? t`Power-user mode on` : t`Power-user mode off`)
+    },
+    groupLabels: Object.fromEntries(
+      Object.entries(iaGroupLabels).map(([id, build]) => [id, build()])
+    ),
+    navLabel: t`Settings sections`,
+  }
+}
+
 function render(): void {
   const root = document.querySelector('#sections')
   if (!root) return
@@ -353,6 +392,9 @@ function render(): void {
     root.append(renderSection(sectionKey, fields))
   }
   applySearchFilter()
+  // M183: the sections render into the staging root and the IA mount moves
+  // them into their disclosure groups (idempotent across re-renders).
+  mountIaNavigation(iaDeps())
 }
 
 function fieldByPath(path: string): SettingsField | null {
@@ -543,23 +585,19 @@ async function createProfileFromCurrent(): Promise<void> {
   renderProfiles()
 }
 
-/** M63 "deep links": `options.html#setting=<path>` highlights one row. */
+/**
+ * M63 introduced `options.html#setting=<path>`; M183 generalizes the deep
+ * link through the ONE redirect-aware IA resolver: `#setting=` rows flash
+ * as before, `#group=` and `#surface=` anchors land on their group, and
+ * settings that left the schema (the M10-removed scan interval) redirect
+ * to their owning group instead of dying silently.
+ */
 function applyDeepLink(): void {
   const hash = typeof location === 'undefined' ? '' : location.hash
-  const match = /^#setting=(.+)$/.exec(hash)
-  if (!match) return
-  const path = decodeURIComponent(match[1] ?? '')
-  const row = document.querySelector<HTMLElement>('.row[data-path="' + path + '"]')
-  if (!row) return
+  if (!hash) return
   const search = document.querySelector<HTMLInputElement>('#search')
   if (search) search.value = ''
-  row.scrollIntoView({ block: 'center' })
-  row.classList.add('deep-linked')
-  row.setAttribute('aria-current', 'true')
-  window.setTimeout(() => {
-    row.classList.remove('deep-linked')
-    row.removeAttribute('aria-current')
-  }, 3200)
+  applyIaDeepLink(iaDeps(), hash)
 }
 
 async function openImportDialog(): Promise<void> {
@@ -790,6 +828,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document
     .querySelector<HTMLInputElement>('#search')
     ?.setAttribute('placeholder', t`Search settings`)
+  // M183: the power-mode hint (the keyboard layer's help line).
+  document
+    .querySelector('#ia-hint')
+    ?.replaceChildren(
+      document.createTextNode(
+        t`Power-user mode reveals every group, densifies the layout and enables the keyboard layer: "/" focuses search, "[" and "]" move between groups, Alt+P toggles the mode.`
+      )
+    )
   document
     .querySelector('#btn-import')
     ?.replaceChildren(document.createTextNode(t`Import settings`))
