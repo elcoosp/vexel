@@ -6,15 +6,16 @@ per-feature chunk ≤ 25 kB gz. Sizes below are measured from the last `pnpm bui
 
 | File | Raw | Gzip | Budget | Role | Status |
 |---|---|---|---|---|---|
-| `background.js` | 142.51 kB | 41.77 kB | — | extension page (not page payload) | tracked |
-| `boot.js` | 189.31 kB | 58.55 kB | 60.00 kB | initial AI-Mode payload | ok |
+| `background.js` | 142.55 kB | 41.77 kB | — | extension page (not page payload) | tracked |
+| `boot.js` | 190.15 kB | 58.88 kB | 60.00 kB | initial AI-Mode payload | ok |
 | `content.js` | 1.25 kB | 0.59 kB | 3.00 kB | loader (classic, dormant off-AI-Mode) | ok |
 | `deep-link.js` | 20.72 kB | 7.60 kB | 25.00 kB | on-demand chunk | ok |
 | `devtools-panel.js` | 0.11 kB | 0.09 kB | 25.00 kB | on-demand chunk | ok |
 | `devtools.js` | 0.17 kB | 0.14 kB | 25.00 kB | on-demand chunk | ok |
 | `fs-host.js` | 20.03 kB | 7.76 kB | 25.00 kB | on-demand chunk | ok |
-| `options.js` | 124.87 kB | 32.63 kB | — | extension page (not page payload) | tracked |
-| `popup.js` | 11.72 kB | 4.06 kB | — | extension page (not page payload) | tracked |
+| `options.js` | 116.20 kB | 30.58 kB | — | extension page (not page payload) | tracked |
+| `popup.js` | 12.35 kB | 4.26 kB | — | extension page (not page payload) | tracked |
+| `side-panel.js` | 16.28 kB | 5.51 kB | — | extension page (not page payload) | tracked |
 | `vault.js` | 2.40 kB | 1.11 kB | 25.00 kB | on-demand chunk | ok |
 | `voice-relay.js` | 1.44 kB | 0.68 kB | 25.00 kB | on-demand chunk | ok |
 
