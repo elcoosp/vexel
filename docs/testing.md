@@ -124,6 +124,33 @@ testing programme; the perf lab's pieces live in
   supports it; the M28 CI matrix runs this Firefox engine-parity leg on
   every main push and release tag.
 
+## Accessibility sweep (`pnpm test:browser` + `pnpm a11y:gate`, M174)
+
+- **Scope**: every surface the M174 registry registers
+  (`packages/core/src/a11y-conformance.ts › A11Y_SURFACES`) — all six
+  user-facing MV3 pages (popup, options, side panel, DevTools panel, the
+  fs-host `?mode=pick` window, deep-link review), the M30 component
+  gallery and the stamped AI-Mode overlay. `vault.html` is out of scope by
+  construction: it is the M20 offscreen document ("No UI." — its own
+  header comment). The overlay sweep is context-scoped to Vexel's stamped
+  UI (`[data-vexel-ui]` hosts + `#vexel-toc-host`) — the host page's own
+  DOM is not Vexel's responsibility (ROADMAP principle 4).
+- **Gate**: axe-core (wcag2a/aa + wcag21a/aa tags) with serious/critical
+  violations failing the suite per surface. `VEXEL_AXE_REPORT=1` writes
+  `docs/a11y/axe-results.json` (the `vexel.axe-report/v1` artifact, with
+  sample targets for remediation).
+- **Publish**: `pnpm a11y:gate` validates the SR results file
+  (`docs/a11y/sr-matrix.json`, fail-closed on unknown ids / evidence-free
+  failures / incomplete strict runs) and regenerates the VPAT/ACR
+  (`docs/a11y/vpat-wcag.md` + `vpat.json`). Any serious/critical sweep
+  violation, malformed artifact or dirty tracker exits 1; CI also runs
+  `git diff --exit-code -- docs/a11y` so the committed report always
+  matches the committed evidence.
+- **Screen readers**: the NVDA/JAWS/VoiceOver/TalkBack run sheets print
+  with `pnpm a11y:sr --print`; results are recorded into
+  `docs/a11y/sr-matrix.json` (the honest all-pending state until real
+  hosts run them; strict completeness flips via `requireComplete`).
+
 ## Streaming replay
 
 `replayFixture(page, fixture)` loads a fixture page and its `.sidecar.json`
