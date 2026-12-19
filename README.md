@@ -48,7 +48,7 @@ packages/extension build$ tsc && vite build
 dist/background.js       142.55 kB
 dist/boot.js             190.15 kB
 dist/content.js          1.25 kB
-dist/options.js          116.20 kB
+dist/options.js          116.38 kB
 dist/popup.js            12.35 kB
 dist/side-panel.js       16.28 kB
 <!-- size:end -->
