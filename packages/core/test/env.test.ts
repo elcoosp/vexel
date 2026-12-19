@@ -29,6 +29,17 @@ function stripComments(src: string): string {
   return src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
 }
 
+/**
+ * Strip string-literal CONTENTS as well (M174): the scan targets executable
+ * references, and inert strings legitimately carry words like the axe rule
+ * id "document-title" (an axe datum, not a DOM access). Prose inside
+ * strings must not fail the boundary; real `window.` / `document.` calls
+ * stay outside strings and keep failing it.
+ */
+function stripStrings(src: string): string {
+  return src.replace(/'[^'\n]*'|"[^"\n]*"/g, "''").replace(/`[^`]*`/g, '``')
+}
+
 describe('core boundary — environment-agnostic imports', () => {
   it('every core module imports no node: builtins and only relative modules', () => {
     const files = listSourceFiles()
@@ -49,7 +60,7 @@ describe('core boundary — environment-agnostic imports', () => {
     const domGlobals = /\b(document|window|indexedDB|localStorage|navigator)\b/
     const violations: string[] = []
     for (const file of listSourceFiles()) {
-      const src = stripComments(fs.readFileSync(file, 'utf8'))
+      const src = stripStrings(stripComments(fs.readFileSync(file, 'utf8')))
       const m = domGlobals.exec(src)
       if (m) violations.push(`${file}: DOM global ${m[0]}`)
     }
