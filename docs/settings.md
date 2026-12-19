@@ -186,3 +186,4 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 ## advanced
 
 | `advanced.debugLogging` | boolean | `false` | Verbose developer logging (English only, in-memory, never networked). | 0.4.0 | stable |
+| `advanced.powerMode` | boolean | `false` | Power user mode: every options group stays available, the page switches to its dense layout, and the keyboard layer activates (slash focuses search, brackets move between groups, Alt+P toggles it). | 0.4.0 | stable |
