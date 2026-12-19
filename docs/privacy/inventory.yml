@@ -554,6 +554,17 @@ chromeStorage:
       location: chrome.storage.session (extension origin, memory-only, never synced)
       retention: Cleared when the browser session ends
       userControl: 'Closing the browser clears it automatically; "Clear all Vexel data"'
+    - key: vexel:workspace-session:v1
+      purpose: >-
+        The side-panel workspace's synced state (M184): WHICH workspace view
+        (files / packs / library / tasks / checkpoints / audit) is selected,
+        with a monotonic revision, a timestamp and the writer's context id —
+        view vocabulary and counters only, never prompts, answers, paths or
+        any content. Shared across extension contexts so the side panel and
+        the fallback tab agree
+      location: chrome.storage.session (extension origin, memory-only, never synced)
+      retention: Cleared when the browser session ends
+      userControl: 'Closing the browser clears it automatically; "Clear all Vexel data"'
 
 indexedDb:
   - database: vexel-vault-db
