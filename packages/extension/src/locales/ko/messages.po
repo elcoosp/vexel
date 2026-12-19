@@ -80,7 +80,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "중복 {0}개 건너뜀"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:146
+#: src/popup.ts:149
 msgid "{0} features degraded"
 msgstr "{0}개 기능 저하됨"
 
@@ -375,6 +375,7 @@ msgid "Active profile"
 msgstr "활성 프로필"
 
 #: src/options.ts:1043
+#: src/side-panel/panel-surface.ts:282
 msgid "Activity log"
 msgstr "활동 로그"
 
@@ -460,7 +461,7 @@ msgstr "모든 규칙 (근거 및 상태)"
 msgid "All sites"
 msgstr "모든 사이트"
 
-#: src/popup.ts:142
+#: src/popup.ts:145
 msgid "All systems normal"
 msgstr "모두 정상"
 
@@ -820,7 +821,7 @@ msgstr "자동"
 msgid "Auto"
 msgstr "자동"
 
-#: src/popup.ts:200
+#: src/popup.ts:203
 msgid "Auto ({code})"
 msgstr "자동 ({code})"
 
@@ -924,8 +925,8 @@ msgid "Bridge outdated"
 msgstr "브리지가 오래된 버전입니다"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:229
-#: src/popup.ts:624
+#: src/popup.ts:232
+#: src/popup.ts:627
 msgid "Bridge paired"
 msgstr "브리지 페어링됨"
 
@@ -937,7 +938,7 @@ msgstr "브리지 페어링됨 — 서명된 요청 활성화됨"
 msgid "Bridge pairing"
 msgstr "브리지 페어링"
 
-#: src/popup.ts:224
+#: src/popup.ts:227
 msgid "Bridge pairing expired — pair again"
 msgstr "브리지 페어링이 만료되었습니다 — 다시 페어링하세요"
 
@@ -949,11 +950,11 @@ msgstr "브리지 실행 중"
 msgid "Bridge unreachable — journal kept"
 msgstr "브리지에 연결할 수 없음 — 저널이 유지되었습니다"
 
-#: src/popup.ts:632
+#: src/popup.ts:635
 msgid "Bridge unreachable — start it and try again"
 msgstr "브리지에 연결할 수 없습니다 — 시작한 후 다시 시도하세요"
 
-#: src/popup.ts:238
+#: src/popup.ts:241
 msgid "Bridge version: {bridgeRoot}"
 msgstr "브리지 버전: {bridgeRoot}"
 
@@ -1014,7 +1015,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "들 셀렉터 (적용된 패치 없음)"
 
 #: src/options.ts:106
-#: src/popup.ts:273
+#: src/popup.ts:276
 msgid "Cache answers on this device"
 msgstr "이 기기에 답변 캐시"
 
@@ -1183,8 +1184,13 @@ msgid "Checkpoint restored"
 msgstr "체크포인트 복원됨"
 
 #: src/features/checkpoint-timeline-surface.ts:62
+#: src/side-panel/panel-surface.ts:280
 msgid "Checkpoints"
 msgstr "체크포인트"
+
+#: src/side-panel/panel-surface.ts:411
+msgid "Checkpoints need the local companion — start vexel-companion."
+msgstr "체크포인트에는 로컬 컴패니언이 필요합니다 — vexel-companion을 시작하세요."
 
 #: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
@@ -1229,8 +1235,8 @@ msgstr "Vexel 데이터 모두 지우기"
 msgid "Clear all Vexel data?"
 msgstr "Vexel 데이터를 모두 지울까요?"
 
-#: src/popup.ts:276
-#: src/popup.ts:585
+#: src/popup.ts:279
+#: src/popup.ts:588
 msgid "Clear cached threads"
 msgstr "캐시된 스레드 지우기"
 
@@ -1256,8 +1262,8 @@ msgstr "벡터 지우기"
 msgid "Cleared {0} storage entries"
 msgstr "저장소 항목 {0}개를 지웠습니다"
 
-#: src/popup.ts:275
-#: src/popup.ts:582
+#: src/popup.ts:278
+#: src/popup.ts:585
 msgid "Cleared ✓"
 msgstr "지웠습니다 ✓"
 
@@ -1516,7 +1522,7 @@ msgid "Command"
 msgstr "명령"
 
 #: src/options.ts:111
-#: src/popup.ts:337
+#: src/popup.ts:340
 msgid "Command palette"
 msgstr "명령 팔레트"
 
@@ -1619,7 +1625,7 @@ msgstr "연결된 폴더: {0}"
 #~ msgid "Connected folder: {folderName}"
 #~ msgstr "연결된 폴더: {folderName}"
 
-#: src/popup.ts:243
+#: src/popup.ts:246
 msgid "Connected folder: {localFolderRoot}"
 msgstr "연결된 폴더: {localFolderRoot}"
 
@@ -1692,7 +1698,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "대화를 내보냈습니다 ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:598
+#: src/popup.ts:601
 msgid "Copied"
 msgstr "복사됨"
 
@@ -1706,7 +1712,7 @@ msgstr "복사됨 — 터미널에서 실행한 후 검사를 다시 실행하�
 msgid "Copied {kb} KB — a large copy"
 msgstr "{kb} KB 복사됨 — 큰 복사입니다"
 
-#: src/popup.ts:569
+#: src/popup.ts:572
 msgid "Copied ✓"
 msgstr "복사됨 ✓"
 
@@ -1735,8 +1741,8 @@ msgstr "검증되지 않은 구문으로 복사됨 ({errLine}행)"
 #: src/features/palette/view.ts:89
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:254
-#: src/popup.ts:600
+#: src/popup.ts:257
+#: src/popup.ts:603
 msgid "Copy"
 msgstr "복사"
 
@@ -1788,7 +1794,7 @@ msgstr "비교를 Markdown으로 복사"
 msgid "Copy CSV"
 msgstr "CSV 복사"
 
-#: src/popup.ts:572
+#: src/popup.ts:575
 msgid "Copy diagnostics"
 msgstr "진단 정보 복사"
 
@@ -2464,7 +2470,7 @@ msgid "Favorites apply to a branch leaf."
 msgstr "즐겨찾기는 리프 분기에만 적용됩니다."
 
 #: src/options.ts:58
-#: src/popup.ts:348
+#: src/popup.ts:351
 msgid "Features"
 msgstr "기능"
 
@@ -2502,7 +2508,7 @@ msgstr "파일"
 
 #: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:85
-#: src/popup.ts:260
+#: src/popup.ts:263
 msgid "Files"
 msgstr "파일"
 
@@ -2510,6 +2516,10 @@ msgstr "파일"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "파일({0})"
+
+#: src/side-panel/panel-surface.ts:272
+msgid "Files & context"
+msgstr "파일 및 컨텍스트"
 
 #: src/features/review-changes-surface.ts:207
 msgid "files changed"
@@ -2573,7 +2583,7 @@ msgid "First message"
 msgstr "첫 메시지"
 
 #: src/options.ts:115
-#: src/popup.ts:341
+#: src/popup.ts:344
 msgid "First-run onboarding"
 msgstr "첫 실행 안내"
 
@@ -2644,11 +2654,11 @@ msgstr "포지 컨텍스트가 컴포저에 첨부되었습니다(전송되지 �
 msgid "Forge context copied — no composer found on this tab."
 msgstr "포지 컨텍스트를 복사했습니다 — 이 탭에서 컴포저를 찾을 수 없습니다."
 
-#: src/popup.ts:220
+#: src/popup.ts:223
 msgid "Forget bridge"
 msgstr "브리지 삭제"
 
-#: src/popup.ts:644
+#: src/popup.ts:647
 msgid "Forgotten ✓"
 msgstr "삭제되었습니다 ✓"
 
@@ -2965,7 +2975,7 @@ msgstr "설치 실패: {errMsg}"
 #~ msgstr "npx로 {instName} 설치 중..."
 
 #: src/options.ts:114
-#: src/popup.ts:340
+#: src/popup.ts:343
 msgid "Instant preview cache"
 msgstr "인스턴트 미리보기 캐시"
 
@@ -3114,7 +3124,7 @@ msgstr "마지막 시도 {at}: {0}"
 msgid "last check: {0}"
 msgstr "지막 확인: {0}"
 
-#: src/popup.ts:262
+#: src/popup.ts:265
 msgid "Last prompt"
 msgstr "마지막 프롬프트"
 
@@ -3132,11 +3142,12 @@ msgstr "지막 판정: {0}"
 msgid "left in place"
 msgstr "그대로 유지"
 
-#: src/popup.ts:228
+#: src/popup.ts:231
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "레거시 토큰 페어링됨 — 업그레이드하려면 다시 페어링하세요"
 
 #: src/features/compare-panel.ts:281
+#: src/side-panel/panel-surface.ts:276
 msgid "Library"
 msgstr "라이브러리"
 
@@ -3225,7 +3236,7 @@ msgstr "도구 로드 중…"
 msgid "Loading..."
 msgstr "불러오는 중..."
 
-#: src/popup.ts:237
+#: src/popup.ts:240
 msgid "Local Bridge Connected"
 msgstr "로컬 브리지 연결됨"
 
@@ -3244,7 +3255,7 @@ msgstr "로컬 엔진만"
 msgid "Local folder connected"
 msgstr "로컬 폴더 연결됨"
 
-#: src/popup.ts:242
+#: src/popup.ts:245
 msgid "Local Folder Connected"
 msgstr "로컬 폴더 연결됨"
 
@@ -3542,6 +3553,10 @@ msgstr "작성기를 찾지 못했습니다 — 워크플로 프롬프트가 클
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "제약 조건이 없습니다. 언어, 버전 또는 변경하면 안 되는 것을 추가하세요."
 
+#: src/side-panel/panel-surface.ts:326
+msgid "No context packs yet — save one from the composer's pack dialog."
+msgstr "컨텍스트 팩이 아직 없습니다 — 작성기의 팩 대화상자에서 저장하세요."
+
 #: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:211
 #: src/features/thread-rail.ts:691
@@ -3637,8 +3652,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "아직 메모가 없습니다 — 추가하거나 제안을 승인하세요."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:92
-#: src/popup.ts:98
+#: src/popup.ts:95
+#: src/popup.ts:101
 msgid "No notifications yet"
 msgstr "아직 알림이 없습니다"
 
@@ -3651,13 +3666,17 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "아직 사이트별 재정의가 없습니다 — 아래에서 사이트에 프로필을 고정하세요."
 
 #: src/options.ts:444
-#: src/popup.ts:375
+#: src/popup.ts:378
 msgid "No profile"
 msgstr "프로필 없음"
 
 #: src/features/ocr-preview-card.ts:305
 msgid "No readable text found."
 msgstr "읽을 수 있는 텍스트가 없습니다."
+
+#: src/side-panel/panel-surface.ts:299
+msgid "No recent files yet — attach a folder with @ in the composer."
+msgstr "최근 파일이 아직 없습니다 — 작성기에서 @로 폴더를 연결하세요."
 
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
@@ -3706,6 +3725,10 @@ msgstr "제안 없음 — 근거가 임계값 미만입니다."
 #: src/features/memory-notes.ts:505
 msgid "No suggestions pending."
 msgstr "대기 중인 제안이 없습니다."
+
+#: src/side-panel/panel-surface.ts:383
+msgid "No tasks yet — capture a checklist from a conversation into TODO.md."
+msgstr "작업이 아직 없습니다 — 대화에서 체크리스트를 TODO.md로 담으세요."
 
 #: src/audit/audit-surface.ts:192
 msgid "No thread"
@@ -3926,15 +3949,15 @@ msgstr "B에만 있음"
 msgid "only in B{0}"
 msgstr "B{0}에만 있음"
 
-#: src/popup.ts:481
+#: src/popup.ts:484
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "투어를 다시 실행하려면 Google AI Mode 탭을 여세요"
 
-#: src/popup.ts:502
+#: src/popup.ts:505
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "튜토리얼을 실행하려면 Google AI Mode 탭을 여세요"
 
-#: src/popup.ts:256
+#: src/popup.ts:259
 msgid "Open Google AI Mode"
 msgstr "Google AI 모드 열기"
 
@@ -3950,7 +3973,7 @@ msgstr "이 내용으로 새 스레드 열기"
 msgid "Open questions (one per line)"
 msgstr "미해결 질문(한 줄에 하나)"
 
-#: src/popup.ts:665
+#: src/popup.ts:668
 msgid "Open settings"
 msgstr "설정 열기"
 
@@ -3994,6 +4017,10 @@ msgstr "스레드 라이브러리 열기"
 #: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "브리지를 페어링하려면 Vexel 팝업을 여세요"
+
+#: src/popup.ts:680
+msgid "Open workspace"
+msgstr "작업 공간 열기"
 
 #: src/features/builtin-skills.ts:89
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
@@ -4080,11 +4107,15 @@ msgstr "{dirName}/ 패키징 중..."
 msgid "Packing Git diff..."
 msgstr "Git diff 패키징 중..."
 
+#: src/side-panel/panel-surface.ts:274
+msgid "Packs"
+msgstr "팩"
+
 #: src/features/clipper-panel.ts:234
 msgid "Page clipped — review before attaching"
 msgstr "페이지를 클립했습니다 — 첨부 전 확인하세요"
 
-#: src/popup.ts:627
+#: src/popup.ts:630
 msgid "Pair"
 msgstr "페어링"
 
@@ -4092,7 +4123,7 @@ msgstr "페어링"
 msgid "Pair bridge"
 msgstr "브리지 페어링"
 
-#: src/popup.ts:623
+#: src/popup.ts:626
 msgid "Paired ✓"
 msgstr "페어링됨 ✓"
 
@@ -4133,7 +4164,7 @@ msgid "Paste inline"
 msgstr "인라인으로 붙여넣기"
 
 #: src/options.ts:109
-#: src/popup.ts:336
+#: src/popup.ts:339
 msgid "Paste interception"
 msgstr "붙여넣기 가로채기"
 
@@ -4402,7 +4433,7 @@ msgid "Privacy & redaction"
 msgstr "개인정보 및 마스킹"
 
 #: src/options.ts:1110
-#: src/popup.ts:390
+#: src/popup.ts:393
 msgid "Profile"
 msgstr "프로필"
 
@@ -4638,7 +4669,7 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "분할된 블록에서 재조립됨 (네이티브 구문 검사 불가)"
 
 #: src/options.ts:116
-#: src/popup.ts:342
+#: src/popup.ts:345
 msgid "Recent files cache"
 msgstr "최근 파일 캐시"
 
@@ -4833,7 +4864,7 @@ msgstr "반복되는 단계"
 msgid "repeats"
 msgstr "회 반복"
 
-#: src/popup.ts:269
+#: src/popup.ts:272
 msgid "Report a bug"
 msgstr "버그 신고"
 
@@ -5184,7 +5215,7 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge를 통해 코드 블록을 로컬 파일로 저장"
 
 #: src/options.ts:112
-#: src/popup.ts:338
+#: src/popup.ts:341
 msgid "Save code to file"
 msgstr "코드를 파일로 저장"
 
@@ -5239,6 +5270,14 @@ msgstr "{relPath} 저장됨 ({remoteBytes} B)"
 #: src/features/code-save.ts:629
 msgid "Saved ✓"
 msgstr "저장됨 ✓"
+
+#: src/side-panel/panel-surface.ts:369
+msgid "Saved conversations"
+msgstr "저장된 대화"
+
+#: src/side-panel/panel-surface.ts:361
+msgid "Saved conversations are sealed at rest — open the library panel to read them."
+msgstr "저장된 대화는 보관 시 암호화됩니다 — 읽으려면 라이브러리 패널을 여세요."
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
@@ -5678,7 +5717,7 @@ msgstr "스킬 쓰기 실패"
 
 #: src/features/palette/view.ts:82
 #: src/features/palette/view.ts:142
-#: src/popup.ts:258
+#: src/popup.ts:261
 msgid "Skills"
 msgstr "스킬"
 
@@ -5808,7 +5847,7 @@ msgstr "인덱스에 스테이지됨"
 msgid "Staging failed"
 msgstr "스테이징 실패"
 
-#: src/popup.ts:265
+#: src/popup.ts:268
 msgid "Star on GitHub"
 msgstr "GitHub 스타"
 
@@ -5974,6 +6013,15 @@ msgstr "심볼"
 msgid "Symbols"
 msgstr "심볼"
 
+#: src/side-panel/panel-surface.ts:149
+msgid "Sync unavailable — this window stands alone."
+msgstr "동기화를 사용할 수 없음 — 이 창은 단독으로 동작합니다."
+
+#: src/side-panel/panel-surface.ts:149
+#: src/side-panel/panel-surface.ts:166
+msgid "Synced across tabs."
+msgstr "탭 간 동기화됨."
+
 #: src/features/code-repair.ts:607
 msgid "Syntax issue detected by native formatter"
 msgstr "네이티브 포매터가 구문 오류를 감지했습니다"
@@ -6014,6 +6062,10 @@ msgstr "태그(쉼표로 구분)"
 msgid "Tail attached to composer"
 msgstr "로그 꼬리가 작성기에 첨부됨"
 
+#: src/side-panel/panel-surface.ts:278
+msgid "Tasks"
+msgstr "작업"
+
 #: src/features/test-summary-surface.ts:45
 msgid "Test failures"
 msgstr "테스트 실패"
@@ -6049,6 +6101,10 @@ msgstr "이 기기에서는 텍스트 인식이 거부되었습니다."
 #: src/adapters/site-access-surface.ts:152
 msgid "That does not look like a site origin."
 msgstr "사이트 출처처럼 보이지 않습니다."
+
+#: src/side-panel/panel-surface.ts:420
+msgid "The activity log needs the local companion — start vexel-companion."
+msgstr "활동 로그에는 로컬 컴패니언이 필요합니다 — vexel-companion을 시작하세요."
 
 #: src/features/voice-dictation-panel.ts:195
 msgid "The available speech engine may send audio off this device — allow cloud engines in settings first."
@@ -6182,6 +6238,10 @@ msgstr "음성 엔진이 실패했습니다(네트워크)."
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "저장된 워크플로 상태를 사용할 수 없습니다 — 워크플로를 시작하세요."
 
+#: src/side-panel/panel-surface.ts:354
+msgid "The thread library is empty — save a conversation to build it."
+msgstr "스레드 라이브러리가 비어 있습니다 — 대화를 저장해 채워 보세요."
+
 #: src/features/mcp-run-surface.ts:600
 msgid "The tool reported an error"
 msgstr "도구에서 오류가 보고되었습니다"
@@ -6261,7 +6321,7 @@ msgid "Thread captured"
 msgstr "스레드가 캡처되었습니다"
 
 #: src/options.ts:113
-#: src/popup.ts:339
+#: src/popup.ts:342
 msgid "Thread export & TOC"
 msgstr "스레드 내보내기 및 목차"
 
@@ -6359,7 +6419,7 @@ msgstr "토큰 추정"
 msgid "tokens"
 msgstr "토큰"
 
-#: src/popup.ts:634
+#: src/popup.ts:637
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "시도가 너무 많습니다 — 브리지에서 새 코드를 생성하세요"
 
@@ -6449,7 +6509,7 @@ msgstr "렌더링 유지할 턴 수"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "튜토리얼 완료 — 진행 상황이 로컬에 저장되었습니다"
 
-#: src/popup.ts:249
+#: src/popup.ts:252
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Google AI 모드에서 @ 를 입력해 로컬 폴더를 선택하거나 선택적 CLI 브리지를 실행하세요:"
 
@@ -6840,6 +6900,14 @@ msgstr "Workspace commands ready"
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "작업 폴더: {bridgeRoot}"
 
+#: src/side-panel/panel-surface.ts:201
+msgid "Workspace view unchanged."
+msgstr "작업 공간 뷰 변경 없음."
+
+#: src/side-panel/panel-surface.ts:154
+msgid "Workspace views"
+msgstr "작업 공간 뷰"
+
 #: src/features/code-toolbar/toolbar.ts:19
 msgid "Wrap lines"
 msgstr "줄 바꿈"
@@ -6848,7 +6916,7 @@ msgstr "줄 바꿈"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "/test-suite로 테스트 작성"
 
-#: src/popup.ts:636
+#: src/popup.ts:639
 msgid "Wrong pairing code — check the bridge window"
 msgstr "페어링 코드가 올바르지 않습니다 — 브리지 창을 확인하세요"
 
@@ -6863,7 +6931,7 @@ msgstr "작성란 초안이 비어 있습니다. 먼저 프롬프트를 작성�
 #~ msgid "Zero-server mode"
 #~ msgstr "무서버 모드"
 
-#: src/popup.ts:247
+#: src/popup.ts:250
 msgid "Zero-Server Mode Ready"
 msgstr "서버리스 모드 준비 완료"
 
