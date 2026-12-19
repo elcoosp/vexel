@@ -15,6 +15,11 @@ import type { AuditEntry } from '@vexel/core'
 import type { PolicyCheckInput } from './prompt-model.ts'
 import type { PolicyPort } from './policy-surface.ts'
 import type { AuditPort } from '../audit/audit-surface.ts'
+import type { CheckpointTimelineOptions } from '../features/checkpoint-timeline-surface.ts'
+import type {
+  CheckpointListAnswer,
+  CheckpointRestoreAnswer,
+} from '../features/checkpoint-timeline.ts'
 
 interface NativePortLike {
   postMessage(message: unknown): void
@@ -178,5 +183,128 @@ export function companionAuditPort(): AuditPort {
     async retention() {
       return (await call('audit.retention')) as { maxEntries?: number; maxAgeDays?: number }
     },
+  }
+}
+
+/**
+ * The real checkpoint port over the same Native-Messaging session shape
+ * (M184 workspace "checkpoints" view riding the M81 wire methods
+ * checkpoint.{list,restore,snapshot,prune}).
+ */
+export function companionCheckpointPort(): CheckpointTimelineOptions {
+  const g = globalThis as unknown as {
+    chrome?: { runtime?: { connectNative?: (name: string) => NativePortLike } }
+  }
+  if (typeof g.chrome?.runtime?.connectNative !== 'function') {
+    throw new Error('the checkpoint surface requires the native messaging host')
+  }
+  const native = g.chrome.runtime.connectNative('vexel_companion')
+  const encoder = new TextEncoder()
+  const decoder = new TextDecoder()
+
+  const transport: CompanionTransport = {
+    send(bytes) {
+      native.postMessage(JSON.parse(decoder.decode(bytes)))
+    },
+    onData(cb) {
+      const onMessage = (message: unknown): void => {
+        cb(encodeFrame(encoder.encode(JSON.stringify(message))))
+      }
+      native.onMessage.addListener(onMessage)
+      return () => native.onMessage.removeListener(onMessage)
+    },
+    onClose(cb) {
+      native.onDisconnect.addListener(cb)
+      return () => native.onDisconnect.removeListener(cb)
+    },
+    close() {
+      native.disconnect()
+    },
+  }
+
+  const { session } = createCompanionSession(transport, { caps: ['policy'] })
+
+  const call = async (method: string, params?: unknown): Promise<unknown> => {
+    const ready = await session.ready
+    if (!ready.ok) throw ready.error
+    const answer = await session.request(method, params)
+    if (!answer.ok) throw answer.error
+    return answer.value
+  }
+
+  return {
+    async fetchList() {
+      const value = (await call('checkpoint.list')) as CheckpointListAnswer['value']
+      return { ok: true, ...(value !== undefined ? { value } : {}) } as CheckpointListAnswer
+    },
+    async restore(id, paths) {
+      const value = (await call('checkpoint.restore', {
+        id,
+        ...(paths !== null ? { paths } : {}),
+        dryRun: true,
+      })) as CheckpointRestoreAnswer['value']
+      return { ok: true, ...(value !== undefined ? { value } : {}) } as CheckpointRestoreAnswer
+    },
+    async snapshot() {
+      const value = (await call('checkpoint.snapshot')) as { ok?: boolean }
+      return { ok: value.ok !== false }
+    },
+    async prune() {
+      const value = (await call('checkpoint.prune')) as { ok?: boolean }
+      return { ok: value.ok !== false }
+    },
+  }
+}
+
+/**
+ * The workspace tasks file (TODO.md by default, M85: "`TODO.md` … now")
+ * through the real `fs.read` wire method. Answers null when the companion
+ * is missing or the file does not exist yet (the honest empty state).
+ */
+export async function companionWorkspaceTasksFile(relPath?: string): Promise<string | null> {
+  const g = globalThis as unknown as {
+    chrome?: { runtime?: { connectNative?: (name: string) => NativePortLike } }
+  }
+  if (typeof g.chrome?.runtime?.connectNative !== 'function') return null
+  const native = g.chrome.runtime.connectNative('vexel_companion')
+  const encoder = new TextEncoder()
+  const decoder = new TextDecoder()
+
+  const transport: CompanionTransport = {
+    send(bytes) {
+      native.postMessage(JSON.parse(decoder.decode(bytes)))
+    },
+    onData(cb) {
+      const onMessage = (message: unknown): void => {
+        cb(encodeFrame(encoder.encode(JSON.stringify(message))))
+      }
+      native.onMessage.addListener(onMessage)
+      return () => native.onMessage.removeListener(onMessage)
+    },
+    onClose(cb) {
+      native.onDisconnect.addListener(cb)
+      return () => native.onDisconnect.removeListener(cb)
+    },
+    close() {
+      native.disconnect()
+    },
+  }
+
+  const { session } = createCompanionSession(transport, { caps: ['fs.read'] })
+
+  try {
+    const ready = await session.ready
+    if (!ready.ok) return null
+    const answer = await session.request('fs.read', {
+      relPath: relPath ?? 'TODO.md',
+    })
+    if (!answer.ok) return null
+    const value = answer.value as { content?: string; error?: string }
+    if (typeof value.content !== 'string' || value.error) return null
+    return value.content
+  } catch {
+    return null
+  } finally {
+    session.close()
   }
 }
