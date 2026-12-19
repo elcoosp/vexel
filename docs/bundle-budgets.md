@@ -13,7 +13,7 @@ per-feature chunk ≤ 25 kB gz. Sizes below are measured from the last `pnpm bui
 | `devtools-panel.js` | 0.11 kB | 0.09 kB | 25.00 kB | on-demand chunk | ok |
 | `devtools.js` | 0.17 kB | 0.14 kB | 25.00 kB | on-demand chunk | ok |
 | `fs-host.js` | 20.03 kB | 7.76 kB | 25.00 kB | on-demand chunk | ok |
-| `options.js` | 116.20 kB | 30.58 kB | — | extension page (not page payload) | tracked |
+| `options.js` | 116.38 kB | 30.65 kB | — | extension page (not page payload) | tracked |
 | `popup.js` | 12.35 kB | 4.26 kB | — | extension page (not page payload) | tracked |
 | `side-panel.js` | 16.28 kB | 5.51 kB | — | extension page (not page payload) | tracked |
 | `vault.js` | 2.40 kB | 1.11 kB | 25.00 kB | on-demand chunk | ok |
