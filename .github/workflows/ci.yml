@@ -111,6 +111,21 @@ jobs:
         run: xvfb-run -a pnpm test:e2e
       - name: Bundle budgets (M11 gate over the build the E2E just produced)
         run: node scripts/check-size-budgets.mjs
+      # M174 (milestones/M174.md): "Regression guard additions" + "No open
+      # critical/serious findings." — the axe sweep over EVERY registered
+      # surface (the real extension in real Chromium, VEXEL_AXE_REPORT=1
+      # writing docs/a11y/axe-results.json), then the conformance gate:
+      # SR results validation + the fail-closed VPAT publish (any
+      # serious/critical violation, malformed artifact or dirty tracker
+      # exits 1).
+      - name: A11y sweep over all registered surfaces (M174 browser gate)
+        run: xvfb-run -a pnpm test:browser
+        env:
+          VEXEL_AXE_REPORT: '1'
+      - name: A11y conformance gate (SR results + VPAT publish)
+        run: pnpm a11y:gate
+      - name: A11y artifacts fresh (docs/a11y matches the committed evidence)
+        run: git diff --exit-code -- docs/a11y
 
   security-harness:
     runs-on: ubuntu-latest
