@@ -71,6 +71,7 @@ Every key the code can write, where it lives, how long it survives, and how to e
 | Key | What it holds | Retention | How to erase |
 |---|---|---|---|
 | `vexel:session` | Generic session-scoped scratch state (M3 namespace; empty unless a feature writes it) | Cleared when the browser session ends | Closing the browser clears it automatically; "Clear all Vexel data" |
+| `vexel:workspace-session:v1` | The side-panel workspace's synced state (M184): WHICH workspace view (files / packs / library / tasks / checkpoints / audit) is selected, with a monotonic revision, a timestamp and the writer's context id — view vocabulary and counters only, never prompts, answers, paths or any content. Shared across extension contexts so the side panel and the fallback tab agree | Cleared when the browser session ends | Closing the browser clears it automatically; "Clear all Vexel data" |
 
 ### IndexedDB databases
 
