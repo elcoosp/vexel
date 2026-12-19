@@ -72,7 +72,9 @@
       }
       .row .hint {
         display: block;
-        color: #80868b;
+        /* M174 (axe color-contrast): 11.5px normal text needs 4.5:1 —
+           #80868b measures 3.68:1, the muted token #5f6368 measures 6.05:1. */
+        color: #5f6368;
         font-size: 11.5px;
         font-weight: 400;
         font-family: ui-monospace, 'SF Mono', Menlo, monospace;
@@ -491,7 +493,10 @@
         <input id="profile-name" type="text" maxlength="64" />
         <button id="profile-create" type="button">Create from current settings</button>
       </div>
-      <div id="override-list" aria-label="Per-site overrides"></div>
+      <!-- M174 (axe aria-prohibited-attr): aria-label on a generic div is
+           prohibited — role="list" makes the name legal and the rows
+           listitems (each override-row carries role="listitem"). -->
+      <div id="override-list" role="list" aria-label="Per-site overrides"></div>
       <div class="profiles-row">
         <label for="override-pattern" id="lbl-override-pattern">Site (host or *.suffix)</label>
         <input id="override-pattern" type="text" placeholder="*.google.com" />
