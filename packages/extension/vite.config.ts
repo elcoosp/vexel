@@ -31,6 +31,10 @@ export default defineConfig({
             popup: resolve(import.meta.dirname, 'src/popup.ts'),
             // M4 (milestones/M4.md): the extension options page.
             options: resolve(import.meta.dirname, 'src/options.ts'),
+            // M184 (milestones/M184.md): the side-panel workspace — the
+            // manifest side_panel.default_path page AND the fallback tab
+            // (one document for both placements).
+            'side-panel': resolve(import.meta.dirname, 'src/side-panel/main.ts'),
             // M20 (milestones/M20.md): the offscreen privacy vault document
             // that owns the non-extractable AES-GCM answer-cache key.
             vault: resolve(import.meta.dirname, 'src/vault/main.ts'),
