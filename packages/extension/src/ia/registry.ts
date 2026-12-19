@@ -30,6 +30,11 @@
  * popup localize the labels; this module owns the structure.
  */
 import type { SettingsSection } from '../settings/schema.ts'
+// M184: the side-panel workspace section of docs/ia.md is generated from
+// the workspace registry (no cycle — the workspace keyboard table imports
+// isEditableTarget from THIS package's ia/keyboard.ts, not the registry).
+import { SIDE_PANEL_VIEWS } from '../side-panel/registry.ts'
+import { WORKSPACE_KEY_HELP } from '../side-panel/keyboard.ts'
 
 /** The progressive-disclosure tier of one group. */
 export type IaTier = 'core' | 'advanced' | 'power'
@@ -333,6 +338,32 @@ export function iaToMarkdown(): string {
   lines.push('')
   lines.push(
     '`advanced.powerMode` (default off) reveals the `power` groups, switches the page to its dense layout (`data-density="dense"`) and activates the keyboard layer: `/` focuses search, `[` and `]` move between groups, `Alt+P` toggles power mode, `Escape` clears the search. Editable and IME-composing targets are guarded (the M37 BUG-07 discipline).'
+  )
+  lines.push('')
+  lines.push('## Side panel workspace (M184)')
+  lines.push('')
+  lines.push(
+    'The side panel (`side-panel.html` — the MV3 `side_panel` default path AND the fallback tab) renders from `packages/extension/src/side-panel/registry.ts`. Cross-tab state sync rides ONE versioned `chrome.storage.session` envelope; without a session area the controller degrades to echo-only ("Graceful fallback where unsupported."). The keyboard layer: `[` and `]` (or the arrow keys) move between views, `1`–`6` jump to a view, `Escape` is a no-op announcement — editable and IME-composing targets are guarded (the BUG-07 discipline).'
+  )
+  lines.push('')
+  lines.push('| View | Data source |')
+  lines.push('|---|---|')
+  for (const view of SIDE_PANEL_VIEWS) {
+    const source =
+      view.binding.kind === 'storage'
+        ? 'storage `' + view.binding.key + '`'
+        : 'wire `' +
+          view.binding.method +
+          '`' +
+          (view.binding.target !== undefined ? ' → `' + view.binding.target + '`' : '')
+    lines.push('| `' + view.id + '` | ' + source + ' |')
+  }
+  lines.push('')
+  const help = WORKSPACE_KEY_HELP.map((row) => '`' + row.combo + '`').join(', ')
+  lines.push(
+    'Keyboard combos published by `resolveWorkspaceKey` (the surface renders this table): ' +
+      help +
+      '.'
   )
   lines.push('')
   return lines.join('\n')
