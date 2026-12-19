@@ -29,6 +29,9 @@ import { readHealthReport } from './logging/health'
 import { buildDiagnosticsBundle, serializeDiagnostics } from './logging/diagnostics'
 // M183: the settings entry point composes through the IA resolver.
 import { settingsEntryHref } from './ia/entry-points'
+// M184: the workspace entry routes through the open decision table —
+// the real sidePanel API where it exists, the fallback tab where not.
+import { resolveWorkspaceOpen } from './side-panel/open'
 
 function makeSvgIcon(kind: 'star' | 'alert-circle'): SVGElement {
   // BUG-02 (M0.3, fixed here because the PRIV-04 egress guard requires the
@@ -666,6 +669,29 @@ document.addEventListener('DOMContentLoaded', () => {
     linkSettings.addEventListener('click', (ev) => {
       ev.preventDefault()
       void chrome.tabs.create({ url: settingsUrl })
+    })
+  }
+  // M184: the workspace entry — the click gesture is what
+  // chrome.sidePanel.open requires, so the decision runs here (not in the
+  // background): the real sidePanel API where it exists, the fallback tab
+  // (the same workspace document) where it does not.
+  const linkWorkspace = document.querySelector('#link-workspace')
+  if (linkWorkspace) {
+    linkWorkspace.replaceChildren(document.createTextNode(t`Open workspace`))
+    linkWorkspace.addEventListener('click', (ev) => {
+      ev.preventDefault()
+      void (async () => {
+        const tabs = await chrome.tabs.query({ active: true, currentWindow: true })
+        const decision = resolveWorkspaceOpen({
+          sidePanelAvailable: typeof chrome.sidePanel?.open === 'function',
+          tabId: typeof tabs[0]?.id === 'number' ? tabs[0].id : null,
+        })
+        if (decision.kind === 'side-panel') {
+          await chrome.sidePanel.open({ tabId: decision.tabId })
+        } else {
+          await chrome.tabs.create({ url: chrome.runtime.getURL(decision.url) })
+        }
+      })().finally(() => window.close())
     })
   }
 })
