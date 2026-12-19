@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vexel workspace</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          'Google Sans', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+        background: #ffffff;
+        color: #1f1f1f;
+        font-size: 13px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+      #workspace-root {
+        padding: 0 0 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- M184 (milestones/M184.md): the side-panel workspace. The same
+         document is the MV3 side panel page (manifest side_panel) and the
+         fallback tab the open decision hands out where the sidePanel API
+         is missing ("Graceful fallback where unsupported."). -->
+    <main id="workspace-root"></main>
+    <script type="module" src="./side-panel.js"></script>
+  </body>
+</html>
