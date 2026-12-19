@@ -31,23 +31,75 @@ const FIXTURES = path.join(ROOT, 'packages/testkit/fixtures')
  * M31 (milestones/M31.md): "axe: 0 serious/critical on all surfaces" — run
  * axe-core (dev-only, MPL-2.0) against a loaded page. Serious and critical
  * violations fail the suite; moderate/minor are reported, not gating.
+ *
+ * M174 (milestones/M174.md): "scope all surfaces" + "Regression guard
+ * additions" — the sweep covers EVERY surface the M174 registry registers
+ * (all seven MV3 pages, the M30 gallery and the stamped AI-Mode overlay),
+ * and `VEXEL_AXE_REPORT=1` writes `docs/a11y/axe-results.json` (the
+ * `vexel.axe-report/v1` artifact) for the conformance engine
+ * (`packages/core/src/a11y-conformance.ts`): any serious/critical
+ * violation becomes an open remediation finding and fails
+ * `pnpm a11y:report`.
  */
-async function expectNoSeriousViolations(page: Page, surface: string): Promise<void> {
+interface AxeViolationRow {
+  id: string
+  impact?: string
+  nodes: number
+  /** Sample targets (first node) for remediation traceability. */
+  targets?: readonly string[]
+}
+
+async function runAxe(page: Page, include?: readonly string[]): Promise<AxeViolationRow[]> {
   await page.addScriptTag({ content: AXE_SOURCE })
+  // Context scoping (M174): the content overlay is audited ONLY where Vexel
+  // stamped its UI ([data-vexel-ui] hosts + the rail root) — the host
+  // page's own DOM (Google's) is outside Vexel's control and outside the
+  // plan's responsibility (ROADMAP principle 4: only the adapter knows the
+  // site). Extension pages sweep the whole document (context = document).
+  // axe.run(context, options) — the context is the FIRST argument; an
+  // include selector is a path (array of selectors) per element.
+  const options = JSON.stringify({
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+  })
   const axeResult = (await page.evaluate(
-    `axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })`
-  )) as { violations: Array<{ impact?: string; id: string; nodes: unknown[] }> }
-  const serious = axeResult.violations.filter(
-    (v) => v.impact === 'serious' || v.impact === 'critical'
-  )
+    include
+      ? 'axe.run({ include: ' + JSON.stringify(include.map((s) => [s])) + ' }, ' + options + ')'
+      : 'axe.run(document, ' + options + ')'
+  )) as {
+    violations: Array<{ impact?: string; id: string; nodes: Array<{ target: string[] }> }>
+  }
+  return axeResult.violations
+    .map((v) => ({
+      id: v.id,
+      impact: v.impact,
+      nodes: v.nodes.length,
+      targets: v.nodes[0]?.target.slice(0, 3) ?? [],
+    }))
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+}
+
+async function expectNoSeriousViolations(page: Page, surface: string): Promise<void> {
+  const violations = await runAxe(page)
+  const serious = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
   if (serious.length > 0) {
     throw new Error(
       surface +
         ' axe serious/critical: ' +
-        serious.map((v) => v.id + ' (' + v.nodes.length + ')').join(', ')
+        serious.map((v) => v.id + ' (' + v.nodes + ')').join(', ')
     )
   }
 }
+
+/** The registered MV3 pages the sweep loads by URL (M174 registry order). */
+const AXE_PAGES: ReadonlyArray<{ id: string; file: string; waitFor: string }> = [
+  { id: 'popup', file: 'popup.html', waitFor: 'body' },
+  { id: 'options', file: 'options.html', waitFor: 'body' },
+  { id: 'side-panel', file: 'side-panel.html', waitFor: 'body' },
+  { id: 'devtools-panel', file: 'devtools-panel.html', waitFor: 'body' },
+  // The M21 visible pick window: the UI is rendered by renderPickUi().
+  { id: 'fs-host', file: 'fs-host.html?mode=pick', waitFor: '#fs-pick' },
+  { id: 'deep-link', file: 'deep-link.html', waitFor: 'body' },
+]
 
 const results: { name: string; engine: string; ok: boolean; detail?: string }[] = []
 function record(name: string, engine: string, err?: unknown): void {
@@ -173,27 +225,73 @@ for (let iteration = 0; iteration < repeat; iteration++) {
         record('popup: renders the status surface', tag, err)
       }
 
-      // M31 axe gate, surface 1: the extension popup.
+      // M31/M174 axe gate over the content overlay: the fixture page with
+      // Vexel's stamped UI (the ai-mode-overlay surface in the registry).
+      const axeArtifact = {
+        schema: 'vexel.axe-report/v1',
+        generatedBy: 'packages/extension/test/browser/run-browser.ts (VEXEL_AXE_REPORT=1)',
+        surfaces: [] as Array<{ surface: string; violations: AxeViolationRow[] }>,
+      }
+      try {
+        const stamped = await page.evaluate(
+          `document.querySelectorAll('[data-vexel-ui="true"], #vexel-toc-host').length`
+        )
+        if (stamped === 0) throw new Error('no Vexel UI stamped for the overlay sweep')
+        const violations = await runAxe(page, ['[data-vexel-ui="true"]', '#vexel-toc-host'])
+        axeArtifact.surfaces.push({ surface: 'ai-mode-overlay', violations })
+        const serious = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+        if (serious.length > 0)
+          throw new Error(
+            'ai-mode-overlay axe serious/critical: ' +
+              serious.map((v) => v.id + ' (' + String(v.nodes) + ')').join(', ')
+          )
+        record('axe: 0 serious/critical on the ai-mode-overlay surface', tag)
+      } catch (err) {
+        record('axe: 0 serious/critical on the ai-mode-overlay surface', tag, err)
+      }
+
+      // M174 "scope all surfaces": every registered MV3 page. MV3 pages run
+      // script-src 'self': bypass CSP via CDP BEFORE each navigation so the
+      // test instrumentation (axe only) can inject — the shipped pages
+      // themselves are unchanged.
       try {
         const swUrl = chrome.serviceWorkers()[0]?.url() ?? ''
         const extId = swUrl.match(/chrome-extension:\/\/([^/]+)/)?.[1]
-        if (!extId) throw new Error('no extension id for popup axe')
-        const popup = await chrome.newPage()
-        // MV3 pages run script-src 'self': bypass CSP via CDP BEFORE the
-        // navigation so the test instrumentation (axe only) can inject —
-        // the shipped page itself is unchanged.
-        const cdp = await chrome.newCDPSession(popup)
-        await cdp.send('Page.setBypassCSP', { enabled: true })
-        await popup.goto('chrome-extension://' + extId + '/popup.html')
-        await popup.waitForSelector('body', { timeout: 5000 })
-        await expectNoSeriousViolations(popup, 'popup')
-        record('axe: 0 serious/critical on the popup surface', tag)
+        if (!extId) throw new Error('no extension id for the axe sweep')
+        for (const surface of AXE_PAGES) {
+          const sweep = await chrome.newPage()
+          try {
+            const cdp = await chrome.newCDPSession(sweep)
+            await cdp.send('Page.setBypassCSP', { enabled: true })
+            await sweep.goto('chrome-extension://' + extId + '/' + surface.file)
+            await sweep.waitForSelector(surface.waitFor, { timeout: 10000 })
+            // Async mounts settle (options/side-panel hydrate after load).
+            await sweep.waitForTimeout(300)
+            const violations = await runAxe(sweep)
+            axeArtifact.surfaces.push({ surface: surface.id, violations })
+            const serious = violations.filter(
+              (v) => v.impact === 'serious' || v.impact === 'critical'
+            )
+            if (serious.length > 0) {
+              throw new Error(
+                surface.id +
+                  ' axe serious/critical: ' +
+                  serious.map((v) => v.id + ' (' + String(v.nodes) + ')').join(', ')
+              )
+            }
+            record('axe: 0 serious/critical on the ' + surface.id + ' surface', tag)
+          } catch (err) {
+            record('axe: 0 serious/critical on the ' + surface.id + ' surface', tag, err)
+          } finally {
+            await sweep.close()
+          }
+        }
       } catch (err) {
-        record('axe: 0 serious/critical on the popup surface', tag, err)
+        record('axe: 0 serious/critical surface sweep', tag, err)
       }
 
-      // M31 axe gate, surface 2: the M30 component gallery (every primitive
-      // in its interactive states), served by the testkit gallery server.
+      // M31 axe gate, the M30 component gallery (every primitive in its
+      // interactive states), served by the testkit gallery server.
       let galleryServer: { close(): void } | null = null
       try {
         await buildGallery()
@@ -202,12 +300,23 @@ for (let iteration = 0; iteration < repeat; iteration++) {
         const page = await chrome.newPage()
         await page.goto(gallery.origin + '/gallery.html', { waitUntil: 'load' })
         await page.waitForSelector('vx-button', { timeout: 10000 })
+        const violations = await runAxe(page)
+        axeArtifact.surfaces.push({ surface: 'component-gallery', violations })
         await expectNoSeriousViolations(page, 'gallery')
         record('axe: 0 serious/critical on the M30 gallery', tag)
       } catch (err) {
         record('axe: 0 serious/critical on the M30 gallery', tag, err)
       } finally {
         galleryServer?.close()
+      }
+
+      // M174: persist the machine-readable sweep artifact for the
+      // conformance engine (registry-ordered, rule-sorted — deterministic).
+      if (process.env['VEXEL_AXE_REPORT'] === '1') {
+        const reportPath = path.join(ROOT, 'docs', 'a11y', 'axe-results.json')
+        fs.mkdirSync(path.dirname(reportPath), { recursive: true })
+        fs.writeFileSync(reportPath, JSON.stringify(axeArtifact, null, 2) + '\n')
+        console.log('axe report written: ' + reportPath)
       }
     } catch (err) {
       record('chromium harness', 'chromium', err)
