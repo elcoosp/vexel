@@ -80,7 +80,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} Dublette(n) übersprungen"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:146
+#: src/popup.ts:149
 msgid "{0} features degraded"
 msgstr "{0} Funktionen beeinträchtigt"
 
@@ -375,6 +375,7 @@ msgid "Active profile"
 msgstr "Aktives Profil"
 
 #: src/options.ts:1043
+#: src/side-panel/panel-surface.ts:282
 msgid "Activity log"
 msgstr "Aktivitätsprotokoll"
 
@@ -460,7 +461,7 @@ msgstr "Alle Regeln (Belege und Status)"
 msgid "All sites"
 msgstr "Alle Websites"
 
-#: src/popup.ts:142
+#: src/popup.ts:145
 msgid "All systems normal"
 msgstr "Alle Systeme normal"
 
@@ -820,7 +821,7 @@ msgstr "auto"
 msgid "Auto"
 msgstr "Auto"
 
-#: src/popup.ts:200
+#: src/popup.ts:203
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
 
@@ -924,8 +925,8 @@ msgid "Bridge outdated"
 msgstr "Bridge veraltet"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:229
-#: src/popup.ts:624
+#: src/popup.ts:232
+#: src/popup.ts:627
 msgid "Bridge paired"
 msgstr "Bridge gekoppelt"
 
@@ -937,7 +938,7 @@ msgstr "Bridge gekoppelt — signierte Anfragen aktiv"
 msgid "Bridge pairing"
 msgstr "Bridge-Kopplung"
 
-#: src/popup.ts:224
+#: src/popup.ts:227
 msgid "Bridge pairing expired — pair again"
 msgstr "Bridge-Kopplung abgelaufen — neu koppeln"
 
@@ -949,11 +950,11 @@ msgstr "Bridge läuft"
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge nicht erreichbar — Journal beibehalten"
 
-#: src/popup.ts:632
+#: src/popup.ts:635
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge nicht erreichbar — starte ihn und versuche es erneut"
 
-#: src/popup.ts:238
+#: src/popup.ts:241
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Bridge-Version: {bridgeRoot}"
 
@@ -1014,7 +1015,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "ebündelte Selektoren (kein Patch angewandt)"
 
 #: src/options.ts:106
-#: src/popup.ts:273
+#: src/popup.ts:276
 msgid "Cache answers on this device"
 msgstr "Antworten auf diesem Gerät speichern"
 
@@ -1183,8 +1184,13 @@ msgid "Checkpoint restored"
 msgstr "Checkpoint wiederhergestellt"
 
 #: src/features/checkpoint-timeline-surface.ts:62
+#: src/side-panel/panel-surface.ts:280
 msgid "Checkpoints"
 msgstr "Checkpoints"
+
+#: src/side-panel/panel-surface.ts:411
+msgid "Checkpoints need the local companion — start vexel-companion."
+msgstr "Checkpoints brauchen den lokalen Companion — starte vexel-companion."
 
 #: src/features/checkpoint-timeline-surface.ts:151
 msgid "Checkpoints pruned"
@@ -1229,8 +1235,8 @@ msgstr "Alle Vexel-Daten löschen"
 msgid "Clear all Vexel data?"
 msgstr "Alle Vexel-Daten löschen?"
 
-#: src/popup.ts:276
-#: src/popup.ts:585
+#: src/popup.ts:279
+#: src/popup.ts:588
 msgid "Clear cached threads"
 msgstr "Zwischengespeicherte Verläufe löschen"
 
@@ -1256,8 +1262,8 @@ msgstr "Vektoren löschen"
 msgid "Cleared {0} storage entries"
 msgstr "{0} Storage-Einträge gelöscht"
 
-#: src/popup.ts:275
-#: src/popup.ts:582
+#: src/popup.ts:278
+#: src/popup.ts:585
 msgid "Cleared ✓"
 msgstr "Gelöscht ✓"
 
@@ -1516,7 +1522,7 @@ msgid "Command"
 msgstr "Befehl"
 
 #: src/options.ts:111
-#: src/popup.ts:337
+#: src/popup.ts:340
 msgid "Command palette"
 msgstr "Befehlspalette"
 
@@ -1619,7 +1625,7 @@ msgstr "Verbundener Ordner: {0}"
 #~ msgid "Connected folder: {folderName}"
 #~ msgstr "Verbundener Ordner: {folderName}"
 
-#: src/popup.ts:243
+#: src/popup.ts:246
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Aktiver Ordner: {localFolderRoot}"
 
@@ -1692,7 +1698,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Unterhaltung exportiert ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:598
+#: src/popup.ts:601
 msgid "Copied"
 msgstr "Kopiert"
 
@@ -1706,7 +1712,7 @@ msgstr "Kopiert — im Terminal ausführen und die Prüfungen wiederholen"
 msgid "Copied {kb} KB — a large copy"
 msgstr "{kb} KB kopiert — eine große Kopie"
 
-#: src/popup.ts:569
+#: src/popup.ts:572
 msgid "Copied ✓"
 msgstr "Kopiert ✓"
 
@@ -1735,8 +1741,8 @@ msgstr "Mit ungeprüfter Syntax kopiert (Zeile {errLine})"
 #: src/features/palette/view.ts:89
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:254
-#: src/popup.ts:600
+#: src/popup.ts:257
+#: src/popup.ts:603
 msgid "Copy"
 msgstr "Kopieren"
 
@@ -1788,7 +1794,7 @@ msgstr "Vergleich als Markdown kopieren"
 msgid "Copy CSV"
 msgstr "CSV kopieren"
 
-#: src/popup.ts:572
+#: src/popup.ts:575
 msgid "Copy diagnostics"
 msgstr "Diagnose kopieren"
 
@@ -2464,7 +2470,7 @@ msgid "Favorites apply to a branch leaf."
 msgstr "Favoriten gelten nur für Blattverzweigungen."
 
 #: src/options.ts:58
-#: src/popup.ts:348
+#: src/popup.ts:351
 msgid "Features"
 msgstr "Funktionen"
 
@@ -2502,7 +2508,7 @@ msgstr "Dateien"
 
 #: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:85
-#: src/popup.ts:260
+#: src/popup.ts:263
 msgid "Files"
 msgstr "Dateien"
 
@@ -2510,6 +2516,10 @@ msgstr "Dateien"
 #: src/features/skill-review.ts:236
 msgid "Files ({0})"
 msgstr "Dateien ({0})"
+
+#: src/side-panel/panel-surface.ts:272
+msgid "Files & context"
+msgstr "Dateien & Kontext"
 
 #: src/features/review-changes-surface.ts:207
 msgid "files changed"
@@ -2573,7 +2583,7 @@ msgid "First message"
 msgstr "Erste Nachricht"
 
 #: src/options.ts:115
-#: src/popup.ts:341
+#: src/popup.ts:344
 msgid "First-run onboarding"
 msgstr "Erstes-Onboarding"
 
@@ -2644,11 +2654,11 @@ msgstr "Forge-Kontext in den Composer eingefügt (nicht gesendet)."
 msgid "Forge context copied — no composer found on this tab."
 msgstr "Forge-Kontext kopiert — kein Composer auf diesem Tab gefunden."
 
-#: src/popup.ts:220
+#: src/popup.ts:223
 msgid "Forget bridge"
 msgstr "Bridge vergessen"
 
-#: src/popup.ts:644
+#: src/popup.ts:647
 msgid "Forgotten ✓"
 msgstr "Vergessen ✓"
 
@@ -2965,7 +2975,7 @@ msgstr "Installation fehlgeschlagen: {errMsg}"
 #~ msgstr "Installiere {instName} über npx..."
 
 #: src/options.ts:114
-#: src/popup.ts:340
+#: src/popup.ts:343
 msgid "Instant preview cache"
 msgstr "Sofortige Vorschau (Cache)"
 
@@ -3114,7 +3124,7 @@ msgstr "Letzter Versuch {at}: {0}"
 msgid "last check: {0}"
 msgstr "etzte Prüfung: {0}"
 
-#: src/popup.ts:262
+#: src/popup.ts:265
 msgid "Last prompt"
 msgstr "Letzter Prompt"
 
@@ -3132,11 +3142,12 @@ msgstr "etztes Urteil: {0}"
 msgid "left in place"
 msgstr "unverändert belassen"
 
-#: src/popup.ts:228
+#: src/popup.ts:231
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Altes Token gekoppelt — zum Aktualisieren neu koppeln"
 
 #: src/features/compare-panel.ts:281
+#: src/side-panel/panel-surface.ts:276
 msgid "Library"
 msgstr "Bibliothek"
 
@@ -3225,7 +3236,7 @@ msgstr "Werkzeuge werden geladen…"
 msgid "Loading..."
 msgstr "Wird geladen..."
 
-#: src/popup.ts:237
+#: src/popup.ts:240
 msgid "Local Bridge Connected"
 msgstr "Lokale Bridge verbunden"
 
@@ -3244,7 +3255,7 @@ msgstr "Nur lokale Engines"
 msgid "Local folder connected"
 msgstr "Lokaler Ordner verbunden"
 
-#: src/popup.ts:242
+#: src/popup.ts:245
 msgid "Local Folder Connected"
 msgstr "Lokaler Ordner verbunden"
 
@@ -3542,6 +3553,10 @@ msgstr "Kein Composer gefunden — der Workflow-Prompt liegt in der Zwischenabla
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "Keine Einschränkungen gefunden — ergänzen Sie Sprache, Versionen oder Unveränderliches."
 
+#: src/side-panel/panel-surface.ts:326
+msgid "No context packs yet — save one from the composer's pack dialog."
+msgstr "Noch keine Kontextpakete — lege eines im Paket-Dialog des Composers an."
+
 #: src/features/export-dialog.ts:132
 #: src/features/export-panel.ts:211
 #: src/features/thread-rail.ts:691
@@ -3637,8 +3652,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "Noch keine Notizen — füge eine hinzu oder genehmige einen Vorschlag."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:92
-#: src/popup.ts:98
+#: src/popup.ts:95
+#: src/popup.ts:101
 msgid "No notifications yet"
 msgstr "Noch keine Benachrichtigungen"
 
@@ -3651,13 +3666,17 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Noch keine Seiten-Overrides — pinne unten ein Profil an eine Seite."
 
 #: src/options.ts:444
-#: src/popup.ts:375
+#: src/popup.ts:378
 msgid "No profile"
 msgstr "Kein Profil"
 
 #: src/features/ocr-preview-card.ts:305
 msgid "No readable text found."
 msgstr "Kein lesbarer Text gefunden."
+
+#: src/side-panel/panel-surface.ts:299
+msgid "No recent files yet — attach a folder with @ in the composer."
+msgstr "Noch keine letzten Dateien — hänge mit @ im Composer einen Ordner an."
 
 #: src/policy/policy-surface.ts:125
 msgid "No remembered capability decisions."
@@ -3706,6 +3725,10 @@ msgstr "Keine Vorschläge — Belege unter dem Schwellwert."
 #: src/features/memory-notes.ts:505
 msgid "No suggestions pending."
 msgstr "Keine offenen Vorschläge."
+
+#: src/side-panel/panel-surface.ts:383
+msgid "No tasks yet — capture a checklist from a conversation into TODO.md."
+msgstr "Noch keine Aufgaben — erfasse eine Checkliste aus einer Konversation in TODO.md."
 
 #: src/audit/audit-surface.ts:192
 msgid "No thread"
@@ -3926,15 +3949,15 @@ msgstr "nur in B"
 msgid "only in B{0}"
 msgstr "nur in B{0}"
 
-#: src/popup.ts:481
+#: src/popup.ts:484
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Öffne einen Google-AI-Mode-Tab, um die Tour zu wiederholen"
 
-#: src/popup.ts:502
+#: src/popup.ts:505
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "Öffnen Sie einen Google-AI-Mode-Tab, um die Tutorials zu starten"
 
-#: src/popup.ts:256
+#: src/popup.ts:259
 msgid "Open Google AI Mode"
 msgstr "Google AI Mode öffnen"
 
@@ -3950,7 +3973,7 @@ msgstr "Neuen Thread damit öffnen"
 msgid "Open questions (one per line)"
 msgstr "Offene Fragen (eine pro Zeile)"
 
-#: src/popup.ts:665
+#: src/popup.ts:668
 msgid "Open settings"
 msgstr "Einstellungen öffnen"
 
@@ -3994,6 +4017,10 @@ msgstr "Thread-Bibliothek öffnen"
 #: src/doctor/surface.ts:223
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Öffne das Vexel-Popup, um die Bridge zu koppeln"
+
+#: src/popup.ts:680
+msgid "Open workspace"
+msgstr "Arbeitsbereich öffnen"
 
 #: src/features/builtin-skills.ts:89
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
@@ -4080,11 +4107,15 @@ msgstr "Packe {dirName}/..."
 msgid "Packing Git diff..."
 msgstr "Packe Git-Diff..."
 
+#: src/side-panel/panel-surface.ts:274
+msgid "Packs"
+msgstr "Pakete"
+
 #: src/features/clipper-panel.ts:234
 msgid "Page clipped — review before attaching"
 msgstr "Seite geclipt — vor dem Anhängen prüfen"
 
-#: src/popup.ts:627
+#: src/popup.ts:630
 msgid "Pair"
 msgstr "Koppeln"
 
@@ -4092,7 +4123,7 @@ msgstr "Koppeln"
 msgid "Pair bridge"
 msgstr "Bridge koppeln"
 
-#: src/popup.ts:623
+#: src/popup.ts:626
 msgid "Paired ✓"
 msgstr "Gekoppelt ✓"
 
@@ -4133,7 +4164,7 @@ msgid "Paste inline"
 msgstr "Inline einfügen"
 
 #: src/options.ts:109
-#: src/popup.ts:336
+#: src/popup.ts:339
 msgid "Paste interception"
 msgstr "Einfügen abfangen"
 
@@ -4402,7 +4433,7 @@ msgid "Privacy & redaction"
 msgstr "Datenschutz & Schwärzung"
 
 #: src/options.ts:1110
-#: src/popup.ts:390
+#: src/popup.ts:393
 msgid "Profile"
 msgstr "Profil"
 
@@ -4638,7 +4669,7 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Aus geteilten Blöcken zusammengesetzt (keine native Syntaxprüfung verfügbar)"
 
 #: src/options.ts:116
-#: src/popup.ts:342
+#: src/popup.ts:345
 msgid "Recent files cache"
 msgstr "Cache der zuletzt verwendeten Dateien"
 
@@ -4833,7 +4864,7 @@ msgstr "Wiederholter Schritt"
 msgid "repeats"
 msgstr "Wiederholungen"
 
-#: src/popup.ts:269
+#: src/popup.ts:272
 msgid "Report a bug"
 msgstr "Fehler melden"
 
@@ -5184,7 +5215,7 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "Codeblock über Vexel Bridge in lokale Datei speichern"
 
 #: src/options.ts:112
-#: src/popup.ts:338
+#: src/popup.ts:341
 msgid "Save code to file"
 msgstr "Code in Datei speichern"
 
@@ -5239,6 +5270,14 @@ msgstr "Gespeichert: {relPath} ({remoteBytes} B)"
 #: src/features/code-save.ts:629
 msgid "Saved ✓"
 msgstr "Gespeichert ✓"
+
+#: src/side-panel/panel-surface.ts:369
+msgid "Saved conversations"
+msgstr "Gespeicherte Konversationen"
+
+#: src/side-panel/panel-surface.ts:361
+msgid "Saved conversations are sealed at rest — open the library panel to read them."
+msgstr "Gespeicherte Konversationen liegen verschlüsselt vor — öffne das Bibliothekspanel."
 
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
@@ -5678,7 +5717,7 @@ msgstr "Skill-Schreiben fehlgeschlagen"
 
 #: src/features/palette/view.ts:82
 #: src/features/palette/view.ts:142
-#: src/popup.ts:258
+#: src/popup.ts:261
 msgid "Skills"
 msgstr "Skills"
 
@@ -5808,7 +5847,7 @@ msgstr "In den Index gestagt"
 msgid "Staging failed"
 msgstr "Staging fehlgeschlagen"
 
-#: src/popup.ts:265
+#: src/popup.ts:268
 msgid "Star on GitHub"
 msgstr "Stern auf GitHub"
 
@@ -5974,6 +6013,15 @@ msgstr "Symbol"
 msgid "Symbols"
 msgstr "Symbole"
 
+#: src/side-panel/panel-surface.ts:149
+msgid "Sync unavailable — this window stands alone."
+msgstr "Synchronisierung nicht verfügbar — dieses Fenster arbeitet allein."
+
+#: src/side-panel/panel-surface.ts:149
+#: src/side-panel/panel-surface.ts:166
+msgid "Synced across tabs."
+msgstr "Über Tabs synchronisiert."
+
 #: src/features/code-repair.ts:607
 msgid "Syntax issue detected by native formatter"
 msgstr "Syntaxproblem vom nativen Formatierer erkannt"
@@ -6014,6 +6062,10 @@ msgstr "Tags (durch Kommas getrennt)"
 msgid "Tail attached to composer"
 msgstr "Log-Tail an den Composer angehängt"
 
+#: src/side-panel/panel-surface.ts:278
+msgid "Tasks"
+msgstr "Aufgaben"
+
 #: src/features/test-summary-surface.ts:45
 msgid "Test failures"
 msgstr "Testfehler"
@@ -6049,6 +6101,10 @@ msgstr "Texterkennung auf diesem Gerät abgelehnt."
 #: src/adapters/site-access-surface.ts:152
 msgid "That does not look like a site origin."
 msgstr "Das sieht nicht nach einem Website-Ursprung aus."
+
+#: src/side-panel/panel-surface.ts:420
+msgid "The activity log needs the local companion — start vexel-companion."
+msgstr "Das Aktivitätsprotokoll braucht den lokalen Companion — starte vexel-companion."
 
 #: src/features/voice-dictation-panel.ts:195
 msgid "The available speech engine may send audio off this device — allow cloud engines in settings first."
@@ -6182,6 +6238,10 @@ msgstr "Die Sprach-Engine ist fehlgeschlagen (Netzwerk)."
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "Der gespeicherte Workflow-Status ist nicht verfügbar — starten Sie einen Workflow."
 
+#: src/side-panel/panel-surface.ts:354
+msgid "The thread library is empty — save a conversation to build it."
+msgstr "Die Thread-Bibliothek ist leer — speichere eine Konversation."
+
 #: src/features/mcp-run-surface.ts:600
 msgid "The tool reported an error"
 msgstr "Das Werkzeug meldete einen Fehler"
@@ -6261,7 +6321,7 @@ msgid "Thread captured"
 msgstr "Thread erfasst"
 
 #: src/options.ts:113
-#: src/popup.ts:339
+#: src/popup.ts:342
 msgid "Thread export & TOC"
 msgstr "Thread-Export & Inhaltsverzeichnis"
 
@@ -6359,7 +6419,7 @@ msgstr "Token-Schätzung"
 msgid "tokens"
 msgstr "Tokens"
 
-#: src/popup.ts:634
+#: src/popup.ts:637
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Zu viele Versuche — erzeuge einen neuen Code auf dem Bridge"
 
@@ -6449,7 +6509,7 @@ msgstr "Gerendert behaltene Antworten"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "Tutorial abgeschlossen — Fortschritt lokal gespeichert"
 
-#: src/popup.ts:249
+#: src/popup.ts:252
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Tippe @ in Google AI Mode für einen lokalen Ordner oder starte die optionale CLI-Bridge:"
 
@@ -6840,6 +6900,14 @@ msgstr "Workspace commands ready"
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "Arbeitsverzeichnis: {bridgeRoot}"
 
+#: src/side-panel/panel-surface.ts:201
+msgid "Workspace view unchanged."
+msgstr "Arbeitsbereichsansicht unverändert."
+
+#: src/side-panel/panel-surface.ts:154
+msgid "Workspace views"
+msgstr "Arbeitsbereichsansichten"
+
 #: src/features/code-toolbar/toolbar.ts:19
 msgid "Wrap lines"
 msgstr "Zeilen umbrechen"
@@ -6848,7 +6916,7 @@ msgstr "Zeilen umbrechen"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "Tests mit /test-suite schreiben"
 
-#: src/popup.ts:636
+#: src/popup.ts:639
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Falscher Kopplungscode — prüfe das Bridge-Fenster"
 
@@ -6863,7 +6931,7 @@ msgstr "Ihr Verfassen-Entwurf ist leer — schreiben Sie zuerst eine Eingabe."
 #~ msgid "Zero-server mode"
 #~ msgstr "Serverloser Modus"
 
-#: src/popup.ts:247
+#: src/popup.ts:250
 msgid "Zero-Server Mode Ready"
 msgstr "Serverloser Modus bereit"
 
