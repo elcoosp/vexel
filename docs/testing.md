@@ -200,3 +200,32 @@ JSON re-import.
   `seed-<n>-run-<k>.json` artifacts (mutations + faults + verdicts).
 - Budget: `packages/testkit/bench/chaos.bench.ts` pins mutator ≤ 1.5 ms
   p95, per-run ≤ 4 ms and the 1,000-run session ≤ 8 s (measured 436 ms).
+
+## The extension-storage upgrade matrix (`pnpm test:unit`, M12)
+
+- **Scope**: every domain the v0.3.x eras wrote — the locale override and
+  onboarding flag (settings), the recent files, the preview thread cache
+  and the bridge pairing token — run through the REAL `createVexelStores`
+  wiring (`packages/testkit/src/extension-upgrade/upgrade-matrix.ts`),
+  the same factory every extension context boots through.
+- **Fixtures**: `v0.3.0` (recents + a locale mirror in page-origin
+  localStorage, SEC-10), `v0.3.2` (M0.2 hardening: recents in
+  chrome.storage, locale single-sourced, cache opt-in era) and
+  `corrupt-entries` (every domain wrong-shaped). One typed verdict per
+  (profile, domain); the two documented losses are asserted verdicts,
+  never failures: the M20 plaintext-cache discard
+  (`discarded-by-policy`) and the SEC-10 unreachable recents
+  (`page-origin-unreachable`). The corrupt profile pins the M3 typed
+  refusal (`schema-mismatch`) on the scalars and the sanitize-to-empty
+  chain on the containers — a crash is an `error` row and fails the run.
+- **Docs-match**: `docs/releases/v0.4.0-notes.md` (rendered from the
+  changeset tree + the M0 ledger: 75 findings, every status row named)
+  and `docs/architecture.md` (rendered from the live manifests, the M2
+  catalog, the M6 feature registry, the adapter roster and the M3
+  namespaces) re-render byte-for-byte in
+  `packages/testkit/test/release-cut.test.ts`; regenerate with
+  `pnpm docs:release-notes` / `pnpm docs:architecture` after any
+  structural change.
+- **Budget**: `packages/testkit/bench/extension-upgrade.bench.ts` pins
+  the full matrix (3 profiles × 5 domains) ≤ 25 ms p95 and the
+  single-profile upgrade ≤ 10 ms p95 (measured 0.7 ms / 0.15 ms).
