@@ -1,0 +1,566 @@
+{
+  "schema": "vexel.vpat/v1",
+  "version": "vexel.a11y-conformance/v1",
+  "standard": "WCAG 2.2 Level A + Level AA (55 success criteria; 4.1.1 removed per the 2.2 spec)",
+  "auditSignOff": "pending-external-audit",
+  "overall": "partiallySupports",
+  "criteria": [
+    {
+      "id": "1.1.1",
+      "name": "Non-text Content",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: axe image-alt/input-image-alt/svg-img-alt over every registered surface; packages/ui/test/components/controls.test.ts (icon-only controls carry an accessible name). External verification pending the audit.",
+      "evidence": [
+        "axe image-alt/input-image-alt/svg-img-alt over every registered surface",
+        "packages/ui/test/components/controls.test.ts (icon-only controls carry an accessible name)"
+      ]
+    },
+    {
+      "id": "1.2.1",
+      "name": "Audio-only and Video-only (Prerecorded)",
+      "level": "A",
+      "status": "notApplicable",
+      "remarks": "There is no audio-only or video-only content in any registered surface.",
+      "evidence": []
+    },
+    {
+      "id": "1.2.2",
+      "name": "Captions (Prerecorded)",
+      "level": "A",
+      "status": "notApplicable",
+      "remarks": "There is no video content in any registered surface.",
+      "evidence": []
+    },
+    {
+      "id": "1.2.3",
+      "name": "Audio Description or Media Alternative (Prerecorded)",
+      "level": "A",
+      "status": "notApplicable",
+      "remarks": "There is no video content in any registered surface.",
+      "evidence": []
+    },
+    {
+      "id": "1.2.4",
+      "name": "Captions (Live)",
+      "level": "AA",
+      "status": "notApplicable",
+      "remarks": "There is no audio or video content in any registered surface.",
+      "evidence": []
+    },
+    {
+      "id": "1.2.5",
+      "name": "Audio Description (Prerecorded)",
+      "level": "AA",
+      "status": "notApplicable",
+      "remarks": "There is no video content in any registered surface.",
+      "evidence": []
+    },
+    {
+      "id": "1.3.1",
+      "name": "Info and Relationships",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: axe aria-required-children/aria-allowed-attr/aria-valid-attr-value over every registered surface; packages/ui (vx-switch role=switch, vx-tabs tablist, vx-dialog aria-modal — docs/keyboard-model.md). External verification pending the audit.",
+      "evidence": [
+        "axe aria-required-children/aria-allowed-attr/aria-valid-attr-value over every registered surface",
+        "packages/ui (vx-switch role=switch, vx-tabs tablist, vx-dialog aria-modal — docs/keyboard-model.md)"
+      ]
+    },
+    {
+      "id": "1.3.2",
+      "name": "Meaningful Sequence",
+      "level": "A",
+      "status": "partiallySupports",
+      "remarks": "A manual reading-order pass over the composed surfaces is scheduled with the external audit.",
+      "evidence": [
+        "packages/ui (DOM order is the visual order in every primitive)"
+      ]
+    },
+    {
+      "id": "1.3.3",
+      "name": "Sensory Characteristics",
+      "level": "A",
+      "status": "notEvaluated",
+      "remarks": "No automated rule; the microcopy lint (M182) rejects shape-only references, manual pass scheduled with the external audit.",
+      "evidence": []
+    },
+    {
+      "id": "1.3.4",
+      "name": "Orientation",
+      "level": "AA",
+      "status": "supports",
+      "remarks": "Evidenced by: packages/ui/bench/responsive.bench.ts (portrait + landscape rendering); no orientation locks in packages/ui styles. External verification pending the audit.",
+      "evidence": [
+        "packages/ui/bench/responsive.bench.ts (portrait + landscape rendering)",
+        "no orientation locks in packages/ui styles"
+      ]
+    },
+    {
+      "id": "1.3.5",
+      "name": "Identify Input Purpose",
+      "level": "AA",
+      "status": "notEvaluated",
+      "remarks": "The axe autocomplete-valid rule covers the settings forms; a programmatic input-purpose pass is scheduled with the external audit.",
+      "evidence": []
+    },
+    {
+      "id": "1.4.1",
+      "name": "Use of Color",
+      "level": "A",
+      "status": "partiallySupports",
+      "remarks": "A manual color-independence pass is scheduled with the external audit.",
+      "evidence": [
+        "packages/ui (notification severity pairs the icon with a text label — M33 primitives)"
+      ]
+    },
+    {
+      "id": "1.4.2",
+      "name": "Audio Control",
+      "level": "A",
+      "status": "notApplicable",
+      "remarks": "There is no audio that plays automatically in any registered surface.",
+      "evidence": []
+    },
+    {
+      "id": "1.4.3",
+      "name": "Contrast (Minimum)",
+      "level": "AA",
+      "status": "supports",
+      "remarks": "Evidenced by: axe color-contrast (WCAG AA tag set) over every registered surface; docs/design-tokens.md (the calibrated token palette). External verification pending the audit.",
+      "evidence": [
+        "axe color-contrast (WCAG AA tag set) over every registered surface",
+        "docs/design-tokens.md (the calibrated token palette)"
+      ]
+    },
+    {
+      "id": "1.4.4",
+      "name": "Resize Text",
+      "level": "AA",
+      "status": "partiallySupports",
+      "remarks": "The manual 200% resize pass is scheduled with the external audit.",
+      "evidence": [
+        "axe meta-viewport (zoom never disabled) over every registered surface",
+        "packages/ui (relative units throughout)"
+      ]
+    },
+    {
+      "id": "1.4.5",
+      "name": "Images of Text",
+      "level": "AA",
+      "status": "supports",
+      "remarks": "Evidenced by: packages/ui (the M182 sprite renders vector glyphs with currentColor; no raster text images ship). External verification pending the audit.",
+      "evidence": [
+        "packages/ui (the M182 sprite renders vector glyphs with currentColor; no raster text images ship)"
+      ]
+    },
+    {
+      "id": "1.4.10",
+      "name": "Reflow",
+      "level": "AA",
+      "status": "partiallySupports",
+      "remarks": "The 320 px manual reflow pass is scheduled with the external audit.",
+      "evidence": [
+        "packages/ui/bench/responsive.bench.ts (narrow-width rendering)"
+      ]
+    },
+    {
+      "id": "1.4.11",
+      "name": "Non-text Contrast",
+      "level": "AA",
+      "status": "partiallySupports",
+      "remarks": "The axe color-contrast rule covers text only; a dedicated non-text-contrast pass is scheduled with the external audit.",
+      "evidence": [
+        "docs/design-tokens.md (component-boundary tokens from the calibrated palette)"
+      ]
+    },
+    {
+      "id": "1.4.12",
+      "name": "Text Spacing",
+      "level": "AA",
+      "status": "notEvaluated",
+      "remarks": "No automated rule in the gating tag set; a text-spacing pass is scheduled with the external audit.",
+      "evidence": []
+    },
+    {
+      "id": "1.4.13",
+      "name": "Content on Hover or Focus",
+      "level": "AA",
+      "status": "partiallySupports",
+      "remarks": "The hoverable/dismissable passes on composed tooltips are scheduled with the external audit.",
+      "evidence": [
+        "packages/ui/test/components/overlays.test.ts (vx-tooltip shows on focus, Esc dismisses)"
+      ]
+    },
+    {
+      "id": "2.1.1",
+      "name": "Keyboard",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: docs/keyboard-model.md (every surface operable keyboard-only, row-pinned by tests); packages/ui/test/components (roving tabindex, collection movement); axe keyboard/scrollable-region-focusable over every registered surface. External verification pending the audit.",
+      "evidence": [
+        "docs/keyboard-model.md (every surface operable keyboard-only, row-pinned by tests)",
+        "packages/ui/test/components (roving tabindex, collection movement)",
+        "axe keyboard/scrollable-region-focusable over every registered surface"
+      ]
+    },
+    {
+      "id": "2.1.2",
+      "name": "No Keyboard Trap",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: packages/ui/test/components/overlays.test.ts (the dialog trap cycles and Esc restores focus); docs/keyboard-model.md. External verification pending the audit.",
+      "evidence": [
+        "packages/ui/test/components/overlays.test.ts (the dialog trap cycles and Esc restores focus)",
+        "docs/keyboard-model.md"
+      ]
+    },
+    {
+      "id": "2.1.4",
+      "name": "Character Key Shortcuts",
+      "level": "A",
+      "status": "partiallySupports",
+      "remarks": "Single-character triggers (/) exist and are remappable; the mechanism allows turning them off — the character-key audit is scheduled with the external audit.",
+      "evidence": [
+        "packages/core/src/keymap.ts (the M37 remappable registry)",
+        "docs/shortcuts.md (remapping in settings → Shortcuts)"
+      ]
+    },
+    {
+      "id": "2.2.1",
+      "name": "Timing Adjustable",
+      "level": "A",
+      "status": "notApplicable",
+      "remarks": "There is no timed content or time limit in any registered surface.",
+      "evidence": []
+    },
+    {
+      "id": "2.2.2",
+      "name": "Pause, Stop, Hide",
+      "level": "A",
+      "status": "partiallySupports",
+      "remarks": "An explicit pause control for auto-updating streamed answers is scheduled with the external audit.",
+      "evidence": [
+        "docs/motion-audit.md (prefers-reduced-motion disables every spring/tween)",
+        "docs/keyboard-model.md (notification timers pause on hover/focus)"
+      ]
+    },
+    {
+      "id": "2.3.1",
+      "name": "Three Flashes or Below Threshold",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: docs/motion-audit.md (the M181 registry keeps every interaction in the 120–320 ms band on compositor-safe channels); no strobing content ships. External verification pending the audit.",
+      "evidence": [
+        "docs/motion-audit.md (the M181 registry keeps every interaction in the 120–320 ms band on compositor-safe channels)",
+        "no strobing content ships"
+      ]
+    },
+    {
+      "id": "2.4.1",
+      "name": "Bypass Blocks",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: axe bypass/region/landmark-one-main over every registered surface; docs/keyboard-model.md (the Skip turn navigation link). External verification pending the audit.",
+      "evidence": [
+        "axe bypass/region/landmark-one-main over every registered surface",
+        "docs/keyboard-model.md (the Skip turn navigation link)"
+      ]
+    },
+    {
+      "id": "2.4.2",
+      "name": "Page Titled",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: axe document-title over every registered surface; the M174 surface registry pins every MV3 page <title>. External verification pending the audit.",
+      "evidence": [
+        "axe document-title over every registered surface",
+        "the M174 surface registry pins every MV3 page <title>"
+      ]
+    },
+    {
+      "id": "2.4.3",
+      "name": "Focus Order",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: axe focus-order-semantics over every registered surface; packages/ui/test/components (roving tabindex order pinned). External verification pending the audit.",
+      "evidence": [
+        "axe focus-order-semantics over every registered surface",
+        "packages/ui/test/components (roving tabindex order pinned)"
+      ]
+    },
+    {
+      "id": "2.4.4",
+      "name": "Link Purpose (In Context)",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: axe link-name over every registered surface; docs/keyboard-model.md (the skip link names its purpose). External verification pending the audit.",
+      "evidence": [
+        "axe link-name over every registered surface",
+        "docs/keyboard-model.md (the skip link names its purpose)"
+      ]
+    },
+    {
+      "id": "2.4.5",
+      "name": "Multiple Ways",
+      "level": "AA",
+      "status": "partiallySupports",
+      "remarks": "A site-map conformance pass is scheduled with the external audit.",
+      "evidence": [
+        "docs/ia.md (the M183 IA registry)",
+        "packages/extension/src/features/palette (search) and the thread rail (navigation)"
+      ]
+    },
+    {
+      "id": "2.4.6",
+      "name": "Headings and Labels",
+      "level": "AA",
+      "status": "supports",
+      "remarks": "Evidenced by: axe page-has-heading-one/heading-order/label over every registered surface; docs/ia.md (descriptive group labels). External verification pending the audit.",
+      "evidence": [
+        "axe page-has-heading-one/heading-order/label over every registered surface",
+        "docs/ia.md (descriptive group labels)"
+      ]
+    },
+    {
+      "id": "2.4.7",
+      "name": "Focus Visible",
+      "level": "AA",
+      "status": "partiallySupports",
+      "remarks": "No automated rule in the gating tag set; the manual focus-visibility pass is scheduled with the external audit.",
+      "evidence": [
+        "docs/design-tokens.md (focus ring tokens)",
+        "packages/ui (focus-visible styles on every primitive)"
+      ]
+    },
+    {
+      "id": "2.4.11",
+      "name": "Focus Not Obscured (Minimum)",
+      "level": "AA",
+      "status": "notEvaluated",
+      "remarks": "New in WCAG 2.2; no automated rule in the gating tag set. The manual focus-not-obscured pass is scheduled with the external audit.",
+      "evidence": []
+    },
+    {
+      "id": "2.5.1",
+      "name": "Pointer Gestures",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: packages/extension/src/features/attachment-panel.ts (every drag-drop action has a picker/button alternative — M48/M41). External verification pending the audit.",
+      "evidence": [
+        "packages/extension/src/features/attachment-panel.ts (every drag-drop action has a picker/button alternative — M48/M41)"
+      ]
+    },
+    {
+      "id": "2.5.2",
+      "name": "Pointer Cancellation",
+      "level": "A",
+      "status": "notEvaluated",
+      "remarks": "The M30 primitives activate on pointer-up, not pointer-down; no automated rule — manual pass scheduled with the external audit.",
+      "evidence": []
+    },
+    {
+      "id": "2.5.3",
+      "name": "Label in Name",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: axe label/button-name over every registered surface (accessible names come from the M182 visible-label vocabulary). External verification pending the audit.",
+      "evidence": [
+        "axe label/button-name over every registered surface (accessible names come from the M182 visible-label vocabulary)"
+      ]
+    },
+    {
+      "id": "2.5.4",
+      "name": "Motion Actuation",
+      "level": "A",
+      "status": "notApplicable",
+      "remarks": "There is no device-motion-triggered functionality in any registered surface.",
+      "evidence": []
+    },
+    {
+      "id": "2.5.7",
+      "name": "Dragging Movements",
+      "level": "AA",
+      "status": "supports",
+      "remarks": "Evidenced by: packages/extension/src/features/attachment-panel.ts (drag-drop intake never requires dragging — the picker and palette perform the same actions). External verification pending the audit.",
+      "evidence": [
+        "packages/extension/src/features/attachment-panel.ts (drag-drop intake never requires dragging — the picker and palette perform the same actions)"
+      ]
+    },
+    {
+      "id": "2.5.8",
+      "name": "Target Size (Minimum)",
+      "level": "AA",
+      "status": "notEvaluated",
+      "remarks": "New in WCAG 2.2; the axe target-size rule sits outside the gating tag set. The target-size pass is scheduled with the external audit.",
+      "evidence": []
+    },
+    {
+      "id": "3.1.1",
+      "name": "Language of Page",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: axe html-has-lang/html-lang-valid over every registered surface. External verification pending the audit.",
+      "evidence": [
+        "axe html-has-lang/html-lang-valid over every registered surface"
+      ]
+    },
+    {
+      "id": "3.1.2",
+      "name": "Language of Parts",
+      "level": "AA",
+      "status": "partiallySupports",
+      "remarks": "Per-part language marks inside mixed-script strings are scheduled with the external audit.",
+      "evidence": [
+        "packages/extension/src/i18n.ts (the M173 locale platform with RTL catalogs)"
+      ]
+    },
+    {
+      "id": "3.2.1",
+      "name": "On Focus",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: packages/ui/test/components (overlays open on activation, never on focus). External verification pending the audit.",
+      "evidence": [
+        "packages/ui/test/components (overlays open on activation, never on focus)"
+      ]
+    },
+    {
+      "id": "3.2.2",
+      "name": "On Input",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: packages/extension/src/options.ts (settings apply on explicit save; no auto-submit). External verification pending the audit.",
+      "evidence": [
+        "packages/extension/src/options.ts (settings apply on explicit save; no auto-submit)"
+      ]
+    },
+    {
+      "id": "3.2.3",
+      "name": "Consistent Navigation",
+      "level": "AA",
+      "status": "supports",
+      "remarks": "Evidenced by: docs/ia.md (the M183 registry is the single navigation source with one redirect-aware anchor resolver). External verification pending the audit.",
+      "evidence": [
+        "docs/ia.md (the M183 registry is the single navigation source with one redirect-aware anchor resolver)"
+      ]
+    },
+    {
+      "id": "3.2.4",
+      "name": "Consistent Identification",
+      "level": "AA",
+      "status": "supports",
+      "remarks": "Evidenced by: docs/design-language.md (the M182 icon catalog is the single source — one sprite, currentColor). External verification pending the audit.",
+      "evidence": [
+        "docs/design-language.md (the M182 icon catalog is the single source — one sprite, currentColor)"
+      ]
+    },
+    {
+      "id": "3.2.6",
+      "name": "Consistent Help",
+      "level": "A",
+      "status": "partiallySupports",
+      "remarks": "New in WCAG 2.2. The consistent-location pass over all help entry points is scheduled with the external audit.",
+      "evidence": [
+        "docs/shortcuts.md (the cheat sheet, Alt+/ and the browser command)",
+        "docs/keyboard-model.md"
+      ]
+    },
+    {
+      "id": "3.3.1",
+      "name": "Error Identification",
+      "level": "A",
+      "status": "partiallySupports",
+      "remarks": "A dedicated input-error pass over every form is scheduled with the external audit.",
+      "evidence": [
+        "packages/core/src/write-plan.ts (refusal verdicts carry reasons)",
+        "docs/keyboard-model.md (the code-save drawer announces the save result)"
+      ]
+    },
+    {
+      "id": "3.3.2",
+      "name": "Labels or Instructions",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: axe label over every registered surface; docs/keyboard-model.md (labels and instructions per surface). External verification pending the audit.",
+      "evidence": [
+        "axe label over every registered surface",
+        "docs/keyboard-model.md (labels and instructions per surface)"
+      ]
+    },
+    {
+      "id": "3.3.3",
+      "name": "Error Suggestion",
+      "level": "AA",
+      "status": "partiallySupports",
+      "remarks": "A dedicated error-suggestion pass is scheduled with the external audit.",
+      "evidence": [
+        "packages/core/src/apply-plan.ts (ranked candidate paths on save conflicts)"
+      ]
+    },
+    {
+      "id": "3.3.4",
+      "name": "Error Prevention (Legal, Financial, Data)",
+      "level": "AA",
+      "status": "supports",
+      "remarks": "Evidenced by: packages/core/src/write-plan.ts (the M17 preview → confirm → atomic → undo pipeline gates every write); packages/extension/src/fs-host (the folder-host confirm page states the scope before Confirm). External verification pending the audit.",
+      "evidence": [
+        "packages/core/src/write-plan.ts (the M17 preview → confirm → atomic → undo pipeline gates every write)",
+        "packages/extension/src/fs-host (the folder-host confirm page states the scope before Confirm)"
+      ]
+    },
+    {
+      "id": "3.3.7",
+      "name": "Redundant Entry",
+      "level": "A",
+      "status": "partiallySupports",
+      "remarks": "New in WCAG 2.2. A redundant-entry pass over multi-step forms is scheduled with the external audit.",
+      "evidence": [
+        "docs/keyboard-model.md (Alt+1…4 insert recent folders)",
+        "docs/settings.md (the M63 profiles persist settings)"
+      ]
+    },
+    {
+      "id": "3.3.8",
+      "name": "Accessible Authentication (Minimum)",
+      "level": "AA",
+      "status": "notApplicable",
+      "remarks": "There is no authentication or sign-in step in any registered surface.",
+      "evidence": []
+    },
+    {
+      "id": "4.1.2",
+      "name": "Name, Role, Value",
+      "level": "A",
+      "status": "supports",
+      "remarks": "Evidenced by: axe aria-allowed-attr/aria-valid-attr-value/button-name over every registered surface; packages/ui/test/components (name/role/value pinned per primitive). External verification pending the audit.",
+      "evidence": [
+        "axe aria-allowed-attr/aria-valid-attr-value/button-name over every registered surface",
+        "packages/ui/test/components (name/role/value pinned per primitive)"
+      ]
+    },
+    {
+      "id": "4.1.3",
+      "name": "Status Messages",
+      "level": "AA",
+      "status": "supports",
+      "remarks": "Evidenced by: packages/ui/src/a11y (the M31 live-region service); docs/keyboard-model.md (Saving… through the live region; M33 toasts carry role=status). External verification pending the audit.",
+      "evidence": [
+        "packages/ui/src/a11y (the M31 live-region service)",
+        "docs/keyboard-model.md (Saving… through the live region; M33 toasts carry role=status)"
+      ]
+    }
+  ],
+  "counts": {
+    "supports": 25,
+    "partiallySupports": 15,
+    "doesNotSupport": 0,
+    "notEvaluated": 6,
+    "notApplicable": 9
+  },
+  "gates": {
+    "axeAllSurfacesClean": true,
+    "srComplete": false,
+    "noOpenCriticalSerious": true
+  }
+}
