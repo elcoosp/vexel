@@ -32,6 +32,11 @@
     "packages/extension/test/e2e/**/*.ts",
     "packages/extension/test/contracts/**/*.ts",
     "packages/extension/test/perf/**/*.ts",
+    // M12: the root program now reaches extension modules that ride the
+    // lingui .po flow (the M12 upgrade matrix imports the storage
+    // namespaces; the feature registry pulls the feature host) — the
+    // ambient '*.po' module + vite/client reference come from here.
+    "packages/extension/src/lingui-env.d.ts",
     "scripts/**/*.ts"
   ]
 }
