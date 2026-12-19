@@ -331,6 +331,18 @@ function renderSection(sectionKey: string, fields: SettingsField[]): HTMLElement
     row.append(label)
 
     const control = buildControl(field, getPath(field.path))
+    // M174 (axe label/select-name): the control rendered OUTSIDE the label
+    // element, so every input and select was unnamed. Explicit for/id
+    // association names each form control (the shortcut capture control is
+    // a wrapper div — its inner button carries its own visible text).
+    if (
+      control instanceof HTMLInputElement ||
+      control instanceof HTMLSelectElement ||
+      control instanceof HTMLTextAreaElement
+    ) {
+      control.id = 'vexel-setting-' + field.path
+      label.htmlFor = control.id
+    }
     if (pinnedPaths.has(field.path)) {
       control.setAttribute('disabled', 'true')
       const badge = document.createElement('span')
@@ -470,6 +482,8 @@ function renderProfiles(): void {
       const profile = doc.profiles.find((p) => p.id === override.profileId)
       const row = document.createElement('div')
       row.className = 'override-row'
+      // M174: the container declares role="list", so each row is a listitem.
+      row.setAttribute('role', 'listitem')
       const label = document.createElement('span')
       label.className = 'override-label'
       label.textContent = override.pattern + ' → ' + (profile?.name ?? override.profileId)
