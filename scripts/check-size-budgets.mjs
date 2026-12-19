@@ -35,7 +35,9 @@ const INITIAL_MAX = 60 * 1024 // M11: "Initial ≤ 60 kB gz"
 const CHUNK_MAX = 25 * 1024 // M11: "per-feature chunk ≤ 25 kB gz"
 
 /** Surfaces that never enter a page: their budget is tracked, not gated. */
-const EXTENSION_PAGES = new Set(['background.js', 'popup.js', 'options.js'])
+// M184: the side-panel workspace page joins the tracked (not gated)
+// surfaces — it is a page document, never an on-demand chunk.
+const EXTENSION_PAGES = new Set(['background.js', 'popup.js', 'options.js', 'side-panel.js'])
 
 const kB = (n) => `${(n / 1024).toFixed(2)} kB`
 
