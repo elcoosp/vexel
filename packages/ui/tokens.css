@@ -6,8 +6,7 @@
  */
 
 :root,
-[data-vexel-theme='light'],
-:host {
+[data-vexel-theme='light'] {
   --vx-accent: #1a73e8;
   --vx-accent-hover: #1557b0;
   --vx-accent-text: #1967d2;
@@ -32,8 +31,7 @@
   --vx-danger-soft: #fce8e6;
 }
 
-[data-vexel-theme='dark'],
-:host-context([data-vexel-theme='dark']) {
+[data-vexel-theme='dark'] {
   --vx-accent: #8ab4f8;
   --vx-accent-hover: #aecbfa;
   --vx-accent-text: #a8c7fa;
@@ -58,8 +56,7 @@
   --vx-danger-soft: #3c2622;
 }
 
-[data-vexel-theme='high-contrast'],
-:host-context([data-vexel-theme='high-contrast']) {
+[data-vexel-theme='high-contrast'] {
   --vx-accent: #0b57d0;
   --vx-accent-hover: #0842a0;
   --vx-accent-text: #0842a0;
@@ -84,8 +81,100 @@
   --vx-danger-soft: #fbeae9;
 }
 
+/* M29: shadow-tree arms (adopted sheets inside shadow roots, where
+ * `:root` and ancestor attributes cannot match). Guarded: without
+ * `:host-context` support, a bare `:host` light block would override an
+ * inherited dark theme. */
+@supports selector(:host-context(*)) {
+  :host {
+    --vx-accent: #1a73e8;
+    --vx-accent-hover: #1557b0;
+    --vx-accent-text: #1967d2;
+    --vx-accent-soft: #e8f0fe;
+    --vx-accent-border: #c6dafc;
+    --vx-accent-border-strong: #4285f4;
+    --vx-surface: #ffffff;
+    --vx-surface-solid: #ffffff;
+    --vx-surface-subtle: #f8f9fa;
+    --vx-surface-header: #fafbfc;
+    --vx-surface-hover: #f1f3f4;
+    --vx-border: #dadce0;
+    --vx-border-subtle: #eceff1;
+    --vx-on-surface: #1f1f1f;
+    --vx-on-surface-secondary: #3c4043;
+    --vx-on-surface-muted: #5f6368;
+    --vx-on-surface-subtle: #80868b;
+    --vx-success: #137333;
+    --vx-success-soft: #e6f4ea;
+    --vx-success-border: #ceead6;
+    --vx-danger: #c5221f;
+    --vx-danger-soft: #fce8e6;
+  }
+
+  :host-context([data-vexel-theme='dark']) {
+    --vx-accent: #8ab4f8;
+    --vx-accent-hover: #aecbfa;
+    --vx-accent-text: #a8c7fa;
+    --vx-accent-soft: #1e2f47;
+    --vx-accent-border: #3c5a80;
+    --vx-accent-border-strong: #a8c7fa;
+    --vx-surface: #202124;
+    --vx-surface-solid: #202124;
+    --vx-surface-subtle: #292a2d;
+    --vx-surface-header: #202124;
+    --vx-surface-hover: #303134;
+    --vx-border: #3c4043;
+    --vx-border-subtle: #292a2d;
+    --vx-on-surface: #e8eaed;
+    --vx-on-surface-secondary: #bdc1c6;
+    --vx-on-surface-muted: #9aa0a6;
+    --vx-on-surface-subtle: #80868b;
+    --vx-success: #81c995;
+    --vx-success-soft: #1e3328;
+    --vx-success-border: #2d4a3a;
+    --vx-danger: #f28b82;
+    --vx-danger-soft: #3c2622;
+  }
+
+  :host-context([data-vexel-theme='high-contrast']) {
+    --vx-accent: #0b57d0;
+    --vx-accent-hover: #0842a0;
+    --vx-accent-text: #0842a0;
+    --vx-accent-soft: #dce7fb;
+    --vx-accent-border: #444746;
+    --vx-accent-border-strong: #444746;
+    --vx-surface: #ffffff;
+    --vx-surface-solid: #ffffff;
+    --vx-surface-subtle: #f2f2f2;
+    --vx-surface-header: #ffffff;
+    --vx-surface-hover: #f2f2f2;
+    --vx-border: #444746;
+    --vx-border-subtle: #444746;
+    --vx-on-surface: #000000;
+    --vx-on-surface-secondary: #1f1f1f;
+    --vx-on-surface-muted: #3c4043;
+    --vx-on-surface-subtle: #3c4043;
+    --vx-success: #005b33;
+    --vx-success-soft: #e8f0ea;
+    --vx-success-border: #005b33;
+    --vx-danger: #a50e0e;
+    --vx-danger-soft: #fbeae9;
+  }
+}
+
 /* M32: motion presets — durations/easings as tokens (source: src/motion.ts). */
-:root,
+:root {
+  --vx-motion-press-duration: 160ms;
+  --vx-motion-press-ease: cubic-bezier(0, 0, 0.58, 1);
+  --vx-motion-release-duration: 433ms;
+  --vx-motion-enter-duration: 213ms;
+  --vx-motion-exit-duration: 150ms;
+  --vx-motion-exit-ease: cubic-bezier(0.4, 0, 1, 1);
+  --vx-motion-slide-duration: 271ms;
+  --vx-motion-shake-duration: 240ms;
+  --vx-motion-shake-ease: cubic-bezier(0, 0, 0.58, 1);
+}
+
 :host {
   --vx-motion-press-duration: 160ms;
   --vx-motion-press-ease: cubic-bezier(0, 0, 0.58, 1);
@@ -104,16 +193,32 @@
  * viewport engine publishes on [data-vexel-density=touch] enforces the
  * 44 px floor ("Touch targets ≥ 44 px"). Tier breakpoints mirror
  * src/responsive.ts (compact ≤ 600px, regular ≤ 1024px, wide above). */
-:root,
+:root {
+  --vx-touch-min: 0px;
+  --vx-touch-target-min: 44px;
+  --vx-viewport-compact-max: 600px;
+  --vx-viewport-regular-max: 1024px;
+}
+
 :host {
   --vx-touch-min: 0px;
   --vx-touch-target-min: 44px;
   --vx-viewport-compact-max: 600px;
   --vx-viewport-regular-max: 1024px;
 }
-[data-vexel-density='touch'],
-:host-context([data-vexel-density='touch']) {
+[data-vexel-density='touch'] {
   --vx-touch-min: 44px;
+}
+@supports selector(:host-context(*)) {
+  :host {
+    --vx-touch-min: 0px;
+    --vx-touch-target-min: 44px;
+    --vx-viewport-compact-max: 600px;
+    --vx-viewport-regular-max: 1024px;
+  }
+  :host-context([data-vexel-density='touch']) {
+    --vx-touch-min: 44px;
+  }
 }
 
 /* M29: forced-colors users get the user agent palette, not ours. */
@@ -121,7 +226,21 @@
   :root,
   [data-vexel-theme='light'],
   [data-vexel-theme='dark'],
-  [data-vexel-theme='high-contrast'],
+  [data-vexel-theme='high-contrast'] {
+    --vx-surface: Canvas;
+    --vx-surface-solid: Canvas;
+    --vx-surface-subtle: Canvas;
+    --vx-surface-header: Canvas;
+    --vx-surface-hover: Canvas;
+    --vx-on-surface: CanvasText;
+    --vx-on-surface-secondary: CanvasText;
+    --vx-on-surface-muted: CanvasText;
+    --vx-on-surface-subtle: CanvasText;
+    --vx-accent: Highlight;
+    --vx-accent-text: LinkText;
+    --vx-border: CanvasText;
+    --vx-accent-border-strong: CanvasText;
+  }
   :host {
     --vx-surface: Canvas;
     --vx-surface-solid: Canvas;

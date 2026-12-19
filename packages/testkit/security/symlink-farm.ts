@@ -43,7 +43,10 @@ export function createSymlinkFarm(root: string): SymlinkFarm {
   // 1. relative traversal through ..
   const dotdot = path.join(root, 'project', 'dotdot-secret')
   clear(dotdot)
-  fs.symlinkSync(path.join('..', '..', '..', outsideSecret), dotdot)
+  // A genuinely RELATIVE target: path.join() would treat the absolute secret
+  // path as a relative tail and produce a dangling link that never escapes
+  // (the farm self-test caught exactly that).
+  fs.symlinkSync(path.relative(path.dirname(dotdot), outsideSecret), dotdot)
   escapes.push({ attempted: dotdot, kind: 'relative-dotdot' })
 
   // 2. absolute target

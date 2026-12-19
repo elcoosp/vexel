@@ -161,6 +161,15 @@ export async function resolveWorkspacePath(
   rel: string,
   mode: ResolveMode
 ): Promise<ResolveResult> {
+  // Normalize the root to its real path first: callers can hand over a raw
+  // path (macOS /var → /private/var), and the probe below realpaths the
+  // target, so a raw root would fail every containment check on such hosts.
+  let root = rootReal
+  try {
+    root = await fs.realpath(rootReal)
+  } catch {
+    // Missing root: keep the declared path; the probe answers honestly.
+  }
   const cleaned = normalizeRelPath(String(rel || ''))
   if (mode === 'write') {
     const check = checkWritePath(cleaned)
@@ -174,8 +183,8 @@ export async function resolveWorkspacePath(
     const check = checkRelativePath(cleaned)
     if (!check.ok) return { ok: false, code: 'E_PATH' }
   }
-  const joined = path.resolve(rootReal, cleaned)
-  if (!isInside(rootReal, joined)) return { ok: false, code: 'E_PATH' }
+  const joined = path.resolve(root, cleaned)
+  if (!isInside(root, joined)) return { ok: false, code: 'E_PATH' }
   const tail: string[] = []
   let probe = joined
   for (;;) {
@@ -192,7 +201,7 @@ export async function resolveWorkspacePath(
       probe = parent
     }
   }
-  if (!isInside(rootReal, probe)) return { ok: false, code: 'E_PATH' }
+  if (!isInside(root, probe)) return { ok: false, code: 'E_PATH' }
   const abs = tail.length > 0 ? path.join(probe, ...tail) : probe
   if (mode === 'write') {
     try {

@@ -90,10 +90,13 @@ export function resolvePasteTarget(
     typeof withPath.composedPath === 'function' ? (withPath.composedPath() ?? []) : []
   // An event that never dispatched has an empty path — fall back to target.
   if (path.length === 0 && ev.target) path = [ev.target]
+  // Resolve the composer plate ONCE per paste: adapter.composer() queries the
+  // page DOM, and the per-path-node containment check would repeat it.
+  const plate = adapter?.composer().value ?? null
   for (const node of path) {
     if (node instanceof HTMLElement) {
       const resolved = resolvePromptInput(node)
-      if (resolved && isWithinComposer(resolved, adapter)) return resolved
+      if (resolved && isWithinComposer(resolved, plate)) return resolved
     }
   }
   return null
@@ -108,7 +111,11 @@ export function getProjectedInputLength(inputEl: HTMLElement, incomingText: stri
     return Math.max(0, currentLen - selectedLen) + incomingText.length
   }
 
-  const currentText = inputEl.innerText || inputEl.textContent || ''
+  // textContent (not innerText): innerText forces a style/layout flush on the
+  // host page, and this runs on EVERY paste in the composer. For a length
+  // guard the unrendered text is the conservative answer (hidden text can
+  // only make the estimate larger, never lose a paste).
+  const currentText = inputEl.textContent ?? ''
   const currentLen = currentText.length
   let selectedLen = 0
   const selection = window.getSelection()
@@ -159,9 +166,7 @@ export function findComposerFileInput(
  * composer's business. Without an adapter every editable is eligible
  * (generic pages, the M0.3 behavior).
  */
-function isWithinComposer(target: HTMLElement, adapter: SiteAdapter | undefined): boolean {
-  if (!adapter) return true
-  const plate = adapter.composer().value
+function isWithinComposer(target: HTMLElement, plate: HTMLElement | null): boolean {
   if (!plate) return true
   if (plate.contains(target)) return true
   const form = plate.closest('form')

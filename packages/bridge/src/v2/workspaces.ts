@@ -198,6 +198,27 @@ export class FsGuard {
   private readonly caseFold: boolean
   private readonly policyReader: (workspacePath: string) => Promise<string | null>
   private readonly policyCache = new Map<string, PolicyCacheEntry>()
+  // Realpath of each registered root, resolved once: macOS temp dirs live
+  // under /var (a symlink to /private/var), so a caller that hands the guard
+  // a raw mkdtemp path would otherwise fail every containment check against
+  // the realpathed target. The registry already stores real paths; this
+  // makes the guard correct for direct FsGuard users too (and is a no-op
+  // when the path is already real).
+  private readonly realRoots = new Map<string, string>()
+
+  private async realRoot(workspacePath: string): Promise<string> {
+    const cached = this.realRoots.get(workspacePath)
+    if (cached !== undefined) return cached
+    let real = workspacePath
+    try {
+      real = await fs.realpath(workspacePath)
+    } catch {
+      // Missing root: keep the declared path so the caller gets the honest
+      // not-found answer from the probe below, never a widened boundary.
+    }
+    this.realRoots.set(workspacePath, real)
+    return real
+  }
 
   constructor(opts: FsGuardOptions) {
     this.workspaces = [...opts.workspaces]
@@ -271,6 +292,7 @@ export class FsGuard {
       }
     }
     const policy = await this.policyFor(workspace)
+    const workspaceRoot = await this.realRoot(workspace.path)
     const cleaned = normalizeRelPath(String(rel || ''))
     const segments = splitSegments(cleaned)
     // M16: Windows reserved names / alternate data streams fail closed.
@@ -317,8 +339,8 @@ export class FsGuard {
         return { ok: false, code: 'E_PATH', detail: check.reason ?? 'denied by policy' }
       }
     }
-    const joined = path.resolve(workspace.path, cleaned)
-    if (!isInside(workspace.path, joined, { caseFold: this.caseFold })) {
+    const joined = path.resolve(workspaceRoot, cleaned)
+    if (!isInside(workspaceRoot, joined, { caseFold: this.caseFold })) {
       return { ok: false, code: 'E_PATH', detail: 'path leaves the workspace boundary' }
     }
     // M16: realpath the deepest existing ancestor — a symlink that jumps
@@ -344,7 +366,7 @@ export class FsGuard {
         probe = parent
       }
     }
-    if (!isInside(workspace.path, probe, { caseFold: this.caseFold })) {
+    if (!isInside(workspaceRoot, probe, { caseFold: this.caseFold })) {
       return { ok: false, code: 'E_SYMLINK', detail: 'symlink escape outside the workspace' }
     }
     const abs = tail.length > 0 ? path.join(probe, ...tail) : probe

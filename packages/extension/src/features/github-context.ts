@@ -165,7 +165,7 @@ export function resolveGithubIntent(name: string): GithubIntentVerdict {
     'attach-log',
     'review-mode',
   ]
-  if (intents.includes(normalized as (typeof intents)[number])) {
+  if ((intents as readonly string[]).includes(normalized)) {
     return { ok: true, intent: normalized as (typeof intents)[number] }
   }
   if (/\bsend|submit|post|comment|press|enter\b/i.test(normalized)) {
@@ -456,7 +456,7 @@ export function planGithubApiRequest(input: {
 }): GithubApiPlan {
   if (input.tokenRef.trim() === '') return { ok: false, reason: 'auth-required' }
   const page = parseGithubUrl(input.url)
-  if (!page.ok) return { ok: false, reason: page.reason }
+  if (!page.ok) return { ok: false, reason: 'unknown-kind' }
   let endpoint: string
   let accept = 'application/vnd.github+json'
   if (page.kind === 'pull') {
