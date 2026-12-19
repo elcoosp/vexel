@@ -541,6 +541,8 @@ export interface VexelSettings {
   }
   advanced: {
     debugLogging: boolean
+    /** M183: power-user mode — all groups, dense layout, keyboard layer. */
+    powerMode: boolean
   }
 }
 
@@ -800,14 +802,14 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     // M132 (milestones/M132.md): the read-aloud card trigger, same layer.
     readAloud: 'Alt+Shift+A',
   },
-  advanced: { debugLogging: false },
+  advanced: { debugLogging: false, powerMode: false },
   // M96: the automation kill switch defaults ON (permitted) — the switch
   // is the OFF position, not an opt-in; the gesture + rate guardrails
   // hold either way.
   automation: { enabled: true },
 }
 
-const SECTION_ORDER: SettingsSection[] = [
+export const SECTION_ORDER: SettingsSection[] = [
   'general',
   'input',
   'shortcuts',
@@ -1968,6 +1970,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     kind: 'boolean',
     default: false,
     description: 'Verbose developer logging (English only, in-memory, never networked).',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'advanced.powerMode',
+    section: 'advanced',
+    kind: 'boolean',
+    default: false,
+    description:
+      'Power user mode: every options group stays available, the page switches to its dense layout, and the keyboard layer activates (slash focuses search, brackets move between groups, Alt+P toggles it).',
     since: '0.4.0',
     stability: 'stable',
   },
