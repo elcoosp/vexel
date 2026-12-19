@@ -59,10 +59,13 @@ describe('M154 — the touch floor in the component library', () => {
     const css = generateTokensCss()
     expect(css).toContain('  --vx-touch-min: 0px;')
     expect(css).toContain('  --vx-touch-target-min: 44px;')
-    // The generator publishes the density block over BOTH the document
-    // attribute and the :host-context shadow-boundary form — pin the pair
-    // (the single-selector form drifted when :host-context landed).
-    expect(css).toContain("[data-vexel-density='touch'],")
+    // The generator publishes the density block over the document
+    // attribute selector and the :host-context shadow-boundary form in its
+    // own @supports arm — pin the pair (one invalid selector invalidates a
+    // whole selector list, so the shadow arm never shares the list: ADR to
+    // the 4d5cdf1d document-scope split).
+    expect(css).toContain("[data-vexel-density='touch'] {")
+    expect(css).toContain('@supports selector(:host-context(*)) {')
     expect(css).toContain(":host-context([data-vexel-density='touch']) {")
     expect(css).toContain('  --vx-touch-min: 44px;')
   })
