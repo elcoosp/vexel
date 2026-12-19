@@ -317,6 +317,81 @@
         background: #e8f0fe;
         border-radius: 8px;
       }
+      /* M183 — the IA nav rail, groups, disclosure and power mode. */
+      #ia-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 20px 0;
+      }
+      .ia-nav-link {
+        padding: 5px 11px;
+        border: 1px solid #dadce0;
+        border-radius: 999px;
+        font-size: 12.5px;
+        color: #1a73e8;
+        text-decoration: none;
+        background: #fff;
+      }
+      .ia-nav-link:hover,
+      .ia-nav-link:focus-visible {
+        background: #e8f0fe;
+        outline: none;
+      }
+      .ia-group {
+        margin: 0 0 28px 0;
+      }
+      .ia-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-bottom: 1px solid #eceff3;
+        padding-bottom: 6px;
+        margin-bottom: 6px;
+      }
+      .ia-group-title {
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #5f6368;
+        margin: 0;
+      }
+      .ia-toggle {
+        border: none;
+        background: none;
+        color: #1a73e8;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .ia-toggle:hover {
+        background: #e8f0fe;
+      }
+      .ia-group.collapsed > section {
+        display: none;
+      }
+      .ia-flash {
+        outline: 2px solid #1a73e8;
+        outline-offset: 6px;
+        border-radius: 12px;
+      }
+      /* Power mode: dense layout (M183 "dense, keyboard-first"). */
+      body[data-density='dense'] {
+        font-size: 13px;
+      }
+      body[data-density='dense'] .row {
+        padding: 6px 2px;
+      }
+      body[data-density='dense'] .ia-group {
+        margin-bottom: 20px;
+      }
+      .ia-hint {
+        color: #5f6368;
+        font-size: 12px;
+        margin: 0 0 14px 0;
+      }
       /* M38 — the Doctor section (checks + fixes). */
       #doctor-section {
         max-width: 860px;
@@ -397,7 +472,10 @@
       Every Vexel behavior you can tune, with its default one click away.
     </p>
     <input id="search" type="search" placeholder="Search settings" />
-    <main id="sections"></main>
+    <p class="ia-hint" id="ia-hint"></p>
+    <nav id="ia-nav" aria-label="Settings sections"></nav>
+    <main id="ia-root"></main>
+    <main id="sections" hidden></main>
     <section id="profiles-section" aria-labelledby="profiles-title">
       <h2 id="profiles-title">Profiles &amp; per-site settings</h2>
       <p class="profiles-sub" id="profiles-sub">
