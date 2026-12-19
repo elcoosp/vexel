@@ -99,6 +99,7 @@
 | [0123](0123-stream-stability.md) | Streaming stability: measured reservations, frame-coalesced render-ahead, one compensation write (M180) | Accepted |
 | [0124](0124-motion-language.md) | The motion language: the spec as data, the audit as code, one spring retune (M181) | Accepted |
 | [0125](0125-design-language-v2.md) | Design language v2: one icon catalog, state figures from the same vocabulary, the copy lint as review tooling (M182) | Accepted |
+| [0126](0126-ia-registry.md) | The information architecture: one registry, disclosure tiers, the redirect-aware deep link (M183) | Accepted |
 
 
 ## How to add an ADR
