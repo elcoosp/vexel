@@ -495,6 +495,15 @@ export interface VexelSettings {
   }
   bridge: {
     pairingStatus: PairingStatus
+    /**
+     * M16 (milestones/M16.md): the picker's saved selection — the workspace
+     * id (`w-<kebab>`) the palette and the popup route fs.* with through the
+     * `ws` body field. Empty rides the daemon default (the FIRST registered
+     * workspace), so a single-root server answers exactly as before the
+     * picker existed. The id is validated against the `workspace.list`
+     * answer before use; an unknown id falls back to the first workspace.
+     */
+    workspaceId: string
   }
   /** M37: the remappable global shortcuts (canonical combo strings). */
   shortcuts: {
@@ -766,7 +775,7 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     // ESTIMATE either way (the ±p95 calibration band, never a promise).
     assumedContextTokens: 128_000,
   },
-  bridge: { pairingStatus: 'unpaired' },
+  bridge: { pairingStatus: 'unpaired', workspaceId: '' },
   /**
    * M37 (milestones/M37.md): the remappable global shortcuts. Values are
    * canonical combo strings validated by @vexel/core's keymap (parse +
@@ -1961,6 +1970,17 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: 'unpaired',
     options: ['unpaired', 'paired'],
     description: 'Mirror of the local bridge pairing state; the token itself never lives here.',
+    since: '0.4.0',
+    stability: 'stable',
+  },
+  {
+    path: 'bridge.workspaceId',
+    section: 'bridge',
+    kind: 'text',
+    max: 200,
+    default: '',
+    description:
+      'The workspace the palette and popup operate on (M16 picker). Empty follows the daemon default (the first registered workspace); the value is a workspace id from the workspace.list answer, never a path.',
     since: '0.4.0',
     stability: 'stable',
   },
