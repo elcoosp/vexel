@@ -119,3 +119,7 @@ docs-match-code test fails when this file drifts from the registry.
 | `secret.delete` | method | `"SECRET_DELETE" · ≤ 16384 B · 30000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `secret.list` | method | `"SECRET_LIST" · ≤ 16384 B · 15000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `secret.test` | method | `"SECRET_TEST" · ≤ 16384 B · 15000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `live.subscribe` | method | `"LIVE_SUBSCRIBE" · ≤ 65536 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `live.unsubscribe` | method | `"LIVE_UNSUBSCRIBE" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `live.attach` | method | `"LIVE_ATTACH" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `live.setMuted` | method | `"LIVE_SET_MUTED" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
