@@ -33,7 +33,7 @@ milestone (allowed by M0 exit criterion 1 for S2/S3).
 |---|---|---|---|
 | PRIV-01 | S1 | fixed | `packages/extension/test/unit/storage-inventory.test.ts` |
 | PRIV-02 | S2 | fixed | `packages/extension/test/unit/i18n.test.ts` (chrome.storage-only locale) |
-| PRIV-03 | S3 | fixed | README/PRIVACY link fix (docs) |
+| PRIV-03 | S3 | fixed | README/PRIVACY link fix (docs); pinned by `scripts/check-links.ts` (`pnpm check:links`) |
 | PRIV-04 | S2 | fixed | `packages/extension/test/unit/no-network-egress.test.ts` |
 | SEC-10 | S1 | fixed (stop-gap → M21 moved the handle to the extension-origin fs-host; page-origin DB purged by migration) | `storage-inventory.test.ts` + `no-network-egress.test.ts` + `fs-host-guard.test.ts` |
 | SEC-12 | S2 | deferred → M18 (pre-send redaction engine) | — |
@@ -46,9 +46,9 @@ milestone (allowed by M0 exit criterion 1 for S2/S3).
 | ID | Sev | Status | Test path |
 |---|---|---|---|
 | BUG-01 | S1 | fixed (earlier) | `packages/bridge/test/security.unit.test.ts` (`/health`) |
-| BUG-02 | S1 | fixed (earlier) | popup SVG namespace (`popup.ts`) |
+| BUG-02 | S1 | fixed (earlier) | popup SVG namespace (`popup.ts`); pinned by `packages/extension/test/unit/popup-svg-namespace.test.ts` |
 | BUG-03 | S1 | fixed (earlier, SEC-10 stop-gap) | `storage-inventory.test.ts` |
-| BUG-04 | S1 | fixed | `packages/extension/test/unit/toast.test.ts` (moved to `test/dom/toast.test.ts`), call-site kind scan |
+| BUG-04 | S1 | fixed | toast pins travel with the surface: `packages/extension/test/dom/notify.test.ts`, call-site kind scan |
 | BUG-05 | S1 | fixed | `packages/extension/test/dom/file-upload.test.ts` |
 | BUG-06 | S2 | fixed | `file-upload.test.ts` (all three contenteditable variants) |
 | BUG-07 | S2 | fixed | `packages/extension/test/dom/booster-keys.test.ts` |
@@ -76,7 +76,7 @@ milestone (allowed by M0 exit criterion 1 for S2/S3).
 | BUG-24 | S2 | fixed | `m0-4-server.unit.test.ts` (install 500 / remove 404 taxonomy, format 500, `installSignalHandlers` graceful shutdown, central `server.on('error')`) |
 | BUG-25 | S2 | fixed | `m0-4-server.unit.test.ts` (`truncated: true` at the 40/1000 caps; search walk aborts on client disconnect) |
 | BUG-26 | S2 | fixed (earlier) | `security.unit.test.ts` (moz-extension origins) |
-| BUG-27 | S2 | fixed (bridge side; store-zip portability → M28) | `packages/bridge/src/spawn.ts` + `m0-4-skills.unit.test.ts` (cmd.exe-aware npx launcher) |
+| BUG-27 | S2 | fixed (bridge side; store-zip portability → M28) | `packages/bridge/src/formatter.ts` (cmd.exe-aware launcher table) + `m0-4-skills.unit.test.ts` |
 | BUG-28 | S3 | fixed (earlier, core `isInside`) | `path-policy.test.ts` |
 | BUG-29 | S3 | fixed | `m0-4-formatter.unit.test.ts` (Object.hasOwn for LANG_TO_EXT + spec tables) |
 | BUG-33 | S2 | fixed (deadline budget + stdout cap + process-group kill; queue/LRU cache → M57) | `m0-4-formatter.unit.test.ts` (8.5 s global deadline, 8 MiB stream cap, grandchild reaped via pgrep probe) |
@@ -99,7 +99,7 @@ assertions only pass with a working diff).
 | PERF-04 | S2 | deferred → M59 |
 | PERF-05 | S2 | deferred |
 | PERF-06 | S2 | deferred (mtime-keyed /skills cache) |
-| PERF-07 | S3 | fixed (SEC-10 snapshot deletion removed the sequential read path) |
+| PERF-07 | S3 | fixed (SEC-10 snapshot deletion removed the sequential read path; pinned by `packages/extension/test/unit/storage-inventory.test.ts`) |
 | PERF-08 | S2 | deferred → M11 (lazy locale catalogs) |
 | PERF-09 | S2 | partial (benches exist and run in `pnpm bench`; CI size budget lands with M27) |
 
@@ -109,13 +109,13 @@ assertions only pass with a working diff).
 |---|---|---|
 | PAT-01 | S2 | deferred → M34 (palette split; characterization tests pending) |
 | PAT-02 | S1 | deferred (selectors.ts + lint ban) |
-| PAT-03 | S2 | fixed (earlier, `@vexel/core` shared tables + parity tests) |
+| PAT-03 | S2 | fixed (earlier, `@vexel/core` shared tables + parity tests: `packages/core/test/consumers.test.ts`, `packages/core/test/ignore.test.ts`) |
 | PAT-04 | S3 | deferred (empty `catch {}` sweep — new code in this handoff adds intent comments) |
-| PAT-05 | S2 | fixed (M2 typed rpc; both-host fallback + English logs in background.ts) |
+| PAT-05 | S2 | fixed (M2 typed rpc; both-host fallback + English logs in background.ts; pinned by `packages/protocol/test/client.test.ts`, `packages/protocol/test/router.test.ts`) |
 | PAT-06 | S2 | deferred (docs-match-code endpoint table) |
 | PAT-07 | S2 | partial (M0.3 handoff coverage; M8 adds the 43-fixture real-DOM corpus + sidecar contract suite — palette characterization still pending → M34) |
 | PAT-08 | S2 | deferred → M29/M31 |
-| PAT-09 | S3 | fixed (earlier, `createBridgeServer()` factory) |
+| PAT-09 | S3 | fixed (earlier, `createBridgeServer()` factory; pinned by `packages/bridge/test/pairing-auth.unit.test.ts`) |
 | PAT-10 | S3 | deferred → M28 (single version source; `v0.2.5` drift in store-listing.yml/popup.html remains) |
 | PAT-11 | S2 | deferred → M22/M28 (SHA-pinned actions, i18n:check in CI) |
 | PAT-12 | S3 | deferred (gitignore/LFS decision) |
