@@ -133,6 +133,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 ## features
 
 | `features.paste` | boolean | `true` | Kill switch: intercept oversized pastes and offer them as .txt attachments. | 0.4.0 | stable |
+| `features.liveContext` | boolean | `true` | Kill switch: the M100 live-context nudge card — N files changed since attached; attach diffs or refresh. | 0.4.0 | experimental |
 | `features.attachments` | boolean | `true` | Kill switch: the attachment manager panel (M41) — list, rename, reorder and remove what is attached to the composer. | 0.4.0 | stable |
 | `features.palette` | boolean | `true` | Kill switch: the / skills and @ files command palette and its dock button. | 0.4.0 | stable |
 | `features.codeSave` | boolean | `true` | Kill switch: the "Save to file" button and drawer on code blocks. | 0.4.0 | stable |
