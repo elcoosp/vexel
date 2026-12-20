@@ -1981,6 +1981,11 @@ export const CATALOG = {
     // M21: write one file through the fs-host handle — the @vexel/core
     // write verdict (the same engine the bridge pipeline runs) gates it
     // inside the host, defense in depth behind the content-side check.
+    // M17 (milestones/M17.md): "Same pipeline for FS Access (permission-
+    // aware) and bridge." The host runs the FULL pipeline now: an
+    // overwrite of an existing file answers needs-confirm (plan id + the
+    // unified diff, file untouched) and is applied by fs.writeLocalConfirm;
+    // creates answer ok + journalId (fs.writeLocalUndo reverts them).
     type: 'FS_HOST_WRITE',
     request: s.object({
       relPath: s.string().min(1).max(1024),
@@ -1990,9 +1995,53 @@ export const CATALOG = {
       ok: s.optional(s.boolean()),
       bytes: s.optional(s.number()),
       code: s.optional(s.string()),
+      status: s.optional(s.string()),
+      planId: s.optional(s.string()),
+      relPath: s.optional(s.string()),
+      mode: s.optional(s.string()),
+      diff: s.optional(s.string()),
+      journalId: s.optional(s.string()),
+      reasons: s.optional(s.array(s.string())),
       error: s.optional(s.string()),
     }),
     maxBytes: 640 * 1024,
+    timeoutMs: 15000,
+    idempotent: false,
+  },
+  'fs.writeLocalConfirm': {
+    // M17: applies a previously planned FS-Access overwrite (the drawer's
+    // Confirm button) — journaled, so the notification's Undo reverts it.
+    type: 'FS_HOST_WRITE_CONFIRM',
+    request: s.object({
+      planId: s.string().min(1).max(120),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      relPath: s.optional(s.string()),
+      bytes: s.optional(s.number()),
+      journalId: s.optional(s.string()),
+      code: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
+    timeoutMs: 15000,
+    idempotent: false,
+  },
+  'fs.writeLocalUndo': {
+    // M17: "Undo restores bytes exactly." Removes a created file, or
+    // restores the previous bytes from the journal's base64 snapshot.
+    type: 'FS_HOST_WRITE_UNDO',
+    request: s.object({
+      journalId: s.string().min(1).max(200),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      relPath: s.optional(s.string()),
+      restored: s.optional(s.string()),
+      code: s.optional(s.string()),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
     timeoutMs: 15000,
     idempotent: false,
   },
