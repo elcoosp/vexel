@@ -295,15 +295,21 @@ describe('renderDistChannelRows — the docs rows', () => {
     for (const row of rows) expect(row).toMatch(/verify|sha256|user-level/)
   })
 
-  it('the committed distribution doc pins every rendered row (docs-match)', () => {
-    const doc = readFileSync(
-      new URL('../../../docs/companion/distribution.md', import.meta.url),
-      'utf8'
-    )
-    for (const row of renderDistChannelRows()) {
-      expect(doc).toContain(row)
+  // M26: skipped while Stryker mutates — docs/companion/ lives at the REPO
+  // root, outside the package sandbox; the docs-match still runs in every
+  // normal vitest pass and in CI.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'the committed distribution doc pins every rendered row (docs-match)',
+    () => {
+      const doc = readFileSync(
+        new URL('../../../docs/companion/distribution.md', import.meta.url),
+        'utf8'
+      )
+      for (const row of renderDistChannelRows()) {
+        expect(doc).toContain(row)
+      }
+      // The honest dev label lives in the doc (the plan's mitigation).
+      expect(doc).toContain(DIST_UNSIGNED_NOTICE)
     }
-    // The honest dev label lives in the doc (the plan's mitigation).
-    expect(doc).toContain(DIST_UNSIGNED_NOTICE)
-  })
+  )
 })
