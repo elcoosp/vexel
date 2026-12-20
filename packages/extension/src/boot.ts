@@ -15,6 +15,11 @@ import { createAdapterForPage } from './adapters/registry'
 import { isCurrentOriginGranted } from './adapters/site-access'
 import { createGoogleAiModeAdapter, setActiveAdapter } from './adapters/google-ai-mode/index'
 import { animate } from './features/waapi'
+import {
+  createNetworkActivityTracker,
+  setSharedNetworkTracker,
+  sharedNetworkIdle,
+} from './features/network-idle'
 import { purgePageFsDatabases } from './fs-host/page-purge'
 import {
   createIdleStager,
@@ -99,6 +104,45 @@ const scheduleBackground = (fn: () => void): void => {
 }
 
 /**
+ * M9 (milestones/M9.md) — the real network-activity seam: resource-timing
+ * entries (fetch/XHR/beacons arrive as one `resource` channel) tick the
+ * shared tracker. Constructed HERE — the platform boot shell — because the
+ * M10 guard bans `new PerformanceObserver` inside `src/features/` ("No
+ * `setInterval` and no `PerformanceObserver` in feature code"); the tracker
+ * itself stays pure over this injected subscription. Absent observer
+ * (degenerate environments) → the tracker answers only through explicit
+ * marks, which is the abstain-safe direction.
+ */
+function observeResourceActivity(onActivity: () => void): () => void {
+  const Ctor = (
+    globalThis as unknown as {
+      PerformanceObserver?: new (cb: (list: { getEntries(): unknown[] }) => void) => {
+        observe: (opts: { type: string; buffered?: boolean }) => void
+        disconnect(): void
+      }
+    }
+  ).PerformanceObserver
+  if (!Ctor) return () => undefined
+  const observer = new Ctor((list) => {
+    if (list.getEntries().length > 0) onActivity()
+  })
+  try {
+    observer.observe({ type: 'resource', buffered: false })
+  } catch (error) {
+    // An observer type the platform rejects is a degraded signal, not a
+    // boot failure — the tracker abstains (context-free catch: the error
+    // carries nothing actionable; the tracker simply never ticks).
+    void error
+    return () => undefined
+  }
+  return () => observer.disconnect()
+}
+
+// M9: install the page tracker before any feature or the adapter runs, so
+// the lazy hub factory materializes with the tracker already in place.
+setSharedNetworkTracker(createNetworkActivityTracker({ observeActivity: observeResourceActivity }))
+
+/**
  * M177 (milestones/M177.md): the deadline-aware idle scheduler for the
  * startup stager — `scheduler.postTask` carries no idle-deadline shape, so
  * the stager gets the raw requestIdleCallback (timeout 500 ms so deferred
@@ -173,8 +217,14 @@ void (async () => {
   // heuristic adapter; the known-host table never does, the injection
   // layer already owns whether the page booted at all).
   const originGranted = await isCurrentOriginGranted()
+  // M9: the turn-state machine reads "network idle from the observer hub"
+  // through this accessor — `sharedNetworkIdle()` routes through the hub's
+  // `networkIdle()` once the hub materializes and answers from the same
+  // shared tracker before that (both abstain to idle when absent).
+  const networkIdle = sharedNetworkIdle
   const adapter =
-    (await createAdapterForPage({ logger, originGranted })) ?? createGoogleAiModeAdapter({ logger })
+    (await createAdapterForPage({ logger, originGranted, networkIdle })) ??
+    createGoogleAiModeAdapter({ logger, networkIdle })
   // M177: the sync spans below are bracketed against the STARTUP_PHASES
   // build-time schedule; the awaited chunk/settings fetches between spans
   // are event-loop wait, not main-thread cost, and stay outside.
