@@ -22,13 +22,17 @@
  */
 import {
   DEFAULT_IGNORED_DIRS,
-  makeWritePlan,
   planContext,
-  validateWritePlan,
   type ContextIo,
   type ContextPlanInput,
   type WritePlanPolicy,
 } from '@vexel/core'
+import {
+  createFsWritePipeline,
+  mapHandleError,
+  memoryJournalStore,
+  type FsJournalStore,
+} from './write-pipeline.ts'
 
 /** The structural slice of FileSystemDirectoryHandle this core needs. */
 export interface FsHostDirHandle {
@@ -38,6 +42,8 @@ export interface FsHostDirHandle {
   requestPermission?(desc: { mode: 'read' | 'readwrite' }): Promise<PermissionState>
   getDirectoryHandle(name: string, opts?: { create?: boolean }): Promise<FsHostDirHandle>
   getFileHandle(name: string, opts?: { create?: boolean }): Promise<FsHostFileHandle>
+  /** M17 undo: removing a created file restores the "did not exist" state. */
+  removeEntry?(name: string): Promise<void>
   values?(): AsyncIterable<{ name: string; kind: 'directory' | 'file' }>
 }
 
@@ -86,6 +92,13 @@ export interface FsHostPorts {
     request(handle: FsHostDirHandle): Promise<'granted' | 'denied'>
   }
   /**
+   * M17: the extension-storage journal backing the FS-Access write
+   * pipeline (the host document's IndexedDB `journals` store). Absent
+   * ports fall back to an in-memory store (tests/examples); the host
+   * document always wires the real one, so undo survives the session.
+   */
+  journalStore?: FsJournalStore
+  /**
    * M43: the context-engine plan config from settings (honorIgnore +
    * tokenBudget). Absent ports get the M4 defaults, so fake-handle tests
    * and older hosts keep planning without wiring settings in.
@@ -133,6 +146,37 @@ export type FsHostWriteResult = {
   bytes?: number
   code?: FsHostFailureCode
   error?: string
+  /**
+   * M17 verdict wire — the same shape the bridge's fs.write answers:
+   * an overwrite of an existing file answers needs-confirm with the
+   * pending plan id and the unified diff; the file is untouched until
+   * writeConfirm(planId). Creates answer ok + journalId (undoable).
+   */
+  status?: 'needs-confirm'
+  planId?: string
+  relPath?: string
+  mode?: 'overwrite'
+  diff?: string
+  journalId?: string
+  /** Deny reasons (readonly workspace, SEC-06 matrix, caps). */
+  reasons?: string[]
+}
+
+export type FsHostConfirmResult = {
+  ok: boolean
+  relPath?: string
+  bytes?: number
+  journalId?: string
+  code?: FsHostFailureCode
+  error?: string
+}
+
+export type FsHostUndoResult = {
+  ok: boolean
+  relPath?: string
+  restored?: 'previous' | 'deleted'
+  code?: FsHostFailureCode
+  error?: string
 }
 
 export type FsHostPackResult = {
@@ -172,6 +216,23 @@ export function createFsHostCore(ports: FsHostPorts) {
     }
     return { ok: true, handle }
   }
+
+  /**
+   * M17: the FS-Access half of the safe write pipeline — the same
+   * plan → confirm → undo shape the bridge runs, over the handles and the
+   * extension-storage journal (real IDB in the host document; memory only
+   * when no journal port is wired, i.e. tests/examples).
+   */
+  const writePipeline = createFsWritePipeline({
+    connected: async () => {
+      const connected = await connectedHandle()
+      if (!connected.ok) {
+        return { ok: false, code: connected.result.code ?? 'no-folder' }
+      }
+      return { ok: true, handle: connected.handle }
+    },
+    journalStore: ports.journalStore ?? memoryJournalStore(),
+  })
 
   return {
     /** M21: "popup queries fs.status" — one answer for every surface. */
@@ -289,41 +350,57 @@ export function createFsHostCore(ports: FsHostPorts) {
     },
 
     /**
-     * Write one file through the SHARED core write verdict (M21: "with the
-     * shared FsGuard policy from core") — a policy denial is final, there
-     * is no less-privileged fallback behind it (SEC-06/SEC-11).
+     * Write one file through the M17 pipeline — the SAME plan → (confirm)
+     * → undo flow the bridge transport runs (ADR 0010): the shared core
+     * verdict with the REAL previous content (overwrites answer
+     * needs-confirm and touch nothing), creates apply immediately and are
+     * journaled for undo, denials are final (SEC-06/SEC-11), and handle
+     * failures stay BUG-20-typed (permission/gone — never a throw).
      */
     async write(
       relPath: string,
       content: string,
       policy: WritePlanPolicy = {}
     ): Promise<FsHostWriteResult> {
-      const plan = makeWritePlan(relPath, content, null)
-      const verdict = validateWritePlan(plan, policy)
-      if (verdict.verdict !== 'allow') {
-        return { ok: false, error: 'Path refused by write policy (SEC-06 deny list)' }
-      }
-      const connected = await connectedHandle()
-      if (!connected.ok) {
-        return { ok: false, code: connected.result.code ?? 'no-folder' }
-      }
-      const root = connected.handle
       try {
-        const parts = relPath.split('/').filter(Boolean)
-        const fileName = parts.pop()
-        if (!fileName) return { ok: false, error: 'Invalid file name' }
-        let curr = root
-        for (const seg of parts) {
-          curr = await curr.getDirectoryHandle(seg, { create: true })
+        const outcome = await writePipeline.plan(relPath, content, policy)
+        if (outcome.verdict === 'deny') {
+          return {
+            ok: false,
+            code: outcome.code,
+            error: 'Path refused by write policy (SEC-06 deny list)',
+            reasons: outcome.reasons,
+          }
         }
-        const fileHandle = await curr.getFileHandle(fileName, { create: true })
-        const writable = await fileHandle.createWritable()
-        await writable.write(content)
-        await writable.close()
-        return { ok: true, bytes: new TextEncoder().encode(content).length }
-      } catch {
-        return { ok: false, code: 'gone', error: 'The folder or file no longer exists' }
+        if (outcome.verdict === 'needs-confirm') {
+          return {
+            ok: false,
+            status: 'needs-confirm',
+            planId: outcome.planId,
+            relPath: outcome.relPath,
+            mode: outcome.mode,
+            diff: outcome.diff,
+            bytes: outcome.bytes,
+          }
+        }
+        return { ok: true, bytes: outcome.bytes, journalId: outcome.journalId }
+      } catch (err: unknown) {
+        const mapped = mapHandleError(err)
+        return { ok: false, code: mapped.code, error: mapped.message }
       }
+    },
+
+    /**
+     * M17: apply a previously planned overwrite (the drawer's Confirm
+     * button) — journaled, so the notification's Undo action can revert it.
+     */
+    async writeConfirm(planId: string): Promise<FsHostConfirmResult> {
+      return writePipeline.confirm(planId)
+    },
+
+    /** M17: one-step undo of a journaled write (bytes exactly / delete). */
+    async writeUndo(journalId: string): Promise<FsHostUndoResult> {
+      return writePipeline.undo(journalId)
     },
 
     /** Pack a subfolder through the shared core planner (same document). */
@@ -423,6 +500,9 @@ export function createFsHostCore(ports: FsHostPorts) {
 
     /** Disconnect: the host handle store is cleared (popup control). */
     async forget(): Promise<{ ok: boolean }> {
+      // M17/M20: the undo journal is user data — Forget-everything purges
+      // it together with the handle (the M20 inventory lists the store).
+      await writePipeline.purgeJournal()
       await ports.handleStore.clear()
       return { ok: true }
     },
