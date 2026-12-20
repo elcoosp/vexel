@@ -16,6 +16,7 @@ served behind the `VEXEL_LEGACY_PATHS` flag for one minor release with a
 | Method | Path | Auth | Body cap | Since | Summary |
 |---|---|---|---|---|---|
 | GET | `/v1/health` | public | — | v0.5.0 | Unauthenticated liveness probe with API version negotiation |
+| GET | `/v1/workspaces` | credentialed | — | v0.5.0 | List the registered workspaces the picker rides (M16: id, name, readonly — never the absolute path) |
 | GET | `/v1/skills` | credentialed | — | v0.5.0 | List locally installed skills (M24: metadata + lengths; content on demand) |
 | GET | `/v1/skills/search` | credentialed | — | v0.5.0 | Search the configured skill registries (M90 multi-registry: ETag cache, publisher verification, ranked; degrades with named per-source errors) |
 | POST | `/v1/skills/install` | credentialed | 64 KB | v0.5.0 | Install a remote skill (repo, optional name) into the managed skills root |
