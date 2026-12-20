@@ -202,6 +202,9 @@ const ENDPOINTS = {
   'fs.undo': { v1: '/v1/fs/undo', legacy: null },
   'fs.pack': { v1: '/v1/fs/pack', legacy: '/pack-folder' },
   'git.diff': { v1: '/v1/git/diff', legacy: '/git-diff' },
+  // M16: the workspace discovery route the picker rides — v2-only (the
+  // legacy window stays frozen; a legacy caller has one root anyway).
+  'workspace.list': { v1: '/v1/workspaces', legacy: null },
   // M18: the allowlist route is v2-only (the legacy window stays frozen).
   'secrets.allow': { v1: '/v1/secrets/allow', legacy: null },
   'format.code': { v1: '/v1/format', legacy: '/format' },
@@ -333,6 +336,8 @@ const CAPABILITIES = [
   'fs.undo',
   'fs.pack',
   'git.diff',
+  // M16: the workspace discovery route the palette/popup picker rides.
+  'workspace.list',
   'format.code',
   // M51: parser-backed repair verification (the pill's verified-syntax badge).
   'repair.verify',
@@ -410,28 +415,48 @@ const handlers: RpcHandlerMap = {
   // M89: the editor save rides the planSkillSave gate on the /v1 wire.
   'skills.save': ({ raw, force }: CatalogRequest<'skills.save'>) =>
     postBridgeData('skills.save', { raw, force }, 40000),
-  'fs.browse': ({ dir, query }: CatalogRequest<'fs.browse'>) =>
+  // M16: the picker's selection rides `ws` on every fs/git route — the
+  // bridge and the companion resolve it through the FsGuard (absent = the
+  // first workspace, the single-root back-compat). The same `ws ? ... : ''`
+  // query idiom commands.list uses.
+  'fs.browse': ({ dir, query, ws }: CatalogRequest<'fs.browse'>) =>
     fetchBridgeData(
       'fs.browse',
-      '?dir=' + encodeURIComponent(dir) + '&q=' + encodeURIComponent(query ?? '')
+      '?dir=' +
+        encodeURIComponent(dir) +
+        '&q=' +
+        encodeURIComponent(query ?? '') +
+        (ws ? '&ws=' + encodeURIComponent(ws) : '')
     ),
-  'fs.read': ({ relPath }: CatalogRequest<'fs.read'>) =>
-    fetchBridgeData('fs.read', '?path=' + encodeURIComponent(relPath)),
-  'fs.write': ({ relPath, content }: CatalogRequest<'fs.write'>) =>
-    postBridgeData('fs.write', { relPath, content }, 8000),
+  'fs.read': ({ relPath, ws }: CatalogRequest<'fs.read'>) =>
+    fetchBridgeData(
+      'fs.read',
+      '?path=' + encodeURIComponent(relPath) + (ws ? '&ws=' + encodeURIComponent(ws) : '')
+    ),
+  'fs.write': ({ relPath, content, ws }: CatalogRequest<'fs.write'>) =>
+    postBridgeData('fs.write', { relPath, content, ws }, 8000),
   /**
    * M17 (milestones/M17.md): an overwrite answer is a needs-confirm plan —
    * the drawer shows the diff and posts the plan id here to apply it.
    */
-  'fs.writeConfirm': ({ planId }: CatalogRequest<'fs.writeConfirm'>) =>
-    postBridgeData('fs.writeConfirm', { planId }, 15000),
+  'fs.writeConfirm': ({ planId, ws }: CatalogRequest<'fs.writeConfirm'>) =>
+    postBridgeData('fs.writeConfirm', { planId, ws }, 15000),
   /** M17: one-step undo of a journaled write (restores bytes exactly). */
   'fs.undo': ({ journalId, ws }: CatalogRequest<'fs.undo'>) =>
     postBridgeData('fs.undo', { journalId, ws }, 15000),
-  'fs.pack': ({ relPath }: CatalogRequest<'fs.pack'>) =>
-    fetchBridgeData('fs.pack', '?path=' + encodeURIComponent(relPath)),
-  'git.diff': ({ dir }: CatalogRequest<'git.diff'>) =>
-    fetchBridgeData('git.diff', '?dir=' + encodeURIComponent(dir)),
+  'fs.pack': ({ relPath, ws }: CatalogRequest<'fs.pack'>) =>
+    fetchBridgeData(
+      'fs.pack',
+      '?path=' + encodeURIComponent(relPath) + (ws ? '&ws=' + encodeURIComponent(ws) : '')
+    ),
+  'git.diff': ({ dir, ws }: CatalogRequest<'git.diff'>) =>
+    fetchBridgeData(
+      'git.diff',
+      '?dir=' + encodeURIComponent(dir) + (ws ? '&ws=' + encodeURIComponent(ws) : '')
+    ),
+  // M16 (milestones/M16.md): the registered-workspace rows the picker
+  // renders — id, name, readonly; the confinement paths never ride.
+  'workspace.list': () => fetchBridgeData('workspace.list'),
   /**
    * M18 (milestones/M18.md): the attach dialog's "never for this file"
    * writes a justified, expiring allowlist entry into the bridge policy.
