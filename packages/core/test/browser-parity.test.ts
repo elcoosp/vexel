@@ -195,24 +195,30 @@ describe('M151 — parity matrix (documented gaps only)', () => {
     }
   })
 
-  it('pins the committed docs/parity.md matrix lines against the engine (docs-match-code)', () => {
-    const rows = buildParityMatrix(PARITY_FEATURES)
-    const md = renderParityMatrix(rows)
-    const docsPath = resolve(import.meta.dirname, '../../../docs/parity.md')
-    const docs = readFileSync(docsPath, 'utf8')
-    // Every generated table line must exist verbatim in the committed doc —
-    // a stale docs/parity.md fails here instead of lying to users.
-    for (const line of md.split('\n')) {
-      expect(docs).toContain(line)
+  // M26: skipped while Stryker mutates — docs/parity.md lives at the REPO
+  // root, outside the package sandbox (the docs-match still runs in every
+  // normal vitest pass and in CI).
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'pins the committed docs/parity.md matrix lines against the engine (docs-match-code)',
+    () => {
+      const rows = buildParityMatrix(PARITY_FEATURES)
+      const md = renderParityMatrix(rows)
+      const docsPath = resolve(import.meta.dirname, '../../../docs/parity.md')
+      const docs = readFileSync(docsPath, 'utf8')
+      // Every generated table line must exist verbatim in the committed doc —
+      // a stale docs/parity.md fails here instead of lying to users.
+      for (const line of md.split('\n')) {
+        expect(docs).toContain(line)
+      }
+      // The doc also states the derived-manifest facts the engine owns.
+      expect(docs).toContain(FIREFOX_GECKO_ID)
+      expect(docs).toContain(FIREFOX_STRICT_MIN_VERSION)
+      // M152: the Safari floor and the app-extension-messaging fact the
+      // native-messaging row documents.
+      expect(docs).toContain(SAFARI_STRICT_MIN_VERSION)
+      expect(docs).toContain('SafariWebExtensionHandler')
     }
-    // The doc also states the derived-manifest facts the engine owns.
-    expect(docs).toContain(FIREFOX_GECKO_ID)
-    expect(docs).toContain(FIREFOX_STRICT_MIN_VERSION)
-    // M152: the Safari floor and the app-extension-messaging fact the
-    // native-messaging row documents.
-    expect(docs).toContain(SAFARI_STRICT_MIN_VERSION)
-    expect(docs).toContain('SafariWebExtensionHandler')
-  })
+  )
 })
 
 describe('M151 — summarizeProbes (the doctor platform.compat input)', () => {
