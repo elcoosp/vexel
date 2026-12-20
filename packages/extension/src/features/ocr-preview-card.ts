@@ -33,7 +33,6 @@ import '../i18n'
 import { announce, saveFocus } from '@vexel/ui'
 import { getSettingsSnapshot } from '../settings/store.ts'
 import type { NotifyFn } from './notify-queue'
-import { UI_FONT_SANS, UI_RADII } from './ui-tokens'
 import {
   BUNDLED_OCR_ENGINE_ID,
   blurRegionRgba,
@@ -55,9 +54,9 @@ const CARD_CSS = `
   width: min(470px, calc(100vw - 32px)); max-height: min(74vh, 600px);
   display: flex; flex-direction: column; overflow: hidden;
   background: var(--vx-surface, #fff); color: var(--vx-on-surface, #1f1f1f);
-  border: 1px solid var(--vx-border, #dadce0); border-radius: ${UI_RADII.card};
+  border: 1px solid var(--vx-border, #dadce0); border-radius: var(--vx-radius-card);
   box-shadow: var(--vx-shadow-floating, 0 12px 32px rgba(15, 23, 42, 0.14));
-  font-family: ${UI_FONT_SANS}; font-size: 12.5px;
+  font-family: var(--vx-font-sans); font-size: 12.5px;
 }
 .head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 6px; font-weight: 600; }
 .close { appearance: none; border: none; background: transparent; color: var(--vx-on-surface-muted, #5f6368); font-size: 15px; cursor: pointer; padding: 2px 6px; border-radius: 999px; }
