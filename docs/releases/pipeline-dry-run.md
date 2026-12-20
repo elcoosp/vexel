@@ -31,6 +31,7 @@ publish) behind the failure.
 | Performance lab gate (M27 budgets + baselines) | pnpm perf:gate | yes |
 | Security harness (M0.1 probe replay + threat registry check) | pnpm security | yes |
 | GA gates (M64) | pnpm ga:gate | yes |
+| Intelligence suite gates (M140) | pnpm intel:gate | yes |
 | Full-pyramid Playwright E2E (strict native formatters) | pnpm test:e2e | yes |
 | Re-capture the companion guided demos (M103) | pnpm demos:capture | yes |
 | Build Store Archives & Checksums | pnpm zip:store | yes |
