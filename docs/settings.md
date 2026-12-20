@@ -182,6 +182,7 @@ Every user-tunable constant has a setting, a default and a doc line (M4.md).
 ## bridge
 
 | `bridge.pairingStatus` | enum: unpaired \| paired | `"unpaired"` | Mirror of the local bridge pairing state; the token itself never lives here. | 0.4.0 | stable |
+| `bridge.workspaceId` | text | `""` | The workspace the palette and popup operate on (M16 picker). Empty follows the daemon default (the first registered workspace); the value is a workspace id from the workspace.list answer, never a path. | 0.4.0 | stable |
 
 ## advanced
 
