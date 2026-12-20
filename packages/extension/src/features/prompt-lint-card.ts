@@ -46,7 +46,6 @@ import type { VexelSettings } from '../settings/schema.ts'
 import type { SiteAdapter } from '../adapters/types'
 import type { FeatureContext } from './host'
 import type { NotifyFn } from './notify-queue'
-import { UI_FONT_SANS, UI_RADII } from './ui-tokens'
 
 // ---------------------------------------------------------------------------
 // The settings → config mapping (per-rule enable/disable + blocking)
@@ -124,7 +123,7 @@ const CARD_CSS = `
   border: 1px solid var(--vx-border, #dadce0);
   border-radius: 14px;
   box-shadow: var(--vx-shadow-floating, 0 12px 32px rgba(15, 23, 42, 0.14));
-  font-family: ${UI_FONT_SANS};
+  font-family: var(--vx-font-sans);
   font-size: 12.5px;
   padding: 10px 12px;
   overflow: hidden;
@@ -133,7 +132,7 @@ const CARD_CSS = `
 .head .blocked { color: var(--vx-danger, #d93025); }
 .close { appearance: none; border: none; background: transparent; color: var(--vx-on-surface-muted, #80868b); font: inherit; cursor: pointer; padding: 2px 6px; }
 .findings { display: flex; flex-direction: column; gap: 4px; overflow: auto; }
-.finding { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: ${UI_RADII.row}; background: rgba(234, 179, 8, 0.08); }
+.finding { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: var(--vx-radius-row); background: rgba(234, 179, 8, 0.08); }
 .finding.blocked { background: rgba(217, 48, 37, 0.08); }
 .rule { font-weight: 650; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #92400e; }
 .finding.blocked .rule { color: var(--vx-danger, #d93025); }
