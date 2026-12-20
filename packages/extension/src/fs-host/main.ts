@@ -25,9 +25,11 @@ import '../i18n'
 import { createFsHostCore, type FsHostDirHandle, type FsHostPorts } from './core'
 import { getSettingsSnapshot } from '../settings/store'
 import type { InternalRequest } from '@vexel/protocol'
+import type { FsJournalEntry, FsJournalStore } from './write-pipeline.ts'
 
 const DB_NAME = 'vexel-fs-host-db'
 const STORE_NAME = 'handles'
+const JOURNAL_STORE_NAME = 'journals'
 const ROOT_KEY = 'project-root'
 
 // ---------------------------------------------------------------------------
@@ -36,10 +38,15 @@ const ROOT_KEY = 'project-root'
 
 function openFsHostDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 1)
+    // v2 adds the M17 write-journal store next to the handle store (same
+    // extension-origin database — one place, one "Clear all Vexel data").
+    const req = indexedDB.open(DB_NAME, 2)
     req.onupgradeneeded = () => {
       if (!req.result.objectStoreNames.contains(STORE_NAME)) {
         req.result.createObjectStore(STORE_NAME)
+      }
+      if (!req.result.objectStoreNames.contains(JOURNAL_STORE_NAME)) {
+        req.result.createObjectStore(JOURNAL_STORE_NAME, { keyPath: 'id' })
       }
     }
     req.onsuccess = () => resolve(req.result)
@@ -123,6 +130,122 @@ async function handleClear(): Promise<void> {
   })
 }
 
+// ---------------------------------------------------------------------------
+// M17: the extension-storage write journal (the pipeline's undo history)
+// ---------------------------------------------------------------------------
+
+async function journalGet(id: string): Promise<FsJournalEntry | null> {
+  try {
+    const db = await openFsHostDb()
+    return await new Promise<FsJournalEntry | null>((resolve, reject) => {
+      const tx = db.transaction(JOURNAL_STORE_NAME, 'readonly')
+      const req = tx.objectStore(JOURNAL_STORE_NAME).get(id)
+      req.onsuccess = () => {
+        try {
+          db.close()
+        } catch {
+          // Closing twice is a no-op.
+        }
+        resolve((req.result as FsJournalEntry | undefined) ?? null)
+      }
+      req.onerror = () => {
+        try {
+          db.close()
+        } catch {
+          // Ditto — the reject below carries the real error.
+        }
+        reject(req.error)
+      }
+    })
+  } catch {
+    return null
+  }
+}
+
+async function journalPut(entry: FsJournalEntry): Promise<void> {
+  const db = await openFsHostDb()
+  await new Promise<void>((resolve) => {
+    const tx = db.transaction(JOURNAL_STORE_NAME, 'readwrite')
+    tx.objectStore(JOURNAL_STORE_NAME).put(entry)
+    tx.oncomplete = () => {
+      try {
+        db.close()
+      } catch {
+        // Closing twice is a no-op.
+      }
+      resolve()
+    }
+    tx.onerror = () => {
+      try {
+        db.close()
+      } catch {
+        // A failed put still resolves — the write itself is the source of
+        // truth; a lost undo entry only shrinks the undo window.
+      }
+      resolve()
+    }
+  })
+}
+
+async function journalRemove(id: string): Promise<void> {
+  const db = await openFsHostDb()
+  await new Promise<void>((resolve) => {
+    const tx = db.transaction(JOURNAL_STORE_NAME, 'readwrite')
+    tx.objectStore(JOURNAL_STORE_NAME).delete(id)
+    tx.oncomplete = () => {
+      try {
+        db.close()
+      } catch {
+        // Closing twice is a no-op.
+      }
+      resolve()
+    }
+    tx.onerror = () => {
+      try {
+        db.close()
+      } catch {
+        // Nothing to keep — resolution is the only outcome that matters.
+      }
+      resolve()
+    }
+  })
+}
+
+async function journalAll(): Promise<FsJournalEntry[]> {
+  try {
+    const db = await openFsHostDb()
+    return await new Promise<FsJournalEntry[]>((resolve) => {
+      const tx = db.transaction(JOURNAL_STORE_NAME, 'readonly')
+      const req = tx.objectStore(JOURNAL_STORE_NAME).getAll()
+      req.onsuccess = () => {
+        try {
+          db.close()
+        } catch {
+          // Closing twice is a no-op.
+        }
+        resolve((req.result as FsJournalEntry[]) ?? [])
+      }
+      req.onerror = () => {
+        try {
+          db.close()
+        } catch {
+          // An unreadable journal only shrinks the undo window.
+        }
+        resolve([])
+      }
+    })
+  } catch {
+    return []
+  }
+}
+
+const journalStore: FsJournalStore = {
+  get: journalGet,
+  put: journalPut,
+  remove: journalRemove,
+  all: journalAll,
+}
+
 interface PickerWindow {
   showDirectoryPicker?: (opts?: {
     mode?: 'read' | 'readwrite'
@@ -155,6 +278,9 @@ const ports: FsHostPorts = {
       return state === 'granted' ? 'granted' : 'denied'
     },
   },
+  // M17: the write pipeline's journal rides the host document's IndexedDB
+  // (`vexel-fs-host-db`, `journals` store — inventoried for M20).
+  journalStore,
   // M43: the context engine reads the ignore/budget knobs live from
   // settings on every pack (context.honorIgnore, context.tokenBudget).
   planConfig: () => {
@@ -169,13 +295,31 @@ const core = createFsHostCore(ports)
 // Internal message channel — answer ops, never initiate
 // ---------------------------------------------------------------------------
 
-type FsHostOp = 'status' | 'pick' | 'list' | 'read' | 'write' | 'pack' | 'forget'
+type FsHostOp =
+  | 'status'
+  | 'pick'
+  | 'list'
+  | 'read'
+  | 'write'
+  | 'write-confirm'
+  | 'write-undo'
+  | 'pack'
+  | 'forget'
 
 const isOffscreen = new URLSearchParams(location.search).has('offscreen')
 const isPickMode = new URLSearchParams(location.search).has('mode')
 
 /** Ops the headless document refuses: pick needs the visible window. */
-const OFFSCREEN_ALLOWED = new Set<FsHostOp>(['status', 'list', 'read', 'write', 'pack', 'forget'])
+const OFFSCREEN_ALLOWED = new Set<FsHostOp>([
+  'status',
+  'list',
+  'read',
+  'write',
+  'write-confirm',
+  'write-undo',
+  'pack',
+  'forget',
+])
 
 interface PendingPick {
   request: InternalRequest
@@ -207,6 +351,16 @@ async function runOp(op: FsHostOp, payload: unknown): Promise<unknown> {
     case 'write': {
       const p = payload as { relPath?: string; content?: string }
       return core.write(p?.relPath ?? '', p?.content ?? '')
+    }
+    case 'write-confirm': {
+      // M17: the drawer's Confirm applies the planned overwrite.
+      const p = payload as { planId?: string }
+      return core.writeConfirm(p?.planId ?? '')
+    }
+    case 'write-undo': {
+      // M17: one-step undo of a journaled write (bytes exactly / delete).
+      const p = payload as { journalId?: string }
+      return core.writeUndo(p?.journalId ?? '')
     }
     case 'pack': {
       const p = payload as { relPath?: string }
