@@ -22,6 +22,7 @@ import {
   type ColorPalette,
   type VexelTheme,
 } from './palette.ts'
+import { FONT_MONO, FONT_SANS, RADII, SHADOWS } from './primitives.ts'
 import {
   MOTION_PRESETS,
   MOTION_PRESET_NAMES,
@@ -36,6 +37,7 @@ const ROLE_TO_CSS_VAR: Record<keyof ColorPalette, string> = {
   accentHover: '--vx-accent-hover',
   accentText: '--vx-accent-text',
   accentSoft: '--vx-accent-soft',
+  accentTint: '--vx-accent-tint',
   accentBorder: '--vx-accent-border',
   accentBorderStrong: '--vx-accent-border-strong',
   surface: '--vx-surface',
@@ -67,6 +69,30 @@ const THEME_SELECTORS: Record<VexelTheme, string> = {
   light: ":root,\n[data-vexel-theme='light']",
   dark: "[data-vexel-theme='dark']",
   'high-contrast': "[data-vexel-theme='high-contrast']",
+}
+
+// The sans stack exceeds oxfmt's CSS print width, so the generator emits the
+// exact two-line form oxfmt normalizes to (the committed bytes are pinned by
+// tests AND `pnpm fmt:check` — the generated CSS must be fmt-stable).
+const FONT_SANS_DECL = (indent: string): string[] => [
+  indent + '--vx-font-sans:',
+  indent + '  ' + FONT_SANS + ';',
+]
+
+/** The primitive declarations at one indent (theme-independent values). */
+function primitiveLines(indent: string): string[] {
+  const radii = Object.entries(RADII).map(
+    ([name, value]) => indent + '--vx-radius-' + name + ': ' + value + ';'
+  )
+  const shadows = Object.entries(SHADOWS).map(
+    ([name, value]) => indent + '--vx-shadow-' + name + ': ' + value + ';'
+  )
+  return [
+    indent + '--vx-font-mono: ' + FONT_MONO + ';',
+    ...FONT_SANS_DECL(indent),
+    ...radii,
+    ...shadows,
+  ]
 }
 
 const TOKEN_ROLES = Object.keys(ROLE_TO_CSS_VAR) as (keyof ColorPalette)[]
@@ -122,6 +148,21 @@ export function generateTokensCss(): string {
         (role) => '    ' + ROLE_TO_CSS_VAR[role] + ': ' + paletteFor('high-contrast')[role] + ';'
       ),
       '  }',
+      '}',
+    ].join('\n')
+  )
+  blocks.push(
+    [
+      '/* M29: the non-color primitives (src/primitives.ts) — type scale,',
+      ' * radius and elevation as semantic custom properties. Theme-',
+      ' * independent, so they ride the plain `:root`/`:host` scopes; they',
+      ' * replace the legacy ui-tokens.ts constants (M29 deletion box). */',
+      ':root {',
+      ...primitiveLines('  '),
+      '}',
+      '',
+      ':host {',
+      ...primitiveLines('  '),
       '}',
     ].join('\n')
   )
@@ -252,6 +293,23 @@ export function generateTokensDoc(): string {
     }
     out.push('')
   }
+  out.push('## Type, radius & elevation (M29)')
+  out.push('')
+  out.push(
+    'The non-color primitives (`packages/ui/src/primitives.ts`) — theme-independent, emitted at both `:root` and `:host` scope. They replace the legacy `ui-tokens.ts` constants (M29 deletion box). Spacing deliberately stays per-surface `px`: the surfaces share no measured scale.'
+  )
+  out.push('')
+  out.push('| Token | Value |')
+  out.push('|---|---|')
+  out.push('| `--vx-font-sans` | `' + FONT_SANS + '` |')
+  out.push('| `--vx-font-mono` | `' + FONT_MONO + '` |')
+  for (const [name, value] of Object.entries(RADII)) {
+    out.push('| `--vx-radius-' + name + '` | `' + value + '` |')
+  }
+  for (const [name, value] of Object.entries(SHADOWS)) {
+    out.push('| `--vx-shadow-' + name + '` | `' + value + '` |')
+  }
+  out.push('')
   out.push('## Motion presets (M32)')
   out.push('')
   out.push(
