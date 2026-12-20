@@ -12,7 +12,7 @@
 | Unit | `pnpm test:unit` | Node | Pure logic: parsers, policy, redaction, index invalidation, protocol schemas | < 90 s |
 | DOM | `pnpm test:dom` | linkedom | Feature wiring against the captured AI-Mode HTML fixtures, minus layout | < 60 s |
 | Contracts | `pnpm test:contracts` | Node | The wire shapes the extension and bridge share (protocol catalogue) | < 15 s |
-| Browser | `pnpm test:browser` | Real Chromium + Firefox (Playwright) | Layout, IntersectionObserver, virtualization, extension boot (popup/background/content), engine parity | < 4 min CI (Linux) |
+| Browser | `pnpm test:browser` | Real Chromium + Firefox (Playwright) | Layout (M25 conversion: booster content-visibility, diag-popover positioning, error-line highlight rects), palette/onboarding characterization, extension boot (popup/background/content), engine parity | < 4 min CI (Linux) |
 | E2E | `pnpm test:e2e` | Real Chromium + real bridge | Full-stack flows: pairing, paste, save, repair against the daemon on :49152 | suite-local |
 | Perf | `pnpm bench` | Node | p95 budgets for every hot seam (router, pack, secrets, index...) | gate |
 | Size | `pnpm size` | Node | Bundle budgets (loader ≤ 3 kB gz, boot ≤ 60 kB gz, chunks ≤ 25 kB gz) | gate |
@@ -117,12 +117,37 @@ testing programme; the perf lab's pieces live in
 - **Chromium**: the built extension loads via `--load-extension`; the suite
   covers content boot, the service worker (background) alive, the popup and
   options pages rendering, and the fixture page with Vexel UI stamped.
+- **M25 layout-conversion stages** (milestones/M25.md): the three
+  layout-dependent claims PAT-07 called out are asserted against the real
+  renderer — computed `content-visibility` (auto/visible split over the
+  `long-30-turn` fixture), the palette trigger lifecycle over real key
+  events (`/` opens, Escape closes, ` @` re-opens in the shadow view), the
+  onboarding tour persistence across pages (skip → no remount through the
+  versioned M3 storage namespace), and — over the REAL
+  content→background→bridge→rustfmt chain — `positionPopover()` geometry
+  (above-placement bottom clamp at `innerHeight-12`; scroll reposition to
+  `badge.bottom + 6` below-placement; 12px side margins) and the pinpoint
+  error-line marker rect inside its `<pre>`. The bridge half is gated:
+  `VEXEL_BROWSER_STRICT_FORMATTERS=1` (CI) makes it a required check,
+  otherwise it runs opportunistically when `rustfmt` is on PATH and is
+  reported as an explicit NOT-RUN row when it is not.
 - **Firefox**: Playwright cannot load MV3 extensions, so Firefox runs the
   engine-parity half: the same fixtures parse and behave under a second
   engine (turn structure, code blocks, IntersectionObserver semantics).
   The extension page-level suite widens to Firefox when the ecosystem
   supports it; the M28 CI matrix runs this Firefox engine-parity leg on
   every main push and release tag.
+
+## M0 ledger layer audit (`pnpm audit:m0`, M25)
+
+The M25 acceptance "Every M0 finding has a test at the correct layer" is a
+gate, not a claim: `scripts/audit-m0-ledger.ts` parses
+`docs/audits/m0-ledger.md` and verifies every `fixed` finding cites an
+EXISTING test file (bare names resolve across packages; stale paths fail —
+the drift this criterion guards), every deferral is milestone-linked, and
+S0/S1 deferrals are surfaced loudly per M0 exit criterion 1. The layer
+distribution of the citations is printed for the reviewability half of the
+claim. CI runs it as a required step next to the link check.
 
 ## Accessibility sweep (`pnpm test:browser` + `pnpm a11y:gate`, M174)
 
