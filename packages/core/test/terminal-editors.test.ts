@@ -388,37 +388,47 @@ describe('M165 acceptance: "Docs verified by scripted run."', () => {
     return [...source.matchAll(DOC_LINES_RE)].map((m) => tokenize((m[1] ?? '').trim()))
   }
 
-  it('every documented `vexel editor` line parses fail-closed', () => {
-    const lines = [
-      ...docCommandLines('../../../docs/editor-integrations.md'),
-      ...docCommandLines('../../../editors/helix/recipes.md'),
-    ]
-    expect(lines.length).toBeGreaterThanOrEqual(5)
-    for (const argv of lines) {
-      const parsed = parseTerminalEditorArgv(argv)
-      expect(parsed.ok, 'doc line must parse: ' + argv.join(' ')).toBe(true)
-    }
-  })
-
-  it('the doc commands cover every command of every editor (the scripted coverage gate)', () => {
-    const lines = [
-      ...docCommandLines('../../../docs/editor-integrations.md'),
-      ...docCommandLines('../../../editors/helix/recipes.md'),
-    ]
-    const commands = new Set<string>()
-    for (const argv of lines) {
-      const parsed = parseTerminalEditorArgv(argv)
-      if (parsed.ok) commands.add(parsed.command)
-    }
-    for (const command of TERMINAL_EDITOR_COMMANDS) {
-      if (command === 'apply-patch') {
-        // The documented apply flow shows pending/patch/resolve as its verbs.
-        expect(commands.has('apply-patch') || commands.has('apply-pending')).toBe(true)
-      } else {
-        expect(commands.has(command), 'docs must show ' + command).toBe(true)
+  // M26: repo-root docs/editors artifacts, absent in the Stryker sandbox;
+  // enforced in every normal vitest pass and in CI.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'every documented `vexel editor` line parses fail-closed',
+    () => {
+      const lines = [
+        ...docCommandLines('../../../docs/editor-integrations.md'),
+        ...docCommandLines('../../../editors/helix/recipes.md'),
+      ]
+      expect(lines.length).toBeGreaterThanOrEqual(5)
+      for (const argv of lines) {
+        const parsed = parseTerminalEditorArgv(argv)
+        expect(parsed.ok, 'doc line must parse: ' + argv.join(' ')).toBe(true)
       }
     }
-  })
+  )
+
+  // M26: repo-root docs/editors artifacts, absent in the Stryker sandbox;
+  // enforced in every normal vitest pass and in CI.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'the doc commands cover every command of every editor (the scripted coverage gate)',
+    () => {
+      const lines = [
+        ...docCommandLines('../../../docs/editor-integrations.md'),
+        ...docCommandLines('../../../editors/helix/recipes.md'),
+      ]
+      const commands = new Set<string>()
+      for (const argv of lines) {
+        const parsed = parseTerminalEditorArgv(argv)
+        if (parsed.ok) commands.add(parsed.command)
+      }
+      for (const command of TERMINAL_EDITOR_COMMANDS) {
+        if (command === 'apply-patch') {
+          // The documented apply flow shows pending/patch/resolve as its verbs.
+          expect(commands.has('apply-patch') || commands.has('apply-pending')).toBe(true)
+        } else {
+          expect(commands.has(command), 'docs must show ' + command).toBe(true)
+        }
+      }
+    }
+  )
 })
 
 describe('M165 scope: "Neovim Lua plugin; Emacs package; Helix recipes" — the client artifacts', () => {
@@ -430,15 +440,21 @@ describe('M165 scope: "Neovim Lua plugin; Emacs package; Helix recipes" — the 
     ])
   })
 
-  it('each client source declares every command flow (the thin clients cannot drift)', () => {
-    for (const client of TERMINAL_EDITOR_CLIENT_FILES) {
-      const source = readFileSync(resolve(import.meta.dirname, '../../../' + client.path), 'utf8')
-      const verdict = planTerminalEditorClients(client.editorId, source)
-      expect(verdict.ok, client.path + ' must declare every flow').toBe(true)
+  // M26: skipped while Stryker mutates — the committed client artifacts
+  // (editors/*) live at the REPO root, outside the package sandbox; the
+  // drift check runs in every normal vitest pass and in CI.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'each client source declares every command flow (the thin clients cannot drift)',
+    () => {
+      for (const client of TERMINAL_EDITOR_CLIENT_FILES) {
+        const source = readFileSync(resolve(import.meta.dirname, '../../../' + client.path), 'utf8')
+        const verdict = planTerminalEditorClients(client.editorId, source)
+        expect(verdict.ok, client.path + ' must declare every flow').toBe(true)
+      }
+      // A source missing a flow refuses with the named ids.
+      const verdict = planTerminalEditorClients('nvim', 'local M = {}\nreturn M')
+      expect(verdict.ok).toBe(false)
+      if (!verdict.ok) expect(verdict.missing.length).toBe(TERMINAL_EDITOR_FLOWS.length)
     }
-    // A source missing a flow refuses with the named ids.
-    const verdict = planTerminalEditorClients('nvim', 'local M = {}\nreturn M')
-    expect(verdict.ok).toBe(false)
-    if (!verdict.ok) expect(verdict.missing.length).toBe(TERMINAL_EDITOR_FLOWS.length)
-  })
+  )
 })
