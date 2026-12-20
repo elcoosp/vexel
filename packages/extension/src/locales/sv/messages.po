@@ -12,6 +12,11 @@ msgstr ""
 msgid " (capped)"
 msgstr " (begränsad)"
 
+#: src/features/workspace-picker-surface.ts:52
+#: src/features/workspace-picker-surface.ts:92
+msgid " (read-only)"
+msgstr ""
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (återställd tur)"
@@ -29,12 +34,12 @@ msgid "(optional)"
 msgstr "(valfritt)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:337
+#: src/features/palette/view-status.ts:29
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# objekt} other {# objekt}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:322
+#: src/features/palette/view-status.ts:14
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# referens — {skillTitle}} other {# referenser — {skillTitle}}}"
 
@@ -80,7 +85,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} dubblett(er) hoppade över"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:149
+#: src/popup.ts:155
 msgid "{0} features degraded"
 msgstr "{0} funktioner degraderade"
 
@@ -153,7 +158,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} av {1} turer valda"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:309
+#: src/features/palette/view-status.ts:47
 msgid "{0} possible secrets"
 msgstr "{0} möjliga hemligheter"
 
@@ -219,11 +224,11 @@ msgstr "{first} och {extra} fler: över storleksgränsen per fil"
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} och {extra} fler: okänd filtyp"
 
-#: src/features/palette/view.ts:334
+#: src/features/palette/view-status.ts:26
 msgid "{localCount} local"
 msgstr "{localCount} lokala"
 
-#: src/features/palette/view.ts:333
+#: src/features/palette/view-status.ts:25
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} lokala • {remoteCount} på skills.sh"
 
@@ -285,7 +290,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} tokens av {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:311
+#: src/features/palette/view-status.ts:49
 msgid "~{0} tok · {scan}"
 msgstr "~{0} tok · {scan}"
 
@@ -337,12 +342,16 @@ msgstr "Accepterad"
 msgid "active patch revision {0}"
 msgstr "ktiv patchrevision {0}"
 
-#: src/options.ts:1095
+#: src/options.ts:1112
 msgid "Active profile"
 msgstr "Aktiv profil"
 
-#: src/options.ts:1043
-#: src/side-panel/panel-surface.ts:282
+#: src/options.ts:121
+msgid "Active workspace"
+msgstr ""
+
+#: src/options.ts:1060
+#: src/side-panel/panel-surface.ts:284
 msgid "Activity log"
 msgstr "Aktivitetslogg"
 
@@ -378,7 +387,7 @@ msgstr "Adoptera preferens"
 msgid "Advanced"
 msgstr "Avancerat"
 
-#: src/options.ts:977
+#: src/options.ts:994
 msgid "Aggregate metrics"
 msgstr "Aggregerade mätvärden"
 
@@ -428,7 +437,7 @@ msgstr "Alla regler (bevis och status)"
 msgid "All sites"
 msgstr "Alla webbplatser"
 
-#: src/popup.ts:145
+#: src/popup.ts:151
 msgid "All systems normal"
 msgstr "Alla system normala"
 
@@ -529,7 +538,7 @@ msgstr "Applicera alla blockerad av policyn: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Applicera alla filer i detta svar som en atominbatch"
 
-#: src/options.ts:850
+#: src/options.ts:867
 msgid "Apply import"
 msgstr "Applicera import"
 
@@ -781,11 +790,11 @@ msgid "auto"
 msgstr "auto"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:271
+#: src/options.ts:274
 msgid "Auto"
 msgstr "Auto"
 
-#: src/popup.ts:203
+#: src/popup.ts:213
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
 
@@ -830,7 +839,7 @@ msgstr "Tillgänglig på skills.sh"
 msgid "Back"
 msgstr "Tillbaka"
 
-#: src/features/palette/view.ts:139
+#: src/features/palette/view.ts:156
 msgid "Back to skills"
 msgstr "Tillbaka till skills"
 
@@ -868,7 +877,7 @@ msgstr "Grenar"
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:796
+#: src/options.ts:813
 msgid "Bridge journal purged"
 msgstr "Bridgejournal rensad"
 
@@ -889,8 +898,8 @@ msgid "Bridge outdated"
 msgstr "Bridge föråldrad"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:232
-#: src/popup.ts:627
+#: src/popup.ts:242
+#: src/popup.ts:695
 msgid "Bridge paired"
 msgstr "Bridge parade"
 
@@ -902,7 +911,7 @@ msgstr "Bridge parade — signerade anrop aktiverade"
 msgid "Bridge pairing"
 msgstr "Bridge-parning"
 
-#: src/popup.ts:227
+#: src/popup.ts:237
 msgid "Bridge pairing expired — pair again"
 msgstr "Bridge-parning utgången — para igen"
 
@@ -910,15 +919,15 @@ msgstr "Bridge-parning utgången — para igen"
 msgid "Bridge running"
 msgstr "Bridge kör"
 
-#: src/options.ts:797
+#: src/options.ts:814
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge onåbar — journal behållen"
 
-#: src/popup.ts:635
+#: src/popup.ts:703
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge onåbar — starta den och försök igen"
 
-#: src/popup.ts:241
+#: src/popup.ts:251
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Bridgeversion: {bridgeRoot}"
 
@@ -979,7 +988,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "edföljande selektorer (ingen patch tillämpad)"
 
 #: src/options.ts:106
-#: src/popup.ts:276
+#: src/popup.ts:286
 msgid "Cache answers on this device"
 msgstr "Cacha svar på denna enhet"
 
@@ -1011,8 +1020,8 @@ msgstr "Cachad senaste utbyte ({0} turer) • Läser"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:849
-#: src/options.ts:880
+#: src/options.ts:866
+#: src/options.ts:897
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -1024,7 +1033,7 @@ msgstr "Avbröts"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "Funktionsbeslut hanteras av din organisations policy — frågor och sparade beviljanden är inaktiverade."
 
-#: src/options.ts:1021
+#: src/options.ts:1038
 msgid "Capability grants"
 msgstr "Funktionsbeviljanden"
 
@@ -1086,8 +1095,8 @@ msgstr "Kedjan bruten på position {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "Kedjan verifierad — varje registrerad post är intakt."
 
-#: src/options.ts:202
-#: src/options.ts:233
+#: src/options.ts:205
+#: src/options.ts:236
 msgid "Change"
 msgstr "Ändra"
 
@@ -1148,11 +1157,11 @@ msgid "Checkpoint restored"
 msgstr "Kontrollpunkt återställd"
 
 #: src/features/checkpoint-timeline-surface.ts:62
-#: src/side-panel/panel-surface.ts:280
+#: src/side-panel/panel-surface.ts:282
 msgid "Checkpoints"
 msgstr "Kontrollpunkter"
 
-#: src/side-panel/panel-surface.ts:411
+#: src/side-panel/panel-surface.ts:410
 msgid "Checkpoints need the local companion — start vexel-companion."
 msgstr "Återställningspunkter kräver den lokala companion — starta vexel-companion."
 
@@ -1191,20 +1200,20 @@ msgstr "Rensa"
 msgid "Clear all"
 msgstr "Rensa allt"
 
-#: src/options.ts:876
+#: src/options.ts:893
 msgid "Clear all Vexel data"
 msgstr "Rensa all Vexeldata"
 
-#: src/options.ts:879
+#: src/options.ts:896
 msgid "Clear all Vexel data?"
 msgstr "Rensa all Vexeldata?"
 
-#: src/popup.ts:279
-#: src/popup.ts:588
+#: src/popup.ts:289
+#: src/popup.ts:656
 msgid "Clear cached threads"
 msgstr "Rensa cachade trådar"
 
-#: src/options.ts:883
+#: src/options.ts:900
 msgid "Clear everything"
 msgstr "Rensa allt"
 
@@ -1213,7 +1222,7 @@ msgstr "Rensa allt"
 msgid "Clear log"
 msgstr "Rensa logg"
 
-#: src/features/palette/view.ts:158
+#: src/features/palette/view.ts:175
 msgid "Clear search"
 msgstr "Rensa sökning"
 
@@ -1222,12 +1231,12 @@ msgid "Clear vectors"
 msgstr "Rensa vektorer"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:798
+#: src/options.ts:815
 msgid "Cleared {0} storage entries"
 msgstr "{0} lagringsposter rensade"
 
-#: src/popup.ts:278
-#: src/popup.ts:585
+#: src/popup.ts:288
+#: src/popup.ts:653
 msgid "Cleared ✓"
 msgstr "Rensat ✓"
 
@@ -1486,7 +1495,7 @@ msgid "Command"
 msgstr "Kommando"
 
 #: src/options.ts:111
-#: src/popup.ts:340
+#: src/popup.ts:405
 msgid "Command palette"
 msgstr "Kommandopalett"
 
@@ -1498,7 +1507,7 @@ msgstr "Kommandon är endast visning — Vexel kör dem aldrig."
 msgid "Commit message copied"
 msgstr "Commitmeddelande kopierat"
 
-#: src/options.ts:132
+#: src/options.ts:135
 msgid "Companion"
 msgstr "Companion"
 
@@ -1580,7 +1589,7 @@ msgstr "Anslut en projektmapp"
 msgid "Connected folder: {0}"
 msgstr "Ansluten mapp: {0}"
 
-#: src/popup.ts:246
+#: src/popup.ts:256
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Ansluten mapp: {localFolderRoot}"
 
@@ -1593,7 +1602,7 @@ msgstr "Ansluten: {0} — du kan stänga detta fönster."
 msgid "Connected: {name} (click to switch)"
 msgstr "Ansluten: {name} (klicka för att byta)"
 
-#: src/options.ts:131
+#: src/options.ts:134
 msgid "Connectivity"
 msgstr "Anslutningar"
 
@@ -1605,7 +1614,7 @@ msgstr "Konsol"
 msgid "Context"
 msgstr "Kontext"
 
-#: src/options.ts:128
+#: src/options.ts:131
 msgid "Context & repair"
 msgstr "Kontext och reparation"
 
@@ -1650,7 +1659,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Konversation exporterad ({kb} kB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:601
+#: src/popup.ts:669
 msgid "Copied"
 msgstr "Kopierat"
 
@@ -1664,7 +1673,7 @@ msgstr "Kopierat — kör det i en terminal och kör kontrollerna igen"
 msgid "Copied {kb} KB — a large copy"
 msgstr "Kopierade {kb} kB — en stor kopia"
 
-#: src/popup.ts:572
+#: src/popup.ts:640
 msgid "Copied ✓"
 msgstr "Kopierat ✓"
 
@@ -1690,11 +1699,11 @@ msgstr "Kopierat med overifierad syntax (rad {errLine})"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:257
-#: src/popup.ts:603
+#: src/popup.ts:267
+#: src/popup.ts:671
 msgid "Copy"
 msgstr "Kopiera"
 
@@ -1726,7 +1735,7 @@ msgstr "Kopiera som Markdown"
 msgid "Copy BibTeX"
 msgstr "Kopiera BibTeX"
 
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Kopiera ren Markdown-tråd till urklipp"
 
@@ -1746,7 +1755,7 @@ msgstr "Kopiera jämförelse som Markdown"
 msgid "Copy CSV"
 msgstr "Kopiera CSV"
 
-#: src/popup.ts:575
+#: src/popup.ts:643
 msgid "Copy diagnostics"
 msgstr "Kopiera diagnostik"
 
@@ -1854,7 +1863,7 @@ msgstr "Kunde inte räknarna."
 msgid "Counters wiped."
 msgstr "Räknarna rensade."
 
-#: src/options.ts:1101
+#: src/options.ts:1118
 msgid "Create from current settings"
 msgstr "Skapa från nuvarande inställningar"
 
@@ -1881,7 +1890,7 @@ msgstr "Data sammanfattad: {0} rader, {1} token istället för {2}"
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Felsök och testa, från start till mål"
 
-#: src/options.ts:119
+#: src/options.ts:122
 msgid "Debug logging"
 msgstr "Debugloggning"
 
@@ -1900,7 +1909,7 @@ msgstr "Standardröst"
 msgid "Delete"
 msgstr "Radera"
 
-#: src/options.ts:1104
+#: src/options.ts:1121
 msgid "Delete active profile"
 msgstr "Radera aktiv profil"
 
@@ -1946,7 +1955,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevToolsreport kopierad — ingen kompositör hittades på denna flik."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:943
+#: src/options.ts:960
 msgid "Diagnostics"
 msgstr "Diagnostik"
 
@@ -2040,7 +2049,7 @@ msgid "Dismiss the suggestion"
 msgstr "Stäng förslaget"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:903
+#: src/options.ts:920
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2197,11 +2206,11 @@ msgstr "Fel och varningar"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Fel fångade på denna enhet — sanerade (sökvägar skrubbade, innehållsfält kastade), grupperade per signatur. Inget lämnar denna enhet om du inte själv exporterar och skickar en report."
 
-#: src/options.ts:948
+#: src/options.ts:965
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Fel fångade på denna enhet, grupperade och sanerade. Reports byggs lokalt och du skickar dem själv — inget skickas automatiskt."
 
-#: src/options.ts:127
+#: src/options.ts:130
 msgid "Essentials"
 msgstr "Grundläggande"
 
@@ -2233,11 +2242,11 @@ msgstr "Uppskattningar använder den on-device-tokenräknaren M42 (±20 % p95-ka
 msgid "Every message"
 msgstr "Varje meddelande"
 
-#: src/options.ts:1048
+#: src/options.ts:1065
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Varje känslig companion-åtgärd — läsningar, skrivningar, kommandon, installationer och beviljandebeslut — registreras i en lokal hashkedjad logg som du kan filtrera, exportera och verifiera."
 
-#: src/options.ts:825
+#: src/options.ts:842
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Varje Vexelbeteende du kan ställa in, med standardvärdet ett klick bort."
 
@@ -2310,7 +2319,7 @@ msgstr "Exportera PNG"
 msgid "Export redacted: {0}"
 msgstr "Export redigerad: {0}"
 
-#: src/options.ts:844
+#: src/options.ts:861
 msgid "Export settings"
 msgstr "Exportera inställningar"
 
@@ -2328,7 +2337,7 @@ msgstr "Exportera SVG"
 msgid "Export thread"
 msgstr "Exportera tråd"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:100
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Exportera…"
@@ -2407,7 +2416,7 @@ msgid "Favorites apply to a branch leaf."
 msgstr "Favoriter gäller ett grenblad."
 
 #: src/options.ts:58
-#: src/popup.ts:351
+#: src/popup.ts:416
 msgid "Features"
 msgstr "Funktioner"
 
@@ -2438,8 +2447,8 @@ msgid "files"
 msgstr "filer"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:85
-#: src/popup.ts:263
+#: src/features/palette/view.ts:95
+#: src/popup.ts:273
 msgid "Files"
 msgstr "Filer"
 
@@ -2448,7 +2457,7 @@ msgstr "Filer"
 msgid "Files ({0})"
 msgstr "Filer ({0})"
 
-#: src/side-panel/panel-surface.ts:272
+#: src/side-panel/panel-surface.ts:274
 msgid "Files & context"
 msgstr "Filer & kontext"
 
@@ -2476,7 +2485,7 @@ msgstr "Filtrera per webbplats"
 msgid "Filter failures"
 msgstr "Filtrera fel"
 
-#: src/features/palette/view.ts:219
+#: src/features/palette/view.ts:236
 msgid "Filter references..."
 msgstr "Filtrera referenser..."
 
@@ -2485,11 +2494,11 @@ msgstr "Filtrera referenser..."
 msgid "Filter rows"
 msgstr "Filtrera rader"
 
-#: src/features/palette/view.ts:222
+#: src/features/palette/view.ts:239
 msgid "Filter skills..."
 msgstr "Filtrera skills..."
 
-#: src/features/palette/view.ts:221
+#: src/features/palette/view.ts:238
 msgid "Filter this folder or search files..."
 msgstr "Filtrera denna mapp eller sök filer..."
 
@@ -2514,7 +2523,7 @@ msgid "First message"
 msgstr "Endast första meddelandet"
 
 #: src/options.ts:115
-#: src/popup.ts:344
+#: src/popup.ts:409
 msgid "First-run onboarding"
 msgstr "Första-gång-onboarding"
 
@@ -2585,11 +2594,11 @@ msgstr "Forge-kontext bifogad i composer-fältet (inte skickat)."
 msgid "Forge context copied — no composer found on this tab."
 msgstr "Forge-kontext kopierad — ingen composer hittades på denna flik."
 
-#: src/popup.ts:223
+#: src/popup.ts:233
 msgid "Forget bridge"
 msgstr "Glöm bridge"
 
-#: src/popup.ts:647
+#: src/popup.ts:715
 msgid "Forgotten ✓"
 msgstr "Glömt ✓"
 
@@ -2792,8 +2801,8 @@ msgstr "Import vägrad — okänt eller korrupt paket."
 msgid "Import review opened"
 msgstr "Importgranskningen öppnades"
 
-#: src/options.ts:841
-#: src/options.ts:848
+#: src/options.ts:858
+#: src/options.ts:865
 msgid "Import settings"
 msgstr "Importera inställningar"
 
@@ -2897,7 +2906,7 @@ msgid "Install failed: {errMsg}"
 msgstr "Installation misslyckades: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:343
+#: src/popup.ts:408
 msgid "Instant preview cache"
 msgstr "Snabbförhandsvisningscache"
 
@@ -2909,7 +2918,7 @@ msgstr "Instruktioner bifogade till composer-fältet — inget skickades."
 msgid "Instructions document"
 msgstr "Instruktionsdokument"
 
-#: src/options.ts:130
+#: src/options.ts:133
 msgid "Intelligence"
 msgstr "Intelligens"
 
@@ -2917,15 +2926,15 @@ msgstr "Intelligens"
 msgid "Interactive tutorials"
 msgstr "Interaktiva guider"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:123
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Interaktiv välkomsttur och lokal mappkonfiguration"
 
-#: src/options.ts:625
+#: src/options.ts:642
 msgid "Invalid JSON — nothing applied"
 msgstr "Ogiltig JSON — inget applicerat"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "Anropa ett MCP-verktyg (M98 användaranropad körare)"
 
@@ -3043,7 +3052,7 @@ msgstr "Senaste försök {at}: {0}"
 msgid "last check: {0}"
 msgstr "enaste kontroll: {0}"
 
-#: src/popup.ts:265
+#: src/popup.ts:275
 msgid "Last prompt"
 msgstr "Senaste prompt"
 
@@ -3061,12 +3070,12 @@ msgstr "enaste utlåtande: {0}"
 msgid "left in place"
 msgstr "lämnade kvar"
 
-#: src/popup.ts:231
+#: src/popup.ts:241
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Legacy-token parade — para igen för att uppgradera"
 
 #: src/features/compare-panel.ts:281
-#: src/side-panel/panel-surface.ts:276
+#: src/side-panel/panel-surface.ts:278
 msgid "Library"
 msgstr "Bibliotek"
 
@@ -3155,7 +3164,7 @@ msgstr "Läser in verktyg…"
 msgid "Loading..."
 msgstr "Laddar..."
 
-#: src/popup.ts:240
+#: src/popup.ts:250
 msgid "Local Bridge Connected"
 msgstr "Lokal bridge ansluten"
 
@@ -3171,7 +3180,7 @@ msgstr "Endast lokala motorer"
 msgid "Local folder connected"
 msgstr "Lokal mapp ansluten"
 
-#: src/popup.ts:245
+#: src/popup.ts:255
 msgid "Local Folder Connected"
 msgstr "Lokal mapp ansluten"
 
@@ -3195,15 +3204,15 @@ msgstr "Lång tråd — modellen kan tappa tidigare detaljer"
 msgid "Low usage"
 msgstr "Låg användning"
 
-#: src/options.ts:134
+#: src/options.ts:137
 msgid "Maintenance"
 msgstr "Underhåll"
 
-#: src/options.ts:925
+#: src/options.ts:942
 msgid "Manage AI models"
 msgstr "Hantera AI-modeller"
 
-#: src/options.ts:933
+#: src/options.ts:950
 msgid "Manage embeddings"
 msgstr "Hantera embeddings"
 
@@ -3228,12 +3237,12 @@ msgstr "Träffar"
 msgid "Math tools"
 msgstr "Matematikverktyg"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:138
 msgid "MCP result inserted"
 msgstr "MCP-resultat infogat"
 
@@ -3341,15 +3350,15 @@ msgstr "Döljt — detta förslag kommer inte tillbaka."
 msgid "Name"
 msgstr "Namn"
 
-#: src/options.ts:575
+#: src/options.ts:592
 msgid "Name the profile first"
 msgstr "Namnge profilen först"
 
-#: src/features/palette/view.ts:188
+#: src/features/palette/view.ts:205
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Navigera: pilar | Infoga: Enter | Förälder: vänster"
 
-#: src/features/palette/view.ts:187
+#: src/features/palette/view.ts:204
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Navigera: pilar | Välj: mellanslag | Bifoga: Enter | Pack: Shift+Enter"
 
@@ -3377,7 +3386,7 @@ msgstr "ny mapp"
 msgid "New folder on save"
 msgstr "Ny mapp vid sparning"
 
-#: src/options.ts:1098
+#: src/options.ts:1115
 msgid "New profile name"
 msgstr "Nytt profilnamn"
 
@@ -3428,7 +3437,7 @@ msgstr "Ingen assistentflik hittades — öppna din assistent och försök igen.
 msgid "No audit entries match the current filters."
 msgstr "Inga loggposter matchar de aktuella filtren."
 
-#: src/options.ts:643
+#: src/options.ts:660
 msgid "No changes"
 msgstr "Inga ändringar"
 
@@ -3466,7 +3475,7 @@ msgstr "Ingen composer hittades — flödesprompten ligger på urklipp."
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "Inga begränsningar hittade — lägg till språk, versioner eller vad som inte får ändras."
 
-#: src/side-panel/panel-surface.ts:326
+#: src/side-panel/panel-surface.ts:328
 msgid "No context packs yet — save one from the composer's pack dialog."
 msgstr "Inga kontextpaket ännu — spara ett från composerns paketdialog."
 
@@ -3565,8 +3574,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "Inga anteckningar än — lägg till en eller godkänn ett förslag."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:95
 #: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "Inga notifieringar än"
 
@@ -3574,12 +3583,12 @@ msgstr "Inga notifieringar än"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Ingen översikt — detta svar har inga rubriker, listor eller kod."
 
-#: src/options.ts:490
+#: src/options.ts:507
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Inga per-webbplats-övertäckningar än — fäst en profil till en webbplats nedan."
 
-#: src/options.ts:444
-#: src/popup.ts:378
+#: src/options.ts:459
+#: src/popup.ts:443
 msgid "No profile"
 msgstr "Ingen profil"
 
@@ -3587,7 +3596,7 @@ msgstr "Ingen profil"
 msgid "No readable text found."
 msgstr "Ingen läsbar text hittad."
 
-#: src/side-panel/panel-surface.ts:299
+#: src/side-panel/panel-surface.ts:301
 msgid "No recent files yet — attach a folder with @ in the composer."
 msgstr "Inga senaste filer ännu — bifoga en mapp med @ i composer-fältet."
 
@@ -3607,7 +3616,7 @@ msgstr "Ingen säker färdighetskatalog för detta namn."
 msgid "No search matches to attach"
 msgstr "Inga sökträffar att bifoga"
 
-#: src/features/palette/view.ts:310
+#: src/features/palette/view-status.ts:48
 msgid "No secrets detected"
 msgstr "Inga hemligheter upptäckta"
 
@@ -3639,7 +3648,7 @@ msgstr "Inga förslag — bevis under tröskeln."
 msgid "No suggestions pending."
 msgstr "Inga väntande förslag."
 
-#: src/side-panel/panel-surface.ts:383
+#: src/side-panel/panel-surface.ts:385
 msgid "No tasks yet — capture a checklist from a conversation into TODO.md."
 msgstr "Inga uppgifter ännu — fånga en lista från en konversation till TODO.md."
 
@@ -3823,7 +3832,7 @@ msgstr "Vid fel"
 msgid "On the page (never while typing)"
 msgstr "På sidan (aldrig medan du skriver)"
 
-#: src/options.ts:915
+#: src/options.ts:932
 msgid "On-device AI"
 msgstr "AI på enheten"
 
@@ -3859,15 +3868,15 @@ msgstr "endast i B"
 msgid "only in B{0}"
 msgstr "endast i B{0}"
 
-#: src/popup.ts:484
+#: src/popup.ts:552
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Öppna en Google AI Mode-flik för att köra turen igen"
 
-#: src/popup.ts:505
+#: src/popup.ts:573
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "Öppna en Google AI Mode-flik för att köra guiderna"
 
-#: src/popup.ts:259
+#: src/popup.ts:269
 msgid "Open Google AI Mode"
 msgstr "Öppna Google AI Mode"
 
@@ -3883,7 +3892,7 @@ msgstr "Öppna ny tråd med detta"
 msgid "Open questions (one per line)"
 msgstr "Öppna frågor (en per rad)"
 
-#: src/popup.ts:668
+#: src/popup.ts:736
 msgid "Open settings"
 msgstr "Öppna inställningar"
 
@@ -3903,7 +3912,7 @@ msgstr "Öppna fusklappen en gång för att fullgöra steget — varje åtgärd 
 msgid "Open the Doctor page"
 msgstr "Öppna Doctor-sidan"
 
-#: src/options.ts:953
+#: src/options.ts:970
 msgid "Open the error log"
 msgstr "Öppna felloggen"
 
@@ -3928,7 +3937,7 @@ msgstr "Öppna trådbibliotekspanelen"
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Öppna Vexelpoppen för att para bridgeen"
 
-#: src/popup.ts:680
+#: src/popup.ts:748
 msgid "Open workspace"
 msgstr "Öppna arbetsytan"
 
@@ -3936,7 +3945,7 @@ msgstr "Öppna arbetsytan"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Optimera långsamma SQL-frågor, sammansatta index och exekveringsplaner."
 
-#: src/options.ts:982
+#: src/options.ts:999
 msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
 msgstr "Valfria räknare, endast aggregerade — av som standard, inga identifierare, grupper under tröskelvärdet lämnar aldrig enheten, och nyttolastförhandsvisningen är exakt vad en sändning överför. Rikta den mot din egen insamlare för egen drift."
 
@@ -3967,7 +3976,7 @@ msgstr "över budget"
 msgid "Override and save skill"
 msgstr "Åsidosätt och spara färdighet"
 
-#: src/options.ts:564
+#: src/options.ts:581
 msgid "Override saved"
 msgstr "Undantag sparat"
 
@@ -4017,7 +4026,7 @@ msgstr "Packar {dirName}/..."
 msgid "Packing Git diff..."
 msgstr "Packar Git-diff..."
 
-#: src/side-panel/panel-surface.ts:274
+#: src/side-panel/panel-surface.ts:276
 msgid "Packs"
 msgstr "Paket"
 
@@ -4025,7 +4034,7 @@ msgstr "Paket"
 msgid "Page clipped — review before attaching"
 msgstr "Sida klippt — granska före bifogning"
 
-#: src/popup.ts:630
+#: src/popup.ts:698
 msgid "Pair"
 msgstr "Para"
 
@@ -4033,7 +4042,7 @@ msgstr "Para"
 msgid "Pair bridge"
 msgstr "Para bridge"
 
-#: src/popup.ts:626
+#: src/popup.ts:694
 msgid "Paired ✓"
 msgstr "Parat ✓"
 
@@ -4074,7 +4083,7 @@ msgid "Paste inline"
 msgstr "Klistra in inline"
 
 #: src/options.ts:109
-#: src/popup.ts:339
+#: src/popup.ts:404
 msgid "Paste interception"
 msgstr "Klippboard-interception"
 
@@ -4203,7 +4212,7 @@ msgstr "Välj mapp"
 msgid "Pin"
 msgstr "Fäst"
 
-#: src/options.ts:1111
+#: src/options.ts:1128
 msgid "Pin override"
 msgstr "Fäst undantag"
 
@@ -4216,7 +4225,7 @@ msgstr "fäst"
 msgid "Pinned"
 msgstr "Fäst"
 
-#: src/options.ts:338
+#: src/options.ts:353
 msgid "Pinned by policy"
 msgstr "Fäst av policy"
 
@@ -4263,19 +4272,19 @@ msgstr "Möjliga hemligheter: {0}"
 msgid "Possible typosquat"
 msgstr "Möjlig typosquat"
 
-#: src/options.ts:121
+#: src/options.ts:124
 msgid "Power-user mode"
 msgstr "Avancerat användarläge"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode off"
 msgstr "Avancerat användarläge av"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode on"
 msgstr "Avancerat användarläge på"
 
-#: src/options.ts:836
+#: src/options.ts:853
 msgid "Power-user mode reveals every group, densifies the layout and enables the keyboard layer: \"/\" focuses search, \"[\" and \"]\" move between groups, Alt+P toggles the mode."
 msgstr "Det avancerade användarläget visar alla grupper, tätnar layouten och aktiverar tangentbordet: \"/\" fokuserar sökrutan, \"[\" och \"]\" byter grupp, Alt+P växlar läget."
 
@@ -4296,7 +4305,7 @@ msgstr "Preamble-token:"
 msgid "Preferred voice"
 msgstr "Föredragen röst"
 
-#: src/options.ts:210
+#: src/options.ts:213
 msgid "Press keys…"
 msgstr "Tryck tangenter…"
 
@@ -4332,28 +4341,28 @@ msgstr "Föregående prompt"
 msgid "Privacy"
 msgstr "Integritet"
 
-#: src/options.ts:129
+#: src/options.ts:132
 msgid "Privacy & redaction"
 msgstr "Integritet & maskering"
 
-#: src/options.ts:1110
-#: src/popup.ts:393
+#: src/options.ts:1127
+#: src/popup.ts:458
 msgid "Profile"
 msgstr "Profil"
 
-#: src/options.ts:526
+#: src/options.ts:543
 msgid "Profile applied"
 msgstr "Profil applicerad"
 
-#: src/options.ts:584
+#: src/options.ts:601
 msgid "Profile created from current settings"
 msgstr "Profil skapad från nuvarande inställningar"
 
-#: src/options.ts:546
+#: src/options.ts:563
 msgid "Profile deleted"
 msgstr "Profil raderad"
 
-#: src/options.ts:1085
+#: src/options.ts:1102
 msgid "Profiles & per-site settings"
 msgstr "Profiler och per-webbplats-inställningar"
 
@@ -4570,7 +4579,7 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Återsammanställt från delade block (ingen inbyggd syntaxkontroll tillgänglig)"
 
 #: src/options.ts:116
-#: src/popup.ts:345
+#: src/popup.ts:410
 msgid "Recent files cache"
 msgstr "Senaste filers cache"
 
@@ -4673,7 +4682,7 @@ msgstr "Remappa sidans genvägar på inställningssidan; genvägen på webbläsa
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:479
+#: src/options.ts:496
 msgid "Remove"
 msgstr "Ta bort"
 
@@ -4717,7 +4726,7 @@ msgid "Remove selected"
 msgstr "Ta bort valda"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:480
+#: src/options.ts:497
 msgid "Remove the override for {0}"
 msgstr "Ta bort undantaget för {0}"
 
@@ -4759,7 +4768,7 @@ msgstr "Upprepad steg"
 msgid "repeats"
 msgstr "upprepningar"
 
-#: src/popup.ts:272
+#: src/popup.ts:282
 msgid "Report a bug"
 msgstr "Rapportera en bugg"
 
@@ -4795,16 +4804,16 @@ msgstr "Repro-paket skapat — granska förhandsvisningen och kopiera eller häm
 msgid "Requesting microphone…"
 msgstr "Begär mikrofon…"
 
-#: src/options.ts:346
+#: src/options.ts:361
 msgid "Reset"
 msgstr "Återställ"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:347
+#: src/options.ts:362
 msgid "Reset {0} to its default"
 msgstr "Återställ {0} till standard"
 
-#: src/options.ts:845
+#: src/options.ts:862
 msgid "Reset all"
 msgstr "Återställ allt"
 
@@ -4820,7 +4829,7 @@ msgstr "Återställ preferenser"
 msgid "Reset session"
 msgstr "Återställ session"
 
-#: src/options.ts:169
+#: src/options.ts:172
 msgid "Reset undone"
 msgstr "Återställning ångrad"
 
@@ -4837,7 +4846,7 @@ msgstr "Respektera ignore-regler"
 msgid "Restore"
 msgstr "Återställ"
 
-#: src/options.ts:159
+#: src/options.ts:162
 msgid "Restore the settings from before the reset"
 msgstr "Återställ inställningarna från före återställningen"
 
@@ -5018,11 +5027,11 @@ msgstr "Regler:"
 
 #: src/features/command-run-surface.ts:267
 #: src/features/notebook-panel.ts:342
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -5030,7 +5039,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "Kör cell"
 
-#: src/options.ts:911
+#: src/options.ts:928
 msgid "Run checks"
 msgstr "Kör kontroller"
 
@@ -5042,7 +5051,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "Kör pipeline"
 
-#: src/options.ts:908
+#: src/options.ts:925
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Kör anslutnings- och lagringskontrollerna — varenda problem den hittar kommer med en fix."
 
@@ -5110,7 +5119,7 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "Spara kodblock till lokal fil via Vexel Bridge"
 
 #: src/options.ts:112
-#: src/popup.ts:341
+#: src/popup.ts:406
 msgid "Save code to file"
 msgstr "Spara kod till fil"
 
@@ -5137,7 +5146,7 @@ msgstr "Spara färdighet"
 msgid "Save snippet"
 msgstr "Spara snippet"
 
-#: src/options.ts:1090
+#: src/options.ts:1107
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Spara nuvarande inställningar som en namngiven profil, byt profiler och fäst en till en webbplats."
 
@@ -5150,7 +5159,7 @@ msgstr "Spara denna tråds kodblock"
 msgid "Save to file"
 msgstr "Spara till fil"
 
-#: src/options.ts:307
+#: src/options.ts:310
 msgid "Saved"
 msgstr "Sparat"
 
@@ -5163,11 +5172,11 @@ msgstr "Sparat {relPath} ({remoteBytes} B)"
 msgid "Saved ✓"
 msgstr "Sparat ✓"
 
-#: src/side-panel/panel-surface.ts:369
+#: src/side-panel/panel-surface.ts:371
 msgid "Saved conversations"
 msgstr "Sparade konversationer"
 
-#: src/side-panel/panel-surface.ts:361
+#: src/side-panel/panel-surface.ts:363
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "Sparade konversationer är krypterade i vila — öppna bibliotekspanelen."
 
@@ -5222,7 +5231,7 @@ msgstr "Skrolla till senaste prompt"
 msgid "Scroll to your last prompt"
 msgstr "Skrolla till din senaste prompt"
 
-#: src/features/palette/view.ts:151
+#: src/features/palette/view.ts:168
 msgid "Search a skill or file..."
 msgstr "Sök en skill eller fil..."
 
@@ -5246,7 +5255,7 @@ msgstr "Sök prompts"
 msgid "Search prompts…"
 msgstr "Sök prompts…"
 
-#: src/options.ts:830
+#: src/options.ts:847
 msgid "Search settings"
 msgstr "Sök i inställningar"
 
@@ -5353,7 +5362,7 @@ msgid "selected"
 msgstr "valda"
 
 #: src/options.ts:61
-#: src/options.ts:963
+#: src/options.ts:980
 msgid "Selector hot-patches"
 msgstr "nabbpatchar för selektorer"
 
@@ -5417,19 +5426,19 @@ msgstr "Sätter tråden i Felsökningsläge — evidensbaserad rotorsaksanalys."
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Sätter tråden i Granskningsläge — noggrann och strukturerad kodgranskning."
 
-#: src/options.ts:689
+#: src/options.ts:706
 msgid "Settings exported"
 msgstr "Inställningar exporterade"
 
-#: src/options.ts:676
+#: src/options.ts:693
 msgid "Settings imported"
 msgstr "Inställningar importerade"
 
-#: src/options.ts:861
+#: src/options.ts:878
 msgid "Settings reset — defaults restored"
 msgstr "Inställningar återställda — standardvärden återställda"
 
-#: src/options.ts:377
+#: src/options.ts:392
 msgid "Settings sections"
 msgstr "Inställningsavsnitt"
 
@@ -5500,7 +5509,7 @@ msgstr "Logga in på GitHub i Vexels nyckelring först."
 msgid "Signed selector hot-patches"
 msgstr "ignerade snabbpatchar för selektorer"
 
-#: src/options.ts:968
+#: src/options.ts:985
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ignerade, enbart data-selektoruppdateringar vid webbplatsdrift — av som standard, verifierade mot en fast nyckel; de medföljande selektorerna fungerar alltid."
 
@@ -5508,15 +5517,15 @@ msgstr "ignerade, enbart data-selektoruppdateringar vid webbplatsdrift — av so
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Förenkla komplexa funktioner, ta bort död kod och förbättra typsäkerhet utan beteendeändringar."
 
-#: src/options.ts:1107
+#: src/options.ts:1124
 msgid "Site (host or *.suffix)"
 msgstr "Webbplats (värd eller *.suffix)"
 
-#: src/options.ts:995
+#: src/options.ts:1012
 msgid "Site access"
 msgstr "Webbplatsåtkomst"
 
-#: src/options.ts:1066
+#: src/options.ts:1083
 msgid "Site capability matrix"
 msgstr "Matris av webbplatskapabiliteter"
 
@@ -5595,9 +5604,9 @@ msgstr "Skill uppdaterad — i karantän till regranskning"
 msgid "Skill write failed"
 msgstr "Skill-skrivning misslyckades"
 
-#: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:142
-#: src/popup.ts:261
+#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:159
+#: src/popup.ts:271
 msgid "Skills"
 msgstr "Skills"
 
@@ -5727,7 +5736,7 @@ msgstr "Stagat till indexet"
 msgid "Staging failed"
 msgstr "Staging misslyckades"
 
-#: src/popup.ts:268
+#: src/popup.ts:278
 msgid "Star on GitHub"
 msgstr "Stjärnmärk på GitHub"
 
@@ -5794,7 +5803,7 @@ msgstr "Stoppa"
 msgid "Storage quota tight"
 msgstr "Lagringskvot trång"
 
-#: src/options.ts:716
+#: src/options.ts:733
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Lagring otillgänglig — inget rensades"
 
@@ -5893,12 +5902,12 @@ msgstr "symbol"
 msgid "Symbols"
 msgstr "Symboler"
 
-#: src/side-panel/panel-surface.ts:149
+#: src/side-panel/panel-surface.ts:150
 msgid "Sync unavailable — this window stands alone."
 msgstr "Synkronisering otillgänglig — detta fönster står ensamt."
 
-#: src/side-panel/panel-surface.ts:149
-#: src/side-panel/panel-surface.ts:166
+#: src/side-panel/panel-surface.ts:151
+#: src/side-panel/panel-surface.ts:168
 msgid "Synced across tabs."
 msgstr "Synkroniserat mellan flikar."
 
@@ -5942,7 +5951,7 @@ msgstr "Taggar (kommaseparerade)"
 msgid "Tail attached to composer"
 msgstr "Loggsvans bifogad till redigeraren"
 
-#: src/side-panel/panel-surface.ts:278
+#: src/side-panel/panel-surface.ts:280
 msgid "Tasks"
 msgstr "Uppgifter"
 
@@ -5982,7 +5991,7 @@ msgstr "Textigenkänning vägrad på denna enhet."
 msgid "That does not look like a site origin."
 msgstr "Det ser inte ut som ett webbplatsorigo."
 
-#: src/side-panel/panel-surface.ts:420
+#: src/side-panel/panel-surface.ts:419
 msgid "The activity log needs the local companion — start vexel-companion."
 msgstr "Aktivitetsloggen kräver den lokala companion — starta vexel-companion."
 
@@ -5998,7 +6007,7 @@ msgstr "Grenträdet behöver trådbiblioteket — aktivera det i inställningarn
 msgid "The browser refused the request — nothing was changed."
 msgstr "Webbläsaren vägrade anropet — inget ändrades."
 
-#: src/options.ts:920
+#: src/options.ts:937
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Webbläsarens inbyggda modeller och den medföljande lokala motorn — allt körs på denna enhet."
 
@@ -6038,7 +6047,7 @@ msgstr "Companion nekade indragningen — körs M74:s policy-yta?"
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "Companion nekade verifieringen — körs M75:s audit-yta?"
 
-#: src/options.ts:1026
+#: src/options.ts:1043
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "Companion vägrar skrivningar, formatterarkörningar och skill-installationer utan ett uttryckligt beviljande — beslut minns per omfattning (en gång, session, alltid) och indragning verkar omedelbart."
 
@@ -6118,7 +6127,7 @@ msgstr "Talenginen misslyckades (nätverk)."
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "Det sparade flödestillståndet är otillgängligt — starta ett flöde."
 
-#: src/side-panel/panel-surface.ts:354
+#: src/side-panel/panel-surface.ts:356
 msgid "The thread library is empty — save a conversation to build it."
 msgstr "Trådbiblioteket är tomt — spara en konversation för att fylla det."
 
@@ -6133,6 +6142,10 @@ msgstr "Arbetsytan kunde inte läsas."
 #: src/options.ts:66
 msgid "Theme"
 msgstr "Tema"
+
+#: src/features/workspace-picker-surface.ts:67
+msgid "This bridge still serves your legacy $HOME root — register real workspaces instead:"
+msgstr ""
 
 #: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
@@ -6180,7 +6193,7 @@ msgstr "Denna sida ser ut som en hälso- eller medicinsk portal."
 msgid "This page looks like an email inbox."
 msgstr "Denna sida ser ut som en e-postinkorg."
 
-#: src/options.ts:888
+#: src/options.ts:905
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Detta tar permanent bort alla Vexellagringsposter, den krypterade svarscachen och dess nyckel, den anslutna mappens autentiseringsuppgift, cachade filer och bridgeens parningsnyckel på denna enhet. Inställningar återgår till standard. Detta kan inte ångras."
 
@@ -6201,7 +6214,7 @@ msgid "Thread captured"
 msgstr "Tråd fångad"
 
 #: src/options.ts:113
-#: src/popup.ts:342
+#: src/popup.ts:407
 msgid "Thread export & TOC"
 msgstr "Trådexport & TOC"
 
@@ -6299,7 +6312,7 @@ msgstr "Tokenuppskattning"
 msgid "tokens"
 msgstr "tokens"
 
-#: src/popup.ts:637
+#: src/popup.ts:705
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "För många försök — generera en ny kod på bridgeen"
 
@@ -6319,7 +6332,7 @@ msgstr "Verktyg"
 msgid "Transcript inserted"
 msgstr "Transkript infogat"
 
-#: src/options.ts:133
+#: src/options.ts:136
 msgid "Transparency"
 msgstr "Transparens"
 
@@ -6383,7 +6396,7 @@ msgstr "Turer att behålla renderade"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "Guiden slutförd — framstegen sparades lokalt"
 
-#: src/popup.ts:252
+#: src/popup.ts:262
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Skriv @ i Google AI Mode för att välja en lokal mapp, eller starta den valfria CLI-bridgeen:"
 
@@ -6444,7 +6457,7 @@ msgstr "Ångra misslyckades för vissa filer"
 msgid "Undo fix"
 msgstr "Ångra fix"
 
-#: src/options.ts:158
+#: src/options.ts:161
 msgid "Undo reset"
 msgstr "Ångra återställning"
 
@@ -6647,11 +6660,11 @@ msgstr "Vexel sessionsläge"
 msgid "Vexel session modes"
 msgstr "Vexel sessionslägen"
 
-#: src/options.ts:820
+#: src/options.ts:837
 msgid "Vexel settings"
 msgstr "Vexelinställningar"
 
-#: src/options.ts:1000
+#: src/options.ts:1017
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel vilar på origo du inte beviljat — att aktivera en webbplats innebär en explicit behörighetsprompt per origo och kan återkallas när som helst."
 
@@ -6708,7 +6721,7 @@ msgstr "Web clipper"
 msgid "Welcome to Vexel"
 msgstr "Välkommen till Vexel"
 
-#: src/options.ts:1071
+#: src/options.ts:1088
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Vad varje stödd webbplats aktiverar, genererat från de registrerade adapterna."
 
@@ -6757,6 +6770,10 @@ msgstr "Flöden"
 msgid "workspace"
 msgstr "arbetsyta"
 
+#: src/features/workspace-picker-surface.ts:88
+msgid "Workspace"
+msgstr ""
+
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
@@ -6765,11 +6782,11 @@ msgstr "Workspace commands"
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
-#: src/side-panel/panel-surface.ts:201
+#: src/side-panel/panel-surface.ts:203
 msgid "Workspace view unchanged."
 msgstr "Arbetsytevy oförändrad."
 
-#: src/side-panel/panel-surface.ts:154
+#: src/side-panel/panel-surface.ts:156
 msgid "Workspace views"
 msgstr "Arbetsytevyer"
 
@@ -6781,7 +6798,7 @@ msgstr "Bryt rader"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "Skriv tester med /test-suite"
 
-#: src/popup.ts:639
+#: src/popup.ts:707
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Fel parningskod — kontrollera bridgefönstret"
 
@@ -6793,7 +6810,7 @@ msgstr "Du är offline och endast en molnmotor är tillgänglig."
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "Ditt kompositörutkast är tomt — skriv en prompt först."
 
-#: src/popup.ts:250
+#: src/popup.ts:260
 msgid "Zero-Server Mode Ready"
 msgstr "Serverfritt läge redo"
 
