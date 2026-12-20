@@ -1,3 +1,4 @@
+import { notifyLiveAttach } from './live-context.ts'
 /**
  * M34 (milestones/M34.md) — the palette feature wrapper. "Delete the
  * closure; keep public `initCommandPalette` as feature wrapper." Composition
@@ -20,6 +21,7 @@ import { createFuzzySources, syncPaletteOpen } from './palette/sources.ts'
 import { createPaletteView, type PaletteView } from './palette/view.ts'
 import { createPaletteDock, type PaletteDock } from './palette/dock.ts'
 import { createChipLedger } from './palette/chips.ts'
+
 import { createChipsBar } from './palette/chips-view.ts'
 import {
   findVisibleInput,
@@ -68,6 +70,9 @@ export function initCommandPalette(notify: NotifyFn): () => void {
       chipLedger.add(activeInput, chip)
       chipsBar.setActiveComposer(activeInput)
       chipsBar.render()
+      // M100: the live-context attach sink (no-op while the feature is
+      // not booted — the attach flow never depends on it).
+      notifyLiveAttach(chip)
     },
   })
 
