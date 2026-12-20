@@ -72,6 +72,11 @@ const SECTION_SCHEMA_RE = /^vexel\.[a-z-]+\/v1$/
 
 /** Canonical JSON: sorted object keys, stable bytes — the checksum basis. */
 export function canonicalJson(value: unknown): string {
+  // Negative zero: JSON.stringify collapses -0 to "0", which loses the sign
+  // across the export → import round-trip (the M197 property test caught
+  // it). Emit "-0" so the canonical bytes stay lossless; JSON.parse reads
+  // it back as -0.
+  if (value === 0 && Object.is(value, -0)) return '-0'
   if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null'
   if (Array.isArray(value)) return '[' + value.map((v) => canonicalJson(v)).join(',') + ']'
   const keys = Object.keys(value as Record<string, unknown>).sort()
