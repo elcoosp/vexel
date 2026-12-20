@@ -482,6 +482,17 @@ export interface VexelSettings {
      * and byte caps, sanitized outputs).
      */
     notebook: boolean
+    /**
+     * M100: the live-context nudge card (N files changed since attached;
+     * attach diffs or refresh). Default on — the card only ever offers an
+     * action (nothing sends), the deltas ride the M18 secret policy and the
+     * M42 token estimate, and the per-thread mute is the finer control.
+     * Registered in SETTINGS_FIELDS at the M100 delivery; the
+     * DEFAULT_SETTINGS entry was missing until the M162 platform gate
+     * caught it — every settings patch over the features group rejected
+     * the field and the M64/M140 drills ran red.
+     */
+    liveContext: boolean
   }
   /**
    * M124 (milestones/M124.md): the context-budget configuration —
@@ -767,6 +778,11 @@ export const DEFAULT_SETTINGS: VexelSettings = {
     // M133: notebook mode is OPT-IN (default OFF — running code is the
     // command-runner risk class, M76's precedent; see ADR 0100).
     notebook: false,
+    // M100: the live-context nudge card is default-on (it only offers an
+    // action, never sends; the M18/M42 budgets ride the composer). The
+    // default landed with the M162 platform-gate fix — see the interface
+    // note above.
+    liveContext: true,
   },
   budget: {
     // M124: the meter needs SOME window to measure against — 128k is the
@@ -1554,7 +1570,7 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     default: true,
     description:
       'Kill switch: the M100 live-context nudge card — N files changed since attached; attach diffs or refresh.',
-    since: '2.6.0',
+    since: '0.4.0',
     stability: 'experimental',
   },
   {
