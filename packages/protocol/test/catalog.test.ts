@@ -133,6 +133,13 @@ describe('protocol/catalog — message catalogue v1', () => {
         'logs.attach',
         'logs.tail',
         'library.thread',
+        // M100 (milestones/M100.md): the live-context wire — subscribe,
+        // unsubscribe, attach and the per-thread mute ride the `workspace`
+        // capability alone (registry state is metadata only).
+        'live.attach',
+        'live.setMuted',
+        'live.subscribe',
+        'live.unsubscribe',
         'notify.history',
         'notify.push',
         // M51: parser-backed repair verification (the verified-syntax badge).
