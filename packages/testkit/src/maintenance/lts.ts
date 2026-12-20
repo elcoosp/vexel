@@ -229,11 +229,11 @@ export function dueForRemoval(record: DeprecationRecord, asOf: number): boolean 
  *   timeline headers and the startup warns
  *   (packages/bridge/src/v2/deprecation.ts); the migration path is
  *   `vexel-companion migrate-from-bridge` — docs/companion/bridge-migration.md.
- * - `dep-ui-tokens-legacy-constants` — `src/features/ui-tokens.ts`
- *   documents itself as "Legacy TS design-token constants … deleted
- *   when the last surface CSS role leaves" (AGENTS.md §1); @vexel/ui's
- *   generated tokens replace it. Deprecated in v0.3.0 with the full
- *   90-day notice budget.
+ * - `dep-ui-tokens-legacy-constants` — RESOLVED and retired from the
+ *   registry (M29): the last 19 surface styles migrated onto the generated
+ *   `--vx-*` variables and `ui-tokens.ts` was deleted, so the record —
+ *   "deprecated in v0.3.0, replaced by @vexel/ui's generated tokens" — has
+ *   nothing left to deprecate.
  */
 export const DEPRECATIONS: readonly DeprecationRecord[] = [
   {
@@ -248,18 +248,6 @@ export const DEPRECATIONS: readonly DeprecationRecord[] = [
     replacedBy:
       'the companion Native Messaging transport (packages/protocol/src/companion.ts seam)',
     migration: 'docs/companion/bridge-migration.md',
-  },
-  {
-    id: 'dep-ui-tokens-legacy-constants',
-    feature: 'packages/extension/src/features/ui-tokens.ts',
-    kind: 'deprecated',
-    deprecatedIn: 'v0.3.0',
-    deprecatedAt: Date.UTC(2029, 6, 1),
-    removalEarliest: Date.UTC(2029, 9, 30),
-    noticeDays: 91,
-    replacedBy:
-      '@vexel/ui generated tokens (packages/ui/src/tokens.css via scripts/generate-tokens.ts)',
-    migration: 'docs/design-tokens.md',
   },
 ]
 
