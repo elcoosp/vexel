@@ -1,7 +1,6 @@
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import type { SecretFinding } from '@vexel/core'
-import { UI_COLORS, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 import { createLucideIcon } from './icons'
 
 /**
@@ -44,12 +43,12 @@ export interface SecretsDialogOptions {
 const DIALOG_CSS = [
   ':host { all: initial; color-scheme: light; }',
   '.overlay { position: fixed; inset: 0; z-index: 2147483645; background: rgba(15, 23, 42, 0.32); display: flex; align-items: center; justify-content: center; font-family: ' +
-    UI_FONT_SANS +
+    'var(--vx-font-sans)' +
     '; }',
   '.panel { background: #ffffff; color: #1f2937; width: min(420px, calc(100vw - 32px)); max-height: min(70vh, 520px); display: flex; flex-direction: column; border-radius: ' +
-    UI_RADII.card +
+    'var(--vx-radius-card)' +
     '; box-shadow: ' +
-    UI_SHADOWS.popover +
+    'var(--vx-shadow-popover)' +
     '; border: 1px solid rgba(15, 23, 42, 0.08); overflow: hidden; }',
   '.head { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px 10px; }',
   '.head-icon { flex: none; width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(234, 179, 8, 0.14); color: #a16207; }',
@@ -57,16 +56,16 @@ const DIALOG_CSS = [
   '.subtitle { font-size: 12px; color: #6b7280; margin: 3px 0 0; word-break: break-all; }',
   '.list { margin: 0; padding: 4px 16px 8px; overflow-y: auto; list-style: none; }',
   '.finding { display: flex; gap: 10px; align-items: baseline; padding: 7px 10px; margin: 4px 0; border-radius: ' +
-    UI_RADII.row +
+    'var(--vx-radius-row)' +
     '; background: rgba(234, 179, 8, 0.08); font-size: 12px; }',
   '.rule { font-weight: 650; color: #92400e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }',
   '.where { color: #6b7280; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }',
   '.preview { color: #374151; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }',
   '.actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid rgba(15, 23, 42, 0.06); }',
   '.btn { appearance: none; border: 1px solid rgba(15, 23, 42, 0.12); background: #ffffff; color: #111827; font: inherit; font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: ' +
-    UI_RADII.row +
+    'var(--vx-radius-row)' +
     '; cursor: pointer; }',
-  '.btn:hover { background: ' + UI_COLORS.surfaceHover + '; }',
+  '.btn:hover { background: ' + 'var(--vx-surface-hover)' + '; }',
   '.btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }',
   '.btn.primary:hover { background: #1e40af; }',
   '.btn:focus-visible, .close-btn:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }',
