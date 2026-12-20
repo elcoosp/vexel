@@ -12,6 +12,11 @@ msgstr ""
 msgid " (capped)"
 msgstr " (limitado)"
 
+#: src/features/workspace-picker-surface.ts:52
+#: src/features/workspace-picker-surface.ts:92
+msgid " (read-only)"
+msgstr ""
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (turno restaurado)"
@@ -29,12 +34,12 @@ msgid "(optional)"
 msgstr "(opcional)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:337
+#: src/features/palette/view-status.ts:29
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# elemento} many {# elementos} other {# elementos}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:322
+#: src/features/palette/view-status.ts:14
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# referencia — {skillTitle}} many {# referencias — {skillTitle}} other {# referencias — {skillTitle}}}"
 
@@ -80,7 +85,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} duplicado(s) omitido(s)"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:149
+#: src/popup.ts:155
 msgid "{0} features degraded"
 msgstr "{0} funciones degradadas"
 
@@ -153,7 +158,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} de {1} turnos seleccionados"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:309
+#: src/features/palette/view-status.ts:47
 msgid "{0} possible secrets"
 msgstr "{0} posibles secretos"
 
@@ -222,11 +227,11 @@ msgstr "{first} y {extra} más: tipo de archivo desconocido"
 #~ msgid "{installsCount} installs"
 #~ msgstr "{installsCount} instalaciones"
 
-#: src/features/palette/view.ts:334
+#: src/features/palette/view-status.ts:26
 msgid "{localCount} local"
 msgstr "{localCount} locales"
 
-#: src/features/palette/view.ts:333
+#: src/features/palette/view-status.ts:25
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} locales • {remoteCount} en skills.sh"
 
@@ -300,7 +305,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "≈ {0} de {1} tokens ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:311
+#: src/features/palette/view-status.ts:49
 msgid "~{0} tok · {scan}"
 msgstr "~{0} tokens · {scan}"
 
@@ -370,12 +375,16 @@ msgstr "Aceptado"
 msgid "active patch revision {0}"
 msgstr "evisión del parche activo {0}"
 
-#: src/options.ts:1095
+#: src/options.ts:1112
 msgid "Active profile"
 msgstr "Perfil activo"
 
-#: src/options.ts:1043
-#: src/side-panel/panel-surface.ts:282
+#: src/options.ts:121
+msgid "Active workspace"
+msgstr ""
+
+#: src/options.ts:1060
+#: src/side-panel/panel-surface.ts:284
 msgid "Activity log"
 msgstr "Registro de actividad"
 
@@ -411,7 +420,7 @@ msgstr "Adoptar preferencia"
 msgid "Advanced"
 msgstr "Avanzado"
 
-#: src/options.ts:977
+#: src/options.ts:994
 msgid "Aggregate metrics"
 msgstr "Métricas agregadas"
 
@@ -461,7 +470,7 @@ msgstr "Todas las reglas (evidencia y estado)"
 msgid "All sites"
 msgstr "Todos los sitios"
 
-#: src/popup.ts:145
+#: src/popup.ts:151
 msgid "All systems normal"
 msgstr "Todos los sistemas funcionan"
 
@@ -562,7 +571,7 @@ msgstr "Aplicar todo bloqueado por la política: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Aplica todos los archivos de esta respuesta como un lote atómico"
 
-#: src/options.ts:850
+#: src/options.ts:867
 msgid "Apply import"
 msgstr "Aplicar importación"
 
@@ -817,11 +826,11 @@ msgid "auto"
 msgstr "auto"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:271
+#: src/options.ts:274
 msgid "Auto"
 msgstr "Auto"
 
-#: src/popup.ts:203
+#: src/popup.ts:213
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
 
@@ -866,7 +875,7 @@ msgstr "Disponible en skills.sh"
 msgid "Back"
 msgstr "Volver"
 
-#: src/features/palette/view.ts:139
+#: src/features/palette/view.ts:156
 msgid "Back to skills"
 msgstr "Volver a Skills"
 
@@ -904,7 +913,7 @@ msgstr "Ramas"
 msgid "Bridge"
 msgstr "Puente"
 
-#: src/options.ts:796
+#: src/options.ts:813
 msgid "Bridge journal purged"
 msgstr "Diario del bridge purgado"
 
@@ -925,8 +934,8 @@ msgid "Bridge outdated"
 msgstr "Puente obsoleto"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:232
-#: src/popup.ts:627
+#: src/popup.ts:242
+#: src/popup.ts:695
 msgid "Bridge paired"
 msgstr "Bridge vinculado"
 
@@ -938,7 +947,7 @@ msgstr "Puente emparejado — peticiones firmadas activadas"
 msgid "Bridge pairing"
 msgstr "Emparejamiento del puente"
 
-#: src/popup.ts:227
+#: src/popup.ts:237
 msgid "Bridge pairing expired — pair again"
 msgstr "El emparejamiento del bridge expiró — vuelve a vincular"
 
@@ -946,15 +955,15 @@ msgstr "El emparejamiento del bridge expiró — vuelve a vincular"
 msgid "Bridge running"
 msgstr "Puente en ejecución"
 
-#: src/options.ts:797
+#: src/options.ts:814
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge inaccesible — diario conservado"
 
-#: src/popup.ts:635
+#: src/popup.ts:703
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge inaccesible — inícialo e inténtalo de nuevo"
 
-#: src/popup.ts:241
+#: src/popup.ts:251
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Versión del puente: {bridgeRoot}"
 
@@ -1015,7 +1024,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "electores integrados (sin parche aplicado)"
 
 #: src/options.ts:106
-#: src/popup.ts:276
+#: src/popup.ts:286
 msgid "Cache answers on this device"
 msgstr "Guardar respuestas en este dispositivo"
 
@@ -1047,8 +1056,8 @@ msgstr "Último intercambio en caché ({0} turnos) • Leyendo"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:849
-#: src/options.ts:880
+#: src/options.ts:866
+#: src/options.ts:897
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -1060,7 +1069,7 @@ msgstr "Cancelado"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "Las decisiones de capacidades las gestiona la política de su organización: las solicitudes y las concesiones recordadas están desactivadas."
 
-#: src/options.ts:1021
+#: src/options.ts:1038
 msgid "Capability grants"
 msgstr "Concesiones de capacidades"
 
@@ -1122,8 +1131,8 @@ msgstr "Cadena rota en la posición {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "Cadena verificada: cada entrada registrada está intacta."
 
-#: src/options.ts:202
-#: src/options.ts:233
+#: src/options.ts:205
+#: src/options.ts:236
 msgid "Change"
 msgstr "Cambiar"
 
@@ -1184,11 +1193,11 @@ msgid "Checkpoint restored"
 msgstr "Punto de control restaurado"
 
 #: src/features/checkpoint-timeline-surface.ts:62
-#: src/side-panel/panel-surface.ts:280
+#: src/side-panel/panel-surface.ts:282
 msgid "Checkpoints"
 msgstr "Puntos de control"
 
-#: src/side-panel/panel-surface.ts:411
+#: src/side-panel/panel-surface.ts:410
 msgid "Checkpoints need the local companion — start vexel-companion."
 msgstr "Los puntos de control necesitan el compañero local: inicia vexel-companion."
 
@@ -1227,20 +1236,20 @@ msgstr "Limpiar"
 msgid "Clear all"
 msgstr "Borrar todo"
 
-#: src/options.ts:876
+#: src/options.ts:893
 msgid "Clear all Vexel data"
 msgstr "Borrar todos los datos de Vexel"
 
-#: src/options.ts:879
+#: src/options.ts:896
 msgid "Clear all Vexel data?"
 msgstr "¿Borrar todos los datos de Vexel?"
 
-#: src/popup.ts:279
-#: src/popup.ts:588
+#: src/popup.ts:289
+#: src/popup.ts:656
 msgid "Clear cached threads"
 msgstr "Borrar hilos guardados"
 
-#: src/options.ts:883
+#: src/options.ts:900
 msgid "Clear everything"
 msgstr "Borrar todo"
 
@@ -1249,7 +1258,7 @@ msgstr "Borrar todo"
 msgid "Clear log"
 msgstr "Vaciar registro"
 
-#: src/features/palette/view.ts:158
+#: src/features/palette/view.ts:175
 msgid "Clear search"
 msgstr "Limpiar búsqueda"
 
@@ -1258,12 +1267,12 @@ msgid "Clear vectors"
 msgstr "Borrar vectores"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:798
+#: src/options.ts:815
 msgid "Cleared {0} storage entries"
 msgstr "{0} entradas de almacenamiento borradas"
 
-#: src/popup.ts:278
-#: src/popup.ts:585
+#: src/popup.ts:288
+#: src/popup.ts:653
 msgid "Cleared ✓"
 msgstr "Borrado ✓"
 
@@ -1522,7 +1531,7 @@ msgid "Command"
 msgstr "Comando"
 
 #: src/options.ts:111
-#: src/popup.ts:340
+#: src/popup.ts:405
 msgid "Command palette"
 msgstr "Paleta de comandos"
 
@@ -1534,7 +1543,7 @@ msgstr "Los comandos son solo para mostrar — Vexel nunca los ejecuta."
 msgid "Commit message copied"
 msgstr "Mensaje de commit copiado"
 
-#: src/options.ts:132
+#: src/options.ts:135
 msgid "Companion"
 msgstr "Companion"
 
@@ -1625,7 +1634,7 @@ msgstr "Carpeta conectada: {0}"
 #~ msgid "Connected folder: {folderName}"
 #~ msgstr "Carpeta conectada: {folderName}"
 
-#: src/popup.ts:246
+#: src/popup.ts:256
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Carpeta activa: {localFolderRoot}"
 
@@ -1641,7 +1650,7 @@ msgstr "Conectado: {0} — puedes cerrar esta ventana."
 msgid "Connected: {name} (click to switch)"
 msgstr "Conectado: {name} (clic para cambiar)"
 
-#: src/options.ts:131
+#: src/options.ts:134
 msgid "Connectivity"
 msgstr "Conectividad"
 
@@ -1653,7 +1662,7 @@ msgstr "Consola"
 msgid "Context"
 msgstr "Contexto"
 
-#: src/options.ts:128
+#: src/options.ts:131
 msgid "Context & repair"
 msgstr "Contexto y reparación"
 
@@ -1698,7 +1707,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Conversación exportada ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:601
+#: src/popup.ts:669
 msgid "Copied"
 msgstr "Copiado"
 
@@ -1712,7 +1721,7 @@ msgstr "Copiado — ejecútalo en una terminal y repite las comprobaciones"
 msgid "Copied {kb} KB — a large copy"
 msgstr "Se copiaron {kb} KB — una copia grande"
 
-#: src/popup.ts:572
+#: src/popup.ts:640
 msgid "Copied ✓"
 msgstr "Copiado ✓"
 
@@ -1738,11 +1747,11 @@ msgstr "Copiado con sintaxis sin verificar (Línea {errLine})"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:257
-#: src/popup.ts:603
+#: src/popup.ts:267
+#: src/popup.ts:671
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1774,7 +1783,7 @@ msgstr "Copiar como Markdown"
 msgid "Copy BibTeX"
 msgstr "Copiar BibTeX"
 
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Copiar hilo Markdown limpio al portapapeles"
 
@@ -1794,7 +1803,7 @@ msgstr "Copiar comparación como Markdown"
 msgid "Copy CSV"
 msgstr "Copiar CSV"
 
-#: src/popup.ts:575
+#: src/popup.ts:643
 msgid "Copy diagnostics"
 msgstr "Copiar diagnóstico"
 
@@ -1902,7 +1911,7 @@ msgstr "No se pudieron borrar los contadores."
 msgid "Counters wiped."
 msgstr "Contadores borrados."
 
-#: src/options.ts:1101
+#: src/options.ts:1118
 msgid "Create from current settings"
 msgstr "Crear desde los ajustes actuales"
 
@@ -1929,7 +1938,7 @@ msgstr "Datos resumidos: {0} filas, {1} tokens en lugar de {2}"
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Depurar y probar de principio a fin"
 
-#: src/options.ts:119
+#: src/options.ts:122
 msgid "Debug logging"
 msgstr "Registro de depuración"
 
@@ -1948,7 +1957,7 @@ msgstr "Voz predeterminada"
 msgid "Delete"
 msgstr "Eliminar"
 
-#: src/options.ts:1104
+#: src/options.ts:1121
 msgid "Delete active profile"
 msgstr "Eliminar el perfil activo"
 
@@ -1994,7 +2003,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "Informe de DevTools copiado: no se encontró compositor en esta pestaña."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:943
+#: src/options.ts:960
 msgid "Diagnostics"
 msgstr "Diagnóstico"
 
@@ -2088,7 +2097,7 @@ msgid "Dismiss the suggestion"
 msgstr "Descartar la sugerencia"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:903
+#: src/options.ts:920
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2248,11 +2257,11 @@ msgstr "Errores y advertencias"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Errores capturados en este dispositivo: saneados (rutas eliminadas, campos de contenido omitidos), agrupados por firma. Nada sale de este dispositivo a menos que exportes y envíes un informe tú mismo."
 
-#: src/options.ts:948
+#: src/options.ts:965
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Errores capturados en este dispositivo, agrupados y saneados. Los informes se generan localmente y los envías tú: nada se envía automáticamente."
 
-#: src/options.ts:127
+#: src/options.ts:130
 msgid "Essentials"
 msgstr "Esenciales"
 
@@ -2290,11 +2299,11 @@ msgstr "Las estimaciones usan el contador de tokens local M42 (calibración p95 
 msgid "Every message"
 msgstr "Cada mensaje"
 
-#: src/options.ts:1048
+#: src/options.ts:1065
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Cada acción sensible del companion —lecturas, escrituras, comandos, instalaciones y decisiones de concesión— se registra en un registro local con cadena de hash que puede filtrar, exportar y verificar."
 
-#: src/options.ts:825
+#: src/options.ts:842
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Cada comportamiento ajustable de Vexel, con su valor predeterminado a un clic."
 
@@ -2370,7 +2379,7 @@ msgstr "Exportar PNG"
 msgid "Export redacted: {0}"
 msgstr "Exportación censurada: {0}"
 
-#: src/options.ts:844
+#: src/options.ts:861
 msgid "Export settings"
 msgstr "Exportar ajustes"
 
@@ -2388,7 +2397,7 @@ msgstr "Exportar SVG"
 msgid "Export thread"
 msgstr "Exportar hilo"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:100
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Exportar…"
@@ -2470,7 +2479,7 @@ msgid "Favorites apply to a branch leaf."
 msgstr "Los favoritos se aplican a las hojas de las ramas."
 
 #: src/options.ts:58
-#: src/popup.ts:351
+#: src/popup.ts:416
 msgid "Features"
 msgstr "Funciones"
 
@@ -2507,8 +2516,8 @@ msgid "files"
 msgstr "archivos"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:85
-#: src/popup.ts:263
+#: src/features/palette/view.ts:95
+#: src/popup.ts:273
 msgid "Files"
 msgstr "Archivos"
 
@@ -2517,7 +2526,7 @@ msgstr "Archivos"
 msgid "Files ({0})"
 msgstr "Archivos ({0})"
 
-#: src/side-panel/panel-surface.ts:272
+#: src/side-panel/panel-surface.ts:274
 msgid "Files & context"
 msgstr "Archivos y contexto"
 
@@ -2545,7 +2554,7 @@ msgstr "Filtrar por sitio"
 msgid "Filter failures"
 msgstr "Filtrar fallos"
 
-#: src/features/palette/view.ts:219
+#: src/features/palette/view.ts:236
 msgid "Filter references..."
 msgstr "Filtrar referencias…"
 
@@ -2554,11 +2563,11 @@ msgstr "Filtrar referencias…"
 msgid "Filter rows"
 msgstr "Filtrar filas"
 
-#: src/features/palette/view.ts:222
+#: src/features/palette/view.ts:239
 msgid "Filter skills..."
 msgstr "Filtrar skills..."
 
-#: src/features/palette/view.ts:221
+#: src/features/palette/view.ts:238
 msgid "Filter this folder or search files..."
 msgstr "Filtrar esta carpeta o buscar archivos..."
 
@@ -2583,7 +2592,7 @@ msgid "First message"
 msgstr "Primer mensaje"
 
 #: src/options.ts:115
-#: src/popup.ts:344
+#: src/popup.ts:409
 msgid "First-run onboarding"
 msgstr "Guía de primera ejecución"
 
@@ -2654,11 +2663,11 @@ msgstr "Contexto de forge adjuntado al compositor (no enviado)."
 msgid "Forge context copied — no composer found on this tab."
 msgstr "Contexto de forge copiado — no se encontró compositor en esta pestaña."
 
-#: src/popup.ts:223
+#: src/popup.ts:233
 msgid "Forget bridge"
 msgstr "Olvidar bridge"
 
-#: src/popup.ts:647
+#: src/popup.ts:715
 msgid "Forgotten ✓"
 msgstr "Olvidado ✓"
 
@@ -2861,8 +2870,8 @@ msgstr "Importación rechazada — paquete desconocido o corrupto."
 msgid "Import review opened"
 msgstr "Revisión de importación abierta"
 
-#: src/options.ts:841
-#: src/options.ts:848
+#: src/options.ts:858
+#: src/options.ts:865
 msgid "Import settings"
 msgstr "Importar ajustes"
 
@@ -2975,7 +2984,7 @@ msgstr "Error de instalación: {errMsg}"
 #~ msgstr "Instalando {instName} mediante npx..."
 
 #: src/options.ts:114
-#: src/popup.ts:343
+#: src/popup.ts:408
 msgid "Instant preview cache"
 msgstr "Caché de vista previa instantánea"
 
@@ -2987,7 +2996,7 @@ msgstr "Instrucciones adjuntas al compositor — no se envió nada."
 msgid "Instructions document"
 msgstr "Documento de instrucciones"
 
-#: src/options.ts:130
+#: src/options.ts:133
 msgid "Intelligence"
 msgstr "Inteligencia"
 
@@ -2995,15 +3004,15 @@ msgstr "Inteligencia"
 msgid "Interactive tutorials"
 msgstr "Tutoriales interactivos"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:123
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Recorrido interactivo de bienvenida y configuración de carpeta local"
 
-#: src/options.ts:625
+#: src/options.ts:642
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON no válido — nada aplicado"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "Invocar una herramienta MCP (ejecutor invocado por el usuario M98)"
 
@@ -3124,7 +3133,7 @@ msgstr "Último intento {at}: {0}"
 msgid "last check: {0}"
 msgstr "ltima comprobación: {0}"
 
-#: src/popup.ts:265
+#: src/popup.ts:275
 msgid "Last prompt"
 msgstr "Último prompt"
 
@@ -3142,12 +3151,12 @@ msgstr "ltimo veredicto: {0}"
 msgid "left in place"
 msgstr "dejados en su sitio"
 
-#: src/popup.ts:231
+#: src/popup.ts:241
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Token heredado vinculado — vuelve a vincular para actualizar"
 
 #: src/features/compare-panel.ts:281
-#: src/side-panel/panel-surface.ts:276
+#: src/side-panel/panel-surface.ts:278
 msgid "Library"
 msgstr "Biblioteca"
 
@@ -3236,7 +3245,7 @@ msgstr "Cargando herramientas…"
 msgid "Loading..."
 msgstr "Cargando..."
 
-#: src/popup.ts:240
+#: src/popup.ts:250
 msgid "Local Bridge Connected"
 msgstr "Bridge local conectado"
 
@@ -3255,7 +3264,7 @@ msgstr "Solo motores locales"
 msgid "Local folder connected"
 msgstr "Carpeta local conectada"
 
-#: src/popup.ts:245
+#: src/popup.ts:255
 msgid "Local Folder Connected"
 msgstr "Carpeta local conectada"
 
@@ -3279,15 +3288,15 @@ msgstr "Hilo largo — el modelo puede perder detalles anteriores"
 msgid "Low usage"
 msgstr "Uso bajo"
 
-#: src/options.ts:134
+#: src/options.ts:137
 msgid "Maintenance"
 msgstr "Mantenimiento"
 
-#: src/options.ts:925
+#: src/options.ts:942
 msgid "Manage AI models"
 msgstr "Administrar modelos de IA"
 
-#: src/options.ts:933
+#: src/options.ts:950
 msgid "Manage embeddings"
 msgstr "Administrar embeddings"
 
@@ -3315,12 +3324,12 @@ msgstr "Coincidencias"
 msgid "Math tools"
 msgstr "Herramientas matemáticas"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:138
 msgid "MCP result inserted"
 msgstr "Resultado de MCP insertado"
 
@@ -3428,15 +3437,15 @@ msgstr "Silenciado — esta sugerencia no volverá."
 msgid "Name"
 msgstr "Nombre"
 
-#: src/options.ts:575
+#: src/options.ts:592
 msgid "Name the profile first"
 msgstr "Ponle nombre al perfil primero"
 
-#: src/features/palette/view.ts:188
+#: src/features/palette/view.ts:205
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Navegar: flechas | Insertar: Intro | Superior: izquierda"
 
-#: src/features/palette/view.ts:187
+#: src/features/palette/view.ts:204
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Navegar: flechas | Seleccionar: Espacio | Adjuntar: Enter | Empaquetar: Mayús+Enter"
 
@@ -3464,7 +3473,7 @@ msgstr "nueva carpeta"
 msgid "New folder on save"
 msgstr "Nueva carpeta al guardar"
 
-#: src/options.ts:1098
+#: src/options.ts:1115
 msgid "New profile name"
 msgstr "Nombre del nuevo perfil"
 
@@ -3515,7 +3524,7 @@ msgstr "No se encontró pestaña de asistente — abra su asistente y reintente.
 msgid "No audit entries match the current filters."
 msgstr "Ninguna entrada del registro coincide con los filtros actuales."
 
-#: src/options.ts:643
+#: src/options.ts:660
 msgid "No changes"
 msgstr "Sin cambios"
 
@@ -3553,7 +3562,7 @@ msgstr "No se encontró el compositor: el prompt del flujo está en el portapape
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "Sin restricciones: añade el lenguaje, las versiones o lo que no debe cambiar."
 
-#: src/side-panel/panel-surface.ts:326
+#: src/side-panel/panel-surface.ts:328
 msgid "No context packs yet — save one from the composer's pack dialog."
 msgstr "Aún no hay paquetes de contexto: guarda uno en el diálogo de paquetes del compositor."
 
@@ -3652,8 +3661,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "Aún no hay notas — añade una o aprueba una sugerencia."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:95
 #: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "Aún no hay notificaciones"
 
@@ -3661,12 +3670,12 @@ msgstr "Aún no hay notificaciones"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Sin esquema — esta respuesta no tiene encabezados, listas ni código."
 
-#: src/options.ts:490
+#: src/options.ts:507
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Aún no hay overrides por sitio — fija un perfil a un sitio abajo."
 
-#: src/options.ts:444
-#: src/popup.ts:378
+#: src/options.ts:459
+#: src/popup.ts:443
 msgid "No profile"
 msgstr "Sin perfil"
 
@@ -3674,7 +3683,7 @@ msgstr "Sin perfil"
 msgid "No readable text found."
 msgstr "No se encontró texto legible."
 
-#: src/side-panel/panel-surface.ts:299
+#: src/side-panel/panel-surface.ts:301
 msgid "No recent files yet — attach a folder with @ in the composer."
 msgstr "Aún no hay archivos recientes: adjunta una carpeta con @ en el compositor."
 
@@ -3694,7 +3703,7 @@ msgstr "No hay un directorio de habilidades seguro para este nombre."
 msgid "No search matches to attach"
 msgstr "Ninguna coincidencia de búsqueda que adjuntar"
 
-#: src/features/palette/view.ts:310
+#: src/features/palette/view-status.ts:48
 msgid "No secrets detected"
 msgstr "No se detectaron secretos"
 
@@ -3726,7 +3735,7 @@ msgstr "Sin sugerencias — evidencia por debajo del umbral."
 msgid "No suggestions pending."
 msgstr "No hay sugerencias pendientes."
 
-#: src/side-panel/panel-surface.ts:383
+#: src/side-panel/panel-surface.ts:385
 msgid "No tasks yet — capture a checklist from a conversation into TODO.md."
 msgstr "Aún no hay tareas: captura una lista de una conversación en TODO.md."
 
@@ -3913,7 +3922,7 @@ msgstr "En caso de fallo"
 msgid "On the page (never while typing)"
 msgstr "En la página (nunca mientras se escribe)"
 
-#: src/options.ts:915
+#: src/options.ts:932
 msgid "On-device AI"
 msgstr "IA en el dispositivo"
 
@@ -3949,15 +3958,15 @@ msgstr "solo en B"
 msgid "only in B{0}"
 msgstr "solo en B{0}"
 
-#: src/popup.ts:484
+#: src/popup.ts:552
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Abre una pestaña de Google AI Mode para repetir el tour"
 
-#: src/popup.ts:505
+#: src/popup.ts:573
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "Abre una pestaña de Google AI Mode para ejecutar los tutoriales"
 
-#: src/popup.ts:259
+#: src/popup.ts:269
 msgid "Open Google AI Mode"
 msgstr "Abrir Google AI Mode"
 
@@ -3973,7 +3982,7 @@ msgstr "Abrir hilo nuevo con esto"
 msgid "Open questions (one per line)"
 msgstr "Preguntas abiertas (una por línea)"
 
-#: src/popup.ts:668
+#: src/popup.ts:736
 msgid "Open settings"
 msgstr "Abrir ajustes"
 
@@ -3993,7 +4002,7 @@ msgstr "Abre la guía de atajos una vez para completar el paso — cada acción 
 msgid "Open the Doctor page"
 msgstr "Abrir la página Doctor"
 
-#: src/options.ts:953
+#: src/options.ts:970
 msgid "Open the error log"
 msgstr "Abrir el registro de errores"
 
@@ -4018,7 +4027,7 @@ msgstr "Abrir la biblioteca de conversaciones"
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Abre el popup de Vexel para emparejar el puente"
 
-#: src/popup.ts:680
+#: src/popup.ts:748
 msgid "Open workspace"
 msgstr "Abrir el espacio de trabajo"
 
@@ -4026,7 +4035,7 @@ msgstr "Abrir el espacio de trabajo"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Optimizar consultas SQL lentas, índices compuestos y planes de ejecución."
 
-#: src/options.ts:982
+#: src/options.ts:999
 msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
 msgstr "Contadores opcionales solo agregados — apagados por defecto, sin identificadores, los grupos por debajo del umbral nunca salen del dispositivo, y la vista previa de la carga es exactamente lo que un envío transmite. Apúntalo a tu propio recolector para autoalojarlo."
 
@@ -4057,7 +4066,7 @@ msgstr "fuera de presupuesto"
 msgid "Override and save skill"
 msgstr "Anular y guardar habilidad"
 
-#: src/options.ts:564
+#: src/options.ts:581
 msgid "Override saved"
 msgstr "Override guardado"
 
@@ -4107,7 +4116,7 @@ msgstr "Empaquetando {dirName}/..."
 msgid "Packing Git diff..."
 msgstr "Empaquetando diff de Git..."
 
-#: src/side-panel/panel-surface.ts:274
+#: src/side-panel/panel-surface.ts:276
 msgid "Packs"
 msgstr "Paquetes"
 
@@ -4115,7 +4124,7 @@ msgstr "Paquetes"
 msgid "Page clipped — review before attaching"
 msgstr "Página recortada — revise antes de adjuntar"
 
-#: src/popup.ts:630
+#: src/popup.ts:698
 msgid "Pair"
 msgstr "Vincular"
 
@@ -4123,7 +4132,7 @@ msgstr "Vincular"
 msgid "Pair bridge"
 msgstr "Emparejar bridge"
 
-#: src/popup.ts:626
+#: src/popup.ts:694
 msgid "Paired ✓"
 msgstr "Vinculado ✓"
 
@@ -4164,7 +4173,7 @@ msgid "Paste inline"
 msgstr "Pegar en línea"
 
 #: src/options.ts:109
-#: src/popup.ts:339
+#: src/popup.ts:404
 msgid "Paste interception"
 msgstr "Intercepción de pegados"
 
@@ -4299,7 +4308,7 @@ msgstr "Elegir carpeta"
 msgid "Pin"
 msgstr "Fijar"
 
-#: src/options.ts:1111
+#: src/options.ts:1128
 msgid "Pin override"
 msgstr "Fijar override"
 
@@ -4312,7 +4321,7 @@ msgstr "fijado"
 msgid "Pinned"
 msgstr "Fijado"
 
-#: src/options.ts:338
+#: src/options.ts:353
 msgid "Pinned by policy"
 msgstr "Fijado por política"
 
@@ -4359,19 +4368,19 @@ msgstr "Posibles secretos: {0}"
 msgid "Possible typosquat"
 msgstr "Posible typosquat"
 
-#: src/options.ts:121
+#: src/options.ts:124
 msgid "Power-user mode"
 msgstr "Modo usuario avanzado"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode off"
 msgstr "Modo usuario avanzado desactivado"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode on"
 msgstr "Modo usuario avanzado activado"
 
-#: src/options.ts:836
+#: src/options.ts:853
 msgid "Power-user mode reveals every group, densifies the layout and enables the keyboard layer: \"/\" focuses search, \"[\" and \"]\" move between groups, Alt+P toggles the mode."
 msgstr "El modo usuario avanzado muestra todos los grupos, compacta el diseño y activa los atajos de teclado: \"/\" enfoca la búsqueda, \"[\" y \"]\" pasan al grupo anterior o siguiente, Alt+P alterna el modo."
 
@@ -4392,7 +4401,7 @@ msgstr "Tokens del preámbulo:"
 msgid "Preferred voice"
 msgstr "Voz preferida"
 
-#: src/options.ts:210
+#: src/options.ts:213
 msgid "Press keys…"
 msgstr "Pulse las teclas…"
 
@@ -4428,28 +4437,28 @@ msgstr "Prompt anterior"
 msgid "Privacy"
 msgstr "Privacidad"
 
-#: src/options.ts:129
+#: src/options.ts:132
 msgid "Privacy & redaction"
 msgstr "Privacidad y ocultación"
 
-#: src/options.ts:1110
-#: src/popup.ts:393
+#: src/options.ts:1127
+#: src/popup.ts:458
 msgid "Profile"
 msgstr "Perfil"
 
-#: src/options.ts:526
+#: src/options.ts:543
 msgid "Profile applied"
 msgstr "Perfil aplicado"
 
-#: src/options.ts:584
+#: src/options.ts:601
 msgid "Profile created from current settings"
 msgstr "Perfil creado a partir de los ajustes actuales"
 
-#: src/options.ts:546
+#: src/options.ts:563
 msgid "Profile deleted"
 msgstr "Perfil eliminado"
 
-#: src/options.ts:1085
+#: src/options.ts:1102
 msgid "Profiles & per-site settings"
 msgstr "Perfiles y ajustes por sitio"
 
@@ -4669,7 +4678,7 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Reensamblado desde bloques divididos (sin comprobación de sintaxis nativa)"
 
 #: src/options.ts:116
-#: src/popup.ts:345
+#: src/popup.ts:410
 msgid "Recent files cache"
 msgstr "Caché de archivos recientes"
 
@@ -4775,7 +4784,7 @@ msgstr "Cambia los atajos de la página en la página de opciones; el atajo del 
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:479
+#: src/options.ts:496
 msgid "Remove"
 msgstr "Quitar"
 
@@ -4819,7 +4828,7 @@ msgid "Remove selected"
 msgstr "Quitar selección"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:480
+#: src/options.ts:497
 msgid "Remove the override for {0}"
 msgstr "Quitar el override de {0}"
 
@@ -4864,7 +4873,7 @@ msgstr "Paso repetido"
 msgid "repeats"
 msgstr "repeticiones"
 
-#: src/popup.ts:272
+#: src/popup.ts:282
 msgid "Report a bug"
 msgstr "Reportar un error"
 
@@ -4900,16 +4909,16 @@ msgstr "Paquete de repro creado — revisa la vista previa y luego cópialo o de
 msgid "Requesting microphone…"
 msgstr "Solicitando el micrófono…"
 
-#: src/options.ts:346
+#: src/options.ts:361
 msgid "Reset"
 msgstr "Restablecer"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:347
+#: src/options.ts:362
 msgid "Reset {0} to its default"
 msgstr "Restablecer {0} a su valor predeterminado"
 
-#: src/options.ts:845
+#: src/options.ts:862
 msgid "Reset all"
 msgstr "Restablecer todo"
 
@@ -4925,7 +4934,7 @@ msgstr "Restablecer preferencias"
 msgid "Reset session"
 msgstr "Restablecer sesión"
 
-#: src/options.ts:169
+#: src/options.ts:172
 msgid "Reset undone"
 msgstr "Restablecimiento deshecho"
 
@@ -4942,7 +4951,7 @@ msgstr "Respetar reglas de ignore"
 msgid "Restore"
 msgstr "Restaurar"
 
-#: src/options.ts:159
+#: src/options.ts:162
 msgid "Restore the settings from before the reset"
 msgstr "Restaurar los ajustes de antes del restablecimiento"
 
@@ -5123,11 +5132,11 @@ msgstr "Reglas:"
 
 #: src/features/command-run-surface.ts:267
 #: src/features/notebook-panel.ts:342
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -5135,7 +5144,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "Ejecutar celda"
 
-#: src/options.ts:911
+#: src/options.ts:928
 msgid "Run checks"
 msgstr "Ejecutar comprobaciones"
 
@@ -5147,7 +5156,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "Ejecutar pipeline"
 
-#: src/options.ts:908
+#: src/options.ts:925
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Ejecuta las comprobaciones de conexión y almacenamiento — cada problema encontrado incluye una solución."
 
@@ -5215,7 +5224,7 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "Guardar bloque de código en archivo local mediante Vexel Bridge"
 
 #: src/options.ts:112
-#: src/popup.ts:341
+#: src/popup.ts:406
 msgid "Save code to file"
 msgstr "Guardar código en archivo"
 
@@ -5242,7 +5251,7 @@ msgstr "Guardar habilidad"
 msgid "Save snippet"
 msgstr "Guardar snippet"
 
-#: src/options.ts:1090
+#: src/options.ts:1107
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Guarda los ajustes actuales como un perfil con nombre, cambia de perfil y fija uno a un sitio."
 
@@ -5255,7 +5264,7 @@ msgstr "Guardar los bloques de código de este hilo"
 msgid "Save to file"
 msgstr "Guardar en archivo"
 
-#: src/options.ts:307
+#: src/options.ts:310
 msgid "Saved"
 msgstr "Guardado"
 
@@ -5271,11 +5280,11 @@ msgstr "Guardado {relPath} ({remoteBytes} B)"
 msgid "Saved ✓"
 msgstr "Guardado ✓"
 
-#: src/side-panel/panel-surface.ts:369
+#: src/side-panel/panel-surface.ts:371
 msgid "Saved conversations"
 msgstr "Conversaciones guardadas"
 
-#: src/side-panel/panel-surface.ts:361
+#: src/side-panel/panel-surface.ts:363
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "Las conversaciones guardadas están cifradas en reposo: abre el panel de biblioteca."
 
@@ -5333,7 +5342,7 @@ msgstr "Ir al último prompt"
 msgid "Scroll to your last prompt"
 msgstr "Ir a tu último prompt"
 
-#: src/features/palette/view.ts:151
+#: src/features/palette/view.ts:168
 msgid "Search a skill or file..."
 msgstr "Buscar un skill o archivo..."
 
@@ -5357,7 +5366,7 @@ msgstr "Buscar prompts"
 msgid "Search prompts…"
 msgstr "Buscar prompts…"
 
-#: src/options.ts:830
+#: src/options.ts:847
 msgid "Search settings"
 msgstr "Buscar ajustes"
 
@@ -5464,7 +5473,7 @@ msgid "selected"
 msgstr "seleccionados"
 
 #: src/options.ts:61
-#: src/options.ts:963
+#: src/options.ts:980
 msgid "Selector hot-patches"
 msgstr "arches rápidos de selectores"
 
@@ -5528,19 +5537,19 @@ msgstr "Pone el hilo en modo Depurador: análisis de causa raíz basado en evide
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Pone el hilo en modo Revisor: revisión de código rigurosa y estructurada."
 
-#: src/options.ts:689
+#: src/options.ts:706
 msgid "Settings exported"
 msgstr "Ajustes exportados"
 
-#: src/options.ts:676
+#: src/options.ts:693
 msgid "Settings imported"
 msgstr "Ajustes importados"
 
-#: src/options.ts:861
+#: src/options.ts:878
 msgid "Settings reset — defaults restored"
 msgstr "Ajustes restablecidos — valores por defecto restaurados"
 
-#: src/options.ts:377
+#: src/options.ts:392
 msgid "Settings sections"
 msgstr "Secciones de ajustes"
 
@@ -5611,7 +5620,7 @@ msgstr "Inicie sesión en GitHub en el llavero de Vexel primero."
 msgid "Signed selector hot-patches"
 msgstr "arches rápidos de selectores firmados"
 
-#: src/options.ts:968
+#: src/options.ts:985
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ctualizaciones firmadas y solo de datos para los selectores ante cambios del sitio — desactivadas por defecto, verificadas con una clave fija; los selectores integrados siempre funcionan."
 
@@ -5619,15 +5628,15 @@ msgstr "ctualizaciones firmadas y solo de datos para los selectores ante cambios
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Simplificar funciones complejas, eliminar código muerto y mejorar la seguridad de tipos sin cambiar el comportamiento."
 
-#: src/options.ts:1107
+#: src/options.ts:1124
 msgid "Site (host or *.suffix)"
 msgstr "Sitio (host o *.sufijo)"
 
-#: src/options.ts:995
+#: src/options.ts:1012
 msgid "Site access"
 msgstr "Acceso a sitios"
 
-#: src/options.ts:1066
+#: src/options.ts:1083
 msgid "Site capability matrix"
 msgstr "Matriz de capacidades por sitio"
 
@@ -5715,9 +5724,9 @@ msgstr "Skill actualizado — en cuarentena hasta la nueva revisión"
 msgid "Skill write failed"
 msgstr "Error al guardar la skill"
 
-#: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:142
-#: src/popup.ts:261
+#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:159
+#: src/popup.ts:271
 msgid "Skills"
 msgstr "Skills"
 
@@ -5847,7 +5856,7 @@ msgstr "Preparado al índice"
 msgid "Staging failed"
 msgstr "Error al preparar"
 
-#: src/popup.ts:268
+#: src/popup.ts:278
 msgid "Star on GitHub"
 msgstr "Estrella en GitHub"
 
@@ -5914,7 +5923,7 @@ msgstr "Detener"
 msgid "Storage quota tight"
 msgstr "Cuota de almacenamiento ajustada"
 
-#: src/options.ts:716
+#: src/options.ts:733
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Almacenamiento no disponible — no se borró nada"
 
@@ -6013,12 +6022,12 @@ msgstr "símbolo"
 msgid "Symbols"
 msgstr "Símbolos"
 
-#: src/side-panel/panel-surface.ts:149
+#: src/side-panel/panel-surface.ts:150
 msgid "Sync unavailable — this window stands alone."
 msgstr "Sincronización no disponible: esta ventana funciona sola."
 
-#: src/side-panel/panel-surface.ts:149
-#: src/side-panel/panel-surface.ts:166
+#: src/side-panel/panel-surface.ts:151
+#: src/side-panel/panel-surface.ts:168
 msgid "Synced across tabs."
 msgstr "Sincronizado entre pestañas."
 
@@ -6062,7 +6071,7 @@ msgstr "Etiquetas (separadas por comas)"
 msgid "Tail attached to composer"
 msgstr "Cola del registro adjunta al compositor"
 
-#: src/side-panel/panel-surface.ts:278
+#: src/side-panel/panel-surface.ts:280
 msgid "Tasks"
 msgstr "Tareas"
 
@@ -6102,7 +6111,7 @@ msgstr "El reconocimiento de texto fue rechazado en este dispositivo."
 msgid "That does not look like a site origin."
 msgstr "Eso no parece el origen de un sitio."
 
-#: src/side-panel/panel-surface.ts:420
+#: src/side-panel/panel-surface.ts:419
 msgid "The activity log needs the local companion — start vexel-companion."
 msgstr "El registro de actividad necesita el compañero local: inicia vexel-companion."
 
@@ -6118,7 +6127,7 @@ msgstr "El árbol de ramas necesita la biblioteca de hilos — actívala primero
 msgid "The browser refused the request — nothing was changed."
 msgstr "El navegador rechazó la solicitud — no se cambió nada."
 
-#: src/options.ts:920
+#: src/options.ts:937
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Los modelos integrados del navegador y el motor local incluido — todo se ejecuta en este dispositivo."
 
@@ -6158,7 +6167,7 @@ msgstr "El companion rechazó la revocación — ¿se está ejecutando la superf
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "El companion rechazó la verificación — ¿se está ejecutando la superficie audit de M75?"
 
-#: src/options.ts:1026
+#: src/options.ts:1043
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "El companion rechaza escrituras, ejecuciones de formateadores e instalaciones de skills sin una concesión explícita — las decisiones se recuerdan por alcance (una vez, sesión, siempre) y revocar surte efecto de inmediato."
 
@@ -6238,7 +6247,7 @@ msgstr "El motor de voz falló (red)."
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "El estado del flujo guardado no está disponible — inicia un flujo."
 
-#: src/side-panel/panel-surface.ts:354
+#: src/side-panel/panel-surface.ts:356
 msgid "The thread library is empty — save a conversation to build it."
 msgstr "La biblioteca de hilos está vacía: guarda una conversación para llenarla."
 
@@ -6253,6 +6262,10 @@ msgstr "No se pudo leer el espacio de trabajo."
 #: src/options.ts:66
 msgid "Theme"
 msgstr "Tema"
+
+#: src/features/workspace-picker-surface.ts:67
+msgid "This bridge still serves your legacy $HOME root — register real workspaces instead:"
+msgstr ""
 
 #: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
@@ -6300,7 +6313,7 @@ msgstr "Esta página parece un portal de salud o médico."
 msgid "This page looks like an email inbox."
 msgstr "Esta página parece una bandeja de entrada de correo."
 
-#: src/options.ts:888
+#: src/options.ts:905
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Esto elimina permanentemente cada entrada de almacenamiento de Vexel, la caché de respuestas cifrada y su clave, la credencial de la carpeta conectada, los archivos en caché y la clave de emparejamiento del bridge en este dispositivo. La configuración vuelve a los valores predeterminados. Esto no se puede deshacer."
 
@@ -6321,7 +6334,7 @@ msgid "Thread captured"
 msgstr "Conversación capturada"
 
 #: src/options.ts:113
-#: src/popup.ts:342
+#: src/popup.ts:407
 msgid "Thread export & TOC"
 msgstr "Exportación de hilos y índice"
 
@@ -6419,7 +6432,7 @@ msgstr "Estimación de tokens"
 msgid "tokens"
 msgstr "tokens"
 
-#: src/popup.ts:637
+#: src/popup.ts:705
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Demasiados intentos — genera un nuevo código en el bridge"
 
@@ -6439,7 +6452,7 @@ msgstr "Herramientas"
 msgid "Transcript inserted"
 msgstr "Transcripción insertada"
 
-#: src/options.ts:133
+#: src/options.ts:136
 msgid "Transparency"
 msgstr "Transparencia"
 
@@ -6509,7 +6522,7 @@ msgstr "Respuestas que se mantienen renderizadas"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "Tutorial completado — progreso guardado localmente"
 
-#: src/popup.ts:252
+#: src/popup.ts:262
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Escribe @ en Google AI Mode para elegir una carpeta local o inicia el bridge CLI opcional:"
 
@@ -6573,7 +6586,7 @@ msgstr "No se pudo deshacer para algunos archivos"
 msgid "Undo fix"
 msgstr "Deshacer corrección"
 
-#: src/options.ts:158
+#: src/options.ts:161
 msgid "Undo reset"
 msgstr "Deshacer restablecimiento"
 
@@ -6776,11 +6789,11 @@ msgstr "Modo de sesión de Vexel"
 msgid "Vexel session modes"
 msgstr "Modos de sesión de Vexel"
 
-#: src/options.ts:820
+#: src/options.ts:837
 msgid "Vexel settings"
 msgstr "Ajustes de Vexel"
 
-#: src/options.ts:1000
+#: src/options.ts:1017
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel permanece inactivo en los orígenes que no hayas autorizado — activar un sitio muestra una solicitud de permiso explícita por origen y puede revocarse en cualquier momento."
 
@@ -6840,7 +6853,7 @@ msgstr "Recortador web"
 msgid "Welcome to Vexel"
 msgstr "Bienvenido a Vexel"
 
-#: src/options.ts:1071
+#: src/options.ts:1088
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Lo que activa cada sitio compatible, generado a partir de los adaptadores registrados."
 
@@ -6889,6 +6902,10 @@ msgstr "Flujos"
 msgid "workspace"
 msgstr "espacio de trabajo"
 
+#: src/features/workspace-picker-surface.ts:88
+msgid "Workspace"
+msgstr ""
+
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
@@ -6900,11 +6917,11 @@ msgstr "Workspace commands ready"
 #~ msgid "Workspace root: {bridgeRoot}"
 #~ msgstr "Carpeta activa: {bridgeRoot}"
 
-#: src/side-panel/panel-surface.ts:201
+#: src/side-panel/panel-surface.ts:203
 msgid "Workspace view unchanged."
 msgstr "Vista del espacio sin cambios."
 
-#: src/side-panel/panel-surface.ts:154
+#: src/side-panel/panel-surface.ts:156
 msgid "Workspace views"
 msgstr "Vistas del espacio de trabajo"
 
@@ -6916,7 +6933,7 @@ msgstr "Ajustar líneas"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "Escribe pruebas con /test-suite"
 
-#: src/popup.ts:639
+#: src/popup.ts:707
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Código de emparejamiento incorrecto — revisa la ventana del bridge"
 
@@ -6931,7 +6948,7 @@ msgstr "Tu borrador del compositor está vacío — escribe primero un prompt."
 #~ msgid "Zero-server mode"
 #~ msgstr "Modo sin servidor"
 
-#: src/popup.ts:250
+#: src/popup.ts:260
 msgid "Zero-Server Mode Ready"
 msgstr "Modo sin servidor listo"
 
