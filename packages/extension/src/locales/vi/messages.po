@@ -12,6 +12,11 @@ msgstr ""
 msgid " (capped)"
 msgstr " (đã giới hạn)"
 
+#: src/features/workspace-picker-surface.ts:52
+#: src/features/workspace-picker-surface.ts:92
+msgid " (read-only)"
+msgstr ""
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (lượt đã khôi phục)"
@@ -29,12 +34,12 @@ msgid "(optional)"
 msgstr "(tùy chọn)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:337
+#: src/features/palette/view-status.ts:29
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# mục}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:322
+#: src/features/palette/view-status.ts:14
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, other {# tham chiếu — {skillTitle}}}"
 
@@ -80,7 +85,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} bản sao bị bỏ qua"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:149
+#: src/popup.ts:155
 msgid "{0} features degraded"
 msgstr "{0} tính năng bị giảm"
 
@@ -153,7 +158,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} trên {1} lượt được chọn"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:309
+#: src/features/palette/view-status.ts:47
 msgid "{0} possible secrets"
 msgstr "{0} bí mật có thể có"
 
@@ -219,11 +224,11 @@ msgstr "{first} và {extra} khác: vượt quá giới hạn kích thước mỗ
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} và {extra} khác: loại tệp không xác định"
 
-#: src/features/palette/view.ts:334
+#: src/features/palette/view-status.ts:26
 msgid "{localCount} local"
 msgstr "{localCount} cục bộ"
 
-#: src/features/palette/view.ts:333
+#: src/features/palette/view-status.ts:25
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} cục bộ • {remoteCount} trên skills.sh"
 
@@ -285,7 +290,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~{0} token của {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:311
+#: src/features/palette/view-status.ts:49
 msgid "~{0} tok · {scan}"
 msgstr "~{0} tok · {scan}"
 
@@ -337,12 +342,16 @@ msgstr "Đã chấp nhận"
 msgid "active patch revision {0}"
 msgstr "ản vá đang hoạt động bản sửa đổi {0}"
 
-#: src/options.ts:1095
+#: src/options.ts:1112
 msgid "Active profile"
 msgstr "Hồ sơ hoạt động"
 
-#: src/options.ts:1043
-#: src/side-panel/panel-surface.ts:282
+#: src/options.ts:121
+msgid "Active workspace"
+msgstr ""
+
+#: src/options.ts:1060
+#: src/side-panel/panel-surface.ts:284
 msgid "Activity log"
 msgstr "Nhật ký hoạt động"
 
@@ -378,7 +387,7 @@ msgstr "Áp dụng ưu tiên"
 msgid "Advanced"
 msgstr "Nâng cao"
 
-#: src/options.ts:977
+#: src/options.ts:994
 msgid "Aggregate metrics"
 msgstr "Số liệu tổng hợp"
 
@@ -428,7 +437,7 @@ msgstr "Tất cả quy tắc (bằng chứng và trạng thái)"
 msgid "All sites"
 msgstr "Tất cả trang"
 
-#: src/popup.ts:145
+#: src/popup.ts:151
 msgid "All systems normal"
 msgstr "Tất cả hệ thống bình thường"
 
@@ -529,7 +538,7 @@ msgstr "Không thể áp dụng tất cả do chính sách: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "Áp dụng mọi tệp của câu trả lời này như một lô duy nhất"
 
-#: src/options.ts:850
+#: src/options.ts:867
 msgid "Apply import"
 msgstr "Áp dụng nhập khẩu"
 
@@ -781,11 +790,11 @@ msgid "auto"
 msgstr "tự động"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:271
+#: src/options.ts:274
 msgid "Auto"
 msgstr "Tự động"
 
-#: src/popup.ts:203
+#: src/popup.ts:213
 msgid "Auto ({code})"
 msgstr "Tự động ({code})"
 
@@ -830,7 +839,7 @@ msgstr "Có sẵn trên skills.sh"
 msgid "Back"
 msgstr "Quay lại"
 
-#: src/features/palette/view.ts:139
+#: src/features/palette/view.ts:156
 msgid "Back to skills"
 msgstr "Quay lại kỹ năng"
 
@@ -868,7 +877,7 @@ msgstr "Các nhánh"
 msgid "Bridge"
 msgstr "Cầu nối"
 
-#: src/options.ts:796
+#: src/options.ts:813
 msgid "Bridge journal purged"
 msgstr "Nhật ký cầu nối đã được xóa"
 
@@ -889,8 +898,8 @@ msgid "Bridge outdated"
 msgstr "Cầu nối đã lỗi thời"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:232
-#: src/popup.ts:627
+#: src/popup.ts:242
+#: src/popup.ts:695
 msgid "Bridge paired"
 msgstr "Cầu nối đã được ghép cặp"
 
@@ -902,7 +911,7 @@ msgstr "Cầu nối đã được ghép cặp — yêu cầu đã được bật
 msgid "Bridge pairing"
 msgstr "Đang ghép cặp cầu nối"
 
-#: src/popup.ts:227
+#: src/popup.ts:237
 msgid "Bridge pairing expired — pair again"
 msgstr "Thời gian ghép cặp cầu nối đã hết — ghép lại"
 
@@ -910,15 +919,15 @@ msgstr "Thời gian ghép cặp cầu nối đã hết — ghép lại"
 msgid "Bridge running"
 msgstr "Cầu nối đang chạy"
 
-#: src/options.ts:797
+#: src/options.ts:814
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge không thể truy cập — nhật ký được lưu"
 
-#: src/popup.ts:635
+#: src/popup.ts:703
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge không thể truy cập — khởi động lại và thử lại"
 
-#: src/popup.ts:241
+#: src/popup.ts:251
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Phiên bản Bridge: {bridgeRoot}"
 
@@ -979,7 +988,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "ộ chọn tích hợp (chưa áp dụng bản vá)"
 
 #: src/options.ts:106
-#: src/popup.ts:276
+#: src/popup.ts:286
 msgid "Cache answers on this device"
 msgstr "Lưu trữ câu trả lời trên thiết bị này"
 
@@ -1011,8 +1020,8 @@ msgstr "Đã lưu trữ trao đổi cuối ({0} lượt) • Đang đọc"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:849
-#: src/options.ts:880
+#: src/options.ts:866
+#: src/options.ts:897
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -1024,7 +1033,7 @@ msgstr "Đã hủy"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "Các quyết định cấp quyền do chính sách tổ chức của bạn quản lý — lời nhắc và quyền đã ghi nhớ bị tắt."
 
-#: src/options.ts:1021
+#: src/options.ts:1038
 msgid "Capability grants"
 msgstr "Cấp quyền năng lực"
 
@@ -1086,8 +1095,8 @@ msgstr "Chuỗi đứt tại vị trí {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "Đã xác minh chuỗi — mọi mục đã ghi đều nguyên vẹn."
 
-#: src/options.ts:202
-#: src/options.ts:233
+#: src/options.ts:205
+#: src/options.ts:236
 msgid "Change"
 msgstr "Thay đổi"
 
@@ -1148,11 +1157,11 @@ msgid "Checkpoint restored"
 msgstr "Đã khôi phục điểm kiểm tra"
 
 #: src/features/checkpoint-timeline-surface.ts:62
-#: src/side-panel/panel-surface.ts:280
+#: src/side-panel/panel-surface.ts:282
 msgid "Checkpoints"
 msgstr "Điểm kiểm tra"
 
-#: src/side-panel/panel-surface.ts:411
+#: src/side-panel/panel-surface.ts:410
 msgid "Checkpoints need the local companion — start vexel-companion."
 msgstr "Điểm khôi phục cần companion cục bộ — khởi động vexel-companion."
 
@@ -1191,20 +1200,20 @@ msgstr "Xóa"
 msgid "Clear all"
 msgstr "Xóa tất cả"
 
-#: src/options.ts:876
+#: src/options.ts:893
 msgid "Clear all Vexel data"
 msgstr "Xóa tất cả dữ liệu Vexel"
 
-#: src/options.ts:879
+#: src/options.ts:896
 msgid "Clear all Vexel data?"
 msgstr "Xóa tất cả dữ liệu Vexel?"
 
-#: src/popup.ts:279
-#: src/popup.ts:588
+#: src/popup.ts:289
+#: src/popup.ts:656
 msgid "Clear cached threads"
 msgstr "Xóa các cuộc hội thoại đã lưu"
 
-#: src/options.ts:883
+#: src/options.ts:900
 msgid "Clear everything"
 msgstr "Xóa mọi thứ"
 
@@ -1213,7 +1222,7 @@ msgstr "Xóa mọi thứ"
 msgid "Clear log"
 msgstr "Xóa nhật ký"
 
-#: src/features/palette/view.ts:158
+#: src/features/palette/view.ts:175
 msgid "Clear search"
 msgstr "Xóa tìm kiếm"
 
@@ -1222,12 +1231,12 @@ msgid "Clear vectors"
 msgstr "Xóa vector"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:798
+#: src/options.ts:815
 msgid "Cleared {0} storage entries"
 msgstr "Đã xóa {0} mục lưu trữ"
 
-#: src/popup.ts:278
-#: src/popup.ts:585
+#: src/popup.ts:288
+#: src/popup.ts:653
 msgid "Cleared ✓"
 msgstr "Đã xóa ✓"
 
@@ -1486,7 +1495,7 @@ msgid "Command"
 msgstr "Lệnh"
 
 #: src/options.ts:111
-#: src/popup.ts:340
+#: src/popup.ts:405
 msgid "Command palette"
 msgstr "Bảng màu lệnh"
 
@@ -1498,7 +1507,7 @@ msgstr "Các lệnh chỉ để hiển thị — Vexel không bao giờ thực t
 msgid "Commit message copied"
 msgstr "Đã sao chép thông điệp commit"
 
-#: src/options.ts:132
+#: src/options.ts:135
 msgid "Companion"
 msgstr "Companion"
 
@@ -1580,7 +1589,7 @@ msgstr "Kết nối một Thư mục Dự án"
 msgid "Connected folder: {0}"
 msgstr "Đã kết nối thư mục: {0}"
 
-#: src/popup.ts:246
+#: src/popup.ts:256
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Đã kết nối thư mục: {localFolderRoot}"
 
@@ -1593,7 +1602,7 @@ msgstr "Đã kết nối: {0} — bạn có thể đóng cửa sổ này."
 msgid "Connected: {name} (click to switch)"
 msgstr "Đã kết nối: {name} (nhấp để chuyển đổi)"
 
-#: src/options.ts:131
+#: src/options.ts:134
 msgid "Connectivity"
 msgstr "Kết nối"
 
@@ -1605,7 +1614,7 @@ msgstr "Console"
 msgid "Context"
 msgstr "Ngữ cảnh"
 
-#: src/options.ts:128
+#: src/options.ts:131
 msgid "Context & repair"
 msgstr "Ngữ cảnh & sửa chữa"
 
@@ -1650,7 +1659,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Đã xuất hội thoại ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:601
+#: src/popup.ts:669
 msgid "Copied"
 msgstr "Đã sao chép"
 
@@ -1664,7 +1673,7 @@ msgstr "Đã sao chép — chạy trong terminal và chạy lại các kiểm tr
 msgid "Copied {kb} KB — a large copy"
 msgstr "Đã sao chép {kb} KB — bản sao lớn"
 
-#: src/popup.ts:572
+#: src/popup.ts:640
 msgid "Copied ✓"
 msgstr "Đã sao chép ✓"
 
@@ -1690,11 +1699,11 @@ msgstr "Đã sao chép với cú pháp chưa được xác minh (Dòng {errLine}
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:257
-#: src/popup.ts:603
+#: src/popup.ts:267
+#: src/popup.ts:671
 msgid "Copy"
 msgstr "Sao chép"
 
@@ -1726,7 +1735,7 @@ msgstr "Sao chép dưới dạng Markdown"
 msgid "Copy BibTeX"
 msgstr "Sao chép BibTeX"
 
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Sao chép hội thoại Markdown sạch vào clipboard"
 
@@ -1746,7 +1755,7 @@ msgstr "Sao chép so sánh dưới dạng Markdown"
 msgid "Copy CSV"
 msgstr "Sao chép CSV"
 
-#: src/popup.ts:575
+#: src/popup.ts:643
 msgid "Copy diagnostics"
 msgstr "Sao chép chẩn đoán"
 
@@ -1854,7 +1863,7 @@ msgstr "Không thể xoá bộ đếm."
 msgid "Counters wiped."
 msgstr "Đã xoá bộ đếm."
 
-#: src/options.ts:1101
+#: src/options.ts:1118
 msgid "Create from current settings"
 msgstr "Tạo từ cài đặt hiện tại"
 
@@ -1881,7 +1890,7 @@ msgstr "Đã tóm tắt dữ liệu: {0} hàng, {1} token thay vì {2}"
 #~ msgid "Debug and test, end to end"
 #~ msgstr "Gỡ lỗi và kiểm thử trọn vẹn từ đầu đến cuối"
 
-#: src/options.ts:119
+#: src/options.ts:122
 msgid "Debug logging"
 msgstr "Ghi log gỡ lỗi"
 
@@ -1900,7 +1909,7 @@ msgstr "Giọng nói mặc định"
 msgid "Delete"
 msgstr "Xóa"
 
-#: src/options.ts:1104
+#: src/options.ts:1121
 msgid "Delete active profile"
 msgstr "Xóa hồ sơ đang hoạt động"
 
@@ -1946,7 +1955,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "Đã sao chép báo cáo DevTools — không tìm thấy trình soạn thảo trên tab này."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:943
+#: src/options.ts:960
 msgid "Diagnostics"
 msgstr "Chẩn đoán"
 
@@ -2040,7 +2049,7 @@ msgid "Dismiss the suggestion"
 msgstr "Đóng gợi ý"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:903
+#: src/options.ts:920
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2197,11 +2206,11 @@ msgstr "Lỗi và cảnh báo"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "Lỗi được ghi lại trên thiết bị này — đã được làm sạch (đường dẫn đã được xóa, các trường nội dung đã bị bỏ qua), được nhóm theo chữ ký. Không có gì rời khỏi thiết bị này trừ khi bạn xuất và gửi báo cáo của riêng mình."
 
-#: src/options.ts:948
+#: src/options.ts:965
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "Lỗi được ghi lại trên thiết bị này, được nhóm và làm sạch. Báo cáo được xây dựng cục bộ và bạn tự gửi chúng — không có gì được gửi tự động."
 
-#: src/options.ts:127
+#: src/options.ts:130
 msgid "Essentials"
 msgstr "Cơ bản"
 
@@ -2233,11 +2242,11 @@ msgstr "Ước tính dựa trên bộ đếm token M42 trên thiết bị (+/-20
 msgid "Every message"
 msgstr "Mỗi tin nhắn"
 
-#: src/options.ts:1048
+#: src/options.ts:1065
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "Mọi hành động nhạy cảm của companion — đọc, ghi, lệnh, cài đặt và quyết định cấp quyền — đều được ghi vào nhật ký chuỗi băm cục bộ mà bạn có thể lọc, xuất và xác minh."
 
-#: src/options.ts:825
+#: src/options.ts:842
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "Mọi hành vi Vexel bạn có thể điều chỉnh, với cài đặt mặc định chỉ một cú nhấp chuột."
 
@@ -2310,7 +2319,7 @@ msgstr "Export PNG"
 msgid "Export redacted: {0}"
 msgstr "Export redacted: {0}"
 
-#: src/options.ts:844
+#: src/options.ts:861
 msgid "Export settings"
 msgstr "Export settings"
 
@@ -2328,7 +2337,7 @@ msgstr "Export SVG"
 msgid "Export thread"
 msgstr "Export thread"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:100
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Export…"
@@ -2407,7 +2416,7 @@ msgid "Favorites apply to a branch leaf."
 msgstr "Favorites apply to a branch leaf."
 
 #: src/options.ts:58
-#: src/popup.ts:351
+#: src/popup.ts:416
 msgid "Features"
 msgstr "Features"
 
@@ -2438,8 +2447,8 @@ msgid "files"
 msgstr "tệp"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:85
-#: src/popup.ts:263
+#: src/features/palette/view.ts:95
+#: src/popup.ts:273
 msgid "Files"
 msgstr "Files"
 
@@ -2448,7 +2457,7 @@ msgstr "Files"
 msgid "Files ({0})"
 msgstr "Files ({0})"
 
-#: src/side-panel/panel-surface.ts:272
+#: src/side-panel/panel-surface.ts:274
 msgid "Files & context"
 msgstr "Tệp & ngữ cảnh"
 
@@ -2476,7 +2485,7 @@ msgstr "Filter by site"
 msgid "Filter failures"
 msgstr "Lọc lỗi"
 
-#: src/features/palette/view.ts:219
+#: src/features/palette/view.ts:236
 msgid "Filter references..."
 msgstr "Filter references..."
 
@@ -2485,11 +2494,11 @@ msgstr "Filter references..."
 msgid "Filter rows"
 msgstr "Filter rows"
 
-#: src/features/palette/view.ts:222
+#: src/features/palette/view.ts:239
 msgid "Filter skills..."
 msgstr "Filter skills..."
 
-#: src/features/palette/view.ts:221
+#: src/features/palette/view.ts:238
 msgid "Filter this folder or search files..."
 msgstr "Filter this folder or search files..."
 
@@ -2514,7 +2523,7 @@ msgid "First message"
 msgstr "Chỉ tin nhắn đầu tiên"
 
 #: src/options.ts:115
-#: src/popup.ts:344
+#: src/popup.ts:409
 msgid "First-run onboarding"
 msgstr "First-run onboarding"
 
@@ -2585,11 +2594,11 @@ msgstr "Đã đính kèm ngữ cảnh forge vào trình soạn (chưa gửi)."
 msgid "Forge context copied — no composer found on this tab."
 msgstr "Đã sao chép ngữ cảnh forge — không tìm thấy trình soạn trên thẻ này."
 
-#: src/popup.ts:223
+#: src/popup.ts:233
 msgid "Forget bridge"
 msgstr "Forget bridge"
 
-#: src/popup.ts:647
+#: src/popup.ts:715
 msgid "Forgotten ✓"
 msgstr "Forgotten ✓"
 
@@ -2792,8 +2801,8 @@ msgstr "Từ chối nhập — gói không xác định hoặc bị hỏng."
 msgid "Import review opened"
 msgstr "Đã mở phần xem xét nhập"
 
-#: src/options.ts:841
-#: src/options.ts:848
+#: src/options.ts:858
+#: src/options.ts:865
 msgid "Import settings"
 msgstr "Nhập cài đặt"
 
@@ -2897,7 +2906,7 @@ msgid "Install failed: {errMsg}"
 msgstr "Cài đặt thất bại: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:343
+#: src/popup.ts:408
 msgid "Instant preview cache"
 msgstr "Bộ đệm xem trước tức thì"
 
@@ -2909,7 +2918,7 @@ msgstr "Đã đính kèm hướng dẫn vào trình soạn thảo — không g�
 msgid "Instructions document"
 msgstr "Tài liệu hướng dẫn"
 
-#: src/options.ts:130
+#: src/options.ts:133
 msgid "Intelligence"
 msgstr "Thông minh"
 
@@ -2917,15 +2926,15 @@ msgstr "Thông minh"
 msgid "Interactive tutorials"
 msgstr "Hướng dẫn tương tác"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:123
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Hướng dẫn chào mừng tương tác & thiết lập thư mục cục bộ"
 
-#: src/options.ts:625
+#: src/options.ts:642
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON không hợp lệ — không áp dụng gì"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "Gọi một công cụ MCP (trình chạy do người dùng gọi M98)"
 
@@ -3043,7 +3052,7 @@ msgstr "Lần thử cuối {at}: {0}"
 msgid "last check: {0}"
 msgstr "iểm tra lần trước: {0}"
 
-#: src/popup.ts:265
+#: src/popup.ts:275
 msgid "Last prompt"
 msgstr "Gợi ý cuối cùng"
 
@@ -3061,12 +3070,12 @@ msgstr "ết luận lần trước: {0}"
 msgid "left in place"
 msgstr "giữ nguyên tại chỗ"
 
-#: src/popup.ts:231
+#: src/popup.ts:241
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Token cũ được ghép — ghép lại để nâng cấp"
 
 #: src/features/compare-panel.ts:281
-#: src/side-panel/panel-surface.ts:276
+#: src/side-panel/panel-surface.ts:278
 msgid "Library"
 msgstr "Thư viện"
 
@@ -3155,7 +3164,7 @@ msgstr "Đang tải công cụ…"
 msgid "Loading..."
 msgstr "Đang tải..."
 
-#: src/popup.ts:240
+#: src/popup.ts:250
 msgid "Local Bridge Connected"
 msgstr "Cầu nối Cục bộ đã Kết nối"
 
@@ -3171,7 +3180,7 @@ msgstr "Chỉ dùng cục bộ"
 msgid "Local folder connected"
 msgstr "Thư mục cục bộ đã kết nối"
 
-#: src/popup.ts:245
+#: src/popup.ts:255
 msgid "Local Folder Connected"
 msgstr "Thư mục Cục bộ đã Kết nối"
 
@@ -3195,15 +3204,15 @@ msgstr "Chuỗi hội thoại dài — mô hình có thể bỏ qua chi tiết s
 msgid "Low usage"
 msgstr "Mức sử dụng thấp"
 
-#: src/options.ts:134
+#: src/options.ts:137
 msgid "Maintenance"
 msgstr "Bảo trì"
 
-#: src/options.ts:925
+#: src/options.ts:942
 msgid "Manage AI models"
 msgstr "Quản lý mô hình AI"
 
-#: src/options.ts:933
+#: src/options.ts:950
 msgid "Manage embeddings"
 msgstr "Quản lý nhúng"
 
@@ -3228,12 +3237,12 @@ msgstr "Khớp"
 msgid "Math tools"
 msgstr "Công cụ toán học"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:138
 msgid "MCP result inserted"
 msgstr "Đã chèn kết quả MCP"
 
@@ -3341,15 +3350,15 @@ msgstr "Đã ẩn — gợi ý này sẽ không quay lại."
 msgid "Name"
 msgstr "Tên"
 
-#: src/options.ts:575
+#: src/options.ts:592
 msgid "Name the profile first"
 msgstr "Đặt tên hồ sơ trước"
 
-#: src/features/palette/view.ts:188
+#: src/features/palette/view.ts:205
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Điều hướng: mũi tên | Chèn: Enter | Mẹo: trái"
 
-#: src/features/palette/view.ts:187
+#: src/features/palette/view.ts:204
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Điều hướng: mũi tên | Chọn: Space | Đính kèm: Enter | Gói: Shift+Enter"
 
@@ -3377,7 +3386,7 @@ msgstr "thư mục mới"
 msgid "New folder on save"
 msgstr "Thư mục mới khi lưu"
 
-#: src/options.ts:1098
+#: src/options.ts:1115
 msgid "New profile name"
 msgstr "Tên hồ sơ mới"
 
@@ -3428,7 +3437,7 @@ msgstr "Không tìm thấy tab trợ lý — mở trợ lý của bạn và th�
 msgid "No audit entries match the current filters."
 msgstr "Không có mục nhật ký nào khớp với bộ lọc hiện tại."
 
-#: src/options.ts:643
+#: src/options.ts:660
 msgid "No changes"
 msgstr "Không có thay đổi"
 
@@ -3466,7 +3475,7 @@ msgstr "Không tìm thấy ô soạn thảo — lời nhắc của luồng đã 
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "Không tìm thấy ràng buộc — hãy thêm ngôn ngữ, phiên bản, hoặc điều không được thay đổi."
 
-#: src/side-panel/panel-surface.ts:326
+#: src/side-panel/panel-surface.ts:328
 msgid "No context packs yet — save one from the composer's pack dialog."
 msgstr "Chưa có gói ngữ cảnh — lưu từ hộp thoại gói của khung soạn."
 
@@ -3565,8 +3574,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "Chưa có ghi nhớ nào — hãy thêm một mục hoặc duyệt một đề xuất."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:95
 #: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "Chưa có thông báo nào"
 
@@ -3574,12 +3583,12 @@ msgstr "Chưa có thông báo nào"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Không có dàn ý — câu trả lời này không có tiêu đề, danh sách hoặc mã."
 
-#: src/options.ts:490
+#: src/options.ts:507
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Chưa có ghi đè theo trang nào — ghim hồ sơ vào một trang bên dưới."
 
-#: src/options.ts:444
-#: src/popup.ts:378
+#: src/options.ts:459
+#: src/popup.ts:443
 msgid "No profile"
 msgstr "Không có hồ sơ"
 
@@ -3587,7 +3596,7 @@ msgstr "Không có hồ sơ"
 msgid "No readable text found."
 msgstr "Không tìm thấy văn bản có thể đọc."
 
-#: src/side-panel/panel-surface.ts:299
+#: src/side-panel/panel-surface.ts:301
 msgid "No recent files yet — attach a folder with @ in the composer."
 msgstr "Chưa có tệp nào gần đây — đính kèm thư mục bằng @ trong khung soạn."
 
@@ -3607,7 +3616,7 @@ msgstr "Không có thư mục kỹ năng an toàn cho tên này."
 msgid "No search matches to attach"
 msgstr "Không có kết quả tìm kiếm nào để đính kèm"
 
-#: src/features/palette/view.ts:310
+#: src/features/palette/view-status.ts:48
 msgid "No secrets detected"
 msgstr "Không phát hiện bí mật"
 
@@ -3639,7 +3648,7 @@ msgstr "Không có đề xuất — bằng chứng dưới ngưỡng."
 msgid "No suggestions pending."
 msgstr "Không có đề xuất đang chờ."
 
-#: src/side-panel/panel-surface.ts:383
+#: src/side-panel/panel-surface.ts:385
 msgid "No tasks yet — capture a checklist from a conversation into TODO.md."
 msgstr "Chưa có việc nào — chụp danh sách việc từ hội thoại vào TODO.md."
 
@@ -3823,7 +3832,7 @@ msgstr "Khi thất bại"
 msgid "On the page (never while typing)"
 msgstr "Trang (không bao giờ khi gõ)"
 
-#: src/options.ts:915
+#: src/options.ts:932
 msgid "On-device AI"
 msgstr "AI trên thiết bị"
 
@@ -3859,15 +3868,15 @@ msgstr "chỉ trong B"
 msgid "only in B{0}"
 msgstr "chỉ trong B{0}"
 
-#: src/popup.ts:484
+#: src/popup.ts:552
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Mở tab Chế độ AI của Google để chạy lại hướng dẫn"
 
-#: src/popup.ts:505
+#: src/popup.ts:573
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "Mở thẻ Google AI Mode để chạy các hướng dẫn"
 
-#: src/popup.ts:259
+#: src/popup.ts:269
 msgid "Open Google AI Mode"
 msgstr "Mở Chế độ AI của Google"
 
@@ -3883,7 +3892,7 @@ msgstr "Mở luồng mới với nội dung này"
 msgid "Open questions (one per line)"
 msgstr "Câu hỏi còn mở (mỗi dòng một mục)"
 
-#: src/popup.ts:668
+#: src/popup.ts:736
 msgid "Open settings"
 msgstr "Mở cài đặt"
 
@@ -3903,7 +3912,7 @@ msgstr "Mở bảng ghi lỗi"
 msgid "Open the Doctor page"
 msgstr "Mở trang Doctor"
 
-#: src/options.ts:953
+#: src/options.ts:970
 msgid "Open the error log"
 msgstr "Mở ngăn lịch sử thông báo"
 
@@ -3928,7 +3937,7 @@ msgstr "Mở popup Vexel để ghép nối cầu nối"
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Tối ưu hóa truy vấn SQL chậm, chỉ mục ghép và kế hoạch thực thi."
 
-#: src/popup.ts:680
+#: src/popup.ts:748
 msgid "Open workspace"
 msgstr "Mở không gian làm việc"
 
@@ -3936,7 +3945,7 @@ msgstr "Mở không gian làm việc"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "Dàn ý"
 
-#: src/options.ts:982
+#: src/options.ts:999
 msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
 msgstr "Bộ đếm tùy chọn chỉ dạng tổng hợp — mặc định tắt, không định danh, nhóm dưới ngưỡng không bao giờ rời máy, và bản xem trước dữ liệu chính xác là những gì lần gửi truyền đi. Trỏ về bộ thu của bạn để tự lưu trữ."
 
@@ -3967,7 +3976,7 @@ msgstr "vượt ngân sách"
 msgid "Override and save skill"
 msgstr "Ghi đè và lưu kỹ năng"
 
-#: src/options.ts:564
+#: src/options.ts:581
 msgid "Override saved"
 msgstr "Quá kích thước"
 
@@ -4017,7 +4026,7 @@ msgstr "Đóng gói {dirName}/..."
 msgid "Packing Git diff..."
 msgstr "Trang đã được cắt — xem xét trước khi đính kèm"
 
-#: src/side-panel/panel-surface.ts:274
+#: src/side-panel/panel-surface.ts:276
 msgid "Packs"
 msgstr "Gói"
 
@@ -4025,7 +4034,7 @@ msgstr "Gói"
 msgid "Page clipped — review before attaching"
 msgstr "Ghép nối"
 
-#: src/popup.ts:630
+#: src/popup.ts:698
 msgid "Pair"
 msgstr "Ghép nối cầu nối"
 
@@ -4033,7 +4042,7 @@ msgstr "Ghép nối cầu nối"
 msgid "Pair bridge"
 msgstr "Đã ghép nối ✓"
 
-#: src/popup.ts:626
+#: src/popup.ts:694
 msgid "Paired ✓"
 msgstr "Khóa ghép nối đã hết hạn"
 
@@ -4074,7 +4083,7 @@ msgid "Paste inline"
 msgstr "Chặn dán"
 
 #: src/options.ts:109
-#: src/popup.ts:339
+#: src/popup.ts:404
 msgid "Paste interception"
 msgstr "Đã khôi phục dán vào trình soạn thảo"
 
@@ -4203,7 +4212,7 @@ msgstr "Ghim"
 msgid "Pin"
 msgstr "Ghi đè ghim"
 
-#: src/options.ts:1111
+#: src/options.ts:1128
 msgid "Pin override"
 msgstr "Đã ghim"
 
@@ -4216,7 +4225,7 @@ msgstr "đã ghim"
 msgid "Pinned"
 msgstr "Được ghim theo chính sách"
 
-#: src/options.ts:338
+#: src/options.ts:353
 msgid "Pinned by policy"
 msgstr "Đã ghim vào mục ưa thích."
 
@@ -4263,19 +4272,19 @@ msgstr "Có thể chứa bí mật: {0}"
 msgid "Possible typosquat"
 msgstr "Có thể là typosquat"
 
-#: src/options.ts:121
+#: src/options.ts:124
 msgid "Power-user mode"
 msgstr "Chế độ người dùng nâng cao"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode off"
 msgstr "Đã tắt chế độ người dùng nâng cao"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode on"
 msgstr "Đã bật chế độ người dùng nâng cao"
 
-#: src/options.ts:836
+#: src/options.ts:853
 msgid "Power-user mode reveals every group, densifies the layout and enables the keyboard layer: \"/\" focuses search, \"[\" and \"]\" move between groups, Alt+P toggles the mode."
 msgstr "Chế độ người dùng nâng cao hiển thị mọi nhóm, bố cục dày hơn và bật điều hướng bàn phím: \"/\" tới ô tìm kiếm, \"[\" và \"]\" chuyển nhóm, Alt+P bật/tắt chế độ."
 
@@ -4296,7 +4305,7 @@ msgstr "Token lời dẫn:"
 msgid "Preferred voice"
 msgstr "Giọng nói ưa thích"
 
-#: src/options.ts:210
+#: src/options.ts:213
 msgid "Press keys…"
 msgstr "Nhấn phím..."
 
@@ -4332,28 +4341,28 @@ msgstr "Lời nhắc trước"
 msgid "Privacy"
 msgstr "Quyền riêng tư"
 
-#: src/options.ts:129
+#: src/options.ts:132
 msgid "Privacy & redaction"
 msgstr "Quyền riêng tư & che giấu"
 
-#: src/options.ts:1110
-#: src/popup.ts:393
+#: src/options.ts:1127
+#: src/popup.ts:458
 msgid "Profile"
 msgstr "Hồ sơ"
 
-#: src/options.ts:526
+#: src/options.ts:543
 msgid "Profile applied"
 msgstr "Hồ sơ đã áp dụng"
 
-#: src/options.ts:584
+#: src/options.ts:601
 msgid "Profile created from current settings"
 msgstr "Hồ sơ đã tạo từ cài đặt hiện tại"
 
-#: src/options.ts:546
+#: src/options.ts:563
 msgid "Profile deleted"
 msgstr "Hồ sơ đã xóa"
 
-#: src/options.ts:1085
+#: src/options.ts:1102
 msgid "Profiles & per-site settings"
 msgstr "Hồ sơ & cài đặt theo trang"
 
@@ -4570,7 +4579,7 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Tái lập từ các khối chia (không có kiểm tra cú pháp gốc khả dụng)"
 
 #: src/options.ts:116
-#: src/popup.ts:345
+#: src/popup.ts:410
 msgid "Recent files cache"
 msgstr "Bộ nhớ cache tệp gần đây"
 
@@ -4673,7 +4682,7 @@ msgstr "Sắp xếp lại phím tắt trang trong trang tùy chọn; phím tắt
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:479
+#: src/options.ts:496
 msgid "Remove"
 msgstr "Xóa"
 
@@ -4717,7 +4726,7 @@ msgid "Remove selected"
 msgstr "Gỡ mục đã chọn"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:480
+#: src/options.ts:497
 msgid "Remove the override for {0}"
 msgstr "Xóa ghi đè cho {0}"
 
@@ -4759,7 +4768,7 @@ msgstr "Bước lặp lại"
 msgid "repeats"
 msgstr "lặp lại"
 
-#: src/popup.ts:272
+#: src/popup.ts:282
 msgid "Report a bug"
 msgstr "Báo cáo lỗi"
 
@@ -4795,16 +4804,16 @@ msgstr "Đã tạo gói repro — xem lại bản xem trước, rồi sao chép 
 msgid "Requesting microphone…"
 msgstr "Đang yêu cầu microphone…"
 
-#: src/options.ts:346
+#: src/options.ts:361
 msgid "Reset"
 msgstr "Đặt lại"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:347
+#: src/options.ts:362
 msgid "Reset {0} to its default"
 msgstr "Đặt lại {0} về mặc định"
 
-#: src/options.ts:845
+#: src/options.ts:862
 msgid "Reset all"
 msgstr "Đặt lại tất cả"
 
@@ -4820,7 +4829,7 @@ msgstr "Đặt lại ưu tiên"
 msgid "Reset session"
 msgstr "Đặt lại phiên"
 
-#: src/options.ts:169
+#: src/options.ts:172
 msgid "Reset undone"
 msgstr "Đặt lại không thành công"
 
@@ -4837,7 +4846,7 @@ msgstr "Tôn trọng quy tắc bỏ qua"
 msgid "Restore"
 msgstr "Khôi phục"
 
-#: src/options.ts:159
+#: src/options.ts:162
 msgid "Restore the settings from before the reset"
 msgstr "Khôi phục cài đặt từ trước khi đặt lại"
 
@@ -5018,11 +5027,11 @@ msgstr "Quy tắc:"
 
 #: src/features/command-run-surface.ts:267
 #: src/features/notebook-panel.ts:342
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -5030,7 +5039,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "Chạy ô"
 
-#: src/options.ts:911
+#: src/options.ts:928
 msgid "Run checks"
 msgstr "Chạy kiểm tra"
 
@@ -5042,7 +5051,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "Chạy quy trình"
 
-#: src/options.ts:908
+#: src/options.ts:925
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "Chạy kiểm tra kết nối và lưu trữ — mọi vấn đề nó tìm thấy đều có cách khắc phục."
 
@@ -5110,7 +5119,7 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "Lưu khối mã vào tệp cục bộ qua Vexel Bridge"
 
 #: src/options.ts:112
-#: src/popup.ts:341
+#: src/popup.ts:406
 msgid "Save code to file"
 msgstr "Lưu mã vào tệp"
 
@@ -5137,7 +5146,7 @@ msgstr "Lưu kỹ năng"
 msgid "Save snippet"
 msgstr "Lưu đoạn mã"
 
-#: src/options.ts:1090
+#: src/options.ts:1107
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Lưu cài đặt hiện tại dưới dạng hồ sơ có tên, chuyển đổi hồ sơ, và ghim một hồ sơ vào một trang."
 
@@ -5150,7 +5159,7 @@ msgstr "Lưu các khối mã của cuộc trò chuyện này"
 msgid "Save to file"
 msgstr "Lưu vào tệp"
 
-#: src/options.ts:307
+#: src/options.ts:310
 msgid "Saved"
 msgstr "Đã lưu"
 
@@ -5163,11 +5172,11 @@ msgstr "Đã lưu {relPath} ({remoteBytes} B)"
 msgid "Saved ✓"
 msgstr "Đã lưu ✓"
 
-#: src/side-panel/panel-surface.ts:369
+#: src/side-panel/panel-surface.ts:371
 msgid "Saved conversations"
 msgstr "Hội thoại đã lưu"
 
-#: src/side-panel/panel-surface.ts:361
+#: src/side-panel/panel-surface.ts:363
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "Hội thoại đã lưu được mã hóa khi lưu trữ — mở panel thư viện để đọc."
 
@@ -5222,7 +5231,7 @@ msgstr "Cuộn đến prompt cuối cùng"
 msgid "Scroll to your last prompt"
 msgstr "Cuộn đến prompt cuối cùng của bạn"
 
-#: src/features/palette/view.ts:151
+#: src/features/palette/view.ts:168
 msgid "Search a skill or file..."
 msgstr "Tìm kiếm kỹ năng hoặc tệp..."
 
@@ -5246,7 +5255,7 @@ msgstr "Tìm kiếm prompt"
 msgid "Search prompts…"
 msgstr "Tìm kiếm prompt…"
 
-#: src/options.ts:830
+#: src/options.ts:847
 msgid "Search settings"
 msgstr "Tìm kiếm cài đặt"
 
@@ -5353,7 +5362,7 @@ msgid "selected"
 msgstr "đã chọn"
 
 #: src/options.ts:61
-#: src/options.ts:963
+#: src/options.ts:980
 msgid "Selector hot-patches"
 msgstr "ản vá nhanh bộ chọn"
 
@@ -5417,19 +5426,19 @@ msgstr "Chuyển luồng sang chế độ Gỡ lỗi — phân tích nguyên nh�
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Chuyển luồng sang chế độ Đánh giá — xem xét mã nghiêm ngặt và có cấu trúc."
 
-#: src/options.ts:689
+#: src/options.ts:706
 msgid "Settings exported"
 msgstr "Cài đặt đã được xuất"
 
-#: src/options.ts:676
+#: src/options.ts:693
 msgid "Settings imported"
 msgstr "Cài đặt đã được nhập"
 
-#: src/options.ts:861
+#: src/options.ts:878
 msgid "Settings reset — defaults restored"
 msgstr "Cài đặt đã được đặt lại — khôi phục về mặc định"
 
-#: src/options.ts:377
+#: src/options.ts:392
 msgid "Settings sections"
 msgstr "Phần cài đặt"
 
@@ -5500,7 +5509,7 @@ msgstr "Đăng nhập GitHub trong chuỗi khóa Vexel trước."
 msgid "Signed selector hot-patches"
 msgstr "ản vá nhanh bộ chọn đã ký"
 
-#: src/options.ts:968
+#: src/options.ts:985
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ập nhật bộ chọn đã ký, chỉ gồm dữ liệu, cho trôi trang web — tắt theo mặc định, được xác minh bằng khóa ghim, và bộ chọn tích hợp luôn hoạt động."
 
@@ -5508,15 +5517,15 @@ msgstr "ập nhật bộ chọn đã ký, chỉ gồm dữ liệu, cho trôi tra
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "Đơn giản hóa hàm phức tạp, loại bỏ mã chết và cải thiện an toàn kiểu dữ liệu mà không thay đổi hành vi."
 
-#: src/options.ts:1107
+#: src/options.ts:1124
 msgid "Site (host or *.suffix)"
 msgstr "Trang web (chủ hoặc *.tên miền)"
 
-#: src/options.ts:995
+#: src/options.ts:1012
 msgid "Site access"
 msgstr "Truy cập trang web"
 
-#: src/options.ts:1066
+#: src/options.ts:1083
 msgid "Site capability matrix"
 msgstr "Ma trận năng lực trang web"
 
@@ -5595,9 +5604,9 @@ msgstr "Kỹ năng đã được cập nhật — cách ly cho đến khi xem x�
 msgid "Skill write failed"
 msgstr "Ghi kỹ năng thất bại"
 
-#: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:142
-#: src/popup.ts:261
+#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:159
+#: src/popup.ts:271
 msgid "Skills"
 msgstr "Kỹ năng"
 
@@ -5727,7 +5736,7 @@ msgstr "Đã stage vào chỉ mục"
 msgid "Staging failed"
 msgstr "Stage thất bại"
 
-#: src/popup.ts:268
+#: src/popup.ts:278
 msgid "Star on GitHub"
 msgstr "Sao lưu trên GitHub"
 
@@ -5794,7 +5803,7 @@ msgstr "Dừng"
 msgid "Storage quota tight"
 msgstr "Hạn mức lưu trữ gần đầy"
 
-#: src/options.ts:716
+#: src/options.ts:733
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Lưu trữ không khả dụng — không có gì được xóa"
 
@@ -5893,12 +5902,12 @@ msgstr "ký hiệu"
 msgid "Symbols"
 msgstr "Ký hiệu"
 
-#: src/side-panel/panel-surface.ts:149
+#: src/side-panel/panel-surface.ts:150
 msgid "Sync unavailable — this window stands alone."
 msgstr "Không đồng bộ được — cửa sổ này đứng riêng."
 
-#: src/side-panel/panel-surface.ts:149
-#: src/side-panel/panel-surface.ts:166
+#: src/side-panel/panel-surface.ts:151
+#: src/side-panel/panel-surface.ts:168
 msgid "Synced across tabs."
 msgstr "Đã đồng bộ giữa các tab."
 
@@ -5942,7 +5951,7 @@ msgstr "Thẻ (phân tách bằng dấu phẩy)"
 msgid "Tail attached to composer"
 msgstr "Đã đính kèm cuối nhật ký vào trình soạn"
 
-#: src/side-panel/panel-surface.ts:278
+#: src/side-panel/panel-surface.ts:280
 msgid "Tasks"
 msgstr "Việc cần làm"
 
@@ -5982,7 +5991,7 @@ msgstr "Nhận dạng văn bản bị từ chối trên thiết bị này."
 msgid "That does not look like a site origin."
 msgstr "Điều đó không trông giống một nguồn gốc trang web."
 
-#: src/side-panel/panel-surface.ts:420
+#: src/side-panel/panel-surface.ts:419
 msgid "The activity log needs the local companion — start vexel-companion."
 msgstr "Nhật ký hoạt động cần companion cục bộ — khởi động vexel-companion."
 
@@ -5998,7 +6007,7 @@ msgstr "Cây nhánh cần thư viện luồng — hãy bật nó trong cài đ�
 msgid "The browser refused the request — nothing was changed."
 msgstr "Trình duyệt đã từ chối yêu cầu — không có gì thay đổi."
 
-#: src/options.ts:920
+#: src/options.ts:937
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "Các mô hình trình duyệt tích hợp và trình cục bộ bundled — mọi thứ chạy trên thiết bị này."
 
@@ -6038,7 +6047,7 @@ msgstr "Companion đã từ chối việc thu hồi — bề mặt policy của 
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "Companion đã từ chối việc xác minh — bề mặt audit của M75 có đang chạy không?"
 
-#: src/options.ts:1026
+#: src/options.ts:1043
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "Companion từ chối ghi, chạy bộ định dạng và cài đặt kỹ năng khi chưa được cấp quyền rõ ràng — các quyết định được ghi nhớ theo phạm vi (một lần, phiên, luôn luôn) và việc thu hồi có hiệu lực ngay lập tức."
 
@@ -6118,7 +6127,7 @@ msgstr "Trình tổng hợp giọng nói thất bại (mạng)."
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "Trạng thái luồng đã lưu không khả dụng — hãy bắt đầu một luồng."
 
-#: src/side-panel/panel-surface.ts:354
+#: src/side-panel/panel-surface.ts:356
 msgid "The thread library is empty — save a conversation to build it."
 msgstr "Thư viện hội thoại đang trống — lưu một hội thoại để bắt đầu."
 
@@ -6133,6 +6142,10 @@ msgstr "Không thể đọc không gian làm việc."
 #: src/options.ts:66
 msgid "Theme"
 msgstr "Chủ đề"
+
+#: src/features/workspace-picker-surface.ts:67
+msgid "This bridge still serves your legacy $HOME root — register real workspaces instead:"
+msgstr ""
 
 #: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
@@ -6180,7 +6193,7 @@ msgstr "Trang này trông giống một cổng thông tin sức khỏe hoặc y 
 msgid "This page looks like an email inbox."
 msgstr "Trang này trông giống một hộp thư đến email."
 
-#: src/options.ts:888
+#: src/options.ts:905
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "Điều này sẽ vĩnh viễn xóa mọi mục nhập lưu trữ Vexel, bộ nhớ cache câu trả lời được mã hóa và khóa của nó, thông tin xác thực thư mục đã kết nối, tệp đã lưu trong bộ nhớ đệm và khóa ghép nối cầu trên thiết bị này. Cài đặt trở về mặc định. Điều này không thể được hoàn tác."
 
@@ -6201,7 +6214,7 @@ msgid "Thread captured"
 msgstr "Đã bắt luồng"
 
 #: src/options.ts:113
-#: src/popup.ts:342
+#: src/popup.ts:407
 msgid "Thread export & TOC"
 msgstr "Xuất luồng & Mục lục"
 
@@ -6299,7 +6312,7 @@ msgstr "Ước lượng token"
 msgid "tokens"
 msgstr "token"
 
-#: src/popup.ts:637
+#: src/popup.ts:705
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Quá nhiều lần thử — tạo mã mới trên cầu nối"
 
@@ -6319,7 +6332,7 @@ msgstr "Công cụ"
 msgid "Transcript inserted"
 msgstr "Bản ghi chèn đã được chèn"
 
-#: src/options.ts:133
+#: src/options.ts:136
 msgid "Transparency"
 msgstr "Minh bạch"
 
@@ -6383,7 +6396,7 @@ msgstr "Số lượt cần giữ để kết xuất"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "Đã hoàn thành hướng dẫn — tiến trình được lưu cục bộ"
 
-#: src/popup.ts:252
+#: src/popup.ts:262
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Gõ @ trong Chế độ Google AI để chọn thưục cục bộ, hoặc khởi động CLI bridge tùy chọn:"
 
@@ -6444,7 +6457,7 @@ msgstr "Hoàn tác thất bại với một số tệp"
 msgid "Undo fix"
 msgstr "Hoàn tác sửa"
 
-#: src/options.ts:158
+#: src/options.ts:161
 msgid "Undo reset"
 msgstr "Hoàn tác đặt lại"
 
@@ -6647,11 +6660,11 @@ msgstr "Chế độ phiên Vexel"
 msgid "Vexel session modes"
 msgstr "Các chế độ phiên Vexel"
 
-#: src/options.ts:820
+#: src/options.ts:837
 msgid "Vexel settings"
 msgstr "Cài đặt Vexel"
 
-#: src/options.ts:1000
+#: src/options.ts:1017
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel ở trạng thái không hoạt động trên các nguồn gốc bạn chưa cấp quyền — kích hoạt một trang web sẽ hiển thị lời nhắc cấp quyền theo nguồn gốc rõ ràng và có thể bị thu hồi bất kỳ lúc nào."
 
@@ -6708,7 +6721,7 @@ msgstr "Trình cắt web"
 msgid "Welcome to Vexel"
 msgstr "Chào mừng đến với Vexel"
 
-#: src/options.ts:1071
+#: src/options.ts:1088
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "Mỗi trang web được hỗ trợ cho phép gì, được tạo từ các bộ điều hợp đã đăng ký."
 
@@ -6757,6 +6770,10 @@ msgstr "Luồng công việc"
 msgid "workspace"
 msgstr "vùng làm việc"
 
+#: src/features/workspace-picker-surface.ts:88
+msgid "Workspace"
+msgstr ""
+
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
@@ -6765,11 +6782,11 @@ msgstr "Workspace commands"
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
-#: src/side-panel/panel-surface.ts:201
+#: src/side-panel/panel-surface.ts:203
 msgid "Workspace view unchanged."
 msgstr "Khung nhìn không gian làm việc không đổi."
 
-#: src/side-panel/panel-surface.ts:154
+#: src/side-panel/panel-surface.ts:156
 msgid "Workspace views"
 msgstr "Khung nhìn không gian làm việc"
 
@@ -6781,7 +6798,7 @@ msgstr "Xoay dòng"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "Viết kiểm thử bằng /test-suite"
 
-#: src/popup.ts:639
+#: src/popup.ts:707
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Mã ghép cặp không đúng — kiểm tra cửa sổ cầu nối"
 
@@ -6793,7 +6810,7 @@ msgstr "Bạn đang ngoại tuyến và chỉ có công cụ đám mây sẵn c�
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "Bản nháp của người soạn thảo của bạn đang trống — hãy viết một prompt trước."
 
-#: src/popup.ts:250
+#: src/popup.ts:260
 msgid "Zero-Server Mode Ready"
 msgstr "Chế độ Không Máy Chủ đã sẵn sàng"
 
