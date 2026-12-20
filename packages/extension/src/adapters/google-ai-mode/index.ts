@@ -16,8 +16,10 @@
  *   machine (quiescence OR stop affordance) — no locale-dependent signals.
  * - M9 (milestones/M9.md): `turnState(turn)` combines the completion
  *   anchors (authoritative), the adaptive mutation-quiescence window
- *   (250–600 ms) and the composer's stop/send affordance (role + position,
- *   never label text); `onTurnComplete(cb)` delivers the `turn:complete`
+ *   (250–600 ms), the composer's stop/send affordance (role + position,
+ *   never label text) and the page's network-activity signal ("network
+ *   idle from the observer hub", the injected `networkIdle` accessor boot
+ *   wires from the hub); `onTurnComplete(cb)` delivers the `turn:complete`
  *   event; every decision is logged debug-level (scope `adapter.turn-state`)
  *   so false positives are diagnosable from the diagnostics bundle.
  * - A module-level active adapter (the same singleton pattern as the
@@ -52,6 +54,12 @@ export interface GoogleAiModeAdapterOptions {
   quiesceMs?: number
   /** M9 decision-log sink (the M5 logger in production; a spy in tests). */
   logger?: TurnStateDecisionLog
+  /**
+   * M9 — "network idle from the observer hub": the accessor boot wires from
+   * the observer hub's `networkIdle()` (the shared page tracker behind it).
+   * Absent → the signal abstains and the three-signal classification stands.
+   */
+  networkIdle?: () => boolean
   /**
    * M188: explicit anchor overrides for this instance (the drill path in
    * tests). Production hot-patching rides the module-level overrides the
@@ -224,12 +232,15 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
     return new Promise((resolve) => setTimeout(resolve, ms))
   }
 
-  // ---- M9: turn-state machine -------------------------------------------  // Priority order (milestones/M9.md): completion anchors are
+  // ---- M9: turn-state machine -------------------------------------------
+  // Priority order (milestones/M9.md): completion anchors are
   // authoritative, the adaptive quiescence window is the temporal signal,
-  // the composer affordance is the structural corroboration. A false
-  // `streaming` only delays finalization — safe by construction — and the
-  // decision log records which signal fired so false positives are
-  // diagnosable from the diagnostics bundle.
+  // the composer affordance is the structural corroboration and the
+  // network tracker is the last word before idle (the DOM quiesced but the
+  // page's network is still in flight). A false `streaming` only delays
+  // finalization — safe by construction — and the decision log records
+  // which signal fired so false positives are diagnosable from the
+  // diagnostics bundle.
   function decideAffordance(): AdapterResult<ComposerAffordance> {
     if (!doc) return { value: 'unknown', confidence: 'missing', via: 'composer.affordance' }
     const plate =
@@ -275,6 +286,14 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
     }
     if (affordance.value === 'stop') {
       logDecision('streaming', 'affordance-only', affordance.value ?? 'unknown')
+      return 'streaming'
+    }
+    // M9, the fourth combined signal — "network idle from the observer
+    // hub": the DOM quiesced and the composer shows send, but the page's
+    // network is still in flight (the model pauses between chunks). The
+    // accessor is injected (boot wires the hub's); absent → abstain.
+    if (opts?.networkIdle && !opts.networkIdle()) {
+      logDecision('streaming', 'network-busy', affordance.value ?? 'unknown')
       return 'streaming'
     }
     logDecision('idle', 'quiesced+send', kind())
@@ -395,8 +414,13 @@ export function createGoogleAiModeAdapter(opts?: GoogleAiModeAdapterOptions): Si
     },
 
     isStreaming() {
-      // Derived page-level signal (M9): quiescence OR the stop affordance.
-      return (tracker?.isStreaming() ?? false) || decideAffordance().value === 'stop'
+      // Derived page-level signal (M9): quiescence OR the stop affordance
+      // OR network busy (the hub's signal; absent accessor abstains).
+      return (
+        (tracker?.isStreaming() ?? false) ||
+        decideAffordance().value === 'stop' ||
+        (opts?.networkIdle ? !opts.networkIdle() : false)
+      )
     },
 
     markActivity() {
