@@ -131,13 +131,18 @@ export interface GaGateReport {
 }
 
 /** The ledger's finding rows: `| SEC-01 | S0 | fixed | citation |`. */
-interface LedgerRow {
+export interface LedgerRow {
   id: string
   severity: string
   status: string
 }
 
-function parseLedger(markdown: string): LedgerRow[] {
+/**
+ * Parse the M0 ledger's finding rows. Exported for the release gates
+ * that re-verify the ledger over their own severity criteria (M176:
+ * "No S0/S1 open.") — one parser, one format, no per-gate dialects.
+ */
+export function parseLedger(markdown: string): LedgerRow[] {
   const rows: LedgerRow[] = []
   for (const line of markdown.split('\n')) {
     const m = /^\|\s*([A-Z]+-\d+)\s*\|\s*(S\d)\s*\|\s*([A-Za-z-]+)\s*\|/.exec(line)
