@@ -420,20 +420,28 @@ function describeRegistryErrorText(code: RegistryErrorCode): string {
 // Docs-match-code: docs/skill-registry.md pins the seam constants and the
 // acceptance criteria this module implements — the doc cannot drift.
 // ---------------------------------------------------------------------------
-describe('M90 docs-match-code (docs/skill-registry.md)', () => {
-  const docs = readFileSync(resolve(import.meta.dirname, '../../../docs/skill-registry.md'), 'utf8')
+// M26: repo-root artifact read at describe scope — absent in the Stryker
+// sandbox, enforced in normal vitest passes + CI.
+describe.skipIf(process.cwd().includes('.stryker-tmp'))(
+  'M90 docs-match-code (docs/skill-registry.md)',
+  () => {
+    const docs = readFileSync(
+      resolve(import.meta.dirname, '../../../docs/skill-registry.md'),
+      'utf8'
+    )
 
-  it('declares the acceptance criteria and the badge contract', () => {
-    expect(docs).toContain('Offline search returns cached results with a badge.')
-    expect(docs).toContain('Errors are specific, never an empty list.')
-    expect(docs).toContain('Verified publisher')
-  })
+    it('declares the acceptance criteria and the badge contract', () => {
+      expect(docs).toContain('Offline search returns cached results with a badge.')
+      expect(docs).toContain('Errors are specific, never an empty list.')
+      expect(docs).toContain('Verified publisher')
+    })
 
-  it('declares the config vocabulary, the env seams and the bench chain command', () => {
-    expect(docs).toContain('VEXEL_SKILL_REGISTRIES')
-    expect(docs).toContain('VEXEL_SKILL_PUBLISHER_KEYS')
-    expect(docs).toContain('x-vexel-publisher-manifest')
-    expect(docs).toContain('node packages/core/bench/skill-registry.bench.ts')
-    expect(docs).toContain('skill-registry.ts')
-  })
-})
+    it('declares the config vocabulary, the env seams and the bench chain command', () => {
+      expect(docs).toContain('VEXEL_SKILL_REGISTRIES')
+      expect(docs).toContain('VEXEL_SKILL_PUBLISHER_KEYS')
+      expect(docs).toContain('x-vexel-publisher-manifest')
+      expect(docs).toContain('node packages/core/bench/skill-registry.bench.ts')
+      expect(docs).toContain('skill-registry.ts')
+    })
+  }
+)
