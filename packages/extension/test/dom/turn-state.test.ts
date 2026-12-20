@@ -29,8 +29,10 @@
  * (`data-complete`, following-response marker — authoritative), the adaptive
  * mutation-quiescence window, and the composer's stop/send affordance read by
  * ROLE AND POSITION (the plate's action buttons — never their localized
- * labels). Network idle arrives with the M10 observer hub and is deliberately
- * not fabricated here.
+ * labels), plus the fourth signal — "network idle from the observer hub" —
+ * through the injected `networkIdle` accessor (features/network-idle.ts is
+ * the pure tracker; boot.ts constructs the real resource-timing seam outside
+ * features/ by the M10 guard). Absent accessor → the signal abstains.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
@@ -318,5 +320,98 @@ describe('M9 — repair never finalizes while its turn is streaming', () => {
     scanAndRepairCodeBlocks(document, () => {})
     await settle(60)
     expect(card.getAttribute('data-vexel-repaired-final')).toBe('1')
+  })
+})
+
+// ---------------------------------------------------------------------------
+// M9 (milestones/M9.md) — the fourth combined signal: "network idle from the
+// observer hub". The machine's priority order (M9 scope line, verbatim
+// order): completion anchors authoritative → mutation quiescence → composer
+// affordance → network idle. The accessor is injected (boot wires the hub's
+// accessor; tests inject fakes); absent → the signal abstains and the
+// pre-network classification stands.
+// ---------------------------------------------------------------------------
+describe('M9 — network idle from the observer hub (the fourth signal)', () => {
+  function quiescedAdapter(
+    networkIdle: () => boolean,
+    entries?: Array<{ scope: string; msg: string; data?: Record<string, unknown> }>
+  ): void {
+    document.body.innerHTML = matrixPage('en', 'stopped-by-user')
+    adapter!.dispose()
+    adapter = createGoogleAiModeAdapter({
+      doc: document,
+      networkIdle,
+      logger: entries
+        ? {
+            debug: (scope, msg, data) =>
+              entries.push({ scope, msg, data: data as Record<string, unknown> }),
+            info: () => undefined,
+            warn: () => undefined,
+            error: () => undefined,
+          }
+        : undefined,
+    })
+    adapter!.detect()
+  }
+
+  it('network busy holds an otherwise-idle turn streaming (reason: network-busy)', () => {
+    const entries: Array<{ scope: string; data?: Record<string, unknown> }> = []
+    quiescedAdapter(() => false, entries)
+    expect(adapter!.turnState(lastTurn())).toBe<TurnState>('streaming')
+    const decisions = entries.filter((e) => e.scope === 'adapter.turn-state')
+    expect(decisions.length).toBeGreaterThan(0)
+    expect(decisions.at(-1)?.data?.reason).toBe('network-busy')
+  })
+
+  it('network idle leaves the quiesced turn idle (no fabricated evidence)', () => {
+    quiescedAdapter(() => true)
+    expect(adapter!.turnState(lastTurn())).toBe<TurnState>('idle')
+  })
+
+  it('a missing accessor abstains: the classification matches the three-signal machine', () => {
+    document.body.innerHTML = matrixPage('en', 'stopped-by-user')
+    adapter!.dispose()
+    adapter = createGoogleAiModeAdapter({ doc: document })
+    adapter!.detect()
+    expect(adapter!.turnState(lastTurn())).toBe<TurnState>('idle')
+  })
+
+  it('completion anchors stay authoritative over network busy', () => {
+    document.body.innerHTML = matrixPage('en', 'complete')
+    adapter!.dispose()
+    adapter = createGoogleAiModeAdapter({ doc: document, networkIdle: () => false })
+    adapter!.detect()
+    expect(adapter!.turnState(lastTurn())).toBe<TurnState>('complete')
+  })
+
+  it('quiescence keeps its priority over network (reason: quiescence, not network-busy)', () => {
+    const entries: Array<{ scope: string; data?: Record<string, unknown> }> = []
+    document.body.innerHTML = matrixPage('en', 'streaming')
+    adapter!.dispose()
+    adapter = createGoogleAiModeAdapter({
+      doc: document,
+      networkIdle: () => false,
+      logger: {
+        debug: (scope, msg, data) =>
+          entries.push({ scope, msg, data: data as Record<string, unknown> }),
+        info: () => undefined,
+        warn: () => undefined,
+        error: () => undefined,
+      },
+    })
+    adapter!.detect()
+    adapter!.markActivity()
+    void adapter!.turnState(lastTurn())
+    const reasons = entries
+      .filter((e) => e.scope === 'adapter.turn-state')
+      .map((e) => (e.data?.reason as string) ?? '')
+    expect(reasons.at(-1)).toBe('quiescence')
+  })
+
+  it('isStreaming() is derived over all four signals (network busy → streaming)', () => {
+    quiescedAdapter(() => false)
+    expect(adapter!.isStreaming()).toBe(true)
+    quiescedAdapter(() => true)
+    expect(adapter!.isStreaming()).toBe(false)
   })
 })
