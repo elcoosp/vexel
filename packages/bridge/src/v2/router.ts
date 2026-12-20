@@ -144,6 +144,19 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
   ]
   const legacyPaths = opts.legacyPaths ?? true
   const log = opts.log ?? ((line: string) => console.log(line))
+  // M16: the migration-prompt flag. The legacy root is a SINGLE-ROOT boot
+  // (--root / VEXEL_ROOT_DIR) whose root IS the user's $HOME — the M0
+  // SEC-05/06 default this milestone retired. A workspace-only boot, or a
+  // single root pointing anywhere else, is not the legacy state. The flag
+  // is a boolean on the PUBLIC health probe: no path ever leaves the daemon
+  // (SEC-17), the popup only learns "your root is the legacy one".
+  let homeReal = ''
+  try {
+    homeReal = fsSync.realpathSync(HOME_DIR)
+  } catch {
+    homeReal = HOME_DIR
+  }
+  const legacyRoot = rootReal !== '' && rootReal === homeReal
   // M15: paired signing keys — injected fixtures stay in memory; real
   // servers load/persist the 0600 bridge-auth.json state file.
   const pairing =
@@ -159,6 +172,7 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
     workspaces,
     pipeline,
     secrets,
+    legacyRoot,
   })
 
   const server = http.createServer((req, res) => {
