@@ -26,7 +26,6 @@ import type { NotifyFn } from './notify-queue.ts'
 import type { FeatureContext } from './host.ts'
 import { findVisibleInput } from './palette/composer.ts'
 import { listImportedWorkflows } from './deep-links.ts'
-import { UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens.ts'
 import { threadKeyFromUrl } from './session-modes.ts'
 import {
   activeWorkflowRun,
@@ -47,8 +46,14 @@ import {
 const PANEL_CSS = [
   ':host { all: initial; }',
   '.overlay { position: fixed; right: 12px; bottom: 12px; z-index: 2147483646; width: min(320px, calc(100vw - 24px));',
-  '  background: #ffffff; color: #1f2937; font-family: ' + UI_FONT_SANS + '; font-size: 12px;',
-  '  border-radius: ' + UI_RADII.card + '; box-shadow: ' + UI_SHADOWS.popover + ';',
+  '  background: #ffffff; color: #1f2937; font-family: ' +
+    'var(--vx-font-sans)' +
+    '; font-size: 12px;',
+  '  border-radius: ' +
+    'var(--vx-radius-card)' +
+    '; box-shadow: ' +
+    'var(--vx-shadow-popover)' +
+    ';',
   '  border: 1px solid rgba(15, 23, 42, 0.12); padding: 10px 12px; }',
   '.head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }',
   '.name { font-weight: 650; font-size: 13px; }',
@@ -57,16 +62,16 @@ const PANEL_CSS = [
   '.status.done { color: #047857; font-weight: 600; }',
   '.prompt { white-space: pre-wrap; background: #f8fafc; border: 1px solid rgba(15, 23, 42, 0.08);',
   '  border-radius: ' +
-    UI_RADII.row +
+    'var(--vx-radius-row)' +
     '; padding: 6px 8px; max-height: 120px; overflow: auto; margin: 6px 0; }',
   '.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }',
   '.panel-btn { font: inherit; cursor: pointer; border: 1px solid rgba(15, 23, 42, 0.18); background: #ffffff;',
-  '  color: #1f2937; border-radius: ' + UI_RADII.row + '; padding: 4px 10px; }',
+  '  color: #1f2937; border-radius: ' + 'var(--vx-radius-row)' + '; padding: 4px 10px; }',
   '.panel-btn.primary { border-color: #1d4ed8; background: rgba(29, 78, 216, 0.08); color: #1d4ed8; font-weight: 600; }',
   '.panel-btn:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }',
   '.library { display: flex; flex-direction: column; gap: 6px; }',
   '.custom { width: 100%; box-sizing: border-box; font: inherit; border: 1px solid rgba(15, 23, 42, 0.18);',
-  '  border-radius: ' + UI_RADII.row + '; padding: 4px 6px; min-height: 44px; }',
+  '  border-radius: ' + 'var(--vx-radius-row)' + '; padding: 4px 6px; min-height: 44px; }',
 ].join('\n')
 
 export interface WorkflowRunnerPanelOptions {
