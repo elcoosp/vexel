@@ -116,6 +116,9 @@ const fieldLabels: Record<string, () => string> = {
   'features.recents': () => t`Recent files cache`,
   'features.tutorials': () => t`Interactive tutorials`,
   'bridge.pairingStatus': () => t`Bridge pairing`,
+  // M16: the picker's saved selection (the options page shows the raw id;
+  // the popup and the palette own the friendly picker).
+  'bridge.workspaceId': () => t`Active workspace`,
   'advanced.debugLogging': () => t`Debug logging`,
   // M183: the power-user mode (the maintenance group's switch).
   'advanced.powerMode': () => t`Power-user mode`,
