@@ -76,9 +76,18 @@ expensive-to-reverse decisions.
 - The journal lives inside the workspace under a hidden directory the user
   facing write policy can never target (M16's hidden-segment rule), so undo
   artifacts cannot be overwritten through the API.
-- The FS-Access (browser) path shares the verdict engine; a browser-side
-  journal (extension storage) for the zero-server mode remains open work —
-  the bridge journal covers every bridged write today.
+- The FS-Access (browser) path runs the SAME pipeline over the handles
+  (M17's remaining scope, landed after the bridge half): the fs-host
+  `write-pipeline` reads the real previous content through the handle, so
+  overwrites answer needs-confirm with the unified diff, creates are
+  journaled, and undo restores bytes exactly. The extension-side journal
+  lives in the fs-host document's IndexedDB (`vexel-fs-host-db`, `journals`
+  store — extension storage, the location M17 allows) with the same 50 MB
+  ring; the platform's swap-file-backed `createWritable()` provides the
+  never-partial guarantee (the bytes replace the target only on close),
+  and the pipeline adds the journal rollback so a failed close leaves no
+  orphan entry. Handle failures stay BUG-20-typed (`NotAllowedError` →
+  `permission`).
 
 ## References
 
