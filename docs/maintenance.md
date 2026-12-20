@@ -39,7 +39,6 @@ granting less is rejected by `validateDeprecation` (`notice-floor`).
 | Record | Feature | Status | Removal | Replaced by | Migration |
 |---|---|---|---|---|---|
 | `dep-legacy-http-bridge` | `packages/bridge` (the loopback HTTP transport) | deprecated (v2.0.0, M104) | earliest 2029-04-01 (the v2.2.0 sunset) | the companion Native Messaging transport (`packages/protocol/src/companion.ts` seam) | `docs/companion/bridge-migration.md` |
-| `dep-ui-tokens-legacy-constants` | `packages/extension/src/features/ui-tokens.ts` | deprecated | earliest 2029-09-30 | `@vexel/ui` generated tokens (`packages/ui/src/tokens.css` via `scripts/generate-tokens.ts`) | `docs/design-tokens.md` |
 
 Two statuses: `deprecated` (announced, with `deprecatedAt`,
 `removalEarliest` and the granted `noticeDays`) and `scheduled` (planned
@@ -52,8 +51,11 @@ and migrates via `vexel-companion migrate-from-bridge`
 (`docs/companion/bridge-migration.md`). Nothing stays `scheduled` after
 the flip. `dueForRemoval` answers honestly and never for a scheduled
 record. The registry holds real entries only — each cites its own
-documented state (AGENTS.md §1 documents `ui-tokens.ts` as "Legacy TS
-design-token constants … deleted when the last surface CSS role leaves").
+documented state. Records are retired when the deprecation RESOLVES, not
+just when the file leaves: the legacy token-constants record left the
+registry when the last 19 surface styles moved onto the generated
+`--vx-*` variables and the constants file was deleted (M29 — see
+`docs/design-tokens.md`).
 
 ## Dependency bot and review rotation
 
