@@ -15,9 +15,21 @@ import { BUILTIN_SKILLS } from '../builtin-skills.ts'
 import { saveSkillIndexCache, type CachedSkillMeta } from '../skill-cache.ts'
 import { browseLocalFs, packLocalFsFolder, readLocalFsFile } from '../local-fs.ts'
 import { hitToBrowseEntry, type FuzzySearchService } from '../fuzzy-search.ts'
+import { getSettingsSnapshot } from '../../settings/store.ts'
+import { workspaceSelectorFor } from '../workspace-picker.ts'
 import { fetchSnippetRows } from './snippets-source.ts'
 import { fetchKnowledgeRows } from './knowledge-source.ts'
-import type { BrowseEntry, RemoteSkill, SkillItem } from '../palette-ui.ts'
+import type { BrowseEntry, SkillItem } from '../palette-ui.ts'
+
+/**
+ * M16 (milestones/M16.md): "paths are always workspace-relative" — every
+ * bridge-backed fs/git source rides the SAME saved selector (the
+ * `bridge.workspaceId` setting, '' = the daemon default). One helper, one
+ * enforcement point: no source can forget the picker's choice.
+ */
+function currentWorkspaceSelector(): string {
+  return workspaceSelectorFor(getSettingsSnapshot().bridge.workspaceId)
+}
 
 /** Merge bridge metadata over the builtins — parity with the closure's M24 merge. */
 export function mergeBridgeSkills(list: CachedSkillMeta[]): SkillItem[] {
@@ -94,30 +106,9 @@ export function createSkillsSource(): SkillsSource {
   }
 }
 
-export type RemoteSearchResult = { ok: boolean; skills: RemoteSkill[] }
-
-export interface RemoteSkillsSource {
-  search(query: string): PendingResult<RemoteSearchResult>
-  isCurrent(epoch: number): boolean
-}
-
-export function createRemoteSkillsSource(): RemoteSkillsSource {
-  let epoch = 0
-  return {
-    search(query: string) {
-      const mine = ++epoch
-      return {
-        epoch: mine,
-        result: rpc('skills.search', { query }).then((res) => {
-          const skills =
-            res.ok && Array.isArray(res.value?.skills) ? (res.value.skills as RemoteSkill[]) : []
-          return { epoch: mine, result: { ok: res.ok, skills } }
-        }),
-      }
-    },
-    isCurrent: (e) => e === epoch,
-  }
-}
+// M34: the remote skills.sh source moved to ./remote-skills-source.ts (the
+// module budget); the type stays importable from here for effects.ts.
+export type { RemoteSkillsSource } from './remote-skills-source.ts'
 
 export type BrowseResult =
   | { ok: true; dir: string; rootLabel: string; zeroServer: boolean; entries: BrowseEntry[] }
@@ -133,9 +124,10 @@ export function createFilesSource(): FilesSource {
   return {
     browse(dir: string, query: string) {
       const mine = ++epoch
+      const ws = currentWorkspaceSelector()
       return {
         epoch: mine,
-        result: rpc('fs.browse', { dir, query }).then(async (res) => {
+        result: rpc('fs.browse', { dir, query, ws }).then(async (res) => {
           if (!res.ok) {
             // Zero-server fallback: the FS-Access seam answers without a bridge.
             const local = await browseLocalFs(dir, query, false)
@@ -264,10 +256,11 @@ export function createContentSource(): ContentSource {
   return {
     read(relPath: string) {
       const mine = ++epoch
+      const ws = currentWorkspaceSelector()
       return {
         epoch: mine,
         result: (async () => {
-          const res = await rpc('fs.read', { relPath })
+          const res = await rpc('fs.read', { relPath, ws })
           if (res.ok && res.value) {
             return {
               epoch: mine,
@@ -316,9 +309,10 @@ export function createGitDiffSource(): GitDiffSource {
   return {
     diff(dir: string) {
       const mine = ++epoch
+      const ws = currentWorkspaceSelector()
       return {
         epoch: mine,
-        result: rpc('git.diff', { dir }).then((res) => {
+        result: rpc('git.diff', { dir, ws }).then((res) => {
           if (!res.ok || !res.value?.ok) {
             return {
               epoch: mine,
@@ -361,10 +355,11 @@ export function createPackSource(): PackSource {
   return {
     pack(relPath: string) {
       const mine = ++epoch
+      const ws = currentWorkspaceSelector()
       return {
         epoch: mine,
         result: (async () => {
-          const res = await rpc('fs.pack', { relPath })
+          const res = await rpc('fs.pack', { relPath, ws })
           if (res.ok && res.value?.ok) {
             return {
               epoch: mine,
