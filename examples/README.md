@@ -108,8 +108,10 @@ node examples/protocol-rpc.mts
   The DOM-querying half runs in the extension; see `docs/adapters.md`.
 - `turn-state.mts` — the M9 turn-state machine under plain node: a recorded
   chunk timeline replayed through `adapter.turnState()` (adaptive
-  quiescence window), the authoritative completion stamp, the debug-level
-  decision log, and the `turn:complete` event.
+  quiescence window), the authoritative completion stamp, the network-idle
+  fourth signal (the same stall held streaming while the hub accessor
+  reports the page network in flight), the debug-level decision log, and
+  the `turn:complete` event.
 - `observer-hub.mts` — the M10 observer hub under plain node: one
   MutationObserver, per-frame dirty-root coalescing, the hint accelerator
   (a no-op with nothing pending), and the perf counters the lab reads.
