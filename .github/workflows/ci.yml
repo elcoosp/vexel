@@ -89,6 +89,14 @@ jobs:
       # is renamed/moved away, exactly the drift the criterion guards.
       - name: M0 ledger layer audit (M25 acceptance gate)
         run: pnpm audit:m0
+      # M64: "All P2 exit criteria met." — the GA gate verifies every
+      # in-repo GA criterion from the committed artifacts (repair corpus,
+      # a11y sweep, ledger closure, budgets, the M12 upgrade matrix, the
+      # rollback drill, the release-pipeline resolution) and fails the
+      # push while a row is red. The store-listing row degrades to
+      # external-pending and never silently passes.
+      - name: GA gates (M64)
+        run: pnpm ga:gate
       - name: i18n catalog completeness
         run: pnpm i18n:check
       - run: pnpm test:unit && pnpm test:dom
