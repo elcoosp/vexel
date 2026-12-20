@@ -210,16 +210,22 @@ describe('verifyLicense — the offline verification chain', () => {
     if (!verdict.ok) expect(verdict.code).toBe('FEATURE_UNKNOWN')
   })
 
-  it('the verify port is the ONLY capability — no network seam exists (egress pin)', () => {
-    const source = readFileSync(new URL('../src/licensing.ts', import.meta.url), 'utf8')
-    // "No network call is required to validate a license." — structurally:
-    // no node imports, no fetch primitives, no transport of any kind.
-    expect(source).not.toMatch(/from ['"]node:/)
-    expect(source).not.toMatch(/\bfetch\s*\(/)
-    expect(source).not.toMatch(/XMLHttpRequest|WebSocket|navigator\.sendBeacon/)
-    expect(source).not.toMatch(/chrome\.runtime|browser\.runtime/)
-    expect(source).toMatch(/interface LicenseVerifyPort/)
-  })
+  // M26: skipped while Stryker mutates — regex bans over SOURCE TEXT read
+  // the instrumented text in the mutator sandbox; the pristine egress pin
+  // runs in every normal vitest pass and in CI.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'the verify port is the ONLY capability — no network seam exists (egress pin)',
+    () => {
+      const source = readFileSync(new URL('../src/licensing.ts', import.meta.url), 'utf8')
+      // "No network call is required to validate a license." — structurally:
+      // no node imports, no fetch primitives, no transport of any kind.
+      expect(source).not.toMatch(/from ['"]node:/)
+      expect(source).not.toMatch(/\bfetch\s*\(/)
+      expect(source).not.toMatch(/XMLHttpRequest|WebSocket|navigator\.sendBeacon/)
+      expect(source).not.toMatch(/chrome\.runtime|browser\.runtime/)
+      expect(source).toMatch(/interface LicenseVerifyPort/)
+    }
+  )
 })
 
 // ---------------------------------------------------------------------------
