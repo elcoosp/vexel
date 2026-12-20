@@ -143,6 +143,8 @@ describe('M153 — renderFamilyInstallChannels (docs-match-code)', () => {
       expect(md).toContain(row.store)
       expect(md).toContain(row.packageArtifact)
     }
+    // M26: repo-root artifact, absent in the package-scoped Stryker sandbox.
+    if (process.cwd().includes('.stryker-tmp')) return
     const docsPath = resolve(import.meta.dirname, '../../../docs/chromium-family.md')
     const docs = readFileSync(docsPath, 'utf8')
     for (const line of md.split('\n')) {
