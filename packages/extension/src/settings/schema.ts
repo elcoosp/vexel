@@ -1548,6 +1548,16 @@ export const SETTINGS_FIELDS: readonly SettingsField[] = [
     stability: 'stable',
   },
   {
+    path: 'features.liveContext',
+    section: 'features',
+    kind: 'boolean',
+    default: true,
+    description:
+      'Kill switch: the M100 live-context nudge card — N files changed since attached; attach diffs or refresh.',
+    since: '2.6.0',
+    stability: 'experimental',
+  },
+  {
     path: 'features.attachments',
     section: 'features',
     kind: 'boolean',
