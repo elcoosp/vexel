@@ -89,6 +89,11 @@ describe('protocol/catalog — message catalogue v1', () => {
         'fs.write',
         'fs.writeConfirm',
         'fs.writeLocal',
+        // M17 (milestones/M17.md): the FS-Access half of the safe write
+        // pipeline — the same plan → confirm → undo journey the bridge
+        // rides, over the fs-host document (zero-server transport).
+        'fs.writeLocalConfirm',
+        'fs.writeLocalUndo',
         'git.diff',
         // M84 (milestones/M84.md): the git workflow surface — branch
         // creation from the task summary and the confirmed commit (hooks
