@@ -331,17 +331,25 @@ describe('M128 attach plan (scope: "Attach selected chunks with provenance.")', 
 // ---- Privacy (scope: "Privacy: local only.") -------------------------------
 
 describe('M128 privacy (scope: "Privacy: local only; exclusion rules.")', () => {
-  it('carries no network primitives in the module sources (static egress scan)', () => {
-    const src = readFileSync(path.join(import.meta.dirname, '../src/knowledge.ts'), 'utf8')
-    for (const primitive of [
-      'fetch(',
-      'XMLHttpRequest',
-      'WebSocket',
-      'sendBeacon',
-      'import(',
-      'connectNative',
-    ]) {
-      expect(src).not.toContain(primitive)
+  // M26: skipped while Stryker mutates — source-text scans read the
+  // INSTRUMENTED text in the mutator sandbox (the instrumenter's own glue
+  // pollutes the module source), so the scan would flag Stryker's
+  // scaffolding. The pristine-source scan runs in every normal vitest pass
+  // and in CI; `.stryker-tmp` in the cwd is the mutator-active signal.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'carries no network primitives in the module sources (static egress scan)',
+    () => {
+      const src = readFileSync(path.join(import.meta.dirname, '../src/knowledge.ts'), 'utf8')
+      for (const primitive of [
+        'fetch(',
+        'XMLHttpRequest',
+        'WebSocket',
+        'sendBeacon',
+        'import(',
+        'connectNative',
+      ]) {
+        expect(src).not.toContain(primitive)
+      }
     }
-  })
+  )
 })
