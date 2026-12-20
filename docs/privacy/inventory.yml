@@ -585,6 +585,15 @@ indexedDb:
       can never reach it
     retention: 'Until you disconnect the folder or "Clear all Vexel data"'
     userControl: 'Popup folder disconnect; options "Clear all Vexel data"'
+  - database: vexel-fs-host-db
+    origin: extension
+    store: journals
+    purpose: >-
+      M17: the FS-Access write pipeline's undo history — the previous bytes
+      of the files you saved through the connected folder (50 MB ring), so
+      one-step Undo can restore them exactly. Never leaves the device.
+    retention: 'Until undone, evicted by the 50 MB ring, or "Clear all Vexel data"'
+    userControl: 'Notification Undo action; options "Clear all Vexel data"'
   - database: vexel-fs-db
     origin: page (content-script host origin) — LEGACY
     store: handles
