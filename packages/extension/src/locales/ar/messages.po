@@ -12,6 +12,11 @@ msgstr ""
 msgid " (capped)"
 msgstr " (محدود)"
 
+#: src/features/workspace-picker-surface.ts:52
+#: src/features/workspace-picker-surface.ts:92
+msgid " (read-only)"
+msgstr ""
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (الدور المُستعاد)"
@@ -29,12 +34,12 @@ msgid "(optional)"
 msgstr "(اختياري)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:337
+#: src/features/palette/view-status.ts:29
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, zero {# عنصر} one {# عنصر واحد} two {# عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:322
+#: src/features/palette/view-status.ts:14
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, zero {# مرجع — {skillTitle}} one {# مرجع واحد — {skillTitle}} two {# مرجعان — {skillTitle}} few {# مراجع — {skillTitle}} many {# مرجعًا — {skillTitle}} other {# مرجع — {skillTitle}}}"
 
@@ -80,7 +85,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} تكرار متخطى"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:149
+#: src/popup.ts:155
 msgid "{0} features degraded"
 msgstr "{0} ميزات متدهورة"
 
@@ -153,7 +158,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} من {1} دور محدد"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:309
+#: src/features/palette/view-status.ts:47
 msgid "{0} possible secrets"
 msgstr "{0} أسرار محتملة"
 
@@ -219,11 +224,11 @@ msgstr "{first} و{extra} إضافية: تجاوز حد الحجم للملف"
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} و{extra} إضافية: نوع ملف غير معروف"
 
-#: src/features/palette/view.ts:334
+#: src/features/palette/view-status.ts:26
 msgid "{localCount} local"
 msgstr "{localCount} محلي"
 
-#: src/features/palette/view.ts:333
+#: src/features/palette/view-status.ts:25
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} محلي • {remoteCount} على skills.sh"
 
@@ -285,7 +290,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} من {1} رمز ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:311
+#: src/features/palette/view-status.ts:49
 msgid "~{0} tok · {scan}"
 msgstr "~{0} رمز · {scan}"
 
@@ -337,12 +342,16 @@ msgstr "تم القبول"
 msgid "active patch revision {0}"
 msgstr "سخة التصحيح النشطة {0}"
 
-#: src/options.ts:1095
+#: src/options.ts:1112
 msgid "Active profile"
 msgstr "الملف الشخصي النشط"
 
-#: src/options.ts:1043
-#: src/side-panel/panel-surface.ts:282
+#: src/options.ts:121
+msgid "Active workspace"
+msgstr ""
+
+#: src/options.ts:1060
+#: src/side-panel/panel-surface.ts:284
 msgid "Activity log"
 msgstr "سجل النشاط"
 
@@ -378,7 +387,7 @@ msgstr "اعتماد التفضيل"
 msgid "Advanced"
 msgstr "متقدم"
 
-#: src/options.ts:977
+#: src/options.ts:994
 msgid "Aggregate metrics"
 msgstr "الإحصاءات المجمعة"
 
@@ -428,7 +437,7 @@ msgstr "كل القواعد (الأدلة والحالة)"
 msgid "All sites"
 msgstr "كل المواقع"
 
-#: src/popup.ts:145
+#: src/popup.ts:151
 msgid "All systems normal"
 msgstr "كل الأنظمة طبيعية"
 
@@ -529,7 +538,7 @@ msgstr "تطبيق الكل محجوب بالسياسة: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "تطبيق كل ملفات هذه الإجابة كدفعة ذرية واحدة"
 
-#: src/options.ts:850
+#: src/options.ts:867
 msgid "Apply import"
 msgstr "تطبيق الاستيراد"
 
@@ -781,11 +790,11 @@ msgid "auto"
 msgstr "تلقائي"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:271
+#: src/options.ts:274
 msgid "Auto"
 msgstr "تلقائي"
 
-#: src/popup.ts:203
+#: src/popup.ts:213
 msgid "Auto ({code})"
 msgstr "تلقائي ({code})"
 
@@ -830,7 +839,7 @@ msgstr "متاح على skills.sh"
 msgid "Back"
 msgstr "رجوع"
 
-#: src/features/palette/view.ts:139
+#: src/features/palette/view.ts:156
 msgid "Back to skills"
 msgstr "رجوع إلى المهارات"
 
@@ -868,7 +877,7 @@ msgstr "الفروع"
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:796
+#: src/options.ts:813
 msgid "Bridge journal purged"
 msgstr "أُفرغ سجل الـBridge"
 
@@ -889,8 +898,8 @@ msgid "Bridge outdated"
 msgstr "الـBridge قديم"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:232
-#: src/popup.ts:627
+#: src/popup.ts:242
+#: src/popup.ts:695
 msgid "Bridge paired"
 msgstr "الـBridge مُزاوج"
 
@@ -902,7 +911,7 @@ msgstr "الـBridge مُزاوج — الطلبات الموقعة مفعلة"
 msgid "Bridge pairing"
 msgstr "مزاوجة الـBridge"
 
-#: src/popup.ts:227
+#: src/popup.ts:237
 msgid "Bridge pairing expired — pair again"
 msgstr "انتهت صلاحية مزاوجة الـBridge — زاوج مجددًا"
 
@@ -910,15 +919,15 @@ msgstr "انتهت صلاحية مزاوجة الـBridge — زاوج مجدد�
 msgid "Bridge running"
 msgstr "الـBridge يعمل"
 
-#: src/options.ts:797
+#: src/options.ts:814
 msgid "Bridge unreachable — journal kept"
 msgstr "الـBridge غير قابل للوصول — سُجل محفوظ"
 
-#: src/popup.ts:635
+#: src/popup.ts:703
 msgid "Bridge unreachable — start it and try again"
 msgstr "الـBridge غير قابل للوصول — شغّله وحاول مجددًا"
 
-#: src/popup.ts:241
+#: src/popup.ts:251
 msgid "Bridge version: {bridgeRoot}"
 msgstr "إصدار الـBridge: {bridgeRoot}"
 
@@ -979,7 +988,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "لمحددات المدمجة (لا تصحيح مطبق)"
 
 #: src/options.ts:106
-#: src/popup.ts:276
+#: src/popup.ts:286
 msgid "Cache answers on this device"
 msgstr "تخزين الإجابات في ذاكرة مؤقتة على هذا الجهاز"
 
@@ -1011,8 +1020,8 @@ msgstr "آخر تبادل مخزَّن ({0} أدوار) • قراءة"
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:849
-#: src/options.ts:880
+#: src/options.ts:866
+#: src/options.ts:897
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -1024,7 +1033,7 @@ msgstr "أُلغي"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "تتم إدارة قرارات الصلاحيات بواسطة سياسة مؤسستك — المطالبات والمنح المحفوظة معطلة."
 
-#: src/options.ts:1021
+#: src/options.ts:1038
 msgid "Capability grants"
 msgstr "منح الصلاحيات"
 
@@ -1086,8 +1095,8 @@ msgstr "السلسلة مكسورة عند الموضع {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "تم التحقق من السلسلة — كل قيد مسجل سليم."
 
-#: src/options.ts:202
-#: src/options.ts:233
+#: src/options.ts:205
+#: src/options.ts:236
 msgid "Change"
 msgstr "تغيير"
 
@@ -1148,11 +1157,11 @@ msgid "Checkpoint restored"
 msgstr "تمت استعادة نقطة التحقق"
 
 #: src/features/checkpoint-timeline-surface.ts:62
-#: src/side-panel/panel-surface.ts:280
+#: src/side-panel/panel-surface.ts:282
 msgid "Checkpoints"
 msgstr "نقاط التحقق"
 
-#: src/side-panel/panel-surface.ts:411
+#: src/side-panel/panel-surface.ts:410
 msgid "Checkpoints need the local companion — start vexel-companion."
 msgstr "نقاط الحفظ تحتاج الرفيق المحلي — شغّل vexel-companion."
 
@@ -1191,20 +1200,20 @@ msgstr "مسح"
 msgid "Clear all"
 msgstr "مسح الكل"
 
-#: src/options.ts:876
+#: src/options.ts:893
 msgid "Clear all Vexel data"
 msgstr "مسح كل بيانات Vexel"
 
-#: src/options.ts:879
+#: src/options.ts:896
 msgid "Clear all Vexel data?"
 msgstr "مسح كل بيانات Vexel؟"
 
-#: src/popup.ts:279
-#: src/popup.ts:588
+#: src/popup.ts:289
+#: src/popup.ts:656
 msgid "Clear cached threads"
 msgstr "مسح المحادثات المخزنة"
 
-#: src/options.ts:883
+#: src/options.ts:900
 msgid "Clear everything"
 msgstr "مسح كل شيء"
 
@@ -1213,7 +1222,7 @@ msgstr "مسح كل شيء"
 msgid "Clear log"
 msgstr "مسح السجل"
 
-#: src/features/palette/view.ts:158
+#: src/features/palette/view.ts:175
 msgid "Clear search"
 msgstr "مسح البحث"
 
@@ -1222,12 +1231,12 @@ msgid "Clear vectors"
 msgstr "مسح المتجهات"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:798
+#: src/options.ts:815
 msgid "Cleared {0} storage entries"
 msgstr "مُسحت {0} إدخالات تخزين"
 
-#: src/popup.ts:278
-#: src/popup.ts:585
+#: src/popup.ts:288
+#: src/popup.ts:653
 msgid "Cleared ✓"
 msgstr "مسح ✓"
 
@@ -1486,7 +1495,7 @@ msgid "Command"
 msgstr "أمر"
 
 #: src/options.ts:111
-#: src/popup.ts:340
+#: src/popup.ts:405
 msgid "Command palette"
 msgstr "لوحة الأوامر"
 
@@ -1498,7 +1507,7 @@ msgstr "الأوامر للعرض فقط — لا ينفذها Vexel أبدًا.
 msgid "Commit message copied"
 msgstr "تم نسخ رسالة الإيداع"
 
-#: src/options.ts:132
+#: src/options.ts:135
 msgid "Companion"
 msgstr "الرفيق"
 
@@ -1580,7 +1589,7 @@ msgstr "وصّل مجلد مشروع"
 msgid "Connected folder: {0}"
 msgstr "المجلد الموصول: {0}"
 
-#: src/popup.ts:246
+#: src/popup.ts:256
 msgid "Connected folder: {localFolderRoot}"
 msgstr "المجلد الموصول: {localFolderRoot}"
 
@@ -1593,7 +1602,7 @@ msgstr "موصول: {0} — يمكنك إغلاق هذه النافذة."
 msgid "Connected: {name} (click to switch)"
 msgstr "موصول: {name} (انقر للتبديل)"
 
-#: src/options.ts:131
+#: src/options.ts:134
 msgid "Connectivity"
 msgstr "الاتصال"
 
@@ -1605,7 +1614,7 @@ msgstr "وحدة التحكم"
 msgid "Context"
 msgstr "السياق"
 
-#: src/options.ts:128
+#: src/options.ts:131
 msgid "Context & repair"
 msgstr "السياق والإصلاح"
 
@@ -1650,7 +1659,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "صُدّرت المحادثة ({kb} كيلوبايت)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:601
+#: src/popup.ts:669
 msgid "Copied"
 msgstr "نُسخ"
 
@@ -1664,7 +1673,7 @@ msgstr "نُسخ — شغّله في طرفية وأعد تشغيل الفحوص
 msgid "Copied {kb} KB — a large copy"
 msgstr "نُسخ {kb} كيلوبايت — نسخة كبيرة"
 
-#: src/popup.ts:572
+#: src/popup.ts:640
 msgid "Copied ✓"
 msgstr "نُسخ ✓"
 
@@ -1690,11 +1699,11 @@ msgstr "نُسخ بصياغة غير موثقة (سطر {errLine})"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:257
-#: src/popup.ts:603
+#: src/popup.ts:267
+#: src/popup.ts:671
 msgid "Copy"
 msgstr "نسخ"
 
@@ -1726,7 +1735,7 @@ msgstr "نسخ بصيغة Markdown"
 msgid "Copy BibTeX"
 msgstr "نسخ BibTeX"
 
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "نسخ المحادثة النظيفة بصيغة Markdown إلى الحافظة"
 
@@ -1746,7 +1755,7 @@ msgstr "نسخ المقارنة بصيغة Markdown"
 msgid "Copy CSV"
 msgstr "نسخ CSV"
 
-#: src/popup.ts:575
+#: src/popup.ts:643
 msgid "Copy diagnostics"
 msgstr "نسخ التشخيص"
 
@@ -1854,7 +1863,7 @@ msgstr "تعذّر مسح العدادات."
 msgid "Counters wiped."
 msgstr "تم مسح العدادات."
 
-#: src/options.ts:1101
+#: src/options.ts:1118
 msgid "Create from current settings"
 msgstr "إنشاء من الإعدادات الحالية"
 
@@ -1881,7 +1890,7 @@ msgstr "تم تلخيص البيانات: {0} صفًا و{1} رمزًا بدلً
 #~ msgid "Debug and test, end to end"
 #~ msgstr "التصحيح والاختبار من البداية إلى النهاية"
 
-#: src/options.ts:119
+#: src/options.ts:122
 msgid "Debug logging"
 msgstr "تسجيل التصحيح"
 
@@ -1900,7 +1909,7 @@ msgstr "الصوت الافتراضي"
 msgid "Delete"
 msgstr "حذف"
 
-#: src/options.ts:1104
+#: src/options.ts:1121
 msgid "Delete active profile"
 msgstr "حذف الملف الشخصي النشط"
 
@@ -1946,7 +1955,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "نُسخ تقرير DevTools — لا يوجد مُركِّب في هذه التبويبة."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:943
+#: src/options.ts:960
 msgid "Diagnostics"
 msgstr "التشخيص"
 
@@ -2040,7 +2049,7 @@ msgid "Dismiss the suggestion"
 msgstr "تجاهل الاقتراح"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:903
+#: src/options.ts:920
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2197,11 +2206,11 @@ msgstr "الأخطاء والتحذيرات"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "أخطاء مُلتقطة على هذا الجهاز — منقّاة (مسارات ممسوحة، حقول المحتوى محذوفة)، مجمعة حسب التوقيع. لا شيء يغادر هذا الجهاز إلا إذا صدّرت وأرسلت تقريرًا بنفسك."
 
-#: src/options.ts:948
+#: src/options.ts:965
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "أخطاء مُلتقطة على هذا الجهاز، مجمعة ومنقّاة. تُبنى التقارير محليًا وتقدمها بنفسك — لا شيء يُرسل تلقائيًا."
 
-#: src/options.ts:127
+#: src/options.ts:130
 msgid "Essentials"
 msgstr "الأساسيات"
 
@@ -2233,11 +2242,11 @@ msgstr "تعتمد التقديرات على عدّاد رموز M42 على ال
 msgid "Every message"
 msgstr "كل رسالة"
 
-#: src/options.ts:1048
+#: src/options.ts:1065
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "كل إجراء حساس للرفيق — القراءات والكتابات والأوامر والتثبيتات وقرارات المنح — يُسجل في سجل محلي بسلسلة تجزئة يمكنك تصفيته وتصديره والتحقق منه."
 
-#: src/options.ts:825
+#: src/options.ts:842
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "كل سلوك في Vexel يمكنك ضبطه، مع الافتراضي على بُعد نقرة واحدة."
 
@@ -2310,7 +2319,7 @@ msgstr "تصدير PNG"
 msgid "Export redacted: {0}"
 msgstr "تصدير منقًى: {0}"
 
-#: src/options.ts:844
+#: src/options.ts:861
 msgid "Export settings"
 msgstr "تصدير الإعدادات"
 
@@ -2328,7 +2337,7 @@ msgstr "تصدير SVG"
 msgid "Export thread"
 msgstr "تصدير المحادثة"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:100
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "تصدير…"
@@ -2407,7 +2416,7 @@ msgid "Favorites apply to a branch leaf."
 msgstr "تنطبق المفضلة على ورقة فرع."
 
 #: src/options.ts:58
-#: src/popup.ts:351
+#: src/popup.ts:416
 msgid "Features"
 msgstr "الميزات"
 
@@ -2438,8 +2447,8 @@ msgid "files"
 msgstr "ملفات"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:85
-#: src/popup.ts:263
+#: src/features/palette/view.ts:95
+#: src/popup.ts:273
 msgid "Files"
 msgstr "الملفات"
 
@@ -2448,7 +2457,7 @@ msgstr "الملفات"
 msgid "Files ({0})"
 msgstr "الملفات ({0})"
 
-#: src/side-panel/panel-surface.ts:272
+#: src/side-panel/panel-surface.ts:274
 msgid "Files & context"
 msgstr "الملفات والسياق"
 
@@ -2476,7 +2485,7 @@ msgstr "تصفية حسب الموقع"
 msgid "Filter failures"
 msgstr "تصفية الإخفاقات"
 
-#: src/features/palette/view.ts:219
+#: src/features/palette/view.ts:236
 msgid "Filter references..."
 msgstr "تصفية المراجع..."
 
@@ -2485,11 +2494,11 @@ msgstr "تصفية المراجع..."
 msgid "Filter rows"
 msgstr "تصفية الصفوف"
 
-#: src/features/palette/view.ts:222
+#: src/features/palette/view.ts:239
 msgid "Filter skills..."
 msgstr "تصفية المهارات..."
 
-#: src/features/palette/view.ts:221
+#: src/features/palette/view.ts:238
 msgid "Filter this folder or search files..."
 msgstr "صفِّ هذا المجلد أو ابحث في الملفات..."
 
@@ -2514,7 +2523,7 @@ msgid "First message"
 msgstr "الرسالة الأولى فقط"
 
 #: src/options.ts:115
-#: src/popup.ts:344
+#: src/popup.ts:409
 msgid "First-run onboarding"
 msgstr "تهيئة أول تشغيل"
 
@@ -2585,11 +2594,11 @@ msgstr "تم إرفاق سياق forge بمحرر الرسائل (لم يُرس�
 msgid "Forge context copied — no composer found on this tab."
 msgstr "تم نسخ سياق forge — لم يُعثر على محرر في هذا التبويب."
 
-#: src/popup.ts:223
+#: src/popup.ts:233
 msgid "Forget bridge"
 msgstr "نسيان الـBridge"
 
-#: src/popup.ts:647
+#: src/popup.ts:715
 msgid "Forgotten ✓"
 msgstr "نُسي ✓"
 
@@ -2792,8 +2801,8 @@ msgstr "رُفض الاستيراد — حزمة غير معروفة أو تال
 msgid "Import review opened"
 msgstr "تم فتح مراجعة الاستيراد"
 
-#: src/options.ts:841
-#: src/options.ts:848
+#: src/options.ts:858
+#: src/options.ts:865
 msgid "Import settings"
 msgstr "استيراد الإعدادات"
 
@@ -2897,7 +2906,7 @@ msgid "Install failed: {errMsg}"
 msgstr "فشل التثبيت: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:343
+#: src/popup.ts:408
 msgid "Instant preview cache"
 msgstr "ذاكرة المعاينة الفورية"
 
@@ -2909,7 +2918,7 @@ msgstr "تم إرفاق التعليمات بالمُحرِّر — لم يُر�
 msgid "Instructions document"
 msgstr "مستند التعليمات"
 
-#: src/options.ts:130
+#: src/options.ts:133
 msgid "Intelligence"
 msgstr "الذكاء"
 
@@ -2917,15 +2926,15 @@ msgstr "الذكاء"
 msgid "Interactive tutorials"
 msgstr "دروس تفاعلية"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:123
 msgid "Interactive welcome tour & local folder setup"
 msgstr "جولة ترحيب تفاعلية وإعداد مجلد محلي"
 
-#: src/options.ts:625
+#: src/options.ts:642
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON غير صالح — لم يُطبق شيء"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "استدعاء أداة MCP (مشغّل باستدعاء المستخدم M98)"
 
@@ -3043,7 +3052,7 @@ msgstr "آخر محاولة {at}: {0}"
 msgid "last check: {0}"
 msgstr "خر فحص: {0}"
 
-#: src/popup.ts:265
+#: src/popup.ts:275
 msgid "Last prompt"
 msgstr "آخر برومبت"
 
@@ -3061,12 +3070,12 @@ msgstr "خر نتيجة: {0}"
 msgid "left in place"
 msgstr "تُركت كما هي"
 
-#: src/popup.ts:231
+#: src/popup.ts:241
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "أُزوج الرمز القديم — زاوج مجددًا للترقية"
 
 #: src/features/compare-panel.ts:281
-#: src/side-panel/panel-surface.ts:276
+#: src/side-panel/panel-surface.ts:278
 msgid "Library"
 msgstr "المكتبة"
 
@@ -3155,7 +3164,7 @@ msgstr "جارٍ تحميل الأدوات…"
 msgid "Loading..."
 msgstr "جارٍ التحميل..."
 
-#: src/popup.ts:240
+#: src/popup.ts:250
 msgid "Local Bridge Connected"
 msgstr "الـBridge المحلي موصول"
 
@@ -3171,7 +3180,7 @@ msgstr "المحركات المحلية فقط"
 msgid "Local folder connected"
 msgstr "مجلد محلي موصول"
 
-#: src/popup.ts:245
+#: src/popup.ts:255
 msgid "Local Folder Connected"
 msgstr "مجلد محلي موصول"
 
@@ -3195,15 +3204,15 @@ msgstr "محادثة طويلة — قد يتخلى النموذج عن التف
 msgid "Low usage"
 msgstr "استخدام منخفض"
 
-#: src/options.ts:134
+#: src/options.ts:137
 msgid "Maintenance"
 msgstr "الصيانة"
 
-#: src/options.ts:925
+#: src/options.ts:942
 msgid "Manage AI models"
 msgstr "إدارة نماذج الذكاء الاصطناعي"
 
-#: src/options.ts:933
+#: src/options.ts:950
 msgid "Manage embeddings"
 msgstr "إدارة التضمينات"
 
@@ -3228,12 +3237,12 @@ msgstr "التطابقات"
 msgid "Math tools"
 msgstr "أدوات الرياضيات"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:138
 msgid "MCP result inserted"
 msgstr "تم إدراج نتيجة MCP"
 
@@ -3341,15 +3350,15 @@ msgstr "تم الكتم — لن يعود هذا الاقتراح."
 msgid "Name"
 msgstr "الاسم"
 
-#: src/options.ts:575
+#: src/options.ts:592
 msgid "Name the profile first"
 msgstr "سمِّ الملف الشخصي أولًا"
 
-#: src/features/palette/view.ts:188
+#: src/features/palette/view.ts:205
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "تنقّل: الأسهم | إدراج: Enter | الأصل: يسار"
 
-#: src/features/palette/view.ts:187
+#: src/features/palette/view.ts:204
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "تنقّل: الأسهم | تحديد: مسافة | إرفاق: Enter | Pack: Shift+Enter"
 
@@ -3377,7 +3386,7 @@ msgstr "مجلد جديد"
 msgid "New folder on save"
 msgstr "مجلد جديد عند الحفظ"
 
-#: src/options.ts:1098
+#: src/options.ts:1115
 msgid "New profile name"
 msgstr "اسم الملف الشخصي الجديد"
 
@@ -3428,7 +3437,7 @@ msgstr "لم يتم العثور على تبويب مساعد — افتح مس�
 msgid "No audit entries match the current filters."
 msgstr "لا توجد قيود في السجل تطابق عوامل التصفية الحالية."
 
-#: src/options.ts:643
+#: src/options.ts:660
 msgid "No changes"
 msgstr "لا تغييرات"
 
@@ -3466,7 +3475,7 @@ msgstr "لم يتم العثور على محرر — تم نسخ مطالبة س
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "لا قيود موجودة — أضف اللغة أو الإصدارات أو ما يجب ألا يتغير."
 
-#: src/side-panel/panel-surface.ts:326
+#: src/side-panel/panel-surface.ts:328
 msgid "No context packs yet — save one from the composer's pack dialog."
 msgstr "لا حزم سياق بعد — احفظ واحداً من حوار الحزم في المحرر."
 
@@ -3565,8 +3574,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "لا ملاحظات بعد — أضف واحدة أو وافق على اقتراح."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:95
 #: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "لا إشعارات بعد"
 
@@ -3574,12 +3583,12 @@ msgstr "لا إشعارات بعد"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "لا مخطط — هذه الإجابة بلا عناوين أو قوائم أو شيفرة."
 
-#: src/options.ts:490
+#: src/options.ts:507
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "لا تجاوزات لكل موقع بعد — ثبّت ملفًا شخصيًا على موقع أدناه."
 
-#: src/options.ts:444
-#: src/popup.ts:378
+#: src/options.ts:459
+#: src/popup.ts:443
 msgid "No profile"
 msgstr "لا ملف شخصي"
 
@@ -3587,7 +3596,7 @@ msgstr "لا ملف شخصي"
 msgid "No readable text found."
 msgstr "لا نص مقروء."
 
-#: src/side-panel/panel-surface.ts:299
+#: src/side-panel/panel-surface.ts:301
 msgid "No recent files yet — attach a folder with @ in the composer."
 msgstr "لا ملفات حديثة بعد — أرفق مجلداً باستخدام @ في المحرر."
 
@@ -3607,7 +3616,7 @@ msgstr "لا يوجد دليل مهارات آمن لهذا الاسم."
 msgid "No search matches to attach"
 msgstr "لا توجد نتائج بحث لإرفاقها"
 
-#: src/features/palette/view.ts:310
+#: src/features/palette/view-status.ts:48
 msgid "No secrets detected"
 msgstr "لم يُكشف أسرار"
 
@@ -3639,7 +3648,7 @@ msgstr "لا اقتراحات — الأدلة دون الحد."
 msgid "No suggestions pending."
 msgstr "لا اقتراحات معلقة."
 
-#: src/side-panel/panel-surface.ts:383
+#: src/side-panel/panel-surface.ts:385
 msgid "No tasks yet — capture a checklist from a conversation into TODO.md."
 msgstr "لا مهام بعد — التقط قائمة تدقيق من محادثة إلى TODO.md."
 
@@ -3823,7 +3832,7 @@ msgstr "عند الفشل"
 msgid "On the page (never while typing)"
 msgstr "على الصفحة (أبدًا أثناء الكتابة)"
 
-#: src/options.ts:915
+#: src/options.ts:932
 msgid "On-device AI"
 msgstr "ذكاء اصطناعي على الجهاز"
 
@@ -3859,15 +3868,15 @@ msgstr "في B فقط"
 msgid "only in B{0}"
 msgstr "في B{0} فقط"
 
-#: src/popup.ts:484
+#: src/popup.ts:552
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "افتح تبويبة Google AI Mode لإعادة تشغيل الجولة"
 
-#: src/popup.ts:505
+#: src/popup.ts:573
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "افتح تبويب Google AI Mode لتشغيل الدروس التعليمية"
 
-#: src/popup.ts:259
+#: src/popup.ts:269
 msgid "Open Google AI Mode"
 msgstr "افتح Google AI Mode"
 
@@ -3883,7 +3892,7 @@ msgstr "افتح محادثة جديدة بهذا"
 msgid "Open questions (one per line)"
 msgstr "الأسئلة المفتوحة (سؤال لكل سطر)"
 
-#: src/popup.ts:668
+#: src/popup.ts:736
 msgid "Open settings"
 msgstr "فتح الإعدادات"
 
@@ -3903,7 +3912,7 @@ msgstr "افتح ورقة الغش مرة واحدة لإكمال الخطوة �
 msgid "Open the Doctor page"
 msgstr "افتح صفحة Doctor"
 
-#: src/options.ts:953
+#: src/options.ts:970
 msgid "Open the error log"
 msgstr "فتح سجل الأخطاء"
 
@@ -3928,7 +3937,7 @@ msgstr "فتح لوحة مكتبة المحادثات"
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "افتح نافذة Vexel المنبثقة لمزاوجة الـBridge"
 
-#: src/popup.ts:680
+#: src/popup.ts:748
 msgid "Open workspace"
 msgstr "افتح مساحة العمل"
 
@@ -3936,7 +3945,7 @@ msgstr "افتح مساحة العمل"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "حسّن استعلامات SQL البطيئة والفهارس المركبة وخطط التنفيذ."
 
-#: src/options.ts:982
+#: src/options.ts:999
 msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
 msgstr "عدّادات مجمعة فقط واختيارية — متوقفة افتراضيًا، بلا معرّفات، والمجموعات تحت حد المجهولية لا تترك الجهاز أبدًا، ومعاينة الحمولة هي بالضبط ما يُرسل. وجّهها إلى جامعك الخاص لاستضافتها بنفسك."
 
@@ -3967,7 +3976,7 @@ msgstr "تجاوز الميزانية"
 msgid "Override and save skill"
 msgstr "التجاوز وحفظ المهارة"
 
-#: src/options.ts:564
+#: src/options.ts:581
 msgid "Override saved"
 msgstr "حُفظ التجاوز"
 
@@ -4017,7 +4026,7 @@ msgstr "أحزّم {dirName}/..."
 msgid "Packing Git diff..."
 msgstr "أحزّم فرق Git..."
 
-#: src/side-panel/panel-surface.ts:274
+#: src/side-panel/panel-surface.ts:276
 msgid "Packs"
 msgstr "الحزم"
 
@@ -4025,7 +4034,7 @@ msgstr "الحزم"
 msgid "Page clipped — review before attaching"
 msgstr "قُصت الصفحة — راجع قبل الإرفاق"
 
-#: src/popup.ts:630
+#: src/popup.ts:698
 msgid "Pair"
 msgstr "مزاوجة"
 
@@ -4033,7 +4042,7 @@ msgstr "مزاوجة"
 msgid "Pair bridge"
 msgstr "مزاوجة الـBridge"
 
-#: src/popup.ts:626
+#: src/popup.ts:694
 msgid "Paired ✓"
 msgstr "مُزاوج ✓"
 
@@ -4074,7 +4083,7 @@ msgid "Paste inline"
 msgstr "لصق داخلي"
 
 #: src/options.ts:109
-#: src/popup.ts:339
+#: src/popup.ts:404
 msgid "Paste interception"
 msgstr "اعتراض اللصق"
 
@@ -4203,7 +4212,7 @@ msgstr "اختيار مجلد"
 msgid "Pin"
 msgstr "تثبيت"
 
-#: src/options.ts:1111
+#: src/options.ts:1128
 msgid "Pin override"
 msgstr "تثبيت تجاوز"
 
@@ -4216,7 +4225,7 @@ msgstr "مثبت"
 msgid "Pinned"
 msgstr "مثبت"
 
-#: src/options.ts:338
+#: src/options.ts:353
 msgid "Pinned by policy"
 msgstr "مثبت بالسياسة"
 
@@ -4263,19 +4272,19 @@ msgstr "أسرار محتملة: {0}"
 msgid "Possible typosquat"
 msgstr "احتمال انتحال اسم حزمة"
 
-#: src/options.ts:121
+#: src/options.ts:124
 msgid "Power-user mode"
 msgstr "وضع المستخدم المتقدم"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode off"
 msgstr "وضع المستخدم المتقدم مُعطّل"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode on"
 msgstr "وضع المستخدم المتقدم مُفعّل"
 
-#: src/options.ts:836
+#: src/options.ts:853
 msgid "Power-user mode reveals every group, densifies the layout and enables the keyboard layer: \"/\" focuses search, \"[\" and \"]\" move between groups, Alt+P toggles the mode."
 msgstr "وضع المستخدم المتقدم يكشف كل الأقسام، يكثّف التخطيط ويُفعّل طبقة لوحة المفاتيح: \"/\" للتركيز على البحث، \"[\" و \"]\" للتنقل بين الأقسام، و Alt+P لتبديل الوضع."
 
@@ -4296,7 +4305,7 @@ msgstr "رمزات الديباجة:"
 msgid "Preferred voice"
 msgstr "الصوت المفضل"
 
-#: src/options.ts:210
+#: src/options.ts:213
 msgid "Press keys…"
 msgstr "اضغط المفاتيح…"
 
@@ -4332,28 +4341,28 @@ msgstr "البرومبت السابق"
 msgid "Privacy"
 msgstr "الخصوصية"
 
-#: src/options.ts:129
+#: src/options.ts:132
 msgid "Privacy & redaction"
 msgstr "الخصوصية والحجب"
 
-#: src/options.ts:1110
-#: src/popup.ts:393
+#: src/options.ts:1127
+#: src/popup.ts:458
 msgid "Profile"
 msgstr "ملف شخصي"
 
-#: src/options.ts:526
+#: src/options.ts:543
 msgid "Profile applied"
 msgstr "طُبق الملف الشخصي"
 
-#: src/options.ts:584
+#: src/options.ts:601
 msgid "Profile created from current settings"
 msgstr "أُنشئ ملف شخصي من الإعدادات الحالية"
 
-#: src/options.ts:546
+#: src/options.ts:563
 msgid "Profile deleted"
 msgstr "حُذف الملف الشخصي"
 
-#: src/options.ts:1085
+#: src/options.ts:1102
 msgid "Profiles & per-site settings"
 msgstr "الملفات الشخصية والإعدادات لكل موقع"
 
@@ -4570,7 +4579,7 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "أُعيد التجميع من كتل مقسمة (لا فحص صياغة أصلي متاح)"
 
 #: src/options.ts:116
-#: src/popup.ts:345
+#: src/popup.ts:410
 msgid "Recent files cache"
 msgstr "ذاكرة الملفات الأخيرة"
 
@@ -4673,7 +4682,7 @@ msgstr "أعد تعيين اختصارات الصفحة في صفحة الخيا
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:479
+#: src/options.ts:496
 msgid "Remove"
 msgstr "إزالة"
 
@@ -4717,7 +4726,7 @@ msgid "Remove selected"
 msgstr "إزالة المحدد"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:480
+#: src/options.ts:497
 msgid "Remove the override for {0}"
 msgstr "إزالة تجاوز {0}"
 
@@ -4759,7 +4768,7 @@ msgstr "خطوة متكررة"
 msgid "repeats"
 msgstr "تكرار"
 
-#: src/popup.ts:272
+#: src/popup.ts:282
 msgid "Report a bug"
 msgstr "الإبلاغ عن خطأ"
 
@@ -4795,16 +4804,16 @@ msgstr "تم إنشاء حزمة repro — راجع المعاينة ثم انس
 msgid "Requesting microphone…"
 msgstr "طلب الميكروفون…"
 
-#: src/options.ts:346
+#: src/options.ts:361
 msgid "Reset"
 msgstr "إعادة تعيين"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:347
+#: src/options.ts:362
 msgid "Reset {0} to its default"
 msgstr "إعادة تعيين {0} إلى الافتراضي"
 
-#: src/options.ts:845
+#: src/options.ts:862
 msgid "Reset all"
 msgstr "إعادة تعيين الكل"
 
@@ -4820,7 +4829,7 @@ msgstr "إعادة تعيين التفضيلات"
 msgid "Reset session"
 msgstr "إعادة تعيين الجلسة"
 
-#: src/options.ts:169
+#: src/options.ts:172
 msgid "Reset undone"
 msgstr "أُلغيت إعادة التعيين"
 
@@ -4837,7 +4846,7 @@ msgstr "احترام قواعد التجاهل"
 msgid "Restore"
 msgstr "استعادة"
 
-#: src/options.ts:159
+#: src/options.ts:162
 msgid "Restore the settings from before the reset"
 msgstr "استعادة الإعدادات من قبل إعادة التعيين"
 
@@ -5018,11 +5027,11 @@ msgstr "القواعد:"
 
 #: src/features/command-run-surface.ts:267
 #: src/features/notebook-panel.ts:342
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -5030,7 +5039,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "تشغيل الخلية"
 
-#: src/options.ts:911
+#: src/options.ts:928
 msgid "Run checks"
 msgstr "تشغيل الفحوصات"
 
@@ -5042,7 +5051,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "تشغيل خط الأنابيب"
 
-#: src/options.ts:908
+#: src/options.ts:925
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "شغّل فحوصات الاتصال والتخزين — كل مشكلة تجدها تأتي مع إصلاح."
 
@@ -5110,7 +5119,7 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "حفظ كتلة الشيفرة إلى ملف محلي عبر Vexel Bridge"
 
 #: src/options.ts:112
-#: src/popup.ts:341
+#: src/popup.ts:406
 msgid "Save code to file"
 msgstr "حفظ الشيفرة إلى ملف"
 
@@ -5137,7 +5146,7 @@ msgstr "حفظ المهارة"
 msgid "Save snippet"
 msgstr "حفظ المقتطف"
 
-#: src/options.ts:1090
+#: src/options.ts:1107
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "احفظ الإعدادات الحالية كملف شخصي مسمى، بدّل الملفات الشخصية وثبّت واحدًا على موقع."
 
@@ -5150,7 +5159,7 @@ msgstr "حفظ كتل الشيفرة لهذه المحادثة"
 msgid "Save to file"
 msgstr "حفظ إلى ملف"
 
-#: src/options.ts:307
+#: src/options.ts:310
 msgid "Saved"
 msgstr "حُفظ"
 
@@ -5163,11 +5172,11 @@ msgstr "حُفظ {relPath} ({remoteBytes} بايت)"
 msgid "Saved ✓"
 msgstr "حُفظ ✓"
 
-#: src/side-panel/panel-surface.ts:369
+#: src/side-panel/panel-surface.ts:371
 msgid "Saved conversations"
 msgstr "المحادثات المحفوظة"
 
-#: src/side-panel/panel-surface.ts:361
+#: src/side-panel/panel-surface.ts:363
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "المحادثات المحفوظة مشفرة عند التخزين — افتح لوحة المكتبة لقراءتها."
 
@@ -5222,7 +5231,7 @@ msgstr "مرر إلى آخر برومبت"
 msgid "Scroll to your last prompt"
 msgstr "مرر إلى آخر برومبت لك"
 
-#: src/features/palette/view.ts:151
+#: src/features/palette/view.ts:168
 msgid "Search a skill or file..."
 msgstr "ابحث عن مهارة أو ملف..."
 
@@ -5246,7 +5255,7 @@ msgstr "ابحث في البرومبتات"
 msgid "Search prompts…"
 msgstr "ابحث في البرومبتات…"
 
-#: src/options.ts:830
+#: src/options.ts:847
 msgid "Search settings"
 msgstr "ابحث في الإعدادات"
 
@@ -5353,7 +5362,7 @@ msgid "selected"
 msgstr "محدد"
 
 #: src/options.ts:61
-#: src/options.ts:963
+#: src/options.ts:980
 msgid "Selector hot-patches"
 msgstr "لتصحيحات السريعة للمحددات"
 
@@ -5417,19 +5426,19 @@ msgstr "يضع المحادثة في نمط مصحح الأخطاء — تحلي
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "يضع المحادثة في نمط المراجع — مراجعة كود صارمة ومنظمة."
 
-#: src/options.ts:689
+#: src/options.ts:706
 msgid "Settings exported"
 msgstr "صُدّرت الإعدادات"
 
-#: src/options.ts:676
+#: src/options.ts:693
 msgid "Settings imported"
 msgstr "استُوردت الإعدادات"
 
-#: src/options.ts:861
+#: src/options.ts:878
 msgid "Settings reset — defaults restored"
 msgstr "أُعيدت الإعدادات — استُعيدت الافتراضات"
 
-#: src/options.ts:377
+#: src/options.ts:392
 msgid "Settings sections"
 msgstr "أقسام الإعدادات"
 
@@ -5500,7 +5509,7 @@ msgstr "سجّل الدخول إلى GitHub في حلقة مفاتيح Vexel أ�
 msgid "Signed selector hot-patches"
 msgstr "لتصحيحات السريعة الموقعة للمحددات"
 
-#: src/options.ts:968
+#: src/options.ts:985
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "حديثات موقعة للبيانات فقط لمحددات الموقع عند تغيّره — معطلة افتراضياً، يتم التحقق منها بمفتاح مثبت، والمحددات المدمجة تعمل دائماً."
 
@@ -5508,15 +5517,15 @@ msgstr "حديثات موقعة للبيانات فقط لمحددات المو�
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "بسّط الدوال المعقدة، أزل الشيفرة الميتة، وحسّن أمان الأنواع دون تغيير السلوك."
 
-#: src/options.ts:1107
+#: src/options.ts:1124
 msgid "Site (host or *.suffix)"
 msgstr "الموقع (مضيف أو *.لاحقة)"
 
-#: src/options.ts:995
+#: src/options.ts:1012
 msgid "Site access"
 msgstr "وصول المواقع"
 
-#: src/options.ts:1066
+#: src/options.ts:1083
 msgid "Site capability matrix"
 msgstr "مصفوفة قدرات المواقع"
 
@@ -5595,9 +5604,9 @@ msgstr "حُدثت المهارة — في الحجر حتى المراجعة م
 msgid "Skill write failed"
 msgstr "فشل كتابة المهارة"
 
-#: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:142
-#: src/popup.ts:261
+#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:159
+#: src/popup.ts:271
 msgid "Skills"
 msgstr "المهارات"
 
@@ -5727,7 +5736,7 @@ msgstr "تم التجهيز إلى الفهرس"
 msgid "Staging failed"
 msgstr "فشل التجهيز"
 
-#: src/popup.ts:268
+#: src/popup.ts:278
 msgid "Star on GitHub"
 msgstr "نجمة على GitHub"
 
@@ -5794,7 +5803,7 @@ msgstr "إيقاف"
 msgid "Storage quota tight"
 msgstr "حصة التخزين ضيقة"
 
-#: src/options.ts:716
+#: src/options.ts:733
 msgid "Storage unavailable — nothing was cleared"
 msgstr "التخزين غير متاح — لم يُمسح شيء"
 
@@ -5893,12 +5902,12 @@ msgstr "رمز"
 msgid "Symbols"
 msgstr "الرموز"
 
-#: src/side-panel/panel-surface.ts:149
+#: src/side-panel/panel-surface.ts:150
 msgid "Sync unavailable — this window stands alone."
 msgstr "المزامنة غير متاحة — هذه النافذة تعمل بمفردها."
 
-#: src/side-panel/panel-surface.ts:149
-#: src/side-panel/panel-surface.ts:166
+#: src/side-panel/panel-surface.ts:151
+#: src/side-panel/panel-surface.ts:168
 msgid "Synced across tabs."
 msgstr "متزامن عبر علامات التبويب."
 
@@ -5942,7 +5951,7 @@ msgstr "الوسوم (مفصولة بفواصل)"
 msgid "Tail attached to composer"
 msgstr "تم إرفاق ذيل السجل بالمحرر"
 
-#: src/side-panel/panel-surface.ts:278
+#: src/side-panel/panel-surface.ts:280
 msgid "Tasks"
 msgstr "المهام"
 
@@ -5982,7 +5991,7 @@ msgstr "رُفض التعرف على النص على هذا الجهاز."
 msgid "That does not look like a site origin."
 msgstr "هذا لا يبدو كأصل موقع."
 
-#: src/side-panel/panel-surface.ts:420
+#: src/side-panel/panel-surface.ts:419
 msgid "The activity log needs the local companion — start vexel-companion."
 msgstr "سجل النشاط يحتاج الرفيق المحلي — شغّل vexel-companion."
 
@@ -5998,7 +6007,7 @@ msgstr "تحتاج شجرة التفريعات إلى مكتبة المحادث�
 msgid "The browser refused the request — nothing was changed."
 msgstr "رفض المتصفح الطلب — لم يتغير شيء."
 
-#: src/options.ts:920
+#: src/options.ts:937
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "نماذج المتصفح المدمجة والمحرك المحلي المدمج — كل شيء يعمل على هذا الجهاز."
 
@@ -6038,7 +6047,7 @@ msgstr "رفض الرفيق الإلغاء — هل تعمل واجهة السي
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "رفض الرفيق التحقق — هل تعمل واجهة التدقيق الخاصة بـ M75؟"
 
-#: src/options.ts:1026
+#: src/options.ts:1043
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "يرفض الرفيق الكتابات وتشغيل المنسقات وتثبيت المهارات دون منح صريح — تُحفظ القرارات لكل نطاق (مرة، جلسة، دائماً) والإلغاء يسري فوراً."
 
@@ -6118,7 +6127,7 @@ msgstr "فشل محرك الكلام (شبكة)."
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "حالة سير العمل المحفوظة غير متاحة — ابدأ سير عمل."
 
-#: src/side-panel/panel-surface.ts:354
+#: src/side-panel/panel-surface.ts:356
 msgid "The thread library is empty — save a conversation to build it."
 msgstr "مكتبة المحادثات فارغة — احفظ محادثة لبنائها."
 
@@ -6133,6 +6142,10 @@ msgstr "تعذر قراءة مساحة العمل."
 #: src/options.ts:66
 msgid "Theme"
 msgstr "السمة"
+
+#: src/features/workspace-picker-surface.ts:67
+msgid "This bridge still serves your legacy $HOME root — register real workspaces instead:"
+msgstr ""
 
 #: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
@@ -6180,7 +6193,7 @@ msgstr "تبدو هذه الصفحة بوابة صحية أو طبية."
 msgid "This page looks like an email inbox."
 msgstr "تبدو هذه الصفحة صندوق بريد إلكتروني."
 
-#: src/options.ts:888
+#: src/options.ts:905
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "يحذف هذا نهائيًا كل إدخالات تخزين Vexel، وذاكرة الإجابات المشفرة ومفتاحها، وبيانات اعتماد المجلد الموصول، والملفات المخزنة، ومفتاح مزاوجة الـBridge على هذا الجهاز. تعود الإعدادات إلى الافتراضات. لا يمكن التراجع عن هذا."
 
@@ -6201,7 +6214,7 @@ msgid "Thread captured"
 msgstr "التُقطت المحادثة"
 
 #: src/options.ts:113
-#: src/popup.ts:342
+#: src/popup.ts:407
 msgid "Thread export & TOC"
 msgstr "تصدير المحادثة وجدول المحتويات"
 
@@ -6299,7 +6312,7 @@ msgstr "تقدير الرموز"
 msgid "tokens"
 msgstr "رموز"
 
-#: src/popup.ts:637
+#: src/popup.ts:705
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "محاولات كثيرة جدًا — أنشئ رمزًا جديدًا على الـBridge"
 
@@ -6319,7 +6332,7 @@ msgstr "الأدوات"
 msgid "Transcript inserted"
 msgstr "أُدرج النص"
 
-#: src/options.ts:133
+#: src/options.ts:136
 msgid "Transparency"
 msgstr "الشفافية"
 
@@ -6383,7 +6396,7 @@ msgstr "الأدوار المُبقاة مرسومة"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "اكتمل البرنامج التعليمي — تم حفظ التقدم محليًا"
 
-#: src/popup.ts:252
+#: src/popup.ts:262
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "اكتب @ في Google AI Mode لاختيار مجلد محلي، أو شغّل جسر CLI الاختياري:"
 
@@ -6444,7 +6457,7 @@ msgstr "فشل التراجع عن بعض الملفات"
 msgid "Undo fix"
 msgstr "تراجع عن الإصلاح"
 
-#: src/options.ts:158
+#: src/options.ts:161
 msgid "Undo reset"
 msgstr "تراجع عن إعادة التعيين"
 
@@ -6647,11 +6660,11 @@ msgstr "نمط جلسة Vexel"
 msgid "Vexel session modes"
 msgstr "أنماط جلسة Vexel"
 
-#: src/options.ts:820
+#: src/options.ts:837
 msgid "Vexel settings"
 msgstr "إعدادات Vexel"
 
-#: src/options.ts:1000
+#: src/options.ts:1017
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "يبقى Vexel خاملًا على الأصول التي لم تصرح بها — تفعيل موقع يعني مطالبة إذن صريحة لكل أصل ويمكن إبطالها في أي وقت."
 
@@ -6708,7 +6721,7 @@ msgstr "قاطع الويب"
 msgid "Welcome to Vexel"
 msgstr "مرحبًا بك في Vexel"
 
-#: src/options.ts:1071
+#: src/options.ts:1088
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "ما تفعله كل موقع مدعوم، مولّد من المحولات المسجلة."
 
@@ -6757,6 +6770,10 @@ msgstr "سير العمل"
 msgid "workspace"
 msgstr "مساحة العمل"
 
+#: src/features/workspace-picker-surface.ts:88
+msgid "Workspace"
+msgstr ""
+
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
@@ -6765,11 +6782,11 @@ msgstr "Workspace commands"
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
-#: src/side-panel/panel-surface.ts:201
+#: src/side-panel/panel-surface.ts:203
 msgid "Workspace view unchanged."
 msgstr "عرض مساحة العمل دون تغيير."
 
-#: src/side-panel/panel-surface.ts:154
+#: src/side-panel/panel-surface.ts:156
 msgid "Workspace views"
 msgstr "مساحات العمل"
 
@@ -6781,7 +6798,7 @@ msgstr "لف الأسطر"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "اكتب الاختبارات باستخدام /test-suite"
 
-#: src/popup.ts:639
+#: src/popup.ts:707
 msgid "Wrong pairing code — check the bridge window"
 msgstr "رمز مزاوجة خاطئ — تحقق من نافذة الـBridge"
 
@@ -6793,7 +6810,7 @@ msgstr "أنت غير متصل ومحرك سحابي فقط متاح."
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "مسودة المُركِّب فارغة — اكتب برومبت أولًا."
 
-#: src/popup.ts:250
+#: src/popup.ts:260
 msgid "Zero-Server Mode Ready"
 msgstr "وضع بلا خادم جاهز"
 
