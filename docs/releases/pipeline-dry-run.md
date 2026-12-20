@@ -33,6 +33,7 @@ publish) behind the failure.
 | GA gates (M64) | pnpm ga:gate | yes |
 | Intelligence suite gates (M140) | pnpm intel:gate | yes |
 | Platform GA gates (M162) | pnpm platform:gate | yes |
+| Ecosystem GA gates (M176) | pnpm ecosystem:gate | yes |
 | Full-pyramid Playwright E2E (strict native formatters) | pnpm test:e2e | yes |
 | Re-capture the companion guided demos (M103) | pnpm demos:capture | yes |
 | Build Store Archives & Checksums | pnpm zip:store | yes |
