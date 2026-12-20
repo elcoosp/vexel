@@ -16,7 +16,7 @@ import type {
   VxTabElement,
   VxTabsElement,
 } from '@vexel/ui'
-import { t, plural } from '@lingui/core/macro'
+import { t } from '@lingui/core/macro'
 import { animate } from '../waapi.ts'
 import { createLucideIcon, type LucideIconName } from '../icons.ts'
 import { openOnboardingModal } from '../onboarding.ts'
@@ -28,7 +28,13 @@ import type { NotifyFn } from '../notify.ts'
 import { POPOVER_CSS } from '../palette-ui.ts'
 import { buildRows, computeWindow, isItem } from './rows.ts'
 import { createRowRenderer } from './view-rows.ts'
-import { fileItems } from './selection.ts'
+import { renderPreview, syncStatus } from './view-status.ts'
+// M16: the breadcrumb picker (the surface owns the plan math; the view
+// stays inside its module budget).
+import {
+  renderPaletteWorkspacePicker,
+  type WorkspaceListAnswer,
+} from '../workspace-picker-surface.ts'
 import type { PaletteState } from './state.ts'
 
 export interface PaletteViewCallbacks {
@@ -48,6 +54,13 @@ export interface PaletteViewCallbacks {
   onPack(entry: { name: string; relPath: string; isDir: boolean }): void
   /** M98: the MCP runner's composer sink (inline text or an attachment). */
   onMcpInsert(payload: string, mode: 'inline' | 'attach', label: string): void
+  /**
+   * M16: the registered-workspace rows for the breadcrumb picker (the
+   * `workspace.list` answer; null when the transport never answered).
+   */
+  loadWorkspaces(): Promise<WorkspaceListAnswer | null>
+  /** M16: a picker change — the runner writes the setting and re-browses. */
+  onWorkspace(id: string): void
 }
 
 export interface PaletteView {
@@ -126,6 +139,13 @@ export function createPaletteView(
   const breadcrumbsEl = document.createElement('div')
   breadcrumbsEl.className = 'breadcrumbs'
   popover.appendChild(breadcrumbsEl)
+
+  // M16: the picker rides the same pure plan as the popup (the surface
+  // owns the math); the registry answer lands once per view lifetime.
+  let workspaceAnswer: WorkspaceListAnswer | null = null
+  void cb.loadWorkspaces().then((answer) => {
+    if (answer !== null) workspaceAnswer = answer
+  })
 
   const searchRow = document.createElement('div')
   searchRow.className = 'search-row'
@@ -291,52 +311,6 @@ export function createPaletteView(
     ;(listEl as unknown as { activeIndex: number }).activeIndex = state.selectedIndex
   }
 
-  function renderPreview(preview: PaletteState['preview']): void {
-    previewEl.classList.toggle('visible', !!preview && preview.firstLines.length > 0)
-    if (!previewEl.classList.contains('visible') || !preview) {
-      previewEl.replaceChildren()
-      return
-    }
-    const head = document.createElement('div')
-    head.className = 'preview-head'
-    const title = document.createElement('span')
-    title.className = 'preview-title'
-    title.textContent = preview.relPath
-    const meta = document.createElement('span')
-    meta.className = 'preview-meta'
-    const scan =
-      preview.scanVerdict === 'findings'
-        ? t`${preview.scanCount} possible secrets`
-        : t`No secrets detected`
-    meta.textContent = t`~${preview.tokensEst} tok · ${scan}`
-    head.append(title, meta)
-    const body = document.createElement('pre')
-    body.className = 'preview-lines'
-    body.textContent = preview.firstLines.join('\n') + (preview.truncatedLines ? '\n…' : '')
-    previewEl.replaceChildren(head, body)
-  }
-
-  function syncStatus(state: PaletteState): void {
-    if (state.mode === 'refs') {
-      const skillTitle = state.activeSkill?.name ?? ''
-      statusText.textContent = plural(state.refs.length, {
-        one: `# ref — ${skillTitle}`,
-        other: `# refs — ${skillTitle}`,
-      })
-      return
-    }
-    if (state.mode === 'skills') {
-      const localCount = state.filteredSkills.length
-      const remoteCount = state.remoteSkills.length
-      statusText.textContent =
-        remoteCount > 0
-          ? t`${localCount} local • ${remoteCount} on skills.sh`
-          : t`${localCount} local`
-      return
-    }
-    statusText.textContent = plural(fileItems(state).length, { one: '# item', other: '# items' })
-  }
-
   return {
     popover,
     filterInput,
@@ -345,9 +319,15 @@ export function createPaletteView(
       filterInput.value = state.query
       syncSearchControls(state)
       renderBreadcrumbs(state, breadcrumbsEl)
-      syncStatus(state)
+      renderPaletteWorkspacePicker(
+        breadcrumbsEl,
+        workspaceAnswer,
+        state.mode === 'files' && !state.zeroServerFs,
+        cb.onWorkspace
+      )
+      syncStatus(state, statusText)
       hints.textContent = hintsFor(state.mode)
-      renderPreview(state.preview)
+      renderPreview(state.preview, previewEl)
       if (state.open && !wasOpen) {
         popover.style.opacity = '0'
         popover.style.transform = 'translateY(8px) scale(0.975)'
