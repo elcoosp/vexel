@@ -12,6 +12,11 @@ msgstr ""
 msgid " (capped)"
 msgstr " (सीमित)"
 
+#: src/features/workspace-picker-surface.ts:52
+#: src/features/workspace-picker-surface.ts:92
+msgid " (read-only)"
+msgstr ""
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (पुनर्स्थापित टर्न)"
@@ -29,12 +34,12 @@ msgid "(optional)"
 msgstr "(वैकल्पिक)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:337
+#: src/features/palette/view-status.ts:29
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# आइटम} other {# आइटम}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:322
+#: src/features/palette/view-status.ts:14
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# संदर्भ — {skillTitle}} other {# संदर्भ — {skillTitle}}}"
 
@@ -80,7 +85,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} डुप्लिकेट छोड़े गए"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:149
+#: src/popup.ts:155
 msgid "{0} features degraded"
 msgstr "{0} फ़ीचर डिग्रेडेड"
 
@@ -153,7 +158,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} / {1} टर्न चयनित"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:309
+#: src/features/palette/view-status.ts:47
 msgid "{0} possible secrets"
 msgstr "{0} संभावित सीक्रेट"
 
@@ -219,11 +224,11 @@ msgstr "{first} और {extra} अधिक: प्रति-फ़ाइल आ
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} और {extra} अधिक: अज्ञात फ़ाइल प्रकार"
 
-#: src/features/palette/view.ts:334
+#: src/features/palette/view-status.ts:26
 msgid "{localCount} local"
 msgstr "{localCount} स्थानीय"
 
-#: src/features/palette/view.ts:333
+#: src/features/palette/view-status.ts:25
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} स्थानीय • {remoteCount} skills.sh पर"
 
@@ -285,7 +290,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} / {1} टोकन ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:311
+#: src/features/palette/view-status.ts:49
 msgid "~{0} tok · {scan}"
 msgstr "~{0} टोक · {scan}"
 
@@ -337,12 +342,16 @@ msgstr "स्वीकृत"
 msgid "active patch revision {0}"
 msgstr "क्रिय पैच रिवीज़न {0}"
 
-#: src/options.ts:1095
+#: src/options.ts:1112
 msgid "Active profile"
 msgstr "सक्रिय प्रोफ़ाइल"
 
-#: src/options.ts:1043
-#: src/side-panel/panel-surface.ts:282
+#: src/options.ts:121
+msgid "Active workspace"
+msgstr ""
+
+#: src/options.ts:1060
+#: src/side-panel/panel-surface.ts:284
 msgid "Activity log"
 msgstr "गतिविधि लॉग"
 
@@ -378,7 +387,7 @@ msgstr "प्राथमिकता अपनाएँ"
 msgid "Advanced"
 msgstr "उन्नत"
 
-#: src/options.ts:977
+#: src/options.ts:994
 msgid "Aggregate metrics"
 msgstr "समुच्चित मापदंड"
 
@@ -428,7 +437,7 @@ msgstr "सभी नियम (सबूत और स्थिति)"
 msgid "All sites"
 msgstr "सभी साइटें"
 
-#: src/popup.ts:145
+#: src/popup.ts:151
 msgid "All systems normal"
 msgstr "सब कुछ सामान्य"
 
@@ -529,7 +538,7 @@ msgstr "सब लागू करना नीति द्वारा रो�
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "इस उत्तर की हर फ़ाइल को एक परमाण्विक बैच के रूप में लागू करें"
 
-#: src/options.ts:850
+#: src/options.ts:867
 msgid "Apply import"
 msgstr "इंपोर्ट लागू करें"
 
@@ -781,11 +790,11 @@ msgid "auto"
 msgstr "स्वतः"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:271
+#: src/options.ts:274
 msgid "Auto"
 msgstr "ऑटो"
 
-#: src/popup.ts:203
+#: src/popup.ts:213
 msgid "Auto ({code})"
 msgstr "ऑटो ({code})"
 
@@ -830,7 +839,7 @@ msgstr "skills.sh पर उपलब्ध"
 msgid "Back"
 msgstr "वापस"
 
-#: src/features/palette/view.ts:139
+#: src/features/palette/view.ts:156
 msgid "Back to skills"
 msgstr "Skills पर वापस"
 
@@ -868,7 +877,7 @@ msgstr "शाखाएँ"
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:796
+#: src/options.ts:813
 msgid "Bridge journal purged"
 msgstr "Bridge जर्नल पर्ज किया"
 
@@ -889,8 +898,8 @@ msgid "Bridge outdated"
 msgstr "Bridge पुराना"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:232
-#: src/popup.ts:627
+#: src/popup.ts:242
+#: src/popup.ts:695
 msgid "Bridge paired"
 msgstr "Bridge पेयर है"
 
@@ -902,7 +911,7 @@ msgstr "Bridge पेयर — साइन किए गए अनुरोध
 msgid "Bridge pairing"
 msgstr "Bridge पेयरिंग"
 
-#: src/popup.ts:227
+#: src/popup.ts:237
 msgid "Bridge pairing expired — pair again"
 msgstr "Bridge पेयरिंग समाप्त — दोबारा पेयर करें"
 
@@ -910,15 +919,15 @@ msgstr "Bridge पेयरिंग समाप्त — दोबारा �
 msgid "Bridge running"
 msgstr "Bridge चल रहा है"
 
-#: src/options.ts:797
+#: src/options.ts:814
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge अनुपलब्ध — जर्नल रखा गया"
 
-#: src/popup.ts:635
+#: src/popup.ts:703
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge अनुपलब्ध — इसे चालू करें और फिर कोशिश करें"
 
-#: src/popup.ts:241
+#: src/popup.ts:251
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Bridge संस्करण: {bridgeRoot}"
 
@@ -979,7 +988,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "ंडल किए गए सेलेक्टर (कोई पैच लागू नहीं)"
 
 #: src/options.ts:106
-#: src/popup.ts:276
+#: src/popup.ts:286
 msgid "Cache answers on this device"
 msgstr "इस डिवाइस पर उत्तर कैश करें"
 
@@ -1011,8 +1020,8 @@ msgstr "कैश किया गया अंतिम आदान-प्र�
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:849
-#: src/options.ts:880
+#: src/options.ts:866
+#: src/options.ts:897
 msgid "Cancel"
 msgstr "रद्द करें"
 
@@ -1024,7 +1033,7 @@ msgstr "रद्द किया गया"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "क्षमता निर्णय आपके संगठन की नीति द्वारा प्रबंधित हैं — प्रॉम्प्ट और याद रखे गए अनुदान अक्षम हैं।"
 
-#: src/options.ts:1021
+#: src/options.ts:1038
 msgid "Capability grants"
 msgstr "क्षमता अनुदान"
 
@@ -1086,8 +1095,8 @@ msgstr "श्रृंखला स्थिति {0} पर टूटी: {1}
 msgid "Chain verified — every recorded entry is intact."
 msgstr "श्रृंखला सत्यापित — प्रत्येक रिकॉर्ड प्रविष्टि अक्षुण्ण है।"
 
-#: src/options.ts:202
-#: src/options.ts:233
+#: src/options.ts:205
+#: src/options.ts:236
 msgid "Change"
 msgstr "बदलें"
 
@@ -1148,11 +1157,11 @@ msgid "Checkpoint restored"
 msgstr "चेकपॉइंट पुनर्स्थापित"
 
 #: src/features/checkpoint-timeline-surface.ts:62
-#: src/side-panel/panel-surface.ts:280
+#: src/side-panel/panel-surface.ts:282
 msgid "Checkpoints"
 msgstr "चेकपॉइंट"
 
-#: src/side-panel/panel-surface.ts:411
+#: src/side-panel/panel-surface.ts:410
 msgid "Checkpoints need the local companion — start vexel-companion."
 msgstr "चेकपॉइंट के लिए लोकल कंपेनियन चाहिए — vexel-companion शुरू करें।"
 
@@ -1191,20 +1200,20 @@ msgstr "साफ़ करें"
 msgid "Clear all"
 msgstr "सब साफ़ करें"
 
-#: src/options.ts:876
+#: src/options.ts:893
 msgid "Clear all Vexel data"
 msgstr "सारे Vexel डेटा साफ़ करें"
 
-#: src/options.ts:879
+#: src/options.ts:896
 msgid "Clear all Vexel data?"
 msgstr "सारे Vexel डेटा साफ़ करें?"
 
-#: src/popup.ts:279
-#: src/popup.ts:588
+#: src/popup.ts:289
+#: src/popup.ts:656
 msgid "Clear cached threads"
 msgstr "कैश किए गए थ्रेड साफ़ करें"
 
-#: src/options.ts:883
+#: src/options.ts:900
 msgid "Clear everything"
 msgstr "सब कुछ साफ़ करें"
 
@@ -1213,7 +1222,7 @@ msgstr "सब कुछ साफ़ करें"
 msgid "Clear log"
 msgstr "लॉग साफ़ करें"
 
-#: src/features/palette/view.ts:158
+#: src/features/palette/view.ts:175
 msgid "Clear search"
 msgstr "खोज साफ़ करें"
 
@@ -1222,12 +1231,12 @@ msgid "Clear vectors"
 msgstr "वेक्टर साफ़ करें"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:798
+#: src/options.ts:815
 msgid "Cleared {0} storage entries"
 msgstr "{0} स्टोरेज प्रविष्टियाँ साफ़ कीं"
 
-#: src/popup.ts:278
-#: src/popup.ts:585
+#: src/popup.ts:288
+#: src/popup.ts:653
 msgid "Cleared ✓"
 msgstr "साफ़ हो गया ✓"
 
@@ -1486,7 +1495,7 @@ msgid "Command"
 msgstr "कमांड"
 
 #: src/options.ts:111
-#: src/popup.ts:340
+#: src/popup.ts:405
 msgid "Command palette"
 msgstr "कमांड पैलेट"
 
@@ -1498,7 +1507,7 @@ msgstr "कमांड केवल प्रदर्शन के लिए �
 msgid "Commit message copied"
 msgstr "कमिट संदेश कॉपी हुआ"
 
-#: src/options.ts:132
+#: src/options.ts:135
 msgid "Companion"
 msgstr "कंपेनियन"
 
@@ -1580,7 +1589,7 @@ msgstr "प्रोजेक्ट फ़ोल्डर जोड़ें"
 msgid "Connected folder: {0}"
 msgstr "जुड़ा फ़ोल्डर: {0}"
 
-#: src/popup.ts:246
+#: src/popup.ts:256
 msgid "Connected folder: {localFolderRoot}"
 msgstr "जुड़ा फ़ोल्डर: {localFolderRoot}"
 
@@ -1593,7 +1602,7 @@ msgstr "जुड़ा: {0} — आप यह विंडो बंद कर 
 msgid "Connected: {name} (click to switch)"
 msgstr "जुड़ा: {name} (बदलने के लिए क्लिक करें)"
 
-#: src/options.ts:131
+#: src/options.ts:134
 msgid "Connectivity"
 msgstr "कनेक्शन"
 
@@ -1605,7 +1614,7 @@ msgstr "कंसोल"
 msgid "Context"
 msgstr "संदर्भ"
 
-#: src/options.ts:128
+#: src/options.ts:131
 msgid "Context & repair"
 msgstr "संदर्भ और मरम्मत"
 
@@ -1650,7 +1659,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "बातचीत निर्यात हुई ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:601
+#: src/popup.ts:669
 msgid "Copied"
 msgstr "कॉपी हुआ"
 
@@ -1664,7 +1673,7 @@ msgstr "कॉपी हुआ — इसे टर्मिनल में च
 msgid "Copied {kb} KB — a large copy"
 msgstr "{kb} KB कॉपी हुए — बड़ी कॉपी"
 
-#: src/popup.ts:572
+#: src/popup.ts:640
 msgid "Copied ✓"
 msgstr "कॉपी हुआ ✓"
 
@@ -1690,11 +1699,11 @@ msgstr "अप्रमाणित सिंटैक्स के साथ �
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:257
-#: src/popup.ts:603
+#: src/popup.ts:267
+#: src/popup.ts:671
 msgid "Copy"
 msgstr "कॉपी करें"
 
@@ -1726,7 +1735,7 @@ msgstr "Markdown के रूप में कॉपी करें"
 msgid "Copy BibTeX"
 msgstr "BibTeX कॉपी करें"
 
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "साफ़ Markdown थ्रेड क्लिपबोर्ड पर कॉपी करें"
 
@@ -1746,7 +1755,7 @@ msgstr "तुलना Markdown के रूप में कॉपी कर�
 msgid "Copy CSV"
 msgstr "CSV कॉपी करें"
 
-#: src/popup.ts:575
+#: src/popup.ts:643
 msgid "Copy diagnostics"
 msgstr "डायग्नोस्टिक्स कॉपी करें"
 
@@ -1854,7 +1863,7 @@ msgstr "काउंटर मिटाए नहीं जा सके।"
 msgid "Counters wiped."
 msgstr "काउंटर मिटा दिए गए।"
 
-#: src/options.ts:1101
+#: src/options.ts:1118
 msgid "Create from current settings"
 msgstr "वर्तमान सेटिंग्स से बनाएँ"
 
@@ -1881,7 +1890,7 @@ msgstr "डेटा सारांशित: {2} के बजाय {0} प�
 #~ msgid "Debug and test, end to end"
 #~ msgstr "डिबग और टेस्ट, शुरू से अंत तक"
 
-#: src/options.ts:119
+#: src/options.ts:122
 msgid "Debug logging"
 msgstr "डिबग लॉगिंग"
 
@@ -1900,7 +1909,7 @@ msgstr "डिफ़ॉल्ट आवाज़"
 msgid "Delete"
 msgstr "मिटाएँ"
 
-#: src/options.ts:1104
+#: src/options.ts:1121
 msgid "Delete active profile"
 msgstr "सक्रिय प्रोफ़ाइल मिटाएँ"
 
@@ -1946,7 +1955,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "DevTools रिपोर्ट कॉपी हुआ — इस टैब पर कंपोज़र नहीं मिला."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:943
+#: src/options.ts:960
 msgid "Diagnostics"
 msgstr "डायग्नोस्टिक्स"
 
@@ -2040,7 +2049,7 @@ msgid "Dismiss the suggestion"
 msgstr "सुझाव खारिज करें"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:903
+#: src/options.ts:920
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2197,11 +2206,11 @@ msgstr "त्रुटियाँ और चेतावनियाँ"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "इस डिवाइस पर कैप्चर की गई त्रुटियाँ — सैनिटाइज़्ड (पथ मिटाए, सामग्री फ़ील्ड हटाए), हस्ताक्षर से समूहीकृत. जब तक आप स्वयं रिपोर्ट निर्यात और जमा न करें, कुछ भी इस डिवाइस से बाहर नहीं जाता."
 
-#: src/options.ts:948
+#: src/options.ts:965
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "इस डिवाइस पर कैप्चर की गई त्रुटियाँ, समूहीकृत और सैनिटाइज़्ड. रिपोर्ट स्थानीय रूप से बनती हैं और आप स्वयं जमा करते हैं — कुछ भी स्वतः नहीं भेजा जाता."
 
-#: src/options.ts:127
+#: src/options.ts:130
 msgid "Essentials"
 msgstr "मूल बातें"
 
@@ -2233,11 +2242,11 @@ msgstr "अनुमान ऑन-डिवाइस M42 टोकन काउ�
 msgid "Every message"
 msgstr "हर संदेश"
 
-#: src/options.ts:1048
+#: src/options.ts:1065
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "साथी की हर संवेदनशील क्रिया — पढ़ना, लिखना, कमांड, इंस्टॉल और अनुदान निर्णय — एक स्थानीय हैश-श्रृंखलित लॉग में दर्ज होती है जिसे आप फ़िल्टर, निर्यात और सत्यापित कर सकते हैं।"
 
-#: src/options.ts:825
+#: src/options.ts:842
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "हर Vexel व्यवहार जिसे आप बदल सकते हैं, डिफ़ॉल्ट एक क्लिक दूर."
 
@@ -2310,7 +2319,7 @@ msgstr "PNG निर्यात करें"
 msgid "Export redacted: {0}"
 msgstr "निर्यात रिडैक्टेड: {0}"
 
-#: src/options.ts:844
+#: src/options.ts:861
 msgid "Export settings"
 msgstr "सेटिंग्स निर्यात करें"
 
@@ -2328,7 +2337,7 @@ msgstr "SVG निर्यात करें"
 msgid "Export thread"
 msgstr "थ्रेड निर्यात करें"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:100
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "निर्यात करें…"
@@ -2407,7 +2416,7 @@ msgid "Favorites apply to a branch leaf."
 msgstr "पसंदीदा शाखा पत्ते पर लागू होते हैं."
 
 #: src/options.ts:58
-#: src/popup.ts:351
+#: src/popup.ts:416
 msgid "Features"
 msgstr "फ़ीचर"
 
@@ -2438,8 +2447,8 @@ msgid "files"
 msgstr "फ़ाइलें"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:85
-#: src/popup.ts:263
+#: src/features/palette/view.ts:95
+#: src/popup.ts:273
 msgid "Files"
 msgstr "फ़ाइलें"
 
@@ -2448,7 +2457,7 @@ msgstr "फ़ाइलें"
 msgid "Files ({0})"
 msgstr "फ़ाइलें ({0})"
 
-#: src/side-panel/panel-surface.ts:272
+#: src/side-panel/panel-surface.ts:274
 msgid "Files & context"
 msgstr "फ़ाइलें और संदर्भ"
 
@@ -2476,7 +2485,7 @@ msgstr "साइट से फ़िल्टर करें"
 msgid "Filter failures"
 msgstr "विफलताएँ फ़िल्टर करें"
 
-#: src/features/palette/view.ts:219
+#: src/features/palette/view.ts:236
 msgid "Filter references..."
 msgstr "संदर्भ फ़िल्टर करें..."
 
@@ -2485,11 +2494,11 @@ msgstr "संदर्भ फ़िल्टर करें..."
 msgid "Filter rows"
 msgstr "पंक्तियाँ फ़िल्टर करें"
 
-#: src/features/palette/view.ts:222
+#: src/features/palette/view.ts:239
 msgid "Filter skills..."
 msgstr "Skills फ़िल्टर करें..."
 
-#: src/features/palette/view.ts:221
+#: src/features/palette/view.ts:238
 msgid "Filter this folder or search files..."
 msgstr "इस फ़ोल्डर को फ़िल्टर करें या फ़ाइलें खोजें..."
 
@@ -2514,7 +2523,7 @@ msgid "First message"
 msgstr "केवल पहला संदेश"
 
 #: src/options.ts:115
-#: src/popup.ts:344
+#: src/popup.ts:409
 msgid "First-run onboarding"
 msgstr "पहली बार ऑनबोर्डिंग"
 
@@ -2585,11 +2594,11 @@ msgstr "फोर्ज संदर्भ संगीतकार में �
 msgid "Forge context copied — no composer found on this tab."
 msgstr "फोर्ज संदर्भ कॉपी किया गया — इस टैब पर संगीतकार नहीं मिला।"
 
-#: src/popup.ts:223
+#: src/popup.ts:233
 msgid "Forget bridge"
 msgstr "Bridge भूलें"
 
-#: src/popup.ts:647
+#: src/popup.ts:715
 msgid "Forgotten ✓"
 msgstr "भुला दिया ✓"
 
@@ -2792,8 +2801,8 @@ msgstr "इंपोर्ट अस्वीकृत — अज्ञात �
 msgid "Import review opened"
 msgstr "आयात समीक्षा खुली"
 
-#: src/options.ts:841
-#: src/options.ts:848
+#: src/options.ts:858
+#: src/options.ts:865
 msgid "Import settings"
 msgstr "सेटिंग्स इंपोर्ट करें"
 
@@ -2897,7 +2906,7 @@ msgid "Install failed: {errMsg}"
 msgstr "इंस्टॉल विफल: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:343
+#: src/popup.ts:408
 msgid "Instant preview cache"
 msgstr "इंस्टेंट प्रीव्यू कैश"
 
@@ -2909,7 +2918,7 @@ msgstr "निर्देश कंपोज़र से जुड़ गए �
 msgid "Instructions document"
 msgstr "निर्देश दस्तावेज़"
 
-#: src/options.ts:130
+#: src/options.ts:133
 msgid "Intelligence"
 msgstr "बुद्धिमत्ता"
 
@@ -2917,15 +2926,15 @@ msgstr "बुद्धिमत्ता"
 msgid "Interactive tutorials"
 msgstr "इंटरैक्टिव ट्यूटोरियल"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:123
 msgid "Interactive welcome tour & local folder setup"
 msgstr "इंटरैक्टिव स्वागत टूर और स्थानीय फ़ोल्डर सेटअप"
 
-#: src/options.ts:625
+#: src/options.ts:642
 msgid "Invalid JSON — nothing applied"
 msgstr "अवैध JSON — कुछ भी लागू नहीं"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "MCP टूल चलाएँ (M98 उपयोगकर्ता-प्रारंभित रनर)"
 
@@ -3043,7 +3052,7 @@ msgstr "अंतिम प्रयास {at}: {0}"
 msgid "last check: {0}"
 msgstr "ंतिम जाँच: {0}"
 
-#: src/popup.ts:265
+#: src/popup.ts:275
 msgid "Last prompt"
 msgstr "अंतिम प्रॉम्प्ट"
 
@@ -3061,12 +3070,12 @@ msgstr "ंतिम निर्णय: {0}"
 msgid "left in place"
 msgstr "यथास्थिति में छोड़ा गया"
 
-#: src/popup.ts:231
+#: src/popup.ts:241
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "लेगेसी टोकन पेयर — अपग्रेड के लिए दोबारा पेयर करें"
 
 #: src/features/compare-panel.ts:281
-#: src/side-panel/panel-surface.ts:276
+#: src/side-panel/panel-surface.ts:278
 msgid "Library"
 msgstr "लाइब्रेरी"
 
@@ -3155,7 +3164,7 @@ msgstr "टूल लोड हो रहे हैं…"
 msgid "Loading..."
 msgstr "लोड हो रहा है..."
 
-#: src/popup.ts:240
+#: src/popup.ts:250
 msgid "Local Bridge Connected"
 msgstr "स्थानीय Bridge जुड़ा"
 
@@ -3171,7 +3180,7 @@ msgstr "केवल स्थानीय इंजन"
 msgid "Local folder connected"
 msgstr "स्थानीय फ़ोल्डर जुड़ा"
 
-#: src/popup.ts:245
+#: src/popup.ts:255
 msgid "Local Folder Connected"
 msgstr "स्थानीय फ़ोल्डर जुड़ा"
 
@@ -3195,15 +3204,15 @@ msgstr "लंबा थ्रेड — मॉडल पहले के वि
 msgid "Low usage"
 msgstr "कम उपयोग"
 
-#: src/options.ts:134
+#: src/options.ts:137
 msgid "Maintenance"
 msgstr "रखरखाव"
 
-#: src/options.ts:925
+#: src/options.ts:942
 msgid "Manage AI models"
 msgstr "AI मॉडल प्रबंधित करें"
 
-#: src/options.ts:933
+#: src/options.ts:950
 msgid "Manage embeddings"
 msgstr "embedding प्रबंधित करें"
 
@@ -3228,12 +3237,12 @@ msgstr "मैच"
 msgid "Math tools"
 msgstr "गणित उपकरण"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:138
 msgid "MCP result inserted"
 msgstr "MCP परिणाम डाला गया"
 
@@ -3341,15 +3350,15 @@ msgstr "म्यूट किया गया — यह सुझाव दो
 msgid "Name"
 msgstr "नाम"
 
-#: src/options.ts:575
+#: src/options.ts:592
 msgid "Name the profile first"
 msgstr "पहले प्रोफ़ाइल का नाम दें"
 
-#: src/features/palette/view.ts:188
+#: src/features/palette/view.ts:205
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "नेविगेट: तीर | डालें: Enter | जनक: बाएँ"
 
-#: src/features/palette/view.ts:187
+#: src/features/palette/view.ts:204
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "नेविगेट: तीर | चुनें: Space | अटैच: Enter | Pack: Shift+Enter"
 
@@ -3377,7 +3386,7 @@ msgstr "नया फ़ोल्डर"
 msgid "New folder on save"
 msgstr "सहेजते समय नया फ़ोल्डर"
 
-#: src/options.ts:1098
+#: src/options.ts:1115
 msgid "New profile name"
 msgstr "नए प्रोफ़ाइल का नाम"
 
@@ -3428,7 +3437,7 @@ msgstr "कोई असिस्टेंट टैब नहीं मिल�
 msgid "No audit entries match the current filters."
 msgstr "कोई ऑडिट प्रविष्टि वर्तमान फ़िल्टरों से मेल नहीं खाती।"
 
-#: src/options.ts:643
+#: src/options.ts:660
 msgid "No changes"
 msgstr "कोई बदलाव नहीं"
 
@@ -3466,7 +3475,7 @@ msgstr "कंपोज़र नहीं मिला — वर्कफ़�
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "कोई बाधा नहीं मिली — भाषा, संस्करण या जो नहीं बदलना चाहिए, जोड़ें."
 
-#: src/side-panel/panel-surface.ts:326
+#: src/side-panel/panel-surface.ts:328
 msgid "No context packs yet — save one from the composer's pack dialog."
 msgstr "अभी कोई संदर्भ पैक नहीं — कंपोज़र के पैक डायलॉग से सेव करें।"
 
@@ -3565,8 +3574,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "अभी कोई नोट नहीं — एक जोड़ें या सुझाव स्वीकारें।"
 
 #: src/features/notify.ts:293
-#: src/popup.ts:95
 #: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "अभी कोई सूचना नहीं"
 
@@ -3574,12 +3583,12 @@ msgstr "अभी कोई सूचना नहीं"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "कोई रूपरेखा नहीं — इस उत्तर में शीर्षक, सूचियाँ या कोड नहीं."
 
-#: src/options.ts:490
+#: src/options.ts:507
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "अभी कोई प्रति-साइट अधिरोप नहीं — नीचे एक प्रोफ़ाइल साइट पर पिन करें."
 
-#: src/options.ts:444
-#: src/popup.ts:378
+#: src/options.ts:459
+#: src/popup.ts:443
 msgid "No profile"
 msgstr "कोई प्रोफ़ाइल नहीं"
 
@@ -3587,7 +3596,7 @@ msgstr "कोई प्रोफ़ाइल नहीं"
 msgid "No readable text found."
 msgstr "कोई पठनीय टेक्स्ट नहीं मिला."
 
-#: src/side-panel/panel-surface.ts:299
+#: src/side-panel/panel-surface.ts:301
 msgid "No recent files yet — attach a folder with @ in the composer."
 msgstr "अभी कोई हालिया फ़ाइल नहीं — कंपोज़र में @ से फ़ोल्डर जोड़ें।"
 
@@ -3607,7 +3616,7 @@ msgstr "इस नाम के लिए कोई सुरक्षित क
 msgid "No search matches to attach"
 msgstr "जोड़ने के लिए कोई खोज मैच नहीं"
 
-#: src/features/palette/view.ts:310
+#: src/features/palette/view-status.ts:48
 msgid "No secrets detected"
 msgstr "कोई सीक्रेट नहीं मिला"
 
@@ -3639,7 +3648,7 @@ msgstr "कोई सुझाव नहीं — सबूत सीमा स
 msgid "No suggestions pending."
 msgstr "कोई लंबित सुझाव नहीं।"
 
-#: src/side-panel/panel-surface.ts:383
+#: src/side-panel/panel-surface.ts:385
 msgid "No tasks yet — capture a checklist from a conversation into TODO.md."
 msgstr "अभी कोई कार्य नहीं — बातचीत से चेकलिस्ट TODO.md में कैप्चर करें।"
 
@@ -3823,7 +3832,7 @@ msgstr "विफलता पर"
 msgid "On the page (never while typing)"
 msgstr "पेज पर (टाइप करते समय कभी नहीं)"
 
-#: src/options.ts:915
+#: src/options.ts:932
 msgid "On-device AI"
 msgstr "ऑन-डिवाइस AI"
 
@@ -3859,15 +3868,15 @@ msgstr "केवल B में"
 msgid "only in B{0}"
 msgstr "केवल B{0} में"
 
-#: src/popup.ts:484
+#: src/popup.ts:552
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "टूर दोबारा चलाने के लिए Google AI Mode टैब खोलें"
 
-#: src/popup.ts:505
+#: src/popup.ts:573
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "ट्यूटोरियल चलाने के लिए Google AI Mode टैब खोलें"
 
-#: src/popup.ts:259
+#: src/popup.ts:269
 msgid "Open Google AI Mode"
 msgstr "Google AI Mode खोलें"
 
@@ -3883,7 +3892,7 @@ msgstr "इसके साथ नई थ्रेड खोलें"
 msgid "Open questions (one per line)"
 msgstr "खुले प्रश्न (प्रति पंक्ति एक)"
 
-#: src/popup.ts:668
+#: src/popup.ts:736
 msgid "Open settings"
 msgstr "सेटिंग खोलें"
 
@@ -3903,7 +3912,7 @@ msgstr "कदम पूरा करने के लिए एक बार �
 msgid "Open the Doctor page"
 msgstr "Doctor पृष्ठ खोलें"
 
-#: src/options.ts:953
+#: src/options.ts:970
 msgid "Open the error log"
 msgstr "त्रुटि लॉग खोलें"
 
@@ -3928,7 +3937,7 @@ msgstr "थ्रेड लाइब्रेरी पैनल खोलें
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Bridge पेयर करने के लिए Vexel पॉपअप खोलें"
 
-#: src/popup.ts:680
+#: src/popup.ts:748
 msgid "Open workspace"
 msgstr "कार्यक्षेत्र खोलें"
 
@@ -3936,7 +3945,7 @@ msgstr "कार्यक्षेत्र खोलें"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "धीमी SQL क्वेरी, समग्र अनुक्रमणिका और निष्पादन योजनाएँ अनुकूलित करें."
 
-#: src/options.ts:982
+#: src/options.ts:999
 msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
 msgstr "वैकल्पिक, केवल-समुच्चित काउंटर — डिफ़ॉल्ट रूप से बंद, कोई पहचानकर्ता नहीं, सीमा से नीचे के समूह कभी डिवाइस नहीं छोड़ते, और पेलोड पूर्वावलोकन ठीक वही है जो भेजा जाता है। स्वयं होस्ट करने के लिए इसे अपने संग्राहक पर इंगित करें।"
 
@@ -3967,7 +3976,7 @@ msgstr "बजट से अधिक"
 msgid "Override and save skill"
 msgstr "ओवरराइड कर कौशल सहेजें"
 
-#: src/options.ts:564
+#: src/options.ts:581
 msgid "Override saved"
 msgstr "अधिरोप सहेजा गया"
 
@@ -4017,7 +4026,7 @@ msgstr "{dirName}/ पैक हो रहा..."
 msgid "Packing Git diff..."
 msgstr "Git डिफ़ पैक हो रहा..."
 
-#: src/side-panel/panel-surface.ts:274
+#: src/side-panel/panel-surface.ts:276
 msgid "Packs"
 msgstr "पैक"
 
@@ -4025,7 +4034,7 @@ msgstr "पैक"
 msgid "Page clipped — review before attaching"
 msgstr "पेज क्लिप हुआ — जोड़ने से पहले समीक्षा करें"
 
-#: src/popup.ts:630
+#: src/popup.ts:698
 msgid "Pair"
 msgstr "पेयर करें"
 
@@ -4033,7 +4042,7 @@ msgstr "पेयर करें"
 msgid "Pair bridge"
 msgstr "Bridge पेयर करें"
 
-#: src/popup.ts:626
+#: src/popup.ts:694
 msgid "Paired ✓"
 msgstr "पेयर हो गया ✓"
 
@@ -4074,7 +4083,7 @@ msgid "Paste inline"
 msgstr "इनलाइन पेस्ट करें"
 
 #: src/options.ts:109
-#: src/popup.ts:339
+#: src/popup.ts:404
 msgid "Paste interception"
 msgstr "पेस्ट अवरोधन"
 
@@ -4203,7 +4212,7 @@ msgstr "फ़ोल्डर चुनें"
 msgid "Pin"
 msgstr "पिन करें"
 
-#: src/options.ts:1111
+#: src/options.ts:1128
 msgid "Pin override"
 msgstr "अधिरोप पिन करें"
 
@@ -4216,7 +4225,7 @@ msgstr "पिन किया गया"
 msgid "Pinned"
 msgstr "पिन किया"
 
-#: src/options.ts:338
+#: src/options.ts:353
 msgid "Pinned by policy"
 msgstr "नीति द्वारा पिन"
 
@@ -4263,19 +4272,19 @@ msgstr "संभावित सीक्रेट: {0}"
 msgid "Possible typosquat"
 msgstr "संभावित टाइपोस्क्वैट"
 
-#: src/options.ts:121
+#: src/options.ts:124
 msgid "Power-user mode"
 msgstr "पावर-यूज़र मोड"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode off"
 msgstr "पावर-यूज़र मोड बंद"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode on"
 msgstr "पावर-यूज़र मोड चालू"
 
-#: src/options.ts:836
+#: src/options.ts:853
 msgid "Power-user mode reveals every group, densifies the layout and enables the keyboard layer: \"/\" focuses search, \"[\" and \"]\" move between groups, Alt+P toggles the mode."
 msgstr "पावर-यूज़र मोड सभी समूह दिखाता है, लेआउट सघन करता है और कीबोर्ड परत सक्रिय करता है: \"/\" खोज पर फ़ोकस, \"[\" और \"]\" समूहों के बीच, Alt+P मोड बदलता है।"
 
@@ -4296,7 +4305,7 @@ msgstr "प्रस्तावना टोकन:"
 msgid "Preferred voice"
 msgstr "पसंदीदा आवाज़"
 
-#: src/options.ts:210
+#: src/options.ts:213
 msgid "Press keys…"
 msgstr "कुंजियाँ दबाएँ…"
 
@@ -4332,28 +4341,28 @@ msgstr "पिछला प्रॉम्प्ट"
 msgid "Privacy"
 msgstr "गोपनीयता"
 
-#: src/options.ts:129
+#: src/options.ts:132
 msgid "Privacy & redaction"
 msgstr "गोपनीयता और छिपाना"
 
-#: src/options.ts:1110
-#: src/popup.ts:393
+#: src/options.ts:1127
+#: src/popup.ts:458
 msgid "Profile"
 msgstr "प्रोफ़ाइल"
 
-#: src/options.ts:526
+#: src/options.ts:543
 msgid "Profile applied"
 msgstr "प्रोफ़ाइल लागू हुई"
 
-#: src/options.ts:584
+#: src/options.ts:601
 msgid "Profile created from current settings"
 msgstr "वर्तमान सेटिंग्स से प्रोफ़ाइल बनी"
 
-#: src/options.ts:546
+#: src/options.ts:563
 msgid "Profile deleted"
 msgstr "प्रोफ़ाइल मिटाई"
 
-#: src/options.ts:1085
+#: src/options.ts:1102
 msgid "Profiles & per-site settings"
 msgstr "प्रोफ़ाइल और प्रति-साइट सेटिंग्स"
 
@@ -4570,7 +4579,7 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "विभाजित ब्लॉकों से पुनःसंयोजित (कोई नेटिव सिंटैक्स जाँच उपलब्ध नहीं)"
 
 #: src/options.ts:116
-#: src/popup.ts:345
+#: src/popup.ts:410
 msgid "Recent files cache"
 msgstr "हाल की फ़ाइलें कैश"
 
@@ -4673,7 +4682,7 @@ msgstr "पेज शॉर्टकट विकल्प पेज में �
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:479
+#: src/options.ts:496
 msgid "Remove"
 msgstr "हटाएँ"
 
@@ -4717,7 +4726,7 @@ msgid "Remove selected"
 msgstr "चयनित हटाएँ"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:480
+#: src/options.ts:497
 msgid "Remove the override for {0}"
 msgstr "{0} का अधिरोप हटाएँ"
 
@@ -4759,7 +4768,7 @@ msgstr "दोहराया गया चरण"
 msgid "repeats"
 msgstr "बार दोहराया"
 
-#: src/popup.ts:272
+#: src/popup.ts:282
 msgid "Report a bug"
 msgstr "बग रिपोर्ट करें"
 
@@ -4795,16 +4804,16 @@ msgstr "रेप्रो बंडल बनाया गया — पूर�
 msgid "Requesting microphone…"
 msgstr "माइक्रोफ़ोन माँगा जा रहा है…"
 
-#: src/options.ts:346
+#: src/options.ts:361
 msgid "Reset"
 msgstr "रीसेट"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:347
+#: src/options.ts:362
 msgid "Reset {0} to its default"
 msgstr "{0} को डिफ़ॉल्ट पर रीसेट करें"
 
-#: src/options.ts:845
+#: src/options.ts:862
 msgid "Reset all"
 msgstr "सब रीसेट करें"
 
@@ -4820,7 +4829,7 @@ msgstr "प्राथमिकताएँ रीसेट करें"
 msgid "Reset session"
 msgstr "सत्र रीसेट करें"
 
-#: src/options.ts:169
+#: src/options.ts:172
 msgid "Reset undone"
 msgstr "रीसेट पूर्ववत"
 
@@ -4837,7 +4846,7 @@ msgstr "ignore नियमों का सम्मान करें"
 msgid "Restore"
 msgstr "पुनर्स्थापित करें"
 
-#: src/options.ts:159
+#: src/options.ts:162
 msgid "Restore the settings from before the reset"
 msgstr "रीसेट से पहले की सेटिंग्स पुनर्स्थापित करें"
 
@@ -5018,11 +5027,11 @@ msgstr "नियम:"
 
 #: src/features/command-run-surface.ts:267
 #: src/features/notebook-panel.ts:342
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -5030,7 +5039,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "सेल चलाएँ"
 
-#: src/options.ts:911
+#: src/options.ts:928
 msgid "Run checks"
 msgstr "जाँचें चलाएँ"
 
@@ -5042,7 +5051,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "पाइपलाइन चलाएँ"
 
-#: src/options.ts:908
+#: src/options.ts:925
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "कनेक्शन और स्टोरेज जाँचें चलाएँ — मिली हर समस्या सुधार के साथ आती है."
 
@@ -5110,7 +5119,7 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge से कोड ब्लॉक स्थानीय फ़ाइल में सहेजें"
 
 #: src/options.ts:112
-#: src/popup.ts:341
+#: src/popup.ts:406
 msgid "Save code to file"
 msgstr "कोड फ़ाइल में सहेजें"
 
@@ -5137,7 +5146,7 @@ msgstr "कौशल सहेजें"
 msgid "Save snippet"
 msgstr "स्निपेट सहेजें"
 
-#: src/options.ts:1090
+#: src/options.ts:1107
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "वर्तमान सेटिंग्स को नामित प्रोफ़ाइल के रूप में सहेजें, प्रोफ़ाइल बदलें और एक को साइट पर पिन करें."
 
@@ -5150,7 +5159,7 @@ msgstr "इस थ्रेड के कोड ब्लॉक सहेजे�
 msgid "Save to file"
 msgstr "फ़ाइल में सहेजें"
 
-#: src/options.ts:307
+#: src/options.ts:310
 msgid "Saved"
 msgstr "सहेजा गया"
 
@@ -5163,11 +5172,11 @@ msgstr "सहेजा {relPath} ({remoteBytes} B)"
 msgid "Saved ✓"
 msgstr "सहेजा गया ✓"
 
-#: src/side-panel/panel-surface.ts:369
+#: src/side-panel/panel-surface.ts:371
 msgid "Saved conversations"
 msgstr "सेव की गई बातचीत"
 
-#: src/side-panel/panel-surface.ts:361
+#: src/side-panel/panel-surface.ts:363
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "सेव की गई बातचीत संग्रह पर एन्क्रिप्टेड है — पढ़ने के लिए लाइब्रेरी पैनल खोलें।"
 
@@ -5222,7 +5231,7 @@ msgstr "अंतिम प्रॉम्प्ट पर स्क्रॉल
 msgid "Scroll to your last prompt"
 msgstr "अपने अंतिम प्रॉम्प्ट पर स्क्रॉल करें"
 
-#: src/features/palette/view.ts:151
+#: src/features/palette/view.ts:168
 msgid "Search a skill or file..."
 msgstr "Skill या फ़ाइल खोजें..."
 
@@ -5246,7 +5255,7 @@ msgstr "प्रॉम्प्ट खोजें"
 msgid "Search prompts…"
 msgstr "प्रॉम्प्ट खोजें…"
 
-#: src/options.ts:830
+#: src/options.ts:847
 msgid "Search settings"
 msgstr "सेटिंग्स खोजें"
 
@@ -5353,7 +5362,7 @@ msgid "selected"
 msgstr "चयनित"
 
 #: src/options.ts:61
-#: src/options.ts:963
+#: src/options.ts:980
 msgid "Selector hot-patches"
 msgstr "ेलेक्टर हॉट-पैच"
 
@@ -5417,19 +5426,19 @@ msgstr "थ्रेड को डिबगर मोड में डालत�
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "थ्रेड को रिव्यूअर मोड में डालता है — कठोर, संरचित कोड समीक्षा।"
 
-#: src/options.ts:689
+#: src/options.ts:706
 msgid "Settings exported"
 msgstr "सेटिंग्स निर्यात हुईं"
 
-#: src/options.ts:676
+#: src/options.ts:693
 msgid "Settings imported"
 msgstr "सेटिंग्स इंपोर्ट हुईं"
 
-#: src/options.ts:861
+#: src/options.ts:878
 msgid "Settings reset — defaults restored"
 msgstr "सेटिंग्स रीसेट — डिफ़ॉल्ट पुनर्स्थापित"
 
-#: src/options.ts:377
+#: src/options.ts:392
 msgid "Settings sections"
 msgstr "सेटिंग अनुभाग"
 
@@ -5500,7 +5509,7 @@ msgstr "पहले Vexel कीचेन में GitHub में साइ�
 msgid "Signed selector hot-patches"
 msgstr "स्ताक्षरित सेलेक्टर हॉट-पैच"
 
-#: src/options.ts:968
+#: src/options.ts:985
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "ाइट ड्रिफ्ट के लिए हस्ताक्षरित, केवल-डेटा सेलेक्टर अपडेट — डिफ़ॉल्ट रूप से बंद, एक पिन की गई कुंजी से सत्यापित, और बंडल किए गए सेलेक्टर हमेशा काम करते हैं।"
 
@@ -5508,15 +5517,15 @@ msgstr "ाइट ड्रिफ्ट के लिए हस्ताक्�
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "जटिल फ़ंक्शन सरल करें, मृत कोड हटाएँ और व्यवहार बदले बिना टाइप सुरक्षा सुधारें."
 
-#: src/options.ts:1107
+#: src/options.ts:1124
 msgid "Site (host or *.suffix)"
 msgstr "साइट (होस्ट या *.प्रत्यय)"
 
-#: src/options.ts:995
+#: src/options.ts:1012
 msgid "Site access"
 msgstr "साइट पहुँच"
 
-#: src/options.ts:1066
+#: src/options.ts:1083
 msgid "Site capability matrix"
 msgstr "साइट क्षमता मैट्रिक्स"
 
@@ -5595,9 +5604,9 @@ msgstr "Skill अद्यतित — दोबारा समीक्षा
 msgid "Skill write failed"
 msgstr "Skill लेखन विफल"
 
-#: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:142
-#: src/popup.ts:261
+#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:159
+#: src/popup.ts:271
 msgid "Skills"
 msgstr "Skills"
 
@@ -5727,7 +5736,7 @@ msgstr "इंडेक्स में स्टेज"
 msgid "Staging failed"
 msgstr "स्टेजिंग विफल"
 
-#: src/popup.ts:268
+#: src/popup.ts:278
 msgid "Star on GitHub"
 msgstr "GitHub पर तारा दें"
 
@@ -5794,7 +5803,7 @@ msgstr "रोकें"
 msgid "Storage quota tight"
 msgstr "स्टोरेज कोटा तंग"
 
-#: src/options.ts:716
+#: src/options.ts:733
 msgid "Storage unavailable — nothing was cleared"
 msgstr "स्टोरेज अनुपलब्ध — कुछ साफ़ नहीं हुआ"
 
@@ -5893,12 +5902,12 @@ msgstr "प्रतीक"
 msgid "Symbols"
 msgstr "प्रतीक"
 
-#: src/side-panel/panel-surface.ts:149
+#: src/side-panel/panel-surface.ts:150
 msgid "Sync unavailable — this window stands alone."
 msgstr "सिंक अनुपलब्ध — यह विंडो स्वतंत्र रूप से चलती है।"
 
-#: src/side-panel/panel-surface.ts:149
-#: src/side-panel/panel-surface.ts:166
+#: src/side-panel/panel-surface.ts:151
+#: src/side-panel/panel-surface.ts:168
 msgid "Synced across tabs."
 msgstr "टैब के बीच समेकित।"
 
@@ -5942,7 +5951,7 @@ msgstr "टैग (अल्पविराम से अलग)"
 msgid "Tail attached to composer"
 msgstr "लॉग टेल कंपोज़र से जोड़ा गया"
 
-#: src/side-panel/panel-surface.ts:278
+#: src/side-panel/panel-surface.ts:280
 msgid "Tasks"
 msgstr "कार्य"
 
@@ -5982,7 +5991,7 @@ msgstr "इस डिवाइस पर टेक्स्ट पहचान �
 msgid "That does not look like a site origin."
 msgstr "यह साइट origin जैसा नहीं दिखता."
 
-#: src/side-panel/panel-surface.ts:420
+#: src/side-panel/panel-surface.ts:419
 msgid "The activity log needs the local companion — start vexel-companion."
 msgstr "गतिविधि लॉग के लिए लोकल कंपेनियन चाहिए — vexel-companion शुरू करें।"
 
@@ -5998,7 +6007,7 @@ msgstr "ब्रांच ट्री को थ्रेड लाइब्�
 msgid "The browser refused the request — nothing was changed."
 msgstr "ब्राउज़र ने अनुरोध अस्वीकार किया — कुछ भी नहीं बदला."
 
-#: src/options.ts:920
+#: src/options.ts:937
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "ब्राउज़र के बिल्ट-इन मॉडल और बंडल किया स्थानीय इंजन — सब इस डिवाइस पर चलता है."
 
@@ -6038,7 +6047,7 @@ msgstr "साथी ने रद्द करना अस्वीकार �
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "साथी ने सत्यापन अस्वीकार कर दी — क्या M75 की ऑडिट सतह चल रही है?"
 
-#: src/options.ts:1026
+#: src/options.ts:1043
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "साथी स्पष्ट अनुदान के बिना लेखन, फॉर्मेटर रन और कौशल स्थापना को अस्वीकार करता है — निर्णय प्रति क्षेत्र याद रखे जाते हैं (एक बार, सत्र, सदैव) और रद्द करना तुरंत प्रभावी होता है।"
 
@@ -6118,7 +6127,7 @@ msgstr "स्पीच इंजन विफल (नेटवर्क)."
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "सहेजा गया वर्कफ़्लो स्टेट उपलब्ध नहीं — एक वर्कफ़्लो शुरू करें।"
 
-#: src/side-panel/panel-surface.ts:354
+#: src/side-panel/panel-surface.ts:356
 msgid "The thread library is empty — save a conversation to build it."
 msgstr "थ्रेड लाइब्रेरी खाली है — इसे बनाने के लिए बातचीत सेव करें।"
 
@@ -6133,6 +6142,10 @@ msgstr "कार्यक्षेत्र पढ़ा नहीं जा �
 #: src/options.ts:66
 msgid "Theme"
 msgstr "थीम"
+
+#: src/features/workspace-picker-surface.ts:67
+msgid "This bridge still serves your legacy $HOME root — register real workspaces instead:"
+msgstr ""
 
 #: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
@@ -6180,7 +6193,7 @@ msgstr "यह पेज स्वास्थ्य या चिकित्�
 msgid "This page looks like an email inbox."
 msgstr "यह पेज ईमेल इनबॉक्स जैसा दिखता है."
 
-#: src/options.ts:888
+#: src/options.ts:905
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "यह स्थायी रूप से हर Vexel स्टोरेज प्रविष्टि, एन्क्रिप्टेड उत्तर कैश और उसकी कुंजी, जुड़े फ़ोल्डर के क्रेडेंशियल, कैश की गई फ़ाइलें और इस डिवाइस पर bridge पेयरिंग कुंजी हटाता है. सेटिंग्स डिफ़ॉल्ट पर लौटती हैं. यह पूर्ववत नहीं किया जा सकता."
 
@@ -6201,7 +6214,7 @@ msgid "Thread captured"
 msgstr "थ्रेड कैप्चर हुआ"
 
 #: src/options.ts:113
-#: src/popup.ts:342
+#: src/popup.ts:407
 msgid "Thread export & TOC"
 msgstr "थ्रेड निर्यात और TOC"
 
@@ -6299,7 +6312,7 @@ msgstr "टोकन अनुमान"
 msgid "tokens"
 msgstr "टोकन"
 
-#: src/popup.ts:637
+#: src/popup.ts:705
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "बहुत अधिक प्रयास — bridge पर नया कोड बनाएँ"
 
@@ -6319,7 +6332,7 @@ msgstr "टूल"
 msgid "Transcript inserted"
 msgstr "ट्रांसक्रिप्ट डाला गया"
 
-#: src/options.ts:133
+#: src/options.ts:136
 msgid "Transparency"
 msgstr "पारदर्शिता"
 
@@ -6383,7 +6396,7 @@ msgstr "रेंडर रखने के लिए टर्न"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "ट्यूटोरियल पूर्ण — प्रगति स्थानीय रूप से सहेजी गई"
 
-#: src/popup.ts:252
+#: src/popup.ts:262
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "स्थानीय फ़ोल्डर चुनने के लिए Google AI Mode में @ टाइप करें, या वैकल्पिक CLI bridge चालू करें:"
 
@@ -6444,7 +6457,7 @@ msgstr "कुछ फ़ाइलों के लिए पूर्ववत �
 msgid "Undo fix"
 msgstr "सुधार पूर्ववत करें"
 
-#: src/options.ts:158
+#: src/options.ts:161
 msgid "Undo reset"
 msgstr "रीसेट पूर्ववत करें"
 
@@ -6647,11 +6660,11 @@ msgstr "Vexel सेशन मोड"
 msgid "Vexel session modes"
 msgstr "Vexel सेशन मोड"
 
-#: src/options.ts:820
+#: src/options.ts:837
 msgid "Vexel settings"
 msgstr "Vexel सेटिंग्स"
 
-#: src/options.ts:1000
+#: src/options.ts:1017
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel उन origin पर निष्क्रिय रहता है जिन्हें आपने अनुमति नहीं दी — साइट सक्रिय करने पर स्पष्ट प्रति-origin अनुमति प्रॉम्प्ट आता है और उसे कभी भी रद्द किया जा सकता है."
 
@@ -6708,7 +6721,7 @@ msgstr "Web clipper"
 msgid "Welcome to Vexel"
 msgstr "Vexel में स्वागत है"
 
-#: src/options.ts:1071
+#: src/options.ts:1088
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "हर समर्थित साइट क्या सक्रिय करती है — पंजीकृत अडैप्टर से बनाया गया."
 
@@ -6757,6 +6770,10 @@ msgstr "वर्कफ़्लो"
 msgid "workspace"
 msgstr "वर्कस्पेस"
 
+#: src/features/workspace-picker-surface.ts:88
+msgid "Workspace"
+msgstr ""
+
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
@@ -6765,11 +6782,11 @@ msgstr "Workspace commands"
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
-#: src/side-panel/panel-surface.ts:201
+#: src/side-panel/panel-surface.ts:203
 msgid "Workspace view unchanged."
 msgstr "कार्यक्षेत्र दृश्य अपरिवर्तित।"
 
-#: src/side-panel/panel-surface.ts:154
+#: src/side-panel/panel-surface.ts:156
 msgid "Workspace views"
 msgstr "कार्यक्षेत्र दृश्य"
 
@@ -6781,7 +6798,7 @@ msgstr "पंक्तियाँ रैप करें"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "/test-suite से टेस्ट लिखें"
 
-#: src/popup.ts:639
+#: src/popup.ts:707
 msgid "Wrong pairing code — check the bridge window"
 msgstr "गलत पेयरिंग कोड — bridge विंडो देखें"
 
@@ -6793,7 +6810,7 @@ msgstr "आप ऑफ़लाइन हैं और केवल क्ला�
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "आपका कंपोज़र ड्राफ़्ट खाली है — पहले प्रॉम्प्ट लिखें."
 
-#: src/popup.ts:250
+#: src/popup.ts:260
 msgid "Zero-Server Mode Ready"
 msgstr "शून्य-सर्वर मोड तैयार"
 
