@@ -2984,6 +2984,82 @@ export const CATALOG = {
     timeoutMs: 15_000,
     idempotent: true,
   },
+  'live.subscribe': {
+    // M100 (milestones/M100.md): "Subscription registry tied to thread and
+    // pack." The page subscribes the workspace paths/packs it attached for
+    // the conversation's thread key; the companion registry records them
+    // and the daemon watcher batches drive the `live.nudge` events within
+    // the NUDGE_DEADLINE_MS budget. The background live relay negotiates
+    // the `workspace` capability at minor >= 1 — a v1.0 host refuses the
+    // session instead of dropping events silently.
+    type: 'LIVE_SUBSCRIBE',
+    request: s.object({
+      threadKey: s.string().min(1).max(200),
+      relPaths: s.optional(s.array(s.string().min(1).max(1024))),
+      packs: s.optional(s.array(s.string().min(1).max(200))),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 64 * 1024,
+    timeoutMs: 15_000,
+    idempotent: false,
+  },
+  'live.unsubscribe': {
+    // M100: the teardown half of the subscription — one thread key clears
+    // its whole registry row (the per-thread mute state rides
+    // live.setMuted, not unsubscribe).
+    type: 'LIVE_UNSUBSCRIBE',
+    request: s.object({
+      threadKey: s.string().min(1).max(200),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4 * 1024,
+    timeoutMs: 15_000,
+    idempotent: false,
+  },
+  'live.attach': {
+    // M100: the attach press — "Change detection and diff computation vs
+    // last attached version." The caller records the version it attached;
+    // `hash` is OPTIONAL because the conversation's content may be the
+    // M18-masked view while the daemon hashes the raw file — when absent
+    // the daemon resolves the current raw hash itself through the M16
+    // guard, so the hash-identical skip stays correct on both sides.
+    type: 'LIVE_ATTACH',
+    request: s.object({
+      threadKey: s.string().min(1).max(200),
+      relPath: s.string().min(1).max(1024),
+      hash: s.optional(s.string().min(8).max(64)),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4 * 1024,
+    timeoutMs: 15_000,
+    idempotent: false,
+  },
+  'live.setMuted': {
+    // M100 risk mitigation: "noisy nudges. Mitigation: debounce and
+    // per-thread mute." The card's mute control rides this; a muted thread
+    // stays silent in planLiveNudges until the explicit unmute.
+    type: 'LIVE_SET_MUTED',
+    request: s.object({
+      threadKey: s.string().min(1).max(200),
+      muted: s.boolean(),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4 * 1024,
+    timeoutMs: 15_000,
+    idempotent: false,
+  },
 } satisfies Record<string, MethodDef>
 
 export type CatalogName = keyof typeof CATALOG
