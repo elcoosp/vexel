@@ -12,6 +12,11 @@ msgstr ""
 msgid " (capped)"
 msgstr " (מוגבל)"
 
+#: src/features/workspace-picker-surface.ts:52
+#: src/features/workspace-picker-surface.ts:92
+msgid " (read-only)"
+msgstr ""
+
 #: src/features/reading-panel.ts:480
 msgid " (restored turn)"
 msgstr " (תור משוחזר)"
@@ -29,12 +34,12 @@ msgid "(optional)"
 msgstr "(אופציונלי)"
 
 #. placeholder {0}: fileItems(state).length
-#: src/features/palette/view.ts:337
+#: src/features/palette/view-status.ts:29
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# פריט} two {# פריטיים} other {# פריטים}}"
 
 #. placeholder {0}: state.refs.length
-#: src/features/palette/view.ts:322
+#: src/features/palette/view-status.ts:14
 msgid "{0, plural, one {# ref — {skillTitle}} other {# refs — {skillTitle}}}"
 msgstr "{0, plural, one {# הפניה — {skillTitle}} two {# הפניות — {skillTitle}} other {# הפניות — {skillTitle}}}"
 
@@ -80,7 +85,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} כפילויות דולגו"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:149
+#: src/popup.ts:155
 msgid "{0} features degraded"
 msgstr "{0} תכונות במצב מופחת"
 
@@ -153,7 +158,7 @@ msgid "{0} of {1} turns selected"
 msgstr "{0} מתוך {1} תורות נבחרו"
 
 #. placeholder {0}: preview.scanCount
-#: src/features/palette/view.ts:309
+#: src/features/palette/view-status.ts:47
 msgid "{0} possible secrets"
 msgstr "{0} סודות אפשריים"
 
@@ -219,11 +224,11 @@ msgstr "{first} ועוד {extra}: מעל מגבלת הגודל לקובץ"
 msgid "{first} and {extra} more: unknown file type"
 msgstr "{first} ועוד {extra}: סוג קובץ לא מוכר"
 
-#: src/features/palette/view.ts:334
+#: src/features/palette/view-status.ts:26
 msgid "{localCount} local"
 msgstr "{localCount} מקומיים"
 
-#: src/features/palette/view.ts:333
+#: src/features/palette/view-status.ts:25
 msgid "{localCount} local • {remoteCount} on skills.sh"
 msgstr "{localCount} מקומיים • {remoteCount} ב-skills.sh"
 
@@ -285,7 +290,7 @@ msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} אסימונים מתוך {1} ({2}%)"
 
 #. placeholder {0}: preview.tokensEst
-#: src/features/palette/view.ts:311
+#: src/features/palette/view-status.ts:49
 msgid "~{0} tok · {scan}"
 msgstr "~{0} אסימונים · {scan}"
 
@@ -337,12 +342,16 @@ msgstr "אושר"
 msgid "active patch revision {0}"
 msgstr "הדורת התיקון הפעילה {0}"
 
-#: src/options.ts:1095
+#: src/options.ts:1112
 msgid "Active profile"
 msgstr "פרופיל פעיל"
 
-#: src/options.ts:1043
-#: src/side-panel/panel-surface.ts:282
+#: src/options.ts:121
+msgid "Active workspace"
+msgstr ""
+
+#: src/options.ts:1060
+#: src/side-panel/panel-surface.ts:284
 msgid "Activity log"
 msgstr "יומן פעילות"
 
@@ -378,7 +387,7 @@ msgstr "אימוץ העדפה"
 msgid "Advanced"
 msgstr "מתקדם"
 
-#: src/options.ts:977
+#: src/options.ts:994
 msgid "Aggregate metrics"
 msgstr "מדדים מצטברים"
 
@@ -428,7 +437,7 @@ msgstr "כל הכללים (ראיות ומצב)"
 msgid "All sites"
 msgstr "כל האתרים"
 
-#: src/popup.ts:145
+#: src/popup.ts:151
 msgid "All systems normal"
 msgstr "הכול תקין"
 
@@ -529,7 +538,7 @@ msgstr "החלת הכול נחסמה על ידי מדיניות: {0}"
 msgid "Apply every file of this answer as one atomic batch"
 msgstr "החלת כל קבצי התשובה הזו כאצווה אטומית אחת"
 
-#: src/options.ts:850
+#: src/options.ts:867
 msgid "Apply import"
 msgstr "החלת יבוא"
 
@@ -781,11 +790,11 @@ msgid "auto"
 msgstr "אוטומטי"
 
 #: src/features/thread-library-panel.ts:588
-#: src/options.ts:271
+#: src/options.ts:274
 msgid "Auto"
 msgstr "אוטומטי"
 
-#: src/popup.ts:203
+#: src/popup.ts:213
 msgid "Auto ({code})"
 msgstr "אוטומטי ({code})"
 
@@ -830,7 +839,7 @@ msgstr "זמין ב-skills.sh"
 msgid "Back"
 msgstr "חזרה"
 
-#: src/features/palette/view.ts:139
+#: src/features/palette/view.ts:156
 msgid "Back to skills"
 msgstr "חזרה ל-skills"
 
@@ -868,7 +877,7 @@ msgstr "ענפים"
 msgid "Bridge"
 msgstr "Bridge"
 
-#: src/options.ts:796
+#: src/options.ts:813
 msgid "Bridge journal purged"
 msgstr "יומן ה-Bridge רוקן"
 
@@ -889,8 +898,8 @@ msgid "Bridge outdated"
 msgstr "Bridge מיושן"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:232
-#: src/popup.ts:627
+#: src/popup.ts:242
+#: src/popup.ts:695
 msgid "Bridge paired"
 msgstr "Bridge משודך"
 
@@ -902,7 +911,7 @@ msgstr "Bridge משודך — בקשות חתומות הופעלו"
 msgid "Bridge pairing"
 msgstr "שידוך Bridge"
 
-#: src/popup.ts:227
+#: src/popup.ts:237
 msgid "Bridge pairing expired — pair again"
 msgstr "שידוך ה-Bridge פג — שדכו שוב"
 
@@ -910,15 +919,15 @@ msgstr "שידוך ה-Bridge פג — שדכו שוב"
 msgid "Bridge running"
 msgstr "Bridge רץ"
 
-#: src/options.ts:797
+#: src/options.ts:814
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge לא נגיש — היומן נשמר"
 
-#: src/popup.ts:635
+#: src/popup.ts:703
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge לא נגיש — הפעילו אותו ונסו שוב"
 
-#: src/popup.ts:241
+#: src/popup.ts:251
 msgid "Bridge version: {bridgeRoot}"
 msgstr "גרסת Bridge: {bridgeRoot}"
 
@@ -979,7 +988,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "וררים מובנים (לא הוחל תיקון)"
 
 #: src/options.ts:106
-#: src/popup.ts:276
+#: src/popup.ts:286
 msgid "Cache answers on this device"
 msgstr "לשמור תשובות במטמון במכשיר הזה"
 
@@ -1011,8 +1020,8 @@ msgstr "החליפין האחרונים במטמון ({0} תורות) • קור
 #: src/features/secrets-dialog.ts:160
 #: src/features/snippet-panel.ts:433
 #: src/fs-host/main.ts:288
-#: src/options.ts:849
-#: src/options.ts:880
+#: src/options.ts:866
+#: src/options.ts:897
 msgid "Cancel"
 msgstr "ביטול"
 
@@ -1024,7 +1033,7 @@ msgstr "בוטל"
 msgid "Capability decisions are managed by your organization's policy — prompts and remembered grants are disabled."
 msgstr "החלטות יכולות מנוהלות על ידי מדיניות הארגון שלך — בקשות והרשאות זכורות מנוטרלות."
 
-#: src/options.ts:1021
+#: src/options.ts:1038
 msgid "Capability grants"
 msgstr "הרשאות יכולות"
 
@@ -1086,8 +1095,8 @@ msgstr "השרשרת נשברה במקום {0}: {1}"
 msgid "Chain verified — every recorded entry is intact."
 msgstr "השרשרת אומתה — כל רשומה שנרשמה תקינה."
 
-#: src/options.ts:202
-#: src/options.ts:233
+#: src/options.ts:205
+#: src/options.ts:236
 msgid "Change"
 msgstr "שינוי"
 
@@ -1148,11 +1157,11 @@ msgid "Checkpoint restored"
 msgstr "נקודת הביקורת שוחזרה"
 
 #: src/features/checkpoint-timeline-surface.ts:62
-#: src/side-panel/panel-surface.ts:280
+#: src/side-panel/panel-surface.ts:282
 msgid "Checkpoints"
 msgstr "נקודות ביקורת"
 
-#: src/side-panel/panel-surface.ts:411
+#: src/side-panel/panel-surface.ts:410
 msgid "Checkpoints need the local companion — start vexel-companion."
 msgstr "נקודות השמירה דורשות את המלווה המקומי — הפעילו את vexel-companion."
 
@@ -1191,20 +1200,20 @@ msgstr "ניקוי"
 msgid "Clear all"
 msgstr "נקה הכול"
 
-#: src/options.ts:876
+#: src/options.ts:893
 msgid "Clear all Vexel data"
 msgstr "נקה את כל נתוני Vexel"
 
-#: src/options.ts:879
+#: src/options.ts:896
 msgid "Clear all Vexel data?"
 msgstr "לנקות את כל נתוני Vexel?"
 
-#: src/popup.ts:279
-#: src/popup.ts:588
+#: src/popup.ts:289
+#: src/popup.ts:656
 msgid "Clear cached threads"
 msgstr "נקה אשכולות במטמון"
 
-#: src/options.ts:883
+#: src/options.ts:900
 msgid "Clear everything"
 msgstr "נקה הכול"
 
@@ -1213,7 +1222,7 @@ msgstr "נקה הכול"
 msgid "Clear log"
 msgstr "נקה יומן"
 
-#: src/features/palette/view.ts:158
+#: src/features/palette/view.ts:175
 msgid "Clear search"
 msgstr "נקה חיפוש"
 
@@ -1222,12 +1231,12 @@ msgid "Clear vectors"
 msgstr "נקה וקטורים"
 
 #. placeholder {0}: report.localKeysRemoved
-#: src/options.ts:798
+#: src/options.ts:815
 msgid "Cleared {0} storage entries"
 msgstr "{0} רשומות אחסון נוקו"
 
-#: src/popup.ts:278
-#: src/popup.ts:585
+#: src/popup.ts:288
+#: src/popup.ts:653
 msgid "Cleared ✓"
 msgstr "נוקה ✓"
 
@@ -1486,7 +1495,7 @@ msgid "Command"
 msgstr "פקודה"
 
 #: src/options.ts:111
-#: src/popup.ts:340
+#: src/popup.ts:405
 msgid "Command palette"
 msgstr "פלטת פקודות"
 
@@ -1498,7 +1507,7 @@ msgstr "פקודות לתצוגה בלבד — Vexel אף פעם לא מריץ �
 msgid "Commit message copied"
 msgstr "הודעת ה-commit הועתקה"
 
-#: src/options.ts:132
+#: src/options.ts:135
 msgid "Companion"
 msgstr "המלווה"
 
@@ -1580,7 +1589,7 @@ msgstr "חיבור תיקיית פרויקט"
 msgid "Connected folder: {0}"
 msgstr "תיקייה מחוברת: {0}"
 
-#: src/popup.ts:246
+#: src/popup.ts:256
 msgid "Connected folder: {localFolderRoot}"
 msgstr "תיקייה מחוברת: {localFolderRoot}"
 
@@ -1593,7 +1602,7 @@ msgstr "מחובר: {0} — אפשר לסגור את החלון הזה."
 msgid "Connected: {name} (click to switch)"
 msgstr "מחובר: {name} (לחיצה להחלפה)"
 
-#: src/options.ts:131
+#: src/options.ts:134
 msgid "Connectivity"
 msgstr "קישוריות"
 
@@ -1605,7 +1614,7 @@ msgstr "קונסולה"
 msgid "Context"
 msgstr "הקשר"
 
-#: src/options.ts:128
+#: src/options.ts:131
 msgid "Context & repair"
 msgstr "הקשר ותיקון"
 
@@ -1650,7 +1659,7 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "השיחה יוצאה ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:601
+#: src/popup.ts:669
 msgid "Copied"
 msgstr "הועתק"
 
@@ -1664,7 +1673,7 @@ msgstr "הועתק — הריצו במסוף והריצו את הבדיקות ש
 msgid "Copied {kb} KB — a large copy"
 msgstr "{kb} KB הועתקו — עותק גדול"
 
-#: src/popup.ts:572
+#: src/popup.ts:640
 msgid "Copied ✓"
 msgstr "הועתק ✓"
 
@@ -1690,11 +1699,11 @@ msgstr "הועתק עם תחביר לא מאומת (שורה {errLine})"
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 #: src/features/snippet-panel.ts:405
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:257
-#: src/popup.ts:603
+#: src/popup.ts:267
+#: src/popup.ts:671
 msgid "Copy"
 msgstr "העתקה"
 
@@ -1726,7 +1735,7 @@ msgstr "העתקה כ-Markdown"
 msgid "Copy BibTeX"
 msgstr "העתקת BibTeX"
 
-#: src/features/palette/view.ts:89
+#: src/features/palette/view.ts:99
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "העתקת אשכול Markdown נקי ללוח"
 
@@ -1746,7 +1755,7 @@ msgstr "העתקת השוואה כ-Markdown"
 msgid "Copy CSV"
 msgstr "העתקת CSV"
 
-#: src/popup.ts:575
+#: src/popup.ts:643
 msgid "Copy diagnostics"
 msgstr "העתקת אבחון"
 
@@ -1854,7 +1863,7 @@ msgstr "לא ניתן היה למחוק את המונים."
 msgid "Counters wiped."
 msgstr "המונים נמחקו."
 
-#: src/options.ts:1101
+#: src/options.ts:1118
 msgid "Create from current settings"
 msgstr "יצירה מההגדרות הנוכחיות"
 
@@ -1881,7 +1890,7 @@ msgstr "הנתונים סוכמו: {0} שורות, {1} אסימונים במקו
 #~ msgid "Debug and test, end to end"
 #~ msgstr "דיבוג ובדיקות מקצה לקצה"
 
-#: src/options.ts:119
+#: src/options.ts:122
 msgid "Debug logging"
 msgstr "רישום ניפוי שגיאות"
 
@@ -1900,7 +1909,7 @@ msgstr "קול ברירת מחדל"
 msgid "Delete"
 msgstr "מחיקה"
 
-#: src/options.ts:1104
+#: src/options.ts:1121
 msgid "Delete active profile"
 msgstr "מחיקת הפרופיל הפעיל"
 
@@ -1946,7 +1955,7 @@ msgid "DevTools report copied — no composer found on this tab."
 msgstr "דוח DevTools הועתק — לא נמצאה מחברת בכרטיסייה זו."
 
 #: src/features/verify-block.ts:166
-#: src/options.ts:943
+#: src/options.ts:960
 msgid "Diagnostics"
 msgstr "אבחון"
 
@@ -2040,7 +2049,7 @@ msgid "Dismiss the suggestion"
 msgstr "התעלם מההצעה"
 
 #: src/features/error-viewer-panel.ts:350
-#: src/options.ts:903
+#: src/options.ts:920
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -2197,11 +2206,11 @@ msgstr "שגיאות ואזהרות"
 msgid "Errors captured on this device — sanitized (paths scrubbed, content fields dropped), grouped by signature. Nothing leaves this device unless you export and submit a report yourself."
 msgstr "שגיאות שנלכדו במכשיר הזה — מטוהרות (נתיבים נמחקו, שדות תוכן הושמטו), מקובצות לפי חתימה. כלום לא עוזב את המכשיר הזה אלא אם תייצאו ותשלחו דוח בעצמכם."
 
-#: src/options.ts:948
+#: src/options.ts:965
 msgid "Errors captured on this device, grouped and sanitized. Reports are built locally and you submit them yourself — nothing is sent automatically."
 msgstr "שגיאות שנלכדו במכשיר הזה, מקובצות ומטוהרות. הדוחות נבנים מקומית ואתם מגישים אותם בעצמכם — כלום לא נשלח אוטומטית."
 
-#: src/options.ts:127
+#: src/options.ts:130
 msgid "Essentials"
 msgstr "יסודות"
 
@@ -2233,11 +2242,11 @@ msgstr "ההערכות משתמשות במונה האסימונים M42 במכש
 msgid "Every message"
 msgstr "כל הודעה"
 
-#: src/options.ts:1048
+#: src/options.ts:1065
 msgid "Every sensitive companion action — reads, writes, commands, installs and grant decisions — is recorded in a local hash-chained log you can filter, export and verify."
 msgstr "כל פעולה רגישה של המלווה — קריאות, כתיבות, פקודות, התקנות והחלטות הרשאה — נרשמת ביומן מקומי עם שרשרת גיבוב שניתן לסנן, לייצא ולאמת."
 
-#: src/options.ts:825
+#: src/options.ts:842
 msgid "Every Vexel behavior you can tune, with its default one click away."
 msgstr "כל התנהגות Vexel שאפשר לכוון, עם ברירת המחדל בלחיצה אחת."
 
@@ -2310,7 +2319,7 @@ msgstr "ייצוא PNG"
 msgid "Export redacted: {0}"
 msgstr "ייצוא מושחר: {0}"
 
-#: src/options.ts:844
+#: src/options.ts:861
 msgid "Export settings"
 msgstr "ייצוא הגדרות"
 
@@ -2328,7 +2337,7 @@ msgstr "ייצוא SVG"
 msgid "Export thread"
 msgstr "ייצוא אשכול"
 
-#: src/features/palette/view.ts:90
+#: src/features/palette/view.ts:100
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "ייצוא…"
@@ -2407,7 +2416,7 @@ msgid "Favorites apply to a branch leaf."
 msgstr "מועדפים חלים על עלה של ענף."
 
 #: src/options.ts:58
-#: src/popup.ts:351
+#: src/popup.ts:416
 msgid "Features"
 msgstr "תכונות"
 
@@ -2438,8 +2447,8 @@ msgid "files"
 msgstr "קבצים"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:85
-#: src/popup.ts:263
+#: src/features/palette/view.ts:95
+#: src/popup.ts:273
 msgid "Files"
 msgstr "קבצים"
 
@@ -2448,7 +2457,7 @@ msgstr "קבצים"
 msgid "Files ({0})"
 msgstr "קבצים ({0})"
 
-#: src/side-panel/panel-surface.ts:272
+#: src/side-panel/panel-surface.ts:274
 msgid "Files & context"
 msgstr "קבצים והקשר"
 
@@ -2476,7 +2485,7 @@ msgstr "סינון לפי אתר"
 msgid "Filter failures"
 msgstr "סינון כשלים"
 
-#: src/features/palette/view.ts:219
+#: src/features/palette/view.ts:236
 msgid "Filter references..."
 msgstr "סינון הפניות..."
 
@@ -2485,11 +2494,11 @@ msgstr "סינון הפניות..."
 msgid "Filter rows"
 msgstr "סינון שורות"
 
-#: src/features/palette/view.ts:222
+#: src/features/palette/view.ts:239
 msgid "Filter skills..."
 msgstr "סינון skills..."
 
-#: src/features/palette/view.ts:221
+#: src/features/palette/view.ts:238
 msgid "Filter this folder or search files..."
 msgstr "סננו תיקייה זו או חפשו קבצים..."
 
@@ -2514,7 +2523,7 @@ msgid "First message"
 msgstr "רק ההודעה הראשונה"
 
 #: src/options.ts:115
-#: src/popup.ts:344
+#: src/popup.ts:409
 msgid "First-run onboarding"
 msgstr "אונבורדינג לראשונה"
 
@@ -2585,11 +2594,11 @@ msgstr "הקשר ה-forge צורף למלחין (לא נשלח)."
 msgid "Forge context copied — no composer found on this tab."
 msgstr "הקשר ה-forge הועתק — לא נמצא מלחין בכרטיסייה זו."
 
-#: src/popup.ts:223
+#: src/popup.ts:233
 msgid "Forget bridge"
 msgstr "התעלמות מה-Bridge"
 
-#: src/popup.ts:647
+#: src/popup.ts:715
 msgid "Forgotten ✓"
 msgstr "נשכח ✓"
 
@@ -2792,8 +2801,8 @@ msgstr "הייבוא נדחה — חבילה לא מוכרת או פגומה."
 msgid "Import review opened"
 msgstr "סקירת הייבוא נפתחה"
 
-#: src/options.ts:841
-#: src/options.ts:848
+#: src/options.ts:858
+#: src/options.ts:865
 msgid "Import settings"
 msgstr "ייבוא הגדרות"
 
@@ -2897,7 +2906,7 @@ msgid "Install failed: {errMsg}"
 msgstr "ההתקנה נכשלה: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:343
+#: src/popup.ts:408
 msgid "Instant preview cache"
 msgstr "מטמון תצוגה מקדימה מיידית"
 
@@ -2909,7 +2918,7 @@ msgstr "ההוראות צורפו ל-composer — לא נשלח דבר."
 msgid "Instructions document"
 msgstr "מסמך ההוראות"
 
-#: src/options.ts:130
+#: src/options.ts:133
 msgid "Intelligence"
 msgstr "אינטליגנציה"
 
@@ -2917,15 +2926,15 @@ msgstr "אינטליגנציה"
 msgid "Interactive tutorials"
 msgstr "מדריכים אינטראקטיביים"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:123
 msgid "Interactive welcome tour & local folder setup"
 msgstr "סיור פתיחה אינטראקטיבי והגדרת תיקייה מקומית"
 
-#: src/options.ts:625
+#: src/options.ts:642
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON לא תקין — כלום לא הוחל"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "הפעלת כלי MCP (מפעיל בהפעלת משתמש M98)"
 
@@ -3043,7 +3052,7 @@ msgstr "ניסיון אחרון {at}: {0}"
 msgid "last check: {0}"
 msgstr "דיקה אחרונה: {0}"
 
-#: src/popup.ts:265
+#: src/popup.ts:275
 msgid "Last prompt"
 msgstr "פרומפט אחרון"
 
@@ -3061,12 +3070,12 @@ msgstr "סיקה אחרונה: {0}"
 msgid "left in place"
 msgstr "הושארו במקום"
 
-#: src/popup.ts:231
+#: src/popup.ts:241
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "אסימון ישן שודך — שדכו שוב לשדרוג"
 
 #: src/features/compare-panel.ts:281
-#: src/side-panel/panel-surface.ts:276
+#: src/side-panel/panel-surface.ts:278
 msgid "Library"
 msgstr "ספרייה"
 
@@ -3155,7 +3164,7 @@ msgstr "טוען כלים…"
 msgid "Loading..."
 msgstr "טוען..."
 
-#: src/popup.ts:240
+#: src/popup.ts:250
 msgid "Local Bridge Connected"
 msgstr "Bridge מקומי מחובר"
 
@@ -3171,7 +3180,7 @@ msgstr "מנועים מקומיים בלבד"
 msgid "Local folder connected"
 msgstr "תיקייה מקומית מחוברת"
 
-#: src/popup.ts:245
+#: src/popup.ts:255
 msgid "Local Folder Connected"
 msgstr "תיקייה מקומית מחוברת"
 
@@ -3195,15 +3204,15 @@ msgstr "אשכול ארוך — המודל עשוי לוותר על פרטים �
 msgid "Low usage"
 msgstr "שימוש נמוך"
 
-#: src/options.ts:134
+#: src/options.ts:137
 msgid "Maintenance"
 msgstr "תחזוקה"
 
-#: src/options.ts:925
+#: src/options.ts:942
 msgid "Manage AI models"
 msgstr "ניהול מודלי AI"
 
-#: src/options.ts:933
+#: src/options.ts:950
 msgid "Manage embeddings"
 msgstr "ניהול embedding"
 
@@ -3228,12 +3237,12 @@ msgstr "התאמות"
 msgid "Math tools"
 msgstr "כלי מתמטיקה"
 
-#: src/features/palette/view.ts:103
+#: src/features/palette/view.ts:113
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:138
 msgid "MCP result inserted"
 msgstr "תוצאת MCP הוספה"
 
@@ -3341,15 +3350,15 @@ msgstr "הושתק — ההצעה לא תופיע שוב."
 msgid "Name"
 msgstr "שם"
 
-#: src/options.ts:575
+#: src/options.ts:592
 msgid "Name the profile first"
 msgstr "תנו קודם שם לפרופיל"
 
-#: src/features/palette/view.ts:188
+#: src/features/palette/view.ts:205
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "ניווט: חצים | הכנסה: Enter | אב: שמאלה"
 
-#: src/features/palette/view.ts:187
+#: src/features/palette/view.ts:204
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "ניווט: חצים | בחירה: רווח | צירוף: Enter | Pack: Shift+Enter"
 
@@ -3377,7 +3386,7 @@ msgstr "תיקייה חדשה"
 msgid "New folder on save"
 msgstr "תיקייה חדשה בשמירה"
 
-#: src/options.ts:1098
+#: src/options.ts:1115
 msgid "New profile name"
 msgstr "שם הפרופיל החדש"
 
@@ -3428,7 +3437,7 @@ msgstr "לא נמצאה לשונית עוזר — פתחו את העוזר ונ�
 msgid "No audit entries match the current filters."
 msgstr "אין רשומות יומן שתואמות למסננים הנוכחיים."
 
-#: src/options.ts:643
+#: src/options.ts:660
 msgid "No changes"
 msgstr "אין שינויים"
 
@@ -3466,7 +3475,7 @@ msgstr "לא נמצא שדה ניסוח — בקשת הזרימה הועתקה �
 msgid "No constraints found — add the language, versions, or what must not change."
 msgstr "לא נמצאו אילוצים — הוסיפו את השפה, הגרסאות או מה שאסור לשנות."
 
-#: src/side-panel/panel-surface.ts:326
+#: src/side-panel/panel-surface.ts:328
 msgid "No context packs yet — save one from the composer's pack dialog."
 msgstr "אין עדיין חבילות הקשר — שמרו אחת מדיאלוג החבילות במלחין."
 
@@ -3565,8 +3574,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "אין עדיין הערות — הוסיפו אחת או אשרו הצעה."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:95
 #: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "אין עדיין התראות"
 
@@ -3574,12 +3583,12 @@ msgstr "אין עדיין התראות"
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "אין מתאר — לתשובה הזו אין כותרות, רשימות או קוד."
 
-#: src/options.ts:490
+#: src/options.ts:507
 msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "אין עדיין עקיפות פר-אתר — קבעו פרופיל לאתר למטה."
 
-#: src/options.ts:444
-#: src/popup.ts:378
+#: src/options.ts:459
+#: src/popup.ts:443
 msgid "No profile"
 msgstr "אין פרופיל"
 
@@ -3587,7 +3596,7 @@ msgstr "אין פרופיל"
 msgid "No readable text found."
 msgstr "לא נמצא טקסט קריא."
 
-#: src/side-panel/panel-surface.ts:299
+#: src/side-panel/panel-surface.ts:301
 msgid "No recent files yet — attach a folder with @ in the composer."
 msgstr "אין עדיין קבצים אחרונים — צרפו תיקייה עם @ במלחין."
 
@@ -3607,7 +3616,7 @@ msgstr "אין תיקיית מיומנויות בטוחה עבור שם זה."
 msgid "No search matches to attach"
 msgstr "אין התאמות חיפוש לצירוף"
 
-#: src/features/palette/view.ts:310
+#: src/features/palette/view-status.ts:48
 msgid "No secrets detected"
 msgstr "לא אותרו סודות"
 
@@ -3639,7 +3648,7 @@ msgstr "אין הצעות — הראיות מתחת לסף."
 msgid "No suggestions pending."
 msgstr "אין הצעות ממתינות."
 
-#: src/side-panel/panel-surface.ts:383
+#: src/side-panel/panel-surface.ts:385
 msgid "No tasks yet — capture a checklist from a conversation into TODO.md."
 msgstr "אין עדיין משימות — לכדו רשימת סימון משיחה אל TODO.md."
 
@@ -3823,7 +3832,7 @@ msgstr "בעת כשל"
 msgid "On the page (never while typing)"
 msgstr "בעמוד (לעולם לא בזמן הקלדה)"
 
-#: src/options.ts:915
+#: src/options.ts:932
 msgid "On-device AI"
 msgstr "AI במכשיר"
 
@@ -3859,15 +3868,15 @@ msgstr "רק ב-B"
 msgid "only in B{0}"
 msgstr "רק ב-B{0}"
 
-#: src/popup.ts:484
+#: src/popup.ts:552
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "פתחו כרטיסיית Google AI Mode כדי להריץ את הסיור שוב"
 
-#: src/popup.ts:505
+#: src/popup.ts:573
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "פתחו כרטיסיית Google AI Mode כדי להריץ את המדריכים"
 
-#: src/popup.ts:259
+#: src/popup.ts:269
 msgid "Open Google AI Mode"
 msgstr "פתח את Google AI Mode"
 
@@ -3883,7 +3892,7 @@ msgstr "פתיחת שיחה חדשה עם זה"
 msgid "Open questions (one per line)"
 msgstr "שאלות פתוחות (אחת בכל שורה)"
 
-#: src/popup.ts:668
+#: src/popup.ts:736
 msgid "Open settings"
 msgstr "פתח הגדרות"
 
@@ -3903,7 +3912,7 @@ msgstr "פתחו פעם אחת את דף הצ'יט כדי להשלים את הש
 msgid "Open the Doctor page"
 msgstr "פתח את עמוד Doctor"
 
-#: src/options.ts:953
+#: src/options.ts:970
 msgid "Open the error log"
 msgstr "פתיחת יומן השגיאות"
 
@@ -3928,7 +3937,7 @@ msgstr "פתיחת פאנל ספריית האשכולות"
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "פתחו את הפופאפ של Vexel לשידוך ה-Bridge"
 
-#: src/popup.ts:680
+#: src/popup.ts:748
 msgid "Open workspace"
 msgstr "פתיחת סביבת העבודה"
 
@@ -3936,7 +3945,7 @@ msgstr "פתיחת סביבת העבודה"
 msgid "Optimize slow SQL queries, composite indexes, and execution plans."
 msgstr "שפרו שאילתות SQL איטיות, אינדקסים מורכבים ותוכניות ביצוע."
 
-#: src/options.ts:982
+#: src/options.ts:999
 msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
 msgstr "מונים כבירים בלבד ורשותיים — כבויים כברירת מחדל, ללא מזהים, דליים מתחת לסף לא עוזבים את המכשיר לעולם, והתצוגה המקדימה של המטען היא בדיוק מה שנשלח. כוונו אותו לאספן שלכם לאירוח עצמי."
 
@@ -3967,7 +3976,7 @@ msgstr "מעל התקציב"
 msgid "Override and save skill"
 msgstr "עקיפה ושמירת המיומנות"
 
-#: src/options.ts:564
+#: src/options.ts:581
 msgid "Override saved"
 msgstr "העקיפה נשמרה"
 
@@ -4017,7 +4026,7 @@ msgstr "אורז את {dirName}/..."
 msgid "Packing Git diff..."
 msgstr "אורז דיפ Git..."
 
-#: src/side-panel/panel-surface.ts:274
+#: src/side-panel/panel-surface.ts:276
 msgid "Packs"
 msgstr "חבילות"
 
@@ -4025,7 +4034,7 @@ msgstr "חבילות"
 msgid "Page clipped — review before attaching"
 msgstr "העמוד נחתך — עיינו לפני צירוף"
 
-#: src/popup.ts:630
+#: src/popup.ts:698
 msgid "Pair"
 msgstr "שידוך"
 
@@ -4033,7 +4042,7 @@ msgstr "שידוך"
 msgid "Pair bridge"
 msgstr "שידוך Bridge"
 
-#: src/popup.ts:626
+#: src/popup.ts:694
 msgid "Paired ✓"
 msgstr "שודך ✓"
 
@@ -4074,7 +4083,7 @@ msgid "Paste inline"
 msgstr "הדבקה פנימית"
 
 #: src/options.ts:109
-#: src/popup.ts:339
+#: src/popup.ts:404
 msgid "Paste interception"
 msgstr "יירוט הדבקות"
 
@@ -4203,7 +4212,7 @@ msgstr "בחירת תיקייה"
 msgid "Pin"
 msgstr "נעיצה"
 
-#: src/options.ts:1111
+#: src/options.ts:1128
 msgid "Pin override"
 msgstr "נעיצת עקיפה"
 
@@ -4216,7 +4225,7 @@ msgstr "נעוץ"
 msgid "Pinned"
 msgstr "נעוץ"
 
-#: src/options.ts:338
+#: src/options.ts:353
 msgid "Pinned by policy"
 msgstr "נעוץ על ידי מדיניות"
 
@@ -4263,19 +4272,19 @@ msgstr "סודות אפשריים: {0}"
 msgid "Possible typosquat"
 msgstr "ייתכן טייפוסקווט"
 
-#: src/options.ts:121
+#: src/options.ts:124
 msgid "Power-user mode"
 msgstr "מצב משתמש מתקדם"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode off"
 msgstr "מצב משתמש מתקדם כבוי"
 
-#: src/options.ts:372
+#: src/options.ts:387
 msgid "Power-user mode on"
 msgstr "מצב משתמש מתקדם מופעל"
 
-#: src/options.ts:836
+#: src/options.ts:853
 msgid "Power-user mode reveals every group, densifies the layout and enables the keyboard layer: \"/\" focuses search, \"[\" and \"]\" move between groups, Alt+P toggles the mode."
 msgstr "מצב משתמש מתקדם חושף את כל הקבוצות, מצפיף את הפריסה ומפעיל את שכבת המקלדת: \"/\" ממוקד חיפוש, \"[\" ו-\"]\" מעבירים בין קבוצות, Alt+P מחליף את המצב."
 
@@ -4296,7 +4305,7 @@ msgstr "אסימוני הפתיח:"
 msgid "Preferred voice"
 msgstr "הקול המועדף"
 
-#: src/options.ts:210
+#: src/options.ts:213
 msgid "Press keys…"
 msgstr "הקישו מקשים…"
 
@@ -4332,28 +4341,28 @@ msgstr "הפרומפט הקודם"
 msgid "Privacy"
 msgstr "פרטיות"
 
-#: src/options.ts:129
+#: src/options.ts:132
 msgid "Privacy & redaction"
 msgstr "פרטיות והשחרה"
 
-#: src/options.ts:1110
-#: src/popup.ts:393
+#: src/options.ts:1127
+#: src/popup.ts:458
 msgid "Profile"
 msgstr "פרופיל"
 
-#: src/options.ts:526
+#: src/options.ts:543
 msgid "Profile applied"
 msgstr "הפרופיל הוחל"
 
-#: src/options.ts:584
+#: src/options.ts:601
 msgid "Profile created from current settings"
 msgstr "הפרופיל נוצר מההגדרות הנוכחיות"
 
-#: src/options.ts:546
+#: src/options.ts:563
 msgid "Profile deleted"
 msgstr "הפרופיל נמחק"
 
-#: src/options.ts:1085
+#: src/options.ts:1102
 msgid "Profiles & per-site settings"
 msgstr "פרופילים והגדרות פר-אתר"
 
@@ -4570,7 +4579,7 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "הורכב מחדש מבלוקים מפוצלים (אין בדיקת תחביר מקורית זמינה)"
 
 #: src/options.ts:116
-#: src/popup.ts:345
+#: src/popup.ts:410
 msgid "Recent files cache"
 msgstr "מטמון קבצים אחרונים"
 
@@ -4673,7 +4682,7 @@ msgstr "מפו מחדש את קיצורי העמוד בעמוד האפשרויו
 #: src/features/attachment-panel.ts:349
 #: src/features/paste-chip.ts:212
 #: src/features/personalization.ts:624
-#: src/options.ts:479
+#: src/options.ts:496
 msgid "Remove"
 msgstr "הסרה"
 
@@ -4717,7 +4726,7 @@ msgid "Remove selected"
 msgstr "הסרת הנבחרים"
 
 #. placeholder {0}: override.pattern
-#: src/options.ts:480
+#: src/options.ts:497
 msgid "Remove the override for {0}"
 msgstr "הסרת העקיפה של {0}"
 
@@ -4759,7 +4768,7 @@ msgstr "שלב חוזר"
 msgid "repeats"
 msgstr "חזרות"
 
-#: src/popup.ts:272
+#: src/popup.ts:282
 msgid "Report a bug"
 msgstr "דיווח על באג"
 
@@ -4795,16 +4804,16 @@ msgstr "חבילת repro נוצרה — סקור את התצוגה המקדימ�
 msgid "Requesting microphone…"
 msgstr "מבקש מיקרופון…"
 
-#: src/options.ts:346
+#: src/options.ts:361
 msgid "Reset"
 msgstr "איפוס"
 
 #. placeholder {0}: fieldLabel(field)
-#: src/options.ts:347
+#: src/options.ts:362
 msgid "Reset {0} to its default"
 msgstr "איפוס {0} לברירת המחדל"
 
-#: src/options.ts:845
+#: src/options.ts:862
 msgid "Reset all"
 msgstr "איפוס הכול"
 
@@ -4820,7 +4829,7 @@ msgstr "איפוס העדפות"
 msgid "Reset session"
 msgstr "איפוס הפעלה"
 
-#: src/options.ts:169
+#: src/options.ts:172
 msgid "Reset undone"
 msgstr "האיפוס התהפך"
 
@@ -4837,7 +4846,7 @@ msgstr "לכבד כללי ignore"
 msgid "Restore"
 msgstr "שחזר"
 
-#: src/options.ts:159
+#: src/options.ts:162
 msgid "Restore the settings from before the reset"
 msgstr "שחזור ההגדרות מלפני האיפוס"
 
@@ -5018,11 +5027,11 @@ msgstr "כללים:"
 
 #: src/features/command-run-surface.ts:267
 #: src/features/notebook-panel.ts:342
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:94
+#: src/features/palette/view.ts:104
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -5030,7 +5039,7 @@ msgstr "Run a workspace command (M76 command runner)"
 msgid "Run cell"
 msgstr "הפעלת תא"
 
-#: src/options.ts:911
+#: src/options.ts:928
 msgid "Run checks"
 msgstr "הרצת בדיקות"
 
@@ -5042,7 +5051,7 @@ msgstr "Run command"
 msgid "Run pipeline"
 msgstr "הפעלת הצינור"
 
-#: src/options.ts:908
+#: src/options.ts:925
 msgid "Run the connection and storage checks — every problem it finds comes with a fix."
 msgstr "הריצו את בדיקות החיבור והאחסון — כל בעיה שהיא מוצאת מגיעה עם תיקון."
 
@@ -5110,7 +5119,7 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "שמירת בלוק קוד לקובץ מקומי דרך Vexel Bridge"
 
 #: src/options.ts:112
-#: src/popup.ts:341
+#: src/popup.ts:406
 msgid "Save code to file"
 msgstr "שמירת קוד לקובץ"
 
@@ -5137,7 +5146,7 @@ msgstr "שמירת המיומנות"
 msgid "Save snippet"
 msgstr "שמירת סניפט"
 
-#: src/options.ts:1090
+#: src/options.ts:1107
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "שמרו את ההגדרות הנוכחיות כפרופיל בעל שם, החליפו פרופילים וקבעו אחד לאתר."
 
@@ -5150,7 +5159,7 @@ msgstr "שמירת בלוקי הקוד של האשכול הזה"
 msgid "Save to file"
 msgstr "שמירה לקובץ"
 
-#: src/options.ts:307
+#: src/options.ts:310
 msgid "Saved"
 msgstr "נשמר"
 
@@ -5163,11 +5172,11 @@ msgstr "נשמר {relPath} ({remoteBytes} B)"
 msgid "Saved ✓"
 msgstr "נשמר ✓"
 
-#: src/side-panel/panel-surface.ts:369
+#: src/side-panel/panel-surface.ts:371
 msgid "Saved conversations"
 msgstr "שיחות שמורות"
 
-#: src/side-panel/panel-surface.ts:361
+#: src/side-panel/panel-surface.ts:363
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "השיחות השמורות מוצפנות באחסון — פתחו את פאנל הספרייה לקריאה."
 
@@ -5222,7 +5231,7 @@ msgstr "גללו לפרומפט האחרון"
 msgid "Scroll to your last prompt"
 msgstr "גללו לפרומפט האחרון שלכם"
 
-#: src/features/palette/view.ts:151
+#: src/features/palette/view.ts:168
 msgid "Search a skill or file..."
 msgstr "חיפוש skill או קובץ..."
 
@@ -5246,7 +5255,7 @@ msgstr "חיפוש פרומפטים"
 msgid "Search prompts…"
 msgstr "חיפוש פרומפטים…"
 
-#: src/options.ts:830
+#: src/options.ts:847
 msgid "Search settings"
 msgstr "חיפוש בהגדרות"
 
@@ -5353,7 +5362,7 @@ msgid "selected"
 msgstr "נבחרו"
 
 #: src/options.ts:61
-#: src/options.ts:963
+#: src/options.ts:980
 msgid "Selector hot-patches"
 msgstr "יקונים מהירים לבוררים"
 
@@ -5417,19 +5426,19 @@ msgstr "מציב את השיחה במצב מנפה שגיאות — ניתוח �
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "מציב את השיחה במצב סוקר — סקירת קוד קפדנית ומובנית."
 
-#: src/options.ts:689
+#: src/options.ts:706
 msgid "Settings exported"
 msgstr "ההגדרות יוצאו"
 
-#: src/options.ts:676
+#: src/options.ts:693
 msgid "Settings imported"
 msgstr "ההגדרות יובאו"
 
-#: src/options.ts:861
+#: src/options.ts:878
 msgid "Settings reset — defaults restored"
 msgstr "ההגדרות אופסו — ברירות המחדל שוחזרו"
 
-#: src/options.ts:377
+#: src/options.ts:392
 msgid "Settings sections"
 msgstr "מקטעי הגדרות"
 
@@ -5500,7 +5509,7 @@ msgstr "היכנסו קודם ל-GitHub בצרור המפתחות של Vexel."
 msgid "Signed selector hot-patches"
 msgstr "יקונים מהירים חתומים לבוררים"
 
-#: src/options.ts:968
+#: src/options.ts:985
 msgid "Signed, data-only selector updates for site drift — off by default, verified against a pinned key, and the bundled selectors always work."
 msgstr "דכוני בוררים חתומים, נתונים בלבד, נגד שינויי אתר — כבוי כברירת מחדל, מאומתים מול מפתח צבור, והבוררים המובנים תמיד עובדים."
 
@@ -5508,15 +5517,15 @@ msgstr "דכוני בוררים חתומים, נתונים בלבד, נגד שי
 msgid "Simplify complex functions, remove dead code, and improve type safety without behavior changes."
 msgstr "פשטו פונקציות מורכבות, הסירו קוד מת ושפרו בטיחות טיפוסים בלי לשנות התנהגות."
 
-#: src/options.ts:1107
+#: src/options.ts:1124
 msgid "Site (host or *.suffix)"
 msgstr "אתר (מארח או *.סיומת)"
 
-#: src/options.ts:995
+#: src/options.ts:1012
 msgid "Site access"
 msgstr "גישה לאתרים"
 
-#: src/options.ts:1066
+#: src/options.ts:1083
 msgid "Site capability matrix"
 msgstr "מטריצת יכולות אתרים"
 
@@ -5595,9 +5604,9 @@ msgstr "ה-skill עודכנה — בהסגר עד לסקירה מחדש"
 msgid "Skill write failed"
 msgstr "כתיבת ה-skill נכשלה"
 
-#: src/features/palette/view.ts:82
-#: src/features/palette/view.ts:142
-#: src/popup.ts:261
+#: src/features/palette/view.ts:92
+#: src/features/palette/view.ts:159
+#: src/popup.ts:271
 msgid "Skills"
 msgstr "Skills"
 
@@ -5727,7 +5736,7 @@ msgstr "סומן לאינדקס"
 msgid "Staging failed"
 msgstr "הסימון נכשל"
 
-#: src/popup.ts:268
+#: src/popup.ts:278
 msgid "Star on GitHub"
 msgstr "כוכב ב-GitHub"
 
@@ -5794,7 +5803,7 @@ msgstr "עצירה"
 msgid "Storage quota tight"
 msgstr "מיכסת האחסון צפופה"
 
-#: src/options.ts:716
+#: src/options.ts:733
 msgid "Storage unavailable — nothing was cleared"
 msgstr "האחסון אינו זמין — כלום לא נוקה"
 
@@ -5893,12 +5902,12 @@ msgstr "סמל"
 msgid "Symbols"
 msgstr "סימנים"
 
-#: src/side-panel/panel-surface.ts:149
+#: src/side-panel/panel-surface.ts:150
 msgid "Sync unavailable — this window stands alone."
 msgstr "הסנכרון אינו זמין — החלון הזה פועל בפני עצמו."
 
-#: src/side-panel/panel-surface.ts:149
-#: src/side-panel/panel-surface.ts:166
+#: src/side-panel/panel-surface.ts:151
+#: src/side-panel/panel-surface.ts:168
 msgid "Synced across tabs."
 msgstr "מסונכרן בין לשוניות."
 
@@ -5942,7 +5951,7 @@ msgstr "תגיות (מופרדות בפסיקים)"
 msgid "Tail attached to composer"
 msgstr "זנב היומן צורף לכותב"
 
-#: src/side-panel/panel-surface.ts:278
+#: src/side-panel/panel-surface.ts:280
 msgid "Tasks"
 msgstr "משימות"
 
@@ -5982,7 +5991,7 @@ msgstr "זיהוי הטקסט נדחה במכשיר הזה."
 msgid "That does not look like a site origin."
 msgstr "זה לא נראה כמו origin של אתר."
 
-#: src/side-panel/panel-surface.ts:420
+#: src/side-panel/panel-surface.ts:419
 msgid "The activity log needs the local companion — start vexel-companion."
 msgstr "יומן הפעילות דורש את המלווה המקומי — הפעילו את vexel-companion."
 
@@ -5998,7 +6007,7 @@ msgstr "עץ הענפים זקוק לספריית האשכולות — הפעי�
 msgid "The browser refused the request — nothing was changed."
 msgstr "הדפדפן סירב לבקשה — כלום לא שונה."
 
-#: src/options.ts:920
+#: src/options.ts:937
 msgid "The built-in browser models and the bundled local engine — everything runs on this device."
 msgstr "המודלים המובנים של הדפדפן והמנוע המקומי המובנה — הכול רץ במכשיר הזה."
 
@@ -6038,7 +6047,7 @@ msgstr "המלווה סירב לבצע את הביטול — האם ממשק ה-
 msgid "The companion refused the verification — is it running the M75 audit surface?"
 msgstr "המלווה סירב לבצע את האימות — האם ממשק ה-ביקורת של M75 פועל?"
 
-#: src/options.ts:1026
+#: src/options.ts:1043
 msgid "The companion refuses writes, formatter runs and skill installs without an explicit grant — decisions are remembered per scope (once, session, always) and revoking takes effect immediately."
 msgstr "המלווה מסרב לבצע כתיבות, הרצות מעצב והתקנות מיומנויות ללא הרשאה מפורשת — ההחלטות נזכרות לפי היקף (פעם אחת, הפעלה, תמיד) והביטול נכנס לתוקף מיד."
 
@@ -6118,7 +6127,7 @@ msgstr "מנוע הדיבור נכשל (רשת)."
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "מצב זרימת העבודה השמור אינו זמין — התחילו זרימת עבודה."
 
-#: src/side-panel/panel-surface.ts:354
+#: src/side-panel/panel-surface.ts:356
 msgid "The thread library is empty — save a conversation to build it."
 msgstr "ספריית השיחות ריקה — שמרו שיחה כדי להתחיל."
 
@@ -6133,6 +6142,10 @@ msgstr "לא ניתן היה לקרוא את סביבת העבודה."
 #: src/options.ts:66
 msgid "Theme"
 msgstr "ערכת נושא"
+
+#: src/features/workspace-picker-surface.ts:67
+msgid "This bridge still serves your legacy $HOME root — register real workspaces instead:"
+msgstr ""
 
 #: src/fs-host/main.ts:319
 msgid "This browser has no File System Access API — use the paired bridge instead."
@@ -6180,7 +6193,7 @@ msgstr "העמוד הזה נראה כמו פורטל בריאות או רפוא�
 msgid "This page looks like an email inbox."
 msgstr "העמוד הזה נראה כמו תיבת דואר נכנס של אימייל."
 
-#: src/options.ts:888
+#: src/options.ts:905
 msgid "This permanently removes every Vexel storage entry, the encrypted answer cache and its key, the connected-folder credential, cached files, and the bridge pairing key on this device. Settings return to defaults. This cannot be undone."
 msgstr "זה מסיר לצמיתות את כל רשומות האחסון של Vexel, את מטמון התשובות המוצפן ואת מפתחו, את אישורי התיקייה המחוברת, את הקבצים במטמון ואת מפתח השידוך של ה-Bridge במכשיר הזה. ההגדרות חוזרות לברירות המחדל. זה לא ניתן לשחזור."
 
@@ -6201,7 +6214,7 @@ msgid "Thread captured"
 msgstr "האשכול נלכד"
 
 #: src/options.ts:113
-#: src/popup.ts:342
+#: src/popup.ts:407
 msgid "Thread export & TOC"
 msgstr "ייצוא אשכול ותוכן עניינים"
 
@@ -6299,7 +6312,7 @@ msgstr "הערכת אסימונים"
 msgid "tokens"
 msgstr "אסימונים"
 
-#: src/popup.ts:637
+#: src/popup.ts:705
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "יותר מדי ניסיונות — צרו קוד חדש ב-Bridge"
 
@@ -6319,7 +6332,7 @@ msgstr "כלים"
 msgid "Transcript inserted"
 msgstr "התמליל הוכנס"
 
-#: src/options.ts:133
+#: src/options.ts:136
 msgid "Transparency"
 msgstr "שקיפות"
 
@@ -6383,7 +6396,7 @@ msgstr "תורות לשמירה על רינדור"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "המדריך הושלם — ההתקדמות נשמרה מקומית"
 
-#: src/popup.ts:252
+#: src/popup.ts:262
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "הקלידו @ ב-Google AI Mode לבחירת תיקייה מקומית, או הפעילו את ה-Bridge CLI האופציונלי:"
 
@@ -6444,7 +6457,7 @@ msgstr "ההתהפכות נכשלה לחלק מהקבצים"
 msgid "Undo fix"
 msgstr "התהפכות התיקון"
 
-#: src/options.ts:158
+#: src/options.ts:161
 msgid "Undo reset"
 msgstr "התהפכות האיפוס"
 
@@ -6647,11 +6660,11 @@ msgstr "מצב סשן Vexel"
 msgid "Vexel session modes"
 msgstr "מצבי סשן Vexel"
 
-#: src/options.ts:820
+#: src/options.ts:837
 msgid "Vexel settings"
 msgstr "הגדרות Vexel"
 
-#: src/options.ts:1000
+#: src/options.ts:1017
 msgid "Vexel stays dormant on origins you have not granted — enabling a site carries an explicit per-origin permission prompt and can be revoked at any time."
 msgstr "Vexel שוהה במנוחה ב-origin שלא אישרתם — הפעלת אתר כרוכה בבקשת הרשאה מפורשת ל-origin ואפשר לשלול אותה בכל עת."
 
@@ -6708,7 +6721,7 @@ msgstr "Web clipper"
 msgid "Welcome to Vexel"
 msgstr "ברוכים הבאים ל-Vexel"
 
-#: src/options.ts:1071
+#: src/options.ts:1088
 msgid "What each supported site enables, generated from the registered adapters."
 msgstr "מה כל אתר נתמך מפעיל — נוצר מהמתאמים הרשומים."
 
@@ -6757,6 +6770,10 @@ msgstr "זרימות עבודה"
 msgid "workspace"
 msgstr "סביבת עבודה"
 
+#: src/features/workspace-picker-surface.ts:88
+msgid "Workspace"
+msgstr ""
+
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
 msgstr "Workspace commands"
@@ -6765,11 +6782,11 @@ msgstr "Workspace commands"
 msgid "Workspace commands ready"
 msgstr "Workspace commands ready"
 
-#: src/side-panel/panel-surface.ts:201
+#: src/side-panel/panel-surface.ts:203
 msgid "Workspace view unchanged."
 msgstr "תצוגת סביבת העבודה ללא שינוי."
 
-#: src/side-panel/panel-surface.ts:154
+#: src/side-panel/panel-surface.ts:156
 msgid "Workspace views"
 msgstr "תצוגות סביבת העבודה"
 
@@ -6781,7 +6798,7 @@ msgstr "גלישת שורות"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "כתבו בדיקות באמצעות /test-suite"
 
-#: src/popup.ts:639
+#: src/popup.ts:707
 msgid "Wrong pairing code — check the bridge window"
 msgstr "קוד שידוך שגוי — בדקו את חלון ה-Bridge"
 
@@ -6793,7 +6810,7 @@ msgstr "אתם לא מחוברים ורק מנוע ענן זמין."
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "טיוטת המחברת שלכם ריקה — כתבו פרומפט קודם."
 
-#: src/popup.ts:250
+#: src/popup.ts:260
 msgid "Zero-Server Mode Ready"
 msgstr "מצב ללא שרת מוכן"
 
