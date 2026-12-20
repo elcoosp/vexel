@@ -170,6 +170,9 @@ describe('protocol/catalog — message catalogue v1', () => {
         // registries, verdicts with evidence and safer alternatives;
         // the response names the mode (offline = zero registry calls).
         'packages.check',
+        // M16 (milestones/M16.md): the workspace discovery route the
+        // palette/popup picker rides (registered rows, never paths).
+        'workspace.list',
       ].sort()
     )
   })
