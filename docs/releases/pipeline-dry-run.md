@@ -32,12 +32,14 @@ publish) behind the failure.
 | Security harness (M0.1 probe replay + threat registry check) | pnpm security | yes |
 | GA gates (M64) | pnpm ga:gate | yes |
 | Intelligence suite gates (M140) | pnpm intel:gate | yes |
+| Platform GA gates (M162) | pnpm platform:gate | yes |
 | Full-pyramid Playwright E2E (strict native formatters) | pnpm test:e2e | yes |
 | Re-capture the companion guided demos (M103) | pnpm demos:capture | yes |
 | Build Store Archives & Checksums | pnpm zip:store | yes |
 | Build Store Archives & Checksums | pnpm sbom | yes |
 | Reproducible-build verification (two full builds, byte-identical) | pnpm release:verify | yes |
 | Attest build provenance (SLSA) | — (shell only) | — |
+| Resolve the release channel (M162) | pnpm release:channel | yes |
 | Publish GitHub Release | — (shell only) | — |
 | actions/checkout@v4 | — (action step, no scripts) | — |
 | pnpm/action-setup@v5 | — (action step, no scripts) | — |
