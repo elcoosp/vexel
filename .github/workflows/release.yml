@@ -64,6 +64,19 @@ jobs:
       - name: Intelligence suite gates (M140)
         run: pnpm intel:gate
 
+      # M162 (milestones/M162.md): "P5 interim exit criteria met." / "API
+      # stability policy published." / "Rollback drill passes." — the
+      # platform-GA gate verifies every in-repo v3.0.0 criterion (the P5
+      # conformance sweep over the five adapters, the locale catalog, the
+      # browser parity matrix, the release-channel resolver over the pinned
+      # train, the generated compatibility and API-stability docs, the
+      # plugin-runtime review closure, the developer-program page, the
+      # platform staged-rollout drill, both upgrade matrices, the
+      # cross-browser CI legs and the M64 rollback drill) and fails the
+      # release while a row is red.
+      - name: Platform GA gates (M162)
+        run: pnpm platform:gate
+
       # M195 will re-add the benchmarks transparency report step WHEN its
       # script lands: the premature `pnpm benchmarks:report` reference stood
       # here with no package script behind it, so every tag build aborted at
@@ -109,10 +122,23 @@ jobs:
             dist/vexel-source-firefox.zip
             dist/vexel-sbom.cdx.json
 
+      # M162 (milestones/M162.md): "Release candidates and beta channel."
+      # The publish step takes its prerelease flag from the channel
+      # resolver — the ONE tag → channel decision (vX.Y.Z-rc.N/-beta.N
+      # publish as GitHub prereleases, the stable tag does not). The
+      # platform gate re-resolves the pinned train and verifies this
+      # wiring stays intact.
+      - name: Resolve the release channel (M162)
+        id: channel
+        run: |
+          pnpm release:channel --tag "${GITHUB_REF_NAME}"
+          echo "prerelease=$(pnpm release:channel --tag "${GITHUB_REF_NAME}" --github-output)" >> "$GITHUB_OUTPUT"
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           files: dist/*
+          prerelease: ${{ steps.channel.outputs.prerelease }}
 
   # M28 (milestones/M28.md): "Store sync dry-run on every release candidate."
   # extship's published dry-run ("Read the item's status and stop: proves the
