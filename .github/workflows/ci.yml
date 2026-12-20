@@ -97,6 +97,13 @@ jobs:
       # external-pending and never silently passes.
       - name: GA gates (M64)
         run: pnpm ga:gate
+      # M140: "P4 exit criteria met." — the intelligence-suite gate beside
+      # the GA gate: the on-device rule scanned live, the eval harness, the
+      # resource budgets, the defaults audit, the library upgrade matrix,
+      # the staged-rollout drill and the docs/privacy artifacts, all
+      # fail-closed on every push.
+      - name: Intelligence suite gates (M140)
+        run: pnpm intel:gate
       - name: i18n catalog completeness
         run: pnpm i18n:check
       - run: pnpm test:unit && pnpm test:dom
