@@ -55,7 +55,6 @@ import { detectNotebookRuntime } from '@vexel/core'
 import { getSettingsSnapshot } from '../settings/store'
 import { createLucideIcon } from './icons'
 import { getSharedObserverHub } from './observer-hub'
-import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 
 // Public classifier surface (the unit invariants suite imports these from
 // this module; the implementations now live in ./repair/pure).
@@ -188,10 +187,10 @@ async function verifyAndStampVerifiedBadge(
     height: '22px',
     width: '20px',
     marginLeft: '4px',
-    borderRadius: UI_RADII.pill,
-    backgroundColor: UI_COLORS.successSoft,
-    border: '1px solid ' + UI_COLORS.successBorder,
-    color: UI_COLORS.success,
+    borderRadius: 'var(--vx-radius-pill)',
+    backgroundColor: 'var(--vx-success-soft)',
+    border: '1px solid ' + 'var(--vx-success-border)',
+    color: 'var(--vx-success)',
     flexShrink: '0',
     userSelect: 'none',
   })
@@ -608,16 +607,16 @@ function mountFormatStatusPill(
         }
       : effectiveStatus === 'formatted'
         ? {
-            bg: UI_COLORS.successSoft,
-            border: UI_COLORS.successBorder,
-            text: UI_COLORS.success,
+            bg: 'var(--vx-success-soft)',
+            border: 'var(--vx-success-border)',
+            text: 'var(--vx-success)',
             icon: 'check' as const,
             title: t`Reassembled and verified with ${engineLabel} (${durationMs} ms)`,
           }
         : {
-            bg: UI_COLORS.primarySoft,
-            border: UI_COLORS.primaryBorder,
-            text: UI_COLORS.primaryText,
+            bg: 'var(--vx-accent-soft)',
+            border: 'var(--vx-accent-border)',
+            text: 'var(--vx-accent-text)',
             icon: 'sparkles' as const,
             title: t({
               message: 'Reassembled from split blocks (no native syntax check available)',
@@ -687,11 +686,11 @@ function mountFormatStatusPill(
     gap: '5px',
     height: '22px',
     padding: '0 9px',
-    borderRadius: UI_RADII.pill,
+    borderRadius: 'var(--vx-radius-pill)',
     backgroundColor: palette.bg,
     border: '1px solid ' + palette.border,
     color: palette.text,
-    fontFamily: UI_FONT_SANS,
+    fontFamily: 'var(--vx-font-sans)',
     fontSize: '11px',
     fontWeight: '600',
     letterSpacing: '-0.01em',
@@ -723,7 +722,7 @@ function mountFormatStatusPill(
     width: '22px',
     padding: '0',
     marginLeft: '4px',
-    borderRadius: UI_RADII.pill,
+    borderRadius: 'var(--vx-radius-pill)',
     backgroundColor: 'transparent',
     border: '1px solid ' + palette.border,
     color: palette.text,
@@ -773,12 +772,12 @@ function mountFormatStatusPill(
       width: '340px',
       maxWidth: 'calc(100vw - 24px)',
       padding: '10px 12px',
-      borderRadius: UI_RADII.row,
-      backgroundColor: UI_COLORS.surface,
+      borderRadius: 'var(--vx-radius-row)',
+      backgroundColor: 'var(--vx-surface)',
       border: '1px solid #fde293',
-      boxShadow: UI_SHADOWS.floating,
-      color: UI_COLORS.text,
-      fontFamily: UI_FONT_SANS,
+      boxShadow: 'var(--vx-shadow-floating)',
+      color: 'var(--vx-on-surface)',
+      fontFamily: 'var(--vx-font-sans)',
       fontSize: '12px',
       lineHeight: '1.45',
       whiteSpace: 'normal',
@@ -877,7 +876,7 @@ function mountFormatStatusPill(
           fontWeight: '600',
           color: '#804600',
           padding: '1px 5px',
-          borderRadius: UI_RADII.chip,
+          borderRadius: 'var(--vx-radius-chip)',
           backgroundColor: '#fef7e0',
         })
         counterEl.textContent = String(activeDiagIdx + 1) + '/' + String(diagList.length)
@@ -891,7 +890,7 @@ function mountFormatStatusPill(
             border: '1px solid #fde293',
             backgroundColor: '#ffffff',
             color: '#b06000',
-            borderRadius: UI_RADII.chip,
+            borderRadius: 'var(--vx-radius-chip)',
             width: '20px',
             height: '20px',
             padding: '0',
@@ -926,7 +925,7 @@ function mountFormatStatusPill(
           border: '1px solid #fde293',
           backgroundColor: '#fef7e0',
           color: '#b06000',
-          borderRadius: UI_RADII.chip,
+          borderRadius: 'var(--vx-radius-chip)',
           padding: '2px 7px',
           fontSize: '11px',
           fontWeight: '600',
@@ -949,13 +948,13 @@ function mountFormatStatusPill(
       Object.assign(msgEl.style, {
         margin: '0',
         padding: '6px 8px',
-        borderRadius: UI_RADII.chip,
-        backgroundColor: UI_COLORS.surfaceSubtle,
-        border: '1px solid ' + UI_COLORS.borderSubtle,
-        fontFamily: UI_FONT_MONO,
+        borderRadius: 'var(--vx-radius-chip)',
+        backgroundColor: 'var(--vx-surface-subtle)',
+        border: '1px solid ' + 'var(--vx-border-subtle)',
+        fontFamily: 'var(--vx-font-mono)',
         fontSize: '11px',
         lineHeight: '1.4',
-        color: UI_COLORS.textSecondary,
+        color: 'var(--vx-on-surface-secondary)',
         whiteSpace: 'pre-wrap',
         wordBreak: 'break-word',
         maxHeight: '110px',
@@ -974,7 +973,7 @@ function mountFormatStatusPill(
           maxHeight: '104px',
           overflowY: 'auto',
           paddingTop: '4px',
-          borderTop: '1px solid ' + UI_COLORS.borderSubtle,
+          borderTop: '1px solid ' + 'var(--vx-border-subtle)',
         })
 
         diagList.forEach((item, idx) => {
@@ -988,18 +987,18 @@ function mountFormatStatusPill(
             width: '100%',
             textAlign: 'left',
             padding: '4px 6px',
-            borderRadius: UI_RADII.chip,
+            borderRadius: 'var(--vx-radius-chip)',
             border: selected ? '1px solid #fde293' : '1px solid transparent',
             backgroundColor: selected ? '#fef7e0' : 'transparent',
-            color: selected ? '#804600' : UI_COLORS.textSecondary,
-            fontFamily: UI_FONT_SANS,
+            color: selected ? '#804600' : 'var(--vx-on-surface-secondary)',
+            fontFamily: 'var(--vx-font-sans)',
             fontSize: '11px',
             cursor: 'pointer',
           })
 
           const badge = document.createElement('span')
           Object.assign(badge.style, {
-            fontFamily: UI_FONT_MONO,
+            fontFamily: 'var(--vx-font-mono)',
             fontSize: '10.5px',
             fontWeight: '600',
             color: '#b06000',
@@ -1177,11 +1176,11 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, notify: Not
     gap: '10px',
     margin: '10px 0',
     padding: '14px 16px',
-    borderRadius: UI_RADII.card,
-    backgroundColor: UI_COLORS.surfaceSubtle,
-    border: `1px solid ${UI_COLORS.borderSubtle}`,
-    color: UI_COLORS.text,
-    fontFamily: UI_FONT_SANS,
+    borderRadius: 'var(--vx-radius-card)',
+    backgroundColor: 'var(--vx-surface-subtle)',
+    border: `1px solid var(--vx-border-subtle)`,
+    color: 'var(--vx-on-surface)',
+    fontFamily: 'var(--vx-font-sans)',
     fontSize: '14px',
     lineHeight: '1.58',
   })
@@ -1201,12 +1200,12 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, notify: Not
       } else if (token.startsWith(BT1) && token.endsWith(BT1)) {
         const code = document.createElement('code')
         Object.assign(code.style, {
-          fontFamily: UI_FONT_MONO,
+          fontFamily: 'var(--vx-font-mono)',
           fontSize: '12.5px',
           padding: '1px 5px',
           borderRadius: '4px',
-          backgroundColor: UI_COLORS.surfaceHover,
-          border: `1px solid ${UI_COLORS.borderSubtle}`,
+          backgroundColor: 'var(--vx-surface-hover)',
+          border: `1px solid var(--vx-border-subtle)`,
         })
         code.textContent = token.slice(1, -1)
         target.appendChild(code)
@@ -1230,7 +1229,7 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, notify: Not
       Object.assign(h.style, {
         fontSize: '15px',
         fontWeight: '600',
-        color: UI_COLORS.text,
+        color: 'var(--vx-on-surface)',
         letterSpacing: '-0.01em',
       })
       appendInline(h, hMatch.slice(1, 2).find(Boolean) || '')
@@ -1259,7 +1258,7 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, notify: Not
     const p = document.createElement('p')
     Object.assign(p.style, {
       margin: '0',
-      color: UI_COLORS.text,
+      color: 'var(--vx-on-surface)',
       fontSize: '14px',
       lineHeight: '1.58',
     })
@@ -1283,15 +1282,15 @@ function renderCleanFollowUpCard(host: Element, rawMarkdown: string, notify: Not
         alignItems: 'center',
         gap: '6px',
         padding: '6px 12px',
-        borderRadius: UI_RADII.pill,
-        border: `1px solid ${UI_COLORS.border}`,
-        backgroundColor: UI_COLORS.surface,
-        color: UI_COLORS.text,
-        fontFamily: UI_FONT_SANS,
+        borderRadius: 'var(--vx-radius-pill)',
+        border: `1px solid var(--vx-border)`,
+        backgroundColor: 'var(--vx-surface)',
+        color: 'var(--vx-on-surface)',
+        fontFamily: 'var(--vx-font-sans)',
         fontSize: '12.5px',
         fontWeight: '500',
         cursor: 'pointer',
-        boxShadow: UI_SHADOWS.subtle,
+        boxShadow: 'var(--vx-shadow-subtle)',
       })
       chip.textContent = suggestion
       chip.addEventListener('click', () => {
