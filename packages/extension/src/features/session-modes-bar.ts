@@ -25,7 +25,6 @@ import { msg } from '@lingui/core/macro'
 import { i18n } from '../i18n'
 import type { NotifyFn } from './notify-queue.ts'
 import { findVisibleInput } from './palette/composer.ts'
-import { UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens.ts'
 import {
   collectSessionModes,
   composeModePrompt,
@@ -130,14 +129,20 @@ export function builtinSessionModes(): SessionModeDefinition[] {
 const BAR_CSS = [
   ':host { all: initial; }',
   '.bar { position: fixed; left: 12px; bottom: 12px; z-index: 2147483644; display: flex;',
-  '  align-items: center; gap: 6px; padding: 6px 8px; border-radius: ' + UI_RADII.row + ';',
-  '  background: #ffffff; color: #1f2937; font-family: ' + UI_FONT_SANS + '; font-size: 12px;',
-  '  box-shadow: ' + UI_SHADOWS.popover + '; border: 1px solid rgba(15, 23, 42, 0.12); }',
+  '  align-items: center; gap: 6px; padding: 6px 8px; border-radius: ' +
+    'var(--vx-radius-row)' +
+    ';',
+  '  background: #ffffff; color: #1f2937; font-family: ' +
+    'var(--vx-font-sans)' +
+    '; font-size: 12px;',
+  '  box-shadow: ' + 'var(--vx-shadow-popover)' + '; border: 1px solid rgba(15, 23, 42, 0.12); }',
   '.mode-indicator { font-weight: 600; max-width: 140px; overflow: hidden;',
   '  text-overflow: ellipsis; white-space: nowrap; }',
   '.bar select { font: inherit; color: inherit; max-width: 130px; }',
   '.bar button { font: inherit; cursor: pointer; border: 1px solid rgba(15, 23, 42, 0.18);',
-  '  background: #ffffff; color: #1f2937; border-radius: ' + UI_RADII.row + '; padding: 3px 8px; }',
+  '  background: #ffffff; color: #1f2937; border-radius: ' +
+    'var(--vx-radius-row)' +
+    '; padding: 3px 8px; }',
   '.bar button:focus-visible, .bar select:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }',
 ].join('\n')
 
