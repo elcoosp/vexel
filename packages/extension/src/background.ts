@@ -22,6 +22,8 @@ import {
   fsHostRead,
   fsHostStatus,
   fsHostWrite,
+  fsHostWriteConfirm,
+  fsHostWriteUndo,
 } from './fs-host/client'
 import { createCompanionSession, encodeFrame } from '@vexel/protocol'
 import { createExternalApiHandler } from './background/external-api.ts'
@@ -359,6 +361,10 @@ const CAPABILITIES = [
   'fs.list',
   'fs.readLocal',
   'fs.writeLocal',
+  // M17: the FS-Access pipeline's confirm/undo — the same plan → confirm
+  // → undo shape the bridge transport runs (zero-server, fs-host-backed).
+  'fs.writeLocalConfirm',
+  'fs.writeLocalUndo',
   'fs.packLocal',
   'fs.forget',
   // M48: the region-screenshot capture (activeTab, user-gesture driven).
@@ -682,6 +688,18 @@ const handlers: RpcHandlerMap = {
   },
   'fs.writeLocal': async ({ relPath, content }: CatalogRequest<'fs.writeLocal'>) => {
     const result = await fsHostWrite(relPath, content)
+    if (!result) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host is unavailable')
+    return result
+  },
+  // M17: the FS-Access pipeline's confirm/undo — the same journey the
+  // bridge's fs.writeConfirm/fs.undo ride, over the fs-host document.
+  'fs.writeLocalConfirm': async ({ planId }: CatalogRequest<'fs.writeLocalConfirm'>) => {
+    const result = await fsHostWriteConfirm(planId)
+    if (!result) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host is unavailable')
+    return result
+  },
+  'fs.writeLocalUndo': async ({ journalId }: CatalogRequest<'fs.writeLocalUndo'>) => {
+    const result = await fsHostWriteUndo(journalId)
     if (!result) throw new RpcHandlerError('BRIDGE_DOWN', 'The folder host is unavailable')
     return result
   },
