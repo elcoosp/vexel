@@ -15,17 +15,17 @@ msgstr " (sınırlandı)"
 #: src/features/workspace-picker-surface.ts:52
 #: src/features/workspace-picker-surface.ts:92
 msgid " (read-only)"
-msgstr ""
+msgstr " (read-only)"
 
-#: src/features/reading-panel.ts:480
+#: src/features/reading-panel.ts:479
 msgid " (restored turn)"
 msgstr " (gerilen tur)"
 
-#: src/features/export-dialog.ts:227
+#: src/features/export-dialog.ts:226
 msgid "(answer only)"
 msgstr "(sadece cevap)"
 
-#: src/features/export-dialog.ts:227
+#: src/features/export-dialog.ts:226
 msgid "(detached — text from the index)"
 msgstr "(ayrık — dizinden metin)"
 
@@ -47,6 +47,11 @@ msgstr "{0, plural, one {# referans — {skillTitle}} other {# referans — {ski
 #: src/features/palette/view-rows.ts:55
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, one {# referans} other {# referans}}"
+
+#. placeholder {0}: String(attached)
+#: src/features/live-context-surface.ts:232
+msgid "{0} attachment(s) composed into the draft"
+msgstr "{0} attachment(s) composed into the draft"
 
 #. placeholder {0}: String(entry.attachments.length)
 #: src/features/prompt-history-panel.ts:419
@@ -70,12 +75,12 @@ msgid "{0} B of vectors"
 msgstr "{0} B vektör"
 
 #. placeholder {0}: String(node.childCount)
-#: src/features/branch-panel.ts:314
+#: src/features/branch-panel.ts:313
 msgid "{0} branches"
 msgstr "{0} dal"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/snippet-panel.ts:523
+#: src/features/snippet-panel.ts:522
 msgid "{0} duplicate(s) flagged"
 msgstr "{0} kopya işaretlendi"
 
@@ -85,7 +90,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} kopya atlandı"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:155
+#: src/popup.ts:152
 msgid "{0} features degraded"
 msgstr "{0} özellik düşürüldü"
 
@@ -93,6 +98,11 @@ msgstr "{0} özellik düşürüldü"
 #: src/features/multi-file.ts:126
 msgid "{0} files"
 msgstr "{0} dosya"
+
+#. placeholder {0}: plan.count
+#: src/features/live-context-surface.ts:129
+msgid "{0} files changed since attached"
+msgstr "{0} files changed since attached"
 
 #. placeholder {0}: String(groups.length)
 #: src/features/error-viewer-panel.ts:296
@@ -153,7 +163,7 @@ msgstr "{0}/{1} belirteç · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:234
+#: src/features/export-dialog.ts:233
 msgid "{0} of {1} turns selected"
 msgstr "{0}/{1} tur seçildi"
 
@@ -189,7 +199,7 @@ msgstr "{0} başlık · {1} özet · {2} etiket kümesi"
 #. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(node.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/branch-panel.ts:313
+#: src/features/branch-panel.ts:312
 #: src/features/thread-library-panel.ts:607
 #: src/features/thread-library-panel.ts:750
 msgid "{0} turns"
@@ -200,7 +210,7 @@ msgstr "{0} tur"
 msgid "{0} versions"
 msgstr "{0} sürüm"
 
-#: src/features/code-repair.ts:593
+#: src/features/code-repair.ts:592
 msgid "{count} errors"
 msgstr "{count} hata"
 
@@ -260,32 +270,32 @@ msgstr "{pct}% eşleşme"
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} sorun bulundu — her birinin bir çözümü var"
 
-#: src/features/reading-panel.ts:261
+#: src/features/reading-panel.ts:260
 msgid "←/→ tabs · ↑/↓ items · t/o/e tab · c copy · Esc closes"
 msgstr "←/→ sekmeler · ↑/↓ öğeler · t/o/e sekme · c kopyala · Esc kapatır"
 
-#: src/features/branch-panel.ts:178
+#: src/features/branch-panel.ts:177
 msgid "↑/↓ nodes · →/← into/out · Enter jump · F favorite · X prune"
 msgstr "↑/↓ düğümler · →/← içe/dışa · Enter atlama · F favori · X budala"
 
-#: src/features/compare-panel.ts:309
+#: src/features/compare-panel.ts:308
 msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ satırlar · n/p değişiklikler · c kod farkları · e kopyala · Esc kapatır"
 
 #. placeholder {0}: String(pending)
-#: src/features/budget-panel.ts:323
+#: src/features/budget-panel.ts:322
 msgid "+{0} pending attachments"
 msgstr "+{0} bekleyen ekler"
 
 #. placeholder {0}: String(warning.tokens)
-#: src/features/budget-panel.ts:363
+#: src/features/budget-panel.ts:362
 msgid "~ {0} tokens"
 msgstr "~ {0} belirteç"
 
 #. placeholder {0}: String(model.totalTokens)
 #. placeholder {1}: String(model.assumedContextTokens)
 #. placeholder {2}: String(pct)
-#: src/features/budget-panel.ts:322
+#: src/features/budget-panel.ts:321
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} belirteç / {1} ({2}%)"
 
@@ -318,13 +328,13 @@ msgstr "✓ \"{0}\" becerisi kaldırıldı!"
 msgid "✓ Skill \"{0}\" trusted and enabled"
 msgstr "✓ \"{0}\" becerisi güvenilir olarak etkinleştirildi"
 
-#: src/features/prompt-lint-card.ts:176
+#: src/features/prompt-lint-card.ts:175
 msgid "A credential-shaped value is about to leave the machine."
 msgstr "Bir kimlik bilgisi şeklindeki değer makineden çıkacak."
 
 #. placeholder {0}: String(pair.aIndex + 1)
 #. placeholder {1}: String(pair.bIndex + 1)
-#: src/features/compare-panel.ts:476
+#: src/features/compare-panel.ts:475
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
@@ -348,22 +358,22 @@ msgstr "Aktif profil"
 
 #: src/options.ts:121
 msgid "Active workspace"
-msgstr ""
+msgstr "Active workspace"
 
 #: src/options.ts:1060
 #: src/side-panel/panel-surface.ts:284
 msgid "Activity log"
 msgstr "Etkinlik günlüğü"
 
-#: src/features/snippet-panel.ts:420
+#: src/features/snippet-panel.ts:419
 msgid "Add"
 msgstr "Ekle"
 
-#: src/features/code-save.ts:860
+#: src/features/code-save.ts:956
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Önce bir dosya uzantısı ekleyin (örn. .{suggestedExt})"
 
-#: src/features/prompt-lint-card.ts:186
+#: src/features/prompt-lint-card.ts:185
 msgid "Add structure"
 msgstr "Yapı ekle"
 
@@ -417,7 +427,7 @@ msgstr "Tüm kontroller geçti"
 msgid "All features healthy"
 msgstr "Tüm özellikler sağlıklı"
 
-#: src/features/snippet-panel.ts:208
+#: src/features/snippet-panel.ts:207
 msgid "All kinds"
 msgstr "Tüm türler"
 
@@ -437,7 +447,7 @@ msgstr "Tüm kurallar (kanıt ve durum)"
 msgid "All sites"
 msgstr "Tüm siteler"
 
-#: src/popup.ts:151
+#: src/popup.ts:148
 msgid "All systems normal"
 msgstr "Tüm sistemler normal"
 
@@ -449,41 +459,41 @@ msgstr "Bulut motorlarına izin ver"
 msgid "Already in the library — duplicate skipped."
 msgstr "Zaten kitaplıkta — tekrar atlandı."
 
-#: src/features/skill-review.ts:306
+#: src/features/skill-review.ts:307
 msgid "Already up to date."
 msgstr "Zaten güncel."
 
-#: src/features/branch-panel.ts:168
+#: src/features/branch-panel.ts:167
 msgid "Annotate"
 msgstr "Not ekle"
 
-#: src/features/branch-panel.ts:165
+#: src/features/branch-panel.ts:164
 msgid "Annotate the selected branch"
 msgstr "Seçili dalı işaretle"
 
-#: src/features/branch-panel.ts:164
+#: src/features/branch-panel.ts:163
 msgid "Annotate the selected branch…"
 msgstr "Seçili dalı işaretle…"
 
-#: src/features/reading-panel.ts:220
+#: src/features/reading-panel.ts:219
 msgid "Answer"
 msgstr "Cevap"
 
 #. placeholder {0}: String(candidate.ordinal + 1)
 #. placeholder {0}: String(ordinal + 1)
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/compare-panel.ts:102
-#: src/features/compare-panel.ts:352
-#: src/features/reading-panel.ts:312
-#: src/features/snippet-panel.ts:145
+#: src/features/compare-panel.ts:101
+#: src/features/compare-panel.ts:351
+#: src/features/reading-panel.ts:311
+#: src/features/snippet-panel.ts:144
 msgid "Answer {0}"
 msgstr "Cevap {0}"
 
-#: src/features/workflow-runner-panel.ts:339
+#: src/features/workflow-runner-panel.ts:344
 msgid "Answer captured — continue to the next step?"
 msgstr "Yanıt yakalandı — sonraki adıma geçilsin mi?"
 
-#: src/features/reading-panel.ts:222
+#: src/features/reading-panel.ts:221
 msgid "Answer to read"
 msgstr "Okunacak cevap"
 
@@ -515,7 +525,7 @@ msgstr "not aracılığıyla uygulandı"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
-#: src/features/session-modes-bar.ts:219
+#: src/features/session-modes-bar.ts:224
 #: src/features/verify-block.ts:187
 #: src/features/verify-block.ts:196
 msgid "Apply"
@@ -542,13 +552,13 @@ msgstr "Bu cevabın tüm dosyalarını tek atomik toplu olarak uygula"
 msgid "Apply import"
 msgstr "İçe aktarmayı uygula"
 
-#: src/features/code-save.ts:776
-#: src/features/code-save.ts:832
-#: src/features/code-save.ts:842
+#: src/features/code-save.ts:872
+#: src/features/code-save.ts:928
+#: src/features/code-save.ts:938
 msgid "Apply merged"
 msgstr "Birleştirilmişi uygula"
 
-#: src/features/session-modes-bar.ts:218
+#: src/features/session-modes-bar.ts:223
 msgid "Apply mode text"
 msgstr "Mod metnini uygula"
 
@@ -564,7 +574,7 @@ msgstr "Yamayı uygula"
 msgid "Apply this block with the save flow"
 msgstr "Bu bloğu kaydetme akışıyla uygula"
 
-#: src/features/skill-review.ts:285
+#: src/features/skill-review.ts:286
 msgid "Apply update"
 msgstr "Güncellemeyi uygula"
 
@@ -621,7 +631,7 @@ msgstr "Ekle"
 
 #: src/features/forge-buttons.ts:158
 #: src/features/github-buttons.ts:150
-#: src/features/secrets-dialog.ts:146
+#: src/features/secrets-dialog.ts:145
 msgid "Attach anyway"
 msgstr "Yine de ekle"
 
@@ -630,11 +640,11 @@ msgid "Attach as file"
 msgstr "Dosya olarak ekle"
 
 #: src/devtools/panel.ts:573
-#: src/features/clipper-panel.ts:296
+#: src/features/clipper-panel.ts:295
 msgid "Attach blocked — secrets found and the scan mode blocks them."
 msgstr "Ekleme engellendi — gizli bilgiler bulundu ve tarama modu bunları engelliyor."
 
-#: src/features/ocr-preview-card.ts:228
+#: src/features/ocr-preview-card.ts:227
 msgid "Attach both"
 msgstr "İkisini de ekle"
 
@@ -645,6 +655,14 @@ msgstr "Komut çıktısını ekle"
 #: src/features/intake-drop.ts:805
 msgid "Attach crop"
 msgstr "Kırpılmışı ekle"
+
+#: src/features/live-context-surface.ts:169
+msgid "Attach diffs"
+msgstr "Attach diffs"
+
+#: src/features/live-context-surface.ts:134
+msgid "Attach diffs to send only what changed, or refresh the full content."
+msgstr "Attach diffs to send only what changed, or refresh the full content."
 
 #: src/features/patch-pipeline-surface.ts:199
 msgid "Attach failure to composer"
@@ -658,7 +676,7 @@ msgstr "Dosya ekle veya Paket klasörü"
 msgid "Attach files & pack entire folders with @"
 msgstr "Dosyaları ekle ve @ ile tüm klasörleri paketle"
 
-#: src/features/ocr-preview-card.ts:225
+#: src/features/ocr-preview-card.ts:224
 msgid "Attach image"
 msgstr "Resim ekle"
 
@@ -670,7 +688,7 @@ msgstr "Talimatları besteciye ekle"
 msgid "Attach preamble"
 msgstr "Önü başlık ekle"
 
-#: src/features/secrets-dialog.ts:145
+#: src/features/secrets-dialog.ts:144
 msgid "Attach redacted"
 msgstr "Sansürlü ekle"
 
@@ -687,7 +705,7 @@ msgstr "Seçilenleri ekle"
 msgid "Attach tail snapshot"
 msgstr "Günlük kuyruğunu ekle"
 
-#: src/features/ocr-preview-card.ts:221
+#: src/features/ocr-preview-card.ts:220
 msgid "Attach text"
 msgstr "Metin ekle"
 
@@ -721,7 +739,7 @@ msgid "Attach the thread to the composer"
 msgstr "Konuyu besteciye ekle"
 
 #: src/devtools/panel.ts:475
-#: src/features/clipper-panel.ts:204
+#: src/features/clipper-panel.ts:203
 #: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "Besteciye ekle"
@@ -773,7 +791,7 @@ msgstr "Ekli dosya {next} olarak yeniden adlandırıldı"
 #: src/features/attachment-panel.ts:212
 #: src/features/attachment-panel.ts:217
 #: src/features/attachment-panel.ts:603
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:263
 msgid "Attachments"
 msgstr "Ekler"
 
@@ -794,7 +812,7 @@ msgstr "otomatik"
 msgid "Auto"
 msgstr "Otomatik"
 
-#: src/popup.ts:213
+#: src/popup.ts:210
 msgid "Auto ({code})"
 msgstr "Otomatik ({code})"
 
@@ -839,7 +857,7 @@ msgstr "skills.sh üzerinde mevcut"
 msgid "Back"
 msgstr "Geri"
 
-#: src/features/palette/view.ts:156
+#: src/features/palette/view.ts:159
 msgid "Back to skills"
 msgstr "Becelere geri"
 
@@ -861,11 +879,11 @@ msgstr "Bulanıklaştırma"
 msgid "Box"
 msgstr "Kutü"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "branch"
 msgstr "dal"
 
-#: src/features/branch-panel.ts:297
+#: src/features/branch-panel.ts:296
 msgid "Branch point"
 msgstr "Dal noktası"
 
@@ -898,8 +916,8 @@ msgid "Bridge outdated"
 msgstr "Köprü güncel değil"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:242
-#: src/popup.ts:695
+#: src/popup.ts:239
+#: src/popup.ts:688
 msgid "Bridge paired"
 msgstr "Köprü eşleştirildi"
 
@@ -911,7 +929,7 @@ msgstr "Köprü eşleştirildi — imzalı istekler etkin"
 msgid "Bridge pairing"
 msgstr "Köprü eşleştirme"
 
-#: src/popup.ts:237
+#: src/popup.ts:234
 msgid "Bridge pairing expired — pair again"
 msgstr "Köprü eşleştirme süresi doldu — yeniden eşleştirin"
 
@@ -923,11 +941,11 @@ msgstr "Köprü çalışıyor"
 msgid "Bridge unreachable — journal kept"
 msgstr "Köprü ulaşılamaz — günlük tutuldu"
 
-#: src/popup.ts:703
+#: src/popup.ts:696
 msgid "Bridge unreachable — start it and try again"
 msgstr "Köprü ulaşılamaz — başlatıp tekrar deneyin"
 
-#: src/popup.ts:251
+#: src/popup.ts:248
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Köprü sürümü: {bridgeRoot}"
 
@@ -971,7 +989,7 @@ msgstr "Yapay zeka içi"
 msgid "Built-in model"
 msgstr "İç model"
 
-#: src/features/reading-panel.ts:447
+#: src/features/reading-panel.ts:446
 msgid "bundled heuristic engine"
 msgstr "paketlenmiş sezgisel motor"
 
@@ -988,7 +1006,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "aketlenmiş seçiciler (uygulanmış yama yok)"
 
 #: src/options.ts:106
-#: src/popup.ts:286
+#: src/popup.ts:283
 msgid "Cache answers on this device"
 msgstr "Cevapları bu cihazda önbelleğe al"
 
@@ -1002,24 +1020,24 @@ msgid "Cached answers expire after (days)"
 msgstr "Önbelleğe alınan cevaplar (gün) sonra süresi dolar"
 
 #. placeholder {0}: snap.turnCount
-#: src/features/instant-preview.ts:304
+#: src/features/instant-preview.ts:307
 msgid "Cached last exchange ({0} turns)"
 msgstr "Son değişiklik önbelleğe alındı ({0} tur)"
 
 #. placeholder {0}: snap.turnCount
-#: src/features/instant-preview.ts:334
+#: src/features/instant-preview.ts:337
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Son değişiklik önbelleğe alındı ({0} tur) • Okunuyor"
 
 #: src/features/carryover-panel.ts:383
 #: src/features/code-save.ts:296
-#: src/features/export-dialog.ts:284
+#: src/features/export-dialog.ts:283
 #: src/features/export-panel.ts:350
 #: src/features/intake-drop.ts:808
-#: src/features/ocr-preview-card.ts:233
-#: src/features/secrets-dialog.ts:160
-#: src/features/snippet-panel.ts:433
-#: src/fs-host/main.ts:288
+#: src/features/ocr-preview-card.ts:232
+#: src/features/secrets-dialog.ts:159
+#: src/features/snippet-panel.ts:432
+#: src/fs-host/main.ts:442
 #: src/options.ts:866
 #: src/options.ts:897
 msgid "Cancel"
@@ -1037,11 +1055,11 @@ msgstr "Yetki kararları kurumunuzun ilkesi tarafından yönetilir — istemler 
 msgid "Capability grants"
 msgstr "Yetki tanımları"
 
-#: src/features/workflow-runner-panel.ts:372
+#: src/features/workflow-runner-panel.ts:377
 msgid "Capture & continue"
 msgstr "Yakala ve devam et"
 
-#: src/features/workflow-runner-panel.ts:373
+#: src/features/workflow-runner-panel.ts:378
 msgid "Capture and continue"
 msgstr "Yakala ve devam et"
 
@@ -1100,9 +1118,10 @@ msgstr "Zincir doğrulandı — kayıtlı her girdi sağlam."
 msgid "Change"
 msgstr "Değiştir"
 
-#: src/features/compare-panel.ts:519
-#: src/features/compare-panel.ts:551
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:518
+#: src/features/compare-panel.ts:550
+#: src/features/compare-panel.ts:552
+#: src/features/live-context-surface.ts:143
 msgid "changed"
 msgstr "değiştirildi"
 
@@ -1120,20 +1139,20 @@ msgid "Channel on — {0} buckets above the anonymity threshold"
 msgstr "Kanal açık — anonimlik eşiği üzerinde {0} grup"
 
 #: src/adapters/drift-surface.ts:60
-#: src/features/skill-review.ts:299
+#: src/features/skill-review.ts:300
 msgid "Check for updates"
 msgstr "Güncellemeleri kontrol et"
 
-#: src/features/citations-panel.ts:331
+#: src/features/citations-panel.ts:330
 msgid "Check link"
 msgstr "Bağlantıyı kontrol et"
 
-#: src/features/code-repair.ts:593
-#: src/features/code-repair.ts:595
+#: src/features/code-repair.ts:592
+#: src/features/code-repair.ts:594
 msgid "Check syntax"
 msgstr "Sözdizimini kontrol et"
 
-#: src/features/citations-panel.ts:332
+#: src/features/citations-panel.ts:331
 msgid "Checking…"
 msgstr "Kontrol ediliyor…"
 
@@ -1173,11 +1192,11 @@ msgstr "Kontrol noktaları budandı"
 msgid "chip"
 msgstr "çip"
 
-#: src/features/export-dialog.ts:156
+#: src/features/export-dialog.ts:155
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "Turları, formatı ve ne dahil edileceğini seçin — dosya bu cihazda kalır."
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:264
 msgid "Citations"
 msgstr "Alıntılar"
 
@@ -1208,8 +1227,8 @@ msgstr "Tüm Vexel verilerini temizle"
 msgid "Clear all Vexel data?"
 msgstr "Tüm Vexel verilerini temizle?"
 
-#: src/popup.ts:289
-#: src/popup.ts:656
+#: src/popup.ts:286
+#: src/popup.ts:649
 msgid "Clear cached threads"
 msgstr "Önbelleğe alınmış tartışmaları temizle"
 
@@ -1222,7 +1241,7 @@ msgstr "Tümünü temizle"
 msgid "Clear log"
 msgstr "Günlüğü temizle"
 
-#: src/features/palette/view.ts:175
+#: src/features/palette/view.ts:178
 msgid "Clear search"
 msgstr "Aramayı temizle"
 
@@ -1235,8 +1254,8 @@ msgstr "Vektörleri temizle"
 msgid "Cleared {0} storage entries"
 msgstr "{0} depo girdisi temizlendi"
 
-#: src/popup.ts:288
-#: src/popup.ts:653
+#: src/popup.ts:285
+#: src/popup.ts:646
 msgid "Cleared ✓"
 msgstr "Temizlendi ✓"
 
@@ -1248,35 +1267,35 @@ msgstr "Tümünü temizlemek için tekrar tıklayın"
 msgid "Click again to delete permanently"
 msgstr "Kalıcı olarak silmek için tekrar tıklayın"
 
-#: src/features/clipper-panel.ts:182
+#: src/features/clipper-panel.ts:181
 msgid "Clip anyway"
 msgstr "Yine de kes"
 
-#: src/features/clipper-panel.ts:322
+#: src/features/clipper-panel.ts:321
 msgid "Clip attached to the composer."
 msgstr "Klip besteciye eklendi."
 
-#: src/features/clipper-panel.ts:309
+#: src/features/clipper-panel.ts:308
 msgid "Clip attached with redactions — copied instead."
 msgstr "Klip kırmızılamalarla eklendi — kopyalandı."
 
-#: src/features/clipper-panel.ts:322
+#: src/features/clipper-panel.ts:321
 msgid "Clip attached with redactions."
 msgstr "Kırpma kırmalamalarla eklendi."
 
-#: src/features/clipper-panel.ts:310
+#: src/features/clipper-panel.ts:309
 msgid "Clip copied — no composer found."
 msgstr "Kırpma kopyalandı — besteci bulunamadı."
 
-#: src/features/clipper-panel.ts:330
+#: src/features/clipper-panel.ts:329
 msgid "Clip copied."
 msgstr "Kırpma kopyalandı."
 
-#: src/features/clipper-panel.ts:190
+#: src/features/clipper-panel.ts:189
 msgid "Clip preview — edit before attaching"
 msgstr "Kırpma önizleme — eklemeden önce düzenle"
 
-#: src/features/clipper-panel.ts:286
+#: src/features/clipper-panel.ts:285
 msgid "Clip refused — no user gesture."
 msgstr "Kırpma reddedildi — kullanıcı hareketi yok."
 
@@ -1284,8 +1303,8 @@ msgstr "Kırpma reddedildi — kullanıcı hareketi yok."
 msgid "Clipboard image could not be normalized"
 msgstr "Pano görüntüsü normalleştirilemedi"
 
-#: src/features/clipper-panel.ts:315
-#: src/features/clipper-panel.ts:332
+#: src/features/clipper-panel.ts:314
+#: src/features/clipper-panel.ts:331
 msgid "Clipboard unavailable — copy from the card."
 msgstr "Pano kullanılamaz — karttan kopyala."
 
@@ -1298,10 +1317,10 @@ msgid "Clipboard unavailable — copy from the preview."
 msgstr "Pano kullanılamaz — önizlemeden kopyala."
 
 #: src/features/carryover-panel.ts:325
-#: src/features/citations-panel.ts:236
-#: src/features/compare-panel.ts:672
-#: src/features/reading-panel.ts:562
-#: src/features/snippet-panel.ts:315
+#: src/features/citations-panel.ts:235
+#: src/features/compare-panel.ts:671
+#: src/features/reading-panel.ts:561
+#: src/features/snippet-panel.ts:314
 msgid "Clipboard unavailable — select and copy instead."
 msgstr "Pano kullanılamaz — bunun yerine seç ve kopyala."
 
@@ -1318,7 +1337,7 @@ msgstr "Pano yazma engellendi"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notebook-panel.ts:352
 #: src/features/notify.ts:282
-#: src/features/skill-review.ts:324
+#: src/features/skill-review.ts:325
 #: src/features/usage-insights.ts:374
 msgid "Close"
 msgstr "Kapat"
@@ -1331,19 +1350,19 @@ msgstr "AI model yöneticisini kapat"
 msgid "Close attachments panel"
 msgstr "Ekler panelini kapat"
 
-#: src/features/branch-panel.ts:149
+#: src/features/branch-panel.ts:148
 msgid "Close branch panel"
 msgstr "Dal panelini kapat"
 
-#: src/features/clipper-panel.ts:170
+#: src/features/clipper-panel.ts:169
 msgid "Close clip preview"
 msgstr "Kırpma önizlemesini kapat"
 
-#: src/features/compare-panel.ts:266
+#: src/features/compare-panel.ts:265
 msgid "Close compare panel"
 msgstr "Karşılaştırma panelini kapat"
 
-#: src/features/budget-panel.ts:166
+#: src/features/budget-panel.ts:165
 msgid "Close context budget panel"
 msgstr "Bağlam bütçesi panelini kapat"
 
@@ -1351,7 +1370,7 @@ msgstr "Bağlam bütçesi panelini kapat"
 msgid "Close embedding model manager"
 msgstr "Gömme modeli yöneticisini kapat"
 
-#: src/features/deep-links.ts:198
+#: src/features/deep-links.ts:197
 msgid "Close import review"
 msgstr "İçe aktarma incelemesini kapat"
 
@@ -1371,7 +1390,7 @@ msgstr "Proje talimatlarını kapat"
 msgid "Close prompt history panel"
 msgstr "Komut geçmişi panelini kapat"
 
-#: src/features/prompt-lint-card.ts:229
+#: src/features/prompt-lint-card.ts:228
 msgid "Close prompt lint"
 msgstr "Komut denetimini kapat"
 
@@ -1379,7 +1398,7 @@ msgstr "Komut denetimini kapat"
 msgid "Close read aloud"
 msgstr "Sesli okumayı kapat"
 
-#: src/features/reading-panel.ts:213
+#: src/features/reading-panel.ts:212
 msgid "Close reading panel"
 msgstr "Okuma panelini kapat"
 
@@ -1391,15 +1410,15 @@ msgstr "Yeniden yazma yardımcısını kapat"
 msgid "Close skill editor"
 msgstr "Beceri düzenleyicisini kapat"
 
-#: src/features/snippet-panel.ts:194
+#: src/features/snippet-panel.ts:193
 msgid "Close snippet panel"
 msgstr "Parça panelini kapat"
 
-#: src/features/citations-panel.ts:184
+#: src/features/citations-panel.ts:183
 msgid "Close sources panel"
 msgstr "Kaynaklar panelini kapat"
 
-#: src/features/ocr-preview-card.ts:202
+#: src/features/ocr-preview-card.ts:201
 msgid "Close text recognition"
 msgstr "Metin tanımayı kapat"
 
@@ -1423,13 +1442,13 @@ msgstr "Sesli dikteyi kapat"
 msgid "cloud"
 msgstr "bulut"
 
-#: src/features/compare-panel.ts:473
-#: src/features/snippet-panel.ts:147
-#: src/features/snippet-panel.ts:343
+#: src/features/compare-panel.ts:472
+#: src/features/snippet-panel.ts:146
+#: src/features/snippet-panel.ts:342
 msgid "code"
 msgstr "kod"
 
-#: src/features/snippet-panel.ts:209
+#: src/features/snippet-panel.ts:208
 msgid "Code"
 msgstr "Kod"
 
@@ -1437,12 +1456,12 @@ msgstr "Kod"
 msgid "Code block actions"
 msgstr "Kod bloğu eylemleri"
 
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:262
 msgid "Code blocks"
 msgstr "Kod blokları"
 
 #. placeholder {0}: String(index + 1)
-#: src/features/compare-panel.ts:468
+#: src/features/compare-panel.ts:467
 msgid "Code diff {0}"
 msgstr "Kod diff {0}"
 
@@ -1489,17 +1508,17 @@ msgstr "{0} girdi toplandı — incele ve ekle."
 msgid "Collecting failed — the inspected page refused the collector."
 msgstr "Toplama başarısız — incelenen sayıcı toplayıcıyı reddetti."
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "Command"
 msgstr "Komut"
 
 #: src/options.ts:111
-#: src/popup.ts:405
+#: src/popup.ts:398
 msgid "Command palette"
 msgstr "Komut paleti"
 
-#: src/features/reading-panel.ts:543
+#: src/features/reading-panel.ts:542
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Komutlar sadece gösterim amaçlıdır — Vexel asla komutları çalıştırmaz."
 
@@ -1531,24 +1550,24 @@ msgstr "Companion kayıtlı"
 msgid "Compare"
 msgstr "Karşılaştır"
 
-#: src/features/compare-panel.ts:257
-#: src/features/compare-panel.ts:262
+#: src/features/compare-panel.ts:256
+#: src/features/compare-panel.ts:261
 msgid "Compare answers"
 msgstr "Cevapları karşılaştır"
 
-#: src/features/compare-panel.ts:314
+#: src/features/compare-panel.ts:313
 msgid "Compare answers opened"
 msgstr "Cevap karşılaştırması açıldı"
 
-#: src/features/compare-panel.ts:682
+#: src/features/compare-panel.ts:681
 msgid "Comparison copied as Markdown."
 msgstr "Karşılaştırma Markdown olarak kopyalandı."
 
-#: src/features/compare-panel.ts:306
+#: src/features/compare-panel.ts:305
 msgid "Comparison rows"
 msgstr "Karşılaştırma satırları"
 
-#: src/features/compare-panel.ts:275
+#: src/features/compare-panel.ts:274
 msgid "Comparison source"
 msgstr "Karşılaştırma kaynağı"
 
@@ -1560,7 +1579,7 @@ msgstr "Karşılaştırma kaynağı"
 msgid "Confirm restore"
 msgstr "Geri yüklemeyi onayla"
 
-#: src/features/clipper-panel.ts:288
+#: src/features/clipper-panel.ts:287
 msgid "Confirm the sensitive-page warning first."
 msgstr "Önce hassas sayı uyarısını onaylayın."
 
@@ -1572,7 +1591,7 @@ msgstr "Onaylıyor musunuz?"
 msgid "Connect a folder, or pair the bridge — either one completes the step."
 msgstr "Bir klasör bağlayın veya köprüyu eşleştirin — ikisi de adımı tamamlar."
 
-#: src/fs-host/main.ts:279
+#: src/fs-host/main.ts:433
 msgid "Connect a project folder"
 msgstr "Proje klasörü bağla"
 
@@ -1589,12 +1608,12 @@ msgstr "Proje Klasörü Bağla"
 msgid "Connected folder: {0}"
 msgstr "Bağlı klasör: {0}"
 
-#: src/popup.ts:256
+#: src/popup.ts:253
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Bağlı klasör: {localFolderRoot}"
 
 #. placeholder {0}: result.name ?? ''
-#: src/fs-host/main.ts:312
+#: src/fs-host/main.ts:466
 msgid "Connected: {0} — you can close this window."
 msgstr "Bağlandı: {0} — bu pencereyi kapatabilirsiniz."
 
@@ -1618,12 +1637,12 @@ msgstr "Bağlam"
 msgid "Context & repair"
 msgstr "Bağlam ve onarım"
 
-#: src/features/budget-panel.ts:157
-#: src/features/budget-panel.ts:162
+#: src/features/budget-panel.ts:156
+#: src/features/budget-panel.ts:161
 msgid "Context budget"
 msgstr "Bağlam bütçesi"
 
-#: src/features/budget-panel.ts:198
+#: src/features/budget-panel.ts:197
 msgid "Context budget opened"
 msgstr "Bağlam bütçesi açıldı"
 
@@ -1631,35 +1650,35 @@ msgstr "Bağlam bütçesi açıldı"
 msgid "Context token budget"
 msgstr "Bağlam belirteci bütçesi"
 
-#: src/features/budget-panel.ts:356
+#: src/features/budget-panel.ts:355
 msgid "Context window nearly full"
 msgstr "Bağlam penceresi neredeyse dolu"
 
 #: src/features/onboarding.ts:461
-#: src/features/workflow-runner-panel.ts:343
+#: src/features/workflow-runner-panel.ts:348
 msgid "Continue"
 msgstr "Devam et"
 
-#: src/features/branch-panel.ts:174
+#: src/features/branch-panel.ts:173
 msgid "Conversation branch tree"
 msgstr "Konuşma dalı ağacı"
 
-#: src/features/branch-panel.ts:140
-#: src/features/branch-panel.ts:145
+#: src/features/branch-panel.ts:139
+#: src/features/branch-panel.ts:144
 msgid "Conversation branches"
 msgstr "Konuşma dalları"
 
-#: src/features/branch-panel.ts:188
+#: src/features/branch-panel.ts:187
 msgid "Conversation branches opened"
 msgstr "Konuşma dalları açıldı"
 
-#: src/features/export-dialog.ts:383
+#: src/features/export-dialog.ts:382
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "Konuşma dışarıya aktarıldı ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:669
+#: src/popup.ts:662
 msgid "Copied"
 msgstr "Kopyalandı"
 
@@ -1673,12 +1692,12 @@ msgstr "Kopyalandı — bir terminalde çalıştırın ve kontrolleri yeniden ç
 msgid "Copied {kb} KB — a large copy"
 msgstr "{kb} KB kopyalandı — büyük bir kopya"
 
-#: src/popup.ts:640
+#: src/popup.ts:633
 msgid "Copied ✓"
 msgstr "Kopyalandı ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1402
+#: src/features/code-repair.ts:1401
 msgid "Copied repaired & formatted code ({0})"
 msgstr "Onarılmış ve biçimlendirilmiş kod kopyalandı ({0})"
 
@@ -1686,24 +1705,24 @@ msgstr "Onarılmış ve biçimlendirilmiş kod kopyalandı ({0})"
 msgid "Copied to clipboard ({kb} KB)"
 msgstr "Panoya kopyalandı ({kb} KB)"
 
-#: src/features/code-repair.ts:1399
+#: src/features/code-repair.ts:1398
 msgid "Copied with unverified syntax"
 msgstr "Doğrulanmamış sözdizimi ile kopyalandı"
 
-#: src/features/code-repair.ts:1397
+#: src/features/code-repair.ts:1396
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "Doğrulanmamış sözdizimi ile kopyalandı (Satır {errLine})"
 
 #: src/devtools/panel.ts:477
-#: src/features/clipper-panel.ts:207
+#: src/features/clipper-panel.ts:206
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:99
-#: src/features/snippet-panel.ts:405
+#: src/features/palette/view.ts:102
+#: src/features/snippet-panel.ts:404
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:267
-#: src/popup.ts:671
+#: src/popup.ts:264
+#: src/popup.ts:664
 msgid "Copy"
 msgstr "Kopyala"
 
@@ -1731,11 +1750,11 @@ msgstr "Bağlam olarak kopyala"
 msgid "Copy as Markdown"
 msgstr "Markdown olarak kopyala"
 
-#: src/features/citations-panel.ts:245
+#: src/features/citations-panel.ts:244
 msgid "Copy BibTeX"
 msgstr "BibTeX'i kopyala"
 
-#: src/features/palette/view.ts:99
+#: src/features/palette/view.ts:102
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Temiz Markdown konuşmasını panoya kopyala"
 
@@ -1747,7 +1766,7 @@ msgstr "Kodu kopyala"
 msgid "Copy commit message"
 msgstr "Commit mesajını kopyala"
 
-#: src/features/compare-panel.ts:298
+#: src/features/compare-panel.ts:297
 msgid "Copy comparison as Markdown"
 msgstr "Karşılaştırmayı Markdown olarak kopyala"
 
@@ -1755,11 +1774,11 @@ msgstr "Karşılaştırmayı Markdown olarak kopyala"
 msgid "Copy CSV"
 msgstr "CSV'yi kopyala"
 
-#: src/popup.ts:643
+#: src/popup.ts:636
 msgid "Copy diagnostics"
 msgstr "Tanılama bilgilerini kopyala"
 
-#: src/features/reading-panel.ts:251
+#: src/features/reading-panel.ts:250
 msgid "Copy digest as Markdown"
 msgstr "Özet'i Markdown olarak kopyala"
 
@@ -1789,11 +1808,11 @@ msgstr "Bunun yerine kopyala"
 msgid "Copy JSON"
 msgstr "JSON'u kopyala"
 
-#: src/features/citations-panel.ts:322
+#: src/features/citations-panel.ts:321
 msgid "Copy link"
 msgstr "Bağlantıyı kopyala"
 
-#: src/features/citations-panel.ts:242
+#: src/features/citations-panel.ts:241
 #: src/features/structured-panel.ts:421
 msgid "Copy Markdown"
 msgstr "Markdown'ı kopyala"
@@ -1875,7 +1894,7 @@ msgstr "CSV kopyalandı"
 msgid "Current tab"
 msgstr "Mevsek sekme"
 
-#: src/features/workflow-runner-panel.ts:215
+#: src/features/workflow-runner-panel.ts:220
 msgid "Custom workflow (JSON)"
 msgstr "Özel akış (JSON)"
 
@@ -1903,7 +1922,7 @@ msgid "Default voice"
 msgstr "Varsayılan ses"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/snippet-panel.ts:444
+#: src/features/snippet-panel.ts:443
 #: src/features/thread-library-panel.ts:681
 #: src/features/thread-library-panel.ts:792
 msgid "Delete"
@@ -2030,7 +2049,8 @@ msgstr "Boyut {0} · hashlenmiş kelime ve karakter özellikleri"
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Devre dışı — güvenilmeyen talimatlar açık etkinleştirme gerektirir."
 
-#: src/features/budget-panel.ts:302
+#: src/features/budget-panel.ts:301
+#: src/features/live-context-surface.ts:181
 #: src/features/personalization.ts:614
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
@@ -2073,7 +2093,7 @@ msgstr "İndir"
 msgid "Download refused"
 msgstr "İndirme reddedildi"
 
-#: src/features/code-repair.ts:717
+#: src/features/code-repair.ts:716
 msgid "Download repair debug bundle (metadata + code)"
 msgstr "Onarım hata ayıklama paketini indir (metaveri + kod)"
 
@@ -2126,12 +2146,12 @@ msgstr "Bırakma planı: {acceptedCount} eklendi, {0} atıldı · {tokens} / {bu
 msgid "dropped"
 msgstr "atılan"
 
-#: src/features/code-repair.ts:1791
+#: src/features/code-repair.ts:1790
 msgid "Duplicate snippet — already stored"
 msgstr "Kod parçası tekrarlandı — zaten kaydedilmiş"
 
 #. placeholder {0}: String(existingId)
-#: src/features/snippet-panel.ts:270
+#: src/features/snippet-panel.ts:269
 msgid "Duplicate snippet — already stored ({0})"
 msgstr "Kod parçası tekrarlandı — zaten kaydedilmiş ({0})"
 
@@ -2168,8 +2188,8 @@ msgstr "Bu sitede etkinleştir"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Etkinleştirildi — Vexel'i başlatmak için siteyi yeniden yükleyin."
 
-#: src/features/workflow-runner-panel.ts:278
-#: src/features/workflow-runner-panel.ts:279
+#: src/features/workflow-runner-panel.ts:283
+#: src/features/workflow-runner-panel.ts:284
 msgid "End workflow"
 msgstr "Akışı bitir"
 
@@ -2226,11 +2246,11 @@ msgstr "Tahmini maliyet: {1} tokenin {0} tanesi — sığıyor."
 msgid "Estimated cost: {0} of {1} tokens — over budget, trim the sections or the key code."
 msgstr "Tahmini maliyet: {1} tokenin {0} tanesi — bütçe aşımı; bölümleri veya anahtar kodu kısaltın."
 
-#: src/features/budget-panel.ts:367
+#: src/features/budget-panel.ts:366
 msgid "estimated, never measured"
 msgstr "tahmini, hiç ölçülmedi"
 
-#: src/features/budget-panel.ts:192
+#: src/features/budget-panel.ts:191
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "Tahminler cihaz üzerindeki M42 token sayaç dayanır (yaklaşık +/-%20 p95 kalibrasyon). Hiçbir şey cihazdan ayrılmaz."
 
@@ -2238,7 +2258,7 @@ msgstr "Tahminler cihaz üzerindeki M42 token sayaç dayanır (yaklaşık +/-%20
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "Her eylem ihtiyacınız olana kadar yolunuzdan çekilir — bu adımı tamamlamak için kılavuzu bir kez açın."
 
-#: src/features/session-modes-bar.ts:211
+#: src/features/session-modes-bar.ts:216
 msgid "Every message"
 msgstr "Her mesaj"
 
@@ -2261,7 +2281,7 @@ msgstr "Her şey"
 msgid "evidence"
 msgstr "kanıt"
 
-#: src/features/snippet-panel.ts:378
+#: src/features/snippet-panel.ts:377
 msgid "expansion is all-or-nothing."
 msgstr "genişletme hepsi-biri-biridir."
 
@@ -2269,7 +2289,7 @@ msgstr "genişletme hepsi-biri-biridir."
 msgid "expires"
 msgstr "sona erer"
 
-#: src/features/export-dialog.ts:288
+#: src/features/export-dialog.ts:287
 #: src/features/export-panel.ts:354
 #: src/features/personalization.ts:530
 #: src/features/thread-library-panel.ts:675
@@ -2277,7 +2297,7 @@ msgid "Export"
 msgstr "Dışa aktar"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:349
+#: src/features/export-dialog.ts:348
 #: src/features/export-panel.ts:394
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -2295,7 +2315,7 @@ msgstr "Dışa aktarma gizli bilgiler için taranır; bulgular kırmızıyla iş
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "Dışa aktarma gizli bilgiler için taranır; bulgular raporlanır"
 
-#: src/features/snippet-panel.ts:226
+#: src/features/snippet-panel.ts:225
 #: src/features/thread-library-panel.ts:347
 msgid "Export JSON"
 msgstr "JSON olarak dışa aktar"
@@ -2313,7 +2333,7 @@ msgid "Export PNG"
 msgstr "PNG olarak dışa aktar"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:372
+#: src/features/export-dialog.ts:371
 #: src/features/export-panel.ts:413
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -2331,13 +2351,13 @@ msgstr "İstatistikleri dışa aktar"
 msgid "Export SVG"
 msgstr "SVG olarak dışa aktar"
 
-#: src/features/export-dialog.ts:147
-#: src/features/export-dialog.ts:153
+#: src/features/export-dialog.ts:146
+#: src/features/export-dialog.ts:152
 #: src/features/export-panel.ts:223
 msgid "Export thread"
 msgstr "Konuşmayı dışa aktar"
 
-#: src/features/palette/view.ts:100
+#: src/features/palette/view.ts:103
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Dışa aktar…"
@@ -2353,11 +2373,11 @@ msgid "Exported {0} turns"
 msgstr "Dışa aktarılan {0} tur"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:378
+#: src/features/export-dialog.ts:377
 msgid "Exported with possible secrets: {0}"
 msgstr "Olası gizli bilgilerle dışa aktarıldı: {0}"
 
-#: src/features/reading-panel.ts:233
+#: src/features/reading-panel.ts:232
 msgid "Extract"
 msgstr "Çıkar"
 
@@ -2381,8 +2401,9 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Başarısız istekler"
 
-#: src/features/code-save.ts:713
-#: src/features/code-save.ts:902
+#: src/features/code-save.ts:766
+#: src/features/code-save.ts:798
+#: src/features/code-save.ts:1013
 msgid "Failed to write file"
 msgstr "Dosyaya yazma başarısız oldu"
 
@@ -2394,11 +2415,11 @@ msgstr "Başarısız oldu."
 msgid "Failure context attached"
 msgstr "Başarısızlık bağlamı eklendi"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "family"
 msgstr "aile"
 
-#: src/features/branch-panel.ts:341
+#: src/features/branch-panel.ts:340
 #: src/features/prompt-history-panel.ts:462
 msgid "Favorite"
 msgstr "Favori"
@@ -2411,12 +2432,12 @@ msgstr "Favorilere eklendi"
 msgid "Favorites"
 msgstr "Favoriler"
 
-#: src/features/branch-panel.ts:445
+#: src/features/branch-panel.ts:444
 msgid "Favorites apply to a branch leaf."
 msgstr "Favoriler bir dal yaprağına uygulanır."
 
 #: src/options.ts:58
-#: src/popup.ts:416
+#: src/popup.ts:409
 msgid "Features"
 msgstr "Özellikler"
 
@@ -2428,7 +2449,7 @@ msgstr "Özellikler azaltıldı"
 msgid "Fetching {name} ({repo})..."
 msgstr "{name} ({repo}) alınıyor..."
 
-#: src/features/citations-panel.ts:344
+#: src/features/citations-panel.ts:343
 msgid "Fetching…"
 msgstr "Alınıyor..."
 
@@ -2437,7 +2458,7 @@ msgstr "Alınıyor..."
 msgid "file"
 msgstr "dosya"
 
-#: src/features/code-save.ts:648
+#: src/features/code-save.ts:689
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Dosya mevcut — diff'i gözden geçir, ardından üzerine yaz:"
 
@@ -2447,13 +2468,13 @@ msgid "files"
 msgstr "dosya"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:95
-#: src/popup.ts:273
+#: src/features/palette/view.ts:98
+#: src/popup.ts:270
 msgid "Files"
 msgstr "Dosyalar"
 
 #. placeholder {0}: model.files.length
-#: src/features/skill-review.ts:236
+#: src/features/skill-review.ts:237
 msgid "Files ({0})"
 msgstr "Dosyalar ({0})"
 
@@ -2485,7 +2506,7 @@ msgstr "Siteye göre filtrele"
 msgid "Filter failures"
 msgstr "Hataları filtrele"
 
-#: src/features/palette/view.ts:236
+#: src/features/palette/view.ts:239
 msgid "Filter references..."
 msgstr "Referansları filtrele..."
 
@@ -2494,11 +2515,11 @@ msgstr "Referansları filtrele..."
 msgid "Filter rows"
 msgstr "Satırları filtrele"
 
-#: src/features/palette/view.ts:239
+#: src/features/palette/view.ts:242
 msgid "Filter skills..."
 msgstr "Becerileri filtrele..."
 
-#: src/features/palette/view.ts:238
+#: src/features/palette/view.ts:241
 msgid "Filter this folder or search files..."
 msgstr "Bu klasörü filtrele veya dosyaları ara..."
 
@@ -2518,12 +2539,12 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "Okuma tamamlandı"
 
-#: src/features/session-modes-bar.ts:211
+#: src/features/session-modes-bar.ts:216
 msgid "First message"
 msgstr "Yalnızca ilk mesaj"
 
 #: src/options.ts:115
-#: src/popup.ts:409
+#: src/popup.ts:402
 msgid "First-run onboarding"
 msgstr "İlk çalıştırma yönlendirmesi"
 
@@ -2531,7 +2552,7 @@ msgstr "İlk çalıştırma yönlendirmesi"
 msgid "Fix"
 msgstr "Düzelt"
 
-#: src/features/prompt-lint-card.ts:354
+#: src/features/prompt-lint-card.ts:353
 msgid "Fix applied"
 msgstr "Düzeltme uygulandı"
 
@@ -2543,7 +2564,7 @@ msgstr "Bunu düzelt"
 msgid "Fix this instruction"
 msgstr "Düzeltme komutu"
 
-#: src/features/prompt-lint-card.ts:276
+#: src/features/prompt-lint-card.ts:275
 msgid "Fix undone"
 msgstr "Düzeltme geri alındı"
 
@@ -2582,7 +2603,7 @@ msgstr "Klasör izni kayboldu"
 msgid "folder/filename.ext"
 msgstr "klasör/dosyaadı.uzantı"
 
-#: src/features/code-repair.ts:1321
+#: src/features/code-repair.ts:1320
 msgid "Follow-up inserted"
 msgstr "Takip mesajı eklendi"
 
@@ -2594,15 +2615,15 @@ msgstr "Forge bağlamı besteciye eklendi (gönderilmedi)."
 msgid "Forge context copied — no composer found on this tab."
 msgstr "Forge bağlamı kopyalandı — bu sekmede besteci bulunamadı."
 
-#: src/popup.ts:233
+#: src/popup.ts:230
 msgid "Forget bridge"
 msgstr "Köprüyü unut"
 
-#: src/popup.ts:715
+#: src/popup.ts:708
 msgid "Forgotten ✓"
 msgstr "Unutuldu ✓"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "fork"
 msgstr "fork"
 
@@ -2614,8 +2635,8 @@ msgstr "Önceki fork"
 msgid "Forked into a new prompt."
 msgstr "Yeni bir komut dosyasına forklandı."
 
-#: src/features/export-dialog.ts:164
-#: src/features/export-dialog.ts:168
+#: src/features/export-dialog.ts:163
+#: src/features/export-dialog.ts:167
 #: src/features/export-panel.ts:232
 msgid "Format"
 msgstr "Biçimlendir"
@@ -2640,7 +2661,7 @@ msgstr "Genel"
 msgid "Generate high-signal unit and integration tests covering happy paths, boundaries, and failures."
 msgstr "Mutlu yollar, sınırlar ve hataları kapsayan yüksek sinyal birim ve tümleşim testleri oluşturun."
 
-#: src/features/reading-panel.ts:448
+#: src/features/reading-panel.ts:447
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "Oluşturulan özet — {engineLabel}, cevaba karşı doğrulayın."
 
@@ -2694,7 +2715,7 @@ msgstr "Temellendirme kontrolleri: {0}"
 msgid "Group by thread"
 msgstr "Konuya göre grupla"
 
-#: src/features/budget-panel.ts:359
+#: src/features/budget-panel.ts:358
 msgid "Half the assumed context window used"
 msgstr "Varsayılan bağlam penceresinin yarısı kullanıldı"
 
@@ -2718,7 +2739,7 @@ msgstr "Söylemek için basılı tutun"
 msgid "Hover any code block to write"
 msgstr "Herhangi bir kod bloğunun üzerine gelin yazın"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:238
 msgid "HTML"
 msgstr "HTML"
@@ -2735,13 +2756,13 @@ msgstr "Kabul ediyorum"
 msgid "I agree to download this model on this device"
 msgstr "Bu cihaza bu modeli indirmeyi kabul ediyorum"
 
-#: src/features/compare-panel.ts:528
+#: src/features/compare-panel.ts:527
 msgid "identical"
 msgstr "aynı"
 
 #: src/features/intake-drop.ts:462
 #: src/features/intake-drop.ts:952
-#: src/features/ocr-preview-card.ts:357
+#: src/features/ocr-preview-card.ts:356
 msgid "Image attach failed — the composer refused the file"
 msgstr "Görsel eklenemedi — düzenleyici dosyayı reddetti"
 
@@ -2762,26 +2783,26 @@ msgstr "Görsel eklendi: {0}"
 msgid "import"
 msgstr "import"
 
-#: src/features/deep-links.ts:268
+#: src/features/deep-links.ts:267
 #: src/features/personalization.ts:526
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
 msgstr "İçe aktar"
 
-#: src/features/deep-links.ts:299
-#: src/features/deep-links.ts:309
-#: src/features/deep-links.ts:316
+#: src/features/deep-links.ts:298
+#: src/features/deep-links.ts:308
+#: src/features/deep-links.ts:315
 #: src/features/thread-library-panel.ts:838
 msgid "Import failed"
 msgstr "İçe aktarım başarısız"
 
-#: src/features/deep-links.ts:188
-#: src/features/deep-links.ts:194
+#: src/features/deep-links.ts:187
+#: src/features/deep-links.ts:193
 msgid "Import from link"
 msgstr "Bağlantıdan içe aktar"
 
 #: src/features/personalization.ts:522
-#: src/features/snippet-panel.ts:229
+#: src/features/snippet-panel.ts:228
 msgid "Import JSON"
 msgstr "JSON'u İçe Aktar"
 
@@ -2793,11 +2814,11 @@ msgstr "JSON içe aktar (dışa aktarılan veri dolduruldu)"
 msgid "Import refused"
 msgstr "İçe aktarma reddedildi"
 
-#: src/features/snippet-panel.ts:515
+#: src/features/snippet-panel.ts:514
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "İçe aktarma reddedildi — bilinmeyen veya bozuk paket."
 
-#: src/features/deep-links.ts:217
+#: src/features/deep-links.ts:216
 msgid "Import review opened"
 msgstr "İçe aktarma incelemesi açıldı"
 
@@ -2807,7 +2828,7 @@ msgid "Import settings"
 msgstr "Ayarları içe aktar"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/snippet-panel.ts:521
+#: src/features/snippet-panel.ts:520
 msgid "Imported {0} snippet(s)"
 msgstr "{0} kod parçası içe aktarıldı"
 
@@ -2816,7 +2837,7 @@ msgstr "{0} kod parçası içe aktarıldı"
 msgid "Imported {0} thread(s)"
 msgstr "{0} konu içe aktarıldı"
 
-#: src/features/workflow-runner-panel.ts:235
+#: src/features/workflow-runner-panel.ts:240
 msgid "Imported workflows"
 msgstr "İçe aktarılan iş akışları"
 
@@ -2829,7 +2850,7 @@ msgstr "İçe aktarılan iş akışları"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "Devam ediyor — adım {verified}/{total}"
 
-#: src/features/export-dialog.ts:253
+#: src/features/export-dialog.ts:252
 msgid "Include"
 msgstr "Dahil et"
 
@@ -2850,7 +2871,7 @@ msgstr "Alıntıları dahil et"
 msgid "Include code blocks"
 msgstr "Kod bloklarını dahil et"
 
-#: src/features/export-dialog.ts:272
+#: src/features/export-dialog.ts:271
 msgid "Include session-mode text"
 msgstr "Mod metnini ekle"
 
@@ -2863,7 +2884,7 @@ msgid "Input"
 msgstr "Giriş"
 
 #: src/features/skill-suggest.ts:148
-#: src/features/snippet-panel.ts:404
+#: src/features/snippet-panel.ts:403
 msgid "Insert"
 msgstr "Ekle"
 
@@ -2872,7 +2893,7 @@ msgstr "Ekle"
 msgid "Insert {0}"
 msgstr "{0} ekle"
 
-#: src/features/snippet-panel.ts:367
+#: src/features/snippet-panel.ts:366
 msgid "Insert expanded"
 msgstr "Genişletilmiş ekle"
 
@@ -2906,7 +2927,7 @@ msgid "Install failed: {errMsg}"
 msgstr "Yükleme başarısız: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:408
+#: src/popup.ts:401
 msgid "Instant preview cache"
 msgstr "Anlık önizleme önbelleği"
 
@@ -2926,7 +2947,7 @@ msgstr "Zekâ"
 msgid "Interactive tutorials"
 msgstr "Etkileşimli eğitimler"
 
-#: src/features/palette/view.ts:123
+#: src/features/palette/view.ts:126
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Etkileşimli karşılama turu & yerel klasör kurulumu"
 
@@ -2934,7 +2955,7 @@ msgstr "Etkileşimli karşılama turu & yerel klasör kurulumu"
 msgid "Invalid JSON — nothing applied"
 msgstr "Geçersiz JSON — hiçbir şey uygulanmadı"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:116
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "Bir MCP aracı çağır (M98 kullanıcı çağrımlı çalıştırıcı)"
 
@@ -2942,7 +2963,7 @@ msgstr "Bir MCP aracı çağır (M98 kullanıcı çağrımlı çalıştırıcı)
 msgid "Invoke MCP tool"
 msgstr "MCP aracını çağır"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:239
 msgid "JSON"
 msgstr "JSON"
@@ -2959,7 +2980,7 @@ msgstr "JSON araçları"
 msgid "JSON tree"
 msgstr "JSON ağacı"
 
-#: src/features/branch-panel.ts:334
+#: src/features/branch-panel.ts:333
 msgid "Jump"
 msgstr "Atla"
 
@@ -2967,7 +2988,7 @@ msgstr "Atla"
 msgid "Jump to last user prompt"
 msgstr "Son kullanıcı komutuna atla"
 
-#: src/features/code-repair.ts:924
+#: src/features/code-repair.ts:923
 msgid "Jump to line"
 msgstr "Satıra atla"
 
@@ -2987,8 +3008,8 @@ msgstr "Bir önceki kod bloğuna atla"
 msgid "Jump to the previous prompt"
 msgstr "Bir önceki komuta atla"
 
-#: src/features/instant-preview.ts:312
-#: src/features/instant-preview.ts:316
+#: src/features/instant-preview.ts:315
+#: src/features/instant-preview.ts:319
 msgid "Keep"
 msgstr "Tut"
 
@@ -2996,7 +3017,7 @@ msgstr "Tut"
 msgid "Keep changes"
 msgstr "Değişiklikleri koru"
 
-#: src/features/code-save.ts:682
+#: src/features/code-save.ts:723
 msgid "Keep current file"
 msgstr "Mevcut dosyayı tut"
 
@@ -3052,7 +3073,7 @@ msgstr "Son deneme {at}: {0}"
 msgid "last check: {0}"
 msgstr "on denetim: {0}"
 
-#: src/popup.ts:275
+#: src/popup.ts:272
 msgid "Last prompt"
 msgstr "Son komut"
 
@@ -3070,11 +3091,11 @@ msgstr "on karar: {0}"
 msgid "left in place"
 msgstr "yerinde bırakıldı"
 
-#: src/popup.ts:241
+#: src/popup.ts:238
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Eski token eşleşti — yükseltmek için tekrar eşleştirin"
 
-#: src/features/compare-panel.ts:281
+#: src/features/compare-panel.ts:280
 #: src/side-panel/panel-surface.ts:278
 msgid "Library"
 msgstr "Kütüphane"
@@ -3101,13 +3122,13 @@ msgid "License blocked"
 msgstr "Lisans engellendi"
 
 #. placeholder {0}: String(diagram.labels.length)
-#: src/features/ocr-preview-card.ts:319
+#: src/features/ocr-preview-card.ts:318
 msgid "Likely a diagram — labels recognized: {0}"
 msgstr "Büyük ihtimalle bir diyagram — etiketler tanındı: {0}"
 
 #. placeholder {0}: finding.line
 #. placeholder {1}: finding.col
-#: src/features/secrets-dialog.ts:119
+#: src/features/secrets-dialog.ts:118
 msgid "line {0}:{1}"
 msgstr "satır {0}:{1}"
 
@@ -3123,12 +3144,12 @@ msgstr "satır"
 msgid "lines trimmed"
 msgstr "atırlan satırlar"
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "Link"
 msgstr "Bağlantı"
 
-#: src/features/citations-panel.ts:323
+#: src/features/citations-panel.ts:322
 msgid "Link copied."
 msgstr "Bağlantı kopyalandı."
 
@@ -3139,6 +3160,10 @@ msgstr "Lint geri bildirimi"
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "Dinliyor — şimdi konuşun"
+
+#: src/features/live-context-surface.ts:232
+msgid "Live context"
+msgstr "Live context"
 
 #: src/features/command-run-surface.ts:172
 msgid "Loading commands…"
@@ -3164,7 +3189,7 @@ msgstr "Araçlar yükleniyor…"
 msgid "Loading..."
 msgstr "Yükleniyor..."
 
-#: src/popup.ts:250
+#: src/popup.ts:247
 msgid "Local Bridge Connected"
 msgstr "Yerel Köprü Bağlandı"
 
@@ -3180,7 +3205,7 @@ msgstr "Sadece yerel motorlar"
 msgid "Local folder connected"
 msgstr "Yerel klasör bağlı"
 
-#: src/popup.ts:255
+#: src/popup.ts:252
 msgid "Local Folder Connected"
 msgstr "Yerel Klasör Bağlandı"
 
@@ -3196,7 +3221,7 @@ msgstr "Günlük kuyruğu"
 msgid "Long tasks"
 msgstr "Uzun görevler"
 
-#: src/features/budget-panel.ts:358
+#: src/features/budget-panel.ts:357
 msgid "Long thread — the model may drop earlier details"
 msgstr "Uzun konu — model daha önceki detayları atlayabilir"
 
@@ -3220,7 +3245,7 @@ msgstr "Gömme yönetimi"
 msgid "Manage skills"
 msgstr "Yetenekleri yönet"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:237
 msgid "Markdown"
 msgstr "Markdown"
@@ -3237,12 +3262,12 @@ msgstr "Eşleşmeler"
 msgid "Math tools"
 msgstr "Matematik araçları"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:116
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:138
+#: src/features/palette.ts:143
 msgid "MCP result inserted"
 msgstr "MCP sonucu eklendi"
 
@@ -3271,23 +3296,23 @@ msgstr "Notlar"
 msgid "Memory notes list"
 msgstr "Not listesi"
 
-#: src/features/code-save.ts:760
+#: src/features/code-save.ts:856
 msgid "Merge"
 msgstr "Birleştir"
 
-#: src/features/code-save.ts:844
+#: src/features/code-save.ts:940
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Birleştirme başarısız — dosya diskte değiştiği için yeniden açın ve inceleyin"
 
-#: src/features/code-save.ts:777
+#: src/features/code-save.ts:873
 msgid "Merge preview ready"
 msgstr "Birleştirme önizlemesi hazır"
 
-#: src/features/code-save.ts:801
+#: src/features/code-save.ts:897
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath} ile birleştirildi ({mergedBytes} B)"
 
-#: src/features/code-save.ts:771
+#: src/features/code-save.ts:867
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Birleştirilmiş sürüm (disk üzerindeki düzenlemeleriniz + bu blok):"
 
@@ -3295,12 +3320,12 @@ msgstr "Birleştirilmiş sürüm (disk üzerindeki düzenlemeleriniz + bu blok):
 msgid "Microphone access was denied — allow it for this site to dictate."
 msgstr "Mikrofon erişimi reddedildi — bu site için dictation için izin verin."
 
-#: src/features/prompt-lint-card.ts:194
+#: src/features/prompt-lint-card.ts:193
 msgid "Missing context"
 msgstr "Eksik bağlam"
 
 #. placeholder {0}: String(res.missing.join(', '))
-#: src/features/snippet-panel.ts:376
+#: src/features/snippet-panel.ts:375
 msgid "Missing variables: {0}"
 msgstr "Eksik değişkenler: {0}"
 
@@ -3342,6 +3367,10 @@ msgstr "Gizle"
 msgid "Mute this suggestion"
 msgstr "Bu öneriyi gizle"
 
+#: src/features/live-context-surface.ts:180
+msgid "Mute thread"
+msgstr "Mute thread"
+
 #: src/features/skill-suggest.ts:379
 msgid "Muted — the suggestion will not come back."
 msgstr "Gizlendi — bu öneri bir daha gelmeyecek."
@@ -3354,11 +3383,11 @@ msgstr "Ad"
 msgid "Name the profile first"
 msgstr "Önce profili adlandırın"
 
-#: src/features/palette/view.ts:205
+#: src/features/palette/view.ts:208
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Gezinme: oklar | Ekleme: Enter | Üst dizin: sol ok"
 
-#: src/features/palette/view.ts:204
+#: src/features/palette/view.ts:207
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Gezinme: oklar | Seçme: Boşluk | Ekleme: Enter | Paket: Shift+Enter"
 
@@ -3370,7 +3399,7 @@ msgstr "yeni gömme gerekiyor"
 msgid "Network"
 msgstr "Ağ"
 
-#: src/features/secrets-dialog.ts:147
+#: src/features/secrets-dialog.ts:146
 msgid "Never for this file"
 msgstr "Bu dosya için asla"
 
@@ -3391,7 +3420,7 @@ msgid "New profile name"
 msgstr "Yeni profil adı"
 
 #. placeholder {0}: String(snippet.title)
-#: src/features/snippet-panel.ts:416
+#: src/features/snippet-panel.ts:415
 msgid "New tag for {0}"
 msgstr "{0} için yeni etiket"
 
@@ -3399,7 +3428,7 @@ msgstr "{0} için yeni etiket"
 msgid "New thread opening — the summary lands once the composer is ready."
 msgstr "Yeni sohbet açılıyor — özet, düzenleyici hazır olunca yerleşecek."
 
-#: src/features/budget-panel.ts:300
+#: src/features/budget-panel.ts:299
 msgid "New thread with carry-over"
 msgstr "Devam ile yeni konuşma"
 
@@ -3416,7 +3445,7 @@ msgstr "onraki denetim: {0}"
 msgid "Next code block"
 msgstr "Sonraki kod bloğu"
 
-#: src/features/code-repair.ts:916
+#: src/features/code-repair.ts:915
 msgid "Next error"
 msgstr "Sonraki hata"
 
@@ -3424,7 +3453,7 @@ msgstr "Sonraki hata"
 msgid "Next prompt"
 msgstr "Sonraki istem"
 
-#: src/features/reading-panel.ts:417
+#: src/features/reading-panel.ts:416
 msgid "No answers yet — ask something first."
 msgstr "Henüz yanıt yok — önce bir şey sorun."
 
@@ -3441,7 +3470,7 @@ msgstr "Geçerli filtrelerle eşleşen günlük girdisi yok."
 msgid "No changes"
 msgstr "Değişiklik yok"
 
-#: src/features/citations-panel.ts:219
+#: src/features/citations-panel.ts:218
 msgid "No citations found in this thread yet."
 msgstr "Bu konuşma henüz alıntı içermedi."
 
@@ -3457,17 +3486,21 @@ msgstr "Bu sohbette kod bloğu yok."
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
-#: src/features/budget-panel.ts:436
+#: src/features/budget-panel.ts:435
 #: src/features/usage-insights.ts:279
 #: src/features/usage-insights.ts:453
 msgid "No composer found — nothing is attached."
 msgstr "Besteci bulunamadı — hiçbir şey eklenmedi."
 
-#: src/features/session-modes-bar.ts:245
+#: src/features/session-modes-bar.ts:250
 msgid "No composer found — the mode text is on the clipboard."
 msgstr "Besteci bulunamadı — mod metni panoya kopyalandı."
 
-#: src/features/workflow-runner-panel.ts:115
+#: src/features/omnibox-bridge.ts:42
+msgid "No composer found — the pack is on the clipboard."
+msgstr "No composer found — the pack is on the clipboard."
+
+#: src/features/workflow-runner-panel.ts:120
 msgid "No composer found — the workflow prompt is on the clipboard."
 msgstr "Besteci bulunamadı — akış istemi panoya kopyalandı."
 
@@ -3479,7 +3512,7 @@ msgstr "Kısıtlama bulunamadı — dil, sürümler veya değişmemesi gerekenle
 msgid "No context packs yet — save one from the composer's pack dialog."
 msgstr "Henüz bağlam paketi yok — bestecinin paket penceresinden kaydedin."
 
-#: src/features/export-dialog.ts:132
+#: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:211
 #: src/features/thread-rail.ts:691
 #: src/features/thread-rail.ts:703
@@ -3488,7 +3521,7 @@ msgstr "Henüz bağlam paketi yok — bestecinin paket penceresinden kaydedin."
 msgid "No conversation turns found"
 msgstr "Konuşma dönüşü bulunamadı"
 
-#: src/features/budget-panel.ts:345
+#: src/features/budget-panel.ts:344
 msgid "No conversation turns yet — the meter fills as the thread grows."
 msgstr "Henüz konuşma dönüşü yok — metin konuşma büyüdükçe doluyor."
 
@@ -3508,7 +3541,7 @@ msgstr "Beklenen çıktı bulunamadı — istediğiniz yanıtın şeklini tanım
 msgid "No failing tests match"
 msgstr "Eşleşen test hatası yok"
 
-#: src/features/prompt-lint-card.ts:347
+#: src/features/prompt-lint-card.ts:346
 msgid "No fix available for this finding."
 msgstr "Bu bulgu için düzeltme mevcut değil."
 
@@ -3574,12 +3607,12 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "Henüz not yok — bir tane ekleyin ya da bir öneriyi onaylayın."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:101
-#: src/popup.ts:107
+#: src/popup.ts:98
+#: src/popup.ts:104
 msgid "No notifications yet"
 msgstr "Henüz bildirim yok"
 
-#: src/features/reading-panel.ts:458
+#: src/features/reading-panel.ts:457
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Özet yok — bu cevabın başlıkları, listeleri veya kodu yok."
 
@@ -3588,11 +3621,11 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Henüz site başına geçersizlik yok — aşağıda bir profili siteye sabitleyin."
 
 #: src/options.ts:459
-#: src/popup.ts:443
+#: src/popup.ts:436
 msgid "No profile"
 msgstr "Profil yok"
 
-#: src/features/ocr-preview-card.ts:305
+#: src/features/ocr-preview-card.ts:304
 msgid "No readable text found."
 msgstr "Okunabilir metin bulunamadı."
 
@@ -3624,11 +3657,11 @@ msgstr "Gizli bilgi tespit edilmedi"
 msgid "No sites granted yet — Vexel stays dormant on unknown origins."
 msgstr "Henüz site izni verilmedi — Vexel bilinmeyen kaynaklarda etkin kalmaz."
 
-#: src/features/snippet-panel.ts:333
+#: src/features/snippet-panel.ts:332
 msgid "No snippet matches this search."
 msgstr "Bu arama için kod parçacığı eşleşmesi yok."
 
-#: src/features/snippet-panel.ts:332
+#: src/features/snippet-panel.ts:331
 msgid "No snippets yet — save one from the code toolbar or below."
 msgstr "Henüz kod parçacığı yok — kod araç çubuğundan veya aşağıdan bir tane kaydedin."
 
@@ -3636,7 +3669,7 @@ msgstr "Henüz kod parçacığı yok — kod araç çubuğundan veya aşağıdan
 msgid "No speech engine is available in this context."
 msgstr "Bu bağlamda konuşma motoru mevcut değil."
 
-#: src/features/ocr-preview-card.ts:321
+#: src/features/ocr-preview-card.ts:320
 msgid "no structure is invented."
 msgstr "hiç yapı icat edilmedi."
 
@@ -3656,7 +3689,7 @@ msgstr "Henüz görev yok — konuşmadan bir kontrol listesini TODO.md'ye alın
 msgid "No thread"
 msgstr "Konu yok"
 
-#: src/features/workflow-runner-panel.ts:393
+#: src/features/workflow-runner-panel.ts:398
 msgid "No thread found to attach the workflow to."
 msgstr "Akışın ekleneceği bir konuşma bulunamadı."
 
@@ -3711,7 +3744,7 @@ msgstr "Henüz hiçbir şey eklenmedi."
 msgid "Nothing attaches — the store is empty or nothing matches this workspace."
 msgstr "Hiçbir şey eklenmiyor — depo boş ya da bu çalışma alanıyla eşleşen bir şey yok."
 
-#: src/features/branch-panel.ts:366
+#: src/features/branch-panel.ts:365
 msgid "Nothing captured yet — captured threads and their forks appear here."
 msgstr "Henüz hiçbir şey yakalanmadı — yakalanan konular ve dalları burada görünür."
 
@@ -3720,7 +3753,7 @@ msgstr "Henüz hiçbir şey yakalanmadı — yakalanan konular ve dalları burad
 msgid "Nothing captured yet."
 msgstr "Henüz hiçbir şey yakalanmadı."
 
-#: src/features/reading-panel.ts:505
+#: src/features/reading-panel.ts:504
 msgid "Nothing extracted — no TODOs, commands or links in this answer."
 msgstr "Hiçbir şey çıkarılmadı — bu cevabda TODO'lar, komutlar veya bağlantılar yok."
 
@@ -3728,15 +3761,15 @@ msgstr "Hiçbir şey çıkarılmadı — bu cevabda TODO'lar, komutlar veya bağ
 msgid "Nothing heard — try again."
 msgstr "Hiçbir şey duyulmadı — tekrar deneyin."
 
-#: src/features/deep-links.ts:271
+#: src/features/deep-links.ts:270
 msgid "Nothing installs until you choose Import."
 msgstr "İçe Aktar’ı seçene kadar hiçbir şey kurulmaz."
 
-#: src/features/clipper-panel.ts:212
+#: src/features/clipper-panel.ts:211
 msgid "Nothing is stored — the clip lives in this card only."
 msgstr "Hiçbir şey saklanmadı — bu kartta yalnızca klip var."
 
-#: src/features/ocr-preview-card.ts:304
+#: src/features/ocr-preview-card.ts:303
 msgid "Nothing readable outside the blurred regions."
 msgstr "Bulanık bölgelerin dışında okunabilir bir şey yok."
 
@@ -3748,20 +3781,20 @@ msgstr "Arşivlemek için güvenli bir şey yok — tüm yol reddedildi"
 msgid "Nothing to attach — collect first."
 msgstr "Eklenacak bir şey yok — önce toplayın."
 
-#: src/features/clipper-panel.ts:290
+#: src/features/clipper-panel.ts:289
 msgid "Nothing to attach — the clip is empty."
 msgstr "Eklenacak bir şey yok — klip boş."
 
-#: src/features/compare-panel.ts:505
-#: src/features/compare-panel.ts:539
+#: src/features/compare-panel.ts:504
+#: src/features/compare-panel.ts:538
 msgid "Nothing to compare — both sides are empty."
 msgstr "Karşılaştırılacak bir şey yok — her iki taraf boş."
 
-#: src/features/compare-panel.ts:504
+#: src/features/compare-panel.ts:503
 msgid "Nothing to compare yet — pick two answers or threads."
 msgstr "Henüz karşılaştırılacak bir şey yok — iki cevabı veya konuyu seçin."
 
-#: src/features/compare-panel.ts:679
+#: src/features/compare-panel.ts:678
 msgid "Nothing to compare yet."
 msgstr "Henüz karşılaştırılacak bir şey yok."
 
@@ -3777,12 +3810,12 @@ msgstr "Henüz önizlenecek bir şey yok — önce bir özellik kullanın."
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "Henüz okunacak bir şey yok — cevapları olan bir konuyu açın."
 
-#: src/features/reading-panel.ts:342
-#: src/features/reading-panel.ts:436
+#: src/features/reading-panel.ts:341
+#: src/features/reading-panel.ts:435
 msgid "Nothing to summarize — this answer has no prose."
 msgstr "Özetlenecek bir şey yok — bu cevabın düz metni yok."
 
-#: src/features/budget-panel.ts:252
+#: src/features/budget-panel.ts:251
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Henüz özetlenecek bir şey yok — konu boş."
 
@@ -3800,7 +3833,7 @@ msgstr "Bildirimler"
 msgid "off"
 msgstr "kapalı"
 
-#: src/features/session-modes-bar.ts:196
+#: src/features/session-modes-bar.ts:201
 msgid "Off"
 msgstr "Kapalı"
 
@@ -3820,6 +3853,10 @@ msgstr "Tamam"
 msgid "older lines behind the window cap"
 msgstr "pencere sınırının ardındaki eski satırlar"
 
+#: src/features/omnibox-bridge.ts:41
+msgid "Omnibox pack inserted — review before sending."
+msgstr "Omnibox pack inserted — review before sending."
+
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "çık"
@@ -3836,7 +3873,7 @@ msgstr "Sayfada (yazarken asla)"
 msgid "On-device AI"
 msgstr "Cihaz üzerinde AI"
 
-#: src/features/reading-panel.ts:447
+#: src/features/reading-panel.ts:446
 msgid "on-device model"
 msgstr "cihaz üzerinde model"
 
@@ -3848,35 +3885,35 @@ msgstr "Yalnızca cihaz üzerindeki ses motorları"
 msgid "Only cloud speech engines are available, and Local only is on."
 msgstr "Yalnızca bulut konuşma motorları mevcut ve Yerel yalnızca açık."
 
-#: src/features/compare-panel.ts:523
-#: src/features/compare-panel.ts:551
+#: src/features/compare-panel.ts:522
+#: src/features/compare-panel.ts:550
 msgid "only in A"
 msgstr "yalnızca A'da"
 
 #. placeholder {0}: String(pair.aIndex + 1)
-#: src/features/compare-panel.ts:478
+#: src/features/compare-panel.ts:477
 msgid "only in A{0}"
 msgstr "yalnızca A{0}'da"
 
-#: src/features/compare-panel.ts:527
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:526
+#: src/features/compare-panel.ts:552
 msgid "only in B"
 msgstr "yalnızca B'de"
 
 #. placeholder {0}: String((pair.bIndex ?? 0) + 1)
-#: src/features/compare-panel.ts:479
+#: src/features/compare-panel.ts:478
 msgid "only in B{0}"
 msgstr "yalnızca B{0}'da"
 
-#: src/popup.ts:552
+#: src/popup.ts:545
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Turu yeniden çalıştırmak için bir Google AI Modu sekmesi açın"
 
-#: src/popup.ts:573
+#: src/popup.ts:566
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "Eğitimleri çalıştırmak için bir Google AI Mode sekmesi açın"
 
-#: src/popup.ts:269
+#: src/popup.ts:266
 msgid "Open Google AI Mode"
 msgstr "Google AI Modunu Aç"
 
@@ -3892,7 +3929,7 @@ msgstr "Bununla yeni sohbet aç"
 msgid "Open questions (one per line)"
 msgstr "Açık sorular (satır başına bir)"
 
-#: src/popup.ts:736
+#: src/popup.ts:729
 msgid "Open settings"
 msgstr "Ayarları aç"
 
@@ -3900,7 +3937,7 @@ msgstr "Ayarları aç"
 msgid "Open source page"
 msgstr "Kaynak kodu sayfasını aç"
 
-#: src/features/budget-panel.ts:293
+#: src/features/budget-panel.ts:292
 msgid "Open the attachment manager to remove large attachments."
 msgstr "Büyük eklemeleri kaldırmak için ek yöneticisini açın."
 
@@ -3937,7 +3974,7 @@ msgstr "Konu kitaplığı panelini aç"
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Köprüyü eşleştirmek için Vexel açılır penceresini açın"
 
-#: src/popup.ts:748
+#: src/popup.ts:741
 msgid "Open workspace"
 msgstr "Çalışma alanını aç"
 
@@ -3949,12 +3986,12 @@ msgstr "Yavaş SQL sorgularını, bileşik dizinleri ve yürütme planlarını o
 msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
 msgstr "İsteğe bağlı, yalnızca toplu sayaçlar — varsayılan olarak kapalı, tanımlayıcı yok, eşik altındaki gruplar cihazdan asla çıkmaz ve yük önizlemesi gönderilenin bire bir aynısıdır. Kendi barındırmanız için kendi toplayıcınıza yönlendirin."
 
-#: src/features/reading-panel.ts:232
+#: src/features/reading-panel.ts:231
 msgid "Outline"
 msgstr "Ana hatlar"
 
 #. placeholder {0}: String(outline.entries.length)
-#: src/features/reading-panel.ts:495
+#: src/features/reading-panel.ts:494
 msgid "Outline truncated at {0} entries."
 msgstr "Ana hatlar {0} girdide kesildi."
 
@@ -3980,14 +4017,16 @@ msgstr "Geçersiz kıl ve beceriyi kaydet"
 msgid "Override saved"
 msgstr "Geçersiz kılma kaydedildi"
 
-#: src/features/prompt-lint-card.ts:193
+#: src/features/prompt-lint-card.ts:192
 msgid "Oversized"
 msgstr "Boyut aşımlı"
 
 #: src/features/code-save.ts:377
-#: src/features/code-save.ts:677
-#: src/features/code-save.ts:700
-#: src/features/code-save.ts:712
+#: src/features/code-save.ts:718
+#: src/features/code-save.ts:765
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:785
+#: src/features/code-save.ts:797
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Üzerine yaz"
@@ -3997,7 +4036,7 @@ msgid "Pack"
 msgstr "Paketle"
 
 #. placeholder {0}: action.pack.id
-#: src/features/deep-links.ts:312
+#: src/features/deep-links.ts:311
 msgid "Pack \"{0}\" imported"
 msgstr "\"{0}\" paketi içe aktarıldı"
 
@@ -4030,11 +4069,11 @@ msgstr "Git diff paketleniyor..."
 msgid "Packs"
 msgstr "Paketler"
 
-#: src/features/clipper-panel.ts:234
+#: src/features/clipper-panel.ts:233
 msgid "Page clipped — review before attaching"
 msgstr "Sayfa kırpıldı — eklemeden önce gözden geçirin"
 
-#: src/popup.ts:698
+#: src/popup.ts:691
 msgid "Pair"
 msgstr "Eşleştir"
 
@@ -4042,7 +4081,7 @@ msgstr "Eşleştir"
 msgid "Pair bridge"
 msgstr "Köprüyü eşleştir"
 
-#: src/popup.ts:694
+#: src/popup.ts:687
 msgid "Paired ✓"
 msgstr "Eşleşti ✓"
 
@@ -4062,7 +4101,7 @@ msgstr "Önce bir yama yapıştırın"
 msgid "Paste a thread to extract preference suggestions…"
 msgstr "Tercih önerileri çıkarmak için bir konuşma yapıştırın…"
 
-#: src/features/workflow-runner-panel.ts:216
+#: src/features/workflow-runner-panel.ts:221
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Bir vexel.workflow/v1 JSON belgesi yapıştırın"
 
@@ -4083,7 +4122,7 @@ msgid "Paste inline"
 msgstr "Satır içi yapıştır"
 
 #: src/options.ts:109
-#: src/popup.ts:404
+#: src/popup.ts:397
 msgid "Paste interception"
 msgstr "Yapıştırma yakalama"
 
@@ -4161,7 +4200,7 @@ msgstr "duraklatıldı"
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: src/features/budget-panel.ts:189
+#: src/features/budget-panel.ts:188
 msgid "Per-turn cost"
 msgstr "Tur başına maliyet"
 
@@ -4173,19 +4212,19 @@ msgstr "Performans"
 msgid "Permission denied — nothing was changed."
 msgstr "İzin reddedildi — hiçbir şey değiştirilmedi."
 
-#: src/features/citations-panel.ts:335
+#: src/features/citations-panel.ts:334
 msgid "Permission or network unavailable — no check performed."
 msgstr "İzin veya ağ kullanılamaz — denetim yapılmadı."
 
-#: src/features/citations-panel.ts:348
+#: src/features/citations-panel.ts:347
 msgid "Permission or network unavailable — no fetch performed."
 msgstr "İzin veya ağ kullanılamaz — getirme işlemi yapılmadı."
 
-#: src/features/prompt-lint-card.ts:192
+#: src/features/prompt-lint-card.ts:191
 msgid "Personal data"
 msgstr "Kişisel veri"
 
-#: src/features/prompt-lint-card.ts:177
+#: src/features/prompt-lint-card.ts:176
 msgid "Personal data detected — redact or review before sending."
 msgstr "Kişisel veri tespit edildi — göndermeden önce gizleyin veya inceleyin."
 
@@ -4198,12 +4237,12 @@ msgstr "kişisel veriler sansürlendi"
 msgid "Personalization"
 msgstr "Kişiselleştirme"
 
-#: src/fs-host/main.ts:322
-#: src/fs-host/main.ts:329
+#: src/fs-host/main.ts:476
+#: src/fs-host/main.ts:483
 msgid "Pick failed — try again."
 msgstr "Seçim başarısız — tekrar deneyin."
 
-#: src/fs-host/main.ts:285
+#: src/fs-host/main.ts:439
 msgid "Pick folder"
 msgstr "Klasör seç"
 
@@ -4220,7 +4259,7 @@ msgstr "Sabitleme geçersiz kildi"
 msgid "pinned"
 msgstr "sabitlendi"
 
-#: src/features/instant-preview.ts:316
+#: src/features/instant-preview.ts:319
 #: src/features/thread-library-panel.ts:383
 msgid "Pinned"
 msgstr "Sabitlendi"
@@ -4253,7 +4292,7 @@ msgstr "Oynat"
 msgid "Policy refuses"
 msgstr "İlce reddediyor"
 
-#: src/features/secrets-dialog.ts:100
+#: src/features/secrets-dialog.ts:99
 msgid "Possible secrets detected"
 msgstr "Olası gizli bilgiler tespit edildi"
 
@@ -4309,7 +4348,7 @@ msgstr "Tercih edilen ses"
 msgid "Press keys…"
 msgstr "Tuşlara basın…"
 
-#: src/features/branch-panel.ts:264
+#: src/features/branch-panel.ts:263
 msgid "Press Prune again to delete this branch."
 msgstr "Bu dalı silmek için Prune tuşuna tekrar basın."
 
@@ -4329,7 +4368,7 @@ msgstr "Önceki blok"
 msgid "Previous code block"
 msgstr "Önceki kod bloğu"
 
-#: src/features/code-repair.ts:915
+#: src/features/code-repair.ts:914
 msgid "Previous error"
 msgstr "Önceki hata"
 
@@ -4346,7 +4385,7 @@ msgid "Privacy & redaction"
 msgstr "Gizlilik ve kapatma"
 
 #: src/options.ts:1127
-#: src/popup.ts:458
+#: src/popup.ts:451
 msgid "Profile"
 msgstr "Profil"
 
@@ -4371,7 +4410,7 @@ msgstr "Profiller & site başına ayarlar"
 msgid "Project instructions"
 msgstr "Proje talimatları"
 
-#: src/features/snippet-panel.ts:343
+#: src/features/snippet-panel.ts:342
 msgid "prompt"
 msgstr "istem"
 
@@ -4396,24 +4435,24 @@ msgstr "İstem geçmişi kullanılamıyor"
 msgid "Prompt history opened"
 msgstr "İstem geçmişi açıldı"
 
-#: src/features/prompt-lint-card.ts:219
-#: src/features/prompt-lint-card.ts:224
+#: src/features/prompt-lint-card.ts:218
+#: src/features/prompt-lint-card.ts:223
 msgid "Prompt lint"
 msgstr "İstem kontrolü"
 
-#: src/features/prompt-lint-card.ts:224
+#: src/features/prompt-lint-card.ts:223
 msgid "Prompt lint — send prevented"
 msgstr "İstem kontrolü — gönderme engellendi"
 
-#: src/features/prompt-lint-card.ts:292
+#: src/features/prompt-lint-card.ts:291
 msgid "Prompt lint clean"
 msgstr "İstem kontrolü temizlendi"
 
-#: src/features/prompt-lint-card.ts:291
+#: src/features/prompt-lint-card.ts:290
 msgid "Prompt lint clean — draft updated."
 msgstr "İstem kontrolü temizlendi — taslak güncellendi."
 
-#: src/features/prompt-lint-card.ts:436
+#: src/features/prompt-lint-card.ts:435
 msgid "Prompt lint: "
 msgstr "İstem kontrolü: "
 
@@ -4421,16 +4460,16 @@ msgstr "İstem kontrolü: "
 #~ msgid "Prompt skills, hands on"
 #~ msgstr "Prompt becerileri, uygulamalı"
 
-#: src/features/snippet-panel.ts:210
+#: src/features/snippet-panel.ts:209
 msgid "Prompts"
 msgstr "İstemler"
 
-#: src/features/branch-panel.ts:345
+#: src/features/branch-panel.ts:344
 #: src/features/checkpoint-timeline-surface.ts:147
 msgid "Prune"
 msgstr " budama"
 
-#: src/features/branch-panel.ts:458
+#: src/features/branch-panel.ts:457
 msgid "Pruning applies to a branch leaf."
 msgstr "Budama bir dal yaprağına uygulanır."
 
@@ -4442,19 +4481,19 @@ msgstr "Pyodide pakette yok — Python hücreleri isteğe bağlı çalışma ort
 msgid "Quarantined — select to review"
 msgstr "Karantinaya alındı — incelemek için seçin"
 
-#: src/features/skill-review.ts:196
+#: src/features/skill-review.ts:197
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "Karantinaya alındı — bu yeteneği inceleyene kadar istemlere enjekte edemezsiniz."
 
 #. placeholder {0}: String(warning.range.lo)
 #. placeholder {1}: String(warning.range.hi)
-#: src/features/budget-panel.ts:365
+#: src/features/budget-panel.ts:364
 msgid "range {0}–{1}"
 msgstr "aralık {0}–{1}"
 
 #. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
 #. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
-#: src/features/budget-panel.ts:337
+#: src/features/budget-panel.ts:336
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "aralık {0}–{1} belirteci (varsayılan pencere)"
 
@@ -4478,8 +4517,8 @@ msgstr "Yeniden gömme reddedildi"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Yeniden gömülüyor {0} / {1} ({2}%)"
 
-#: src/features/workflow-runner-panel.ts:358
-#: src/features/workflow-runner-panel.ts:359
+#: src/features/workflow-runner-panel.ts:363
+#: src/features/workflow-runner-panel.ts:364
 msgid "Re-insert prompt"
 msgstr "İstemi yeniden ekle"
 
@@ -4526,11 +4565,11 @@ msgstr "Sesli okuma sürdürüldü"
 msgid "Read-aloud stopped"
 msgstr "Sesli okuma durduruldu"
 
-#: src/features/citations-panel.ts:342
+#: src/features/citations-panel.ts:341
 msgid "Reader view"
 msgstr "Okuma görünümü"
 
-#: src/features/reading-panel.ts:228
+#: src/features/reading-panel.ts:227
 msgid "Reading actions"
 msgstr "Okuma eylemleri"
 
@@ -4540,7 +4579,7 @@ msgstr "Okuma eylemleri"
 msgid "Reading block {0} of {1}"
 msgstr "Blok {0} / {1} okunuyor"
 
-#: src/features/reading-panel.ts:575
+#: src/features/reading-panel.ts:574
 msgid "Reading digest copied as Markdown."
 msgstr "Okun özeti Markdown olarak kopyalandı."
 
@@ -4548,12 +4587,12 @@ msgstr "Okun özeti Markdown olarak kopyalandı."
 msgid "Reading disk state…"
 msgstr "Disk durumu okunuyor…"
 
-#: src/features/reading-panel.ts:204
-#: src/features/reading-panel.ts:209
+#: src/features/reading-panel.ts:203
+#: src/features/reading-panel.ts:208
 msgid "Reading mode"
 msgstr "Okuma modu"
 
-#: src/features/reading-panel.ts:266
+#: src/features/reading-panel.ts:265
 msgid "Reading mode opened"
 msgstr "Okuma modu açıldı"
 
@@ -4570,16 +4609,16 @@ msgstr "Hazır — {0} blok"
 msgid "Really clear?"
 msgstr "Gerçekten temizle?"
 
-#: src/features/code-repair.ts:615
+#: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "{engineLabel} ile yeniden birleştirildi ve doğrulandı ({durationMs} ms)"
 
-#: src/features/code-repair.ts:622
+#: src/features/code-repair.ts:621
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Bölünmüş bloklardan yeniden birleştirildi (yerel sözdizimi kontrolü mevcut değil)"
 
 #: src/options.ts:116
-#: src/popup.ts:410
+#: src/popup.ts:403
 msgid "Recent files cache"
 msgstr "Son dosyalar önbelleği"
 
@@ -4591,23 +4630,23 @@ msgstr "Son kullanılan:"
 msgid "Recently Used"
 msgstr "Son Kullanılanlar"
 
-#: src/features/ocr-preview-card.ts:208
+#: src/features/ocr-preview-card.ts:207
 msgid "Recognized on-device — edit before attaching."
 msgstr "Cihazda tanındı — eklemeden önce düzenle."
 
-#: src/features/ocr-preview-card.ts:198
+#: src/features/ocr-preview-card.ts:197
 msgid "Recognized text"
 msgstr "Tanınan metin"
 
-#: src/features/ocr-preview-card.ts:211
+#: src/features/ocr-preview-card.ts:210
 msgid "Recognized text — edit before attaching"
 msgstr "Tanınan metin — eklemeden önce düzenle"
 
-#: src/features/ocr-preview-card.ts:346
+#: src/features/ocr-preview-card.ts:345
 msgid "Recognized text attached."
 msgstr "Tanınan metin eklendi."
 
-#: src/features/ocr-preview-card.ts:344
+#: src/features/ocr-preview-card.ts:343
 msgid "Recognized text copied — no composer found."
 msgstr "Tanınan metin kopyalandı — besteci bulunamadı."
 
@@ -4619,19 +4658,19 @@ msgstr "Yetenek olarak kaydet"
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Git tarafından yoksayılan dosyaları içeriğe özyineli olarak paketle"
 
-#: src/features/prompt-lint-card.ts:185
+#: src/features/prompt-lint-card.ts:184
 msgid "Redact personal data"
 msgstr "Kişisel verileri düzenle"
 
-#: src/features/export-dialog.ts:275
+#: src/features/export-dialog.ts:274
 msgid "Redact possible secrets (M18 scan)"
 msgstr "Olası gizli bilgileri düzenle (M18 taraması)"
 
-#: src/features/prompt-lint-card.ts:184
+#: src/features/prompt-lint-card.ts:183
 msgid "Redact secrets"
 msgstr "Gizli bilgileri düzenle"
 
-#: src/features/prompt-lint-card.ts:324
+#: src/features/prompt-lint-card.ts:323
 msgid "Redact this finding"
 msgstr "Bu bulguyu düzenle"
 
@@ -4642,8 +4681,9 @@ msgstr "Bu bulguyu düzenle"
 msgid "Reference \"{0}\" added"
 msgstr "\"{0}\" referansı eklendi"
 
-#: src/features/branch-panel.ts:157
+#: src/features/branch-panel.ts:156
 #: src/features/error-viewer-panel.ts:200
+#: src/features/live-context-surface.ts:175
 msgid "Refresh"
 msgstr "Yenile"
 
@@ -4657,7 +4697,7 @@ msgstr "Reddedildi."
 msgid "Reject"
 msgstr "Reddet"
 
-#: src/features/skill-review.ts:323
+#: src/features/skill-review.ts:324
 msgid "Reject & remove"
 msgstr "Reddet & kaldır"
 
@@ -4705,7 +4745,7 @@ msgstr "hatayı kaldır"
 msgid "Remove failed: {errMsg}"
 msgstr "Kaldırma başarısız: {errMsg}"
 
-#: src/features/budget-panel.ts:301
+#: src/features/budget-panel.ts:300
 msgid "Remove large attachments"
 msgstr "Büyük ekleri kaldır"
 
@@ -4729,6 +4769,10 @@ msgstr "Seçilenleri kaldır"
 #: src/options.ts:497
 msgid "Remove the override for {0}"
 msgstr "{0} için geçersiz kılmayı kaldır"
+
+#: src/features/live-context-surface.ts:143
+msgid "removed"
+msgstr "removed"
 
 #: src/features/prompt-history-panel.ts:472
 msgid "Removed from favorites."
@@ -4755,8 +4799,8 @@ msgstr "Onar"
 msgid "Repair scan interval (ms)"
 msgstr "Onarım tarama aralığı (ms)"
 
+#: src/features/code-repair.ts:585
 #: src/features/code-repair.ts:586
-#: src/features/code-repair.ts:587
 msgid "Repaired"
 msgstr "Onarıldı"
 
@@ -4768,7 +4812,7 @@ msgstr "Tekrarlanan adım"
 msgid "repeats"
 msgstr "tekrar"
 
-#: src/popup.ts:282
+#: src/popup.ts:279
 msgid "Report a bug"
 msgstr "Hata bildir"
 
@@ -4854,8 +4898,8 @@ msgstr "Sıfırlamadan önceki ayarları geri yükle"
 msgid "Restored personal data (kept on this device)"
 msgstr "Kişisel veriler geri yüklendi (bu cihazda tutuldu)"
 
-#: src/features/reading-panel.ts:395
-#: src/features/reading-panel.ts:487
+#: src/features/reading-panel.ts:394
+#: src/features/reading-panel.ts:486
 msgid "Restored turn — the outline works, but there is nothing to jump to."
 msgstr "Sıra geri yüklendi — ana çalışıyor, ancak atlanacak bir şey yok."
 
@@ -4889,12 +4933,16 @@ msgstr "Başarısızlıkta geri al"
 msgid "reverted"
 msgstr "geri alındı"
 
-#: src/features/code-save.ts:811
-#: src/features/code-save.ts:932
+#: src/features/code-save.ts:907
+#: src/features/code-save.ts:1056
 msgid "Reverted {relPath}"
 msgstr "{relPath} geri alındı"
 
-#: src/features/prompt-lint-card.ts:439
+#: src/features/code-save.ts:672
+msgid "Reverted {undoRelPath}"
+msgstr "Reverted {undoRelPath}"
+
+#: src/features/prompt-lint-card.ts:438
 msgid "Review"
 msgstr "İncele"
 
@@ -4924,7 +4972,7 @@ msgid "Review mode: draft the review checklist"
 msgstr "İnceleme modu: inceleme listesi taslağı"
 
 #. placeholder {0}: model.name
-#: src/features/skill-review.ts:180
+#: src/features/skill-review.ts:181
 msgid "Review skill \"{0}\""
 msgstr "\"{0}\" becerisini incele"
 
@@ -4936,7 +4984,7 @@ msgstr "Eklemeden önce bulguları gözden geçirin"
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "Raporu inceleyin, ardından kopyalayın veya indirin — siz gönderirsiniz."
 
-#: src/features/clipper-panel.ts:271
+#: src/features/clipper-panel.ts:270
 msgid "review the scan rules before sending."
 msgstr "Göndermeden önce tarama kurallarını inceleyin."
 
@@ -5027,11 +5075,11 @@ msgstr "Kurallar:"
 
 #: src/features/command-run-surface.ts:267
 #: src/features/notebook-panel.ts:342
-#: src/features/palette/view.ts:104
+#: src/features/palette/view.ts:107
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:104
+#: src/features/palette/view.ts:107
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -5080,9 +5128,9 @@ msgstr "Çalışıyor…"
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
 msgstr "Sadece bu cihazda çalışır — Vexel'in gönderdiğiniz hiçbir şey yüklenmez."
 
-#: src/features/compare-panel.ts:515
-#: src/features/compare-panel.ts:551
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:514
+#: src/features/compare-panel.ts:550
+#: src/features/compare-panel.ts:552
 msgid "same"
 msgstr "aynı"
 
@@ -5105,8 +5153,9 @@ msgid "Sandbox composer — try a slash skill here"
 msgstr "Kum besteci — burada bir eğik çizgi becerisi deneyin"
 
 #: src/features/code-save.ts:292
-#: src/features/code-save.ts:880
-#: src/features/code-save.ts:897
+#: src/features/code-save.ts:976
+#: src/features/code-save.ts:996
+#: src/features/code-save.ts:1008
 msgid "Save"
 msgstr "Kaydet"
 
@@ -5119,16 +5168,16 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "Kod bloğunu Vexel Bridge üzerinden yerel dosyaya kaydet"
 
 #: src/options.ts:112
-#: src/popup.ts:406
+#: src/popup.ts:399
 msgid "Save code to file"
 msgstr "Kodu dosyaya kaydet"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:702
-#: src/features/code-save.ts:835
-#: src/features/code-save.ts:882
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:931
+#: src/features/code-save.ts:978
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Kaydetme, çalışma alanı ilkesi tarafından engellendi: {0}"
 
@@ -5142,7 +5191,7 @@ msgid "Save skill"
 msgstr "Beceriyi kaydet"
 
 #: src/features/code-toolbar/toolbar.ts:22
-#: src/features/snippet-panel.ts:470
+#: src/features/snippet-panel.ts:469
 msgid "Save snippet"
 msgstr "Kod parçacığını kaydet"
 
@@ -5150,7 +5199,7 @@ msgstr "Kod parçacığını kaydet"
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Mevcut ayarları adlandırılmış bir profil olarak kaydedin, profiller arasında geçiş yapın ve birini siteye sabitleyin."
 
-#: src/features/snippet-panel.ts:459
+#: src/features/snippet-panel.ts:458
 msgid "Save this thread's code blocks"
 msgstr "Bu konuşmanın kod bloklarını kaydet"
 
@@ -5163,10 +5212,13 @@ msgstr "Dosyaya kaydet"
 msgid "Saved"
 msgstr "Kaydedildi"
 
-#: src/features/code-save.ts:694
-#: src/features/code-save.ts:923
+#: src/features/code-save.ts:1047
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} kaydedildi ({remoteBytes} B)"
+
+#: src/features/code-save.ts:747
+msgid "Saved {relPath} ({writtenBytes} B)"
+msgstr "Saved {relPath} ({writtenBytes} B)"
 
 #: src/features/code-save.ts:629
 msgid "Saved ✓"
@@ -5180,15 +5232,19 @@ msgstr "Kaydedilen konuşmalar"
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "Kaydedilen konuşmalar şifreli — okumak için kitaplık panelini açın."
 
-#: src/features/code-save.ts:721
-#: src/features/code-save.ts:911
+#: src/features/code-save.ts:807
+#: src/features/code-save.ts:1025
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Yerel olarak kaydedildi: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:687
-#: src/features/code-save.ts:781
-#: src/features/code-save.ts:866
-#: src/features/code-save.ts:868
+#: src/features/code-save.ts:746
+msgid "Saved locally: {relPath} ({writtenBytes} B)"
+msgstr "Saved locally: {relPath} ({writtenBytes} B)"
+
+#: src/features/code-save.ts:728
+#: src/features/code-save.ts:877
+#: src/features/code-save.ts:962
+#: src/features/code-save.ts:964
 msgid "Saving..."
 msgstr "Kaydediliyor..."
 
@@ -5219,7 +5275,7 @@ msgstr "Bu cihazda ekran görüntüsü kırpma başarısız oldu"
 msgid "Screenshot crop failed on this device"
 msgstr "Ekran görüntüsü metin tanıma"
 
-#: src/features/ocr-preview-card.ts:193
+#: src/features/ocr-preview-card.ts:192
 msgid "Screenshot text recognition"
 msgstr "Ekran görüntüsü metin tanıma"
 
@@ -5231,7 +5287,7 @@ msgstr "Son prompta kaydır"
 msgid "Scroll to your last prompt"
 msgstr "Son promptunuza kaydırın"
 
-#: src/features/palette/view.ts:168
+#: src/features/palette/view.ts:171
 msgid "Search a skill or file..."
 msgstr "Bir beceri veya dosya arayın..."
 
@@ -5259,7 +5315,7 @@ msgstr "Promptları arayın…"
 msgid "Search settings"
 msgstr "Ayarları arayın"
 
-#: src/features/snippet-panel.ts:203
+#: src/features/snippet-panel.ts:202
 msgid "Search snippets"
 msgstr "Kod parçacıklarını arayın"
 
@@ -5289,7 +5345,7 @@ msgid "Searching skills.sh..."
 msgstr "Beceri.sh aranıyor..."
 
 #. placeholder {0}: String(findings.length)
-#: src/features/clipper-panel.ts:269
+#: src/features/clipper-panel.ts:268
 msgid "Secret findings attached ({0})"
 msgstr "Gizli bulgular eklendi ({0})"
 
@@ -5297,7 +5353,7 @@ msgstr "Gizli bulgular eklendi ({0})"
 msgid "Secret scan off (secrets.scanMode)"
 msgstr "Gizli tarama kapalı (secrets.scanMode)"
 
-#: src/features/prompt-lint-card.ts:191
+#: src/features/prompt-lint-card.ts:190
 msgid "Secrets"
 msgstr "Gizlilik"
 
@@ -5333,15 +5389,15 @@ msgstr "Güvenlik taraması: {0} bulgu"
 msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
 msgstr "Güvenlik taraması: bu blokta {0} bulgu — uygulamadan önce gözden geçirin (düzeltme ipuçları altbilgide)."
 
-#: src/features/branch-panel.ts:388
+#: src/features/branch-panel.ts:387
 msgid "Select a branch leaf to annotate first."
 msgstr "Önceki bir dal yapısını işaretlemek için seçin."
 
-#: src/features/session-modes-bar.ts:327
+#: src/features/session-modes-bar.ts:332
 msgid "Select a session mode first."
 msgstr "Önce bir oturum modu seçin."
 
-#: src/features/export-dialog.ts:200
+#: src/features/export-dialog.ts:199
 msgid "Select all"
 msgstr "Tümünü seç"
 
@@ -5349,7 +5405,7 @@ msgstr "Tümünü seç"
 msgid "Select all notes"
 msgstr "Tümünü seç"
 
-#: src/features/export-dialog.ts:204
+#: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "Hiçbirini seçme"
 
@@ -5366,11 +5422,11 @@ msgstr "seçildi"
 msgid "Selector hot-patches"
 msgstr "eçici hızlı yamaları"
 
-#: src/features/prompt-lint-card.ts:370
+#: src/features/prompt-lint-card.ts:369
 msgid "Send allowed for this draft"
 msgstr "Bu taslak için gönderime izin verildi"
 
-#: src/features/prompt-lint-card.ts:366
+#: src/features/prompt-lint-card.ts:365
 msgid "Send anyway"
 msgstr "Yine de gönder"
 
@@ -5389,20 +5445,20 @@ msgstr "Şimdi gönder"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Hatalar, güvenlik durumu durumları, yarış koşulları ve sürdürülebilirlik odaklı üst düzey kod incelemesi."
 
-#: src/features/workflow-runner-panel.ts:368
+#: src/features/workflow-runner-panel.ts:373
 msgid "Sent? Capture the answer, then continue."
 msgstr "Gönderdin mi? Yanıtı yakala ve devam et."
 
-#: src/features/session-modes-bar.ts:284
+#: src/features/session-modes-bar.ts:289
 msgid "Session mode off."
 msgstr "Oturum modu kapatıldı."
 
 #. placeholder {0}: active.label
-#: src/features/session-modes-bar.ts:269
+#: src/features/session-modes-bar.ts:274
 msgid "Session mode: {0}"
 msgstr "Oturum modu: {0}"
 
-#: src/features/session-modes-bar.ts:269
+#: src/features/session-modes-bar.ts:274
 msgid "Session mode: none"
 msgstr "Oturum modu: yok"
 
@@ -5414,15 +5470,15 @@ msgstr "Oturum sıfırlandı."
 msgid "Set an https collection endpoint to preview the payload."
 msgstr "Yükü önizlemek için bir https toplama uç noktası ayarlayın."
 
-#: src/features/session-modes-bar.ts:55
+#: src/features/session-modes-bar.ts:54
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "Konuşmayı Mimar moduna alır — koddan önce sistemler ve ödünleşimler."
 
-#: src/features/session-modes-bar.ts:57
+#: src/features/session-modes-bar.ts:56
 msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
 msgstr "Konuşmayı Hata Ayıklayıcı moduna alır — kanıt öncelikli kök neden analizi."
 
-#: src/features/session-modes-bar.ts:56
+#: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Konuşmayı İnceleyici moduna alır — titiz ve yapılandırılmış kod incelemesi."
 
@@ -5480,19 +5536,19 @@ msgstr "Bu çizelgeyi göster"
 msgid "Showing {0} of {1} entries"
 msgstr "{1} girdiden {0} tanesi gösteriliyor"
 
-#: src/features/compare-panel.ts:285
+#: src/features/compare-panel.ts:284
 msgid "Side A"
 msgstr "Taraf A"
 
-#: src/features/compare-panel.ts:287
+#: src/features/compare-panel.ts:286
 msgid "Side A answer"
 msgstr "Taraf A yanıtı"
 
-#: src/features/compare-panel.ts:289
+#: src/features/compare-panel.ts:288
 msgid "Side B"
 msgstr "Taraf B"
 
-#: src/features/compare-panel.ts:291
+#: src/features/compare-panel.ts:290
 msgid "Side B answer"
 msgstr "Taraf B yanıtı"
 
@@ -5541,7 +5597,7 @@ msgid "Skill \"{0}\" added"
 msgstr "\"{0}\" becerisi eklendi"
 
 #. placeholder {0}: action.name
-#: src/features/deep-links.ts:303
+#: src/features/deep-links.ts:302
 msgid "Skill \"{0}\" imported — review it to enable"
 msgstr "\"{0}\" yeteneği içe aktarıldı — etkinleştirmek için inceleyin"
 
@@ -5604,9 +5660,9 @@ msgstr "Beceri güncellendi — yeniden incelemeye karantinada"
 msgid "Skill write failed"
 msgstr "Beceri yazma başarısız oldu"
 
-#: src/features/palette/view.ts:92
-#: src/features/palette/view.ts:159
-#: src/popup.ts:271
+#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:162
+#: src/popup.ts:268
 msgid "Skills"
 msgstr "Beceriler"
 
@@ -5636,40 +5692,40 @@ msgstr "Akıllı yapıştırma eki"
 msgid "Smart paste confidence (%)"
 msgstr "Akıllı yapıştırma güveni (%)"
 
-#: src/features/snippet-panel.ts:313
+#: src/features/snippet-panel.ts:312
 msgid "Snippet copied — no composer found."
 msgstr "Kod parçacığı kopyalandı — besteci bulunamadı."
 
-#: src/features/snippet-panel.ts:408
+#: src/features/snippet-panel.ts:407
 msgid "Snippet copied verbatim."
 msgstr "Kod parçacığı olduğu gibi kopyalandı."
 
-#: src/features/snippet-panel.ts:206
+#: src/features/snippet-panel.ts:205
 msgid "Snippet kind filter"
 msgstr "Kod parçacığı türü filtresi"
 
-#: src/features/snippet-panel.ts:185
-#: src/features/snippet-panel.ts:190
+#: src/features/snippet-panel.ts:184
+#: src/features/snippet-panel.ts:189
 msgid "Snippet library"
 msgstr "Kod parçacığı kütüphanesi"
 
-#: src/features/snippet-panel.ts:243
+#: src/features/snippet-panel.ts:242
 msgid "Snippet library opened"
 msgstr "Kod parçacığı kütüphanesi açıldı"
 
-#: src/features/code-repair.ts:1787
+#: src/features/code-repair.ts:1786
 msgid "Snippet save failed"
 msgstr "Kod parçacığı kaydı başarısız oldu"
 
-#: src/features/snippet-panel.ts:290
+#: src/features/snippet-panel.ts:289
 msgid "Snippet save refused — check the size caps."
 msgstr "Kod parçacığı kaydı reddedildi — boyut sınırlarını kontrol edin."
 
-#: src/features/code-repair.ts:1794
+#: src/features/code-repair.ts:1793
 msgid "Snippet saved to the library"
 msgstr "Kod parçacığı kütüphaneye kaydedildi"
 
-#: src/features/snippet-panel.ts:297
+#: src/features/snippet-panel.ts:296
 msgid "Snippet saved to the library."
 msgstr "Kod parçacığı kütüphaneye kaydedildi."
 
@@ -5701,17 +5757,17 @@ msgstr "Satırları sırala"
 msgid "Sorted by"
 msgstr "Sıralama göre"
 
-#: src/features/citations-panel.ts:175
-#: src/features/citations-panel.ts:180
+#: src/features/citations-panel.ts:174
+#: src/features/citations-panel.ts:179
 #: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "Kaynaklar"
 
-#: src/features/citations-panel.ts:246
+#: src/features/citations-panel.ts:245
 msgid "Sources copied as BibTeX."
 msgstr "Kaynaklar BibTeX olarak kopyalandı."
 
-#: src/features/citations-panel.ts:243
+#: src/features/citations-panel.ts:242
 msgid "Sources copied as Markdown."
 msgstr "Kaynaklar Markdown olarak kopyalandı."
 
@@ -5736,7 +5792,7 @@ msgstr "İndekse hazırlandı"
 msgid "Staging failed"
 msgstr "Hazırlama başarısız"
 
-#: src/popup.ts:278
+#: src/popup.ts:275
 msgid "Star on GitHub"
 msgstr "GitHub'da yıldızla"
 
@@ -5744,7 +5800,7 @@ msgstr "GitHub'da yıldızla"
 msgid "Start a new thread with the carry-over summary inserted"
 msgstr "Özet eklenmiş yeni sohbet başlat"
 
-#: src/features/workflow-runner-panel.ts:220
+#: src/features/workflow-runner-panel.ts:225
 msgid "Start custom workflow"
 msgstr "Özel akış başlat"
 
@@ -5762,8 +5818,8 @@ msgstr "Vexel kullanmaya başla"
 
 #. placeholder {0}: doc.name
 #. placeholder {0}: row.name
-#: src/features/workflow-runner-panel.ts:207
-#: src/features/workflow-runner-panel.ts:241
+#: src/features/workflow-runner-panel.ts:212
+#: src/features/workflow-runner-panel.ts:246
 msgid "Start workflow {0}"
 msgstr "Akışı başlat: {0}"
 
@@ -5773,7 +5829,7 @@ msgstr "İstatistikler JSON olarak panoya kopyalandı."
 
 #. placeholder {0}: String(stepIndex)
 #. placeholder {1}: String(workflow.steps.length)
-#: src/features/workflow-runner-panel.ts:265
+#: src/features/workflow-runner-panel.ts:270
 msgid "Step {0} of {1}"
 msgstr "Adım {0} / {1}"
 
@@ -5817,7 +5873,7 @@ msgstr "Depolama kullanımı sağlıklı"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "{0} MB / {1} MB depolama kullanıldı"
 
-#: src/features/snippet-panel.ts:237
+#: src/features/snippet-panel.ts:236
 msgid "Stored sealed on this device only."
 msgstr "Sadece bu cihazda mühürlü olarak saklandı."
 
@@ -5862,11 +5918,11 @@ msgstr "Öneriler (Benimse olmadan hiçbir şey uygulanmaz)"
 msgid "Suggestions (nothing is stored without approval)"
 msgstr "Öneriler (onay olmadan hiçbir şey saklanmaz)"
 
-#: src/features/budget-panel.ts:299
+#: src/features/budget-panel.ts:298
 msgid "Summarize"
 msgstr "Özetle"
 
-#: src/features/reading-panel.ts:254
+#: src/features/reading-panel.ts:253
 msgid "Summarize again"
 msgstr "Yeniden özetle"
 
@@ -5874,7 +5930,7 @@ msgstr "Yeniden özetle"
 msgid "Summarize code"
 msgstr "Kodu özetle"
 
-#: src/features/reading-panel.ts:429
+#: src/features/reading-panel.ts:428
 msgid "Summarizing on-device…"
 msgstr "Cihazda özetleniyor…"
 
@@ -5911,11 +5967,11 @@ msgstr "Eşitleme yok — bu pencere tek başına çalışıyor."
 msgid "Synced across tabs."
 msgstr "Sekmeler arasında eşitlendi."
 
-#: src/features/code-repair.ts:607
+#: src/features/code-repair.ts:606
 msgid "Syntax issue detected by native formatter"
 msgstr "Yerel biçimlendirici tarafından sentaks sorunu tespit edildi"
 
-#: src/features/code-repair.ts:183
+#: src/features/code-repair.ts:182
 msgid "Syntax verified by parser"
 msgstr "Ayrıştırıcı tarafından sentaks doğrulandı"
 
@@ -5931,11 +5987,11 @@ msgstr "Tablo araçları"
 msgid "Tag"
 msgstr "Etiket"
 
-#: src/features/snippet-panel.ts:415
+#: src/features/snippet-panel.ts:414
 msgid "tag name"
 msgstr "etiket adı"
 
-#: src/features/snippet-panel.ts:412
+#: src/features/snippet-panel.ts:411
 msgid "Tag…"
 msgstr "Etiket…"
 
@@ -5971,19 +6027,19 @@ msgstr "Deneme çalıştırması"
 msgid "Test run (insert without sending)"
 msgstr "Deneme çalıştırması (göndermeden ekle)"
 
-#: src/features/ocr-preview-card.ts:330
+#: src/features/ocr-preview-card.ts:329
 msgid "Text recognition failed — attach the image only."
 msgstr "Metin tanıma başarısız — resmi sadece ekleyin."
 
-#: src/features/ocr-preview-card.ts:275
+#: src/features/ocr-preview-card.ts:274
 msgid "Text recognition is off — enable it in settings."
 msgstr "Metin tanıma kapalı — ayarlardan etkinleştirin."
 
-#: src/features/ocr-preview-card.ts:239
+#: src/features/ocr-preview-card.ts:238
 msgid "Text recognition opened"
 msgstr "Metin tanıma açıldı"
 
-#: src/features/ocr-preview-card.ts:276
+#: src/features/ocr-preview-card.ts:275
 msgid "Text recognition refused on this device."
 msgstr "Bu cihazda metin tanıma reddedildi."
 
@@ -5999,7 +6055,7 @@ msgstr "Etkinlik günlüğü yerel companion ister — vexel-companion'ı başla
 msgid "The available speech engine may send audio off this device — allow cloud engines in settings first."
 msgstr "Kullanılabilir konuşma motoru sesi bu cihaz dışına göndürebilir — önce ayarlarda bulut motorlarına izin verin."
 
-#: src/features/branch-panel.ts:358
+#: src/features/branch-panel.ts:357
 msgid "The branch tree needs the thread library — enable it in settings first."
 msgstr "Dal ağacı thread kütüphanesini gerektiriyor — önce ayarlardan etkinleştirin."
 
@@ -6015,7 +6071,7 @@ msgstr "Yerleşik tarayıcı modelleri ve paketlenmiş yerel motor — her şey 
 msgid "The channel check failed — bundled selectors stay active."
 msgstr "anal denetimi başarısız oldu — paketlenmiş seçiciler etkin kalır."
 
-#: src/features/clipper-panel.ts:292
+#: src/features/clipper-panel.ts:291
 msgid "The clip is over the size cap — trim it first."
 msgstr "Klip boyut sınırını aşıyor — önce kırpın."
 
@@ -6063,7 +6119,7 @@ msgstr "DevTools yakalama Vexel ayarlarında devre dışı — rapor eklemek iç
 msgid "The draft has no explicit ask — state what you want done."
 msgstr "Taslağın açık bir isteği yok — ne yapılacağını belirtin."
 
-#: src/features/prompt-lint-card.ts:180
+#: src/features/prompt-lint-card.ts:179
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "Taslak yapı eksik — hedef, kısıtlama veya beklenen çıktı."
 
@@ -6087,7 +6143,7 @@ msgstr "Günlük boş."
 msgid "The metrics channel status is unavailable in this context."
 msgstr "Ölçüm kanalının durumu bu bağlamda kullanılamıyor."
 
-#: src/features/session-modes-bar.ts:334
+#: src/features/session-modes-bar.ts:339
 msgid "The mode text applies to the first message of this thread."
 msgstr "Mod metni bu konuşmanın ilk mesajına uygulanır."
 
@@ -6123,7 +6179,7 @@ msgstr "Beceride doğrulama hataları var — geçersiz kılarak kaydedin veya d
 msgid "The speech engine failed (network)."
 msgstr "Konuşma motoru başarısız (ağ)."
 
-#: src/features/workflow-runner-panel.ts:412
+#: src/features/workflow-runner-panel.ts:417
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "Kayıtlı akış durumu kullanılamıyor — bir akış başlatın."
 
@@ -6145,17 +6201,17 @@ msgstr "Tema"
 
 #: src/features/workspace-picker-surface.ts:67
 msgid "This bridge still serves your legacy $HOME root — register real workspaces instead:"
-msgstr ""
+msgstr "This bridge still serves your legacy $HOME root — register real workspaces instead:"
 
-#: src/fs-host/main.ts:319
+#: src/fs-host/main.ts:473
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Bu tarayıcıda Dosya Sistemi Erişim API'si yok — bunun yerine eşleştirilmiş köprüyü kullanın."
 
-#: src/features/prompt-lint-card.ts:179
+#: src/features/prompt-lint-card.ts:178
 msgid "This content is over the size cap — attach it as a file instead."
 msgstr "Bu içerik boyut sınırını aşıyor — bunu dosya olarak ekleyin."
 
-#: src/features/ocr-preview-card.ts:287
+#: src/features/ocr-preview-card.ts:286
 msgid "This device cannot decode the screenshot — attach the image only."
 msgstr "Bu cihaz ekran görüntüsünü çözümleyemiyor — resmi sadece ekleyin."
 
@@ -6177,19 +6233,19 @@ msgid "This is a private repository — its content would be attached to your as
 msgstr "Bu özel bir depo — içeriği asistan sekmenize eklenecek."
 
 #. placeholder {0}: verdict.message
-#: src/features/deep-links.ts:227
+#: src/features/deep-links.ts:226
 msgid "This link was refused: {0}"
 msgstr "Bu bağlantı reddedildi: {0}"
 
-#: src/features/clipper-panel.ts:136
+#: src/features/clipper-panel.ts:135
 msgid "This page looks like a banking or payments site."
 msgstr "Bu sayfa bankacılık veya ödeme sitesi gibi görünüyor."
 
-#: src/features/clipper-panel.ts:138
+#: src/features/clipper-panel.ts:137
 msgid "This page looks like a health or medical portal."
 msgstr "Bu sayfa sağlık veya tıbbi portal gibi görünüyor."
 
-#: src/features/clipper-panel.ts:137
+#: src/features/clipper-panel.ts:136
 msgid "This page looks like an email inbox."
 msgstr "Bu sayfa e-posta gelen kutusu gibi görünüyor."
 
@@ -6201,7 +6257,7 @@ msgstr "Bu işlem, her Vexel depolama girdisini, şifrelenmiş yanıt önbelleğ
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "Bu ist geçerli bir beceriye dönüştürülemez."
 
-#: src/features/compare-panel.ts:278
+#: src/features/compare-panel.ts:277
 msgid "This thread"
 msgstr "Bu thread"
 
@@ -6214,7 +6270,7 @@ msgid "Thread captured"
 msgstr "Thread yakalandı"
 
 #: src/options.ts:113
-#: src/popup.ts:407
+#: src/popup.ts:400
 msgid "Thread export & TOC"
 msgstr "Thread dışa aktarma & İçindekiler"
 
@@ -6278,7 +6334,7 @@ msgstr "İpucu: herhangi bir kod bloğunun üzerine gelerek dosyaya kaydedin"
 msgid "Tip: type / for instant prompt skills"
 msgstr "İpucu: anlık prompt becerileri için / yazın"
 
-#: src/features/reading-panel.ts:231
+#: src/features/reading-panel.ts:230
 msgid "TL;DR"
 msgstr "TL;DR"
 
@@ -6286,8 +6342,8 @@ msgstr "TL;DR"
 msgid "To skill"
 msgstr "Beceriye dönüştür"
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "TODO"
 msgstr "YAPILACAKLAR"
 
@@ -6312,7 +6368,7 @@ msgstr "Token tahmini"
 msgid "tokens"
 msgstr "token"
 
-#: src/popup.ts:705
+#: src/popup.ts:698
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Çok fazla deneme — köprüde yeni bir kod oluştur"
 
@@ -6360,11 +6416,11 @@ msgstr "Tetikleyiciler (virgülle ayrılmış)"
 msgid "truncated"
 msgstr "kısaltıldı"
 
-#: src/features/skill-review.ts:322
+#: src/features/skill-review.ts:323
 msgid "Trust & enable"
 msgstr "Güven ve etkinleştir"
 
-#: src/features/skill-review.ts:197
+#: src/features/skill-review.ts:198
 msgid "Trusted — reviewed by you on this device."
 msgstr "Güvenilir — bu cihazda siz tarafından incelendi."
 
@@ -6373,17 +6429,17 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "Aşağıdaki sandbox'ta dene — adım, gerçek bir yerleşik beceri çağırdığında tamamlanır."
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:218
+#: src/features/export-dialog.ts:217
 msgid "Turn {0}"
 msgstr "{0} devre dışı bırak"
 
 #. placeholder {0}: String(turn.ordinal + 1)
 #. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
-#: src/features/budget-panel.ts:392
+#: src/features/budget-panel.ts:391
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "{0}: ~ {1} jeton"
 
-#: src/features/export-dialog.ts:192
+#: src/features/export-dialog.ts:191
 #: src/features/export-panel.ts:295
 msgid "Turns"
 msgstr "Dönüşler"
@@ -6396,7 +6452,7 @@ msgstr "Render edilecek dönüş sayısı"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "Eğitim tamamlandı — ilerleme yerel olarak kaydedildi"
 
-#: src/popup.ts:262
+#: src/popup.ts:259
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Google AI Modu'nda bir yerel klasör seçmek için @ yazın veya isteğe bağlı CLI köprüsünü başlatın:"
 
@@ -6408,7 +6464,7 @@ msgstr "/ yazarak yeniden kullanılabilir becerileri çağırın"
 msgid "Type / here to try a skill…"
 msgstr "Beceri denemek için buraya / yazın…"
 
-#: src/features/branch-panel.ts:393
+#: src/features/branch-panel.ts:392
 msgid "Type an annotation first."
 msgstr "Önce bir ek açıklama yazın."
 
@@ -6434,8 +6490,11 @@ msgstr "Arşivden çıkar"
 msgid "unavailable"
 msgstr "kullanılamaz"
 
-#: src/features/code-save.ts:806
-#: src/features/code-save.ts:928
+#: src/features/code-save.ts:752
+#: src/features/code-save.ts:812
+#: src/features/code-save.ts:902
+#: src/features/code-save.ts:1030
+#: src/features/code-save.ts:1052
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Geri al"
@@ -6444,8 +6503,9 @@ msgstr "Geri al"
 msgid "Undo all"
 msgstr "Tümünü geri al"
 
-#: src/features/code-save.ts:815
-#: src/features/code-save.ts:936
+#: src/features/code-save.ts:675
+#: src/features/code-save.ts:911
+#: src/features/code-save.ts:1060
 msgid "Undo failed"
 msgstr "Geri alınamadı"
 
@@ -6453,7 +6513,7 @@ msgstr "Geri alınamadı"
 msgid "Undo failed for some files"
 msgstr "Bazı dosyalar için geri alınamadı"
 
-#: src/features/prompt-lint-card.ts:270
+#: src/features/prompt-lint-card.ts:269
 msgid "Undo fix"
 msgstr "Düzeltmeyi geri al"
 
@@ -6461,7 +6521,7 @@ msgstr "Düzeltmeyi geri al"
 msgid "Undo reset"
 msgstr "Sıfırlamayı geri al"
 
-#: src/features/branch-panel.ts:341
+#: src/features/branch-panel.ts:340
 #: src/features/prompt-history-panel.ts:462
 msgid "Unfavorite"
 msgstr "Favorilerden kaldır"
@@ -6476,7 +6536,7 @@ msgstr "Beceri kaldır"
 
 #. placeholder {0}: String(unique.a.length)
 #. placeholder {1}: String(unique.b.length)
-#: src/features/compare-panel.ts:532
+#: src/features/compare-panel.ts:531
 msgid "unique: {0} in A, {1} in B"
 msgstr "benzersiz: A'da {0}, B'de {1}"
 
@@ -6489,7 +6549,7 @@ msgstr "Bilinmiyor"
 msgid "Unpin"
 msgstr "Sabitlemeyi kaldır"
 
-#: src/features/citations-panel.ts:338
+#: src/features/citations-panel.ts:337
 msgid "Unreachable"
 msgstr "Ulaşılamaz"
 
@@ -6497,8 +6557,8 @@ msgstr "Ulaşılamaz"
 msgid "unresolved references"
 msgstr "çözümlenmemiş başvurular"
 
-#: src/features/compare-panel.ts:123
-#: src/features/compare-panel.ts:637
+#: src/features/compare-panel.ts:122
+#: src/features/compare-panel.ts:636
 #: src/features/thread-library-panel.ts:572
 #: src/features/thread-library-panel.ts:731
 msgid "Untitled thread"
@@ -6517,8 +6577,8 @@ msgstr "güncel"
 msgid "Update applied: {0}"
 msgstr "üncelleme uygulandı: {0}"
 
-#: src/features/skill-review.ts:263
-#: src/features/skill-review.ts:312
+#: src/features/skill-review.ts:264
+#: src/features/skill-review.ts:313
 msgid "Update diff (pinned → latest)"
 msgstr "Güncelleme diff'i (sabitlemiş → en son)"
 
@@ -6545,7 +6605,7 @@ msgid "used {0} times"
 msgstr "{0} kez kullanıldı"
 
 #. placeholder {0}: String(name)
-#: src/features/snippet-panel.ts:361
+#: src/features/snippet-panel.ts:360
 msgid "Value for {0}"
 msgstr "{0} için değer"
 
@@ -6553,7 +6613,7 @@ msgstr "{0} için değer"
 msgid "Variables palette"
 msgstr "Değişken paleti"
 
-#: src/features/snippet-panel.ts:355
+#: src/features/snippet-panel.ts:354
 msgid "Variables:"
 msgstr "Değişkenler:"
 
@@ -6624,7 +6684,7 @@ msgstr "Doğrulanıyor…"
 msgid "Very new"
 msgstr "Çok yeni"
 
-#: src/fs-host/main.ts:259
+#: src/fs-host/main.ts:413
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — Bir klasör bağla"
 
@@ -6644,19 +6704,19 @@ msgstr "Vexel forge bağlamı"
 msgid "Vexel GitHub context"
 msgstr "Vexel GitHub bağlamı"
 
-#: src/features/session-modes-bar.ts:207
+#: src/features/session-modes-bar.ts:212
 msgid "Vexel mode placement"
 msgstr "Vexel mod konumu"
 
-#: src/fs-host/main.ts:281
+#: src/fs-host/main.ts:435
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel, eklediğiniz dosyaları okur ve kaydettiğiniz dosyaları yazar — sadece burada seçtiğiniz klasör içinde. Klasör, uzantı tarafından kendisi hatırlanır, asla web sayfası tarafından."
 
-#: src/features/session-modes-bar.ts:193
+#: src/features/session-modes-bar.ts:198
 msgid "Vexel session mode"
 msgstr "Vexel oturum modu"
 
-#: src/features/session-modes-bar.ts:185
+#: src/features/session-modes-bar.ts:190
 msgid "Vexel session modes"
 msgstr "Vexel oturum modları"
 
@@ -6673,7 +6733,7 @@ msgstr "Vexel, vermediğiniz kökenlerde bekleme halinde kalır — bir siteyi e
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel eğitimleri"
 
-#: src/boot.ts:64
+#: src/boot.ts:68
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel güncellendi — yeniden etkinleştirmek için sayfayı yeniden yükle."
 
@@ -6702,17 +6762,17 @@ msgid "Voice dictation is off — enable it in settings first."
 msgstr "Sesli dikte kapalı — önce ayarlardan etkinleştirin."
 
 #. placeholder {0}: model.warnings.length
-#: src/features/skill-review.ts:206
+#: src/features/skill-review.ts:207
 msgid "Warnings ({0}, {criticals} critical)"
 msgstr "Uyarılar ({0}, {criticals} kritik)"
 
 #. placeholder {0}: model.warnings.length
-#: src/features/skill-review.ts:207
+#: src/features/skill-review.ts:208
 msgid "Warnings ({0})"
 msgstr "Uyarılar ({0})"
 
-#: src/features/clipper-panel.ts:161
-#: src/features/clipper-panel.ts:166
+#: src/features/clipper-panel.ts:160
+#: src/features/clipper-panel.ts:165
 msgid "Web clipper"
 msgstr "Web kesici"
 
@@ -6746,23 +6806,23 @@ msgid "Workers are unavailable in this context."
 msgstr "Worker’lar bu bağlamda kullanılamıyor."
 
 #. placeholder {0}: action.workflow.name
-#: src/features/deep-links.ts:319
+#: src/features/deep-links.ts:318
 msgid "Workflow \"{0}\" imported"
 msgstr "\"{0}\" iş akışı içe aktarıldı"
 
-#: src/features/workflow-runner-panel.ts:294
+#: src/features/workflow-runner-panel.ts:299
 msgid "Workflow complete."
 msgstr "Akış tamamlandı."
 
-#: src/features/workflow-runner-panel.ts:286
+#: src/features/workflow-runner-panel.ts:291
 msgid "Workflow ended."
 msgstr "Akış sonlandırıldı."
 
-#: src/features/workflow-runner-panel.ts:175
+#: src/features/workflow-runner-panel.ts:180
 msgid "Workflow prompt inserted — review and send it yourself."
 msgstr "Akış istemi eklendi — gözden geçirin ve kendiniz gönderin."
 
-#: src/features/workflow-runner-panel.ts:197
+#: src/features/workflow-runner-panel.ts:202
 msgid "Workflows"
 msgstr "Akışlar"
 
@@ -6772,7 +6832,7 @@ msgstr "çalışma alanı"
 
 #: src/features/workspace-picker-surface.ts:88
 msgid "Workspace"
-msgstr ""
+msgstr "Workspace"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
@@ -6798,7 +6858,7 @@ msgstr "Satırları sar"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "/test-suite ile test yazın"
 
-#: src/popup.ts:707
+#: src/popup.ts:700
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Yanlış eşleştirme kodu — köprü penceresini kontrol et"
 
@@ -6810,7 +6870,7 @@ msgstr "Çevrimdışısınız ve sadece bir bulut motoru mevcut."
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "Bestecisi taslağınız boş — önce bir istem yazın."
 
-#: src/popup.ts:260
+#: src/popup.ts:257
 msgid "Zero-Server Mode Ready"
 msgstr "Sunucusuz Mod Hazır"
 

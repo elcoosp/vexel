@@ -15,17 +15,17 @@ msgstr "（已截断）"
 #: src/features/workspace-picker-surface.ts:52
 #: src/features/workspace-picker-surface.ts:92
 msgid " (read-only)"
-msgstr ""
+msgstr " (read-only)"
 
-#: src/features/reading-panel.ts:480
+#: src/features/reading-panel.ts:479
 msgid " (restored turn)"
 msgstr "（已恢复的对话轮）"
 
-#: src/features/export-dialog.ts:227
+#: src/features/export-dialog.ts:226
 msgid "(answer only)"
 msgstr "（仅回答）"
 
-#: src/features/export-dialog.ts:227
+#: src/features/export-dialog.ts:226
 msgid "(detached — text from the index)"
 msgstr "（已分离 — 来自索引的文本）"
 
@@ -47,6 +47,11 @@ msgstr "{0, plural, other {# 个引用 — {skillTitle}}}"
 #: src/features/palette/view-rows.ts:55
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, other {# 个引用}}"
+
+#. placeholder {0}: String(attached)
+#: src/features/live-context-surface.ts:232
+msgid "{0} attachment(s) composed into the draft"
+msgstr "{0} attachment(s) composed into the draft"
 
 #. placeholder {0}: String(entry.attachments.length)
 #: src/features/prompt-history-panel.ts:419
@@ -70,12 +75,12 @@ msgid "{0} B of vectors"
 msgstr "{0} B 向量"
 
 #. placeholder {0}: String(node.childCount)
-#: src/features/branch-panel.ts:314
+#: src/features/branch-panel.ts:313
 msgid "{0} branches"
 msgstr "{0} 个分支"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/snippet-panel.ts:523
+#: src/features/snippet-panel.ts:522
 msgid "{0} duplicate(s) flagged"
 msgstr "标记了 {0} 个重复"
 
@@ -85,7 +90,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "跳过 {0} 个重复项"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:155
+#: src/popup.ts:152
 msgid "{0} features degraded"
 msgstr "{0} 个功能已降级"
 
@@ -93,6 +98,11 @@ msgstr "{0} 个功能已降级"
 #: src/features/multi-file.ts:126
 msgid "{0} files"
 msgstr "{0} 个文件"
+
+#. placeholder {0}: plan.count
+#: src/features/live-context-surface.ts:129
+msgid "{0} files changed since attached"
+msgstr "{0} files changed since attached"
 
 #. placeholder {0}: String(groups.length)
 #: src/features/error-viewer-panel.ts:296
@@ -153,7 +163,7 @@ msgstr "{1} 个 token 中已用 {0} · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:234
+#: src/features/export-dialog.ts:233
 msgid "{0} of {1} turns selected"
 msgstr "已选 {1} 轮中的 {0} 轮"
 
@@ -189,7 +199,7 @@ msgstr "{0} 个标题 · {1} 个摘要 · {2} 组标签"
 #. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(node.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/branch-panel.ts:313
+#: src/features/branch-panel.ts:312
 #: src/features/thread-library-panel.ts:607
 #: src/features/thread-library-panel.ts:750
 msgid "{0} turns"
@@ -200,7 +210,7 @@ msgstr "{0} 轮"
 msgid "{0} versions"
 msgstr "{0} 个版本"
 
-#: src/features/code-repair.ts:593
+#: src/features/code-repair.ts:592
 msgid "{count} errors"
 msgstr "{count} 个错误"
 
@@ -275,32 +285,32 @@ msgstr "发现 {problems} 个问题 — 每个都有修复方法"
 #~ msgid "{toastMsg} (copied)"
 #~ msgstr "{toastMsg}（已复制）"
 
-#: src/features/reading-panel.ts:261
+#: src/features/reading-panel.ts:260
 msgid "←/→ tabs · ↑/↓ items · t/o/e tab · c copy · Esc closes"
 msgstr "←/→ 切换页签 · ↑/↓ 选择条目 · t/o/e 跳转页签 · c 复制 · Esc 关闭"
 
-#: src/features/branch-panel.ts:178
+#: src/features/branch-panel.ts:177
 msgid "↑/↓ nodes · →/← into/out · Enter jump · F favorite · X prune"
 msgstr "↑/↓ 节点 · →/← 进入/退出 · Enter 跳转 · F 收藏 · X 剪枝"
 
-#: src/features/compare-panel.ts:309
+#: src/features/compare-panel.ts:308
 msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ 行 · n/p 改动 · c 代码差异 · e 复制 · Esc 关闭"
 
 #. placeholder {0}: String(pending)
-#: src/features/budget-panel.ts:323
+#: src/features/budget-panel.ts:322
 msgid "+{0} pending attachments"
 msgstr "+{0} 个待发送附件"
 
 #. placeholder {0}: String(warning.tokens)
-#: src/features/budget-panel.ts:363
+#: src/features/budget-panel.ts:362
 msgid "~ {0} tokens"
 msgstr "≈ {0} 个 token"
 
 #. placeholder {0}: String(model.totalTokens)
 #. placeholder {1}: String(model.assumedContextTokens)
 #. placeholder {2}: String(pct)
-#: src/features/budget-panel.ts:322
+#: src/features/budget-panel.ts:321
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "≈ {0} / {1} 个 token（{2}%）"
 
@@ -348,7 +358,7 @@ msgstr "✓ 技能\"{0}\"已信任并启用"
 #~ msgid "✓ Skill \"{removedName}\" removed!"
 #~ msgstr "✓ 技能 “{removedName}” 已移除！"
 
-#: src/features/prompt-lint-card.ts:176
+#: src/features/prompt-lint-card.ts:175
 msgid "A credential-shaped value is about to leave the machine."
 msgstr "一个疑似凭据的值即将离开本机。"
 
@@ -357,7 +367,7 @@ msgstr "一个疑似凭据的值即将离开本机。"
 
 #. placeholder {0}: String(pair.aIndex + 1)
 #. placeholder {1}: String(pair.bIndex + 1)
-#: src/features/compare-panel.ts:476
+#: src/features/compare-panel.ts:475
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
@@ -381,22 +391,22 @@ msgstr "当前配置档案"
 
 #: src/options.ts:121
 msgid "Active workspace"
-msgstr ""
+msgstr "Active workspace"
 
 #: src/options.ts:1060
 #: src/side-panel/panel-surface.ts:284
 msgid "Activity log"
 msgstr "活动日志"
 
-#: src/features/snippet-panel.ts:420
+#: src/features/snippet-panel.ts:419
 msgid "Add"
 msgstr "添加"
 
-#: src/features/code-save.ts:860
+#: src/features/code-save.ts:956
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "请先添加文件扩展名（例如 .{suggestedExt}）"
 
-#: src/features/prompt-lint-card.ts:186
+#: src/features/prompt-lint-card.ts:185
 msgid "Add structure"
 msgstr "补充结构"
 
@@ -450,7 +460,7 @@ msgstr "全部检查通过"
 msgid "All features healthy"
 msgstr "所有功能正常"
 
-#: src/features/snippet-panel.ts:208
+#: src/features/snippet-panel.ts:207
 msgid "All kinds"
 msgstr "全部类型"
 
@@ -470,7 +480,7 @@ msgstr "全部规则（证据与状态）"
 msgid "All sites"
 msgstr "所有网站"
 
-#: src/popup.ts:151
+#: src/popup.ts:148
 msgid "All systems normal"
 msgstr "一切正常"
 
@@ -482,41 +492,41 @@ msgstr "允许云端语音引擎"
 msgid "Already in the library — duplicate skipped."
 msgstr "已在库中 — 跳过重复项。"
 
-#: src/features/skill-review.ts:306
+#: src/features/skill-review.ts:307
 msgid "Already up to date."
 msgstr "已是最新版本。"
 
-#: src/features/branch-panel.ts:168
+#: src/features/branch-panel.ts:167
 msgid "Annotate"
 msgstr "批注"
 
-#: src/features/branch-panel.ts:165
+#: src/features/branch-panel.ts:164
 msgid "Annotate the selected branch"
 msgstr "重命名选中的分支"
 
-#: src/features/branch-panel.ts:164
+#: src/features/branch-panel.ts:163
 msgid "Annotate the selected branch…"
 msgstr "重命名选中的分支…"
 
-#: src/features/reading-panel.ts:220
+#: src/features/reading-panel.ts:219
 msgid "Answer"
 msgstr "回答"
 
 #. placeholder {0}: String(candidate.ordinal + 1)
 #. placeholder {0}: String(ordinal + 1)
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/compare-panel.ts:102
-#: src/features/compare-panel.ts:352
-#: src/features/reading-panel.ts:312
-#: src/features/snippet-panel.ts:145
+#: src/features/compare-panel.ts:101
+#: src/features/compare-panel.ts:351
+#: src/features/reading-panel.ts:311
+#: src/features/snippet-panel.ts:144
 msgid "Answer {0}"
 msgstr "回答 {0}"
 
-#: src/features/workflow-runner-panel.ts:339
+#: src/features/workflow-runner-panel.ts:344
 msgid "Answer captured — continue to the next step?"
 msgstr "已捕获回答 — 是否继续下一步？"
 
-#: src/features/reading-panel.ts:222
+#: src/features/reading-panel.ts:221
 msgid "Answer to read"
 msgstr "要阅读的回答"
 
@@ -548,7 +558,7 @@ msgstr "经记忆笔记应用"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
-#: src/features/session-modes-bar.ts:219
+#: src/features/session-modes-bar.ts:224
 #: src/features/verify-block.ts:187
 #: src/features/verify-block.ts:196
 msgid "Apply"
@@ -575,13 +585,13 @@ msgstr "将此回答的所有文件作为一个原子批次应用"
 msgid "Apply import"
 msgstr "应用导入"
 
-#: src/features/code-save.ts:776
-#: src/features/code-save.ts:832
-#: src/features/code-save.ts:842
+#: src/features/code-save.ts:872
+#: src/features/code-save.ts:928
+#: src/features/code-save.ts:938
 msgid "Apply merged"
 msgstr "应用合并"
 
-#: src/features/session-modes-bar.ts:218
+#: src/features/session-modes-bar.ts:223
 msgid "Apply mode text"
 msgstr "应用模式文本"
 
@@ -597,7 +607,7 @@ msgstr "应用补丁"
 msgid "Apply this block with the save flow"
 msgstr "通过保存流程应用此代码块"
 
-#: src/features/skill-review.ts:285
+#: src/features/skill-review.ts:286
 msgid "Apply update"
 msgstr "应用更新"
 
@@ -654,7 +664,7 @@ msgstr "附加"
 
 #: src/features/forge-buttons.ts:158
 #: src/features/github-buttons.ts:150
-#: src/features/secrets-dialog.ts:146
+#: src/features/secrets-dialog.ts:145
 msgid "Attach anyway"
 msgstr "仍然附加"
 
@@ -663,11 +673,11 @@ msgid "Attach as file"
 msgstr "作为文件附件"
 
 #: src/devtools/panel.ts:573
-#: src/features/clipper-panel.ts:296
+#: src/features/clipper-panel.ts:295
 msgid "Attach blocked — secrets found and the scan mode blocks them."
 msgstr "已阻止附加 — 发现密钥，且扫描模式将其阻止。"
 
-#: src/features/ocr-preview-card.ts:228
+#: src/features/ocr-preview-card.ts:227
 msgid "Attach both"
 msgstr "两者都附加"
 
@@ -678,6 +688,14 @@ msgstr "附加命令输出"
 #: src/features/intake-drop.ts:805
 msgid "Attach crop"
 msgstr "附加裁剪"
+
+#: src/features/live-context-surface.ts:169
+msgid "Attach diffs"
+msgstr "Attach diffs"
+
+#: src/features/live-context-surface.ts:134
+msgid "Attach diffs to send only what changed, or refresh the full content."
+msgstr "Attach diffs to send only what changed, or refresh the full content."
 
 #: src/features/patch-pipeline-surface.ts:199
 msgid "Attach failure to composer"
@@ -691,7 +709,7 @@ msgstr "附加文件或打包文件夹"
 msgid "Attach files & pack entire folders with @"
 msgstr "使用 @ 附加文件并打包整个文件夹"
 
-#: src/features/ocr-preview-card.ts:225
+#: src/features/ocr-preview-card.ts:224
 msgid "Attach image"
 msgstr "附加图片"
 
@@ -703,7 +721,7 @@ msgstr "将指令附加到输入框"
 msgid "Attach preamble"
 msgstr "附加前置摘要"
 
-#: src/features/secrets-dialog.ts:145
+#: src/features/secrets-dialog.ts:144
 msgid "Attach redacted"
 msgstr "脱敏后附加"
 
@@ -720,7 +738,7 @@ msgstr "附加所选"
 msgid "Attach tail snapshot"
 msgstr "附加日志末尾"
 
-#: src/features/ocr-preview-card.ts:221
+#: src/features/ocr-preview-card.ts:220
 msgid "Attach text"
 msgstr "附加文本"
 
@@ -754,7 +772,7 @@ msgid "Attach the thread to the composer"
 msgstr "将讨论串附加到输入框"
 
 #: src/devtools/panel.ts:475
-#: src/features/clipper-panel.ts:204
+#: src/features/clipper-panel.ts:203
 #: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "附加到输入框"
@@ -809,7 +827,7 @@ msgstr "附件已重命名为 {next}"
 #: src/features/attachment-panel.ts:212
 #: src/features/attachment-panel.ts:217
 #: src/features/attachment-panel.ts:603
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:263
 msgid "Attachments"
 msgstr "附件"
 
@@ -830,7 +848,7 @@ msgstr "自动"
 msgid "Auto"
 msgstr "自动"
 
-#: src/popup.ts:213
+#: src/popup.ts:210
 msgid "Auto ({code})"
 msgstr "自动 ({code})"
 
@@ -875,7 +893,7 @@ msgstr "可在 skills.sh 获取"
 msgid "Back"
 msgstr "返回"
 
-#: src/features/palette/view.ts:156
+#: src/features/palette/view.ts:159
 msgid "Back to skills"
 msgstr "返回技能"
 
@@ -897,11 +915,11 @@ msgstr "模糊"
 msgid "Box"
 msgstr "方框"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "branch"
 msgstr "分支"
 
-#: src/features/branch-panel.ts:297
+#: src/features/branch-panel.ts:296
 msgid "Branch point"
 msgstr "分支点"
 
@@ -934,8 +952,8 @@ msgid "Bridge outdated"
 msgstr "桥接版本过旧"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:242
-#: src/popup.ts:695
+#: src/popup.ts:239
+#: src/popup.ts:688
 msgid "Bridge paired"
 msgstr "已与桥接配对"
 
@@ -947,7 +965,7 @@ msgstr "桥接已配对 — 已启用签名请求"
 msgid "Bridge pairing"
 msgstr "桥接配对"
 
-#: src/popup.ts:237
+#: src/popup.ts:234
 msgid "Bridge pairing expired — pair again"
 msgstr "桥接配对已过期 — 请重新配对"
 
@@ -959,11 +977,11 @@ msgstr "桥接运行中"
 msgid "Bridge unreachable — journal kept"
 msgstr "无法连接桥接 — 已保留日志"
 
-#: src/popup.ts:703
+#: src/popup.ts:696
 msgid "Bridge unreachable — start it and try again"
 msgstr "无法连接桥接 — 请先启动再试"
 
-#: src/popup.ts:251
+#: src/popup.ts:248
 msgid "Bridge version: {bridgeRoot}"
 msgstr "桥接版本：{bridgeRoot}"
 
@@ -1007,7 +1025,7 @@ msgstr "内置 AI"
 msgid "Built-in model"
 msgstr "内置模型"
 
-#: src/features/reading-panel.ts:447
+#: src/features/reading-panel.ts:446
 msgid "bundled heuristic engine"
 msgstr "内置启发式引擎"
 
@@ -1024,7 +1042,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "置选择器（未应用补丁）"
 
 #: src/options.ts:106
-#: src/popup.ts:286
+#: src/popup.ts:283
 msgid "Cache answers on this device"
 msgstr "在本机缓存回答"
 
@@ -1038,24 +1056,24 @@ msgid "Cached answers expire after (days)"
 msgstr "缓存答案的有效期（天）"
 
 #. placeholder {0}: snap.turnCount
-#: src/features/instant-preview.ts:304
+#: src/features/instant-preview.ts:307
 msgid "Cached last exchange ({0} turns)"
 msgstr "已缓存的最近一次对话（{0} 轮）"
 
 #. placeholder {0}: snap.turnCount
-#: src/features/instant-preview.ts:334
+#: src/features/instant-preview.ts:337
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "已缓存的最近一次对话（{0} 轮）• 阅读中"
 
 #: src/features/carryover-panel.ts:383
 #: src/features/code-save.ts:296
-#: src/features/export-dialog.ts:284
+#: src/features/export-dialog.ts:283
 #: src/features/export-panel.ts:350
 #: src/features/intake-drop.ts:808
-#: src/features/ocr-preview-card.ts:233
-#: src/features/secrets-dialog.ts:160
-#: src/features/snippet-panel.ts:433
-#: src/fs-host/main.ts:288
+#: src/features/ocr-preview-card.ts:232
+#: src/features/secrets-dialog.ts:159
+#: src/features/snippet-panel.ts:432
+#: src/fs-host/main.ts:442
 #: src/options.ts:866
 #: src/options.ts:897
 msgid "Cancel"
@@ -1073,11 +1091,11 @@ msgstr "能力决策由您组织的策略管理 — 提示与已记住的授权�
 msgid "Capability grants"
 msgstr "能力授权"
 
-#: src/features/workflow-runner-panel.ts:372
+#: src/features/workflow-runner-panel.ts:377
 msgid "Capture & continue"
 msgstr "捕获并继续"
 
-#: src/features/workflow-runner-panel.ts:373
+#: src/features/workflow-runner-panel.ts:378
 msgid "Capture and continue"
 msgstr "捕获并继续"
 
@@ -1136,9 +1154,10 @@ msgstr "链已验证 — 每条记录均完整无损。"
 msgid "Change"
 msgstr "更改"
 
-#: src/features/compare-panel.ts:519
-#: src/features/compare-panel.ts:551
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:518
+#: src/features/compare-panel.ts:550
+#: src/features/compare-panel.ts:552
+#: src/features/live-context-surface.ts:143
 msgid "changed"
 msgstr "已更改"
 
@@ -1156,20 +1175,20 @@ msgid "Channel on — {0} buckets above the anonymity threshold"
 msgstr "通道已开启 — {0} 个分组超过匿名阈值"
 
 #: src/adapters/drift-surface.ts:60
-#: src/features/skill-review.ts:299
+#: src/features/skill-review.ts:300
 msgid "Check for updates"
 msgstr "检查更新"
 
-#: src/features/citations-panel.ts:331
+#: src/features/citations-panel.ts:330
 msgid "Check link"
 msgstr "检查链接"
 
-#: src/features/code-repair.ts:593
-#: src/features/code-repair.ts:595
+#: src/features/code-repair.ts:592
+#: src/features/code-repair.ts:594
 msgid "Check syntax"
 msgstr "检查语法"
 
-#: src/features/citations-panel.ts:332
+#: src/features/citations-panel.ts:331
 msgid "Checking…"
 msgstr "检查中…"
 
@@ -1209,11 +1228,11 @@ msgstr "已清理检查点"
 msgid "chip"
 msgstr "页面"
 
-#: src/features/export-dialog.ts:156
+#: src/features/export-dialog.ts:155
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "选择轮次、格式与包含内容 — 文件只保存在本机。"
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:264
 msgid "Citations"
 msgstr "引用来源"
 
@@ -1244,8 +1263,8 @@ msgstr "清除所有 Vexel 数据"
 msgid "Clear all Vexel data?"
 msgstr "清除所有 Vexel 数据？"
 
-#: src/popup.ts:289
-#: src/popup.ts:656
+#: src/popup.ts:286
+#: src/popup.ts:649
 msgid "Clear cached threads"
 msgstr "清除已缓存的对话"
 
@@ -1258,7 +1277,7 @@ msgstr "全部清除"
 msgid "Clear log"
 msgstr "清空日志"
 
-#: src/features/palette/view.ts:175
+#: src/features/palette/view.ts:178
 msgid "Clear search"
 msgstr "清除搜索"
 
@@ -1271,8 +1290,8 @@ msgstr "清除向量"
 msgid "Cleared {0} storage entries"
 msgstr "已清除 {0} 个存储条目"
 
-#: src/popup.ts:288
-#: src/popup.ts:653
+#: src/popup.ts:285
+#: src/popup.ts:646
 msgid "Cleared ✓"
 msgstr "已清除 ✓"
 
@@ -1284,35 +1303,35 @@ msgstr "再次点击以全部清除"
 msgid "Click again to delete permanently"
 msgstr "再次点击以永久删除"
 
-#: src/features/clipper-panel.ts:182
+#: src/features/clipper-panel.ts:181
 msgid "Clip anyway"
 msgstr "仍然剪藏"
 
-#: src/features/clipper-panel.ts:322
+#: src/features/clipper-panel.ts:321
 msgid "Clip attached to the composer."
 msgstr "剪藏已附加到输入框。"
 
-#: src/features/clipper-panel.ts:309
+#: src/features/clipper-panel.ts:308
 msgid "Clip attached with redactions — copied instead."
 msgstr "已附带脱敏的剪藏 — 改为复制。"
 
-#: src/features/clipper-panel.ts:322
+#: src/features/clipper-panel.ts:321
 msgid "Clip attached with redactions."
 msgstr "已附带脱敏的剪藏。"
 
-#: src/features/clipper-panel.ts:310
+#: src/features/clipper-panel.ts:309
 msgid "Clip copied — no composer found."
 msgstr "剪藏已复制 — 未找到输入框。"
 
-#: src/features/clipper-panel.ts:330
+#: src/features/clipper-panel.ts:329
 msgid "Clip copied."
 msgstr "剪藏已复制。"
 
-#: src/features/clipper-panel.ts:190
+#: src/features/clipper-panel.ts:189
 msgid "Clip preview — edit before attaching"
 msgstr "剪藏预览 — 附加前先编辑"
 
-#: src/features/clipper-panel.ts:286
+#: src/features/clipper-panel.ts:285
 msgid "Clip refused — no user gesture."
 msgstr "剪藏被拒绝 — 没有用户操作。"
 
@@ -1320,8 +1339,8 @@ msgstr "剪藏被拒绝 — 没有用户操作。"
 msgid "Clipboard image could not be normalized"
 msgstr "无法规范化剪贴板图片"
 
-#: src/features/clipper-panel.ts:315
-#: src/features/clipper-panel.ts:332
+#: src/features/clipper-panel.ts:314
+#: src/features/clipper-panel.ts:331
 msgid "Clipboard unavailable — copy from the card."
 msgstr "剪贴板不可用 — 请从卡片中复制。"
 
@@ -1334,10 +1353,10 @@ msgid "Clipboard unavailable — copy from the preview."
 msgstr "剪贴板不可用 — 请从预览中复制。"
 
 #: src/features/carryover-panel.ts:325
-#: src/features/citations-panel.ts:236
-#: src/features/compare-panel.ts:672
-#: src/features/reading-panel.ts:562
-#: src/features/snippet-panel.ts:315
+#: src/features/citations-panel.ts:235
+#: src/features/compare-panel.ts:671
+#: src/features/reading-panel.ts:561
+#: src/features/snippet-panel.ts:314
 msgid "Clipboard unavailable — select and copy instead."
 msgstr "剪贴板不可用 — 请手动选择并复制。"
 
@@ -1354,7 +1373,7 @@ msgstr "剪贴板写入被阻止"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notebook-panel.ts:352
 #: src/features/notify.ts:282
-#: src/features/skill-review.ts:324
+#: src/features/skill-review.ts:325
 #: src/features/usage-insights.ts:374
 msgid "Close"
 msgstr "关闭"
@@ -1367,19 +1386,19 @@ msgstr "关闭 AI 模型管理器"
 msgid "Close attachments panel"
 msgstr "关闭附件面板"
 
-#: src/features/branch-panel.ts:149
+#: src/features/branch-panel.ts:148
 msgid "Close branch panel"
 msgstr "关闭分支面板"
 
-#: src/features/clipper-panel.ts:170
+#: src/features/clipper-panel.ts:169
 msgid "Close clip preview"
 msgstr "关闭剪藏预览"
 
-#: src/features/compare-panel.ts:266
+#: src/features/compare-panel.ts:265
 msgid "Close compare panel"
 msgstr "关闭比较面板"
 
-#: src/features/budget-panel.ts:166
+#: src/features/budget-panel.ts:165
 msgid "Close context budget panel"
 msgstr "关闭上下文预算面板"
 
@@ -1387,7 +1406,7 @@ msgstr "关闭上下文预算面板"
 msgid "Close embedding model manager"
 msgstr "关闭嵌入模型管理器"
 
-#: src/features/deep-links.ts:198
+#: src/features/deep-links.ts:197
 msgid "Close import review"
 msgstr "关闭导入审查"
 
@@ -1407,7 +1426,7 @@ msgstr "关闭项目指令"
 msgid "Close prompt history panel"
 msgstr "关闭提示词历史面板"
 
-#: src/features/prompt-lint-card.ts:229
+#: src/features/prompt-lint-card.ts:228
 msgid "Close prompt lint"
 msgstr "关闭提示词检查"
 
@@ -1415,7 +1434,7 @@ msgstr "关闭提示词检查"
 msgid "Close read aloud"
 msgstr "关闭朗读"
 
-#: src/features/reading-panel.ts:213
+#: src/features/reading-panel.ts:212
 msgid "Close reading panel"
 msgstr "关闭阅读面板"
 
@@ -1427,15 +1446,15 @@ msgstr "关闭改写助手"
 msgid "Close skill editor"
 msgstr "关闭技能编辑器"
 
-#: src/features/snippet-panel.ts:194
+#: src/features/snippet-panel.ts:193
 msgid "Close snippet panel"
 msgstr "关闭代码片段面板"
 
-#: src/features/citations-panel.ts:184
+#: src/features/citations-panel.ts:183
 msgid "Close sources panel"
 msgstr "关闭来源面板"
 
-#: src/features/ocr-preview-card.ts:202
+#: src/features/ocr-preview-card.ts:201
 msgid "Close text recognition"
 msgstr "关闭文字识别"
 
@@ -1459,13 +1478,13 @@ msgstr "关闭语音听写"
 msgid "cloud"
 msgstr "云端"
 
-#: src/features/compare-panel.ts:473
-#: src/features/snippet-panel.ts:147
-#: src/features/snippet-panel.ts:343
+#: src/features/compare-panel.ts:472
+#: src/features/snippet-panel.ts:146
+#: src/features/snippet-panel.ts:342
 msgid "code"
 msgstr "代码"
 
-#: src/features/snippet-panel.ts:209
+#: src/features/snippet-panel.ts:208
 msgid "Code"
 msgstr "代码"
 
@@ -1473,12 +1492,12 @@ msgstr "代码"
 msgid "Code block actions"
 msgstr "代码块操作"
 
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:262
 msgid "Code blocks"
 msgstr "代码块"
 
 #. placeholder {0}: String(index + 1)
-#: src/features/compare-panel.ts:468
+#: src/features/compare-panel.ts:467
 msgid "Code diff {0}"
 msgstr "代码差异 {0}"
 
@@ -1525,17 +1544,17 @@ msgstr "已收集 {0} 条条目 — 检查后再附加。"
 msgid "Collecting failed — the inspected page refused the collector."
 msgstr "收集失败 — 被检查的页面拒绝了收集器。"
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "Command"
 msgstr "命令"
 
 #: src/options.ts:111
-#: src/popup.ts:405
+#: src/popup.ts:398
 msgid "Command palette"
 msgstr "命令面板"
 
-#: src/features/reading-panel.ts:543
+#: src/features/reading-panel.ts:542
 msgid "Commands are display only — Vexel never executes them."
 msgstr "命令仅作展示 — Vexel 绝不执行。"
 
@@ -1567,24 +1586,24 @@ msgstr "Companion 已注册"
 msgid "Compare"
 msgstr "比较"
 
-#: src/features/compare-panel.ts:257
-#: src/features/compare-panel.ts:262
+#: src/features/compare-panel.ts:256
+#: src/features/compare-panel.ts:261
 msgid "Compare answers"
 msgstr "比较回答"
 
-#: src/features/compare-panel.ts:314
+#: src/features/compare-panel.ts:313
 msgid "Compare answers opened"
 msgstr "已打开比较面板"
 
-#: src/features/compare-panel.ts:682
+#: src/features/compare-panel.ts:681
 msgid "Comparison copied as Markdown."
 msgstr "已将比较复制为 Markdown。"
 
-#: src/features/compare-panel.ts:306
+#: src/features/compare-panel.ts:305
 msgid "Comparison rows"
 msgstr "比较行"
 
-#: src/features/compare-panel.ts:275
+#: src/features/compare-panel.ts:274
 msgid "Comparison source"
 msgstr "比较来源"
 
@@ -1596,7 +1615,7 @@ msgstr "比较来源"
 msgid "Confirm restore"
 msgstr "确认恢复"
 
-#: src/features/clipper-panel.ts:288
+#: src/features/clipper-panel.ts:287
 msgid "Confirm the sensitive-page warning first."
 msgstr "请先确认敏感页面警告。"
 
@@ -1611,7 +1630,7 @@ msgstr "连接文件夹或配对桥接 — 任一完成即通过本步骤。"
 #~ msgid "Connect a local project folder to browse, pack & save files—zero server required."
 #~ msgstr "连接本地项目文件夹以浏览、打包和保存文件——无需启动服务器。"
 
-#: src/fs-host/main.ts:279
+#: src/fs-host/main.ts:433
 msgid "Connect a project folder"
 msgstr "连接项目文件夹"
 
@@ -1634,12 +1653,12 @@ msgstr "已连接文件夹：{0}"
 #~ msgid "Connected folder: {folderName}"
 #~ msgstr "已连接文件夹：{folderName}"
 
-#: src/popup.ts:256
+#: src/popup.ts:253
 msgid "Connected folder: {localFolderRoot}"
 msgstr "当前文件夹：{localFolderRoot}"
 
 #. placeholder {0}: result.name ?? ''
-#: src/fs-host/main.ts:312
+#: src/fs-host/main.ts:466
 msgid "Connected: {0} — you can close this window."
 msgstr "已连接：{0} — 你可以关闭此窗口。"
 
@@ -1666,12 +1685,12 @@ msgstr "上下文"
 msgid "Context & repair"
 msgstr "上下文与修复"
 
-#: src/features/budget-panel.ts:157
-#: src/features/budget-panel.ts:162
+#: src/features/budget-panel.ts:156
+#: src/features/budget-panel.ts:161
 msgid "Context budget"
 msgstr "上下文预算"
 
-#: src/features/budget-panel.ts:198
+#: src/features/budget-panel.ts:197
 msgid "Context budget opened"
 msgstr "已打开上下文预算面板"
 
@@ -1679,35 +1698,35 @@ msgstr "已打开上下文预算面板"
 msgid "Context token budget"
 msgstr "上下文 token 预算"
 
-#: src/features/budget-panel.ts:356
+#: src/features/budget-panel.ts:355
 msgid "Context window nearly full"
 msgstr "上下文窗口即将用满"
 
 #: src/features/onboarding.ts:461
-#: src/features/workflow-runner-panel.ts:343
+#: src/features/workflow-runner-panel.ts:348
 msgid "Continue"
 msgstr "继续"
 
-#: src/features/branch-panel.ts:174
+#: src/features/branch-panel.ts:173
 msgid "Conversation branch tree"
 msgstr "会话分支树"
 
-#: src/features/branch-panel.ts:140
-#: src/features/branch-panel.ts:145
+#: src/features/branch-panel.ts:139
+#: src/features/branch-panel.ts:144
 msgid "Conversation branches"
 msgstr "会话分支"
 
-#: src/features/branch-panel.ts:188
+#: src/features/branch-panel.ts:187
 msgid "Conversation branches opened"
 msgstr "已打开会话分支面板"
 
-#: src/features/export-dialog.ts:383
+#: src/features/export-dialog.ts:382
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "对话已导出（{kb} KB）"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:669
+#: src/popup.ts:662
 msgid "Copied"
 msgstr "已复制"
 
@@ -1721,12 +1740,12 @@ msgstr "已复制 — 在终端中运行后再重新检查"
 msgid "Copied {kb} KB — a large copy"
 msgstr "已复制 {kb} KB — 内容较大"
 
-#: src/popup.ts:640
+#: src/popup.ts:633
 msgid "Copied ✓"
 msgstr "已复制 ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1402
+#: src/features/code-repair.ts:1401
 msgid "Copied repaired & formatted code ({0})"
 msgstr "已复制修复并格式化的代码 ({0})"
 
@@ -1734,24 +1753,24 @@ msgstr "已复制修复并格式化的代码 ({0})"
 msgid "Copied to clipboard ({kb} KB)"
 msgstr "已复制到剪贴板（{kb} KB）"
 
-#: src/features/code-repair.ts:1399
+#: src/features/code-repair.ts:1398
 msgid "Copied with unverified syntax"
 msgstr "已复制（语法未验证）"
 
-#: src/features/code-repair.ts:1397
+#: src/features/code-repair.ts:1396
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "已复制（语法未验证，第 {errLine} 行）"
 
 #: src/devtools/panel.ts:477
-#: src/features/clipper-panel.ts:207
+#: src/features/clipper-panel.ts:206
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:99
-#: src/features/snippet-panel.ts:405
+#: src/features/palette/view.ts:102
+#: src/features/snippet-panel.ts:404
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:267
-#: src/popup.ts:671
+#: src/popup.ts:264
+#: src/popup.ts:664
 msgid "Copy"
 msgstr "复制"
 
@@ -1779,11 +1798,11 @@ msgstr "复制为上下文"
 msgid "Copy as Markdown"
 msgstr "以 Markdown 复制"
 
-#: src/features/citations-panel.ts:245
+#: src/features/citations-panel.ts:244
 msgid "Copy BibTeX"
 msgstr "复制 BibTeX"
 
-#: src/features/palette/view.ts:99
+#: src/features/palette/view.ts:102
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "复制整洁的 Markdown 对话到剪贴板"
 
@@ -1795,7 +1814,7 @@ msgstr "复制代码"
 msgid "Copy commit message"
 msgstr "复制提交信息"
 
-#: src/features/compare-panel.ts:298
+#: src/features/compare-panel.ts:297
 msgid "Copy comparison as Markdown"
 msgstr "将比较复制为 Markdown"
 
@@ -1803,11 +1822,11 @@ msgstr "将比较复制为 Markdown"
 msgid "Copy CSV"
 msgstr "复制 CSV"
 
-#: src/popup.ts:643
+#: src/popup.ts:636
 msgid "Copy diagnostics"
 msgstr "复制诊断信息"
 
-#: src/features/reading-panel.ts:251
+#: src/features/reading-panel.ts:250
 msgid "Copy digest as Markdown"
 msgstr "复制摘要为 Markdown"
 
@@ -1837,11 +1856,11 @@ msgstr "改为复制"
 msgid "Copy JSON"
 msgstr "复制 JSON"
 
-#: src/features/citations-panel.ts:322
+#: src/features/citations-panel.ts:321
 msgid "Copy link"
 msgstr "复制链接"
 
-#: src/features/citations-panel.ts:242
+#: src/features/citations-panel.ts:241
 #: src/features/structured-panel.ts:421
 msgid "Copy Markdown"
 msgstr "复制 Markdown"
@@ -1923,7 +1942,7 @@ msgstr "CSV 已复制"
 msgid "Current tab"
 msgstr "当前标签页"
 
-#: src/features/workflow-runner-panel.ts:215
+#: src/features/workflow-runner-panel.ts:220
 msgid "Custom workflow (JSON)"
 msgstr "自定义工作流（JSON）"
 
@@ -1951,7 +1970,7 @@ msgid "Default voice"
 msgstr "默认语音"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/snippet-panel.ts:444
+#: src/features/snippet-panel.ts:443
 #: src/features/thread-library-panel.ts:681
 #: src/features/thread-library-panel.ts:792
 msgid "Delete"
@@ -2078,7 +2097,8 @@ msgstr "维度 {0} · 哈希词与字符特征"
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "已禁用——不受信任的指令需要显式启用。"
 
-#: src/features/budget-panel.ts:302
+#: src/features/budget-panel.ts:301
+#: src/features/live-context-surface.ts:181
 #: src/features/personalization.ts:614
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
@@ -2121,7 +2141,7 @@ msgstr "下载"
 msgid "Download refused"
 msgstr "下载被拒绝"
 
-#: src/features/code-repair.ts:717
+#: src/features/code-repair.ts:716
 msgid "Download repair debug bundle (metadata + code)"
 msgstr "下载修复调试包（元数据 + 代码）"
 
@@ -2177,12 +2197,12 @@ msgstr "拖放计划：附加 {acceptedCount} 项，跳过 {0} 项 · {tokens} /
 msgid "dropped"
 msgstr "已丢弃"
 
-#: src/features/code-repair.ts:1791
+#: src/features/code-repair.ts:1790
 msgid "Duplicate snippet — already stored"
 msgstr "重复代码片段 — 已存在"
 
 #. placeholder {0}: String(existingId)
-#: src/features/snippet-panel.ts:270
+#: src/features/snippet-panel.ts:269
 msgid "Duplicate snippet — already stored ({0})"
 msgstr "重复代码片段 — 已存在（{0}）"
 
@@ -2219,8 +2239,8 @@ msgstr "在此网站上启用"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "已启用 — 请刷新该网站一次以在其中启动 Vexel。"
 
-#: src/features/workflow-runner-panel.ts:278
-#: src/features/workflow-runner-panel.ts:279
+#: src/features/workflow-runner-panel.ts:283
+#: src/features/workflow-runner-panel.ts:284
 msgid "End workflow"
 msgstr "结束工作流"
 
@@ -2277,11 +2297,11 @@ msgstr "预计占用：{1} 个 token 中的 {0} 个——可容纳。"
 msgid "Estimated cost: {0} of {1} tokens — over budget, trim the sections or the key code."
 msgstr "预计占用：{1} 个 token 中的 {0} 个——超出预算，请精简各部分或关键代码。"
 
-#: src/features/budget-panel.ts:367
+#: src/features/budget-panel.ts:366
 msgid "estimated, never measured"
 msgstr "仅为估算，并非实测"
 
-#: src/features/budget-panel.ts:192
+#: src/features/budget-panel.ts:191
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "估算基于设备端的 M42 token 计数器（p95 校准误差 ±20%）。任何数据都不会离开设备。"
 
@@ -2295,7 +2315,7 @@ msgstr "估算基于设备端的 M42 token 计数器（p95 校准误差 ±20%）
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "所有操作在你需要前都不会打扰你——打开一次速查表即可完成本步骤。"
 
-#: src/features/session-modes-bar.ts:211
+#: src/features/session-modes-bar.ts:216
 msgid "Every message"
 msgstr "每条消息"
 
@@ -2318,7 +2338,7 @@ msgstr "全部"
 msgid "evidence"
 msgstr "依据"
 
-#: src/features/snippet-panel.ts:378
+#: src/features/snippet-panel.ts:377
 msgid "expansion is all-or-nothing."
 msgstr "展开是全有或全无。"
 
@@ -2326,7 +2346,7 @@ msgstr "展开是全有或全无。"
 msgid "expires"
 msgstr "过期"
 
-#: src/features/export-dialog.ts:288
+#: src/features/export-dialog.ts:287
 #: src/features/export-panel.ts:354
 #: src/features/personalization.ts:530
 #: src/features/thread-library-panel.ts:675
@@ -2337,7 +2357,7 @@ msgstr "导出"
 #~ msgstr "导出 .md"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:349
+#: src/features/export-dialog.ts:348
 #: src/features/export-panel.ts:394
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -2355,7 +2375,7 @@ msgstr "导出会扫描密钥，发现的内容将被遮蔽"
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "导出会扫描密钥，发现的内容将被报告"
 
-#: src/features/snippet-panel.ts:226
+#: src/features/snippet-panel.ts:225
 #: src/features/thread-library-panel.ts:347
 msgid "Export JSON"
 msgstr "导出 JSON"
@@ -2373,7 +2393,7 @@ msgid "Export PNG"
 msgstr "导出 PNG"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:372
+#: src/features/export-dialog.ts:371
 #: src/features/export-panel.ts:413
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -2391,13 +2411,13 @@ msgstr "导出统计"
 msgid "Export SVG"
 msgstr "导出 SVG"
 
-#: src/features/export-dialog.ts:147
-#: src/features/export-dialog.ts:153
+#: src/features/export-dialog.ts:146
+#: src/features/export-dialog.ts:152
 #: src/features/export-panel.ts:223
 msgid "Export thread"
 msgstr "导出对话"
 
-#: src/features/palette/view.ts:100
+#: src/features/palette/view.ts:103
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "导出…"
@@ -2416,11 +2436,11 @@ msgid "Exported {0} turns"
 msgstr "已导出 {0} 个回合"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:378
+#: src/features/export-dialog.ts:377
 msgid "Exported with possible secrets: {0}"
 msgstr "已导出，可能包含机密信息：{0}"
 
-#: src/features/reading-panel.ts:233
+#: src/features/reading-panel.ts:232
 msgid "Extract"
 msgstr "提取"
 
@@ -2444,8 +2464,9 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "失败的请求"
 
-#: src/features/code-save.ts:713
-#: src/features/code-save.ts:902
+#: src/features/code-save.ts:766
+#: src/features/code-save.ts:798
+#: src/features/code-save.ts:1013
 msgid "Failed to write file"
 msgstr "写入文件失败"
 
@@ -2457,11 +2478,11 @@ msgstr "失败。"
 msgid "Failure context attached"
 msgstr "已附加失败上下文"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "family"
 msgstr "会话组"
 
-#: src/features/branch-panel.ts:341
+#: src/features/branch-panel.ts:340
 #: src/features/prompt-history-panel.ts:462
 msgid "Favorite"
 msgstr "收藏"
@@ -2474,12 +2495,12 @@ msgstr "已收藏"
 msgid "Favorites"
 msgstr "收藏"
 
-#: src/features/branch-panel.ts:445
+#: src/features/branch-panel.ts:444
 msgid "Favorites apply to a branch leaf."
 msgstr "收藏仅适用于叶子分支。"
 
 #: src/options.ts:58
-#: src/popup.ts:416
+#: src/popup.ts:409
 msgid "Features"
 msgstr "功能"
 
@@ -2497,7 +2518,7 @@ msgstr "功能已降级"
 msgid "Fetching {name} ({repo})..."
 msgstr "正在获取 {name}（{repo}）…"
 
-#: src/features/citations-panel.ts:344
+#: src/features/citations-panel.ts:343
 msgid "Fetching…"
 msgstr "获取中…"
 
@@ -2506,7 +2527,7 @@ msgstr "获取中…"
 msgid "file"
 msgstr "文件"
 
-#: src/features/code-save.ts:648
+#: src/features/code-save.ts:689
 msgid "File exists — review the diff, then overwrite:"
 msgstr "文件已存在 — 请核对差异后再覆盖："
 
@@ -2516,13 +2537,13 @@ msgid "files"
 msgstr "个文件"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:95
-#: src/popup.ts:273
+#: src/features/palette/view.ts:98
+#: src/popup.ts:270
 msgid "Files"
 msgstr "文件"
 
 #. placeholder {0}: model.files.length
-#: src/features/skill-review.ts:236
+#: src/features/skill-review.ts:237
 msgid "Files ({0})"
 msgstr "文件（{0}）"
 
@@ -2554,7 +2575,7 @@ msgstr "按网站筛选"
 msgid "Filter failures"
 msgstr "筛选失败"
 
-#: src/features/palette/view.ts:236
+#: src/features/palette/view.ts:239
 msgid "Filter references..."
 msgstr "筛选引用…"
 
@@ -2563,11 +2584,11 @@ msgstr "筛选引用…"
 msgid "Filter rows"
 msgstr "筛选行"
 
-#: src/features/palette/view.ts:239
+#: src/features/palette/view.ts:242
 msgid "Filter skills..."
 msgstr "筛选技能..."
 
-#: src/features/palette/view.ts:238
+#: src/features/palette/view.ts:241
 msgid "Filter this folder or search files..."
 msgstr "筛选此文件夹或搜索文件..."
 
@@ -2587,12 +2608,12 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "朗读完成"
 
-#: src/features/session-modes-bar.ts:211
+#: src/features/session-modes-bar.ts:216
 msgid "First message"
 msgstr "仅第一条消息"
 
 #: src/options.ts:115
-#: src/popup.ts:409
+#: src/popup.ts:402
 msgid "First-run onboarding"
 msgstr "首次使用引导"
 
@@ -2600,7 +2621,7 @@ msgstr "首次使用引导"
 msgid "Fix"
 msgstr "修复"
 
-#: src/features/prompt-lint-card.ts:354
+#: src/features/prompt-lint-card.ts:353
 msgid "Fix applied"
 msgstr "已应用修复"
 
@@ -2612,7 +2633,7 @@ msgstr "修复此问题"
 msgid "Fix this instruction"
 msgstr "修复指令"
 
-#: src/features/prompt-lint-card.ts:276
+#: src/features/prompt-lint-card.ts:275
 msgid "Fix undone"
 msgstr "已撤销修复"
 
@@ -2651,7 +2672,7 @@ msgstr "文件夹权限已丢失"
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
-#: src/features/code-repair.ts:1321
+#: src/features/code-repair.ts:1320
 msgid "Follow-up inserted"
 msgstr "已插入跟进提示"
 
@@ -2663,15 +2684,15 @@ msgstr "已将 Forge 上下文插入输入框（未发送）。"
 msgid "Forge context copied — no composer found on this tab."
 msgstr "已复制 Forge 上下文——此标签页未找到输入框。"
 
-#: src/popup.ts:233
+#: src/popup.ts:230
 msgid "Forget bridge"
 msgstr "取消配对"
 
-#: src/popup.ts:715
+#: src/popup.ts:708
 msgid "Forgotten ✓"
 msgstr "已取消配对 ✓"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "fork"
 msgstr "分叉"
 
@@ -2683,8 +2704,8 @@ msgstr "从上一版本派生"
 msgid "Forked into a new prompt."
 msgstr "已派生为新提示词。"
 
-#: src/features/export-dialog.ts:164
-#: src/features/export-dialog.ts:168
+#: src/features/export-dialog.ts:163
+#: src/features/export-dialog.ts:167
 #: src/features/export-panel.ts:232
 msgid "Format"
 msgstr "格式"
@@ -2709,7 +2730,7 @@ msgstr "通用"
 msgid "Generate high-signal unit and integration tests covering happy paths, boundaries, and failures."
 msgstr "生成高价值的单元测试和集成测试，覆盖正常路径、边界条件和异常情况。"
 
-#: src/features/reading-panel.ts:448
+#: src/features/reading-panel.ts:447
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "已生成摘要 — {engineLabel}，请对照原回答核实。"
 
@@ -2763,7 +2784,7 @@ msgstr "落地校验：{0}"
 msgid "Group by thread"
 msgstr "按会话分组"
 
-#: src/features/budget-panel.ts:359
+#: src/features/budget-panel.ts:358
 msgid "Half the assumed context window used"
 msgstr "已用假定上下文窗口的一半"
 
@@ -2787,7 +2808,7 @@ msgstr "按住进行听写"
 msgid "Hover any code block to write"
 msgstr "悬停任意代码块即可写入本地"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:238
 msgid "HTML"
 msgstr "HTML"
@@ -2804,13 +2825,13 @@ msgstr "我同意"
 msgid "I agree to download this model on this device"
 msgstr "我同意在此设备上下载此模型"
 
-#: src/features/compare-panel.ts:528
+#: src/features/compare-panel.ts:527
 msgid "identical"
 msgstr "相同"
 
 #: src/features/intake-drop.ts:462
 #: src/features/intake-drop.ts:952
-#: src/features/ocr-preview-card.ts:357
+#: src/features/ocr-preview-card.ts:356
 msgid "Image attach failed — the composer refused the file"
 msgstr "附加图片失败——输入框拒绝了该文件"
 
@@ -2831,26 +2852,26 @@ msgstr "已附加图片：{0}"
 msgid "import"
 msgstr "导入"
 
-#: src/features/deep-links.ts:268
+#: src/features/deep-links.ts:267
 #: src/features/personalization.ts:526
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
 msgstr "导入"
 
-#: src/features/deep-links.ts:299
-#: src/features/deep-links.ts:309
-#: src/features/deep-links.ts:316
+#: src/features/deep-links.ts:298
+#: src/features/deep-links.ts:308
+#: src/features/deep-links.ts:315
 #: src/features/thread-library-panel.ts:838
 msgid "Import failed"
 msgstr "导入失败"
 
-#: src/features/deep-links.ts:188
-#: src/features/deep-links.ts:194
+#: src/features/deep-links.ts:187
+#: src/features/deep-links.ts:193
 msgid "Import from link"
 msgstr "从链接导入"
 
 #: src/features/personalization.ts:522
-#: src/features/snippet-panel.ts:229
+#: src/features/snippet-panel.ts:228
 msgid "Import JSON"
 msgstr "导入 JSON"
 
@@ -2862,11 +2883,11 @@ msgstr "导入 JSON（已填入导出的内容）"
 msgid "Import refused"
 msgstr "导入被拒绝"
 
-#: src/features/snippet-panel.ts:515
+#: src/features/snippet-panel.ts:514
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "导入被拒绝 — 未知或损坏的包。"
 
-#: src/features/deep-links.ts:217
+#: src/features/deep-links.ts:216
 msgid "Import review opened"
 msgstr "导入审查已打开"
 
@@ -2876,7 +2897,7 @@ msgid "Import settings"
 msgstr "导入设置"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/snippet-panel.ts:521
+#: src/features/snippet-panel.ts:520
 msgid "Imported {0} snippet(s)"
 msgstr "已导入 {0} 个代码片段"
 
@@ -2885,7 +2906,7 @@ msgstr "已导入 {0} 个代码片段"
 msgid "Imported {0} thread(s)"
 msgstr "已导入 {0} 个会话"
 
-#: src/features/workflow-runner-panel.ts:235
+#: src/features/workflow-runner-panel.ts:240
 msgid "Imported workflows"
 msgstr "已导入的工作流"
 
@@ -2898,7 +2919,7 @@ msgstr "已导入的工作流"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "进行中——第 {verified} 步，共 {total} 步"
 
-#: src/features/export-dialog.ts:253
+#: src/features/export-dialog.ts:252
 msgid "Include"
 msgstr "包含"
 
@@ -2919,7 +2940,7 @@ msgstr "包含引用"
 msgid "Include code blocks"
 msgstr "包含代码块"
 
-#: src/features/export-dialog.ts:272
+#: src/features/export-dialog.ts:271
 msgid "Include session-mode text"
 msgstr "包含模式文本"
 
@@ -2935,7 +2956,7 @@ msgid "Input"
 msgstr "输入"
 
 #: src/features/skill-suggest.ts:148
-#: src/features/snippet-panel.ts:404
+#: src/features/snippet-panel.ts:403
 msgid "Insert"
 msgstr "插入"
 
@@ -2944,7 +2965,7 @@ msgstr "插入"
 msgid "Insert {0}"
 msgstr "插入 {0}"
 
-#: src/features/snippet-panel.ts:367
+#: src/features/snippet-panel.ts:366
 msgid "Insert expanded"
 msgstr "插入展开版"
 
@@ -2984,7 +3005,7 @@ msgstr "安装失败：{errMsg}"
 #~ msgstr "正在通过 npx 安装 {instName}..."
 
 #: src/options.ts:114
-#: src/popup.ts:408
+#: src/popup.ts:401
 msgid "Instant preview cache"
 msgstr "即时预览缓存"
 
@@ -3004,7 +3025,7 @@ msgstr "智能"
 msgid "Interactive tutorials"
 msgstr "交互式教程"
 
-#: src/features/palette/view.ts:123
+#: src/features/palette/view.ts:126
 msgid "Interactive welcome tour & local folder setup"
 msgstr "交互式欢迎导览与本地文件夹设置"
 
@@ -3012,7 +3033,7 @@ msgstr "交互式欢迎导览与本地文件夹设置"
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON 无效 — 未应用任何更改"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:116
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "调用 MCP 工具（M98 用户调用运行器）"
 
@@ -3023,7 +3044,7 @@ msgstr "调用 MCP 工具"
 #~ msgid "Isolates root cause, reproduces failure mode, and writes a surgical regression test."
 #~ msgstr "定位根本原因、复现故障模式并编写精准的回归测试。"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:239
 msgid "JSON"
 msgstr "JSON"
@@ -3040,7 +3061,7 @@ msgstr "JSON 工具"
 msgid "JSON tree"
 msgstr "JSON 树"
 
-#: src/features/branch-panel.ts:334
+#: src/features/branch-panel.ts:333
 msgid "Jump"
 msgstr "跳转"
 
@@ -3048,7 +3069,7 @@ msgstr "跳转"
 msgid "Jump to last user prompt"
 msgstr "跳转到最后一条用户提问"
 
-#: src/features/code-repair.ts:924
+#: src/features/code-repair.ts:923
 msgid "Jump to line"
 msgstr "跳转到行"
 
@@ -3068,8 +3089,8 @@ msgstr "跳到上一个代码块"
 msgid "Jump to the previous prompt"
 msgstr "跳到上一个提示词"
 
-#: src/features/instant-preview.ts:312
-#: src/features/instant-preview.ts:316
+#: src/features/instant-preview.ts:315
+#: src/features/instant-preview.ts:319
 msgid "Keep"
 msgstr "保持"
 
@@ -3077,7 +3098,7 @@ msgstr "保持"
 msgid "Keep changes"
 msgstr "保留更改"
 
-#: src/features/code-save.ts:682
+#: src/features/code-save.ts:723
 msgid "Keep current file"
 msgstr "保留当前文件"
 
@@ -3133,7 +3154,7 @@ msgstr "上次尝试 {at}：{0}"
 msgid "last check: {0}"
 msgstr "次检查：{0}"
 
-#: src/popup.ts:275
+#: src/popup.ts:272
 msgid "Last prompt"
 msgstr "上一条提示词"
 
@@ -3151,11 +3172,11 @@ msgstr "次判定：{0}"
 msgid "left in place"
 msgstr "保持原样"
 
-#: src/popup.ts:241
+#: src/popup.ts:238
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "旧令牌已配对 — 请重新配对以升级"
 
-#: src/features/compare-panel.ts:281
+#: src/features/compare-panel.ts:280
 #: src/side-panel/panel-surface.ts:278
 msgid "Library"
 msgstr "资料库"
@@ -3182,13 +3203,13 @@ msgid "License blocked"
 msgstr "许可证被阻止"
 
 #. placeholder {0}: String(diagram.labels.length)
-#: src/features/ocr-preview-card.ts:319
+#: src/features/ocr-preview-card.ts:318
 msgid "Likely a diagram — labels recognized: {0}"
 msgstr "可能是图表 — 已识别的标签 {0}"
 
 #. placeholder {0}: finding.line
 #. placeholder {1}: finding.col
-#: src/features/secrets-dialog.ts:119
+#: src/features/secrets-dialog.ts:118
 msgid "line {0}:{1}"
 msgstr "第 {0} 行第 {1} 列"
 
@@ -3204,12 +3225,12 @@ msgstr "行"
 msgid "lines trimmed"
 msgstr "省略行数"
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "Link"
 msgstr "链接"
 
-#: src/features/citations-panel.ts:323
+#: src/features/citations-panel.ts:322
 msgid "Link copied."
 msgstr "链接已复制。"
 
@@ -3220,6 +3241,10 @@ msgstr "检查反馈"
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "正在聆听 — 请开始说话"
+
+#: src/features/live-context-surface.ts:232
+msgid "Live context"
+msgstr "Live context"
 
 #: src/features/command-run-surface.ts:172
 msgid "Loading commands…"
@@ -3245,7 +3270,7 @@ msgstr "正在加载工具…"
 msgid "Loading..."
 msgstr "加载中..."
 
-#: src/popup.ts:250
+#: src/popup.ts:247
 msgid "Local Bridge Connected"
 msgstr "已连接本地桥接器"
 
@@ -3264,7 +3289,7 @@ msgstr "仅本地引擎"
 msgid "Local folder connected"
 msgstr "本地文件夹已连接"
 
-#: src/popup.ts:255
+#: src/popup.ts:252
 msgid "Local Folder Connected"
 msgstr "已连接本地文件夹"
 
@@ -3280,7 +3305,7 @@ msgstr "日志末尾"
 msgid "Long tasks"
 msgstr "长任务"
 
-#: src/features/budget-panel.ts:358
+#: src/features/budget-panel.ts:357
 msgid "Long thread — the model may drop earlier details"
 msgstr "会话较长 — 模型可能丢失较早的细节"
 
@@ -3307,7 +3332,7 @@ msgstr "管理技能"
 #~ msgid "Maps data flow, state boundaries, and bottlenecks in plain, structured diagrams."
 #~ msgstr "以清晰的结构化图表梳理数据流、状态边界与性能瓶颈。"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:237
 msgid "Markdown"
 msgstr "Markdown"
@@ -3324,12 +3349,12 @@ msgstr "匹配"
 msgid "Math tools"
 msgstr "数学工具"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:116
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:138
+#: src/features/palette.ts:143
 msgid "MCP result inserted"
 msgstr "已插入 MCP 结果"
 
@@ -3358,23 +3383,23 @@ msgstr "记忆笔记"
 msgid "Memory notes list"
 msgstr "记忆笔记列表"
 
-#: src/features/code-save.ts:760
+#: src/features/code-save.ts:856
 msgid "Merge"
 msgstr "合并"
 
-#: src/features/code-save.ts:844
+#: src/features/code-save.ts:940
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "合并失败——磁盘上的文件已变更，请重新打开并检查"
 
-#: src/features/code-save.ts:777
+#: src/features/code-save.ts:873
 msgid "Merge preview ready"
 msgstr "合并预览已就绪"
 
-#: src/features/code-save.ts:801
+#: src/features/code-save.ts:897
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "已合并到 {relPath}（{mergedBytes} B）"
 
-#: src/features/code-save.ts:771
+#: src/features/code-save.ts:867
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "合并版本（磁盘上的编辑 + 本代码块）："
 
@@ -3382,12 +3407,12 @@ msgstr "合并版本（磁盘上的编辑 + 本代码块）："
 msgid "Microphone access was denied — allow it for this site to dictate."
 msgstr "麦克风访问被拒绝 — 请为本站点允许访问以便听写。"
 
-#: src/features/prompt-lint-card.ts:194
+#: src/features/prompt-lint-card.ts:193
 msgid "Missing context"
 msgstr "缺少上下文"
 
 #. placeholder {0}: String(res.missing.join(', '))
-#: src/features/snippet-panel.ts:376
+#: src/features/snippet-panel.ts:375
 msgid "Missing variables: {0}"
 msgstr "缺少变量：{0}"
 
@@ -3429,6 +3454,10 @@ msgstr "不再建议"
 msgid "Mute this suggestion"
 msgstr "不再建议此项"
 
+#: src/features/live-context-surface.ts:180
+msgid "Mute thread"
+msgstr "Mute thread"
+
 #: src/features/skill-suggest.ts:379
 msgid "Muted — the suggestion will not come back."
 msgstr "已不再建议——此项建议不会再次出现。"
@@ -3441,11 +3470,11 @@ msgstr "名称"
 msgid "Name the profile first"
 msgstr "请先为配置档案命名"
 
-#: src/features/palette/view.ts:205
+#: src/features/palette/view.ts:208
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "导航：方向键 | 插入：Enter | 上级目录：左方向键"
 
-#: src/features/palette/view.ts:204
+#: src/features/palette/view.ts:207
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "导航：方向键 | 选择：空格 | 附加：回车 | 打包：Shift+回车"
 
@@ -3457,7 +3486,7 @@ msgstr "需要重新嵌入"
 msgid "Network"
 msgstr "网络"
 
-#: src/features/secrets-dialog.ts:147
+#: src/features/secrets-dialog.ts:146
 msgid "Never for this file"
 msgstr "此文件不再提醒"
 
@@ -3478,7 +3507,7 @@ msgid "New profile name"
 msgstr "新配置档案名称"
 
 #. placeholder {0}: String(snippet.title)
-#: src/features/snippet-panel.ts:416
+#: src/features/snippet-panel.ts:415
 msgid "New tag for {0}"
 msgstr "为 {0} 添加新标签"
 
@@ -3486,7 +3515,7 @@ msgstr "为 {0} 添加新标签"
 msgid "New thread opening — the summary lands once the composer is ready."
 msgstr "正在打开新对话——编辑器就绪后即会插入摘要。"
 
-#: src/features/budget-panel.ts:300
+#: src/features/budget-panel.ts:299
 msgid "New thread with carry-over"
 msgstr "带衔接内容的新会话"
 
@@ -3503,7 +3532,7 @@ msgstr "次检查：{0}"
 msgid "Next code block"
 msgstr "下一个代码块"
 
-#: src/features/code-repair.ts:916
+#: src/features/code-repair.ts:915
 msgid "Next error"
 msgstr "下一个错误"
 
@@ -3511,7 +3540,7 @@ msgstr "下一个错误"
 msgid "Next prompt"
 msgstr "下一个提示词"
 
-#: src/features/reading-panel.ts:417
+#: src/features/reading-panel.ts:416
 msgid "No answers yet — ask something first."
 msgstr "还没有回答 — 先提问吧。"
 
@@ -3528,7 +3557,7 @@ msgstr "没有审计条目符合当前筛选条件。"
 msgid "No changes"
 msgstr "无更改"
 
-#: src/features/citations-panel.ts:219
+#: src/features/citations-panel.ts:218
 msgid "No citations found in this thread yet."
 msgstr "该会话中尚未找到引用来源。"
 
@@ -3544,17 +3573,21 @@ msgstr "此对话中没有代码块。"
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
-#: src/features/budget-panel.ts:436
+#: src/features/budget-panel.ts:435
 #: src/features/usage-insights.ts:279
 #: src/features/usage-insights.ts:453
 msgid "No composer found — nothing is attached."
 msgstr "未找到输入框 — 没有附件。"
 
-#: src/features/session-modes-bar.ts:245
+#: src/features/session-modes-bar.ts:250
 msgid "No composer found — the mode text is on the clipboard."
 msgstr "未找到输入框 — 模式文本已复制到剪贴板。"
 
-#: src/features/workflow-runner-panel.ts:115
+#: src/features/omnibox-bridge.ts:42
+msgid "No composer found — the pack is on the clipboard."
+msgstr "No composer found — the pack is on the clipboard."
+
+#: src/features/workflow-runner-panel.ts:120
 msgid "No composer found — the workflow prompt is on the clipboard."
 msgstr "未找到输入框 — 工作流提示词已复制到剪贴板。"
 
@@ -3566,7 +3599,7 @@ msgstr "未找到约束——请补充语言、版本或不可更改的内容。
 msgid "No context packs yet — save one from the composer's pack dialog."
 msgstr "暂无上下文包 — 在输入框的包对话框中保存一个。"
 
-#: src/features/export-dialog.ts:132
+#: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:211
 #: src/features/thread-rail.ts:691
 #: src/features/thread-rail.ts:703
@@ -3575,7 +3608,7 @@ msgstr "暂无上下文包 — 在输入框的包对话框中保存一个。"
 msgid "No conversation turns found"
 msgstr "未找到对话轮次"
 
-#: src/features/budget-panel.ts:345
+#: src/features/budget-panel.ts:344
 msgid "No conversation turns yet — the meter fills as the thread grows."
 msgstr "还没有会话轮次 — 计量器会随会话增长而填充。"
 
@@ -3595,7 +3628,7 @@ msgstr "未找到预期输出——请描述你想要的答案形式。"
 msgid "No failing tests match"
 msgstr "没有匹配的测试失败"
 
-#: src/features/prompt-lint-card.ts:347
+#: src/features/prompt-lint-card.ts:346
 msgid "No fix available for this finding."
 msgstr "该发现没有可用的修复。"
 
@@ -3661,12 +3694,12 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "还没有笔记 — 添加一条或批准一条建议。"
 
 #: src/features/notify.ts:293
-#: src/popup.ts:101
-#: src/popup.ts:107
+#: src/popup.ts:98
+#: src/popup.ts:104
 msgid "No notifications yet"
 msgstr "暂无通知"
 
-#: src/features/reading-panel.ts:458
+#: src/features/reading-panel.ts:457
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "无大纲 — 此回答没有标题、列表或代码。"
 
@@ -3675,11 +3708,11 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "还没有按站点的覆盖 — 在下方把配置档案固定到某个站点。"
 
 #: src/options.ts:459
-#: src/popup.ts:443
+#: src/popup.ts:436
 msgid "No profile"
 msgstr "无配置档案"
 
-#: src/features/ocr-preview-card.ts:305
+#: src/features/ocr-preview-card.ts:304
 msgid "No readable text found."
 msgstr "未找到可读文本。"
 
@@ -3711,11 +3744,11 @@ msgstr "未检测到密钥"
 msgid "No sites granted yet — Vexel stays dormant on unknown origins."
 msgstr "尚未授权任何网站 — Vexel 在未知来源上保持休眠。"
 
-#: src/features/snippet-panel.ts:333
+#: src/features/snippet-panel.ts:332
 msgid "No snippet matches this search."
 msgstr "没有匹配此搜索的代码片段。"
 
-#: src/features/snippet-panel.ts:332
+#: src/features/snippet-panel.ts:331
 msgid "No snippets yet — save one from the code toolbar or below."
 msgstr "还没有代码片段 — 请从代码工具栏或下方保存。"
 
@@ -3723,7 +3756,7 @@ msgstr "还没有代码片段 — 请从代码工具栏或下方保存。"
 msgid "No speech engine is available in this context."
 msgstr "此环境中没有可用的语音引擎。"
 
-#: src/features/ocr-preview-card.ts:321
+#: src/features/ocr-preview-card.ts:320
 msgid "no structure is invented."
 msgstr "不会杜撰任何结构。"
 
@@ -3743,7 +3776,7 @@ msgstr "暂无任务 — 从对话中把清单捕获到 TODO.md。"
 msgid "No thread"
 msgstr "无会话"
 
-#: src/features/workflow-runner-panel.ts:393
+#: src/features/workflow-runner-panel.ts:398
 msgid "No thread found to attach the workflow to."
 msgstr "未找到可附加工作流的对话。"
 
@@ -3798,7 +3831,7 @@ msgstr "还没有附加任何内容。"
 msgid "Nothing attaches — the store is empty or nothing matches this workspace."
 msgstr "不会附加任何内容 — 存储为空或没有匹配此工作区的内容。"
 
-#: src/features/branch-panel.ts:366
+#: src/features/branch-panel.ts:365
 msgid "Nothing captured yet — captured threads and their forks appear here."
 msgstr "还没有捕获内容 — 捕获的会话及其分支会显示在这里。"
 
@@ -3807,7 +3840,7 @@ msgstr "还没有捕获内容 — 捕获的会话及其分支会显示在这里�
 msgid "Nothing captured yet."
 msgstr "尚未捕获任何内容。"
 
-#: src/features/reading-panel.ts:505
+#: src/features/reading-panel.ts:504
 msgid "Nothing extracted — no TODOs, commands or links in this answer."
 msgstr "未提取到内容 — 此回答中没有 TODO、命令或链接。"
 
@@ -3815,15 +3848,15 @@ msgstr "未提取到内容 — 此回答中没有 TODO、命令或链接。"
 msgid "Nothing heard — try again."
 msgstr "没有听到内容 — 请重试。"
 
-#: src/features/deep-links.ts:271
+#: src/features/deep-links.ts:270
 msgid "Nothing installs until you choose Import."
 msgstr "在您选择“导入”之前不会安装任何内容。"
 
-#: src/features/clipper-panel.ts:212
+#: src/features/clipper-panel.ts:211
 msgid "Nothing is stored — the clip lives in this card only."
 msgstr "不保存任何内容 — 剪藏只存在于这张卡片中。"
 
-#: src/features/ocr-preview-card.ts:304
+#: src/features/ocr-preview-card.ts:303
 msgid "Nothing readable outside the blurred regions."
 msgstr "模糊区域之外没有可读内容。"
 
@@ -3835,20 +3868,20 @@ msgstr "没有可安全归档的内容 — 所有路径均被拒绝"
 msgid "Nothing to attach — collect first."
 msgstr "没有可附加的内容 — 请先收集。"
 
-#: src/features/clipper-panel.ts:290
+#: src/features/clipper-panel.ts:289
 msgid "Nothing to attach — the clip is empty."
 msgstr "没有可附加的内容 — 剪藏为空。"
 
-#: src/features/compare-panel.ts:505
-#: src/features/compare-panel.ts:539
+#: src/features/compare-panel.ts:504
+#: src/features/compare-panel.ts:538
 msgid "Nothing to compare — both sides are empty."
 msgstr "没有可比较的内容 — 两侧均为空。"
 
-#: src/features/compare-panel.ts:504
+#: src/features/compare-panel.ts:503
 msgid "Nothing to compare yet — pick two answers or threads."
 msgstr "还没有可比较的内容 — 请选择两个回答或会话。"
 
-#: src/features/compare-panel.ts:679
+#: src/features/compare-panel.ts:678
 msgid "Nothing to compare yet."
 msgstr "还没有可比较的内容。"
 
@@ -3864,12 +3897,12 @@ msgstr "暂无可预览的内容 — 请先使用某个功能。"
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "暂无可朗读内容 — 请打开包含回答的会话。"
 
-#: src/features/reading-panel.ts:342
-#: src/features/reading-panel.ts:436
+#: src/features/reading-panel.ts:341
+#: src/features/reading-panel.ts:435
 msgid "Nothing to summarize — this answer has no prose."
 msgstr "没有可总结的内容 — 此回答没有正文。"
 
-#: src/features/budget-panel.ts:252
+#: src/features/budget-panel.ts:251
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "还没有可总结的内容 — 会话为空。"
 
@@ -3890,7 +3923,7 @@ msgstr "通知"
 msgid "off"
 msgstr "关闭"
 
-#: src/features/session-modes-bar.ts:196
+#: src/features/session-modes-bar.ts:201
 msgid "Off"
 msgstr "关闭"
 
@@ -3910,6 +3943,10 @@ msgstr "确定"
 msgid "older lines behind the window cap"
 msgstr "窗口上限之外的旧行"
 
+#: src/features/omnibox-bridge.ts:41
+msgid "Omnibox pack inserted — review before sending."
+msgstr "Omnibox pack inserted — review before sending."
+
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "启"
@@ -3926,7 +3963,7 @@ msgstr "在页面上（输入时永不触发）"
 msgid "On-device AI"
 msgstr "设备端 AI"
 
-#: src/features/reading-panel.ts:447
+#: src/features/reading-panel.ts:446
 msgid "on-device model"
 msgstr "端侧模型"
 
@@ -3938,35 +3975,35 @@ msgstr "仅设备端语音"
 msgid "Only cloud speech engines are available, and Local only is on."
 msgstr "只有云端语音引擎可用，且“仅本地引擎”已开启。"
 
-#: src/features/compare-panel.ts:523
-#: src/features/compare-panel.ts:551
+#: src/features/compare-panel.ts:522
+#: src/features/compare-panel.ts:550
 msgid "only in A"
 msgstr "仅 A 有"
 
 #. placeholder {0}: String(pair.aIndex + 1)
-#: src/features/compare-panel.ts:478
+#: src/features/compare-panel.ts:477
 msgid "only in A{0}"
 msgstr "仅 A{0} 有"
 
-#: src/features/compare-panel.ts:527
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:526
+#: src/features/compare-panel.ts:552
 msgid "only in B"
 msgstr "仅 B 有"
 
 #. placeholder {0}: String((pair.bIndex ?? 0) + 1)
-#: src/features/compare-panel.ts:479
+#: src/features/compare-panel.ts:478
 msgid "only in B{0}"
 msgstr "仅 B{0} 有"
 
-#: src/popup.ts:552
+#: src/popup.ts:545
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "打开一个 Google AI Mode 标签页即可重新运行引导"
 
-#: src/popup.ts:573
+#: src/popup.ts:566
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "打开 Google AI Mode 标签页以运行教程"
 
-#: src/popup.ts:269
+#: src/popup.ts:266
 msgid "Open Google AI Mode"
 msgstr "打开 Google AI 模式"
 
@@ -3982,7 +4019,7 @@ msgstr "用它打开新对话"
 msgid "Open questions (one per line)"
 msgstr "待解问题（每行一个）"
 
-#: src/popup.ts:736
+#: src/popup.ts:729
 msgid "Open settings"
 msgstr "打开设置"
 
@@ -3990,7 +4027,7 @@ msgstr "打开设置"
 msgid "Open source page"
 msgstr "打开来源页面"
 
-#: src/features/budget-panel.ts:293
+#: src/features/budget-panel.ts:292
 msgid "Open the attachment manager to remove large attachments."
 msgstr "请打开附件管理器以移除大附件。"
 
@@ -4027,7 +4064,7 @@ msgstr "打开会话库面板"
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "打开 Vexel 弹窗以配对桥接"
 
-#: src/popup.ts:748
+#: src/popup.ts:741
 msgid "Open workspace"
 msgstr "打开工作区"
 
@@ -4039,12 +4076,12 @@ msgstr "优化慢 SQL 查询、复合索引与执行计划。"
 msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
 msgstr "可选的纯聚合计数器 — 默认关闭，无标识符，低于匿名阈值的分组永不离开设备，且载荷预览与实际发送的字节完全一致。将其指向你自己的收集端即可自行托管。"
 
-#: src/features/reading-panel.ts:232
+#: src/features/reading-panel.ts:231
 msgid "Outline"
 msgstr "大纲"
 
 #. placeholder {0}: String(outline.entries.length)
-#: src/features/reading-panel.ts:495
+#: src/features/reading-panel.ts:494
 msgid "Outline truncated at {0} entries."
 msgstr "大纲已在 {0} 条处截断。"
 
@@ -4070,14 +4107,16 @@ msgstr "强制覆盖并保存技能"
 msgid "Override saved"
 msgstr "覆盖已保存"
 
-#: src/features/prompt-lint-card.ts:193
+#: src/features/prompt-lint-card.ts:192
 msgid "Oversized"
 msgstr "内容过大"
 
 #: src/features/code-save.ts:377
-#: src/features/code-save.ts:677
-#: src/features/code-save.ts:700
-#: src/features/code-save.ts:712
+#: src/features/code-save.ts:718
+#: src/features/code-save.ts:765
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:785
+#: src/features/code-save.ts:797
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "覆盖"
@@ -4087,7 +4126,7 @@ msgid "Pack"
 msgstr "打包"
 
 #. placeholder {0}: action.pack.id
-#: src/features/deep-links.ts:312
+#: src/features/deep-links.ts:311
 msgid "Pack \"{0}\" imported"
 msgstr "已导入数据包“{0}”"
 
@@ -4120,11 +4159,11 @@ msgstr "正在打包 Git diff..."
 msgid "Packs"
 msgstr "上下文包"
 
-#: src/features/clipper-panel.ts:234
+#: src/features/clipper-panel.ts:233
 msgid "Page clipped — review before attaching"
 msgstr "已剪藏页面 — 附加前请检查"
 
-#: src/popup.ts:698
+#: src/popup.ts:691
 msgid "Pair"
 msgstr "配对"
 
@@ -4132,7 +4171,7 @@ msgstr "配对"
 msgid "Pair bridge"
 msgstr "配对桥接"
 
-#: src/popup.ts:694
+#: src/popup.ts:687
 msgid "Paired ✓"
 msgstr "已配对 ✓"
 
@@ -4152,7 +4191,7 @@ msgstr "请先粘贴补丁"
 msgid "Paste a thread to extract preference suggestions…"
 msgstr "粘贴对话以提取偏好建议…"
 
-#: src/features/workflow-runner-panel.ts:216
+#: src/features/workflow-runner-panel.ts:221
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "粘贴 vexel.workflow/v1 JSON 文档"
 
@@ -4173,7 +4212,7 @@ msgid "Paste inline"
 msgstr "改为内联粘贴"
 
 #: src/options.ts:109
-#: src/popup.ts:404
+#: src/popup.ts:397
 msgid "Paste interception"
 msgstr "粘贴拦截"
 
@@ -4257,7 +4296,7 @@ msgstr "已暂停"
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/features/budget-panel.ts:189
+#: src/features/budget-panel.ts:188
 msgid "Per-turn cost"
 msgstr "每轮成本"
 
@@ -4269,19 +4308,19 @@ msgstr "性能"
 msgid "Permission denied — nothing was changed."
 msgstr "权限被拒绝 — 未做任何更改。"
 
-#: src/features/citations-panel.ts:335
+#: src/features/citations-panel.ts:334
 msgid "Permission or network unavailable — no check performed."
 msgstr "权限或网络不可用 — 未执行检查。"
 
-#: src/features/citations-panel.ts:348
+#: src/features/citations-panel.ts:347
 msgid "Permission or network unavailable — no fetch performed."
 msgstr "权限或网络不可用 — 未执行获取。"
 
-#: src/features/prompt-lint-card.ts:192
+#: src/features/prompt-lint-card.ts:191
 msgid "Personal data"
 msgstr "个人数据"
 
-#: src/features/prompt-lint-card.ts:177
+#: src/features/prompt-lint-card.ts:176
 msgid "Personal data detected — redact or review before sending."
 msgstr "检测到个人数据——发送前请先遮盖或检查。"
 
@@ -4294,12 +4333,12 @@ msgstr "已隐藏个人信息"
 msgid "Personalization"
 msgstr "个性化"
 
-#: src/fs-host/main.ts:322
-#: src/fs-host/main.ts:329
+#: src/fs-host/main.ts:476
+#: src/fs-host/main.ts:483
 msgid "Pick failed — try again."
 msgstr "选择失败 — 请重试。"
 
-#: src/fs-host/main.ts:285
+#: src/fs-host/main.ts:439
 msgid "Pick folder"
 msgstr "选择文件夹"
 
@@ -4316,7 +4355,7 @@ msgstr "固定覆盖"
 msgid "pinned"
 msgstr "已固定"
 
-#: src/features/instant-preview.ts:316
+#: src/features/instant-preview.ts:319
 #: src/features/thread-library-panel.ts:383
 msgid "Pinned"
 msgstr "已固定"
@@ -4349,7 +4388,7 @@ msgstr "播放"
 msgid "Policy refuses"
 msgstr "策略拒绝"
 
-#: src/features/secrets-dialog.ts:100
+#: src/features/secrets-dialog.ts:99
 msgid "Possible secrets detected"
 msgstr "检测到疑似机密信息"
 
@@ -4405,7 +4444,7 @@ msgstr "首选语音"
 msgid "Press keys…"
 msgstr "请按键…"
 
-#: src/features/branch-panel.ts:264
+#: src/features/branch-panel.ts:263
 msgid "Press Prune again to delete this branch."
 msgstr "再次点击「剪枝」以删除此分支。"
 
@@ -4425,7 +4464,7 @@ msgstr "上一个块"
 msgid "Previous code block"
 msgstr "上一个代码块"
 
-#: src/features/code-repair.ts:915
+#: src/features/code-repair.ts:914
 msgid "Previous error"
 msgstr "上一个错误"
 
@@ -4442,7 +4481,7 @@ msgid "Privacy & redaction"
 msgstr "隐私与脱敏"
 
 #: src/options.ts:1127
-#: src/popup.ts:458
+#: src/popup.ts:451
 msgid "Profile"
 msgstr "配置档案"
 
@@ -4467,7 +4506,7 @@ msgstr "配置档案与按站点设置"
 msgid "Project instructions"
 msgstr "项目指令"
 
-#: src/features/snippet-panel.ts:343
+#: src/features/snippet-panel.ts:342
 msgid "prompt"
 msgstr "提示"
 
@@ -4492,24 +4531,24 @@ msgstr "提示词历史不可用"
 msgid "Prompt history opened"
 msgstr "已打开提示词历史"
 
-#: src/features/prompt-lint-card.ts:219
-#: src/features/prompt-lint-card.ts:224
+#: src/features/prompt-lint-card.ts:218
+#: src/features/prompt-lint-card.ts:223
 msgid "Prompt lint"
 msgstr "提示词检查"
 
-#: src/features/prompt-lint-card.ts:224
+#: src/features/prompt-lint-card.ts:223
 msgid "Prompt lint — send prevented"
 msgstr "提示词检查——已阻止发送"
 
-#: src/features/prompt-lint-card.ts:292
+#: src/features/prompt-lint-card.ts:291
 msgid "Prompt lint clean"
 msgstr "提示词检查通过"
 
-#: src/features/prompt-lint-card.ts:291
+#: src/features/prompt-lint-card.ts:290
 msgid "Prompt lint clean — draft updated."
 msgstr "提示词检查通过——草稿已更新。"
 
-#: src/features/prompt-lint-card.ts:436
+#: src/features/prompt-lint-card.ts:435
 msgid "Prompt lint: "
 msgstr "提示词检查："
 
@@ -4517,16 +4556,16 @@ msgstr "提示词检查："
 #~ msgid "Prompt skills, hands on"
 #~ msgstr "提示技能，动手实操"
 
-#: src/features/snippet-panel.ts:210
+#: src/features/snippet-panel.ts:209
 msgid "Prompts"
 msgstr "提示"
 
-#: src/features/branch-panel.ts:345
+#: src/features/branch-panel.ts:344
 #: src/features/checkpoint-timeline-surface.ts:147
 msgid "Prune"
 msgstr "剪枝"
 
-#: src/features/branch-panel.ts:458
+#: src/features/branch-panel.ts:457
 msgid "Pruning applies to a branch leaf."
 msgstr "剪枝仅适用于叶子分支。"
 
@@ -4541,19 +4580,19 @@ msgstr "未内置 Pyodide — Python 单元格需要可选运行时。"
 msgid "Quarantined — select to review"
 msgstr "已隔离 — 选中以审查"
 
-#: src/features/skill-review.ts:196
+#: src/features/skill-review.ts:197
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "已隔离 — 在你审查之前，此技能不会注入到提示词中。"
 
 #. placeholder {0}: String(warning.range.lo)
 #. placeholder {1}: String(warning.range.hi)
-#: src/features/budget-panel.ts:365
+#: src/features/budget-panel.ts:364
 msgid "range {0}–{1}"
 msgstr "范围 {0}–{1}"
 
 #. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
 #. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
-#: src/features/budget-panel.ts:337
+#: src/features/budget-panel.ts:336
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "范围 {0}–{1} 个 token（假定窗口）"
 
@@ -4577,8 +4616,8 @@ msgstr "重新嵌入被拒绝"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "正在重新嵌入 {0}/{1}（{2}%）"
 
-#: src/features/workflow-runner-panel.ts:358
-#: src/features/workflow-runner-panel.ts:359
+#: src/features/workflow-runner-panel.ts:363
+#: src/features/workflow-runner-panel.ts:364
 msgid "Re-insert prompt"
 msgstr "重新插入提示词"
 
@@ -4625,11 +4664,11 @@ msgstr "朗读已恢复"
 msgid "Read-aloud stopped"
 msgstr "朗读已停止"
 
-#: src/features/citations-panel.ts:342
+#: src/features/citations-panel.ts:341
 msgid "Reader view"
 msgstr "阅读视图"
 
-#: src/features/reading-panel.ts:228
+#: src/features/reading-panel.ts:227
 msgid "Reading actions"
 msgstr "阅读操作"
 
@@ -4639,7 +4678,7 @@ msgstr "阅读操作"
 msgid "Reading block {0} of {1}"
 msgstr "正在朗读第 {0} 块，共 {1} 块"
 
-#: src/features/reading-panel.ts:575
+#: src/features/reading-panel.ts:574
 msgid "Reading digest copied as Markdown."
 msgstr "阅读摘要已复制为 Markdown。"
 
@@ -4647,12 +4686,12 @@ msgstr "阅读摘要已复制为 Markdown。"
 msgid "Reading disk state…"
 msgstr "正在读取磁盘状态…"
 
-#: src/features/reading-panel.ts:204
-#: src/features/reading-panel.ts:209
+#: src/features/reading-panel.ts:203
+#: src/features/reading-panel.ts:208
 msgid "Reading mode"
 msgstr "阅读模式"
 
-#: src/features/reading-panel.ts:266
+#: src/features/reading-panel.ts:265
 msgid "Reading mode opened"
 msgstr "阅读模式已打开"
 
@@ -4669,16 +4708,16 @@ msgstr "就绪 — {0} 个块"
 msgid "Really clear?"
 msgstr "确定要清空吗？"
 
-#: src/features/code-repair.ts:615
+#: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "已重组并通过 {engineLabel} 验证（{durationMs} ms）"
 
-#: src/features/code-repair.ts:622
+#: src/features/code-repair.ts:621
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "已从拆分代码块重组（无可用原生语法检查）"
 
 #: src/options.ts:116
-#: src/popup.ts:410
+#: src/popup.ts:403
 msgid "Recent files cache"
 msgstr "最近文件缓存"
 
@@ -4690,23 +4729,23 @@ msgstr "最近："
 msgid "Recently Used"
 msgstr "最近使用"
 
-#: src/features/ocr-preview-card.ts:208
+#: src/features/ocr-preview-card.ts:207
 msgid "Recognized on-device — edit before attaching."
 msgstr "已在设备端识别 — 附加前请先编辑。"
 
-#: src/features/ocr-preview-card.ts:198
+#: src/features/ocr-preview-card.ts:197
 msgid "Recognized text"
 msgstr "识别的文本"
 
-#: src/features/ocr-preview-card.ts:211
+#: src/features/ocr-preview-card.ts:210
 msgid "Recognized text — edit before attaching"
 msgstr "识别的文本 — 附加前先编辑"
 
-#: src/features/ocr-preview-card.ts:346
+#: src/features/ocr-preview-card.ts:345
 msgid "Recognized text attached."
 msgstr "已附加识别的文本。"
 
-#: src/features/ocr-preview-card.ts:344
+#: src/features/ocr-preview-card.ts:343
 msgid "Recognized text copied — no composer found."
 msgstr "识别的文本已复制 — 未找到输入框。"
 
@@ -4718,19 +4757,19 @@ msgstr "记录为技能"
 msgid "Recursively pack non-gitignored files into context"
 msgstr "递归打包未被 gitignore 忽略的文件到上下文"
 
-#: src/features/prompt-lint-card.ts:185
+#: src/features/prompt-lint-card.ts:184
 msgid "Redact personal data"
 msgstr "遮盖个人数据"
 
-#: src/features/export-dialog.ts:275
+#: src/features/export-dialog.ts:274
 msgid "Redact possible secrets (M18 scan)"
 msgstr "遮蔽可能的机密信息（M18 扫描）"
 
-#: src/features/prompt-lint-card.ts:184
+#: src/features/prompt-lint-card.ts:183
 msgid "Redact secrets"
 msgstr "遮盖密钥"
 
-#: src/features/prompt-lint-card.ts:324
+#: src/features/prompt-lint-card.ts:323
 msgid "Redact this finding"
 msgstr "遮盖此项"
 
@@ -4744,8 +4783,9 @@ msgstr "已添加引用 “{0}”"
 #~ msgid "Reference \"{relPath}\" added"
 #~ msgstr "已添加引用 “{relPath}”"
 
-#: src/features/branch-panel.ts:157
+#: src/features/branch-panel.ts:156
 #: src/features/error-viewer-panel.ts:200
+#: src/features/live-context-surface.ts:175
 msgid "Refresh"
 msgstr "刷新"
 
@@ -4759,7 +4799,7 @@ msgstr "已拒绝。"
 msgid "Reject"
 msgstr "拒绝"
 
-#: src/features/skill-review.ts:323
+#: src/features/skill-review.ts:324
 msgid "Reject & remove"
 msgstr "拒绝并移除"
 
@@ -4807,7 +4847,7 @@ msgstr "移除错误"
 msgid "Remove failed: {errMsg}"
 msgstr "移除失败：{errMsg}"
 
-#: src/features/budget-panel.ts:301
+#: src/features/budget-panel.ts:300
 msgid "Remove large attachments"
 msgstr "移除大附件"
 
@@ -4831,6 +4871,10 @@ msgstr "删除所选"
 #: src/options.ts:497
 msgid "Remove the override for {0}"
 msgstr "移除 {0} 的覆盖"
+
+#: src/features/live-context-surface.ts:143
+msgid "removed"
+msgstr "removed"
 
 #: src/features/prompt-history-panel.ts:472
 msgid "Removed from favorites."
@@ -4860,8 +4904,8 @@ msgstr "修复"
 msgid "Repair scan interval (ms)"
 msgstr "修复扫描间隔（毫秒）"
 
+#: src/features/code-repair.ts:585
 #: src/features/code-repair.ts:586
-#: src/features/code-repair.ts:587
 msgid "Repaired"
 msgstr "已修复"
 
@@ -4873,7 +4917,7 @@ msgstr "重复步骤"
 msgid "repeats"
 msgstr "次重复"
 
-#: src/popup.ts:282
+#: src/popup.ts:279
 msgid "Report a bug"
 msgstr "报告问题"
 
@@ -4959,8 +5003,8 @@ msgstr "恢复重置之前的设置"
 msgid "Restored personal data (kept on this device)"
 msgstr "已还原的个人数据（仅保存在本设备）"
 
-#: src/features/reading-panel.ts:395
-#: src/features/reading-panel.ts:487
+#: src/features/reading-panel.ts:394
+#: src/features/reading-panel.ts:486
 msgid "Restored turn — the outline works, but there is nothing to jump to."
 msgstr "已恢复的对话轮 — 大纲可用，但没有可跳转的位置。"
 
@@ -4994,12 +5038,16 @@ msgstr "失败时回滚"
 msgid "reverted"
 msgstr "项已回滚"
 
-#: src/features/code-save.ts:811
-#: src/features/code-save.ts:932
+#: src/features/code-save.ts:907
+#: src/features/code-save.ts:1056
 msgid "Reverted {relPath}"
 msgstr "已回退 {relPath}"
 
-#: src/features/prompt-lint-card.ts:439
+#: src/features/code-save.ts:672
+msgid "Reverted {undoRelPath}"
+msgstr "Reverted {undoRelPath}"
+
+#: src/features/prompt-lint-card.ts:438
 msgid "Review"
 msgstr "查看"
 
@@ -5029,7 +5077,7 @@ msgid "Review mode: draft the review checklist"
 msgstr "评审模式：起草评审清单"
 
 #. placeholder {0}: model.name
-#: src/features/skill-review.ts:180
+#: src/features/skill-review.ts:181
 msgid "Review skill \"{0}\""
 msgstr "审查技能\"{0}\""
 
@@ -5041,7 +5089,7 @@ msgstr "插入前请先检查扫描结果"
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "检查报告，然后复制或下载 — 由您自行提交。"
 
-#: src/features/clipper-panel.ts:271
+#: src/features/clipper-panel.ts:270
 msgid "review the scan rules before sending."
 msgstr "发送前请先检查扫描规则。"
 
@@ -5132,11 +5180,11 @@ msgstr "规则："
 
 #: src/features/command-run-surface.ts:267
 #: src/features/notebook-panel.ts:342
-#: src/features/palette/view.ts:104
+#: src/features/palette/view.ts:107
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:104
+#: src/features/palette/view.ts:107
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -5185,9 +5233,9 @@ msgstr "运行中…"
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
 msgstr "仅在此设备上运行 — 您发送的任何内容都不会被 Vexel 上传。"
 
-#: src/features/compare-panel.ts:515
-#: src/features/compare-panel.ts:551
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:514
+#: src/features/compare-panel.ts:550
+#: src/features/compare-panel.ts:552
 msgid "same"
 msgstr "相同"
 
@@ -5210,8 +5258,9 @@ msgid "Sandbox composer — try a slash skill here"
 msgstr "沙盒输入框 — 在此尝试斜杠技能"
 
 #: src/features/code-save.ts:292
-#: src/features/code-save.ts:880
-#: src/features/code-save.ts:897
+#: src/features/code-save.ts:976
+#: src/features/code-save.ts:996
+#: src/features/code-save.ts:1008
 msgid "Save"
 msgstr "保存"
 
@@ -5224,16 +5273,16 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "通过 Vexel Bridge 将代码块保存到本地文件"
 
 #: src/options.ts:112
-#: src/popup.ts:406
+#: src/popup.ts:399
 msgid "Save code to file"
 msgstr "代码保存为文件"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:702
-#: src/features/code-save.ts:835
-#: src/features/code-save.ts:882
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:931
+#: src/features/code-save.ts:978
 msgid "Save denied by the workspace policy: {0}"
 msgstr "保存被工作区策略拒绝：{0}"
 
@@ -5247,7 +5296,7 @@ msgid "Save skill"
 msgstr "保存技能"
 
 #: src/features/code-toolbar/toolbar.ts:22
-#: src/features/snippet-panel.ts:470
+#: src/features/snippet-panel.ts:469
 msgid "Save snippet"
 msgstr "保存代码片段"
 
@@ -5255,7 +5304,7 @@ msgstr "保存代码片段"
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "把当前设置保存为命名配置档案，切换配置档案，并固定到某个站点。"
 
-#: src/features/snippet-panel.ts:459
+#: src/features/snippet-panel.ts:458
 msgid "Save this thread's code blocks"
 msgstr "保存本会话的代码块"
 
@@ -5271,10 +5320,13 @@ msgstr "已保存"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:694
-#: src/features/code-save.ts:923
+#: src/features/code-save.ts:1047
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "已保存 {relPath}（{remoteBytes} B）"
+
+#: src/features/code-save.ts:747
+msgid "Saved {relPath} ({writtenBytes} B)"
+msgstr "Saved {relPath} ({writtenBytes} B)"
 
 #: src/features/code-save.ts:629
 msgid "Saved ✓"
@@ -5291,15 +5343,19 @@ msgstr "保存的会话静态加密 — 打开会话库面板阅读。"
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:721
-#: src/features/code-save.ts:911
+#: src/features/code-save.ts:807
+#: src/features/code-save.ts:1025
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "已保存到本地：{relPath}（{localBytes} B）"
 
-#: src/features/code-save.ts:687
-#: src/features/code-save.ts:781
-#: src/features/code-save.ts:866
-#: src/features/code-save.ts:868
+#: src/features/code-save.ts:746
+msgid "Saved locally: {relPath} ({writtenBytes} B)"
+msgstr "Saved locally: {relPath} ({writtenBytes} B)"
+
+#: src/features/code-save.ts:728
+#: src/features/code-save.ts:877
+#: src/features/code-save.ts:962
+#: src/features/code-save.ts:964
 msgid "Saving..."
 msgstr "正在保存..."
 
@@ -5330,7 +5386,7 @@ msgstr "截图裁剪"
 msgid "Screenshot crop failed on this device"
 msgstr "此设备上截图裁剪失败"
 
-#: src/features/ocr-preview-card.ts:193
+#: src/features/ocr-preview-card.ts:192
 msgid "Screenshot text recognition"
 msgstr "截图文字识别"
 
@@ -5342,7 +5398,7 @@ msgstr "滚动到最后一条提问"
 msgid "Scroll to your last prompt"
 msgstr "滚动到你最后一条提问"
 
-#: src/features/palette/view.ts:168
+#: src/features/palette/view.ts:171
 msgid "Search a skill or file..."
 msgstr "搜索技能或文件..."
 
@@ -5370,7 +5426,7 @@ msgstr "搜索提示词…"
 msgid "Search settings"
 msgstr "搜索设置"
 
-#: src/features/snippet-panel.ts:203
+#: src/features/snippet-panel.ts:202
 msgid "Search snippets"
 msgstr "搜索代码片段"
 
@@ -5400,7 +5456,7 @@ msgid "Searching skills.sh..."
 msgstr "正在搜索 skills.sh..."
 
 #. placeholder {0}: String(findings.length)
-#: src/features/clipper-panel.ts:269
+#: src/features/clipper-panel.ts:268
 msgid "Secret findings attached ({0})"
 msgstr "已附加密钥检测结果（{0}）"
 
@@ -5408,7 +5464,7 @@ msgstr "已附加密钥检测结果（{0}）"
 msgid "Secret scan off (secrets.scanMode)"
 msgstr "密钥扫描已关闭（secrets.scanMode）"
 
-#: src/features/prompt-lint-card.ts:191
+#: src/features/prompt-lint-card.ts:190
 msgid "Secrets"
 msgstr "密钥"
 
@@ -5444,15 +5500,15 @@ msgstr "安全检查：{0} 项发现"
 msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
 msgstr "安全检查：该代码块中有 {0} 项发现——应用前请先检查（修复建议见页脚）。"
 
-#: src/features/branch-panel.ts:388
+#: src/features/branch-panel.ts:387
 msgid "Select a branch leaf to annotate first."
 msgstr "请先选择要批注的叶子分支。"
 
-#: src/features/session-modes-bar.ts:327
+#: src/features/session-modes-bar.ts:332
 msgid "Select a session mode first."
 msgstr "请先选择一个会话模式。"
 
-#: src/features/export-dialog.ts:200
+#: src/features/export-dialog.ts:199
 msgid "Select all"
 msgstr "全选"
 
@@ -5460,7 +5516,7 @@ msgstr "全选"
 msgid "Select all notes"
 msgstr "全选笔记"
 
-#: src/features/export-dialog.ts:204
+#: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "全不选"
 
@@ -5477,11 +5533,11 @@ msgstr "已选"
 msgid "Selector hot-patches"
 msgstr "择器热修补"
 
-#: src/features/prompt-lint-card.ts:370
+#: src/features/prompt-lint-card.ts:369
 msgid "Send allowed for this draft"
 msgstr "已允许发送此草稿"
 
-#: src/features/prompt-lint-card.ts:366
+#: src/features/prompt-lint-card.ts:365
 msgid "Send anyway"
 msgstr "仍要发送"
 
@@ -5500,20 +5556,20 @@ msgstr "立即发送"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "资深代码审查，聚焦 Bug、安全边界、竞态条件与可维护性。"
 
-#: src/features/workflow-runner-panel.ts:368
+#: src/features/workflow-runner-panel.ts:373
 msgid "Sent? Capture the answer, then continue."
 msgstr "已发送？捕获回答后继续。"
 
-#: src/features/session-modes-bar.ts:284
+#: src/features/session-modes-bar.ts:289
 msgid "Session mode off."
 msgstr "会话模式已关闭。"
 
 #. placeholder {0}: active.label
-#: src/features/session-modes-bar.ts:269
+#: src/features/session-modes-bar.ts:274
 msgid "Session mode: {0}"
 msgstr "会话模式:{0}"
 
-#: src/features/session-modes-bar.ts:269
+#: src/features/session-modes-bar.ts:274
 msgid "Session mode: none"
 msgstr "会话模式:无"
 
@@ -5525,15 +5581,15 @@ msgstr "会话已重置。"
 msgid "Set an https collection endpoint to preview the payload."
 msgstr "设置一个 https 收集端点以预览载荷。"
 
-#: src/features/session-modes-bar.ts:55
+#: src/features/session-modes-bar.ts:54
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "将对话设为架构师模式 — 先谈系统与取舍,再谈代码。"
 
-#: src/features/session-modes-bar.ts:57
+#: src/features/session-modes-bar.ts:56
 msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
 msgstr "将对话设为调试模式 — 以证据为先的根因分析。"
 
-#: src/features/session-modes-bar.ts:56
+#: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "将对话设为审查模式 — 严谨、结构化的代码审查。"
 
@@ -5591,19 +5647,19 @@ msgstr "显示此速查表"
 msgid "Showing {0} of {1} entries"
 msgstr "显示 {1} 条中的 {0} 条"
 
-#: src/features/compare-panel.ts:285
+#: src/features/compare-panel.ts:284
 msgid "Side A"
 msgstr "A 侧"
 
-#: src/features/compare-panel.ts:287
+#: src/features/compare-panel.ts:286
 msgid "Side A answer"
 msgstr "A 侧回答"
 
-#: src/features/compare-panel.ts:289
+#: src/features/compare-panel.ts:288
 msgid "Side B"
 msgstr "B 侧"
 
-#: src/features/compare-panel.ts:291
+#: src/features/compare-panel.ts:290
 msgid "Side B answer"
 msgstr "B 侧回答"
 
@@ -5652,7 +5708,7 @@ msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" added"
 
 #. placeholder {0}: action.name
-#: src/features/deep-links.ts:303
+#: src/features/deep-links.ts:302
 msgid "Skill \"{0}\" imported — review it to enable"
 msgstr "已导入技能“{0}” — 审查后启用"
 
@@ -5724,9 +5780,9 @@ msgstr "技能已更新 — 重新审查前保持隔离"
 msgid "Skill write failed"
 msgstr "技能写入失败"
 
-#: src/features/palette/view.ts:92
-#: src/features/palette/view.ts:159
-#: src/popup.ts:271
+#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:162
+#: src/popup.ts:268
 msgid "Skills"
 msgstr "技能"
 
@@ -5756,40 +5812,40 @@ msgstr "智能粘贴附件"
 msgid "Smart paste confidence (%)"
 msgstr "智能粘贴置信度（%）"
 
-#: src/features/snippet-panel.ts:313
+#: src/features/snippet-panel.ts:312
 msgid "Snippet copied — no composer found."
 msgstr "已复制代码片段 — 未找到输入框。"
 
-#: src/features/snippet-panel.ts:408
+#: src/features/snippet-panel.ts:407
 msgid "Snippet copied verbatim."
 msgstr "已按原样复制代码片段。"
 
-#: src/features/snippet-panel.ts:206
+#: src/features/snippet-panel.ts:205
 msgid "Snippet kind filter"
 msgstr "代码片段类型筛选"
 
-#: src/features/snippet-panel.ts:185
-#: src/features/snippet-panel.ts:190
+#: src/features/snippet-panel.ts:184
+#: src/features/snippet-panel.ts:189
 msgid "Snippet library"
 msgstr "代码片段库"
 
-#: src/features/snippet-panel.ts:243
+#: src/features/snippet-panel.ts:242
 msgid "Snippet library opened"
 msgstr "已打开代码片段库"
 
-#: src/features/code-repair.ts:1787
+#: src/features/code-repair.ts:1786
 msgid "Snippet save failed"
 msgstr "代码片段保存失败"
 
-#: src/features/snippet-panel.ts:290
+#: src/features/snippet-panel.ts:289
 msgid "Snippet save refused — check the size caps."
 msgstr "保存被拒绝 — 请检查大小上限。"
 
-#: src/features/code-repair.ts:1794
+#: src/features/code-repair.ts:1793
 msgid "Snippet saved to the library"
 msgstr "代码片段已保存到库中"
 
-#: src/features/snippet-panel.ts:297
+#: src/features/snippet-panel.ts:296
 msgid "Snippet saved to the library."
 msgstr "代码片段已保存到库中。"
 
@@ -5821,17 +5877,17 @@ msgstr "排序行"
 msgid "Sorted by"
 msgstr "排序依据"
 
-#: src/features/citations-panel.ts:175
-#: src/features/citations-panel.ts:180
+#: src/features/citations-panel.ts:174
+#: src/features/citations-panel.ts:179
 #: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "来源"
 
-#: src/features/citations-panel.ts:246
+#: src/features/citations-panel.ts:245
 msgid "Sources copied as BibTeX."
 msgstr "来源已按 BibTeX 复制。"
 
-#: src/features/citations-panel.ts:243
+#: src/features/citations-panel.ts:242
 msgid "Sources copied as Markdown."
 msgstr "来源已按 Markdown 复制。"
 
@@ -5856,7 +5912,7 @@ msgstr "已暂存到索引"
 msgid "Staging failed"
 msgstr "暂存失败"
 
-#: src/popup.ts:278
+#: src/popup.ts:275
 msgid "Star on GitHub"
 msgstr "在 GitHub 点星"
 
@@ -5864,7 +5920,7 @@ msgstr "在 GitHub 点星"
 msgid "Start a new thread with the carry-over summary inserted"
 msgstr "以插入的摘要开始新对话"
 
-#: src/features/workflow-runner-panel.ts:220
+#: src/features/workflow-runner-panel.ts:225
 msgid "Start custom workflow"
 msgstr "启动自定义工作流"
 
@@ -5882,8 +5938,8 @@ msgstr "开始使用 Vexel"
 
 #. placeholder {0}: doc.name
 #. placeholder {0}: row.name
-#: src/features/workflow-runner-panel.ts:207
-#: src/features/workflow-runner-panel.ts:241
+#: src/features/workflow-runner-panel.ts:212
+#: src/features/workflow-runner-panel.ts:246
 msgid "Start workflow {0}"
 msgstr "启动工作流 {0}"
 
@@ -5893,7 +5949,7 @@ msgstr "统计已以 JSON 复制到剪贴板。"
 
 #. placeholder {0}: String(stepIndex)
 #. placeholder {1}: String(workflow.steps.length)
-#: src/features/workflow-runner-panel.ts:265
+#: src/features/workflow-runner-panel.ts:270
 msgid "Step {0} of {1}"
 msgstr "第 {0} 步，共 {1} 步"
 
@@ -5937,7 +5993,7 @@ msgstr "存储使用正常"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "已使用 {0} MB / 共 {1} MB"
 
-#: src/features/snippet-panel.ts:237
+#: src/features/snippet-panel.ts:236
 msgid "Stored sealed on this device only."
 msgstr "仅在本地加密存储。"
 
@@ -5982,11 +6038,11 @@ msgstr "建议（未采用则不应用任何内容）"
 msgid "Suggestions (nothing is stored without approval)"
 msgstr "建议（未经批准不会保存任何内容）"
 
-#: src/features/budget-panel.ts:299
+#: src/features/budget-panel.ts:298
 msgid "Summarize"
 msgstr "总结"
 
-#: src/features/reading-panel.ts:254
+#: src/features/reading-panel.ts:253
 msgid "Summarize again"
 msgstr "重新总结"
 
@@ -5994,7 +6050,7 @@ msgstr "重新总结"
 msgid "Summarize code"
 msgstr "概述代码"
 
-#: src/features/reading-panel.ts:429
+#: src/features/reading-panel.ts:428
 msgid "Summarizing on-device…"
 msgstr "正在端侧总结…"
 
@@ -6031,11 +6087,11 @@ msgstr "同步不可用 — 此窗口独立运行。"
 msgid "Synced across tabs."
 msgstr "已在标签页间同步。"
 
-#: src/features/code-repair.ts:607
+#: src/features/code-repair.ts:606
 msgid "Syntax issue detected by native formatter"
 msgstr "原生格式化工具检测到语法问题"
 
-#: src/features/code-repair.ts:183
+#: src/features/code-repair.ts:182
 msgid "Syntax verified by parser"
 msgstr "解析器已验证语法"
 
@@ -6051,11 +6107,11 @@ msgstr "表格工具"
 msgid "Tag"
 msgstr "加标签"
 
-#: src/features/snippet-panel.ts:415
+#: src/features/snippet-panel.ts:414
 msgid "tag name"
 msgstr "标签名"
 
-#: src/features/snippet-panel.ts:412
+#: src/features/snippet-panel.ts:411
 msgid "Tag…"
 msgstr "标签…"
 
@@ -6091,19 +6147,19 @@ msgstr "测试运行"
 msgid "Test run (insert without sending)"
 msgstr "测试运行（插入但不发送）"
 
-#: src/features/ocr-preview-card.ts:330
+#: src/features/ocr-preview-card.ts:329
 msgid "Text recognition failed — attach the image only."
 msgstr "文字识别失败 — 请仅附加图片。"
 
-#: src/features/ocr-preview-card.ts:275
+#: src/features/ocr-preview-card.ts:274
 msgid "Text recognition is off — enable it in settings."
 msgstr "文字识别已关闭 — 请在设置中开启。"
 
-#: src/features/ocr-preview-card.ts:239
+#: src/features/ocr-preview-card.ts:238
 msgid "Text recognition opened"
 msgstr "已打开文字识别"
 
-#: src/features/ocr-preview-card.ts:276
+#: src/features/ocr-preview-card.ts:275
 msgid "Text recognition refused on this device."
 msgstr "此设备拒绝了文字识别。"
 
@@ -6119,7 +6175,7 @@ msgstr "活动日志需要本地伴侣进程 — 请启动 vexel-companion。"
 msgid "The available speech engine may send audio off this device — allow cloud engines in settings first."
 msgstr "可用的语音引擎可能会把音频发送到本设备之外 — 请先在设置中允许云端引擎。"
 
-#: src/features/branch-panel.ts:358
+#: src/features/branch-panel.ts:357
 msgid "The branch tree needs the thread library — enable it in settings first."
 msgstr "分支树需要会话资料库 — 请先在设置中启用。"
 
@@ -6135,7 +6191,7 @@ msgstr "浏览器的内置模型与内置本地引擎 — 一切都在此设备�
 msgid "The channel check failed — bundled selectors stay active."
 msgstr "道检查失败 — 内置选择器保持有效。"
 
-#: src/features/clipper-panel.ts:292
+#: src/features/clipper-panel.ts:291
 msgid "The clip is over the size cap — trim it first."
 msgstr "剪藏超过大小上限 — 请先精简。"
 
@@ -6183,7 +6239,7 @@ msgstr "DevTools 收集已在 Vexel 设置中禁用 — 请重新启用以附加
 msgid "The draft has no explicit ask — state what you want done."
 msgstr "草稿没有明确的请求——请说明你想做什么。"
 
-#: src/features/prompt-lint-card.ts:180
+#: src/features/prompt-lint-card.ts:179
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "草稿缺少结构——目标、约束或期望输出。"
 
@@ -6207,7 +6263,7 @@ msgstr "日志为空。"
 msgid "The metrics channel status is unavailable in this context."
 msgstr "在此上下文中无法获取指标通道状态。"
 
-#: src/features/session-modes-bar.ts:334
+#: src/features/session-modes-bar.ts:339
 msgid "The mode text applies to the first message of this thread."
 msgstr "模式文本会应用于此对话的第一条消息。"
 
@@ -6243,7 +6299,7 @@ msgstr "技能存在校验错误 — 请强制保存或修复它们。"
 msgid "The speech engine failed (network)."
 msgstr "语音引擎失败（网络）。"
 
-#: src/features/workflow-runner-panel.ts:412
+#: src/features/workflow-runner-panel.ts:417
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "已保存的工作流状态不可用 — 请启动一个工作流。"
 
@@ -6265,17 +6321,17 @@ msgstr "主题"
 
 #: src/features/workspace-picker-surface.ts:67
 msgid "This bridge still serves your legacy $HOME root — register real workspaces instead:"
-msgstr ""
+msgstr "This bridge still serves your legacy $HOME root — register real workspaces instead:"
 
-#: src/fs-host/main.ts:319
+#: src/fs-host/main.ts:473
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "此浏览器没有 File System Access API — 请改用已配对的桥接。"
 
-#: src/features/prompt-lint-card.ts:179
+#: src/features/prompt-lint-card.ts:178
 msgid "This content is over the size cap — attach it as a file instead."
 msgstr "该内容超过大小上限——请改为以文件附件发送。"
 
-#: src/features/ocr-preview-card.ts:287
+#: src/features/ocr-preview-card.ts:286
 msgid "This device cannot decode the screenshot — attach the image only."
 msgstr "此设备无法解码截图 — 请仅附加图片。"
 
@@ -6297,19 +6353,19 @@ msgid "This is a private repository — its content would be attached to your as
 msgstr "这是私有仓库——其内容将附加到您的助手标签页。"
 
 #. placeholder {0}: verdict.message
-#: src/features/deep-links.ts:227
+#: src/features/deep-links.ts:226
 msgid "This link was refused: {0}"
 msgstr "该链接已被拒绝：{0}"
 
-#: src/features/clipper-panel.ts:136
+#: src/features/clipper-panel.ts:135
 msgid "This page looks like a banking or payments site."
 msgstr "此页面看起来像是银行或支付网站。"
 
-#: src/features/clipper-panel.ts:138
+#: src/features/clipper-panel.ts:137
 msgid "This page looks like a health or medical portal."
 msgstr "此页面看起来像是健康或医疗门户。"
 
-#: src/features/clipper-panel.ts:137
+#: src/features/clipper-panel.ts:136
 msgid "This page looks like an email inbox."
 msgstr "此页面看起来像是电子邮件收件箱。"
 
@@ -6321,7 +6377,7 @@ msgstr "此操作将永久删除此设备上的所有 Vexel 存储条目、加�
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "此提示词无法转换为有效技能。"
 
-#: src/features/compare-panel.ts:278
+#: src/features/compare-panel.ts:277
 msgid "This thread"
 msgstr "当前会话"
 
@@ -6334,7 +6390,7 @@ msgid "Thread captured"
 msgstr "会话已捕获"
 
 #: src/options.ts:113
-#: src/popup.ts:407
+#: src/popup.ts:400
 msgid "Thread export & TOC"
 msgstr "会话导出与目录"
 
@@ -6398,7 +6454,7 @@ msgstr "提示：悬停任意代码块即可保存为文件"
 msgid "Tip: type / for instant prompt skills"
 msgstr "提示：输入 / 即可调用即时提示技能"
 
-#: src/features/reading-panel.ts:231
+#: src/features/reading-panel.ts:230
 msgid "TL;DR"
 msgstr "TL;DR"
 
@@ -6406,8 +6462,8 @@ msgstr "TL;DR"
 msgid "To skill"
 msgstr "转为技能"
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "TODO"
 msgstr "TODO"
 
@@ -6432,7 +6488,7 @@ msgstr "Token 估算"
 msgid "tokens"
 msgstr "令牌"
 
-#: src/popup.ts:705
+#: src/popup.ts:698
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "尝试次数过多 — 请在桥接端生成新配对码"
 
@@ -6480,11 +6536,11 @@ msgstr "触发词（逗号分隔）"
 msgid "truncated"
 msgstr "已截断"
 
-#: src/features/skill-review.ts:322
+#: src/features/skill-review.ts:323
 msgid "Trust & enable"
 msgstr "信任并启用"
 
-#: src/features/skill-review.ts:197
+#: src/features/skill-review.ts:198
 msgid "Trusted — reviewed by you on this device."
 msgstr "已信任 — 已由你在此设备上审查。"
 
@@ -6493,13 +6549,13 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "在下方沙盒中试一试 — 调用真实的内置技能即可完成本步骤。"
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:218
+#: src/features/export-dialog.ts:217
 msgid "Turn {0}"
 msgstr "第 {0} 轮"
 
 #. placeholder {0}: String(turn.ordinal + 1)
 #. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
-#: src/features/budget-panel.ts:392
+#: src/features/budget-panel.ts:391
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "第 {0} 轮：≈ {1} 个 token"
 
@@ -6509,7 +6565,7 @@ msgstr "第 {0} 轮：≈ {1} 个 token"
 #~ msgid "Turn repetitive engineering prompts into one-keystroke slash commands—ready out of the box with zero setup."
 #~ msgstr "将重复的工程提示词转化为一键斜杠命令——开箱即用，无需配置。"
 
-#: src/features/export-dialog.ts:192
+#: src/features/export-dialog.ts:191
 #: src/features/export-panel.ts:295
 msgid "Turns"
 msgstr "回合"
@@ -6522,7 +6578,7 @@ msgstr "保持渲染的轮数"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "教程完成——进度已保存在本地"
 
-#: src/popup.ts:262
+#: src/popup.ts:259
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "在 Google AI 模式中输入 @ 选择本地文件夹，或启动可选的 CLI 桥接器："
 
@@ -6534,7 +6590,7 @@ msgstr "在任意位置输入 / 即可调用可复用技能"
 msgid "Type / here to try a skill…"
 msgstr "在此输入 / 试用技能…"
 
-#: src/features/branch-panel.ts:393
+#: src/features/branch-panel.ts:392
 msgid "Type an annotation first."
 msgstr "请先输入批注。"
 
@@ -6563,8 +6619,11 @@ msgstr "取消归档"
 msgid "unavailable"
 msgstr "不可用"
 
-#: src/features/code-save.ts:806
-#: src/features/code-save.ts:928
+#: src/features/code-save.ts:752
+#: src/features/code-save.ts:812
+#: src/features/code-save.ts:902
+#: src/features/code-save.ts:1030
+#: src/features/code-save.ts:1052
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "撤销"
@@ -6573,8 +6632,9 @@ msgstr "撤销"
 msgid "Undo all"
 msgstr "全部撤销"
 
-#: src/features/code-save.ts:815
-#: src/features/code-save.ts:936
+#: src/features/code-save.ts:675
+#: src/features/code-save.ts:911
+#: src/features/code-save.ts:1060
 msgid "Undo failed"
 msgstr "撤销失败"
 
@@ -6582,7 +6642,7 @@ msgstr "撤销失败"
 msgid "Undo failed for some files"
 msgstr "部分文件撤销失败"
 
-#: src/features/prompt-lint-card.ts:270
+#: src/features/prompt-lint-card.ts:269
 msgid "Undo fix"
 msgstr "撤销修复"
 
@@ -6590,7 +6650,7 @@ msgstr "撤销修复"
 msgid "Undo reset"
 msgstr "撤销重置"
 
-#: src/features/branch-panel.ts:341
+#: src/features/branch-panel.ts:340
 #: src/features/prompt-history-panel.ts:462
 msgid "Unfavorite"
 msgstr "取消收藏"
@@ -6605,7 +6665,7 @@ msgstr "卸载技能"
 
 #. placeholder {0}: String(unique.a.length)
 #. placeholder {1}: String(unique.b.length)
-#: src/features/compare-panel.ts:532
+#: src/features/compare-panel.ts:531
 msgid "unique: {0} in A, {1} in B"
 msgstr "独有：A {0} 处，B {1} 处"
 
@@ -6618,7 +6678,7 @@ msgstr "未知"
 msgid "Unpin"
 msgstr "取消置顶"
 
-#: src/features/citations-panel.ts:338
+#: src/features/citations-panel.ts:337
 msgid "Unreachable"
 msgstr "无法访问"
 
@@ -6626,8 +6686,8 @@ msgstr "无法访问"
 msgid "unresolved references"
 msgstr "未解析引用"
 
-#: src/features/compare-panel.ts:123
-#: src/features/compare-panel.ts:637
+#: src/features/compare-panel.ts:122
+#: src/features/compare-panel.ts:636
 #: src/features/thread-library-panel.ts:572
 #: src/features/thread-library-panel.ts:731
 msgid "Untitled thread"
@@ -6646,8 +6706,8 @@ msgstr "已是最新"
 msgid "Update applied: {0}"
 msgstr "应用更新：{0}"
 
-#: src/features/skill-review.ts:263
-#: src/features/skill-review.ts:312
+#: src/features/skill-review.ts:264
+#: src/features/skill-review.ts:313
 msgid "Update diff (pinned → latest)"
 msgstr "更新差异（固定 → 最新）"
 
@@ -6674,7 +6734,7 @@ msgid "used {0} times"
 msgstr "已使用 {0} 次"
 
 #. placeholder {0}: String(name)
-#: src/features/snippet-panel.ts:361
+#: src/features/snippet-panel.ts:360
 msgid "Value for {0}"
 msgstr "{0} 的值"
 
@@ -6682,7 +6742,7 @@ msgstr "{0} 的值"
 msgid "Variables palette"
 msgstr "变量面板"
 
-#: src/features/snippet-panel.ts:355
+#: src/features/snippet-panel.ts:354
 msgid "Variables:"
 msgstr "变量："
 
@@ -6753,7 +6813,7 @@ msgstr "正在验证…"
 msgid "Very new"
 msgstr "非常新"
 
-#: src/fs-host/main.ts:259
+#: src/fs-host/main.ts:413
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — 连接文件夹"
 
@@ -6773,19 +6833,19 @@ msgstr "Vexel Forge 上下文"
 msgid "Vexel GitHub context"
 msgstr "Vexel GitHub 上下文"
 
-#: src/features/session-modes-bar.ts:207
+#: src/features/session-modes-bar.ts:212
 msgid "Vexel mode placement"
 msgstr "Vexel 模式位置"
 
-#: src/fs-host/main.ts:281
+#: src/fs-host/main.ts:435
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel 读取你附加的文件，并写入你保存的文件 — 仅限你在此选择的文件夹内。文件夹由扩展程序自身记住，网页绝不会记住。"
 
-#: src/features/session-modes-bar.ts:193
+#: src/features/session-modes-bar.ts:198
 msgid "Vexel session mode"
 msgstr "Vexel 会话模式"
 
-#: src/features/session-modes-bar.ts:185
+#: src/features/session-modes-bar.ts:190
 msgid "Vexel session modes"
 msgstr "Vexel 会话模式"
 
@@ -6802,7 +6862,7 @@ msgstr "Vexel 在未授权的来源上保持休眠 — 启用一个网站会弹�
 #~ msgid "Vexel tutorials"
 #~ msgstr "Vexel 教程"
 
-#: src/boot.ts:64
+#: src/boot.ts:68
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel 已更新——请刷新页面以重新启用。"
 
@@ -6834,17 +6894,17 @@ msgid "Voice dictation is off — enable it in settings first."
 msgstr "语音听写已关闭 — 请先在设置中开启。"
 
 #. placeholder {0}: model.warnings.length
-#: src/features/skill-review.ts:206
+#: src/features/skill-review.ts:207
 msgid "Warnings ({0}, {criticals} critical)"
 msgstr "警告（{0} 条，其中 {criticals} 条严重）"
 
 #. placeholder {0}: model.warnings.length
-#: src/features/skill-review.ts:207
+#: src/features/skill-review.ts:208
 msgid "Warnings ({0})"
 msgstr "警告（{0}）"
 
-#: src/features/clipper-panel.ts:161
-#: src/features/clipper-panel.ts:166
+#: src/features/clipper-panel.ts:160
+#: src/features/clipper-panel.ts:165
 msgid "Web clipper"
 msgstr "网页剪藏"
 
@@ -6878,23 +6938,23 @@ msgid "Workers are unavailable in this context."
 msgstr "此环境中无法使用 Worker。"
 
 #. placeholder {0}: action.workflow.name
-#: src/features/deep-links.ts:319
+#: src/features/deep-links.ts:318
 msgid "Workflow \"{0}\" imported"
 msgstr "已导入工作流“{0}”"
 
-#: src/features/workflow-runner-panel.ts:294
+#: src/features/workflow-runner-panel.ts:299
 msgid "Workflow complete."
 msgstr "工作流已完成。"
 
-#: src/features/workflow-runner-panel.ts:286
+#: src/features/workflow-runner-panel.ts:291
 msgid "Workflow ended."
 msgstr "工作流已结束。"
 
-#: src/features/workflow-runner-panel.ts:175
+#: src/features/workflow-runner-panel.ts:180
 msgid "Workflow prompt inserted — review and send it yourself."
 msgstr "已插入工作流提示词 — 请自行检查并发送。"
 
-#: src/features/workflow-runner-panel.ts:197
+#: src/features/workflow-runner-panel.ts:202
 msgid "Workflows"
 msgstr "工作流"
 
@@ -6904,7 +6964,7 @@ msgstr "工作区"
 
 #: src/features/workspace-picker-surface.ts:88
 msgid "Workspace"
-msgstr ""
+msgstr "Workspace"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
@@ -6933,7 +6993,7 @@ msgstr "自动换行"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "用 /test-suite 编写测试"
 
-#: src/popup.ts:707
+#: src/popup.ts:700
 msgid "Wrong pairing code — check the bridge window"
 msgstr "配对码错误 — 请检查桥接窗口"
 
@@ -6948,7 +7008,7 @@ msgstr "输入框草稿为空——请先写一条提示词。"
 #~ msgid "Zero-server mode"
 #~ msgstr "无服务器模式"
 
-#: src/popup.ts:260
+#: src/popup.ts:257
 msgid "Zero-Server Mode Ready"
 msgstr "无服务器模式已就绪"
 

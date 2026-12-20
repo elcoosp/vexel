@@ -15,17 +15,17 @@ msgstr " (обмежено)"
 #: src/features/workspace-picker-surface.ts:52
 #: src/features/workspace-picker-surface.ts:92
 msgid " (read-only)"
-msgstr ""
+msgstr " (read-only)"
 
-#: src/features/reading-panel.ts:480
+#: src/features/reading-panel.ts:479
 msgid " (restored turn)"
 msgstr " (відновлений хід)"
 
-#: src/features/export-dialog.ts:227
+#: src/features/export-dialog.ts:226
 msgid "(answer only)"
 msgstr "(лише відповідь)"
 
-#: src/features/export-dialog.ts:227
+#: src/features/export-dialog.ts:226
 msgid "(detached — text from the index)"
 msgstr "(від'єднано — текст з індексу)"
 
@@ -47,6 +47,11 @@ msgstr "{0, plural, one {# посилання — {skillTitle}} few {# поси�
 #: src/features/palette/view-rows.ts:55
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, one {# посилання} few {# посилання} many {# посилань} other {# посилання}}"
+
+#. placeholder {0}: String(attached)
+#: src/features/live-context-surface.ts:232
+msgid "{0} attachment(s) composed into the draft"
+msgstr "{0} attachment(s) composed into the draft"
 
 #. placeholder {0}: String(entry.attachments.length)
 #: src/features/prompt-history-panel.ts:419
@@ -70,12 +75,12 @@ msgid "{0} B of vectors"
 msgstr "{0} Б векторів"
 
 #. placeholder {0}: String(node.childCount)
-#: src/features/branch-panel.ts:314
+#: src/features/branch-panel.ts:313
 msgid "{0} branches"
 msgstr "{0} гілок"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/snippet-panel.ts:523
+#: src/features/snippet-panel.ts:522
 msgid "{0} duplicate(s) flagged"
 msgstr "{0} дублікатів позначено"
 
@@ -85,7 +90,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} дублікатів пропущено"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:155
+#: src/popup.ts:152
 msgid "{0} features degraded"
 msgstr "{0} функцій деградували"
 
@@ -93,6 +98,11 @@ msgstr "{0} функцій деградували"
 #: src/features/multi-file.ts:126
 msgid "{0} files"
 msgstr "{0} файлів"
+
+#. placeholder {0}: plan.count
+#: src/features/live-context-surface.ts:129
+msgid "{0} files changed since attached"
+msgstr "{0} files changed since attached"
 
 #. placeholder {0}: String(groups.length)
 #: src/features/error-viewer-panel.ts:296
@@ -153,7 +163,7 @@ msgstr "{0} з {1} токенів · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:234
+#: src/features/export-dialog.ts:233
 msgid "{0} of {1} turns selected"
 msgstr "{0} з {1} ходів вибрано"
 
@@ -189,7 +199,7 @@ msgstr "{0} заголовків · {1} резюме · {2} наборів те�
 #. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(node.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/branch-panel.ts:313
+#: src/features/branch-panel.ts:312
 #: src/features/thread-library-panel.ts:607
 #: src/features/thread-library-panel.ts:750
 msgid "{0} turns"
@@ -200,7 +210,7 @@ msgstr "{0} ходів"
 msgid "{0} versions"
 msgstr "{0} версій"
 
-#: src/features/code-repair.ts:593
+#: src/features/code-repair.ts:592
 msgid "{count} errors"
 msgstr "{count} помилок"
 
@@ -260,32 +270,32 @@ msgstr "{pct}% збігу"
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} проблем знайдено — кожна має виправлення"
 
-#: src/features/reading-panel.ts:261
+#: src/features/reading-panel.ts:260
 msgid "←/→ tabs · ↑/↓ items · t/o/e tab · c copy · Esc closes"
 msgstr "←/→ вкладки · ↑/↓ пункти · t/o/e вкладка · c копіювати · Esc закриває"
 
-#: src/features/branch-panel.ts:178
+#: src/features/branch-panel.ts:177
 msgid "↑/↓ nodes · →/← into/out · Enter jump · F favorite · X prune"
 msgstr "↑/↓ вузли · →/← всередину/назовні · Enter перейти · F обране · X обрізати"
 
-#: src/features/compare-panel.ts:309
+#: src/features/compare-panel.ts:308
 msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ рядки · n/p зміни · c дифи коду · e копіювати · Esc закриває"
 
 #. placeholder {0}: String(pending)
-#: src/features/budget-panel.ts:323
+#: src/features/budget-panel.ts:322
 msgid "+{0} pending attachments"
 msgstr "+{0} очікуваних вкладень"
 
 #. placeholder {0}: String(warning.tokens)
-#: src/features/budget-panel.ts:363
+#: src/features/budget-panel.ts:362
 msgid "~ {0} tokens"
 msgstr "~ {0} токенів"
 
 #. placeholder {0}: String(model.totalTokens)
 #. placeholder {1}: String(model.assumedContextTokens)
 #. placeholder {2}: String(pct)
-#: src/features/budget-panel.ts:322
+#: src/features/budget-panel.ts:321
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~ {0} токенів з {1} ({2}%)"
 
@@ -318,13 +328,13 @@ msgstr "✓ Skill \"{0}\" видалено!"
 msgid "✓ Skill \"{0}\" trusted and enabled"
 msgstr "✓ Skill \"{0}\" довірена та увімкнена"
 
-#: src/features/prompt-lint-card.ts:176
+#: src/features/prompt-lint-card.ts:175
 msgid "A credential-shaped value is about to leave the machine."
 msgstr "Значення, схоже на облікові дані, ось-ось залишить машину."
 
 #. placeholder {0}: String(pair.aIndex + 1)
 #. placeholder {1}: String(pair.bIndex + 1)
-#: src/features/compare-panel.ts:476
+#: src/features/compare-panel.ts:475
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
@@ -348,22 +358,22 @@ msgstr "Активний профіль"
 
 #: src/options.ts:121
 msgid "Active workspace"
-msgstr ""
+msgstr "Active workspace"
 
 #: src/options.ts:1060
 #: src/side-panel/panel-surface.ts:284
 msgid "Activity log"
 msgstr "Журнал активності"
 
-#: src/features/snippet-panel.ts:420
+#: src/features/snippet-panel.ts:419
 msgid "Add"
 msgstr "Додати"
 
-#: src/features/code-save.ts:860
+#: src/features/code-save.ts:956
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Спочатку додайте розширення файлу (напр. .{suggestedExt})"
 
-#: src/features/prompt-lint-card.ts:186
+#: src/features/prompt-lint-card.ts:185
 msgid "Add structure"
 msgstr "Додати структуру"
 
@@ -417,7 +427,7 @@ msgstr "Усі перевірки пройдено"
 msgid "All features healthy"
 msgstr "Усі функції здорові"
 
-#: src/features/snippet-panel.ts:208
+#: src/features/snippet-panel.ts:207
 msgid "All kinds"
 msgstr "Усі типи"
 
@@ -437,7 +447,7 @@ msgstr "Усі правила (свідчення й статус)"
 msgid "All sites"
 msgstr "Усі сайти"
 
-#: src/popup.ts:151
+#: src/popup.ts:148
 msgid "All systems normal"
 msgstr "Усі системи в нормі"
 
@@ -449,41 +459,41 @@ msgstr "Дозволити хмарні голосові рушії"
 msgid "Already in the library — duplicate skipped."
 msgstr "Вже у бібліотеці — дублікат пропущено."
 
-#: src/features/skill-review.ts:306
+#: src/features/skill-review.ts:307
 msgid "Already up to date."
 msgstr "Вже актуально."
 
-#: src/features/branch-panel.ts:168
+#: src/features/branch-panel.ts:167
 msgid "Annotate"
 msgstr "Анотувати"
 
-#: src/features/branch-panel.ts:165
+#: src/features/branch-panel.ts:164
 msgid "Annotate the selected branch"
 msgstr "Анотувати вибрану гілку"
 
-#: src/features/branch-panel.ts:164
+#: src/features/branch-panel.ts:163
 msgid "Annotate the selected branch…"
 msgstr "Анотувати вибрану гілку…"
 
-#: src/features/reading-panel.ts:220
+#: src/features/reading-panel.ts:219
 msgid "Answer"
 msgstr "Відповідь"
 
 #. placeholder {0}: String(candidate.ordinal + 1)
 #. placeholder {0}: String(ordinal + 1)
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/compare-panel.ts:102
-#: src/features/compare-panel.ts:352
-#: src/features/reading-panel.ts:312
-#: src/features/snippet-panel.ts:145
+#: src/features/compare-panel.ts:101
+#: src/features/compare-panel.ts:351
+#: src/features/reading-panel.ts:311
+#: src/features/snippet-panel.ts:144
 msgid "Answer {0}"
 msgstr "Відповідь {0}"
 
-#: src/features/workflow-runner-panel.ts:339
+#: src/features/workflow-runner-panel.ts:344
 msgid "Answer captured — continue to the next step?"
 msgstr "Відповідь захоплено — перейти до наступного кроку?"
 
-#: src/features/reading-panel.ts:222
+#: src/features/reading-panel.ts:221
 msgid "Answer to read"
 msgstr "Відповідь до прочитання"
 
@@ -515,7 +525,7 @@ msgstr "застосовано через нотатку пам’яті"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
-#: src/features/session-modes-bar.ts:219
+#: src/features/session-modes-bar.ts:224
 #: src/features/verify-block.ts:187
 #: src/features/verify-block.ts:196
 msgid "Apply"
@@ -542,13 +552,13 @@ msgstr "Застосувати всі файли цієї відповіді о�
 msgid "Apply import"
 msgstr "Застосувати імпорт"
 
-#: src/features/code-save.ts:776
-#: src/features/code-save.ts:832
-#: src/features/code-save.ts:842
+#: src/features/code-save.ts:872
+#: src/features/code-save.ts:928
+#: src/features/code-save.ts:938
 msgid "Apply merged"
 msgstr "Застосувати об'єднане"
 
-#: src/features/session-modes-bar.ts:218
+#: src/features/session-modes-bar.ts:223
 msgid "Apply mode text"
 msgstr "Застосувати текст режиму"
 
@@ -564,7 +574,7 @@ msgstr "Застосувати патч"
 msgid "Apply this block with the save flow"
 msgstr "Застосувати цей блок через потік збереження"
 
-#: src/features/skill-review.ts:285
+#: src/features/skill-review.ts:286
 msgid "Apply update"
 msgstr "Застосувати оновлення"
 
@@ -621,7 +631,7 @@ msgstr "Прикріпити"
 
 #: src/features/forge-buttons.ts:158
 #: src/features/github-buttons.ts:150
-#: src/features/secrets-dialog.ts:146
+#: src/features/secrets-dialog.ts:145
 msgid "Attach anyway"
 msgstr "Все одно додати"
 
@@ -630,11 +640,11 @@ msgid "Attach as file"
 msgstr "Прикріпити як файл"
 
 #: src/devtools/panel.ts:573
-#: src/features/clipper-panel.ts:296
+#: src/features/clipper-panel.ts:295
 msgid "Attach blocked — secrets found and the scan mode blocks them."
 msgstr "Додавання заблоковано — знайдено секрети, а режим сканування їх блокує."
 
-#: src/features/ocr-preview-card.ts:228
+#: src/features/ocr-preview-card.ts:227
 msgid "Attach both"
 msgstr "Додати обидва"
 
@@ -645,6 +655,14 @@ msgstr "Прикріпити вивід команди"
 #: src/features/intake-drop.ts:805
 msgid "Attach crop"
 msgstr "Додати викрійку"
+
+#: src/features/live-context-surface.ts:169
+msgid "Attach diffs"
+msgstr "Attach diffs"
+
+#: src/features/live-context-surface.ts:134
+msgid "Attach diffs to send only what changed, or refresh the full content."
+msgstr "Attach diffs to send only what changed, or refresh the full content."
 
 #: src/features/patch-pipeline-surface.ts:199
 msgid "Attach failure to composer"
@@ -658,7 +676,7 @@ msgstr "Додати файл або папку Pack"
 msgid "Attach files & pack entire folders with @"
 msgstr "Додавайте файли й пакуйте цілі папки через @"
 
-#: src/features/ocr-preview-card.ts:225
+#: src/features/ocr-preview-card.ts:224
 msgid "Attach image"
 msgstr "Додати зображення"
 
@@ -670,7 +688,7 @@ msgstr "Долучити інструкції до композера"
 msgid "Attach preamble"
 msgstr "Прикріпити преамбулу"
 
-#: src/features/secrets-dialog.ts:145
+#: src/features/secrets-dialog.ts:144
 msgid "Attach redacted"
 msgstr "Додати з редагуваннями"
 
@@ -687,7 +705,7 @@ msgstr "Прикріпити вибрані"
 msgid "Attach tail snapshot"
 msgstr "Прикріпити хвіст журналу"
 
-#: src/features/ocr-preview-card.ts:221
+#: src/features/ocr-preview-card.ts:220
 msgid "Attach text"
 msgstr "Додати текст"
 
@@ -721,7 +739,7 @@ msgid "Attach the thread to the composer"
 msgstr "Прикріпити гілку до композера"
 
 #: src/devtools/panel.ts:475
-#: src/features/clipper-panel.ts:204
+#: src/features/clipper-panel.ts:203
 #: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "Додати до композитора"
@@ -773,7 +791,7 @@ msgstr "Вкладення перейменовано на {next}"
 #: src/features/attachment-panel.ts:212
 #: src/features/attachment-panel.ts:217
 #: src/features/attachment-panel.ts:603
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:263
 msgid "Attachments"
 msgstr "Вкладення"
 
@@ -794,7 +812,7 @@ msgstr "авто"
 msgid "Auto"
 msgstr "Авто"
 
-#: src/popup.ts:213
+#: src/popup.ts:210
 msgid "Auto ({code})"
 msgstr "Авто ({code})"
 
@@ -839,7 +857,7 @@ msgstr "Доступно на skills.sh"
 msgid "Back"
 msgstr "Назад"
 
-#: src/features/palette/view.ts:156
+#: src/features/palette/view.ts:159
 msgid "Back to skills"
 msgstr "Назад до skill-ів"
 
@@ -861,11 +879,11 @@ msgstr "Розмиття"
 msgid "Box"
 msgstr "Рамка"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "branch"
 msgstr "гілка"
 
-#: src/features/branch-panel.ts:297
+#: src/features/branch-panel.ts:296
 msgid "Branch point"
 msgstr "Точка розгалуження"
 
@@ -898,8 +916,8 @@ msgid "Bridge outdated"
 msgstr "Bridge застарілий"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:242
-#: src/popup.ts:695
+#: src/popup.ts:239
+#: src/popup.ts:688
 msgid "Bridge paired"
 msgstr "Bridge спарований"
 
@@ -911,7 +929,7 @@ msgstr "Bridge спарований — підписані запити увім
 msgid "Bridge pairing"
 msgstr "Парування bridge"
 
-#: src/popup.ts:237
+#: src/popup.ts:234
 msgid "Bridge pairing expired — pair again"
 msgstr "Парування bridge прострочене — спаруйте знову"
 
@@ -923,11 +941,11 @@ msgstr "Bridge працює"
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge недосяжний — журнал збережено"
 
-#: src/popup.ts:703
+#: src/popup.ts:696
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge недосяжний — запустіть його і спробуйте знову"
 
-#: src/popup.ts:251
+#: src/popup.ts:248
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Версія bridge: {bridgeRoot}"
 
@@ -971,7 +989,7 @@ msgstr "Вбудований AI"
 msgid "Built-in model"
 msgstr "Вбудована модель"
 
-#: src/features/reading-panel.ts:447
+#: src/features/reading-panel.ts:446
 msgid "bundled heuristic engine"
 msgstr "вбудований евристичний рушій"
 
@@ -988,7 +1006,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "будовані селектори (виправлення не застосовано)"
 
 #: src/options.ts:106
-#: src/popup.ts:286
+#: src/popup.ts:283
 msgid "Cache answers on this device"
 msgstr "Кешувати відповіді на цьому пристрої"
 
@@ -1002,24 +1020,24 @@ msgid "Cached answers expire after (days)"
 msgstr "Кешовані відповіді спливають після (днів)"
 
 #. placeholder {0}: snap.turnCount
-#: src/features/instant-preview.ts:304
+#: src/features/instant-preview.ts:307
 msgid "Cached last exchange ({0} turns)"
 msgstr "Останній обмін у кеші ({0} ходів)"
 
 #. placeholder {0}: snap.turnCount
-#: src/features/instant-preview.ts:334
+#: src/features/instant-preview.ts:337
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Останній обмін у кеші ({0} ходів) • Читання"
 
 #: src/features/carryover-panel.ts:383
 #: src/features/code-save.ts:296
-#: src/features/export-dialog.ts:284
+#: src/features/export-dialog.ts:283
 #: src/features/export-panel.ts:350
 #: src/features/intake-drop.ts:808
-#: src/features/ocr-preview-card.ts:233
-#: src/features/secrets-dialog.ts:160
-#: src/features/snippet-panel.ts:433
-#: src/fs-host/main.ts:288
+#: src/features/ocr-preview-card.ts:232
+#: src/features/secrets-dialog.ts:159
+#: src/features/snippet-panel.ts:432
+#: src/fs-host/main.ts:442
 #: src/options.ts:866
 #: src/options.ts:897
 msgid "Cancel"
@@ -1037,11 +1055,11 @@ msgstr "Рішення щодо можливостей керує політик
 msgid "Capability grants"
 msgstr "Надання можливостей"
 
-#: src/features/workflow-runner-panel.ts:372
+#: src/features/workflow-runner-panel.ts:377
 msgid "Capture & continue"
 msgstr "Захопити і продовжити"
 
-#: src/features/workflow-runner-panel.ts:373
+#: src/features/workflow-runner-panel.ts:378
 msgid "Capture and continue"
 msgstr "Захопити і продовжити"
 
@@ -1100,9 +1118,10 @@ msgstr "Ланцюг перевірено — кожен запис цілий."
 msgid "Change"
 msgstr "Змінити"
 
-#: src/features/compare-panel.ts:519
-#: src/features/compare-panel.ts:551
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:518
+#: src/features/compare-panel.ts:550
+#: src/features/compare-panel.ts:552
+#: src/features/live-context-surface.ts:143
 msgid "changed"
 msgstr "змінено"
 
@@ -1120,20 +1139,20 @@ msgid "Channel on — {0} buckets above the anonymity threshold"
 msgstr "Канал увімкнено — {0} груп вище порога анонімності"
 
 #: src/adapters/drift-surface.ts:60
-#: src/features/skill-review.ts:299
+#: src/features/skill-review.ts:300
 msgid "Check for updates"
 msgstr "Перевірити оновлення"
 
-#: src/features/citations-panel.ts:331
+#: src/features/citations-panel.ts:330
 msgid "Check link"
 msgstr "Перевірити посилання"
 
-#: src/features/code-repair.ts:593
-#: src/features/code-repair.ts:595
+#: src/features/code-repair.ts:592
+#: src/features/code-repair.ts:594
 msgid "Check syntax"
 msgstr "Перевірити синтаксис"
 
-#: src/features/citations-panel.ts:332
+#: src/features/citations-panel.ts:331
 msgid "Checking…"
 msgstr "Перевіряємо…"
 
@@ -1173,11 +1192,11 @@ msgstr "Контрольні точки видалено"
 msgid "chip"
 msgstr "чип"
 
-#: src/features/export-dialog.ts:156
+#: src/features/export-dialog.ts:155
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "Виберіть ходи, формат і що включити — файл залишається на цьому пристрої."
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:264
 msgid "Citations"
 msgstr "Цитування"
 
@@ -1208,8 +1227,8 @@ msgstr "Очистити всі дані Vexel"
 msgid "Clear all Vexel data?"
 msgstr "Очистити всі дані Vexel?"
 
-#: src/popup.ts:289
-#: src/popup.ts:656
+#: src/popup.ts:286
+#: src/popup.ts:649
 msgid "Clear cached threads"
 msgstr "Очистити кешовані гілки"
 
@@ -1222,7 +1241,7 @@ msgstr "Очистити все"
 msgid "Clear log"
 msgstr "Очистити журнал"
 
-#: src/features/palette/view.ts:175
+#: src/features/palette/view.ts:178
 msgid "Clear search"
 msgstr "Очистити пошук"
 
@@ -1235,8 +1254,8 @@ msgstr "Очистити вектори"
 msgid "Cleared {0} storage entries"
 msgstr "{0} записів сховища очищено"
 
-#: src/popup.ts:288
-#: src/popup.ts:653
+#: src/popup.ts:285
+#: src/popup.ts:646
 msgid "Cleared ✓"
 msgstr "Очищено ✓"
 
@@ -1248,35 +1267,35 @@ msgstr "Клацніть знову, щоб очистити все"
 msgid "Click again to delete permanently"
 msgstr "Клацніть знову, щоб видалити назавжди"
 
-#: src/features/clipper-panel.ts:182
+#: src/features/clipper-panel.ts:181
 msgid "Clip anyway"
 msgstr "Все одно вирізати"
 
-#: src/features/clipper-panel.ts:322
+#: src/features/clipper-panel.ts:321
 msgid "Clip attached to the composer."
 msgstr "Вирізок додано до композитора."
 
-#: src/features/clipper-panel.ts:309
+#: src/features/clipper-panel.ts:308
 msgid "Clip attached with redactions — copied instead."
 msgstr "Вирізок додано з редагуваннями — натомість скопійовано."
 
-#: src/features/clipper-panel.ts:322
+#: src/features/clipper-panel.ts:321
 msgid "Clip attached with redactions."
 msgstr "Вирізок додано з редагуваннями."
 
-#: src/features/clipper-panel.ts:310
+#: src/features/clipper-panel.ts:309
 msgid "Clip copied — no composer found."
 msgstr "Вирізок скопійовано — композитора не знайдено."
 
-#: src/features/clipper-panel.ts:330
+#: src/features/clipper-panel.ts:329
 msgid "Clip copied."
 msgstr "Вирізок скопійовано."
 
-#: src/features/clipper-panel.ts:190
+#: src/features/clipper-panel.ts:189
 msgid "Clip preview — edit before attaching"
 msgstr "Попередній перегляд вирізку — відредагуйте перед додаванням"
 
-#: src/features/clipper-panel.ts:286
+#: src/features/clipper-panel.ts:285
 msgid "Clip refused — no user gesture."
 msgstr "Вирізок відхилено — без жесту користувача."
 
@@ -1284,8 +1303,8 @@ msgstr "Вирізок відхилено — без жесту користув
 msgid "Clipboard image could not be normalized"
 msgstr "Зображення з буфера не вдалося нормалізувати"
 
-#: src/features/clipper-panel.ts:315
-#: src/features/clipper-panel.ts:332
+#: src/features/clipper-panel.ts:314
+#: src/features/clipper-panel.ts:331
 msgid "Clipboard unavailable — copy from the card."
 msgstr "Буфер обміну недоступний — скопіюйте з картки."
 
@@ -1298,10 +1317,10 @@ msgid "Clipboard unavailable — copy from the preview."
 msgstr "Буфер обміну недоступний — скопіюйте з попереднього перегляду."
 
 #: src/features/carryover-panel.ts:325
-#: src/features/citations-panel.ts:236
-#: src/features/compare-panel.ts:672
-#: src/features/reading-panel.ts:562
-#: src/features/snippet-panel.ts:315
+#: src/features/citations-panel.ts:235
+#: src/features/compare-panel.ts:671
+#: src/features/reading-panel.ts:561
+#: src/features/snippet-panel.ts:314
 msgid "Clipboard unavailable — select and copy instead."
 msgstr "Буфер обміну недоступний — виділіть і скопіюйте натомість."
 
@@ -1318,7 +1337,7 @@ msgstr "Запис у буфер обміну заблоковано"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notebook-panel.ts:352
 #: src/features/notify.ts:282
-#: src/features/skill-review.ts:324
+#: src/features/skill-review.ts:325
 #: src/features/usage-insights.ts:374
 msgid "Close"
 msgstr "Закрити"
@@ -1331,19 +1350,19 @@ msgstr "Закрити менеджер моделей AI"
 msgid "Close attachments panel"
 msgstr "Закрити панель вкладень"
 
-#: src/features/branch-panel.ts:149
+#: src/features/branch-panel.ts:148
 msgid "Close branch panel"
 msgstr "Закрити панель гілок"
 
-#: src/features/clipper-panel.ts:170
+#: src/features/clipper-panel.ts:169
 msgid "Close clip preview"
 msgstr "Закрити перегляд вирізку"
 
-#: src/features/compare-panel.ts:266
+#: src/features/compare-panel.ts:265
 msgid "Close compare panel"
 msgstr "Закрити панель порівняння"
 
-#: src/features/budget-panel.ts:166
+#: src/features/budget-panel.ts:165
 msgid "Close context budget panel"
 msgstr "Закрити панель бюджету контексту"
 
@@ -1351,7 +1370,7 @@ msgstr "Закрити панель бюджету контексту"
 msgid "Close embedding model manager"
 msgstr "Закрити менеджер моделей embedding"
 
-#: src/features/deep-links.ts:198
+#: src/features/deep-links.ts:197
 msgid "Close import review"
 msgstr "Закрити перевірку імпорту"
 
@@ -1371,7 +1390,7 @@ msgstr "Закрити інструкції проєкту"
 msgid "Close prompt history panel"
 msgstr "Закрити панель історії промптів"
 
-#: src/features/prompt-lint-card.ts:229
+#: src/features/prompt-lint-card.ts:228
 msgid "Close prompt lint"
 msgstr "Закрити лінт промптів"
 
@@ -1379,7 +1398,7 @@ msgstr "Закрити лінт промптів"
 msgid "Close read aloud"
 msgstr "Закрити читання вголос"
 
-#: src/features/reading-panel.ts:213
+#: src/features/reading-panel.ts:212
 msgid "Close reading panel"
 msgstr "Закрити читацьку панель"
 
@@ -1391,15 +1410,15 @@ msgstr "Закрити асистент переписування"
 msgid "Close skill editor"
 msgstr "Закрити редактор навичок"
 
-#: src/features/snippet-panel.ts:194
+#: src/features/snippet-panel.ts:193
 msgid "Close snippet panel"
 msgstr "Закрити панель сніпетів"
 
-#: src/features/citations-panel.ts:184
+#: src/features/citations-panel.ts:183
 msgid "Close sources panel"
 msgstr "Закрити панель джерел"
 
-#: src/features/ocr-preview-card.ts:202
+#: src/features/ocr-preview-card.ts:201
 msgid "Close text recognition"
 msgstr "Закрити розпізнавання тексту"
 
@@ -1423,13 +1442,13 @@ msgstr "Закрити голосову диктовку"
 msgid "cloud"
 msgstr "хмара"
 
-#: src/features/compare-panel.ts:473
-#: src/features/snippet-panel.ts:147
-#: src/features/snippet-panel.ts:343
+#: src/features/compare-panel.ts:472
+#: src/features/snippet-panel.ts:146
+#: src/features/snippet-panel.ts:342
 msgid "code"
 msgstr "код"
 
-#: src/features/snippet-panel.ts:209
+#: src/features/snippet-panel.ts:208
 msgid "Code"
 msgstr "Код"
 
@@ -1437,12 +1456,12 @@ msgstr "Код"
 msgid "Code block actions"
 msgstr "Дії блоку коду"
 
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:262
 msgid "Code blocks"
 msgstr "Блоки коду"
 
 #. placeholder {0}: String(index + 1)
-#: src/features/compare-panel.ts:468
+#: src/features/compare-panel.ts:467
 msgid "Code diff {0}"
 msgstr "Диф коду {0}"
 
@@ -1489,17 +1508,17 @@ msgstr "{0} записів зібрано — перегляньте, потім
 msgid "Collecting failed — the inspected page refused the collector."
 msgstr "Збір не вдався — інспекована сторінка відмовила колектору."
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "Command"
 msgstr "Команда"
 
 #: src/options.ts:111
-#: src/popup.ts:405
+#: src/popup.ts:398
 msgid "Command palette"
 msgstr "Палітра команд"
 
-#: src/features/reading-panel.ts:543
+#: src/features/reading-panel.ts:542
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Команди лише для показу — Vexel ніколи їх не виконує."
 
@@ -1531,24 +1550,24 @@ msgstr "Companion зареєстровано"
 msgid "Compare"
 msgstr "Порівняти"
 
-#: src/features/compare-panel.ts:257
-#: src/features/compare-panel.ts:262
+#: src/features/compare-panel.ts:256
+#: src/features/compare-panel.ts:261
 msgid "Compare answers"
 msgstr "Порівняти відповіді"
 
-#: src/features/compare-panel.ts:314
+#: src/features/compare-panel.ts:313
 msgid "Compare answers opened"
 msgstr "Порівняння відповідей відкрито"
 
-#: src/features/compare-panel.ts:682
+#: src/features/compare-panel.ts:681
 msgid "Comparison copied as Markdown."
 msgstr "Порівняння скопійовано як Markdown."
 
-#: src/features/compare-panel.ts:306
+#: src/features/compare-panel.ts:305
 msgid "Comparison rows"
 msgstr "Рядки порівняння"
 
-#: src/features/compare-panel.ts:275
+#: src/features/compare-panel.ts:274
 msgid "Comparison source"
 msgstr "Джерело порівняння"
 
@@ -1560,7 +1579,7 @@ msgstr "Джерело порівняння"
 msgid "Confirm restore"
 msgstr "Підтвердити відновлення"
 
-#: src/features/clipper-panel.ts:288
+#: src/features/clipper-panel.ts:287
 msgid "Confirm the sensitive-page warning first."
 msgstr "Спочатку підтвердьте попередження про чутливу сторінку."
 
@@ -1572,7 +1591,7 @@ msgstr "Підтвердити?"
 msgid "Connect a folder, or pair the bridge — either one completes the step."
 msgstr "Під'єднайте папку або спаруйте bridge — будь-що з цього завершує крок."
 
-#: src/fs-host/main.ts:279
+#: src/fs-host/main.ts:433
 msgid "Connect a project folder"
 msgstr "Під'єднати папку проєкту"
 
@@ -1589,12 +1608,12 @@ msgstr "Під'єднати теку проєкту"
 msgid "Connected folder: {0}"
 msgstr "Під'єднана папка: {0}"
 
-#: src/popup.ts:256
+#: src/popup.ts:253
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Під'єднана папка: {localFolderRoot}"
 
 #. placeholder {0}: result.name ?? ''
-#: src/fs-host/main.ts:312
+#: src/fs-host/main.ts:466
 msgid "Connected: {0} — you can close this window."
 msgstr "Під'єднано: {0} — можете закрити це вікно."
 
@@ -1618,12 +1637,12 @@ msgstr "Контекст"
 msgid "Context & repair"
 msgstr "Контекст і виправлення"
 
-#: src/features/budget-panel.ts:157
-#: src/features/budget-panel.ts:162
+#: src/features/budget-panel.ts:156
+#: src/features/budget-panel.ts:161
 msgid "Context budget"
 msgstr "Бюджет контексту"
 
-#: src/features/budget-panel.ts:198
+#: src/features/budget-panel.ts:197
 msgid "Context budget opened"
 msgstr "Бюджет контексту відкрито"
 
@@ -1631,35 +1650,35 @@ msgstr "Бюджет контексту відкрито"
 msgid "Context token budget"
 msgstr "Токенний бюджет контексту"
 
-#: src/features/budget-panel.ts:356
+#: src/features/budget-panel.ts:355
 msgid "Context window nearly full"
 msgstr "Вікно контексту майже повне"
 
 #: src/features/onboarding.ts:461
-#: src/features/workflow-runner-panel.ts:343
+#: src/features/workflow-runner-panel.ts:348
 msgid "Continue"
 msgstr "Продовжити"
 
-#: src/features/branch-panel.ts:174
+#: src/features/branch-panel.ts:173
 msgid "Conversation branch tree"
 msgstr "Дерево розгалужень розмови"
 
-#: src/features/branch-panel.ts:140
-#: src/features/branch-panel.ts:145
+#: src/features/branch-panel.ts:139
+#: src/features/branch-panel.ts:144
 msgid "Conversation branches"
 msgstr "Розгалуження розмови"
 
-#: src/features/branch-panel.ts:188
+#: src/features/branch-panel.ts:187
 msgid "Conversation branches opened"
 msgstr "Розгалуження розмови відкрито"
 
-#: src/features/export-dialog.ts:383
+#: src/features/export-dialog.ts:382
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "Розмову експортовано ({kb} кБ)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:669
+#: src/popup.ts:662
 msgid "Copied"
 msgstr "Скопійовано"
 
@@ -1673,12 +1692,12 @@ msgstr "Скопійовано — виконайте його в терміна
 msgid "Copied {kb} KB — a large copy"
 msgstr "Скопійовано {kb} кБ — велика копія"
 
-#: src/popup.ts:640
+#: src/popup.ts:633
 msgid "Copied ✓"
 msgstr "Скопійовано ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1402
+#: src/features/code-repair.ts:1401
 msgid "Copied repaired & formatted code ({0})"
 msgstr "Скопійовано виправлений і відформатований код ({0})"
 
@@ -1686,24 +1705,24 @@ msgstr "Скопійовано виправлений і відформатов�
 msgid "Copied to clipboard ({kb} KB)"
 msgstr "Скопійовано в буфер обміну ({kb} кБ)"
 
-#: src/features/code-repair.ts:1399
+#: src/features/code-repair.ts:1398
 msgid "Copied with unverified syntax"
 msgstr "Скопійовано з неперевіреним синтаксисом"
 
-#: src/features/code-repair.ts:1397
+#: src/features/code-repair.ts:1396
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "Скопійовано з неперевіреним синтаксисом (рядок {errLine})"
 
 #: src/devtools/panel.ts:477
-#: src/features/clipper-panel.ts:207
+#: src/features/clipper-panel.ts:206
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:99
-#: src/features/snippet-panel.ts:405
+#: src/features/palette/view.ts:102
+#: src/features/snippet-panel.ts:404
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:267
-#: src/popup.ts:671
+#: src/popup.ts:264
+#: src/popup.ts:664
 msgid "Copy"
 msgstr "Копіювати"
 
@@ -1731,11 +1750,11 @@ msgstr "Копіювати як контекст"
 msgid "Copy as Markdown"
 msgstr "Копіювати як Markdown"
 
-#: src/features/citations-panel.ts:245
+#: src/features/citations-panel.ts:244
 msgid "Copy BibTeX"
 msgstr "Копіювати BibTeX"
 
-#: src/features/palette/view.ts:99
+#: src/features/palette/view.ts:102
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Копіювати чисту Markdown-гілку в буфер обміну"
 
@@ -1747,7 +1766,7 @@ msgstr "Копіювати код"
 msgid "Copy commit message"
 msgstr "Копіювати повідомлення коміту"
 
-#: src/features/compare-panel.ts:298
+#: src/features/compare-panel.ts:297
 msgid "Copy comparison as Markdown"
 msgstr "Копіювати порівняння як Markdown"
 
@@ -1755,11 +1774,11 @@ msgstr "Копіювати порівняння як Markdown"
 msgid "Copy CSV"
 msgstr "Копіювати CSV"
 
-#: src/popup.ts:643
+#: src/popup.ts:636
 msgid "Copy diagnostics"
 msgstr "Копіювати діагностику"
 
-#: src/features/reading-panel.ts:251
+#: src/features/reading-panel.ts:250
 msgid "Copy digest as Markdown"
 msgstr "Копіювати дайджест як Markdown"
 
@@ -1789,11 +1808,11 @@ msgstr "Натомість скопіювати"
 msgid "Copy JSON"
 msgstr "Копіювати JSON"
 
-#: src/features/citations-panel.ts:322
+#: src/features/citations-panel.ts:321
 msgid "Copy link"
 msgstr "Копіювати посилання"
 
-#: src/features/citations-panel.ts:242
+#: src/features/citations-panel.ts:241
 #: src/features/structured-panel.ts:421
 msgid "Copy Markdown"
 msgstr "Копіювати Markdown"
@@ -1875,7 +1894,7 @@ msgstr "CSV скопійовано"
 msgid "Current tab"
 msgstr "Поточна вкладка"
 
-#: src/features/workflow-runner-panel.ts:215
+#: src/features/workflow-runner-panel.ts:220
 msgid "Custom workflow (JSON)"
 msgstr "Власний потік (JSON)"
 
@@ -1903,7 +1922,7 @@ msgid "Default voice"
 msgstr "Голос за замовчуванням"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/snippet-panel.ts:444
+#: src/features/snippet-panel.ts:443
 #: src/features/thread-library-panel.ts:681
 #: src/features/thread-library-panel.ts:792
 msgid "Delete"
@@ -2030,7 +2049,8 @@ msgstr "Вимір {0} · хешовані словесні та символь�
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Вимкнено — недовірені інструкції потребують явного увімкнення."
 
-#: src/features/budget-panel.ts:302
+#: src/features/budget-panel.ts:301
+#: src/features/live-context-surface.ts:181
 #: src/features/personalization.ts:614
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
@@ -2073,7 +2093,7 @@ msgstr "Завантажити"
 msgid "Download refused"
 msgstr "Завантаження відхилено"
 
-#: src/features/code-repair.ts:717
+#: src/features/code-repair.ts:716
 msgid "Download repair debug bundle (metadata + code)"
 msgstr "Завантажити дебаг-пакет ремонту (метадані + код)"
 
@@ -2126,12 +2146,12 @@ msgstr "План drop: {acceptedCount} додано, {0} пропущено · {
 msgid "dropped"
 msgstr "відкинуто"
 
-#: src/features/code-repair.ts:1791
+#: src/features/code-repair.ts:1790
 msgid "Duplicate snippet — already stored"
 msgstr "Дублікат сніпета — вже збережено"
 
 #. placeholder {0}: String(existingId)
-#: src/features/snippet-panel.ts:270
+#: src/features/snippet-panel.ts:269
 msgid "Duplicate snippet — already stored ({0})"
 msgstr "Дублікат сніпета — вже збережено ({0})"
 
@@ -2168,8 +2188,8 @@ msgstr "Увімкнути на цьому сайті"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Увімкнено — перезавантажте сайт один раз, щоб там запустився Vexel."
 
-#: src/features/workflow-runner-panel.ts:278
-#: src/features/workflow-runner-panel.ts:279
+#: src/features/workflow-runner-panel.ts:283
+#: src/features/workflow-runner-panel.ts:284
 msgid "End workflow"
 msgstr "Завершити потік"
 
@@ -2226,11 +2246,11 @@ msgstr "Оцінка: {0} з {1} токенів — вміщається."
 msgid "Estimated cost: {0} of {1} tokens — over budget, trim the sections or the key code."
 msgstr "Оцінка: {0} з {1} токенів — понад бюджет; скоротіть розділи або ключовий код."
 
-#: src/features/budget-panel.ts:367
+#: src/features/budget-panel.ts:366
 msgid "estimated, never measured"
 msgstr "оцінено, ніколи не виміряно"
 
-#: src/features/budget-panel.ts:192
+#: src/features/budget-panel.ts:191
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "Оцінки використовують лічильник токенів M42 на пристрої (калібрування ±20% p95). Нічого не залишає пристрій."
 
@@ -2238,7 +2258,7 @@ msgstr "Оцінки використовують лічильник токен�
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "Кожна дія не заважає, доки не стане в пригоді — відкрийте шпаргалку раз, щоб завершити цей крок."
 
-#: src/features/session-modes-bar.ts:211
+#: src/features/session-modes-bar.ts:216
 msgid "Every message"
 msgstr "Кожне повідомлення"
 
@@ -2261,7 +2281,7 @@ msgstr "Все"
 msgid "evidence"
 msgstr "підстава"
 
-#: src/features/snippet-panel.ts:378
+#: src/features/snippet-panel.ts:377
 msgid "expansion is all-or-nothing."
 msgstr "розгортання — все-або-нічого."
 
@@ -2269,7 +2289,7 @@ msgstr "розгортання — все-або-нічого."
 msgid "expires"
 msgstr "спливає"
 
-#: src/features/export-dialog.ts:288
+#: src/features/export-dialog.ts:287
 #: src/features/export-panel.ts:354
 #: src/features/personalization.ts:530
 #: src/features/thread-library-panel.ts:675
@@ -2277,7 +2297,7 @@ msgid "Export"
 msgstr "Експорт"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:349
+#: src/features/export-dialog.ts:348
 #: src/features/export-panel.ts:394
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -2295,7 +2315,7 @@ msgstr "Експорт сканується на секрети; знахідк�
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "Експорт сканується на секрети; знахідки звітуються"
 
-#: src/features/snippet-panel.ts:226
+#: src/features/snippet-panel.ts:225
 #: src/features/thread-library-panel.ts:347
 msgid "Export JSON"
 msgstr "Експортувати JSON"
@@ -2313,7 +2333,7 @@ msgid "Export PNG"
 msgstr "Експортувати PNG"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:372
+#: src/features/export-dialog.ts:371
 #: src/features/export-panel.ts:413
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -2331,13 +2351,13 @@ msgstr "Експорт статистики"
 msgid "Export SVG"
 msgstr "Експортувати SVG"
 
-#: src/features/export-dialog.ts:147
-#: src/features/export-dialog.ts:153
+#: src/features/export-dialog.ts:146
+#: src/features/export-dialog.ts:152
 #: src/features/export-panel.ts:223
 msgid "Export thread"
 msgstr "Експортувати гілку"
 
-#: src/features/palette/view.ts:100
+#: src/features/palette/view.ts:103
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Експортувати…"
@@ -2353,11 +2373,11 @@ msgid "Exported {0} turns"
 msgstr "{0} ходів експортовано"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:378
+#: src/features/export-dialog.ts:377
 msgid "Exported with possible secrets: {0}"
 msgstr "Експортовано з можливими секретами: {0}"
 
-#: src/features/reading-panel.ts:233
+#: src/features/reading-panel.ts:232
 msgid "Extract"
 msgstr "Витягти"
 
@@ -2381,8 +2401,9 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Невдалі запити"
 
-#: src/features/code-save.ts:713
-#: src/features/code-save.ts:902
+#: src/features/code-save.ts:766
+#: src/features/code-save.ts:798
+#: src/features/code-save.ts:1013
 msgid "Failed to write file"
 msgstr "Не вдалося записати файл"
 
@@ -2394,11 +2415,11 @@ msgstr "Збій."
 msgid "Failure context attached"
 msgstr "Контекст збою прикріплено"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "family"
 msgstr "родина"
 
-#: src/features/branch-panel.ts:341
+#: src/features/branch-panel.ts:340
 #: src/features/prompt-history-panel.ts:462
 msgid "Favorite"
 msgstr "Обране"
@@ -2411,12 +2432,12 @@ msgstr "Додано до обраного"
 msgid "Favorites"
 msgstr "Обране"
 
-#: src/features/branch-panel.ts:445
+#: src/features/branch-panel.ts:444
 msgid "Favorites apply to a branch leaf."
 msgstr "Обране стосується листка гілки."
 
 #: src/options.ts:58
-#: src/popup.ts:416
+#: src/popup.ts:409
 msgid "Features"
 msgstr "Функції"
 
@@ -2428,7 +2449,7 @@ msgstr "Функції деградували"
 msgid "Fetching {name} ({repo})..."
 msgstr "Завантаження {name} ({repo})..."
 
-#: src/features/citations-panel.ts:344
+#: src/features/citations-panel.ts:343
 msgid "Fetching…"
 msgstr "Завантаження…"
 
@@ -2437,7 +2458,7 @@ msgstr "Завантаження…"
 msgid "file"
 msgstr "файл"
 
-#: src/features/code-save.ts:648
+#: src/features/code-save.ts:689
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Файл існує — перегляньте диф, потім перезапишіть:"
 
@@ -2447,13 +2468,13 @@ msgid "files"
 msgstr "файлів"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:95
-#: src/popup.ts:273
+#: src/features/palette/view.ts:98
+#: src/popup.ts:270
 msgid "Files"
 msgstr "Файли"
 
 #. placeholder {0}: model.files.length
-#: src/features/skill-review.ts:236
+#: src/features/skill-review.ts:237
 msgid "Files ({0})"
 msgstr "Файли ({0})"
 
@@ -2485,7 +2506,7 @@ msgstr "Фільтрувати за сайтом"
 msgid "Filter failures"
 msgstr "Фільтр помилок"
 
-#: src/features/palette/view.ts:236
+#: src/features/palette/view.ts:239
 msgid "Filter references..."
 msgstr "Фільтрувати посилання..."
 
@@ -2494,11 +2515,11 @@ msgstr "Фільтрувати посилання..."
 msgid "Filter rows"
 msgstr "Фільтрувати рядки"
 
-#: src/features/palette/view.ts:239
+#: src/features/palette/view.ts:242
 msgid "Filter skills..."
 msgstr "Фільтрувати skill-и..."
 
-#: src/features/palette/view.ts:238
+#: src/features/palette/view.ts:241
 msgid "Filter this folder or search files..."
 msgstr "Фільтруйте цю папку або шукайте файли..."
 
@@ -2518,12 +2539,12 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "Читання завершено"
 
-#: src/features/session-modes-bar.ts:211
+#: src/features/session-modes-bar.ts:216
 msgid "First message"
 msgstr "Лише перше повідомлення"
 
 #: src/options.ts:115
-#: src/popup.ts:409
+#: src/popup.ts:402
 msgid "First-run onboarding"
 msgstr "Онбордінг першого запуску"
 
@@ -2531,7 +2552,7 @@ msgstr "Онбордінг першого запуску"
 msgid "Fix"
 msgstr "Виправити"
 
-#: src/features/prompt-lint-card.ts:354
+#: src/features/prompt-lint-card.ts:353
 msgid "Fix applied"
 msgstr "Виправлення застосовано"
 
@@ -2543,7 +2564,7 @@ msgstr "Виправити"
 msgid "Fix this instruction"
 msgstr "Інструкція виправлення"
 
-#: src/features/prompt-lint-card.ts:276
+#: src/features/prompt-lint-card.ts:275
 msgid "Fix undone"
 msgstr "Виправлення відкочовано"
 
@@ -2582,7 +2603,7 @@ msgstr "Дозвіл на папку втрачено"
 msgid "folder/filename.ext"
 msgstr "папка/файл.ext"
 
-#: src/features/code-repair.ts:1321
+#: src/features/code-repair.ts:1320
 msgid "Follow-up inserted"
 msgstr "Доповнення вставлено"
 
@@ -2594,15 +2615,15 @@ msgstr "Контекст forge додано до композера (не над
 msgid "Forge context copied — no composer found on this tab."
 msgstr "Контекст forge скопійовано — композер на цій вкладці не знайдено."
 
-#: src/popup.ts:233
+#: src/popup.ts:230
 msgid "Forget bridge"
 msgstr "Забути bridge"
 
-#: src/popup.ts:715
+#: src/popup.ts:708
 msgid "Forgotten ✓"
 msgstr "Забуто ✓"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "fork"
 msgstr "fork"
 
@@ -2614,8 +2635,8 @@ msgstr "Форк попереднього"
 msgid "Forked into a new prompt."
 msgstr "Створено форк у новий промпт."
 
-#: src/features/export-dialog.ts:164
-#: src/features/export-dialog.ts:168
+#: src/features/export-dialog.ts:163
+#: src/features/export-dialog.ts:167
 #: src/features/export-panel.ts:232
 msgid "Format"
 msgstr "Форматувати"
@@ -2640,7 +2661,7 @@ msgstr "Загальні"
 msgid "Generate high-signal unit and integration tests covering happy paths, boundaries, and failures."
 msgstr "Генеруйте високосигнальні unit- та integration-тести, що покривають щасливі шляхи, межі та відмови."
 
-#: src/features/reading-panel.ts:448
+#: src/features/reading-panel.ts:447
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "Згенероване резюме — {engineLabel}, перевірте за відповіддю."
 
@@ -2694,7 +2715,7 @@ msgstr "Перевірки заземлення: {0}"
 msgid "Group by thread"
 msgstr "Групувати за тредом"
 
-#: src/features/budget-panel.ts:359
+#: src/features/budget-panel.ts:358
 msgid "Half the assumed context window used"
 msgstr "Половина припущеного вікна контексту використана"
 
@@ -2718,7 +2739,7 @@ msgstr "Утримуйте, щоб диктувати"
 msgid "Hover any code block to write"
 msgstr "Наведіть на будь-який блок коду, щоб писати"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:238
 msgid "HTML"
 msgstr "HTML"
@@ -2735,13 +2756,13 @@ msgstr "Я погоджуюся"
 msgid "I agree to download this model on this device"
 msgstr "Я погоджуюся завантажити цю модель на цей пристрій"
 
-#: src/features/compare-panel.ts:528
+#: src/features/compare-panel.ts:527
 msgid "identical"
 msgstr "ідентичні"
 
 #: src/features/intake-drop.ts:462
 #: src/features/intake-drop.ts:952
-#: src/features/ocr-preview-card.ts:357
+#: src/features/ocr-preview-card.ts:356
 msgid "Image attach failed — the composer refused the file"
 msgstr "Додавання зображення не вдалося — композитор відмовив файл"
 
@@ -2762,26 +2783,26 @@ msgstr "Зображення додано: {0}"
 msgid "import"
 msgstr "import"
 
-#: src/features/deep-links.ts:268
+#: src/features/deep-links.ts:267
 #: src/features/personalization.ts:526
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
 msgstr "Імпортувати"
 
-#: src/features/deep-links.ts:299
-#: src/features/deep-links.ts:309
-#: src/features/deep-links.ts:316
+#: src/features/deep-links.ts:298
+#: src/features/deep-links.ts:308
+#: src/features/deep-links.ts:315
 #: src/features/thread-library-panel.ts:838
 msgid "Import failed"
 msgstr "Імпорт не вдався"
 
-#: src/features/deep-links.ts:188
-#: src/features/deep-links.ts:194
+#: src/features/deep-links.ts:187
+#: src/features/deep-links.ts:193
 msgid "Import from link"
 msgstr "Імпорт за посиланням"
 
 #: src/features/personalization.ts:522
-#: src/features/snippet-panel.ts:229
+#: src/features/snippet-panel.ts:228
 msgid "Import JSON"
 msgstr "Імпортувати JSON"
 
@@ -2793,11 +2814,11 @@ msgstr "Імпорт JSON (експортовані дані підставле�
 msgid "Import refused"
 msgstr "Імпорт відхилено"
 
-#: src/features/snippet-panel.ts:515
+#: src/features/snippet-panel.ts:514
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "Імпорт відхилено — невідомий або пошкоджений bundle."
 
-#: src/features/deep-links.ts:217
+#: src/features/deep-links.ts:216
 msgid "Import review opened"
 msgstr "Перевірку імпорту відкрито"
 
@@ -2807,7 +2828,7 @@ msgid "Import settings"
 msgstr "Імпортувати налаштування"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/snippet-panel.ts:521
+#: src/features/snippet-panel.ts:520
 msgid "Imported {0} snippet(s)"
 msgstr "{0} сніпетів імпортовано"
 
@@ -2816,7 +2837,7 @@ msgstr "{0} сніпетів імпортовано"
 msgid "Imported {0} thread(s)"
 msgstr "{0} гілок імпортовано"
 
-#: src/features/workflow-runner-panel.ts:235
+#: src/features/workflow-runner-panel.ts:240
 msgid "Imported workflows"
 msgstr "Імпортовані робочі процеси"
 
@@ -2829,7 +2850,7 @@ msgstr "Імпортовані робочі процеси"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "Виконується — крок {verified} з {total}"
 
-#: src/features/export-dialog.ts:253
+#: src/features/export-dialog.ts:252
 msgid "Include"
 msgstr "Включити"
 
@@ -2850,7 +2871,7 @@ msgstr "Включити цитування"
 msgid "Include code blocks"
 msgstr "Включити блоки коду"
 
-#: src/features/export-dialog.ts:272
+#: src/features/export-dialog.ts:271
 msgid "Include session-mode text"
 msgstr "Включити текст режиму"
 
@@ -2863,7 +2884,7 @@ msgid "Input"
 msgstr "Ввід"
 
 #: src/features/skill-suggest.ts:148
-#: src/features/snippet-panel.ts:404
+#: src/features/snippet-panel.ts:403
 msgid "Insert"
 msgstr "Вставити"
 
@@ -2872,7 +2893,7 @@ msgstr "Вставити"
 msgid "Insert {0}"
 msgstr "Вставити {0}"
 
-#: src/features/snippet-panel.ts:367
+#: src/features/snippet-panel.ts:366
 msgid "Insert expanded"
 msgstr "Вставити розгорнуте"
 
@@ -2906,7 +2927,7 @@ msgid "Install failed: {errMsg}"
 msgstr "Встановлення не вдалося: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:408
+#: src/popup.ts:401
 msgid "Instant preview cache"
 msgstr "Кеш миттєвого перегляду"
 
@@ -2926,7 +2947,7 @@ msgstr "Інтелект"
 msgid "Interactive tutorials"
 msgstr "Інтерактивне навчання"
 
-#: src/features/palette/view.ts:123
+#: src/features/palette/view.ts:126
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Інтерактивний вітальний тур і налаштування локальної папки"
 
@@ -2934,7 +2955,7 @@ msgstr "Інтерактивний вітальний тур і налаштув
 msgid "Invalid JSON — nothing applied"
 msgstr "Невалідний JSON — нічого не застосовано"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:116
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "Викликати інструмент MCP (запускач за викликом користувача M98)"
 
@@ -2942,7 +2963,7 @@ msgstr "Викликати інструмент MCP (запускач за ви�
 msgid "Invoke MCP tool"
 msgstr "Викликати інструмент MCP"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:239
 msgid "JSON"
 msgstr "JSON"
@@ -2959,7 +2980,7 @@ msgstr "Інструменти JSON"
 msgid "JSON tree"
 msgstr "Дерево JSON"
 
-#: src/features/branch-panel.ts:334
+#: src/features/branch-panel.ts:333
 msgid "Jump"
 msgstr "Стрибнути"
 
@@ -2967,7 +2988,7 @@ msgstr "Стрибнути"
 msgid "Jump to last user prompt"
 msgstr "Стрибнути до останнього промпта користувача"
 
-#: src/features/code-repair.ts:924
+#: src/features/code-repair.ts:923
 msgid "Jump to line"
 msgstr "Стрибнути до рядка"
 
@@ -2987,8 +3008,8 @@ msgstr "Стрибнути до попереднього блоку коду"
 msgid "Jump to the previous prompt"
 msgstr "Стрибнути до попереднього промпта"
 
-#: src/features/instant-preview.ts:312
-#: src/features/instant-preview.ts:316
+#: src/features/instant-preview.ts:315
+#: src/features/instant-preview.ts:319
 msgid "Keep"
 msgstr "Залишити"
 
@@ -2996,7 +3017,7 @@ msgstr "Залишити"
 msgid "Keep changes"
 msgstr "Зберегти зміни"
 
-#: src/features/code-save.ts:682
+#: src/features/code-save.ts:723
 msgid "Keep current file"
 msgstr "Залишити поточний файл"
 
@@ -3052,7 +3073,7 @@ msgstr "Остання спроба {at}: {0}"
 msgid "last check: {0}"
 msgstr "стання перевірка: {0}"
 
-#: src/popup.ts:275
+#: src/popup.ts:272
 msgid "Last prompt"
 msgstr "Останній промпт"
 
@@ -3070,11 +3091,11 @@ msgstr "станній вердикт: {0}"
 msgid "left in place"
 msgstr "залишено без змін"
 
-#: src/popup.ts:241
+#: src/popup.ts:238
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Устарілий токен спаровано — спаруйте знову для оновлення"
 
-#: src/features/compare-panel.ts:281
+#: src/features/compare-panel.ts:280
 #: src/side-panel/panel-surface.ts:278
 msgid "Library"
 msgstr "Бібліотека"
@@ -3101,13 +3122,13 @@ msgid "License blocked"
 msgstr "Ліцензію заблоковано"
 
 #. placeholder {0}: String(diagram.labels.length)
-#: src/features/ocr-preview-card.ts:319
+#: src/features/ocr-preview-card.ts:318
 msgid "Likely a diagram — labels recognized: {0}"
 msgstr "Ймовірно, діаграма — розпізнані мітки: {0}"
 
 #. placeholder {0}: finding.line
 #. placeholder {1}: finding.col
-#: src/features/secrets-dialog.ts:119
+#: src/features/secrets-dialog.ts:118
 msgid "line {0}:{1}"
 msgstr "рядок {0}:{1}"
 
@@ -3123,12 +3144,12 @@ msgstr "рядків"
 msgid "lines trimmed"
 msgstr "пропущені рядки"
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "Link"
 msgstr "Посилання"
 
-#: src/features/citations-panel.ts:323
+#: src/features/citations-panel.ts:322
 msgid "Link copied."
 msgstr "Посилання скопійовано."
 
@@ -3139,6 +3160,10 @@ msgstr "Результати перевірки"
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "Слухаю — говоріть зараз"
+
+#: src/features/live-context-surface.ts:232
+msgid "Live context"
+msgstr "Live context"
 
 #: src/features/command-run-surface.ts:172
 msgid "Loading commands…"
@@ -3164,7 +3189,7 @@ msgstr "Завантаження інструментів…"
 msgid "Loading..."
 msgstr "Завантаження..."
 
-#: src/popup.ts:250
+#: src/popup.ts:247
 msgid "Local Bridge Connected"
 msgstr "Локальний bridge під'єднано"
 
@@ -3180,7 +3205,7 @@ msgstr "Лише локальні рушії"
 msgid "Local folder connected"
 msgstr "Локальну папку під'єднано"
 
-#: src/popup.ts:255
+#: src/popup.ts:252
 msgid "Local Folder Connected"
 msgstr "Локальну папку під'єднано"
 
@@ -3196,7 +3221,7 @@ msgstr "Кінець журналу"
 msgid "Long tasks"
 msgstr "Довгі задачі"
 
-#: src/features/budget-panel.ts:358
+#: src/features/budget-panel.ts:357
 msgid "Long thread — the model may drop earlier details"
 msgstr "Довга гілка — модель може втратити ранішні деталі"
 
@@ -3220,7 +3245,7 @@ msgstr "Керувати embedding"
 msgid "Manage skills"
 msgstr "Керування навичками"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:237
 msgid "Markdown"
 msgstr "Markdown"
@@ -3237,12 +3262,12 @@ msgstr "Збіги"
 msgid "Math tools"
 msgstr "Інструменти математики"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:116
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:138
+#: src/features/palette.ts:143
 msgid "MCP result inserted"
 msgstr "Результат MCP вставлено"
 
@@ -3271,23 +3296,23 @@ msgstr "Нотатки"
 msgid "Memory notes list"
 msgstr "Список нотаток"
 
-#: src/features/code-save.ts:760
+#: src/features/code-save.ts:856
 msgid "Merge"
 msgstr "Об'єднати"
 
-#: src/features/code-save.ts:844
+#: src/features/code-save.ts:940
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Об'єднання не вдалося — файл змінився на диску; відкрийте знову й перегляньте"
 
-#: src/features/code-save.ts:777
+#: src/features/code-save.ts:873
 msgid "Merge preview ready"
 msgstr "Попередній перегляд об'єднання готовий"
 
-#: src/features/code-save.ts:801
+#: src/features/code-save.ts:897
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Об'єднано в {relPath} ({mergedBytes} Б)"
 
-#: src/features/code-save.ts:771
+#: src/features/code-save.ts:867
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Об'єднана версія (ваші правки на диску + цей блок):"
 
@@ -3295,12 +3320,12 @@ msgstr "Об'єднана версія (ваші правки на диску + 
 msgid "Microphone access was denied — allow it for this site to dictate."
 msgstr "Доступ до мікрофона відмовлено — дозвольте його для цього сайту, щоб диктувати."
 
-#: src/features/prompt-lint-card.ts:194
+#: src/features/prompt-lint-card.ts:193
 msgid "Missing context"
 msgstr "Бракує контексту"
 
 #. placeholder {0}: String(res.missing.join(', '))
-#: src/features/snippet-panel.ts:376
+#: src/features/snippet-panel.ts:375
 msgid "Missing variables: {0}"
 msgstr "Бракуючі змінні: {0}"
 
@@ -3342,6 +3367,10 @@ msgstr "Приховати"
 msgid "Mute this suggestion"
 msgstr "Приховати цю пропозицію"
 
+#: src/features/live-context-surface.ts:180
+msgid "Mute thread"
+msgstr "Mute thread"
+
 #: src/features/skill-suggest.ts:379
 msgid "Muted — the suggestion will not come back."
 msgstr "Приховано — ця пропозиція більше не з’явиться."
@@ -3354,11 +3383,11 @@ msgstr "Назва"
 msgid "Name the profile first"
 msgstr "Спочатку назвіть профіль"
 
-#: src/features/palette/view.ts:205
+#: src/features/palette/view.ts:208
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Навігація: стрілки | Вставити: Enter | Батько: ліворуч"
 
-#: src/features/palette/view.ts:204
+#: src/features/palette/view.ts:207
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Навігація: стрілки | Вибір: Пробіл | Додати: Enter | Pack: Shift+Enter"
 
@@ -3370,7 +3399,7 @@ msgstr "потребує re-embed"
 msgid "Network"
 msgstr "Мережа"
 
-#: src/features/secrets-dialog.ts:147
+#: src/features/secrets-dialog.ts:146
 msgid "Never for this file"
 msgstr "Ніколи для цього файлу"
 
@@ -3391,7 +3420,7 @@ msgid "New profile name"
 msgstr "Назва нового профілю"
 
 #. placeholder {0}: String(snippet.title)
-#: src/features/snippet-panel.ts:416
+#: src/features/snippet-panel.ts:415
 msgid "New tag for {0}"
 msgstr "Новий теґ для {0}"
 
@@ -3399,7 +3428,7 @@ msgstr "Новий теґ для {0}"
 msgid "New thread opening — the summary lands once the composer is ready."
 msgstr "Відкривається нова розмова — підсумок з'явиться, коли редактор буде готовий."
 
-#: src/features/budget-panel.ts:300
+#: src/features/budget-panel.ts:299
 msgid "New thread with carry-over"
 msgstr "Нова гілка з carry-over"
 
@@ -3416,7 +3445,7 @@ msgstr "аступна перевірка: {0}"
 msgid "Next code block"
 msgstr "Наступний блок коду"
 
-#: src/features/code-repair.ts:916
+#: src/features/code-repair.ts:915
 msgid "Next error"
 msgstr "Наступна помилка"
 
@@ -3424,7 +3453,7 @@ msgstr "Наступна помилка"
 msgid "Next prompt"
 msgstr "Наступний промпт"
 
-#: src/features/reading-panel.ts:417
+#: src/features/reading-panel.ts:416
 msgid "No answers yet — ask something first."
 msgstr "Ще немає відповідей — спершу про щось спитайте."
 
@@ -3441,7 +3470,7 @@ msgstr "Немає записів журналу, що відповідають 
 msgid "No changes"
 msgstr "Без змін"
 
-#: src/features/citations-panel.ts:219
+#: src/features/citations-panel.ts:218
 msgid "No citations found in this thread yet."
 msgstr "У цій гілці ще немає цитувань."
 
@@ -3457,17 +3486,21 @@ msgstr "У цій розмові немає блоків коду."
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
-#: src/features/budget-panel.ts:436
+#: src/features/budget-panel.ts:435
 #: src/features/usage-insights.ts:279
 #: src/features/usage-insights.ts:453
 msgid "No composer found — nothing is attached."
 msgstr "Композитора не знайдено — нічого не додається."
 
-#: src/features/session-modes-bar.ts:245
+#: src/features/session-modes-bar.ts:250
 msgid "No composer found — the mode text is on the clipboard."
 msgstr "Поле введення не знайдено — текст режиму скопійовано в буфер обміну."
 
-#: src/features/workflow-runner-panel.ts:115
+#: src/features/omnibox-bridge.ts:42
+msgid "No composer found — the pack is on the clipboard."
+msgstr "No composer found — the pack is on the clipboard."
+
+#: src/features/workflow-runner-panel.ts:120
 msgid "No composer found — the workflow prompt is on the clipboard."
 msgstr "Поле введення не знайдено — промпт потоку скопійовано в буфер обміну."
 
@@ -3479,7 +3512,7 @@ msgstr "Не знайдено обмежень — додайте мову, ве
 msgid "No context packs yet — save one from the composer's pack dialog."
 msgstr "Паків контексту ще немає — збережіть їх у діалозі паків композера."
 
-#: src/features/export-dialog.ts:132
+#: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:211
 #: src/features/thread-rail.ts:691
 #: src/features/thread-rail.ts:703
@@ -3488,7 +3521,7 @@ msgstr "Паків контексту ще немає — збережіть ї�
 msgid "No conversation turns found"
 msgstr "Не знайдено ходів розмови"
 
-#: src/features/budget-panel.ts:345
+#: src/features/budget-panel.ts:344
 msgid "No conversation turns yet — the meter fills as the thread grows."
 msgstr "Ще немає ходів розмови — лічильник наповнюється, коли гілка росте."
 
@@ -3508,7 +3541,7 @@ msgstr "Не знайдено очікуваного результату — о
 msgid "No failing tests match"
 msgstr "Немає відповідних помилок"
 
-#: src/features/prompt-lint-card.ts:347
+#: src/features/prompt-lint-card.ts:346
 msgid "No fix available for this finding."
 msgstr "Для цієї знахідки немає виправлення."
 
@@ -3574,12 +3607,12 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "Нотаток ще немає — додайте одну або схваліть пропозицію."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:101
-#: src/popup.ts:107
+#: src/popup.ts:98
+#: src/popup.ts:104
 msgid "No notifications yet"
 msgstr "Ще немає повідомлень"
 
-#: src/features/reading-panel.ts:458
+#: src/features/reading-panel.ts:457
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Немає схеми — ця відповідь не має заголовків, списків або коду."
 
@@ -3588,11 +3621,11 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Ще немає винятків для сайтів — закріпіть профіль за сайтом нижче."
 
 #: src/options.ts:459
-#: src/popup.ts:443
+#: src/popup.ts:436
 msgid "No profile"
 msgstr "Немає профілю"
 
-#: src/features/ocr-preview-card.ts:305
+#: src/features/ocr-preview-card.ts:304
 msgid "No readable text found."
 msgstr "Не знайдено читабельного тексту."
 
@@ -3624,11 +3657,11 @@ msgstr "Секретів не виявлено"
 msgid "No sites granted yet — Vexel stays dormant on unknown origins."
 msgstr "Ще немає схвалених сайтів — Vexel дрімає на невідомих origins."
 
-#: src/features/snippet-panel.ts:333
+#: src/features/snippet-panel.ts:332
 msgid "No snippet matches this search."
 msgstr "Жоден сніпет не відповідає цьому пошуку."
 
-#: src/features/snippet-panel.ts:332
+#: src/features/snippet-panel.ts:331
 msgid "No snippets yet — save one from the code toolbar or below."
 msgstr "Ще немає сніпетів — збережіть один із тулбару коду або нижче."
 
@@ -3636,7 +3669,7 @@ msgstr "Ще немає сніпетів — збережіть один із т
 msgid "No speech engine is available in this context."
 msgstr "У цьому контексті немає доступного голосового рушія."
 
-#: src/features/ocr-preview-card.ts:321
+#: src/features/ocr-preview-card.ts:320
 msgid "no structure is invented."
 msgstr "нічого не вигадується як структура."
 
@@ -3656,7 +3689,7 @@ msgstr "Завдань ще немає — збережіть список з р
 msgid "No thread"
 msgstr "Без треду"
 
-#: src/features/workflow-runner-panel.ts:393
+#: src/features/workflow-runner-panel.ts:398
 msgid "No thread found to attach the workflow to."
 msgstr "Не знайдено гілку для прив’язки потоку."
 
@@ -3711,7 +3744,7 @@ msgstr "Ще нічого не додано."
 msgid "Nothing attaches — the store is empty or nothing matches this workspace."
 msgstr "Нічого не прикріплюється — сховище порожнє або нічого не відповідає цій робочій області."
 
-#: src/features/branch-panel.ts:366
+#: src/features/branch-panel.ts:365
 msgid "Nothing captured yet — captured threads and their forks appear here."
 msgstr "Ще нічого не зафіксовано — тут з'являються зафіксовані гілки та їхні форки."
 
@@ -3720,7 +3753,7 @@ msgstr "Ще нічого не зафіксовано — тут з'являют
 msgid "Nothing captured yet."
 msgstr "Ще нічого не зафіксовано."
 
-#: src/features/reading-panel.ts:505
+#: src/features/reading-panel.ts:504
 msgid "Nothing extracted — no TODOs, commands or links in this answer."
 msgstr "Нічого не витягнуто — у цій відповіді немає TODO, команд або посилань."
 
@@ -3728,15 +3761,15 @@ msgstr "Нічого не витягнуто — у цій відповіді н
 msgid "Nothing heard — try again."
 msgstr "Нічого не почуто — спробуйте знову."
 
-#: src/features/deep-links.ts:271
+#: src/features/deep-links.ts:270
 msgid "Nothing installs until you choose Import."
 msgstr "Нічого не встановлюється, доки ви не оберете «Імпортувати»."
 
-#: src/features/clipper-panel.ts:212
+#: src/features/clipper-panel.ts:211
 msgid "Nothing is stored — the clip lives in this card only."
 msgstr "Нічого не зберігається — вирізок живе лише в цій картці."
 
-#: src/features/ocr-preview-card.ts:304
+#: src/features/ocr-preview-card.ts:303
 msgid "Nothing readable outside the blurred regions."
 msgstr "Нічого читабельного поза розмитими регіонами."
 
@@ -3748,20 +3781,20 @@ msgstr "Немає безпечного для архівації — кожен
 msgid "Nothing to attach — collect first."
 msgstr "Немає чого додавати — спершу зберіть."
 
-#: src/features/clipper-panel.ts:290
+#: src/features/clipper-panel.ts:289
 msgid "Nothing to attach — the clip is empty."
 msgstr "Немає чого додавати — вирізок порожній."
 
-#: src/features/compare-panel.ts:505
-#: src/features/compare-panel.ts:539
+#: src/features/compare-panel.ts:504
+#: src/features/compare-panel.ts:538
 msgid "Nothing to compare — both sides are empty."
 msgstr "Немає чого порівнювати — обидва боки порожні."
 
-#: src/features/compare-panel.ts:504
+#: src/features/compare-panel.ts:503
 msgid "Nothing to compare yet — pick two answers or threads."
 msgstr "Ще немає чого порівнювати — виберіть дві відповіді або гілки."
 
-#: src/features/compare-panel.ts:679
+#: src/features/compare-panel.ts:678
 msgid "Nothing to compare yet."
 msgstr "Ще немає чого порівнювати."
 
@@ -3777,12 +3810,12 @@ msgstr "Поки немає чого показувати — спершу ск�
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "Ще немає чого читати — відкрийте гілку з відповідями."
 
-#: src/features/reading-panel.ts:342
-#: src/features/reading-panel.ts:436
+#: src/features/reading-panel.ts:341
+#: src/features/reading-panel.ts:435
 msgid "Nothing to summarize — this answer has no prose."
 msgstr "Немає чого резюмувати — ця відповідь не має прози."
 
-#: src/features/budget-panel.ts:252
+#: src/features/budget-panel.ts:251
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Ще немає чого резюмувати — гілка порожня."
 
@@ -3800,7 +3833,7 @@ msgstr "Повідомлення"
 msgid "off"
 msgstr "off"
 
-#: src/features/session-modes-bar.ts:196
+#: src/features/session-modes-bar.ts:201
 msgid "Off"
 msgstr "Вимк."
 
@@ -3820,6 +3853,10 @@ msgstr "Гаразд"
 msgid "older lines behind the window cap"
 msgstr "старіші рядки за межами вікна"
 
+#: src/features/omnibox-bridge.ts:41
+msgid "Omnibox pack inserted — review before sending."
+msgstr "Omnibox pack inserted — review before sending."
+
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "вімкнено"
@@ -3836,7 +3873,7 @@ msgstr "На сторінці (ніколи під час писання)"
 msgid "On-device AI"
 msgstr "AI на пристрої"
 
-#: src/features/reading-panel.ts:447
+#: src/features/reading-panel.ts:446
 msgid "on-device model"
 msgstr "модель на пристрої"
 
@@ -3848,35 +3885,35 @@ msgstr "Лише голоси на пристрої"
 msgid "Only cloud speech engines are available, and Local only is on."
 msgstr "Доступні лише хмарні голосові рушії, а «Лише локальні» увімкнено."
 
-#: src/features/compare-panel.ts:523
-#: src/features/compare-panel.ts:551
+#: src/features/compare-panel.ts:522
+#: src/features/compare-panel.ts:550
 msgid "only in A"
 msgstr "лише в A"
 
 #. placeholder {0}: String(pair.aIndex + 1)
-#: src/features/compare-panel.ts:478
+#: src/features/compare-panel.ts:477
 msgid "only in A{0}"
 msgstr "лише в A{0}"
 
-#: src/features/compare-panel.ts:527
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:526
+#: src/features/compare-panel.ts:552
 msgid "only in B"
 msgstr "лише в B"
 
 #. placeholder {0}: String((pair.bIndex ?? 0) + 1)
-#: src/features/compare-panel.ts:479
+#: src/features/compare-panel.ts:478
 msgid "only in B{0}"
 msgstr "лише в B{0}"
 
-#: src/popup.ts:552
+#: src/popup.ts:545
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Відкрийте вкладку Google AI Mode, щоб повторити тур"
 
-#: src/popup.ts:573
+#: src/popup.ts:566
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "Відкрийте вкладку Google AI Mode, щоб запустити навчання"
 
-#: src/popup.ts:269
+#: src/popup.ts:266
 msgid "Open Google AI Mode"
 msgstr "Відкрити Google AI Mode"
 
@@ -3892,7 +3929,7 @@ msgstr "Відкрити нову розмову з цим"
 msgid "Open questions (one per line)"
 msgstr "Відкриті питання (по одному в рядку)"
 
-#: src/popup.ts:736
+#: src/popup.ts:729
 msgid "Open settings"
 msgstr "Відкрити налаштування"
 
@@ -3900,7 +3937,7 @@ msgstr "Відкрити налаштування"
 msgid "Open source page"
 msgstr "Відкрити сторінку джерела"
 
-#: src/features/budget-panel.ts:293
+#: src/features/budget-panel.ts:292
 msgid "Open the attachment manager to remove large attachments."
 msgstr "Відкрийте менеджер вкладень, щоб видалити великі вкладення."
 
@@ -3937,7 +3974,7 @@ msgstr "Відкрити панель бібліотеки гілок"
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Відкрийте попап Vexel, щоб спарувати bridge"
 
-#: src/popup.ts:748
+#: src/popup.ts:741
 msgid "Open workspace"
 msgstr "Відкрити робочу область"
 
@@ -3949,12 +3986,12 @@ msgstr "Оптимізуйте повільні SQL-запити, компози
 msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
 msgstr "Необов’язкові лічильники лише в агрегатах — типово вимкнено, без ідентифікаторів, групи нижче порога ніколи не залишають пристрій, а попередній перегляд даних — це точно те, що надсилає передача. Укажіть власний колектор для самостійного хостингу."
 
-#: src/features/reading-panel.ts:232
+#: src/features/reading-panel.ts:231
 msgid "Outline"
 msgstr "Схема"
 
 #. placeholder {0}: String(outline.entries.length)
-#: src/features/reading-panel.ts:495
+#: src/features/reading-panel.ts:494
 msgid "Outline truncated at {0} entries."
 msgstr "Схему обрізано до {0} записів."
 
@@ -3980,14 +4017,16 @@ msgstr "Примусово зберегти навичку"
 msgid "Override saved"
 msgstr "Виняток збережено"
 
-#: src/features/prompt-lint-card.ts:193
+#: src/features/prompt-lint-card.ts:192
 msgid "Oversized"
 msgstr "Перерозмірний"
 
 #: src/features/code-save.ts:377
-#: src/features/code-save.ts:677
-#: src/features/code-save.ts:700
-#: src/features/code-save.ts:712
+#: src/features/code-save.ts:718
+#: src/features/code-save.ts:765
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:785
+#: src/features/code-save.ts:797
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Перезаписати"
@@ -3997,7 +4036,7 @@ msgid "Pack"
 msgstr "Pack"
 
 #. placeholder {0}: action.pack.id
-#: src/features/deep-links.ts:312
+#: src/features/deep-links.ts:311
 msgid "Pack \"{0}\" imported"
 msgstr "Пакет \"{0}\" імпортовано"
 
@@ -4030,11 +4069,11 @@ msgstr "Пакуємо Git-диф..."
 msgid "Packs"
 msgstr "Паки"
 
-#: src/features/clipper-panel.ts:234
+#: src/features/clipper-panel.ts:233
 msgid "Page clipped — review before attaching"
 msgstr "Сторінку вирізано — перегляньте перед додаванням"
 
-#: src/popup.ts:698
+#: src/popup.ts:691
 msgid "Pair"
 msgstr "Спарувати"
 
@@ -4042,7 +4081,7 @@ msgstr "Спарувати"
 msgid "Pair bridge"
 msgstr "Спарувати bridge"
 
-#: src/popup.ts:694
+#: src/popup.ts:687
 msgid "Paired ✓"
 msgstr "Спаровано ✓"
 
@@ -4062,7 +4101,7 @@ msgstr "Спочатку вставте патч"
 msgid "Paste a thread to extract preference suggestions…"
 msgstr "Вставте гілку, щоб витягти пропозиції щодо уподобань…"
 
-#: src/features/workflow-runner-panel.ts:216
+#: src/features/workflow-runner-panel.ts:221
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Вставте JSON-документ vexel.workflow/v1"
 
@@ -4083,7 +4122,7 @@ msgid "Paste inline"
 msgstr "Вставити inline"
 
 #: src/options.ts:109
-#: src/popup.ts:404
+#: src/popup.ts:397
 msgid "Paste interception"
 msgstr "Перехоплення вставки"
 
@@ -4161,7 +4200,7 @@ msgstr "пауза"
 msgid "Paused"
 msgstr "На паузі"
 
-#: src/features/budget-panel.ts:189
+#: src/features/budget-panel.ts:188
 msgid "Per-turn cost"
 msgstr "Вартість за хід"
 
@@ -4173,19 +4212,19 @@ msgstr "Продуктивність"
 msgid "Permission denied — nothing was changed."
 msgstr "Дозвіл відмовлено — нічого не змінено."
 
-#: src/features/citations-panel.ts:335
+#: src/features/citations-panel.ts:334
 msgid "Permission or network unavailable — no check performed."
 msgstr "Дозвіл або мережа недоступні — перевірку не проведено."
 
-#: src/features/citations-panel.ts:348
+#: src/features/citations-panel.ts:347
 msgid "Permission or network unavailable — no fetch performed."
 msgstr "Дозвіл або мережа недоступні — fetch не проведено."
 
-#: src/features/prompt-lint-card.ts:192
+#: src/features/prompt-lint-card.ts:191
 msgid "Personal data"
 msgstr "Особисті дані"
 
-#: src/features/prompt-lint-card.ts:177
+#: src/features/prompt-lint-card.ts:176
 msgid "Personal data detected — redact or review before sending."
 msgstr "Виявлено особисті дані — редагуйте або перегляньте перед надсиланням."
 
@@ -4198,12 +4237,12 @@ msgstr "персональні дані приховано"
 msgid "Personalization"
 msgstr "Персоналізація"
 
-#: src/fs-host/main.ts:322
-#: src/fs-host/main.ts:329
+#: src/fs-host/main.ts:476
+#: src/fs-host/main.ts:483
 msgid "Pick failed — try again."
 msgstr "Вибір не вдався — спробуйте знову."
 
-#: src/fs-host/main.ts:285
+#: src/fs-host/main.ts:439
 msgid "Pick folder"
 msgstr "Вибрати папку"
 
@@ -4220,7 +4259,7 @@ msgstr "Закріпити виняток"
 msgid "pinned"
 msgstr "закріплено"
 
-#: src/features/instant-preview.ts:316
+#: src/features/instant-preview.ts:319
 #: src/features/thread-library-panel.ts:383
 msgid "Pinned"
 msgstr "Закріплено"
@@ -4253,7 +4292,7 @@ msgstr "Відтворити"
 msgid "Policy refuses"
 msgstr "Політика відмовляє"
 
-#: src/features/secrets-dialog.ts:100
+#: src/features/secrets-dialog.ts:99
 msgid "Possible secrets detected"
 msgstr "Можливі секрети виявлено"
 
@@ -4309,7 +4348,7 @@ msgstr "Бажаний голос"
 msgid "Press keys…"
 msgstr "Натисніть клавіші…"
 
-#: src/features/branch-panel.ts:264
+#: src/features/branch-panel.ts:263
 msgid "Press Prune again to delete this branch."
 msgstr "Натисніть «Обрізати» знову, щоб видалити цю гілку."
 
@@ -4329,7 +4368,7 @@ msgstr "Попередній блок"
 msgid "Previous code block"
 msgstr "Попередній блок коду"
 
-#: src/features/code-repair.ts:915
+#: src/features/code-repair.ts:914
 msgid "Previous error"
 msgstr "Попередня помилка"
 
@@ -4346,7 +4385,7 @@ msgid "Privacy & redaction"
 msgstr "Приватність і приховування даних"
 
 #: src/options.ts:1127
-#: src/popup.ts:458
+#: src/popup.ts:451
 msgid "Profile"
 msgstr "Профіль"
 
@@ -4371,7 +4410,7 @@ msgstr "Профілі та налаштування для сайтів"
 msgid "Project instructions"
 msgstr "Інструкції проєкту"
 
-#: src/features/snippet-panel.ts:343
+#: src/features/snippet-panel.ts:342
 msgid "prompt"
 msgstr "промпт"
 
@@ -4396,24 +4435,24 @@ msgstr "Історія промптів недоступна"
 msgid "Prompt history opened"
 msgstr "Історію промптів відкрито"
 
-#: src/features/prompt-lint-card.ts:219
-#: src/features/prompt-lint-card.ts:224
+#: src/features/prompt-lint-card.ts:218
+#: src/features/prompt-lint-card.ts:223
 msgid "Prompt lint"
 msgstr "Лінт промптів"
 
-#: src/features/prompt-lint-card.ts:224
+#: src/features/prompt-lint-card.ts:223
 msgid "Prompt lint — send prevented"
 msgstr "Лінт промптів — надсилання заборонено"
 
-#: src/features/prompt-lint-card.ts:292
+#: src/features/prompt-lint-card.ts:291
 msgid "Prompt lint clean"
 msgstr "Лінт промптів чистий"
 
-#: src/features/prompt-lint-card.ts:291
+#: src/features/prompt-lint-card.ts:290
 msgid "Prompt lint clean — draft updated."
 msgstr "Лінт промптів чистий — чернетку оновлено."
 
-#: src/features/prompt-lint-card.ts:436
+#: src/features/prompt-lint-card.ts:435
 msgid "Prompt lint: "
 msgstr "Лінт промптів: "
 
@@ -4421,16 +4460,16 @@ msgstr "Лінт промптів: "
 #~ msgid "Prompt skills, hands on"
 #~ msgstr "Навички промптів на практиці"
 
-#: src/features/snippet-panel.ts:210
+#: src/features/snippet-panel.ts:209
 msgid "Prompts"
 msgstr "Промпти"
 
-#: src/features/branch-panel.ts:345
+#: src/features/branch-panel.ts:344
 #: src/features/checkpoint-timeline-surface.ts:147
 msgid "Prune"
 msgstr "Обрізати"
 
-#: src/features/branch-panel.ts:458
+#: src/features/branch-panel.ts:457
 msgid "Pruning applies to a branch leaf."
 msgstr "Обрізання стосується листка гілки."
 
@@ -4442,19 +4481,19 @@ msgstr "Pyodide не входить до комплекту — клітинка
 msgid "Quarantined — select to review"
 msgstr "На карантині — виберіть для перегляду"
 
-#: src/features/skill-review.ts:196
+#: src/features/skill-review.ts:197
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "На карантині — цю skill не можна вприскувати в промпти, доки ви її не переглянете."
 
 #. placeholder {0}: String(warning.range.lo)
 #. placeholder {1}: String(warning.range.hi)
-#: src/features/budget-panel.ts:365
+#: src/features/budget-panel.ts:364
 msgid "range {0}–{1}"
 msgstr "діапазон {0}–{1}"
 
 #. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
 #. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
-#: src/features/budget-panel.ts:337
+#: src/features/budget-panel.ts:336
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "діапазон {0}–{1} токенів (припущене вікно)"
 
@@ -4478,8 +4517,8 @@ msgstr "Re-embed відхилено"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Повторне embedding {0} з {1} ({2}%)"
 
-#: src/features/workflow-runner-panel.ts:358
-#: src/features/workflow-runner-panel.ts:359
+#: src/features/workflow-runner-panel.ts:363
+#: src/features/workflow-runner-panel.ts:364
 msgid "Re-insert prompt"
 msgstr "Вставити промпт знову"
 
@@ -4526,11 +4565,11 @@ msgstr "Читання вголос відновлено"
 msgid "Read-aloud stopped"
 msgstr "Читання вголос зупинено"
 
-#: src/features/citations-panel.ts:342
+#: src/features/citations-panel.ts:341
 msgid "Reader view"
 msgstr "Читацький вигляд"
 
-#: src/features/reading-panel.ts:228
+#: src/features/reading-panel.ts:227
 msgid "Reading actions"
 msgstr "Дії читання"
 
@@ -4540,7 +4579,7 @@ msgstr "Дії читання"
 msgid "Reading block {0} of {1}"
 msgstr "Читацький блок {0} з {1}"
 
-#: src/features/reading-panel.ts:575
+#: src/features/reading-panel.ts:574
 msgid "Reading digest copied as Markdown."
 msgstr "Читацький дайджест скопійовано як Markdown."
 
@@ -4548,12 +4587,12 @@ msgstr "Читацький дайджест скопійовано як Markdown
 msgid "Reading disk state…"
 msgstr "Читаємо стан диска…"
 
-#: src/features/reading-panel.ts:204
-#: src/features/reading-panel.ts:209
+#: src/features/reading-panel.ts:203
+#: src/features/reading-panel.ts:208
 msgid "Reading mode"
 msgstr "Режим читання"
 
-#: src/features/reading-panel.ts:266
+#: src/features/reading-panel.ts:265
 msgid "Reading mode opened"
 msgstr "Режим читання відкрито"
 
@@ -4570,16 +4609,16 @@ msgstr "Готово — {0} блоків"
 msgid "Really clear?"
 msgstr "Справді очистити?"
 
-#: src/features/code-repair.ts:615
+#: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "Повторно зібрано та перевірено за допомогою {engineLabel} ({durationMs} мс)"
 
-#: src/features/code-repair.ts:622
+#: src/features/code-repair.ts:621
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Повторно зібрано з розділених блоків (немає доступної нативної перевірки синтаксису)"
 
 #: src/options.ts:116
-#: src/popup.ts:410
+#: src/popup.ts:403
 msgid "Recent files cache"
 msgstr "Кеш недавніх файлів"
 
@@ -4591,23 +4630,23 @@ msgstr "Недавні:"
 msgid "Recently Used"
 msgstr "Недавно використані"
 
-#: src/features/ocr-preview-card.ts:208
+#: src/features/ocr-preview-card.ts:207
 msgid "Recognized on-device — edit before attaching."
 msgstr "Розпізнано на пристрої — відредагуйте перед додаванням."
 
-#: src/features/ocr-preview-card.ts:198
+#: src/features/ocr-preview-card.ts:197
 msgid "Recognized text"
 msgstr "Розпізнаний текст"
 
-#: src/features/ocr-preview-card.ts:211
+#: src/features/ocr-preview-card.ts:210
 msgid "Recognized text — edit before attaching"
 msgstr "Розпізнаний текст — відредагуйте перед додаванням"
 
-#: src/features/ocr-preview-card.ts:346
+#: src/features/ocr-preview-card.ts:345
 msgid "Recognized text attached."
 msgstr "Розпізнаний текст додано."
 
-#: src/features/ocr-preview-card.ts:344
+#: src/features/ocr-preview-card.ts:343
 msgid "Recognized text copied — no composer found."
 msgstr "Розпізнаний текст скопійовано — композитора не знайдено."
 
@@ -4619,19 +4658,19 @@ msgstr "Записати як навичку"
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Рекурсивно запакуйте в контекст файли, не ігноровані gitignore"
 
-#: src/features/prompt-lint-card.ts:185
+#: src/features/prompt-lint-card.ts:184
 msgid "Redact personal data"
 msgstr "Редагувати особисті дані"
 
-#: src/features/export-dialog.ts:275
+#: src/features/export-dialog.ts:274
 msgid "Redact possible secrets (M18 scan)"
 msgstr "Редагувати можливі секрети (скан M18)"
 
-#: src/features/prompt-lint-card.ts:184
+#: src/features/prompt-lint-card.ts:183
 msgid "Redact secrets"
 msgstr "Редагувати секрети"
 
-#: src/features/prompt-lint-card.ts:324
+#: src/features/prompt-lint-card.ts:323
 msgid "Redact this finding"
 msgstr "Редагувати цю знахідку"
 
@@ -4642,8 +4681,9 @@ msgstr "Редагувати цю знахідку"
 msgid "Reference \"{0}\" added"
 msgstr "Посилання \"{0}\" додано"
 
-#: src/features/branch-panel.ts:157
+#: src/features/branch-panel.ts:156
 #: src/features/error-viewer-panel.ts:200
+#: src/features/live-context-surface.ts:175
 msgid "Refresh"
 msgstr "Оновити"
 
@@ -4657,7 +4697,7 @@ msgstr "Відхилено."
 msgid "Reject"
 msgstr "Відхилити"
 
-#: src/features/skill-review.ts:323
+#: src/features/skill-review.ts:324
 msgid "Reject & remove"
 msgstr "Відхилити та видалити"
 
@@ -4705,7 +4745,7 @@ msgstr "помилка видалення"
 msgid "Remove failed: {errMsg}"
 msgstr "Видалення не вдалося: {errMsg}"
 
-#: src/features/budget-panel.ts:301
+#: src/features/budget-panel.ts:300
 msgid "Remove large attachments"
 msgstr "Видалити великі вкладення"
 
@@ -4729,6 +4769,10 @@ msgstr "Вилучити вибрані"
 #: src/options.ts:497
 msgid "Remove the override for {0}"
 msgstr "Видалити виняток для {0}"
+
+#: src/features/live-context-surface.ts:143
+msgid "removed"
+msgstr "removed"
 
 #: src/features/prompt-history-panel.ts:472
 msgid "Removed from favorites."
@@ -4755,8 +4799,8 @@ msgstr "Ремонтувати"
 msgid "Repair scan interval (ms)"
 msgstr "Інтервал сканування ремонту (мс)"
 
+#: src/features/code-repair.ts:585
 #: src/features/code-repair.ts:586
-#: src/features/code-repair.ts:587
 msgid "Repaired"
 msgstr "Відремонтовано"
 
@@ -4768,7 +4812,7 @@ msgstr "Повторюваний крок"
 msgid "repeats"
 msgstr "повторень"
 
-#: src/popup.ts:282
+#: src/popup.ts:279
 msgid "Report a bug"
 msgstr "Повідомити про баг"
 
@@ -4854,8 +4898,8 @@ msgstr "Відновити налаштування з перед скиданн
 msgid "Restored personal data (kept on this device)"
 msgstr "Особисті дані відновлено (збережено на цьому пристрої)"
 
-#: src/features/reading-panel.ts:395
-#: src/features/reading-panel.ts:487
+#: src/features/reading-panel.ts:394
+#: src/features/reading-panel.ts:486
 msgid "Restored turn — the outline works, but there is nothing to jump to."
 msgstr "Відновлений хід — схема працює, але стрибати нікуди."
 
@@ -4889,12 +4933,16 @@ msgstr "Відкат при збої"
 msgid "reverted"
 msgstr "відкотено"
 
-#: src/features/code-save.ts:811
-#: src/features/code-save.ts:932
+#: src/features/code-save.ts:907
+#: src/features/code-save.ts:1056
 msgid "Reverted {relPath}"
 msgstr "{relPath} відкочовано"
 
-#: src/features/prompt-lint-card.ts:439
+#: src/features/code-save.ts:672
+msgid "Reverted {undoRelPath}"
+msgstr "Reverted {undoRelPath}"
+
+#: src/features/prompt-lint-card.ts:438
 msgid "Review"
 msgstr "Переглянути"
 
@@ -4924,7 +4972,7 @@ msgid "Review mode: draft the review checklist"
 msgstr "Режим огляду: чернетка чекліста"
 
 #. placeholder {0}: model.name
-#: src/features/skill-review.ts:180
+#: src/features/skill-review.ts:181
 msgid "Review skill \"{0}\""
 msgstr "Переглянути skill \"{0}\""
 
@@ -4936,7 +4984,7 @@ msgstr "Перевірте знахідки перед вставкою"
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "Перегляньте звіт, потім скопіюйте або завантажте — ви подаєте його самі."
 
-#: src/features/clipper-panel.ts:271
+#: src/features/clipper-panel.ts:270
 msgid "review the scan rules before sending."
 msgstr "перед надсиланням перегляньте правила сканування."
 
@@ -5027,11 +5075,11 @@ msgstr "Правила:"
 
 #: src/features/command-run-surface.ts:267
 #: src/features/notebook-panel.ts:342
-#: src/features/palette/view.ts:104
+#: src/features/palette/view.ts:107
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:104
+#: src/features/palette/view.ts:107
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -5080,9 +5128,9 @@ msgstr "Виконується…"
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
 msgstr "Працює лише на цьому пристрої — нічого з надісланого Vexel не вивантажує."
 
-#: src/features/compare-panel.ts:515
-#: src/features/compare-panel.ts:551
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:514
+#: src/features/compare-panel.ts:550
+#: src/features/compare-panel.ts:552
 msgid "same"
 msgstr "однаково"
 
@@ -5105,8 +5153,9 @@ msgid "Sandbox composer — try a slash skill here"
 msgstr "Композитор пісочниці — спробуйте тут slash-skill"
 
 #: src/features/code-save.ts:292
-#: src/features/code-save.ts:880
-#: src/features/code-save.ts:897
+#: src/features/code-save.ts:976
+#: src/features/code-save.ts:996
+#: src/features/code-save.ts:1008
 msgid "Save"
 msgstr "Зберегти"
 
@@ -5119,16 +5168,16 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "Зберегти блок коду в локальний файл через Vexel Bridge"
 
 #: src/options.ts:112
-#: src/popup.ts:406
+#: src/popup.ts:399
 msgid "Save code to file"
 msgstr "Зберегти код у файл"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:702
-#: src/features/code-save.ts:835
-#: src/features/code-save.ts:882
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:931
+#: src/features/code-save.ts:978
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Збереження відмовлено політикою робочого простору: {0}"
 
@@ -5142,7 +5191,7 @@ msgid "Save skill"
 msgstr "Зберегти навичку"
 
 #: src/features/code-toolbar/toolbar.ts:22
-#: src/features/snippet-panel.ts:470
+#: src/features/snippet-panel.ts:469
 msgid "Save snippet"
 msgstr "Зберегти сніпет"
 
@@ -5150,7 +5199,7 @@ msgstr "Зберегти сніпет"
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Збережіть поточні налаштування як іменований профіль, перемикайте профілі та закріпіть один за сайтом."
 
-#: src/features/snippet-panel.ts:459
+#: src/features/snippet-panel.ts:458
 msgid "Save this thread's code blocks"
 msgstr "Зберегти блоки коду цієї гілки"
 
@@ -5163,10 +5212,13 @@ msgstr "Зберегти у файл"
 msgid "Saved"
 msgstr "Збережено"
 
-#: src/features/code-save.ts:694
-#: src/features/code-save.ts:923
+#: src/features/code-save.ts:1047
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Збережено {relPath} ({remoteBytes} Б)"
+
+#: src/features/code-save.ts:747
+msgid "Saved {relPath} ({writtenBytes} B)"
+msgstr "Saved {relPath} ({writtenBytes} B)"
 
 #: src/features/code-save.ts:629
 msgid "Saved ✓"
@@ -5180,15 +5232,19 @@ msgstr "Збережені розмови"
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "Збережені розмови шифруються при зберіганні — відкрийте панель бібліотеки."
 
-#: src/features/code-save.ts:721
-#: src/features/code-save.ts:911
+#: src/features/code-save.ts:807
+#: src/features/code-save.ts:1025
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Збережено локально: {relPath} ({localBytes} Б)"
 
-#: src/features/code-save.ts:687
-#: src/features/code-save.ts:781
-#: src/features/code-save.ts:866
-#: src/features/code-save.ts:868
+#: src/features/code-save.ts:746
+msgid "Saved locally: {relPath} ({writtenBytes} B)"
+msgstr "Saved locally: {relPath} ({writtenBytes} B)"
+
+#: src/features/code-save.ts:728
+#: src/features/code-save.ts:877
+#: src/features/code-save.ts:962
+#: src/features/code-save.ts:964
 msgid "Saving..."
 msgstr "Зберігаємо..."
 
@@ -5219,7 +5275,7 @@ msgstr "Викрійка скріншота"
 msgid "Screenshot crop failed on this device"
 msgstr "Викрійка скріншота не вдалася на цьому пристрої"
 
-#: src/features/ocr-preview-card.ts:193
+#: src/features/ocr-preview-card.ts:192
 msgid "Screenshot text recognition"
 msgstr "Розпізнавання тексту скріншота"
 
@@ -5231,7 +5287,7 @@ msgstr "Прокрутіть до останнього промпта"
 msgid "Scroll to your last prompt"
 msgstr "Прокрутіть до вашого останнього промпта"
 
-#: src/features/palette/view.ts:168
+#: src/features/palette/view.ts:171
 msgid "Search a skill or file..."
 msgstr "Шукайте skill або файл..."
 
@@ -5259,7 +5315,7 @@ msgstr "Шукати промпти…"
 msgid "Search settings"
 msgstr "Шукати в налаштуваннях"
 
-#: src/features/snippet-panel.ts:203
+#: src/features/snippet-panel.ts:202
 msgid "Search snippets"
 msgstr "Шукати сніпети"
 
@@ -5289,7 +5345,7 @@ msgid "Searching skills.sh..."
 msgstr "Шукаємо на skills.sh..."
 
 #. placeholder {0}: String(findings.length)
-#: src/features/clipper-panel.ts:269
+#: src/features/clipper-panel.ts:268
 msgid "Secret findings attached ({0})"
 msgstr "Знахідки секретів додано ({0})"
 
@@ -5297,7 +5353,7 @@ msgstr "Знахідки секретів додано ({0})"
 msgid "Secret scan off (secrets.scanMode)"
 msgstr "Сканування секретів вимкнено (secrets.scanMode)"
 
-#: src/features/prompt-lint-card.ts:191
+#: src/features/prompt-lint-card.ts:190
 msgid "Secrets"
 msgstr "Секрети"
 
@@ -5333,15 +5389,15 @@ msgstr "Перевірка безпеки: {0} знахідок"
 msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
 msgstr "Перевірка безпеки: {0} знахідок у цьому блоці — перегляньте перед застосуванням (підказки з виправлення — у нижньому колонтитулі)."
 
-#: src/features/branch-panel.ts:388
+#: src/features/branch-panel.ts:387
 msgid "Select a branch leaf to annotate first."
 msgstr "Спершу виберіть листок гілки для анотування."
 
-#: src/features/session-modes-bar.ts:327
+#: src/features/session-modes-bar.ts:332
 msgid "Select a session mode first."
 msgstr "Спочатку виберіть режим сеансу."
 
-#: src/features/export-dialog.ts:200
+#: src/features/export-dialog.ts:199
 msgid "Select all"
 msgstr "Вибрати все"
 
@@ -5349,7 +5405,7 @@ msgstr "Вибрати все"
 msgid "Select all notes"
 msgstr "Вибрати всі"
 
-#: src/features/export-dialog.ts:204
+#: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "Нічого не вибирати"
 
@@ -5366,11 +5422,11 @@ msgstr "вибрано"
 msgid "Selector hot-patches"
 msgstr "видкі виправлення селекторів"
 
-#: src/features/prompt-lint-card.ts:370
+#: src/features/prompt-lint-card.ts:369
 msgid "Send allowed for this draft"
 msgstr "Надсилання дозволено для цієї чернетки"
 
-#: src/features/prompt-lint-card.ts:366
+#: src/features/prompt-lint-card.ts:365
 msgid "Send anyway"
 msgstr "Все одно надіслати"
 
@@ -5389,20 +5445,20 @@ msgstr "Надіслати зараз"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Senior code review, зосереджений на багах, прикордонних випадках безпеки, race conditions та підтримуваності."
 
-#: src/features/workflow-runner-panel.ts:368
+#: src/features/workflow-runner-panel.ts:373
 msgid "Sent? Capture the answer, then continue."
 msgstr "Надіслали? Захопіть відповідь і продовжуйте."
 
-#: src/features/session-modes-bar.ts:284
+#: src/features/session-modes-bar.ts:289
 msgid "Session mode off."
 msgstr "Режим сеансу вимкнено."
 
 #. placeholder {0}: active.label
-#: src/features/session-modes-bar.ts:269
+#: src/features/session-modes-bar.ts:274
 msgid "Session mode: {0}"
 msgstr "Режим сеансу: {0}"
 
-#: src/features/session-modes-bar.ts:269
+#: src/features/session-modes-bar.ts:274
 msgid "Session mode: none"
 msgstr "Режим сеансу: немає"
 
@@ -5414,15 +5470,15 @@ msgstr "Сеанс скинуто."
 msgid "Set an https collection endpoint to preview the payload."
 msgstr "Укажіть https-ендпоінт збору, щоб побачити дані."
 
-#: src/features/session-modes-bar.ts:55
+#: src/features/session-modes-bar.ts:54
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "Переводить гілку в режим Архітектора — системи й компроміси до коду."
 
-#: src/features/session-modes-bar.ts:57
+#: src/features/session-modes-bar.ts:56
 msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
 msgstr "Переводить гілку в режим Зневадника — аналіз першопричини на основі доказів."
 
-#: src/features/session-modes-bar.ts:56
+#: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Переводить гілку в режим Ревʼюера — суворий структурований огляд коду."
 
@@ -5480,19 +5536,19 @@ msgstr "Показати цю шпаргалку"
 msgid "Showing {0} of {1} entries"
 msgstr "Показано {0} із {1} записів"
 
-#: src/features/compare-panel.ts:285
+#: src/features/compare-panel.ts:284
 msgid "Side A"
 msgstr "Бік A"
 
-#: src/features/compare-panel.ts:287
+#: src/features/compare-panel.ts:286
 msgid "Side A answer"
 msgstr "Відповідь боку A"
 
-#: src/features/compare-panel.ts:289
+#: src/features/compare-panel.ts:288
 msgid "Side B"
 msgstr "Бік B"
 
-#: src/features/compare-panel.ts:291
+#: src/features/compare-panel.ts:290
 msgid "Side B answer"
 msgstr "Відповідь боку B"
 
@@ -5541,7 +5597,7 @@ msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" додано"
 
 #. placeholder {0}: action.name
-#: src/features/deep-links.ts:303
+#: src/features/deep-links.ts:302
 msgid "Skill \"{0}\" imported — review it to enable"
 msgstr "Навичку \"{0}\" імпортовано — перевірте її для увімкнення"
 
@@ -5604,9 +5660,9 @@ msgstr "Skill оновлено — на карантині до повторно
 msgid "Skill write failed"
 msgstr "Запис skill не вдався"
 
-#: src/features/palette/view.ts:92
-#: src/features/palette/view.ts:159
-#: src/popup.ts:271
+#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:162
+#: src/popup.ts:268
 msgid "Skills"
 msgstr "Skill-и"
 
@@ -5636,40 +5692,40 @@ msgstr "Вкладення розумної вставки"
 msgid "Smart paste confidence (%)"
 msgstr "Впевненість розумної вставки (%)"
 
-#: src/features/snippet-panel.ts:313
+#: src/features/snippet-panel.ts:312
 msgid "Snippet copied — no composer found."
 msgstr "Сніпет скопійовано — композитора не знайдено."
 
-#: src/features/snippet-panel.ts:408
+#: src/features/snippet-panel.ts:407
 msgid "Snippet copied verbatim."
 msgstr "Сніпет скопійовано дослівно."
 
-#: src/features/snippet-panel.ts:206
+#: src/features/snippet-panel.ts:205
 msgid "Snippet kind filter"
 msgstr "Фільтр типу сніпетів"
 
-#: src/features/snippet-panel.ts:185
-#: src/features/snippet-panel.ts:190
+#: src/features/snippet-panel.ts:184
+#: src/features/snippet-panel.ts:189
 msgid "Snippet library"
 msgstr "Бібліотека сніпетів"
 
-#: src/features/snippet-panel.ts:243
+#: src/features/snippet-panel.ts:242
 msgid "Snippet library opened"
 msgstr "Бібліотеку сніпетів відкрито"
 
-#: src/features/code-repair.ts:1787
+#: src/features/code-repair.ts:1786
 msgid "Snippet save failed"
 msgstr "Збереження сніпета не вдалося"
 
-#: src/features/snippet-panel.ts:290
+#: src/features/snippet-panel.ts:289
 msgid "Snippet save refused — check the size caps."
 msgstr "Збереження сніпета відхилено — перевірте ліміти розміру."
 
-#: src/features/code-repair.ts:1794
+#: src/features/code-repair.ts:1793
 msgid "Snippet saved to the library"
 msgstr "Сніпет збережено до бібліотеки"
 
-#: src/features/snippet-panel.ts:297
+#: src/features/snippet-panel.ts:296
 msgid "Snippet saved to the library."
 msgstr "Сніпет збережено до бібліотеки."
 
@@ -5701,17 +5757,17 @@ msgstr "Сортувати рядки"
 msgid "Sorted by"
 msgstr "Відсортовано за"
 
-#: src/features/citations-panel.ts:175
-#: src/features/citations-panel.ts:180
+#: src/features/citations-panel.ts:174
+#: src/features/citations-panel.ts:179
 #: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "Джерела"
 
-#: src/features/citations-panel.ts:246
+#: src/features/citations-panel.ts:245
 msgid "Sources copied as BibTeX."
 msgstr "Джерела скопійовано як BibTeX."
 
-#: src/features/citations-panel.ts:243
+#: src/features/citations-panel.ts:242
 msgid "Sources copied as Markdown."
 msgstr "Джерела скопійовано як Markdown."
 
@@ -5736,7 +5792,7 @@ msgstr "Проіндексовано"
 msgid "Staging failed"
 msgstr "Індексація не вдалася"
 
-#: src/popup.ts:278
+#: src/popup.ts:275
 msgid "Star on GitHub"
 msgstr "Поставити зірку на GitHub"
 
@@ -5744,7 +5800,7 @@ msgstr "Поставити зірку на GitHub"
 msgid "Start a new thread with the carry-over summary inserted"
 msgstr "Почати нову розмову зі вставленим підсумком"
 
-#: src/features/workflow-runner-panel.ts:220
+#: src/features/workflow-runner-panel.ts:225
 msgid "Start custom workflow"
 msgstr "Запустити власний потік"
 
@@ -5762,8 +5818,8 @@ msgstr "Почати користуватися Vexel"
 
 #. placeholder {0}: doc.name
 #. placeholder {0}: row.name
-#: src/features/workflow-runner-panel.ts:207
-#: src/features/workflow-runner-panel.ts:241
+#: src/features/workflow-runner-panel.ts:212
+#: src/features/workflow-runner-panel.ts:246
 msgid "Start workflow {0}"
 msgstr "Запустити потік {0}"
 
@@ -5773,7 +5829,7 @@ msgstr "Статистику скопійовано в буфер обміну �
 
 #. placeholder {0}: String(stepIndex)
 #. placeholder {1}: String(workflow.steps.length)
-#: src/features/workflow-runner-panel.ts:265
+#: src/features/workflow-runner-panel.ts:270
 msgid "Step {0} of {1}"
 msgstr "Крок {0} з {1}"
 
@@ -5817,7 +5873,7 @@ msgstr "Використання сховища здорове"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "Використано сховище {0} МБ з {1} МБ"
 
-#: src/features/snippet-panel.ts:237
+#: src/features/snippet-panel.ts:236
 msgid "Stored sealed on this device only."
 msgstr "Зберігається запечатано лише на цьому пристрої."
 
@@ -5862,11 +5918,11 @@ msgstr "Пропозиції (нічого не застосовується б�
 msgid "Suggestions (nothing is stored without approval)"
 msgstr "Пропозиції (нічого не зберігається без схвалення)"
 
-#: src/features/budget-panel.ts:299
+#: src/features/budget-panel.ts:298
 msgid "Summarize"
 msgstr "Резюмувати"
 
-#: src/features/reading-panel.ts:254
+#: src/features/reading-panel.ts:253
 msgid "Summarize again"
 msgstr "Резюмувати знову"
 
@@ -5874,7 +5930,7 @@ msgstr "Резюмувати знову"
 msgid "Summarize code"
 msgstr "Резюмувати код"
 
-#: src/features/reading-panel.ts:429
+#: src/features/reading-panel.ts:428
 msgid "Summarizing on-device…"
 msgstr "Резюмуємо на пристрої…"
 
@@ -5911,11 +5967,11 @@ msgstr "Синхронізація недоступна — це вікно пр
 msgid "Synced across tabs."
 msgstr "Синхронізовано між вкладками."
 
-#: src/features/code-repair.ts:607
+#: src/features/code-repair.ts:606
 msgid "Syntax issue detected by native formatter"
 msgstr "Проблему синтаксису виявив нативний форматувальник"
 
-#: src/features/code-repair.ts:183
+#: src/features/code-repair.ts:182
 msgid "Syntax verified by parser"
 msgstr "Синтаксис перевірено парсером"
 
@@ -5931,11 +5987,11 @@ msgstr "Інструменти таблиць"
 msgid "Tag"
 msgstr "Теґ"
 
-#: src/features/snippet-panel.ts:415
+#: src/features/snippet-panel.ts:414
 msgid "tag name"
 msgstr "назва теґа"
 
-#: src/features/snippet-panel.ts:412
+#: src/features/snippet-panel.ts:411
 msgid "Tag…"
 msgstr "Теґ…"
 
@@ -5971,19 +6027,19 @@ msgstr "Пробний запуск"
 msgid "Test run (insert without sending)"
 msgstr "Пробний запуск (вставити без надсилання)"
 
-#: src/features/ocr-preview-card.ts:330
+#: src/features/ocr-preview-card.ts:329
 msgid "Text recognition failed — attach the image only."
 msgstr "Розпізнавання тексту не вдалося — додайте лише зображення."
 
-#: src/features/ocr-preview-card.ts:275
+#: src/features/ocr-preview-card.ts:274
 msgid "Text recognition is off — enable it in settings."
 msgstr "Розпізнавання тексту вимкнено — увімкніть його в налаштуваннях."
 
-#: src/features/ocr-preview-card.ts:239
+#: src/features/ocr-preview-card.ts:238
 msgid "Text recognition opened"
 msgstr "Розпізнавання тексту відкрито"
 
-#: src/features/ocr-preview-card.ts:276
+#: src/features/ocr-preview-card.ts:275
 msgid "Text recognition refused on this device."
 msgstr "Розпізнавання тексту відхилено на цьому пристрої."
 
@@ -5999,7 +6055,7 @@ msgstr "Журналу активності потрібен локальний 
 msgid "The available speech engine may send audio off this device — allow cloud engines in settings first."
 msgstr "Доступний мовний рушій може надсилати аудіо з цього пристрою — спершу дозвольте хмарні рушії в налаштуваннях."
 
-#: src/features/branch-panel.ts:358
+#: src/features/branch-panel.ts:357
 msgid "The branch tree needs the thread library — enable it in settings first."
 msgstr "Дереву розгалужень потрібна бібліотека гілок — спершу увімкніть її в налаштуваннях."
 
@@ -6015,7 +6071,7 @@ msgstr "Вбудовані моделі браузера та вбудовани
 msgid "The channel check failed — bundled selectors stay active."
 msgstr "еревірка канала не вдалася — вбудовані селектори залишаються активними."
 
-#: src/features/clipper-panel.ts:292
+#: src/features/clipper-panel.ts:291
 msgid "The clip is over the size cap — trim it first."
 msgstr "Вирізок понад ліміт розміру — спершу скоротіть його."
 
@@ -6063,7 +6119,7 @@ msgstr "Фіксацію DevTools вимкнено в налаштуваннях
 msgid "The draft has no explicit ask — state what you want done."
 msgstr "У чернетці немає явного запиту — скажіть, що має бути зроблено."
 
-#: src/features/prompt-lint-card.ts:180
+#: src/features/prompt-lint-card.ts:179
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "Чернетці бракує структури — мета, обмеження або очікуваний результат."
 
@@ -6087,7 +6143,7 @@ msgstr "Журнал порожній."
 msgid "The metrics channel status is unavailable in this context."
 msgstr "Статус каналу метрик недоступний у цьому контексті."
 
-#: src/features/session-modes-bar.ts:334
+#: src/features/session-modes-bar.ts:339
 msgid "The mode text applies to the first message of this thread."
 msgstr "Текст режиму застосовується до першого повідомлення цієї гілки."
 
@@ -6123,7 +6179,7 @@ msgstr "Навичка має помилки валідації — збереж
 msgid "The speech engine failed (network)."
 msgstr "Голосовий рушій зазнав невдачі (мережа)."
 
-#: src/features/workflow-runner-panel.ts:412
+#: src/features/workflow-runner-panel.ts:417
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "Збережений стан потоку недоступний — запустіть потік."
 
@@ -6145,17 +6201,17 @@ msgstr "Тема"
 
 #: src/features/workspace-picker-surface.ts:67
 msgid "This bridge still serves your legacy $HOME root — register real workspaces instead:"
-msgstr ""
+msgstr "This bridge still serves your legacy $HOME root — register real workspaces instead:"
 
-#: src/fs-host/main.ts:319
+#: src/fs-host/main.ts:473
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Цей браузер не має File System Access API — натомість використайте спарований bridge."
 
-#: src/features/prompt-lint-card.ts:179
+#: src/features/prompt-lint-card.ts:178
 msgid "This content is over the size cap — attach it as a file instead."
 msgstr "Цей вміст понад ліміт розміру — додайте його як файл."
 
-#: src/features/ocr-preview-card.ts:287
+#: src/features/ocr-preview-card.ts:286
 msgid "This device cannot decode the screenshot — attach the image only."
 msgstr "Цей пристрій не може декодувати скріншот — додайте лише зображення."
 
@@ -6177,19 +6233,19 @@ msgid "This is a private repository — its content would be attached to your as
 msgstr "Це приватний репозиторій — його вміст буде прикріплено до вкладки вашого асистента."
 
 #. placeholder {0}: verdict.message
-#: src/features/deep-links.ts:227
+#: src/features/deep-links.ts:226
 msgid "This link was refused: {0}"
 msgstr "Це посилання відхилено: {0}"
 
-#: src/features/clipper-panel.ts:136
+#: src/features/clipper-panel.ts:135
 msgid "This page looks like a banking or payments site."
 msgstr "Ця сторінка схожа на банківський або платіжний сайт."
 
-#: src/features/clipper-panel.ts:138
+#: src/features/clipper-panel.ts:137
 msgid "This page looks like a health or medical portal."
 msgstr "Ця сторінка схожа на портал охорони здоров'я або медицини."
 
-#: src/features/clipper-panel.ts:137
+#: src/features/clipper-panel.ts:136
 msgid "This page looks like an email inbox."
 msgstr "Ця сторінка схожа на поштову скриньку."
 
@@ -6201,7 +6257,7 @@ msgstr "Це назавжди видаляє всі записи сховища 
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "Цей промпт не можна перетворити на валідну skill."
 
-#: src/features/compare-panel.ts:278
+#: src/features/compare-panel.ts:277
 msgid "This thread"
 msgstr "Ця гілка"
 
@@ -6214,7 +6270,7 @@ msgid "Thread captured"
 msgstr "Гілку зафіксовано"
 
 #: src/options.ts:113
-#: src/popup.ts:407
+#: src/popup.ts:400
 msgid "Thread export & TOC"
 msgstr "Експорт гілки та TOC"
 
@@ -6278,7 +6334,7 @@ msgstr "Порада: наведіть на будь-який блок коду,
 msgid "Tip: type / for instant prompt skills"
 msgstr "Порада: наберіть / для миттєвих промпт-skill-ів"
 
-#: src/features/reading-panel.ts:231
+#: src/features/reading-panel.ts:230
 msgid "TL;DR"
 msgstr "TL;DR"
 
@@ -6286,8 +6342,8 @@ msgstr "TL;DR"
 msgid "To skill"
 msgstr "До skill"
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "TODO"
 msgstr "TODO"
 
@@ -6312,7 +6368,7 @@ msgstr "Оцінка токенів"
 msgid "tokens"
 msgstr "токени"
 
-#: src/popup.ts:705
+#: src/popup.ts:698
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Занадто багато спроб — згенеруйте новий код на bridge"
 
@@ -6360,11 +6416,11 @@ msgstr "Тригери (через кому)"
 msgid "truncated"
 msgstr "усічено"
 
-#: src/features/skill-review.ts:322
+#: src/features/skill-review.ts:323
 msgid "Trust & enable"
 msgstr "Довірити та увімкнути"
 
-#: src/features/skill-review.ts:197
+#: src/features/skill-review.ts:198
 msgid "Trusted — reviewed by you on this device."
 msgstr "Довірено — перевірено вами на цьому пристрої."
 
@@ -6373,17 +6429,17 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "Спробуйте в пісочниці нижче — крок завершується, коли ви викликаєте справжню вбудовану skill."
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:218
+#: src/features/export-dialog.ts:217
 msgid "Turn {0}"
 msgstr "Хід {0}"
 
 #. placeholder {0}: String(turn.ordinal + 1)
 #. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
-#: src/features/budget-panel.ts:392
+#: src/features/budget-panel.ts:391
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "Хід {0}: ~ {1} токенів"
 
-#: src/features/export-dialog.ts:192
+#: src/features/export-dialog.ts:191
 #: src/features/export-panel.ts:295
 msgid "Turns"
 msgstr "Ходи"
@@ -6396,7 +6452,7 @@ msgstr "Ходи, які тримати відрендерені"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "Навчання завершено — прогрес збережено локально"
 
-#: src/popup.ts:262
+#: src/popup.ts:259
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Наберіть @ у Google AI Mode, щоб вибрати локальну папку, або запустіть необов'язковий CLI bridge:"
 
@@ -6408,7 +6464,7 @@ msgstr "Наберіть / будь-де, щоб викликати переви
 msgid "Type / here to try a skill…"
 msgstr "Наберіть / тут, щоб спробувати skill…"
 
-#: src/features/branch-panel.ts:393
+#: src/features/branch-panel.ts:392
 msgid "Type an annotation first."
 msgstr "Спершу напишіть анотацію."
 
@@ -6434,8 +6490,11 @@ msgstr "Розархівувати"
 msgid "unavailable"
 msgstr "недоступно"
 
-#: src/features/code-save.ts:806
-#: src/features/code-save.ts:928
+#: src/features/code-save.ts:752
+#: src/features/code-save.ts:812
+#: src/features/code-save.ts:902
+#: src/features/code-save.ts:1030
+#: src/features/code-save.ts:1052
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Скасувати"
@@ -6444,8 +6503,9 @@ msgstr "Скасувати"
 msgid "Undo all"
 msgstr "Скасувати все"
 
-#: src/features/code-save.ts:815
-#: src/features/code-save.ts:936
+#: src/features/code-save.ts:675
+#: src/features/code-save.ts:911
+#: src/features/code-save.ts:1060
 msgid "Undo failed"
 msgstr "Скасування не вдалося"
 
@@ -6453,7 +6513,7 @@ msgstr "Скасування не вдалося"
 msgid "Undo failed for some files"
 msgstr "Скасування не вдалося для деяких файлів"
 
-#: src/features/prompt-lint-card.ts:270
+#: src/features/prompt-lint-card.ts:269
 msgid "Undo fix"
 msgstr "Скасувати виправлення"
 
@@ -6461,7 +6521,7 @@ msgstr "Скасувати виправлення"
 msgid "Undo reset"
 msgstr "Скасувати скидання"
 
-#: src/features/branch-panel.ts:341
+#: src/features/branch-panel.ts:340
 #: src/features/prompt-history-panel.ts:462
 msgid "Unfavorite"
 msgstr "Прибрати з обраного"
@@ -6476,7 +6536,7 @@ msgstr "Деінсталювати skill"
 
 #. placeholder {0}: String(unique.a.length)
 #. placeholder {1}: String(unique.b.length)
-#: src/features/compare-panel.ts:532
+#: src/features/compare-panel.ts:531
 msgid "unique: {0} in A, {1} in B"
 msgstr "унікальні: {0} в A, {1} в B"
 
@@ -6489,7 +6549,7 @@ msgstr "Невідомо"
 msgid "Unpin"
 msgstr "Відкріпити"
 
-#: src/features/citations-panel.ts:338
+#: src/features/citations-panel.ts:337
 msgid "Unreachable"
 msgstr "Недосяжний"
 
@@ -6497,8 +6557,8 @@ msgstr "Недосяжний"
 msgid "unresolved references"
 msgstr "нерозв’язані посилання"
 
-#: src/features/compare-panel.ts:123
-#: src/features/compare-panel.ts:637
+#: src/features/compare-panel.ts:122
+#: src/features/compare-panel.ts:636
 #: src/features/thread-library-panel.ts:572
 #: src/features/thread-library-panel.ts:731
 msgid "Untitled thread"
@@ -6517,8 +6577,8 @@ msgstr "актуально"
 msgid "Update applied: {0}"
 msgstr "новлення застосовано: {0}"
 
-#: src/features/skill-review.ts:263
-#: src/features/skill-review.ts:312
+#: src/features/skill-review.ts:264
+#: src/features/skill-review.ts:313
 msgid "Update diff (pinned → latest)"
 msgstr "Диф оновлення (закріплене → останнє)"
 
@@ -6545,7 +6605,7 @@ msgid "used {0} times"
 msgstr "використано {0} разів"
 
 #. placeholder {0}: String(name)
-#: src/features/snippet-panel.ts:361
+#: src/features/snippet-panel.ts:360
 msgid "Value for {0}"
 msgstr "Значення для {0}"
 
@@ -6553,7 +6613,7 @@ msgstr "Значення для {0}"
 msgid "Variables palette"
 msgstr "Палітра змінних"
 
-#: src/features/snippet-panel.ts:355
+#: src/features/snippet-panel.ts:354
 msgid "Variables:"
 msgstr "Змінні:"
 
@@ -6624,7 +6684,7 @@ msgstr "Перевірка…"
 msgid "Very new"
 msgstr "Зовсім новий"
 
-#: src/fs-host/main.ts:259
+#: src/fs-host/main.ts:413
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — під'єднайте папку"
 
@@ -6644,19 +6704,19 @@ msgstr "Контекст forge Vexel"
 msgid "Vexel GitHub context"
 msgstr "Контекст GitHub Vexel"
 
-#: src/features/session-modes-bar.ts:207
+#: src/features/session-modes-bar.ts:212
 msgid "Vexel mode placement"
 msgstr "Розташування режиму Vexel"
 
-#: src/fs-host/main.ts:281
+#: src/fs-host/main.ts:435
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel читає файли, які ви додаєте, і записує файли, які ви зберігаєте — лише всередині папки, яку ви тут вибрали. Папку пам'ятає саме розширення, ніколи вебсторінка."
 
-#: src/features/session-modes-bar.ts:193
+#: src/features/session-modes-bar.ts:198
 msgid "Vexel session mode"
 msgstr "Режим сеансу Vexel"
 
-#: src/features/session-modes-bar.ts:185
+#: src/features/session-modes-bar.ts:190
 msgid "Vexel session modes"
 msgstr "Режими сеансу Vexel"
 
@@ -6673,7 +6733,7 @@ msgstr "Vexel дрімає на origins, які ви не схвалили — �
 #~ msgid "Vexel tutorials"
 #~ msgstr "Навчальні матеріали Vexel"
 
-#: src/boot.ts:64
+#: src/boot.ts:68
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel оновлено — перезавантажте сторінку, щоб знову його ввімкнути."
 
@@ -6702,17 +6762,17 @@ msgid "Voice dictation is off — enable it in settings first."
 msgstr "Голосову диктовку вимкнено — спершу увімкніть її в налаштуваннях."
 
 #. placeholder {0}: model.warnings.length
-#: src/features/skill-review.ts:206
+#: src/features/skill-review.ts:207
 msgid "Warnings ({0}, {criticals} critical)"
 msgstr "Попередження ({0}, {criticals} критичних)"
 
 #. placeholder {0}: model.warnings.length
-#: src/features/skill-review.ts:207
+#: src/features/skill-review.ts:208
 msgid "Warnings ({0})"
 msgstr "Попередження ({0})"
 
-#: src/features/clipper-panel.ts:161
-#: src/features/clipper-panel.ts:166
+#: src/features/clipper-panel.ts:160
+#: src/features/clipper-panel.ts:165
 msgid "Web clipper"
 msgstr "Web clipper"
 
@@ -6746,23 +6806,23 @@ msgid "Workers are unavailable in this context."
 msgstr "Воркери недоступні в цьому контексті."
 
 #. placeholder {0}: action.workflow.name
-#: src/features/deep-links.ts:319
+#: src/features/deep-links.ts:318
 msgid "Workflow \"{0}\" imported"
 msgstr "Робочий процес \"{0}\" імпортовано"
 
-#: src/features/workflow-runner-panel.ts:294
+#: src/features/workflow-runner-panel.ts:299
 msgid "Workflow complete."
 msgstr "Потік завершено."
 
-#: src/features/workflow-runner-panel.ts:286
+#: src/features/workflow-runner-panel.ts:291
 msgid "Workflow ended."
 msgstr "Потік завершено."
 
-#: src/features/workflow-runner-panel.ts:175
+#: src/features/workflow-runner-panel.ts:180
 msgid "Workflow prompt inserted — review and send it yourself."
 msgstr "Промпт потоку вставлено — перевірте та надішліть самі."
 
-#: src/features/workflow-runner-panel.ts:197
+#: src/features/workflow-runner-panel.ts:202
 msgid "Workflows"
 msgstr "Потоки"
 
@@ -6772,7 +6832,7 @@ msgstr "робоча область"
 
 #: src/features/workspace-picker-surface.ts:88
 msgid "Workspace"
-msgstr ""
+msgstr "Workspace"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
@@ -6798,7 +6858,7 @@ msgstr "Переносити рядки"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "Пишіть тести з /test-suite"
 
-#: src/popup.ts:707
+#: src/popup.ts:700
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Невірний код парування — перевірте вікно bridge"
 
@@ -6810,7 +6870,7 @@ msgstr "Ви офлайн, і доступний лише хмарний руш�
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "Ваша чернетка композитора порожня — спершу напишіть промпт."
 
-#: src/popup.ts:260
+#: src/popup.ts:257
 msgid "Zero-Server Mode Ready"
 msgstr "Режим без сервера готовий"
 

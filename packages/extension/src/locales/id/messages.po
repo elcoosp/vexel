@@ -15,17 +15,17 @@ msgstr " (dibatasi)"
 #: src/features/workspace-picker-surface.ts:52
 #: src/features/workspace-picker-surface.ts:92
 msgid " (read-only)"
-msgstr ""
+msgstr " (read-only)"
 
-#: src/features/reading-panel.ts:480
+#: src/features/reading-panel.ts:479
 msgid " (restored turn)"
 msgstr " (turn dipulihkan)"
 
-#: src/features/export-dialog.ts:227
+#: src/features/export-dialog.ts:226
 msgid "(answer only)"
 msgstr "(hanya jawaban)"
 
-#: src/features/export-dialog.ts:227
+#: src/features/export-dialog.ts:226
 msgid "(detached — text from the index)"
 msgstr "(terpisah — teks dari indeks)"
 
@@ -47,6 +47,11 @@ msgstr "{0, plural, other {# referensi — {skillTitle}}}"
 #: src/features/palette/view-rows.ts:55
 msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, other {# referensi}}"
+
+#. placeholder {0}: String(attached)
+#: src/features/live-context-surface.ts:232
+msgid "{0} attachment(s) composed into the draft"
+msgstr "{0} attachment(s) composed into the draft"
 
 #. placeholder {0}: String(entry.attachments.length)
 #: src/features/prompt-history-panel.ts:419
@@ -70,12 +75,12 @@ msgid "{0} B of vectors"
 msgstr "{0} B vektor"
 
 #. placeholder {0}: String(node.childCount)
-#: src/features/branch-panel.ts:314
+#: src/features/branch-panel.ts:313
 msgid "{0} branches"
 msgstr "{0} cabang"
 
 #. placeholder {0}: String(res.value.duplicates)
-#: src/features/snippet-panel.ts:523
+#: src/features/snippet-panel.ts:522
 msgid "{0} duplicate(s) flagged"
 msgstr "{0} duplikat ditandai"
 
@@ -85,7 +90,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} duplikat dilewati"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:155
+#: src/popup.ts:152
 msgid "{0} features degraded"
 msgstr "{0} fitur terdegradasi"
 
@@ -93,6 +98,11 @@ msgstr "{0} fitur terdegradasi"
 #: src/features/multi-file.ts:126
 msgid "{0} files"
 msgstr "{0} berkas"
+
+#. placeholder {0}: plan.count
+#: src/features/live-context-surface.ts:129
+msgid "{0} files changed since attached"
+msgstr "{0} files changed since attached"
 
 #. placeholder {0}: String(groups.length)
 #: src/features/error-viewer-panel.ts:296
@@ -153,7 +163,7 @@ msgstr "{0} dari {1} turn · {2}"
 
 #. placeholder {0}: String(selected)
 #. placeholder {1}: String(allTurns.length)
-#: src/features/export-dialog.ts:234
+#: src/features/export-dialog.ts:233
 msgid "{0} of {1} turns selected"
 msgstr "{0} dari {1} turn dipilih"
 
@@ -189,7 +199,7 @@ msgstr "{0} judul · {1} ringkasan · {2} set tag"
 #. placeholder {0}: String(hit.turnCount)
 #. placeholder {0}: String(node.turnCount)
 #. placeholder {0}: String(thread.turnCount)
-#: src/features/branch-panel.ts:313
+#: src/features/branch-panel.ts:312
 #: src/features/thread-library-panel.ts:607
 #: src/features/thread-library-panel.ts:750
 msgid "{0} turns"
@@ -200,7 +210,7 @@ msgstr "{0} turn"
 msgid "{0} versions"
 msgstr "{0} versi"
 
-#: src/features/code-repair.ts:593
+#: src/features/code-repair.ts:592
 msgid "{count} errors"
 msgstr "{count} kesalahan"
 
@@ -260,32 +270,32 @@ msgstr "{pct}% cocok"
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} masalah ditemukan — semuanya memiliki perbaikan"
 
-#: src/features/reading-panel.ts:261
+#: src/features/reading-panel.ts:260
 msgid "←/→ tabs · ↑/↓ items · t/o/e tab · c copy · Esc closes"
 msgstr "←/→ tab · ↑/↓ item · t/o/e tab · c salin · Esc menutup"
 
-#: src/features/branch-panel.ts:178
+#: src/features/branch-panel.ts:177
 msgid "↑/↓ nodes · →/← into/out · Enter jump · F favorite · X prune"
 msgstr "↑/↓ node →/← masuk/keluar · Enter loncat · F favorit · X potong"
 
-#: src/features/compare-panel.ts:309
+#: src/features/compare-panel.ts:308
 msgid "↑/↓ rows · n/p changed · c code diffs · e copy · Esc closes"
 msgstr "↑/↓ baris · n/p berubah · c perbedaan kode · e salin · Esc menutup"
 
 #. placeholder {0}: String(pending)
-#: src/features/budget-panel.ts:323
+#: src/features/budget-panel.ts:322
 msgid "+{0} pending attachments"
 msgstr "+{0} lampiran tertunda"
 
 #. placeholder {0}: String(warning.tokens)
-#: src/features/budget-panel.ts:363
+#: src/features/budget-panel.ts:362
 msgid "~ {0} tokens"
 msgstr "~ {0} token"
 
 #. placeholder {0}: String(model.totalTokens)
 #. placeholder {1}: String(model.assumedContextTokens)
 #. placeholder {2}: String(pct)
-#: src/features/budget-panel.ts:322
+#: src/features/budget-panel.ts:321
 msgid "~ {0} tokens of {1} ({2}%)"
 msgstr "~{0} token dari {1} ({2}%)"
 
@@ -318,13 +328,13 @@ msgstr "✓ Skill \"{0}\" dihapus!"
 msgid "✓ Skill \"{0}\" trusted and enabled"
 msgstr "✓ Skill \"{0}\" dipercaya dan diaktifkan"
 
-#: src/features/prompt-lint-card.ts:176
+#: src/features/prompt-lint-card.ts:175
 msgid "A credential-shaped value is about to leave the machine."
 msgstr "Nilai berbentuk kredensial akan meninggalkan mesin."
 
 #. placeholder {0}: String(pair.aIndex + 1)
 #. placeholder {1}: String(pair.bIndex + 1)
-#: src/features/compare-panel.ts:476
+#: src/features/compare-panel.ts:475
 msgid "A{0} vs B{1}"
 msgstr "A{0} vs B{1}"
 
@@ -348,22 +358,22 @@ msgstr "Profil aktif"
 
 #: src/options.ts:121
 msgid "Active workspace"
-msgstr ""
+msgstr "Active workspace"
 
 #: src/options.ts:1060
 #: src/side-panel/panel-surface.ts:284
 msgid "Activity log"
 msgstr "Log aktivitas"
 
-#: src/features/snippet-panel.ts:420
+#: src/features/snippet-panel.ts:419
 msgid "Add"
 msgstr "Tambah"
 
-#: src/features/code-save.ts:860
+#: src/features/code-save.ts:956
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Tambah ekstensi berkas terlebih dahulu (misal .{suggestedExt})"
 
-#: src/features/prompt-lint-card.ts:186
+#: src/features/prompt-lint-card.ts:185
 msgid "Add structure"
 msgstr "Tambah struktur"
 
@@ -417,7 +427,7 @@ msgstr "Semua pemeriksaan lulus"
 msgid "All features healthy"
 msgstr "Semua fitur sehat"
 
-#: src/features/snippet-panel.ts:208
+#: src/features/snippet-panel.ts:207
 msgid "All kinds"
 msgstr "Semua jenis"
 
@@ -437,7 +447,7 @@ msgstr "Semua aturan (bukti dan status)"
 msgid "All sites"
 msgstr "Semua situs"
 
-#: src/popup.ts:151
+#: src/popup.ts:148
 msgid "All systems normal"
 msgstr "Semua sistem normal"
 
@@ -449,41 +459,41 @@ msgstr "Izinkan mesin ucapan cloud"
 msgid "Already in the library — duplicate skipped."
 msgstr "Sudah di perpustakaan — duplikat dilewati."
 
-#: src/features/skill-review.ts:306
+#: src/features/skill-review.ts:307
 msgid "Already up to date."
 msgstr "Sudah terbaru."
 
-#: src/features/branch-panel.ts:168
+#: src/features/branch-panel.ts:167
 msgid "Annotate"
 msgstr "Annotasi"
 
-#: src/features/branch-panel.ts:165
+#: src/features/branch-panel.ts:164
 msgid "Annotate the selected branch"
 msgstr "Annotasi cabang yang dipilih"
 
-#: src/features/branch-panel.ts:164
+#: src/features/branch-panel.ts:163
 msgid "Annotate the selected branch…"
 msgstr "Annotasi cabang yang dipilih…"
 
-#: src/features/reading-panel.ts:220
+#: src/features/reading-panel.ts:219
 msgid "Answer"
 msgstr "Jawaban"
 
 #. placeholder {0}: String(candidate.ordinal + 1)
 #. placeholder {0}: String(ordinal + 1)
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/compare-panel.ts:102
-#: src/features/compare-panel.ts:352
-#: src/features/reading-panel.ts:312
-#: src/features/snippet-panel.ts:145
+#: src/features/compare-panel.ts:101
+#: src/features/compare-panel.ts:351
+#: src/features/reading-panel.ts:311
+#: src/features/snippet-panel.ts:144
 msgid "Answer {0}"
 msgstr "Jawaban {0}"
 
-#: src/features/workflow-runner-panel.ts:339
+#: src/features/workflow-runner-panel.ts:344
 msgid "Answer captured — continue to the next step?"
 msgstr "Jawaban ditangkap — lanjut ke langkah berikutnya?"
 
-#: src/features/reading-panel.ts:222
+#: src/features/reading-panel.ts:221
 msgid "Answer to read"
 msgstr "Jawaban untuk dibaca"
 
@@ -515,7 +525,7 @@ msgstr "diterapkan lewat catatan memori"
 #: src/features/apply-patch.ts:223
 #: src/features/apply-patch.ts:247
 #: src/features/apply-patch.ts:254
-#: src/features/session-modes-bar.ts:219
+#: src/features/session-modes-bar.ts:224
 #: src/features/verify-block.ts:187
 #: src/features/verify-block.ts:196
 msgid "Apply"
@@ -542,13 +552,13 @@ msgstr "Terapkan setiap berkas dari jawaban ini sebagai satu batch atomik"
 msgid "Apply import"
 msgstr "Terapkan impor"
 
-#: src/features/code-save.ts:776
-#: src/features/code-save.ts:832
-#: src/features/code-save.ts:842
+#: src/features/code-save.ts:872
+#: src/features/code-save.ts:928
+#: src/features/code-save.ts:938
 msgid "Apply merged"
 msgstr "Terapkan yang digabungkan"
 
-#: src/features/session-modes-bar.ts:218
+#: src/features/session-modes-bar.ts:223
 msgid "Apply mode text"
 msgstr "Terapkan teks mode"
 
@@ -564,7 +574,7 @@ msgstr "Terapkan patch"
 msgid "Apply this block with the save flow"
 msgstr "Terapkan blok ini melalui alur simpan"
 
-#: src/features/skill-review.ts:285
+#: src/features/skill-review.ts:286
 msgid "Apply update"
 msgstr "Terapkan pembaruan"
 
@@ -621,7 +631,7 @@ msgstr "Lampirkan"
 
 #: src/features/forge-buttons.ts:158
 #: src/features/github-buttons.ts:150
-#: src/features/secrets-dialog.ts:146
+#: src/features/secrets-dialog.ts:145
 msgid "Attach anyway"
 msgstr "Lampirkan saja"
 
@@ -630,11 +640,11 @@ msgid "Attach as file"
 msgstr "Lampirkan sebagai berkas"
 
 #: src/devtools/panel.ts:573
-#: src/features/clipper-panel.ts:296
+#: src/features/clipper-panel.ts:295
 msgid "Attach blocked — secrets found and the scan mode blocks them."
 msgstr "Lampiran diblokir — rahasia ditemukan dan mode scan memblokirnya."
 
-#: src/features/ocr-preview-card.ts:228
+#: src/features/ocr-preview-card.ts:227
 msgid "Attach both"
 msgstr "Lampirkan keduanya"
 
@@ -645,6 +655,14 @@ msgstr "Lampirkan keluaran perintah"
 #: src/features/intake-drop.ts:805
 msgid "Attach crop"
 msgstr "Lampirkan potongan"
+
+#: src/features/live-context-surface.ts:169
+msgid "Attach diffs"
+msgstr "Attach diffs"
+
+#: src/features/live-context-surface.ts:134
+msgid "Attach diffs to send only what changed, or refresh the full content."
+msgstr "Attach diffs to send only what changed, or refresh the full content."
 
 #: src/features/patch-pipeline-surface.ts:199
 msgid "Attach failure to composer"
@@ -658,7 +676,7 @@ msgstr "Lampirkan berkas atau folder Pack"
 msgid "Attach files & pack entire folders with @"
 msgstr "Lampirkan berkas & folder seluruhnya dengan @"
 
-#: src/features/ocr-preview-card.ts:225
+#: src/features/ocr-preview-card.ts:224
 msgid "Attach image"
 msgstr "Lampirkan gambar"
 
@@ -670,7 +688,7 @@ msgstr "Lampirkan instruksi ke composer"
 msgid "Attach preamble"
 msgstr "Lampirkan pembuka"
 
-#: src/features/secrets-dialog.ts:145
+#: src/features/secrets-dialog.ts:144
 msgid "Attach redacted"
 msgstr "Lampirkan yang diedit"
 
@@ -687,7 +705,7 @@ msgstr "Lampirkan pilihan"
 msgid "Attach tail snapshot"
 msgstr "Lampirkan ekor log"
 
-#: src/features/ocr-preview-card.ts:221
+#: src/features/ocr-preview-card.ts:220
 msgid "Attach text"
 msgstr "Lampirkan teks"
 
@@ -721,7 +739,7 @@ msgid "Attach the thread to the composer"
 msgstr "Lampirkan utas ke composer"
 
 #: src/devtools/panel.ts:475
-#: src/features/clipper-panel.ts:204
+#: src/features/clipper-panel.ts:203
 #: src/features/project-instructions.ts:203
 msgid "Attach to composer"
 msgstr "Lampirkan ke komposer"
@@ -773,7 +791,7 @@ msgstr "Lampiran diubah nama ke {next}"
 #: src/features/attachment-panel.ts:212
 #: src/features/attachment-panel.ts:217
 #: src/features/attachment-panel.ts:603
-#: src/features/export-dialog.ts:264
+#: src/features/export-dialog.ts:263
 msgid "Attachments"
 msgstr "Lampiran"
 
@@ -794,7 +812,7 @@ msgstr "otomatis"
 msgid "Auto"
 msgstr "Otomatis"
 
-#: src/popup.ts:213
+#: src/popup.ts:210
 msgid "Auto ({code})"
 msgstr "Otomatis ({code})"
 
@@ -839,7 +857,7 @@ msgstr "Tersedia di skills.sh"
 msgid "Back"
 msgstr "Kembali"
 
-#: src/features/palette/view.ts:156
+#: src/features/palette/view.ts:159
 msgid "Back to skills"
 msgstr "Kembali ke skills"
 
@@ -861,11 +879,11 @@ msgstr "Buram"
 msgid "Box"
 msgstr "Kotak"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "branch"
 msgstr "cabang"
 
-#: src/features/branch-panel.ts:297
+#: src/features/branch-panel.ts:296
 msgid "Branch point"
 msgstr "Titik cabang"
 
@@ -898,8 +916,8 @@ msgid "Bridge outdated"
 msgstr "Jembatan usang"
 
 #: src/doctor/surface.ts:143
-#: src/popup.ts:242
-#: src/popup.ts:695
+#: src/popup.ts:239
+#: src/popup.ts:688
 msgid "Bridge paired"
 msgstr "Jembatan dipasangkan"
 
@@ -911,7 +929,7 @@ msgstr "Jembatan dipasangkan — permintaan tanda tangan diaktifkan"
 msgid "Bridge pairing"
 msgstr "Pemasantian jembatan"
 
-#: src/popup.ts:237
+#: src/popup.ts:234
 msgid "Bridge pairing expired — pair again"
 msgstr "Pemasantian jembatan kedaluwarsa — pasangkan lagi"
 
@@ -923,11 +941,11 @@ msgstr "Jembatan berjalan"
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge tidak dapat dijangkau — jurnal tersimpan"
 
-#: src/popup.ts:703
+#: src/popup.ts:696
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge tidak dapat dijangkau — jalankan dan coba lagi"
 
-#: src/popup.ts:251
+#: src/popup.ts:248
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Versi Bridge: {bridgeRoot}"
 
@@ -971,7 +989,7 @@ msgstr "AI bawaan"
 msgid "Built-in model"
 msgstr "Model bawaan"
 
-#: src/features/reading-panel.ts:447
+#: src/features/reading-panel.ts:446
 msgid "bundled heuristic engine"
 msgstr "mesin heuristik terbundel"
 
@@ -988,7 +1006,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "elektor bawaan (tidak ada patch diterapkan)"
 
 #: src/options.ts:106
-#: src/popup.ts:286
+#: src/popup.ts:283
 msgid "Cache answers on this device"
 msgstr "Cache jawaban di perangkat ini"
 
@@ -1002,24 +1020,24 @@ msgid "Cached answers expire after (days)"
 msgstr "Cache jawaban kedaluwarsa setelah (hari)"
 
 #. placeholder {0}: snap.turnCount
-#: src/features/instant-preview.ts:304
+#: src/features/instant-preview.ts:307
 msgid "Cached last exchange ({0} turns)"
 msgstr "Cache tukaran terakhir ({0} giliran)"
 
 #. placeholder {0}: snap.turnCount
-#: src/features/instant-preview.ts:334
+#: src/features/instant-preview.ts:337
 msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Cache tukaran terakhir ({0} giliran) • Membaca"
 
 #: src/features/carryover-panel.ts:383
 #: src/features/code-save.ts:296
-#: src/features/export-dialog.ts:284
+#: src/features/export-dialog.ts:283
 #: src/features/export-panel.ts:350
 #: src/features/intake-drop.ts:808
-#: src/features/ocr-preview-card.ts:233
-#: src/features/secrets-dialog.ts:160
-#: src/features/snippet-panel.ts:433
-#: src/fs-host/main.ts:288
+#: src/features/ocr-preview-card.ts:232
+#: src/features/secrets-dialog.ts:159
+#: src/features/snippet-panel.ts:432
+#: src/fs-host/main.ts:442
 #: src/options.ts:866
 #: src/options.ts:897
 msgid "Cancel"
@@ -1037,11 +1055,11 @@ msgstr "Keputusan kemampuan dikelola oleh kebijakan organisasi Anda — perminta
 msgid "Capability grants"
 msgstr "Pemberian kemampuan"
 
-#: src/features/workflow-runner-panel.ts:372
+#: src/features/workflow-runner-panel.ts:377
 msgid "Capture & continue"
 msgstr "Tangkap dan lanjutkan"
 
-#: src/features/workflow-runner-panel.ts:373
+#: src/features/workflow-runner-panel.ts:378
 msgid "Capture and continue"
 msgstr "Tangkap dan lanjutkan"
 
@@ -1100,9 +1118,10 @@ msgstr "Rantai terverifikasi — setiap entri yang dicatat utuh."
 msgid "Change"
 msgstr "Ubah"
 
-#: src/features/compare-panel.ts:519
-#: src/features/compare-panel.ts:551
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:518
+#: src/features/compare-panel.ts:550
+#: src/features/compare-panel.ts:552
+#: src/features/live-context-surface.ts:143
 msgid "changed"
 msgstr "diubah"
 
@@ -1120,20 +1139,20 @@ msgid "Channel on — {0} buckets above the anonymity threshold"
 msgstr "Salur nyala — {0} kelompok di atas ambang anonimitas"
 
 #: src/adapters/drift-surface.ts:60
-#: src/features/skill-review.ts:299
+#: src/features/skill-review.ts:300
 msgid "Check for updates"
 msgstr "Periksa pembaruan"
 
-#: src/features/citations-panel.ts:331
+#: src/features/citations-panel.ts:330
 msgid "Check link"
 msgstr "Periksa tautan"
 
-#: src/features/code-repair.ts:593
-#: src/features/code-repair.ts:595
+#: src/features/code-repair.ts:592
+#: src/features/code-repair.ts:594
 msgid "Check syntax"
 msgstr "Periksa sintaksis"
 
-#: src/features/citations-panel.ts:332
+#: src/features/citations-panel.ts:331
 msgid "Checking…"
 msgstr "Memeriksa…"
 
@@ -1173,11 +1192,11 @@ msgstr "Checkpoint dipangkas"
 msgid "chip"
 msgstr "chip"
 
-#: src/features/export-dialog.ts:156
+#: src/features/export-dialog.ts:155
 msgid "Choose turns, format and what to include — the file stays on this device."
 msgstr "Pilih giliran, format, dan apa yang akan disertakan — file tetap di perangkat ini."
 
-#: src/features/export-dialog.ts:265
+#: src/features/export-dialog.ts:264
 msgid "Citations"
 msgstr "Kutipan"
 
@@ -1208,8 +1227,8 @@ msgstr "Bersihkan semua data Vexel"
 msgid "Clear all Vexel data?"
 msgstr "Bersihkan semua data Vexel?"
 
-#: src/popup.ts:289
-#: src/popup.ts:656
+#: src/popup.ts:286
+#: src/popup.ts:649
 msgid "Clear cached threads"
 msgstr "Bersihkan thread tercache"
 
@@ -1222,7 +1241,7 @@ msgstr "Bersihkan semua"
 msgid "Clear log"
 msgstr "Bersihkan log"
 
-#: src/features/palette/view.ts:175
+#: src/features/palette/view.ts:178
 msgid "Clear search"
 msgstr "Bersihkan pencarian"
 
@@ -1235,8 +1254,8 @@ msgstr "Bersihkan vektor"
 msgid "Cleared {0} storage entries"
 msgstr "Dibersihkan {0} entri penyimpanan"
 
-#: src/popup.ts:288
-#: src/popup.ts:653
+#: src/popup.ts:285
+#: src/popup.ts:646
 msgid "Cleared ✓"
 msgstr "Dibersihkan ✓"
 
@@ -1248,35 +1267,35 @@ msgstr "Klik lagi untuk membersihkan semua"
 msgid "Click again to delete permanently"
 msgstr "Klik lagi untuk menghapus secara permanen"
 
-#: src/features/clipper-panel.ts:182
+#: src/features/clipper-panel.ts:181
 msgid "Clip anyway"
 msgstr "Tetap lampirkan"
 
-#: src/features/clipper-panel.ts:322
+#: src/features/clipper-panel.ts:321
 msgid "Clip attached to the composer."
 msgstr "Clip terlampir ke komposer."
 
-#: src/features/clipper-panel.ts:309
+#: src/features/clipper-panel.ts:308
 msgid "Clip attached with redactions — copied instead."
 msgstr "Clip terlampir dengan redaksi — disalin sebagai gantinya."
 
-#: src/features/clipper-panel.ts:322
+#: src/features/clipper-panel.ts:321
 msgid "Clip attached with redactions."
 msgstr "Clip terlampir dengan redaksi."
 
-#: src/features/clipper-panel.ts:310
+#: src/features/clipper-panel.ts:309
 msgid "Clip copied — no composer found."
 msgstr "Clip disalin — komposer tidak ditemukan."
 
-#: src/features/clipper-panel.ts:330
+#: src/features/clipper-panel.ts:329
 msgid "Clip copied."
 msgstr "Clip disalin."
 
-#: src/features/clipper-panel.ts:190
+#: src/features/clipper-panel.ts:189
 msgid "Clip preview — edit before attaching"
 msgstr "Pratinjau clip — edit sebelum melampirkan"
 
-#: src/features/clipper-panel.ts:286
+#: src/features/clipper-panel.ts:285
 msgid "Clip refused — no user gesture."
 msgstr "Clip ditolak — tidak ada gerakan pengguna."
 
@@ -1284,8 +1303,8 @@ msgstr "Clip ditolak — tidak ada gerakan pengguna."
 msgid "Clipboard image could not be normalized"
 msgstr "Gambar clipboard tidak dapat dinormalisasi"
 
-#: src/features/clipper-panel.ts:315
-#: src/features/clipper-panel.ts:332
+#: src/features/clipper-panel.ts:314
+#: src/features/clipper-panel.ts:331
 msgid "Clipboard unavailable — copy from the card."
 msgstr "Clipboard tidak tersedia — salin dari kartu."
 
@@ -1298,10 +1317,10 @@ msgid "Clipboard unavailable — copy from the preview."
 msgstr "Clipboard tidak tersedia — salin dari pratinjau."
 
 #: src/features/carryover-panel.ts:325
-#: src/features/citations-panel.ts:236
-#: src/features/compare-panel.ts:672
-#: src/features/reading-panel.ts:562
-#: src/features/snippet-panel.ts:315
+#: src/features/citations-panel.ts:235
+#: src/features/compare-panel.ts:671
+#: src/features/reading-panel.ts:561
+#: src/features/snippet-panel.ts:314
 msgid "Clipboard unavailable — select and copy instead."
 msgstr "Clipboard tidak tersedia — pilih dan salin sebagai gantinya."
 
@@ -1318,7 +1337,7 @@ msgstr "Penulisan clipboard diblokir"
 #: src/features/cheat-sheet.ts:130
 #: src/features/notebook-panel.ts:352
 #: src/features/notify.ts:282
-#: src/features/skill-review.ts:324
+#: src/features/skill-review.ts:325
 #: src/features/usage-insights.ts:374
 msgid "Close"
 msgstr "Tutup"
@@ -1331,19 +1350,19 @@ msgstr "Tutup manajer model AI"
 msgid "Close attachments panel"
 msgstr "Tutup panel lampiran"
 
-#: src/features/branch-panel.ts:149
+#: src/features/branch-panel.ts:148
 msgid "Close branch panel"
 msgstr "Tutup panel cabang"
 
-#: src/features/clipper-panel.ts:170
+#: src/features/clipper-panel.ts:169
 msgid "Close clip preview"
 msgstr "Tutup pratinjau clip"
 
-#: src/features/compare-panel.ts:266
+#: src/features/compare-panel.ts:265
 msgid "Close compare panel"
 msgstr "Tutup panel perbandingan"
 
-#: src/features/budget-panel.ts:166
+#: src/features/budget-panel.ts:165
 msgid "Close context budget panel"
 msgstr "Tutup panel anggaran konteks"
 
@@ -1351,7 +1370,7 @@ msgstr "Tutup panel anggaran konteks"
 msgid "Close embedding model manager"
 msgstr "Tutup manajer model embedding"
 
-#: src/features/deep-links.ts:198
+#: src/features/deep-links.ts:197
 msgid "Close import review"
 msgstr "Tutup tinjauan impor"
 
@@ -1371,7 +1390,7 @@ msgstr "Tutup instruksi proyek"
 msgid "Close prompt history panel"
 msgstr "Tutup panel riwayat prompt"
 
-#: src/features/prompt-lint-card.ts:229
+#: src/features/prompt-lint-card.ts:228
 msgid "Close prompt lint"
 msgstr "Tutup prompt lint"
 
@@ -1379,7 +1398,7 @@ msgstr "Tutup prompt lint"
 msgid "Close read aloud"
 msgstr "Tutup bacaan"
 
-#: src/features/reading-panel.ts:213
+#: src/features/reading-panel.ts:212
 msgid "Close reading panel"
 msgstr "Tutup panel membaca"
 
@@ -1391,15 +1410,15 @@ msgstr "Tutup bantuan menulis ulang"
 msgid "Close skill editor"
 msgstr "Tutup editor keahlian"
 
-#: src/features/snippet-panel.ts:194
+#: src/features/snippet-panel.ts:193
 msgid "Close snippet panel"
 msgstr "Close snippet panel"
 
-#: src/features/citations-panel.ts:184
+#: src/features/citations-panel.ts:183
 msgid "Close sources panel"
 msgstr "Close sources panel"
 
-#: src/features/ocr-preview-card.ts:202
+#: src/features/ocr-preview-card.ts:201
 msgid "Close text recognition"
 msgstr "Close text recognition"
 
@@ -1423,13 +1442,13 @@ msgstr "Close voice dictation"
 msgid "cloud"
 msgstr "cloud"
 
-#: src/features/compare-panel.ts:473
-#: src/features/snippet-panel.ts:147
-#: src/features/snippet-panel.ts:343
+#: src/features/compare-panel.ts:472
+#: src/features/snippet-panel.ts:146
+#: src/features/snippet-panel.ts:342
 msgid "code"
 msgstr "code"
 
-#: src/features/snippet-panel.ts:209
+#: src/features/snippet-panel.ts:208
 msgid "Code"
 msgstr "Code"
 
@@ -1437,12 +1456,12 @@ msgstr "Code"
 msgid "Code block actions"
 msgstr "Code block actions"
 
-#: src/features/export-dialog.ts:263
+#: src/features/export-dialog.ts:262
 msgid "Code blocks"
 msgstr "Code blocks"
 
 #. placeholder {0}: String(index + 1)
-#: src/features/compare-panel.ts:468
+#: src/features/compare-panel.ts:467
 msgid "Code diff {0}"
 msgstr "Code diff {0}"
 
@@ -1489,17 +1508,17 @@ msgstr "Collected {0} entries — review, then attach."
 msgid "Collecting failed — the inspected page refused the collector."
 msgstr "Collecting failed — the inspected page refused the collector."
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "Command"
 msgstr "Command"
 
 #: src/options.ts:111
-#: src/popup.ts:405
+#: src/popup.ts:398
 msgid "Command palette"
 msgstr "Command palette"
 
-#: src/features/reading-panel.ts:543
+#: src/features/reading-panel.ts:542
 msgid "Commands are display only — Vexel never executes them."
 msgstr "Commands are display only — Vexel never executes them."
 
@@ -1531,24 +1550,24 @@ msgstr "Companion terdaftar"
 msgid "Compare"
 msgstr "Compare"
 
-#: src/features/compare-panel.ts:257
-#: src/features/compare-panel.ts:262
+#: src/features/compare-panel.ts:256
+#: src/features/compare-panel.ts:261
 msgid "Compare answers"
 msgstr "Compare answers"
 
-#: src/features/compare-panel.ts:314
+#: src/features/compare-panel.ts:313
 msgid "Compare answers opened"
 msgstr "Compare answers opened"
 
-#: src/features/compare-panel.ts:682
+#: src/features/compare-panel.ts:681
 msgid "Comparison copied as Markdown."
 msgstr "Comparison copied as Markdown."
 
-#: src/features/compare-panel.ts:306
+#: src/features/compare-panel.ts:305
 msgid "Comparison rows"
 msgstr "Comparison rows"
 
-#: src/features/compare-panel.ts:275
+#: src/features/compare-panel.ts:274
 msgid "Comparison source"
 msgstr "Comparison source"
 
@@ -1560,7 +1579,7 @@ msgstr "Comparison source"
 msgid "Confirm restore"
 msgstr "Konfirmasi pemulihan"
 
-#: src/features/clipper-panel.ts:288
+#: src/features/clipper-panel.ts:287
 msgid "Confirm the sensitive-page warning first."
 msgstr "Confirm the sensitive-page warning first."
 
@@ -1572,7 +1591,7 @@ msgstr "Confirm?"
 msgid "Connect a folder, or pair the bridge — either one completes the step."
 msgstr "Connect a folder, or pair the bridge — either one completes the step."
 
-#: src/fs-host/main.ts:279
+#: src/fs-host/main.ts:433
 msgid "Connect a project folder"
 msgstr "Connect a project folder"
 
@@ -1589,12 +1608,12 @@ msgstr "Connect a Project Folder"
 msgid "Connected folder: {0}"
 msgstr "Connected folder: {0}"
 
-#: src/popup.ts:256
+#: src/popup.ts:253
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Connected folder: {localFolderRoot}"
 
 #. placeholder {0}: result.name ?? ''
-#: src/fs-host/main.ts:312
+#: src/fs-host/main.ts:466
 msgid "Connected: {0} — you can close this window."
 msgstr "Connected: {0} — you can close this window."
 
@@ -1618,12 +1637,12 @@ msgstr "Context"
 msgid "Context & repair"
 msgstr "Konteks & perbaikan"
 
-#: src/features/budget-panel.ts:157
-#: src/features/budget-panel.ts:162
+#: src/features/budget-panel.ts:156
+#: src/features/budget-panel.ts:161
 msgid "Context budget"
 msgstr "Context budget"
 
-#: src/features/budget-panel.ts:198
+#: src/features/budget-panel.ts:197
 msgid "Context budget opened"
 msgstr "Context budget opened"
 
@@ -1631,35 +1650,35 @@ msgstr "Context budget opened"
 msgid "Context token budget"
 msgstr "Context token budget"
 
-#: src/features/budget-panel.ts:356
+#: src/features/budget-panel.ts:355
 msgid "Context window nearly full"
 msgstr "Context window nearly full"
 
 #: src/features/onboarding.ts:461
-#: src/features/workflow-runner-panel.ts:343
+#: src/features/workflow-runner-panel.ts:348
 msgid "Continue"
 msgstr "Continue"
 
-#: src/features/branch-panel.ts:174
+#: src/features/branch-panel.ts:173
 msgid "Conversation branch tree"
 msgstr "Conversation branch tree"
 
-#: src/features/branch-panel.ts:140
-#: src/features/branch-panel.ts:145
+#: src/features/branch-panel.ts:139
+#: src/features/branch-panel.ts:144
 msgid "Conversation branches"
 msgstr "Conversation branches"
 
-#: src/features/branch-panel.ts:188
+#: src/features/branch-panel.ts:187
 msgid "Conversation branches opened"
 msgstr "Conversation branches opened"
 
-#: src/features/export-dialog.ts:383
+#: src/features/export-dialog.ts:382
 #: src/features/thread-tools.ts:362
 msgid "Conversation exported ({kb} KB)"
 msgstr "Conversation exported ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:669
+#: src/popup.ts:662
 msgid "Copied"
 msgstr "Copied"
 
@@ -1673,12 +1692,12 @@ msgstr "Copied — run it in a terminal and re-run the checks"
 msgid "Copied {kb} KB — a large copy"
 msgstr "Copied {kb} KB — a large copy"
 
-#: src/popup.ts:640
+#: src/popup.ts:633
 msgid "Copied ✓"
 msgstr "Copied ✓"
 
 #. placeholder {0}: record.engine
-#: src/features/code-repair.ts:1402
+#: src/features/code-repair.ts:1401
 msgid "Copied repaired & formatted code ({0})"
 msgstr "Copied repaired & formatted code ({0})"
 
@@ -1686,24 +1705,24 @@ msgstr "Copied repaired & formatted code ({0})"
 msgid "Copied to clipboard ({kb} KB)"
 msgstr "Copied to clipboard ({kb} KB)"
 
-#: src/features/code-repair.ts:1399
+#: src/features/code-repair.ts:1398
 msgid "Copied with unverified syntax"
 msgstr "Copied with unverified syntax"
 
-#: src/features/code-repair.ts:1397
+#: src/features/code-repair.ts:1396
 msgid "Copied with unverified syntax (Line {errLine})"
 msgstr "Copied with unverified syntax (Line {errLine})"
 
 #: src/devtools/panel.ts:477
-#: src/features/clipper-panel.ts:207
+#: src/features/clipper-panel.ts:206
 #: src/features/code-highlight.ts:82
 #: src/features/code-highlight.ts:90
 #: src/features/code-toolbar/toolbar.ts:16
-#: src/features/palette/view.ts:99
-#: src/features/snippet-panel.ts:405
+#: src/features/palette/view.ts:102
+#: src/features/snippet-panel.ts:404
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:267
-#: src/popup.ts:671
+#: src/popup.ts:264
+#: src/popup.ts:664
 msgid "Copy"
 msgstr "Copy"
 
@@ -1731,11 +1750,11 @@ msgstr "Copy as context"
 msgid "Copy as Markdown"
 msgstr "Copy as Markdown"
 
-#: src/features/citations-panel.ts:245
+#: src/features/citations-panel.ts:244
 msgid "Copy BibTeX"
 msgstr "Copy BibTeX"
 
-#: src/features/palette/view.ts:99
+#: src/features/palette/view.ts:102
 msgid "Copy clean Markdown thread to clipboard"
 msgstr "Copy clean Markdown thread to clipboard"
 
@@ -1747,7 +1766,7 @@ msgstr "Copy code"
 msgid "Copy commit message"
 msgstr "Salin pesan commit"
 
-#: src/features/compare-panel.ts:298
+#: src/features/compare-panel.ts:297
 msgid "Copy comparison as Markdown"
 msgstr "Copy comparison as Markdown"
 
@@ -1755,11 +1774,11 @@ msgstr "Copy comparison as Markdown"
 msgid "Copy CSV"
 msgstr "Copy CSV"
 
-#: src/popup.ts:643
+#: src/popup.ts:636
 msgid "Copy diagnostics"
 msgstr "Copy diagnostics"
 
-#: src/features/reading-panel.ts:251
+#: src/features/reading-panel.ts:250
 msgid "Copy digest as Markdown"
 msgstr "Copy digest as Markdown"
 
@@ -1789,11 +1808,11 @@ msgstr "Salin saja"
 msgid "Copy JSON"
 msgstr "Copy JSON"
 
-#: src/features/citations-panel.ts:322
+#: src/features/citations-panel.ts:321
 msgid "Copy link"
 msgstr "Copy link"
 
-#: src/features/citations-panel.ts:242
+#: src/features/citations-panel.ts:241
 #: src/features/structured-panel.ts:421
 msgid "Copy Markdown"
 msgstr "Copy Markdown"
@@ -1875,7 +1894,7 @@ msgstr "CSV copied"
 msgid "Current tab"
 msgstr "Current tab"
 
-#: src/features/workflow-runner-panel.ts:215
+#: src/features/workflow-runner-panel.ts:220
 msgid "Custom workflow (JSON)"
 msgstr "Alur kustom (JSON)"
 
@@ -1903,7 +1922,7 @@ msgid "Default voice"
 msgstr "Default voice"
 
 #: src/features/prompt-history-panel.ts:503
-#: src/features/snippet-panel.ts:444
+#: src/features/snippet-panel.ts:443
 #: src/features/thread-library-panel.ts:681
 #: src/features/thread-library-panel.ts:792
 msgid "Delete"
@@ -2030,7 +2049,8 @@ msgstr "Dimension {0} · hashed word and character features"
 msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Nonaktif — instruksi yang tidak tepercaya memerlukan pengaktifan eksplisit."
 
-#: src/features/budget-panel.ts:302
+#: src/features/budget-panel.ts:301
+#: src/features/live-context-surface.ts:181
 #: src/features/personalization.ts:614
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
@@ -2073,7 +2093,7 @@ msgstr "Download"
 msgid "Download refused"
 msgstr "Download refused"
 
-#: src/features/code-repair.ts:717
+#: src/features/code-repair.ts:716
 msgid "Download repair debug bundle (metadata + code)"
 msgstr "Download repair debug bundle (metadata + code)"
 
@@ -2126,12 +2146,12 @@ msgstr "Drop plan: {acceptedCount} attached, {0} skipped · {tokens} of {budget}
 msgid "dropped"
 msgstr "dibuang"
 
-#: src/features/code-repair.ts:1791
+#: src/features/code-repair.ts:1790
 msgid "Duplicate snippet — already stored"
 msgstr "Duplicate snippet — already stored"
 
 #. placeholder {0}: String(existingId)
-#: src/features/snippet-panel.ts:270
+#: src/features/snippet-panel.ts:269
 msgid "Duplicate snippet — already stored ({0})"
 msgstr "Duplicate snippet — already stored ({0})"
 
@@ -2168,8 +2188,8 @@ msgstr "Enable on this site"
 msgid "Enabled — reload the site once to boot Vexel there."
 msgstr "Enabled — reload the site once to boot Vexel there."
 
-#: src/features/workflow-runner-panel.ts:278
-#: src/features/workflow-runner-panel.ts:279
+#: src/features/workflow-runner-panel.ts:283
+#: src/features/workflow-runner-panel.ts:284
 msgid "End workflow"
 msgstr "Akhiri alur"
 
@@ -2226,11 +2246,11 @@ msgstr "Perkiraan biaya: {0} dari {1} token — muat."
 msgid "Estimated cost: {0} of {1} tokens — over budget, trim the sections or the key code."
 msgstr "Perkiraan biaya: {0} dari {1} token — melebihi anggaran; pangkas bagian atau kode kunci."
 
-#: src/features/budget-panel.ts:367
+#: src/features/budget-panel.ts:366
 msgid "estimated, never measured"
 msgstr "estimated, never measured"
 
-#: src/features/budget-panel.ts:192
+#: src/features/budget-panel.ts:191
 msgid "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 msgstr "Estimates ride the on-device M42 token counter (+/-20% p95 calibration). Nothing leaves the device."
 
@@ -2238,7 +2258,7 @@ msgstr "Estimates ride the on-device M42 token counter (+/-20% p95 calibration).
 #~ msgid "Every action stays out of your way until you need it — open the sheet once to complete this step."
 #~ msgstr "Setiap aksi tetap di luar jalan hingga Anda membutuhkannya — buka lembar sekali untuk menyelesaikan langkah ini."
 
-#: src/features/session-modes-bar.ts:211
+#: src/features/session-modes-bar.ts:216
 msgid "Every message"
 msgstr "Setiap pesan"
 
@@ -2261,7 +2281,7 @@ msgstr "Everything"
 msgid "evidence"
 msgstr "bukti"
 
-#: src/features/snippet-panel.ts:378
+#: src/features/snippet-panel.ts:377
 msgid "expansion is all-or-nothing."
 msgstr "ekspansi adalah semua-atau-tidak-sama-sekali."
 
@@ -2269,7 +2289,7 @@ msgstr "ekspansi adalah semua-atau-tidak-sama-sekali."
 msgid "expires"
 msgstr "kedaluwarsa"
 
-#: src/features/export-dialog.ts:288
+#: src/features/export-dialog.ts:287
 #: src/features/export-panel.ts:354
 #: src/features/personalization.ts:530
 #: src/features/thread-library-panel.ts:675
@@ -2277,7 +2297,7 @@ msgid "Export"
 msgstr "Ekspor"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:349
+#: src/features/export-dialog.ts:348
 #: src/features/export-panel.ts:394
 #: src/features/thread-tools.ts:340
 msgid "Export blocked — possible secrets: {0}"
@@ -2295,7 +2315,7 @@ msgstr "Ekspor dipindasi untuk rahasia; temuan diedit"
 msgid "Export is scanned for secrets; findings are reported"
 msgstr "Ekspor dipindasi untuk rahasia; temuan dilaporkan"
 
-#: src/features/snippet-panel.ts:226
+#: src/features/snippet-panel.ts:225
 #: src/features/thread-library-panel.ts:347
 msgid "Export JSON"
 msgstr "Ekspor JSON"
@@ -2313,7 +2333,7 @@ msgid "Export PNG"
 msgstr "Ekspor PNG"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:372
+#: src/features/export-dialog.ts:371
 #: src/features/export-panel.ts:413
 #: src/features/thread-tools.ts:359
 msgid "Export redacted: {0}"
@@ -2331,13 +2351,13 @@ msgstr "Ekspor statistik"
 msgid "Export SVG"
 msgstr "Ekspor SVG"
 
-#: src/features/export-dialog.ts:147
-#: src/features/export-dialog.ts:153
+#: src/features/export-dialog.ts:146
+#: src/features/export-dialog.ts:152
 #: src/features/export-panel.ts:223
 msgid "Export thread"
 msgstr "Ekspor percakapan"
 
-#: src/features/palette/view.ts:100
+#: src/features/palette/view.ts:103
 #: src/features/thread-rail.ts:282
 msgid "Export…"
 msgstr "Ekspor…"
@@ -2353,11 +2373,11 @@ msgid "Exported {0} turns"
 msgstr "Ekspor {0} putaran"
 
 #. placeholder {0}: findingsSummary(decision.findings)
-#: src/features/export-dialog.ts:378
+#: src/features/export-dialog.ts:377
 msgid "Exported with possible secrets: {0}"
 msgstr "Diekspor dengan kemungkinan rahasia: {0}"
 
-#: src/features/reading-panel.ts:233
+#: src/features/reading-panel.ts:232
 msgid "Extract"
 msgstr "Ekstrak"
 
@@ -2381,8 +2401,9 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Permintaan yang gagal"
 
-#: src/features/code-save.ts:713
-#: src/features/code-save.ts:902
+#: src/features/code-save.ts:766
+#: src/features/code-save.ts:798
+#: src/features/code-save.ts:1013
 msgid "Failed to write file"
 msgstr "Gagal menulis file"
 
@@ -2394,11 +2415,11 @@ msgstr "Gagal."
 msgid "Failure context attached"
 msgstr "Konteks kegagalan dilampirkan"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "family"
 msgstr "keluarga"
 
-#: src/features/branch-panel.ts:341
+#: src/features/branch-panel.ts:340
 #: src/features/prompt-history-panel.ts:462
 msgid "Favorite"
 msgstr "Favorit"
@@ -2411,12 +2432,12 @@ msgstr "Di-favoritkan"
 msgid "Favorites"
 msgstr "Favorit"
 
-#: src/features/branch-panel.ts:445
+#: src/features/branch-panel.ts:444
 msgid "Favorites apply to a branch leaf."
 msgstr "Favorit berlaku untuk cabang daun."
 
 #: src/options.ts:58
-#: src/popup.ts:416
+#: src/popup.ts:409
 msgid "Features"
 msgstr "Fitur"
 
@@ -2428,7 +2449,7 @@ msgstr "Fitur terdegradasi"
 msgid "Fetching {name} ({repo})..."
 msgstr "Mengambil {name} ({repo})..."
 
-#: src/features/citations-panel.ts:344
+#: src/features/citations-panel.ts:343
 msgid "Fetching…"
 msgstr "Mengambil…"
 
@@ -2437,7 +2458,7 @@ msgstr "Mengambil…"
 msgid "file"
 msgstr "file"
 
-#: src/features/code-save.ts:648
+#: src/features/code-save.ts:689
 msgid "File exists — review the diff, then overwrite:"
 msgstr "File sudah ada — tinjau diff, lalu timpa:"
 
@@ -2447,13 +2468,13 @@ msgid "files"
 msgstr "berkas"
 
 #: src/features/palette/view-rows.ts:227
-#: src/features/palette/view.ts:95
-#: src/popup.ts:273
+#: src/features/palette/view.ts:98
+#: src/popup.ts:270
 msgid "Files"
 msgstr "File"
 
 #. placeholder {0}: model.files.length
-#: src/features/skill-review.ts:236
+#: src/features/skill-review.ts:237
 msgid "Files ({0})"
 msgstr "File ({0})"
 
@@ -2485,7 +2506,7 @@ msgstr "Filter berdasarkan situs"
 msgid "Filter failures"
 msgstr "Filter kegagalan"
 
-#: src/features/palette/view.ts:236
+#: src/features/palette/view.ts:239
 msgid "Filter references..."
 msgstr "Filter referensi..."
 
@@ -2494,11 +2515,11 @@ msgstr "Filter referensi..."
 msgid "Filter rows"
 msgstr "Filter baris"
 
-#: src/features/palette/view.ts:239
+#: src/features/palette/view.ts:242
 msgid "Filter skills..."
 msgstr "Filter keterampilan..."
 
-#: src/features/palette/view.ts:238
+#: src/features/palette/view.ts:241
 msgid "Filter this folder or search files..."
 msgstr "Filter folder ini atau cari file..."
 
@@ -2518,12 +2539,12 @@ msgstr "finished"
 msgid "Finished reading"
 msgstr "Selesai membaca"
 
-#: src/features/session-modes-bar.ts:211
+#: src/features/session-modes-bar.ts:216
 msgid "First message"
 msgstr "Hanya pesan pertama"
 
 #: src/options.ts:115
-#: src/popup.ts:409
+#: src/popup.ts:402
 msgid "First-run onboarding"
 msgstr "Pemulaan saat pertama kali"
 
@@ -2531,7 +2552,7 @@ msgstr "Pemulaan saat pertama kali"
 msgid "Fix"
 msgstr "Perbaiki"
 
-#: src/features/prompt-lint-card.ts:354
+#: src/features/prompt-lint-card.ts:353
 msgid "Fix applied"
 msgstr "Perbaikan diterapkan"
 
@@ -2543,7 +2564,7 @@ msgstr "Perbaiki ini"
 msgid "Fix this instruction"
 msgstr "Instruksi perbaikan"
 
-#: src/features/prompt-lint-card.ts:276
+#: src/features/prompt-lint-card.ts:275
 msgid "Fix undone"
 msgstr "Perbaikan dibatalkan"
 
@@ -2582,7 +2603,7 @@ msgstr "Izin folder hilang"
 msgid "folder/filename.ext"
 msgstr "folder/namafile.ext"
 
-#: src/features/code-repair.ts:1321
+#: src/features/code-repair.ts:1320
 msgid "Follow-up inserted"
 msgstr "Tindak lanjutan disisipkan"
 
@@ -2594,15 +2615,15 @@ msgstr "Konteks forge dilampirkan ke composer (tidak dikirim)."
 msgid "Forge context copied — no composer found on this tab."
 msgstr "Konteks forge disalin — tidak ada composer di tab ini."
 
-#: src/popup.ts:233
+#: src/popup.ts:230
 msgid "Forget bridge"
 msgstr "Lupakan bridge"
 
-#: src/popup.ts:715
+#: src/popup.ts:708
 msgid "Forgotten ✓"
 msgstr "Dilupakan ✓"
 
-#: src/features/branch-panel.ts:300
+#: src/features/branch-panel.ts:299
 msgid "fork"
 msgstr "fork"
 
@@ -2614,8 +2635,8 @@ msgstr "Fork sebelumnya"
 msgid "Forked into a new prompt."
 msgstr "Difork ke prompt baru."
 
-#: src/features/export-dialog.ts:164
-#: src/features/export-dialog.ts:168
+#: src/features/export-dialog.ts:163
+#: src/features/export-dialog.ts:167
 #: src/features/export-panel.ts:232
 msgid "Format"
 msgstr "Format"
@@ -2640,7 +2661,7 @@ msgstr "Umum"
 msgid "Generate high-signal unit and integration tests covering happy paths, boundaries, and failures."
 msgstr "Hasilkan tes unit dan integrasi sinyal-tinggi yang mencakup path bahagia, batas, dan kegagalan."
 
-#: src/features/reading-panel.ts:448
+#: src/features/reading-panel.ts:447
 msgid "Generated summary — {engineLabel}, verify against the answer."
 msgstr "Ringkasan dihasilkan — {engineLabel}, verifikasi terhadap jawaban."
 
@@ -2694,7 +2715,7 @@ msgstr "Pemeriksaan pem groundan: {0}"
 msgid "Group by thread"
 msgstr "Kelompokkan menurut utas"
 
-#: src/features/budget-panel.ts:359
+#: src/features/budget-panel.ts:358
 msgid "Half the assumed context window used"
 msgstr "Setengah jendela konteks yang diasumsikan digunakan"
 
@@ -2718,7 +2739,7 @@ msgstr "Tahan untuk mendikte"
 msgid "Hover any code block to write"
 msgstr "Arahkan ke blok kode apa pun untuk menulis"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:238
 msgid "HTML"
 msgstr "HTML"
@@ -2735,13 +2756,13 @@ msgstr "Saya setuju"
 msgid "I agree to download this model on this device"
 msgstr "Saya setuju untuk mengunduh model ini di perangkat ini"
 
-#: src/features/compare-panel.ts:528
+#: src/features/compare-panel.ts:527
 msgid "identical"
 msgstr "identik"
 
 #: src/features/intake-drop.ts:462
 #: src/features/intake-drop.ts:952
-#: src/features/ocr-preview-card.ts:357
+#: src/features/ocr-preview-card.ts:356
 msgid "Image attach failed — the composer refused the file"
 msgstr "Gagal melampirkan gambar — composer menolak file"
 
@@ -2762,26 +2783,26 @@ msgstr "Gambar dilampirkan: {0}"
 msgid "import"
 msgstr "impor"
 
-#: src/features/deep-links.ts:268
+#: src/features/deep-links.ts:267
 #: src/features/personalization.ts:526
 #: src/features/thread-library-panel.ts:339
 msgid "Import"
 msgstr "Impor"
 
-#: src/features/deep-links.ts:299
-#: src/features/deep-links.ts:309
-#: src/features/deep-links.ts:316
+#: src/features/deep-links.ts:298
+#: src/features/deep-links.ts:308
+#: src/features/deep-links.ts:315
 #: src/features/thread-library-panel.ts:838
 msgid "Import failed"
 msgstr "Impor gagal"
 
-#: src/features/deep-links.ts:188
-#: src/features/deep-links.ts:194
+#: src/features/deep-links.ts:187
+#: src/features/deep-links.ts:193
 msgid "Import from link"
 msgstr "Impor dari tautan"
 
 #: src/features/personalization.ts:522
-#: src/features/snippet-panel.ts:229
+#: src/features/snippet-panel.ts:228
 msgid "Import JSON"
 msgstr "Impor JSON"
 
@@ -2793,11 +2814,11 @@ msgstr "Impor JSON (payload ekspor terisi)"
 msgid "Import refused"
 msgstr "Impor ditolak"
 
-#: src/features/snippet-panel.ts:515
+#: src/features/snippet-panel.ts:514
 msgid "Import refused — unknown or corrupt bundle."
 msgstr "Impor ditolak — bundel tidak dikenal atau rusak."
 
-#: src/features/deep-links.ts:217
+#: src/features/deep-links.ts:216
 msgid "Import review opened"
 msgstr "Tinjauan impor dibuka"
 
@@ -2807,7 +2828,7 @@ msgid "Import settings"
 msgstr "Impor pengaturan"
 
 #. placeholder {0}: String(res.value.added)
-#: src/features/snippet-panel.ts:521
+#: src/features/snippet-panel.ts:520
 msgid "Imported {0} snippet(s)"
 msgstr "Snippet {0} diimpor"
 
@@ -2816,7 +2837,7 @@ msgstr "Snippet {0} diimpor"
 msgid "Imported {0} thread(s)"
 msgstr "Thread {0} diimpor"
 
-#: src/features/workflow-runner-panel.ts:235
+#: src/features/workflow-runner-panel.ts:240
 msgid "Imported workflows"
 msgstr "Alur kerja yang diimpor"
 
@@ -2829,7 +2850,7 @@ msgstr "Alur kerja yang diimpor"
 #~ msgid "In progress — step {verified} of {total}"
 #~ msgstr "Sedang berjalan — langkah {verified} dari {total}"
 
-#: src/features/export-dialog.ts:253
+#: src/features/export-dialog.ts:252
 msgid "Include"
 msgstr "Sertakan"
 
@@ -2850,7 +2871,7 @@ msgstr "Sertakan kutipan"
 msgid "Include code blocks"
 msgstr "Sertakan blok kode"
 
-#: src/features/export-dialog.ts:272
+#: src/features/export-dialog.ts:271
 msgid "Include session-mode text"
 msgstr "Sertakan teks mode"
 
@@ -2863,7 +2884,7 @@ msgid "Input"
 msgstr "Input"
 
 #: src/features/skill-suggest.ts:148
-#: src/features/snippet-panel.ts:404
+#: src/features/snippet-panel.ts:403
 msgid "Insert"
 msgstr "Sisipkan"
 
@@ -2872,7 +2893,7 @@ msgstr "Sisipkan"
 msgid "Insert {0}"
 msgstr "Sisipkan {0}"
 
-#: src/features/snippet-panel.ts:367
+#: src/features/snippet-panel.ts:366
 msgid "Insert expanded"
 msgstr "Sisipkan diperluas"
 
@@ -2906,7 +2927,7 @@ msgid "Install failed: {errMsg}"
 msgstr "Instalasi gagal: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:408
+#: src/popup.ts:401
 msgid "Instant preview cache"
 msgstr "Cache pratinjau instan"
 
@@ -2926,7 +2947,7 @@ msgstr "Kecerdasan"
 msgid "Interactive tutorials"
 msgstr "Tutorial interaktif"
 
-#: src/features/palette/view.ts:123
+#: src/features/palette/view.ts:126
 msgid "Interactive welcome tour & local folder setup"
 msgstr "Tur sambutan interaktif & pengaturan folder lokal"
 
@@ -2934,7 +2955,7 @@ msgstr "Tur sambutan interaktif & pengaturan folder lokal"
 msgid "Invalid JSON — nothing applied"
 msgstr "JSON tidak valid — tidak ada yang diterapkan"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:116
 msgid "Invoke an MCP tool (M98 user-invoked runner)"
 msgstr "Panggil alat MCP (peluncur dipanggil pengguna M98)"
 
@@ -2942,7 +2963,7 @@ msgstr "Panggil alat MCP (peluncur dipanggil pengguna M98)"
 msgid "Invoke MCP tool"
 msgstr "Panggil alat MCP"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:239
 msgid "JSON"
 msgstr "JSON"
@@ -2959,7 +2980,7 @@ msgstr "Alat JSON"
 msgid "JSON tree"
 msgstr "Pohon JSON"
 
-#: src/features/branch-panel.ts:334
+#: src/features/branch-panel.ts:333
 msgid "Jump"
 msgstr "Lompat"
 
@@ -2967,7 +2988,7 @@ msgstr "Lompat"
 msgid "Jump to last user prompt"
 msgstr "Lompat ke prompt terakhir pengguna"
 
-#: src/features/code-repair.ts:924
+#: src/features/code-repair.ts:923
 msgid "Jump to line"
 msgstr "Lompat ke baris"
 
@@ -2987,8 +3008,8 @@ msgstr "Lompat ke blok kode sebelumnya"
 msgid "Jump to the previous prompt"
 msgstr "Lompat ke prompt sebelumnya"
 
-#: src/features/instant-preview.ts:312
-#: src/features/instant-preview.ts:316
+#: src/features/instant-preview.ts:315
+#: src/features/instant-preview.ts:319
 msgid "Keep"
 msgstr "Simpan"
 
@@ -2996,7 +3017,7 @@ msgstr "Simpan"
 msgid "Keep changes"
 msgstr "Pertahankan perubahan"
 
-#: src/features/code-save.ts:682
+#: src/features/code-save.ts:723
 msgid "Keep current file"
 msgstr "Simpan file saat ini"
 
@@ -3052,7 +3073,7 @@ msgstr "Percobaan terakhir {at}: {0}"
 msgid "last check: {0}"
 msgstr "emeriksaan terakhir: {0}"
 
-#: src/popup.ts:275
+#: src/popup.ts:272
 msgid "Last prompt"
 msgstr "Prompt terakhir"
 
@@ -3070,11 +3091,11 @@ msgstr "utusan terakhir: {0}"
 msgid "left in place"
 msgstr "dibiarkan di tempat"
 
-#: src/popup.ts:241
+#: src/popup.ts:238
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Token legacy dipasangkan — pasangkan lagi untuk meningkatkan"
 
-#: src/features/compare-panel.ts:281
+#: src/features/compare-panel.ts:280
 #: src/side-panel/panel-surface.ts:278
 msgid "Library"
 msgstr "Pustaka"
@@ -3101,13 +3122,13 @@ msgid "License blocked"
 msgstr "Lisensi diblokir"
 
 #. placeholder {0}: String(diagram.labels.length)
-#: src/features/ocr-preview-card.ts:319
+#: src/features/ocr-preview-card.ts:318
 msgid "Likely a diagram — labels recognized: {0}"
 msgstr "Kemungkinan diagram — label terdeteksi: {0}"
 
 #. placeholder {0}: finding.line
 #. placeholder {1}: finding.col
-#: src/features/secrets-dialog.ts:119
+#: src/features/secrets-dialog.ts:118
 msgid "line {0}:{1}"
 msgstr "baris {0}:{1}"
 
@@ -3123,12 +3144,12 @@ msgstr "baris"
 msgid "lines trimmed"
 msgstr "baris dipangkas"
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "Link"
 msgstr "Tautan"
 
-#: src/features/citations-panel.ts:323
+#: src/features/citations-panel.ts:322
 msgid "Link copied."
 msgstr "Tautan disalin."
 
@@ -3139,6 +3160,10 @@ msgstr "Umpan balik lint"
 #: src/features/voice-dictation-panel.ts:379
 msgid "Listening — speak now"
 msgstr "Mendengarkan — bicara sekarang"
+
+#: src/features/live-context-surface.ts:232
+msgid "Live context"
+msgstr "Live context"
 
 #: src/features/command-run-surface.ts:172
 msgid "Loading commands…"
@@ -3164,7 +3189,7 @@ msgstr "Memuat alat…"
 msgid "Loading..."
 msgstr "Memuat..."
 
-#: src/popup.ts:250
+#: src/popup.ts:247
 msgid "Local Bridge Connected"
 msgstr "Jembatan Lokal Terhubung"
 
@@ -3180,7 +3205,7 @@ msgstr "Hanya mesin lokal"
 msgid "Local folder connected"
 msgstr "Folder lokal terhubung"
 
-#: src/popup.ts:255
+#: src/popup.ts:252
 msgid "Local Folder Connected"
 msgstr "Folder Lokal Terhubung"
 
@@ -3196,7 +3221,7 @@ msgstr "Ekor log"
 msgid "Long tasks"
 msgstr "Tugas panjang"
 
-#: src/features/budget-panel.ts:358
+#: src/features/budget-panel.ts:357
 msgid "Long thread — the model may drop earlier details"
 msgstr "Thread panjang — model mungkin mengabaikan detail sebelumnya"
 
@@ -3220,7 +3245,7 @@ msgstr "Kelola embedding"
 msgid "Manage skills"
 msgstr "Kelola skill"
 
-#: src/features/export-dialog.ts:177
+#: src/features/export-dialog.ts:176
 #: src/features/export-panel.ts:237
 msgid "Markdown"
 msgstr "Markdown"
@@ -3237,12 +3262,12 @@ msgstr "Kecocokan"
 msgid "Math tools"
 msgstr "Alat matematika"
 
-#: src/features/palette/view.ts:113
+#: src/features/palette/view.ts:116
 msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:138
+#: src/features/palette.ts:143
 msgid "MCP result inserted"
 msgstr "Hasil MCP disisipkan"
 
@@ -3271,23 +3296,23 @@ msgstr "Catatan"
 msgid "Memory notes list"
 msgstr "Daftar catatan"
 
-#: src/features/code-save.ts:760
+#: src/features/code-save.ts:856
 msgid "Merge"
 msgstr "Gabungkan"
 
-#: src/features/code-save.ts:844
+#: src/features/code-save.ts:940
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Penggabungan gagal — file berubah di disk; buka kembali dan tinjau"
 
-#: src/features/code-save.ts:777
+#: src/features/code-save.ts:873
 msgid "Merge preview ready"
 msgstr "Pratinjau penggabungan siap"
 
-#: src/features/code-save.ts:801
+#: src/features/code-save.ts:897
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Digabungkan ke {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:771
+#: src/features/code-save.ts:867
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Versi yang digabungkan (edit di disk Anda + blok ini):"
 
@@ -3295,12 +3320,12 @@ msgstr "Versi yang digabungkan (edit di disk Anda + blok ini):"
 msgid "Microphone access was denied — allow it for this site to dictate."
 msgstr "Akses mikrofon ditolak — izinkannya untuk situs ini untuk mendikte."
 
-#: src/features/prompt-lint-card.ts:194
+#: src/features/prompt-lint-card.ts:193
 msgid "Missing context"
 msgstr "Konteks hilang"
 
 #. placeholder {0}: String(res.missing.join(', '))
-#: src/features/snippet-panel.ts:376
+#: src/features/snippet-panel.ts:375
 msgid "Missing variables: {0}"
 msgstr "Variabel hilang: {0}"
 
@@ -3342,6 +3367,10 @@ msgstr "Bisukan"
 msgid "Mute this suggestion"
 msgstr "Bisukan saran ini"
 
+#: src/features/live-context-surface.ts:180
+msgid "Mute thread"
+msgstr "Mute thread"
+
 #: src/features/skill-suggest.ts:379
 msgid "Muted — the suggestion will not come back."
 msgstr "Dibisukan — saran ini tidak akan muncul lagi."
@@ -3354,11 +3383,11 @@ msgstr "Nama"
 msgid "Name the profile first"
 msgstr "Berikan nama profil terlebih dahulu"
 
-#: src/features/palette/view.ts:205
+#: src/features/palette/view.ts:208
 msgid "Navigate: arrows | Insert: Enter | Parent: left"
 msgstr "Navigasi: panah | Sisip: Enter | Induk: kiri"
 
-#: src/features/palette/view.ts:204
+#: src/features/palette/view.ts:207
 msgid "Navigate: arrows | Select: Space | Attach: Enter | Pack: Shift+Enter"
 msgstr "Navigasi: panah | Pilih: Spasi | Lampirkan: Enter | Kemas: Shift+Enter"
 
@@ -3370,7 +3399,7 @@ msgstr "perlu di-embed ulang"
 msgid "Network"
 msgstr "Jaringan"
 
-#: src/features/secrets-dialog.ts:147
+#: src/features/secrets-dialog.ts:146
 msgid "Never for this file"
 msgstr "Tidak pernah untuk file ini"
 
@@ -3391,7 +3420,7 @@ msgid "New profile name"
 msgstr "Nama profil baru"
 
 #. placeholder {0}: String(snippet.title)
-#: src/features/snippet-panel.ts:416
+#: src/features/snippet-panel.ts:415
 msgid "New tag for {0}"
 msgstr "Tag baru untuk {0}"
 
@@ -3399,7 +3428,7 @@ msgstr "Tag baru untuk {0}"
 msgid "New thread opening — the summary lands once the composer is ready."
 msgstr "Utas baru dibuka — ringkasan masuk begitu penyusun siap."
 
-#: src/features/budget-panel.ts:300
+#: src/features/budget-panel.ts:299
 msgid "New thread with carry-over"
 msgstr "Thread baru dengan pembawaan"
 
@@ -3416,7 +3445,7 @@ msgstr "emeriksaan berikutnya: {0}"
 msgid "Next code block"
 msgstr "Blok kode berikutnya"
 
-#: src/features/code-repair.ts:916
+#: src/features/code-repair.ts:915
 msgid "Next error"
 msgstr "Kesalahan berikutnya"
 
@@ -3424,7 +3453,7 @@ msgstr "Kesalahan berikutnya"
 msgid "Next prompt"
 msgstr "Prompt berikutnya"
 
-#: src/features/reading-panel.ts:417
+#: src/features/reading-panel.ts:416
 msgid "No answers yet — ask something first."
 msgstr "Belum ada jawaban — tanyakan sesuatu dulu."
 
@@ -3441,7 +3470,7 @@ msgstr "Tidak ada entri log yang cocok dengan filter saat ini."
 msgid "No changes"
 msgstr "Tidak ada perubahan"
 
-#: src/features/citations-panel.ts:219
+#: src/features/citations-panel.ts:218
 msgid "No citations found in this thread yet."
 msgstr "Tidak ada kutipan ditemukan dalam thread ini."
 
@@ -3457,17 +3486,21 @@ msgstr "Tidak ada blok kode di utas ini."
 msgid "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 msgstr "No commands configured — add command_<name> entries to the workspace .vexel/config.toml"
 
-#: src/features/budget-panel.ts:436
+#: src/features/budget-panel.ts:435
 #: src/features/usage-insights.ts:279
 #: src/features/usage-insights.ts:453
 msgid "No composer found — nothing is attached."
 msgstr "Tidak ada komposer yang ditemukan — tidak ada yang dilampirkan."
 
-#: src/features/session-modes-bar.ts:245
+#: src/features/session-modes-bar.ts:250
 msgid "No composer found — the mode text is on the clipboard."
 msgstr "Composer tidak ditemukan — teks mode disalin ke papan klip."
 
-#: src/features/workflow-runner-panel.ts:115
+#: src/features/omnibox-bridge.ts:42
+msgid "No composer found — the pack is on the clipboard."
+msgstr "No composer found — the pack is on the clipboard."
+
+#: src/features/workflow-runner-panel.ts:120
 msgid "No composer found — the workflow prompt is on the clipboard."
 msgstr "Composer tidak ditemukan — prompt alur disalin ke papan klip."
 
@@ -3479,7 +3512,7 @@ msgstr "Tidak ada batasan yang ditemukan — tambahkan bahasa, versi, atau yang 
 msgid "No context packs yet — save one from the composer's pack dialog."
 msgstr "Belum ada pak konteks — simpan dari dialog pak composer."
 
-#: src/features/export-dialog.ts:132
+#: src/features/export-dialog.ts:131
 #: src/features/export-panel.ts:211
 #: src/features/thread-rail.ts:691
 #: src/features/thread-rail.ts:703
@@ -3488,7 +3521,7 @@ msgstr "Belum ada pak konteks — simpan dari dialog pak composer."
 msgid "No conversation turns found"
 msgstr "Tidak ada putaran percakapan"
 
-#: src/features/budget-panel.ts:345
+#: src/features/budget-panel.ts:344
 msgid "No conversation turns yet — the meter fills as the thread grows."
 msgstr "Belum ada putaran percakapan — meter mengisi seiring thread berkembang."
 
@@ -3508,7 +3541,7 @@ msgstr "Tidak ada output yang diharapkan ditemukan — jelaskan bentuk jawaban y
 msgid "No failing tests match"
 msgstr "Tidak ada kegagalan yang cocok"
 
-#: src/features/prompt-lint-card.ts:347
+#: src/features/prompt-lint-card.ts:346
 msgid "No fix available for this finding."
 msgstr "Tidak ada perbaikan untuk temuan ini."
 
@@ -3574,12 +3607,12 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "Belum ada catatan — tambahkan satu atau setujui sebuah saran."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:101
-#: src/popup.ts:107
+#: src/popup.ts:98
+#: src/popup.ts:104
 msgid "No notifications yet"
 msgstr "Belum ada notifikasi"
 
-#: src/features/reading-panel.ts:458
+#: src/features/reading-panel.ts:457
 msgid "No outline — this answer has no headings, lists or code."
 msgstr "Tidak ada kerangka — jawaban ini tidak memiliki heading, daftar, atau kode."
 
@@ -3588,11 +3621,11 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Belum ada override per-site — pin profil ke situs di bawah."
 
 #: src/options.ts:459
-#: src/popup.ts:443
+#: src/popup.ts:436
 msgid "No profile"
 msgstr "Tidak ada profil"
 
-#: src/features/ocr-preview-card.ts:305
+#: src/features/ocr-preview-card.ts:304
 msgid "No readable text found."
 msgstr "Tidak ada teks yang dapat dibaca."
 
@@ -3624,11 +3657,11 @@ msgstr "Tidak ada rahasia terdeteksi"
 msgid "No sites granted yet — Vexel stays dormant on unknown origins."
 msgstr "Belum ada situs yang diizinkan — Vexel tidak aktif di asal yang tidak dikenal."
 
-#: src/features/snippet-panel.ts:333
+#: src/features/snippet-panel.ts:332
 msgid "No snippet matches this search."
 msgstr "Tidak ada snippet yang cocok dengan pencarian ini."
 
-#: src/features/snippet-panel.ts:332
+#: src/features/snippet-panel.ts:331
 msgid "No snippets yet — save one from the code toolbar or below."
 msgstr "Belum ada snippet — simpan satu dari toolbar kode atau di bawah."
 
@@ -3636,7 +3669,7 @@ msgstr "Belum ada snippet — simpan satu dari toolbar kode atau di bawah."
 msgid "No speech engine is available in this context."
 msgstr "Tidak ada mesin ucapan yang tersedia dalam konteks ini."
 
-#: src/features/ocr-preview-card.ts:321
+#: src/features/ocr-preview-card.ts:320
 msgid "no structure is invented."
 msgstr "tidak ada struktur yang diciptakan."
 
@@ -3656,7 +3689,7 @@ msgstr "Belum ada tugas — tangkap checklist dari percakapan ke TODO.md."
 msgid "No thread"
 msgstr "Tanpa utas"
 
-#: src/features/workflow-runner-panel.ts:393
+#: src/features/workflow-runner-panel.ts:398
 msgid "No thread found to attach the workflow to."
 msgstr "Tidak ada utas untuk melampirkan alur."
 
@@ -3711,7 +3744,7 @@ msgstr "Belum ada yang dilampirkan."
 msgid "Nothing attaches — the store is empty or nothing matches this workspace."
 msgstr "Tidak ada yang dilampirkan — penyimpanan kosong atau tidak ada yang cocok dengan ruang kerja ini."
 
-#: src/features/branch-panel.ts:366
+#: src/features/branch-panel.ts:365
 msgid "Nothing captured yet — captured threads and their forks appear here."
 msgstr "Belum ada yang tercapture — thread dan fork mereka muncul di sini."
 
@@ -3720,7 +3753,7 @@ msgstr "Belum ada yang tercapture — thread dan fork mereka muncul di sini."
 msgid "Nothing captured yet."
 msgstr "Belum ada yang tercapture."
 
-#: src/features/reading-panel.ts:505
+#: src/features/reading-panel.ts:504
 msgid "Nothing extracted — no TODOs, commands or links in this answer."
 msgstr "Tidak ada yang diekstraksi — tidak ada TODO, perintah, atau tautan dalam jawaban ini."
 
@@ -3728,15 +3761,15 @@ msgstr "Tidak ada yang diekstraksi — tidak ada TODO, perintah, atau tautan dal
 msgid "Nothing heard — try again."
 msgstr "Tidak terdengar apa-apa — coba lagi."
 
-#: src/features/deep-links.ts:271
+#: src/features/deep-links.ts:270
 msgid "Nothing installs until you choose Import."
 msgstr "Tidak ada yang terpasang sampai Anda memilih Impor."
 
-#: src/features/clipper-panel.ts:212
+#: src/features/clipper-panel.ts:211
 msgid "Nothing is stored — the clip lives in this card only."
 msgstr "Tidak ada yang tersimpan — klip hanya ada di kartu ini."
 
-#: src/features/ocr-preview-card.ts:304
+#: src/features/ocr-preview-card.ts:303
 msgid "Nothing readable outside the blurred regions."
 msgstr "Tidak ada yang dapat dibaca di luar area yang kabur."
 
@@ -3748,20 +3781,20 @@ msgstr "Tidak ada yang aman untuk diarsipkan — setiap path ditolak"
 msgid "Nothing to attach — collect first."
 msgstr "Tidak ada yang dilampirkan — kumpulkan dulu."
 
-#: src/features/clipper-panel.ts:290
+#: src/features/clipper-panel.ts:289
 msgid "Nothing to attach — the clip is empty."
 msgstr "Tidak ada yang dilampirkan — klipnya kosong."
 
-#: src/features/compare-panel.ts:505
-#: src/features/compare-panel.ts:539
+#: src/features/compare-panel.ts:504
+#: src/features/compare-panel.ts:538
 msgid "Nothing to compare — both sides are empty."
 msgstr "Tidak ada yang dibandingkan — kedua sisi kosong."
 
-#: src/features/compare-panel.ts:504
+#: src/features/compare-panel.ts:503
 msgid "Nothing to compare yet — pick two answers or threads."
 msgstr "Belum ada yang dibandingkan — pilih dua jawaban atau thread."
 
-#: src/features/compare-panel.ts:679
+#: src/features/compare-panel.ts:678
 msgid "Nothing to compare yet."
 msgstr "Belum ada yang dibandingkan."
 
@@ -3777,12 +3810,12 @@ msgstr "Belum ada untuk pratinjau — gunakan fitur dulu."
 msgid "Nothing to read yet — open a thread with answers."
 msgstr "Belum ada yang dibaca — buka thread dengan jawaban."
 
-#: src/features/reading-panel.ts:342
-#: src/features/reading-panel.ts:436
+#: src/features/reading-panel.ts:341
+#: src/features/reading-panel.ts:435
 msgid "Nothing to summarize — this answer has no prose."
 msgstr "Tidak ada yang bisa ringkas — jawaban ini tidak berisi teks biasa."
 
-#: src/features/budget-panel.ts:252
+#: src/features/budget-panel.ts:251
 msgid "Nothing to summarize yet — the thread is empty."
 msgstr "Belum ada yang bisa diringkas — percakapan masih kosong."
 
@@ -3800,7 +3833,7 @@ msgstr "Notifikasi"
 msgid "off"
 msgstr "mati"
 
-#: src/features/session-modes-bar.ts:196
+#: src/features/session-modes-bar.ts:201
 msgid "Off"
 msgstr "Nonaktif"
 
@@ -3820,6 +3853,10 @@ msgstr "OK"
 msgid "older lines behind the window cap"
 msgstr "baris lama di luar batas jendela"
 
+#: src/features/omnibox-bridge.ts:41
+msgid "Omnibox pack inserted — review before sending."
+msgstr "Omnibox pack inserted — review before sending."
+
 #: src/adapters/drift-surface.ts:40
 msgid "on"
 msgstr "ktif"
@@ -3836,7 +3873,7 @@ msgstr "Di halaman (tidak saat mengetik)"
 msgid "On-device AI"
 msgstr "AI perangkat"
 
-#: src/features/reading-panel.ts:447
+#: src/features/reading-panel.ts:446
 msgid "on-device model"
 msgstr "model perangkat"
 
@@ -3848,35 +3885,35 @@ msgstr "Hanya suara perangkat"
 msgid "Only cloud speech engines are available, and Local only is on."
 msgstr "Hanya mesin ucapan cloud yang tersedia, dan Local only aktif."
 
-#: src/features/compare-panel.ts:523
-#: src/features/compare-panel.ts:551
+#: src/features/compare-panel.ts:522
+#: src/features/compare-panel.ts:550
 msgid "only in A"
 msgstr "hanya di A"
 
 #. placeholder {0}: String(pair.aIndex + 1)
-#: src/features/compare-panel.ts:478
+#: src/features/compare-panel.ts:477
 msgid "only in A{0}"
 msgstr "hanya di A{0}"
 
-#: src/features/compare-panel.ts:527
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:526
+#: src/features/compare-panel.ts:552
 msgid "only in B"
 msgstr "hanya di B"
 
 #. placeholder {0}: String((pair.bIndex ?? 0) + 1)
-#: src/features/compare-panel.ts:479
+#: src/features/compare-panel.ts:478
 msgid "only in B{0}"
 msgstr "hanya di B{0}"
 
-#: src/popup.ts:552
+#: src/popup.ts:545
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Buka tab Google AI Mode untuk menjalani tur ulang"
 
-#: src/popup.ts:573
+#: src/popup.ts:566
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "Buka tab Google AI Mode untuk menjalankan tutorial"
 
-#: src/popup.ts:269
+#: src/popup.ts:266
 msgid "Open Google AI Mode"
 msgstr "Buka Google AI Mode"
 
@@ -3892,7 +3929,7 @@ msgstr "Buka utas baru dengan ini"
 msgid "Open questions (one per line)"
 msgstr "Pertanyaan terbuka (satu per baris)"
 
-#: src/popup.ts:736
+#: src/popup.ts:729
 msgid "Open settings"
 msgstr "Buka pengaturan"
 
@@ -3900,7 +3937,7 @@ msgstr "Buka pengaturan"
 msgid "Open source page"
 msgstr "Buka halaman sumber"
 
-#: src/features/budget-panel.ts:293
+#: src/features/budget-panel.ts:292
 msgid "Open the attachment manager to remove large attachments."
 msgstr "Buka manajer lampiran untuk menghapus lampiran besar."
 
@@ -3937,7 +3974,7 @@ msgstr "Buka popup Vexel untuk pasangkan bridge"
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Optimalkan query SQL lambat, indeks komposit, dan rencana eksekusi."
 
-#: src/popup.ts:748
+#: src/popup.ts:741
 msgid "Open workspace"
 msgstr "Buka ruang kerja"
 
@@ -3949,12 +3986,12 @@ msgstr "Outline"
 msgid "Optional, aggregate-only counters — off by default, no identifiers, buckets below the anonymity threshold never leave the device, and the payload preview is exactly what a send transmits. Point it at your own collector to self-host."
 msgstr "Penghitung opsional khusus agregat — mati secara bawaan, tanpa pengidentifikasi, kelompok di bawah ambang anonimitas tidak pernah keluar dari perangkat, dan pratinjau muatan persis seperti yang dikirim. Arahkan ke kolektor Anda sendiri untuk meng-host sendiri."
 
-#: src/features/reading-panel.ts:232
+#: src/features/reading-panel.ts:231
 msgid "Outline"
 msgstr "Outline"
 
 #. placeholder {0}: String(outline.entries.length)
-#: src/features/reading-panel.ts:495
+#: src/features/reading-panel.ts:494
 msgid "Outline truncated at {0} entries."
 msgstr "Outline terpotong pada {0} entri."
 
@@ -3980,14 +4017,16 @@ msgstr "Timpa dan simpan keahlian"
 msgid "Override saved"
 msgstr "Timpa yang tersimpan"
 
-#: src/features/prompt-lint-card.ts:193
+#: src/features/prompt-lint-card.ts:192
 msgid "Oversized"
 msgstr "Terlalu besar"
 
 #: src/features/code-save.ts:377
-#: src/features/code-save.ts:677
-#: src/features/code-save.ts:700
-#: src/features/code-save.ts:712
+#: src/features/code-save.ts:718
+#: src/features/code-save.ts:765
+#: src/features/code-save.ts:771
+#: src/features/code-save.ts:785
+#: src/features/code-save.ts:797
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Timpa"
@@ -3997,7 +4036,7 @@ msgid "Pack"
 msgstr "Kemas"
 
 #. placeholder {0}: action.pack.id
-#: src/features/deep-links.ts:312
+#: src/features/deep-links.ts:311
 msgid "Pack \"{0}\" imported"
 msgstr "Paket \"{0}\" diimpor"
 
@@ -4030,11 +4069,11 @@ msgstr "Mengemas Git diff..."
 msgid "Packs"
 msgstr "Paket"
 
-#: src/features/clipper-panel.ts:234
+#: src/features/clipper-panel.ts:233
 msgid "Page clipped — review before attaching"
 msgstr "Halaman dipotong — tinjau sebelum melampirkan"
 
-#: src/popup.ts:698
+#: src/popup.ts:691
 msgid "Pair"
 msgstr "Pasangkan"
 
@@ -4042,7 +4081,7 @@ msgstr "Pasangkan"
 msgid "Pair bridge"
 msgstr "Pasangkan bridge"
 
-#: src/popup.ts:694
+#: src/popup.ts:687
 msgid "Paired ✓"
 msgstr "Tersambung ✓"
 
@@ -4062,7 +4101,7 @@ msgstr "Tempel patch terlebih dahulu"
 msgid "Paste a thread to extract preference suggestions…"
 msgstr "Tempelkan utas untuk mengekstrak saran preferensi…"
 
-#: src/features/workflow-runner-panel.ts:216
+#: src/features/workflow-runner-panel.ts:221
 msgid "Paste a vexel.workflow/v1 JSON document"
 msgstr "Tempel dokumen JSON vexel.workflow/v1"
 
@@ -4083,7 +4122,7 @@ msgid "Paste inline"
 msgstr "Tempel di tempat"
 
 #: src/options.ts:109
-#: src/popup.ts:404
+#: src/popup.ts:397
 msgid "Paste interception"
 msgstr "Intersepsi tempel"
 
@@ -4161,7 +4200,7 @@ msgstr "dijeda"
 msgid "Paused"
 msgstr "Jeda"
 
-#: src/features/budget-panel.ts:189
+#: src/features/budget-panel.ts:188
 msgid "Per-turn cost"
 msgstr "Biaya per putaran"
 
@@ -4173,19 +4212,19 @@ msgstr "Performa"
 msgid "Permission denied — nothing was changed."
 msgstr "Izin ditolak — tidak ada yang diubah."
 
-#: src/features/citations-panel.ts:335
+#: src/features/citations-panel.ts:334
 msgid "Permission or network unavailable — no check performed."
 msgstr "Izin atau jaringan tidak tersedia — tidak ada pemeriksaan yang dilakukan."
 
-#: src/features/citations-panel.ts:348
+#: src/features/citations-panel.ts:347
 msgid "Permission or network unavailable — no fetch performed."
 msgstr "Izin atau jaringan tidak tersedia — tidak ada fetch yang dilakukan."
 
-#: src/features/prompt-lint-card.ts:192
+#: src/features/prompt-lint-card.ts:191
 msgid "Personal data"
 msgstr "Data pribadi"
 
-#: src/features/prompt-lint-card.ts:177
+#: src/features/prompt-lint-card.ts:176
 msgid "Personal data detected — redact or review before sending."
 msgstr "Data pribadi terdeteksi — hapus atau tinjau sebelum mengirim."
 
@@ -4198,12 +4237,12 @@ msgstr "data pribadi disensor"
 msgid "Personalization"
 msgstr "Personalisasi"
 
-#: src/fs-host/main.ts:322
-#: src/fs-host/main.ts:329
+#: src/fs-host/main.ts:476
+#: src/fs-host/main.ts:483
 msgid "Pick failed — try again."
 msgstr "Pemilihan gagal — coba lagi."
 
-#: src/fs-host/main.ts:285
+#: src/fs-host/main.ts:439
 msgid "Pick folder"
 msgstr "Pilih folder"
 
@@ -4220,7 +4259,7 @@ msgstr "Timpa sematan"
 msgid "pinned"
 msgstr "disematkan"
 
-#: src/features/instant-preview.ts:316
+#: src/features/instant-preview.ts:319
 #: src/features/thread-library-panel.ts:383
 msgid "Pinned"
 msgstr "Disematkan"
@@ -4253,7 +4292,7 @@ msgstr "Mainkan"
 msgid "Policy refuses"
 msgstr "Kebijakan menolak"
 
-#: src/features/secrets-dialog.ts:100
+#: src/features/secrets-dialog.ts:99
 msgid "Possible secrets detected"
 msgstr "Kemungkinan rahasia terdeteksi"
 
@@ -4309,7 +4348,7 @@ msgstr "Suara yang diinginkan"
 msgid "Press keys…"
 msgstr "Tekan tombol…"
 
-#: src/features/branch-panel.ts:264
+#: src/features/branch-panel.ts:263
 msgid "Press Prune again to delete this branch."
 msgstr "Tekan Prune lagi untuk menghapus cabang ini."
 
@@ -4329,7 +4368,7 @@ msgstr "Blok sebelumnya"
 msgid "Previous code block"
 msgstr "Blok kode sebelumnya"
 
-#: src/features/code-repair.ts:915
+#: src/features/code-repair.ts:914
 msgid "Previous error"
 msgstr "Kesalahan sebelumnya"
 
@@ -4346,7 +4385,7 @@ msgid "Privacy & redaction"
 msgstr "Privasi & penyamaran"
 
 #: src/options.ts:1127
-#: src/popup.ts:458
+#: src/popup.ts:451
 msgid "Profile"
 msgstr "Profil"
 
@@ -4371,7 +4410,7 @@ msgstr "Profil & pengaturan per-situs"
 msgid "Project instructions"
 msgstr "Instruksi proyek"
 
-#: src/features/snippet-panel.ts:343
+#: src/features/snippet-panel.ts:342
 msgid "prompt"
 msgstr "prompt"
 
@@ -4396,24 +4435,24 @@ msgstr "Riwayat prompt tidak tersedia"
 msgid "Prompt history opened"
 msgstr "Riwayat prompt dibuka"
 
-#: src/features/prompt-lint-card.ts:219
-#: src/features/prompt-lint-card.ts:224
+#: src/features/prompt-lint-card.ts:218
+#: src/features/prompt-lint-card.ts:223
 msgid "Prompt lint"
 msgstr "Prompt lint"
 
-#: src/features/prompt-lint-card.ts:224
+#: src/features/prompt-lint-card.ts:223
 msgid "Prompt lint — send prevented"
 msgstr "Prompt lint — pengiriman dibatalkan"
 
-#: src/features/prompt-lint-card.ts:292
+#: src/features/prompt-lint-card.ts:291
 msgid "Prompt lint clean"
 msgstr "Prompt lint bersih"
 
-#: src/features/prompt-lint-card.ts:291
+#: src/features/prompt-lint-card.ts:290
 msgid "Prompt lint clean — draft updated."
 msgstr "Prompt lint bersih — diperbarui."
 
-#: src/features/prompt-lint-card.ts:436
+#: src/features/prompt-lint-card.ts:435
 msgid "Prompt lint: "
 msgstr "Prompt lint: "
 
@@ -4421,16 +4460,16 @@ msgstr "Prompt lint: "
 #~ msgid "Prompt skills, hands on"
 #~ msgstr "Keterampilan prompt, langsung praktik"
 
-#: src/features/snippet-panel.ts:210
+#: src/features/snippet-panel.ts:209
 msgid "Prompts"
 msgstr "Prompt"
 
-#: src/features/branch-panel.ts:345
+#: src/features/branch-panel.ts:344
 #: src/features/checkpoint-timeline-surface.ts:147
 msgid "Prune"
 msgstr "Prune"
 
-#: src/features/branch-panel.ts:458
+#: src/features/branch-panel.ts:457
 msgid "Pruning applies to a branch leaf."
 msgstr "Pruning berlaku untuk daun cabang."
 
@@ -4442,19 +4481,19 @@ msgstr "Pyodide tidak disertakan — sel Python memerlukan runtime opsional."
 msgid "Quarantined — select to review"
 msgstr "Dikarantina — pilih untuk meninjau"
 
-#: src/features/skill-review.ts:196
+#: src/features/skill-review.ts:197
 msgid "Quarantined — this skill cannot be injected into prompts until you review it."
 msgstr "Dikarantina — skill ini tidak dapat disuntikkan ke prompt hingga Anda meninjaunya."
 
 #. placeholder {0}: String(warning.range.lo)
 #. placeholder {1}: String(warning.range.hi)
-#: src/features/budget-panel.ts:365
+#: src/features/budget-panel.ts:364
 msgid "range {0}–{1}"
 msgstr "rentang {0}–{1}"
 
 #. placeholder {0}: String(Math.round(model.totalTokens * 0.8))
 #. placeholder {1}: String(Math.round(model.totalTokens * 1.2))
-#: src/features/budget-panel.ts:337
+#: src/features/budget-panel.ts:336
 msgid "range {0}–{1} tokens (assumed window)"
 msgstr "rentang {0}–{1} token (asumsi jendela)"
 
@@ -4478,8 +4517,8 @@ msgstr "Embed ulang ditolak"
 msgid "Re-embedding {0} of {1} ({2}%)"
 msgstr "Menyematkan ulang {0} dari {1} ({2}%)"
 
-#: src/features/workflow-runner-panel.ts:358
-#: src/features/workflow-runner-panel.ts:359
+#: src/features/workflow-runner-panel.ts:363
+#: src/features/workflow-runner-panel.ts:364
 msgid "Re-insert prompt"
 msgstr "Sisipkan ulang prompt"
 
@@ -4526,11 +4565,11 @@ msgstr "Baca lantang dilanjutkan"
 msgid "Read-aloud stopped"
 msgstr "Baca lantang dihentikan"
 
-#: src/features/citations-panel.ts:342
+#: src/features/citations-panel.ts:341
 msgid "Reader view"
 msgstr "Tampilan pembaca"
 
-#: src/features/reading-panel.ts:228
+#: src/features/reading-panel.ts:227
 msgid "Reading actions"
 msgstr "Aksi membaca"
 
@@ -4540,7 +4579,7 @@ msgstr "Aksi membaca"
 msgid "Reading block {0} of {1}"
 msgstr "Membaca blok {0} dari {1}"
 
-#: src/features/reading-panel.ts:575
+#: src/features/reading-panel.ts:574
 msgid "Reading digest copied as Markdown."
 msgstr "Ringkasan pembaca disalin sebagai Markdown."
 
@@ -4548,12 +4587,12 @@ msgstr "Ringkasan pembaca disalin sebagai Markdown."
 msgid "Reading disk state…"
 msgstr "Membaca status disk…"
 
-#: src/features/reading-panel.ts:204
-#: src/features/reading-panel.ts:209
+#: src/features/reading-panel.ts:203
+#: src/features/reading-panel.ts:208
 msgid "Reading mode"
 msgstr "Mode membaca"
 
-#: src/features/reading-panel.ts:266
+#: src/features/reading-panel.ts:265
 msgid "Reading mode opened"
 msgstr "Mode membaca dibuka"
 
@@ -4570,16 +4609,16 @@ msgstr "Siap — {0} blok"
 msgid "Really clear?"
 msgstr "Benar-benar menghapus?"
 
-#: src/features/code-repair.ts:615
+#: src/features/code-repair.ts:614
 msgid "Reassembled and verified with {engineLabel} ({durationMs} ms)"
 msgstr "Dijalin ulang dan diverifikasi dengan {engineLabel} ({durationMs} ms)"
 
-#: src/features/code-repair.ts:622
+#: src/features/code-repair.ts:621
 msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Dijalin ulang dari blok terpisah (pemeriksaan sintaks asli tidak tersedia)"
 
 #: src/options.ts:116
-#: src/popup.ts:410
+#: src/popup.ts:403
 msgid "Recent files cache"
 msgstr "Cache file terbaru"
 
@@ -4591,23 +4630,23 @@ msgstr "Terbaru:"
 msgid "Recently Used"
 msgstr "Terakhir Digunakan"
 
-#: src/features/ocr-preview-card.ts:208
+#: src/features/ocr-preview-card.ts:207
 msgid "Recognized on-device — edit before attaching."
 msgstr "Dikenali di perangkat — edit sebelum melampirkan."
 
-#: src/features/ocr-preview-card.ts:198
+#: src/features/ocr-preview-card.ts:197
 msgid "Recognized text"
 msgstr "Teks terkenali"
 
-#: src/features/ocr-preview-card.ts:211
+#: src/features/ocr-preview-card.ts:210
 msgid "Recognized text — edit before attaching"
 msgstr "Teks terkenali — edit sebelum melampirkan"
 
-#: src/features/ocr-preview-card.ts:346
+#: src/features/ocr-preview-card.ts:345
 msgid "Recognized text attached."
 msgstr "Teks terkenali dilampirkan."
 
-#: src/features/ocr-preview-card.ts:344
+#: src/features/ocr-preview-card.ts:343
 msgid "Recognized text copied — no composer found."
 msgstr "Teks terkenali disalin — tidak ada komposer yang ditemukan."
 
@@ -4619,19 +4658,19 @@ msgstr "Catat sebagai skill"
 msgid "Recursively pack non-gitignored files into context"
 msgstr "Kemas secara rekursif file yang tidak diabaikan git ke konteks"
 
-#: src/features/prompt-lint-card.ts:185
+#: src/features/prompt-lint-card.ts:184
 msgid "Redact personal data"
 msgstr "Sembunyikan data pribadi"
 
-#: src/features/export-dialog.ts:275
+#: src/features/export-dialog.ts:274
 msgid "Redact possible secrets (M18 scan)"
 msgstr "Sembunyikan rahasia yang mungkin (pindai M18)"
 
-#: src/features/prompt-lint-card.ts:184
+#: src/features/prompt-lint-card.ts:183
 msgid "Redact secrets"
 msgstr "Sembunyikan rahasia"
 
-#: src/features/prompt-lint-card.ts:324
+#: src/features/prompt-lint-card.ts:323
 msgid "Redact this finding"
 msgstr "Sembunyikan temuan ini"
 
@@ -4642,8 +4681,9 @@ msgstr "Sembunyikan temuan ini"
 msgid "Reference \"{0}\" added"
 msgstr "Referensi \"{0}\" ditambahkan"
 
-#: src/features/branch-panel.ts:157
+#: src/features/branch-panel.ts:156
 #: src/features/error-viewer-panel.ts:200
+#: src/features/live-context-surface.ts:175
 msgid "Refresh"
 msgstr "Segarkan"
 
@@ -4657,7 +4697,7 @@ msgstr "Ditolak."
 msgid "Reject"
 msgstr "Tolak"
 
-#: src/features/skill-review.ts:323
+#: src/features/skill-review.ts:324
 msgid "Reject & remove"
 msgstr "Tolak & hapus"
 
@@ -4705,7 +4745,7 @@ msgstr "hapus error"
 msgid "Remove failed: {errMsg}"
 msgstr "Penghapusan gagal: {errMsg}"
 
-#: src/features/budget-panel.ts:301
+#: src/features/budget-panel.ts:300
 msgid "Remove large attachments"
 msgstr "Hapus lampiran besar"
 
@@ -4729,6 +4769,10 @@ msgstr "Hapus yang dipilih"
 #: src/options.ts:497
 msgid "Remove the override for {0}"
 msgstr "Hapus override untuk {0}"
+
+#: src/features/live-context-surface.ts:143
+msgid "removed"
+msgstr "removed"
 
 #: src/features/prompt-history-panel.ts:472
 msgid "Removed from favorites."
@@ -4755,8 +4799,8 @@ msgstr "Perbaiki"
 msgid "Repair scan interval (ms)"
 msgstr "Interval pemindaian perbaikan (ms)"
 
+#: src/features/code-repair.ts:585
 #: src/features/code-repair.ts:586
-#: src/features/code-repair.ts:587
 msgid "Repaired"
 msgstr "Diperbaiki"
 
@@ -4768,7 +4812,7 @@ msgstr "Langkah berulang"
 msgid "repeats"
 msgstr "ulangan"
 
-#: src/popup.ts:282
+#: src/popup.ts:279
 msgid "Report a bug"
 msgstr "Laporkan bug"
 
@@ -4854,8 +4898,8 @@ msgstr "Pulihkan pengaturan dari sebelum pengaturan ulang"
 msgid "Restored personal data (kept on this device)"
 msgstr "Data pribadi dipulihkan (disimpan di perangkat ini)"
 
-#: src/features/reading-panel.ts:395
-#: src/features/reading-panel.ts:487
+#: src/features/reading-panel.ts:394
+#: src/features/reading-panel.ts:486
 msgid "Restored turn — the outline works, but there is nothing to jump to."
 msgstr "Putaran dipulihkan — kerangka kerja berfungsi, tetapi tidak ada yang bisa dijumpai."
 
@@ -4889,12 +4933,16 @@ msgstr "Kembalikan saat gagal"
 msgid "reverted"
 msgstr "dikembalikan"
 
-#: src/features/code-save.ts:811
-#: src/features/code-save.ts:932
+#: src/features/code-save.ts:907
+#: src/features/code-save.ts:1056
 msgid "Reverted {relPath}"
 msgstr "{relPath} dikembalikan"
 
-#: src/features/prompt-lint-card.ts:439
+#: src/features/code-save.ts:672
+msgid "Reverted {undoRelPath}"
+msgstr "Reverted {undoRelPath}"
+
+#: src/features/prompt-lint-card.ts:438
 msgid "Review"
 msgstr "Tinjau"
 
@@ -4924,7 +4972,7 @@ msgid "Review mode: draft the review checklist"
 msgstr "Mode review: draf daftar periksa"
 
 #. placeholder {0}: model.name
-#: src/features/skill-review.ts:180
+#: src/features/skill-review.ts:181
 msgid "Review skill \"{0}\""
 msgstr "Tinjau skill \"{0}\""
 
@@ -4936,7 +4984,7 @@ msgstr "Tinjau temuan sebelum menyisipkan"
 msgid "Review the report, then copy or download it — you submit it yourself."
 msgstr "Tinjau laporan, lalu salin atau unduh — Anda mengirimkannya sendiri."
 
-#: src/features/clipper-panel.ts:271
+#: src/features/clipper-panel.ts:270
 msgid "review the scan rules before sending."
 msgstr "tinjau aturan pemindaian sebelum mengirimkan."
 
@@ -5027,11 +5075,11 @@ msgstr "Aturan:"
 
 #: src/features/command-run-surface.ts:267
 #: src/features/notebook-panel.ts:342
-#: src/features/palette/view.ts:104
+#: src/features/palette/view.ts:107
 msgid "Run"
 msgstr "Run"
 
-#: src/features/palette/view.ts:104
+#: src/features/palette/view.ts:107
 msgid "Run a workspace command (M76 command runner)"
 msgstr "Run a workspace command (M76 command runner)"
 
@@ -5080,9 +5128,9 @@ msgstr "Menjalankan…"
 msgid "Runs on this device only — nothing you send is uploaded by Vexel."
 msgstr "Berjalan hanya di perangkat ini — apa pun yang Anda kirim tidak diunggah oleh Vexel."
 
-#: src/features/compare-panel.ts:515
-#: src/features/compare-panel.ts:551
-#: src/features/compare-panel.ts:553
+#: src/features/compare-panel.ts:514
+#: src/features/compare-panel.ts:550
+#: src/features/compare-panel.ts:552
 msgid "same"
 msgstr "sama"
 
@@ -5105,8 +5153,9 @@ msgid "Sandbox composer — try a slash skill here"
 msgstr "Komposer sandbox — coba skill slash di sini"
 
 #: src/features/code-save.ts:292
-#: src/features/code-save.ts:880
-#: src/features/code-save.ts:897
+#: src/features/code-save.ts:976
+#: src/features/code-save.ts:996
+#: src/features/code-save.ts:1008
 msgid "Save"
 msgstr "Simpan"
 
@@ -5119,16 +5168,16 @@ msgid "Save code block to local file via Vexel Bridge"
 msgstr "Simpan blok kode ke file lokal melalui Vexel Bridge"
 
 #: src/options.ts:112
-#: src/popup.ts:406
+#: src/popup.ts:399
 msgid "Save code to file"
 msgstr "Simpan kode ke file"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:702
-#: src/features/code-save.ts:835
-#: src/features/code-save.ts:882
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:931
+#: src/features/code-save.ts:978
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Penyimpanan ditolak oleh kebijakan ruang kerja: {0}"
 
@@ -5142,7 +5191,7 @@ msgid "Save skill"
 msgstr "Simpan keahlian"
 
 #: src/features/code-toolbar/toolbar.ts:22
-#: src/features/snippet-panel.ts:470
+#: src/features/snippet-panel.ts:469
 msgid "Save snippet"
 msgstr "Simpan cuplikan"
 
@@ -5150,7 +5199,7 @@ msgstr "Simpan cuplikan"
 msgid "Save the current settings as a named profile, switch profiles, and pin one to a site."
 msgstr "Simpan pengaturan saat ini sebagai profil bernama, beralih antar profil, dan sematkan satu ke situs."
 
-#: src/features/snippet-panel.ts:459
+#: src/features/snippet-panel.ts:458
 msgid "Save this thread's code blocks"
 msgstr "Simpan blok kode dari percakapan ini"
 
@@ -5163,10 +5212,13 @@ msgstr "Simpan ke file"
 msgid "Saved"
 msgstr "Disimpan"
 
-#: src/features/code-save.ts:694
-#: src/features/code-save.ts:923
+#: src/features/code-save.ts:1047
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} disimpan ({remoteBytes} B)"
+
+#: src/features/code-save.ts:747
+msgid "Saved {relPath} ({writtenBytes} B)"
+msgstr "Saved {relPath} ({writtenBytes} B)"
 
 #: src/features/code-save.ts:629
 msgid "Saved ✓"
@@ -5180,15 +5232,19 @@ msgstr "Percakapan tersimpan"
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "Percakapan tersimpan terenkripsi — buka panel pustaka untuk membacanya."
 
-#: src/features/code-save.ts:721
-#: src/features/code-save.ts:911
+#: src/features/code-save.ts:807
+#: src/features/code-save.ts:1025
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Disimpan secara lokal: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:687
-#: src/features/code-save.ts:781
-#: src/features/code-save.ts:866
-#: src/features/code-save.ts:868
+#: src/features/code-save.ts:746
+msgid "Saved locally: {relPath} ({writtenBytes} B)"
+msgstr "Saved locally: {relPath} ({writtenBytes} B)"
+
+#: src/features/code-save.ts:728
+#: src/features/code-save.ts:877
+#: src/features/code-save.ts:962
+#: src/features/code-save.ts:964
 msgid "Saving..."
 msgstr "Menyimpan..."
 
@@ -5219,7 +5275,7 @@ msgstr "Potong screenshot"
 msgid "Screenshot crop failed on this device"
 msgstr "Pemotongan screenshot gagal di perangkat ini"
 
-#: src/features/ocr-preview-card.ts:193
+#: src/features/ocr-preview-card.ts:192
 msgid "Screenshot text recognition"
 msgstr "Pengenalan teks screenshot"
 
@@ -5231,7 +5287,7 @@ msgstr "Gulir ke prompt terakhir"
 msgid "Scroll to your last prompt"
 msgstr "Gulir ke prompt terakhir Anda"
 
-#: src/features/palette/view.ts:168
+#: src/features/palette/view.ts:171
 msgid "Search a skill or file..."
 msgstr "Cari skill atau file..."
 
@@ -5259,7 +5315,7 @@ msgstr "Cari prompt…"
 msgid "Search settings"
 msgstr "Cari pengaturan"
 
-#: src/features/snippet-panel.ts:203
+#: src/features/snippet-panel.ts:202
 msgid "Search snippets"
 msgstr "Cari cuplikan kode"
 
@@ -5289,7 +5345,7 @@ msgid "Searching skills.sh..."
 msgstr "Mencari skills.sh..."
 
 #. placeholder {0}: String(findings.length)
-#: src/features/clipper-panel.ts:269
+#: src/features/clipper-panel.ts:268
 msgid "Secret findings attached ({0})"
 msgstr "Temuan rahasia terlampir ({0})"
 
@@ -5297,7 +5353,7 @@ msgstr "Temuan rahasia terlampir ({0})"
 msgid "Secret scan off (secrets.scanMode)"
 msgstr "Pemindai rahasia dimatikan (secrets.scanMode)"
 
-#: src/features/prompt-lint-card.ts:191
+#: src/features/prompt-lint-card.ts:190
 msgid "Secrets"
 msgstr "Rahasia"
 
@@ -5333,15 +5389,15 @@ msgstr "Pemeriksaan keamanan: {0} temuan"
 msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
 msgstr "Pemeriksaan keamanan: {0} temuan di blok ini — tinjau sebelum menerapkan (petunjuk perbaikan ada di footer)."
 
-#: src/features/branch-panel.ts:388
+#: src/features/branch-panel.ts:387
 msgid "Select a branch leaf to annotate first."
 msgstr "Pilih daun cabang untuk memberi anotasi terlebih dahulu."
 
-#: src/features/session-modes-bar.ts:327
+#: src/features/session-modes-bar.ts:332
 msgid "Select a session mode first."
 msgstr "Pilih mode sesi terlebih dahulu."
 
-#: src/features/export-dialog.ts:200
+#: src/features/export-dialog.ts:199
 msgid "Select all"
 msgstr "Pilih semua"
 
@@ -5349,7 +5405,7 @@ msgstr "Pilih semua"
 msgid "Select all notes"
 msgstr "Pilih semua"
 
-#: src/features/export-dialog.ts:204
+#: src/features/export-dialog.ts:203
 msgid "Select none"
 msgstr "Batalkan pemilihan"
 
@@ -5366,11 +5422,11 @@ msgstr "dipilih"
 msgid "Selector hot-patches"
 msgstr "ot-patch selektor"
 
-#: src/features/prompt-lint-card.ts:370
+#: src/features/prompt-lint-card.ts:369
 msgid "Send allowed for this draft"
 msgstr "Pengiriman diizinkan untuk draf ini"
 
-#: src/features/prompt-lint-card.ts:366
+#: src/features/prompt-lint-card.ts:365
 msgid "Send anyway"
 msgstr "Kirim saja"
 
@@ -5389,20 +5445,20 @@ msgstr "Kirim sekarang"
 msgid "Senior code review focusing on bugs, security edge cases, race conditions, and maintainability."
 msgstr "Tinjauan kode senior dengan fokus pada bug, kasus edge case keamanan, kondisi race, dan maintainabilitas."
 
-#: src/features/workflow-runner-panel.ts:368
+#: src/features/workflow-runner-panel.ts:373
 msgid "Sent? Capture the answer, then continue."
 msgstr "Sudah dikirim? Tangkap jawaban lalu lanjutkan."
 
-#: src/features/session-modes-bar.ts:284
+#: src/features/session-modes-bar.ts:289
 msgid "Session mode off."
 msgstr "Mode sesi dimatikan."
 
 #. placeholder {0}: active.label
-#: src/features/session-modes-bar.ts:269
+#: src/features/session-modes-bar.ts:274
 msgid "Session mode: {0}"
 msgstr "Mode sesi: {0}"
 
-#: src/features/session-modes-bar.ts:269
+#: src/features/session-modes-bar.ts:274
 msgid "Session mode: none"
 msgstr "Mode sesi: tidak ada"
 
@@ -5414,15 +5470,15 @@ msgstr "Sesi diatur ulang."
 msgid "Set an https collection endpoint to preview the payload."
 msgstr "Atur titik pengumpulan https untuk pratinjau muatan."
 
-#: src/features/session-modes-bar.ts:55
+#: src/features/session-modes-bar.ts:54
 msgid "Set the thread to Architect mode — systems and trade-offs before code."
 msgstr "Mengubah utas ke mode Arsitek — sistem dan trade-off sebelum kode."
 
-#: src/features/session-modes-bar.ts:57
+#: src/features/session-modes-bar.ts:56
 msgid "Set the thread to Debugger mode — evidence-first root-cause analysis."
 msgstr "Mengubah utas ke mode Debugger — analisis akar masalah berbasis bukti."
 
-#: src/features/session-modes-bar.ts:56
+#: src/features/session-modes-bar.ts:55
 msgid "Set the thread to Reviewer mode — rigorous, structured code review."
 msgstr "Mengubah utas ke mode Pengulas — tinjauan kode yang ketat dan terstruktur."
 
@@ -5480,19 +5536,19 @@ msgstr "Tampilkan cheat sheet ini"
 msgid "Showing {0} of {1} entries"
 msgstr "Menampilkan {0} dari {1} entri"
 
-#: src/features/compare-panel.ts:285
+#: src/features/compare-panel.ts:284
 msgid "Side A"
 msgstr "Sisi A"
 
-#: src/features/compare-panel.ts:287
+#: src/features/compare-panel.ts:286
 msgid "Side A answer"
 msgstr "Jawaban Sisi A"
 
-#: src/features/compare-panel.ts:289
+#: src/features/compare-panel.ts:288
 msgid "Side B"
 msgstr "Sisi B"
 
-#: src/features/compare-panel.ts:291
+#: src/features/compare-panel.ts:290
 msgid "Side B answer"
 msgstr "Jawaban Sisi B"
 
@@ -5541,7 +5597,7 @@ msgid "Skill \"{0}\" added"
 msgstr "Skill \"{0}\" ditambahkan"
 
 #. placeholder {0}: action.name
-#: src/features/deep-links.ts:303
+#: src/features/deep-links.ts:302
 msgid "Skill \"{0}\" imported — review it to enable"
 msgstr "Skill \"{0}\" diimpor — tinjau untuk mengaktifkan"
 
@@ -5604,9 +5660,9 @@ msgstr "Skill diperbarui — dikarantina hingga ditinjau ulang"
 msgid "Skill write failed"
 msgstr "Penulisan skill gagal"
 
-#: src/features/palette/view.ts:92
-#: src/features/palette/view.ts:159
-#: src/popup.ts:271
+#: src/features/palette/view.ts:95
+#: src/features/palette/view.ts:162
+#: src/popup.ts:268
 msgid "Skills"
 msgstr "Skills"
 
@@ -5636,40 +5692,40 @@ msgstr "Lampiran paste pintar"
 msgid "Smart paste confidence (%)"
 msgstr "Keyakinan paste pintar (%)"
 
-#: src/features/snippet-panel.ts:313
+#: src/features/snippet-panel.ts:312
 msgid "Snippet copied — no composer found."
 msgstr "Cuplikan kode disalin — tidak ditemukan komposer."
 
-#: src/features/snippet-panel.ts:408
+#: src/features/snippet-panel.ts:407
 msgid "Snippet copied verbatim."
 msgstr "Cuplikan kode disalin secara harfiah."
 
-#: src/features/snippet-panel.ts:206
+#: src/features/snippet-panel.ts:205
 msgid "Snippet kind filter"
 msgstr "Filter jenis cuplikan kode"
 
-#: src/features/snippet-panel.ts:185
-#: src/features/snippet-panel.ts:190
+#: src/features/snippet-panel.ts:184
+#: src/features/snippet-panel.ts:189
 msgid "Snippet library"
 msgstr "Perpustakaan cuplikan kode"
 
-#: src/features/snippet-panel.ts:243
+#: src/features/snippet-panel.ts:242
 msgid "Snippet library opened"
 msgstr "Perpustakaan cuplikan kode dibuka"
 
-#: src/features/code-repair.ts:1787
+#: src/features/code-repair.ts:1786
 msgid "Snippet save failed"
 msgstr "Penyimpanan cuplikan kode gagal"
 
-#: src/features/snippet-panel.ts:290
+#: src/features/snippet-panel.ts:289
 msgid "Snippet save refused — check the size caps."
 msgstr "Penyimpanan cuplikan kode ditolak — periksa batas ukuran."
 
-#: src/features/code-repair.ts:1794
+#: src/features/code-repair.ts:1793
 msgid "Snippet saved to the library"
 msgstr "Cuplikan kode disimpan ke perpustakaan"
 
-#: src/features/snippet-panel.ts:297
+#: src/features/snippet-panel.ts:296
 msgid "Snippet saved to the library."
 msgstr "Cuplikan kode disimpan ke perpustakaan."
 
@@ -5701,17 +5757,17 @@ msgstr "Urutkan baris"
 msgid "Sorted by"
 msgstr "Diurutkan berdasarkan"
 
-#: src/features/citations-panel.ts:175
-#: src/features/citations-panel.ts:180
+#: src/features/citations-panel.ts:174
+#: src/features/citations-panel.ts:179
 #: src/features/thread-rail.ts:295
 msgid "Sources"
 msgstr "Sumber"
 
-#: src/features/citations-panel.ts:246
+#: src/features/citations-panel.ts:245
 msgid "Sources copied as BibTeX."
 msgstr "Sumber disalin sebagai BibTeX."
 
-#: src/features/citations-panel.ts:243
+#: src/features/citations-panel.ts:242
 msgid "Sources copied as Markdown."
 msgstr "Sumber disalin sebagai Markdown."
 
@@ -5736,7 +5792,7 @@ msgstr "Distage ke indeks"
 msgid "Staging failed"
 msgstr "Staging gagal"
 
-#: src/popup.ts:278
+#: src/popup.ts:275
 msgid "Star on GitHub"
 msgstr "Bintangi di GitHub"
 
@@ -5744,7 +5800,7 @@ msgstr "Bintangi di GitHub"
 msgid "Start a new thread with the carry-over summary inserted"
 msgstr "Mulai utas baru dengan ringkasan disisipkan"
 
-#: src/features/workflow-runner-panel.ts:220
+#: src/features/workflow-runner-panel.ts:225
 msgid "Start custom workflow"
 msgstr "Mulai alur kustom"
 
@@ -5762,8 +5818,8 @@ msgstr "Mulai menggunakan Vexel"
 
 #. placeholder {0}: doc.name
 #. placeholder {0}: row.name
-#: src/features/workflow-runner-panel.ts:207
-#: src/features/workflow-runner-panel.ts:241
+#: src/features/workflow-runner-panel.ts:212
+#: src/features/workflow-runner-panel.ts:246
 msgid "Start workflow {0}"
 msgstr "Mulai alur {0}"
 
@@ -5773,7 +5829,7 @@ msgstr "Statistik disalin ke papan klip sebagai JSON."
 
 #. placeholder {0}: String(stepIndex)
 #. placeholder {1}: String(workflow.steps.length)
-#: src/features/workflow-runner-panel.ts:265
+#: src/features/workflow-runner-panel.ts:270
 msgid "Step {0} of {1}"
 msgstr "Langkah {0} dari {1}"
 
@@ -5817,7 +5873,7 @@ msgstr "Penggunaan penyimpanan sehat"
 msgid "Storage used {0} MB of {1} MB"
 msgstr "Penyimpanan terpakai {0} MB dari {1} MB"
 
-#: src/features/snippet-panel.ts:237
+#: src/features/snippet-panel.ts:236
 msgid "Stored sealed on this device only."
 msgstr "Tersimpan terenkripsi hanya di perangkat ini."
 
@@ -5862,11 +5918,11 @@ msgstr "Saran (tidak ada yang diterapkan tanpa Adopsi)"
 msgid "Suggestions (nothing is stored without approval)"
 msgstr "Saran (tidak ada yang disimpan tanpa persetujuan)"
 
-#: src/features/budget-panel.ts:299
+#: src/features/budget-panel.ts:298
 msgid "Summarize"
 msgstr "Ringkas"
 
-#: src/features/reading-panel.ts:254
+#: src/features/reading-panel.ts:253
 msgid "Summarize again"
 msgstr "Ringkas lagi"
 
@@ -5874,7 +5930,7 @@ msgstr "Ringkas lagi"
 msgid "Summarize code"
 msgstr "Ringkas kode"
 
-#: src/features/reading-panel.ts:429
+#: src/features/reading-panel.ts:428
 msgid "Summarizing on-device…"
 msgstr "Meringkas di perangkat…"
 
@@ -5911,11 +5967,11 @@ msgstr "Sinkronisasi tidak tersedia — jendela ini berdiri sendiri."
 msgid "Synced across tabs."
 msgstr "Tersinkron lintas tab."
 
-#: src/features/code-repair.ts:607
+#: src/features/code-repair.ts:606
 msgid "Syntax issue detected by native formatter"
 msgstr "Masalah sintaks terdeteksi oleh formatter asli"
 
-#: src/features/code-repair.ts:183
+#: src/features/code-repair.ts:182
 msgid "Syntax verified by parser"
 msgstr "Sintaks diverifikasi oleh parser"
 
@@ -5931,11 +5987,11 @@ msgstr "Alat tabel"
 msgid "Tag"
 msgstr "Tag"
 
-#: src/features/snippet-panel.ts:415
+#: src/features/snippet-panel.ts:414
 msgid "tag name"
 msgstr "nama tag"
 
-#: src/features/snippet-panel.ts:412
+#: src/features/snippet-panel.ts:411
 msgid "Tag…"
 msgstr "Tag…"
 
@@ -5971,19 +6027,19 @@ msgstr "Uji coba"
 msgid "Test run (insert without sending)"
 msgstr "Uji coba (sisipkan tanpa mengirim)"
 
-#: src/features/ocr-preview-card.ts:330
+#: src/features/ocr-preview-card.ts:329
 msgid "Text recognition failed — attach the image only."
 msgstr "Pengenalan teks gagal — lampirkan gambar saja."
 
-#: src/features/ocr-preview-card.ts:275
+#: src/features/ocr-preview-card.ts:274
 msgid "Text recognition is off — enable it in settings."
 msgstr "Pengenalan teks dimatikan — aktifkan di pengaturan."
 
-#: src/features/ocr-preview-card.ts:239
+#: src/features/ocr-preview-card.ts:238
 msgid "Text recognition opened"
 msgstr "Pengenalan teks dibuka"
 
-#: src/features/ocr-preview-card.ts:276
+#: src/features/ocr-preview-card.ts:275
 msgid "Text recognition refused on this device."
 msgstr "Pengenalan teks ditolak di perangkat ini."
 
@@ -5999,7 +6055,7 @@ msgstr "Log aktivitas butuh companion lokal — jalankan vexel-companion."
 msgid "The available speech engine may send audio off this device — allow cloud engines in settings first."
 msgstr "Mesin ucapan yang tersedia dapat mengirim audio keluar dari perangkat ini — izinkan mesin cloud di pengaturan terlebih dahulu."
 
-#: src/features/branch-panel.ts:358
+#: src/features/branch-panel.ts:357
 msgid "The branch tree needs the thread library — enable it in settings first."
 msgstr "Pohon cabang memerlukan pustaka thread — aktifkan di pengaturan terlebih dahulu."
 
@@ -6015,7 +6071,7 @@ msgstr "Model browser bawaan dan mesin lokal terbundel — semuanya berjalan di 
 msgid "The channel check failed — bundled selectors stay active."
 msgstr "emeriksaan kanal gagal — selektor bawaan tetap aktif."
 
-#: src/features/clipper-panel.ts:292
+#: src/features/clipper-panel.ts:291
 msgid "The clip is over the size cap — trim it first."
 msgstr "Clip melebihi batas ukuran — potong terlebih dahulu."
 
@@ -6063,7 +6119,7 @@ msgstr "Capture DevTools dinonaktifkan di pengaturan Vexel — aktifkan kembali 
 msgid "The draft has no explicit ask — state what you want done."
 msgstr "Draf tidak memiliki permintaan eksplisit — nyatakan apa yang ingin Anda lakukan."
 
-#: src/features/prompt-lint-card.ts:180
+#: src/features/prompt-lint-card.ts:179
 msgid "The draft is missing structure — goal, constraints or expected output."
 msgstr "Draf kehilangan struktur — tujuan, batasan, atau output yang diharapkan."
 
@@ -6087,7 +6143,7 @@ msgstr "Log kosong."
 msgid "The metrics channel status is unavailable in this context."
 msgstr "Status salur metrik tidak tersedia dalam konteks ini."
 
-#: src/features/session-modes-bar.ts:334
+#: src/features/session-modes-bar.ts:339
 msgid "The mode text applies to the first message of this thread."
 msgstr "Teks mode berlaku untuk pesan pertama utas ini."
 
@@ -6123,7 +6179,7 @@ msgstr "Keahlian memiliki kesalahan validasi — simpan dengan timpa atau perbai
 msgid "The speech engine failed (network)."
 msgstr "Mesin ucapan gagal (jaringan)."
 
-#: src/features/workflow-runner-panel.ts:412
+#: src/features/workflow-runner-panel.ts:417
 msgid "The stored workflow state is unavailable — start a workflow instead."
 msgstr "Status alur tersimpan tidak tersedia — mulai sebuah alur."
 
@@ -6145,17 +6201,17 @@ msgstr "Tema"
 
 #: src/features/workspace-picker-surface.ts:67
 msgid "This bridge still serves your legacy $HOME root — register real workspaces instead:"
-msgstr ""
+msgstr "This bridge still serves your legacy $HOME root — register real workspaces instead:"
 
-#: src/fs-host/main.ts:319
+#: src/fs-host/main.ts:473
 msgid "This browser has no File System Access API — use the paired bridge instead."
 msgstr "Browser ini tidak memiliki File System Access API — gunakan bridge yang dipasangkan sebagai gantinya."
 
-#: src/features/prompt-lint-card.ts:179
+#: src/features/prompt-lint-card.ts:178
 msgid "This content is over the size cap — attach it as a file instead."
 msgstr "Konten ini melebihi batas ukuran — lampirkan sebagai file."
 
-#: src/features/ocr-preview-card.ts:287
+#: src/features/ocr-preview-card.ts:286
 msgid "This device cannot decode the screenshot — attach the image only."
 msgstr "Perangkat ini tidak dapat mendekode tangkapan layar — lampirkan gambar saja."
 
@@ -6177,19 +6233,19 @@ msgid "This is a private repository — its content would be attached to your as
 msgstr "Ini adalah repositori pribadi — kontennya akan dilampirkan ke tab asisten Anda."
 
 #. placeholder {0}: verdict.message
-#: src/features/deep-links.ts:227
+#: src/features/deep-links.ts:226
 msgid "This link was refused: {0}"
 msgstr "Tautan ini ditolak: {0}"
 
-#: src/features/clipper-panel.ts:136
+#: src/features/clipper-panel.ts:135
 msgid "This page looks like a banking or payments site."
 msgstr "Halaman ini terlihat seperti situs perbankan atau pembayaran."
 
-#: src/features/clipper-panel.ts:138
+#: src/features/clipper-panel.ts:137
 msgid "This page looks like a health or medical portal."
 msgstr "Halaman ini terlihat seperti portal kesehatan atau medis."
 
-#: src/features/clipper-panel.ts:137
+#: src/features/clipper-panel.ts:136
 msgid "This page looks like an email inbox."
 msgstr "Halaman ini terlihat seperti kotak masuk email."
 
@@ -6201,7 +6257,7 @@ msgstr "Ini menghapus secara permanen setiap entri penyimpanan Vexel, cache jawa
 msgid "This prompt cannot be converted into a valid skill."
 msgstr "Prompt ini tidak dapat dikonversi menjadi skill yang valid."
 
-#: src/features/compare-panel.ts:278
+#: src/features/compare-panel.ts:277
 msgid "This thread"
 msgstr "Thread ini"
 
@@ -6214,7 +6270,7 @@ msgid "Thread captured"
 msgstr "Thread tertangkap"
 
 #: src/options.ts:113
-#: src/popup.ts:407
+#: src/popup.ts:400
 msgid "Thread export & TOC"
 msgstr "Ekspor thread & Daftar isi"
 
@@ -6278,7 +6334,7 @@ msgstr "Tip: arahkan ke blok kode apa pun untuk menyimpannya ke file"
 msgid "Tip: type / for instant prompt skills"
 msgstr "Tip: ketik / untuk kemampuan prompt instan"
 
-#: src/features/reading-panel.ts:231
+#: src/features/reading-panel.ts:230
 msgid "TL;DR"
 msgstr "TL;DR"
 
@@ -6286,8 +6342,8 @@ msgstr "TL;DR"
 msgid "To skill"
 msgstr "Ke kemampuan"
 
-#: src/features/reading-panel.ts:519
-#: src/features/reading-panel.ts:527
+#: src/features/reading-panel.ts:518
+#: src/features/reading-panel.ts:526
 msgid "TODO"
 msgstr "TODO"
 
@@ -6312,7 +6368,7 @@ msgstr "Estimasi token"
 msgid "tokens"
 msgstr "token"
 
-#: src/popup.ts:705
+#: src/popup.ts:698
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Terlalu banyak percobaan — buat kode baru di jembatan"
 
@@ -6360,11 +6416,11 @@ msgstr "Pemicu (dipisahkan koma)"
 msgid "truncated"
 msgstr "dipotong"
 
-#: src/features/skill-review.ts:322
+#: src/features/skill-review.ts:323
 msgid "Trust & enable"
 msgstr "Percaya dan aktifkan"
 
-#: src/features/skill-review.ts:197
+#: src/features/skill-review.ts:198
 msgid "Trusted — reviewed by you on this device."
 msgstr "Dipercaya — telah diperiksa oleh Anda di perangkat ini."
 
@@ -6373,17 +6429,17 @@ msgid "Try it in the sandbox below — the step completes when you invoke a real
 msgstr "Coba di sandbox di bawah — langkah selesai saat Anda memanggil kemampuan bawaan yang nyata."
 
 #. placeholder {0}: String(turn.ordinal + 1)
-#: src/features/export-dialog.ts:218
+#: src/features/export-dialog.ts:217
 msgid "Turn {0}"
 msgstr "Aktifkan {0}"
 
 #. placeholder {0}: String(turn.ordinal + 1)
 #. placeholder {1}: String(model.turns[index]?.tokens ?? 0)
-#: src/features/budget-panel.ts:392
+#: src/features/budget-panel.ts:391
 msgid "Turn {0}: ~ {1} tokens"
 msgstr "Aktifkan {0}: ~ {1} token"
 
-#: src/features/export-dialog.ts:192
+#: src/features/export-dialog.ts:191
 #: src/features/export-panel.ts:295
 msgid "Turns"
 msgstr "Putaran"
@@ -6396,7 +6452,7 @@ msgstr "Putaran yang akan ditampilkan"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "Tutorial selesai — progres disimpan secara lokal"
 
-#: src/popup.ts:262
+#: src/popup.ts:259
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Ketik @ di Mode Google AI untuk memilih folder lokal, atau mulai jembatan CLI opsional:"
 
@@ -6408,7 +6464,7 @@ msgstr "Ketik / di mana saja untuk memanggil kemampuan yang dapat digunakan kemb
 msgid "Type / here to try a skill…"
 msgstr "Ketik / di sini untuk mencoba kemampuan…"
 
-#: src/features/branch-panel.ts:393
+#: src/features/branch-panel.ts:392
 msgid "Type an annotation first."
 msgstr "Ketik anotasi terlebih dahulu."
 
@@ -6434,8 +6490,11 @@ msgstr "Unarsipkan"
 msgid "unavailable"
 msgstr "tidak tersedia"
 
-#: src/features/code-save.ts:806
-#: src/features/code-save.ts:928
+#: src/features/code-save.ts:752
+#: src/features/code-save.ts:812
+#: src/features/code-save.ts:902
+#: src/features/code-save.ts:1030
+#: src/features/code-save.ts:1052
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Urungkan"
@@ -6444,8 +6503,9 @@ msgstr "Urungkan"
 msgid "Undo all"
 msgstr "Urungkan semua"
 
-#: src/features/code-save.ts:815
-#: src/features/code-save.ts:936
+#: src/features/code-save.ts:675
+#: src/features/code-save.ts:911
+#: src/features/code-save.ts:1060
 msgid "Undo failed"
 msgstr "Pembatalan gagal"
 
@@ -6453,7 +6513,7 @@ msgstr "Pembatalan gagal"
 msgid "Undo failed for some files"
 msgstr "Pembatalan gagal untuk beberapa file"
 
-#: src/features/prompt-lint-card.ts:270
+#: src/features/prompt-lint-card.ts:269
 msgid "Undo fix"
 msgstr "Urungkan perbaikan"
 
@@ -6461,7 +6521,7 @@ msgstr "Urungkan perbaikan"
 msgid "Undo reset"
 msgstr "Urungkan atur ulang"
 
-#: src/features/branch-panel.ts:341
+#: src/features/branch-panel.ts:340
 #: src/features/prompt-history-panel.ts:462
 msgid "Unfavorite"
 msgstr "Hapus dari favorit"
@@ -6476,7 +6536,7 @@ msgstr "Hapus kemampuan"
 
 #. placeholder {0}: String(unique.a.length)
 #. placeholder {1}: String(unique.b.length)
-#: src/features/compare-panel.ts:532
+#: src/features/compare-panel.ts:531
 msgid "unique: {0} in A, {1} in B"
 msgstr "unik: {0} di A, {1} di B"
 
@@ -6489,7 +6549,7 @@ msgstr "Tidak diketahui"
 msgid "Unpin"
 msgstr "Lepas pin"
 
-#: src/features/citations-panel.ts:338
+#: src/features/citations-panel.ts:337
 msgid "Unreachable"
 msgstr "Tidak dapat dijangkau"
 
@@ -6497,8 +6557,8 @@ msgstr "Tidak dapat dijangkau"
 msgid "unresolved references"
 msgstr "referensi tak terpecahkan"
 
-#: src/features/compare-panel.ts:123
-#: src/features/compare-panel.ts:637
+#: src/features/compare-panel.ts:122
+#: src/features/compare-panel.ts:636
 #: src/features/thread-library-panel.ts:572
 #: src/features/thread-library-panel.ts:731
 msgid "Untitled thread"
@@ -6517,8 +6577,8 @@ msgstr "terbaru"
 msgid "Update applied: {0}"
 msgstr "embaruan diterapkan: {0}"
 
-#: src/features/skill-review.ts:263
-#: src/features/skill-review.ts:312
+#: src/features/skill-review.ts:264
+#: src/features/skill-review.ts:313
 msgid "Update diff (pinned → latest)"
 msgstr "Perbarui diff (terpin → terbaru)"
 
@@ -6545,7 +6605,7 @@ msgid "used {0} times"
 msgstr "digunakan {0} kali"
 
 #. placeholder {0}: String(name)
-#: src/features/snippet-panel.ts:361
+#: src/features/snippet-panel.ts:360
 msgid "Value for {0}"
 msgstr "Nilai untuk {0}"
 
@@ -6553,7 +6613,7 @@ msgstr "Nilai untuk {0}"
 msgid "Variables palette"
 msgstr "Palet variabel"
 
-#: src/features/snippet-panel.ts:355
+#: src/features/snippet-panel.ts:354
 msgid "Variables:"
 msgstr "Variabel:"
 
@@ -6624,7 +6684,7 @@ msgstr "Memverifikasi…"
 msgid "Very new"
 msgstr "Sangat baru"
 
-#: src/fs-host/main.ts:259
+#: src/fs-host/main.ts:413
 msgid "Vexel — Connect a folder"
 msgstr "Vexel — Sambungkan folder"
 
@@ -6644,19 +6704,19 @@ msgstr "Konteks forge Vexel"
 msgid "Vexel GitHub context"
 msgstr "Konteks GitHub Vexel"
 
-#: src/features/session-modes-bar.ts:207
+#: src/features/session-modes-bar.ts:212
 msgid "Vexel mode placement"
 msgstr "Penempatan mode Vexel"
 
-#: src/fs-host/main.ts:281
+#: src/fs-host/main.ts:435
 msgid "Vexel reads files you attach and writes files you save — only inside the folder you pick here. The folder is remembered by the extension itself, never by the web page."
 msgstr "Vexel membaca file yang Anda lampirkan dan menulis file yang Anda simpan — hanya di dalam folder yang Anda pilih di sini. Folder diingat oleh ekstensi itu sendiri, bukan oleh halaman web."
 
-#: src/features/session-modes-bar.ts:193
+#: src/features/session-modes-bar.ts:198
 msgid "Vexel session mode"
 msgstr "Mode sesi Vexel"
 
-#: src/features/session-modes-bar.ts:185
+#: src/features/session-modes-bar.ts:190
 msgid "Vexel session modes"
 msgstr "Mode sesi Vexel"
 
@@ -6673,7 +6733,7 @@ msgstr "Vexel tetap tidak aktif di asal yang belum Anda berikan — mengaktifkan
 #~ msgid "Vexel tutorials"
 #~ msgstr "Tutorial Vexel"
 
-#: src/boot.ts:64
+#: src/boot.ts:68
 msgid "Vexel was updated — reload the page to re-enable it."
 msgstr "Vexel diperbarui — muat ulang halaman untuk mengaktifkannya kembali."
 
@@ -6702,17 +6762,17 @@ msgid "Voice dictation is off — enable it in settings first."
 msgstr "Dikte suara mati — aktifkan terlebih dahulu di pengaturan."
 
 #. placeholder {0}: model.warnings.length
-#: src/features/skill-review.ts:206
+#: src/features/skill-review.ts:207
 msgid "Warnings ({0}, {criticals} critical)"
 msgstr "Peringatan ({0}, {criticals} kritis)"
 
 #. placeholder {0}: model.warnings.length
-#: src/features/skill-review.ts:207
+#: src/features/skill-review.ts:208
 msgid "Warnings ({0})"
 msgstr "Peringatan ({0})"
 
-#: src/features/clipper-panel.ts:161
-#: src/features/clipper-panel.ts:166
+#: src/features/clipper-panel.ts:160
+#: src/features/clipper-panel.ts:165
 msgid "Web clipper"
 msgstr "Pengintip web"
 
@@ -6746,23 +6806,23 @@ msgid "Workers are unavailable in this context."
 msgstr "Worker tidak tersedia dalam konteks ini."
 
 #. placeholder {0}: action.workflow.name
-#: src/features/deep-links.ts:319
+#: src/features/deep-links.ts:318
 msgid "Workflow \"{0}\" imported"
 msgstr "Alur kerja \"{0}\" diimpor"
 
-#: src/features/workflow-runner-panel.ts:294
+#: src/features/workflow-runner-panel.ts:299
 msgid "Workflow complete."
 msgstr "Alur selesai."
 
-#: src/features/workflow-runner-panel.ts:286
+#: src/features/workflow-runner-panel.ts:291
 msgid "Workflow ended."
 msgstr "Alur diakhiri."
 
-#: src/features/workflow-runner-panel.ts:175
+#: src/features/workflow-runner-panel.ts:180
 msgid "Workflow prompt inserted — review and send it yourself."
 msgstr "Prompt alur disisipkan — tinjau dan kirim sendiri."
 
-#: src/features/workflow-runner-panel.ts:197
+#: src/features/workflow-runner-panel.ts:202
 msgid "Workflows"
 msgstr "Alur kerja"
 
@@ -6772,7 +6832,7 @@ msgstr "ruang kerja"
 
 #: src/features/workspace-picker-surface.ts:88
 msgid "Workspace"
-msgstr ""
+msgstr "Workspace"
 
 #: src/features/command-run-surface.ts:58
 msgid "Workspace commands"
@@ -6798,7 +6858,7 @@ msgstr "Lipat baris"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "Tulis pengujian dengan /test-suite"
 
-#: src/popup.ts:707
+#: src/popup.ts:700
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Kode pasangan salah — periksa jendela jembatan"
 
@@ -6810,7 +6870,7 @@ msgstr "Anda sedang offline dan hanya mesin cloud yang tersedia."
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "Draf komposer Anda kosong — tulis prompt terlebih dahulu."
 
-#: src/popup.ts:260
+#: src/popup.ts:257
 msgid "Zero-Server Mode Ready"
 msgstr "Mode Nol-Server Siap"
 
