@@ -20,7 +20,13 @@ export interface AttachRunnerDeps {
   content: ContentSource
   inserter: Inserter
   notify: NotifyFn
-  onAttach?: (chip: { kind: 'file' | 'skill' | 'pack'; label: string; relPath?: string }) => void
+  onAttach?: (chip: {
+    kind: 'file' | 'skill' | 'pack'
+    label: string
+    relPath?: string
+    /** M100: the workspace files behind the chip — the live version cache seeds from these. */
+    files?: ReadonlyArray<{ relPath: string; content: string }>
+  }) => void
 }
 
 type ReadEntry = { name: string; relPath: string; isDir: boolean }
@@ -85,14 +91,24 @@ export function createAttachRunner(deps: AttachRunnerDeps) {
         )
         .join('\n\n')
       const label = 'context-pack.md (' + String(ok.length) + ' files)'
-      deps.onAttach?.({ kind: 'pack', label, relPath: label })
+      deps.onAttach?.({
+        kind: 'pack',
+        label,
+        relPath: label,
+        files: ok.map((r) => ({ relPath: r.entry.relPath, content: r.content })),
+      })
       inserter.attach(body, label, charsToStrip)
       return
     }
     for (const r of ok) {
       const wrapped =
         '### File: ' + BT1 + r.entry.relPath + BT1 + '\n\n' + BT3 + '\n' + r.content + '\n' + BT3
-      deps.onAttach?.({ kind: 'file', label: r.entry.name, relPath: r.entry.relPath })
+      deps.onAttach?.({
+        kind: 'file',
+        label: r.entry.name,
+        relPath: r.entry.relPath,
+        files: [{ relPath: r.entry.relPath, content: r.content }],
+      })
       inserter.attach(wrapped, r.entry.name + '.txt', charsToStrip)
     }
   }
