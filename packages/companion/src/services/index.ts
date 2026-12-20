@@ -94,6 +94,7 @@ import {
   parseSecretRef,
   planRotationReminder,
   planSecretRemoval,
+  sha256Hex,
   type PatchPipelineRunResult,
   type PipelineStepReport,
   type PipelineAppliedWrite,
@@ -402,6 +403,29 @@ function requireTrustedWorkspace(p: HostParams, selector: string): WorkspaceReco
  * action it was asked for, successful or not. The gate is armed only when
  * the host mounted a policy store.
  */
+/**
+ * M100: resolve the RAW content hash for one workspace-relative path at
+ * attach time (the conversation attached a possibly M18-masked view; the
+ * watcher batches hash the raw bytes, so the version record must be the
+ * raw hash for the hash-identical skip to compare like with like). One
+ * M16-confined read per registered workspace; none resolving answers ''
+ * — the planner then never skips, the honest noisy side.
+ */
+async function resolveLiveAttachHash(p: HostParams, relPath: string): Promise<string> {
+  for (const ws of p.workspaces) {
+    const resolved = await p.guard.resolve(ws.id, relPath, 'read')
+    if (!resolved.ok) continue
+    if (resolved.abs === resolved.workspace.path) continue
+    try {
+      const bytes = await fs.readFile(resolved.abs)
+      return await sha256Hex(new Uint8Array(bytes))
+    } catch {
+      continue
+    }
+  }
+  return ''
+}
+
 function requireGrant(
   p: HostParams,
   method: string,
@@ -3224,7 +3248,17 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
           throw new BridgeError('E_INVALID', 400, 'live context host not mounted')
         const params = body(p)
         requireGrant(p, 'live.attach', params)
-        p.liveContexts.attach(str(params['threadKey']), str(params['relPath']), str(params['hash']))
+        const relPath = str(params['relPath'])
+        // M100: the caller may pin the hash of what IT attached (the
+        // conversation view); when absent the daemon resolves the RAW
+        // current hash itself — one M16-confined read per registered
+        // workspace, so the hash-identical skip compares like with like.
+        const rawHash = params['hash']
+        const hash =
+          typeof rawHash === 'string' && rawHash.length >= 8
+            ? str(rawHash)
+            : await resolveLiveAttachHash(p, relPath)
+        p.liveContexts.attach(str(params['threadKey']), relPath, hash)
         return { ok: true }
       },
     },
