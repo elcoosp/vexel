@@ -3,10 +3,13 @@
  *
  * The per-turn lifecycle state combines, in priority order: the completion
  * anchors (`data-complete`, the following-response marker), the adaptive
- * mutation-quiescence window (250–600 ms) and the composer's stop/send
+ * mutation-quiescence window (250–600 ms), the composer's stop/send
  * affordance (role + position — the plate's action-button count, never
- * label text). Every decision is logged debug-level so false positives are
- * diagnosable from the diagnostics bundle.
+ * label text) and the page's network-activity signal ("network idle from
+ * the observer hub" — the injected `networkIdle` accessor; production wires
+ * the observer hub's accessor over the shared resource-timing tracker).
+ * Every decision is logged debug-level so false positives are diagnosable
+ * from the diagnostics bundle.
  *
  * Run: node examples/turn-state.mts
  */
@@ -56,6 +59,19 @@ clock += 1_000
 console.log(
   `  t=${clock} ms  turnState = ${adapter.turnState(turn)}  (adaptive window learned the cadence)`
 )
+
+// The fourth signal — "network idle from the observer hub". The same stall
+// with the network still in flight (the model pauses between chunks) stays
+// streaming: the accessor is injected, absent → the signal abstains.
+const networkedAdapter = createGoogleAiModeAdapter({
+  doc: document,
+  now,
+  networkIdle: () => false,
+})
+networkedAdapter.detect()
+const networkedTurn = networkedAdapter.turns()[0]!
+console.log('\nThe same stall with the page network still in flight (hub accessor wired):')
+console.log(`  t=${clock} ms  turnState = ${networkedAdapter.turnState(networkedTurn)}`)
 
 console.log('\nThe host stamps completion (authoritative):')
 turn.root.setAttribute('data-complete', 'true')
