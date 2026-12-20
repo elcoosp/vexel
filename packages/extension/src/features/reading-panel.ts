@@ -58,7 +58,6 @@ import {
 import { getSettingsSnapshot } from '../settings/store.ts'
 import type { FeatureContext } from './host'
 import type { NotifyFn } from './notify-queue'
-import { UI_FONT_SANS, UI_RADII } from './ui-tokens'
 
 // ---------------------------------------------------------------------------
 // The answer sources (this thread's answers over the M49 model)
@@ -120,7 +119,7 @@ const CARD_CSS = `
   border: 1px solid var(--vx-border, #dadce0);
   border-radius: 14px;
   box-shadow: var(--vx-shadow-floating, 0 12px 32px rgba(15, 23, 42, 0.14));
-  font-family: ${UI_FONT_SANS};
+  font-family: var(--vx-font-sans);
   font-size: 12.5px;
   padding: 12px;
   overflow: hidden;
@@ -148,7 +147,7 @@ const CARD_CSS = `
 .label { font-size: 10.5px; color: var(--vx-on-surface-muted, #80868b); font-style: italic; }
 .row-item {
   display: flex; gap: 6px; align-items: baseline; text-align: left;
-  appearance: none; border: 1px solid var(--vx-border-subtle, #eceff1); border-radius: ${UI_RADII.row};
+  appearance: none; border: 1px solid var(--vx-border-subtle, #eceff1); border-radius: var(--vx-radius-row);
   background: var(--vx-surface, #fff); color: inherit; font: inherit; font-size: 12px;
   padding: 6px 8px; cursor: pointer; width: 100%;
 }
