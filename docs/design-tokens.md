@@ -10,6 +10,7 @@ Generated from `packages/ui/src/palette.ts` by `packages/ui/src/tokens-gen.ts` �
 | `--vx-accent-hover` | `#1557b0` |
 | `--vx-accent-text` | `#1967d2` |
 | `--vx-accent-soft` | `#e8f0fe` |
+| `--vx-accent-tint` | `#f0f6ff` |
 | `--vx-accent-border` | `#c6dafc` |
 | `--vx-accent-border-strong` | `#4285f4` |
 | `--vx-surface` | `#ffffff` |
@@ -66,6 +67,7 @@ Contrast pairs (WCAG 2.2):
 | `--vx-accent-hover` | `#aecbfa` |
 | `--vx-accent-text` | `#a8c7fa` |
 | `--vx-accent-soft` | `#1e2f47` |
+| `--vx-accent-tint` | `#1c2b42` |
 | `--vx-accent-border` | `#3c5a80` |
 | `--vx-accent-border-strong` | `#a8c7fa` |
 | `--vx-surface` | `#202124` |
@@ -122,6 +124,7 @@ Contrast pairs (WCAG 2.2):
 | `--vx-accent-hover` | `#0842a0` |
 | `--vx-accent-text` | `#0842a0` |
 | `--vx-accent-soft` | `#dce7fb` |
+| `--vx-accent-tint` | `#e3edfc` |
 | `--vx-accent-border` | `#444746` |
 | `--vx-accent-border-strong` | `#444746` |
 | `--vx-surface` | `#ffffff` |
@@ -169,6 +172,23 @@ Contrast pairs (WCAG 2.2):
 | `--vx-success` on `--vx-surface` | ui | ≥ 3 |
 | `--vx-danger` on `--vx-surface` | ui | ≥ 3 |
 | `--vx-on-surface-subtle` on `--vx-surface` | ui | ≥ 3 |
+
+## Type, radius & elevation (M29)
+
+The non-color primitives (`packages/ui/src/primitives.ts`) — theme-independent, emitted at both `:root` and `:host` scope. They replace the legacy `ui-tokens.ts` constants (M29 deletion box). Spacing deliberately stays per-surface `px`: the surfaces share no measured scale.
+
+| Token | Value |
+|---|---|
+| `--vx-font-sans` | `'Google Sans', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif` |
+| `--vx-font-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` |
+| `--vx-radius-pill` | `999px` |
+| `--vx-radius-panel` | `22px` |
+| `--vx-radius-card` | `16px` |
+| `--vx-radius-row` | `11px` |
+| `--vx-radius-chip` | `8px` |
+| `--vx-shadow-popover` | `0 20px 48px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.06)` |
+| `--vx-shadow-floating` | `0 12px 32px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05)` |
+| `--vx-shadow-subtle` | `0 1px 2px rgba(60, 64, 67, 0.06)` |
 
 ## Motion presets (M32)
 
