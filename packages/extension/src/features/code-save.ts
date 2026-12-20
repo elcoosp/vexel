@@ -16,7 +16,7 @@ import {
   planApply,
   unifiedDiff,
 } from '@vexel/core'
-import { browseLocalFs, writeLocalFsFile } from './local-fs'
+import { browseLocalFs, writeLocalConfirm, writeLocalFsFile, writeLocalUndo } from './local-fs'
 import { looksLikePatch } from '@vexel/core'
 import { securityLintBlockKey } from '@vexel/core'
 import { recordActionUsage, USAGE_KEY_APPLY } from './usage-insights'
@@ -634,15 +634,56 @@ export function initCodeSave(notify: NotifyFn): () => void {
       }
 
       /**
-       * M17: an overwrite is never silent — the bridge returns a
+       * M17: an overwrite is never silent — the transport answers a
        * needs-confirm plan with the unified diff; this renders the preview
-       * and the explicit Overwrite / Keep choice inside the drawer.
+       * and the explicit Overwrite / Keep choice inside the drawer. The
+       * SAME journey runs on both transports (bridge fs.writeConfirm /
+       * fs.undo; local fs.writeLocalConfirm / fs.writeLocalUndo) — M17:
+       * "Same pipeline for FS Access (permission-aware) and bridge."
        */
+      type SaveTransport = 'bridge' | 'local'
+      /** The confirm answer's shape — the same fields on both transports. */
+      type ConfirmWriteAnswer = {
+        ok: boolean
+        relPath?: string
+        bytes?: number
+        journalId?: string
+        message?: string
+        error?: string
+      }
+      /**
+       * M17: the notification's Undo action — one journey per transport
+       * (bridge fs.undo with the workspace selector; local
+       * fs.writeLocalUndo over the fs-host document).
+       */
+      const undoLocalOrBridge = (
+        undoTransport: SaveTransport,
+        journalId: string,
+        undoRelPath: string
+      ): void => {
+        const undo =
+          undoTransport === 'local'
+            ? writeLocalUndo(journalId)
+            : rpc('fs.undo', { journalId, ws: undefined }).then((res) =>
+                res.ok ? res.value : { ok: false, error: res.error.message }
+              )
+        void undo.then((res) => {
+          if (res.ok) {
+            notify({ title: t`Reverted ${undoRelPath}`, kind: 'info' })
+          } else {
+            notify({
+              title: ('error' in res ? res.error : undefined) ?? t`Undo failed`,
+              kind: 'error',
+            })
+          }
+        })
+      }
       const showOverwriteConfirmation = (
         relPath: string,
         planId: string,
         diff: string,
-        fileBody: string
+        fileBody: string,
+        transport: SaveTransport = 'bridge'
       ): void => {
         const warn = document.createElement('div')
         warn.textContent = t`File exists — review the diff, then overwrite:`
@@ -685,17 +726,47 @@ export function initCodeSave(notify: NotifyFn): () => void {
           e.stopPropagation()
           confirmBtn.setAttribute('disabled', '')
           confirmBtn.textContent = t`Saving...`
-          void rpc('fs.writeConfirm', { planId }).then(async (confirmRes) => {
-            const confirmData = confirmRes.ok ? confirmRes.value : undefined
-            if (confirmRes.ok && confirmData?.ok) {
+          // One shape for both transports (M17): the confirm answer carries
+          // ok / bytes / journalId / message / error on the bridge and the
+          // local wire alike, so the drawer branches identically.
+          const applyConfirm: Promise<ConfirmWriteAnswer | undefined> =
+            transport === 'local'
+              ? writeLocalConfirm(planId)
+              : rpc('fs.writeConfirm', { planId }).then((res) =>
+                  res.ok ? res.value : { ok: false, error: res.error.message }
+                )
+          void applyConfirm.then(async (confirmData) => {
+            if (confirmData?.ok) {
               lastWrittenByPath.set(relPath, fileBody)
               markSaved()
-              const remoteBytes = confirmData.bytes ?? 0
-              notify({ title: t`Saved ${relPath} (${remoteBytes} B)`, kind: 'success' })
+              const writtenBytes = confirmData.bytes ?? 0
+              notify({
+                title:
+                  transport === 'local'
+                    ? t`Saved locally: ${relPath} (${writtenBytes} B)`
+                    : t`Saved ${relPath} (${writtenBytes} B)`,
+                kind: 'success',
+                actions: confirmData.journalId
+                  ? [
+                      {
+                        label: t`Undo`,
+                        run: () => undoLocalOrBridge(transport, confirmData.journalId!, relPath),
+                      },
+                    ]
+                  : undefined,
+              })
               window.setTimeout(() => closeDrawer(), 420)
               return
             }
-            if (confirmRes.ok && confirmData && confirmData.error === 'E_DENIED') {
+            if (transport === 'local') {
+              // The local transport IS the fallback — an expired plan or a
+              // host failure shows its reason and never re-routes the bytes.
+              confirmBtn.removeAttribute('disabled')
+              confirmBtn.textContent = t`Overwrite`
+              notify({ title: confirmData?.error || t`Failed to write file`, kind: 'error' })
+              return
+            }
+            if (confirmData && confirmData.error === 'E_DENIED') {
               confirmBtn.removeAttribute('disabled')
               confirmBtn.textContent = t`Overwrite`
               notify({
@@ -704,9 +775,23 @@ export function initCodeSave(notify: NotifyFn): () => void {
               })
               return
             }
-            // Transport-level failure: the zero-server fallback stays
-            // available (a policy denial never reaches this branch).
+            // Bridge transport-level failure: the zero-server fallback stays
+            // available (a policy denial never reaches this branch). The
+            // local transport answers its own needs-confirm when the file
+            // already exists — the drawer handles that in commitSave's flow.
             const localRes = await writeLocalFsFile(relPath, fileBody)
+            if (localRes.status === 'needs-confirm' && localRes.planId) {
+              confirmBtn.removeAttribute('disabled')
+              confirmBtn.textContent = t`Overwrite`
+              showOverwriteConfirmation(
+                relPath,
+                localRes.planId,
+                localRes.diff ?? '',
+                fileBody,
+                'local'
+              )
+              return
+            }
             if (!localRes.ok) {
               confirmBtn.removeAttribute('disabled')
               confirmBtn.textContent = t`Overwrite`
@@ -718,7 +803,18 @@ export function initCodeSave(notify: NotifyFn): () => void {
             // it becomes the merge base for the next overwrite of this path.
             lastWrittenByPath.set(relPath, fileBody)
             const localBytes = localRes.bytes ?? 0
-            notify({ title: t`Saved locally: ${relPath} (${localBytes} B)`, kind: 'success' })
+            notify({
+              title: t`Saved locally: ${relPath} (${localBytes} B)`,
+              kind: 'success',
+              actions: localRes.journalId
+                ? [
+                    {
+                      label: t`Undo`,
+                      run: () => undoLocalOrBridge('local', localRes.journalId!, relPath),
+                    },
+                  ]
+                : undefined,
+            })
             window.setTimeout(() => closeDrawer(), 420)
           })
         })
@@ -892,6 +988,21 @@ export function initCodeSave(notify: NotifyFn): () => void {
           }
           if (!res.ok || !res.data?.ok) {
             const localRes = await writeLocalFsFile(relPath, fileBody)
+            // M17: the local transport runs the SAME pipeline — an overwrite
+            // of an existing local file answers needs-confirm with its own
+            // diff; the file is untouched until the drawer's confirm.
+            if (localRes.status === 'needs-confirm' && localRes.planId) {
+              saveBtn.removeAttribute('disabled')
+              saveBtn.textContent = t`Save`
+              showOverwriteConfirmation(
+                relPath,
+                localRes.planId,
+                localRes.diff ?? '',
+                fileBody,
+                'local'
+              )
+              return
+            }
             if (!localRes.ok) {
               saveBtn.removeAttribute('disabled')
               saveBtn.textContent = t`Save`
@@ -908,7 +1019,20 @@ export function initCodeSave(notify: NotifyFn): () => void {
             // M54: a local fs-host write is still a Vexel write — merge base.
             lastWrittenByPath.set(relPath, fileBody)
             const localBytes = localRes.bytes ?? 0
-            notify({ title: t`Saved locally: ${relPath} (${localBytes} B)`, kind: 'success' })
+            // M17: the local write is journaled — the notification's Undo
+            // action reverts it through fs.writeLocalUndo.
+            notify({
+              title: t`Saved locally: ${relPath} (${localBytes} B)`,
+              kind: 'success',
+              actions: localRes.journalId
+                ? [
+                    {
+                      label: t`Undo`,
+                      run: () => undoLocalOrBridge('local', localRes.journalId!, relPath),
+                    },
+                  ]
+                : undefined,
+            })
             window.setTimeout(() => closeDrawer(), 420)
             return
           }
