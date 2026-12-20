@@ -38,6 +38,7 @@ import { errorLogHandlers, installBackgroundErrorCapture } from './background/er
 import { getMetricsStore, metricsHandlers } from './background/metrics-net'
 import { driftPatchHandlers, hydrateDriftOverrides } from './background/drift-net'
 import { installBridgeResilienceMonitor } from './background/resilience-net'
+import { createLiveRelay } from './background/live-relay'
 import {
   isEncryptedEntryFresh,
   pruneEncryptedCacheEntries,
@@ -394,8 +395,38 @@ const CAPABILITIES = [
   'knowledge.attach',
 ]
 
+const liveRelay = createLiveRelay()
+
 const handlers: RpcHandlerMap = {
   'skills.list': () => fetchBridgeData('skills.list'),
+  // M100 (milestones/M100.md): the live-context surface — the four
+  // registry methods ride the ONE relay session (the workspace
+  // capability at minor >= 1); the daemon's live.nudge events fan out to
+  // the AI-Mode tabs from the same session (createLiveRelay's onEvent).
+  'live.subscribe': async (params) => {
+    const res = await liveRelay.request('live.subscribe', params)
+    if (!res.ok)
+      throw new RpcHandlerError('BRIDGE_DOWN', res.error?.message ?? 'live relay unavailable')
+    return res.value
+  },
+  'live.unsubscribe': async (params) => {
+    const res = await liveRelay.request('live.unsubscribe', params)
+    if (!res.ok)
+      throw new RpcHandlerError('BRIDGE_DOWN', res.error?.message ?? 'live relay unavailable')
+    return res.value
+  },
+  'live.attach': async (params) => {
+    const res = await liveRelay.request('live.attach', params)
+    if (!res.ok)
+      throw new RpcHandlerError('BRIDGE_DOWN', res.error?.message ?? 'live relay unavailable')
+    return res.value
+  },
+  'live.setMuted': async (params) => {
+    const res = await liveRelay.request('live.setMuted', params)
+    if (!res.ok)
+      throw new RpcHandlerError('BRIDGE_DOWN', res.error?.message ?? 'live relay unavailable')
+    return res.value
+  },
   // M24 (milestones/M24.md): content and references fetched on demand —
   // `/v1/skills/:id` and `/v1/skills/:id/refs/:refPath`. The ref path keeps
   // its `/` separators (pattern-route rest segment) and encodes the rest.
