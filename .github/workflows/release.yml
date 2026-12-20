@@ -77,6 +77,19 @@ jobs:
       - name: Platform GA gates (M162)
         run: pnpm platform:gate
 
+      # M176 (milestones/M176.md): "P5 exit criteria met." / "≥ 25 community
+      # plugins listed." / "No S0/S1 open." — the ecosystem-GA gate verifies
+      # every in-repo v3.5.0 criterion (the P5 exit criteria re-verified —
+      # the conformance sweep, the parity matrix, the 24-locale catalog —
+      # the generated ecosystem-health report and v3.5.0 release notes
+      # byte-compared, the partner-program citations, both upgrade matrices,
+      # the seven-leg ecosystem staged-rollout drill and the M0 S0/S1
+      # ledger) and fails the release while a row is red. The ≥ 25
+      # community-plugins catalog degrades to external-pending and never
+      # silently passes.
+      - name: Ecosystem GA gates (M176)
+        run: pnpm ecosystem:gate
+
       # M195 will re-add the benchmarks transparency report step WHEN its
       # script lands: the premature `pnpm benchmarks:report` reference stood
       # here with no package script behind it, so every tag build aborted at
