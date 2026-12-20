@@ -7,15 +7,32 @@
  * the engine-parity half over the same served fixtures (Playwright cannot
  * load MV3 extensions there). See docs/testing.md.
  *
- * Run: pnpm test:browser  (builds first). `--repeat N` = flake detector.
+ * M25 (milestones/M25.md) — the layout-conversion stage: the three
+ * layout-dependent claims PAT-07 called out (booster content-visibility,
+ * diagnostic-popover positioning, pinpoint error-line highlight) are
+ * asserted here against a real renderer — the linkedom DOM layer can pin
+ * structure, but rects and computed styles need an engine. The popover and
+ * marker half runs the REAL content→background→bridge→native-formatter
+ * chain (the only syntax-diagnostics producer), so it is gated:
+ *   - VEXEL_BROWSER_STRICT_FORMATTERS=1 (CI): the stage MUST run — a
+ *     missing engine or bridge failure fails the suite (a gate cannot
+ *     silently pass);
+ *   - unset: the stage runs opportunistically when `rustfmt` answers
+ *     `--version`, and is otherwise recorded as an explicit not-run row.
+ *
+ * Run: pnpm test:browser  (builds first; CI wraps it in xvfb-run — the
+ * Chromium half runs HEADED because Chrome-for-Testing 137+ ignores
+ * --load-extension in headless). `--repeat N` = flake detector.
  * Exit code 1 on any failure or budget breach.
  */
+import { type ChildProcess, spawn, spawnSync } from 'node:child_process'
+import { randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
-import { chromium, firefox, type BrowserContext, type Page } from 'playwright'
+import { chromium, firefox, type Browser, type BrowserContext, type Page } from 'playwright'
 import { buildGallery } from '../../../testkit/src/gallery/build.ts'
 import { serveGallery } from '../../../testkit/src/gallery/server.ts'
 
@@ -102,6 +119,8 @@ const AXE_PAGES: ReadonlyArray<{ id: string; file: string; waitFor: string }> = 
 ]
 
 const results: { name: string; engine: string; ok: boolean; detail?: string }[] = []
+/** M25: stages that legitimately did not run (no formatter engines, not strict). */
+const notRun: string[] = []
 function record(name: string, engine: string, err?: unknown): void {
   const ok = err === undefined
   results.push({
@@ -153,7 +172,7 @@ function serveFixtures(port = 0): Promise<{ server: http.Server; origin: string 
  * (route-intercepted onto the local server, crossing the M11 URL gate) and
  * wait for Vexel's stamped UI. The final DOM state is what assertions see.
  */
-async function loadAiModeFixture(page: Page, origin: string, fixture: string): Promise<void> {
+async function loadAiModeFixture(page: Page, fixture: string): Promise<void> {
   await page.route('**://www.google.com/search?*', async (route) => {
     const html = fs.readFileSync(path.join(FIXTURES, fixture), 'utf8')
     await route.fulfill({ contentType: 'text/html; charset=utf-8', body: html })
@@ -161,6 +180,114 @@ async function loadAiModeFixture(page: Page, origin: string, fixture: string): P
   await page.goto('https://www.google.com/search?q=vexel+browser+suite&udm=50', {
     waitUntil: 'domcontentloaded',
   })
+}
+
+/**
+ * M25 strict-layout seam: the real bridge (the syntax-diagnostics producer).
+ * The spawn recipe mirrors test/e2e/run-e2e.ts — one-off credential via
+ * VEXEL_BRIDGE_TOKEN, isolated M15 state dir (a previously paired machine
+ * can never skip pairing), fresh workspace root.
+ */
+interface BridgeHandle {
+  proc: ChildProcess
+  pairingCode: string
+  stateDir: string
+  workspaceDir: string
+}
+
+const STRICT_FORMATTERS = process.env['VEXEL_BROWSER_STRICT_FORMATTERS'] === '1'
+const rustfmtAvailable = (): boolean => spawnSync('rustfmt', ['--version']).status === 0
+
+async function startBridgeForLayout(): Promise<BridgeHandle> {
+  const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-m25-bridge-state-'))
+  const workspaceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-m25-bridge-ws-'))
+  const proc = spawn(process.execPath, ['packages/bridge/src/server.ts'], {
+    cwd: ROOT,
+    env: {
+      ...process.env,
+      VEXEL_PORT: '49152',
+      VEXEL_ROOT_DIR: workspaceDir,
+      VEXEL_BRIDGE_TOKEN: randomBytes(32).toString('base64url'),
+      VEXEL_STATE_DIR: stateDir,
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+  const stdout = await new Promise<string>((resolve, reject) => {
+    let out = ''
+    const timer = setTimeout(() => {
+      proc.kill('SIGKILL')
+      reject(new Error('bridge startup timeout on :49152'))
+    }, 8000)
+    proc.stdout?.on('data', (c: Buffer) => {
+      out += c.toString()
+      if (out.includes('Pairing code:')) {
+        clearTimeout(timer)
+        resolve(out)
+      }
+    })
+    proc.stderr?.on('data', (c: Buffer) => {
+      out += c.toString()
+    })
+  })
+  const codeMatch = stdout.match(/Pairing code: ([A-Z2-9]{4}-[A-Z2-9]{4})/)
+  if (!codeMatch) {
+    proc.kill('SIGKILL')
+    throw new Error('bridge printed no M15 pairing code')
+  }
+  return { proc, pairingCode: codeMatch[1], stateDir, workspaceDir }
+}
+
+/** M15 pairing through the REAL popup UI (the one-time console code). */
+async function pairExtensionThroughPopup(
+  chrome: BrowserContext,
+  pairingCode: string
+): Promise<void> {
+  const sw =
+    chrome.serviceWorkers().find((w) => w.url().startsWith('chrome-extension://')) ??
+    (await chrome.waitForEvent('serviceworker', { timeout: 8000 }))
+  const extId = new URL(sw.url()).host
+  const popup = await chrome.newPage()
+  await popup.goto('chrome-extension://' + extId + '/popup.html', { waitUntil: 'domcontentloaded' })
+  await popup.locator('#pair-row.visible').waitFor({ timeout: 5000 })
+  await popup.locator('#pair-input').fill(pairingCode)
+  await popup.locator('#pair-btn').click()
+  await popup
+    .locator('#bridge-title')
+    .filter({ hasText: /Local Bridge Connected/ })
+    .waitFor({ timeout: 5000 })
+  await popup.close()
+}
+
+// One bridge per run (the fixed :49152 port cannot rebind across repeats);
+// pairing happens per iteration because each repeat gets a fresh profile.
+const layoutMode: 'strict' | 'opportunistic' | 'off' = STRICT_FORMATTERS
+  ? 'strict'
+  : rustfmtAvailable()
+    ? 'opportunistic'
+    : 'off'
+let layoutBridge: BridgeHandle | null = null
+if (layoutMode !== 'off') {
+  try {
+    layoutBridge = await startBridgeForLayout()
+  } catch (err) {
+    if (STRICT_FORMATTERS) {
+      record(
+        'strict layout: bridge spawn (demanded by VEXEL_BROWSER_STRICT_FORMATTERS)',
+        'chromium',
+        err
+      )
+    } else {
+      notRun.push(
+        'layout conversion (popover/error-line): bridge spawn failed — ' +
+          String((err as Error)?.message ?? err)
+      )
+    }
+    layoutBridge = null
+  }
+} else {
+  notRun.push(
+    'layout conversion (popover/error-line geometry): no formatter engines on PATH and VEXEL_BROWSER_STRICT_FORMATTERS unset — the DOM layer keeps the structural pins, the geometry claims are not-run here'
+  )
 }
 
 // `--repeat N` = flake detector (default 1). The indexOf probe must be
@@ -181,9 +308,14 @@ for (let iteration = 0; iteration < repeat; iteration++) {
       }
       const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-m25-chrome-'))
       chrome = await chromium.launchPersistentContext(userDataDir, {
-        headless: true,
-        // MV3 extension loading requires the full Chromium (new headless) —
-        // the headless-shell build silently ignores --load-extension.
+        // HEADED, under the CI job's xvfb-run. Chrome-for-Testing 137+
+        // (playwright chromium ≥ chromium-1200) silently ignores
+        // --load-extension in headless — the extension never registers and
+        // every stage fails (verified on chromium-1200/CFT 143: the profile
+        // registers zero extensions). The e2e suite runs headed under
+        // xvfb-run for the same reason; the browser job wraps this script
+        // the same way.
+        headless: false,
         channel: 'chromium',
         args: ['--disable-extensions-except=' + DIST, '--load-extension=' + DIST, '--no-sandbox'],
       })
@@ -192,7 +324,7 @@ for (let iteration = 0; iteration < repeat; iteration++) {
       // Content boot: the loader activates on AI-Mode URLs only (M11) and
       // stamps injected UI with data-vexel-ui (AGENTS.md §B).
       const page = await chrome.newPage()
-      await loadAiModeFixture(page, origin, 'basic-1-turn.html')
+      await loadAiModeFixture(page, 'basic-1-turn.html')
       try {
         await page.waitForSelector('[data-vexel-ui="true"]', { timeout: 15000 })
         record('content boot: Vexel UI stamped on AI-Mode fixture', tag)
@@ -223,6 +355,31 @@ for (let iteration = 0; iteration < repeat; iteration++) {
         record('popup: renders the status surface', tag)
       } catch (err) {
         record('popup: renders the status surface', tag, err)
+      }
+
+      // M25: pair the layout bridge early (the real M15 popup flow) so the
+      // strict layout stage at the end of the half talks to a paired
+      // extension through the real content→background→bridge chain.
+      if (layoutBridge) {
+        try {
+          await pairExtensionThroughPopup(chrome, layoutBridge.pairingCode)
+          record('strict layout: bridge paired via popup pairing code', tag)
+        } catch (err) {
+          if (STRICT_FORMATTERS) {
+            record(
+              'strict layout: bridge pairing (demanded by VEXEL_BROWSER_STRICT_FORMATTERS)',
+              tag,
+              err
+            )
+          } else {
+            notRun.push(
+              'layout conversion (popover/error-line geometry): pairing failed — ' +
+                String((err as Error)?.message ?? err)
+            )
+          }
+          layoutBridge.proc.kill()
+          layoutBridge = null
+        }
       }
 
       // M31/M174 axe gate over the content overlay: the fixture page with
@@ -310,6 +467,375 @@ for (let iteration = 0; iteration < repeat; iteration++) {
         galleryServer?.close()
       }
 
+      // ---------- M25 layout conversion (1/3): the DOM booster ----------
+      // PAT-07: "Virtualization, popovers and scroll behavior cannot be
+      // validated without a real engine." linkedom can parse the fast-load
+      // style block; only a real renderer resolves the cascade (the
+      // :nth-last-of-type(-n+3) exemptions, the !important last-turn
+      // override) into computed content-visibility per turn.
+      {
+        const boosterPage = await chrome.newPage()
+        try {
+          await loadAiModeFixture(boosterPage, 'long-30-turn.html')
+          await boosterPage.waitForSelector('[data-vexel-ui="true"]', { timeout: 15000 })
+          const cv = (await boosterPage.evaluate(() => {
+            const turns = Array.from(
+              document.querySelectorAll<HTMLElement>('[data-scope-id="turn"]')
+            )
+            const read = (el: HTMLElement): string => getComputedStyle(el).contentVisibility
+            return {
+              count: turns.length,
+              mid: turns.length > 5 ? read(turns[5]) : 'missing',
+              last: turns.length > 0 ? read(turns[turns.length - 1]) : 'missing',
+              cssBlocks: document.querySelectorAll('#vexel-fast-load-css').length,
+            }
+          })) as { count: number; mid: string; last: string; cssBlocks: number }
+          if (cv.count < 4 || cv.cssBlocks !== 1)
+            throw new Error('fixture precondition failed: ' + JSON.stringify(cv))
+          if (cv.mid !== 'auto')
+            throw new Error(
+              'mid-conversation turn must lay out with content-visibility: auto, got ' + cv.mid
+            )
+          if (cv.last !== 'visible')
+            throw new Error('last turn must stay content-visibility: visible, got ' + cv.last)
+          record(
+            'booster layout: computed content-visibility auto/visible split over 30 real turns',
+            tag
+          )
+        } catch (err) {
+          record(
+            'booster layout: computed content-visibility auto/visible split over 30 real turns',
+            tag,
+            err
+          )
+        } finally {
+          await boosterPage.close()
+        }
+      }
+
+      // ---------- M25 characterization (2/3): the palette trigger ----------
+      // Real key events through the trigger seam (palette-trigger.ts): '/'
+      // at input start opens the skills menu, Escape closes it (the BUG-19
+      // suppress handshake), ' @' after whitespace re-opens in files mode.
+      // The bridge content is NOT pinned here (it may be unpaired) — the
+      // characterization pins the trigger→machine→view lifecycle.
+      {
+        const palettePage = await chrome.newPage()
+        try {
+          await loadAiModeFixture(palettePage, 'basic-1-turn.html')
+          await palettePage.waitForSelector('[data-vexel-ui="true"]', { timeout: 15000 })
+          await palettePage.locator('textarea[aria-label="Composer"]').click()
+          const hostState = 'vexel-inline-menu-host'
+          await palettePage.keyboard.type('/')
+          await palettePage.waitForFunction(
+            (hostId) => {
+              const pop = document.getElementById(hostId)?.shadowRoot?.querySelector('.popover')
+              return Boolean(pop?.classList.contains('open'))
+            },
+            hostState,
+            { timeout: 5000 }
+          )
+          await palettePage.keyboard.press('Escape')
+          await palettePage.waitForFunction(
+            (hostId) => {
+              const pop = document.getElementById(hostId)?.shadowRoot?.querySelector('.popover')
+              return Boolean(pop) && !pop?.classList.contains('open')
+            },
+            hostState,
+            { timeout: 5000 }
+          )
+          await palettePage.keyboard.type(' @')
+          await palettePage.waitForFunction(
+            (hostId) => {
+              const pop = document.getElementById(hostId)?.shadowRoot?.querySelector('.popover')
+              return Boolean(pop?.classList.contains('open'))
+            },
+            hostState,
+            { timeout: 5000 }
+          )
+          record(
+            'palette: / opens, Escape closes, " @" re-opens (real key events, shadow view)',
+            tag
+          )
+        } catch (err) {
+          record(
+            'palette: / opens, Escape closes, " @" re-opens (real key events, shadow view)',
+            tag,
+            err
+          )
+        } finally {
+          await palettePage.close()
+        }
+      }
+
+      // ---------- M25 characterization (3/3): the onboarding tour ----------
+      // The tour mounts on the first AI-Mode visit (the content-boot page
+      // hosts it), skip dismisses, and the dismissal persists across pages
+      // through the versioned M3 storage namespace — a real remount check,
+      // not a module-level flag read.
+      {
+        try {
+          const host = page.locator('#vexel-onboarding-host')
+          await host.waitFor({ state: 'attached', timeout: 5000 })
+          const chipCount = await page.evaluate(() => {
+            const el = document.getElementById('vexel-onboarding-host')
+            const chips = el?.shadowRoot?.querySelectorAll('.demo-chip').length ?? 0
+            const chip = el?.shadowRoot?.querySelectorAll<HTMLButtonElement>('.demo-chip')[1]
+            chip?.click()
+            el?.shadowRoot?.querySelector<HTMLButtonElement>('.skip-btn')?.click()
+            return chips
+          })
+          if (chipCount < 1) throw new Error('tour mounted without demo chips')
+          await host.waitFor({ state: 'hidden', timeout: 10000 })
+          const revisit = await chrome.newPage()
+          try {
+            await loadAiModeFixture(revisit, 'basic-1-turn.html')
+            await revisit.waitForSelector('[data-vexel-ui="true"]', { timeout: 15000 })
+            // Features mount asynchronously after the boot stamp settles.
+            await revisit.waitForTimeout(1000)
+            const remounted = await revisit.evaluate(() =>
+              Boolean(document.getElementById('vexel-onboarding-host'))
+            )
+            if (remounted) throw new Error('dismissed tour remounted on a fresh AI-Mode page')
+            record('onboarding: tour mounts, skip dismisses, dismissal persists across pages', tag)
+          } finally {
+            await revisit.close()
+          }
+        } catch (err) {
+          record(
+            'onboarding: tour mounts, skip dismisses, dismissal persists across pages',
+            tag,
+            err
+          )
+        }
+      }
+
+      // ---------- M25 layout conversion: popover + error-line geometry ----------
+      // The real diagnostics chain (content → background → bridge → rustfmt)
+      // produces the syntax_error record; the assertions then pin the REAL
+      // geometry contracts of code-repair.ts positionPopover() and the
+      // pinpoint marker — rect claims the linkedom layer cannot make:
+      //   above-placement clamp: badge deep below the fold → popover pinned
+      //     to bottom: 12px (never chases the badge off-screen);
+      //   below-placement: after the badge scrolls near the top edge, the
+      //     pinned popover re-anchors to badge.bottom + 6 and stays inside
+      //     the viewport with the 12px side margins;
+      //   marker: non-degenerate rect inside the <pre> it highlights.
+      if (!layoutBridge) {
+        if (STRICT_FORMATTERS) {
+          record(
+            'layout conversion: popover/error-line geometry (strict mode demanded it)',
+            tag,
+            new Error('bridge unavailable under VEXEL_BROWSER_STRICT_FORMATTERS=1')
+          )
+        }
+        // Non-strict: the not-run row was already recorded before the loop.
+      } else {
+        const layoutPage = await chrome.newPage()
+        try {
+          await loadAiModeFixture(layoutPage, 'basic-1-turn.html')
+          await layoutPage.waitForSelector('[data-vexel-ui="true"]', { timeout: 15000 })
+          // The e2e injection recipe (broken Rust + spilled continuation);
+          // the 2500px spacer puts the card below the fold so the first
+          // popover placement exercises the above-clamp branch.
+          await layoutPage.evaluate((turnId) => {
+            const main = document.querySelector('main')
+            if (!main) return
+            const spacer = document.createElement('div')
+            spacer.style.height = '2500px'
+            main.appendChild(spacer)
+            const nl = String.fromCharCode(10)
+            const turn = document.createElement('div')
+            turn.className = 'CKgc1d'
+            turn.setAttribute('data-scope-id', 'turn')
+            turn.setAttribute('data-complete', 'true')
+            turn.setAttribute('data-hveid', turnId)
+            const aimc = document.createElement('div')
+            aimc.className = 'pWvJNd'
+            aimc.setAttribute('data-subtree', 'aimc')
+            const card = document.createElement('div')
+            card.setAttribute('data-hveid', turnId + '-card')
+            const header = document.createElement('div')
+            header.className = 'a2TNg'
+            header.textContent = 'rust'
+            const pre = document.createElement('pre')
+            const code = document.createElement('code')
+            code.className = 'language-rust'
+            code.textContent = ['fn broken_demo() {', '    let ok_val = 42;'].join(nl)
+            pre.appendChild(code)
+            const footer = document.createElement('div')
+            const btnWrap = document.createElement('div')
+            const copyBtn = document.createElement('button')
+            copyBtn.type = 'button'
+            copyBtn.setAttribute('aria-label', 'Copy code')
+            btnWrap.appendChild(copyBtn)
+            footer.appendChild(btnWrap)
+            card.append(header, pre, footer)
+            const sib = document.createElement('div')
+            sib.className = 'n6owBd awi2gc spilled-m25'
+            sib.setAttribute('data-sfc-cp', '')
+            sib.innerHTML = ['let bad_expr = ;', '}'].join('<br>')
+            aimc.append(card, sib)
+            turn.appendChild(aimc)
+            main.appendChild(turn)
+          }, 'turn-m25-layout-err')
+          await layoutPage.locator('.spilled-m25').waitFor({ state: 'hidden', timeout: 8000 })
+          await layoutPage.waitForFunction(
+            () => {
+              const badge = document.querySelector('[data-vexel-format-badge="true"]')
+              const txt =
+                badge?.shadowRoot?.querySelector('[data-vexel-pill-label="true"]')?.textContent ||
+                ''
+              return /Check syntax|Vérifier la syntaxe/.test(txt) && /L\d+/.test(txt)
+            },
+            { timeout: 20000 }
+          )
+
+          const readGeometry = (): Promise<{
+            display: string
+            left: number
+            right: number
+            top: number
+            bottom: number
+            badgeTop: number
+            badgeBottom: number
+            innerWidth: number
+            innerHeight: number
+            text: string
+          } | null> =>
+            layoutPage.evaluate(() => {
+              const portal = document.querySelector('[data-vexel-diag-portal="true"]')
+              const pop = portal?.shadowRoot?.querySelector<HTMLElement>(
+                '[data-vexel-diag-popover="true"]'
+              )
+              const badge = document.querySelector('[data-vexel-format-badge="true"]')
+              if (!pop || !badge) return null
+              const pr = pop.getBoundingClientRect()
+              const br = badge.getBoundingClientRect()
+              return {
+                display: pop.style.display,
+                left: pr.left,
+                right: pr.right,
+                top: pr.top,
+                bottom: pr.bottom,
+                badgeTop: br.top,
+                badgeBottom: br.bottom,
+                innerWidth: window.innerWidth,
+                innerHeight: window.innerHeight,
+                text: (pop.textContent || '').slice(0, 60),
+              }
+            })
+
+          // The pinpoint marker: real rect, inside the <pre> it highlights.
+          const marker = (await layoutPage.evaluate(() => {
+            const m = document.querySelector<HTMLElement>('[data-vexel-error-line-marker="true"]')
+            const card = document
+              .querySelector('[data-vexel-format-badge="true"]')
+              ?.closest('[data-hveid]')
+            const pre = card?.querySelector('pre')
+            if (!m || !pre) return null
+            const mr = m.getBoundingClientRect()
+            const prr = pre.getBoundingClientRect()
+            return {
+              line: m.getAttribute('data-line'),
+              w: mr.width,
+              h: mr.height,
+              top: mr.top,
+              bottom: mr.bottom,
+              preTop: prr.top,
+              preBottom: prr.bottom,
+            }
+          })) as {
+            line: string | null
+            w: number
+            h: number
+            top: number
+            bottom: number
+            preTop: number
+            preBottom: number
+          } | null
+          if (!marker || !marker.line || Number(marker.line) < 1)
+            throw new Error('pinpoint error-line marker must mount with a line number')
+          if (!(marker.w > 0 && marker.h > 0))
+            throw new Error('marker has degenerate geometry: ' + JSON.stringify(marker))
+          if (marker.top < marker.preTop - 1 || marker.bottom > marker.preBottom + 1)
+            throw new Error('marker escapes the code block it highlights')
+          record(
+            'error-line highlight: pinpoint marker renders with real geometry inside the code block',
+            tag
+          )
+
+          // Open the popover (badge below the fold) → above-clamp branch.
+          const badgeLoc = layoutPage.locator('[data-vexel-format-badge="true"]')
+          await badgeLoc.evaluate((el) => {
+            ;(el.shadowRoot?.querySelector('button') as HTMLButtonElement | null)?.click()
+          })
+          const above = await readGeometry()
+          if (!above || above.display !== 'flex')
+            throw new Error('pill click must open the diagnostic popover')
+          if (!above.text.includes('rustfmt'))
+            throw new Error('popover must carry the real rustfmt diagnostic, got: ' + above.text)
+          // Badge far below the fold → bottom clamps to 12px (stays on screen).
+          if (Math.abs(above.bottom - (above.innerHeight - 12)) > 1.5)
+            throw new Error(
+              'above-placement clamp: expected popover bottom at innerHeight-12, got ' +
+                String(above.bottom) +
+                ' (innerHeight ' +
+                String(above.innerHeight) +
+                ')'
+            )
+          if (above.top < 0 || above.left < 11 || above.right > above.innerWidth - 11)
+            throw new Error('popover escapes the viewport margins: ' + JSON.stringify(above))
+          record(
+            'popover positioning: above-placement clamps inside the viewport (real rects)',
+            tag
+          )
+
+          // Scroll the badge near the top edge → the pinned popover
+          // repositions through the real scroll listener into the
+          // below-placement branch (badge.bottom + 6).
+          await layoutPage.evaluate(() => {
+            const badge = document.querySelector('[data-vexel-format-badge="true"]')
+            const r = (badge as HTMLElement).getBoundingClientRect()
+            window.scrollBy(0, r.top - 60)
+          })
+          await layoutPage.waitForTimeout(300)
+          const below = await readGeometry()
+          if (!below || below.display !== 'flex')
+            throw new Error('pinned popover must survive the scroll (reposition, not hide)')
+          if (below.badgeTop > 170)
+            throw new Error('scroll precondition failed: badge not near the top edge')
+          if (Math.abs(below.top - (below.badgeBottom + 6)) > 2.5)
+            throw new Error(
+              'below-placement: expected popover top at badge.bottom+6, got ' +
+                String(below.top) +
+                ' (badge.bottom ' +
+                String(below.badgeBottom) +
+                ')'
+            )
+          if (
+            below.bottom > below.innerHeight + 0.5 ||
+            below.left < 11 ||
+            below.right > below.innerWidth - 11
+          )
+            throw new Error(
+              'popover escapes the viewport after repositioning: ' + JSON.stringify(below)
+            )
+          record(
+            'popover positioning: scroll reposition re-anchors to badge.bottom+6 below-placement',
+            tag
+          )
+        } catch (err) {
+          record(
+            'layout conversion: popover/error-line geometry over the real bridge chain',
+            tag,
+            err
+          )
+        } finally {
+          await layoutPage.close()
+        }
+      }
+
       // M174: persist the machine-readable sweep artifact for the
       // conformance engine (registry-ordered, rule-sorted — deterministic).
       if (process.env['VEXEL_AXE_REPORT'] === '1') {
@@ -325,7 +851,7 @@ for (let iteration = 0; iteration < repeat; iteration++) {
     }
 
     // ---------- Firefox: engine parity over the same fixtures ----------
-    let fx: BrowserContext | null = null
+    let fx: Browser | null = null
     try {
       fx = await firefox.launch({ headless: true })
       const tag = repeat > 1 ? 'firefox#' + (iteration + 1) : 'firefox'
@@ -355,6 +881,12 @@ for (let iteration = 0; iteration < repeat; iteration++) {
     }
   } finally {
     server.close()
+    if (layoutBridge) {
+      layoutBridge.proc.kill()
+      fs.rmSync(layoutBridge.stateDir, { recursive: true, force: true })
+      fs.rmSync(layoutBridge.workspaceDir, { recursive: true, force: true })
+      layoutBridge = null
+    }
   }
 }
 
@@ -369,6 +901,7 @@ console.log(
     ' green' +
     (repeat > 1 ? ' (' + repeat + ' repeats)' : '')
 )
+for (const nr of notRun) console.log('NOT-RUN: ' + nr)
 if (anyFail) {
   console.log('FAILURES:')
   for (const f of failures) console.log('  [' + f.engine + '] ' + f.name + ': ' + f.detail)
