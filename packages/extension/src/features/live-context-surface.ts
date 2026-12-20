@@ -57,6 +57,8 @@ interface LiveContextController {
   handleNudges(nudges: readonly LiveNudge[]): void
   closeCard(): void
   destroy(): void
+  /** Seed the version cache from a real attach (the chip's press path). */
+  seedVersions(items: ReadonlyArray<{ relPath: string; content: string }>): void
 }
 
 function openLiveRelaySession(deps: LiveContextDeps, state: LiveContextState): void {
@@ -111,7 +113,7 @@ export function createLiveContextController(deps: LiveContextDeps): LiveContextC
       'ul{list-style:none;margin:0 0 8px;padding:0;max-height:132px;overflow:auto}' +
       'li{padding:3px 0;border-top:1px solid #f1f3f4;font-family:ui-monospace,monospace;font-size:11px;' +
       'overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-      '.badge{display:inline-block;margin-right:6px;padding:0 5px;border-radius:8px;background:#e8f0fe;' +
+      '.badge{display:inline-block;margin-inline-end:6px;padding:0 5px;border-radius:8px;background:#e8f0fe;' +
       'color:#1967d2;font-family:system-ui,sans-serif;font-size:10px}' +
       '.badge.removed{background:#fce8e6;color:#c5221f}' +
       '.row{display:flex;gap:6px;flex-wrap:wrap}' +
@@ -339,16 +341,18 @@ export function initLiveContext(ctx: FeatureContext): () => void {
   setLiveContextAttachSink((chip: LiveAttachChip) => {
     const files = chip.files ?? []
     if (files.length === 0) return
-    state = withAttachedVersions(
-      state,
-      files.slice(0, 64).map((file) => ({ relPath: file.relPath, content: file.content }))
+    const relPaths = files.slice(0, 64)
+    // The controller owns the state and opens the relay session (the
+    // same path the dom test drives); the attach records ride the wire
+    // per path, bounded like the subscribe.
+    controller.seedVersions(
+      relPaths.map((file) => ({ relPath: file.relPath, content: file.content }))
     )
-    openLiveRelaySession(deps, state)
     void (async () => {
-      for (const file of files.slice(0, 64)) {
+      for (const file of relPaths) {
         const res = await deps.rpc(
           'live.attach',
-          { threadKey: state.threadKey, relPath: file.relPath },
+          { threadKey, relPath: file.relPath },
           { timeoutMs: 15_000 }
         )
         if (!res.ok) ctx.log.warn('live-context', 'attach record failed: ' + res.error.message)
