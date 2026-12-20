@@ -104,6 +104,16 @@ jobs:
       # fail-closed on every push.
       - name: Intelligence suite gates (M140)
         run: pnpm intel:gate
+      # M162: "P5 interim exit criteria met." — the platform-GA gate beside
+      # the GA and intelligence gates: the P5 conformance sweep over the
+      # five adapters, the locale catalog, the browser parity matrix, the
+      # release-channel resolver, the generated compatibility and
+      # API-stability docs, the plugin-runtime review closure, the
+      # developer-program page, the platform staged-rollout drill, both
+      # upgrade matrices, the cross-browser CI legs and the M64 rollback
+      # drill, all fail-closed on every push.
+      - name: Platform GA gates (M162)
+        run: pnpm platform:gate
       - name: i18n catalog completeness
         run: pnpm i18n:check
       - run: pnpm test:unit && pnpm test:dom
