@@ -145,8 +145,10 @@ node examples/protocol-rpc.mts
   in-memory ports, metadata-only TTL pruning and Forget-everything leaving
   zero keys.
 - `fs-host.mts` — the M21 extension-origin filesystem host: pick → status →
-  list → read → policy-gated write → pack → forget on fake handles, with
-  the handle never leaving the host context.
+  list → read → the M17 pipeline write (create journaled; overwrite answers
+  needs-confirm with the diff, confirm applies, undo restores bytes exactly)
+  → pack → forget on fake handles, with the handle never leaving the host
+  context.
 - `supply-chain.mts` — the M22 reproducible supply-chain surface: two builds
   of the same dist tree zip to byte-identical archives (shuffled input
   order included — sorted entries, fixed epoch), the workflow pin gate
