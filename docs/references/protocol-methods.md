@@ -76,6 +76,8 @@ docs-match-code test fails when this file drifts from the registry.
 | `fs.list` | method | `"FS_HOST_LIST" · ≤ 4096 B · 12000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.readLocal` | method | `"FS_HOST_READ" · ≤ 2048 B · 12000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.writeLocal` | method | `"FS_HOST_WRITE" · ≤ 655360 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `fs.writeLocalConfirm` | method | `"FS_HOST_WRITE_CONFIRM" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `fs.writeLocalUndo` | method | `"FS_HOST_WRITE_UNDO" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.packLocal` | method | `"FS_HOST_PACK" · ≤ 2048 B · 12000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `fs.forget` | method | `"FS_HOST_FORGET" · ≤ 1024 B · 8000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `format.code` | method | `"FORMAT_CODE" · ≤ 532480 B · 10000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
