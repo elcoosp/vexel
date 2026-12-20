@@ -2,7 +2,7 @@
 
 The first public architecture overview (M12): the layered system around an AI chat page, with diagrams of core/protocol/adapter/hub and the measured seams. Every number below is parsed from the live modules and manifests by `scripts/generate-architecture-doc.ts`; the docs-match test (packages/testkit/test/release-cut.test.ts) re-renders this file byte-for-byte. Regenerate after any structural change. The durable design rules live in ROADMAP.md §3; the package-level map for agents lives in AGENTS.md.
 
-Measured state of the tree: 216,368 lines of TypeScript across 10 workspace packages.
+Measured state of the tree: 217,652 lines of TypeScript across 10 workspace packages.
 
 ## The system in one diagram
 
@@ -38,7 +38,7 @@ Measured state of the tree: 216,368 lines of TypeScript across 10 workspace pack
 | `@vexel/plugin-docs` | (no ROADMAP §3 row — see the plan) | 1 | 311 |
 | `@vexel/plugin-trackers` | (no ROADMAP §3 row — see the plan) | 1 | 329 |
 | `@vexel/protocol` | Typed RPC schemas + versioning | 6 | 4,541 |
-| `@vexel/testkit` | M8 (@vexel/testkit): DOM fixture corpus tooling — sanitizer, privacy filter, sidecar contracts, drift canary and the capture CLI. | 87 | 20,832 |
+| `@vexel/testkit` | M8 (@vexel/testkit): DOM fixture corpus tooling — sanitizer, privacy filter, sidecar contracts, drift canary and the capture CLI. | 91 | 22,116 |
 | `@vexel/ui` | Tokens, theme engine, Shadow-DOM components | 29 | 6,214 |
 
 ## The four seams the plan names
