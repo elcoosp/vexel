@@ -83,6 +83,12 @@ jobs:
       # docs-match-code is enforced inside test:unit (M4/M20/M23 doc tests).
       - name: Link check (offline, relative links in docs/milestones/examples)
         run: pnpm check:links
+      # M25: "Every M0 finding has a test at the correct layer" — the ledger
+      # audit mechanically verifies every fixed finding cites an EXISTING
+      # test (deferrals must be milestone-linked); breaks when a cited test
+      # is renamed/moved away, exactly the drift the criterion guards.
+      - name: M0 ledger layer audit (M25 acceptance gate)
+        run: pnpm audit:m0
       - name: i18n catalog completeness
         run: pnpm i18n:check
       - run: pnpm test:unit && pnpm test:dom
@@ -117,11 +123,15 @@ jobs:
       # writing docs/a11y/axe-results.json), then the conformance gate:
       # SR results validation + the fail-closed VPAT publish (any
       # serious/critical violation, malformed artifact or dirty tracker
-      # exits 1).
+      # exits 1). M25: VEXEL_BROWSER_STRICT_FORMATTERS=1 makes the new
+      # layout-conversion stage a required check — the job above already
+      # installs rustfmt, so the real content→background→bridge→rustfmt
+      # chain must run and the geometry assertions must hold.
       - name: A11y sweep over all registered surfaces (M174 browser gate)
         run: xvfb-run -a pnpm test:browser
         env:
           VEXEL_AXE_REPORT: '1'
+          VEXEL_BROWSER_STRICT_FORMATTERS: '1'
       - name: A11y conformance gate (SR results + VPAT publish)
         run: pnpm a11y:gate
       - name: A11y artifacts fresh (docs/a11y matches the committed evidence)
