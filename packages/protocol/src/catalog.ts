@@ -389,9 +389,13 @@ export const CATALOG = {
   },
   'fs.browse': {
     type: 'BROWSE_DIR',
+    // M16: the picker's selection rides `ws` — the daemon resolves it
+    // through the FsGuard like every other fs route (absent = first
+    // workspace, the single-root back-compat).
     request: s.object({
       dir: s.string().max(1024),
       query: s.optional(s.string().max(200)),
+      ws: s.optional(s.string().max(200)),
     }),
     response: s.object({
       ok: s.optional(s.boolean()),
@@ -407,7 +411,10 @@ export const CATALOG = {
   },
   'fs.read': {
     type: 'FETCH_FILE_CONTENT',
-    request: s.object({ relPath: s.string().min(1).max(1024) }),
+    request: s.object({
+      relPath: s.string().min(1).max(1024),
+      ws: s.optional(s.string().max(200)),
+    }),
     response: s.object({
       relPath: s.string(),
       name: s.string(),
@@ -938,11 +945,13 @@ export const CATALOG = {
   },
   'fs.write': {
     type: 'WRITE_FILE',
-    // The workspace selector rides the BRIDGE wire (`ws` body field, M16);
-    // it reaches the catalogue once the extension grows a workspace picker.
+    // M16: the picker's selection rides the BRIDGE wire as the `ws` body
+    // field; the catalogue now declares it (the v1 DSL infers optional
+    // keys as true `?` keys since the M16 picker work).
     request: s.object({
       relPath: s.string().min(1).max(1024),
       content: s.string().max(513 * 1024),
+      ws: s.optional(s.string().max(200)),
     }),
     response: s.object({
       ok: s.optional(s.boolean()),
@@ -968,12 +977,13 @@ export const CATALOG = {
     // a diff and requires confirmation." Applies the planned write.
     // M81: the companion reads an optional `ws` body field for the
     // automatic pre-apply checkpoint (absent ws = no checkpoint, the
-    // daemon never guesses). It is NOT declared here on purpose: the v1
-    // DSL's optional() infers a required key, which would break the
-    // existing {planId} callers; the field stays a loose legacy body
-    // param like the M16 `ws` selector on the same transport.
+    // daemon never guesses). It rode as a loose legacy body param because
+    // the v1 DSL used to infer optional fields as REQUIRED keys; the M16
+    // picker work fixed the inference (schema.ts InferObject), so the
+    // selector is declared like on every other fs route.
     request: s.object({
       planId: s.string().min(1).max(120),
+      ws: s.optional(s.string().max(200)),
     }),
     response: s.object({
       ok: s.boolean(),
@@ -1006,7 +1016,8 @@ export const CATALOG = {
   },
   'fs.pack': {
     type: 'PACK_FOLDER',
-    request: s.object({ relPath: s.string().max(1024) }),
+    // M16: the selection rides `ws` like fs.browse/fs.read.
+    request: s.object({ relPath: s.string().max(1024), ws: s.optional(s.string().max(200)) }),
     response: s.object({
       ok: s.boolean(),
       folderName: s.optional(s.string()),
@@ -1022,7 +1033,9 @@ export const CATALOG = {
   },
   'git.diff': {
     type: 'FETCH_GIT_DIFF',
-    request: s.object({ dir: s.string().max(1024) }),
+    // M16: the git runner resolves the work-tree through the same `ws`
+    // selector (the pack/checkpoint routes share it).
+    request: s.object({ dir: s.string().max(1024), ws: s.optional(s.string().max(200)) }),
     response: s.object({
       ok: s.boolean(),
       changedFiles: s.optional(s.number()),
@@ -2061,6 +2074,34 @@ export const CATALOG = {
       error: s.optional(s.string()),
     }),
     maxBytes: 520 * 1024,
+    timeoutMs: 5000,
+    idempotent: true,
+  },
+  // M16 (milestones/M16.md): the workspace discovery route the picker
+  // rides. "Extension UI: workspace picker in palette and popup" needs the
+  // registered-workspace list over the same transport the fs.* routes use;
+  // the answer is the companion `workspace.list` shape MINUS anything that
+  // could widen exposure: id (the stable selector), name (the label) and
+  // readonly — never the absolute path (the confinement boundary stays the
+  // daemon's). `trust` is optional because the companion rows carry it and
+  // the HTTP bridge does not (M70 trust lives on the daemon).
+  'workspace.list': {
+    type: 'WORKSPACE_LIST',
+    request: s.object({}),
+    response: s.object({
+      ok: s.boolean(),
+      count: s.number(),
+      workspaces: s.array(
+        s.object({
+          id: s.string().max(200),
+          name: s.string().max(200),
+          readonly: s.optional(s.boolean()),
+          trust: s.optional(s.string().max(40)),
+        })
+      ),
+      error: s.optional(s.string()),
+    }),
+    maxBytes: 4096,
     timeoutMs: 5000,
     idempotent: true,
   },
