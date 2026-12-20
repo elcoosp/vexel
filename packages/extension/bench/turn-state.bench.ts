@@ -70,5 +70,31 @@ if (sweepP95 > 4) {
   console.error('BUDGET FAIL: full-thread turnState sweep exceeds 4 ms p95')
   process.exit(1)
 }
+
+// M9, the fourth signal: the network-busy arm runs with the accessor wired
+// (the production shape — boot passes the hub's accessor). The accessor is
+// a boolean read plus one decision-log entry; the budgets stay the same.
+const busyAdapter = createGoogleAiModeAdapter({ doc: document, networkIdle: () => false })
+busyAdapter.detect()
+const busyTurns = busyAdapter.turns()
+for (let i = 0; i < 200; i++) busyAdapter.turnState(busyTurns[0]!)
+
+const busySingle = sample(() => busyAdapter.turnState(busyTurns[busyTurns.length - 1]!), 2_000)
+const busySweep = sample(() => {
+  for (const t of busyTurns) busyAdapter.turnState(t)
+}, 400)
+const busySingleP95 = percentile(busySingle, 95)
+const busySweepP95 = percentile(busySweep, 95)
+console.log('  network-busy single p95:', busySingleP95.toFixed(4), 'ms  (budget <= 0.5)')
+console.log('  network-busy sweep p95 :', busySweepP95.toFixed(4), 'ms  (budget <= 4)')
+if (busySingleP95 > 0.5) {
+  console.error('BUDGET FAIL: network-busy turnState decision exceeds 0.5 ms p95')
+  process.exit(1)
+}
+if (busySweepP95 > 4) {
+  console.error('BUDGET FAIL: network-busy full-thread sweep exceeds 4 ms p95')
+  process.exit(1)
+}
 console.log('  PASS')
 adapter.dispose()
+busyAdapter.dispose()
