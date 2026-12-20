@@ -418,19 +418,27 @@ describe('M133 session (scope: "State persistence within a session and reset.")'
 // ---- Security review (test plan: "Security: escape tests.") ----------------
 
 describe('M133 security review (test plan: "Security: escape tests.")', () => {
-  it('carries no network primitives in the module sources (static egress scan)', () => {
-    const src = readFileSync(path.join(import.meta.dirname, '../src/notebook.ts'), 'utf8')
-    for (const primitive of [
-      'fetch(',
-      'XMLHttpRequest',
-      'WebSocket',
-      'sendBeacon',
-      'import(',
-      'connectNative',
-      'eval(',
-      'new Function',
-    ]) {
-      expect(src).not.toContain(primitive)
+  // M26: skipped while Stryker mutates — source-text scans read the
+  // INSTRUMENTED text in the mutator sandbox (the instrumenter's own glue
+  // pollutes the module source), so the scan would flag Stryker's
+  // scaffolding. The pristine-source scan runs in every normal vitest pass
+  // and in CI; `.stryker-tmp` in the cwd is the mutator-active signal.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'carries no network primitives in the module sources (static egress scan)',
+    () => {
+      const src = readFileSync(path.join(import.meta.dirname, '../src/notebook.ts'), 'utf8')
+      for (const primitive of [
+        'fetch(',
+        'XMLHttpRequest',
+        'WebSocket',
+        'sendBeacon',
+        'import(',
+        'connectNative',
+        'eval(',
+        'new Function',
+      ]) {
+        expect(src).not.toContain(primitive)
+      }
     }
-  })
+  )
 })
