@@ -7,13 +7,21 @@
  *   "Expose fs.pick/list/read/write/pack over RPC with the shared FsGuard
  *   policy from core."
  *
+ * M17 walk (milestones/M17.md): "Same pipeline for FS Access (permission-
+ * aware) and bridge." The host's write is the FULL safe pipeline now: an
+ * overwrite of an existing file answers needs-confirm with the unified
+ * diff and touches nothing until writeConfirm(planId); creates apply
+ * immediately and are journaled; writeUndo(journalId) restores the bytes
+ * exactly; a policy denial is final.
+ *
  * In the extension the fs-host document owns the directory handle in
  * extension-origin IndexedDB (packages/extension/src/fs-host/main.ts) and
  * answers the fs.pick/fs.status/fs.list/fs.readLocal/fs.writeLocal/
- * fs.packLocal catalogue family that background.ts routes. Here the same
- * core runs on a Map-backed handle store and a fake tree, so the whole
- * contract is visible without a browser: pick → status → list → read →
- * write (policy-gated) → pack → forget, with page scripts holding nothing.
+ * fs.writeLocalConfirm/fs.writeLocalUndo/fs.packLocal catalogue family
+ * that background.ts routes. Here the same core runs on a Map-backed
+ * handle store and a fake tree, so the whole contract is visible without
+ * a browser: pick → status → list → read → write (plan/confirm/undo) →
+ * pack → forget, with page scripts holding nothing.
  *
  * Run: node examples/fs-host.mts
  */
@@ -22,6 +30,7 @@ import {
   type FsHostDirHandle,
   type FsHostPorts,
 } from '../packages/extension/src/fs-host/core.ts'
+import { memoryJournalStore } from '../packages/extension/src/fs-host/write-pipeline.ts'
 
 type Child = FsHostDirHandle | FileHandle
 
@@ -50,11 +59,14 @@ function dir(name: string, children: Map<string, Child>): FsHostDirHandle {
       const next = children.get(child)
       if (next && next.kind === 'file') return next
       if (create?.create) {
-        const made = file(child, '', children)
+        const made = file(child, '')
         children.set(child, made)
         return made
       }
       throw new Error('not found: ' + child)
+    },
+    async removeEntry(child: string) {
+      if (!children.delete(child)) throw new Error('not found: ' + child)
     },
     async *values() {
       for (const child of children.values()) yield child
@@ -62,12 +74,14 @@ function dir(name: string, children: Map<string, Child>): FsHostDirHandle {
   }
 }
 
-function file(name: string, content: string, into?: Map<string, Child>): FileHandle {
-  const meta = { size: content.length, text: async () => content }
+function file(name: string, content: string): FileHandle {
+  // The bytes live in a state box: like the real File System Access API,
+  // the SAME handle reflects the file after each swap write.
+  const state = { text: content }
   return {
     kind: 'file',
     name,
-    getFile: async () => meta,
+    getFile: async () => ({ size: state.text.length, text: async () => state.text }),
     createWritable: async () => {
       let buf = ''
       return {
@@ -75,7 +89,7 @@ function file(name: string, content: string, into?: Map<string, Child>): FileHan
           buf += s
         },
         close: async () => {
-          into?.set(name, file(name, buf, into))
+          state.text = buf
         },
       }
     },
@@ -90,7 +104,8 @@ const rootChildren = new Map<string, Child>([
 ])
 const pickedRoot = dir('demo-project', rootChildren)
 
-// Ports: a Map-backed handle store stands in for extension-origin IndexedDB.
+// Ports: a Map-backed handle store stands in for extension-origin IndexedDB;
+// the journal rides the memory store (the host document wires the real one).
 const handleStoreMap = new Map<string, FsHostDirHandle>()
 const ports: FsHostPorts = {
   handleStore: {
@@ -110,6 +125,7 @@ const ports: FsHostPorts = {
     query: async () => 'granted',
     request: async () => 'granted',
   },
+  journalStore: memoryJournalStore(),
 }
 const host = createFsHostCore(ports)
 
@@ -134,11 +150,34 @@ console.log(
   JSON.stringify({ ok: read.ok, name: read.name, content: read.content?.trim() })
 )
 
-// 5. write — the shared @vexel/core verdict gates every byte (FsGuard policy).
+// 5. write — the M17 pipeline: creates apply (journaled), overwrites need
+//    the diff + explicit confirm, denials are final.
 const written = await host.write('src/created-by-fs-host.ts', 'export const fresh = 1\n')
-console.log('write:', JSON.stringify(written))
+console.log('write (create, journaled):', JSON.stringify({ ...written, diff: undefined }))
 const denied = await host.write('Library/LaunchAgents/com.vexel.plist', '<plist/>')
 console.log('write denied by policy:', JSON.stringify(denied))
+
+// 5b. M17 overwrite — needs-confirm with the unified diff, file untouched.
+const overwrite = await host.write('src/app.ts', 'export const app = 2\n')
+if (overwrite.status !== 'needs-confirm' || !overwrite.planId) {
+  throw new Error('expected a needs-confirm overwrite plan')
+}
+console.log('overwrite verdict:', overwrite.status, '— diff preview:')
+console.log(overwrite.diff)
+const untouched = await host.read('src/app.ts')
+console.log('file untouched until confirm:', untouched.content?.trim() === 'export const app = 1')
+
+// 5c. confirm applies the overwrite (journaled)…
+const confirmed = await host.writeConfirm(overwrite.planId!)
+console.log('confirm:', JSON.stringify(confirmed))
+const afterConfirm = await host.read('src/app.ts')
+console.log('after confirm:', afterConfirm.content?.trim())
+
+// 5d. …and one-step undo restores the previous bytes exactly.
+const undone = await host.writeUndo(confirmed.journalId!)
+console.log('undo:', JSON.stringify(undone))
+const afterUndo = await host.read('src/app.ts')
+console.log('after undo:', afterUndo.content?.trim())
 
 // 6. pack — the shared core planner (same document as the bridge produces).
 const packed = await host.pack('')
@@ -159,6 +198,14 @@ const ok =
     return s.supported === true && s.connected === false
   })()) &&
   handleStoreMap.size === 0 &&
-  denied.ok === false
+  denied.ok === false &&
+  // M17: the pipeline walk held — untouched → confirm → undo, bytes exact.
+  overwrite.status === 'needs-confirm' &&
+  untouched.content?.trim() === 'export const app = 1' &&
+  confirmed.ok === true &&
+  afterConfirm.content?.trim() === 'export const app = 2' &&
+  undone.ok === true &&
+  undone.restored === 'previous' &&
+  afterUndo.content?.trim() === 'export const app = 1'
 console.log(ok ? 'FS-HOST OK' : 'FS-HOST FAILED')
 process.exit(ok ? 0 : 1)
