@@ -21,7 +21,6 @@ import { createFuzzySources, syncPaletteOpen } from './palette/sources.ts'
 import { createPaletteView, type PaletteView } from './palette/view.ts'
 import { createPaletteDock, type PaletteDock } from './palette/dock.ts'
 import { createChipLedger } from './palette/chips.ts'
-
 import { createChipsBar } from './palette/chips-view.ts'
 import {
   findVisibleInput,
@@ -70,8 +69,7 @@ export function initCommandPalette(notify: NotifyFn): () => void {
       chipLedger.add(activeInput, chip)
       chipsBar.setActiveComposer(activeInput)
       chipsBar.render()
-      // M100: the live-context attach sink (no-op while the feature is
-      // not booted — the attach flow never depends on it).
+      // M100: the live-context attach sink (a no-op while unbooted).
       notifyLiveAttach(chip)
     },
   })
@@ -143,8 +141,7 @@ export function initCommandPalette(notify: NotifyFn): () => void {
       else inserter.insertInline(payload, label, t`MCP result inserted`, charsToStrip)
       dispatchAndRender({ type: 'close' })
     },
-    // M16 (milestones/M16.md): the breadcrumb picker — registry via the
-    // bus, selection + re-browse through ./palette/workspace-source.ts.
+    // M16 (milestones/M16.md): the breadcrumb picker — registry via the bus; selection and re-browse live in ./palette/workspace-source.ts.
     ...paletteWorkspaceCallbacks(() => {
       dispatchAndRender({ type: 'dirNavigated', dir: '' })
       positionSoon()
@@ -166,8 +163,7 @@ export function initCommandPalette(notify: NotifyFn): () => void {
     if (rect) chipsBar.positionAbove(rect)
   }
 
-  // The machine effect hook above already runs effects; dispatches made
-  // directly here go through dispatchAndRender so effects stay ordered.
+  // The machine effect hook above already runs effects; dispatches made directly here go through dispatchAndRender so effects stay ordered.
   function dispatchAndRender(...events: PaletteEvent[]): void {
     for (const event of events) {
       for (const effect of machine.dispatch(event)) effectsRunner.run(effect)
@@ -370,8 +366,7 @@ export function initCommandPalette(notify: NotifyFn): () => void {
     if (machine.getState().open) render()
   })
 
-  // M2 dispose() contract: every global listener is a named handler so the
-  // content runtime can tear the palette down on CONTEXT_INVALIDATED.
+  // M2 dispose() contract: every global listener is a named handler so the content runtime tears down on CONTEXT_INVALIDATED.
   document.addEventListener('input', handleEditableInput, true)
   document.addEventListener('keyup', handleEditableKeyup, true)
   document.addEventListener('keydown', handlePaletteKeydown, true)
