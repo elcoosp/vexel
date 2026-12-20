@@ -6,8 +6,10 @@
  * motion durations) in `packages/ui/tokens.css` with semantic names
  * (`--vx-surface`, `--vx-on-surface`, `--vx-accent`)."
  *
- * The color roles replace PAT-08's duplicated hex literals (ui-tokens.ts
- * constants stay until M30 migrates the components). Light values are the
+ * The color roles replace PAT-08's duplicated hex literals (the legacy
+ * `ui-tokens.ts` constants fed the last 19 surface styles until the M29
+ * migration replaced them with these generated variables — the file is
+ * deleted and its M196 deprecation record resolved). Light values are the
  * shipped Google-light shades from ui-tokens.ts so the migration is
  * mechanical; dark and high-contrast are new. Every pair in CONTRAST_PAIRS
  * is asserted against the quality bar ("≥ 4.5:1 text, ≥ 3:1 UI") by
@@ -18,7 +20,8 @@
  * `accentBorder` / `successBorder` — those are decorative separators
  * (WCAG 1.4.11 covers meaningful component boundaries, not dividers);
  * boundary states (focus, selection) use `accentBorderStrong`, which is
- * asserted.
+ * asserted. `accentTint` joins them: it paints textless highlight washes
+ * (the palette-ui row highlight — no foreground is ever set on it).
  */
 
 /** The three planned themes (M29: light, dark, high-contrast). */
@@ -31,6 +34,7 @@ export interface ColorPalette {
   accentHover: string
   accentText: string
   accentSoft: string
+  accentTint: string
   accentBorder: string
   accentBorderStrong: string
   surface: string
@@ -56,6 +60,7 @@ export const LIGHT: ColorPalette = {
   accentHover: '#1557b0',
   accentText: '#1967d2',
   accentSoft: '#e8f0fe',
+  accentTint: '#f0f6ff',
   accentBorder: '#c6dafc',
   accentBorderStrong: '#4285f4',
   surface: '#ffffff',
@@ -81,6 +86,7 @@ export const DARK: ColorPalette = {
   accentHover: '#aecbfa',
   accentText: '#a8c7fa',
   accentSoft: '#1e2f47',
+  accentTint: '#1c2b42',
   accentBorder: '#3c5a80',
   accentBorderStrong: '#a8c7fa',
   surface: '#202124',
@@ -106,6 +112,7 @@ export const HIGH_CONTRAST: ColorPalette = {
   accentHover: '#0842a0',
   accentText: '#0842a0',
   accentSoft: '#dce7fb',
+  accentTint: '#e3edfc',
   accentBorder: '#444746',
   accentBorderStrong: '#444746',
   surface: '#ffffff',
