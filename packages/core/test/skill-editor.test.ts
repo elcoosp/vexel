@@ -276,21 +276,26 @@ describe('M89: "schema-aware frontmatter form and variables palette"', () => {
 // Docs-match-code: docs/skill-editor.md pins the seam constants and the
 // acceptance criteria this module implements — the doc cannot drift.
 // ---------------------------------------------------------------------------
-describe('M89 docs-match-code (docs/skill-editor.md)', () => {
-  const docsPath = resolve(import.meta.dirname, '../../../docs/skill-editor.md')
-  const docs = readFileSync(docsPath, 'utf8')
+// M26: repo-root artifact read at describe scope — absent in the Stryker
+// sandbox, enforced in normal vitest passes + CI.
+describe.skipIf(process.cwd().includes('.stryker-tmp'))(
+  'M89 docs-match-code (docs/skill-editor.md)',
+  () => {
+    const docsPath = resolve(import.meta.dirname, '../../../docs/skill-editor.md')
+    const docs = readFileSync(docsPath, 'utf8')
 
-  it('declares the shared save gate and the never-overridable path refusal', () => {
-    expect(docs).toContain('planSkillSave')
-    expect(docs).toContain('Invalid skills cannot be saved without override.')
-    expect(docs).toContain('never overridable')
-  })
+    it('declares the shared save gate and the never-overridable path refusal', () => {
+      expect(docs).toContain('planSkillSave')
+      expect(docs).toContain('Invalid skills cannot be saved without override.')
+      expect(docs).toContain('never overridable')
+    })
 
-  it('declares the surface ids, the kill switch and the bench chain command', () => {
-    expect(docs).toContain('skill-editor.ts')
-    expect(docs).toContain('features.skillEditor')
-    expect(docs).toContain('/v1/skills/save')
-    expect(docs).toContain('skills save <skills-dir> <skill.md> [--force]')
-    expect(docs).toContain('node packages/core/bench/skill-editor.bench.ts')
-  })
-})
+    it('declares the surface ids, the kill switch and the bench chain command', () => {
+      expect(docs).toContain('skill-editor.ts')
+      expect(docs).toContain('features.skillEditor')
+      expect(docs).toContain('/v1/skills/save')
+      expect(docs).toContain('skills save <skills-dir> <skill.md> [--force]')
+      expect(docs).toContain('node packages/core/bench/skill-editor.bench.ts')
+    })
+  }
+)
