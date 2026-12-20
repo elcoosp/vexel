@@ -15,11 +15,16 @@
  * attach/subscribe re-opens it, and the daemon registry survives in
  * <stateDir>/live-subs.json.
  */
-import { createCompanionSession, encodeFrame, type CompanionTransport } from '@vexel/protocol'
+import {
+  createCompanionSession,
+  encodeFrame,
+  type CompanionCapability,
+  type CompanionTransport,
+} from '@vexel/protocol'
 import type { LiveNudge } from '@vexel/core'
 
 /** The M100 surface negotiates the `workspace` capability at minor >= 1. */
-export const LIVE_RELAY_CAPS = ['workspace'] as const
+export const LIVE_RELAY_CAPS: CompanionCapability[] = ['workspace']
 
 /** The AI-Mode tab match patterns the nudge push targets (the background's list). */
 export const LIVE_NUDGE_TAB_PATTERNS: readonly string[] = [
