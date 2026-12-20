@@ -3255,7 +3255,7 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
         // workspace, so the hash-identical skip compares like with like.
         const rawHash = params['hash']
         const hash =
-          typeof rawHash === 'string' && rawHash.length >= 8
+          typeof rawHash === 'string' && rawHash.length > 0
             ? str(rawHash)
             : await resolveLiveAttachHash(p, relPath)
         p.liveContexts.attach(str(params['threadKey']), relPath, hash)
