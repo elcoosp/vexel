@@ -64,6 +64,13 @@ export interface AdapterFactoryOptions {
   quiesceMs?: number
   logger?: TurnStateDecisionLog
   /**
+   * M9 — the observer hub's network-idle accessor, consumed by the M7
+   * google-ai-mode adapter's turn-state machine. The other adapters keep
+   * their own machines (their rows are M156–M160) and ignore it; passing
+   * it wholesale keeps boot.ts wiring one shape for every host.
+   */
+  networkIdle?: () => boolean
+  /**
    * M160 — the site-access ledger verdict for THIS origin ("New origins
    * require explicit permission"). Only the generic fallback consults it:
    * unknown host + granted → the composer-only heuristic adapter; unknown
