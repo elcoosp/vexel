@@ -33,6 +33,14 @@ export {
 } from './theme.ts'
 export { generateTokensCss, generateTokensDoc } from './tokens-gen.ts'
 export {
+  FONT_MONO,
+  FONT_SANS,
+  RADII,
+  SHADOWS,
+  type RadiusName,
+  type ShadowName,
+} from './primitives.ts'
+export {
   MOTION_PRESETS,
   MOTION_PRESET_NAMES,
   motionPresetCssVars,
