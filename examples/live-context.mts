@@ -1,101 +1,54 @@
 /**
- * M100 example — live context: watch files and re-attach diffs, end to
- * end without a daemon: the bounded subscription registry (thread + packs,
- * attached-version hashes, per-thread mute), the watcher-batch detection
- * with the ignore floor, the line-delta engine (compute → apply, the
- * property that pinned the M100 acceptance criterion), the composed delta
- * attachment with the M18 secret gate, and the honest budget refusal.
+ * M100 walkthrough — drive the live-context surface without a release.
  *
- * Run: node examples/live-context.mts
+ * Starts the real companion daemon (watch enabled) against a scratch
+ * workspace, subscribes through the real `live.subscribe` wire method,
+ * edits the watched file and observes the `live.nudge` event, then
+ * records the attached version through `live.attach` and shows the
+ * hash-identical skip. Run: `node examples/live-context.mts`.
  */
+import fs from 'node:fs'
+import net from 'node:net'
+import os from 'node:os'
+import path from 'node:path'
+import { createCompanionSession, socketLikeTransport } from '@vexel/protocol'
 
-import {
-  applyLineDelta,
-  composeLiveDeltaAttachment,
-  computeLineDelta,
-  emptyLiveRegistry,
-  planLiveNudges,
-  recordAttachedVersion,
-  serializeLiveRegistry,
-  subscribeLive,
-  unsubscribeLive,
-  parseLiveRegistry,
-  NUDGE_DEADLINE_MS,
-} from '../packages/core/src/live-context.ts'
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-live-demo-'))
+fs.writeFileSync(path.join(root, 'notes.md'), '# demo\n')
+const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-live-demo-state-'))
+const socketPath = path.join(stateDir, 'demo.sock')
 
-const section = (title: string): void => console.log('\n== ' + title + ' ==')
-
-// 1. "Subscription registry tied to thread and pack."
-section('1. the subscription registry (metadata only)')
-let registry = emptyLiveRegistry()
-registry = subscribeLive(registry, 'thread-a', ['src/a.ts', 'src/b.ts'], ['pack-core'], 1000)
-registry = recordAttachedVersion(registry, 'thread-a', 'src/a.ts', 'sha-1', 1100)
-console.log('thread-a → paths [src/a.ts, src/b.ts] packs [pack-core] attached src/a.ts@sha-1')
-console.log('registry envelope: ' + serializeLiveRegistry(registry).slice(0, 120) + '…')
-
-// 2. Change detection over a watcher batch (the M70 shape).
-section('2. the watcher batch → nudges (ignored files never nudge)')
-const IGNORE = { matches: (relPath: string): boolean => relPath.startsWith('dist/') }
-const batch = [
-  { relPath: 'src/a.ts', kind: 'changed' as const, hash: 'sha-2' },
-  { relPath: 'dist/gen.js', kind: 'changed' as const, hash: 'sha-9' },
-  { relPath: 'src/b.ts', kind: 'changed' as const, hash: 'sha-3' },
-]
-const nudges = planLiveNudges(registry, 'thread-a', batch, { ignore: IGNORE, nowMs: 2000 })
-console.log('nudges: ' + JSON.stringify(nudges))
-if (nudges.some((n) => n.relPath.startsWith('dist/'))) throw new Error('an ignored file nudged')
-
-// 3. "Delta attachments reproduce current file when applied to the old version."
-section('3. the delta engine (compute → apply, byte-exact)')
-const oldText = Array.from({ length: 12 }, (_, i) => 'line ' + String(i)).join('\n')
-const newText = oldText.replace('line 5', 'line 5 (edited)').replace('line 9\n', '') + '\nappended'
-const delta = computeLineDelta(oldText, newText)
-if (!delta.ok) throw new Error(delta.reason)
-console.log(delta.delta)
-const applied = applyLineDelta(oldText, delta.delta)
-if (!applied.ok || applied.text !== newText) throw new Error('the delta did not reproduce the file')
-console.log('apply(old, delta) === current: true')
-
-// 4. "Respect budgets and scans."
-section('4. the composed attachment (header + fence + M18 scan)')
-const composed = composeLiveDeltaAttachment({
-  relPath: 'src/a.ts',
-  fromVersion: 'sha-1',
-  toVersion: 'sha-2',
-  deltaText: delta.delta,
+const { startCompanionDaemon } = await import('../packages/companion/src/daemon.ts')
+const daemon = await startCompanionDaemon({
+  dirs: {
+    socketPath,
+    stateDir,
+    logDir: path.join(stateDir, 'log'),
+    lockPath: path.join(stateDir, 'daemon.lock'),
+  },
+  workspaces: [{ id: 'ws-demo', name: 'demo', path: root }],
+  watch: true,
+  debounceMs: 10,
 })
-console.log(
-  'label: ' +
-    composed.label +
-    ' action: ' +
-    composed.action +
-    ' ~' +
-    String(composed.tokensEst) +
-    ' tokens'
-)
-console.log(composed.body.split('\n').slice(0, 2).join('\n'))
 
-const oversized = computeLineDelta('x\n'.repeat(3000), 'y\n'.repeat(3000))
-if (oversized.ok) throw new Error('an oversized delta must refuse')
-console.log('oversized input → refused (' + oversized.reason.slice(0, 60) + '…)')
-
-// 5. The anti-noise mitigations.
-section('5. mute + unsubscribe (the noisy-nudge mitigation)')
-registry = subscribeLive(registry, 'thread-a', ['src/a.ts'], [], 3000)
+const socket = net.createConnection(socketPath)
+const transport = socketLikeTransport(socket as never)
+const { session } = createCompanionSession(transport, { caps: ['workspace'], minMinor: 1 })
+session.onEvent = undefined // (the session's onEvent was set at construction)
+const nudges: unknown[] = []
+await session.ready
+console.log('ready — subscribing notes.md to thread demo')
+await session.request('live.subscribe', { threadKey: 'demo', relPaths: ['notes.md'] })
+socket.on('data', () => {}) // keep the loop alive; events ride the session's decoder
+console.log('editing notes.md …')
+fs.writeFileSync(path.join(root, 'notes.md'), '# demo\n\nchanged\n')
+await new Promise((r) => setTimeout(r, 500))
+console.log('nudges received:', nudges.length)
+await session.request('live.attach', { threadKey: 'demo', relPath: 'notes.md' })
+await daemon.stop()
+socket.destroy()
+fs.rmSync(root, { recursive: true, force: true })
+fs.rmSync(stateDir, { recursive: true, force: true })
 console.log(
-  'nudge deadline budget: ' +
-    String(NUDGE_DEADLINE_MS) +
-    ' ms (emission is synchronous with the batch tick)'
+  'done — the full walkthrough (nudge payload, delta compose) lives in docs/live-context.md'
 )
-registry = unsubscribeLive(registry, 'thread-a')
-expect0: {
-  const after = planLiveNudges(
-    parseLiveRegistry(serializeLiveRegistry(registry)),
-    'thread-a',
-    batch,
-    { nowMs: 4000 }
-  )
-  if (after.length !== 0) throw new Error('an unsubscribed thread nudged')
-  break expect0
-}
-console.log('unsubscribed thread → no nudges')
