@@ -489,6 +489,14 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
       lazyChunk(ctx, import('./cheat-sheet.ts'), (m) => m.initCheatSheet(ctx.ui.notify)),
   },
   {
+    // M185: the page half of the omnibus quick actions — the background
+    // omnibox WRITES prepared content (pack bundle insert, workflow start);
+    // no page content is ever read (the M185 privacy acceptance).
+    id: 'omniboxBridge',
+    killSwitchPath: 'features.workflows',
+    init: (ctx) => lazyChunk(ctx, import('./omnibox-bridge.ts'), (m) => m.initOmniboxBridge(ctx)),
+  },
+  {
     // M87: the prompt template insertion — the surface dispatches
     // `vexel-template-insert` with the template source, its declared
     // inputs, the collected form values and the workspace snapshot it
