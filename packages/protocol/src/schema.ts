@@ -134,9 +134,35 @@ export function recordSchema<T>(valueSchema: Schema<T>): Schema<Record<string, T
 
 type ObjectShape = Record<string, Schema<unknown>>
 
-export function objectSchema<Shape extends ObjectShape>(
-  shape: Shape
-): Schema<{ [K in keyof Shape]: Infer<Shape[K]> }> {
+/**
+ * The `s.optional(...)` wrapper's type. Declaring it as an interface lets the
+ * object inference below tell optional keys from required ones.
+ */
+export interface OptionalSchema<T> extends Schema<T> {
+  readonly kind: 'optional'
+}
+
+type RequiredObjectKeys<Shape extends ObjectShape> = {
+  [K in keyof Shape as Shape[K] extends OptionalSchema<unknown> ? never : K]: Infer<Shape[K]>
+}
+
+type OptionalObjectKeys<Shape extends ObjectShape> = {
+  [K in keyof Shape as Shape[K] extends OptionalSchema<unknown> ? K : never]?: Infer<Shape[K]>
+}
+
+/**
+ * Object inference that PRESERVES optional keys. The mapped form
+ * `{ [K in keyof Shape]: Infer<Shape[K]> }` made every key required
+ * (present, possibly undefined), which forced callers to spell
+ * `ws: undefined` on untouched optional fields (M81 documented the wart
+ * when it left the fs.writeConfirm `ws` selector undeclared on purpose).
+ * Optional keys now infer as true `?` keys, so an optional selector can be
+ * DECLARED in the catalogue without breaking the existing callers.
+ */
+export type InferObject<Shape extends ObjectShape> = RequiredObjectKeys<Shape> &
+  OptionalObjectKeys<Shape>
+
+export function objectSchema<Shape extends ObjectShape>(shape: Shape): Schema<InferObject<Shape>> {
   return {
     kind: 'object',
     validate: (value) => {
@@ -160,12 +186,18 @@ export function objectSchema<Shape extends ObjectShape>(
         }
       }
       if (issues.length > 0) return err(issues)
-      return { ok: true, value: out as { [K in keyof Shape]: Infer<Shape[K]> } }
+      return { ok: true, value: out as InferObject<Shape> }
     },
   }
 }
 
-export function optionalSchema<T>(inner: Schema<T>): Schema<T | undefined> {
+/**
+ * The optional wrapper. The declared schema type carries `T | undefined`
+ * (the undefined branch is the "absent" answer) while the interface marker
+ * stays `'optional'` — the object inference reads that marker to give the
+ * key a true `?` modifier.
+ */
+export function optionalSchema<T>(inner: Schema<T>): OptionalSchema<T | undefined> {
   return {
     kind: 'optional',
     validate: (value) =>
