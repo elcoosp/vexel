@@ -383,6 +383,18 @@
         <button type="button" class="pair-btn" id="forget-btn">Forget bridge</button>
         <span class="pair-status" id="pair-status" role="status"></span>
       </div>
+      <!-- M16 (milestones/M16.md): the workspace picker ("workspace picker in
+           palette and popup") and the legacy-$HOME-root migration prompt.
+           The picker routes the palette's fs.* calls through the `ws`
+           selector; the prompt is the honest fix for the retired default. -->
+      <div class="cache-row" id="workspace-row" hidden>
+        <label class="cache-label" for="workspace-select"><span>Workspace</span></label>
+        <select id="workspace-select" class="profile-select" aria-label="Active workspace"></select>
+      </div>
+      <div class="pair-row" id="workspace-migrate-row">
+        <span class="pair-status" id="workspace-migrate-status" role="status"></span>
+        <div class="cmd-box"><code>vexel-bridge add &lt;dir&gt;</code></div>
+      </div>
       <div class="cache-row">
         <label class="cache-label" for="cache-toggle">
           <input type="checkbox" id="cache-toggle" />
