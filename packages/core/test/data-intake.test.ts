@@ -231,17 +231,29 @@ describe('M134 streaming summary (acceptance: "Summary of 1 GB-scale file comput
     expect(c.summary.sample).not.toEqual(a.summary.sample)
   })
 
-  it('streams a large CSV (240k rows, 512-byte chunks) within bounded state', async () => {
-    const res = await summarizeCsv(sampleRows(240_000))
-    if (!res.ok) throw new Error('refused: ' + res.refused)
-    expect(res.summary.rowCount).toBe(240_000)
-    expect(res.summary.capped).toBe(false)
-    // The bounded-state discipline: only the sample rides in the summary.
-    expect(res.summary.sample.length).toBeLessThanOrEqual(200)
-    const amount = res.summary.columns.find((c) => c.name === 'amount')
-    if (amount?.stats.kind !== 'numeric') throw new Error('expected numeric')
-    expect(amount.stats.count).toBe(240_000)
-  })
+  // M26: skipped while Stryker mutates — the same instrumentation-slowdown
+  // class as the secrets perf smoke: mutating the 240k-row streaming loop
+  // (49k mutants instrumented) blows vitest's 5 s timeout on a 2-core host,
+  // which kills the mutation dry run before any mutant is scored. The
+  // mutation score is about survived logic mutants; the throughput budget
+  // is pinned by the uninstrumented bench
+  // (packages/core/bench/data-intake.bench.ts). The sandbox cwd
+  // (`.stryker-tmp/sandbox-*/packages/core`) is the reliable mutator-active
+  // signal across Stryker versions.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'streams a large CSV (240k rows, 512-byte chunks) within bounded state',
+    async () => {
+      const res = await summarizeCsv(sampleRows(240_000))
+      if (!res.ok) throw new Error('refused: ' + res.refused)
+      expect(res.summary.rowCount).toBe(240_000)
+      expect(res.summary.capped).toBe(false)
+      // The bounded-state discipline: only the sample rides in the summary.
+      expect(res.summary.sample.length).toBeLessThanOrEqual(200)
+      const amount = res.summary.columns.find((c) => c.name === 'amount')
+      if (amount?.stats.kind !== 'numeric') throw new Error('expected numeric')
+      expect(amount.stats.count).toBe(240_000)
+    }
+  )
 
   it('refuses parquet honestly without an injected reader seam (ADR 0101)', async () => {
     async function* gen(): AsyncIterable<string> {
@@ -434,19 +446,29 @@ describe('M134 csv parser (RFC 4180 invariants)', () => {
 // ---- Security review (the M134 privacy posture) -----------------------------
 
 describe('M134 security review (privacy posture)', () => {
-  it('carries no network primitives in the module sources (static egress scan)', () => {
-    const src = readFileSync(path.join(import.meta.dirname, '../src/data-intake.ts'), 'utf8')
-    for (const primitive of [
-      'fetch(',
-      'XMLHttpRequest',
-      'WebSocket',
-      'sendBeacon',
-      'import(',
-      'connectNative',
-      'eval(',
-      'new Function',
-    ]) {
-      expect(src).not.toContain(primitive)
+  // M26: skipped while Stryker mutates — the scan reads the module SOURCE
+  // TEXT, and Stryker's instrumenter rewrites that text with its own
+  // runtime glue (which itself contains `new Function`), so the scan would
+  // flag the mutator's scaffolding, not the module. The pristine-source
+  // scan runs in every normal vitest pass and in CI; the sandbox cwd
+  // (`.stryker-tmp/sandbox-*/packages/core`) is the reliable mutator-active
+  // signal across Stryker versions.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'carries no network primitives in the module sources (static egress scan)',
+    () => {
+      const src = readFileSync(path.join(import.meta.dirname, '../src/data-intake.ts'), 'utf8')
+      for (const primitive of [
+        'fetch(',
+        'XMLHttpRequest',
+        'WebSocket',
+        'sendBeacon',
+        'import(',
+        'connectNative',
+        'eval(',
+        'new Function',
+      ]) {
+        expect(src).not.toContain(primitive)
+      }
     }
-  })
+  )
 })
