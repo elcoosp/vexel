@@ -53,6 +53,17 @@ jobs:
       - name: GA gates (M64)
         run: pnpm ga:gate
 
+      # M140 (milestones/M140.md): "P4 exit criteria met." / "No always-on
+      # background compute without opt-in." / "Eval gates green." — the
+      # intelligence-suite gate verifies every in-repo v2.5.0 criterion
+      # (the P4 on-device rule scanned live, the eval harness, the resource
+      # budgets re-derived from the shipped constants, the defaults audit,
+      # the library upgrade matrix over the real stores, the staged-rollout
+      # drill, the docs/privacy artifacts) and fails the release while a
+      # row is red.
+      - name: Intelligence suite gates (M140)
+        run: pnpm intel:gate
+
       # M195 will re-add the benchmarks transparency report step WHEN its
       # script lands: the premature `pnpm benchmarks:report` reference stood
       # here with no package script behind it, so every tag build aborted at
