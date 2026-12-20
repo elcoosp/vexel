@@ -323,3 +323,51 @@ describe('M10 — perf counters (the lab hooks)', () => {
     hub.dispose()
   })
 })
+
+// ---------------------------------------------------------------------------
+// M9 (milestones/M9.md) — "network idle from the observer hub". The hub is
+// the page's observation point: it hosts the network tracker (ports-injected,
+// the same purity rule as the observer ctor and the schedulers) and exposes
+// `networkIdle()`. Absent tracker → true: a missing signal never fabricates
+// streaming evidence.
+// ---------------------------------------------------------------------------
+import type { NetworkActivityTracker } from '../../src/features/network-idle.ts'
+
+describe('M9 — hub.networkIdle() (the observation point exposes the signal)', () => {
+  function makeNetworkTracker(initiallyBusy: boolean): NetworkActivityTracker {
+    let busy = initiallyBusy
+    return {
+      markActivity: () => {
+        busy = true
+      },
+      isIdle: () => !busy,
+      isBusy: () => busy,
+      lastActivityAt: () => (busy ? 1 : null),
+      windowMs: () => 600,
+      dispose: () => {
+        busy = false
+      },
+    }
+  }
+
+  it('delegates to the ports-injected tracker (busy → false)', () => {
+    const env = makeEnv()
+    const hub = createObserverHub({ ...env.ports, network: makeNetworkTracker(true) })
+    expect(hub.networkIdle()).toBe(false)
+    hub.dispose()
+  })
+
+  it('delegates to the ports-injected tracker (idle → true)', () => {
+    const env = makeEnv()
+    const hub = createObserverHub({ ...env.ports, network: makeNetworkTracker(false) })
+    expect(hub.networkIdle()).toBe(true)
+    hub.dispose()
+  })
+
+  it('abstains to true with no tracker (degenerate envs, tests)', () => {
+    const env = makeEnv()
+    const hub = createObserverHub(env.ports)
+    expect(hub.networkIdle()).toBe(true)
+    hub.dispose()
+  })
+})
