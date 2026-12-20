@@ -43,7 +43,6 @@ import {
 import { getSettingsSnapshot } from '../settings/store.ts'
 import type { FeatureContext } from './host'
 import type { NotifyFn } from './notify-queue'
-import { UI_FONT_SANS, UI_RADII } from './ui-tokens'
 
 // ---------------------------------------------------------------------------
 // The panel card
@@ -65,7 +64,7 @@ const CARD_CSS = `
   border: 1px solid var(--vx-border, #dadce0);
   border-radius: 14px;
   box-shadow: var(--vx-shadow-floating, 0 12px 32px rgba(15, 23, 42, 0.14));
-  font-family: ${UI_FONT_SANS};
+  font-family: var(--vx-font-sans);
   font-size: 12.5px;
   padding: 12px;
   overflow: hidden;
@@ -91,7 +90,7 @@ const CARD_CSS = `
 .tree { display: flex; flex-direction: column; gap: 2px; overflow: auto; min-height: 0; }
 .row {
   display: flex; flex-direction: column; gap: 2px; padding: 6px 8px;
-  border-radius: ${UI_RADII.row}; background: rgba(15, 23, 42, 0.03);
+  border-radius: var(--vx-radius-row); background: rgba(15, 23, 42, 0.03);
 }
 .row[data-active='true'] { outline: 2px solid var(--vx-accent, #1a73e8); outline-offset: 0; }
 .row[data-kind='fork'] { background: rgba(26, 115, 232, 0.06); }
