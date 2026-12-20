@@ -332,4 +332,81 @@ const retry = 1;</code></pre>
     ;(document as unknown as { createElement: typeof document.createElement }).createElement =
       origCreate
   })
+  it('M17: the LOCAL transport runs the same journey — bridge down, local overwrite shows its diff and fs.writeLocalConfirm applies it', async () => {
+    const sent: Array<{ type: string; planId?: string; journalId?: string }> = []
+    ;(globalThis as Record<string, unknown>).chrome = {
+      runtime: {
+        id: 'vexel-test',
+        lastError: null,
+        sendMessage: vi.fn(
+          (
+            msg: { type: string; planId?: string; journalId?: string },
+            cb?: (res: unknown) => void
+          ) => {
+            sent.push({ type: msg.type, planId: msg.planId, journalId: msg.journalId })
+            if (msg.type === 'BROWSE_DIR') cb?.({ ok: true, data: { entries: [] } })
+            else if (msg.type === 'WRITE_FILE') cb?.({ ok: false, error: { code: 'TIMEOUT' } })
+            else if (msg.type === 'FS_HOST_WRITE')
+              cb?.({
+                ok: true,
+                data: {
+                  ok: false,
+                  status: 'needs-confirm',
+                  planId: 'plan-m17-local',
+                  relPath: 'src/billing/retry.ts',
+                  mode: 'overwrite',
+                  diff:
+                    '--- a/src/billing/retry.ts' +
+                    '\n+++ b/src/billing/retry.ts' +
+                    '\n@@ -1 +1 @@' +
+                    '\n-const retry = 1' +
+                    '\n+const retry = 2',
+                },
+              })
+            else if (msg.type === 'FS_HOST_WRITE_CONFIRM')
+              cb?.({ ok: true, data: { ok: true, bytes: 14, journalId: 'j-local-1' } })
+          }
+        ),
+      },
+      storage: {
+        local: {
+          get: (keys: string | string[], cb: (items: Record<string, unknown>) => void) => cb({}),
+          set: (obj: Record<string, unknown>, cb?: () => void) => cb?.(),
+          remove: (keys: string | string[], cb?: () => void) => cb?.(),
+        },
+      },
+    }
+    document.body.innerHTML = `
+      <div data-hveid="card-m17-local">
+        <div class="a2TNg">typescript</div>
+        <pre><code class="language-ts">// src/billing/retry.ts
+const retry = 1;</code></pre>
+      </div>
+    `
+    initSave(() => {})
+
+    const code = document.querySelector('code') as HTMLElement
+    code.dispatchEvent(new Event('pointerover', { bubbles: true }))
+    await new Promise((r) => setTimeout(r, 20))
+    const host = document.querySelector<HTMLElement>('span[data-vexel-ui="true"]')
+    clickVx(triggerVx(host))
+    const input = drawerInput()
+    input?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    await new Promise((r) => setTimeout(r, 30))
+    // The bridge transport failed; the LOCAL overwrite answers needs-confirm
+    // and the drawer renders its diff — never a silent local write.
+    expect(sent.some((m) => m.type === 'FS_HOST_WRITE')).toBe(true)
+    expect(sent.some((m) => m.type === 'FS_HOST_WRITE_CONFIRM')).toBe(false)
+    const text = document.body.textContent || ''
+    expect(text).toContain('-const retry = 1')
+    expect(text).toContain('+const retry = 2')
+    const overwrite = vxButtonByText('Overwrite')
+    expect(overwrite).toBeTruthy()
+    clickVx(overwrite)
+    await new Promise((r) => setTimeout(r, 30))
+    const confirmMsg = sent.find((m) => m.type === 'FS_HOST_WRITE_CONFIRM')
+    expect(confirmMsg?.planId).toBe('plan-m17-local')
+    const savedBtn = vxButtonByText('Saved ✓')
+    expect(savedBtn).toBeTruthy()
+  })
 })
