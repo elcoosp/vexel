@@ -30,7 +30,10 @@ audit ("docs drifting from code").
    `scheduled` records carry a release target and a plan citation (the
    legacy bridge cites ROADMAP M104 / v2.0.0) and NEVER answer
    `dueForRemoval`. The second entry is `ui-tokens.ts`, whose pending
-   removal is already documented by the module itself.
+   removal is already documented by the module itself. (Resolution, M29:
+   the last 19 surface styles moved onto the generated `--vx-*` variables,
+   `ui-tokens.ts` was deleted and the record retired from the registry —
+   it had nothing left to deprecate.)
 3. **Runbooks reference real seams; drills are records, not memories.**
    The registry has three runbooks (dom-drift over the M188 channel and
    chaos harness, supply-chain-alert over the M22 gates, key-rotation
