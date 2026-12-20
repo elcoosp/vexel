@@ -41,10 +41,24 @@ jobs:
       - name: Performance lab gate (M27 budgets + baselines)
         run: pnpm perf:gate
 
-      - name: Benchmarks transparency report (M195)
-        run: pnpm benchmarks:report
       - name: Security harness (M0.1 probe replay + threat registry check)
         run: pnpm security
+
+      # M64 (milestones/M64.md): "All P2 exit criteria met." / "No S0/S1
+      # open; S2 backlog reviewed." / "Rollback drill executed successfully."
+      # The GA gate verifies every in-repo criterion from the committed
+      # artifacts (repair corpus, a11y sweep, ledger closure, budgets, the
+      # M12 upgrade matrix over the real stores, the rollback drill, the
+      # pipeline resolution) and fails the release while a row is red.
+      - name: GA gates (M64)
+        run: pnpm ga:gate
+
+      # M195 will re-add the benchmarks transparency report step WHEN its
+      # script lands: the premature `pnpm benchmarks:report` reference stood
+      # here with no package script behind it, so every tag build aborted at
+      # that step and stranded SBOM/provenance/publish behind the failure.
+      # References must not ship ahead of their artifacts (the README
+      # transparency posture).
 
       - run: npx playwright install chromium
       - name: Full-pyramid Playwright E2E (strict native formatters)
