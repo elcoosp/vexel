@@ -357,21 +357,31 @@ describe('M126 — egress: the engine never reaches the network', () => {
     }
   })
 
-  it('static scan: the engine sources contain no network primitives', () => {
-    const text = readFileSync(path.resolve(import.meta.dirname, '../src/usage-insights.ts'), 'utf8')
-    for (const pattern of [
-      'fetch(',
-      'XMLHttpRequest',
-      'WebSocket',
-      'sendBeacon',
-      "from 'node:",
-      'import( ',
-      "from 'http",
-      "require('http",
-    ]) {
-      expect(text.includes(pattern), `usage-insights.ts must not contain ${pattern}`).toBe(false)
+  // M26: skipped while Stryker mutates — source-text scans read the
+  // INSTRUMENTED text in the mutator sandbox, so pattern bans would flag
+  // Stryker's own glue rather than the module. The pristine scan runs in
+  // every normal vitest pass and in CI.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'static scan: the engine sources contain no network primitives',
+    () => {
+      const text = readFileSync(
+        path.resolve(import.meta.dirname, '../src/usage-insights.ts'),
+        'utf8'
+      )
+      for (const pattern of [
+        'fetch(',
+        'XMLHttpRequest',
+        'WebSocket',
+        'sendBeacon',
+        "from 'node:",
+        'import( ',
+        "from 'http",
+        "require('http",
+      ]) {
+        expect(text.includes(pattern), `usage-insights.ts must not contain ${pattern}`).toBe(false)
+      }
     }
-  })
+  )
 
   it('cache key: stable for equal inputs, different for different days', () => {
     const a = countersWith({ '2026-06-15': { 'palette.open': 2 } })
