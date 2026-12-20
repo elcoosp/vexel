@@ -41,6 +41,11 @@
  *   dirty-set peak, per-delivery wall time.
  */
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
+import {
+  getSharedNetworkTracker,
+  setNetworkIdleHubSource,
+  type NetworkActivityTracker,
+} from './network-idle.ts'
 
 export type ObserverLane = 'user-visible' | 'idle' | 'lazy'
 
@@ -80,6 +85,11 @@ export interface ObserverHubPorts {
   scheduleIdle?: (cb: () => void) => unknown
   cancelIdle?: (handle: unknown) => void
   isVisible?: () => boolean
+  /**
+   * M9 — the page network tracker (boot installs the shared one over the
+   * real resource-timing seam). Absent → `networkIdle()` abstains to true.
+   */
+  network?: NetworkActivityTracker
 }
 
 export interface ObserverHub {
@@ -90,6 +100,12 @@ export interface ObserverHub {
   pause(): void
   /** visibilitychange → visible: one catch-up pass, then normal delivery. */
   resume(): void
+  /**
+   * M9 — "network idle from the observer hub": the page's network-activity
+   * signal for the turn-state machine. Absent tracker → true (a missing
+   * signal never fabricates streaming evidence).
+   */
+  networkIdle(): boolean
   stats(): HubStats
   dispose(): void
 }
@@ -384,6 +400,12 @@ export function createObserverHub(ports: ObserverHubPorts): ObserverHub {
       if (wasPaused) flushFrame(hintPending)
     },
 
+    networkIdle(): boolean {
+      // M9 — the observation point delegates to the ports-injected tracker;
+      // absent → true (a missing signal never fabricates streaming evidence).
+      return ports.network?.isIdle() ?? true
+    },
+
     stats(): HubStats {
       return { ...stats }
     },
@@ -427,7 +449,12 @@ export function getSharedObserverHub(): ObserverHub | null {
       if (!el) return null
       return el.closest(`${A.turnRoot}, ${A.turnRootFallback}`) as Element | null
     },
+    // M9: the hub carries the page network tracker boot installs; the hub
+    // answers `networkIdle()` for its consumers and installs itself as the
+    // accessor's source so the adapter routes through the hub.
+    network: getSharedNetworkTracker() ?? undefined,
   })
+  setNetworkIdleHubSource(() => shared!.networkIdle())
   return shared
 }
 
@@ -435,4 +462,6 @@ export function getSharedObserverHub(): ObserverHub | null {
 export function resetSharedObserverHub(): void {
   shared?.dispose()
   shared = null
+  // The hub source must not outlive the hub it answers for.
+  setNetworkIdleHubSource(null)
 }
