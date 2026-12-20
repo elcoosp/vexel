@@ -1,7 +1,6 @@
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import type { NotifyFn } from './notify'
-import { UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 import { collectExportTurns } from './thread-tools'
 import { getSettingsSnapshot } from '../settings/store'
 import { decideOutboundScan, findingsSummary } from './secrets-scan'
@@ -41,12 +40,12 @@ import {
 const DIALOG_CSS = [
   ':host { all: initial; color-scheme: light; }',
   '.overlay { position: fixed; inset: 0; z-index: 2147483645; background: rgba(15, 23, 42, 0.32); display: flex; align-items: center; justify-content: center; font-family: ' +
-    UI_FONT_SANS +
+    'var(--vx-font-sans)' +
     '; }',
   '.panel { background: #ffffff; color: #1f2937; width: min(460px, calc(100vw - 32px)); max-height: min(72vh, 560px); display: flex; flex-direction: column; border-radius: ' +
-    UI_RADII.card +
+    'var(--vx-radius-card)' +
     '; box-shadow: ' +
-    UI_SHADOWS.popover +
+    'var(--vx-shadow-popover)' +
     '; border: 1px solid rgba(15, 23, 42, 0.08); overflow: hidden; }',
   '.head { padding: 14px 16px 8px; }',
   '.title { font-size: 14px; font-weight: 650; color: #111827; margin: 0; }',
@@ -55,7 +54,7 @@ const DIALOG_CSS = [
   '.section-label { font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; margin: 6px 0; }',
   '.formats { display: flex; gap: 6px; }',
   '.format-btn { flex: 1; border: 1px solid rgba(15, 23, 42, 0.14); background: #ffffff; color: #374151; font: inherit; font-size: 12px; font-weight: 550; padding: 6px 8px; border-radius: ' +
-    UI_RADII.row +
+    'var(--vx-radius-row)' +
     '; cursor: pointer; }',
   '.format-btn[aria-pressed="true"] { border-color: #1d4ed8; background: rgba(29, 78, 216, 0.08); color: #1d4ed8; }',
   '.format-btn:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }',
@@ -64,7 +63,7 @@ const DIALOG_CSS = [
   '.mini-btn { border: 1px solid rgba(15, 23, 42, 0.14); background: #ffffff; color: #374151; font: inherit; font-size: 11px; padding: 3px 8px; border-radius: 999px; cursor: pointer; }',
   '.mini-btn:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }',
   '.turns { margin: 4px 0 8px; padding: 0; list-style: none; overflow-y: auto; max-height: 180px; border: 1px solid rgba(15, 23, 42, 0.1); border-radius: ' +
-    UI_RADII.row +
+    'var(--vx-radius-row)' +
     '; }',
   '.turn-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; font-size: 12px; color: #374151; }',
   '.turn-row:hover { background: rgba(15, 23, 42, 0.04); }',
@@ -76,7 +75,7 @@ const DIALOG_CSS = [
   'vx-switch { font-size: 12px; color: #374151; }',
   '.actions { display: flex; gap: 8px; justify-content: flex-end; padding: 10px 16px 14px; border-top: 1px solid rgba(15, 23, 42, 0.08); }',
   '.btn { border: 1px solid rgba(15, 23, 42, 0.14); background: #ffffff; color: #374151; font: inherit; font-size: 13px; font-weight: 550; padding: 7px 14px; border-radius: ' +
-    UI_RADII.row +
+    'var(--vx-radius-row)' +
     '; cursor: pointer; }',
   '.btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }',
   '.btn.primary[disabled] { opacity: 0.5; cursor: default; }',
