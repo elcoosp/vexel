@@ -75,6 +75,7 @@ docs-match-code test fails when this file drifts from the registry.
 | `audio.localVoicesOnly` | field | `boolean = false` | Restrict read aloud to on-device voices (M132): cloud voices are filtered out entirely, so spoken text never leaves the device. |
 | `audio.voice` | field | `text = ""` | Preferred read aloud voice name (M132): empty picks automatically — on-device voices are preferred over cloud ones. Cloud voices announce themselves in the card. |
 | `features.paste` | field | `boolean = true` | Kill switch: intercept oversized pastes and offer them as .txt attachments. |
+| `features.liveContext` | field | `boolean = true` | Kill switch: the M100 live-context nudge card — N files changed since attached; attach diffs or refresh. |
 | `features.attachments` | field | `boolean = true` | Kill switch: the attachment manager panel (M41) — list, rename, reorder and remove what is attached to the composer. |
 | `features.palette` | field | `boolean = true` | Kill switch: the / skills and @ files command palette and its dock button. |
 | `features.codeSave` | field | `boolean = true` | Kill switch: the "Save to file" button and drawer on code blocks. |
