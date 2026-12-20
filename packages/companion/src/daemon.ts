@@ -33,10 +33,25 @@ import { createPolicyStore, type PolicyStore } from './policy.ts'
 import { applyManagedPolicyFile } from './services/managed-policy.ts'
 import { createAuditStore, type AuditStore } from './audit.ts'
 import { WorkspaceWatcher } from './watch/workspace-watch.ts'
+import {
+  createLiveContextHost,
+  liveRegistryFromRaw,
+  liveRegistryToRaw,
+  type LiveContextHost,
+} from './live-context-host.ts'
+import { FsGuard } from '@vexel/bridge/src/v2/workspaces.ts'
 import { WorkspaceIndexStore, type WorkspaceIndexStoreOptions } from './index/store.ts'
 import { CheckpointStore } from './checkpoints.ts'
 import type { CompanionUpdater } from './update.ts'
-import { parseMcpServersDocument, planUpdatePoll, type McpServerConfigV1 } from '@vexel/core'
+import {
+  DEFAULT_WORKSPACE_DENY_GLOBS,
+  compileGitignore,
+  emptyLiveRegistry,
+  parseMcpServersDocument,
+  planUpdatePoll,
+  sha256Hex,
+  type McpServerConfigV1,
+} from '@vexel/core'
 import { createCompanionMcpManager, type McpManager } from './mcp.ts'
 
 export interface DaemonOptions extends Omit<
@@ -242,6 +257,49 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
   // M71: with index enabled the same batches feed the per-workspace
   // SQLite index incrementally — one event source, two consumers.
   const broker = createEventBroker()
+
+  // M100 (milestones/M100.md): the live-context host — the subscription
+  // registry tied to thread and pack, the nudge planner and the budget
+  // tables (packages/core/src/live-context.ts, the companion host in
+  // live-context-host.ts). Nudges publish through the SAME broker the
+  // watcher batches use, so a session that negotiated minor >= 1 and the
+  // `workspace` capability receives them as `event` frames within the
+  // NUDGE_DEADLINE_MS budget (emission is synchronous in the batch tick).
+  // The registry restores from <stateDir>/live-subs.json fail-closed and
+  // snapshots back on the clean-stop path below.
+  const liveIgnore = compileGitignore([...DEFAULT_WORKSPACE_DENY_GLOBS, '**/.vexel/**'])
+  const liveRegistryRaw = await fs
+    .readFile(path.join(dirs.stateDir, 'live-subs.json'), 'utf8')
+    .catch(() => undefined)
+  const liveHost: LiveContextHost = createLiveContextHost({
+    ignore: liveIgnore,
+    load: () => {
+      try {
+        return liveRegistryFromRaw(liveRegistryRaw)
+      } catch {
+        return emptyLiveRegistry()
+      }
+    },
+    onNudge: (nudges) => {
+      broker.emit('live.nudge', { nudges })
+    },
+  })
+  // The hash resolver — one M16-confined read per changed path (the
+  // FsGuard resolve, then read + sha256; a vanished path answers
+  // undefined, the removal nudge). Called per watcher batch, whose paths
+  // are already deny-filtered and queue-capped by the M70 watcher.
+  const liveGuard = new FsGuard({ workspaces: opts.workspaces })
+  const resolveLiveHash = async (wsId: string, relPath: string): Promise<string | undefined> => {
+    const resolved = await liveGuard.resolve(wsId, relPath, 'read')
+    if (!resolved.ok) return undefined
+    try {
+      const bytes = await fs.readFile(resolved.abs)
+      return await sha256Hex(new Uint8Array(bytes))
+    } catch {
+      return undefined
+    }
+  }
+
   const indexStore =
     opts.index === true
       ? new WorkspaceIndexStore(
@@ -260,6 +318,19 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
                 for (const relPath of batch.paths) indexStore.applyChange(ws, relPath)
               }
             }
+            // M100: the same batch feeds the live-context host — the hash
+            // pass first (bounded reads), then the synchronous nudge
+            // emission inside the 2 s budget. A faulting pass is one
+            // skipped batch of nudges, never a daemon crash (M66 rule).
+            if (batch.paths.length > 0) {
+              void (async () => {
+                const hashes = new Map<string, string | undefined>()
+                for (const relPath of batch.paths) {
+                  hashes.set(relPath, await resolveLiveHash(batch.wsId, relPath))
+                }
+                liveHost.onWatchBatch(batch.wsId, batch.paths, (relPath) => hashes.get(relPath))
+              })().catch(() => {})
+            }
           },
         })
       : null
@@ -276,7 +347,10 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
   // mounts both, every registered workspace is watched from startup (the
   // workspace.watch method stays available for sessions that want to
   // ensure a watch before subscribing to the events).
-  if (watcher !== null && indexStore !== null) {
+  // M100: the live-context subscriptions need the same guarantee — a
+  // daemon that mounted the host watches its workspaces even without the
+  // index, because live.subscribe carries no workspace selector.
+  if (watcher !== null && (indexStore !== null || liveHost !== null)) {
     for (const ws of opts.workspaces) void watcher.watch(ws)
   }
 
@@ -381,6 +455,9 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
     // M97: the MCP client surface (built from mcp.json — or injected by
     // tests — BEFORE createServiceHost, and spread in here).
     ...(mcpManager !== undefined ? { mcp: mcpManager } : {}),
+    // M100: the live-context host (the live.* wire surface + the nudge
+    // emission through the broker above).
+    liveContexts: liveHost,
   })
 
   const connections = new Set<net.Socket>()
@@ -480,6 +557,16 @@ export async function startCompanionDaemon(opts: DaemonOptions): Promise<Compani
       activeCrashLogs.delete(crashLogPath)
       updatesStopped = true
       if (updateTimer !== null) clearTimeout(updateTimer)
+      // M100: snapshot the live-context subscription registry before the
+      // watcher shuts down (fail-closed write — a fault skips the
+      // snapshot, never blocks the stop).
+      await fs
+        .writeFile(
+          path.join(dirs.stateDir, 'live-subs.json'),
+          liveRegistryToRaw(liveHost.registry()),
+          'utf8'
+        )
+        .catch(() => {})
       if (mcpManager !== undefined) await mcpManager.stop()
       if (watcher !== null) await watcher.close()
       if (indexStore !== null) indexStore.close()
