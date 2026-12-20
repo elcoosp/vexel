@@ -130,27 +130,59 @@ export interface LocalFsWriteOptions {
   policy?: WritePlanPolicy
 }
 
+/**
+ * The local transport's write answer — the pipeline verdict, not a bare
+ * boolean. An overwrite of an existing file answers `status:
+ * 'needs-confirm'` with the pending plan id and the unified diff (the
+ * drawer renders it; fs.writeLocalConfirm applies it); creates answer
+ * `ok` + `journalId` (fs.writeLocalUndo reverts them). A policy denial is
+ * final: reasons ride along, nothing is written.
+ */
+export type LocalFsWriteOutcome = {
+  ok: boolean
+  bytes?: number
+  code?: string
+  status?: 'needs-confirm'
+  planId?: string
+  relPath?: string
+  mode?: 'overwrite'
+  diff?: string
+  journalId?: string
+  reasons?: string[]
+  error?: string
+}
+
 export async function writeLocalFsFile(
   relPath: string,
   content: string,
   opts: LocalFsWriteOptions = {}
-): Promise<{ ok: boolean; bytes?: number; error?: string }> {
+): Promise<LocalFsWriteOutcome> {
   // SEC-11 (M0.1/M0.2) + M17: the ONE @vexel/core write verdict gates THIS
   // path too, and a policy denial never falls back to the browser-download
-  // escape hatch (which has no denylist). The fs-host re-validates with the
-  // same engine (defense in depth). `before` is null: the FS-Access writer
-  // is a create-or-replace stream, so the plan is always a create plan.
+  // escape hatch (which has no denylist). This content-side plan is the
+  // deny pre-filter (before: null — only the host knows the real previous
+  // content); the fs-host runs the FULL pipeline with the real `before`
+  // and answers needs-confirm for overwrites. Deny reasons are final.
   const plan = makeWritePlan(relPath, content, null)
   const verdict = validateWritePlan(plan, opts.policy ?? {})
   if (verdict.verdict !== 'allow') {
-    return { ok: false, error: 'Path refused by write policy (SEC-06 deny list)' }
+    return {
+      ok: false,
+      reasons: verdict.reasons,
+      error: 'Path refused by write policy (SEC-06 deny list)',
+    }
   }
   const res = await rpc('fs.writeLocal', { relPath, content })
   if (!res.ok) {
     return { ok: false, error: 'The local folder service is unavailable' }
   }
-  const data = res.value
-  if (data.ok) return { ok: true, bytes: data.bytes ?? 0 }
+  const data = res.value as LocalFsWriteOutcome
+  if (data.status === 'needs-confirm') {
+    // The host decided: an existing file needs the drawer's explicit
+    // confirm — the caller renders the diff, bytes stay untouched.
+    return data
+  }
+  if (data.ok) return { ok: true, bytes: data.bytes ?? 0, journalId: data.journalId }
   // Only an EXPLICIT "nothing connected" opens the download fallback — a
   // transport failure or a host-side failure never silently changes the
   // write destination (SEC-11).
@@ -158,6 +190,28 @@ export async function writeLocalFsFile(
     return downloadFallback(relPath, content)
   }
   return { ok: false, error: data.error ?? 'The folder or file no longer exists' }
+}
+
+/** M17: apply a planned local overwrite (the drawer's Confirm button). */
+export async function writeLocalConfirm(
+  planId: string
+): Promise<{ ok: boolean; relPath?: string; bytes?: number; journalId?: string; error?: string }> {
+  const res = await rpc('fs.writeLocalConfirm', { planId })
+  if (!res.ok) {
+    return { ok: false, error: 'The local folder service is unavailable' }
+  }
+  return res.value
+}
+
+/** M17: one-step undo of a journaled local write (bytes exactly / delete). */
+export async function writeLocalUndo(
+  journalId: string
+): Promise<{ ok: boolean; relPath?: string; restored?: string; error?: string }> {
+  const res = await rpc('fs.writeLocalUndo', { journalId })
+  if (!res.ok) {
+    return { ok: false, error: 'The local folder service is unavailable' }
+  }
+  return res.value
 }
 
 /** Clean browser download (save dialog) — no page-origin storage involved. */
