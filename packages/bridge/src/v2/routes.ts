@@ -140,11 +140,19 @@ export type RouteHandler = (ctx: RouteContext) => Promise<RouteResult | null>
 export interface RouteDeps {
   rootReal: string
   sanitizeRoots: readonly string[]
-  /** M15: pairing state (keys, sessions, rotation). */
+  /**
+   * M15: pairing state (keys, sessions, rotation).
+   */
   pairing: PairingManager
   /** M16: workspace confinement guard + registered workspace list. */
   guard: FsGuard
   workspaces: readonly WorkspaceRecord[]
+  /**
+   * M16: the migration-prompt flag — a single-root boot whose root IS the
+   * user's $HOME (the retired M0 default). Rides the PUBLIC health probe as
+   * a boolean; no path is exposed (SEC-17).
+   */
+  legacyRoot: boolean
   /** M17: the safe write pipeline (plan → confirm → undo). */
   pipeline: WritePipeline
   /** M18: the outbound secret-scan policy (mode + runtime allowlist). */
@@ -1960,7 +1968,57 @@ const ROUTE_DEFS: RouteDefSpec[] = [
         const version = bridgeVersion()
         if (mode === 'legacy') return ok({ ok: true, version })
         // M15: the popup reads pairing status from the public probe.
-        return ok({ ok: true, version, api: 'v1', paired: deps.pairing.hasKeys() })
+        // M16: the migration-prompt flags ride the same probe — the
+        // workspace count and the legacy-$HOME-root boolean. Counts and
+        // booleans only: a filesystem path never enters a public answer
+        // (SEC-17), the popup decides the prompt from these alone.
+        return ok({
+          ok: true,
+          version,
+          api: 'v1',
+          paired: deps.pairing.hasKeys(),
+          workspaces: deps.workspaces.length,
+          legacyRoot: deps.legacyRoot,
+        })
+      }
+    },
+  },
+  {
+    descriptor: {
+      method: 'GET',
+      path: '/v1/workspaces',
+      summary:
+        'List the registered workspaces the picker rides (M16: id, name, readonly — never the absolute path)',
+      auth: 'credentialed',
+      maxBodyBytes: 0,
+      since: 'v0.5.0',
+    },
+    make: (deps, mode) => {
+      return async () => {
+        try {
+          if (mode === 'legacy') {
+            throw new BridgeError(
+              'E_INVALID',
+              400,
+              'workspaces listing is v2-only (no legacy alias)'
+            )
+          }
+          // The registry rows are daemon state; the caller picks the shape
+          // it needs from the SAME rows the companion `workspace.list`
+          // answers (id/name/readonly; the bridge has no trust store, so
+          // no trust field rides here).
+          return ok({
+            ok: true,
+            count: deps.workspaces.length,
+            workspaces: deps.workspaces.map((ws) => ({
+              id: ws.id,
+              name: ws.name,
+              ...(ws.readonly === true ? { readonly: true } : {}),
+            })),
+          })
+        } catch (err: unknown) {
+          return failure(err, deps, mode)
+        }
       }
     },
   },
