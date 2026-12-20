@@ -38,7 +38,6 @@ import {
 import { getSettingsSnapshot } from '../settings/store.ts'
 import type { FeatureContext } from './host'
 import type { NotifyFn } from './notify-queue'
-import { UI_FONT_SANS, UI_RADII } from './ui-tokens'
 
 // ---------------------------------------------------------------------------
 // The net port (the internal channel; the unit/DOM suites inject fakes)
@@ -110,7 +109,7 @@ const CARD_CSS = `
   border: 1px solid var(--vx-border, #dadce0);
   border-radius: 14px;
   box-shadow: var(--vx-shadow-floating, 0 12px 32px rgba(15, 23, 42, 0.14));
-  font-family: ${UI_FONT_SANS};
+  font-family: var(--vx-font-sans);
   font-size: 12.5px;
   padding: 12px;
   overflow: hidden;
@@ -127,7 +126,7 @@ const CARD_CSS = `
 }
 .groups { display: flex; flex-direction: column; gap: 8px; overflow: auto; min-height: 0; }
 .group-head { font-weight: 650; color: var(--vx-on-surface-muted, #5f6368); font-size: 11.5px; }
-.row { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: ${UI_RADII.row}; background: rgba(15, 23, 42, 0.03); }
+.row { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: var(--vx-radius-row); background: rgba(15, 23, 42, 0.03); }
 .row .title { color: inherit; text-decoration: none; font-weight: 600; word-break: break-word; }
 .row .hint { color: var(--vx-on-surface-muted, #80868b); font-size: 11px; }
 .row .status { font-size: 11px; font-weight: 650; }
