@@ -28,6 +28,7 @@ import {
 import { createCompanionSession, encodeFrame } from '@vexel/protocol'
 import { createExternalApiHandler } from './background/external-api.ts'
 import { createAutomationExecutor } from './background/automation-executor.ts'
+import { createOmniboxProvider } from './background/omnibox.ts'
 import { registerCitationsNetListener } from './background/citations-net'
 import { registerClipperCommands } from './background/clipper-net'
 import { registerGithubContext } from './background/github-net'
@@ -2026,6 +2027,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 // their service pages).
 registerCitationsNetListener(chrome.runtime)
 
+let lastOmniboxAttachError = 'unknown'
 const AI_MODE_WELCOME_URL = ['https', '://', 'www', '.', 'google', '.', 'com/search?udm=50'].join(
   ''
 )
@@ -2278,6 +2280,133 @@ try {
 // snapshot under `vexel:resilience-status` so the doctor, the popup mirror
 // and diagnostics answer from one status source. Loopback-only; nothing is
 // ever transmitted beyond the extension wire.
+try {
+  // M185 (milestones/M185.md): the omnibus quick actions — the `vx` keyword
+  // and the global `vx-quick-pack` command. The catalogs load per keystroke
+  // from the real stores (imported packs, the thread library, imported
+  // workflows); the pack action rides the M45 bridge attach route and the
+  // content lands in the composer through the page bridge (a WRITE — the
+  // provider never reads page content, the M185 privacy acceptance).
+  const omniboxProvider = createOmniboxProvider({
+    omnibox: chrome.omnibox as unknown as Parameters<typeof createOmniboxProvider>[0]['omnibox'],
+    openAssistantTab: async () => {
+      const existing = await chrome.tabs.query({ url: AI_MODE_TAB_MATCH }).catch(() => [])
+      if (existing[0]?.id !== undefined) {
+        await chrome.tabs.update(existing[0].id, { active: true }).catch(() => {})
+        return existing[0].id
+      }
+      const created = await chrome.tabs
+        .create({ url: AI_MODE_WELCOME_URL, active: true })
+        .catch(() => null)
+      return created?.id ?? null
+    },
+    openWorkspaceLibrary: async () => {
+      const tabs = await chrome.tabs.query({ active: true, currentWindow: true }).catch(() => [])
+      const tabId = tabs[0]?.id ?? null
+      if (typeof chrome.sidePanel?.open === 'function' && tabId !== null) {
+        await chrome.sidePanel.open({ tabId }).catch(() => {
+          void chrome.tabs.create({ url: 'side-panel.html', active: true }).catch(() => {})
+        })
+        return
+      }
+      void chrome.tabs.create({ url: 'side-panel.html', active: true }).catch(() => {})
+    },
+    attachPack: async (packId: string) => {
+      // The M45 attach route is v1-signed and credentialed (the bridge
+      // composes the bundle over the workspace reader).
+      if (!bridgeAuth)
+        return {
+          ok: false,
+          content: '',
+          tokensEst: 0,
+          name: '',
+          error: 'This action requires a paired bridge',
+        }
+      for (const base of BASES) {
+        try {
+          const rawUrl = '/v1/packs/' + encodeURIComponent(packId) + '/attach'
+          const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+          Object.assign(headers, await signedBridgeHeaders(bridgeAuth, 'POST', rawUrl, '{}'))
+          const controller = new AbortController()
+          const id = setTimeout(() => controller.abort(), 5000)
+          const res = await fetch(base + rawUrl, {
+            method: 'POST',
+            signal: controller.signal,
+            cache: 'no-store',
+            headers,
+            body: '{}',
+          })
+          clearTimeout(id)
+          if (!res.ok) throw new Error('HTTP ' + res.status)
+          const data = (await res.json()) as {
+            content?: unknown
+            tokensEst?: unknown
+            name?: unknown
+          }
+          if (typeof data.content !== 'string') throw new Error('bad attach payload')
+          return {
+            ok: true,
+            content: data.content,
+            tokensEst: typeof data.tokensEst === 'number' ? data.tokensEst : 0,
+            name: typeof data.name === 'string' ? data.name : packId,
+          }
+        } catch (err) {
+          lastOmniboxAttachError = String(err)
+        }
+      }
+      return {
+        ok: false,
+        content: '',
+        tokensEst: 0,
+        name: '',
+        error: 'Bridge unreachable — ' + lastOmniboxAttachError,
+      }
+    },
+    sendToAssistantTab: (tabId: number, message: unknown) =>
+      chrome.tabs.sendMessage(tabId, message, { frameId: 0 }) as Promise<void>,
+    describeSuggestion: (suggestion) => {
+      const catalogHint =
+        suggestion.kind === 'pack'
+          ? 'context pack'
+          : suggestion.kind === 'library'
+            ? 'library thread'
+            : 'workflow'
+      return 'Vexel ' + catalogHint + ' — ' + suggestion.id
+    },
+    describeRoot: () => 'Vexel quick actions — pack, library, workflow',
+    notifyInsert: (title: string) => {
+      // M5: English-only developer log in the worker; the user-facing
+      // verdicts surface through the page bridge's notify seam.
+      console.debug('[vexel:omnibox] ' + title)
+    },
+  })
+  const loadOmniboxCatalog = async () => {
+    const stores = getVexelStores()
+    const packsRes = await stores.deepLinks.packs.get().catch(() => null)
+    const packs = (packsRes?.ok ? packsRes.value : []) as unknown as ReadonlyArray<{
+      id: string
+      name: string
+      updatedAt?: number
+    }>
+    const threadsRes = await unsealLibrary(stores.library.threads).catch(() => null)
+    const threads = (threadsRes ?? []) as unknown as Array<{ id: string; title?: string }>
+    const workflowsRes = await stores.deepLinks.workflows.get().catch(() => null)
+    const workflows = (workflowsRes?.ok ? workflowsRes.value : []) as ReadonlyArray<{
+      id: string
+      name?: string
+    }>
+    return {
+      packs: packs.map((p) => ({ id: p.id, name: p.name, recency: p.updatedAt ?? 0 })),
+      library: threads.map((t) => ({ id: t.id, title: t.title ?? t.id })),
+      workflows: workflows.map((w) => ({ id: w.id, name: w.name ?? w.id })),
+    }
+  }
+  const stopOmnibox = omniboxProvider.start(loadOmniboxCatalog)
+  void stopOmnibox
+} catch {
+  // The omnibox surface must never break the worker boot.
+}
+
 installBridgeResilienceMonitor()
 
 try {
