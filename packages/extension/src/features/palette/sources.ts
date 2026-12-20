@@ -13,10 +13,10 @@ import {
   createFilesSource,
   createGitDiffSource,
   createPackSource,
-  createRemoteSkillsSource,
   createSkillsSource,
   createFuzzyFilesSource,
 } from './providers.ts'
+import { createRemoteSkillsSource } from './remote-skills-source.ts'
 import { createSearchSource } from './search-source.ts'
 import type { PaletteEffectsDeps } from './effects.ts'
 
