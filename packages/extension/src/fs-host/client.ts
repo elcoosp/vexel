@@ -2,7 +2,8 @@
  * fs-host/client — the background-side client for the fs-host document(s)
  * (M21). Every content-script zero-server call lands here via the typed
  * catalogue (fs.pick/fs.status/fs.list/fs.readLocal/fs.writeLocal/
- * fs.packLocal/fs.forget) and is forwarded over the internal channel to:
+ * fs.writeLocalConfirm/fs.writeLocalUndo/fs.packLocal/fs.forget) and is
+ * forwarded over the internal channel to:
  * - the visible fs-host window for `pick` (user activation lives there), or
  * - the headless offscreen document for the data ops.
  *
@@ -13,11 +14,13 @@
  */
 import { sendInternal } from '@vexel/protocol'
 import type {
+  FsHostConfirmResult,
   FsHostListResult,
   FsHostPackResult,
   FsHostPickResult,
   FsHostReadResult,
   FsHostStatus,
+  FsHostUndoResult,
   FsHostWriteResult,
 } from './core'
 
@@ -121,6 +124,16 @@ export async function fsHostWrite(
   content: string
 ): Promise<FsHostWriteResult | null> {
   return callOffscreen<FsHostWriteResult>('write', { relPath, content }, 15000)
+}
+
+/** M17: apply a previously planned FS-Access overwrite (the Confirm button). */
+export async function fsHostWriteConfirm(planId: string): Promise<FsHostConfirmResult | null> {
+  return callOffscreen<FsHostConfirmResult>('write-confirm', { planId }, 15000)
+}
+
+/** M17: one-step undo of a journaled FS-Access write (bytes exactly / delete). */
+export async function fsHostWriteUndo(journalId: string): Promise<FsHostUndoResult | null> {
+  return callOffscreen<FsHostUndoResult>('write-undo', { journalId }, 15000)
 }
 
 export async function fsHostPack(relDir: string): Promise<FsHostPackResult | null> {
