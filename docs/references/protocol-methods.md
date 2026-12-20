@@ -80,6 +80,7 @@ docs-match-code test fails when this file drifts from the registry.
 | `fs.forget` | method | `"FS_HOST_FORGET" · ≤ 1024 B · 8000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `format.code` | method | `"FORMAT_CODE" · ≤ 532480 B · 10000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `repair.verify` | method | `"REPAIR_VERIFY" · ≤ 532480 B · 5000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
+| `workspace.list` | method | `"WORKSPACE_LIST" · ≤ 4096 B · 5000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `bridge.health` | method | `"VEXEL_HEALTH" · ≤ 64 B · 3000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
 | `settings.get` | method | `"VEXEL_SETTINGS_GET" · ≤ 1024 B · 3000 ms · idempotent` | Catalog-complete; the storage-backed handler lands with the versioned storage/settings milestones. |
 | `settings.set` | method | `"VEXEL_SETTINGS_SET" · ≤ 65536 B · 3000 ms · at-most-once` | Catalog-complete; the storage-backed handler lands with the versioned storage/settings milestones. |
