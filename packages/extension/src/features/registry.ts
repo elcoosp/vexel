@@ -704,4 +704,19 @@ export const VEXEL_FEATURES: readonly FeatureDefinition[] = [
     killSwitchPath: 'features.notebook',
     init: (ctx) => lazyChunk(ctx, import('./notebook-panel.ts'), (m) => m.initNotebook(ctx)),
   },
+  {
+    // M100: the live-context nudge card — the background relay pushes
+    // `vexel-live-nudge` messages into this tab and the card aggregates
+    // them ("N files changed since attached"), with Attach diffs (the
+    // one-click delta/refresh composer through the core seam) and the
+    // per-thread mute. The attach press ties the daemon registry to the
+    // thread and pack through the palette sink. The M6 kill switch is
+    // `features.liveContext`, default ON — the card is passive until a
+    // file the conversation attached actually changes.
+    when: aiModeOnly,
+    id: 'live-context',
+    killSwitchPath: 'features.liveContext',
+    init: (ctx) =>
+      lazyChunk(ctx, import('./live-context-surface.ts'), (m) => m.initLiveContext(ctx)),
+  },
 ]
