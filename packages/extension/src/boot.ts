@@ -15,7 +15,6 @@ import { createAdapterForPage } from './adapters/registry'
 import { isCurrentOriginGranted } from './adapters/site-access'
 import { createGoogleAiModeAdapter, setActiveAdapter } from './adapters/google-ai-mode/index'
 import { animate } from './features/waapi'
-import { UI_COLORS, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './features/ui-tokens'
 import { purgePageFsDatabases } from './fs-host/page-purge'
 import {
   createIdleStager,
@@ -67,15 +66,15 @@ function showReloadNotice(): void {
     bottom: '22px',
     right: '22px',
     maxWidth: 'min(420px, calc(100vw - 44px))',
-    backgroundColor: UI_COLORS.surface,
-    color: UI_COLORS.text,
-    border: '1px solid ' + UI_COLORS.border,
+    backgroundColor: 'var(--vx-surface)',
+    color: 'var(--vx-on-surface)',
+    border: '1px solid ' + 'var(--vx-border)',
     padding: '10px 14px',
-    borderRadius: UI_RADII.pill,
+    borderRadius: 'var(--vx-radius-pill)',
     fontSize: '12.5px',
     fontWeight: '500',
-    fontFamily: UI_FONT_SANS,
-    boxShadow: UI_SHADOWS.floating,
+    fontFamily: 'var(--vx-font-sans)',
+    boxShadow: 'var(--vx-shadow-floating)',
     zIndex: '2147483647',
     opacity: '0',
     transform: 'translateY(8px) scale(0.97)',
