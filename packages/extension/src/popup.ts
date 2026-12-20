@@ -22,6 +22,9 @@ import {
   subscribeToSettings,
 } from './settings/store'
 import { getProfilesController } from './settings/profiles-store'
+// M16: the picker plan (pure) + the popup DOM half.
+import { planWorkspacePicker, type WorkspaceListAnswer } from './features/workspace-picker'
+import { updateWorkspacePopupPicker } from './features/workspace-picker-surface'
 import { rpc } from '@vexel/protocol'
 import { getVexelStores } from './storage/namespaces'
 import { THREAD_CACHE_ENABLED_KEY, THREAD_CACHE_STORAGE_KEY } from './features/preview-cache'
@@ -183,6 +186,10 @@ let localFolderRoot: string | null = null
 let bridgePaired = false
 let pairingExpired = false
 let legacyTokenPresent = false
+// M16: the picker's inputs — the health probe's legacy-root flag and the
+// `workspace.list` answer the background proxies to the bridge.
+let legacyRootHealth = false
+let workspaceAnswer: WorkspaceListAnswer | null = null
 
 function loadPairedState(): Promise<void> {
   return (async () => {
@@ -296,15 +303,66 @@ async function probeConnections(): Promise<void> {
         signal: AbortSignal.timeout(900),
       })
       if (!res.ok) continue
-      const data = (await res.json()) as { ok?: boolean; version?: string }
+      const data = (await res.json()) as {
+        ok?: boolean
+        version?: string
+        legacyRoot?: boolean
+        workspaces?: number
+      }
       bridgeRoot = data.version ? 'v' + data.version : '127.0.0.1:49152'
+      // M16: the migration-prompt flags ride the same public probe — the
+      // legacy-$HOME-root boolean (no path ever rides, SEC-17).
+      legacyRootHealth = data.legacyRoot === true
+      await loadWorkspaceState()
       render()
       return
     } catch {
       bridgeRoot = null
+      legacyRootHealth = false
+      workspaceAnswer = null
+      renderWorkspacePicker()
     }
   }
   render()
+}
+
+/**
+ * M16 (milestones/M16.md): the workspace picker — the popup fetches the
+ * registered rows through the typed bus (`workspace.list` → the signed
+ * /v1/workspaces route) and renders the SAME plan the palette renders
+ * (`./features/workspace-picker.ts`). A selection writes the
+ * `bridge.workspaceId` setting; the M4 store fans it out to the open AI
+ * Mode tabs live, so the palette's next fs.* call rides the new workspace
+ * without a reload.
+ */
+async function loadWorkspaceState(): Promise<void> {
+  try {
+    const res = await rpc('workspace.list', {})
+    workspaceAnswer = res.ok ? res.value : null
+  } catch {
+    workspaceAnswer = null
+  }
+  renderWorkspacePicker()
+}
+
+function renderWorkspacePicker(): void {
+  const row = document.querySelector<HTMLElement>('#workspace-row')
+  const select = document.querySelector<HTMLSelectElement>('#workspace-select')
+  const migrateRow = document.querySelector<HTMLElement>('#workspace-migrate-row')
+  const migrateStatus = document.querySelector<HTMLElement>('#workspace-migrate-status')
+  if (!row || !select || !migrateRow || !migrateStatus) return
+  const plan = planWorkspacePicker({
+    savedId: getSettingsSnapshot().bridge.workspaceId,
+    answer: workspaceAnswer,
+    bridgeConnected: bridgePaired && bridgeRoot !== null,
+    localFolderConnected: localFolderRoot !== null,
+    legacyRoot: legacyRootHealth,
+  })
+  updateWorkspacePopupPicker({ row, select, migrateRow, migrateStatus }, plan, (id) => {
+    void getSettingsController()
+      .applyPatch({ bridge: { workspaceId: id } })
+      .catch(() => undefined)
+  })
 }
 
 /** SEC-14 + M4: reflect the opt-in cache flag (default OFF) from the settings snapshot. */
@@ -449,6 +507,9 @@ document.addEventListener('DOMContentLoaded', () => {
   subscribeToSettings(() => {
     void refreshCacheControls()
     renderFeatureToggles()
+    // M16: a selection written elsewhere (the palette's breadcrumb picker)
+    // re-renders the popup plan from the same snapshot — one source of truth.
+    renderWorkspacePicker()
   })
 
   // M6 kill switches: one settings leaf per feature; a flip reconciles the
