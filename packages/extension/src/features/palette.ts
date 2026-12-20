@@ -7,6 +7,7 @@ import type { NotifyFn } from './notify.ts'
 import { t } from '@lingui/core/macro'
 import '../i18n'
 import { getSettingsSnapshot } from '../settings/store.ts'
+import { paletteWorkspaceCallbacks } from './palette/workspace-source.ts'
 import { matchPaletteTrigger } from './palette-trigger.ts'
 import { initRecentFilesCache, loadRecentFiles } from './palette-files.ts'
 import { initSkillIndexCache } from './skill-cache.ts'
@@ -71,12 +72,8 @@ export function initCommandPalette(notify: NotifyFn): () => void {
   })
 
   const dock: PaletteDock = createPaletteDock(() => {
-    const s = machine.getState()
-    if (s.open) {
-      machine.dispatch({ type: 'close' })
-    } else {
-      openPanel('skills', '', 0)
-    }
+    if (machine.getState().open) machine.dispatch({ type: 'close' })
+    else openPanel('skills', '', 0)
     render()
   })
 
@@ -113,9 +110,7 @@ export function initCommandPalette(notify: NotifyFn): () => void {
       machine.dispatch({ type: 'retryRequested' })
       render()
     },
-    onPairBridge: () => {
-      void import('./onboarding.ts').then((m) => m.openOnboardingModal(notify))
-    },
+    onPairBridge: () => void import('./onboarding.ts').then((m) => m.openOnboardingModal(notify)),
     onToggleMulti: (index) => {
       machine.dispatch({ type: 'toggleMulti', index })
       render()
@@ -143,6 +138,12 @@ export function initCommandPalette(notify: NotifyFn): () => void {
       else inserter.insertInline(payload, label, t`MCP result inserted`, charsToStrip)
       dispatchAndRender({ type: 'close' })
     },
+    // M16 (milestones/M16.md): the breadcrumb picker — registry via the
+    // bus, selection + re-browse through ./palette/workspace-source.ts.
+    ...paletteWorkspaceCallbacks(() => {
+      dispatchAndRender({ type: 'dirNavigated', dir: '' })
+      positionSoon()
+    }),
   })
 
   function render(): void {
