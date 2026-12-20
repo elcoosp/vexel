@@ -8,7 +8,6 @@ import { createLightCodeCardElement, mirrorSemanticTokenStyles } from './code-hi
 import type { CachedTurnSnapshot } from './preview-cache'
 import { getSharedObserverHub } from './observer-hub'
 import { extractLastExchangeMarkdown } from './thread-tools'
-import { UI_COLORS, UI_FONT_MONO, UI_FONT_SANS, UI_RADII, UI_SHADOWS } from './ui-tokens'
 
 const ALLOWED_TAGS = new Set([
   'P',
@@ -192,7 +191,7 @@ export const initInstantThreadCache = (opts?: { href?: string }): (() => void) =
       transform: 'translateX(-50%)',
       width: 'min(740px, calc(100vw - 48px))',
       maxHeight: 'calc(100vh - 220px)',
-      borderRadius: UI_RADII.card,
+      borderRadius: 'var(--vx-radius-card)',
       zIndex: '2147483640',
       pointerEvents: 'auto',
     })
@@ -204,88 +203,92 @@ export const initInstantThreadCache = (opts?: { href?: string }): (() => void) =
     const style = document.createElement('style')
     style.textContent = [
       '.card{background:' +
-        UI_COLORS.surfaceSolid +
+        'var(--vx-surface-solid)' +
         ';border:1px solid ' +
-        UI_COLORS.border +
+        'var(--vx-border)' +
         ';border-radius:' +
-        UI_RADII.card +
+        'var(--vx-radius-card)' +
         ';box-shadow:' +
-        UI_SHADOWS.floating +
+        'var(--vx-shadow-floating)' +
         ';font-family:' +
-        UI_FONT_SANS +
+        'var(--vx-font-sans)' +
         ';color:' +
-        UI_COLORS.text +
+        'var(--vx-on-surface)' +
         ';display:flex;flex-direction:column;max-height:calc(100vh - 220px);overflow:hidden}',
       '.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:' +
-        UI_COLORS.surfaceHeader +
+        'var(--vx-surface-header)' +
         ';border-bottom:1px solid ' +
-        UI_COLORS.borderSubtle +
+        'var(--vx-border-subtle)' +
         ';font-size:12px;color:' +
-        UI_COLORS.textSecondary +
+        'var(--vx-on-surface-secondary)' +
         ';font-weight:500}',
       '.hdr-left{display:flex;align-items:center;gap:8px;min-width:0}',
       '.hdr-actions{display:flex;align-items:center;gap:6px}',
       '.dot{width:7px;height:7px;border-radius:50%;background:#1a73e8;flex-shrink:0}',
       '.pill-btn,.close{border:1px solid ' +
-        UI_COLORS.border +
+        'var(--vx-border)' +
         ';background:' +
-        UI_COLORS.surfaceSolid +
+        'var(--vx-surface-solid)' +
         ';color:' +
-        UI_COLORS.textSecondary +
+        'var(--vx-on-surface-secondary)' +
         ';cursor:pointer;font-size:11px;line-height:1.2;padding:3px 9px;border-radius:' +
-        UI_RADII.pill +
+        'var(--vx-radius-pill)' +
         '}',
       '.pill-btn.active{background:#e8f0fe;color:#1a73e8;border-color:#aecbfa}',
       '.close{border:none;background:transparent;font-size:16px;padding:2px 6px;border-radius:6px}',
-      '.close:hover,.pill-btn:hover{background:' + UI_COLORS.surfaceHover + '}',
+      '.close:hover,.pill-btn:hover{background:' + 'var(--vx-surface-hover)' + '}',
       '.body{padding:14px 18px;overflow-y:auto;overscroll-behavior:contain;font-size:13.5px;line-height:1.6;display:flex;flex-direction:column;gap:12px}',
       '.prompt{align-self:flex-end;background:' +
-        UI_COLORS.surfaceHover +
+        'var(--vx-surface-hover)' +
         ';color:' +
-        UI_COLORS.text +
+        'var(--vx-on-surface)' +
         ';padding:8px 13px;border-radius:14px;font-size:13px;max-width:85%}',
-      '.answer{color:' + UI_COLORS.text + '}',
+      '.answer{color:' + 'var(--vx-on-surface)' + '}',
       '.answer p{margin:0 0 8px}.answer p:last-child{margin-bottom:0}',
       '.answer h1,.answer h2,.answer h3,.answer h4{font-size:14px;font-weight:600;margin:10px 0 6px;color:' +
-        UI_COLORS.text +
+        'var(--vx-on-surface)' +
         '}',
       '.answer ul,.answer ol{margin:4px 0 8px;padding-inline-start:20px}.answer li{margin-bottom:4px}',
       '.answer code{background:' +
-        UI_COLORS.surfaceHover +
+        'var(--vx-surface-hover)' +
         ';color:' +
-        UI_COLORS.text +
+        'var(--vx-on-surface)' +
         ';padding:1px 5px;border-radius:4px;font-family:' +
-        UI_FONT_MONO +
+        'var(--vx-font-mono)' +
         ';font-size:12px}',
       '.answer pre code{background:transparent;padding:0;color:inherit}',
       '.code-box{background:' +
-        UI_COLORS.surfaceSubtle +
+        'var(--vx-surface-subtle)' +
         ';color:' +
-        UI_COLORS.text +
+        'var(--vx-on-surface)' +
         ';border:1px solid ' +
-        UI_COLORS.borderSubtle +
+        'var(--vx-border-subtle)' +
         ';border-radius:' +
-        UI_RADII.row +
+        'var(--vx-radius-row)' +
         ';overflow:hidden;margin:8px 0}',
       '.code-hdr{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:' +
-        UI_COLORS.surfaceHeader +
+        'var(--vx-surface-header)' +
         ';border-bottom:1px solid ' +
-        UI_COLORS.borderSubtle +
+        'var(--vx-border-subtle)' +
         ';font-family:' +
-        UI_FONT_SANS +
+        'var(--vx-font-sans)' +
         ';font-size:11.5px;font-weight:500;color:' +
-        UI_COLORS.textSecondary +
+        'var(--vx-on-surface-secondary)' +
         '}',
       '.copy-btn{border:1px solid ' +
-        UI_COLORS.border +
+        'var(--vx-border)' +
         ';background:' +
-        UI_COLORS.surfaceSolid +
+        'var(--vx-surface-solid)' +
         ';color:' +
-        UI_COLORS.textSecondary +
+        'var(--vx-on-surface-secondary)' +
         ';border-radius:6px;padding:2px 8px;font-size:11px;cursor:pointer}',
-      '.copy-btn:hover{background:' + UI_COLORS.surfaceHover + ';color:' + UI_COLORS.text + '}',
+      '.copy-btn:hover{background:' +
+        'var(--vx-surface-hover)' +
+        ';color:' +
+        'var(--vx-on-surface)' +
+        '}',
       'pre{margin:0;padding:10px 12px;font-family:' +
-        UI_FONT_MONO +
+        'var(--vx-font-mono)' +
         ';font-size:12px;line-height:1.5;overflow-x:auto;white-space:pre}',
     ].join('')
 
