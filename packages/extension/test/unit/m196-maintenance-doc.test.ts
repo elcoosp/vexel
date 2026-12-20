@@ -72,7 +72,11 @@ describe('M196 docs/maintenance.md matches the policy engine', () => {
     // M104: the bridge retirement was announced in code — the row flipped
     // from scheduled to deprecated with the 90-day notice floor intact.
     expect(DOC).toContain('deprecated (v2.0.0, M104)')
-    expect(DOC).toContain('dep-ui-tokens-legacy-constants')
+    // M29: the ui-tokens deprecation RESOLVED — the last 19 surfaces moved
+    // onto the generated --vx-* tokens and the file was deleted, so both
+    // the registry record and the published row are gone.
+    expect(DOC).not.toContain('dep-ui-tokens-legacy-constants')
+    expect(DOC).not.toContain('features/ui-tokens.ts')
     expect(DOC).toContain('docs/design-tokens.md')
     expect(DOC).toContain('dueForRemoval')
     // the notice floor held: removal opens exactly 90 days after the
