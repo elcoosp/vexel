@@ -15,6 +15,15 @@
  * budgets in perf-budgets.json and written to
  * docs/perf-lab/scenarios-report.{json,md}. Exit 1 on any budget breach.
  *
+ * M180 (milestones/M180.md) adds the visual-regression-of-timelines half:
+ * the stream-5k-tokens and scroll-60s scenarios record per-frame timelines
+ * (the data-vexel-ui surface keys, the scroll offset, the user-wheel
+ * window) through features/frame-timeline.ts, and the frame-by-frame diff
+ * becomes the two AC-named budget rows — vexelFlickerFrames 0 ("No visible
+ * flicker in recorded timelines (frame analysis).") and vexelScrollJumps 0
+ * ("Scroll position stable."). The recorded timelines themselves land as
+ * docs/perf-lab/timelines/<scenario>-<profile>.timeline.json artifacts.
+ *
  * Run: pnpm perf:scenarios [--quick] [--profiles default,cpu4x,cpu6x,lowmem]
  */
 import fs from 'node:fs'
@@ -31,16 +40,37 @@ import {
   VEXEL_SCROLL_MEASURE_PREFIX,
   type ScrollMainThreadSpan,
 } from '../../src/features/scroll-main-thread.ts'
+// M180 (milestones/M180.md): the frame-timeline verdict math — the same
+// shared math the unit suite pins. The recording half is browser-bound
+// glue (INSTALL_TIMELINE below binds the real rAF/wheel/surface seams);
+// the recorded samples come back to Node where the shared analyzer turns
+// them into the AC-named budget rows.
+import {
+  TIMELINE_MAX_FRAMES,
+  USER_SCROLL_WINDOW_MS,
+  analyzeFrameTimeline,
+  evaluateFrameTimeline,
+  type FrameTimelineSample,
+} from '../../src/features/frame-timeline.ts'
 
 const ROOT = path.resolve(import.meta.dirname, '../../../..')
 const DIST = path.join(ROOT, 'packages/extension/dist')
 const OUT_DIR = path.join(ROOT, 'docs/perf-lab')
 const TRACES_DIR = path.join(OUT_DIR, 'traces')
+const TIMELINES_DIR = path.join(OUT_DIR, 'timelines')
 
 const argv = process.argv.slice(2)
 const QUICK = argv.includes('--quick')
-const profilesArg = argv.find((a) => a.startsWith('--profiles'))
-const PROFILES = (profilesArg?.split('=')[1] ?? 'default,cpu4x,cpu6x,lowmem').split(',')
+const profilesEq = argv.find((a) => a.startsWith('--profiles='))
+const profilesIdx = argv.indexOf('--profiles')
+const profilesSpace = profilesIdx >= 0 ? argv[profilesIdx + 1] : undefined
+const PROFILES = (
+  profilesEq !== undefined
+    ? profilesEq.slice('--profiles='.length)
+    : profilesSpace !== undefined
+      ? profilesSpace
+      : 'default,cpu4x,cpu6x,lowmem'
+).split(',')
 
 const STREAM_TOKENS = QUICK ? 1500 : 5000
 const SCROLL_SECONDS = QUICK ? 6 : 60
@@ -68,7 +98,24 @@ interface PageMetrics {
   // window (every other scenario).
   scrollMainThreadMaxMs: number | null
   scrollMainThreadOverCount: number | null
+  // M180 (milestones/M180.md): the recorded frame timeline's verdict —
+  // null for the scenarios that record no timeline.
+  timeline: TimelineSummary | null
 }
+
+/** The M180 recorded-timeline verdict (the shared frame-timeline math). */
+interface TimelineSummary {
+  readonly frameCount: number
+  readonly capped: boolean
+  readonly durationMs: number
+  readonly flickerCount: number
+  readonly scrollJumpCount: number
+  readonly ok: boolean
+  readonly failures: readonly string[]
+}
+
+/** The scenarios whose bodies record a frame timeline (M180 scope). */
+const TIMELINE_SCENARIOS = new Set(['stream-5k-tokens', 'scroll-60s'])
 
 // ---------------------------------------------------------------------------
 // Generated AI-Mode-shaped pages (structural anchors only)
@@ -239,6 +286,161 @@ function percentile(sorted: number[], p: number): number {
   return (sorted[lo] as number) * (1 - t) + (sorted[hi] as number) * t
 }
 
+// ---------------------------------------------------------------------------
+// M180 frame-timeline sampler (the recording half is browser-bound glue,
+// the INSTALL_METRICS precedent; the verdict math is the shared module)
+// ---------------------------------------------------------------------------
+
+const INSTALL_TIMELINE = (bounds: { maxFrames: number; userWindowMs: number }): void => {
+  const w = window as unknown as {
+    __vexelTimeline?: {
+      start(): void
+      stop(): void
+      frames(): FrameTimelineSample[]
+      capped(): boolean
+    }
+  }
+  const maxFrames = bounds.maxFrames
+  const userWindowMs = bounds.userWindowMs
+  const samples: FrameTimelineSample[] = []
+  let running = false
+  let capped = false
+  let lastWheelAt = Number.NEGATIVE_INFINITY
+  // The position-path key of one data-vexel-ui wrapper: the child-index
+  // chain up to body. Stable across reflows, no host content read — the
+  // same attribution boundary the vexelCls row uses.
+  const surfaceKeys = (): string[] => {
+    const wrappers = document.querySelectorAll('[data-vexel-ui]')
+    const keys: string[] = []
+    for (const wrapper of wrappers) {
+      const path: number[] = []
+      let node: Element | null = wrapper
+      while (node !== null && node !== document.body) {
+        const parent: HTMLElement | null = node.parentElement
+        if (parent === null) break
+        let index = 0
+        let child = parent.firstElementChild
+        while (child !== null && child !== node) {
+          index += 1
+          child = child.nextElementSibling
+        }
+        path.unshift(index)
+        node = parent
+      }
+      keys.push(path.join('/'))
+    }
+    keys.sort()
+    return keys
+  }
+  const sample = (): void => {
+    if (!running) return
+    const t = performance.now()
+    samples.push({
+      tMs: t,
+      surfaceKeys: surfaceKeys(),
+      scrollY: window.scrollY,
+      userScroll: t - lastWheelAt <= userWindowMs,
+    })
+    if (samples.length >= maxFrames) {
+      capped = true
+      running = false
+      return
+    }
+    requestAnimationFrame(sample)
+  }
+  window.addEventListener(
+    'wheel',
+    () => {
+      lastWheelAt = performance.now()
+    },
+    { capture: true, passive: true }
+  )
+  w.__vexelTimeline = {
+    start() {
+      if (running) return
+      running = true
+      requestAnimationFrame(sample)
+    },
+    stop() {
+      running = false
+    },
+    frames: () => samples,
+    capped: () => capped,
+  }
+}
+
+/** Stop the sampler, diff the timeline, write the artifact, name the ACs. */
+async function collectTimeline(
+  page: Page,
+  scenario: string,
+  profile: string
+): Promise<TimelineSummary> {
+  const raw = await page.evaluate(() => {
+    const w = window as unknown as {
+      __vexelTimeline?: {
+        stop(): void
+        frames(): FrameTimelineSample[]
+        capped(): boolean
+      }
+    }
+    w.__vexelTimeline?.stop()
+    return {
+      frames: w.__vexelTimeline?.frames() ?? [],
+      capped: w.__vexelTimeline?.capped() ?? false,
+    }
+  })
+  const analysis = analyzeFrameTimeline(raw.frames as FrameTimelineSample[], {
+    capped: raw.capped,
+  })
+  const verdict = evaluateFrameTimeline(analysis)
+  const summary: TimelineSummary = {
+    frameCount: analysis.frameCount,
+    capped: analysis.capped,
+    durationMs: analysis.durationMs,
+    flickerCount: verdict.flickerCount,
+    scrollJumpCount: verdict.scrollJumpCount,
+    ok: verdict.ok,
+    failures: verdict.failures,
+  }
+  fs.mkdirSync(TIMELINES_DIR, { recursive: true })
+  fs.writeFileSync(
+    path.join(TIMELINES_DIR, scenario + '-' + profile + '.timeline.json'),
+    JSON.stringify(
+      {
+        schema: 'vexel.frame-timeline/v1',
+        scenario,
+        profile,
+        recordedAt: new Date().toISOString(),
+        ...summary,
+        flickerEvents: analysis.flickerEvents,
+        scrollJumps: analysis.scrollJumps,
+        frames: raw.frames,
+      },
+      null,
+      2
+    ) + '\n'
+  )
+  console.log(
+    '[perf-scenario] timeline ' +
+      scenario +
+      ' [' +
+      profile +
+      '] frames=' +
+      summary.frameCount +
+      (summary.capped ? ' (capped)' : '') +
+      ' flicker=' +
+      summary.flickerCount +
+      ' scrollJumps=' +
+      summary.scrollJumpCount +
+      ' -> docs/perf-lab/timelines/' +
+      scenario +
+      '-' +
+      profile +
+      '.timeline.json'
+  )
+  return summary
+}
+
 async function collectMetrics(page: Page): Promise<PageMetrics> {
   const raw = await page.evaluate(() => {
     const w = window as unknown as {
@@ -322,6 +524,9 @@ async function collectMetrics(page: Page): Promise<PageMetrics> {
     inpMaxMs: sortedInp[sortedInp.length - 1] ?? 0,
     heapMb: raw.heapMb,
     domNodes: raw.domNodes,
+    // M180: the timeline verdict rides in from runScenario's collect —
+    // null here until it lands (non-timeline scenarios keep null).
+    timeline: null,
     vexelMeasures: raw.measures,
     bootMainThreadMs: mainThread?.duration ?? null,
     paletteFirstOpenMs: paletteOpen?.duration ?? null,
@@ -386,6 +591,13 @@ async function runScenario(
 ): Promise<void> {
   const page = await context.newPage()
   await page.addInitScript(INSTALL_METRICS)
+  // addInitScript serializes the function WITHOUT its closure — the
+  // module constants must ride in as the argument (the first INSTALL run
+  // died on the missing identifiers and recorded 0 frames).
+  await page.addInitScript(INSTALL_TIMELINE, {
+    maxFrames: TIMELINE_MAX_FRAMES,
+    userWindowMs: USER_SCROLL_WINDOW_MS,
+  })
   await page.route('**/*', (route) => {
     const url = route.request().url()
     if (url === AI_MODE_URL) {
@@ -400,6 +612,7 @@ async function runScenario(
   })
   const failures: string[] = []
   let cdp: CDPSession | null = null
+  const timelineScoped = TIMELINE_SCENARIOS.has(name)
   try {
     cdp = await page.context().newCDPSession(page)
     if (profile === 'cpu4x') {
@@ -408,15 +621,34 @@ async function runScenario(
       await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 } as never)
     }
     await page.goto(AI_MODE_URL)
-    await page.waitForSelector('[data-vexel-ui="true"]', { timeout: 20000 })
+    // 'attached', not 'visible': the FIRST data-vexel-ui element in DOM
+    // order is an empty off-screen wrapper (zero-size → never "visible"),
+    // so the visible-state wait timed out against a fully mounted
+    // extension (73 elements resolved). The mount is the claim here.
+    await page.waitForSelector('[data-vexel-ui="true"]', { state: 'attached', timeout: 20000 })
     await page.waitForTimeout(QUICK ? 1500 : 3000)
+    if (timelineScoped) {
+      await page.evaluate(() => {
+        const w = window as unknown as { __vexelTimeline?: { start(): void } }
+        w.__vexelTimeline?.start()
+      })
+    }
     await traceScenario(page, name + '-' + profile, async () => {
       await body(page, cdp)
     })
   } catch (err) {
     failures.push('scenario error: ' + String(err))
   }
+  let timeline: TimelineSummary | null = null
+  if (timelineScoped) {
+    try {
+      timeline = await collectTimeline(page, name, profile)
+    } catch (err) {
+      failures.push('timeline error: ' + String(err))
+    }
+  }
   const metrics = await collectMetrics(page)
+  metrics.timeline = timeline
   results.push({ scenario: name, profile, metrics, ok: failures.length === 0, failures })
   console.log(
     '[perf-scenario] ' +
@@ -435,6 +667,14 @@ async function runScenario(
       metrics.heapMb.toFixed(1) +
       'MB domNodes=' +
       metrics.domNodes +
+      (timeline !== null
+        ? ' timelineFrames=' +
+          timeline.frameCount +
+          ' flicker=' +
+          timeline.flickerCount +
+          ' jumps=' +
+          timeline.scrollJumpCount
+        : '') +
       (failures.length > 0 ? ' ERRORS: ' + failures.join('; ') : '')
   )
   await page.close()
@@ -564,7 +804,28 @@ async function main(): Promise<void> {
       // The low-memory device profile: renderer V8 heap capped at 256 MB —
       // the honest Chromium-level approximation of a constrained device.
       if (profile === 'lowmem') args.push('--js-flags=--max-old-space-size=256')
-      const context = await chromium.launchPersistentContext(userDataDir, { headless: true, args })
+      // Two launch facts the extension actually mounts under (proven by
+      // the [data-vexel-ui] wait below, bisected flag-by-flag against
+      // chrome --headless=new):
+      // 1. channel 'chromium' = the FULL build's new headless. The bare
+      //    headless shell cannot load MV3 extensions at all.
+      // 2. Playwright's defaults --disable-extensions and
+      //    --disable-component-extensions-with-background-pages BOTH
+      //    block the loaded extension (no service worker, no content
+      //    scripts) — both must be dropped for --load-extension to work.
+      const context = await chromium.launchPersistentContext(userDataDir, {
+        headless: true,
+        channel: 'chromium',
+        // The export-200-turns scenario saves a real download; Playwright
+        // refuses downloads unless the context accepts them (the silent
+        // "waiting for event download" timeout).
+        acceptDownloads: true,
+        ignoreDefaultArgs: [
+          '--disable-extensions',
+          '--disable-component-extensions-with-background-pages',
+        ],
+        args,
+      })
       try {
         for (const [name, body] of Object.entries(scenarioBodies)) {
           await runScenario(name, profile, context, body, PAGE_FILES[name] ?? '100-turns.html')
@@ -639,6 +900,19 @@ async function evaluateAndReport(): Promise<void> {
         r.metrics.scrollMainThreadOverCount ?? Number.POSITIVE_INFINITY,
         budget?.['vexelMainThreadOverCount'] as number | undefined,
       ],
+      // M180 (milestones/M180.md) ACs 2 + 3: the recorded frame timeline's
+      // frame-by-frame diff — a missing timeline on a timeline-scoped
+      // scenario fails the same way a missing boot ledger does.
+      [
+        'vexel-flicker-frames',
+        r.metrics.timeline === null ? Number.POSITIVE_INFINITY : r.metrics.timeline.flickerCount,
+        budget?.['vexelFlickerFrames'] as number | undefined,
+      ],
+      [
+        'vexel-scroll-jumps',
+        r.metrics.timeline === null ? Number.POSITIVE_INFINITY : r.metrics.timeline.scrollJumpCount,
+        budget?.['vexelScrollJumps'] as number | undefined,
+      ],
     ]
     const throttled = r.profile === 'cpu4x' || r.profile === 'cpu6x' || r.profile === 'lowmem'
     for (const [metric, value, limit] of checks) {
@@ -656,6 +930,9 @@ async function evaluateAndReport(): Promise<void> {
   }
   lines.push('')
   lines.push('Trace artifacts: docs/perf-lab/traces/*.trace.json (Chromium devtools.timeline).')
+  lines.push(
+    'Recorded frame timelines (M180): docs/perf-lab/timelines/*.timeline.json (vexel.frame-timeline/v1).'
+  )
   lines.push('Flamegraph summary: the longest tasks across scenarios.')
   const allTasks = results
     .flatMap((r) =>
