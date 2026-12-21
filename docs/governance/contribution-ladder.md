@@ -49,3 +49,14 @@ within the published floors, and mentoring at least one trial per
 quarter once you curate good-first-issues. Removal from a rung follows
 the [code of conduct](code-of-conduct.md) enforcement ladder or sustained
 inactivity (documented in the maintenance plan, `docs/maintenance.md`).
+
+## Licensing your contribution (the DCO)
+
+Every merged patch carries the Developer Certificate of Origin: sign your
+commits with `git commit -s` (the `Signed-off-by` trailer, DCO 1.1 at
+[developercertificate.org](https://developercertificate.org)). The project
+runs on the DCO — there is no CLA and no copyright transfer; the MIT
+license (`LICENSE`) carries the grant. The full policy, including the
+employer note and the third-party-code license rule, is the
+[DCO policy](../legal/dco.md); the M191 compliance gate fails closed when
+this ladder stops referencing it.
