@@ -124,6 +124,16 @@ jobs:
       # degrades to external-pending and never silently passes.
       - name: Ecosystem GA gates (M176)
         run: pnpm ecosystem:gate
+      # M191 (milestones/M191.md): "Automated license inventory and notices
+      # file", "Trademark and branding policy", "ToS review documents per
+      # site with sign-off", "Contributor license/DCO policy", "Export
+      # compliance review." The gate runs the REAL inventory (pnpm -r
+      # licenses), the notices freshness byte-compare, the artifact seams,
+      # the three-way ToS reviews against the adapter registry, the
+      # trademark/DCO legs and the measured crypto-inventory export leg.
+      # Human-gated sign-offs degrade to external-pending, never pass.
+      - name: Legal compliance gate (M191 inventory/notices/ToS/DCO/export)
+        run: pnpm legal:gate
       - name: i18n catalog completeness
         run: pnpm i18n:check
       - run: pnpm test:unit && pnpm test:dom
