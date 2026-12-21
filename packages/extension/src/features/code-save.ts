@@ -20,6 +20,7 @@ import { browseLocalFs, writeLocalConfirm, writeLocalFsFile, writeLocalUndo } fr
 import { looksLikePatch } from '@vexel/core'
 import { securityLintBlockKey } from '@vexel/core'
 import { recordActionUsage, USAGE_KEY_APPLY } from './usage-insights'
+import { withScrollSpan } from './scroll-main-thread.ts'
 import { mountPatchApply } from './apply-patch'
 import { mountCommandRunner } from './command-run-surface'
 import { mountMcpDrawerButton } from './mcp-run-surface'
@@ -216,18 +217,24 @@ export function initCodeSave(notify: NotifyFn): () => void {
         inferRankedPaths(container, currentCode, lang, recentFolders)[0]?.relPath ??
         languageDefaultName(lang)
 
+      // M179 (milestones/M179.md): the save drawer's reposition is a
+      // scroll-path main-thread seam (the scroll listener schedules it) —
+      // it rides under one `vexel-scroll:save-drawer-reposition` measure
+      // for the 16 ms scroll budget (run-scenarios.ts scroll-60s).
       const positionDrawer = () => {
-        if (!drawerEl) return
-        const boxRect = container.getBoundingClientRect()
-        const availW = Math.max(280, Math.min(boxRect.width - 24, 560))
-        const panelW = Math.min(availW, window.innerWidth - 24)
-        // The engine handles flip/shift/size + viewport clamping (M30);
-        // the surface only pins its width to the code card.
-        drawerEl.style.width = panelW + 'px'
-        drawerEl.anchorElement = header
-        drawerEl.setAttribute('placement', 'bottom-end')
-        drawerEl.setAttribute('offset', '10')
-        drawerEl.reposition()
+        withScrollSpan('save-drawer-reposition', () => {
+          if (!drawerEl) return
+          const boxRect = container.getBoundingClientRect()
+          const availW = Math.max(280, Math.min(boxRect.width - 24, 560))
+          const panelW = Math.min(availW, window.innerWidth - 24)
+          // The engine handles flip/shift/size + viewport clamping (M30);
+          // the surface only pins its width to the code card.
+          drawerEl.style.width = panelW + 'px'
+          drawerEl.anchorElement = header
+          drawerEl.setAttribute('placement', 'bottom-end')
+          drawerEl.setAttribute('offset', '10')
+          drawerEl.reposition()
+        })
       }
 
       let drawerPosRaf = 0
