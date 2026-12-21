@@ -49,7 +49,7 @@ msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, other {#개 참조}}"
 
 #. placeholder {0}: String(attached)
-#: src/features/live-context-surface.ts:232
+#: src/features/live-context-surface.ts:233
 msgid "{0} attachment(s) composed into the draft"
 msgstr "{0} attachment(s) composed into the draft"
 
@@ -90,7 +90,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "중복 {0}개 건너뜀"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:152
+#: src/popup.ts:177
 msgid "{0} features degraded"
 msgstr "{0}개 기능 저하됨"
 
@@ -100,7 +100,7 @@ msgid "{0} files"
 msgstr "파일 {0}개"
 
 #. placeholder {0}: plan.count
-#: src/features/live-context-surface.ts:129
+#: src/features/live-context-surface.ts:130
 msgid "{0} files changed since attached"
 msgstr "{0} files changed since attached"
 
@@ -269,7 +269,7 @@ msgstr "{name}: 알 수 없는 파일 형식 — 텍스트, 코드 또는 이미
 msgid "{pct}% match"
 msgstr "{pct}% 일치"
 
-#: src/doctor/surface.ts:320
+#: src/doctor/surface.ts:350
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems}개의 문제를 발견했습니다 — 모두 수정 방법이 있습니다"
 
@@ -402,7 +402,7 @@ msgstr "활동 로그"
 msgid "Add"
 msgstr "추가"
 
-#: src/features/code-save.ts:956
+#: src/features/code-save.ts:963
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "먼저 파일 확장자를 입력하세요 (예: .{suggestedExt})"
 
@@ -452,11 +452,11 @@ msgstr "AI 모델"
 msgid "All"
 msgstr "모두"
 
-#: src/doctor/surface.ts:320
+#: src/doctor/surface.ts:350
 msgid "All checks passed"
 msgstr "모든 검사를 통과했습니다"
 
-#: src/doctor/surface.ts:161
+#: src/doctor/surface.ts:191
 msgid "All features healthy"
 msgstr "모든 기능이 정상입니다"
 
@@ -480,7 +480,7 @@ msgstr "모든 규칙 (근거 및 상태)"
 msgid "All sites"
 msgstr "모든 사이트"
 
-#: src/popup.ts:148
+#: src/popup.ts:173
 msgid "All systems normal"
 msgstr "모두 정상"
 
@@ -585,9 +585,9 @@ msgstr "이 답변의 모든 파일을 하나의 원자적 배치로 적용"
 msgid "Apply import"
 msgstr "가져오기 적용"
 
-#: src/features/code-save.ts:872
-#: src/features/code-save.ts:928
-#: src/features/code-save.ts:938
+#: src/features/code-save.ts:879
+#: src/features/code-save.ts:935
+#: src/features/code-save.ts:945
 msgid "Apply merged"
 msgstr "병합 적용"
 
@@ -599,7 +599,7 @@ msgstr "모드 텍스트 적용"
 msgid "Apply only"
 msgstr "적용만"
 
-#: src/features/code-save.ts:524
+#: src/features/code-save.ts:531
 msgid "Apply patch"
 msgstr "패치 적용"
 
@@ -689,11 +689,11 @@ msgstr "명령 출력 첨부"
 msgid "Attach crop"
 msgstr "크롭 첨부"
 
-#: src/features/live-context-surface.ts:169
+#: src/features/live-context-surface.ts:170
 msgid "Attach diffs"
 msgstr "Attach diffs"
 
-#: src/features/live-context-surface.ts:134
+#: src/features/live-context-surface.ts:135
 msgid "Attach diffs to send only what changed, or refresh the full content."
 msgstr "Attach diffs to send only what changed, or refresh the full content."
 
@@ -848,7 +848,7 @@ msgstr "자동"
 msgid "Auto"
 msgstr "자동"
 
-#: src/popup.ts:210
+#: src/popup.ts:240
 msgid "Auto ({code})"
 msgstr "자동 ({code})"
 
@@ -935,11 +935,11 @@ msgstr "브리지"
 msgid "Bridge journal purged"
 msgstr "브리지 저널을 비웠습니다"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:173
 msgid "Bridge not paired"
 msgstr "브리지 미페어링"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:164
 msgid "Bridge not reachable"
 msgstr "브리지에 연결할 수 없습니다"
 
@@ -947,13 +947,13 @@ msgstr "브리지에 연결할 수 없습니다"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "브리지는 선택 사항 — 팝업에서 나중에 페어링하세요"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:166
 msgid "Bridge outdated"
 msgstr "브리지가 오래된 버전입니다"
 
-#: src/doctor/surface.ts:143
-#: src/popup.ts:239
-#: src/popup.ts:688
+#: src/doctor/surface.ts:173
+#: src/popup.ts:269
+#: src/popup.ts:718
 msgid "Bridge paired"
 msgstr "브리지 페어링됨"
 
@@ -965,11 +965,29 @@ msgstr "브리지 페어링됨 — 서명된 요청 활성화됨"
 msgid "Bridge pairing"
 msgstr "브리지 페어링"
 
-#: src/popup.ts:234
+#: src/popup.ts:264
 msgid "Bridge pairing expired — pair again"
 msgstr "브리지 페어링이 만료되었습니다 — 다시 페어링하세요"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:170
+msgid "Bridge reconnect gave up"
+msgstr "브리지 재연결을 포기했습니다"
+
+#: src/doctor/surface.ts:168
+#: src/popup.ts:168
+msgid "Bridge reconnected"
+msgstr "브리지에 다시 연결되었습니다"
+
+#: src/doctor/surface.ts:171
+msgid "Bridge reconnecting"
+msgstr "브리지에 재연결 중"
+
+#. placeholder {0}: surface.attempts
+#: src/popup.ts:158
+msgid "Bridge reconnecting (attempt {0})"
+msgstr "브리지에 재연결 중({0}번째 시도)"
+
+#: src/doctor/surface.ts:164
 msgid "Bridge running"
 msgstr "브리지 실행 중"
 
@@ -977,11 +995,15 @@ msgstr "브리지 실행 중"
 msgid "Bridge unreachable — journal kept"
 msgstr "브리지에 연결할 수 없음 — 저널이 유지되었습니다"
 
-#: src/popup.ts:696
+#: src/popup.ts:163
+msgid "Bridge unreachable — reconnect gave up"
+msgstr "브리지에 연결할 수 없습니다 — 재연결을 포기했습니다"
+
+#: src/popup.ts:726
 msgid "Bridge unreachable — start it and try again"
 msgstr "브리지에 연결할 수 없습니다 — 시작한 후 다시 시도하세요"
 
-#: src/popup.ts:248
+#: src/popup.ts:278
 msgid "Bridge version: {bridgeRoot}"
 msgstr "브리지 버전: {bridgeRoot}"
 
@@ -989,11 +1011,11 @@ msgstr "브리지 버전: {bridgeRoot}"
 msgid "Browse"
 msgstr "찾아보기"
 
-#: src/doctor/surface.ts:153
+#: src/doctor/surface.ts:183
 msgid "Browser supported"
 msgstr "브라우저 지원됨"
 
-#: src/doctor/surface.ts:153
+#: src/doctor/surface.ts:183
 msgid "Browser unsupported"
 msgstr "브라우저 미지원"
 
@@ -1042,7 +1064,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "들 셀렉터 (적용된 패치 없음)"
 
 #: src/options.ts:106
-#: src/popup.ts:283
+#: src/popup.ts:313
 msgid "Cache answers on this device"
 msgstr "이 기기에 답변 캐시"
 
@@ -1066,7 +1088,7 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "캐시된 마지막 대화 ({0}턴) • 읽는 중"
 
 #: src/features/carryover-panel.ts:383
-#: src/features/code-save.ts:296
+#: src/features/code-save.ts:303
 #: src/features/export-dialog.ts:283
 #: src/features/export-panel.ts:350
 #: src/features/intake-drop.ts:808
@@ -1157,7 +1179,7 @@ msgstr "변경"
 #: src/features/compare-panel.ts:518
 #: src/features/compare-panel.ts:550
 #: src/features/compare-panel.ts:552
-#: src/features/live-context-surface.ts:143
+#: src/features/live-context-surface.ts:144
 msgid "changed"
 msgstr "변경"
 
@@ -1263,8 +1285,8 @@ msgstr "Vexel 데이터 모두 지우기"
 msgid "Clear all Vexel data?"
 msgstr "Vexel 데이터를 모두 지울까요?"
 
-#: src/popup.ts:286
-#: src/popup.ts:649
+#: src/popup.ts:316
+#: src/popup.ts:679
 msgid "Clear cached threads"
 msgstr "캐시된 스레드 지우기"
 
@@ -1290,8 +1312,8 @@ msgstr "벡터 지우기"
 msgid "Cleared {0} storage entries"
 msgstr "저장소 항목 {0}개를 지웠습니다"
 
-#: src/popup.ts:285
-#: src/popup.ts:646
+#: src/popup.ts:315
+#: src/popup.ts:676
 msgid "Cleared ✓"
 msgstr "지웠습니다 ✓"
 
@@ -1550,7 +1572,7 @@ msgid "Command"
 msgstr "명령"
 
 #: src/options.ts:111
-#: src/popup.ts:398
+#: src/popup.ts:428
 msgid "Command palette"
 msgstr "명령 팔레트"
 
@@ -1566,19 +1588,19 @@ msgstr "커밋 메시지 복사됨"
 msgid "Companion"
 msgstr "컴패니언"
 
-#: src/doctor/surface.ts:157
+#: src/doctor/surface.ts:187
 msgid "Companion not registered"
 msgstr "컴패니언 미등록"
 
-#: src/doctor/surface.ts:159
+#: src/doctor/surface.ts:189
 msgid "Companion protocol current"
 msgstr "컴패니언 프로토콜 최신"
 
-#: src/doctor/surface.ts:159
+#: src/doctor/surface.ts:189
 msgid "Companion protocol mismatch"
 msgstr "컴패니언 프로토콜 불일치"
 
-#: src/doctor/surface.ts:157
+#: src/doctor/surface.ts:187
 msgid "Companion registered"
 msgstr "컴패니언 등록됨"
 
@@ -1644,7 +1666,7 @@ msgstr "프로젝트 폴더 연결"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:231
+#: src/doctor/surface.ts:261
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
@@ -1653,7 +1675,7 @@ msgstr "연결된 폴더: {0}"
 #~ msgid "Connected folder: {folderName}"
 #~ msgstr "연결된 폴더: {folderName}"
 
-#: src/popup.ts:253
+#: src/popup.ts:283
 msgid "Connected folder: {localFolderRoot}"
 msgstr "연결된 폴더: {localFolderRoot}"
 
@@ -1726,13 +1748,13 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "대화를 내보냈습니다 ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:662
+#: src/popup.ts:692
 msgid "Copied"
 msgstr "복사됨"
 
-#: src/doctor/surface.ts:205
-#: src/doctor/surface.ts:248
-#: src/doctor/surface.ts:258
+#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:278
+#: src/doctor/surface.ts:288
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "복사됨 — 터미널에서 실행한 후 검사를 다시 실행하세요"
 
@@ -1740,7 +1762,7 @@ msgstr "복사됨 — 터미널에서 실행한 후 검사를 다시 실행하�
 msgid "Copied {kb} KB — a large copy"
 msgstr "{kb} KB 복사됨 — 큰 복사입니다"
 
-#: src/popup.ts:633
+#: src/popup.ts:663
 msgid "Copied ✓"
 msgstr "복사됨 ✓"
 
@@ -1769,8 +1791,8 @@ msgstr "검증되지 않은 구문으로 복사됨 ({errLine}행)"
 #: src/features/palette/view.ts:102
 #: src/features/snippet-panel.ts:404
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:264
-#: src/popup.ts:664
+#: src/popup.ts:294
+#: src/popup.ts:694
 msgid "Copy"
 msgstr "복사"
 
@@ -1822,7 +1844,7 @@ msgstr "비교를 Markdown으로 복사"
 msgid "Copy CSV"
 msgstr "CSV 복사"
 
-#: src/popup.ts:636
+#: src/popup.ts:666
 msgid "Copy diagnostics"
 msgstr "진단 정보 복사"
 
@@ -1835,15 +1857,15 @@ msgstr "요약을 Markdown으로 복사"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:206
+#: src/doctor/surface.ts:236
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:249
+#: src/doctor/surface.ts:279
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
-#: src/doctor/surface.ts:259
+#: src/doctor/surface.ts:289
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "복사 실패 — 명령은: {COMPANION_UPDATE_COMMAND}"
 
@@ -2098,7 +2120,7 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "비활성 — 신뢰할 수 없는 지침은 명시적 활성화가 필요합니다."
 
 #: src/features/budget-panel.ts:301
-#: src/features/live-context-surface.ts:181
+#: src/features/live-context-surface.ts:182
 #: src/features/personalization.ts:614
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
@@ -2464,9 +2486,9 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "실패한 요청"
 
-#: src/features/code-save.ts:766
-#: src/features/code-save.ts:798
-#: src/features/code-save.ts:1013
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:1020
 msgid "Failed to write file"
 msgstr "파일 쓰기 실패"
 
@@ -2500,11 +2522,11 @@ msgid "Favorites apply to a branch leaf."
 msgstr "즐겨찾기는 리프 분기에만 적용됩니다."
 
 #: src/options.ts:58
-#: src/popup.ts:409
+#: src/popup.ts:439
 msgid "Features"
 msgstr "기능"
 
-#: src/doctor/surface.ts:161
+#: src/doctor/surface.ts:191
 msgid "Features degraded"
 msgstr "기능이 저하되었습니다"
 
@@ -2527,7 +2549,7 @@ msgstr "가져오는 중…"
 msgid "file"
 msgstr "파일"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:696
 msgid "File exists — review the diff, then overwrite:"
 msgstr "파일이 존재합니다 — diff를 확인한 뒤 덮어쓰세요:"
 
@@ -2538,7 +2560,7 @@ msgstr "파일"
 
 #: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:98
-#: src/popup.ts:270
+#: src/popup.ts:300
 msgid "Files"
 msgstr "파일"
 
@@ -2613,11 +2635,11 @@ msgid "First message"
 msgstr "첫 메시지"
 
 #: src/options.ts:115
-#: src/popup.ts:402
+#: src/popup.ts:432
 msgid "First-run onboarding"
 msgstr "첫 실행 안내"
 
-#: src/doctor/surface.ts:294
+#: src/doctor/surface.ts:324
 msgid "Fix"
 msgstr "수정"
 
@@ -2642,7 +2664,7 @@ msgstr "수정을 되돌렸습니다"
 msgid "Fix: {0}"
 msgstr "수정: {0}"
 
-#: src/features/code-save.ts:377
+#: src/features/code-save.ts:384
 msgid "Folder"
 msgstr "폴더"
 
@@ -2660,15 +2682,15 @@ msgstr "{folderName} 폴더 컨텍스트: {0}개 파일, {1}개 건너뜀 · {2}
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "폴더 컨텍스트 최적화: {0} → {1} 토큰, {2}개 제외 — 모든 변경 사항은 첨부 파일에 나열되어 있습니다"
 
-#: src/doctor/surface.ts:234
+#: src/doctor/surface.ts:264
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "연결된 폴더 없음 — 팝업 또는 팔레트에서 선택하세요"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:179
 msgid "Folder permission lost"
 msgstr "폴더 권한이 상실되었습니다"
 
-#: src/features/code-save.ts:282
+#: src/features/code-save.ts:289
 msgid "folder/filename.ext"
 msgstr "folder/filename.ext"
 
@@ -2684,11 +2706,11 @@ msgstr "포지 컨텍스트가 컴포저에 첨부되었습니다(전송되지 �
 msgid "Forge context copied — no composer found on this tab."
 msgstr "포지 컨텍스트를 복사했습니다 — 이 탭에서 컴포저를 찾을 수 없습니다."
 
-#: src/popup.ts:230
+#: src/popup.ts:260
 msgid "Forget bridge"
 msgstr "브리지 삭제"
 
-#: src/popup.ts:708
+#: src/popup.ts:738
 msgid "Forgotten ✓"
 msgstr "삭제되었습니다 ✓"
 
@@ -3005,7 +3027,7 @@ msgstr "설치 실패: {errMsg}"
 #~ msgstr "npx로 {instName} 설치 중..."
 
 #: src/options.ts:114
-#: src/popup.ts:401
+#: src/popup.ts:431
 msgid "Instant preview cache"
 msgstr "인스턴트 미리보기 캐시"
 
@@ -3098,7 +3120,7 @@ msgstr "유지"
 msgid "Keep changes"
 msgstr "변경 유지"
 
-#: src/features/code-save.ts:723
+#: src/features/code-save.ts:730
 msgid "Keep current file"
 msgstr "현재 파일 유지"
 
@@ -3154,7 +3176,7 @@ msgstr "마지막 시도 {at}: {0}"
 msgid "last check: {0}"
 msgstr "지막 확인: {0}"
 
-#: src/popup.ts:272
+#: src/popup.ts:302
 msgid "Last prompt"
 msgstr "마지막 프롬프트"
 
@@ -3172,7 +3194,7 @@ msgstr "지막 판정: {0}"
 msgid "left in place"
 msgstr "그대로 유지"
 
-#: src/popup.ts:238
+#: src/popup.ts:268
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "레거시 토큰 페어링됨 — 업그레이드하려면 다시 페어링하세요"
 
@@ -3242,7 +3264,7 @@ msgstr "린트 피드백"
 msgid "Listening — speak now"
 msgstr "듣고 있습니다 — 지금 말씀하세요"
 
-#: src/features/live-context-surface.ts:232
+#: src/features/live-context-surface.ts:233
 msgid "Live context"
 msgstr "Live context"
 
@@ -3270,7 +3292,7 @@ msgstr "도구 로드 중…"
 msgid "Loading..."
 msgstr "불러오는 중..."
 
-#: src/popup.ts:247
+#: src/popup.ts:277
 msgid "Local Bridge Connected"
 msgstr "로컬 브리지 연결됨"
 
@@ -3285,11 +3307,11 @@ msgstr "로컬 임베딩은 옵트인입니다 — 아래 설정에서 사용하
 msgid "Local engines only"
 msgstr "로컬 엔진만"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:177
 msgid "Local folder connected"
 msgstr "로컬 폴더 연결됨"
 
-#: src/popup.ts:252
+#: src/popup.ts:282
 msgid "Local Folder Connected"
 msgstr "로컬 폴더 연결됨"
 
@@ -3354,7 +3376,7 @@ msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:141
 msgid "MCP result inserted"
 msgstr "MCP 결과가 삽입되었습니다"
 
@@ -3383,23 +3405,23 @@ msgstr "메모"
 msgid "Memory notes list"
 msgstr "메모 목록"
 
-#: src/features/code-save.ts:856
+#: src/features/code-save.ts:863
 msgid "Merge"
 msgstr "병합"
 
-#: src/features/code-save.ts:940
+#: src/features/code-save.ts:947
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "병합 실패 — 디스크의 파일이 변경되었습니다. 다시 열어 확인하세요"
 
-#: src/features/code-save.ts:873
+#: src/features/code-save.ts:880
 msgid "Merge preview ready"
 msgstr "병합 미리보기 준비 완료"
 
-#: src/features/code-save.ts:897
+#: src/features/code-save.ts:904
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "{relPath}에 병합됨 ({mergedBytes} B)"
 
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:874
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "병합 버전(디스크 편집 + 이 블록):"
 
@@ -3454,7 +3476,7 @@ msgstr "뮤트"
 msgid "Mute this suggestion"
 msgstr "이 제안 뮤트"
 
-#: src/features/live-context-surface.ts:180
+#: src/features/live-context-surface.ts:181
 msgid "Mute thread"
 msgstr "Mute thread"
 
@@ -3494,11 +3516,11 @@ msgstr "이 파일에서는 다시 묻지 않기"
 msgid "New"
 msgstr "새 파일"
 
-#: src/features/code-save.ts:457
+#: src/features/code-save.ts:464
 msgid "new folder"
 msgstr "새 폴더"
 
-#: src/features/code-save.ts:459
+#: src/features/code-save.ts:466
 msgid "New folder on save"
 msgstr "저장 시 새 폴더 생성"
 
@@ -3648,7 +3670,7 @@ msgstr "아직 인사이트가 없습니다 — Vexel 기능을 사용하면 카
 msgid "No issues — the skill passes the Skills v2 validator."
 msgstr "문제 없음 — 스킬이 Skills v2 검증기를 통과합니다."
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:177
 msgid "No local folder connected"
 msgstr "연결된 로컬 폴더 없음"
 
@@ -3694,8 +3716,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "아직 메모가 없습니다 — 추가하거나 제안을 승인하세요."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:98
-#: src/popup.ts:104
+#: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "아직 알림이 없습니다"
 
@@ -3708,7 +3730,7 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "아직 사이트별 재정의가 없습니다 — 아래에서 사이트에 프로필을 고정하세요."
 
 #: src/options.ts:459
-#: src/popup.ts:436
+#: src/popup.ts:466
 msgid "No profile"
 msgstr "프로필 없음"
 
@@ -3995,15 +4017,15 @@ msgstr "B에만 있음"
 msgid "only in B{0}"
 msgstr "B{0}에만 있음"
 
-#: src/popup.ts:545
+#: src/popup.ts:575
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "투어를 다시 실행하려면 Google AI Mode 탭을 여세요"
 
-#: src/popup.ts:566
+#: src/popup.ts:596
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "튜토리얼을 실행하려면 Google AI Mode 탭을 여세요"
 
-#: src/popup.ts:266
+#: src/popup.ts:296
 msgid "Open Google AI Mode"
 msgstr "Google AI 모드 열기"
 
@@ -4019,7 +4041,7 @@ msgstr "이 내용으로 새 스레드 열기"
 msgid "Open questions (one per line)"
 msgstr "미해결 질문(한 줄에 하나)"
 
-#: src/popup.ts:729
+#: src/popup.ts:759
 msgid "Open settings"
 msgstr "설정 열기"
 
@@ -4059,12 +4081,12 @@ msgstr "단축키 치트 시트 열기"
 msgid "Open the thread library panel"
 msgstr "스레드 라이브러리 열기"
 
-#: src/doctor/surface.ts:220
-#: src/doctor/surface.ts:223
+#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:253
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "브리지를 페어링하려면 Vexel 팝업을 여세요"
 
-#: src/popup.ts:741
+#: src/popup.ts:771
 msgid "Open workspace"
 msgstr "작업 공간 열기"
 
@@ -4111,12 +4133,12 @@ msgstr "재정의가 저장되었습니다"
 msgid "Oversized"
 msgstr "크기 초과"
 
-#: src/features/code-save.ts:377
-#: src/features/code-save.ts:718
-#: src/features/code-save.ts:765
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:785
-#: src/features/code-save.ts:797
+#: src/features/code-save.ts:384
+#: src/features/code-save.ts:725
+#: src/features/code-save.ts:772
+#: src/features/code-save.ts:778
+#: src/features/code-save.ts:792
+#: src/features/code-save.ts:804
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "덮어쓰기"
@@ -4163,7 +4185,7 @@ msgstr "팩"
 msgid "Page clipped — review before attaching"
 msgstr "페이지를 클립했습니다 — 첨부 전 확인하세요"
 
-#: src/popup.ts:691
+#: src/popup.ts:721
 msgid "Pair"
 msgstr "페어링"
 
@@ -4171,11 +4193,11 @@ msgstr "페어링"
 msgid "Pair bridge"
 msgstr "브리지 페어링"
 
-#: src/popup.ts:687
+#: src/popup.ts:717
 msgid "Paired ✓"
 msgstr "페어링됨 ✓"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:175
 msgid "Pairing key expired"
 msgstr "페어링 키가 만료되었습니다"
 
@@ -4212,7 +4234,7 @@ msgid "Paste inline"
 msgstr "인라인으로 붙여넣기"
 
 #: src/options.ts:109
-#: src/popup.ts:397
+#: src/popup.ts:427
 msgid "Paste interception"
 msgstr "붙여넣기 가로채기"
 
@@ -4252,7 +4274,7 @@ msgstr "치 피드 URL"
 msgid "Patch hunks"
 msgstr "패치 hunk"
 
-#: src/features/code-save.ts:532
+#: src/features/code-save.ts:539
 msgid "Patch hunks ready for review"
 msgstr "패치 hunk 검토 준비 완료"
 
@@ -4372,11 +4394,11 @@ msgstr "즐겨찾기에 고정했습니다."
 msgid "Pipeline preset"
 msgstr "파이프라인 프리셋"
 
-#: src/doctor/surface.ts:155
+#: src/doctor/surface.ts:185
 msgid "Platform capabilities complete"
 msgstr "플랫폼 기능이 모두 갖춰졌습니다"
 
-#: src/doctor/surface.ts:155
+#: src/doctor/surface.ts:185
 msgid "Platform limits detected"
 msgstr "플랫폼 제한이 감지되었습니다"
 
@@ -4481,7 +4503,7 @@ msgid "Privacy & redaction"
 msgstr "개인정보 및 마스킹"
 
 #: src/options.ts:1127
-#: src/popup.ts:451
+#: src/popup.ts:481
 msgid "Profile"
 msgstr "프로필"
 
@@ -4717,11 +4739,11 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "분할된 블록에서 재조립됨 (네이티브 구문 검사 불가)"
 
 #: src/options.ts:116
-#: src/popup.ts:403
+#: src/popup.ts:433
 msgid "Recent files cache"
 msgstr "최근 파일 캐시"
 
-#: src/features/code-save.ts:593
+#: src/features/code-save.ts:600
 msgid "Recent:"
 msgstr "최근:"
 
@@ -4785,7 +4807,7 @@ msgstr "참조 \"{0}\" 추가됨"
 
 #: src/features/branch-panel.ts:156
 #: src/features/error-viewer-panel.ts:200
-#: src/features/live-context-surface.ts:175
+#: src/features/live-context-surface.ts:176
 msgid "Refresh"
 msgstr "새로 고침"
 
@@ -4872,7 +4894,7 @@ msgstr "선택 항목 제거"
 msgid "Remove the override for {0}"
 msgstr "{0}에 대한 재정의 제거"
 
-#: src/features/live-context-surface.ts:143
+#: src/features/live-context-surface.ts:144
 msgid "removed"
 msgstr "removed"
 
@@ -4917,7 +4939,7 @@ msgstr "반복되는 단계"
 msgid "repeats"
 msgstr "회 반복"
 
-#: src/popup.ts:279
+#: src/popup.ts:309
 msgid "Report a bug"
 msgstr "버그 신고"
 
@@ -5038,12 +5060,12 @@ msgstr "실패 시 되돌리기"
 msgid "reverted"
 msgstr "되돌려짐"
 
-#: src/features/code-save.ts:907
-#: src/features/code-save.ts:1056
+#: src/features/code-save.ts:914
+#: src/features/code-save.ts:1063
 msgid "Reverted {relPath}"
 msgstr "{relPath} 되돌림"
 
-#: src/features/code-save.ts:672
+#: src/features/code-save.ts:679
 msgid "Reverted {undoRelPath}"
 msgstr "Reverted {undoRelPath}"
 
@@ -5055,7 +5077,7 @@ msgstr "검토"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "/review-pr로 diff 검토"
 
-#: src/features/code-save.ts:525
+#: src/features/code-save.ts:532
 msgid "Review and apply this patch hunk by hunk"
 msgstr "이 패치를 hunk 단위로 검토하여 적용"
 
@@ -5257,10 +5279,10 @@ msgstr "샘플: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "샌드박스 컴포저 — 여기서 슬래시 스킬을 시도해 보세요"
 
-#: src/features/code-save.ts:292
-#: src/features/code-save.ts:976
-#: src/features/code-save.ts:996
-#: src/features/code-save.ts:1008
+#: src/features/code-save.ts:299
+#: src/features/code-save.ts:983
+#: src/features/code-save.ts:1003
+#: src/features/code-save.ts:1015
 msgid "Save"
 msgstr "저장"
 
@@ -5268,21 +5290,21 @@ msgstr "저장"
 msgid "Save anyway (override)"
 msgstr "그래도 저장(무시)"
 
-#: src/features/code-save.ts:172
+#: src/features/code-save.ts:173
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Vexel Bridge를 통해 코드 블록을 로컬 파일로 저장"
 
 #: src/options.ts:112
-#: src/popup.ts:399
+#: src/popup.ts:429
 msgid "Save code to file"
 msgstr "코드를 파일로 저장"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:773
-#: src/features/code-save.ts:931
-#: src/features/code-save.ts:978
+#: src/features/code-save.ts:780
+#: src/features/code-save.ts:938
+#: src/features/code-save.ts:985
 msgid "Save denied by the workspace policy: {0}"
 msgstr "워크스페이스 정책이 저장을 거부했습니다: {0}"
 
@@ -5308,7 +5330,7 @@ msgstr "현재 설정을 이름 있는 프로필로 저장하고, 프로필을 �
 msgid "Save this thread's code blocks"
 msgstr "이 대화의 코드 블록 저장"
 
-#: src/features/code-save.ts:178
+#: src/features/code-save.ts:179
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "파일로 저장"
@@ -5320,15 +5342,15 @@ msgstr "저장됨"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:1047
+#: src/features/code-save.ts:1054
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} 저장됨 ({remoteBytes} B)"
 
-#: src/features/code-save.ts:747
+#: src/features/code-save.ts:754
 msgid "Saved {relPath} ({writtenBytes} B)"
 msgstr "Saved {relPath} ({writtenBytes} B)"
 
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:636
 msgid "Saved ✓"
 msgstr "저장됨 ✓"
 
@@ -5343,19 +5365,19 @@ msgstr "저장된 대화는 보관 시 암호화됩니다 — 읽으려면 라�
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:807
-#: src/features/code-save.ts:1025
+#: src/features/code-save.ts:814
+#: src/features/code-save.ts:1032
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "로컬에 저장됨: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:746
+#: src/features/code-save.ts:753
 msgid "Saved locally: {relPath} ({writtenBytes} B)"
 msgstr "Saved locally: {relPath} ({writtenBytes} B)"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:877
-#: src/features/code-save.ts:962
-#: src/features/code-save.ts:964
+#: src/features/code-save.ts:735
+#: src/features/code-save.ts:884
+#: src/features/code-save.ts:969
+#: src/features/code-save.ts:971
 msgid "Saving..."
 msgstr "저장 중..."
 
@@ -5496,7 +5518,7 @@ msgid "Security lint: {0} finding(s)"
 msgstr "보안 검사: {0}건 발견"
 
 #. placeholder {0}: String(warn.count)
-#: src/features/code-save.ts:503
+#: src/features/code-save.ts:510
 msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
 msgstr "보안 검사: 이 블록에서 {0}건 발견 — 적용 전에 검토하세요(수정 힌트는 바닥글에)."
 
@@ -5782,7 +5804,7 @@ msgstr "스킬 쓰기 실패"
 
 #: src/features/palette/view.ts:95
 #: src/features/palette/view.ts:162
-#: src/popup.ts:268
+#: src/popup.ts:298
 msgid "Skills"
 msgstr "스킬"
 
@@ -5912,7 +5934,7 @@ msgstr "인덱스에 스테이지됨"
 msgid "Staging failed"
 msgstr "스테이징 실패"
 
-#: src/popup.ts:275
+#: src/popup.ts:305
 msgid "Star on GitHub"
 msgstr "GitHub 스타"
 
@@ -5975,7 +5997,7 @@ msgstr "3/3단계 · 흐름과 속도"
 msgid "Stop"
 msgstr "중지"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:181
 msgid "Storage quota tight"
 msgstr "저장소 할당량이 부족합니다"
 
@@ -5983,7 +6005,7 @@ msgstr "저장소 할당량이 부족합니다"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "저장소를 사용할 수 없음 — 아무것도 지워지지 않았습니다"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:181
 msgid "Storage usage healthy"
 msgstr "저장소 사용량 정상"
 
@@ -6390,7 +6412,7 @@ msgid "Thread captured"
 msgstr "스레드가 캡처되었습니다"
 
 #: src/options.ts:113
-#: src/popup.ts:400
+#: src/popup.ts:430
 msgid "Thread export & TOC"
 msgstr "스레드 내보내기 및 목차"
 
@@ -6488,7 +6510,7 @@ msgstr "토큰 추정"
 msgid "tokens"
 msgstr "토큰"
 
-#: src/popup.ts:698
+#: src/popup.ts:728
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "시도가 너무 많습니다 — 브리지에서 새 코드를 생성하세요"
 
@@ -6578,7 +6600,7 @@ msgstr "렌더링 유지할 턴 수"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "튜토리얼 완료 — 진행 상황이 로컬에 저장되었습니다"
 
-#: src/popup.ts:259
+#: src/popup.ts:289
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Google AI 모드에서 @ 를 입력해 로컬 폴더를 선택하거나 선택적 CLI 브리지를 실행하세요:"
 
@@ -6619,11 +6641,11 @@ msgstr "보관 해제"
 msgid "unavailable"
 msgstr "사용 불가"
 
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:812
-#: src/features/code-save.ts:902
-#: src/features/code-save.ts:1030
-#: src/features/code-save.ts:1052
+#: src/features/code-save.ts:759
+#: src/features/code-save.ts:819
+#: src/features/code-save.ts:909
+#: src/features/code-save.ts:1037
+#: src/features/code-save.ts:1059
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "실행 취소"
@@ -6632,9 +6654,9 @@ msgstr "실행 취소"
 msgid "Undo all"
 msgstr "모두 되돌리기"
 
-#: src/features/code-save.ts:675
-#: src/features/code-save.ts:911
-#: src/features/code-save.ts:1060
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:918
+#: src/features/code-save.ts:1067
 msgid "Undo failed"
 msgstr "되돌리기 실패"
 
@@ -6711,11 +6733,11 @@ msgstr "데이트 적용됨: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "업데이트 diff(고정 → 최신)"
 
-#: src/doctor/surface.ts:265
+#: src/doctor/surface.ts:295
 msgid "Update Vexel from the browser's extension store, then reload"
 msgstr "브라우저의 확장 스토어에서 Vexel을 업데이트한 후 다시 로드하세요"
 
-#: src/doctor/surface.ts:268
+#: src/doctor/surface.ts:298
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "브라우저를 최신 버전으로 업데이트한 후 검사를 다시 실행하세요"
 
@@ -6993,7 +7015,7 @@ msgstr "줄 바꿈"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "/test-suite로 테스트 작성"
 
-#: src/popup.ts:700
+#: src/popup.ts:730
 msgid "Wrong pairing code — check the bridge window"
 msgstr "페어링 코드가 올바르지 않습니다 — 브리지 창을 확인하세요"
 
@@ -7008,7 +7030,7 @@ msgstr "작성란 초안이 비어 있습니다. 먼저 프롬프트를 작성�
 #~ msgid "Zero-server mode"
 #~ msgstr "무서버 모드"
 
-#: src/popup.ts:257
+#: src/popup.ts:287
 msgid "Zero-Server Mode Ready"
 msgstr "서버리스 모드 준비 완료"
 
