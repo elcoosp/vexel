@@ -94,13 +94,20 @@ const SOURCE_SKIP_NAMES = new Set([
 ])
 
 /** Root build-manifest files the AMO source archive carries. */
+// M191 (milestones/M191.md): "Notices included in every artifact." — the
+// source archive carries the generated third-party notices beside the
+// build manifests (the store archives ride the dist dir, which the vite
+// publicDir copy fills with the same file; both pinned by suites).
 const SOURCE_ROOT_FILES = [
   'package.json',
   'pnpm-lock.yaml',
   'pnpm-workspace.yaml',
   'tsconfig.base.json',
   'tsconfig.json',
+  'THIRD-PARTY-NOTICES.md',
 ] as const
+
+export { SOURCE_ROOT_FILES }
 
 /** BUILD_FIREFOX.md content shipped inside the AMO source archive. */
 export function firefoxBuildInstructions(nodeVersion: string): string {
