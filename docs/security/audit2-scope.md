@@ -33,8 +33,7 @@ baseline:
 Surfaces S-1…S-9 of the [pen-test readiness scope](pen-test-readiness.md#1-scope)
 map onto A-1…A-10; the additions against the first engagement are A-5 and
 A-10 — neither existed at M101. Out of scope: the AI providers' pages,
-the store-listing surfaces, the docs-site build (same exclusions as the
-bounty program, [bounty.md §Scope](bounty.md#scope)).
+the store-listing surfaces and the docs-site build.
 
 ## 2. Vendor selection
 
@@ -58,9 +57,9 @@ simulated in-repo.
 companion + plugin-runtime core (A-1…A-5), with a class-C expert
 follow-up for the adapter/drift surface (A-10) where community selector
 knowledge is deepest. Decision and signature: **human** (§4.1.7). Until
-the vendor is signed, the audit executes in-repo through the bounty
-program (live on the repository's private vulnerability reporting) and
-the assurance machinery below.
+the vendor is signed, the audit executes in-repo through the assurance
+machinery below; vulnerability reports arrive through GitHub Private
+Vulnerability Reporting ([SECURITY.md](../../SECURITY.md)).
 
 ## 3. Prep bar and what ran before the engagement
 
