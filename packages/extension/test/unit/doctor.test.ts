@@ -21,6 +21,7 @@ import {
   doctorSummary,
   type DoctorPorts,
   type DoctorFinding,
+  type DoctorResilienceStatus,
 } from '../../src/doctor/doctor'
 
 /** All-green ports: every test below mutates one knob. */
@@ -336,5 +337,72 @@ describe('M69 companion protocol version check', () => {
       }),
     })
     expect(unanswered.find((x) => x.id === 'companion.version')).toBeUndefined()
+  })
+})
+
+describe('M186 doctor: the bridge.reconnect check', () => {
+  /** The structural status view the surface binds from the snapshot key. */
+  function status(overrides?: Partial<DoctorResilienceStatus>): DoctorResilienceStatus {
+    return { state: 'waiting', attempts: 3, recoveredAt: null, resyncOk: null, ...overrides }
+  }
+
+  it('M186.md scope (quoted verbatim): "Status UX consistent across surfaces." — an in-flight reconnect is a warn that explains itself', async () => {
+    const findings = await runDoctorChecks({ ...okPorts(), resilienceStatus: async () => status() })
+    const f = finding(findings, 'bridge.reconnect')
+    expect(f.status).toBe('warn')
+    expect(f.fix).toBe('none') // self-healing: the backoff loop owns the fix
+    expect(f.reason).toContain('3')
+    expect(f.reason).toContain('reconnect')
+  })
+
+  it('a given-up reconnect escalates to the start-bridge fix', async () => {
+    const findings = await runDoctorChecks({
+      ...okPorts(),
+      resilienceStatus: async () => status({ state: 'given-up', attempts: 8 }),
+    })
+    const f = finding(findings, 'bridge.reconnect')
+    expect(f.status).toBe('warn')
+    expect(f.fix).toBe('start-bridge')
+    expect(f.reason).toContain('8')
+  })
+
+  it('a recovery after failures reports ok and the resync outcome', async () => {
+    const ok = await runDoctorChecks({
+      ...okPorts(),
+      resilienceStatus: async () =>
+        status({ state: 'recovered', attempts: 2, resyncOk: true, recoveredAt: 5_000 }),
+    })
+    const f = finding(ok, 'bridge.reconnect')
+    expect(f.status).toBe('ok')
+    expect(f.reason).toContain('resync')
+    const failedResync = await runDoctorChecks({
+      ...okPorts(),
+      resilienceStatus: async () => status({ state: 'recovered', attempts: 2, resyncOk: false }),
+    })
+    expect(finding(failedResync, 'bridge.reconnect').status).toBe('warn')
+    expect(finding(failedResync, 'bridge.reconnect').reason).toContain('resync')
+  })
+
+  it('idle state and absent snapshot emit nothing (the 10 M38 checks stay exact)', async () => {
+    const idle = await runDoctorChecks({
+      ...okPorts(),
+      resilienceStatus: async () => status({ state: 'idle' }),
+    })
+    expect(idle.find((x) => x.id === 'bridge.reconnect')).toBeUndefined()
+    const absent = await runDoctorChecks({ ...okPorts(), resilienceStatus: async () => null })
+    expect(absent.find((x) => x.id === 'bridge.reconnect')).toBeUndefined()
+    expect(absent.length).toBe(await runDoctorChecks(okPorts()).then((f) => f.length))
+  })
+
+  it('failure injection: a hostile port never breaks the check run', async () => {
+    const findings = await runDoctorChecks({
+      ...okPorts(),
+      resilienceStatus: async () => {
+        throw new Error('storage host gone')
+      },
+    })
+    expect(findings.find((x) => x.id === 'bridge.reconnect')).toBeUndefined()
+    // The ten M38 findings are all still there.
+    expect(findings.map((f) => f.id)).toContain('bridge.reachable')
   })
 })
