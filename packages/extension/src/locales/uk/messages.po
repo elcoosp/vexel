@@ -49,7 +49,7 @@ msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, one {# посилання} few {# посилання} many {# посилань} other {# посилання}}"
 
 #. placeholder {0}: String(attached)
-#: src/features/live-context-surface.ts:232
+#: src/features/live-context-surface.ts:233
 msgid "{0} attachment(s) composed into the draft"
 msgstr "{0} attachment(s) composed into the draft"
 
@@ -90,7 +90,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} дублікатів пропущено"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:152
+#: src/popup.ts:177
 msgid "{0} features degraded"
 msgstr "{0} функцій деградували"
 
@@ -100,7 +100,7 @@ msgid "{0} files"
 msgstr "{0} файлів"
 
 #. placeholder {0}: plan.count
-#: src/features/live-context-surface.ts:129
+#: src/features/live-context-surface.ts:130
 msgid "{0} files changed since attached"
 msgstr "{0} files changed since attached"
 
@@ -266,7 +266,7 @@ msgstr "{name}: невідомий тип файлу — додавайте те
 msgid "{pct}% match"
 msgstr "{pct}% збігу"
 
-#: src/doctor/surface.ts:320
+#: src/doctor/surface.ts:350
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} проблем знайдено — кожна має виправлення"
 
@@ -369,7 +369,7 @@ msgstr "Журнал активності"
 msgid "Add"
 msgstr "Додати"
 
-#: src/features/code-save.ts:956
+#: src/features/code-save.ts:963
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Спочатку додайте розширення файлу (напр. .{suggestedExt})"
 
@@ -419,11 +419,11 @@ msgstr "Моделі AI"
 msgid "All"
 msgstr "Усі"
 
-#: src/doctor/surface.ts:320
+#: src/doctor/surface.ts:350
 msgid "All checks passed"
 msgstr "Усі перевірки пройдено"
 
-#: src/doctor/surface.ts:161
+#: src/doctor/surface.ts:191
 msgid "All features healthy"
 msgstr "Усі функції здорові"
 
@@ -447,7 +447,7 @@ msgstr "Усі правила (свідчення й статус)"
 msgid "All sites"
 msgstr "Усі сайти"
 
-#: src/popup.ts:148
+#: src/popup.ts:173
 msgid "All systems normal"
 msgstr "Усі системи в нормі"
 
@@ -552,9 +552,9 @@ msgstr "Застосувати всі файли цієї відповіді о�
 msgid "Apply import"
 msgstr "Застосувати імпорт"
 
-#: src/features/code-save.ts:872
-#: src/features/code-save.ts:928
-#: src/features/code-save.ts:938
+#: src/features/code-save.ts:879
+#: src/features/code-save.ts:935
+#: src/features/code-save.ts:945
 msgid "Apply merged"
 msgstr "Застосувати об'єднане"
 
@@ -566,7 +566,7 @@ msgstr "Застосувати текст режиму"
 msgid "Apply only"
 msgstr "Лише застосувати"
 
-#: src/features/code-save.ts:524
+#: src/features/code-save.ts:531
 msgid "Apply patch"
 msgstr "Застосувати патч"
 
@@ -656,11 +656,11 @@ msgstr "Прикріпити вивід команди"
 msgid "Attach crop"
 msgstr "Додати викрійку"
 
-#: src/features/live-context-surface.ts:169
+#: src/features/live-context-surface.ts:170
 msgid "Attach diffs"
 msgstr "Attach diffs"
 
-#: src/features/live-context-surface.ts:134
+#: src/features/live-context-surface.ts:135
 msgid "Attach diffs to send only what changed, or refresh the full content."
 msgstr "Attach diffs to send only what changed, or refresh the full content."
 
@@ -812,7 +812,7 @@ msgstr "авто"
 msgid "Auto"
 msgstr "Авто"
 
-#: src/popup.ts:210
+#: src/popup.ts:240
 msgid "Auto ({code})"
 msgstr "Авто ({code})"
 
@@ -899,11 +899,11 @@ msgstr "Bridge"
 msgid "Bridge journal purged"
 msgstr "Журнал bridge очищено"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:173
 msgid "Bridge not paired"
 msgstr "Bridge не спарований"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:164
 msgid "Bridge not reachable"
 msgstr "Bridge недосяжний"
 
@@ -911,13 +911,13 @@ msgstr "Bridge недосяжний"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Bridge необов'язковий — спаруйте пізніше з попапа"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:166
 msgid "Bridge outdated"
 msgstr "Bridge застарілий"
 
-#: src/doctor/surface.ts:143
-#: src/popup.ts:239
-#: src/popup.ts:688
+#: src/doctor/surface.ts:173
+#: src/popup.ts:269
+#: src/popup.ts:718
 msgid "Bridge paired"
 msgstr "Bridge спарований"
 
@@ -929,11 +929,29 @@ msgstr "Bridge спарований — підписані запити увім
 msgid "Bridge pairing"
 msgstr "Парування bridge"
 
-#: src/popup.ts:234
+#: src/popup.ts:264
 msgid "Bridge pairing expired — pair again"
 msgstr "Парування bridge прострочене — спаруйте знову"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:170
+msgid "Bridge reconnect gave up"
+msgstr "Повторне підключення Bridge припинено"
+
+#: src/doctor/surface.ts:168
+#: src/popup.ts:168
+msgid "Bridge reconnected"
+msgstr "Bridge повторно підключено"
+
+#: src/doctor/surface.ts:171
+msgid "Bridge reconnecting"
+msgstr "Bridge перепідключається"
+
+#. placeholder {0}: surface.attempts
+#: src/popup.ts:158
+msgid "Bridge reconnecting (attempt {0})"
+msgstr "Bridge перепідключається (спроба {0})"
+
+#: src/doctor/surface.ts:164
 msgid "Bridge running"
 msgstr "Bridge працює"
 
@@ -941,11 +959,15 @@ msgstr "Bridge працює"
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge недосяжний — журнал збережено"
 
-#: src/popup.ts:696
+#: src/popup.ts:163
+msgid "Bridge unreachable — reconnect gave up"
+msgstr "Bridge недосяжний — повторне підключення припинено"
+
+#: src/popup.ts:726
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge недосяжний — запустіть його і спробуйте знову"
 
-#: src/popup.ts:248
+#: src/popup.ts:278
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Версія bridge: {bridgeRoot}"
 
@@ -953,11 +975,11 @@ msgstr "Версія bridge: {bridgeRoot}"
 msgid "Browse"
 msgstr "Огляд"
 
-#: src/doctor/surface.ts:153
+#: src/doctor/surface.ts:183
 msgid "Browser supported"
 msgstr "Браузер підтримується"
 
-#: src/doctor/surface.ts:153
+#: src/doctor/surface.ts:183
 msgid "Browser unsupported"
 msgstr "Браузер не підтримується"
 
@@ -1006,7 +1028,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "будовані селектори (виправлення не застосовано)"
 
 #: src/options.ts:106
-#: src/popup.ts:283
+#: src/popup.ts:313
 msgid "Cache answers on this device"
 msgstr "Кешувати відповіді на цьому пристрої"
 
@@ -1030,7 +1052,7 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Останній обмін у кеші ({0} ходів) • Читання"
 
 #: src/features/carryover-panel.ts:383
-#: src/features/code-save.ts:296
+#: src/features/code-save.ts:303
 #: src/features/export-dialog.ts:283
 #: src/features/export-panel.ts:350
 #: src/features/intake-drop.ts:808
@@ -1121,7 +1143,7 @@ msgstr "Змінити"
 #: src/features/compare-panel.ts:518
 #: src/features/compare-panel.ts:550
 #: src/features/compare-panel.ts:552
-#: src/features/live-context-surface.ts:143
+#: src/features/live-context-surface.ts:144
 msgid "changed"
 msgstr "змінено"
 
@@ -1227,8 +1249,8 @@ msgstr "Очистити всі дані Vexel"
 msgid "Clear all Vexel data?"
 msgstr "Очистити всі дані Vexel?"
 
-#: src/popup.ts:286
-#: src/popup.ts:649
+#: src/popup.ts:316
+#: src/popup.ts:679
 msgid "Clear cached threads"
 msgstr "Очистити кешовані гілки"
 
@@ -1254,8 +1276,8 @@ msgstr "Очистити вектори"
 msgid "Cleared {0} storage entries"
 msgstr "{0} записів сховища очищено"
 
-#: src/popup.ts:285
-#: src/popup.ts:646
+#: src/popup.ts:315
+#: src/popup.ts:676
 msgid "Cleared ✓"
 msgstr "Очищено ✓"
 
@@ -1514,7 +1536,7 @@ msgid "Command"
 msgstr "Команда"
 
 #: src/options.ts:111
-#: src/popup.ts:398
+#: src/popup.ts:428
 msgid "Command palette"
 msgstr "Палітра команд"
 
@@ -1530,19 +1552,19 @@ msgstr "Повідомлення коміту скопійовано"
 msgid "Companion"
 msgstr "Компаньйон"
 
-#: src/doctor/surface.ts:157
+#: src/doctor/surface.ts:187
 msgid "Companion not registered"
 msgstr "Companion не зареєстровано"
 
-#: src/doctor/surface.ts:159
+#: src/doctor/surface.ts:189
 msgid "Companion protocol current"
 msgstr "Протокол companion актуальний"
 
-#: src/doctor/surface.ts:159
+#: src/doctor/surface.ts:189
 msgid "Companion protocol mismatch"
 msgstr "Невідповідність протоколу companion"
 
-#: src/doctor/surface.ts:157
+#: src/doctor/surface.ts:187
 msgid "Companion registered"
 msgstr "Companion зареєстровано"
 
@@ -1602,13 +1624,13 @@ msgstr "Під'єднати теку проєкту"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:231
+#: src/doctor/surface.ts:261
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
 msgstr "Під'єднана папка: {0}"
 
-#: src/popup.ts:253
+#: src/popup.ts:283
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Під'єднана папка: {localFolderRoot}"
 
@@ -1678,13 +1700,13 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Розмову експортовано ({kb} кБ)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:662
+#: src/popup.ts:692
 msgid "Copied"
 msgstr "Скопійовано"
 
-#: src/doctor/surface.ts:205
-#: src/doctor/surface.ts:248
-#: src/doctor/surface.ts:258
+#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:278
+#: src/doctor/surface.ts:288
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Скопійовано — виконайте його в терміналі та перезапустіть перевірки"
 
@@ -1692,7 +1714,7 @@ msgstr "Скопійовано — виконайте його в терміна
 msgid "Copied {kb} KB — a large copy"
 msgstr "Скопійовано {kb} кБ — велика копія"
 
-#: src/popup.ts:633
+#: src/popup.ts:663
 msgid "Copied ✓"
 msgstr "Скопійовано ✓"
 
@@ -1721,8 +1743,8 @@ msgstr "Скопійовано з неперевіреним синтаксис�
 #: src/features/palette/view.ts:102
 #: src/features/snippet-panel.ts:404
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:264
-#: src/popup.ts:664
+#: src/popup.ts:294
+#: src/popup.ts:694
 msgid "Copy"
 msgstr "Копіювати"
 
@@ -1774,7 +1796,7 @@ msgstr "Копіювати порівняння як Markdown"
 msgid "Copy CSV"
 msgstr "Копіювати CSV"
 
-#: src/popup.ts:636
+#: src/popup.ts:666
 msgid "Copy diagnostics"
 msgstr "Копіювати діагностику"
 
@@ -1787,15 +1809,15 @@ msgstr "Копіювати дайджест як Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:206
+#: src/doctor/surface.ts:236
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:249
+#: src/doctor/surface.ts:279
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
-#: src/doctor/surface.ts:259
+#: src/doctor/surface.ts:289
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "Не вдалося скопіювати — команда: {COMPANION_UPDATE_COMMAND}"
 
@@ -2050,7 +2072,7 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Вимкнено — недовірені інструкції потребують явного увімкнення."
 
 #: src/features/budget-panel.ts:301
-#: src/features/live-context-surface.ts:181
+#: src/features/live-context-surface.ts:182
 #: src/features/personalization.ts:614
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
@@ -2401,9 +2423,9 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Невдалі запити"
 
-#: src/features/code-save.ts:766
-#: src/features/code-save.ts:798
-#: src/features/code-save.ts:1013
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:1020
 msgid "Failed to write file"
 msgstr "Не вдалося записати файл"
 
@@ -2437,11 +2459,11 @@ msgid "Favorites apply to a branch leaf."
 msgstr "Обране стосується листка гілки."
 
 #: src/options.ts:58
-#: src/popup.ts:409
+#: src/popup.ts:439
 msgid "Features"
 msgstr "Функції"
 
-#: src/doctor/surface.ts:161
+#: src/doctor/surface.ts:191
 msgid "Features degraded"
 msgstr "Функції деградували"
 
@@ -2458,7 +2480,7 @@ msgstr "Завантаження…"
 msgid "file"
 msgstr "файл"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:696
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Файл існує — перегляньте диф, потім перезапишіть:"
 
@@ -2469,7 +2491,7 @@ msgstr "файлів"
 
 #: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:98
-#: src/popup.ts:270
+#: src/popup.ts:300
 msgid "Files"
 msgstr "Файли"
 
@@ -2544,11 +2566,11 @@ msgid "First message"
 msgstr "Лише перше повідомлення"
 
 #: src/options.ts:115
-#: src/popup.ts:402
+#: src/popup.ts:432
 msgid "First-run onboarding"
 msgstr "Онбордінг першого запуску"
 
-#: src/doctor/surface.ts:294
+#: src/doctor/surface.ts:324
 msgid "Fix"
 msgstr "Виправити"
 
@@ -2573,7 +2595,7 @@ msgstr "Виправлення відкочовано"
 msgid "Fix: {0}"
 msgstr "Виправлення: {0}"
 
-#: src/features/code-save.ts:377
+#: src/features/code-save.ts:384
 msgid "Folder"
 msgstr "Папка"
 
@@ -2591,15 +2613,15 @@ msgstr "Контекст папки з {folderName}: {0} файлів, {1} пр�
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Контекст теки оптимізовано: {0} → {1} токенів, {2} виключено — кожна зміна перелічена у вкладенні"
 
-#: src/doctor/surface.ts:234
+#: src/doctor/surface.ts:264
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Папку не під'єднано — виберіть її в попапі або палітрі"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:179
 msgid "Folder permission lost"
 msgstr "Дозвіл на папку втрачено"
 
-#: src/features/code-save.ts:282
+#: src/features/code-save.ts:289
 msgid "folder/filename.ext"
 msgstr "папка/файл.ext"
 
@@ -2615,11 +2637,11 @@ msgstr "Контекст forge додано до композера (не над
 msgid "Forge context copied — no composer found on this tab."
 msgstr "Контекст forge скопійовано — композер на цій вкладці не знайдено."
 
-#: src/popup.ts:230
+#: src/popup.ts:260
 msgid "Forget bridge"
 msgstr "Забути bridge"
 
-#: src/popup.ts:708
+#: src/popup.ts:738
 msgid "Forgotten ✓"
 msgstr "Забуто ✓"
 
@@ -2927,7 +2949,7 @@ msgid "Install failed: {errMsg}"
 msgstr "Встановлення не вдалося: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:401
+#: src/popup.ts:431
 msgid "Instant preview cache"
 msgstr "Кеш миттєвого перегляду"
 
@@ -3017,7 +3039,7 @@ msgstr "Залишити"
 msgid "Keep changes"
 msgstr "Зберегти зміни"
 
-#: src/features/code-save.ts:723
+#: src/features/code-save.ts:730
 msgid "Keep current file"
 msgstr "Залишити поточний файл"
 
@@ -3073,7 +3095,7 @@ msgstr "Остання спроба {at}: {0}"
 msgid "last check: {0}"
 msgstr "стання перевірка: {0}"
 
-#: src/popup.ts:272
+#: src/popup.ts:302
 msgid "Last prompt"
 msgstr "Останній промпт"
 
@@ -3091,7 +3113,7 @@ msgstr "станній вердикт: {0}"
 msgid "left in place"
 msgstr "залишено без змін"
 
-#: src/popup.ts:238
+#: src/popup.ts:268
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Устарілий токен спаровано — спаруйте знову для оновлення"
 
@@ -3161,7 +3183,7 @@ msgstr "Результати перевірки"
 msgid "Listening — speak now"
 msgstr "Слухаю — говоріть зараз"
 
-#: src/features/live-context-surface.ts:232
+#: src/features/live-context-surface.ts:233
 msgid "Live context"
 msgstr "Live context"
 
@@ -3189,7 +3211,7 @@ msgstr "Завантаження інструментів…"
 msgid "Loading..."
 msgstr "Завантаження..."
 
-#: src/popup.ts:247
+#: src/popup.ts:277
 msgid "Local Bridge Connected"
 msgstr "Локальний bridge під'єднано"
 
@@ -3201,11 +3223,11 @@ msgstr " Локальні embedding — opt-in; увімкніть їх у на�
 msgid "Local engines only"
 msgstr "Лише локальні рушії"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:177
 msgid "Local folder connected"
 msgstr "Локальну папку під'єднано"
 
-#: src/popup.ts:252
+#: src/popup.ts:282
 msgid "Local Folder Connected"
 msgstr "Локальну папку під'єднано"
 
@@ -3267,7 +3289,7 @@ msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:141
 msgid "MCP result inserted"
 msgstr "Результат MCP вставлено"
 
@@ -3296,23 +3318,23 @@ msgstr "Нотатки"
 msgid "Memory notes list"
 msgstr "Список нотаток"
 
-#: src/features/code-save.ts:856
+#: src/features/code-save.ts:863
 msgid "Merge"
 msgstr "Об'єднати"
 
-#: src/features/code-save.ts:940
+#: src/features/code-save.ts:947
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Об'єднання не вдалося — файл змінився на диску; відкрийте знову й перегляньте"
 
-#: src/features/code-save.ts:873
+#: src/features/code-save.ts:880
 msgid "Merge preview ready"
 msgstr "Попередній перегляд об'єднання готовий"
 
-#: src/features/code-save.ts:897
+#: src/features/code-save.ts:904
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Об'єднано в {relPath} ({mergedBytes} Б)"
 
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:874
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Об'єднана версія (ваші правки на диску + цей блок):"
 
@@ -3367,7 +3389,7 @@ msgstr "Приховати"
 msgid "Mute this suggestion"
 msgstr "Приховати цю пропозицію"
 
-#: src/features/live-context-surface.ts:180
+#: src/features/live-context-surface.ts:181
 msgid "Mute thread"
 msgstr "Mute thread"
 
@@ -3407,11 +3429,11 @@ msgstr "Ніколи для цього файлу"
 msgid "New"
 msgstr "Нове"
 
-#: src/features/code-save.ts:457
+#: src/features/code-save.ts:464
 msgid "new folder"
 msgstr "нова папка"
 
-#: src/features/code-save.ts:459
+#: src/features/code-save.ts:466
 msgid "New folder on save"
 msgstr "Нова папка при збереженні"
 
@@ -3561,7 +3583,7 @@ msgstr "Аналітики поки немає — картки з’являю�
 msgid "No issues — the skill passes the Skills v2 validator."
 msgstr "Проблем немає — навичка проходить валідатор Skills v2."
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:177
 msgid "No local folder connected"
 msgstr "Локальну папку не під'єднано"
 
@@ -3607,8 +3629,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "Нотаток ще немає — додайте одну або схваліть пропозицію."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:98
-#: src/popup.ts:104
+#: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "Ще немає повідомлень"
 
@@ -3621,7 +3643,7 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Ще немає винятків для сайтів — закріпіть профіль за сайтом нижче."
 
 #: src/options.ts:459
-#: src/popup.ts:436
+#: src/popup.ts:466
 msgid "No profile"
 msgstr "Немає профілю"
 
@@ -3905,15 +3927,15 @@ msgstr "лише в B"
 msgid "only in B{0}"
 msgstr "лише в B{0}"
 
-#: src/popup.ts:545
+#: src/popup.ts:575
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Відкрийте вкладку Google AI Mode, щоб повторити тур"
 
-#: src/popup.ts:566
+#: src/popup.ts:596
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "Відкрийте вкладку Google AI Mode, щоб запустити навчання"
 
-#: src/popup.ts:266
+#: src/popup.ts:296
 msgid "Open Google AI Mode"
 msgstr "Відкрити Google AI Mode"
 
@@ -3929,7 +3951,7 @@ msgstr "Відкрити нову розмову з цим"
 msgid "Open questions (one per line)"
 msgstr "Відкриті питання (по одному в рядку)"
 
-#: src/popup.ts:729
+#: src/popup.ts:759
 msgid "Open settings"
 msgstr "Відкрити налаштування"
 
@@ -3969,12 +3991,12 @@ msgstr "Відкрити шпаргалку скорочень"
 msgid "Open the thread library panel"
 msgstr "Відкрити панель бібліотеки гілок"
 
-#: src/doctor/surface.ts:220
-#: src/doctor/surface.ts:223
+#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:253
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Відкрийте попап Vexel, щоб спарувати bridge"
 
-#: src/popup.ts:741
+#: src/popup.ts:771
 msgid "Open workspace"
 msgstr "Відкрити робочу область"
 
@@ -4021,12 +4043,12 @@ msgstr "Виняток збережено"
 msgid "Oversized"
 msgstr "Перерозмірний"
 
-#: src/features/code-save.ts:377
-#: src/features/code-save.ts:718
-#: src/features/code-save.ts:765
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:785
-#: src/features/code-save.ts:797
+#: src/features/code-save.ts:384
+#: src/features/code-save.ts:725
+#: src/features/code-save.ts:772
+#: src/features/code-save.ts:778
+#: src/features/code-save.ts:792
+#: src/features/code-save.ts:804
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Перезаписати"
@@ -4073,7 +4095,7 @@ msgstr "Паки"
 msgid "Page clipped — review before attaching"
 msgstr "Сторінку вирізано — перегляньте перед додаванням"
 
-#: src/popup.ts:691
+#: src/popup.ts:721
 msgid "Pair"
 msgstr "Спарувати"
 
@@ -4081,11 +4103,11 @@ msgstr "Спарувати"
 msgid "Pair bridge"
 msgstr "Спарувати bridge"
 
-#: src/popup.ts:687
+#: src/popup.ts:717
 msgid "Paired ✓"
 msgstr "Спаровано ✓"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:175
 msgid "Pairing key expired"
 msgstr "Ключ парування прострочений"
 
@@ -4122,7 +4144,7 @@ msgid "Paste inline"
 msgstr "Вставити inline"
 
 #: src/options.ts:109
-#: src/popup.ts:397
+#: src/popup.ts:427
 msgid "Paste interception"
 msgstr "Перехоплення вставки"
 
@@ -4156,7 +4178,7 @@ msgstr "RL канала виправлень"
 msgid "Patch hunks"
 msgstr "Хунки патчу"
 
-#: src/features/code-save.ts:532
+#: src/features/code-save.ts:539
 msgid "Patch hunks ready for review"
 msgstr "Хунки патчу готові до перегляду"
 
@@ -4276,11 +4298,11 @@ msgstr "Закріплено в обраному."
 msgid "Pipeline preset"
 msgstr "Пресет конвеєра"
 
-#: src/doctor/surface.ts:155
+#: src/doctor/surface.ts:185
 msgid "Platform capabilities complete"
 msgstr "Можливості платформи повні"
 
-#: src/doctor/surface.ts:155
+#: src/doctor/surface.ts:185
 msgid "Platform limits detected"
 msgstr "Виявлено обмеження платформи"
 
@@ -4385,7 +4407,7 @@ msgid "Privacy & redaction"
 msgstr "Приватність і приховування даних"
 
 #: src/options.ts:1127
-#: src/popup.ts:451
+#: src/popup.ts:481
 msgid "Profile"
 msgstr "Профіль"
 
@@ -4618,11 +4640,11 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Повторно зібрано з розділених блоків (немає доступної нативної перевірки синтаксису)"
 
 #: src/options.ts:116
-#: src/popup.ts:403
+#: src/popup.ts:433
 msgid "Recent files cache"
 msgstr "Кеш недавніх файлів"
 
-#: src/features/code-save.ts:593
+#: src/features/code-save.ts:600
 msgid "Recent:"
 msgstr "Недавні:"
 
@@ -4683,7 +4705,7 @@ msgstr "Посилання \"{0}\" додано"
 
 #: src/features/branch-panel.ts:156
 #: src/features/error-viewer-panel.ts:200
-#: src/features/live-context-surface.ts:175
+#: src/features/live-context-surface.ts:176
 msgid "Refresh"
 msgstr "Оновити"
 
@@ -4770,7 +4792,7 @@ msgstr "Вилучити вибрані"
 msgid "Remove the override for {0}"
 msgstr "Видалити виняток для {0}"
 
-#: src/features/live-context-surface.ts:143
+#: src/features/live-context-surface.ts:144
 msgid "removed"
 msgstr "removed"
 
@@ -4812,7 +4834,7 @@ msgstr "Повторюваний крок"
 msgid "repeats"
 msgstr "повторень"
 
-#: src/popup.ts:279
+#: src/popup.ts:309
 msgid "Report a bug"
 msgstr "Повідомити про баг"
 
@@ -4933,12 +4955,12 @@ msgstr "Відкат при збої"
 msgid "reverted"
 msgstr "відкотено"
 
-#: src/features/code-save.ts:907
-#: src/features/code-save.ts:1056
+#: src/features/code-save.ts:914
+#: src/features/code-save.ts:1063
 msgid "Reverted {relPath}"
 msgstr "{relPath} відкочовано"
 
-#: src/features/code-save.ts:672
+#: src/features/code-save.ts:679
 msgid "Reverted {undoRelPath}"
 msgstr "Reverted {undoRelPath}"
 
@@ -4950,7 +4972,7 @@ msgstr "Переглянути"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Перегляньте diff із /review-pr"
 
-#: src/features/code-save.ts:525
+#: src/features/code-save.ts:532
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Перегляньте та застосуйте цей патч хунк-за-хунком"
 
@@ -5152,10 +5174,10 @@ msgstr "Приклад: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Композитор пісочниці — спробуйте тут slash-skill"
 
-#: src/features/code-save.ts:292
-#: src/features/code-save.ts:976
-#: src/features/code-save.ts:996
-#: src/features/code-save.ts:1008
+#: src/features/code-save.ts:299
+#: src/features/code-save.ts:983
+#: src/features/code-save.ts:1003
+#: src/features/code-save.ts:1015
 msgid "Save"
 msgstr "Зберегти"
 
@@ -5163,21 +5185,21 @@ msgstr "Зберегти"
 msgid "Save anyway (override)"
 msgstr "Усе одно зберегти (примусово)"
 
-#: src/features/code-save.ts:172
+#: src/features/code-save.ts:173
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Зберегти блок коду в локальний файл через Vexel Bridge"
 
 #: src/options.ts:112
-#: src/popup.ts:399
+#: src/popup.ts:429
 msgid "Save code to file"
 msgstr "Зберегти код у файл"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:773
-#: src/features/code-save.ts:931
-#: src/features/code-save.ts:978
+#: src/features/code-save.ts:780
+#: src/features/code-save.ts:938
+#: src/features/code-save.ts:985
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Збереження відмовлено політикою робочого простору: {0}"
 
@@ -5203,7 +5225,7 @@ msgstr "Збережіть поточні налаштування як імен
 msgid "Save this thread's code blocks"
 msgstr "Зберегти блоки коду цієї гілки"
 
-#: src/features/code-save.ts:178
+#: src/features/code-save.ts:179
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Зберегти у файл"
@@ -5212,15 +5234,15 @@ msgstr "Зберегти у файл"
 msgid "Saved"
 msgstr "Збережено"
 
-#: src/features/code-save.ts:1047
+#: src/features/code-save.ts:1054
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Збережено {relPath} ({remoteBytes} Б)"
 
-#: src/features/code-save.ts:747
+#: src/features/code-save.ts:754
 msgid "Saved {relPath} ({writtenBytes} B)"
 msgstr "Saved {relPath} ({writtenBytes} B)"
 
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:636
 msgid "Saved ✓"
 msgstr "Збережено ✓"
 
@@ -5232,19 +5254,19 @@ msgstr "Збережені розмови"
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "Збережені розмови шифруються при зберіганні — відкрийте панель бібліотеки."
 
-#: src/features/code-save.ts:807
-#: src/features/code-save.ts:1025
+#: src/features/code-save.ts:814
+#: src/features/code-save.ts:1032
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Збережено локально: {relPath} ({localBytes} Б)"
 
-#: src/features/code-save.ts:746
+#: src/features/code-save.ts:753
 msgid "Saved locally: {relPath} ({writtenBytes} B)"
 msgstr "Saved locally: {relPath} ({writtenBytes} B)"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:877
-#: src/features/code-save.ts:962
-#: src/features/code-save.ts:964
+#: src/features/code-save.ts:735
+#: src/features/code-save.ts:884
+#: src/features/code-save.ts:969
+#: src/features/code-save.ts:971
 msgid "Saving..."
 msgstr "Зберігаємо..."
 
@@ -5385,7 +5407,7 @@ msgid "Security lint: {0} finding(s)"
 msgstr "Перевірка безпеки: {0} знахідок"
 
 #. placeholder {0}: String(warn.count)
-#: src/features/code-save.ts:503
+#: src/features/code-save.ts:510
 msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
 msgstr "Перевірка безпеки: {0} знахідок у цьому блоці — перегляньте перед застосуванням (підказки з виправлення — у нижньому колонтитулі)."
 
@@ -5662,7 +5684,7 @@ msgstr "Запис skill не вдався"
 
 #: src/features/palette/view.ts:95
 #: src/features/palette/view.ts:162
-#: src/popup.ts:268
+#: src/popup.ts:298
 msgid "Skills"
 msgstr "Skill-и"
 
@@ -5792,7 +5814,7 @@ msgstr "Проіндексовано"
 msgid "Staging failed"
 msgstr "Індексація не вдалася"
 
-#: src/popup.ts:275
+#: src/popup.ts:305
 msgid "Star on GitHub"
 msgstr "Поставити зірку на GitHub"
 
@@ -5855,7 +5877,7 @@ msgstr "Крок 3 з 3 · Потік і швидкість"
 msgid "Stop"
 msgstr "Зупинити"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:181
 msgid "Storage quota tight"
 msgstr "Квота сховища обмежена"
 
@@ -5863,7 +5885,7 @@ msgstr "Квота сховища обмежена"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Сховище недоступне — нічого не очищено"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:181
 msgid "Storage usage healthy"
 msgstr "Використання сховища здорове"
 
@@ -6270,7 +6292,7 @@ msgid "Thread captured"
 msgstr "Гілку зафіксовано"
 
 #: src/options.ts:113
-#: src/popup.ts:400
+#: src/popup.ts:430
 msgid "Thread export & TOC"
 msgstr "Експорт гілки та TOC"
 
@@ -6368,7 +6390,7 @@ msgstr "Оцінка токенів"
 msgid "tokens"
 msgstr "токени"
 
-#: src/popup.ts:698
+#: src/popup.ts:728
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Занадто багато спроб — згенеруйте новий код на bridge"
 
@@ -6452,7 +6474,7 @@ msgstr "Ходи, які тримати відрендерені"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "Навчання завершено — прогрес збережено локально"
 
-#: src/popup.ts:259
+#: src/popup.ts:289
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Наберіть @ у Google AI Mode, щоб вибрати локальну папку, або запустіть необов'язковий CLI bridge:"
 
@@ -6490,11 +6512,11 @@ msgstr "Розархівувати"
 msgid "unavailable"
 msgstr "недоступно"
 
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:812
-#: src/features/code-save.ts:902
-#: src/features/code-save.ts:1030
-#: src/features/code-save.ts:1052
+#: src/features/code-save.ts:759
+#: src/features/code-save.ts:819
+#: src/features/code-save.ts:909
+#: src/features/code-save.ts:1037
+#: src/features/code-save.ts:1059
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Скасувати"
@@ -6503,9 +6525,9 @@ msgstr "Скасувати"
 msgid "Undo all"
 msgstr "Скасувати все"
 
-#: src/features/code-save.ts:675
-#: src/features/code-save.ts:911
-#: src/features/code-save.ts:1060
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:918
+#: src/features/code-save.ts:1067
 msgid "Undo failed"
 msgstr "Скасування не вдалося"
 
@@ -6582,11 +6604,11 @@ msgstr "новлення застосовано: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Диф оновлення (закріплене → останнє)"
 
-#: src/doctor/surface.ts:265
+#: src/doctor/surface.ts:295
 msgid "Update Vexel from the browser's extension store, then reload"
 msgstr "Оновіть Vexel у магазині розширень браузера та перезавантажте"
 
-#: src/doctor/surface.ts:268
+#: src/doctor/surface.ts:298
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Оновіть браузер до найновішої версії та перезапустіть перевірки"
 
@@ -6858,7 +6880,7 @@ msgstr "Переносити рядки"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "Пишіть тести з /test-suite"
 
-#: src/popup.ts:700
+#: src/popup.ts:730
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Невірний код парування — перевірте вікно bridge"
 
@@ -6870,7 +6892,7 @@ msgstr "Ви офлайн, і доступний лише хмарний руш�
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "Ваша чернетка композитора порожня — спершу напишіть промпт."
 
-#: src/popup.ts:257
+#: src/popup.ts:287
 msgid "Zero-Server Mode Ready"
 msgstr "Режим без сервера готовий"
 
