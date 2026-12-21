@@ -1,0 +1,18 @@
+# M198 (milestones/M198.md) — the quality-sweep waiver registry.
+#
+# Schema: `vexel-quality-waivers@1`. The residuals leg of the final
+# quality sweep (packages/testkit/src/quality-sweep/sweep.ts) requires
+# every STILL-OPEN S0/S1/S2 finding in docs/audits/m0-ledger.md to carry
+# an ACTIVE row here (not expired, severity matching the ledger). Both
+# drift directions fail closed: an open finding without a waiver is
+# `finding-unwaived`; a waiver whose finding is fixed is `waiver-stale`;
+# an expired waiver is `waiver-expired`.
+#
+# The registry ships EMPTY: the M198 triage closed every stale deferral
+# in the ledger (the M0.5/M0.6 rows carry their citations), so no open
+# S0/S1/S2 finding remains to waive. S3 rows are outside the criterion's
+# severity set. A future open finding MUST land here with an owner and
+# an expiry in the same PR that reopens it — a waiver without a finding
+# is drift, a finding without a waiver fails `pnpm quality:sweep`.
+schema: vexel-quality-waivers@1
+waivers: []
