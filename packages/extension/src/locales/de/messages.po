@@ -49,7 +49,7 @@ msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, one {# Ref.} other {# Refs.}}"
 
 #. placeholder {0}: String(attached)
-#: src/features/live-context-surface.ts:232
+#: src/features/live-context-surface.ts:233
 msgid "{0} attachment(s) composed into the draft"
 msgstr "{0} attachment(s) composed into the draft"
 
@@ -90,7 +90,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} Dublette(n) übersprungen"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:152
+#: src/popup.ts:177
 msgid "{0} features degraded"
 msgstr "{0} Funktionen beeinträchtigt"
 
@@ -100,7 +100,7 @@ msgid "{0} files"
 msgstr "{0} Dateien"
 
 #. placeholder {0}: plan.count
-#: src/features/live-context-surface.ts:129
+#: src/features/live-context-surface.ts:130
 msgid "{0} files changed since attached"
 msgstr "{0} files changed since attached"
 
@@ -269,7 +269,7 @@ msgstr "{name}: unbekannter Dateityp — Text, Code oder Bilder anhängen"
 msgid "{pct}% match"
 msgstr "{pct} % Übereinstimmung"
 
-#: src/doctor/surface.ts:320
+#: src/doctor/surface.ts:350
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} Probleme gefunden — jedes hat eine Lösung"
 
@@ -402,7 +402,7 @@ msgstr "Aktivitätsprotokoll"
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: src/features/code-save.ts:956
+#: src/features/code-save.ts:963
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Füge zuerst eine Dateiendung hinzu (z. B. .{suggestedExt})"
 
@@ -452,11 +452,11 @@ msgstr "KI-Modelle"
 msgid "All"
 msgstr "Alle"
 
-#: src/doctor/surface.ts:320
+#: src/doctor/surface.ts:350
 msgid "All checks passed"
 msgstr "Alle Prüfungen bestanden"
 
-#: src/doctor/surface.ts:161
+#: src/doctor/surface.ts:191
 msgid "All features healthy"
 msgstr "Alle Funktionen sind gesund"
 
@@ -480,7 +480,7 @@ msgstr "Alle Regeln (Belege und Status)"
 msgid "All sites"
 msgstr "Alle Websites"
 
-#: src/popup.ts:148
+#: src/popup.ts:173
 msgid "All systems normal"
 msgstr "Alle Systeme normal"
 
@@ -585,9 +585,9 @@ msgstr "Alle Dateien dieser Antwort als einen atomaren Stapel anwenden"
 msgid "Apply import"
 msgstr "Import anwenden"
 
-#: src/features/code-save.ts:872
-#: src/features/code-save.ts:928
-#: src/features/code-save.ts:938
+#: src/features/code-save.ts:879
+#: src/features/code-save.ts:935
+#: src/features/code-save.ts:945
 msgid "Apply merged"
 msgstr "Zusammenführung anwenden"
 
@@ -599,7 +599,7 @@ msgstr "Modustext anwenden"
 msgid "Apply only"
 msgstr "Nur anwenden"
 
-#: src/features/code-save.ts:524
+#: src/features/code-save.ts:531
 msgid "Apply patch"
 msgstr "Patch anwenden"
 
@@ -689,11 +689,11 @@ msgstr "Befehlsausgabe anhängen"
 msgid "Attach crop"
 msgstr "Zuschnitt anhängen"
 
-#: src/features/live-context-surface.ts:169
+#: src/features/live-context-surface.ts:170
 msgid "Attach diffs"
 msgstr "Attach diffs"
 
-#: src/features/live-context-surface.ts:134
+#: src/features/live-context-surface.ts:135
 msgid "Attach diffs to send only what changed, or refresh the full content."
 msgstr "Attach diffs to send only what changed, or refresh the full content."
 
@@ -848,7 +848,7 @@ msgstr "auto"
 msgid "Auto"
 msgstr "Auto"
 
-#: src/popup.ts:210
+#: src/popup.ts:240
 msgid "Auto ({code})"
 msgstr "Auto ({code})"
 
@@ -935,11 +935,11 @@ msgstr "Bridge"
 msgid "Bridge journal purged"
 msgstr "Bridge-Journal geleert"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:173
 msgid "Bridge not paired"
 msgstr "Bridge nicht gekoppelt"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:164
 msgid "Bridge not reachable"
 msgstr "Bridge nicht erreichbar"
 
@@ -947,13 +947,13 @@ msgstr "Bridge nicht erreichbar"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Bridge optional — später über das Popup koppeln"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:166
 msgid "Bridge outdated"
 msgstr "Bridge veraltet"
 
-#: src/doctor/surface.ts:143
-#: src/popup.ts:239
-#: src/popup.ts:688
+#: src/doctor/surface.ts:173
+#: src/popup.ts:269
+#: src/popup.ts:718
 msgid "Bridge paired"
 msgstr "Bridge gekoppelt"
 
@@ -965,11 +965,29 @@ msgstr "Bridge gekoppelt — signierte Anfragen aktiv"
 msgid "Bridge pairing"
 msgstr "Bridge-Kopplung"
 
-#: src/popup.ts:234
+#: src/popup.ts:264
 msgid "Bridge pairing expired — pair again"
 msgstr "Bridge-Kopplung abgelaufen — neu koppeln"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:170
+msgid "Bridge reconnect gave up"
+msgstr "Bridge-Wiederverbindung aufgegeben"
+
+#: src/doctor/surface.ts:168
+#: src/popup.ts:168
+msgid "Bridge reconnected"
+msgstr "Bridge wieder verbunden"
+
+#: src/doctor/surface.ts:171
+msgid "Bridge reconnecting"
+msgstr "Bridge verbindet neu"
+
+#. placeholder {0}: surface.attempts
+#: src/popup.ts:158
+msgid "Bridge reconnecting (attempt {0})"
+msgstr "Bridge verbindet neu (Versuch {0})"
+
+#: src/doctor/surface.ts:164
 msgid "Bridge running"
 msgstr "Bridge läuft"
 
@@ -977,11 +995,15 @@ msgstr "Bridge läuft"
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge nicht erreichbar — Journal beibehalten"
 
-#: src/popup.ts:696
+#: src/popup.ts:163
+msgid "Bridge unreachable — reconnect gave up"
+msgstr "Bridge unerreichbar — Wiederverbindung aufgegeben"
+
+#: src/popup.ts:726
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge nicht erreichbar — starte ihn und versuche es erneut"
 
-#: src/popup.ts:248
+#: src/popup.ts:278
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Bridge-Version: {bridgeRoot}"
 
@@ -989,11 +1011,11 @@ msgstr "Bridge-Version: {bridgeRoot}"
 msgid "Browse"
 msgstr "Durchsuchen"
 
-#: src/doctor/surface.ts:153
+#: src/doctor/surface.ts:183
 msgid "Browser supported"
 msgstr "Browser unterstützt"
 
-#: src/doctor/surface.ts:153
+#: src/doctor/surface.ts:183
 msgid "Browser unsupported"
 msgstr "Browser nicht unterstützt"
 
@@ -1042,7 +1064,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "ebündelte Selektoren (kein Patch angewandt)"
 
 #: src/options.ts:106
-#: src/popup.ts:283
+#: src/popup.ts:313
 msgid "Cache answers on this device"
 msgstr "Antworten auf diesem Gerät speichern"
 
@@ -1066,7 +1088,7 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Letzter Austausch aus dem Cache ({0} Runden) • Lesen"
 
 #: src/features/carryover-panel.ts:383
-#: src/features/code-save.ts:296
+#: src/features/code-save.ts:303
 #: src/features/export-dialog.ts:283
 #: src/features/export-panel.ts:350
 #: src/features/intake-drop.ts:808
@@ -1157,7 +1179,7 @@ msgstr "Ändern"
 #: src/features/compare-panel.ts:518
 #: src/features/compare-panel.ts:550
 #: src/features/compare-panel.ts:552
-#: src/features/live-context-surface.ts:143
+#: src/features/live-context-surface.ts:144
 msgid "changed"
 msgstr "geändert"
 
@@ -1263,8 +1285,8 @@ msgstr "Alle Vexel-Daten löschen"
 msgid "Clear all Vexel data?"
 msgstr "Alle Vexel-Daten löschen?"
 
-#: src/popup.ts:286
-#: src/popup.ts:649
+#: src/popup.ts:316
+#: src/popup.ts:679
 msgid "Clear cached threads"
 msgstr "Zwischengespeicherte Verläufe löschen"
 
@@ -1290,8 +1312,8 @@ msgstr "Vektoren löschen"
 msgid "Cleared {0} storage entries"
 msgstr "{0} Storage-Einträge gelöscht"
 
-#: src/popup.ts:285
-#: src/popup.ts:646
+#: src/popup.ts:315
+#: src/popup.ts:676
 msgid "Cleared ✓"
 msgstr "Gelöscht ✓"
 
@@ -1550,7 +1572,7 @@ msgid "Command"
 msgstr "Befehl"
 
 #: src/options.ts:111
-#: src/popup.ts:398
+#: src/popup.ts:428
 msgid "Command palette"
 msgstr "Befehlspalette"
 
@@ -1566,19 +1588,19 @@ msgstr "Commit-Message kopiert"
 msgid "Companion"
 msgstr "Companion"
 
-#: src/doctor/surface.ts:157
+#: src/doctor/surface.ts:187
 msgid "Companion not registered"
 msgstr "Companion nicht registriert"
 
-#: src/doctor/surface.ts:159
+#: src/doctor/surface.ts:189
 msgid "Companion protocol current"
 msgstr "Companion-Protokoll aktuell"
 
-#: src/doctor/surface.ts:159
+#: src/doctor/surface.ts:189
 msgid "Companion protocol mismatch"
 msgstr "Companion-Protokoll weicht ab"
 
-#: src/doctor/surface.ts:157
+#: src/doctor/surface.ts:187
 msgid "Companion registered"
 msgstr "Companion registriert"
 
@@ -1644,7 +1666,7 @@ msgstr "Projektordner verbinden"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:231
+#: src/doctor/surface.ts:261
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
@@ -1653,7 +1675,7 @@ msgstr "Verbundener Ordner: {0}"
 #~ msgid "Connected folder: {folderName}"
 #~ msgstr "Verbundener Ordner: {folderName}"
 
-#: src/popup.ts:253
+#: src/popup.ts:283
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Aktiver Ordner: {localFolderRoot}"
 
@@ -1726,13 +1748,13 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Unterhaltung exportiert ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:662
+#: src/popup.ts:692
 msgid "Copied"
 msgstr "Kopiert"
 
-#: src/doctor/surface.ts:205
-#: src/doctor/surface.ts:248
-#: src/doctor/surface.ts:258
+#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:278
+#: src/doctor/surface.ts:288
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Kopiert — im Terminal ausführen und die Prüfungen wiederholen"
 
@@ -1740,7 +1762,7 @@ msgstr "Kopiert — im Terminal ausführen und die Prüfungen wiederholen"
 msgid "Copied {kb} KB — a large copy"
 msgstr "{kb} KB kopiert — eine große Kopie"
 
-#: src/popup.ts:633
+#: src/popup.ts:663
 msgid "Copied ✓"
 msgstr "Kopiert ✓"
 
@@ -1769,8 +1791,8 @@ msgstr "Mit ungeprüfter Syntax kopiert (Zeile {errLine})"
 #: src/features/palette/view.ts:102
 #: src/features/snippet-panel.ts:404
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:264
-#: src/popup.ts:664
+#: src/popup.ts:294
+#: src/popup.ts:694
 msgid "Copy"
 msgstr "Kopieren"
 
@@ -1822,7 +1844,7 @@ msgstr "Vergleich als Markdown kopieren"
 msgid "Copy CSV"
 msgstr "CSV kopieren"
 
-#: src/popup.ts:636
+#: src/popup.ts:666
 msgid "Copy diagnostics"
 msgstr "Diagnose kopieren"
 
@@ -1835,15 +1857,15 @@ msgstr "Zusammenfassung als Markdown kopieren"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:206
+#: src/doctor/surface.ts:236
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:249
+#: src/doctor/surface.ts:279
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
-#: src/doctor/surface.ts:259
+#: src/doctor/surface.ts:289
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "Kopieren fehlgeschlagen — der Befehl ist: {COMPANION_UPDATE_COMMAND}"
 
@@ -2098,7 +2120,7 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Deaktiviert — nicht vertrauenswürdige Anweisungen erfordern explizites Aktivieren."
 
 #: src/features/budget-panel.ts:301
-#: src/features/live-context-surface.ts:181
+#: src/features/live-context-surface.ts:182
 #: src/features/personalization.ts:614
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
@@ -2464,9 +2486,9 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Fehlgeschlagene Anfragen"
 
-#: src/features/code-save.ts:766
-#: src/features/code-save.ts:798
-#: src/features/code-save.ts:1013
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:1020
 msgid "Failed to write file"
 msgstr "Datei konnte nicht geschrieben werden"
 
@@ -2500,11 +2522,11 @@ msgid "Favorites apply to a branch leaf."
 msgstr "Favoriten gelten nur für Blattverzweigungen."
 
 #: src/options.ts:58
-#: src/popup.ts:409
+#: src/popup.ts:439
 msgid "Features"
 msgstr "Funktionen"
 
-#: src/doctor/surface.ts:161
+#: src/doctor/surface.ts:191
 msgid "Features degraded"
 msgstr "Funktionen degradiert"
 
@@ -2527,7 +2549,7 @@ msgstr "Wird geladen…"
 msgid "file"
 msgstr "Datei"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:696
 msgid "File exists — review the diff, then overwrite:"
 msgstr "Datei existiert — Diff prüfen, dann überschreiben:"
 
@@ -2538,7 +2560,7 @@ msgstr "Dateien"
 
 #: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:98
-#: src/popup.ts:270
+#: src/popup.ts:300
 msgid "Files"
 msgstr "Dateien"
 
@@ -2613,11 +2635,11 @@ msgid "First message"
 msgstr "Erste Nachricht"
 
 #: src/options.ts:115
-#: src/popup.ts:402
+#: src/popup.ts:432
 msgid "First-run onboarding"
 msgstr "Erstes-Onboarding"
 
-#: src/doctor/surface.ts:294
+#: src/doctor/surface.ts:324
 msgid "Fix"
 msgstr "Beheben"
 
@@ -2642,7 +2664,7 @@ msgstr "Fix zurückgenommen"
 msgid "Fix: {0}"
 msgstr "Fix: {0}"
 
-#: src/features/code-save.ts:377
+#: src/features/code-save.ts:384
 msgid "Folder"
 msgstr "Ordner"
 
@@ -2660,15 +2682,15 @@ msgstr "Ordnerkontext von {folderName}: {0} Dateien, {1} übersprungen · {2} To
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Ordnerkontext optimiert: {0} → {1} Tokens, {2} ausgeschlossen — jede Änderung ist im Anhang aufgelistet"
 
-#: src/doctor/surface.ts:234
+#: src/doctor/surface.ts:264
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Kein Ordner verbunden — im Popup oder in der Palette wählen"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:179
 msgid "Folder permission lost"
 msgstr "Ordnerberechtigung verloren"
 
-#: src/features/code-save.ts:282
+#: src/features/code-save.ts:289
 msgid "folder/filename.ext"
 msgstr "ordner/dateiname.ext"
 
@@ -2684,11 +2706,11 @@ msgstr "Forge-Kontext in den Composer eingefügt (nicht gesendet)."
 msgid "Forge context copied — no composer found on this tab."
 msgstr "Forge-Kontext kopiert — kein Composer auf diesem Tab gefunden."
 
-#: src/popup.ts:230
+#: src/popup.ts:260
 msgid "Forget bridge"
 msgstr "Bridge vergessen"
 
-#: src/popup.ts:708
+#: src/popup.ts:738
 msgid "Forgotten ✓"
 msgstr "Vergessen ✓"
 
@@ -3005,7 +3027,7 @@ msgstr "Installation fehlgeschlagen: {errMsg}"
 #~ msgstr "Installiere {instName} über npx..."
 
 #: src/options.ts:114
-#: src/popup.ts:401
+#: src/popup.ts:431
 msgid "Instant preview cache"
 msgstr "Sofortige Vorschau (Cache)"
 
@@ -3098,7 +3120,7 @@ msgstr "Behalten"
 msgid "Keep changes"
 msgstr "Änderungen behalten"
 
-#: src/features/code-save.ts:723
+#: src/features/code-save.ts:730
 msgid "Keep current file"
 msgstr "Aktuelle Datei behalten"
 
@@ -3154,7 +3176,7 @@ msgstr "Letzter Versuch {at}: {0}"
 msgid "last check: {0}"
 msgstr "etzte Prüfung: {0}"
 
-#: src/popup.ts:272
+#: src/popup.ts:302
 msgid "Last prompt"
 msgstr "Letzter Prompt"
 
@@ -3172,7 +3194,7 @@ msgstr "etztes Urteil: {0}"
 msgid "left in place"
 msgstr "unverändert belassen"
 
-#: src/popup.ts:238
+#: src/popup.ts:268
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Altes Token gekoppelt — zum Aktualisieren neu koppeln"
 
@@ -3242,7 +3264,7 @@ msgstr "Lint-Rückmeldung"
 msgid "Listening — speak now"
 msgstr "Hört zu — sprechen Sie jetzt"
 
-#: src/features/live-context-surface.ts:232
+#: src/features/live-context-surface.ts:233
 msgid "Live context"
 msgstr "Live context"
 
@@ -3270,7 +3292,7 @@ msgstr "Werkzeuge werden geladen…"
 msgid "Loading..."
 msgstr "Wird geladen..."
 
-#: src/popup.ts:247
+#: src/popup.ts:277
 msgid "Local Bridge Connected"
 msgstr "Lokale Bridge verbunden"
 
@@ -3285,11 +3307,11 @@ msgstr "Lokale Einbettungen sind Opt-in — aktivieren Sie sie in den Einstellun
 msgid "Local engines only"
 msgstr "Nur lokale Engines"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:177
 msgid "Local folder connected"
 msgstr "Lokaler Ordner verbunden"
 
-#: src/popup.ts:252
+#: src/popup.ts:282
 msgid "Local Folder Connected"
 msgstr "Lokaler Ordner verbunden"
 
@@ -3354,7 +3376,7 @@ msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:141
 msgid "MCP result inserted"
 msgstr "MCP-Ergebnis eingefügt"
 
@@ -3383,23 +3405,23 @@ msgstr "Notizen"
 msgid "Memory notes list"
 msgstr "Notizliste"
 
-#: src/features/code-save.ts:856
+#: src/features/code-save.ts:863
 msgid "Merge"
 msgstr "Zusammenführen"
 
-#: src/features/code-save.ts:940
+#: src/features/code-save.ts:947
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Zusammenführung fehlgeschlagen — die Datei hat sich auf dem Datenträger geändert; bitte neu öffnen und prüfen"
 
-#: src/features/code-save.ts:873
+#: src/features/code-save.ts:880
 msgid "Merge preview ready"
 msgstr "Vorschau der Zusammenführung bereit"
 
-#: src/features/code-save.ts:897
+#: src/features/code-save.ts:904
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Zusammengeführt in {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:874
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Zusammengeführte Version (Ihre Änderungen auf dem Datenträger + dieser Block):"
 
@@ -3454,7 +3476,7 @@ msgstr "Stummschalten"
 msgid "Mute this suggestion"
 msgstr "Diesen Vorschlag stummschalten"
 
-#: src/features/live-context-surface.ts:180
+#: src/features/live-context-surface.ts:181
 msgid "Mute thread"
 msgstr "Mute thread"
 
@@ -3494,11 +3516,11 @@ msgstr "Nie für diese Datei"
 msgid "New"
 msgstr "Neu"
 
-#: src/features/code-save.ts:457
+#: src/features/code-save.ts:464
 msgid "new folder"
 msgstr "neuer Ordner"
 
-#: src/features/code-save.ts:459
+#: src/features/code-save.ts:466
 msgid "New folder on save"
 msgstr "Neuer Ordner beim Speichern"
 
@@ -3648,7 +3670,7 @@ msgstr "Noch keine Einblicke — die Karten erscheinen mit der Nutzung von Vexel
 msgid "No issues — the skill passes the Skills v2 validator."
 msgstr "Keine Probleme — der Skill besteht den Skills-v2-Validator."
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:177
 msgid "No local folder connected"
 msgstr "Kein lokaler Ordner verbunden"
 
@@ -3694,8 +3716,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "Noch keine Notizen — füge eine hinzu oder genehmige einen Vorschlag."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:98
-#: src/popup.ts:104
+#: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "Noch keine Benachrichtigungen"
 
@@ -3708,7 +3730,7 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Noch keine Seiten-Overrides — pinne unten ein Profil an eine Seite."
 
 #: src/options.ts:459
-#: src/popup.ts:436
+#: src/popup.ts:466
 msgid "No profile"
 msgstr "Kein Profil"
 
@@ -3995,15 +4017,15 @@ msgstr "nur in B"
 msgid "only in B{0}"
 msgstr "nur in B{0}"
 
-#: src/popup.ts:545
+#: src/popup.ts:575
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Öffne einen Google-AI-Mode-Tab, um die Tour zu wiederholen"
 
-#: src/popup.ts:566
+#: src/popup.ts:596
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "Öffnen Sie einen Google-AI-Mode-Tab, um die Tutorials zu starten"
 
-#: src/popup.ts:266
+#: src/popup.ts:296
 msgid "Open Google AI Mode"
 msgstr "Google AI Mode öffnen"
 
@@ -4019,7 +4041,7 @@ msgstr "Neuen Thread damit öffnen"
 msgid "Open questions (one per line)"
 msgstr "Offene Fragen (eine pro Zeile)"
 
-#: src/popup.ts:729
+#: src/popup.ts:759
 msgid "Open settings"
 msgstr "Einstellungen öffnen"
 
@@ -4059,12 +4081,12 @@ msgstr "Tastenkürzel-Übersicht öffnen"
 msgid "Open the thread library panel"
 msgstr "Thread-Bibliothek öffnen"
 
-#: src/doctor/surface.ts:220
-#: src/doctor/surface.ts:223
+#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:253
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Öffne das Vexel-Popup, um die Bridge zu koppeln"
 
-#: src/popup.ts:741
+#: src/popup.ts:771
 msgid "Open workspace"
 msgstr "Arbeitsbereich öffnen"
 
@@ -4111,12 +4133,12 @@ msgstr "Override gespeichert"
 msgid "Oversized"
 msgstr "Zu groß"
 
-#: src/features/code-save.ts:377
-#: src/features/code-save.ts:718
-#: src/features/code-save.ts:765
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:785
-#: src/features/code-save.ts:797
+#: src/features/code-save.ts:384
+#: src/features/code-save.ts:725
+#: src/features/code-save.ts:772
+#: src/features/code-save.ts:778
+#: src/features/code-save.ts:792
+#: src/features/code-save.ts:804
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Überschreiben"
@@ -4163,7 +4185,7 @@ msgstr "Pakete"
 msgid "Page clipped — review before attaching"
 msgstr "Seite geclipt — vor dem Anhängen prüfen"
 
-#: src/popup.ts:691
+#: src/popup.ts:721
 msgid "Pair"
 msgstr "Koppeln"
 
@@ -4171,11 +4193,11 @@ msgstr "Koppeln"
 msgid "Pair bridge"
 msgstr "Bridge koppeln"
 
-#: src/popup.ts:687
+#: src/popup.ts:717
 msgid "Paired ✓"
 msgstr "Gekoppelt ✓"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:175
 msgid "Pairing key expired"
 msgstr "Kopplungsschlüssel abgelaufen"
 
@@ -4212,7 +4234,7 @@ msgid "Paste inline"
 msgstr "Inline einfügen"
 
 #: src/options.ts:109
-#: src/popup.ts:397
+#: src/popup.ts:427
 msgid "Paste interception"
 msgstr "Einfügen abfangen"
 
@@ -4252,7 +4274,7 @@ msgstr "RL des Patch-Feeds"
 msgid "Patch hunks"
 msgstr "Patch-Hunks"
 
-#: src/features/code-save.ts:532
+#: src/features/code-save.ts:539
 msgid "Patch hunks ready for review"
 msgstr "Patch-Hunks zur Prüfung bereit"
 
@@ -4372,11 +4394,11 @@ msgstr "Zu den Favoriten hinzugefügt."
 msgid "Pipeline preset"
 msgstr "Pipeline-Voreinstellung"
 
-#: src/doctor/surface.ts:155
+#: src/doctor/surface.ts:185
 msgid "Platform capabilities complete"
 msgstr "Plattformfunktionen vollständig"
 
-#: src/doctor/surface.ts:155
+#: src/doctor/surface.ts:185
 msgid "Platform limits detected"
 msgstr "Plattform-Einschränkungen erkannt"
 
@@ -4481,7 +4503,7 @@ msgid "Privacy & redaction"
 msgstr "Datenschutz & Schwärzung"
 
 #: src/options.ts:1127
-#: src/popup.ts:451
+#: src/popup.ts:481
 msgid "Profile"
 msgstr "Profil"
 
@@ -4717,11 +4739,11 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Aus geteilten Blöcken zusammengesetzt (keine native Syntaxprüfung verfügbar)"
 
 #: src/options.ts:116
-#: src/popup.ts:403
+#: src/popup.ts:433
 msgid "Recent files cache"
 msgstr "Cache der zuletzt verwendeten Dateien"
 
-#: src/features/code-save.ts:593
+#: src/features/code-save.ts:600
 msgid "Recent:"
 msgstr "Zuletzt:"
 
@@ -4785,7 +4807,7 @@ msgstr "Referenz \"{0}\" hinzugefügt"
 
 #: src/features/branch-panel.ts:156
 #: src/features/error-viewer-panel.ts:200
-#: src/features/live-context-surface.ts:175
+#: src/features/live-context-surface.ts:176
 msgid "Refresh"
 msgstr "Aktualisieren"
 
@@ -4872,7 +4894,7 @@ msgstr "Ausgewählte entfernen"
 msgid "Remove the override for {0}"
 msgstr "Den Override für {0} entfernen"
 
-#: src/features/live-context-surface.ts:143
+#: src/features/live-context-surface.ts:144
 msgid "removed"
 msgstr "removed"
 
@@ -4917,7 +4939,7 @@ msgstr "Wiederholter Schritt"
 msgid "repeats"
 msgstr "Wiederholungen"
 
-#: src/popup.ts:279
+#: src/popup.ts:309
 msgid "Report a bug"
 msgstr "Fehler melden"
 
@@ -5038,12 +5060,12 @@ msgstr "Bei Fehlschlag zurücksetzen"
 msgid "reverted"
 msgstr "zurückgesetzt"
 
-#: src/features/code-save.ts:907
-#: src/features/code-save.ts:1056
+#: src/features/code-save.ts:914
+#: src/features/code-save.ts:1063
 msgid "Reverted {relPath}"
 msgstr "{relPath} zurückgesetzt"
 
-#: src/features/code-save.ts:672
+#: src/features/code-save.ts:679
 msgid "Reverted {undoRelPath}"
 msgstr "Reverted {undoRelPath}"
 
@@ -5055,7 +5077,7 @@ msgstr "Prüfen"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Diff mit /review-pr prüfen"
 
-#: src/features/code-save.ts:525
+#: src/features/code-save.ts:532
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Diesen Patch hunkweise prüfen und anwenden"
 
@@ -5257,10 +5279,10 @@ msgstr "Beispiel: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Sandbox-Composer — hier einen Slash-Skill ausprobieren"
 
-#: src/features/code-save.ts:292
-#: src/features/code-save.ts:976
-#: src/features/code-save.ts:996
-#: src/features/code-save.ts:1008
+#: src/features/code-save.ts:299
+#: src/features/code-save.ts:983
+#: src/features/code-save.ts:1003
+#: src/features/code-save.ts:1015
 msgid "Save"
 msgstr "Speichern"
 
@@ -5268,21 +5290,21 @@ msgstr "Speichern"
 msgid "Save anyway (override)"
 msgstr "Trotzdem speichern (Übergehen)"
 
-#: src/features/code-save.ts:172
+#: src/features/code-save.ts:173
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Codeblock über Vexel Bridge in lokale Datei speichern"
 
 #: src/options.ts:112
-#: src/popup.ts:399
+#: src/popup.ts:429
 msgid "Save code to file"
 msgstr "Code in Datei speichern"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:773
-#: src/features/code-save.ts:931
-#: src/features/code-save.ts:978
+#: src/features/code-save.ts:780
+#: src/features/code-save.ts:938
+#: src/features/code-save.ts:985
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Speichern durch die Workspace-Richtlinie verweigert: {0}"
 
@@ -5308,7 +5330,7 @@ msgstr "Speichere die aktuellen Einstellungen als benanntes Profil, wechsle Prof
 msgid "Save this thread's code blocks"
 msgstr "Die Code-Blöcke dieses Gesprächs speichern"
 
-#: src/features/code-save.ts:178
+#: src/features/code-save.ts:179
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "In Datei speichern"
@@ -5320,15 +5342,15 @@ msgstr "Gespeichert"
 #~ msgid "Saved {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:1047
+#: src/features/code-save.ts:1054
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "Gespeichert: {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:747
+#: src/features/code-save.ts:754
 msgid "Saved {relPath} ({writtenBytes} B)"
 msgstr "Saved {relPath} ({writtenBytes} B)"
 
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:636
 msgid "Saved ✓"
 msgstr "Gespeichert ✓"
 
@@ -5343,19 +5365,19 @@ msgstr "Gespeicherte Konversationen liegen verschlüsselt vor — öffne das Bib
 #~ msgid "Saved locally: {pathLabel} ({0} B)"
 #~ msgstr ""
 
-#: src/features/code-save.ts:807
-#: src/features/code-save.ts:1025
+#: src/features/code-save.ts:814
+#: src/features/code-save.ts:1032
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Lokal gespeichert: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:746
+#: src/features/code-save.ts:753
 msgid "Saved locally: {relPath} ({writtenBytes} B)"
 msgstr "Saved locally: {relPath} ({writtenBytes} B)"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:877
-#: src/features/code-save.ts:962
-#: src/features/code-save.ts:964
+#: src/features/code-save.ts:735
+#: src/features/code-save.ts:884
+#: src/features/code-save.ts:969
+#: src/features/code-save.ts:971
 msgid "Saving..."
 msgstr "Wird gespeichert..."
 
@@ -5496,7 +5518,7 @@ msgid "Security lint: {0} finding(s)"
 msgstr "Sicherheitsprüfung: {0} Befund"
 
 #. placeholder {0}: String(warn.count)
-#: src/features/code-save.ts:503
+#: src/features/code-save.ts:510
 msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
 msgstr "Sicherheitsprüfung: {0} Befund in diesem Block — vor dem Anwenden prüfen (Hinweise in der Fußzeile)."
 
@@ -5782,7 +5804,7 @@ msgstr "Skill-Schreiben fehlgeschlagen"
 
 #: src/features/palette/view.ts:95
 #: src/features/palette/view.ts:162
-#: src/popup.ts:268
+#: src/popup.ts:298
 msgid "Skills"
 msgstr "Skills"
 
@@ -5912,7 +5934,7 @@ msgstr "In den Index gestagt"
 msgid "Staging failed"
 msgstr "Staging fehlgeschlagen"
 
-#: src/popup.ts:275
+#: src/popup.ts:305
 msgid "Star on GitHub"
 msgstr "Stern auf GitHub"
 
@@ -5975,7 +5997,7 @@ msgstr "Schritt 3 von 3 · Flow & Geschwindigkeit"
 msgid "Stop"
 msgstr "Stopp"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:181
 msgid "Storage quota tight"
 msgstr "Speicherquota knapp"
 
@@ -5983,7 +6005,7 @@ msgstr "Speicherquota knapp"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Storage nicht verfügbar — nichts gelöscht"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:181
 msgid "Storage usage healthy"
 msgstr "Speichernutzung gesund"
 
@@ -6390,7 +6412,7 @@ msgid "Thread captured"
 msgstr "Thread erfasst"
 
 #: src/options.ts:113
-#: src/popup.ts:400
+#: src/popup.ts:430
 msgid "Thread export & TOC"
 msgstr "Thread-Export & Inhaltsverzeichnis"
 
@@ -6488,7 +6510,7 @@ msgstr "Token-Schätzung"
 msgid "tokens"
 msgstr "Tokens"
 
-#: src/popup.ts:698
+#: src/popup.ts:728
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Zu viele Versuche — erzeuge einen neuen Code auf dem Bridge"
 
@@ -6578,7 +6600,7 @@ msgstr "Gerendert behaltene Antworten"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "Tutorial abgeschlossen — Fortschritt lokal gespeichert"
 
-#: src/popup.ts:259
+#: src/popup.ts:289
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Tippe @ in Google AI Mode für einen lokalen Ordner oder starte die optionale CLI-Bridge:"
 
@@ -6619,11 +6641,11 @@ msgstr "Wiederherstellen"
 msgid "unavailable"
 msgstr "nicht verfügbar"
 
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:812
-#: src/features/code-save.ts:902
-#: src/features/code-save.ts:1030
-#: src/features/code-save.ts:1052
+#: src/features/code-save.ts:759
+#: src/features/code-save.ts:819
+#: src/features/code-save.ts:909
+#: src/features/code-save.ts:1037
+#: src/features/code-save.ts:1059
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Rückgängig"
@@ -6632,9 +6654,9 @@ msgstr "Rückgängig"
 msgid "Undo all"
 msgstr "Alles zurücksetzen"
 
-#: src/features/code-save.ts:675
-#: src/features/code-save.ts:911
-#: src/features/code-save.ts:1060
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:918
+#: src/features/code-save.ts:1067
 msgid "Undo failed"
 msgstr "Rückgängig machen fehlgeschlagen"
 
@@ -6711,11 +6733,11 @@ msgstr "pdate angewandt: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Update-Diff (festgelegt → aktuell)"
 
-#: src/doctor/surface.ts:265
+#: src/doctor/surface.ts:295
 msgid "Update Vexel from the browser's extension store, then reload"
 msgstr "Vexel aus dem Erweiterungsshop des Browsers aktualisieren, dann neu laden"
 
-#: src/doctor/surface.ts:268
+#: src/doctor/surface.ts:298
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Aktualisiere deinen Browser auf die neueste Version und wiederhole die Prüfungen"
 
@@ -6993,7 +7015,7 @@ msgstr "Zeilen umbrechen"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "Tests mit /test-suite schreiben"
 
-#: src/popup.ts:700
+#: src/popup.ts:730
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Falscher Kopplungscode — prüfe das Bridge-Fenster"
 
@@ -7008,7 +7030,7 @@ msgstr "Ihr Verfassen-Entwurf ist leer — schreiben Sie zuerst eine Eingabe."
 #~ msgid "Zero-server mode"
 #~ msgstr "Serverloser Modus"
 
-#: src/popup.ts:257
+#: src/popup.ts:287
 msgid "Zero-Server Mode Ready"
 msgstr "Serverloser Modus bereit"
 
