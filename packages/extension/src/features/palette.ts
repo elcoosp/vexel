@@ -13,7 +13,7 @@ import { matchPaletteTrigger } from './palette-trigger.ts'
 import { initRecentFilesCache, loadRecentFiles } from './palette-files.ts'
 import { initSkillIndexCache } from './skill-cache.ts'
 import { uploadAsTextFile } from './file-upload.ts'
-import { markPaletteOpenSpan } from './palette-open-marks.ts'
+import { markPaletteOpenSpan, markPaletteScrollRenderSpan } from './palette-open-marks.ts'
 import { createPaletteMachine, type PaletteEvent, type PaletteMachine } from './palette/machine.ts'
 import { createInserter, type Inserter } from './palette/inserter.ts'
 import { createPaletteEffects } from './palette/effects.ts'
@@ -348,7 +348,7 @@ export function initCommandPalette(notify: NotifyFn): () => void {
     if (!s.open || scrollRaf) return
     scrollRaf = window.requestAnimationFrame(() => {
       scrollRaf = 0
-      if (machine.getState().open) render()
+      if (machine.getState().open) markPaletteScrollRenderSpan(() => render())
     })
   }
   const handlePaletteFocusin = (e: Event): void => {
