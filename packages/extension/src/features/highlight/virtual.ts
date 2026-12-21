@@ -20,6 +20,7 @@ import { fragmentFromTokenizedLines, renderHighlightedFragment } from './render.
 import type { HighlightLineTokens } from './tokenizer.ts'
 import type { HighlightServiceLike } from './service.ts'
 import { createRenderAheadBuffer } from '../stream-stability.ts'
+import { withScrollSpan } from '../scroll-main-thread.ts'
 
 /** Blocks at or above this line count render through the window. */
 export const VIRTUALIZE_LINE_THRESHOLD = 2000
@@ -155,30 +156,36 @@ export function mountVirtualCodeView(
   const registeredOn: Element = opts.registerOn ?? pre
   registerVirtualSource(registeredOn, code)
 
+  // M179 (milestones/M179.md): the window paint is the scroll-path
+  // main-thread seam — every scroll frame's plan + slice + replaceChildren
+  // rides under one `vexel-scroll:highlight-window-paint` measure so the
+  // 16 ms scroll budget (run-scenarios.ts scroll-60s) attributes it.
   const paint = (): void => {
     if (disposed) return
-    const plan = planWindow({
-      scrollTop: pre.scrollTop || 0,
-      viewportHeight: readViewport(),
-      lineHeight,
-      totalLines: totalCount,
+    withScrollSpan('highlight-window-paint', () => {
+      const plan = planWindow({
+        scrollTop: pre.scrollTop || 0,
+        viewportHeight: readViewport(),
+        lineHeight,
+        totalLines: totalCount,
+      })
+      if (plan.end <= plan.start) return
+      let frag: DocumentFragment
+      const cacheSlice = cache ? cache.slice(plan.start, plan.end) : null
+      if (cacheSlice && cacheSlice.length === plan.end - plan.start) {
+        frag = fragmentFromTokenizedLines(doc, cacheSlice, rawLines)
+      } else {
+        const text = sliceLines(currentCode, plan.start, Math.max(plan.start, plan.end - 1))
+        frag = renderHighlightedFragment(doc, text, lang, true)
+      }
+      const spacerTop = doc.createElement('span')
+      spacerTop.style.display = 'block'
+      spacerTop.style.height = plan.padTopPx + 'px'
+      const spacerBottom = doc.createElement('span')
+      spacerBottom.style.display = 'block'
+      spacerBottom.style.height = plan.padBottomPx + 'px'
+      codeEl.replaceChildren(spacerTop, frag, spacerBottom)
     })
-    if (plan.end <= plan.start) return
-    let frag: DocumentFragment
-    const cacheSlice = cache ? cache.slice(plan.start, plan.end) : null
-    if (cacheSlice && cacheSlice.length === plan.end - plan.start) {
-      frag = fragmentFromTokenizedLines(doc, cacheSlice, rawLines)
-    } else {
-      const text = sliceLines(currentCode, plan.start, Math.max(plan.start, plan.end - 1))
-      frag = renderHighlightedFragment(doc, text, lang, true)
-    }
-    const spacerTop = doc.createElement('span')
-    spacerTop.style.display = 'block'
-    spacerTop.style.height = plan.padTopPx + 'px'
-    const spacerBottom = doc.createElement('span')
-    spacerBottom.style.display = 'block'
-    spacerBottom.style.height = plan.padBottomPx + 'px'
-    codeEl.replaceChildren(spacerTop, frag, spacerBottom)
   }
 
   // M180 (milestones/M180.md) scope task 3: "Render-ahead for tails with
