@@ -1,0 +1,143 @@
+# Vexel permission justification registry (M190).
+#
+#   milestones/M190.md: "Permission justification review and
+#   minimization." / acceptance criterion: "No unjustified permission
+#   remains."
+#
+# This file is the SINGLE SOURCE OF TRUTH for why every token in the
+# shipped manifest (packages/extension/public/manifest.json — the file
+# Chrome Web Store, Edge Add-ons and Firefox Add-ons review) exists.
+# packages/testkit/src/privacy-review/permissions.ts re-measures it
+# against the real manifest on every run (fail-closed, both drift
+# directions: an unregistered manifest token is an unjustified
+# permission; a registry row the manifest dropped is stale). The
+# `review.manifestSha256` stamp pins the reviewed manifest bytes — any
+# later manifest change flips the leg until the review is re-run and
+# re-recorded. The measured verdict is rendered into
+# docs/audits/privacy-review-report.md.
+format: vexel-permission-justifications@1
+
+review:
+  reviewedAt: 2026-12-21
+  milestone: M190
+  manifestSha256: 69790c4f24edb09e33f1015b59891a3ec28781f83ccc732ac9072ca9e33da8fd
+  reference: docs/audits/privacy-review-report.md
+
+permissions:
+  - permission: activeTab
+    kind: api
+    grantedAtBuildTime: true
+    justification: >-
+      Grants the temporary, per-tab access the M129 clip flow needs after
+      YOU click "Clip this page" / "Ask Vexel about this page": the
+      gesture-granted tab is read once for the attachment. No standing
+      access — the grant evaporates on navigation.
+    evidence: packages/extension/src/features/web-clipper.ts
+
+  - permission: scripting
+    kind: api
+    grantedAtBuildTime: true
+    justification: >-
+      Lets the background inject the clipper into the ONE tab a
+      gesture-targeted command names (chrome.scripting.executeScript on
+      the active tab, the M129 discipline) and nothing else.
+    evidence: packages/extension/src/background/clipper-net.ts
+
+  - permission: clipboardWrite
+    kind: api
+    grantedAtBuildTime: true
+    justification: >-
+      The M62 copy-v2 flows write the answer/code/prompt text you
+      explicitly copy to the OS clipboard. Write-only; Vexel never reads
+      the clipboard.
+    evidence: packages/extension/src/features/copy-actions.ts
+
+  - permission: storage
+    kind: api
+    grantedAtBuildTime: true
+    justification: >-
+      Every setting, cache and opt-in record lives in chrome.storage on
+      your device, inventoried key-by-key in docs/privacy/inventory.yml
+      (M20) and erasable with "Clear all Vexel data". No sync storage
+      area is used — nothing rides Google account sync.
+    evidence: packages/extension/src/storage/store.ts
+
+  - permission: offscreen
+    kind: api
+    grantedAtBuildTime: true
+    justification: >-
+      The MV3 service worker has no WebCrypto-subtle-friendly DOM; the
+      offscreen document is the vault that seals every encrypted-at-rest
+      record (AES-GCM, non-extractable keys, M20). It performs no
+      network calls and holds no data.
+    evidence: packages/extension/src/privacy/vault-client.ts
+
+  - permission: nativeMessaging
+    kind: api
+    grantedAtBuildTime: true
+    justification: >-
+      Talks to the vexel companion daemon YOU installed over the Native
+      Messaging stdio channel (M65-M67): a child process on your machine,
+      no open ports, no remote service.
+    evidence: packages/extension/src/features/mcp-run.ts
+
+  - permission: sidePanel
+    kind: api
+    grantedAtBuildTime: true
+    justification: >-
+      Opens the side-panel workspace (M184) — a pure UI surface. Present
+      so the panel can be shown; no extra access comes with it.
+    evidence: packages/extension/src/side-panel/open.ts
+
+  - permission: http://127.0.0.1:49152/*
+    kind: host
+    grantedAtBuildTime: true
+    justification: >-
+      The optional local bridge, bound to loopback on the fixed dev port,
+      started by you (M14/M15). Every call is HMAC-signed; nothing leaves
+      the machine. Minimization: loopback-only is the entire build-time
+      host surface.
+    evidence: packages/extension/src/bridge/auth.ts
+
+  - permission: http://localhost:49152/*
+    kind: host
+    grantedAtBuildTime: true
+    justification: >-
+      The loopback bridge's named-host twin (M14): some setups resolve
+      localhost rather than 127.0.0.1. Same fixed port, same HMAC
+      signing, same never-leaves-the-machine rule.
+    evidence: packages/extension/src/bridge/auth.ts
+
+  - permission: https://*/*
+    kind: optional-host
+    grantedAtBuildTime: false
+    justification: >-
+      Requested ON DEMAND, per origin, on a user click: the M121
+      citation/reader fetch (status + capped text, no caching) and the
+      M155 per-site access grant flow. Nothing network-wide is granted
+      at install time; a refused grant answers a typed error, never a
+      silent retry.
+    evidence: packages/extension/src/adapters/site-access.ts
+
+  - permission: http://*/*
+    kind: optional-host
+    grantedAtBuildTime: false
+    justification: >-
+      The http twin of the on-demand optional host grant (M155 site
+      access): only origins YOU granted through the per-site flow boot
+      the content loader, and the request happens on your gesture in the
+      options flow — never at install, never silently.
+    evidence: packages/extension/src/adapters/site-access.ts
+
+  - permission: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    kind: external-id
+    grantedAtBuildTime: true
+    justification: >-
+      The M146 externally-connectable build-time fence: only extension
+      IDs in this list can even deliver a message to
+      chrome.runtime.onMessageExternal. The placeholder id admits
+      nothing by itself — the inner gate (planExternalCaller) re-checks
+      the companion-owned allowlist, the per-caller consent records, the
+      rate limit and the no-send guardrail on EVERY message, and unknown
+      callers are rejected.
+    evidence: packages/extension/src/background/external-api.ts
