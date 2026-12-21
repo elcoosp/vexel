@@ -30,6 +30,9 @@ import { getVexelStores } from './storage/namespaces'
 import { THREAD_CACHE_ENABLED_KEY, THREAD_CACHE_STORAGE_KEY } from './features/preview-cache'
 import { readHealthReport } from './logging/health'
 import { buildDiagnosticsBundle, serializeDiagnostics } from './logging/diagnostics'
+// M186: the popup health line and the copied diagnostics answer from the
+// same published snapshot the doctor reads (one status source).
+import { readResilienceSnapshot, resilienceSurfaceState } from './background/resilience-net'
 // M183: the settings entry point composes through the IA resolver.
 import { settingsEntryHref } from './ia/entry-points'
 // M184: the workspace entry routes through the open decision table —
@@ -141,8 +144,30 @@ function renderHealthLine(): void {
   const line = document.querySelector('#health-line')
   if (!line) return
   const stores = getVexelStores()
-  void readHealthReport(stores.areas.local).then((report) => {
+  // M186: the reconnect story leads — the bridge outage is the actionable
+  // state (auto-reconnect in flight, given up, or just recovered), and the
+  // same snapshot the doctor and diagnostics read drives the copy.
+  void Promise.all([
+    readHealthReport(stores.areas.local),
+    readResilienceSnapshot(stores.areas.local),
+  ]).then(([report, snapshot]) => {
+    const surface = resilienceSurfaceState(snapshot)
     const degraded = report?.degraded ?? []
+    if (surface.level === 'reconnecting') {
+      line.classList.add('degraded')
+      line.textContent = t`Bridge reconnecting (attempt ${surface.attempts})`
+      return
+    }
+    if (surface.level === 'given-up') {
+      line.classList.add('degraded')
+      line.textContent = t`Bridge unreachable — reconnect gave up`
+      return
+    }
+    if (surface.level === 'recovered') {
+      line.classList.remove('degraded')
+      line.textContent = t`Bridge reconnected`
+      return
+    }
     if (degraded.length === 0) {
       line.classList.remove('degraded')
       line.textContent = t`All systems normal`
@@ -154,7 +179,11 @@ function renderHealthLine(): void {
 }
 
 async function buildDiagnostics(): Promise<string> {
-  const report = await readHealthReport(getVexelStores().areas.local)
+  const stores = getVexelStores()
+  const report = await readHealthReport(stores.areas.local)
+  // M186: the bundle carries the reconnect snapshot so a bug report shows
+  // the same status the doctor and the popup line showed (one source).
+  const snapshot = await readResilienceSnapshot(stores.areas.local)
   let version = 'unknown'
   try {
     version = chrome.runtime.getManifest().version
@@ -168,6 +197,7 @@ async function buildDiagnostics(): Promise<string> {
     degraded: report?.degraded ?? [],
     crashCounts: report?.crashCounts ?? {},
     logs: report?.logs ?? [],
+    resilienceBridge: snapshot,
   })
   return serializeDiagnostics(bundle)
 }
