@@ -37,9 +37,10 @@ describe('M12 docs-match: the release-cut documents render byte-for-byte', () =>
     // ROADMAP §2: the audit found 75 defects — the ledger holds every row.
     expect(ledger.total).toBe(75)
     expect(ledger.fixed).toBeGreaterThan(ledger.total / 2)
-    for (const row of ['fixed', 'partial', 'deferred']) {
-      expect(ledger[row as 'fixed' | 'partial' | 'deferred']).toBeGreaterThan(0)
-    }
+    // M198 closed every stale partial (the M0.5/M0.6 rows carry their
+    // citations); the remaining deferrals are the out-of-scope S3 rows.
+    expect(ledger.partial).toBe(0)
+    expect(ledger.deferred).toBeGreaterThan(0)
     expect(ledger.open).toBe(0)
     // The four S0 criticals are all fixed (M0 exit criterion).
     expect(ledger.bySeverity.S0).toBe(4)
