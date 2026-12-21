@@ -23,6 +23,14 @@ import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import { chromium, type CDPSession, type Page } from 'playwright'
+// M179 (milestones/M179.md): the scroll main-thread verdict math is the
+// pure feature module's evaluator — the unit suite and this gate share
+// one implementation (the evaluatePoolRecords precedent).
+import {
+  evaluateScrollMainThread,
+  VEXEL_SCROLL_MEASURE_PREFIX,
+  type ScrollMainThreadSpan,
+} from '../../src/features/scroll-main-thread.ts'
 
 const ROOT = path.resolve(import.meta.dirname, '../../../..')
 const DIST = path.join(ROOT, 'packages/extension/dist')
@@ -55,6 +63,11 @@ interface PageMetrics {
   bootMainThreadMs: number | null
   paletteFirstOpenMs: number | null
   vexelLongTaskCount: number
+  // M179 (milestones/M179.md): the scroll-path `vexel-scroll:*` spans
+  // scoped to the scroll window — null when the scenario ran no scroll
+  // window (every other scenario).
+  scrollMainThreadMaxMs: number | null
+  scrollMainThreadOverCount: number | null
 }
 
 // ---------------------------------------------------------------------------
@@ -271,6 +284,33 @@ async function collectMetrics(page: Page): Promise<PageMetrics> {
     vexelSpans.some(
       (span) => task.start < span.start + span.duration && span.start < task.start + task.duration
     )
+  // M179 (milestones/M179.md) AC: "No main-thread task > 16 ms from Vexel
+  // during scroll." The scroll-path seams bracket their sync work as
+  // `vexel-scroll:*` measures; the scenario body scopes the window with
+  // the window-start/window-end measures, so bracketed work outside the
+  // window (the one mount paint, resize-driven repositions) is never
+  // attributed to scroll. The verdict math is the pure evaluator.
+  const windowStart = raw.measures.find(
+    (m) => m.name === VEXEL_SCROLL_MEASURE_PREFIX + 'window-start'
+  )
+  const windowEnd = raw.measures.find((m) => m.name === VEXEL_SCROLL_MEASURE_PREFIX + 'window-end')
+  let scrollMainThreadMaxMs: number | null = null
+  let scrollMainThreadOverCount: number | null = null
+  if (windowStart !== undefined && windowEnd !== undefined) {
+    const scrollSpans: ScrollMainThreadSpan[] = raw.measures
+      .filter(
+        (m) =>
+          m.name.startsWith(VEXEL_SCROLL_MEASURE_PREFIX) &&
+          m.name !== VEXEL_SCROLL_MEASURE_PREFIX + 'window-start' &&
+          m.name !== VEXEL_SCROLL_MEASURE_PREFIX + 'window-end' &&
+          m.start >= windowStart.start &&
+          m.start <= windowEnd.start
+      )
+      .map((m) => ({ name: m.name, startMs: m.start, durationMs: m.duration }))
+    const verdict = evaluateScrollMainThread(scrollSpans)
+    scrollMainThreadMaxMs = verdict.maxSpanMs
+    scrollMainThreadOverCount = verdict.overBudget.length
+  }
   return {
     longTasks: raw.longTasks,
     longTaskCount: raw.longTasks.length,
@@ -286,6 +326,8 @@ async function collectMetrics(page: Page): Promise<PageMetrics> {
     bootMainThreadMs: mainThread?.duration ?? null,
     paletteFirstOpenMs: paletteOpen?.duration ?? null,
     vexelLongTaskCount: raw.longTasks.filter(overlaps).length,
+    scrollMainThreadMaxMs,
+    scrollMainThreadOverCount,
   }
 }
 
@@ -448,12 +490,21 @@ const scenarioBodies: Record<string, (page: Page, cdp: CDPSession | null) => Pro
       clearInterval(clicks)
     }
   },
+  // M179 (milestones/M179.md): the scroll window is bracketed with two
+  // zero-duration `vexel-scroll:window-*` measures — the collector scopes
+  // the attribution spans between them.
   'scroll-60s': async (page) => {
+    await page.evaluate(() => {
+      performance.measure('vexel-scroll:window-start')
+    })
     const deadline = Date.now() + SCROLL_SECONDS * 1000
     while (Date.now() < deadline) {
       await page.mouse.wheel(0, 800)
       await page.waitForTimeout(100)
     }
+    await page.evaluate(() => {
+      performance.measure('vexel-scroll:window-end')
+    })
   },
   'palette-open-filter': async (page) => {
     const prompt = page.locator('#aim-prompt')
@@ -573,6 +624,20 @@ async function evaluateAndReport(): Promise<void> {
         'vexel-long-task-count',
         r.metrics.vexelLongTaskCount,
         budget?.['vexelLongTaskCount'] as number | undefined,
+      ],
+      // M179 (milestones/M179.md) AC: "No main-thread task > 16 ms from
+      // Vexel during scroll." — the scroll-60s budget entry pins
+      // vexelMainThreadMaxMs: 16; a missing scroll window (null) fails the
+      // same way a missing boot ledger does.
+      [
+        'scroll-vexel-main-thread-max',
+        r.metrics.scrollMainThreadMaxMs ?? Number.POSITIVE_INFINITY,
+        budget?.['vexelMainThreadMaxMs'] as number | undefined,
+      ],
+      [
+        'scroll-vexel-main-thread-over-count',
+        r.metrics.scrollMainThreadOverCount ?? Number.POSITIVE_INFINITY,
+        budget?.['vexelMainThreadOverCount'] as number | undefined,
       ],
     ]
     const throttled = r.profile === 'cpu4x' || r.profile === 'cpu6x' || r.profile === 'lowmem'
