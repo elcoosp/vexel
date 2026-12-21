@@ -224,7 +224,12 @@ function renderNotification(item: QueuedNotification): void {
   if (!host) return
   if (typeof host.push !== 'function') {
     // Not upgraded yet: load the primitive once, then re-render this item.
-    if (toastPrimitive === null) void ensureToastPrimitive().then(() => renderNotification(item))
+    // Content-script isolated worlds have no custom-element registry
+    // (customElements is null in Chromium) — the load could never upgrade
+    // the host, so it is skipped there.
+    if (customElements && toastPrimitive === null) {
+      void ensureToastPrimitive().then(() => renderNotification(item))
+    }
     return
   }
   const text = item.detail ? item.title + ' — ' + item.detail : item.title

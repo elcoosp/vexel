@@ -7,7 +7,7 @@
  * dialog, tabs) and roving tabindex").
  */
 import { describe, expect, it } from 'vitest'
-import { VxElement } from '../../src/components/base'
+import { VxElement, defineVxElement } from '../../src/components/base'
 import '../../src/components/index'
 
 interface ReactiveTestElement extends VxElement {
@@ -113,5 +113,25 @@ describe('M30 — the twelve primitives are registered custom elements', () => {
     for (const tag of TWELVE) {
       expect(customElements.get(tag), tag).toBeDefined()
     }
+  })
+})
+
+describe('M30 — defineVxElement realm guard', () => {
+  it('is a no-op when customElements is absent or null (content-script isolated worlds)', () => {
+    // Chromium exposes NO custom-element registry in an isolated content-script
+    // world (customElements is null) and a DOM-less node process has none either.
+    // Registering there must never throw: the palette/boot chunk imports the
+    // primitives that self-register at module evaluation.
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'customElements')
+    Object.defineProperty(globalThis, 'customElements', { value: null, configurable: true })
+    try {
+      expect(() =>
+        defineVxElement('vx-realm-guard-probe', class extends HTMLElement {})
+      ).not.toThrow()
+    } finally {
+      if (descriptor) Object.defineProperty(globalThis, 'customElements', descriptor)
+      else delete (globalThis as { customElements?: unknown }).customElements
+    }
+    expect(customElements.get('vx-realm-guard-probe')).toBeUndefined()
   })
 })
