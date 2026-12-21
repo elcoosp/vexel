@@ -1,12 +1,12 @@
 # Privacy Policy — Vexel
 
-Last updated: December 6, 2026
+Last updated: December 21, 2026
 
 ## Overview
 
 Vexel ("the Extension") turns Google AI Mode (`https://google.com*`) into a local coding workspace. Vexel is designed with strict local-first privacy: **we do not collect, transmit, sell, or store any user data on external servers.** Vexel contains **zero** third-party analytics SDKs, **zero** tracking pixels, **zero** advertisements, and sends **no** data to any Vexel-operated server. Prompts and attached context are transmitted exclusively to Google AI Mode (`https://google.com`) under Google's Privacy Policy.
 
-This policy is GENERATED from the machine-readable data inventory (`docs/privacy/inventory.yml`) and enforced by tests (`packages/extension/test/unit/privacy-inventory.test.ts`, `forget.test.ts`, `no-network-egress.test.ts`, `no-egress-chunks.test.ts`): a new storage key or IndexedDB database without an inventory entry fails CI, the docs are regenerated from the inventory (hand edits to the generated region fail), and "Clear all Vexel data" is proven to leave zero keys.
+This policy is GENERATED from the machine-readable data inventory (`docs/privacy/inventory.yml`) and enforced by tests (`packages/extension/test/unit/privacy-inventory.test.ts`, `forget.test.ts`, `no-network-egress.test.ts`, `no-egress-chunks.test.ts`): a new storage key or IndexedDB database without an inventory entry fails CI, the docs are regenerated from the inventory (hand edits to the generated region fail), and "Clear all Vexel data" is proven to leave zero keys. The M190 independent privacy review re-measures the shipped manifest's permission justifications (`docs/privacy/permission-justifications.yml`), the exhaustive egress surface (every row below is channel-mapped to the code) and the store listings — its rendered summary lives at `docs/audits/privacy-review-report.md`.
 
 <!-- BEGIN GENERATED: privacy-inventory -->
 ## Storage inventory (what Vexel stores on your device)
@@ -95,6 +95,16 @@ flowchart LR
   C[Answer cache: opt-in, AES-GCM encrypted] --> X[chrome.storage.local — ciphertext only]
   K[Non-extractable key] --> C
   B[Optional bridge 127.0.0.1:49152] <-->|HMAC-signed /v1| E[Extension background]
+  subgraph O[Opt-in / on-demand channels — off by default]
+    M[Metrics endpoint you configure] -->|consent + preview| E
+    D[Hot-patch feed URL you configure] -->|Ed25519-signed| E
+    R[Citation page you click] -->|optional permission, on gesture| E
+  end
+  subgraph L[Local host processes — started by you]
+    S[Skill registries] -->|your search / install| BR[bridge]
+    N[Package registries] -->|your sanity check| CO[companion]
+    MCP[MCP servers you configure] -->|your tool call| CO
+  end
 ```
 
 Nothing from the inventory above is ever transmitted anywhere except the content of the
@@ -107,6 +117,12 @@ files **you** explicitly attach to a prompt (delivered to Google AI Mode as part
 |---|---|
 | 127.0.0.1:49152 | Optional local bridge, started by you (pnpm dev:bridge); every /v1 call is HMAC-signed (M15); nothing leaves the machine |
 | https://www.google.com (AI Mode) | Only the content of files YOU explicitly attach, delivered as part of your prompt to the assistant you are already using — Vexel performs no network requests of its own from content scripts (PRIV-04, enforced by tests including the M20 built-chunk scan) |
+| The https metrics endpoint you configure (opt-in, M172) | Only the six fixed event-family day-bucket COUNTS, and only after you enable aggregate metrics AND enter your own endpoint AND click send on the transparency page (the preview is byte-identical to the transmitted body). No default endpoint exists — with defaults nothing can leave the device |
+| The selector hot-patch feed URL you configure (opt-in, M188) | Only the maintainer-signed selector hot-patch feed, fetched only when you turn the channel on and configure a feed URL; the Ed25519 verification is fail-closed and a failed fetch degrades to the bundled tables. Off by default |
+| The page behind a citation or reader link you click (on-demand, M121) | Only when you click a citation or reader action: the background requests the optional per-origin permission on your gesture, then a single timed GET (status only for dead-link checks, capped 512 kB for reader text). No automatic fetching, no caching, no telemetry |
+| Skill registries — skills.sh / raw.githubusercontent.com / api.github.com | The bridge process (started by you) contacts these ONLY when you search or install a skill (M8/M90): registry search queries and the tarball/metadata download of the skill YOU chose, each receipt-checked and quarantine-gated (M23) before it lands on disk |
+| Package registries — registry.npmjs.org / pypi.org / crates.io | The companion's package-sanity check (M119), run only when YOU ask for it on an AI-proposed dependency: existence/typosquat/deprecated metadata lookups of package NAMES. No source code, no lockfiles, no workspace content is transmitted |
+| The MCP servers you configure (stdio or HTTP, M97) | The companion speaks ONLY to the MCP servers you registered (stdio children with a minimal env, or the HTTP URLs you set) and only the tool calls you invoke through the M98 user-invoked flow — never an autonomous loop |
 
 ## Clear all Vexel data
 
