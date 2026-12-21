@@ -14,11 +14,31 @@
  * All bridge git invocations (git-diff, pack-folder ls-files) must go
  * through `runGit` so the exit test "malicious fsmonitor repo does not
  * execute" holds for every route.
+ *
+ * SEC regression (reported S0): repository-local `filter.<d>.clean/smudge/
+ * process` drivers are code too, and `git diff` runs them for every modified
+ * worktree file matching a `filter=<d>` attribute. `runGit` reads the
+ * effective config for converting subcommands and overrides every driver
+ * with inert commands before the real command runs.
  */
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 
 const execFileAsync = promisify(execFile)
+
+/**
+ * The hardened environment shared by every git spawn: no system config (the
+ * machine's own hooks/filters are not the repo's), no terminal prompt and no
+ * optional index locks.
+ */
+function gitEnv(): NodeJS.ProcessEnv {
+  return {
+    ...process.env,
+    GIT_CONFIG_NOSYSTEM: '1',
+    GIT_TERMINAL_PROMPT: '0',
+    GIT_OPTIONAL_LOCKS: '0',
+  }
+}
 
 /** Command-line `-c` overrides win over repo-local config (all subcommands). */
 export const SAFE_GIT_FLAGS: readonly string[] = [
@@ -36,6 +56,64 @@ export const SAFE_GIT_FLAGS: readonly string[] = [
 /** Diff-specific hardening flags (invalid before e.g. `ls-files`). */
 export const SAFE_GIT_DIFF_FLAGS: readonly string[] = ['--no-ext-diff', '--no-textconv']
 
+/**
+ * SEC (the reported S0): `filter.<driver>.clean|smudge|process` in a
+ * repository's `.git/config` is ARBITRARY COMMAND EXECUTION during worktree
+ * reads. `git diff` converts every modified working-tree file that matches a
+ * `filter=<driver>` attribute, and `--no-textconv` does NOT cover it.
+ *
+ * These subcommands can convert worktree content; for them the runner reads
+ * the effective config first and overrides every driver it names with inert
+ * commands (`cat` keeps the bytes; an empty `process` disables the
+ * long-running protocol). The driver-name charset is validated because the
+ * override is assembled into a `-c` argument: a name that cannot be
+ * represented safely fails closed instead of running unconverted.
+ */
+const CONVERTING_SUBCOMMANDS: ReadonlySet<string> = new Set([
+  'diff',
+  'status',
+  'add',
+  'apply',
+  'checkout',
+  'reset',
+  'stash',
+  'merge',
+  'commit',
+])
+
+const FILTER_DRIVER_KEY = /^filter\.(.+)\.(?:clean|smudge|process)$/
+const FILTER_DRIVER_NAME = /^[A-Za-z0-9._-]+$/
+
+/** The inert `-c` overrides neutralising every configured filter driver. */
+async function filterDriverOverrides(cwd: string): Promise<string[]> {
+  const { stdout } = await execFileAsync('git', ['config', '--list', '--name-only'], {
+    cwd,
+    timeout: 5000,
+    maxBuffer: 1024 * 1024,
+    env: gitEnv(),
+  })
+  const drivers = new Set<string>()
+  for (const line of stdout.split(/\r?\n/)) {
+    const match = FILTER_DRIVER_KEY.exec(line.trim())
+    if (match) drivers.add(match[1])
+  }
+  const overrides: string[] = []
+  for (const driver of [...drivers].sort()) {
+    if (!FILTER_DRIVER_NAME.test(driver)) {
+      throw new Error('refusing to run git: unsupported filter driver name in repository config')
+    }
+    overrides.push(
+      '-c',
+      'filter.' + driver + '.clean=cat',
+      '-c',
+      'filter.' + driver + '.smudge=cat',
+      '-c',
+      'filter.' + driver + '.process='
+    )
+  }
+  return overrides
+}
+
 export interface GitRunResult {
   stdout: string
   /** True when the output exceeded maxBuffer and was cut (M19 truncation flag). */
@@ -49,24 +127,21 @@ export async function runGit(
   maxBuffer = 4 * 1024 * 1024
 ): Promise<GitRunResult> {
   const isDiff = args.length > 0 && args[0] === 'diff'
+  const converts = args.length > 0 && CONVERTING_SUBCOMMANDS.has(args[0])
+  const filterOverrides = converts ? await filterDriverOverrides(cwd) : []
   // `--no-ext-diff`/`--no-textconv` are subcommand-level options: they must
   // follow `diff`, not sit in the global-option slot (git exits 129 with
   // "unknown option" otherwise — which silently turned every /git-diff into
   // `{ok:false, E_GIT}` because the route had no coverage).
   const argv = isDiff
-    ? [...SAFE_GIT_FLAGS, args[0], ...SAFE_GIT_DIFF_FLAGS, ...args.slice(1)]
-    : [...SAFE_GIT_FLAGS, ...args]
+    ? [...SAFE_GIT_FLAGS, ...filterOverrides, args[0], ...SAFE_GIT_DIFF_FLAGS, ...args.slice(1)]
+    : [...SAFE_GIT_FLAGS, ...filterOverrides, ...args]
   try {
     const { stdout } = await execFileAsync('git', argv, {
       cwd,
       timeout: timeoutMs,
       maxBuffer,
-      env: {
-        ...process.env,
-        GIT_CONFIG_NOSYSTEM: '1',
-        GIT_TERMINAL_PROMPT: '0',
-        GIT_OPTIONAL_LOCKS: '0',
-      },
+      env: gitEnv(),
     })
     return { stdout: stdout || '' }
   } catch (err: unknown) {
@@ -135,12 +210,7 @@ export async function runGitWithHooks(
       cwd,
       timeout: timeoutMs,
       maxBuffer,
-      env: {
-        ...process.env,
-        GIT_CONFIG_NOSYSTEM: '1',
-        GIT_TERMINAL_PROMPT: '0',
-        GIT_OPTIONAL_LOCKS: '0',
-      },
+      env: gitEnv(),
     })
     return { ok: true, stdout: stdout || '', stderr: stderr || '', exitCode: 0 }
   } catch (err: unknown) {

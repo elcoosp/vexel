@@ -19,5 +19,5 @@ M18/M19 both need the same property: bytes produced from user workspaces must pa
 
 - Recall/precision are pinned by a labeled corpus test; per-rule examples are pinned one test per rule.
 - The ruleset is data: adding a rule is one table entry + its example; the anchor index and corpus metrics update automatically.
-- The diff builder is benchable without git; the runner keeps the M13 malicious-repo guarantee (fsmonitor/textconv/filter payloads never execute — `protocol.allow=never` added by M19).
+- The diff builder is benchable without git; the runner keeps the M13 malicious-repo guarantee (fsmonitor/textconv/filter payloads never execute — `protocol.allow=never` added by M19; the SEC regression neutralizes every configured `filter.<driver>.clean/smudge/process` driver on converting reads, since `--no-textconv` does not cover them, and the FsGuard re-applies the write policy to the RESOLVED path so a symlink alias cannot land a confirmed write on `.git/config`).
 - Findings never carry raw secrets: previews are masked at the engine boundary.

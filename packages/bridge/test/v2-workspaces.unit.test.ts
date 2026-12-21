@@ -86,6 +86,34 @@ describe('M16 FsGuard — symlink escape (read, write, readdir, stat) is denied'
   })
 })
 
+/**
+ * SEC regression (the reported S3, chained into the S0): the lexical policy
+ * only sees the REQUESTED path. A tracked symlink `g -> .git` makes
+ * `g/config` pass every check while the real target is `<ws>/.git/config`,
+ * so a "harmless" confirmed write overwrites git config. The resolved path
+ * must be re-checked against the same deny policy.
+ */
+describe('M16/SEC regression — a symlinked ancestor cannot alias a denied write target', () => {
+  it('refuses g/config when g resolves to .git (policy re-applied on the real path)', async () => {
+    const root = tmpDir('vexel-m16-alias-')
+    try {
+      fs.mkdirSync(path.join(root, '.git'), { recursive: true })
+      fs.writeFileSync(path.join(root, '.git', 'config'), '[core]\n\trepositoryformatversion = 0\n')
+      fs.symlinkSync('.git', path.join(root, 'g'))
+      const guard = new FsGuard({ workspaces: [{ id: 'w-a', name: 'a', path: root }] })
+      const res = await guard.resolve('w-a', 'g/config', 'write')
+      expect(res.ok).toBe(false)
+      if (!res.ok) expect(res.code).toBe('E_POLICY')
+      // The real target is untouched.
+      expect(fs.readFileSync(path.join(root, '.git', 'config'), 'utf8')).toContain(
+        'repositoryformatversion'
+      )
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true })
+    }
+  })
+})
+
 describe('M16 FsGuard — operations outside registered workspaces fail with E_DENIED', () => {
   it('an unknown workspace id never resolves (caller answers 403 E_DENIED)', async () => {
     const guard = new FsGuard({

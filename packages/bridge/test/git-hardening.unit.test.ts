@@ -122,6 +122,61 @@ describe('M19 — textconv and attribute-filter payloads never execute', () => {
   })
 })
 
+/**
+ * SEC regression (the reported S0): a repository-local clean/process filter
+ * driver runs during `git diff` when a WORKING-TREE-MODIFIED file matches its
+ * `.gitattributes` pattern. The earlier test above only dirtied an unfiltered
+ * file, so the payload never fired and the claim "attribute-filter payloads
+ * never execute" went unproven. The payload here is a harmless `touch` in a
+ * temp directory; the marker must never exist.
+ */
+describe('M19/SEC-07 regression — repository-local filter drivers never execute', () => {
+  let root = ''
+  beforeAll(() => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-git-filter-'))
+    const dir = path.join(root, 'project')
+    fs.mkdirSync(dir, { recursive: true })
+    execFileSync('git', ['init'], { cwd: dir, stdio: 'ignore' })
+    execFileSync('git', ['config', 'user.email', 't@v.dev'], { cwd: dir })
+    execFileSync('git', ['config', 'user.name', 'Vexel'], { cwd: dir })
+    fs.writeFileSync(path.join(dir, 'payload.txt'), 'clean content\n')
+    fs.writeFileSync(path.join(dir, 'payload.dat'), 'clean data\n')
+    execFileSync('git', ['add', '.'], { cwd: dir })
+    execFileSync('git', ['commit', '-m', 'init', '--no-gpg-sign'], {
+      cwd: dir,
+      stdio: 'ignore',
+    })
+    // Harmless stand-ins: each payload only creates an empty marker file.
+    execFileSync(
+      'git',
+      ['config', 'filter.evil.clean', `touch '${path.join(root, 'CLEAN-RAN')}'; cat`],
+      { cwd: dir }
+    )
+    execFileSync(
+      'git',
+      ['config', 'filter.evilproc.process', `touch '${path.join(root, 'PROCESS-RAN')}'; cat`],
+      { cwd: dir }
+    )
+    fs.writeFileSync(path.join(dir, '.gitattributes'), '*.txt filter=evil\n*.dat filter=evilproc\n')
+    fs.appendFileSync(path.join(dir, 'payload.txt'), 'modified\n')
+    fs.appendFileSync(path.join(dir, 'payload.dat'), 'modified\n')
+  })
+  afterAll(() => {
+    fs.rmSync(root, { recursive: true, force: true })
+  })
+
+  it('the clean filter of a modified file never runs during the Pack Git diff', async () => {
+    const doc = await buildGitDiffDoc(path.join(root, 'project'), '')
+    expect(doc.content).toContain('### Git Working Tree Diff')
+    expect(fs.existsSync(path.join(root, 'CLEAN-RAN'))).toBe(false)
+  })
+
+  it('the process filter of a modified file never runs during the Pack Git diff', async () => {
+    await buildGitDiffDoc(path.join(root, 'project'), '')
+    expect(fs.existsSync(path.join(root, 'PROCESS-RAN'))).toBe(false)
+  })
+})
+
 describe('M19 engine — non-repo and bare repos are rejected with clear codes', () => {
   it('a plain directory answers GitRepoError(not-a-repo)', async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-git-nonrepo-'))

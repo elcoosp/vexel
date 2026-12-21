@@ -89,7 +89,7 @@ export const THREATS: readonly Threat[] = [
     stride: 'Elevation of privilege',
     boundary: 'bridge → git runner',
     description:
-      'A workspace git repo weaponizes the runner: core.fsmonitor payloads, planted hooks, shell-metachar branch names — the bridge executes attacker-controlled strings (the audit "npx -y of unpinned packages" class).',
+      'A workspace git repo weaponizes the runner: core.fsmonitor payloads, planted hooks, shell-metachar branch names, `.gitattributes` filter drivers (clean/smudge/process run as shell commands during worktree reads) and symlink aliases that land a confirmed write on `.git/config` — the bridge executes attacker-controlled strings (the audit "npx -y of unpinned packages" class).',
     mitigatedBy: 'M0',
     verifiedBy: 'packages/bridge/test/security.unit.test.ts',
   },

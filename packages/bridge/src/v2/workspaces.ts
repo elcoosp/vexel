@@ -371,6 +371,45 @@ export class FsGuard {
     }
     const abs = tail.length > 0 ? path.join(probe, ...tail) : probe
     if (mode === 'write') {
+      // SEC: the checks above only saw the REQUESTED path. A symlinked
+      // ancestor aliases it somewhere else entirely (g -> .git makes
+      // `g/config` look harmless while the write lands on `.git/config`),
+      // so the RESOLVED location is re-checked against the same policy
+      // before the write is accepted.
+      const resolvedRel = normalizeRelPath(path.relative(workspaceRoot, abs))
+      if (resolvedRel !== cleaned) {
+        const resolvedPlatform = checkPlatformSegments(
+          splitSegments(resolvedRel),
+          this.corePlatform
+        )
+        if (!resolvedPlatform.ok) {
+          return {
+            ok: false,
+            code: 'E_PLATFORM',
+            detail: resolvedPlatform.reason ?? 'platform rule',
+          }
+        }
+        const resolvedCheck = checkWritePath(resolvedRel, {
+          denyGlobs: [...DEFAULT_WORKSPACE_DENY_GLOBS, ...(policy.denyGlobs ?? [])],
+        })
+        if (!resolvedCheck.ok) {
+          return {
+            ok: false,
+            code: 'E_POLICY',
+            detail: resolvedCheck.reason ?? 'denied by workspace policy',
+          }
+        }
+      }
+      // Defense in depth: a write through a symlinked ancestor is refused
+      // outright (the confirmation must describe the real target).
+      const aliased = await this.firstSymlinkAncestor(workspaceRoot, cleaned)
+      if (aliased !== null) {
+        return {
+          ok: false,
+          code: 'E_SYMLINK',
+          detail: 'symlinked ancestor write is refused: ' + aliased,
+        }
+      }
       try {
         const st = await fs.lstat(abs)
         if (st.isSymbolicLink()) {
@@ -381,6 +420,27 @@ export class FsGuard {
       }
     }
     return { ok: true, abs, workspace, policy }
+  }
+
+  /**
+   * The first ancestor segment of `rel` (below the workspace root) that is a
+   * symlink, or null when none exists. Stops at the first missing segment:
+   * deeper paths do not exist yet.
+   */
+  private async firstSymlinkAncestor(root: string, rel: string): Promise<string | null> {
+    const segments = splitSegments(rel)
+    let current = root
+    for (let i = 0; i < segments.length - 1; i++) {
+      current = path.join(current, segments[i] as string)
+      try {
+        if ((await fs.lstat(current)).isSymbolicLink()) {
+          return segments.slice(0, i + 1).join('/')
+        }
+      } catch {
+        return null
+      }
+    }
+    return null
   }
 }
 
