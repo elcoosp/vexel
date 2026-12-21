@@ -24,8 +24,15 @@ import { rpc } from '@vexel/protocol'
 import { isBridgeAuthExpired, loadBridgeAuth } from '../bridge/auth'
 import { platformDoctorSupport } from '../features/browser-compat'
 import { readHealthReport } from '../logging/health'
+import { readResilienceSnapshot } from '../background/resilience-net'
 import { getVexelStores } from '../storage/namespaces'
-import { doctorSummary, runDoctorChecks, type DoctorFinding, type DoctorPorts } from './doctor'
+import {
+  doctorSummary,
+  runDoctorChecks,
+  type DoctorFinding,
+  type DoctorPorts,
+  type DoctorResilienceStatus,
+} from './doctor'
 
 export const BRIDGE_BASE = ['http://', '127', '.', '0', '.', '0', '.', '1:49152'].join('')
 
@@ -116,19 +123,41 @@ export function createDoctorPorts(): DoctorPorts {
 }
 
 /**
- * Run the checks against the live ports. The M5 health mirror is read
- * BEFORE the engine runs (its answer feeds the features.healthy check).
+ * Run the checks against the live ports. The M5 health mirror and the M186
+ * resilience snapshot are read BEFORE the engine runs (their answers feed
+ * the features.healthy and bridge.reconnect checks).
  */
 export async function runDoctorWithLivePorts(): Promise<DoctorFinding[]> {
   let degraded: string[] = []
+  let resilience: DoctorResilienceStatus | null = null
+  const stores = getVexelStores()
   try {
-    const report = await readHealthReport(getVexelStores().areas.local)
+    const report = await readHealthReport(stores.areas.local)
     degraded = report?.degraded ?? []
   } catch {
     // Mirror absent (fresh profile, non-extension context) — treat as healthy.
   }
+  try {
+    // The M186 snapshot is the same record the popup line and the
+    // diagnostics bundle read — one status source across surfaces.
+    const snapshot = await readResilienceSnapshot(stores.areas.local)
+    if (snapshot) {
+      resilience = {
+        state: snapshot.state,
+        attempts: snapshot.attempts,
+        recoveredAt: snapshot.recoveredAt,
+        resyncOk: snapshot.resync === null ? null : snapshot.resync.ok,
+      }
+    }
+  } catch {
+    // Snapshot absent — the bridge.reconnect finding stays off the page.
+  }
   const ports = createDoctorPorts()
-  return runDoctorChecks({ ...ports, degradedFeatures: () => degraded })
+  return runDoctorChecks({
+    ...ports,
+    degradedFeatures: () => degraded,
+    resilienceStatus: async () => resilience,
+  })
 }
 
 /** Localized finding title by id and status (ok vs problem copy). */
@@ -139,6 +168,9 @@ function findingTitle(finding: DoctorFinding): string {
       return ok ? t`Bridge running` : t`Bridge not reachable`
     case 'bridge.current':
       return t`Bridge outdated`
+    case 'bridge.reconnect':
+      if (ok) return t`Bridge reconnected`
+      return finding.fix === 'start-bridge' ? t`Bridge reconnect gave up` : t`Bridge reconnecting`
     case 'bridge.paired':
       return ok ? t`Bridge paired` : t`Bridge not paired`
     case 'bridge.pairingFresh':
