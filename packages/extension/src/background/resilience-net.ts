@@ -188,3 +188,117 @@ export function installBridgeResilienceMonitor(): () => void {
   monitor.start()
   return () => monitor.stop()
 }
+
+/* ------------------------------------------------------------------ */
+/* The read side: one status source for doctor, popup and diagnostics  */
+/* ------------------------------------------------------------------ */
+
+const RECONNECT_STATES = ['idle', 'probing', 'waiting', 'recovered', 'given-up'] as const
+
+/**
+ * Validate the optional resync outcome. `null`/absent means "none ran yet";
+ * a PRESENT-but-corrupt resync means the stored record itself is not
+ * trustworthy, so the caller rejects the whole record (strict reader).
+ */
+function parseResync(value: unknown): {
+  resync: ResilienceSnapshotRecord['resync']
+  corrupt: boolean
+} {
+  if (value === null || value === undefined) return { resync: null, corrupt: false }
+  if (typeof value !== 'object' || Array.isArray(value)) return { resync: null, corrupt: true }
+  const resync = value as { ok?: unknown; version?: unknown; capabilities?: unknown }
+  if (typeof resync.ok !== 'boolean') return { resync: null, corrupt: true }
+  if (resync.version !== undefined && typeof resync.version !== 'number')
+    return { resync: null, corrupt: true }
+  if (resync.capabilities !== undefined && typeof resync.capabilities !== 'number')
+    return { resync: null, corrupt: true }
+  return {
+    resync: {
+      ok: resync.ok,
+      ...(resync.version !== undefined ? { version: resync.version } : {}),
+      ...(resync.capabilities !== undefined ? { capabilities: resync.capabilities } : {}),
+    },
+    corrupt: false,
+  }
+}
+
+/**
+ * Read the published snapshot (the doctor M38 page, the popup health line
+ * and the diagnostics bundle all answer from this one record — the M186
+ * scope line "Status UX consistent across surfaces"). Every corrupt shape
+ * and every hostile storage area reads as `null`, never throws: absence of
+ * data is not a fault (the same discipline as the M5 health mirror).
+ */
+export async function readResilienceSnapshot(
+  area: StorageAreaPort
+): Promise<ResilienceSnapshotRecord | null> {
+  try {
+    const raw = await area.get(RESILIENCE_STATUS_KEY)
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+    const record = raw as Partial<ResilienceSnapshotRecord>
+    if (typeof record.state !== 'string' || !RECONNECT_STATES.includes(record.state)) return null
+    if (typeof record.attempts !== 'number' || !Number.isInteger(record.attempts)) return null
+    if (record.attempts < 0) return null
+    if (typeof record.lastProbeAt !== 'number') return null
+    if (
+      record.recoveredAt !== null &&
+      record.recoveredAt !== undefined &&
+      typeof record.recoveredAt !== 'number'
+    )
+      return null
+    if (record.dependency !== 'bridge') return null
+    if (typeof record.updatedAt !== 'number') return null
+    const parsed = parseResync(record.resync)
+    if (parsed.corrupt) return null
+    return {
+      state: record.state,
+      attempts: record.attempts,
+      lastProbeAt: record.lastProbeAt,
+      recoveredAt: record.recoveredAt ?? null,
+      dependency: 'bridge',
+      updatedAt: record.updatedAt,
+      resync: parsed.resync,
+    }
+  } catch {
+    // Hostile storage is a contained failure (the "no uncaught errors in
+    // failure runs" acceptance): every surface reads absence as normal.
+    return null
+  }
+}
+
+/** The indicator level every status surface renders. */
+export type ResilienceSurfaceLevel = 'normal' | 'reconnecting' | 'given-up' | 'recovered'
+
+export interface ResilienceSurfaceState {
+  level: ResilienceSurfaceLevel
+  /** The reconnect attempt count the copy may name. */
+  attempts: number
+  /** The post-recovery resync outcome, when one ran. */
+  resyncOk: boolean | null
+}
+
+/**
+ * The shared mapping from the published snapshot to a surface state. An
+ * `idle` controller and a steady monitor without failures are just
+ * "normal" — the indicator only tells the recovery story when there is one.
+ */
+export function resilienceSurfaceState(
+  snapshot: ResilienceSnapshotRecord | null
+): ResilienceSurfaceState {
+  if (!snapshot) return { level: 'normal', attempts: 0, resyncOk: null }
+  const resyncOk = snapshot.resync === null ? null : snapshot.resync.ok
+  switch (snapshot.state) {
+    case 'probing':
+    case 'waiting':
+      return { level: 'reconnecting', attempts: snapshot.attempts, resyncOk }
+    case 'given-up':
+      return { level: 'given-up', attempts: snapshot.attempts, resyncOk }
+    case 'recovered':
+      if (snapshot.attempts > 0) {
+        return { level: 'recovered', attempts: snapshot.attempts, resyncOk }
+      }
+      return { level: 'normal', attempts: snapshot.attempts, resyncOk }
+    default:
+      return { level: 'normal', attempts: snapshot.attempts, resyncOk }
+  }
+}
