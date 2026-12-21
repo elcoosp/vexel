@@ -6,7 +6,7 @@
  * install, dir pack), section labels and the windowing spacers. The view
  * module owns structure and state sync; this module owns row content.
  */
-import type { VxOptionElement } from '@vexel/ui'
+import { defineVxElement, VxOptionElement } from '@vexel/ui'
 import { t, plural } from '@lingui/core/macro'
 import { createFileOrFolderIcon, createLucideIcon } from '../icons.ts'
 import { formatChars } from '../palette-ui.ts'
@@ -14,6 +14,10 @@ import type { PaletteRowItem } from './rows.ts'
 import { fileItems } from './selection.ts'
 import type { PaletteViewCallbacks } from './view.ts'
 import type { PaletteState } from './state.ts'
+
+// Register the primitives this module creates by tag name
+// (@vexel/ui is sideEffects:false).
+defineVxElement('vx-option', VxOptionElement)
 
 export function createRowRenderer(cb: PaletteViewCallbacks) {
   function slashBadge(accent: boolean): HTMLElement {

@@ -26,7 +26,6 @@
  */
 import { t } from '@lingui/core/macro'
 import '../i18n'
-import '@vexel/ui'
 import { rpc } from '@vexel/protocol'
 import { getShortcutCenter } from './shortcut-center'
 import type { VxToastHostElement, VxToastElement } from '@vexel/ui'
@@ -178,6 +177,21 @@ export function disposeNotificationSurface(): void {
   surface = null
 }
 
+/**
+ * The toast family registers through a LAZY module: `@vexel/ui` is
+ * sideEffects:false, so a bare import never carries the custom-element
+ * registration into the production bundle, and toast.ts would blow the M11
+ * boot budget if registered eagerly (notify is on the boot path). The first
+ * notification loads it; the already-connected `<vx-toast-host>` upgrades in
+ * place and the notification re-renders.
+ */
+let toastPrimitive: Promise<unknown> | null = null
+
+function ensureToastPrimitive(): Promise<unknown> {
+  toastPrimitive ??= import('./ui-toast').catch(() => null)
+  return toastPrimitive
+}
+
 function toastHost(doc: Document): VxToastHostElement | null {
   if (!surface) return null
   if (surface.host && surface.host.isConnected) return surface.host
@@ -208,6 +222,11 @@ function renderNotification(item: QueuedNotification): void {
   }
   const host = toastHost(surface.document)
   if (!host) return
+  if (typeof host.push !== 'function') {
+    // Not upgraded yet: load the primitive once, then re-render this item.
+    if (toastPrimitive === null) void ensureToastPrimitive().then(() => renderNotification(item))
+    return
+  }
   const text = item.detail ? item.title + ' — ' + item.detail : item.title
   const toast = host.push(text, { kind: item.kind, duration: item.ttlMs }) as HTMLElement &
     VxToastElement

@@ -26,12 +26,15 @@
  */
 import { t } from '@lingui/core/macro'
 import '../i18n'
-import { adoptVexelTheme } from '@vexel/ui'
-import type { VxButtonElement } from '@vexel/ui'
+import { adoptVexelTheme, defineVxElement, VxButtonElement } from '@vexel/ui'
 import { detectVerifyLanguage } from '@vexel/core'
 import type { CatalogData } from '@vexel/protocol'
 import type { FeatureContext } from './host'
 import type { AdapterCodeCard } from '../adapters/types'
+
+// Register the primitives this module creates by tag name
+// (@vexel/ui is sideEffects:false).
+defineVxElement('vx-button', VxButtonElement)
 
 /** The wire response shape (mirrors core's VerifyReport). */
 export type VerifyWireResult = CatalogData<'verify.block'>

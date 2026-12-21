@@ -1,9 +1,15 @@
 import { t } from '@lingui/core/macro'
 import '../i18n'
-// adoptVexelTheme is a value import from '@vexel/ui', so the package (and
-// with it the M30 primitive registrations) is always evaluated in this realm.
-import { adoptVexelTheme } from '@vexel/ui'
-import type { VxButtonElement, VxChipElement, VxDialogElement } from '@vexel/ui'
+// The primitives register on import, but @vexel/ui is sideEffects:false: the
+// registrations only survive the production bundle when a module that
+// CREATES the tag by name also registers it (below).
+import {
+  adoptVexelTheme,
+  defineVxElement,
+  VxButtonElement,
+  VxChipElement,
+  VxDialogElement,
+} from '@vexel/ui'
 import type { NotifyFn } from './notify'
 import type { SiteAdapter } from '../adapters/types'
 import { animate } from './waapi'
@@ -20,6 +26,12 @@ import {
   type OnboardingStepId,
 } from './onboarding-steps'
 import { createTipController, TIP_IDS, type TipController, type TipId } from './tips'
+
+// Register the primitives this module creates by tag name
+// (@vexel/ui is sideEffects:false).
+defineVxElement('vx-button', VxButtonElement)
+defineVxElement('vx-chip', VxChipElement)
+defineVxElement('vx-dialog', VxDialogElement)
 
 /**
  * M38 (milestones/M38.md) — onboarding v2: the guided tour becomes

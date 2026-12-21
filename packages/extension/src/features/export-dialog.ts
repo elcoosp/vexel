@@ -11,6 +11,11 @@ import {
   type ExportMeta,
   type ExportOptions,
 } from './export/render'
+import { defineVxElement, VxSwitchElement } from '@vexel/ui'
+
+// Register the primitives this module creates by tag name
+// (@vexel/ui is sideEffects:false).
+defineVxElement('vx-switch', VxSwitchElement)
 
 /**
  * M61 (milestones/M61.md) — the export dialog.

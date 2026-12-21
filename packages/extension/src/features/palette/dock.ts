@@ -9,13 +9,16 @@
  * plate. The ResizeObserver on the plate re-positions the popover; it is
  * guarded because the linkedom test environment does not ship one.
  */
-import { adoptVexelTheme } from '@vexel/ui'
-import type { VxButtonElement } from '@vexel/ui'
+import { adoptVexelTheme, defineVxElement, VxButtonElement } from '@vexel/ui'
 import { t } from '@lingui/core/macro'
 import { AI_MODE_ANCHORS as A } from '../../adapters/google-ai-mode/selectors.ts'
 import { animate } from '../waapi.ts'
 import { createLucideIcon } from '../icons.ts'
 import { DOCK_CSS } from '../palette-ui.ts'
+
+// Register the primitives this module creates by tag name
+// (@vexel/ui is sideEffects:false).
+defineVxElement('vx-button', VxButtonElement)
 
 export interface PaletteDock {
   readonly dockHost: HTMLElement

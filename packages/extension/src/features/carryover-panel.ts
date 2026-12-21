@@ -29,8 +29,7 @@
  * surface, read live at every open.
  */
 import { t } from '@lingui/core/macro'
-import { saveFocus, announce } from '@vexel/ui'
-import type { VxButtonElement } from '@vexel/ui'
+import { defineVxElement, saveFocus, announce, VxButtonElement } from '@vexel/ui'
 import {
   buildCarryOverPrompt,
   deriveCarryOverDraft,
@@ -49,6 +48,12 @@ import type { FeatureContext } from './host'
 import { getVexelStores } from '../storage/namespaces'
 import type { PendingCarryOverV1 } from '../storage/namespaces'
 import type { NotifyFn } from './notify'
+
+// @vexel/ui is sideEffects:false: a type-only import never carries the
+// custom-element registration into the production bundle, so every module
+// that CREATES a tag by name registers it here (the primitive's shadow CSS
+// is the other half of its stylesheet).
+defineVxElement('vx-button', VxButtonElement)
 
 /** The document event that opens the panel (the budget panel action). */
 export const CARRYOVER_OPEN_EVENT = 'vexel-carryover-open'

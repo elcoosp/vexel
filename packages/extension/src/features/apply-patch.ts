@@ -9,6 +9,11 @@ import {
 } from '@vexel/core'
 import { rpc } from '@vexel/protocol'
 import type { NotifyFn } from './notify'
+import { defineVxElement, VxButtonElement } from '@vexel/ui'
+
+// Register the primitives this module creates by tag name
+// (@vexel/ui is sideEffects:false).
+defineVxElement('vx-button', VxButtonElement)
 
 /**
  * M55 (milestones/M55.md) — the hunk-review apply panel inside the save

@@ -8,8 +8,9 @@
  * side effects). The list virtualizes above 200 rows; the row-highlight
  * keeps its M32 spring on the raw animate form.
  */
-import { adoptVexelTheme } from '@vexel/ui'
-import type {
+import {
+  adoptVexelTheme,
+  defineVxElement,
   VxButtonElement,
   VxIconButtonElement,
   VxListboxElement,
@@ -36,6 +37,14 @@ import {
   type WorkspaceListAnswer,
 } from '../workspace-picker-surface.ts'
 import type { PaletteState } from './state.ts'
+
+// Register the primitives this module creates by tag name
+// (@vexel/ui is sideEffects:false).
+defineVxElement('vx-tab', VxTabElement)
+defineVxElement('vx-tabs', VxTabsElement)
+defineVxElement('vx-button', VxButtonElement)
+defineVxElement('vx-icon-button', VxIconButtonElement)
+defineVxElement('vx-listbox', VxListboxElement)
 
 export interface PaletteViewCallbacks {
   onMode(mode: 'skills' | 'files'): void

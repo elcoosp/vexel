@@ -4,8 +4,11 @@
  * Import the family you need; `sideEffects: false` keeps tree-shaking
  * honest (unused primitives never reach the content bundle). Every
  * primitive registers itself through `defineVxElement` exactly once per
- * realm. Styling rides the shared M29 tokens (`--vx-*`) adopted by the
- * base class; positioning rides `position.ts`.
+ * realm. A consumer that CREATES a primitive by tag name must also call
+ * `defineVxElement(tag, Class)` in that module (or import the class as a
+ * live value): a type-only import carries no registration through a
+ * production bundle. Styling rides the shared M29 tokens (`--vx-*`) adopted
+ * by the base class; positioning rides `position.ts`.
  */
 export { VxElement, defineVxElement } from './base.ts'
 export type { VxPropSpec, VxProps, VxPropType } from './base.ts'

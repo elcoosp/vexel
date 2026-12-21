@@ -42,8 +42,7 @@
  * open and every record.
  */
 import { t } from '@lingui/core/macro'
-import { saveFocus, announce } from '@vexel/ui'
-import type { VxButtonElement } from '@vexel/ui'
+import { defineVxElement, saveFocus, announce, VxButtonElement } from '@vexel/ui'
 import {
   USAGE_INSIGHTS_VERSION,
   deriveUsageInsights,
@@ -64,6 +63,10 @@ import type { NotifyFn } from './notify'
 import { getVexelStores } from '../storage/namespaces'
 import { cachedSkillIndex } from './skill-cache'
 import { openAttachmentPanel } from './attachment-panel'
+
+// Register the primitives this module creates by tag name
+// (@vexel/ui is sideEffects:false).
+defineVxElement('vx-button', VxButtonElement)
 
 /** The document event that opens the panel (the rail header button). */
 export const USAGE_OPEN_EVENT = 'vexel-usage-insights-open'

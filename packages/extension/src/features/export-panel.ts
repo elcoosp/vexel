@@ -19,8 +19,13 @@
  * format rides the core `highlight` seam with the M52 pure tokenizer (one
  * emitter here; core stays DOM- and dependency-free).
  */
-import { adoptVexelTheme } from '@vexel/ui'
-import type { VxButtonElement, VxDialogElement, VxSwitchElement } from '@vexel/ui'
+import {
+  adoptVexelTheme,
+  defineVxElement,
+  VxButtonElement,
+  VxDialogElement,
+  VxSwitchElement,
+} from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { SiteAdapter } from '../adapters/types.ts'
 import {
@@ -39,6 +44,12 @@ import type { NotifyFn } from './notify'
 import { getSettingsSnapshot } from '../settings/store'
 import { decideOutboundScan, findingsSummary } from './secrets-scan'
 import { tokenizeCode } from './highlight/tokenizer.ts'
+
+// Register the primitives this module creates by tag name
+// (@vexel/ui is sideEffects:false).
+defineVxElement('vx-button', VxButtonElement)
+defineVxElement('vx-dialog', VxDialogElement)
+defineVxElement('vx-switch', VxSwitchElement)
 
 const EXPORT_PANEL_CSS = [
   ':host { all: initial; color-scheme: light; }',

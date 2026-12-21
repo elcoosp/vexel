@@ -1,5 +1,12 @@
-import { adoptVexelTheme, announce } from '@vexel/ui'
-import type { VxButtonElement, VxChipElement, VxInputElement, VxPopoverElement } from '@vexel/ui'
+import {
+  adoptVexelTheme,
+  announce,
+  defineVxElement,
+  VxButtonElement,
+  VxChipElement,
+  VxInputElement,
+  VxPopoverElement,
+} from '@vexel/ui'
 import { AI_MODE_ANCHORS as A } from '../adapters/google-ai-mode/selectors.ts'
 import type { NotifyFn } from './notify'
 import { t } from '@lingui/core/macro'
@@ -34,6 +41,13 @@ import { loadRecentFiles, initRecentFilesCache } from './palette-files'
 import type { BrowseEntry } from './palette-ui'
 import { applyGateWarning, settingsBackedSuppressionStore } from './security-lint'
 import { getSettingsSnapshot } from '../settings/store.ts'
+
+// Register the primitives this module creates by tag name
+// (@vexel/ui is sideEffects:false).
+defineVxElement('vx-button', VxButtonElement)
+defineVxElement('vx-chip', VxChipElement)
+defineVxElement('vx-input', VxInputElement)
+defineVxElement('vx-popover', VxPopoverElement)
 
 function getRecentFolderPaths(): string[] {
   // PRIV-02 (M0.2): hydrate the chrome.storage-backed recents cache before
