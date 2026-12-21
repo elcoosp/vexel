@@ -101,6 +101,7 @@
 | [0125](0125-design-language-v2.md) | Design language v2: one icon catalog, state figures from the same vocabulary, the copy lint as review tooling (M182) | Accepted |
 | [0126](0126-ia-registry.md) | The information architecture: one registry, disclosure tiers, the redirect-aware deep link (M183) | Accepted |
 | [0127](0127-bounty-program.md) | The bug-bounty program: GitHub private reporting as the intake, the threat-model severity table as the SLA source (M189) | Accepted |
+| [0128](0128-privacy-review-method.md) | The privacy review method: the shipped manifest and the M20 renderer as ground truth, justification entries as data, the summary rendered deterministic (M190) | Accepted |
 
 
 ## How to add an ADR
