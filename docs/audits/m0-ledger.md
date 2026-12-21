@@ -36,7 +36,7 @@ milestone (allowed by M0 exit criterion 1 for S2/S3).
 | PRIV-03 | S3 | fixed | README/PRIVACY link fix (docs); pinned by `scripts/check-links.ts` (`pnpm check:links`) |
 | PRIV-04 | S2 | fixed | `packages/extension/test/unit/no-network-egress.test.ts` |
 | SEC-10 | S1 | fixed (stop-gap → M21 moved the handle to the extension-origin fs-host; page-origin DB purged by migration) | `storage-inventory.test.ts` + `no-network-egress.test.ts` + `fs-host-guard.test.ts` |
-| SEC-12 | S2 | deferred → M18 (pre-send redaction engine) | — |
+| SEC-12 | S2 | fixed (M18 pre-send redaction engine: the 147-rule scanner + redaction) | `packages/core/test/secrets.test.ts` |
 | SEC-13 | S2 | fixed by M2 typed rpc router (sender id + schema checks) | `packages/protocol/test/client.test.ts`, `router.test.ts` |
 | SEC-14 | S2 | fixed | `packages/extension/test/unit/preview-cache.test.ts` |
 | SEC-15 | S2 | fixed | `skills-registry.unit.test.ts` (receipt-guarded trash removal) |
@@ -93,45 +93,49 @@ assertions only pass with a working diff).
 
 | ID | Sev | Status |
 |---|---|---|
-| PERF-01 | S1 | deferred → M11 (bundle diet; content.js size unchanged in this handoff) |
-| PERF-02 | S2 | partial (visibility + unfinalized gating exist; tick-stop + observer queue are M10) |
-| PERF-03 | S2 | deferred → M10 (dirtyRoots invariant) |
-| PERF-04 | S2 | deferred → M59 |
-| PERF-05 | S2 | deferred |
-| PERF-06 | S2 | deferred (mtime-keyed /skills cache) |
+| PERF-01 | S1 | fixed (M11 landed the bundle diet — classic dormant loader, AI-Mode-only activation, lazy chunks; the budget gate enforces the M11 budgets on every push: `scripts/check-size-budgets.mjs`) |
+| PERF-02 | S2 | fixed (M10 observer hub: tick-stop, one observer, no 900 ms interval; pinned by `packages/extension/test/unit/observer-hub.test.ts`) |
+| PERF-03 | S2 | fixed (M10 dirty-roots invariant; pinned by `packages/extension/test/dom/observer-hub-dirty-roots.test.ts`) |
+| PERF-04 | S2 | fixed (M59 virtualization v2: measured windowing over the code surface; pinned by `packages/extension/test/unit/highlight-virtual.test.ts`) |
+| PERF-05 | S2 | fixed (M50 repair v2 rebuilt the scan: cheap signature + no retained debug HTML; pinned by `packages/extension/test/unit/code-repair-invariants.test.ts`) |
+| PERF-06 | S2 | fixed (M24 mtime-keyed skill index/cache; pinned by `packages/bridge/test/skill-index.unit.test.ts`) |
 | PERF-07 | S3 | fixed (SEC-10 snapshot deletion removed the sequential read path; pinned by `packages/extension/test/unit/storage-inventory.test.ts`) |
-| PERF-08 | S2 | deferred → M11 (lazy locale catalogs) |
-| PERF-09 | S2 | partial (benches exist and run in `pnpm bench`; CI size budget lands with M27) |
+| PERF-08 | S2 | fixed (M11 lazy locale catalogs load off the activation path; pinned by `packages/extension/test/unit/loader-activation.test.ts`) |
+| PERF-09 | S2 | fixed (M27 perf lab + budgets in CI: `scripts/perf-lab.mjs` gate, `scripts/check-size-budgets.mjs` bundle budgets) |
 
 ## M0.6 — Pattern debt (deferred; mechanical follow-up)
 
 | ID | Sev | Status |
 |---|---|---|
-| PAT-01 | S2 | deferred → M34 (palette split; characterization tests pending) |
-| PAT-02 | S1 | deferred (selectors.ts + lint ban) |
+| PAT-01 | S2 | fixed (M34 palette split — headless state machine + the monolith carved up; characterization pinned by `packages/extension/test/unit/palette-machine.test.ts`) |
+| PAT-02 | S1 | fixed (the obfuscated-selector guard went hard-fail in M7; pinned by `packages/extension/test/unit/no-obfuscated-selectors.test.ts`) |
 | PAT-03 | S2 | fixed (earlier, `@vexel/core` shared tables + parity tests: `packages/core/test/consumers.test.ts`, `packages/core/test/ignore.test.ts`) |
 | PAT-04 | S3 | deferred (empty `catch {}` sweep — new code in this handoff adds intent comments) |
 | PAT-05 | S2 | fixed (M2 typed rpc; both-host fallback + English logs in background.ts; pinned by `packages/protocol/test/client.test.ts`, `packages/protocol/test/router.test.ts`) |
-| PAT-06 | S2 | deferred (docs-match-code endpoint table) |
-| PAT-07 | S2 | partial (M0.3 handoff coverage; M8 adds the 43-fixture real-DOM corpus + sidecar contract suite — palette characterization still pending → M34) |
-| PAT-08 | S2 | deferred → M29/M31 |
+| PAT-06 | S2 | fixed (docs-as-tests: the endpoint/formatter tables generate from code — `scripts/generate-bridge-api-docs.ts` renders docs/bridge-api.md; the v2 router table is pinned by `packages/bridge/test/v2-server.unit.test.ts`) |
+| PAT-07 | S2 | fixed (M34 palette characterization landed beside the M8 real-DOM corpus; pinned by `packages/extension/test/unit/palette-machine.test.ts`) |
+| PAT-08 | S2 | fixed (M29 design tokens as CSS variables + M31 accessibility foundation; pinned by `packages/ui/test/tokens-gen.test.ts`, `packages/ui/test/theme.test.ts`) |
 | PAT-09 | S3 | fixed (earlier, `createBridgeServer()` factory; pinned by `packages/bridge/test/pairing-auth.unit.test.ts`) |
 | PAT-10 | S3 | deferred → M28 (single version source; `v0.2.5` drift in store-listing.yml/popup.html remains) |
-| PAT-11 | S2 | deferred → M22/M28 (SHA-pinned actions, i18n:check in CI) |
+| PAT-11 | S2 | fixed (M22 SHA-pinned actions + `scripts/check-supply-chain.ts`; M28 single version source pinned by `packages/testkit/test/version-consistency.test.ts`; i18n:check in CI) |
 | PAT-12 | S3 | deferred (gitignore/LFS decision) |
 
 ## Exit-criteria state (M0.md §4)
 
-- S0/S1 findings: all fixed with red→green tests **except** PERF-01 (S1,
-  bundle diet → M11) and PAT-02 (S1, selector ban → its own PR).
+- S0/S1 findings: all fixed with red→green tests (the M198 sweep closed the
+  last stale deferrals — PERF-01 via the M11 budget gate, PAT-02 via the
+  hard-fail selector guard; see the M0.5/M0.6 rows for the citations).
 - Gates at handoff: `fmt:check`, `typecheck`, `lint`, `test:unit`,
   `test:dom`, `pnpm bench`, `i18n:check` green; unit 331→**468**, dom 82→**109**
   vs the 52/47 audit baseline (strictly higher, per exit criterion 2).
 - `scripts/security-probe.sh` replays the audit probes fail-closed (M0.1).
-- `content.js ≤ 120 kB gzip` (PERF-01): **not met yet** — deferred to M11 with
-  the loader/lazy-chunk work.
-- Docs-match-code (PAT-06): deferred; PRIVACY.md and README were rewritten in
-  M0.2 and are enforced by the storage-inventory + no-network-egress guards.
+- `content.js ≤ 120 kB gzip` (PERF-01): met by the M11 bundle diet and
+  enforced on every push by `scripts/check-size-budgets.mjs` (loader 3 kB
+  classic, initial AI-Mode payload 60 kB).
+- Docs-match-code (PAT-06): met — the endpoint/formatter tables generate
+  from code (`scripts/generate-bridge-api-docs.ts`) and the v2 router table
+  is pinned by `packages/bridge/test/v2-server.unit.test.ts`; the
+  storage-inventory + no-network-egress guards stay in force.
 - Release tagging/advisories: out of scope for a dirty-tree handoff (no
   commits allowed); the security advisory publication remains a maintainer
   action.
