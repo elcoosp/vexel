@@ -93,6 +93,14 @@ wraps the M3 versioned facade with a mirror backup:
   area, watch passthrough.
 - `packages/extension/test/unit/bridge-resilience-monitor.test.ts` —
   snapshot publication, one-shot resync, hostile storage/probe/resync ports.
+- `packages/extension/test/unit/resilience-status.test.ts` — the read side:
+  corrupt snapshot shapes and a hostile storage area read as `null`, the
+  shared surface mapping, and a round-trip of a record the monitor really
+  published. The surface tests pin the consumption end: the doctor
+  (packages/extension/test/unit/doctor.test.ts, `bridge.reconnect` check
+  with a hostile port), the popup line and the diagnostics bundle
+  (packages/extension/test/unit/diagnostics-bundle.test.ts, the snapshot
+  rides the canary-clean bundle).
 
 Run the walk-through without a browser: `node examples/resilience.mts`.
 Benchmarks: `node packages/core/bench/resilience.bench.ts` (part of `pnpm bench`).
