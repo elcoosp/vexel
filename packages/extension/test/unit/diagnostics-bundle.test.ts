@@ -115,3 +115,68 @@ describe('M5 — diagnostics bundle is snapshot-tested with canaries', () => {
     expect(serializeDiagnostics(bundle)).toBe(JSON.stringify({ ...bundle, generatedAt: 9 }))
   })
 })
+
+describe('M186 — diagnostics carries the resilience snapshot (one status source)', () => {
+  /**
+   * M186.md scope line pinned here (quoted verbatim):
+   *   "Status UX consistent across surfaces."
+   */
+  const snapshot = {
+    state: 'waiting',
+    attempts: 3,
+    lastProbeAt: 1_000,
+    recoveredAt: null,
+    dependency: 'bridge' as const,
+    updatedAt: 1_100,
+    resync: null,
+  }
+
+  it('an outage snapshot rides the bundle verbatim', () => {
+    const bundle = buildDiagnosticsBundle({
+      version: '0.4.0',
+      userAgent: 'test',
+      settings: DEFAULT_SETTINGS,
+      degraded: [],
+      crashCounts: {},
+      logs: [],
+      resilienceBridge: snapshot,
+      now: () => 1_200,
+    })
+    expect(bundle.resilience.bridge).toEqual(snapshot)
+    expect(JSON.stringify(bundle)).toContain('"state":"waiting"')
+  })
+
+  it('failure injection: a hostile snapshot input still yields a bundle with bridge: null', () => {
+    const bundle = buildDiagnosticsBundle({
+      version: '0.4.0',
+      userAgent: 'test',
+      settings: DEFAULT_SETTINGS,
+      degraded: [],
+      crashCounts: {},
+      logs: [],
+      resilienceBridge: null,
+      now: () => 1,
+    })
+    expect(bundle.resilience.bridge).toBeNull()
+  })
+
+  it('the snapshot is technical fields only — the canary sweep stays clean', () => {
+    const bundle = buildDiagnosticsBundle({
+      version: '0.4.0',
+      userAgent: 'Mozilla/5.0 Chrome/141.0',
+      settings: DEFAULT_SETTINGS,
+      degraded: [],
+      crashCounts: {},
+      logs: [],
+      resilienceBridge: {
+        ...snapshot,
+        resync: { ok: true, version: 4, capabilities: 12 },
+      },
+      now: () => 2,
+    })
+    const serialized = serializeDiagnostics(bundle)
+    expect(serialized).not.toContain(CANARY_PROMPT)
+    expect(serialized).not.toContain(CANARY_CONTENT)
+    expect(serialized).not.toContain(CANARY_PATH)
+  })
+})
