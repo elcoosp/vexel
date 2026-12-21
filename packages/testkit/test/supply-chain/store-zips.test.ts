@@ -22,6 +22,7 @@ import {
   buildChromeZipFromDist,
   buildFirefoxZipFromDist,
   buildSourceZipFromRepo,
+  SOURCE_ROOT_FILES,
 } from '../../src/supply-chain/store-zips.ts'
 
 const FIREFOX_MANIFEST = {
@@ -128,6 +129,39 @@ describe('M22 — store archive builders', () => {
       expect(() => buildChromeZipFromDist(empty)).toThrow(/manifest/)
     } finally {
       fs.rmSync(empty, { recursive: true, force: true })
+    }
+  })
+
+  // M191 (milestones/M191.md): "Notices included in every artifact." — the
+  // third-party notices file is a first-class archive entry in every store
+  // archive and in the AMO source archive (it rides SOURCE_ROOT_FILES).
+  it('includes THIRD-PARTY-NOTICES.md in the store and source archives (M191)', () => {
+    const dist = tempDir()
+    try {
+      fs.writeFileSync(
+        path.join(dist, 'manifest.json'),
+        JSON.stringify({ name: 'vexel', version: '0.3.0', manifest_version: 3 })
+      )
+      fs.writeFileSync(path.join(dist, 'THIRD-PARTY-NOTICES.md'), '# Third-party notices\n')
+      const chrome = buildChromeZipFromDist(dist)
+      const firefox = buildFirefoxZipFromDist(dist)
+      for (const zip of [chrome, firefox]) {
+        const decoded = Buffer.from(zip).toString('latin1')
+        expect(decoded).toContain('THIRD-PARTY-NOTICES.md')
+      }
+    } finally {
+      fs.rmSync(dist, { recursive: true, force: true })
+    }
+
+    expect(SOURCE_ROOT_FILES).toContain('THIRD-PARTY-NOTICES.md')
+    const repo = tempDir()
+    try {
+      fs.writeFileSync(path.join(repo, 'package.json'), '{"name":"vexel"}')
+      fs.writeFileSync(path.join(repo, 'THIRD-PARTY-NOTICES.md'), '# Third-party notices\n')
+      const source = buildSourceZipFromRepo(repo)
+      expect(Buffer.from(source).toString('latin1')).toContain('THIRD-PARTY-NOTICES.md')
+    } finally {
+      fs.rmSync(repo, { recursive: true, force: true })
     }
   })
 })
