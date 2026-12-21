@@ -18,6 +18,13 @@ updated) so the doctor, the popup mirror and diagnostics answer from one
 status source; `defineResilientStore` wraps the M3 facade with a mirror
 backup so a corrupted store recovers from its last-known-good envelope
 through the same migration chain ("corrupted store recovers without data
-loss when backups exist") and reports its heal verdict. Bench: matrix
-lookups ≤ 0.02 ms p95, the backoff climb ≤ 0.005 ms p95, controller
-construction + snapshot ≤ 0.05 ms p95.
+loss when backups exist") and reports its heal verdict. The status side is
+now wired end-to-end: `readResilienceSnapshot`/`resilienceSurfaceState`
+are the validated reader every surface shares — the doctor renders the
+`bridge.reconnect` check (reconnecting warn, given-up → the start-bridge
+fix, recovery ok with the resync outcome), the popup health line tells the
+reconnect/recovery story with localized copy, and the diagnostics bundle
+carries the snapshot verbatim under `resilience.bridge` — one status
+source across surfaces, hostile storage and ports always contained.
+Bench: matrix lookups ≤ 0.02 ms p95, the backoff climb ≤ 0.005 ms p95,
+controller construction + snapshot ≤ 0.05 ms p95.
