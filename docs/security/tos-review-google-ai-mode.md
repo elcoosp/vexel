@@ -37,3 +37,11 @@
 - Recorded by: maintainer cutting the M96 store release
 - Recorded at: implementation of M96 (this changeset)
 - Next review trigger: the adapter gaining a new action class (e.g. any send-adjacent seam), or a change in Google's automation/data terms.
+
+## 6. M191 re-affirmation (2026-12-21)
+
+The M191 compliance pass re-measured the action inventory against the
+adapter source: unchanged — one guarded chip-remove click, no send seam,
+structural anchors only. The review above stands; the registry row
+(`docs/security/tos-reviews.yml`, `counselSignOff: pending`) carries the
+counsel sign-off state, which the M191 gate reports external-pending.
