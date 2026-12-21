@@ -139,6 +139,13 @@ export interface DoctorPorts {
    * keep the existing checks exactly.
    */
   companionVersion?(): Promise<CompanionVersionProbe | null>
+  /**
+   * M186: the published bridge reconnect snapshot (the background monitor
+   * publishes it; the surface binds the read). Optional like the M67/M69
+   * probes — hosts without the snapshot keep the 10 M38 checks exactly,
+   * and the bridge.reconnect finding is simply not emitted.
+   */
+  resilienceStatus?(): Promise<DoctorResilienceStatus | null>
 }
 
 /**
@@ -151,6 +158,21 @@ export interface PlatformSupport {
   degraded: readonly string[]
   /** Features absent on this browser. */
   missing: readonly string[]
+}
+
+/**
+ * M186 (milestones/M186.md): the published reconnect snapshot, read as a
+ * structural view so the engine stays decoupled from the storage seam —
+ * the surface binds it from the `vexel:resilience-status` record the
+ * background monitor publishes (one status source for doctor, popup and
+ * diagnostics).
+ */
+export interface DoctorResilienceStatus {
+  state: 'idle' | 'probing' | 'waiting' | 'recovered' | 'given-up'
+  attempts: number
+  recoveredAt: number | null
+  /** Outcome of the post-recovery resync; null = none ran yet. */
+  resyncOk: boolean | null
 }
 
 /** Storage is treated as tight from this ratio on (M38: quota check). */
@@ -400,6 +422,71 @@ export async function runDoctorChecks(ports: DoctorPorts): Promise<DoctorFinding
         status: 'warn',
         reason: mismatch.summary + ' — ' + mismatch.fix,
         fix: mismatch.command !== null ? 'update-companion' : 'update-extension',
+      })
+    }
+  }
+
+  // 14 — bridge auto-reconnect (M186): "Status UX consistent across
+  // surfaces." The M186 monitor publishes the reconnect snapshot; the
+  // doctor renders the same recovery story the popup line and the
+  // diagnostics bundle tell. Structural view (like PlatformSupport): the
+  // engine stays decoupled from the storage seam. A hostile port is a
+  // contained failure — the check run never breaks.
+  let reconnect: DoctorResilienceStatus | null = null
+  if (ports.resilienceStatus) {
+    try {
+      reconnect = (await ports.resilienceStatus()) ?? null
+    } catch {
+      // Status read failed — the ten earlier checks still answer.
+      reconnect = null
+    }
+  }
+  if (
+    reconnect &&
+    reconnect.state !== 'idle' &&
+    !(reconnect.state === 'recovered' && reconnect.attempts === 0)
+  ) {
+    if (reconnect.state === 'given-up') {
+      findings.push({
+        id: 'bridge.reconnect',
+        status: 'warn',
+        reason:
+          'the bridge is unreachable and auto-reconnect gave up after ' +
+          reconnect.attempts +
+          ' attempts — start the companion to continue',
+        fix: 'start-bridge',
+      })
+    } else if (reconnect.state === 'recovered') {
+      if (reconnect.resyncOk === false) {
+        findings.push({
+          id: 'bridge.reconnect',
+          status: 'warn',
+          reason:
+            'the bridge reconnected after ' +
+            reconnect.attempts +
+            ' attempts — the post-recovery resync failed; the next steady probe refreshes it',
+          fix: 'none',
+        })
+      } else {
+        findings.push({
+          id: 'bridge.reconnect',
+          status: 'ok',
+          reason:
+            'the bridge reconnected after ' +
+            reconnect.attempts +
+            ' attempts — bridge-derived state was resynced',
+          fix: 'none',
+        })
+      }
+    } else {
+      findings.push({
+        id: 'bridge.reconnect',
+        status: 'warn',
+        reason:
+          'the bridge is reconnecting (attempt ' +
+          reconnect.attempts +
+          ') — the next probe follows the backoff and capabilities resync on recovery',
+        fix: 'none',
       })
     }
   }
