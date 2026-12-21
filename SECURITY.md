@@ -34,6 +34,16 @@ whether the issue is exploitable without a local workspace registration.
 4. **Disclosure** — coordinated, **90 days** after the fix ships (or at the
    reporter's preference), crediting the reporter unless they ask not to.
 
+## Bug bounty
+
+Milestone [M189](milestones/M189.md) funds the reports this process
+consumes: valid in-scope findings earn rewards against the threat-model
+severity table (S0 3,000–7,500 USD … S3 credit). The full program —
+scope, rewards, triage SLAs and duplicate handling — is published at
+[docs/security/bounty.md](docs/security/bounty.md); the triage machinery
+is rehearsed by the committed
+[bounty drill report](docs/releases/bounty-drill.md).
+
 ## Safe harbour
 
 We consider good-faith security research a contribution, not an attack.
