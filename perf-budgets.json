@@ -54,6 +54,10 @@
       "medianMs": 0.1,
       "origin": "measured (M180 lab run, this runner class) — the render-ahead build+commit round (3×40-node off-tree builds, one swap each)"
     },
+    "frame-timeline-analyzer": {
+      "medianMs": 5,
+      "origin": "measured 1.645 ms p95 (M180 bench, this runner class) — the frame-by-frame diff over a 600-frame streaming-shaped timeline (growing surface set + one wheel-attributed scroll window), the shared math the stream-5k-tokens/scroll-60s vexelFlickerFrames + vexelScrollJumps rows read (packages/extension/bench/frame-timeline.bench.ts)"
+    },
     "motion-spec-audit": {
       "medianMs": 0.1,
       "origin": "measured (M181 bench, this runner class) — auditMotionInteractions over the shipped 14-interaction registry: 0.016–0.043 ms p95 across runs; the checklist audit the M181 acceptance criterion names must stay noise so the spec is consulted freely (packages/ui/bench/motion-spec.bench.ts)"
@@ -79,9 +83,11 @@
     "stream-5k-tokens": {
       "inpP95Ms": 100,
       "cls": 0.01,
-      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms while streaming' + 'CLS = 0 from Vexel' (0.01 = float-sum tolerance); M180 (milestones/M180.md) lands the enforcement — vexelCls attributes shifts to data-vexel-ui sources (evaluateStreamCls in features/stream-stability.ts) and vexelLongTaskCount 0 pins the ROADMAP §9 streaming row",
+      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms while streaming' + 'CLS = 0 from Vexel' (0.01 = float-sum tolerance); M180 (milestones/M180.md) lands the enforcement — vexelCls attributes shifts to data-vexel-ui sources (evaluateStreamCls in features/stream-stability.ts), vexelLongTaskCount 0 pins the ROADMAP §9 streaming row, and the recorded frame timeline's frame-by-frame diff gates the M180 AC rows below (features/frame-timeline.ts)",
       "vexelCls": 0.01,
-      "vexelLongTaskCount": 0
+      "vexelLongTaskCount": 0,
+      "vexelFlickerFrames": 0,
+      "vexelScrollJumps": 0
     },
     "load-100-turns": {
       "heapMb": 40,
@@ -107,7 +113,9 @@
       "cls": 0.01,
       "vexelMainThreadMaxMs": 16,
       "vexelMainThreadOverCount": 0,
-      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms' + 'CLS = 0 from Vexel' during interaction; M179 (milestones/M179.md) AC 'No main-thread task > 16 ms from Vexel during scroll' — the scroll-path seams bracket as vexel-scroll:* measures (features/scroll-main-thread.ts) and the runner gates the worst span through evaluateScrollMainThread"
+      "vexelFlickerFrames": 0,
+      "vexelScrollJumps": 0,
+      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms' + 'CLS = 0 from Vexel' during interaction; M179 (milestones/M179.md) AC 'No main-thread task > 16 ms from Vexel during scroll' — the scroll-path seams bracket as vexel-scroll:* measures (features/scroll-main-thread.ts) and the runner gates the worst span through evaluateScrollMainThread; M180 (milestones/M180.md) ACs 'No visible flicker in recorded timelines (frame analysis).' and 'Scroll position stable.' ride the same scenario's recorded frame timeline (features/frame-timeline.ts): wheel-attributed deltas are the user reading, everything else ≥ 2 px is a jump"
     },
     "palette-open-filter": {
       "inpP95Ms": 100,
