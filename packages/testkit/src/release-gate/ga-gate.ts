@@ -140,13 +140,31 @@ export interface LedgerRow {
 /**
  * Parse the M0 ledger's finding rows. Exported for the release gates
  * that re-verify the ledger over their own severity criteria (M176:
- * "No S0/S1 open.") — one parser, one format, no per-gate dialects.
+ * "No S0/S1 open.", M198: "No S0/S1/S2 open without waiver.") — one
+ * parser, one format, no per-gate dialects.
+ *
+ * The status cell may carry a parenthetical note (`partial (… tick-stop
+ * + observer queue are M10)`) or a pointer (`deferred → M11 (…)`);
+ * M198's sweep must see those rows or a stale deferral passes by
+ * invisibility. The classification matches scripts/audit-m0-ledger.ts:
+ * the cell CONTAINS deferred/partial, everything else is fixed.
  */
 export function parseLedger(markdown: string): LedgerRow[] {
   const rows: LedgerRow[] = []
   for (const line of markdown.split('\n')) {
-    const m = /^\|\s*([A-Z]+-\d+)\s*\|\s*(S\d)\s*\|\s*([A-Za-z-]+)\s*\|/.exec(line)
-    if (m !== null) rows.push({ id: m[1], severity: m[2], status: m[3] })
+    const m = /^\|\s*([A-Z]+-\d+)\s*\|\s*(S\d)\s*\|\s*([^|]+)\|/.exec(line)
+    if (m === null) continue
+    const cell = m[3].trim()
+    // fixed ONLY when the cell says fixed; anything unclassified stays
+    // non-fixed so a novel status is triaged, never silently closed.
+    const status = cell.includes('deferred')
+      ? 'deferred'
+      : cell.includes('partial')
+        ? 'partial'
+        : cell.includes('fixed')
+          ? 'fixed'
+          : cell
+    rows.push({ id: m[1]!, severity: m[2]!, status })
   }
   return rows
 }
