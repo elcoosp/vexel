@@ -195,6 +195,13 @@ export interface DistPlanInput {
   /** The release commit for the provenance materials. */
   readonly gitCommit?: string
   readonly releasedAt?: string
+  /**
+   * M191 (milestones/M191.md): "Notices included in every artifact." — the
+   * generated THIRD-PARTY-NOTICES.md content, shipped beside the binaries
+   * and published with the npm shim. Omitted → the tree carries no notices
+   * (the M191 artifacts leg fails the release prep instead of guessing).
+   */
+  readonly notices?: string
 }
 
 /** One normalized artifact row inside a plan. */
@@ -237,6 +244,11 @@ export interface DistPlan {
   readonly npmShim: DistNpmShim
   readonly provenanceJson: string
   readonly sbomJson: string
+  /**
+   * M191: the third-party notices shipped beside the binaries (null when
+   * the caller omitted them — an honest absence, reported by the M191 gate).
+   */
+  readonly notices: string | null
   /** Present (honest) in dev mode only. */
   readonly unsignedNotice: string | null
   readonly releasedAt: string | null
@@ -344,6 +356,8 @@ export function planCompanionDist(input: DistPlanInput): DistPlan {
     mergeCommand:
       'lipo -create vexel-companion-darwin-arm64 vexel-companion-darwin-x64 -output vexel-companion-macos-universal',
   }
+  const notices =
+    typeof input.notices === 'string' && input.notices.length > 0 ? input.notices : null
   return {
     schema: DIST_PLAN_SCHEMA,
     version: input.version,
@@ -364,7 +378,9 @@ export function planCompanionDist(input: DistPlanInput): DistPlan {
     },
     pkgbuild: buildPkgbuildFromRows(input.version, ordered),
     installScript: buildInstallScriptFromRows(input.version, input.mode, ordered),
-    npmShim: { files: buildNpmShimFilesFromRows(input.version, input.mode, ordered) },
+    npmShim: {
+      files: buildNpmShimFilesFromRows(input.version, input.mode, ordered, notices),
+    },
     provenanceJson: buildDistProvenanceFromRows(
       input.version,
       input.mode,
@@ -373,6 +389,7 @@ export function planCompanionDist(input: DistPlanInput): DistPlan {
       input.releasedAt ?? null
     ),
     sbomJson: buildDistSbomFromRows(input.version, ordered),
+    notices,
     unsignedNotice: input.mode === 'dev' ? DIST_UNSIGNED_NOTICE : null,
     releasedAt: input.releasedAt ?? null,
   }
@@ -639,20 +656,28 @@ const NPM_PLATFORM_KEYS: Readonly<Record<string, string>> = {
 
 function npmShimRows(
   version: string,
-  artifacts: readonly DistPlanArtifact[]
+  artifacts: readonly DistPlanArtifact[],
+  notices: string | null
 ): Record<'package.json' | 'bin.js' | 'dist-manifest.json', string> {
   const optionalDeps: Record<string, string> = {}
   for (const row of artifacts) {
     optionalDeps[COMPANION_NPM_SCOPE + '-' + (NPM_PLATFORM_KEYS[row.target] ?? row.target)] =
       version
   }
+  // M191: when the release carries the third-party notices, the shim's
+  // files array publishes them beside the launcher (the npm package's
+  // only license surface).
+  const files =
+    notices === null
+      ? ['bin.js', 'dist-manifest.json']
+      : ['bin.js', 'dist-manifest.json', 'THIRD-PARTY-NOTICES.md']
   const pkg = {
     name: COMPANION_NPM_SCOPE,
     version,
     description: 'Verified-binary launcher for the Vexel companion daemon.',
     license: 'MIT',
     bin: { 'vexel-companion': 'bin.js' },
-    files: ['bin.js', 'dist-manifest.json'],
+    files,
     engines: { node: '>=22' },
     // Optional platform packages: npm fetches the artifact with its own
     // integrity guarantee; NO postinstall script ever runs (M68).
@@ -984,10 +1009,11 @@ function buildInstallScriptFromRows(
 function buildNpmShimFilesFromRows(
   version: string,
   mode: DistSigningMode,
-  artifacts: readonly DistPlanArtifact[]
+  artifacts: readonly DistPlanArtifact[],
+  notices: string | null
 ): Record<'package.json' | 'bin.js' | 'dist-manifest.json', string> {
   void mode
-  return npmShimRows(version, artifacts)
+  return npmShimRows(version, artifacts, notices)
 }
 function buildDistProvenanceFromRows(
   version: string,
