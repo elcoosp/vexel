@@ -621,6 +621,11 @@ inMemoryOnly:
     retention: Tab lifetime
 
 egress:
+  # M190 (docs/audits/privacy-review-report.md): this section is the
+  # EXHAUSTIVE egress surface and every row is re-measured against the
+  # code by packages/testkit/src/privacy-review/review.ts — a fetching
+  # module without a channel row here fails the review (and a channel
+  # whose module stops fetching is flagged stale).
   - target: 127.0.0.1:49152
     when: >-
       Optional local bridge, started by you (pnpm dev:bridge); every /v1 call
@@ -631,6 +636,43 @@ egress:
       your prompt to the assistant you are already using — Vexel performs no
       network requests of its own from content scripts (PRIV-04, enforced by
       tests including the M20 built-chunk scan)
+  - target: The https metrics endpoint you configure (opt-in, M172)
+    when: >-
+      Only the six fixed event-family day-bucket COUNTS, and only after
+      you enable aggregate metrics AND enter your own endpoint AND click
+      send on the transparency page (the preview is byte-identical to
+      the transmitted body). No default endpoint exists — with defaults
+      nothing can leave the device
+  - target: The selector hot-patch feed URL you configure (opt-in, M188)
+    when: >-
+      Only the maintainer-signed selector hot-patch feed, fetched only
+      when you turn the channel on and configure a feed URL; the
+      Ed25519 verification is fail-closed and a failed fetch degrades to
+      the bundled tables. Off by default
+  - target: The page behind a citation or reader link you click (on-demand, M121)
+    when: >-
+      Only when you click a citation or reader action: the background
+      requests the optional per-origin permission on your gesture, then
+      a single timed GET (status only for dead-link checks, capped 512 kB
+      for reader text). No automatic fetching, no caching, no telemetry
+  - target: Skill registries — skills.sh / raw.githubusercontent.com / api.github.com
+    when: >-
+      The bridge process (started by you) contacts these ONLY when you
+      search or install a skill (M8/M90): registry search queries and
+      the tarball/metadata download of the skill YOU chose, each
+      receipt-checked and quarantine-gated (M23) before it lands on disk
+  - target: Package registries — registry.npmjs.org / pypi.org / crates.io
+    when: >-
+      The companion's package-sanity check (M119), run only when YOU ask
+      for it on an AI-proposed dependency: existence/typosquat/deprecated
+      metadata lookups of package NAMES. No source code, no lockfiles,
+      no workspace content is transmitted
+  - target: The MCP servers you configure (stdio or HTTP, M97)
+    when: >-
+      The companion speaks ONLY to the MCP servers you registered
+      (stdio children with a minimal env, or the HTTP URLs you set) and
+      only the tool calls you invoke through the M98 user-invoked flow —
+      never an autonomous loop
 
 forgetEverything:
   control: 'Options page "Clear all Vexel data" (confirmation dialog)'
