@@ -70,3 +70,25 @@ state animates.
 audit over the 14-interaction registry ≤ 0.10 ms p95 (measured
 0.016–0.043 ms), checklist build ≤ 0.10 ms p95 (measured 0.030 ms),
 reduced-motion table ≤ 0.02 ms p95 (measured 0.0006 ms).
+
+## Before/after capture (M181, generated — do not edit by hand)
+
+Generated: 2026-12-21T10:47:13.180Z — `pnpm motion:capture` runs the shipped
+`animate()` in real Chromium and samples every rendered frame of the
+palette-dock tap spring-back at both tunings (the raw-frame traces live in
+`docs/motion-audit/captures/release-{before,after}.json`).
+
+| Tuning | Preset | Resolved duration | Measured settle | Frames |
+|---|---|---|---|---|
+| Before (M32) | raw spring 550/28/1 | 433 ms | 250 ms | 25 |
+| After (M181) | MOTION_PRESETS.release = spring 550/32/1 | 313 ms | 249.9 ms | 18 |
+
+The retune changed one number (damping 28 → 32, same stiffness/mass); the
+REAL resolved duration — read off `document.getAnimations()` from the same
+resolution path every feature shares — moves 433 ms → 313 ms,
+the plan's numbers. The measured rendered settle (250 ms → 249.9 ms at the
+0.001 scale-ε floor of the DOM matrix) sits below both: the spring's
+last ~60 ms tail is sub-ε and invisible in the compositor frames, so the
+perceived difference is the response-tail length, not the visible-rest
+point. Interruptibility and the reduced-motion end-state fallback are
+unchanged (the same `animate()` path, `waapi-reduced-motion.test.ts`).
