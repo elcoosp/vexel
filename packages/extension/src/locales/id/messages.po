@@ -49,7 +49,7 @@ msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, other {# referensi}}"
 
 #. placeholder {0}: String(attached)
-#: src/features/live-context-surface.ts:232
+#: src/features/live-context-surface.ts:233
 msgid "{0} attachment(s) composed into the draft"
 msgstr "{0} attachment(s) composed into the draft"
 
@@ -90,7 +90,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} duplikat dilewati"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:152
+#: src/popup.ts:177
 msgid "{0} features degraded"
 msgstr "{0} fitur terdegradasi"
 
@@ -100,7 +100,7 @@ msgid "{0} files"
 msgstr "{0} berkas"
 
 #. placeholder {0}: plan.count
-#: src/features/live-context-surface.ts:129
+#: src/features/live-context-surface.ts:130
 msgid "{0} files changed since attached"
 msgstr "{0} files changed since attached"
 
@@ -266,7 +266,7 @@ msgstr "{name}: tipe berkas tidak dikenal — lampirkan teks, kode atau gambar"
 msgid "{pct}% match"
 msgstr "{pct}% cocok"
 
-#: src/doctor/surface.ts:320
+#: src/doctor/surface.ts:350
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} masalah ditemukan — semuanya memiliki perbaikan"
 
@@ -369,7 +369,7 @@ msgstr "Log aktivitas"
 msgid "Add"
 msgstr "Tambah"
 
-#: src/features/code-save.ts:956
+#: src/features/code-save.ts:963
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Tambah ekstensi berkas terlebih dahulu (misal .{suggestedExt})"
 
@@ -419,11 +419,11 @@ msgstr "Model AI"
 msgid "All"
 msgstr "Semua"
 
-#: src/doctor/surface.ts:320
+#: src/doctor/surface.ts:350
 msgid "All checks passed"
 msgstr "Semua pemeriksaan lulus"
 
-#: src/doctor/surface.ts:161
+#: src/doctor/surface.ts:191
 msgid "All features healthy"
 msgstr "Semua fitur sehat"
 
@@ -447,7 +447,7 @@ msgstr "Semua aturan (bukti dan status)"
 msgid "All sites"
 msgstr "Semua situs"
 
-#: src/popup.ts:148
+#: src/popup.ts:173
 msgid "All systems normal"
 msgstr "Semua sistem normal"
 
@@ -552,9 +552,9 @@ msgstr "Terapkan setiap berkas dari jawaban ini sebagai satu batch atomik"
 msgid "Apply import"
 msgstr "Terapkan impor"
 
-#: src/features/code-save.ts:872
-#: src/features/code-save.ts:928
-#: src/features/code-save.ts:938
+#: src/features/code-save.ts:879
+#: src/features/code-save.ts:935
+#: src/features/code-save.ts:945
 msgid "Apply merged"
 msgstr "Terapkan yang digabungkan"
 
@@ -566,7 +566,7 @@ msgstr "Terapkan teks mode"
 msgid "Apply only"
 msgstr "Hanya terapkan"
 
-#: src/features/code-save.ts:524
+#: src/features/code-save.ts:531
 msgid "Apply patch"
 msgstr "Terapkan patch"
 
@@ -656,11 +656,11 @@ msgstr "Lampirkan keluaran perintah"
 msgid "Attach crop"
 msgstr "Lampirkan potongan"
 
-#: src/features/live-context-surface.ts:169
+#: src/features/live-context-surface.ts:170
 msgid "Attach diffs"
 msgstr "Attach diffs"
 
-#: src/features/live-context-surface.ts:134
+#: src/features/live-context-surface.ts:135
 msgid "Attach diffs to send only what changed, or refresh the full content."
 msgstr "Attach diffs to send only what changed, or refresh the full content."
 
@@ -812,7 +812,7 @@ msgstr "otomatis"
 msgid "Auto"
 msgstr "Otomatis"
 
-#: src/popup.ts:210
+#: src/popup.ts:240
 msgid "Auto ({code})"
 msgstr "Otomatis ({code})"
 
@@ -899,11 +899,11 @@ msgstr "Jembatan"
 msgid "Bridge journal purged"
 msgstr "Jurnal jembatan dibersihkan"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:173
 msgid "Bridge not paired"
 msgstr "Jembatan tidak dipasangkan"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:164
 msgid "Bridge not reachable"
 msgstr "Jembatan tidak dapat dijangkau"
 
@@ -911,13 +911,13 @@ msgstr "Jembatan tidak dapat dijangkau"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Jembatan opsional — pasangkan nanti dari popup"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:166
 msgid "Bridge outdated"
 msgstr "Jembatan usang"
 
-#: src/doctor/surface.ts:143
-#: src/popup.ts:239
-#: src/popup.ts:688
+#: src/doctor/surface.ts:173
+#: src/popup.ts:269
+#: src/popup.ts:718
 msgid "Bridge paired"
 msgstr "Jembatan dipasangkan"
 
@@ -929,11 +929,29 @@ msgstr "Jembatan dipasangkan — permintaan tanda tangan diaktifkan"
 msgid "Bridge pairing"
 msgstr "Pemasantian jembatan"
 
-#: src/popup.ts:234
+#: src/popup.ts:264
 msgid "Bridge pairing expired — pair again"
 msgstr "Pemasantian jembatan kedaluwarsa — pasangkan lagi"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:170
+msgid "Bridge reconnect gave up"
+msgstr "Penghubungan ulang jembatan ditinggalkan"
+
+#: src/doctor/surface.ts:168
+#: src/popup.ts:168
+msgid "Bridge reconnected"
+msgstr "Jembatan terhubung ulang"
+
+#: src/doctor/surface.ts:171
+msgid "Bridge reconnecting"
+msgstr "Menghubungkan ulang jembatan"
+
+#. placeholder {0}: surface.attempts
+#: src/popup.ts:158
+msgid "Bridge reconnecting (attempt {0})"
+msgstr "Menghubungkan ulang jembatan (percobaan {0})"
+
+#: src/doctor/surface.ts:164
 msgid "Bridge running"
 msgstr "Jembatan berjalan"
 
@@ -941,11 +959,15 @@ msgstr "Jembatan berjalan"
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge tidak dapat dijangkau — jurnal tersimpan"
 
-#: src/popup.ts:696
+#: src/popup.ts:163
+msgid "Bridge unreachable — reconnect gave up"
+msgstr "Jembatan tidak dapat dijangkau — penghubungan ulang ditinggalkan"
+
+#: src/popup.ts:726
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge tidak dapat dijangkau — jalankan dan coba lagi"
 
-#: src/popup.ts:248
+#: src/popup.ts:278
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Versi Bridge: {bridgeRoot}"
 
@@ -953,11 +975,11 @@ msgstr "Versi Bridge: {bridgeRoot}"
 msgid "Browse"
 msgstr "Jelajahi"
 
-#: src/doctor/surface.ts:153
+#: src/doctor/surface.ts:183
 msgid "Browser supported"
 msgstr "Browser didukung"
 
-#: src/doctor/surface.ts:153
+#: src/doctor/surface.ts:183
 msgid "Browser unsupported"
 msgstr "Browser tidak didukung"
 
@@ -1006,7 +1028,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "elektor bawaan (tidak ada patch diterapkan)"
 
 #: src/options.ts:106
-#: src/popup.ts:283
+#: src/popup.ts:313
 msgid "Cache answers on this device"
 msgstr "Cache jawaban di perangkat ini"
 
@@ -1030,7 +1052,7 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Cache tukaran terakhir ({0} giliran) • Membaca"
 
 #: src/features/carryover-panel.ts:383
-#: src/features/code-save.ts:296
+#: src/features/code-save.ts:303
 #: src/features/export-dialog.ts:283
 #: src/features/export-panel.ts:350
 #: src/features/intake-drop.ts:808
@@ -1121,7 +1143,7 @@ msgstr "Ubah"
 #: src/features/compare-panel.ts:518
 #: src/features/compare-panel.ts:550
 #: src/features/compare-panel.ts:552
-#: src/features/live-context-surface.ts:143
+#: src/features/live-context-surface.ts:144
 msgid "changed"
 msgstr "diubah"
 
@@ -1227,8 +1249,8 @@ msgstr "Bersihkan semua data Vexel"
 msgid "Clear all Vexel data?"
 msgstr "Bersihkan semua data Vexel?"
 
-#: src/popup.ts:286
-#: src/popup.ts:649
+#: src/popup.ts:316
+#: src/popup.ts:679
 msgid "Clear cached threads"
 msgstr "Bersihkan thread tercache"
 
@@ -1254,8 +1276,8 @@ msgstr "Bersihkan vektor"
 msgid "Cleared {0} storage entries"
 msgstr "Dibersihkan {0} entri penyimpanan"
 
-#: src/popup.ts:285
-#: src/popup.ts:646
+#: src/popup.ts:315
+#: src/popup.ts:676
 msgid "Cleared ✓"
 msgstr "Dibersihkan ✓"
 
@@ -1514,7 +1536,7 @@ msgid "Command"
 msgstr "Command"
 
 #: src/options.ts:111
-#: src/popup.ts:398
+#: src/popup.ts:428
 msgid "Command palette"
 msgstr "Command palette"
 
@@ -1530,19 +1552,19 @@ msgstr "Pesan commit disalin"
 msgid "Companion"
 msgstr "Companion"
 
-#: src/doctor/surface.ts:157
+#: src/doctor/surface.ts:187
 msgid "Companion not registered"
 msgstr "Companion tidak terdaftar"
 
-#: src/doctor/surface.ts:159
+#: src/doctor/surface.ts:189
 msgid "Companion protocol current"
 msgstr "Protokol companion terkini"
 
-#: src/doctor/surface.ts:159
+#: src/doctor/surface.ts:189
 msgid "Companion protocol mismatch"
 msgstr "Ketidakcocokan protokol companion"
 
-#: src/doctor/surface.ts:157
+#: src/doctor/surface.ts:187
 msgid "Companion registered"
 msgstr "Companion terdaftar"
 
@@ -1602,13 +1624,13 @@ msgstr "Connect a Project Folder"
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:231
+#: src/doctor/surface.ts:261
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
 msgstr "Connected folder: {0}"
 
-#: src/popup.ts:253
+#: src/popup.ts:283
 msgid "Connected folder: {localFolderRoot}"
 msgstr "Connected folder: {localFolderRoot}"
 
@@ -1678,13 +1700,13 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "Conversation exported ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:662
+#: src/popup.ts:692
 msgid "Copied"
 msgstr "Copied"
 
-#: src/doctor/surface.ts:205
-#: src/doctor/surface.ts:248
-#: src/doctor/surface.ts:258
+#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:278
+#: src/doctor/surface.ts:288
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "Copied — run it in a terminal and re-run the checks"
 
@@ -1692,7 +1714,7 @@ msgstr "Copied — run it in a terminal and re-run the checks"
 msgid "Copied {kb} KB — a large copy"
 msgstr "Copied {kb} KB — a large copy"
 
-#: src/popup.ts:633
+#: src/popup.ts:663
 msgid "Copied ✓"
 msgstr "Copied ✓"
 
@@ -1721,8 +1743,8 @@ msgstr "Copied with unverified syntax (Line {errLine})"
 #: src/features/palette/view.ts:102
 #: src/features/snippet-panel.ts:404
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:264
-#: src/popup.ts:664
+#: src/popup.ts:294
+#: src/popup.ts:694
 msgid "Copy"
 msgstr "Copy"
 
@@ -1774,7 +1796,7 @@ msgstr "Copy comparison as Markdown"
 msgid "Copy CSV"
 msgstr "Copy CSV"
 
-#: src/popup.ts:636
+#: src/popup.ts:666
 msgid "Copy diagnostics"
 msgstr "Copy diagnostics"
 
@@ -1787,15 +1809,15 @@ msgstr "Copy digest as Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:206
+#: src/doctor/surface.ts:236
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:249
+#: src/doctor/surface.ts:279
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
-#: src/doctor/surface.ts:259
+#: src/doctor/surface.ts:289
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "Gagal menyalin — perintahnya adalah: {COMPANION_UPDATE_COMMAND}"
 
@@ -2050,7 +2072,7 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "Nonaktif — instruksi yang tidak tepercaya memerlukan pengaktifan eksplisit."
 
 #: src/features/budget-panel.ts:301
-#: src/features/live-context-surface.ts:181
+#: src/features/live-context-surface.ts:182
 #: src/features/personalization.ts:614
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
@@ -2401,9 +2423,9 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "Permintaan yang gagal"
 
-#: src/features/code-save.ts:766
-#: src/features/code-save.ts:798
-#: src/features/code-save.ts:1013
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:1020
 msgid "Failed to write file"
 msgstr "Gagal menulis file"
 
@@ -2437,11 +2459,11 @@ msgid "Favorites apply to a branch leaf."
 msgstr "Favorit berlaku untuk cabang daun."
 
 #: src/options.ts:58
-#: src/popup.ts:409
+#: src/popup.ts:439
 msgid "Features"
 msgstr "Fitur"
 
-#: src/doctor/surface.ts:161
+#: src/doctor/surface.ts:191
 msgid "Features degraded"
 msgstr "Fitur terdegradasi"
 
@@ -2458,7 +2480,7 @@ msgstr "Mengambil…"
 msgid "file"
 msgstr "file"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:696
 msgid "File exists — review the diff, then overwrite:"
 msgstr "File sudah ada — tinjau diff, lalu timpa:"
 
@@ -2469,7 +2491,7 @@ msgstr "berkas"
 
 #: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:98
-#: src/popup.ts:270
+#: src/popup.ts:300
 msgid "Files"
 msgstr "File"
 
@@ -2544,11 +2566,11 @@ msgid "First message"
 msgstr "Hanya pesan pertama"
 
 #: src/options.ts:115
-#: src/popup.ts:402
+#: src/popup.ts:432
 msgid "First-run onboarding"
 msgstr "Pemulaan saat pertama kali"
 
-#: src/doctor/surface.ts:294
+#: src/doctor/surface.ts:324
 msgid "Fix"
 msgstr "Perbaiki"
 
@@ -2573,7 +2595,7 @@ msgstr "Perbaikan dibatalkan"
 msgid "Fix: {0}"
 msgstr "Perbaikan: {0}"
 
-#: src/features/code-save.ts:377
+#: src/features/code-save.ts:384
 msgid "Folder"
 msgstr "Folder"
 
@@ -2591,15 +2613,15 @@ msgstr "Konteks folder dari {folderName}: {0} file, {1} dilewati · {2} token"
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "Konteks folder dioptimalkan: {0} → {1} token, {2} dikecualikan — setiap perubahan tercantum dalam lampiran"
 
-#: src/doctor/surface.ts:234
+#: src/doctor/surface.ts:264
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "Folder tidak terhubung — pilih satu dari popup atau palet"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:179
 msgid "Folder permission lost"
 msgstr "Izin folder hilang"
 
-#: src/features/code-save.ts:282
+#: src/features/code-save.ts:289
 msgid "folder/filename.ext"
 msgstr "folder/namafile.ext"
 
@@ -2615,11 +2637,11 @@ msgstr "Konteks forge dilampirkan ke composer (tidak dikirim)."
 msgid "Forge context copied — no composer found on this tab."
 msgstr "Konteks forge disalin — tidak ada composer di tab ini."
 
-#: src/popup.ts:230
+#: src/popup.ts:260
 msgid "Forget bridge"
 msgstr "Lupakan bridge"
 
-#: src/popup.ts:708
+#: src/popup.ts:738
 msgid "Forgotten ✓"
 msgstr "Dilupakan ✓"
 
@@ -2927,7 +2949,7 @@ msgid "Install failed: {errMsg}"
 msgstr "Instalasi gagal: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:401
+#: src/popup.ts:431
 msgid "Instant preview cache"
 msgstr "Cache pratinjau instan"
 
@@ -3017,7 +3039,7 @@ msgstr "Simpan"
 msgid "Keep changes"
 msgstr "Pertahankan perubahan"
 
-#: src/features/code-save.ts:723
+#: src/features/code-save.ts:730
 msgid "Keep current file"
 msgstr "Simpan file saat ini"
 
@@ -3073,7 +3095,7 @@ msgstr "Percobaan terakhir {at}: {0}"
 msgid "last check: {0}"
 msgstr "emeriksaan terakhir: {0}"
 
-#: src/popup.ts:272
+#: src/popup.ts:302
 msgid "Last prompt"
 msgstr "Prompt terakhir"
 
@@ -3091,7 +3113,7 @@ msgstr "utusan terakhir: {0}"
 msgid "left in place"
 msgstr "dibiarkan di tempat"
 
-#: src/popup.ts:238
+#: src/popup.ts:268
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Token legacy dipasangkan — pasangkan lagi untuk meningkatkan"
 
@@ -3161,7 +3183,7 @@ msgstr "Umpan balik lint"
 msgid "Listening — speak now"
 msgstr "Mendengarkan — bicara sekarang"
 
-#: src/features/live-context-surface.ts:232
+#: src/features/live-context-surface.ts:233
 msgid "Live context"
 msgstr "Live context"
 
@@ -3189,7 +3211,7 @@ msgstr "Memuat alat…"
 msgid "Loading..."
 msgstr "Memuat..."
 
-#: src/popup.ts:247
+#: src/popup.ts:277
 msgid "Local Bridge Connected"
 msgstr "Jembatan Lokal Terhubung"
 
@@ -3201,11 +3223,11 @@ msgstr "Embedding lokal bersifat opsional — aktifkan di pengaturan di bawah."
 msgid "Local engines only"
 msgstr "Hanya mesin lokal"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:177
 msgid "Local folder connected"
 msgstr "Folder lokal terhubung"
 
-#: src/popup.ts:252
+#: src/popup.ts:282
 msgid "Local Folder Connected"
 msgstr "Folder Lokal Terhubung"
 
@@ -3267,7 +3289,7 @@ msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:141
 msgid "MCP result inserted"
 msgstr "Hasil MCP disisipkan"
 
@@ -3296,23 +3318,23 @@ msgstr "Catatan"
 msgid "Memory notes list"
 msgstr "Daftar catatan"
 
-#: src/features/code-save.ts:856
+#: src/features/code-save.ts:863
 msgid "Merge"
 msgstr "Gabungkan"
 
-#: src/features/code-save.ts:940
+#: src/features/code-save.ts:947
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Penggabungan gagal — file berubah di disk; buka kembali dan tinjau"
 
-#: src/features/code-save.ts:873
+#: src/features/code-save.ts:880
 msgid "Merge preview ready"
 msgstr "Pratinjau penggabungan siap"
 
-#: src/features/code-save.ts:897
+#: src/features/code-save.ts:904
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Digabungkan ke {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:874
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Versi yang digabungkan (edit di disk Anda + blok ini):"
 
@@ -3367,7 +3389,7 @@ msgstr "Bisukan"
 msgid "Mute this suggestion"
 msgstr "Bisukan saran ini"
 
-#: src/features/live-context-surface.ts:180
+#: src/features/live-context-surface.ts:181
 msgid "Mute thread"
 msgstr "Mute thread"
 
@@ -3407,11 +3429,11 @@ msgstr "Tidak pernah untuk file ini"
 msgid "New"
 msgstr "Baru"
 
-#: src/features/code-save.ts:457
+#: src/features/code-save.ts:464
 msgid "new folder"
 msgstr "folder baru"
 
-#: src/features/code-save.ts:459
+#: src/features/code-save.ts:466
 msgid "New folder on save"
 msgstr "Folder baru saat simpan"
 
@@ -3561,7 +3583,7 @@ msgstr "Belum ada wawasan — kartu muncul saat Anda memakai fitur Vexel."
 msgid "No issues — the skill passes the Skills v2 validator."
 msgstr "Tidak ada masalah — keahlian lolos validator Skills v2."
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:177
 msgid "No local folder connected"
 msgstr "Tidak ada folder lokal yang terhubung"
 
@@ -3607,8 +3629,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "Belum ada catatan — tambahkan satu atau setujui sebuah saran."
 
 #: src/features/notify.ts:293
-#: src/popup.ts:98
-#: src/popup.ts:104
+#: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "Belum ada notifikasi"
 
@@ -3621,7 +3643,7 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "Belum ada override per-site — pin profil ke situs di bawah."
 
 #: src/options.ts:459
-#: src/popup.ts:436
+#: src/popup.ts:466
 msgid "No profile"
 msgstr "Tidak ada profil"
 
@@ -3905,15 +3927,15 @@ msgstr "hanya di B"
 msgid "only in B{0}"
 msgstr "hanya di B{0}"
 
-#: src/popup.ts:545
+#: src/popup.ts:575
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "Buka tab Google AI Mode untuk menjalani tur ulang"
 
-#: src/popup.ts:566
+#: src/popup.ts:596
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "Buka tab Google AI Mode untuk menjalankan tutorial"
 
-#: src/popup.ts:266
+#: src/popup.ts:296
 msgid "Open Google AI Mode"
 msgstr "Buka Google AI Mode"
 
@@ -3929,7 +3951,7 @@ msgstr "Buka utas baru dengan ini"
 msgid "Open questions (one per line)"
 msgstr "Pertanyaan terbuka (satu per baris)"
 
-#: src/popup.ts:729
+#: src/popup.ts:759
 msgid "Open settings"
 msgstr "Buka pengaturan"
 
@@ -3969,12 +3991,12 @@ msgstr "Buka panel library thread"
 msgid "Open the thread library panel"
 msgstr "Buka popup Vexel untuk pasangkan bridge"
 
-#: src/doctor/surface.ts:220
-#: src/doctor/surface.ts:223
+#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:253
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "Optimalkan query SQL lambat, indeks komposit, dan rencana eksekusi."
 
-#: src/popup.ts:741
+#: src/popup.ts:771
 msgid "Open workspace"
 msgstr "Buka ruang kerja"
 
@@ -4021,12 +4043,12 @@ msgstr "Timpa yang tersimpan"
 msgid "Oversized"
 msgstr "Terlalu besar"
 
-#: src/features/code-save.ts:377
-#: src/features/code-save.ts:718
-#: src/features/code-save.ts:765
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:785
-#: src/features/code-save.ts:797
+#: src/features/code-save.ts:384
+#: src/features/code-save.ts:725
+#: src/features/code-save.ts:772
+#: src/features/code-save.ts:778
+#: src/features/code-save.ts:792
+#: src/features/code-save.ts:804
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "Timpa"
@@ -4073,7 +4095,7 @@ msgstr "Paket"
 msgid "Page clipped — review before attaching"
 msgstr "Halaman dipotong — tinjau sebelum melampirkan"
 
-#: src/popup.ts:691
+#: src/popup.ts:721
 msgid "Pair"
 msgstr "Pasangkan"
 
@@ -4081,11 +4103,11 @@ msgstr "Pasangkan"
 msgid "Pair bridge"
 msgstr "Pasangkan bridge"
 
-#: src/popup.ts:687
+#: src/popup.ts:717
 msgid "Paired ✓"
 msgstr "Tersambung ✓"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:175
 msgid "Pairing key expired"
 msgstr "Kunci pasangan kedaluwarsa"
 
@@ -4122,7 +4144,7 @@ msgid "Paste inline"
 msgstr "Tempel di tempat"
 
 #: src/options.ts:109
-#: src/popup.ts:397
+#: src/popup.ts:427
 msgid "Paste interception"
 msgstr "Intersepsi tempel"
 
@@ -4156,7 +4178,7 @@ msgstr "RL umpan patch"
 msgid "Patch hunks"
 msgstr "Timpa hunk"
 
-#: src/features/code-save.ts:532
+#: src/features/code-save.ts:539
 msgid "Patch hunks ready for review"
 msgstr "Timpa hunk siap ditinjau"
 
@@ -4276,11 +4298,11 @@ msgstr "Disematkan ke favorit."
 msgid "Pipeline preset"
 msgstr "Preset pipeline"
 
-#: src/doctor/surface.ts:155
+#: src/doctor/surface.ts:185
 msgid "Platform capabilities complete"
 msgstr "Kemampuan platform lengkap"
 
-#: src/doctor/surface.ts:155
+#: src/doctor/surface.ts:185
 msgid "Platform limits detected"
 msgstr "Batasan platform terdeteksi"
 
@@ -4385,7 +4407,7 @@ msgid "Privacy & redaction"
 msgstr "Privasi & penyamaran"
 
 #: src/options.ts:1127
-#: src/popup.ts:451
+#: src/popup.ts:481
 msgid "Profile"
 msgstr "Profil"
 
@@ -4618,11 +4640,11 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "Dijalin ulang dari blok terpisah (pemeriksaan sintaks asli tidak tersedia)"
 
 #: src/options.ts:116
-#: src/popup.ts:403
+#: src/popup.ts:433
 msgid "Recent files cache"
 msgstr "Cache file terbaru"
 
-#: src/features/code-save.ts:593
+#: src/features/code-save.ts:600
 msgid "Recent:"
 msgstr "Terbaru:"
 
@@ -4683,7 +4705,7 @@ msgstr "Referensi \"{0}\" ditambahkan"
 
 #: src/features/branch-panel.ts:156
 #: src/features/error-viewer-panel.ts:200
-#: src/features/live-context-surface.ts:175
+#: src/features/live-context-surface.ts:176
 msgid "Refresh"
 msgstr "Segarkan"
 
@@ -4770,7 +4792,7 @@ msgstr "Hapus yang dipilih"
 msgid "Remove the override for {0}"
 msgstr "Hapus override untuk {0}"
 
-#: src/features/live-context-surface.ts:143
+#: src/features/live-context-surface.ts:144
 msgid "removed"
 msgstr "removed"
 
@@ -4812,7 +4834,7 @@ msgstr "Langkah berulang"
 msgid "repeats"
 msgstr "ulangan"
 
-#: src/popup.ts:279
+#: src/popup.ts:309
 msgid "Report a bug"
 msgstr "Laporkan bug"
 
@@ -4933,12 +4955,12 @@ msgstr "Kembalikan saat gagal"
 msgid "reverted"
 msgstr "dikembalikan"
 
-#: src/features/code-save.ts:907
-#: src/features/code-save.ts:1056
+#: src/features/code-save.ts:914
+#: src/features/code-save.ts:1063
 msgid "Reverted {relPath}"
 msgstr "{relPath} dikembalikan"
 
-#: src/features/code-save.ts:672
+#: src/features/code-save.ts:679
 msgid "Reverted {undoRelPath}"
 msgstr "Reverted {undoRelPath}"
 
@@ -4950,7 +4972,7 @@ msgstr "Tinjau"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "Tinjau diff dengan /review-pr"
 
-#: src/features/code-save.ts:525
+#: src/features/code-save.ts:532
 msgid "Review and apply this patch hunk by hunk"
 msgstr "Tinjau dan terapkan patch ini hingga hunk"
 
@@ -5152,10 +5174,10 @@ msgstr "Contoh: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "Komposer sandbox — coba skill slash di sini"
 
-#: src/features/code-save.ts:292
-#: src/features/code-save.ts:976
-#: src/features/code-save.ts:996
-#: src/features/code-save.ts:1008
+#: src/features/code-save.ts:299
+#: src/features/code-save.ts:983
+#: src/features/code-save.ts:1003
+#: src/features/code-save.ts:1015
 msgid "Save"
 msgstr "Simpan"
 
@@ -5163,21 +5185,21 @@ msgstr "Simpan"
 msgid "Save anyway (override)"
 msgstr "Simpan saja (timpa)"
 
-#: src/features/code-save.ts:172
+#: src/features/code-save.ts:173
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "Simpan blok kode ke file lokal melalui Vexel Bridge"
 
 #: src/options.ts:112
-#: src/popup.ts:399
+#: src/popup.ts:429
 msgid "Save code to file"
 msgstr "Simpan kode ke file"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:773
-#: src/features/code-save.ts:931
-#: src/features/code-save.ts:978
+#: src/features/code-save.ts:780
+#: src/features/code-save.ts:938
+#: src/features/code-save.ts:985
 msgid "Save denied by the workspace policy: {0}"
 msgstr "Penyimpanan ditolak oleh kebijakan ruang kerja: {0}"
 
@@ -5203,7 +5225,7 @@ msgstr "Simpan pengaturan saat ini sebagai profil bernama, beralih antar profil,
 msgid "Save this thread's code blocks"
 msgstr "Simpan blok kode dari percakapan ini"
 
-#: src/features/code-save.ts:178
+#: src/features/code-save.ts:179
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "Simpan ke file"
@@ -5212,15 +5234,15 @@ msgstr "Simpan ke file"
 msgid "Saved"
 msgstr "Disimpan"
 
-#: src/features/code-save.ts:1047
+#: src/features/code-save.ts:1054
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "{relPath} disimpan ({remoteBytes} B)"
 
-#: src/features/code-save.ts:747
+#: src/features/code-save.ts:754
 msgid "Saved {relPath} ({writtenBytes} B)"
 msgstr "Saved {relPath} ({writtenBytes} B)"
 
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:636
 msgid "Saved ✓"
 msgstr "Disimpan ✓"
 
@@ -5232,19 +5254,19 @@ msgstr "Percakapan tersimpan"
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "Percakapan tersimpan terenkripsi — buka panel pustaka untuk membacanya."
 
-#: src/features/code-save.ts:807
-#: src/features/code-save.ts:1025
+#: src/features/code-save.ts:814
+#: src/features/code-save.ts:1032
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "Disimpan secara lokal: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:746
+#: src/features/code-save.ts:753
 msgid "Saved locally: {relPath} ({writtenBytes} B)"
 msgstr "Saved locally: {relPath} ({writtenBytes} B)"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:877
-#: src/features/code-save.ts:962
-#: src/features/code-save.ts:964
+#: src/features/code-save.ts:735
+#: src/features/code-save.ts:884
+#: src/features/code-save.ts:969
+#: src/features/code-save.ts:971
 msgid "Saving..."
 msgstr "Menyimpan..."
 
@@ -5385,7 +5407,7 @@ msgid "Security lint: {0} finding(s)"
 msgstr "Pemeriksaan keamanan: {0} temuan"
 
 #. placeholder {0}: String(warn.count)
-#: src/features/code-save.ts:503
+#: src/features/code-save.ts:510
 msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
 msgstr "Pemeriksaan keamanan: {0} temuan di blok ini — tinjau sebelum menerapkan (petunjuk perbaikan ada di footer)."
 
@@ -5662,7 +5684,7 @@ msgstr "Penulisan skill gagal"
 
 #: src/features/palette/view.ts:95
 #: src/features/palette/view.ts:162
-#: src/popup.ts:268
+#: src/popup.ts:298
 msgid "Skills"
 msgstr "Skills"
 
@@ -5792,7 +5814,7 @@ msgstr "Distage ke indeks"
 msgid "Staging failed"
 msgstr "Staging gagal"
 
-#: src/popup.ts:275
+#: src/popup.ts:305
 msgid "Star on GitHub"
 msgstr "Bintangi di GitHub"
 
@@ -5855,7 +5877,7 @@ msgstr "Langkah 3 dari 3 · Alur & Kecepatan"
 msgid "Stop"
 msgstr "Hentikan"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:181
 msgid "Storage quota tight"
 msgstr "Kuota penyimpanan menipis"
 
@@ -5863,7 +5885,7 @@ msgstr "Kuota penyimpanan menipis"
 msgid "Storage unavailable — nothing was cleared"
 msgstr "Penyimpanan tidak tersedia — tidak ada yang dihapus"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:181
 msgid "Storage usage healthy"
 msgstr "Penggunaan penyimpanan sehat"
 
@@ -6270,7 +6292,7 @@ msgid "Thread captured"
 msgstr "Thread tertangkap"
 
 #: src/options.ts:113
-#: src/popup.ts:400
+#: src/popup.ts:430
 msgid "Thread export & TOC"
 msgstr "Ekspor thread & Daftar isi"
 
@@ -6368,7 +6390,7 @@ msgstr "Estimasi token"
 msgid "tokens"
 msgstr "token"
 
-#: src/popup.ts:698
+#: src/popup.ts:728
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "Terlalu banyak percobaan — buat kode baru di jembatan"
 
@@ -6452,7 +6474,7 @@ msgstr "Putaran yang akan ditampilkan"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "Tutorial selesai — progres disimpan secara lokal"
 
-#: src/popup.ts:259
+#: src/popup.ts:289
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "Ketik @ di Mode Google AI untuk memilih folder lokal, atau mulai jembatan CLI opsional:"
 
@@ -6490,11 +6512,11 @@ msgstr "Unarsipkan"
 msgid "unavailable"
 msgstr "tidak tersedia"
 
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:812
-#: src/features/code-save.ts:902
-#: src/features/code-save.ts:1030
-#: src/features/code-save.ts:1052
+#: src/features/code-save.ts:759
+#: src/features/code-save.ts:819
+#: src/features/code-save.ts:909
+#: src/features/code-save.ts:1037
+#: src/features/code-save.ts:1059
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "Urungkan"
@@ -6503,9 +6525,9 @@ msgstr "Urungkan"
 msgid "Undo all"
 msgstr "Urungkan semua"
 
-#: src/features/code-save.ts:675
-#: src/features/code-save.ts:911
-#: src/features/code-save.ts:1060
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:918
+#: src/features/code-save.ts:1067
 msgid "Undo failed"
 msgstr "Pembatalan gagal"
 
@@ -6582,11 +6604,11 @@ msgstr "embaruan diterapkan: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "Perbarui diff (terpin → terbaru)"
 
-#: src/doctor/surface.ts:265
+#: src/doctor/surface.ts:295
 msgid "Update Vexel from the browser's extension store, then reload"
 msgstr "Perbarui Vexel dari toko ekstensi peramban, lalu muat ulang"
 
-#: src/doctor/surface.ts:268
+#: src/doctor/surface.ts:298
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "Perbarui browser ke versi terbaru dan jalankan kembali pemeriksaan"
 
@@ -6858,7 +6880,7 @@ msgstr "Lipat baris"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "Tulis pengujian dengan /test-suite"
 
-#: src/popup.ts:700
+#: src/popup.ts:730
 msgid "Wrong pairing code — check the bridge window"
 msgstr "Kode pasangan salah — periksa jendela jembatan"
 
@@ -6870,7 +6892,7 @@ msgstr "Anda sedang offline dan hanya mesin cloud yang tersedia."
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "Draf komposer Anda kosong — tulis prompt terlebih dahulu."
 
-#: src/popup.ts:257
+#: src/popup.ts:287
 msgid "Zero-Server Mode Ready"
 msgstr "Mode Nol-Server Siap"
 
