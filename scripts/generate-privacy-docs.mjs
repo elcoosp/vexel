@@ -120,6 +120,16 @@ export function renderPrivacyMd(inv) {
   )
   lines.push('  K[Non-extractable key] --> C')
   lines.push('  B[Optional bridge 127.0.0.1:49152] <-->|HMAC-signed /v1| E[Extension background]')
+  lines.push('  subgraph O[Opt-in / on-demand channels — off by default]')
+  lines.push('    M[Metrics endpoint you configure] -->|consent + preview| E')
+  lines.push('    D[Hot-patch feed URL you configure] -->|Ed25519-signed| E')
+  lines.push('    R[Citation page you click] -->|optional permission, on gesture| E')
+  lines.push('  end')
+  lines.push('  subgraph L[Local host processes — started by you]')
+  lines.push('    S[Skill registries] -->|your search / install| BR[bridge]')
+  lines.push('    N[Package registries] -->|your sanity check| CO[companion]')
+  lines.push('    MCP[MCP servers you configure] -->|your tool call| CO')
+  lines.push('  end')
   lines.push('```', '')
   lines.push(
     'Nothing from the inventory above is ever transmitted anywhere except the content of the',
