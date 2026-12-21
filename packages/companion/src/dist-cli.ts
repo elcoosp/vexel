@@ -38,6 +38,12 @@ export interface DistCliOptions {
   readonly mode: DistSigningMode
   /** release mode: the key id recorded in every signature row. */
   readonly keyId?: string
+  /**
+   * M191: the generated THIRD-PARTY-NOTICES.md content — shipped beside
+   * the binaries and published with the npm shim. Omitted → the tree
+   * carries no notices (the M191 artifacts leg reports the gap).
+   */
+  readonly notices?: string
   readonly json?: boolean
 }
 
@@ -144,6 +150,7 @@ export async function buildDistRelease(
       version: options.version,
       mode: options.mode,
       artifacts,
+      ...(options.notices !== undefined ? { notices: options.notices } : {}),
     })
   } catch (err) {
     return {
@@ -191,6 +198,14 @@ export async function buildDistRelease(
   io.writeFile(options.outDir, 'aur/PKGBUILD', plan.pkgbuild)
   for (const [name, contents] of Object.entries(plan.npmShim.files)) {
     io.writeFile(options.outDir, 'npm-shim/' + name, contents, name === 'bin.js')
+  }
+  // M191: the release tree ships the third-party notices beside the
+  // binaries and the npm shim publishes them (the files array already
+  // lists the file when the plan carries one).
+  if (plan.notices !== null) {
+    io.writeFile(options.outDir, 'THIRD-PARTY-NOTICES.md', plan.notices)
+    io.writeFile(options.outDir, 'npm-shim/THIRD-PARTY-NOTICES.md', plan.notices)
+    written.push('THIRD-PARTY-NOTICES.md', 'npm-shim/THIRD-PARTY-NOTICES.md')
   }
   io.writeFile(options.outDir, 'provenance/provenance.json', plan.provenanceJson)
   io.writeFile(options.outDir, 'sbom/companion.cdx.json', plan.sbomJson)
