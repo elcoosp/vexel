@@ -38,6 +38,14 @@
       "medianMs": 1,
       "origin": "measured 0.009 ms p95 (M179 lab run, this runner class) — the lane-ordered drain of 10 queued posts behind an in-flight blocker"
     },
+    "scroll-main-thread-scribe": {
+      "medianMs": 0.05,
+      "origin": "measured 0.0014 ms p95 (M179 bench, this runner class) — withScrollSpan's bracket round (clock + capture emit) over the scroll hot path; the M179 AC 'No main-thread task > 16 ms from Vexel during scroll.' leaves this seam noise against the 16 ms budget (packages/extension/bench/scroll-main-thread.bench.ts)"
+    },
+    "scroll-main-thread-evaluator": {
+      "medianMs": 0.1,
+      "origin": "measured 0.0165 ms p95 (M179 bench, this runner class) — evaluateScrollMainThread over a 500-span scroll window (the shared verdict math the M27 scroll-60s gate reads; packages/extension/bench/scroll-main-thread.bench.ts)"
+    },
     "stream-stability-evaluator": {
       "medianMs": 0.1,
       "origin": "measured (M180 lab run, this runner class) — the session-window CLS evaluator over a 300-entry streaming fixture, the shared math behind the stream-5k-tokens vexelCls enforcement"
@@ -97,7 +105,9 @@
     "scroll-60s": {
       "inpP95Ms": 100,
       "cls": 0.01,
-      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms' + 'CLS = 0 from Vexel' during interaction"
+      "vexelMainThreadMaxMs": 16,
+      "vexelMainThreadOverCount": 0,
+      "origin": "plan-pinned: ROADMAP §2 outcome 2 'INP p95 < 100 ms' + 'CLS = 0 from Vexel' during interaction; M179 (milestones/M179.md) AC 'No main-thread task > 16 ms from Vexel during scroll' — the scroll-path seams bracket as vexel-scroll:* measures (features/scroll-main-thread.ts) and the runner gates the worst span through evaluateScrollMainThread"
     },
     "palette-open-filter": {
       "inpP95Ms": 100,
