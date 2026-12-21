@@ -88,6 +88,35 @@ describe('buildDistRelease — the M68 release tree', () => {
     expect(result.reason).toContain(DIST_TARGETS[2]?.fileName ?? '')
   })
 
+  // M191 (milestones/M191.md): "Notices included in every artifact." — the
+  // companion release tree ships the third-party notices beside the binaries
+  // and the npm shim publishes them with the package.
+  it('writes the third-party notices into the release tree and npm shim (M191)', async () => {
+    const notices = '# Third-party notices\n\nalpha@1.0.0\n'
+    const { io, written } = memoryIo(fixtureArtifacts())
+    const result = await buildDistRelease(
+      { artifactsDir: '/rel', outDir: '/out', version: '0.4.0', mode: 'dev', notices },
+      io
+    )
+    expect(result.ok).toBe(true)
+    expect(written.get('/out/THIRD-PARTY-NOTICES.md')).toBe(notices)
+    expect(written.get('/out/npm-shim/THIRD-PARTY-NOTICES.md')).toBe(notices)
+    const shimPkg = written.get('/out/npm-shim/package.json') ?? ''
+    expect(shimPkg).toContain('THIRD-PARTY-NOTICES.md')
+
+    // Without notices the tree stays as the M68 shape (no empty stubs).
+    const { io: io2, written: written2 } = memoryIo(fixtureArtifacts())
+    const bare = await buildDistRelease(
+      { artifactsDir: '/rel', outDir: '/out', version: '0.4.0', mode: 'dev' },
+      io2
+    )
+    expect(bare.ok).toBe(true)
+    expect(written2.has('/out/THIRD-PARTY-NOTICES.md')).toBe(false)
+    expect(
+      (written2.get('/out/npm-shim/package.json') ?? '').indexOf('THIRD-PARTY-NOTICES.md')
+    ).toBe(-1)
+  })
+
   it('release mode requires the .sig sidecar and records the signature', async () => {
     const { io, written } = memoryIo(fixtureArtifacts())
     const missing = await buildDistRelease(
