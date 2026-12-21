@@ -134,6 +134,17 @@ jobs:
       # Human-gated sign-offs degrade to external-pending, never pass.
       - name: Legal compliance gate (M191 inventory/notices/ToS/DCO/export)
         run: pnpm legal:gate
+      # M198 (milestones/M198.md): "Run full gates on the release candidate
+      # across OS/browser/locale matrix", "No S0/S1/S2 open without waiver",
+      # "Budgets frozen and published." The final sweep re-verifies the WHOLE
+      # inventory in one fail-closed pass: every declared gate against the
+      # real package.json scripts and workflow wiring, the M28 matrix cells +
+      # portable legs + the 24-locale floor, the M0 ledger through the
+      # quality-waiver registry (both drift directions), the frozen budgets
+      # and the evidence freshness — then spawns every measured gate exactly
+      # as the steps above do. External-pending rows surface, never pass.
+      - name: Final quality sweep (M198 gates/matrix/residuals/budgets)
+        run: pnpm quality:sweep
       - name: i18n catalog completeness
         run: pnpm i18n:check
       - run: pnpm test:unit && pnpm test:dom
