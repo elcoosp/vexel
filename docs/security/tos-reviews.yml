@@ -1,0 +1,136 @@
+# M191 per-site ToS review registry (vexel-tos-reviews@1).
+# Three-way fail-closed against the review docs and the REAL ADAPTER_IDS
+# vocabulary by packages/testkit/src/legal/compliance.ts (verifyTosReviews).
+# counselSignOff: pending — human-gated; flip to recorded when counsel signs off.
+schema: vexel-tos-reviews@1
+reviews:
+  - adapterId: google-ai-mode
+    site: Google AI Mode (google.com /search AI Mode conversation surface)
+    hosts: [google.com, www.google.com, google.fr, www.google.fr]
+    reviewDoc: docs/security/tos-review-google-ai-mode.md
+    reviewDate: '2026-12-21'
+    reviewer: maintainer cutting the M191 compliance pass (counsel sign-off pending)
+    verdict: cleared-with-notes
+    adapterPath: packages/extension/src/adapters/google-ai-mode
+    signOff:
+      recordedBy: maintainer cutting the M191 compliance pass
+      status: recorded
+    counselSignOff: pending
+    nextReviewTrigger: the adapter gains a new action class, or the site's automation/data terms change
+  - adapterId: gemini
+    site: Gemini web app (gemini.google.com)
+    hosts: [gemini.google.com]
+    reviewDoc: docs/security/tos-review-gemini.md
+    reviewDate: '2026-12-21'
+    reviewer: maintainer cutting the M191 compliance pass (counsel sign-off pending)
+    verdict: cleared-with-notes
+    adapterPath: packages/extension/src/adapters/gemini
+    signOff:
+      recordedBy: maintainer cutting the M191 compliance pass
+      status: recorded
+    counselSignOff: pending
+    nextReviewTrigger: the adapter gains a new action class, or the site's automation/data terms change
+  - adapterId: chatgpt
+    site: ChatGPT (chatgpt.com, plus the legacy chat.openai.com redirect host)
+    hosts: [chatgpt.com, chat.openai.com]
+    reviewDoc: docs/security/tos-review-chatgpt.md
+    reviewDate: '2026-12-21'
+    reviewer: maintainer cutting the M191 compliance pass (counsel sign-off pending)
+    verdict: cleared-with-notes
+    adapterPath: packages/extension/src/adapters/chatgpt
+    signOff:
+      recordedBy: maintainer cutting the M191 compliance pass
+      status: recorded
+    counselSignOff: pending
+    nextReviewTrigger: the adapter gains a new action class, or the site's automation/data terms change
+  - adapterId: claude
+    site: Claude (claude.ai)
+    hosts: [claude.ai]
+    reviewDoc: docs/security/tos-review-claude.md
+    reviewDate: '2026-12-21'
+    reviewer: maintainer cutting the M191 compliance pass (counsel sign-off pending)
+    verdict: cleared-with-notes
+    adapterPath: packages/extension/src/adapters/claude
+    signOff:
+      recordedBy: maintainer cutting the M191 compliance pass
+      status: recorded
+    counselSignOff: pending
+    nextReviewTrigger: the adapter gains a new action class, or the site's automation/data terms change
+  - adapterId: perplexity
+    site: Perplexity (perplexity.ai)
+    hosts: [perplexity.ai]
+    reviewDoc: docs/security/tos-review-perplexity.md
+    reviewDate: '2026-12-21'
+    reviewer: maintainer cutting the M191 compliance pass (counsel sign-off pending)
+    verdict: cleared-with-notes
+    adapterPath: packages/extension/src/adapters/perplexity
+    signOff:
+      recordedBy: maintainer cutting the M191 compliance pass
+      status: recorded
+    counselSignOff: pending
+    nextReviewTrigger: the adapter gains a new action class, or the site's automation/data terms change
+  - adapterId: copilot
+    site: Microsoft Copilot (copilot.microsoft.com)
+    hosts: [copilot.microsoft.com]
+    reviewDoc: docs/security/tos-review-copilot.md
+    reviewDate: '2026-12-21'
+    reviewer: maintainer cutting the M191 compliance pass (counsel sign-off pending)
+    verdict: cleared-with-notes
+    adapterPath: packages/extension/src/adapters/copilot
+    signOff:
+      recordedBy: maintainer cutting the M191 compliance pass
+      status: recorded
+    counselSignOff: pending
+    nextReviewTrigger: the adapter gains a new action class, or the site's automation/data terms change
+  - adapterId: mistral
+    site: Mistral (chat.mistral.ai)
+    hosts: [chat.mistral.ai]
+    reviewDoc: docs/security/tos-review-mistral.md
+    reviewDate: '2026-12-21'
+    reviewer: maintainer cutting the M191 compliance pass (counsel sign-off pending)
+    verdict: cleared-with-notes
+    adapterPath: packages/extension/src/adapters/mistral
+    signOff:
+      recordedBy: maintainer cutting the M191 compliance pass
+      status: recorded
+    counselSignOff: pending
+    nextReviewTrigger: the adapter gains a new action class, or the site's automation/data terms change
+  - adapterId: deepseek
+    site: DeepSeek (chat.deepseek.com)
+    hosts: [chat.deepseek.com]
+    reviewDoc: docs/security/tos-review-deepseek.md
+    reviewDate: '2026-12-21'
+    reviewer: maintainer cutting the M191 compliance pass (counsel sign-off pending)
+    verdict: cleared-with-notes
+    adapterPath: packages/extension/src/adapters/deepseek
+    signOff:
+      recordedBy: maintainer cutting the M191 compliance pass
+      status: recorded
+    counselSignOff: pending
+    nextReviewTrigger: the adapter gains a new action class, or the site's automation/data terms change
+  - adapterId: grok
+    site: Grok (grok.com)
+    hosts: [grok.com]
+    reviewDoc: docs/security/tos-review-grok.md
+    reviewDate: '2026-12-21'
+    reviewer: maintainer cutting the M191 compliance pass (counsel sign-off pending)
+    verdict: cleared-with-notes
+    adapterPath: packages/extension/src/adapters/grok
+    signOff:
+      recordedBy: maintainer cutting the M191 compliance pass
+      status: recorded
+    counselSignOff: pending
+    nextReviewTrigger: the adapter gains a new action class, or the site's automation/data terms change
+  - adapterId: generic
+    site: Generic heuristic fallback (runs ONLY on origins the user explicitly grants through the M160 site-access ledger)
+    hosts: []
+    reviewDoc: docs/security/tos-review-generic.md
+    reviewDate: '2026-12-21'
+    reviewer: maintainer cutting the M191 compliance pass (counsel sign-off pending)
+    verdict: cleared-with-notes
+    adapterPath: packages/extension/src/adapters/generic
+    signOff:
+      recordedBy: maintainer cutting the M191 compliance pass
+      status: recorded
+    counselSignOff: pending
+    nextReviewTrigger: the adapter gains a new action class, or the site's automation/data terms change
