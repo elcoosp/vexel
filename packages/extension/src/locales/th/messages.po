@@ -49,7 +49,7 @@ msgid "{0, plural, one {# ref} other {# refs}}"
 msgstr "{0, plural, other {# การอ้างอิง}}"
 
 #. placeholder {0}: String(attached)
-#: src/features/live-context-surface.ts:232
+#: src/features/live-context-surface.ts:233
 msgid "{0} attachment(s) composed into the draft"
 msgstr "{0} attachment(s) composed into the draft"
 
@@ -90,7 +90,7 @@ msgid "{0} duplicate(s) skipped"
 msgstr "{0} duplicate(s) skipped"
 
 #. placeholder {0}: degraded.length
-#: src/popup.ts:152
+#: src/popup.ts:177
 msgid "{0} features degraded"
 msgstr "{0} features degraded"
 
@@ -100,7 +100,7 @@ msgid "{0} files"
 msgstr "{0} ไฟล์"
 
 #. placeholder {0}: plan.count
-#: src/features/live-context-surface.ts:129
+#: src/features/live-context-surface.ts:130
 msgid "{0} files changed since attached"
 msgstr "{0} files changed since attached"
 
@@ -266,7 +266,7 @@ msgstr "{name}: unknown file type — attach text, code or images"
 msgid "{pct}% match"
 msgstr "{pct}% match"
 
-#: src/doctor/surface.ts:320
+#: src/doctor/surface.ts:350
 msgid "{problems} issues found — every one has a fix"
 msgstr "{problems} issues found — every one has a fix"
 
@@ -369,7 +369,7 @@ msgstr "บันทึกกิจกรรม"
 msgid "Add"
 msgstr "Add"
 
-#: src/features/code-save.ts:956
+#: src/features/code-save.ts:963
 msgid "Add a file extension first (e.g. .{suggestedExt})"
 msgstr "Add a file extension first (e.g. .{suggestedExt})"
 
@@ -419,11 +419,11 @@ msgstr "AI models"
 msgid "All"
 msgstr "All"
 
-#: src/doctor/surface.ts:320
+#: src/doctor/surface.ts:350
 msgid "All checks passed"
 msgstr "All checks passed"
 
-#: src/doctor/surface.ts:161
+#: src/doctor/surface.ts:191
 msgid "All features healthy"
 msgstr "All features healthy"
 
@@ -447,7 +447,7 @@ msgstr "กฎทั้งหมด (หลักฐานและสถาน�
 msgid "All sites"
 msgstr "All sites"
 
-#: src/popup.ts:148
+#: src/popup.ts:173
 msgid "All systems normal"
 msgstr "All systems normal"
 
@@ -552,9 +552,9 @@ msgstr "นำไปใช้ไฟล์ทั้งหมดของคำต
 msgid "Apply import"
 msgstr "นำการนำเข้าไปใช้"
 
-#: src/features/code-save.ts:872
-#: src/features/code-save.ts:928
-#: src/features/code-save.ts:938
+#: src/features/code-save.ts:879
+#: src/features/code-save.ts:935
+#: src/features/code-save.ts:945
 msgid "Apply merged"
 msgstr "นำการผสานไปใช้"
 
@@ -566,7 +566,7 @@ msgstr "ใช้ข้อความโหมด"
 msgid "Apply only"
 msgstr "ใช้อย่างเดียว"
 
-#: src/features/code-save.ts:524
+#: src/features/code-save.ts:531
 msgid "Apply patch"
 msgstr "นำแพตช์ไปใช้"
 
@@ -656,11 +656,11 @@ msgstr "แนบเอาต์พุตคำสั่ง"
 msgid "Attach crop"
 msgstr "แนบที่ตัดเฉพาะส่วน"
 
-#: src/features/live-context-surface.ts:169
+#: src/features/live-context-surface.ts:170
 msgid "Attach diffs"
 msgstr "Attach diffs"
 
-#: src/features/live-context-surface.ts:134
+#: src/features/live-context-surface.ts:135
 msgid "Attach diffs to send only what changed, or refresh the full content."
 msgstr "Attach diffs to send only what changed, or refresh the full content."
 
@@ -812,7 +812,7 @@ msgstr "อัตโนมัติ"
 msgid "Auto"
 msgstr "อัตโนมัติ"
 
-#: src/popup.ts:210
+#: src/popup.ts:240
 msgid "Auto ({code})"
 msgstr "อัตโนมัติ ({code})"
 
@@ -899,11 +899,11 @@ msgstr "Bridge"
 msgid "Bridge journal purged"
 msgstr "ลบบันทึก Bridge แล้ว"
 
-#: src/doctor/surface.ts:143
+#: src/doctor/surface.ts:173
 msgid "Bridge not paired"
 msgstr "Bridge ไม่ได้ pair"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:164
 msgid "Bridge not reachable"
 msgstr "Bridge ไม่สามารถติดต่อได้"
 
@@ -911,13 +911,13 @@ msgstr "Bridge ไม่สามารถติดต่อได้"
 msgid "Bridge optional — pair it later from the popup"
 msgstr "Bridge เป็นตัวเลือก — pair ภายหลังจาก popup"
 
-#: src/doctor/surface.ts:141
+#: src/doctor/surface.ts:166
 msgid "Bridge outdated"
 msgstr "Bridge ล้าสมัย"
 
-#: src/doctor/surface.ts:143
-#: src/popup.ts:239
-#: src/popup.ts:688
+#: src/doctor/surface.ts:173
+#: src/popup.ts:269
+#: src/popup.ts:718
 msgid "Bridge paired"
 msgstr "Bridge ถูก pair แล้ว"
 
@@ -929,11 +929,29 @@ msgstr "Bridge ถูก pair แล้ว — เปิดใช้งานก
 msgid "Bridge pairing"
 msgstr "การ pair Bridge"
 
-#: src/popup.ts:234
+#: src/popup.ts:264
 msgid "Bridge pairing expired — pair again"
 msgstr "การ pair Bridge หมดอายุ — pair ใหม่"
 
-#: src/doctor/surface.ts:139
+#: src/doctor/surface.ts:170
+msgid "Bridge reconnect gave up"
+msgstr "ยกเลิกการเชื่อมต่อ Bridge ใหม่แล้ว"
+
+#: src/doctor/surface.ts:168
+#: src/popup.ts:168
+msgid "Bridge reconnected"
+msgstr "Bridge เชื่อมต่อใหม่แล้ว"
+
+#: src/doctor/surface.ts:171
+msgid "Bridge reconnecting"
+msgstr "กำลังเชื่อมต่อ Bridge ใหม่"
+
+#. placeholder {0}: surface.attempts
+#: src/popup.ts:158
+msgid "Bridge reconnecting (attempt {0})"
+msgstr "กำลังเชื่อมต่อ Bridge ใหม่ (ครั้งที่ {0})"
+
+#: src/doctor/surface.ts:164
 msgid "Bridge running"
 msgstr "Bridge กำลังทำงาน"
 
@@ -941,11 +959,15 @@ msgstr "Bridge กำลังทำงาน"
 msgid "Bridge unreachable — journal kept"
 msgstr "Bridge unreachable — journal kept"
 
-#: src/popup.ts:696
+#: src/popup.ts:163
+msgid "Bridge unreachable — reconnect gave up"
+msgstr "Bridge ไม่สามารถติดต่อได้ — ยกเลิกการเชื่อมต่อใหม่แล้ว"
+
+#: src/popup.ts:726
 msgid "Bridge unreachable — start it and try again"
 msgstr "Bridge unreachable — start it and try again"
 
-#: src/popup.ts:248
+#: src/popup.ts:278
 msgid "Bridge version: {bridgeRoot}"
 msgstr "Bridge version: {bridgeRoot}"
 
@@ -953,11 +975,11 @@ msgstr "Bridge version: {bridgeRoot}"
 msgid "Browse"
 msgstr "Browse"
 
-#: src/doctor/surface.ts:153
+#: src/doctor/surface.ts:183
 msgid "Browser supported"
 msgstr "Browser supported"
 
-#: src/doctor/surface.ts:153
+#: src/doctor/surface.ts:183
 msgid "Browser unsupported"
 msgstr "Browser unsupported"
 
@@ -1006,7 +1028,7 @@ msgid "bundled selectors (no patch applied)"
 msgstr "ัวเลือกในตัว (ไม่มีแพตช์ที่ใช้งาน)"
 
 #: src/options.ts:106
-#: src/popup.ts:283
+#: src/popup.ts:313
 msgid "Cache answers on this device"
 msgstr "Cache answers on this device"
 
@@ -1030,7 +1052,7 @@ msgid "Cached last exchange ({0} turns) • Reading"
 msgstr "Cached last exchange ({0} turns) • Reading"
 
 #: src/features/carryover-panel.ts:383
-#: src/features/code-save.ts:296
+#: src/features/code-save.ts:303
 #: src/features/export-dialog.ts:283
 #: src/features/export-panel.ts:350
 #: src/features/intake-drop.ts:808
@@ -1121,7 +1143,7 @@ msgstr "Change"
 #: src/features/compare-panel.ts:518
 #: src/features/compare-panel.ts:550
 #: src/features/compare-panel.ts:552
-#: src/features/live-context-surface.ts:143
+#: src/features/live-context-surface.ts:144
 msgid "changed"
 msgstr "changed"
 
@@ -1227,8 +1249,8 @@ msgstr "Clear all Vexel data"
 msgid "Clear all Vexel data?"
 msgstr "Clear all Vexel data?"
 
-#: src/popup.ts:286
-#: src/popup.ts:649
+#: src/popup.ts:316
+#: src/popup.ts:679
 msgid "Clear cached threads"
 msgstr "Clear cached threads"
 
@@ -1254,8 +1276,8 @@ msgstr "Clear vectors"
 msgid "Cleared {0} storage entries"
 msgstr "Cleared {0} storage entries"
 
-#: src/popup.ts:285
-#: src/popup.ts:646
+#: src/popup.ts:315
+#: src/popup.ts:676
 msgid "Cleared ✓"
 msgstr "Cleared ✓"
 
@@ -1514,7 +1536,7 @@ msgid "Command"
 msgstr "คำสั่ง"
 
 #: src/options.ts:111
-#: src/popup.ts:398
+#: src/popup.ts:428
 msgid "Command palette"
 msgstr "แพลตคำสั่ง"
 
@@ -1530,19 +1552,19 @@ msgstr "คัดลอกข้อความคอมมิตแล้ว"
 msgid "Companion"
 msgstr "คอมแพเนียน"
 
-#: src/doctor/surface.ts:157
+#: src/doctor/surface.ts:187
 msgid "Companion not registered"
 msgstr "Companion ยังไม่ได้ลงทะเบียน"
 
-#: src/doctor/surface.ts:159
+#: src/doctor/surface.ts:189
 msgid "Companion protocol current"
 msgstr "โปรโตคอล companion เป็นปัจจุบัน"
 
-#: src/doctor/surface.ts:159
+#: src/doctor/surface.ts:189
 msgid "Companion protocol mismatch"
 msgstr "โปรโตคอล companion ไม่ตรงกัน"
 
-#: src/doctor/surface.ts:157
+#: src/doctor/surface.ts:187
 msgid "Companion registered"
 msgstr "Companion ลงทะเบียนแล้ว"
 
@@ -1602,13 +1624,13 @@ msgstr "เชื่อมโยงโฟลเดอร์โปรเจกต
 #. placeholder {0}: h.name
 #. placeholder {0}: handle.name
 #. placeholder {0}: res.value.name
-#: src/doctor/surface.ts:231
+#: src/doctor/surface.ts:261
 #: src/features/onboarding.ts:342
 #: src/features/palette/effects.ts:386
 msgid "Connected folder: {0}"
 msgstr "โฟลเดอร์ที่เชื่อมโยง: {0}"
 
-#: src/popup.ts:253
+#: src/popup.ts:283
 msgid "Connected folder: {localFolderRoot}"
 msgstr "โฟลเดอร์ที่เชื่อมโยง: {localFolderRoot}"
 
@@ -1678,13 +1700,13 @@ msgid "Conversation exported ({kb} KB)"
 msgstr "ส่งออกบทสนทนาแล้ว ({kb} KB)"
 
 #: src/features/code-highlight.ts:88
-#: src/popup.ts:662
+#: src/popup.ts:692
 msgid "Copied"
 msgstr "คัดลอกแล้ว"
 
-#: src/doctor/surface.ts:205
-#: src/doctor/surface.ts:248
-#: src/doctor/surface.ts:258
+#: src/doctor/surface.ts:235
+#: src/doctor/surface.ts:278
+#: src/doctor/surface.ts:288
 msgid "Copied — run it in a terminal and re-run the checks"
 msgstr "คัดลอกแล้ว — รันในเทอมินัลแล้วรันตรวจสอบใหม่"
 
@@ -1692,7 +1714,7 @@ msgstr "คัดลอกแล้ว — รันในเทอมินั�
 msgid "Copied {kb} KB — a large copy"
 msgstr "คัดลอกแล้ว ({kb} KB) — การคัดลอกที่ใหญ่"
 
-#: src/popup.ts:633
+#: src/popup.ts:663
 msgid "Copied ✓"
 msgstr "คัดลอก ✓"
 
@@ -1721,8 +1743,8 @@ msgstr "คัดลอกพร้อมไวยากรณ์ที่ยั
 #: src/features/palette/view.ts:102
 #: src/features/snippet-panel.ts:404
 #: src/features/thread-rail.ts:484
-#: src/popup.ts:264
-#: src/popup.ts:664
+#: src/popup.ts:294
+#: src/popup.ts:694
 msgid "Copy"
 msgstr "คัดลอก"
 
@@ -1774,7 +1796,7 @@ msgstr "คัดลอกการเปรียบเทียบเป็น
 msgid "Copy CSV"
 msgstr "คัดลอก CSV"
 
-#: src/popup.ts:636
+#: src/popup.ts:666
 msgid "Copy diagnostics"
 msgstr "คัดลอกการวินิจฉัย"
 
@@ -1787,15 +1809,15 @@ msgstr "คัดลอกสรุปเป็น Markdown"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/doctor/surface.ts:206
+#: src/doctor/surface.ts:236
 msgid "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 msgstr "Copy failed — the command is: {BRIDGE_START_COMMAND}"
 
-#: src/doctor/surface.ts:249
+#: src/doctor/surface.ts:279
 msgid "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 msgstr "Copy failed — the command is: {COMPANION_INSTALL_COMMAND}"
 
-#: src/doctor/surface.ts:259
+#: src/doctor/surface.ts:289
 msgid "Copy failed — the command is: {COMPANION_UPDATE_COMMAND}"
 msgstr "คัดลอกไม่สำเร็จ — คำสั่งคือ: {COMPANION_UPDATE_COMMAND}"
 
@@ -2050,7 +2072,7 @@ msgid "Disabled — untrusted instructions require explicit enable."
 msgstr "ปิดอยู่ — คำแนะนำที่ไม่น่าเชื่อถือต้องเปิดใช้อย่างชัดแจ้ง"
 
 #: src/features/budget-panel.ts:301
-#: src/features/live-context-surface.ts:181
+#: src/features/live-context-surface.ts:182
 #: src/features/personalization.ts:614
 #: src/features/skill-suggest.ts:158
 msgid "Dismiss"
@@ -2401,9 +2423,9 @@ msgstr "Failed"
 msgid "Failed requests"
 msgstr "คำร้องล้มเหลว"
 
-#: src/features/code-save.ts:766
-#: src/features/code-save.ts:798
-#: src/features/code-save.ts:1013
+#: src/features/code-save.ts:773
+#: src/features/code-save.ts:805
+#: src/features/code-save.ts:1020
 msgid "Failed to write file"
 msgstr "ไม่สามารถเขียนไฟล์"
 
@@ -2437,11 +2459,11 @@ msgid "Favorites apply to a branch leaf."
 msgstr "การกำหนดเป็นรักใช้ได้กับแขนงย่อย"
 
 #: src/options.ts:58
-#: src/popup.ts:409
+#: src/popup.ts:439
 msgid "Features"
 msgstr "ฟีเจอร์"
 
-#: src/doctor/surface.ts:161
+#: src/doctor/surface.ts:191
 msgid "Features degraded"
 msgstr "ฟีเจอร์ลดลง"
 
@@ -2458,7 +2480,7 @@ msgstr "กำลังดึง..."
 msgid "file"
 msgstr "ไฟล์"
 
-#: src/features/code-save.ts:689
+#: src/features/code-save.ts:696
 msgid "File exists — review the diff, then overwrite:"
 msgstr "มีไฟล์อยู่แล้ว — ตรวจสอบ diff, แล้วทับซ้ำ:"
 
@@ -2469,7 +2491,7 @@ msgstr "ไฟล์"
 
 #: src/features/palette/view-rows.ts:227
 #: src/features/palette/view.ts:98
-#: src/popup.ts:270
+#: src/popup.ts:300
 msgid "Files"
 msgstr "ไฟล์"
 
@@ -2544,11 +2566,11 @@ msgid "First message"
 msgstr "เฉพาะข้อความแรก"
 
 #: src/options.ts:115
-#: src/popup.ts:402
+#: src/popup.ts:432
 msgid "First-run onboarding"
 msgstr "การแนะนำการใช้งานครั้งแรก"
 
-#: src/doctor/surface.ts:294
+#: src/doctor/surface.ts:324
 msgid "Fix"
 msgstr "แก้ไข"
 
@@ -2573,7 +2595,7 @@ msgstr "ยกเลิกการแก้ไข"
 msgid "Fix: {0}"
 msgstr "วิธีแก้: {0}"
 
-#: src/features/code-save.ts:377
+#: src/features/code-save.ts:384
 msgid "Folder"
 msgstr "โฟลเดอร์"
 
@@ -2591,15 +2613,15 @@ msgstr "บริบทโฟลเดอร์จาก {folderName}: {0} ไ�
 msgid "Folder context optimized: {0} → {1} tokens, {2} excluded — every change is listed in the attachment"
 msgstr "บริบทโฟลเดอร์ถูกปรับแต่ง: {0} → {1} โทเคน, {2} รายการถูกตัดออก — ทุกการเปลี่ยนแปลงระบุไว้ในไฟล์แนบ"
 
-#: src/doctor/surface.ts:234
+#: src/doctor/surface.ts:264
 msgid "Folder not connected — pick one from the popup or the palette"
 msgstr "โฟลเดอร์ไม่ได้เชื่อมต่อ — เลือกจากป๊อปอัปหรือแพล็ตฟอร์ม"
 
-#: src/doctor/surface.ts:149
+#: src/doctor/surface.ts:179
 msgid "Folder permission lost"
 msgstr "สิทธิ์การเข้าถึงโฟลเดอร์สูญหาย"
 
-#: src/features/code-save.ts:282
+#: src/features/code-save.ts:289
 msgid "folder/filename.ext"
 msgstr "โฟลเดอร์/ชื่อไฟล์.ext"
 
@@ -2615,11 +2637,11 @@ msgstr "แนบบริบท forge ลงใน composer แล้ว (ย�
 msgid "Forge context copied — no composer found on this tab."
 msgstr "คัดลอกบริบท forge แล้ว — ไม่พบ composer ในแท็บนี้"
 
-#: src/popup.ts:230
+#: src/popup.ts:260
 msgid "Forget bridge"
 msgstr "ลืมบริดจ์"
 
-#: src/popup.ts:708
+#: src/popup.ts:738
 msgid "Forgotten ✓"
 msgstr "ถูกลืม ✓"
 
@@ -2927,7 +2949,7 @@ msgid "Install failed: {errMsg}"
 msgstr "Install failed: {errMsg}"
 
 #: src/options.ts:114
-#: src/popup.ts:401
+#: src/popup.ts:431
 msgid "Instant preview cache"
 msgstr "Instant preview cache"
 
@@ -3017,7 +3039,7 @@ msgstr "Keep"
 msgid "Keep changes"
 msgstr "เก็บการเปลี่ยนแปลง"
 
-#: src/features/code-save.ts:723
+#: src/features/code-save.ts:730
 msgid "Keep current file"
 msgstr "Keep current file"
 
@@ -3073,7 +3095,7 @@ msgstr "การส่งล่าสุด {at}: {0}"
 msgid "last check: {0}"
 msgstr "รวจสอบล่าสุด: {0}"
 
-#: src/popup.ts:272
+#: src/popup.ts:302
 msgid "Last prompt"
 msgstr "Last prompt"
 
@@ -3091,7 +3113,7 @@ msgstr "ลการตัดสินล่าสุด: {0}"
 msgid "left in place"
 msgstr "เก็บไว้ตามเดิม"
 
-#: src/popup.ts:238
+#: src/popup.ts:268
 msgid "Legacy token paired — pair again to upgrade"
 msgstr "Legacy token paired — pair again to upgrade"
 
@@ -3161,7 +3183,7 @@ msgstr "ผลตรวจ lint"
 msgid "Listening — speak now"
 msgstr "Listening — speak now"
 
-#: src/features/live-context-surface.ts:232
+#: src/features/live-context-surface.ts:233
 msgid "Live context"
 msgstr "Live context"
 
@@ -3189,7 +3211,7 @@ msgstr "กำลังโหลดเครื่องมือ…"
 msgid "Loading..."
 msgstr "Loading..."
 
-#: src/popup.ts:247
+#: src/popup.ts:277
 msgid "Local Bridge Connected"
 msgstr "Local Bridge Connected"
 
@@ -3201,11 +3223,11 @@ msgstr "Local embeddings are opt-in — enable them in the settings below."
 msgid "Local engines only"
 msgstr "Local engines only"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:177
 msgid "Local folder connected"
 msgstr "Local folder connected"
 
-#: src/popup.ts:252
+#: src/popup.ts:282
 msgid "Local Folder Connected"
 msgstr "Local Folder Connected"
 
@@ -3267,7 +3289,7 @@ msgid "MCP"
 msgstr "MCP"
 
 #: src/features/mcp-run-surface.ts:472
-#: src/features/palette.ts:143
+#: src/features/palette.ts:141
 msgid "MCP result inserted"
 msgstr "แทรกผลลัพธ์ MCP แล้ว"
 
@@ -3296,23 +3318,23 @@ msgstr "โน้ต"
 msgid "Memory notes list"
 msgstr "รายการโน้ต"
 
-#: src/features/code-save.ts:856
+#: src/features/code-save.ts:863
 msgid "Merge"
 msgstr "Merge"
 
-#: src/features/code-save.ts:940
+#: src/features/code-save.ts:947
 msgid "Merge failed — the file changed on disk; reopen and review"
 msgstr "Merge failed — the file changed on disk; reopen and review"
 
-#: src/features/code-save.ts:873
+#: src/features/code-save.ts:880
 msgid "Merge preview ready"
 msgstr "Merge preview ready"
 
-#: src/features/code-save.ts:897
+#: src/features/code-save.ts:904
 msgid "Merged into {relPath} ({mergedBytes} B)"
 msgstr "Merged into {relPath} ({mergedBytes} B)"
 
-#: src/features/code-save.ts:867
+#: src/features/code-save.ts:874
 msgid "Merged version (your on-disk edits + this block):"
 msgstr "Merged version (your on-disk edits + this block):"
 
@@ -3367,7 +3389,7 @@ msgstr "ซ่อน"
 msgid "Mute this suggestion"
 msgstr "ซ่อนข้อเสนอนี้"
 
-#: src/features/live-context-surface.ts:180
+#: src/features/live-context-surface.ts:181
 msgid "Mute thread"
 msgstr "Mute thread"
 
@@ -3407,11 +3429,11 @@ msgstr "Never for this file"
 msgid "New"
 msgstr "New"
 
-#: src/features/code-save.ts:457
+#: src/features/code-save.ts:464
 msgid "new folder"
 msgstr "new folder"
 
-#: src/features/code-save.ts:459
+#: src/features/code-save.ts:466
 msgid "New folder on save"
 msgstr "New folder on save"
 
@@ -3561,7 +3583,7 @@ msgstr "ยังไม่มีข้อมูลเชิงลึก — ก�
 msgid "No issues — the skill passes the Skills v2 validator."
 msgstr "ไม่มีปัญหา — ทักษะผ่านตัวตรวจสอบ Skills v2"
 
-#: src/doctor/surface.ts:147
+#: src/doctor/surface.ts:177
 msgid "No local folder connected"
 msgstr "No local folder connected"
 
@@ -3607,8 +3629,8 @@ msgid "No notes yet — add one or approve a suggestion."
 msgstr "ยังไม่มีโน้ต — เพิ่มหนึ่งรายการหรืออนุมัติคำแนะนำ"
 
 #: src/features/notify.ts:293
-#: src/popup.ts:98
-#: src/popup.ts:104
+#: src/popup.ts:101
+#: src/popup.ts:107
 msgid "No notifications yet"
 msgstr "No notifications yet"
 
@@ -3621,7 +3643,7 @@ msgid "No per-site overrides yet — pin a profile to a site below."
 msgstr "No per-site overrides yet — pin a profile to a site below."
 
 #: src/options.ts:459
-#: src/popup.ts:436
+#: src/popup.ts:466
 msgid "No profile"
 msgstr "No profile"
 
@@ -3905,15 +3927,15 @@ msgstr "เฉพาะใน B"
 msgid "only in B{0}"
 msgstr "เฉพาะใน B{0}"
 
-#: src/popup.ts:545
+#: src/popup.ts:575
 msgid "Open a Google AI Mode tab to re-run the tour"
 msgstr "เปิดแท็บ Google AI Mode เพื่อเรียกทัวร์ใหม่"
 
-#: src/popup.ts:566
+#: src/popup.ts:596
 msgid "Open a Google AI Mode tab to run the tutorials"
 msgstr "เปิดแท็บ Google AI Mode เพื่อเรียกใช้บทเรียน"
 
-#: src/popup.ts:266
+#: src/popup.ts:296
 msgid "Open Google AI Mode"
 msgstr "เปิด Google AI Mode"
 
@@ -3929,7 +3951,7 @@ msgstr "เปิดเธรดใหม่ด้วยสิ่งนี้"
 msgid "Open questions (one per line)"
 msgstr "คำถามค้างไว้ (บรรทัดละหนึ่งรายการ)"
 
-#: src/popup.ts:729
+#: src/popup.ts:759
 msgid "Open settings"
 msgstr "เปิดการตั้งค่า"
 
@@ -3969,12 +3991,12 @@ msgstr "เปิดแผงอ้างอิงคีย์บอร์ดล
 msgid "Open the thread library panel"
 msgstr "เปิดแผงห้องสมุดคุยกัน"
 
-#: src/doctor/surface.ts:220
-#: src/doctor/surface.ts:223
+#: src/doctor/surface.ts:250
+#: src/doctor/surface.ts:253
 msgid "Open the Vexel popup to pair the bridge"
 msgstr "เปิดป๊อบอัป Vexelเพื่อจับคู่บริดจ์"
 
-#: src/popup.ts:741
+#: src/popup.ts:771
 msgid "Open workspace"
 msgstr "เปิดพื้นที่ทำงาน"
 
@@ -4021,12 +4043,12 @@ msgstr "แทนที่ที่บันทึกไว้แล้ว"
 msgid "Oversized"
 msgstr "ใหญ่เกินไป"
 
-#: src/features/code-save.ts:377
-#: src/features/code-save.ts:718
-#: src/features/code-save.ts:765
-#: src/features/code-save.ts:771
-#: src/features/code-save.ts:785
-#: src/features/code-save.ts:797
+#: src/features/code-save.ts:384
+#: src/features/code-save.ts:725
+#: src/features/code-save.ts:772
+#: src/features/code-save.ts:778
+#: src/features/code-save.ts:792
+#: src/features/code-save.ts:804
 #: src/features/multi-file.ts:173
 msgid "Overwrite"
 msgstr "เขียนทับ"
@@ -4073,7 +4095,7 @@ msgstr "แพ็ก"
 msgid "Page clipped — review before attaching"
 msgstr "คลิปหน้าเว็บแล้ว — ตรวจสอบก่อนแนบ"
 
-#: src/popup.ts:691
+#: src/popup.ts:721
 msgid "Pair"
 msgstr "จับคู่"
 
@@ -4081,11 +4103,11 @@ msgstr "จับคู่"
 msgid "Pair bridge"
 msgstr "จับคู่บริดจ์"
 
-#: src/popup.ts:687
+#: src/popup.ts:717
 msgid "Paired ✓"
 msgstr "จับคู่แล้ว ✓"
 
-#: src/doctor/surface.ts:145
+#: src/doctor/surface.ts:175
 msgid "Pairing key expired"
 msgstr "คีย์สำหรับจับคู่หมดอายุแล้ว"
 
@@ -4122,7 +4144,7 @@ msgid "Paste inline"
 msgstr "วางในบรรทัด"
 
 #: src/options.ts:109
-#: src/popup.ts:397
+#: src/popup.ts:427
 msgid "Paste interception"
 msgstr "การดักจับการวาง"
 
@@ -4156,7 +4178,7 @@ msgstr "RL ของฟีดแพตช์"
 msgid "Patch hunks"
 msgstr "แก้ไขส่วน"
 
-#: src/features/code-save.ts:532
+#: src/features/code-save.ts:539
 msgid "Patch hunks ready for review"
 msgstr "พร้อมตรวจสอบแก้ไขส่วน"
 
@@ -4276,11 +4298,11 @@ msgstr "ติดหมุดไว้ในรายโปรด"
 msgid "Pipeline preset"
 msgstr "พรีเซ็ตไปป์ไลน์"
 
-#: src/doctor/surface.ts:155
+#: src/doctor/surface.ts:185
 msgid "Platform capabilities complete"
 msgstr "ความสามารถของแพลตฟอร์มครบถ้วน"
 
-#: src/doctor/surface.ts:155
+#: src/doctor/surface.ts:185
 msgid "Platform limits detected"
 msgstr "ตรวจพบข้อจำกัดของแพลตฟอร์ม"
 
@@ -4385,7 +4407,7 @@ msgid "Privacy & redaction"
 msgstr "ความเป็นส่วนตัวและการปกปิด"
 
 #: src/options.ts:1127
-#: src/popup.ts:451
+#: src/popup.ts:481
 msgid "Profile"
 msgstr "โปรไฟล์"
 
@@ -4618,11 +4640,11 @@ msgid "Reassembled from split blocks (no native syntax check available)"
 msgstr "รวมจากบล็อคที่แบ่ง (ไม่มีการตรวจสอบไวยากรณ์เนทีฟ)"
 
 #: src/options.ts:116
-#: src/popup.ts:403
+#: src/popup.ts:433
 msgid "Recent files cache"
 msgstr "แคชไฟล์ล่าสุด"
 
-#: src/features/code-save.ts:593
+#: src/features/code-save.ts:600
 msgid "Recent:"
 msgstr "ล่าสุด:"
 
@@ -4683,7 +4705,7 @@ msgstr "เพิ่มอ้างอิง \"{0}\" แล้ว"
 
 #: src/features/branch-panel.ts:156
 #: src/features/error-viewer-panel.ts:200
-#: src/features/live-context-surface.ts:175
+#: src/features/live-context-surface.ts:176
 msgid "Refresh"
 msgstr "รีเฟรช"
 
@@ -4770,7 +4792,7 @@ msgstr "ลบรายการที่เลือก"
 msgid "Remove the override for {0}"
 msgstr "ลบการแทนที่สำหรับ {0}"
 
-#: src/features/live-context-surface.ts:143
+#: src/features/live-context-surface.ts:144
 msgid "removed"
 msgstr "removed"
 
@@ -4812,7 +4834,7 @@ msgstr "ขั้นตอนที่ทำซ้ำ"
 msgid "repeats"
 msgstr "ซ้ำ"
 
-#: src/popup.ts:279
+#: src/popup.ts:309
 msgid "Report a bug"
 msgstr "รายงานข้อผิดพลาด"
 
@@ -4933,12 +4955,12 @@ msgstr "ย้อนกลับเมื่อล้มเหลว"
 msgid "reverted"
 msgstr "ย้อนกลับแล้ว"
 
-#: src/features/code-save.ts:907
-#: src/features/code-save.ts:1056
+#: src/features/code-save.ts:914
+#: src/features/code-save.ts:1063
 msgid "Reverted {relPath}"
 msgstr "ย้อนกลับ {relPath}"
 
-#: src/features/code-save.ts:672
+#: src/features/code-save.ts:679
 msgid "Reverted {undoRelPath}"
 msgstr "Reverted {undoRelPath}"
 
@@ -4950,7 +4972,7 @@ msgstr "ตรวจสอบ"
 #~ msgid "Review a diff with /review-pr"
 #~ msgstr "รีวิว diff ด้วย /review-pr"
 
-#: src/features/code-save.ts:525
+#: src/features/code-save.ts:532
 msgid "Review and apply this patch hunk by hunk"
 msgstr "ตรวจสอบและใช้แพตช์ชิ้นนี้ ชิ้นละชิ้น"
 
@@ -5152,10 +5174,10 @@ msgstr "ตัวอย่าง: {0}"
 msgid "Sandbox composer — try a slash skill here"
 msgstr "ตัวสร้างข้อความในแซนด์บ็อกซ์ — ลองใช้ทักษะ slash ที่นี่"
 
-#: src/features/code-save.ts:292
-#: src/features/code-save.ts:976
-#: src/features/code-save.ts:996
-#: src/features/code-save.ts:1008
+#: src/features/code-save.ts:299
+#: src/features/code-save.ts:983
+#: src/features/code-save.ts:1003
+#: src/features/code-save.ts:1015
 msgid "Save"
 msgstr "บันทึก"
 
@@ -5163,21 +5185,21 @@ msgstr "บันทึก"
 msgid "Save anyway (override)"
 msgstr "บันทึกต่อไป (บังคับ)"
 
-#: src/features/code-save.ts:172
+#: src/features/code-save.ts:173
 msgid "Save code block to local file via Vexel Bridge"
 msgstr "บันทึกบล็อกโค้ดลงไฟล์ในเครื่องผ่าน Vexel Bridge"
 
 #: src/options.ts:112
-#: src/popup.ts:399
+#: src/popup.ts:429
 msgid "Save code to file"
 msgstr "บันทึกโค้ดลงไฟล์"
 
 #. placeholder {0}: bridgeData.message ?? ''
 #. placeholder {0}: confirmData.message ?? ''
 #: src/features/apply-patch.ts:141
-#: src/features/code-save.ts:773
-#: src/features/code-save.ts:931
-#: src/features/code-save.ts:978
+#: src/features/code-save.ts:780
+#: src/features/code-save.ts:938
+#: src/features/code-save.ts:985
 msgid "Save denied by the workspace policy: {0}"
 msgstr "บันทึกถูกปฏิเสธโดยนโยบายของเวิร์กสเปซ: {0}"
 
@@ -5203,7 +5225,7 @@ msgstr "บันทึกการตั้งค่าปัจจุบัน
 msgid "Save this thread's code blocks"
 msgstr "บันทึกบล็อกโค้ดของสายนี้"
 
-#: src/features/code-save.ts:178
+#: src/features/code-save.ts:179
 #: src/features/onboarding.ts:393
 msgid "Save to file"
 msgstr "บันทึกลงไฟล์"
@@ -5212,15 +5234,15 @@ msgstr "บันทึกลงไฟล์"
 msgid "Saved"
 msgstr "บันทึกแล้ว"
 
-#: src/features/code-save.ts:1047
+#: src/features/code-save.ts:1054
 msgid "Saved {relPath} ({remoteBytes} B)"
 msgstr "บันทึกแล้ว {relPath} ({remoteBytes} B)"
 
-#: src/features/code-save.ts:747
+#: src/features/code-save.ts:754
 msgid "Saved {relPath} ({writtenBytes} B)"
 msgstr "Saved {relPath} ({writtenBytes} B)"
 
-#: src/features/code-save.ts:629
+#: src/features/code-save.ts:636
 msgid "Saved ✓"
 msgstr "บันทึกแล้ว ✓"
 
@@ -5232,19 +5254,19 @@ msgstr "บทสนทนาที่บันทึกไว้"
 msgid "Saved conversations are sealed at rest — open the library panel to read them."
 msgstr "บทสนทนาที่บันทึกไว้เข้ารหัสไว้ — เปิดแผงคลังเพื่ออ่าน"
 
-#: src/features/code-save.ts:807
-#: src/features/code-save.ts:1025
+#: src/features/code-save.ts:814
+#: src/features/code-save.ts:1032
 msgid "Saved locally: {relPath} ({localBytes} B)"
 msgstr "บันทึกในเครื่องแล้ว: {relPath} ({localBytes} B)"
 
-#: src/features/code-save.ts:746
+#: src/features/code-save.ts:753
 msgid "Saved locally: {relPath} ({writtenBytes} B)"
 msgstr "Saved locally: {relPath} ({writtenBytes} B)"
 
-#: src/features/code-save.ts:728
-#: src/features/code-save.ts:877
-#: src/features/code-save.ts:962
-#: src/features/code-save.ts:964
+#: src/features/code-save.ts:735
+#: src/features/code-save.ts:884
+#: src/features/code-save.ts:969
+#: src/features/code-save.ts:971
 msgid "Saving..."
 msgstr "กำลังบันทึก..."
 
@@ -5385,7 +5407,7 @@ msgid "Security lint: {0} finding(s)"
 msgstr "การตรวจสอบความปลอดภัย: {0} รายการ"
 
 #. placeholder {0}: String(warn.count)
-#: src/features/code-save.ts:503
+#: src/features/code-save.ts:510
 msgid "Security lint: {0} finding(s) in this block — review before applying (see the footer for the fix hints)."
 msgstr "การตรวจสอบความปลอดภัย: พบ {0} รายการในบล็อกนี้ — โปรดตรวจก่อนนำไปใช้ (ดูคำแนะนำการแก้ไขที่ส่วนท้าย)"
 
@@ -5662,7 +5684,7 @@ msgstr "การเขียนทักษะล้มเหลว"
 
 #: src/features/palette/view.ts:95
 #: src/features/palette/view.ts:162
-#: src/popup.ts:268
+#: src/popup.ts:298
 msgid "Skills"
 msgstr "ทักษะ"
 
@@ -5792,7 +5814,7 @@ msgstr "สเตจลงอินเด็กซ์แล้ว"
 msgid "Staging failed"
 msgstr "สเตจไม่สำเร็จ"
 
-#: src/popup.ts:275
+#: src/popup.ts:305
 msgid "Star on GitHub"
 msgstr "Star on GitHub"
 
@@ -5855,7 +5877,7 @@ msgstr "ขั้นที่ 3 จาก 3 · การไหลและคว
 msgid "Stop"
 msgstr "หยุด"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:181
 msgid "Storage quota tight"
 msgstr "พื้นที่เก็บข้อมูลใกล้เต็ม"
 
@@ -5863,7 +5885,7 @@ msgstr "พื้นที่เก็บข้อมูลใกล้เต็
 msgid "Storage unavailable — nothing was cleared"
 msgstr "พื้นที่เก็บข้อมูลไม่พร้อมใช้งาน — ไม่มีอะไรถูกลบ"
 
-#: src/doctor/surface.ts:151
+#: src/doctor/surface.ts:181
 msgid "Storage usage healthy"
 msgstr "การใช้งานพื้นที่เก็บข้อมูลปกติ"
 
@@ -6270,7 +6292,7 @@ msgid "Thread captured"
 msgstr "Thread ถูกจับภาพแล้ว"
 
 #: src/options.ts:113
-#: src/popup.ts:400
+#: src/popup.ts:430
 msgid "Thread export & TOC"
 msgstr "ส่งออก Thread & แนวคิด"
 
@@ -6368,7 +6390,7 @@ msgstr "ประมาณการโทเคน"
 msgid "tokens"
 msgstr "โทเคน"
 
-#: src/popup.ts:698
+#: src/popup.ts:728
 msgid "Too many attempts — generate a new code on the bridge"
 msgstr "พยายามมากเกินไป — สร้าง code ใหม่บน bridge"
 
@@ -6452,7 +6474,7 @@ msgstr "จำนวนครั้งที่จะเก็บไว้"
 #~ msgid "Tutorial completed — progress saved locally"
 #~ msgstr "บทเรียนเสร็จสมบูรณ์ — บันทึกความคืบหน้าไว้ในเครื่องแล้ว"
 
-#: src/popup.ts:259
+#: src/popup.ts:289
 msgid "Type @ in Google AI Mode to pick a local folder, or start the optional CLI bridge:"
 msgstr "พิมพ์ @ ใน Google AI Mode เพื่อเลือก folder ในเครื่อง หรือเริ่มต้น CLI bridge (ไม่บังคับ):"
 
@@ -6490,11 +6512,11 @@ msgstr "แตกไฟล์"
 msgid "unavailable"
 msgstr "ไม่สามารถใช้ได้"
 
-#: src/features/code-save.ts:752
-#: src/features/code-save.ts:812
-#: src/features/code-save.ts:902
-#: src/features/code-save.ts:1030
-#: src/features/code-save.ts:1052
+#: src/features/code-save.ts:759
+#: src/features/code-save.ts:819
+#: src/features/code-save.ts:909
+#: src/features/code-save.ts:1037
+#: src/features/code-save.ts:1059
 #: src/features/paste-chip.ts:209
 msgid "Undo"
 msgstr "ยกเลิก"
@@ -6503,9 +6525,9 @@ msgstr "ยกเลิก"
 msgid "Undo all"
 msgstr "ยกเลิกทั้งหมด"
 
-#: src/features/code-save.ts:675
-#: src/features/code-save.ts:911
-#: src/features/code-save.ts:1060
+#: src/features/code-save.ts:682
+#: src/features/code-save.ts:918
+#: src/features/code-save.ts:1067
 msgid "Undo failed"
 msgstr "การยกเลิกล้มเหลว"
 
@@ -6582,11 +6604,11 @@ msgstr "ช้การอัปเดตแล้ว: {0}"
 msgid "Update diff (pinned → latest)"
 msgstr "อัปเดต diff (pinned → latest)"
 
-#: src/doctor/surface.ts:265
+#: src/doctor/surface.ts:295
 msgid "Update Vexel from the browser's extension store, then reload"
 msgstr "อัปเดต Vexel จากสโตร์ส่วนขยายของเบราว์เซอร์ แล้วโหลดใหม่"
 
-#: src/doctor/surface.ts:268
+#: src/doctor/surface.ts:298
 msgid "Update your browser to the latest version and re-run the checks"
 msgstr "อัปเดต browser เป็นเวอร์ชันล่าสุดแล้วรัน checks ใหม่"
 
@@ -6858,7 +6880,7 @@ msgstr "ตัดบรรทัด"
 #~ msgid "Write tests with /test-suite"
 #~ msgstr "เขียนการทดสอบด้วย /test-suite"
 
-#: src/popup.ts:700
+#: src/popup.ts:730
 msgid "Wrong pairing code — check the bridge window"
 msgstr "รหัสคู่ไม่ถูกต้อง — ตรวจสอบหน้าต่าง bridge"
 
@@ -6870,7 +6892,7 @@ msgstr "คุณออฟไลน์และมีเพียง cloud engin
 msgid "Your composer draft is empty — write a prompt first."
 msgstr "Composer draft ของคุณว่างเปล่า — พิมพ์ prompt ก่อน"
 
-#: src/popup.ts:257
+#: src/popup.ts:287
 msgid "Zero-Server Mode Ready"
 msgstr "Zero-Server Mode พร้อมใช้งาน"
 
