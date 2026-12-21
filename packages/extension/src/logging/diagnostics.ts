@@ -16,6 +16,7 @@
  * NEVER auto-sent: the only consumer is the popup's review-then-copy dialog;
  * nothing here performs I/O beyond returning strings.
  */
+import type { ResilienceSnapshotRecord } from '../background/resilience-net.ts'
 import type { VexelSettings } from '../settings/schema.ts'
 import { redactValue, type LogEntry } from './logger.ts'
 
@@ -31,6 +32,14 @@ export interface DiagnosticsBundle {
     /** Adapter health arrives with M7; reserved so consumers can rely on the key. */
     adapter: null
   }
+  /**
+   * M186: the published reconnect snapshot (one status source — the doctor
+   * and the popup line answer from the same record). Technical fields only;
+   * null when nothing was published yet.
+   */
+  resilience: {
+    bridge: ResilienceSnapshotRecord | null
+  }
   logs: LogEntry[]
   generatedAt: number
 }
@@ -42,6 +51,8 @@ export interface DiagnosticsInputs {
   degraded: string[]
   crashCounts: Record<string, number>
   logs: LogEntry[]
+  /** The M186 snapshot exactly as read from `vexel:resilience-status`. */
+  resilienceBridge?: ResilienceSnapshotRecord | null
   now?: () => number
 }
 
@@ -68,6 +79,9 @@ export function buildDiagnosticsBundle(inputs: DiagnosticsInputs): DiagnosticsBu
         Object.entries(inputs.crashCounts).filter(([, count]) => count > 0)
       ),
       adapter: null,
+    },
+    resilience: {
+      bridge: inputs.resilienceBridge ?? null,
     },
     logs: inputs.logs.slice(-MAX_BUNDLE_LOGS),
     generatedAt: now(),
