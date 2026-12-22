@@ -40,6 +40,15 @@ are skipped, never applied.
 | rewrite-feedback | `vexel.rewrite-feedback/v1` | `vexel:rewrite-feedback:v1 (sealed {iv, ct} envelope)` |
 | ai-models | `vexel.ai-models/v1` | `vexel:ai-models:v1` |
 | drift-patch | `vexel.drift-patch/v1` | `vexel:drift-patch:v1` |
+| memory-notes | `vexel.memory-notes/v1` | `vexel:memory-notes:v1 (sealed {iv, ct} envelope)` |
+| personalization | `vexel.personalization/v1` | `vexel:personalization:v1 (sealed {iv, ct} envelope)` |
+| context-packs | `vexel.context-packs/v1` | `vexel:context-packs:v1` |
+| session-modes | `vexel.session-modes/v1` | `vexel:session-modes:v1` |
+| workflow-runs | `vexel.workflow-runs/v1` | `vexel:workflow-runs:v1 (sealed {iv, ct} envelope)` |
+| imported-workflows | `vexel.imported-workflows/v1` | `vexel:imported-workflows:v1` |
+| security-lint-suppressions | `vexel.security-lint-suppressions/v1` | `vexel:security-lint:v1` |
+| skill-suggest | `vexel.skill-suggest/v1` | `vexel:skill-suggest:v1` |
+| tutorials | `vexel.tutorials/v1` | `vexel:tutorials:v1` |
 
 ## Deliberately not exportable
 
@@ -49,4 +58,7 @@ are skipped, never applied.
 | `vexel:skill-index:v1` | bridge skill-metadata mirror — discardable cache (M24) |
 | `bridgeToken` | secret reference — never exported (M18/M20) |
 | `vexel:session` | session-scoped state — dies with the session (M3) |
+| `vexel:mcp-invocations:v1` | M98 invocation-frequency shortcuts — derived ranking ledger, re-derived from use (metadata only) |
+| `vexel:carryover:v1` | M125 consumed-once carry-over hand-off with a 5-minute TTL — transient, like session state |
+| `vexel:usage-insights:v1` | M126 opt-in derived usage counters — 90-day retention, wiped on demand |
 | profiles · drift-patch | gathered by their own providers (profiles-store.ts, adapters/drift-updates.ts); pluggable without a format change |
