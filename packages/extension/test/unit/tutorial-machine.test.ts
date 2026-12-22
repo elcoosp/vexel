@@ -22,7 +22,6 @@ import {
   TUTORIALS,
   TUTORIAL_PROBE_VOCABULARY,
   tutorialIds,
-  advanceCursor,
   isTutorialComplete,
   recordStepState,
   startTutorial,
