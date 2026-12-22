@@ -186,6 +186,13 @@ jobs:
         run: pnpm eval:report
       - name: Performance lab gate (M27 budgets + baselines)
         run: pnpm perf:gate
+      # M195 (milestones/M195.md): "Dashboards update automatically per
+      # release." The public benchmarks dashboard rebuilds from the
+      # committed artifacts the gates above refresh (repair accuracy, eval
+      # ledger, perf-lab reports, the audit ledger) and fails closed on
+      # any stale artifact, unbudgeted scenario or unlicensed corpus.
+      - name: Benchmarks dashboard (M195 transparency twin)
+        run: pnpm benchmarks:report
       # M102 (milestones/M102.md): the hostile-fixture parity scenarios on
       # the real fs, the docs-match matrix check and the scripted install
       # matrix (≥ 98% bar) — < 2 s, fail-closed.
