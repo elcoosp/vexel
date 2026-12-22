@@ -123,3 +123,8 @@ docs-match-code test fails when this file drifts from the registry.
 | `live.unsubscribe` | method | `"LIVE_UNSUBSCRIBE" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `live.attach` | method | `"LIVE_ATTACH" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
 | `live.setMuted` | method | `"LIVE_SET_MUTED" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `composition.plan` | method | `"COMPOSITION_PLAN" · ≤ 32768 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `composition.step` | method | `"COMPOSITION_STEP" · ≤ 32768 B · 30000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `composition.confirm` | method | `"COMPOSITION_CONFIRM" · ≤ 4096 B · 15000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `composition.abort` | method | `"COMPOSITION_ABORT" · ≤ 8192 B · 30000 ms · at-most-once` | Request and response validated by the schema DSL before any handler runs. |
+| `composition.status` | method | `"COMPOSITION_STATUS" · ≤ 8192 B · 15000 ms · idempotent` | Request and response validated by the schema DSL before any handler runs. |
