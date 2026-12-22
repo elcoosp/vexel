@@ -2,7 +2,7 @@
 
 The first public architecture overview (M12): the layered system around an AI chat page, with diagrams of core/protocol/adapter/hub and the measured seams. Every number below is parsed from the live modules and manifests by `scripts/generate-architecture-doc.ts`; the docs-match test (packages/testkit/test/release-cut.test.ts) re-renders this file byte-for-byte. Regenerate after any structural change. The durable design rules live in ROADMAP.md §3; the package-level map for agents lives in AGENTS.md.
 
-Measured state of the tree: 227,527 lines of TypeScript across 10 workspace packages.
+Measured state of the tree: 229,566 lines of TypeScript across 10 workspace packages.
 
 ## The system in one diagram
 
@@ -32,13 +32,13 @@ Measured state of the tree: 227,527 lines of TypeScript across 10 workspace pack
 |---|---|---:|---:|
 | `@vexel/bridge` | (no ROADMAP §3 row — see the plan) | 29 | 12,581 |
 | `@vexel/companion` | Native daemon (replaces `packages/bridge`) | 48 | 16,203 |
-| `@vexel/core` | Pure TS: ignore, fence, frontmatter, path policy, pack, tokens, secrets, diff/patch, templates | 96 | 52,704 |
-| `@vexel/extension` | MV3 shell | 323 | 105,355 |
+| `@vexel/core` | Pure TS: ignore, fence, frontmatter, path policy, pack, tokens, secrets, diff/patch, templates | 96 | 52,743 |
+| `@vexel/extension` | MV3 shell | 323 | 106,174 |
 | `@vexel/plugin-api` | Tooling, SDK, fixtures/canary/perf lab, docs site | 7 | 1,062 |
 | `@vexel/plugin-docs` | (no ROADMAP §3 row — see the plan) | 1 | 311 |
 | `@vexel/plugin-trackers` | (no ROADMAP §3 row — see the plan) | 1 | 329 |
 | `@vexel/protocol` | Typed RPC schemas + versioning | 6 | 4,668 |
-| `@vexel/testkit` | M8 (@vexel/testkit): DOM fixture corpus tooling — sanitizer, privacy filter, sidecar contracts, drift canary and the capture CLI. | 107 | 28,090 |
+| `@vexel/testkit` | M8 (@vexel/testkit): DOM fixture corpus tooling — sanitizer, privacy filter, sidecar contracts, drift canary and the capture CLI. | 109 | 29,271 |
 | `@vexel/ui` | Tokens, theme engine, Shadow-DOM components | 29 | 6,224 |
 
 ## The four seams the plan names
