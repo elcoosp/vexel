@@ -156,6 +156,20 @@ jobs:
       # screenshots) surface as conditions, never simulated passes.
       - name: Release-candidate go/no-go review (M199 soak/drills/rollout)
         run: pnpm rc:review
+      # M200 (milestones/M200.md): "Execute staged rollout and monitor
+      # local-diagnostic reports from volunteers." / "Publish release
+      # notes, benchmarks and docs." / "Retrospective: what worked,
+      # risks realized, estimate accuracy." / "Next-horizon RFC backlog
+      # and priorities." / "Archive roadmap state." The GA gate executes
+      # the 1% → 100% ladder over the committed M199 go record with the
+      # volunteer monitoring (M5 counters + M193 triage), renders the
+      # notes/retrospective/archive from the real tree, validates the
+      # RFC backlog through the M192 engine and records docs/releases/
+      # v4.0.0-rollout.md. Exit 1 = blocked (fail-closed); the human rows
+      # (the volunteer cohort, the tag push, the store refresh) surface
+      # as conditions, never simulated passes.
+      - name: GA release gate (M200 rollout/notes/retrospective/RFCs/archive)
+        run: pnpm ga:release
       - name: i18n catalog completeness
         run: pnpm i18n:check
       - run: pnpm test:unit && pnpm test:dom
