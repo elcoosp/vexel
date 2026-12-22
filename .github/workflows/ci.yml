@@ -145,6 +145,17 @@ jobs:
       # as the steps above do. External-pending rows surface, never pass.
       - name: Final quality sweep (M198 gates/matrix/residuals/budgets)
         run: pnpm quality:sweep
+      # M199 (milestones/M199.md): "Final go/no-go review." / "Rollback
+      # drill completes < 30 min." / "No crash-loop or data-loss in
+      # soak/dogfood." The RC review runs the 72 h accelerated soak with
+      # its M5 diagnostics reviews over the real wiring, the timed
+      # rollback + kill-switch drills, the 1% → 100% rollout ladder, the
+      # dogfood kit + M193 ingestion, the M12 upgrade matrix and the
+      # committed M198 sweep evidence. Exit 1 = no-go (fail-closed); the
+      # human rows (dogfood sign-off, 72 h wall-clock soak, store
+      # screenshots) surface as conditions, never simulated passes.
+      - name: Release-candidate go/no-go review (M199 soak/drills/rollout)
+        run: pnpm rc:review
       - name: i18n catalog completeness
         run: pnpm i18n:check
       - run: pnpm test:unit && pnpm test:dom
