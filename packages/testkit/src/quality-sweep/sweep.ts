@@ -379,6 +379,14 @@ export const GATE_INVENTORY: readonly GateDecl[] = [
     layer: 'measured',
   },
   {
+    id: 'rc-review',
+    command: 'pnpm rc:review',
+    ciCommand: 'pnpm rc:review',
+    workflow: 'ci.yml',
+    job: 'test',
+    layer: 'measured',
+  },
+  {
     id: 'unit',
     command: 'pnpm test:unit',
     ciCommand: 'pnpm test:unit',
