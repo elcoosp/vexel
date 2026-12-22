@@ -58,4 +58,32 @@ export const MIGRATION_MATRIX_FIXTURES: MigrationFixtureTable = {
     { fromVersion: 0, raw: { ts: { wrap: true, collapse: false, lineNumbers: true } } },
   ],
   'vexel:skill-index:v1': [{ fromVersion: 0, raw: { fetchedAt: 9, skills: [{ id: 's' }] } }],
+  // the M197 completion sections: the stores that DEFINE a v0 absorb step
+  // (a pre-envelope foreign write is absorbed; the def decides whether the
+  // absorbed value is the empty state or a filtered list). The stores with
+  // NO v0 step (session-modes, security-lint, workflow-runs — one released
+  // schema, never a raw shape) deliberately fail closed and are pinned as
+  // such in the matrix test, not here.
+  'vexel:memory-notes:v1': [{ fromVersion: 0, raw: { n1: 'keep the checklist' } }],
+  'vexel:personalization:v1': [{ fromVersion: 0, raw: { rule1: { weight: 2 } } }],
+  'vexel:skill-suggest:v1': [{ fromVersion: 0, raw: { mutedSkills: ['skill-a'] } }],
+  'vexel:tutorials:v1': [{ fromVersion: 0, raw: { t1: { done: true } } }],
+  'vexel:context-packs:v1': [
+    {
+      fromVersion: 0,
+      raw: [
+        {
+          version: 1,
+          id: 'pack-1',
+          name: 'review-kit',
+          selections: ['src/app.ts'],
+          includeGlobs: [],
+          excludeGlobs: ['dist/**'],
+          createdAt: '2026-12-10T00:00:00.000Z',
+          updatedAt: '2026-12-10T00:00:00.000Z',
+        },
+      ],
+    },
+  ],
+  'vexel:imported-workflows:v1': [{ fromVersion: 0, raw: [] }],
 }
