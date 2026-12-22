@@ -41,6 +41,13 @@ jobs:
       - name: Performance lab gate (M27 budgets + baselines)
         run: pnpm perf:gate
 
+      # M195 (milestones/M195.md): "Dashboards update automatically per
+      # release." The release rebuilds the public benchmarks dashboard
+      # from the committed artifacts and ships the markdown + the
+      # machine-readable twin beside the SBOM.
+      - name: Benchmarks dashboard (M195 transparency twin)
+        run: pnpm benchmarks:report
+
       - name: Security harness (M0.1 probe replay + threat registry check)
         run: pnpm security
 
@@ -110,6 +117,13 @@ jobs:
       - name: Re-capture the companion guided demos (M103)
         run: pnpm demos:capture
 
+      # M194 (milestones/M194.md): "Playwright-recorded videos regenerated
+      # per release." The tutorial walkthroughs re-record over the built
+      # extension and the M8 fixture; the manifest + videos ship in the
+      # release artifacts.
+      - name: Re-record the tutorial walkthroughs (M194)
+        run: pnpm tutorials:videos
+
       # M22 (milestones/M22.md): "Releases carry SBOM + provenance". The SBOM
       # is generated from the locked prod graph and the byte-identity of the
       # archives is re-verified from two full builds before anything ships.
@@ -120,6 +134,8 @@ jobs:
           mkdir -p dist
           cp release/*.zip release/vexel-sbom.cdx.json dist/
           cp -r docs/companion/demos dist/companion-demos
+          cp docs/benchmarks.md docs/benchmarks.json dist/
+          cp -r docs/tutorials dist/tutorial-videos
           (cd dist && shasum -a 256 * > SHA256SUMS.txt)
 
       - name: Reproducible-build verification (two full builds, byte-identical)
