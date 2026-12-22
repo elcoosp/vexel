@@ -225,9 +225,15 @@ function renderNotification(item: QueuedNotification): void {
   if (typeof host.push !== 'function') {
     // Not upgraded yet: load the primitive once, then re-render this item.
     // Content-script isolated worlds have no custom-element registry
-    // (customElements is null in Chromium) — the load could never upgrade
-    // the host, so it is skipped there.
-    if (customElements && toastPrimitive === null) {
+    // (customElements is null in Chromium) and DOM-less node realms do not
+    // bind the identifier at all — the load could never upgrade the host,
+    // so it is skipped there. The typeof check reads the realm without
+    // touching an unbound identifier (the bare read throws ReferenceError).
+    if (
+      typeof customElements !== 'undefined' &&
+      customElements !== null &&
+      toastPrimitive === null
+    ) {
       void ensureToastPrimitive().then(() => renderNotification(item))
     }
     return
