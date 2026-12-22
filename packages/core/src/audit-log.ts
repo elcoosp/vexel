@@ -110,6 +110,15 @@ export const AUDITED_METHODS = [
   // server (or server/tool) target.
   'mcp.connect',
   'mcp.call',
+  // RFC-0002: the composition surface — plan (the signed manifest
+  // arrives), every drive-along step, the gate answer and the abort
+  // (with its undo chain) are audited with the manifest id / run id.
+  // The tool ARGUMENTS never ride the target (they may carry arbitrary
+  // user content the audit timeline must not duplicate — the M97 rule).
+  'composition.plan',
+  'composition.step',
+  'composition.confirm',
+  'composition.abort',
   // M146: the automation surface — every CLI/external automation action
   // (open/attach/insert) is audited with its target; there is no send
   // method to audit ("Scripts cannot trigger sending."). The consent
@@ -431,6 +440,22 @@ export function auditTargetForMethod(
     const server = str(params.server)
     const tool = str(params.tool)
     return server !== '' ? 'mcp:' + server + (tool !== '' ? '/' + tool : '') : null
+  }
+  // RFC-0002: the composition targets name the manifest (plan — the id
+  // parsed out of the signed document) or the run (step/confirm/abort);
+  // the manifest document and the tool arguments never ride the target.
+  if (method === 'composition.plan') {
+    const manifest = str(params.manifest)
+    const id = /"id"\s*:\s*"([a-z0-9][a-z0-9-]{0,79})"/.exec(manifest)?.[1]
+    return id !== undefined ? 'composition:' + id : 'composition:unparsed'
+  }
+  if (
+    method === 'composition.step' ||
+    method === 'composition.confirm' ||
+    method === 'composition.abort'
+  ) {
+    const runId = str(params.runId)
+    return runId !== '' ? 'run:' + runId : null
   }
   // M146: the automation targets — session/thread, attachment count and
   // the composer (the inserted TEXT never rides the target; it may carry
