@@ -151,6 +151,7 @@ const MEASURED_SCRIPTS = [
   'parity',
   'a11y:gate',
   'perf:gate',
+  'rc:review',
 ]
 
 const CI_COVERED_SCRIPTS = [
@@ -193,6 +194,7 @@ const MEASURED_WORKFLOW_LINES: Array<readonly [string, string]> = [
   ['.github/workflows/ci.yml', '      - run: pnpm test:browser'],
   ['.github/workflows/ci.yml', '      - run: node scripts/check-size-budgets.mjs'],
   ['.github/workflows/ci.yml', '      - run: pnpm quality:sweep'],
+  ['.github/workflows/ci.yml', '      - run: pnpm rc:review'],
   ['.github/workflows/ci.yml', '      - run: pnpm release:verify --full'],
   ['.github/workflows/ci.yml', '      - run: pnpm sbom'],
   ['.github/workflows/chaos-nightly.yml', '        run: pnpm chaos:nightly'],
