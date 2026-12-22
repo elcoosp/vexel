@@ -27,12 +27,12 @@
     {
       "id": "perf-budgets",
       "headline": "Every lab scenario is within its perf-budgets.json budget (M27)",
-      "measured": "7/7 scenarios within budget; closest to baseline: protocol-validate-request 0.0015 ms vs baseline 0.0016 ms (-6.5%)",
+      "measured": "7/7 scenarios within budget; closest to baseline: core-pack-plan-60-files 1.2550 ms vs baseline 1.3244 ms (-5.2%)",
       "passed": true,
       "artifact": "docs/perf-lab/report.md",
       "reproduce": "pnpm perf:gate",
       "methodology": "Median lab latency per scenario vs the perf-budgets.json absolute budget (every budget carries its origin: plan-pinned or a measured run with ~3x headroom); a median above the budget is over-budget, and a bump requires the measured run in the same PR (bumpPolicy).",
-      "note": "closest to baseline: protocol-validate-request 0.0015 ms vs baseline 0.0016 ms (-6.5%)"
+      "note": "closest to baseline: core-pack-plan-60-files 1.2550 ms vs baseline 1.3244 ms (-5.2%)"
     },
     {
       "id": "browser-scenarios",
