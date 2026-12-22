@@ -22,9 +22,14 @@
  *
  * NOT exportable, by policy (the M20 privacy discipline): the encrypted
  * caches (`vexel:thread-cache:v7`, `vexel:skill-index:v1` — discardable,
- * never user data), the bridge pairing token reference (a secret), and
- * session-scoped state (dies with the session). The M111 memory notes do
- * not exist in the codebase yet; when they land they join the registry.
+ * never user data), the bridge pairing token reference (a secret), session
+ * state, the derived counters (usage insights, MCP invocation shortcuts)
+ * and the consumed-once carry-over hand-off — each documented in the
+ * generated exclusion table, so no at-rest store is silent. Every
+ * user-data store (memory notes, personalization rules, context packs,
+ * session modes, workflow runs, imported deep-link workflows, security-lint
+ * suppressions, the skill-suggest mute record, tutorial progress) is a
+ * section in the registry.
  */
 
 export const DATA_EXPORT_FORMAT = 'vexel.data-export'
@@ -48,6 +53,19 @@ export const SECTION_SCHEMAS = {
   'rewrite-feedback': 'vexel.rewrite-feedback/v1',
   'ai-models': 'vexel.ai-models/v1',
   'drift-patch': 'vexel.drift-patch/v1',
+  // the M197 completion: every remaining at-rest user-data store joins the
+  // registry (the scope names "packs" and "memory" explicitly; the rest are
+  // the persisted user state the VexelStores registry holds). Derived
+  // counters and transient hand-offs stay OUT (documented exclusions below).
+  'memory-notes': 'vexel.memory-notes/v1',
+  personalization: 'vexel.personalization/v1',
+  'context-packs': 'vexel.context-packs/v1',
+  'session-modes': 'vexel.session-modes/v1',
+  'workflow-runs': 'vexel.workflow-runs/v1',
+  'imported-workflows': 'vexel.imported-workflows/v1',
+  'security-lint-suppressions': 'vexel.security-lint-suppressions/v1',
+  'skill-suggest': 'vexel.skill-suggest/v1',
+  tutorials: 'vexel.tutorials/v1',
 } as const
 
 export type SectionName = keyof typeof SECTION_SCHEMAS
@@ -276,6 +294,18 @@ export function renderDataLongevityMarkdown(): string {
     ['`bridgeToken`', 'secret reference — never exported (M18/M20)'],
     ['`vexel:session`', 'session-scoped state — dies with the session (M3)'],
     [
+      '`vexel:mcp-invocations:v1`',
+      'M98 invocation-frequency shortcuts — derived ranking ledger, re-derived from use (metadata only)',
+    ],
+    [
+      '`vexel:carryover:v1`',
+      'M125 consumed-once carry-over hand-off with a 5-minute TTL — transient, like session state',
+    ],
+    [
+      '`vexel:usage-insights:v1`',
+      'M126 opt-in derived usage counters — 90-day retention, wiped on demand',
+    ],
+    [
       'profiles · drift-patch',
       'gathered by their own providers (profiles-store.ts, adapters/drift-updates.ts); pluggable without a format change',
     ],
@@ -336,4 +366,13 @@ export const SECTION_STORE_KEY: Record<string, string> = {
   'rewrite-feedback': 'vexel:rewrite-feedback:v1 (sealed {iv, ct} envelope)',
   'ai-models': 'vexel:ai-models:v1',
   'drift-patch': 'vexel:drift-patch:v1',
+  'memory-notes': 'vexel:memory-notes:v1 (sealed {iv, ct} envelope)',
+  personalization: 'vexel:personalization:v1 (sealed {iv, ct} envelope)',
+  'context-packs': 'vexel:context-packs:v1',
+  'session-modes': 'vexel:session-modes:v1',
+  'workflow-runs': 'vexel:workflow-runs:v1 (sealed {iv, ct} envelope)',
+  'imported-workflows': 'vexel:imported-workflows:v1',
+  'security-lint-suppressions': 'vexel:security-lint:v1',
+  'skill-suggest': 'vexel:skill-suggest:v1',
+  tutorials: 'vexel:tutorials:v1',
 }
