@@ -39,6 +39,16 @@ describe('protocol/catalog — message catalogue v1', () => {
         // .vexel/config.toml definitions.
         'commands.list',
         'commands.run',
+        // RFC-0002: the companion tool-composition surface — plan (the
+        // signed manifest in, run id + step summary out), step (the next
+        // actionable step or the re-emitted human gate), confirm (the gate
+        // answer), abort (fail-closed + the declared undo chain) and the
+        // read-only status. Rides the `mcp` capability — no new one.
+        'composition.plan',
+        'composition.step',
+        'composition.confirm',
+        'composition.abort',
+        'composition.status',
         // M106: the local embedding layer (model manager status, the
         // progress-bearing re-embed, the privacy reset).
         'embeddings.clear',
