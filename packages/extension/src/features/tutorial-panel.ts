@@ -204,7 +204,7 @@ export function mountTutorialsPanel(
   let progress: TutorialProgressV1 = { version: 1, tutorials: {} }
 
   const render = (): void => {
-    for (const child of [...overlay.children]) {
+    for (const child of overlay.children) {
       if (child !== live) child.remove()
     }
     if (tutorial === null) {
