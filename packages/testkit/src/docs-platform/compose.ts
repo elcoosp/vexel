@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { CATALOG } from '../../../protocol/src/catalog.ts'
 import { SETTINGS_FIELDS } from '../../../extension/src/settings/schema.ts'
 import { STORAGE_KEYS } from '../../../extension/src/storage/namespaces.ts'
+import { readBenchmarksTwin, renderBenchmarksSiteBody } from '../benchmarks/dashboard.ts'
 import { cookbookToMarkdown } from './cookbook.ts'
 import { COOKBOOK } from './recipes.ts'
 import { renderMarkdownish, type ArchivedVersion, type DocsSiteInput } from './site.ts'
@@ -152,6 +153,10 @@ export function buildCoreSiteInput(now: string = '2026-12-10T00:00:00.000Z'): Do
   const references = [protocolReference(), settingsReference(), storageReference()]
   const cookbookBody = renderMarkdownish(cookbookToMarkdown(COOKBOOK))
   const demos = demosBody()
+  // M195: the benchmarks page renders the committed machine-readable twin
+  // (docs/benchmarks.json); when the dashboard has not been generated yet
+  // the page says so honestly instead of faking a body.
+  const benchmarksBody = renderBenchmarksSiteBody(readBenchmarksTwin(REPO_ROOT))
   return {
     siteTitle: 'Vexel documentation',
     currentVersion: '0.3.0',
@@ -160,6 +165,7 @@ export function buildCoreSiteInput(now: string = '2026-12-10T00:00:00.000Z'): Do
     archived: loadArchivedVersions(),
     cookbookBody,
     demosBody: demos,
+    benchmarksBody,
     searchDocuments(): SearchDocument[] {
       const documents: SearchDocument[] = []
       documents.push({
@@ -193,6 +199,13 @@ export function buildCoreSiteInput(now: string = '2026-12-10T00:00:00.000Z'): Do
         section: 'demos',
         body: 'recorded fixture replay gallery player adapters',
         url: '/demos/index.html',
+      })
+      documents.push({
+        id: 'benchmarks',
+        title: 'Public benchmarks',
+        section: 'benchmarks',
+        body: 'benchmarks transparency dashboard repair accuracy eval trends perf budgets corpora',
+        url: '/benchmarks/index.html',
       })
       return documents
     },
