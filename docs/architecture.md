@@ -2,7 +2,7 @@
 
 The first public architecture overview (M12): the layered system around an AI chat page, with diagrams of core/protocol/adapter/hub and the measured seams. Every number below is parsed from the live modules and manifests by `scripts/generate-architecture-doc.ts`; the docs-match test (packages/testkit/test/release-cut.test.ts) re-renders this file byte-for-byte. Regenerate after any structural change. The durable design rules live in ROADMAP.md §3; the package-level map for agents lives in AGENTS.md.
 
-Measured state of the tree: 224,629 lines of TypeScript across 10 workspace packages.
+Measured state of the tree: 226,055 lines of TypeScript across 10 workspace packages.
 
 ## The system in one diagram
 
@@ -31,20 +31,20 @@ Measured state of the tree: 224,629 lines of TypeScript across 10 workspace pack
 | Package | Purpose | src files | src LOC |
 |---|---|---:|---:|
 | `@vexel/bridge` | (no ROADMAP §3 row — see the plan) | 29 | 12,581 |
-| `@vexel/companion` | Native daemon (replaces `packages/bridge`) | 46 | 15,034 |
-| `@vexel/core` | Pure TS: ignore, fence, frontmatter, path policy, pack, tokens, secrets, diff/patch, templates | 94 | 51,102 |
+| `@vexel/companion` | Native daemon (replaces `packages/bridge`) | 47 | 15,605 |
+| `@vexel/core` | Pure TS: ignore, fence, frontmatter, path policy, pack, tokens, secrets, diff/patch, templates | 95 | 51,830 |
 | `@vexel/extension` | MV3 shell | 323 | 105,355 |
 | `@vexel/plugin-api` | Tooling, SDK, fixtures/canary/perf lab, docs site | 7 | 1,062 |
 | `@vexel/plugin-docs` | (no ROADMAP §3 row — see the plan) | 1 | 311 |
 | `@vexel/plugin-trackers` | (no ROADMAP §3 row — see the plan) | 1 | 329 |
-| `@vexel/protocol` | Typed RPC schemas + versioning | 6 | 4,541 |
+| `@vexel/protocol` | Typed RPC schemas + versioning | 6 | 4,668 |
 | `@vexel/testkit` | M8 (@vexel/testkit): DOM fixture corpus tooling — sanitizer, privacy filter, sidecar contracts, drift canary and the capture CLI. | 107 | 28,090 |
 | `@vexel/ui` | Tokens, theme engine, Shadow-DOM components | 29 | 6,224 |
 
 ## The four seams the plan names
 
 - **core** — the pure TypeScript library (zero runtime dependencies, no `node:` or DOM imports): ignore, fence, frontmatter, path policy, pack, tokens, secrets, diff/patch, templates, and every later pure engine (repair, context, knowledge, plugins). Thin shells consume it.
-- **protocol** — the typed RPC seam: 116 catalog methods with schema-validated payloads, per-method size caps and timeouts, sender verification (`sender.id === chrome.runtime.id`, origin allowlist) and the CONTEXT_INVALIDATED contract.
+- **protocol** — the typed RPC seam: 121 catalog methods with schema-validated payloads, per-method size caps and timeouts, sender verification (`sender.id === chrome.runtime.id`, origin allowlist) and the CONTEXT_INVALIDATED contract.
 - **adapter** — the only code that knows a site's DOM: 10 adapters (google-ai-mode, gemini, chatgpt, claude, perplexity, copilot, mistral, deepseek, grok, generic) behind one registry, with the conformance suite and the drift canary.
 - **hub** — the FeatureHost: 53 registered features (27 with explicit kill switches), one MutationObserver with dirty roots, no polling; every feature disposes on CONTEXT_INVALIDATED.
 
