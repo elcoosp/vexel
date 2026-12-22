@@ -185,8 +185,9 @@ describe('M200 retrospective: "Retrospective published."', () => {
     expect(summary.changesetRecordedMilestones).toBeGreaterThanOrEqual(160)
     // The residual is surfaced and attributed, never silently counted:
     // the pre-M28 and doc-only rows (M1–M8, M13, M26–M28, M34–M35,
-    // M65, M93, M95–M97, M128, M194, M195).
-    expect(summary.evidenceResidual.length).toBe(22)
+    // M65, M93, M95–M97, M128) — M194 and M195 left the residual when
+    // their milestone docs recorded the delivered evidence (M194/M195).
+    expect(summary.evidenceResidual.length).toBe(20)
   })
 })
 
@@ -234,7 +235,7 @@ describe('M200 archive: "Archive roadmap state."', () => {
     expect(parsed.schema).toBe('vexel-roadmap-archive@1')
     expect(parsed.version).toBe('4.0.0')
     expect(parsed.delivery.claim).toContain('201')
-    expect(parsed.delivery.evidenceResidual.length).toBe(22)
+    expect(parsed.delivery.evidenceResidual.length).toBe(20)
     expect(parsed.delivery.ledgerTicked).toBeGreaterThanOrEqual(80)
     expect(parsed.phases.every((p) => p.planned >= 1 && p.plannedAgentDays > 0)).toBe(true)
   })
