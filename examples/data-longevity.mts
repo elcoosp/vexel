@@ -20,10 +20,17 @@ import {
 } from '../packages/core/src/index.ts'
 import {
   CODE_TOOLBAR_PREFS_STORE_DEF,
+  CONTEXT_PACKS_STORE_DEF,
+  IMPORTED_WORKFLOWS_STORE_DEF,
   LOCALE_STORE_DEF,
+  MEMORY_NOTES_STORE_DEF,
+  PERSONALIZATION_STORE_DEF,
   PROMPT_HISTORY_STORE_DEF,
   RECENT_FILES_STORE_DEF,
+  SESSION_MODES_STORE_DEF,
+  SKILL_SUGGEST_STORE_DEF,
   THREAD_CACHE_STORE_DEF,
+  TUTORIAL_PROGRESS_STORE_DEF,
 } from '../packages/extension/src/storage/namespaces.ts'
 import { SETTINGS_STORE_DEF } from '../packages/extension/src/settings/store.ts'
 import { MIGRATION_MATRIX_FIXTURES } from '../packages/testkit/src/data-longevity/fixtures.ts'
@@ -40,6 +47,13 @@ const report = await runMigrationMatrix(
     THREAD_CACHE_STORE_DEF,
     PROMPT_HISTORY_STORE_DEF,
     CODE_TOOLBAR_PREFS_STORE_DEF,
+    MEMORY_NOTES_STORE_DEF,
+    PERSONALIZATION_STORE_DEF,
+    SKILL_SUGGEST_STORE_DEF,
+    TUTORIAL_PROGRESS_STORE_DEF,
+    CONTEXT_PACKS_STORE_DEF,
+    IMPORTED_WORKFLOWS_STORE_DEF,
+    SESSION_MODES_STORE_DEF,
   ],
   MIGRATION_MATRIX_FIXTURES
 )
@@ -61,6 +75,25 @@ const archive = await buildDataExport(
     snippets: {
       schema: SECTION_SCHEMAS.snippets,
       data: { snippets: [{ id: 'snip-1', title: 'retry loop', content: 'for(;;){}' }] },
+    },
+    'memory-notes': {
+      schema: SECTION_SCHEMAS['memory-notes'],
+      data: { facts: [{ id: 'n1', note: 'prefers pnpm', scope: 'global' }] },
+    },
+    'context-packs': {
+      schema: SECTION_SCHEMAS['context-packs'],
+      data: [
+        {
+          version: 1,
+          id: 'pack-1',
+          name: 'review-kit',
+          selections: ['src/app.ts'],
+          includeGlobs: [],
+          excludeGlobs: ['dist/**'],
+          createdAt: '2026-12-10T00:00:00.000Z',
+          updatedAt: '2026-12-10T00:00:00.000Z',
+        },
+      ],
     },
   },
   { generator: 'vexel-example/0.3.0', exportedAt: '2026-12-10T00:00:00.000Z' }
