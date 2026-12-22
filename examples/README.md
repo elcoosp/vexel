@@ -380,3 +380,19 @@ node examples/protocol-rpc.mts
   concurrent-edit conflict row with BOTH values surfaced, the
   delete-vs-edit race the observed-remove set settles, and the
   convergence check — `node examples/library-sync.mts`.
+- `benchmarks-dashboard.mts` — the M195 transparency dashboard without a CI
+  room: the committed artifacts loaded from the real tree, the reproduction
+  runs (the M51 corpus replay + the M139 harness, seed 1) re-computed in
+  process, the fail-closed cross-checks (the stale-report drill plants 91%
+  and watches the refusal), the six headline claims with their artifact +
+  reproduce + methodology rows, the per-release trend series with the
+  annotated over rows, the versioned+licensed corpora manifest and the
+  deterministic markdown + twin renders — `node examples/benchmarks-dashboard.mts`.
+- `tutorials.mts` — the M194 tutorial framework without a browser: the two
+  built-in walkthroughs with their real-seam probes (@ attach chip, composer
+  draft, M95 workflow run), the step-by-step machine (verified only through
+  a passing probe, the skip needs the explicit panel action, the cursor
+  never rewinds), the completion stamp, the fail-closed drills (unknown
+  step, off-cursor record, alien tutorial) and the states-only envelope
+  round-tripping through the M3 structural validator inside the 16 KiB
+  namespace budget — `node examples/tutorials.mts`.
