@@ -3060,6 +3060,133 @@ export const CATALOG = {
     timeoutMs: 15_000,
     idempotent: false,
   },
+
+  // -- RFC-0002: companion tool composition with human gates ---------------
+  //
+  // The composition surface rides the `mcp` capability (it composes the
+  // M97 MCP client; no new capability — least privilege). plan carries
+  // the SIGNED manifest document (≤ 16 kB) and answers the run id plus
+  // the step summary; step executes the next actionable step (or re-emits
+  // the pending human gate — a mutating step NEVER calls without its
+  // confirm answer); confirm answers the gate; abort fail-closes the run
+  // and drains the declared undo chain; status is the read-only view.
+  // Runs live only while the caller drives them (no background surface —
+  // the RFC's non-goal, enforced fail-closed at the manifest parser).
+
+  'composition.plan': {
+    type: 'COMPOSITION_PLAN',
+    request: s.object({
+      manifest: s.string().min(2).max(16_384),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+      runId: s.optional(s.string()),
+      total: s.optional(s.number()),
+      steps: s.optional(
+        s.array(
+          s.object({
+            id: s.string(),
+            server: s.string(),
+            tool: s.string(),
+            mutating: s.boolean(),
+          })
+        )
+      ),
+    }),
+    maxBytes: 32 * 1024,
+    timeoutMs: 15_000,
+    idempotent: false,
+  },
+
+  'composition.step': {
+    type: 'COMPOSITION_STEP',
+    request: s.object({
+      runId: s.string().min(1).max(120),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+      state: s.optional(s.string()),
+      needsConfirm: s.optional(s.boolean()),
+      preview: s.optional(
+        s.object({
+          stepId: s.string(),
+          server: s.string(),
+          tool: s.string(),
+          mutating: s.boolean(),
+          argsBytes: s.number(),
+          undoTool: s.optional(s.string()),
+        })
+      ),
+      text: s.optional(s.string()),
+      isError: s.optional(s.boolean()),
+    }),
+    maxBytes: 32 * 1024,
+    timeoutMs: 30_000,
+    idempotent: false,
+  },
+
+  'composition.confirm': {
+    type: 'COMPOSITION_CONFIRM',
+    request: s.object({
+      runId: s.string().min(1).max(120),
+      answer: s.union(s.literal('confirm'), s.literal('abort')),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+      state: s.optional(s.string()),
+    }),
+    maxBytes: 4 * 1024,
+    timeoutMs: 15_000,
+    idempotent: false,
+  },
+
+  'composition.abort': {
+    type: 'COMPOSITION_ABORT',
+    request: s.object({
+      runId: s.string().min(1).max(120),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+      state: s.optional(s.string()),
+      undone: s.optional(s.array(s.string())),
+      undoDenials: s.optional(s.array(s.string())),
+    }),
+    maxBytes: 8 * 1024,
+    timeoutMs: 30_000,
+    idempotent: false,
+  },
+
+  'composition.status': {
+    type: 'COMPOSITION_STATUS',
+    request: s.object({
+      runId: s.string().min(1).max(120),
+    }),
+    response: s.object({
+      ok: s.boolean(),
+      error: s.optional(s.string()),
+      state: s.optional(s.string()),
+      cursor: s.optional(s.number()),
+      executed: s.optional(s.array(s.string())),
+      // The named failure that aborted the run (grant target, tool error,
+      // user abort) — the honest status a UI/CLI renders.
+      abortReason: s.optional(s.string()),
+      undoResults: s.optional(
+        s.array(
+          s.object({
+            stepId: s.string(),
+            ok: s.boolean(),
+          })
+        )
+      ),
+    }),
+    maxBytes: 8 * 1024,
+    timeoutMs: 15_000,
+    idempotent: true,
+  },
 } satisfies Record<string, MethodDef>
 
 export type CatalogName = keyof typeof CATALOG
