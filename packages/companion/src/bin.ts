@@ -183,6 +183,26 @@ function loadWorkspaces(args: Record<string, string>): WorkspaceRecord[] {
   return raw
 }
 
+/**
+ * RFC-0002: the gate prompt — one blocking question on stdin. The answer
+ * rides to the daemon verbatim; the drive loop treats anything that is
+ * not a yes as the abort direction (fail-closed at the last human mile).
+ */
+function compositionPrompt(question: string): Promise<string> {
+  return new Promise((resolve) => {
+    process.stdout.write(question)
+    let buffered = ''
+    const onData = (chunk: Buffer): void => {
+      buffered += chunk.toString('utf8')
+      const newline = buffered.indexOf('\n')
+      if (newline === -1) return
+      process.stdin.removeListener('data', onData)
+      resolve(buffered.slice(0, newline).trim())
+    }
+    process.stdin.on('data', onData)
+  })
+}
+
 async function main(argv: readonly string[]): Promise<number> {
   const command = argv[0] ?? 'daemon'
   const args = parseArgs(argv.slice(1))
@@ -364,6 +384,19 @@ async function main(argv: readonly string[]): Promise<number> {
         error: (line) => console.error(line),
         socketPath: () => dirs.socketPath,
         stateDir: () => dirs.stateDir,
+      })
+    }
+    case 'composition': {
+      // RFC-0002: the gated tool-composition drive — the signed manifest
+      // on disk, the daemon's verified plan, one wire call per step, a
+      // stdin prompt before every mutating call, the undo report printed.
+      // `--dry-run` prints the plan and never sends a step.
+      const { runCompositionCommand } = await import('./composition-cli.ts')
+      return runCompositionCommand(argv.slice(1), {
+        log: (line) => console.log(line),
+        error: (line) => console.error(line),
+        socketPath: () => dirs.socketPath,
+        prompt: (question) => compositionPrompt(question),
       })
     }
     case 'dist': {
