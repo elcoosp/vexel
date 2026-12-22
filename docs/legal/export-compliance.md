@@ -50,6 +50,7 @@ re-checked.
 | `packages/extension/src/adapters/drift-updates.ts` | `Ed25519` |
 | `packages/extension/src/privacy/vault.ts` | `AES-GCM`, `getRandomValues/randomBytes` |
 | `packages/extension/src/vault/main.ts` | `getRandomValues/randomBytes` |
+| `packages/testkit/src/benchmarks/dashboard.ts` | `node:crypto` |
 | `packages/testkit/src/maintenance/runbooks.ts` | `Ed25519` |
 | `packages/testkit/src/privacy-review/permissions.ts` | `node:crypto` |
 | `packages/testkit/src/privacy-review/review.ts` | `AES-GCM` |
