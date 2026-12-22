@@ -73,6 +73,20 @@ import {
   matchGrant,
   planGrantPrompt,
   auditTargetForMethod,
+  // RFC-0002: the composition decision core (manifest verify + the
+  // drive-along run machine).
+  verifyCompositionManifest,
+  createCompositionRun,
+  nextCompositionAction,
+  confirmGate,
+  recordStepResult,
+  recordUndoResult,
+  planCompositionUndo,
+  abortCompositionRun,
+  compositionStepSummaries,
+  type CompositionManifest,
+  type CompositionRun,
+  type RegistryKeyLike,
   AUDITED_METHODS,
   POLICY_GRANTABLE_CAPS,
   filterTailRecords,
@@ -281,6 +295,12 @@ export interface ServiceHostDeps {
    * state of a host without an mcp.json.
    */
   mcp?: McpManager
+  /**
+   * RFC-0002: the reviewed composition registry keys (the M141 key
+   * shape). Absent, the composition.* surface refuses fail-closed — an
+   * unverifiable manifest never plans.
+   */
+  compositionKeys?: readonly RegistryKeyLike[]
   /** M100: the live-context host (the live.* wire surface + nudge emission). */
   liveContexts?: LiveContextHost
   /**
@@ -361,6 +381,15 @@ interface HostParams {
   keychain: KeychainBackend | null
   /** M97: the MCP connection manager (optional; armed when mounted). */
   mcp: McpManager | null
+  /**
+   * RFC-0002: the reviewed composition registry keys — the same
+   * RegistryKey shape the M141 plugin-registry signatures verify with.
+   * Without a mount the composition.* surface refuses fail-closed ("keys
+   * not mounted"): an unsigned or unverifiable manifest never plans.
+   */
+  compositionKeys: readonly RegistryKeyLike[] | null
+  /** RFC-0002: the drive-along run registry (daemon-scoped, memory only). */
+  compositionRuns: CompositionRunRegistry
   /** M100: the live-context host (the live.* wire surface). */
   liveContexts: LiveContextHost | null
   /** M146: the automation service (the pending queue + rate limiter). */
@@ -369,6 +398,78 @@ interface HostParams {
   automationCallersPath: string | null
   /** M163: the editor-bridge service (the ide.* wire surface). */
   editor: EditorService | null
+}
+
+/**
+ * RFC-0002: the drive-along composition run registry. Daemon-scoped and
+ * memory-only — a run advances only when its caller sends a method, and
+ * it dies with the daemon. There is no persisted run, no timer and no
+ * queue ("No background execution, no scheduling: the composition runs
+ * only while the user is driving it"); the bounded map evicts only
+ * finished runs, never a live one.
+ */
+export interface CompositionRunRegistry {
+  create(manifest: CompositionManifest): string
+  get(runId: string): CompositionRun | null
+}
+
+const COMPOSITION_RUNS_MAX = 32
+
+function createCompositionRunRegistry(): CompositionRunRegistry {
+  const runs = new Map<string, CompositionRun>()
+  let seq = 0
+  return {
+    create(manifest: CompositionManifest): string {
+      seq += 1
+      const runId = 'comp-' + seq.toString(36) + '-' + Date.now().toString(36)
+      runs.set(runId, createCompositionRun(manifest))
+      if (runs.size > COMPOSITION_RUNS_MAX) {
+        for (const [id, run] of runs) {
+          if (run.phase === 'aborted' || run.cursor >= run.manifest.steps.length) {
+            runs.delete(id)
+            if (runs.size <= COMPOSITION_RUNS_MAX) break
+          }
+        }
+      }
+      return runId
+    },
+    get(runId: string): CompositionRun | null {
+      return runs.get(runId) ?? null
+    },
+  }
+}
+
+/**
+ * RFC-0002: drain the declared undo chain through the REAL manager. Every
+ * undo call re-checks the same mcp.call grant seam — a denied undo is
+ * recorded and SURFACED in the response (never silent), the M17 contract's
+ * honest tail. Undo calls ride in reverse execution order.
+ */
+async function drainCompositionUndo(
+  p: HostParams,
+  run: CompositionRun
+): Promise<{ undone: string[]; undoDenials: string[] }> {
+  const undone: string[] = []
+  const undoDenials: string[] = []
+  for (const call of planCompositionUndo(run)) {
+    let granted = true
+    try {
+      requireGrant(p, 'mcp.call', call.params as unknown as Record<string, unknown>)
+    } catch {
+      granted = false
+    }
+    if (!granted || !p.mcp) {
+      recordUndoResult(run, call.stepId, false)
+      undoDenials.push(call.stepId)
+      continue
+    }
+    const called = await p.mcp.call(call.params.server, call.params.tool, call.params.arguments)
+    const ok = called.ok && !called.value.isError
+    recordUndoResult(run, call.stepId, ok)
+    if (ok) undone.push(call.stepId)
+    else undoDenials.push(call.stepId)
+  }
+  return { undone, undoDenials }
 }
 
 /**
@@ -2964,6 +3065,148 @@ function buildMethods(): Record<string, { cap: string | null; handle: Handler }>
       },
     },
 
+    // -- RFC-0002 tool composition ------------------------------------------
+    //
+    // Bounded, signed compositions over the REAL M97 client. The manifest
+    // verifies against the mounted registry keys (the M141 signature
+    // envelope — unsigned documents never plan); the run machine advances
+    // ONLY when the caller sends a method (no timer, no queue — the RFC's
+    // no-background rule); every step re-checks the SAME `mcp.call` grant
+    // seam this file already enforces; a mutating step's call happens only
+    // after composition.confirm; the first denial (or tool failure) aborts
+    // fail-closed, and composition.abort drains the declared undo chain
+    // through the same real server — each undo re-checked and surfaced.
+
+    'composition.plan': {
+      cap: 'mcp',
+      handle: async (p) => {
+        if (p.compositionKeys === null || p.compositionKeys.length === 0) {
+          throw new BridgeError('E_INVALID', 400, 'composition keys not mounted (RFC-0002)')
+        }
+        if (!p.mcp) throw new BridgeError('E_INVALID', 400, 'mcp manager not mounted')
+        const params = body(p)
+        const verdict = await verifyCompositionManifest(str(params['manifest']), p.compositionKeys)
+        if (!verdict.ok) {
+          throw new BridgeError(
+            'E_INVALID',
+            400,
+            'composition manifest refused: ' + verdict.reason + ' — ' + verdict.detail
+          )
+        }
+        const runId = p.compositionRuns.create(verdict.manifest)
+        return {
+          ok: true,
+          runId,
+          total: verdict.manifest.steps.length,
+          steps: compositionStepSummaries(verdict.manifest),
+        }
+      },
+    },
+
+    'composition.step': {
+      cap: 'mcp',
+      handle: async (p) => {
+        if (!p.mcp) throw new BridgeError('E_INVALID', 400, 'mcp manager not mounted')
+        const params = body(p)
+        const run = p.compositionRuns.get(str(params['runId']))
+        if (run === null) {
+          throw new BridgeError('E_NOT_FOUND', 404, 'unknown run: ' + str(params['runId']))
+        }
+        let denialError: unknown = null
+        const decision = nextCompositionAction(run, (grantParams) => {
+          try {
+            requireGrant(p, 'mcp.call', grantParams as unknown as Record<string, unknown>)
+            return true
+          } catch (err: unknown) {
+            denialError = err
+            return false
+          }
+        })
+        if (decision.action === 'deny') {
+          if (denialError !== null) {
+            // A fresh policy denial fails closed on the wire exactly like
+            // mcp.call — and the run is already aborted (the machine
+            // refuses a retry): the denial terminates the composition, it
+            // never queues a prompt loop.
+            throw denialError
+          }
+          // The run was already dead (aborted earlier) — an honest
+          // refusal, not a new denial.
+          return { ok: false, state: 'aborted', error: decision.reason }
+        }
+        if (decision.action === 'done') return { ok: true, state: 'done' }
+        if (decision.action === 'gate') {
+          return { ok: true, state: 'gate', needsConfirm: true, preview: decision.preview }
+        }
+        const called = await p.mcp.call(
+          decision.params.server,
+          decision.params.tool,
+          decision.params.arguments
+        )
+        const text = called.ok ? called.value.text : (called.reason ?? 'transport failure')
+        const failed = !called.ok || called.value.isError
+        recordStepResult(run, !failed, text)
+        if (failed) return { ok: true, state: 'aborted', text, isError: true }
+        return { ok: true, state: run.phase, text, isError: false }
+      },
+    },
+
+    'composition.confirm': {
+      cap: 'mcp',
+      handle: async (p) => {
+        if (!p.mcp) throw new BridgeError('E_INVALID', 400, 'mcp manager not mounted')
+        const params = body(p)
+        const run = p.compositionRuns.get(str(params['runId']))
+        if (run === null) {
+          throw new BridgeError('E_NOT_FOUND', 404, 'unknown run: ' + str(params['runId']))
+        }
+        const answer = str(params['answer'])
+        if (answer !== 'confirm' && answer !== 'abort') {
+          throw new BridgeError('E_INVALID', 400, 'answer must be confirm|abort')
+        }
+        confirmGate(run, answer)
+        if (answer === 'abort') {
+          const drained = await drainCompositionUndo(p, run)
+          return { ok: true, state: 'aborted', ...drained }
+        }
+        return { ok: true, state: run.phase }
+      },
+    },
+
+    'composition.abort': {
+      cap: 'mcp',
+      handle: async (p) => {
+        if (!p.mcp) throw new BridgeError('E_INVALID', 400, 'mcp manager not mounted')
+        const params = body(p)
+        const run = p.compositionRuns.get(str(params['runId']))
+        if (run === null) {
+          throw new BridgeError('E_NOT_FOUND', 404, 'unknown run: ' + str(params['runId']))
+        }
+        abortCompositionRun(run, 'user aborted')
+        const drained = await drainCompositionUndo(p, run)
+        return { ok: true, state: 'aborted', ...drained }
+      },
+    },
+
+    'composition.status': {
+      cap: 'mcp',
+      handle: async (p) => {
+        const params = body(p)
+        const run = p.compositionRuns.get(str(params['runId']))
+        if (run === null) {
+          throw new BridgeError('E_NOT_FOUND', 404, 'unknown run: ' + str(params['runId']))
+        }
+        return {
+          ok: true,
+          state: run.phase,
+          cursor: run.cursor,
+          executed: run.executed.map((record) => record.step.id),
+          undoResults: run.undoResults.map((result) => ({ ...result })),
+          ...(run.abortReason !== null ? { abortReason: run.abortReason } : {}),
+        }
+      },
+    },
+
     // -- M146 automation -----------------------------------------------------
     //
     // The public automation surface rides the `automation` capability (the
@@ -3536,6 +3779,10 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
   // the status query; the daemon's ledger still answers the key.
   const pipelineLedger = new PipelineRunLedger()
 
+  // RFC-0002: ONE run registry per host (per daemon lifetime) — memory
+  // only, drive-along (see CompositionRunRegistry).
+  const compositionRuns = createCompositionRunRegistry()
+
   const hostParams = (ctx: ServiceCallContext): HostParams => ({
     params: ctx.params,
     signal: ctx.signal,
@@ -3557,6 +3804,8 @@ export function createServiceHost(deps: ServiceHostDeps): ServiceHost {
     updater: deps.updater ?? null,
     keychain: deps.keychain ?? null,
     mcp: deps.mcp ?? null,
+    compositionKeys: deps.compositionKeys ?? null,
+    compositionRuns,
     liveContexts: deps.liveContexts ?? null,
     automation: deps.automation ?? null,
     automationCallersPath: deps.automationCallersPath ?? null,
