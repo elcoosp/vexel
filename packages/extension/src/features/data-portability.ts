@@ -125,6 +125,24 @@ export async function gatherDataExport(
     stores.recents.codeToolbarPrefs.get().then((r) => (r.ok ? r.value : {}))
   )
   await readStore('ai-models', () => stores.ai.models.get().then((r) => (r.ok ? r.value : {})))
+  await readStore('context-packs', () =>
+    stores.deepLinks.packs.get().then((r) => (r.ok ? r.value : []))
+  )
+  await readStore('imported-workflows', () =>
+    stores.deepLinks.workflows.get().then((r) => (r.ok ? r.value : []))
+  )
+  await readStore('session-modes', () =>
+    stores.modes.threadModes.get().then((r) => (r.ok ? r.value : {}))
+  )
+  await readStore('security-lint-suppressions', () =>
+    stores.securityLint.suppressions.get().then((r) => (r.ok ? r.value : {}))
+  )
+  await readStore('skill-suggest', () =>
+    stores.skills.suggestState.get().then((r) => (r.ok ? r.value : undefined))
+  )
+  await readStore('tutorials', () =>
+    stores.tutorials.progress.get().then((r) => (r.ok ? r.value : undefined))
+  )
 
   // sealed stores (plaintext exists only through the vault)
   await readSealed('prompt-history', () =>
@@ -142,12 +160,33 @@ export async function gatherDataExport(
   await readSealed('rewrite-feedback', () =>
     stores.rewrite.feedback.get().then((r) => (r.ok ? r.value : undefined))
   )
+  await readSealed('memory-notes', () =>
+    stores.memory.notes.get().then((r) => (r.ok ? r.value : undefined))
+  )
+  await readSealed('personalization', () =>
+    stores.personalization.rules.get().then((r) => (r.ok ? r.value : undefined))
+  )
+  await readSealed('workflow-runs', () =>
+    stores.workflows.runs.get().then((r) => (r.ok ? r.value : undefined))
+  )
 
   // deliberately not exportable (M20 privacy discipline)
   skipped.push({ section: 'thread-cache', reason: 'cache — discardable, never user data' })
   skipped.push({ section: 'skill-index', reason: 'cache — discardable bridge mirror' })
   skipped.push({ section: 'bridge-token', reason: 'secret reference — never exported' })
   skipped.push({ section: 'session', reason: 'session-scoped state' })
+  skipped.push({
+    section: 'mcp-invocations',
+    reason: 'derived invocation-frequency shortcuts — re-derivable from use',
+  })
+  skipped.push({
+    section: 'carryover-handoff',
+    reason: 'consumed-once hand-off with a 5-minute TTL — transient',
+  })
+  skipped.push({
+    section: 'usage-insights',
+    reason: 'opt-in derived usage counters — 90-day retention, wiped on demand',
+  })
   // wired by their own providers (profiles-store.ts, adapters/drift-updates.ts)
   skipped.push({ section: 'profiles', reason: 'provider-not-wired' })
   skipped.push({ section: 'drift-patch', reason: 'provider-not-wired' })
@@ -172,11 +211,20 @@ const SECTION_FOR: Record<string, string> = {
   'search-frecency': 'vexel.search-frecency/v1',
   'code-toolbar-prefs': 'vexel.code-toolbar-prefs/v1',
   'ai-models': 'vexel.ai-models/v1',
+  'context-packs': 'vexel.context-packs/v1',
+  'imported-workflows': 'vexel.imported-workflows/v1',
+  'session-modes': 'vexel.session-modes/v1',
+  'security-lint-suppressions': 'vexel.security-lint-suppressions/v1',
+  'skill-suggest': 'vexel.skill-suggest/v1',
+  tutorials: 'vexel.tutorials/v1',
   'prompt-history': 'vexel.prompt-history/v1',
   'thread-library': 'vexel.thread-library/v1',
   snippets: 'vexel.snippets/v1',
   embeddings: 'vexel.embeddings/v1',
   'rewrite-feedback': 'vexel.rewrite-feedback/v1',
+  'memory-notes': 'vexel.memory-notes/v1',
+  personalization: 'vexel.personalization/v1',
+  'workflow-runs': 'vexel.workflow-runs/v1',
 }
 
 export interface RestoreOptions {
@@ -240,6 +288,40 @@ export async function restoreDataExport(
         return stores.ai.models
           .get()
           .then((r) => (r.ok ? { schema: SECTION_FOR['ai-models']!, data: r.value } : undefined))
+      case 'context-packs':
+        return stores.deepLinks.packs
+          .get()
+          .then((r) =>
+            r.ok ? { schema: SECTION_FOR['context-packs']!, data: r.value } : undefined
+          )
+      case 'imported-workflows':
+        return stores.deepLinks.workflows
+          .get()
+          .then((r) =>
+            r.ok ? { schema: SECTION_FOR['imported-workflows']!, data: r.value } : undefined
+          )
+      case 'session-modes':
+        return stores.modes.threadModes
+          .get()
+          .then((r) =>
+            r.ok ? { schema: SECTION_FOR['session-modes']!, data: r.value } : undefined
+          )
+      case 'security-lint-suppressions':
+        return stores.securityLint.suppressions
+          .get()
+          .then((r) =>
+            r.ok ? { schema: SECTION_FOR['security-lint-suppressions']!, data: r.value } : undefined
+          )
+      case 'skill-suggest':
+        return stores.skills.suggestState
+          .get()
+          .then((r) =>
+            r.ok ? { schema: SECTION_FOR['skill-suggest']!, data: r.value } : undefined
+          )
+      case 'tutorials':
+        return stores.tutorials.progress
+          .get()
+          .then((r) => (r.ok ? { schema: SECTION_FOR['tutorials']!, data: r.value } : undefined))
       default:
         return undefined
     }
@@ -274,9 +356,31 @@ export async function restoreDataExport(
         return (await stores.ai.models.set(section.data as never)).ok
           ? { ok: true }
           : { ok: false, reason: 'store refused the write' }
+      case 'context-packs':
+        return (await stores.deepLinks.packs.set(section.data as never)).ok
+          ? { ok: true }
+          : { ok: false, reason: 'store refused the write' }
+      case 'imported-workflows':
+        return (await stores.deepLinks.workflows.set(section.data as never)).ok
+          ? { ok: true }
+          : { ok: false, reason: 'store refused the write' }
+      case 'session-modes':
+        return (await stores.modes.threadModes.set(section.data as never)).ok
+          ? { ok: true }
+          : { ok: false, reason: 'store refused the write' }
+      case 'security-lint-suppressions':
+        return (await stores.securityLint.suppressions.set(section.data as never)).ok
+          ? { ok: true }
+          : { ok: false, reason: 'store refused the write' }
+      case 'skill-suggest':
+        return (await stores.skills.suggestState.set(section.data as never)).ok
+          ? { ok: true }
+          : { ok: false, reason: 'store refused the write' }
+      case 'tutorials':
+        return (await stores.tutorials.progress.set(section.data as never)).ok
+          ? { ok: true }
+          : { ok: false, reason: 'store refused the write' }
       default:
-        if (!opts.vault) return { ok: false, reason: 'sealed-unavailable' }
-        if (!SECTION_FOR[name]) return { ok: false, reason: 'no store wired for section' }
         return { ok: false, reason: 'no store wired for section' }
     }
   }
@@ -309,6 +413,18 @@ export async function restoreDataExport(
         return (await stores.rewrite.feedback.set(envelope as never)).ok
           ? { ok: true }
           : { ok: false, reason: 'store refused the write' }
+      case 'memory-notes':
+        return (await stores.memory.notes.set(envelope as never)).ok
+          ? { ok: true }
+          : { ok: false, reason: 'store refused the write' }
+      case 'personalization':
+        return (await stores.personalization.rules.set(envelope as never)).ok
+          ? { ok: true }
+          : { ok: false, reason: 'store refused the write' }
+      case 'workflow-runs':
+        return (await stores.workflows.runs.set(envelope as never)).ok
+          ? { ok: true }
+          : { ok: false, reason: 'store refused the write' }
       default:
         return { ok: false, reason: 'no store wired for section' }
     }
@@ -320,6 +436,9 @@ export async function restoreDataExport(
     'snippets',
     'embeddings',
     'rewrite-feedback',
+    'memory-notes',
+    'personalization',
+    'workflow-runs',
   ])
   const current: Record<string, DataSection> = {}
   for (const name of Object.keys(parsed.value.sections)) {
