@@ -42,6 +42,7 @@ re-checked.
 | `packages/companion/src/keychain.ts` | `getRandomValues/randomBytes`, `node:crypto` |
 | `packages/companion/src/license.ts` | `node:crypto` |
 | `packages/companion/src/services/index.ts` | `getRandomValues/randomBytes`, `node:crypto` |
+| `packages/companion/src/sync-engine.ts` | `node:crypto` |
 | `packages/companion/src/update.ts` | `node:crypto` |
 | `packages/core/src/bridge-auth.ts` | `HKDF`, `HMAC`, `SHA-256`, `getRandomValues/randomBytes` |
 | `packages/core/src/data-portability.ts` | `SHA-256` |
