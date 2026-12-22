@@ -2,7 +2,7 @@
 
 The first public architecture overview (M12): the layered system around an AI chat page, with diagrams of core/protocol/adapter/hub and the measured seams. Every number below is parsed from the live modules and manifests by `scripts/generate-architecture-doc.ts`; the docs-match test (packages/testkit/test/release-cut.test.ts) re-renders this file byte-for-byte. Regenerate after any structural change. The durable design rules live in ROADMAP.md §3; the package-level map for agents lives in AGENTS.md.
 
-Measured state of the tree: 226,055 lines of TypeScript across 10 workspace packages.
+Measured state of the tree: 227,527 lines of TypeScript across 10 workspace packages.
 
 ## The system in one diagram
 
@@ -31,8 +31,8 @@ Measured state of the tree: 226,055 lines of TypeScript across 10 workspace pack
 | Package | Purpose | src files | src LOC |
 |---|---|---:|---:|
 | `@vexel/bridge` | (no ROADMAP §3 row — see the plan) | 29 | 12,581 |
-| `@vexel/companion` | Native daemon (replaces `packages/bridge`) | 47 | 15,605 |
-| `@vexel/core` | Pure TS: ignore, fence, frontmatter, path policy, pack, tokens, secrets, diff/patch, templates | 95 | 51,830 |
+| `@vexel/companion` | Native daemon (replaces `packages/bridge`) | 48 | 16,203 |
+| `@vexel/core` | Pure TS: ignore, fence, frontmatter, path policy, pack, tokens, secrets, diff/patch, templates | 96 | 52,704 |
 | `@vexel/extension` | MV3 shell | 323 | 105,355 |
 | `@vexel/plugin-api` | Tooling, SDK, fixtures/canary/perf lab, docs site | 7 | 1,062 |
 | `@vexel/plugin-docs` | (no ROADMAP §3 row — see the plan) | 1 | 311 |
