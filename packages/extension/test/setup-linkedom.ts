@@ -51,6 +51,23 @@ if (!globalThis.navigator) {
   })
 }
 
+// The toast primitive registers on demand from notify.ts (the lazy chunk
+// keeps it off the boot path). linkedom models an extension-page realm here
+// (it HAS a custom-element registry), so pre-register it: notify() must
+// upgrade <vx-toast-host> synchronously for the queue assertions.
+await import('../src/features/ui-toast')
+
+// The locale is part of the environment, not of the code under test: node's
+// own `navigator` reports the HOST language, so on a non-English machine the
+// UI rendered French and every English-string assertion failed. Pin en-US
+// here (the locale matrix tests activate other catalogs explicitly).
+for (const [key, value] of [
+  ['language', 'en-US'],
+  ['languages', ['en-US']],
+] as const) {
+  Object.defineProperty(globalThis.navigator, key, { value, configurable: true })
+}
+
 if (!globalThis.requestAnimationFrame) {
   globalThis.requestAnimationFrame = (cb: FrameRequestCallback) =>
     setTimeout(() => cb(Date.now()), 0) as unknown as number

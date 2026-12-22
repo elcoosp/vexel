@@ -76,7 +76,9 @@ describe('M19 git runner — pinned hardening flags', () => {
     } finally {
       fs.rmSync(root, { recursive: true, force: true })
     }
-  })
+    // The 120-commit setup is git-spawn bound: give it headroom over the
+    // default 5 s on slow machines (it measured ~6 s here).
+  }, 30_000)
 })
 
 describe('M19 — textconv and attribute-filter payloads never execute', () => {

@@ -46,6 +46,8 @@ const CONFIG: WorkspaceConfig = parseConfigToml(
   [
     'commands_allow = ["node", "sh"]',
     'command_hello = ["node", "-e", "console.log(\'configured argv\')"]',
+    // PATH is declared: the engine forwards only declared env keys.
+    'command_hello_env = ["PATH"]',
     'command_slow = ["sh", "-c", "sleep 30"]',
     'command_slow_timeout_ms = 300',
     'command_env_probe = ["sh", "-c", "echo secret=$VEXEL_SECRET cwd=$(pwd)"]',
@@ -244,7 +246,8 @@ describe('M76 commands.run — the acceptance gates at the service', () => {
       ws: 'ws-test',
       name: 'env_probe',
     })) as { stdout: string }
-    expect(res.stdout).toContain('cwd=' + path.join(ws.root, 'src'))
+    // `pwd` prints the canonical cwd (macOS temp dirs are /var → /private/var).
+    expect(res.stdout).toContain('cwd=' + fs.realpathSync(path.join(ws.root, 'src')))
     // VEXEL_SECRET is declared but absent from the companion process env —
     // the point is that no OTHER key leaks; a set-but-undeclared key is
     // covered by the engine test ("Env secrets are not inherited").

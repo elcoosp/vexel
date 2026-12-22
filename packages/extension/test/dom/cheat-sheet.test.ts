@@ -9,11 +9,13 @@
  * (background → tabs.sendMessage → onMessage) drives the same toggle.
  */
 import { afterEach, describe, expect, it } from 'vitest'
+import { formatComboForDisplay, parseCombo } from '@vexel/core'
 import {
   initCheatSheet,
   isCheatSheetOpen,
   toggleCheatSheet,
 } from '../../src/features/cheat-sheet.ts'
+import { detectShortcutPlatform } from '../../src/features/shortcut-center.ts'
 import '../../src/i18n'
 
 function overlay(): Element | null {
@@ -58,11 +60,16 @@ describe('M37 — the cheat-sheet overlay', () => {
       expect(panel!.getAttribute('role')).toBe('dialog')
       expect(panel!.getAttribute('aria-label')).toBeTruthy()
       const text = panel!.textContent ?? ''
-      // Both contexts are listed; kbd parts split combos ("Alt" + "ArrowDown").
-      expect(text).toContain('Alt/')
-      expect(text).toContain('AltN')
-      expect(text).toContain('AltArrowDown')
-      expect(text).toContain('Escape')
+      // Both contexts are listed; kbd parts split combos. The display form is
+      // platform-correct (⌥ on apple, "Alt" elsewhere), so derive it from the
+      // same engine instead of hard-coding one platform.
+      const platform = detectShortcutPlatform()
+      const shown = (combo: string): string =>
+        (formatComboForDisplay(parseCombo(combo, platform)!, platform) ?? '').replaceAll('+', '')
+      expect(text).toContain(shown('Alt+/'))
+      expect(text).toContain(shown('Alt+N'))
+      expect(text).toContain(shown('Alt+ArrowDown'))
+      expect(text).toContain(shown('Escape'))
       expect(text).toContain('While the palette is open')
       expect(text).toContain('On the page (never while typing)')
       // Escape closes (the overlay owns the key while open).

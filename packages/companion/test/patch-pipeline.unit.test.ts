@@ -37,8 +37,12 @@ afterEach(() => {
 const CONFIG: WorkspaceConfig = parseConfigToml(
   [
     'commands_allow = ["node"]',
+    // PATH is declared: the engine forwards only declared env keys, and the
+    // `node` argv must resolve on every platform.
     'command_verify_ok = ["node", "-e", "process.exit(0)"]',
+    'command_verify_ok_env = ["PATH"]',
     'command_verify_fail = ["node", "-e", "console.error(\'boom: assertion failed\'); process.exit(1)"]',
+    'command_verify_fail_env = ["PATH"]',
   ].join('\n')
 )
 

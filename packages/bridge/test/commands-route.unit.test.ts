@@ -73,6 +73,7 @@ beforeAll(async () => {
     [
       'commands_allow = ["node", "sh"]',
       'command_hello = ["node", "-e", "console.log(\'configured argv\')"]',
+      'command_hello_env = ["PATH"]',
       'command_env_probe = ["sh", "-c", "echo secret=$VEXEL_SECRET"]',
       'command_env_probe_env = ["VEXEL_SECRET"]',
     ].join('\n')
@@ -187,6 +188,7 @@ describe('M76 — /v1/commands routes', () => {
       [
         'commands_allow = ["node"]',
         'command_leak = ["node", "-e", "console.log(\'AKIAIOSFODNN7EXAMPLE\')"]',
+        'command_leak_env = ["PATH"]',
       ].join('\n')
     )
     const server = createServer({

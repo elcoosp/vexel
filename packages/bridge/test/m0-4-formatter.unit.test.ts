@@ -28,6 +28,7 @@ import {
   isPureDecorationLine,
   resetBinaryPathCacheForTests,
   resolveTargetExtension,
+  setBinarySearchDirsForTests,
   setBinaryCacheTtlForTests,
 } from '../src/formatter.ts'
 
@@ -82,7 +83,12 @@ describe('M0.4 formatter — BUG-11 exit-code classification', () => {
   })
 
   it('still reports real syntax errors for exit code 1', async () => {
-    writeFakeFormatter('rustfmt', 'echo "error: expected `;` --> snippet.rs:1:14" >&2\nexit 1')
+    // The real rustfmt shape: the headline on one line, the location on the
+    // next (`--> file:line:col`) — the parser reads the headline above it.
+    writeFakeFormatter(
+      'rustfmt',
+      'echo "error: expected a semicolon" >&2\necho " --> snippet.rs:1:14" >&2\nexit 1'
+    )
     const res = await formatCodeWithNativeTool('fn main() {}\n', 'rust')
     expect(res.status).toBe('syntax_error')
     expect(res.diagnostic?.message ?? '').toContain('expected')
@@ -185,12 +191,20 @@ describe('M0.4 formatter — BUG-17 TTL negative cache', () => {
   beforeEach(() => {
     origPath = process.env.PATH || ''
     tmpBinDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-m0-4-fmt-bin3-'))
-    process.env.PATH = `${tmpBinDir}${path.delimiter}${origPath}`
-    resetBinaryPathCacheForTests()
+    // Hermetic PATH: the resolver falls back to `which`, and a developer
+    // machine may already have taplo installed (homebrew, cargo, …), which
+    // would void the "negative result" premise. The shell built-ins the fake
+    // formatter needs live in /usr/bin and /bin.
+    process.env.PATH =
+      process.platform === 'win32'
+        ? `${tmpBinDir}${path.delimiter}${origPath}`
+        : [tmpBinDir, '/usr/bin', '/bin'].join(path.delimiter)
+    setBinarySearchDirsForTests([tmpBinDir])
   })
 
   afterEach(() => {
     process.env.PATH = origPath
+    setBinarySearchDirsForTests(null)
     resetBinaryPathCacheForTests()
     setBinaryCacheTtlForTests(30_000)
     if (tmpBinDir) fs.rmSync(tmpBinDir, { recursive: true, force: true })
@@ -198,17 +212,17 @@ describe('M0.4 formatter — BUG-17 TTL negative cache', () => {
 
   it('finds a formatter installed after the bridge started (TTL expiry re-resolves)', async () => {
     // 1. Miss: the binary does not exist yet — negative result is cached.
-    const before = await formatCodeWithNativeTool('x = 1\n', 'toml')
+    const before = await formatCodeWithNativeTool('answer = 42\n', 'toml')
     expect(before.status).toBe('unavailable')
     // 2. The operator installs the tool while the bridge keeps running.
     fs.writeFileSync(path.join(tmpBinDir, 'taplo'), '#!/bin/sh\ncat\n', { mode: 0o755 })
     // 3. Within the TTL the negative result still holds.
-    const cached = await formatCodeWithNativeTool('x = 1\n', 'toml')
+    const cached = await formatCodeWithNativeTool('answer = 42\n', 'toml')
     expect(cached.status).toBe('unavailable')
     // 4. Once the TTL lapses, the cache re-resolves and finds it (TTL 0 =
     //    always expired — the test steps run inside one wall-clock ms).
     setBinaryCacheTtlForTests(0)
-    const found = await formatCodeWithNativeTool('x = 1\n', 'toml')
+    const found = await formatCodeWithNativeTool('answer = 42\n', 'toml')
     expect(found.status).toBe('formatted')
     expect(found.engine).toBe('taplo')
   })

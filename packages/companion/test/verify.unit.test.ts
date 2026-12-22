@@ -237,7 +237,9 @@ describe('M118 corpus ("Results correct on the corpus for TS/Python/Rust/Go")', 
       wsRoot: tempDir('vexel-m118-good-'),
       language: 'ts',
       code: 'export const n: number = 41 + 1\n',
-      pathEnv: '/usr/bin:/bin:/usr/sbin:/sbin',
+      // The workspace tsc is a shell shim (`exec node`): node's directory
+      // must be on the child PATH.
+      pathEnv: '/usr/bin:/bin:/usr/sbin:/sbin:' + path.dirname(process.execPath),
       toolchainOverride: realTsc ?? undefined,
     })
     cleanups.push(() => fs.rmSync(ran(good).tempRoot, { recursive: true, force: true }))
@@ -246,7 +248,7 @@ describe('M118 corpus ("Results correct on the corpus for TS/Python/Rust/Go")', 
       wsRoot: tempDir('vexel-m118-bad-'),
       language: 'ts',
       code: 'export const n: number = "not a number"\n',
-      pathEnv: '/usr/bin:/bin:/usr/sbin:/sbin',
+      pathEnv: '/usr/bin:/bin:/usr/sbin:/sbin:' + path.dirname(process.execPath),
       toolchainOverride: realTsc ?? undefined,
     })
     cleanups.push(() => fs.rmSync(ran(bad).tempRoot, { recursive: true, force: true }))
@@ -275,14 +277,20 @@ describe('M118 corpus ("Results correct on the corpus for TS/Python/Rust/Go")', 
   }, 30_000)
 
   it('missing toolchains answer the honest unavailable badge (cargo/go on this host)', async () => {
+    // The probe must see the SAME PATH the run sees: a host cargo outside it
+    // would make the else-branch assertion contradict the run.
+    const pathEnv = os.tmpdir() + '/vexel-empty-path'
     const res = await runVerifyBlock({
       wsRoot: tempDir('vexel-m118-missing-'),
       language: 'rust',
       code: 'fn main() {}\n',
-      pathEnv: os.tmpdir() + '/vexel-empty-path',
+      pathEnv,
     })
     cleanups.push(() => fs.rmSync(ran(res).tempRoot, { recursive: true, force: true }))
-    if (resolveToolchainFile('cargo', ran(res).tempRoot) === null) {
+    const cargoReachable = pathEnv
+      .split(path.delimiter)
+      .some((dir) => fs.existsSync(path.join(dir, 'cargo')))
+    if (!cargoReachable) {
       expect(ran(res).result.status).toBe('unavailable')
       expect(ran(res).result.findings[0]).toContain('cargo')
     } else {

@@ -175,8 +175,11 @@ export function listLabScenarios(): string[] {
  */
 export function m27SelfTestScenarios(): { fast: LabScenario; slow: LabScenario } {
   const noop = (): void => {
+    // Enough work to stay above tinybench's timer resolution on fast
+    // machines (a 10-iteration loop measured a 0 ms p50 baseline, which the
+    // verdict math rightly refuses).
     let s = 0
-    for (let i = 0; i < 10; i++) s += i
+    for (let i = 0; i < 1000; i++) s += i
     if (s < 0) throw new Error('impossible')
   }
   const burn = (ms: number): void => {

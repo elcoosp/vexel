@@ -281,9 +281,13 @@ describe('M0.1 exit tests (milestones/M0.md — bridge lockdown)', () => {
         body: probe.body,
       })
       const text = await withAuth.text()
-      expect(text).not.toContain(c.root)
-      expect(text).not.toContain(os.homedir())
-      expect(text).not.toMatch(/\/(tmp|home|Users)\//)
+      // SEC-17 is about ERROR bodies. A 200 listing (e.g. /skills) returns the
+      // user's own local install paths to the authenticated client by design.
+      if (withAuth.status >= 400) {
+        expect(text).not.toContain(c.root)
+        expect(text).not.toContain(os.homedir())
+        expect(text).not.toMatch(/\/(tmp|home|Users)\//)
+      }
       // And unauthenticated errors stay path-free too.
       const noAuth = await fetch(c.base + probe.p)
       const noAuthText = await noAuth.text()

@@ -358,7 +358,20 @@ export function resetBinaryPathCacheForTests(): void {
   binaryPathCache.clear()
 }
 
+let searchDirsOverride: string[] | null = null
+
+/**
+ * Test seam: pin the binary search path. The real list always appends host
+ * fallbacks (homebrew, cargo, …), so a suite that needs a formatter to be
+ * ABSENT cannot rely on PATH alone on a developer machine.
+ */
+export function setBinarySearchDirsForTests(dirs: string[] | null): void {
+  searchDirsOverride = dirs
+  binaryPathCache.clear()
+}
+
 function getSearchDirs(): string[] {
+  if (searchDirsOverride !== null) return [...searchDirsOverride]
   const home = os.homedir()
   const here = path.dirname(fileURLToPath(import.meta.url))
   const rootNodeBin = path.resolve(here, '..', '..', '..', 'node_modules', '.bin')

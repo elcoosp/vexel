@@ -12,7 +12,15 @@
  * rides the plan's envKeys through the same spawn options.
  */
 import { afterAll, describe, expect, it } from 'vitest'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { runCommandEngine, type CommandRunOptions } from '../src/command-engine.ts'
@@ -35,10 +43,12 @@ function plan(overrides: Partial<CommandRunPlan> = {}): CommandRunPlan {
     name: 'test',
     argv: ['node', '-e', 'console.log("hello")'],
     cwd: '',
-    envKeys: [],
     timeoutMs: 15_000,
     maxOutputBytes: COMMAND_RUN_LIMITS.maxOutputBytes,
     target: 'command:test',
+    // PATH is declared so `node` resolves: the engine forwards ONLY declared
+    // env keys (an empty-env child has no PATH search on every platform).
+    envKeys: ['PATH'],
     sandboxProfile: 'off' as SandboxProfile,
     ...overrides,
   }
@@ -85,7 +95,9 @@ describe('M76 runCommandEngine — the happy path', () => {
       }),
       opts(ws)
     )
-    expect(result.stdout.trim()).toBe(sub)
+    // The child reports its canonical cwd: macOS temp dirs live under /var,
+    // a symlink to /private/var, so compare against the realpath.
+    expect(result.stdout.trim()).toBe(realpathSync(sub))
   })
 
   it('refuses a cwd that escapes the workspace root before spawning', async () => {
@@ -112,7 +124,7 @@ describe('M76 acceptance — "Env secrets are not inherited unless allowlisted"'
     )
     expect(denied.stdout).toContain('secret=absent')
     const granted = await runCommandEngine(
-      plan({ argv: probe, envKeys: ['AWS_SECRET_ACCESS_KEY'] }),
+      plan({ argv: probe, envKeys: ['PATH', 'AWS_SECRET_ACCESS_KEY'] }),
       opts(ws, {
         processEnv: { PATH: process.env.PATH ?? '', AWS_SECRET_ACCESS_KEY: 'wJalrXUtnFEMI' },
       })
@@ -206,21 +218,26 @@ describe('M77 acceptance — the escape corpus over prlimit', () => {
     prlimit: true,
   }
 
-  it('disk-fill is capped by the fsize rlimit (real prlimit)', async () => {
-    const ws = tmpWs()
-    const result = await runCommandEngine(
-      plan({
-        argv: ['sh', '-c', 'dd if=/dev/zero of=big.bin bs=1M count=200 2>/dev/null; echo rc=$?'],
-        timeoutMs: 15000,
-        sandboxProfile: 'workspace-rw' as SandboxProfile,
-        envKeys: [],
-      }),
-      opts(ws, { sandboxProbe: LINUX_PROBE, consent: true })
-    )
-    const size = Number(fsSizeSafe(path.join(ws, 'big.bin')))
-    expect(size).toBeLessThan(200 * 1024 * 1024)
-    expect(result.stdout).toContain('rc=')
-  })
+  // The rlimit backend is prlimit(1) (util-linux): a real-prlimit check can
+  // only run on Linux.
+  it.runIf(process.platform === 'linux')(
+    'disk-fill is capped by the fsize rlimit (real prlimit)',
+    async () => {
+      const ws = tmpWs()
+      const result = await runCommandEngine(
+        plan({
+          argv: ['sh', '-c', 'dd if=/dev/zero of=big.bin bs=1M count=200 2>/dev/null; echo rc=$?'],
+          timeoutMs: 15000,
+          sandboxProfile: 'workspace-rw' as SandboxProfile,
+          envKeys: [],
+        }),
+        opts(ws, { sandboxProbe: LINUX_PROBE, consent: true })
+      )
+      const size = Number(fsSizeSafe(path.join(ws, 'big.bin')))
+      expect(size).toBeLessThan(200 * 1024 * 1024)
+      expect(result.stdout).toContain('rc=')
+    }
+  )
 
   it('an unconsented profile run refuses with E_CONSENT (acceptance)', async () => {
     const ws = tmpWs()

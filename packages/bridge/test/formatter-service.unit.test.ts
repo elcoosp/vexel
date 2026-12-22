@@ -265,7 +265,9 @@ describe('M57 spawn policy — temp cwd or workspace root by explicit policy', (
       workspaceRoot,
     })
     const log = fs.readFileSync(fmtLog, 'utf8')
-    expect(log).toContain('cwd ' + workspaceRoot)
+    // The child reports its canonical cwd (macOS temp dirs are /var, a
+    // symlink to /private/var).
+    expect(log).toContain('cwd ' + fs.realpathSync(workspaceRoot))
     // An unsafe (relative) workspace root falls back to the isolated temp cwd.
     await svc.format({
       code: 'package main\n',
@@ -275,7 +277,7 @@ describe('M57 spawn policy — temp cwd or workspace root by explicit policy', (
     })
     const log2 = fs.readFileSync(fmtLog, 'utf8')
     expect(log2).not.toContain('cwd relative/root')
-    expect(log2).toContain('cwd ' + path.join(os.tmpdir(), 'vexel-fmt-'))
+    expect(log2).toContain('cwd ' + path.join(fs.realpathSync(os.tmpdir()), 'vexel-fmt-'))
     fs.rmSync(workspaceRoot, { recursive: true, force: true })
   })
 

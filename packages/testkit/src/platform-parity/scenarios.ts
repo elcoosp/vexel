@@ -287,7 +287,9 @@ function runWslScenario(platform: HostPlatform): ScenarioResult {
       platform,
       verdict: 'unsupported-on-host',
       unsupportedWhy:
-        'the WSL2 interop drive mount lives on linux hosts (windows legs run WSL2 inside the VM image)',
+        'the WSL2 interop drive mount lives on linux hosts (this host is ' +
+        platform +
+        '; windows legs run WSL2 inside the VM image)',
     }
   }
   const mntRoot = '/mnt/c'

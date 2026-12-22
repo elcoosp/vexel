@@ -2,7 +2,7 @@
 
 The first public architecture overview (M12): the layered system around an AI chat page, with diagrams of core/protocol/adapter/hub and the measured seams. Every number below is parsed from the live modules and manifests by `scripts/generate-architecture-doc.ts`; the docs-match test (packages/testkit/test/release-cut.test.ts) re-renders this file byte-for-byte. Regenerate after any structural change. The durable design rules live in ROADMAP.md §3; the package-level map for agents lives in AGENTS.md.
 
-Measured state of the tree: 222,087 lines of TypeScript across 10 workspace packages.
+Measured state of the tree: 222,114 lines of TypeScript across 10 workspace packages.
 
 ## The system in one diagram
 
@@ -30,16 +30,16 @@ Measured state of the tree: 222,087 lines of TypeScript across 10 workspace pack
 
 | Package | Purpose | src files | src LOC |
 |---|---|---:|---:|
-| `@vexel/bridge` | (no ROADMAP §3 row — see the plan) | 29 | 12,563 |
+| `@vexel/bridge` | (no ROADMAP §3 row — see the plan) | 29 | 12,581 |
 | `@vexel/companion` | Native daemon (replaces `packages/bridge`) | 46 | 15,034 |
-| `@vexel/core` | Pure TS: ignore, fence, frontmatter, path policy, pack, tokens, secrets, diff/patch, templates | 94 | 51,099 |
+| `@vexel/core` | Pure TS: ignore, fence, frontmatter, path policy, pack, tokens, secrets, diff/patch, templates | 94 | 51,102 |
 | `@vexel/extension` | MV3 shell | 323 | 105,349 |
 | `@vexel/plugin-api` | Tooling, SDK, fixtures/canary/perf lab, docs site | 7 | 1,062 |
 | `@vexel/plugin-docs` | (no ROADMAP §3 row — see the plan) | 1 | 311 |
 | `@vexel/plugin-trackers` | (no ROADMAP §3 row — see the plan) | 1 | 329 |
 | `@vexel/protocol` | Typed RPC schemas + versioning | 6 | 4,541 |
-| `@vexel/testkit` | M8 (@vexel/testkit): DOM fixture corpus tooling — sanitizer, privacy filter, sidecar contracts, drift canary and the capture CLI. | 95 | 25,578 |
-| `@vexel/ui` | Tokens, theme engine, Shadow-DOM components | 29 | 6,221 |
+| `@vexel/testkit` | M8 (@vexel/testkit): DOM fixture corpus tooling — sanitizer, privacy filter, sidecar contracts, drift canary and the capture CLI. | 95 | 25,583 |
+| `@vexel/ui` | Tokens, theme engine, Shadow-DOM components | 29 | 6,222 |
 
 ## The four seams the plan names
 
