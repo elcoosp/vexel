@@ -21,6 +21,14 @@ import path from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { disposeNotificationSurface, notify, type NotifyKind } from '../../src/features/notify'
 
+// The toast primitives are lazily registered on the first notify() (the M11
+// boot budget keeps them off the boot path), so a notify() call inside a test
+// starts a dynamic import that lands ~100 ms later — the synchronous queries
+// below raced that load (green only on warm module caches, red on a cold
+// first fetch). Importing the SAME lazy module here registers the tags before
+// any test runs; the production lazy-load path in notify.ts is untouched.
+import '../../src/features/ui-toast'
+
 const SRC_ROOT = path.resolve(import.meta.dirname, '../../src')
 
 beforeEach(() => {
