@@ -249,11 +249,13 @@ export type VxElementCtor = typeof VxElement & { vxProps?: VxProps; new (): VxEl
 
 /** Register a primitive exactly once per realm (test suites re-import). */
 export function defineVxElement(tag: string, ctor: CustomElementConstructor): void {
-  // `customElements` is ABSENT in some realms: undefined in a DOM-less node
-  // process (a bare reference would throw ReferenceError there), and NULL in
+  // `customElements` is ABSENT in some realms: undeclared in a DOM-less
+  // node process (the identifier itself is unbound — a bare falsy check
+  // would throw ReferenceError before the guard could help), and NULL in
   // a Chrome content-script isolated world (the registry is per-world;
-  // Chromium never exposes one there). The checks cover both — a
-  // registry-less realm simply skips registration.
-  if (typeof customElements === 'undefined' || !customElements) return
+  // Chromium never exposes one there). The typeof check covers all three
+  // states without touching an unbound identifier — a registry-less
+  // realm simply skips registration.
+  if (typeof customElements === 'undefined' || customElements === null) return
   if (!customElements.get(tag)) customElements.define(tag, ctor)
 }
