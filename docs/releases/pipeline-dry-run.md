@@ -37,6 +37,7 @@ publish) behind the failure.
 | Ecosystem GA gates (M176) | pnpm ecosystem:gate | yes |
 | Full-pyramid Playwright E2E (strict native formatters) | pnpm test:e2e | yes |
 | Re-capture the companion guided demos (M103) | pnpm demos:capture | yes |
+| Re-record the tutorial walkthroughs (M194) | pnpm tutorials:videos | yes |
 | Build Store Archives & Checksums | pnpm zip:store | yes |
 | Build Store Archives & Checksums | pnpm sbom | yes |
 | Reproducible-build verification (two full builds, byte-identical) | pnpm release:verify | yes |
