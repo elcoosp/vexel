@@ -29,6 +29,7 @@ publish) behind the failure.
 | Install dependencies & verify checks | pnpm test:unit | yes |
 | Install dependencies & verify checks | pnpm test:dom | yes |
 | Performance lab gate (M27 budgets + baselines) | pnpm perf:gate | yes |
+| Benchmarks dashboard (M195 transparency twin) | pnpm benchmarks:report | yes |
 | Security harness (M0.1 probe replay + threat registry check) | pnpm security | yes |
 | GA gates (M64) | pnpm ga:gate | yes |
 | Intelligence suite gates (M140) | pnpm intel:gate | yes |
