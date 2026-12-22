@@ -76,9 +76,11 @@ audit is reported as remediated (M189 exit criterion).
 
 ## 5. Open risks carried into the engagement (documented, accepted)
 
-- The `off` sandbox profile with explicit consent is a supported, visible
-  choice — the test team should verify the consent gate cannot be skipped
-  (E_CONSENT), not that `off` is unreachable.
+- The `off` sandbox profile requests no sandbox (it runs with whatever the
+  platform offers and warns honestly when rlimits are unavailable); the
+  consent gate (E_CONSENT) governs a REQUESTED profile the platform cannot
+  enforce. The test team should verify the gate cannot be skipped for such a
+  request, not that `off` is unreachable.
 - The loopback+HMAC HTTP bridge stays the active transport until the
   Native-Messaging companion is GA (ADR 0033); S-7 stays P1 for exactly
   that reason and retires at M104/M104-adjacent deprecation work.

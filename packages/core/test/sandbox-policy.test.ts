@@ -43,6 +43,14 @@ describe('M77 planSandbox — the decision table', () => {
     expect(d.argvPrefix).toContain('--nproc=256')
   })
 
+  it('profile off on darwin warns about missing rlimits but never gates consent', () => {
+    // `off` requests no sandbox: a platform without prlimit runs anyway.
+    const d = planSandbox({ profile: 'off', probe: DARWIN })
+    expect(d.mode).toBe('unsandboxed')
+    expect(d.requiresConsent).toBe(false)
+    expect(d.warnings.join(' ')).toMatch(/rlimits unavailable/)
+  })
+
   it('a profile without a backend answers unsandboxed + consent required', () => {
     const d = planSandbox({ profile: 'no-network', probe: LINUX_NO_BACKEND })
     expect(d.requiresConsent).toBe(true)

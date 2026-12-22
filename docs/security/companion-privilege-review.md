@@ -61,8 +61,9 @@ never silent. The M77 budget (< 50 ms overhead) is pinned by
 `packages/companion/bench/sandbox.bench.ts`.
 
 **Verdict.** No finding. The one honest gap is the documented one: the
-`off` profile plus consent is a real, user-visible choice, not a hidden
-default.
+`off` profile is the explicit no-sandbox choice (warned when rlimits are
+unavailable) while a REQUESTED profile without a backend is what arms the
+consent gate.
 
 ## 3. Temp files
 

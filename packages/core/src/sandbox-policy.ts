@@ -107,13 +107,16 @@ export function planSandbox(input: {
     argvPrefix: [],
   }
   if (input.profile === 'off') {
-    // The M76 default: bounded resources, no consent ceremony.
+    // The M76 default: bounded resources, no consent ceremony. `off`
+    // requests no sandbox, so a platform without prlimit (darwin/win32)
+    // still runs without a consent gate — the missing rlimits are warned
+    // about honestly, never turned into an unenforceable-profile prompt.
     return {
       ...rlimitsOnly,
       mode: probe.prlimit ? 'rlimits' : 'unsandboxed',
       argvPrefix: probe.prlimit ? buildPrlimitPrefix(limits) : [],
       warnings: probe.prlimit ? [] : ['rlimits unavailable — no resource limits applied'],
-      requiresConsent: !probe.prlimit,
+      requiresConsent: false,
     }
   }
   // A real profile is requested: pick the strongest backend per platform.
