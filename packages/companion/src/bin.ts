@@ -399,6 +399,16 @@ async function main(argv: readonly string[]): Promise<number> {
         prompt: (question) => compositionPrompt(question),
       })
     }
+    case 'sync': {
+      // RFC-0003 slice 1: the sync-folder transport — pairing, push, pull
+      // and the CRDT merge over a REAL folder, zero network, no daemon:
+      // files in, files out, the merge code lives in @vexel/core.
+      const { runSyncCommand } = await import('./sync-engine.ts')
+      return runSyncCommand(argv.slice(1), {
+        log: (line) => console.log(line),
+        error: (line) => console.error(line),
+      })
+    }
     case 'dist': {
       // M68: the distribution release tree — plan + write the channels
       // (checksums, install script, cask, winget, scoop, deb/rpm, AUR,
