@@ -191,6 +191,14 @@ describe('M75 — the audited-method table and targets', () => {
       // call arguments never ride the target.
       'mcp.connect',
       'mcp.call',
+      // RFC-0002: the composition surface — the signed manifest arriving,
+      // every drive-along step, the gate answer and the abort (with its
+      // undo chain) are audited with the manifest id / run id; the tool
+      // arguments never ride the target (the M97 rule).
+      'composition.plan',
+      'composition.step',
+      'composition.confirm',
+      'composition.abort',
       // M146: the automation surface — every CLI/external automation
       // action is audited with its target; there is no send method.
       'automation.open',
