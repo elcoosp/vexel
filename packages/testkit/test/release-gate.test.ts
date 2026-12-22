@@ -63,11 +63,13 @@ describe('M64 pipeline dry-run ("Full release pipeline dry-run.")', () => {
   })
 
   it('fails closed on a forward reference: a script that does not exist is reported missing', () => {
+    // M195 landed the real `benchmarks:report` script, so the fixture
+    // plants a forward reference that stays undefined in package.json.
     const report = resolveReleasePipeline(
-      '- name: Benchmarks transparency report\n  run: pnpm benchmarks:report\n',
+      '- name: Not yet implemented gate\n  run: pnpm future-gate:report\n',
       rootScripts.scripts
     )
-    expect(report.missing).toEqual(['benchmarks:report'])
+    expect(report.missing).toEqual(['future-gate:report'])
   })
 
   it('the committed dry-run doc matches the resolver render byte-for-byte (docs-match)', () => {
@@ -129,9 +131,11 @@ describe('M64 GA gate ("All P2 exit criteria met." / "No S0/S1 open; S2 backlog 
 
   it('fails closed when the release workflow carries an unresolved script reference', async () => {
     const ports = realTreePorts(ROOT)
+    // M195 landed the real `benchmarks:report` script; the fixture drifts
+    // in a forward reference that stays undefined in package.json.
     const drifted = releaseYaml.replace(
       'pnpm perf:gate',
-      'pnpm perf:gate && pnpm benchmarks:report'
+      'pnpm perf:gate && pnpm future-gate:report'
     )
     const brokenPorts = {
       ...ports,
