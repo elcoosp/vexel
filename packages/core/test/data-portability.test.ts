@@ -174,13 +174,39 @@ describe('M197 — documented formats', () => {
       'rewrite-feedback',
       'ai-models',
       'drift-patch',
+      // the M197 completion: every remaining at-rest user-data store is a
+      // documented section — the scope names "packs" (context packs) and
+      // "memory" (memory notes) explicitly; personalization rules, session
+      // modes, workflow runs, imported deep-link workflows, security-lint
+      // suppressions, the skill-suggest mute record and tutorial progress
+      // are the rest of the persisted user state.
+      'memory-notes',
+      'context-packs',
+      'personalization',
+      'session-modes',
+      'workflow-runs',
+      'imported-workflows',
+      'security-lint-suppressions',
+      'skill-suggest',
+      'tutorials',
     ]) {
       expect(registry[documented]).toMatch(/^vexel\.[a-z-]+\/v1$/)
     }
     // caches, secrets and session state are deliberately NOT exportable —
     // the M20 privacy discipline (caches are discardable, secrets never
     // leave the secrets-ref namespace, session state dies with the session).
-    for (const excluded of ['thread-cache', 'skill-index', 'bridge-token', 'session']) {
+    // Derived counters (usage insights, MCP invocation shortcuts) and the
+    // consumed-once carry-over hand-off are documented exclusions too: the
+    // exclusion table IS part of the contract, so no store is silent.
+    for (const excluded of [
+      'thread-cache',
+      'skill-index',
+      'bridge-token',
+      'session',
+      'mcp-invocations',
+      'carryover-handoff',
+      'usage-insights',
+    ]) {
       expect(registry[excluded]).toBeUndefined()
     }
   })
