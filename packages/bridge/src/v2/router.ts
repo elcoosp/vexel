@@ -191,6 +191,11 @@ export function createServer(opts: BridgeServerOptions = {}): BridgeV2Server {
       // rebuilds from scratch; nothing to log at watcher level.
     })
   })
+  // Release the watcher on the server's OWN close event: callers that hold
+  // the raw http.Server (the legacy createBridgeServer facade) close it
+  // without the wrapper below, and the leaked fs.watch handle kept the
+  // process alive forever (the security harness hung after its report).
+  server.once('close', () => indexWatcher?.close())
 
   async function handle(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
     const started = performance.now()

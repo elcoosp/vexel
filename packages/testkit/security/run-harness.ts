@@ -113,6 +113,13 @@ export async function runSecurityHarness(opts?: { root?: string }): Promise<Harn
     results.push({ probe, ok, detail })
   }
   const root = opts?.root ?? fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-harness-'))
+  // Hermetic skills root: the harness must never scan the developer's real
+  // ~/.agents/skills. That tree is unbounded (81 skills here) and made the
+  // first /skills probe take minutes, so the CI gate timed out. It lives
+  // outside the workspace root so the workspace probes see the same tree.
+  const isolatedSkillsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-harness-skills-'))
+  const previousSkillsDir = process.env.VEXEL_SKILLS_DIR
+  process.env.VEXEL_SKILLS_DIR = isolatedSkillsDir
   const cleanup: Array<() => void> = []
 
   let farm: SymlinkFarm | null = null
@@ -474,6 +481,9 @@ export async function runSecurityHarness(opts?: { root?: string }): Promise<Harn
     )
   } finally {
     for (const fn of cleanup.reverse()) fn()
+    if (previousSkillsDir === undefined) delete process.env.VEXEL_SKILLS_DIR
+    else process.env.VEXEL_SKILLS_DIR = previousSkillsDir
+    fs.rmSync(isolatedSkillsDir, { recursive: true, force: true })
     if (!opts?.root) fs.rmSync(root, { recursive: true, force: true })
     if (farm) {
       // The outside secret lives in its own temp dir.
