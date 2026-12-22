@@ -117,4 +117,128 @@ describe('M197 — the extension gather/restore seam', () => {
     // the export surface must never invent a storage key of its own
     expect((STORAGE_KEYS as Record<string, string | undefined>).dataExport).toBeUndefined()
   })
+
+  it('every VexelStores leaf is claimed by the export — section or documented skip', async () => {
+    // The M197 completeness pin (RED first): "Complete export (settings,
+    // library, packs, snippets, memory) in documented formats." A store
+    // that is neither gathered as a section nor listed in the report's
+    // skipped table would be SILENTLY LOST on export — the data-loss path
+    // ROADMAP outcome #1 forbids. This table walks every leaf of the
+    // VexelStores registry (ADR 0004) and names its claim: `section:` must
+    // gather, `skip:` must be listed with its documented reason, and
+    // `sealed:` may be either (an empty sealed envelope is reported as
+    // skipped 'empty'; a populated one gathers as a section).
+    const COVERAGE: Record<string, string> = {
+      'settings.locale': 'section:settings',
+      'settings.onboarded': 'section:settings',
+      'recents.recentFiles': 'section:recents',
+      'recents.searchFrecency': 'section:search-frecency',
+      'recents.codeToolbarPrefs': 'section:code-toolbar-prefs',
+      'recents.mcpInvocations': 'skip:mcp-invocations',
+      'history.promptHistory': 'sealed:prompt-history',
+      'library.threads': 'sealed:thread-library',
+      'snippets.snippets': 'sealed:snippets',
+      'embeddings.vectors': 'sealed:embeddings',
+      'rewrite.feedback': 'sealed:rewrite-feedback',
+      'memory.notes': 'sealed:memory-notes',
+      'personalization.rules': 'sealed:personalization',
+      'ai.models': 'section:ai-models',
+      'cache.threadCache': 'skip:thread-cache',
+      'cache.skillIndex': 'skip:skill-index',
+      'skills.suggestState': 'section:skill-suggest',
+      'secretsRef.bridgeToken': 'skip:bridge-token',
+      'tutorials.progress': 'section:tutorials',
+      'modes.threadModes': 'section:session-modes',
+      'workflows.runs': 'sealed:workflow-runs',
+      'securityLint.suppressions': 'section:security-lint-suppressions',
+      'carryover.handoff': 'skip:carryover-handoff',
+      'usageInsights.counters': 'skip:usage-insights',
+      'deepLinks.packs': 'section:context-packs',
+      'deepLinks.workflows': 'section:imported-workflows',
+      'session.session': 'skip:session',
+    }
+    const { stores } = freshStores()
+    await stores.recents.recentFiles.set([{ name: 'app.ts', relPath: 'src/app.ts', isDir: false }])
+    await stores.deepLinks.packs.set([])
+    await stores.modes.threadModes.set({
+      t1: { modeId: 'architect', placement: 'first-message', appliedTurns: 1 },
+    })
+    const gathered = await gatherDataExport(stores, { vault: NO_SEAL })
+    const skippedNames = new Set(gathered.skipped.map((s) => s.section))
+    const unclaimed: string[] = []
+    for (const [leaf, claim] of Object.entries(COVERAGE)) {
+      const [kind, name] = [claim.slice(0, claim.indexOf(':')), claim.slice(claim.indexOf(':') + 1)]
+      if (kind === 'skip') {
+        if (!skippedNames.has(name)) unclaimed.push(`${leaf} (${claim})`)
+      } else if (kind === 'section') {
+        if (!gathered.sections[name]) unclaimed.push(`${leaf} (${claim})`)
+      } else if (kind === 'sealed') {
+        if (!gathered.sections[name] && !skippedNames.has(name))
+          unclaimed.push(`${leaf} (${claim})`)
+      }
+    }
+    expect(unclaimed).toEqual([])
+  })
+
+  it('gather → restore round-trips the M197-completion sections through the real stores', async () => {
+    const { stores } = freshStores()
+    await stores.deepLinks.packs.set([
+      {
+        version: 1,
+        id: 'pack-1',
+        name: 'review-kit',
+        selections: ['src/app.ts'],
+        includeGlobs: [],
+        excludeGlobs: ['dist/**'],
+        createdAt: '2026-12-10T00:00:00.000Z',
+        updatedAt: '2026-12-10T00:00:00.000Z',
+      },
+    ])
+    await stores.modes.threadModes.set({
+      t1: { modeId: 'reviewer', placement: 'every-message', appliedTurns: 3 },
+    })
+    await stores.securityLint.suppressions.set({ blk: { rules: ['sec-1'], updatedAt: 5 } })
+    await stores.skills.suggestState.set({
+      mutes: { version: 1, skills: ['skill-1'], rules: [] },
+      usage: [{ skillId: 'skill-2', count: 2, lastUsedAt: 9 }],
+    })
+    await stores.memory.notes.set({
+      enc: { iv: 'm-iv', ct: btoa(JSON.stringify({ facts: [{ id: 'n1', note: 'uses pnpm' }] })) },
+      updatedAt: 7,
+    })
+    const gathered = await gatherDataExport(stores, { vault: NO_SEAL })
+    for (const name of [
+      'context-packs',
+      'session-modes',
+      'security-lint-suppressions',
+      'skill-suggest',
+      'memory-notes',
+    ]) {
+      expect(gathered.sections[name]?.ok, name).toBe(true)
+    }
+
+    const { stores: wiped } = freshStores()
+    const report = await restoreDataExport(wiped, gathered.archive!, {
+      vault: NO_SEAL,
+      now: () => 7,
+    })
+    expect(report.failures).toEqual([])
+    for (const name of [
+      'context-packs',
+      'session-modes',
+      'security-lint-suppressions',
+      'skill-suggest',
+      'memory-notes',
+    ]) {
+      expect(report.applied, name).toContain(name)
+    }
+    const modes = await wiped.modes.threadModes.get()
+    expect(modes.ok && modes.value.t1?.modeId).toBe('reviewer')
+    const suppressions = await wiped.securityLint.suppressions.get()
+    expect(suppressions.ok && suppressions.value.blk?.rules).toEqual(['sec-1'])
+    const notes = await wiped.memory.notes.get()
+    expect(notes.ok && notes.value.updatedAt).toBe(7)
+    const decrypted = await NO_SEAL.decrypt(notes.ok ? notes.value.enc : { iv: '', ct: '' })
+    expect(decrypted).toEqual({ facts: [{ id: 'n1', note: 'uses pnpm' }] })
+  })
 })
