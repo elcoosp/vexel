@@ -41,6 +41,8 @@ export interface DocsSiteInput {
   cookbookBody: string
   /** Pre-rendered demos page body (from the recorded fixture corpus). */
   demosBody: string
+  /** Pre-rendered benchmarks page body (from the committed M195 twin). */
+  benchmarksBody: string
   searchDocuments(): readonly SearchDocument[]
 }
 
@@ -111,6 +113,7 @@ const NAV_LINKS: readonly { href: string; label: string }[] = [
   { href: '/reference/storage-namespaces.html', label: 'Storage' },
   { href: '/cookbook/index.html', label: 'Cookbook' },
   { href: '/demos/index.html', label: 'Demos' },
+  { href: '/benchmarks/index.html', label: 'Benchmarks' },
 ]
 
 /** The inline search client — replays the tokenize + idf scoring of search.ts. */
@@ -234,7 +237,8 @@ export function buildPageSpecs(input: DocsSiteInput): SitePage[] {
       `<p>The versioned documentation site for the Vexel extension and its local bridge — generated from the live registries by the M175 documentation platform.</p>`,
       `<h2>API references</h2><ul>${referenceLinks}</ul>`,
       `<h2>Guides</h2><ul><li><a href="/cookbook/index.html">Cookbook</a> — 50 recipes, every one executed in CI</li>`,
-      `<li><a href="/demos/index.html">Demos</a> — interactive replays over recorded fixtures</li></ul>`,
+      `<li><a href="/demos/index.html">Demos</a> — interactive replays over recorded fixtures</li>`,
+      `<li><a href="/benchmarks/index.html">Public benchmarks</a> — the M195 transparency dashboard from the committed CI artifacts</li></ul>`,
       input.archived.length > 0
         ? `<h2>Archived versions</h2><ul>${input.archived
             .map(
@@ -260,6 +264,12 @@ export function buildPageSpecs(input: DocsSiteInput): SitePage[] {
     body: input.cookbookBody,
   })
   pages.push({ path: 'demos/index.html', title: 'Demos', section: 'demos', body: input.demosBody })
+  pages.push({
+    path: 'benchmarks/index.html',
+    title: 'Public benchmarks',
+    section: 'benchmarks',
+    body: input.benchmarksBody,
+  })
   return pages
 }
 
