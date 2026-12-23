@@ -130,11 +130,11 @@ Maintainer-facing; every item is checked before the AMO submission:
 5. **Store listing** — `store-listing.yml` and the localized catalog
    claims must name the same feature set as `docs/adapters.md` (the
    docs-match-code tests pin both).
-6. **Submission** — `pnpm store:sync:firefox` (extship, credentials in
-   `docs/store-deploy-env.md`) uploads
+6. **Submission** — no official Firefox submission CLI is pinned: lint
    `release/vexel-extension-firefox.zip` +
-   `release/vexel-source-firefox.zip`; approval is an external
-   Mozilla action and is recorded here once granted.
+   `release/vexel-source-firefox.zip` with the pinned `addons-linter`
+   (`pnpm store:validate`), then upload at addons.mozilla.org; approval
+   is an external Mozilla action and is recorded here once granted.
 
 ## App Store checklist (M152)
 
