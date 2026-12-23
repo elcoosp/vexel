@@ -281,6 +281,18 @@ available with network): `pnpm supply:check` (workflow action pinning + prod
 audit + license allowlist), `pnpm sbom` (CycloneDX SBOM) and
 `pnpm release:verify [--full]` (byte-identity of the store archives).
 
+M26 adds the mutation quality bar (ADR 0017): `pnpm mutation` (Stryker over
+the core parser/policy surfaces), `pnpm mutation:repair` (Stryker over
+`packages/extension/src/features/repair/`), then `pnpm mutation:summary` to
+reduce the measured reports into the committed score artifacts
+(`docs/mutation/core.json`, `docs/mutation/repair.json`). The floor is
+`break: 75` (the plan's bar, enforced by Stryker's exit code) and every
+survivor must carry a verdict in `docs/audits/m26-mutation-triage.md`;
+`packages/testkit/test/mutation-gate.test.ts` rides `pnpm test:unit` and
+fails when an artifact is missing, doctored, stale against the tree, or
+carries an untriaged survivor — the same fail-closed contract as the M195
+benchmark twin.
+
 - **`pnpm fmt`**: Formats all files with `oxfmt`.
 - **`pnpm typecheck`**: Runs `tsc --noEmit` against both root `tsconfig.json` and `packages/extension/tsconfig.json`.
 - **`pnpm lint`**: Runs `oxlint --deny-warnings -D typescript/no-explicit-any`. **Explicit `any` and warnings are strictly forbidden.**
