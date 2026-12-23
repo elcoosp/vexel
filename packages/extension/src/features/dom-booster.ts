@@ -254,6 +254,21 @@ export function initDomBooster(): () => void {
   // on DOM state.
   const capturedTexts = new WeakMap<HTMLElement, string>()
   let activeIndex: TurnIndex = buildTurnIndex([])
+  // M59 last-turn exemption: the CSS rule keeps `[data-last-turn="true"]`
+  // fully visible (`content-visibility: visible !important`). The
+  // `:nth-last-of-type` clause alone misses the real last turn once Vexel's
+  // own UI hosts trail the turns as same-tag siblings, so the flag the
+  // selector table already declares (`turnLast`/`turnLastFlag`) must actually
+  // be stamped — here, on every turn-index refresh (boot index, prune passes
+  // and every render-complete), which is where turn-set changes surface.
+  let flaggedLastTurn: HTMLElement | null = null
+  const stampLastTurnFlag = (turns: readonly HTMLElement[]): void => {
+    const next = turns.length > 0 ? turns[turns.length - 1]! : null
+    if (next === flaggedLastTurn) return
+    flaggedLastTurn?.removeAttribute(A.lastTurnAttr)
+    flaggedLastTurn = next
+    next?.setAttribute(A.lastTurnAttr, 'true')
+  }
   const refreshTurnIndex = (turns: readonly HTMLElement[]): void => {
     const texts: string[] = []
     for (const turn of turns) {
@@ -262,6 +277,7 @@ export function initDomBooster(): () => void {
     }
     activeIndex = buildTurnIndex(texts)
     setActiveTurnIndex(activeIndex)
+    stampLastTurnFlag(turns)
   }
 
   const runPrunePass = (respectBooting: boolean): void => {
@@ -382,6 +398,10 @@ export function initDomBooster(): () => void {
     // M6 (leak harness): the injected <style> is feature-owned — dispose
     // removes it (M6 acceptance: no leftover [data-vexel-ui]/feature nodes).
     virtualizationStyle.remove()
+    // The last-turn flag is Vexel-stamped DOM state — dispose un-stamps it
+    // with the rest of the feature-owned surface.
+    flaggedLastTurn?.removeAttribute(A.lastTurnAttr)
+    flaggedLastTurn = null
     document.documentElement.classList.remove('vexel-booting')
     document.documentElement.classList.remove('vexel-resizing')
   }
