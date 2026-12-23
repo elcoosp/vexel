@@ -121,6 +121,13 @@ export const AI_MODE_ANCHORS = {
   completeAttr: 'data-complete',
   scopeIdAttr: 'data-scope-id',
   scopeIdTurnValue: 'turn',
+  /**
+   * Vexel-stamped attribute name backing `turnLast`/`turnLastFlag`: the
+   * captured Google DOM never carries it — dom-booster stamps it on the
+   * current last turn so the last-turn exemption survives Vexel's own
+   * trailing UI hosts (the `:nth-last-of-type` clause alone misses them).
+   */
+  lastTurnAttr: 'data-last-turn',
 
   // ---- code cards --------------------------------------------------------
   /**
