@@ -98,20 +98,25 @@ describe('M93 — the `mode: true` frontmatter field', () => {
   })
 })
 
-describe('M93 — the spec documents `mode` (docs-match-code)', () => {
-  const ROOT = path.join(import.meta.dirname, '..', '..', '..')
+// M26: repo-root artifact reads — absent in the Stryker sandbox, enforced
+// in normal vitest passes + CI (the same rule as the skills-v2 docs pin).
+describe.skipIf(process.cwd().includes('.stryker-tmp'))(
+  'M93 — the spec documents `mode` (docs-match-code)',
+  () => {
+    const ROOT = path.join(import.meta.dirname, '..', '..', '..')
 
-  it('the JSON Schema declares mode as a boolean', () => {
-    const schema = JSON.parse(
-      fsSync.readFileSync(path.join(ROOT, 'docs', 'skills-v2.schema.json'), 'utf8')
-    ) as { properties?: Record<string, { type?: string }> }
-    expect(schema.properties?.['mode']?.type).toBe('boolean')
-  })
+    it('the JSON Schema declares mode as a boolean', () => {
+      const schema = JSON.parse(
+        fsSync.readFileSync(path.join(ROOT, 'docs', 'skills-v2.schema.json'), 'utf8')
+      ) as { properties?: Record<string, { type?: string }> }
+      expect(schema.properties?.['mode']?.type).toBe('boolean')
+    })
 
-  it('the spec doc documents the mode field with the M93 wording', () => {
-    const doc = fsSync.readFileSync(path.join(ROOT, 'docs', 'skills-v2.md'), 'utf8')
-    expect(doc).toContain('`mode`')
-    expect(doc).toContain('mode: true')
-    expect(doc).toContain('M93')
-  })
-})
+    it('the spec doc documents the mode field with the M93 wording', () => {
+      const doc = fsSync.readFileSync(path.join(ROOT, 'docs', 'skills-v2.md'), 'utf8')
+      expect(doc).toContain('`mode`')
+      expect(doc).toContain('mode: true')
+      expect(doc).toContain('M93')
+    })
+  }
+)
