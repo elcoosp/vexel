@@ -229,20 +229,29 @@ describe('core/tokens — display API invariants (consumers)', () => {
 })
 
 describe('core/tokens — perf smoke (budget: 100 kB < 5 ms, generous CI bound)', () => {
-  it('counts 100 kB well under the generous smoke bound', () => {
-    const big = (TOKENS_CORPUS.find((e) => e.family === 'code')?.text ?? 'const x = 1;\n').repeat(
-      Math.ceil(100_000 / 500)
-    )
-    // Warm.
-    estimateTokens(big.slice(0, 10_000))
-    const samples: number[] = []
-    for (let i = 0; i < 5; i++) {
-      const t0 = performance.now()
-      estimateTokens(big)
-      samples.push(performance.now() - t0)
+  // Skipped while the mutator is active (the `.stryker-tmp` sandbox cwd —
+  // the same rule as the secrets scanner smoke, ADR 0017): instrumentation
+  // slows the estimator ~45× (1149 ms measured), so no timing assertion is
+  // meaningful or needed there; the mutation score is about survived logic
+  // mutants, and the uninstrumented bench
+  // (packages/core/bench/tokens.bench.ts) pins the budget.
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'counts 100 kB well under the generous smoke bound',
+    () => {
+      const big = (TOKENS_CORPUS.find((e) => e.family === 'code')?.text ?? 'const x = 1;\n').repeat(
+        Math.ceil(100_000 / 500)
+      )
+      // Warm.
+      estimateTokens(big.slice(0, 10_000))
+      const samples: number[] = []
+      for (let i = 0; i < 5; i++) {
+        const t0 = performance.now()
+        estimateTokens(big)
+        samples.push(performance.now() - t0)
+      }
+      // 5 ms is the Worker budget; node-to-worker postMessage overhead is out of
+      // scope here, and CI machines are slow — 25 ms is the pathological bound.
+      expect(Math.max(...samples)).toBeLessThan(25)
     }
-    // 5 ms is the Worker budget; node-to-worker postMessage overhead is out of
-    // scope here, and CI machines are slow — 25 ms is the pathological bound.
-    expect(Math.max(...samples)).toBeLessThan(25)
-  })
+  )
 })
