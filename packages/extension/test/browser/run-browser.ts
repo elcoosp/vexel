@@ -478,6 +478,15 @@ for (let iteration = 0; iteration < repeat; iteration++) {
         try {
           await loadAiModeFixture(boosterPage, 'long-30-turn.html')
           await boosterPage.waitForSelector('[data-vexel-ui="true"]', { timeout: 15000 })
+          // The first-paint freeze (`html.vexel-booting`) holds mid turns at
+          // `content-visibility: hidden !important` for 1200 ms (dom-booster);
+          // the invariant pins the POST-BOOT steady state, so wait for the
+          // real boot phase to end before reading the cascade.
+          await boosterPage.waitForFunction(
+            () => !document.documentElement.classList.contains('vexel-booting'),
+            undefined,
+            { timeout: 15000 }
+          )
           const cv = (await boosterPage.evaluate(() => {
             const turns = Array.from(
               document.querySelectorAll<HTMLElement>('[data-scope-id="turn"]')
@@ -579,10 +588,14 @@ for (let iteration = 0; iteration < repeat; iteration++) {
           await host.waitFor({ state: 'attached', timeout: 5000 })
           const chipCount = await page.evaluate(() => {
             const el = document.getElementById('vexel-onboarding-host')
-            const chips = el?.shadowRoot?.querySelectorAll('.demo-chip').length ?? 0
-            const chip = el?.shadowRoot?.querySelectorAll<HTMLButtonElement>('.demo-chip')[1]
-            chip?.click()
-            el?.shadowRoot?.querySelector<HTMLButtonElement>('.skip-btn')?.click()
+            // M25 characterization over the M30/M38 tour rebuild: the chips
+            // are vx-chip primitives — the click listener lives on the
+            // shadow `button.chip`, so a host click never reaches it; skip
+            // is the `vx-button.skip` host and its listener sits on the host.
+            const chips = el?.shadowRoot?.querySelectorAll('vx-chip').length ?? 0
+            const chip = el?.shadowRoot?.querySelectorAll<HTMLElement>('vx-chip')[1]
+            chip?.shadowRoot?.querySelector<HTMLButtonElement>('button.chip')?.click()
+            el?.shadowRoot?.querySelector<HTMLElement>('vx-button.skip')?.click()
             return chips
           })
           if (chipCount < 1) throw new Error('tour mounted without demo chips')
