@@ -425,23 +425,32 @@ function describeRegistryErrorText(code: RegistryErrorCode): string {
 describe.skipIf(process.cwd().includes('.stryker-tmp'))(
   'M90 docs-match-code (docs/skill-registry.md)',
   () => {
-    const docs = readFileSync(
-      resolve(import.meta.dirname, '../../../docs/skill-registry.md'),
-      'utf8'
-    )
+    // Read lazily: vitest 5 collects skipped suites too, so an eager
+    // describe-scope read ENOENTs in the Stryker sandbox even though the
+    // tests themselves never run.
+    let docsCache: string | null = null
+    const docs = (): string => {
+      if (docsCache === null) {
+        docsCache = readFileSync(
+          resolve(import.meta.dirname, '../../../docs/skill-registry.md'),
+          'utf8'
+        )
+      }
+      return docsCache
+    }
 
     it('declares the acceptance criteria and the badge contract', () => {
-      expect(docs).toContain('Offline search returns cached results with a badge.')
-      expect(docs).toContain('Errors are specific, never an empty list.')
-      expect(docs).toContain('Verified publisher')
+      expect(docs()).toContain('Offline search returns cached results with a badge.')
+      expect(docs()).toContain('Errors are specific, never an empty list.')
+      expect(docs()).toContain('Verified publisher')
     })
 
     it('declares the config vocabulary, the env seams and the bench chain command', () => {
-      expect(docs).toContain('VEXEL_SKILL_REGISTRIES')
-      expect(docs).toContain('VEXEL_SKILL_PUBLISHER_KEYS')
-      expect(docs).toContain('x-vexel-publisher-manifest')
-      expect(docs).toContain('node packages/core/bench/skill-registry.bench.ts')
-      expect(docs).toContain('skill-registry.ts')
+      expect(docs()).toContain('VEXEL_SKILL_REGISTRIES')
+      expect(docs()).toContain('VEXEL_SKILL_PUBLISHER_KEYS')
+      expect(docs()).toContain('x-vexel-publisher-manifest')
+      expect(docs()).toContain('node packages/core/bench/skill-registry.bench.ts')
+      expect(docs()).toContain('skill-registry.ts')
     })
   }
 )
