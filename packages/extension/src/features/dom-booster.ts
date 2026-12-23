@@ -356,11 +356,20 @@ export function initDomBooster(): () => void {
     runPrunePass(false)
   })
 
+  // M59/M6: the deferred prune pass is feature-owned timer state — tracked
+  // and cleared on dispose like every other timer, so a render-complete that
+  // races the teardown can never re-index (and re-stamp the last-turn flag)
+  // after the feature is gone.
+  let pruneRenderTimer = 0
   const handlePruneRenderComplete = (): void => {
     // M59: new turns stream in — re-index the full thread before the
     // deferred prune pass captures any of them.
     refreshTurnIndex(Array.from(document.querySelectorAll<HTMLElement>(A.turnRoot)))
-    window.setTimeout(pruneOldTurns, 400)
+    if (pruneRenderTimer) window.clearTimeout(pruneRenderTimer)
+    pruneRenderTimer = window.setTimeout(() => {
+      pruneRenderTimer = 0
+      pruneOldTurns()
+    }, 400)
   }
   document.addEventListener(A.renderCompleteEvent, handlePruneRenderComplete, true)
   const pruneTimer = window.setTimeout(pruneOldTurns, 2600)
@@ -374,6 +383,8 @@ export function initDomBooster(): () => void {
     if (resizeClearTimer) window.clearTimeout(resizeClearTimer)
     window.clearTimeout(pruneTimer)
     window.clearTimeout(autoScrollTimer)
+    if (pruneRenderTimer) window.clearTimeout(pruneRenderTimer)
+    pruneRenderTimer = 0
     cancelAutoScroll()
     // M6 (leak harness): every pending once-listener and the batched rAF
     // have a teardown — the 50-cycle harness counts them like any listener.
