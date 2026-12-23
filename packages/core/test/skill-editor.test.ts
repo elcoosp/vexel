@@ -281,21 +281,32 @@ describe('M89: "schema-aware frontmatter form and variables palette"', () => {
 describe.skipIf(process.cwd().includes('.stryker-tmp'))(
   'M89 docs-match-code (docs/skill-editor.md)',
   () => {
-    const docsPath = resolve(import.meta.dirname, '../../../docs/skill-editor.md')
-    const docs = readFileSync(docsPath, 'utf8')
+    // Read lazily: vitest 5 collects skipped suites too, so an eager
+    // describe-scope read ENOENTs in the Stryker sandbox even though the
+    // tests themselves never run.
+    let docsCache: string | null = null
+    const docs = (): string => {
+      if (docsCache === null) {
+        docsCache = readFileSync(
+          resolve(import.meta.dirname, '../../../docs/skill-editor.md'),
+          'utf8'
+        )
+      }
+      return docsCache
+    }
 
     it('declares the shared save gate and the never-overridable path refusal', () => {
-      expect(docs).toContain('planSkillSave')
-      expect(docs).toContain('Invalid skills cannot be saved without override.')
-      expect(docs).toContain('never overridable')
+      expect(docs()).toContain('planSkillSave')
+      expect(docs()).toContain('Invalid skills cannot be saved without override.')
+      expect(docs()).toContain('never overridable')
     })
 
     it('declares the surface ids, the kill switch and the bench chain command', () => {
-      expect(docs).toContain('skill-editor.ts')
-      expect(docs).toContain('features.skillEditor')
-      expect(docs).toContain('/v1/skills/save')
-      expect(docs).toContain('skills save <skills-dir> <skill.md> [--force]')
-      expect(docs).toContain('node packages/core/bench/skill-editor.bench.ts')
+      expect(docs()).toContain('skill-editor.ts')
+      expect(docs()).toContain('features.skillEditor')
+      expect(docs()).toContain('/v1/skills/save')
+      expect(docs()).toContain('skills save <skills-dir> <skill.md> [--force]')
+      expect(docs()).toContain('node packages/core/bench/skill-editor.bench.ts')
     })
   }
 )
