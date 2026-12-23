@@ -67,6 +67,8 @@
     "chaos": "node packages/testkit/src/chaos/chaos-cli.ts --runs 240",
     "chaos:nightly": "node packages/testkit/src/chaos/chaos-cli.ts --runs 1000",
     "mutation": "pnpm --filter @vexel/core exec stryker run",
+    "mutation:repair": "cross-env LINGUI_CONFIG=packages/extension/lingui.config.ts stryker run packages/extension/stryker.config.json",
+    "mutation:summary": "node scripts/mutation-summary.ts",
     "perf": "node scripts/perf-lab.mjs lab && node scripts/perf-lab.mjs gate",
     "perf:gate": "node scripts/perf-lab.mjs gate",
     "perf:scenarios": "pnpm build && node packages/extension/test/perf/run-scenarios.ts",
@@ -84,6 +86,8 @@
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
     "@lingui/vite-plugin": "^6.12.0",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@types/node": "^26.6.6",
     "@vitest/coverage-v8": "^5.1.2",
     "addons-linter": "10.18.0",
