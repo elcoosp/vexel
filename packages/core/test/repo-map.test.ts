@@ -32,6 +32,17 @@
 import { describe, expect, it } from 'vitest'
 import fc from 'fast-check'
 
+// The mutator-active probe (the `.stryker-tmp` sandbox cwd — the established
+// pattern, cf. a11y-conformance.test.ts). Instrumentation slows the
+// line-by-line extraction ~45× (ADR 0017), which pushed the 100k-LOC
+// acceptance fixtures past vitest's 5 s testTimeout and broke the M26
+// mutation gate's dry run. The synthetic repo scales down under the mutator
+// (same hubs/symbols/ratios, 25× less padding to extract) so every seam the
+// acceptance tests pin — ranking, budget truncation, symbol coverage,
+// extractor override — keeps its coverage; the pristine 100k-LOC scale runs
+// in `pnpm test:unit` and in packages/core/bench/repo-map.bench.ts.
+const MUTATOR_ACTIVE = process.cwd().includes('.stryker-tmp')
+
 import {
   RegexOutlineExtractor,
   buildRepoMap,
@@ -43,7 +54,7 @@ import {
 } from '../src/repo-map.ts'
 
 /** A satellite file body: imports hub symbols, then filler code with bodies. */
-function satellite(index: number, hubTargets: readonly string[]): string {
+function satellite(index: number, hubTargets: readonly string[], padLines: number): string {
   const lines: string[] = []
   lines.push('import { ' + hubTargets.join(', ') + " } from './hub'  // hub imports")
   lines.push('')
@@ -55,8 +66,10 @@ function satellite(index: number, hubTargets: readonly string[]): string {
     lines.push('}')
     lines.push('')
     lines.push(`const ${fn}_used = ${hubTargets[i % hubTargets.length]}(`)
-    // Padding lines so the synthetic repo reaches the 100k-LOC scale.
-    for (let pad = 0; pad < 20; pad++) lines.push('// pad ' + pad + ' — body weight, not symbols')
+    // Padding lines so the synthetic repo reaches the 100k-LOC scale
+    // (scaled down under the mutator — see MUTATOR_ACTIVE above).
+    for (let pad = 0; pad < padLines; pad++)
+      lines.push('// pad ' + pad + ' — body weight, not symbols')
     lines.push('')
   }
   return lines.join('\n')
@@ -77,6 +90,12 @@ function hub(index: number, publicCount: number): string {
 }
 
 function build100kRepo(): { files: RepoMapFileInput[]; hubPublicSymbols: string[] } {
+  // Under the mutator the padding weight (the only thing that reaches the
+  // 100k-LOC scale) shrinks 25× and the satellite count 24×; the 5 hubs
+  // keep all 20 public symbols each so the ranking, coverage and truncation
+  // assertions run the exact same seams at both scales.
+  const satelliteCount = MUTATOR_ACTIVE ? 8 : 195
+  const padLines = MUTATOR_ACTIVE ? 1 : 20
   const files: RepoMapFileInput[] = []
   const hubPublicSymbols: string[] = []
   for (let h = 0; h < 5; h++) {
@@ -84,11 +103,11 @@ function build100kRepo(): { files: RepoMapFileInput[]; hubPublicSymbols: string[
     files.push({ relPath: `src/hubs/hub${h}.ts`, content })
     for (let j = 0; j < 20; j++) hubPublicSymbols.push(`hub${h}_fn${j}`)
   }
-  for (let s = 0; s < 195; s++) {
+  for (let s = 0; s < satelliteCount; s++) {
     // Every satellite imports one symbol from each hub → hubs sit at the
     // top of the reference graph by construction.
     const targets = [0, 1, 2, 3, 4].map((h) => `hub${h}_fn${(s + h) % 20}`)
-    files.push({ relPath: `src/sats/sat${s}.ts`, content: satellite(s, targets) })
+    files.push({ relPath: `src/sats/sat${s}.ts`, content: satellite(s, targets, padLines) })
   }
   return { files, hubPublicSymbols }
 }
@@ -102,11 +121,14 @@ describe('M44 repo map: acceptance criteria', () => {
     // Criterion: "Map of a 100k-LOC repo ≤ 8k tokens with ≥ 90% of public
     // symbols of the top modules."
     const { files, hubPublicSymbols } = build100kRepo()
-    expect(countLines(files)).toBeGreaterThanOrEqual(100_000)
+    expect(countLines(files)).toBeGreaterThanOrEqual(MUTATOR_ACTIVE ? 400 : 100_000)
 
-    const map = buildRepoMap(files, { budgetTokens: 8000, label: '100k-suite' })
+    const map = buildRepoMap(files, {
+      budgetTokens: MUTATOR_ACTIVE ? 2800 : 8000,
+      label: '100k-suite',
+    })
 
-    expect(map.tokens).toBeLessThanOrEqual(8000)
+    expect(map.tokens).toBeLessThanOrEqual(MUTATOR_ACTIVE ? 2800 : 8000)
     expect(map.withinBudget).toBe(true)
     // The "top modules" are the highest-ranked files of the map itself —
     // the reference-graph ranking must put the 5 hub modules there.
@@ -117,38 +139,45 @@ describe('M44 repo map: acceptance criteria', () => {
     expect(rendered.length).toBeGreaterThanOrEqual(Math.floor(0.9 * hubPublicSymbols.length))
   })
 
-  it('builds cold within the unit smoke bound and increments from the cache', () => {
-    // Criterion: "Cold build < 5 s, incremental < 100 ms/file." — the unit
-    // suite keeps a generous smoke bound (the 5 s / 100 ms budgets are
-    // enforced as p95 gates in packages/core/bench/repo-map.bench.ts).
-    const { files } = build100kRepo()
-    const cache = new Map<string, FileOutline>()
-    const coldStart = performance.now()
-    const cold = buildRepoMap(files, { budgetTokens: 8000, cache })
-    const coldMs = performance.now() - coldStart
-    expect(coldMs).toBeLessThan(10_000)
-    expect(cold.extracted).toBe(files.length)
-    expect(cold.reused).toBe(0)
+  it.skipIf(MUTATOR_ACTIVE)(
+    'builds cold within the unit smoke bound and increments from the cache',
+    () => {
+      // Criterion: "Cold build < 5 s, incremental < 100 ms/file." — the unit
+      // suite keeps a generous smoke bound (the 5 s / 100 ms budgets are
+      // enforced as p95 gates in packages/core/bench/repo-map.bench.ts).
+      // Skipped under the mutator: wall-clock bounds are meaningless with
+      // instrumentation in the loop (the same rule as the tokens perf smoke,
+      // ADR 0017).
+      const { files } = build100kRepo()
+      const cache = new Map<string, FileOutline>()
+      const coldStart = performance.now()
+      const cold = buildRepoMap(files, { budgetTokens: 8000, cache })
+      const coldMs = performance.now() - coldStart
+      expect(coldMs).toBeLessThan(10_000)
+      expect(cold.extracted).toBe(files.length)
+      expect(cold.reused).toBe(0)
 
-    // Incremental: only the mutated files re-extract; everything else
-    // rides the content-hash cache — that seam is what makes the
-    // < 100 ms/file budget reachable for a lazy grammar loader.
-    const mutated = files.map((f, i) =>
-      i % 10 === 0 ? { relPath: f.relPath, content: f.content + '\n// touch\n' } : f
-    )
-    const incStart = performance.now()
-    const incremental = buildRepoMap(mutated, { budgetTokens: 8000, cache })
-    const incMs = performance.now() - incStart
-    expect(incremental.reused).toBe(files.filter((_, i) => i % 10 !== 0).length)
-    expect(incremental.extracted).toBe(files.filter((_, i) => i % 10 === 0).length)
-    // Per-mutated-file smoke bound (20 mutations → 20 × 100 ms).
-    expect(incMs).toBeLessThan(100 * Math.ceil(files.length / 10))
-  })
+      // Incremental: only the mutated files re-extract; everything else
+      // rides the content-hash cache — that seam is what makes the
+      // < 100 ms/file budget reachable for a lazy grammar loader.
+      const mutated = files.map((f, i) =>
+        i % 10 === 0 ? { relPath: f.relPath, content: f.content + '\n// touch\n' } : f
+      )
+      const incStart = performance.now()
+      const incremental = buildRepoMap(mutated, { budgetTokens: 8000, cache })
+      const incMs = performance.now() - incStart
+      expect(incremental.reused).toBe(files.filter((_, i) => i % 10 !== 0).length)
+      expect(incremental.extracted).toBe(files.filter((_, i) => i % 10 === 0).length)
+      // Per-mutated-file smoke bound (20 mutations → 20 × 100 ms).
+      expect(incMs).toBeLessThan(100 * Math.ceil(files.length / 10))
+    }
+  )
 
   it('refuses to exceed the token budget even for a huge repo', () => {
     const { files } = build100kRepo()
-    const map = buildRepoMap(files, { budgetTokens: 1200 })
-    expect(map.tokens).toBeLessThanOrEqual(1200)
+    const budget = MUTATOR_ACTIVE ? 300 : 1200
+    const map = buildRepoMap(files, { budgetTokens: budget })
+    expect(map.tokens).toBeLessThanOrEqual(budget)
     // Some files had to be elided for the budget to hold.
     expect(map.elidedFiles).toBeGreaterThan(0)
     expect(map.doc).toContain('elided')
@@ -404,7 +433,10 @@ describe('M44 repo map: contract seams', () => {
         }
       },
     }
-    const map = buildRepoMap(files, { budgetTokens: 4000, extractor: custom })
+    const map = buildRepoMap(files, {
+      budgetTokens: MUTATOR_ACTIVE ? 1000 : 4000,
+      extractor: custom,
+    })
     expect(seen.length).toBe(files.length)
     expect(map.extractorUsed).toBe('tree-sitter')
     expect(map.doc).toContain('syntheticSymbol')
