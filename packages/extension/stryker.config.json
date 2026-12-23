@@ -1,0 +1,25 @@
+{
+  "$schema": "../../node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "M26 (milestones/M26.md): 'Stryker mutation testing on core and repair primitives with score threshold >= 75% and survivors reviewed.' This is the repair-primitives target: `packages/extension/src/features/repair/**` is the pure stage pipeline the M50 mandate carved out of code-repair.ts (detect/assemble/validate/verify/indentation/transaction — 'each stage unit-tested; no DOM'), and the five headless unit suites named in vitest.mutation.config.ts are the mutant-killers. The run executes from the REPO ROOT (`pnpm mutation:repair`) because the suites import the shared packages/testkit corpus builders, which a package-local sandbox cannot see; every path here (and in the vitest config) is repo-root-relative. `break: 75` fails the run below the plan's bar; the score artifact (docs/mutation/repair.json) + the survivors triage (docs/audits/m26-mutation-triage.md) are pinned by packages/testkit/test/mutation-gate.test.ts. ignorePatterns keeps the root tsconfig.json out of the sandbox — the repo builds with the native TypeScript 7 whose API surface no longer exports the legacy `ts.parseConfigFileTextToJson` Stryker's tsconfig preprocessor calls, and the vitest runner needs no tsconfig at runtime. ignoreStatic is deliberately NOT set: at this scope the module-level mutants re-run only the five-suite config, which is affordable — if a future run outgrows its budget, apply the measured lever ADR 0017 documents (core's ignoreStatic) and record the numbers here and in the ADR.",
+  "packageManager": "pnpm",
+  "testRunner": "vitest",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "vitest": {
+    "configFile": "packages/extension/vitest.mutation.config.ts"
+  },
+  "coverageAnalysis": "perTest",
+  "ignorePatterns": ["tsconfig.json"],
+  "mutate": ["packages/extension/src/features/repair/**/*.ts"],
+  "reporters": ["clear-text", "progress", "json", "html"],
+  "thresholds": {
+    "high": 85,
+    "low": 75,
+    "break": 75
+  },
+  "tempDirName": ".stryker-tmp",
+  "clearTextReporter": {
+    "allowColor": false,
+    "logTests": false,
+    "skipFullFailedMutantsList": true
+  }
+}
