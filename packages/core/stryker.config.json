@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@stryker-mutator/core/schema/stryker-schema.json",
-  "_comment": "M26 (milestones/M26.md): 'Stryker mutation testing on core ... with score threshold >= 75% and survivors reviewed.' `break: 75` fails the run below the plan's bar; the annotated allowlist lives in the source (Stryker disable directives, e.g. the secrets rule DATA table) and in `ignorePatterns` for generated/mutant noise.",
+  "_comment": "M26 (milestones/M26.md): 'Stryker mutation testing on core ... with score threshold >= 75% and survivors reviewed.' `break: 75` fails the run below the plan's bar; the annotated allowlist lives in the source (Stryker disable directives, e.g. the secrets rule DATA table) and in `ignorePatterns` for generated/mutant noise. `ignoreStatic` is the lever ADR 0017 documents for when the run outgrows its budget — measured 2026-12-23 on the 2-core runner: 7,668 static mutants (16% of 51,510) were planned to take ~95% of the wall clock (each re-runs the full suite; ~45 h projected against the 42 s instrumented suite), so the score is computed over the in-scope non-static mutants; the static module-level table wiring stays pinned by the typed-data unit suites (mutation-killers + per-module).",
   "packageManager": "pnpm",
   "testRunner": "vitest",
   "plugins": ["@stryker-mutator/vitest-runner"],
@@ -8,6 +8,7 @@
     "configFile": "vitest.config.ts"
   },
   "coverageAnalysis": "perTest",
+  "ignoreStatic": true,
   "mutate": ["src/**/*.ts", "!src/tokens-stub.ts"],
   "reporters": ["clear-text", "json", "html"],
   "thresholds": {
