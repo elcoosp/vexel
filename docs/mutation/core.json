@@ -1,0 +1,4042 @@
+{
+  "schema": "vexel.mutation.v1",
+  "milestone": "M26",
+  "target": "core",
+  "strykerConfig": "packages/core/stryker.config.json",
+  "vitestConfig": "packages/core/vitest.config.ts",
+  "mutateGlobs": [
+    "src/ignore.ts",
+    "src/fence.ts",
+    "src/frontmatter.ts",
+    "src/path-policy.ts",
+    "src/patch.ts",
+    "src/patch-pipeline.ts",
+    "src/secrets.ts"
+  ],
+  "fingerprint": "7d37ca2b22ff8079a5e725b4135c90773b20c2cde8cbacc35c996250271acf3b",
+  "score": 75.56,
+  "counts": {
+    "total": 4601,
+    "killed": 1651,
+    "survived": 497,
+    "noCoverage": 37,
+    "timeout": 0,
+    "compileError": 0,
+    "ignored": 2416
+  },
+  "perFile": [
+    {
+      "file": "packages/core/src/fence.ts",
+      "total": 38,
+      "score": 86.84
+    },
+    {
+      "file": "packages/core/src/frontmatter.ts",
+      "total": 357,
+      "score": 77.03
+    },
+    {
+      "file": "packages/core/src/ignore.ts",
+      "total": 319,
+      "score": 81.48
+    },
+    {
+      "file": "packages/core/src/patch-pipeline.ts",
+      "total": 155,
+      "score": 82.27
+    },
+    {
+      "file": "packages/core/src/patch.ts",
+      "total": 948,
+      "score": 77.09
+    },
+    {
+      "file": "packages/core/src/path-policy.ts",
+      "total": 225,
+      "score": 78.48
+    },
+    {
+      "file": "packages/core/src/secrets.ts",
+      "total": 2559,
+      "score": 67.66
+    }
+  ],
+  "survivors": [
+    {
+      "id": "10",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/fence.ts",
+      "line": 19,
+      "replacement": "current >= max",
+      "status": "Survived"
+    },
+    {
+      "id": "100",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 57,
+      "replacement": "cut",
+      "status": "Survived"
+    },
+    {
+      "id": "1005",
+      "mutator": "OptionalChaining",
+      "file": "packages/core/src/patch.ts",
+      "line": 162,
+      "replacement": "cur.lines",
+      "status": "Survived"
+    },
+    {
+      "id": "1013",
+      "mutator": "OptionalChaining",
+      "file": "packages/core/src/patch.ts",
+      "line": 163,
+      "replacement": "cur.lines",
+      "status": "Survived"
+    },
+    {
+      "id": "1017",
+      "mutator": "OptionalChaining",
+      "file": "packages/core/src/patch.ts",
+      "line": 164,
+      "replacement": "cur.lines",
+      "status": "Survived"
+    },
+    {
+      "id": "102",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 61,
+      "replacement": "v",
+      "status": "Survived"
+    },
+    {
+      "id": "1024",
+      "mutator": "CallExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 167,
+      "replacement": ";",
+      "status": "Survived"
+    },
+    {
+      "id": "1042",
+      "mutator": "CallExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 185,
+      "replacement": ";",
+      "status": "Survived"
+    },
+    {
+      "id": "1046",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 186,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "105",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 62,
+      "replacement": "!trimmed.startsWith('[') && !trimmed.endsWith(']')",
+      "status": "Survived"
+    },
+    {
+      "id": "1065",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 196,
+      "replacement": "/a\\/(.+) b\\/(.+)$/",
+      "status": "Survived"
+    },
+    {
+      "id": "1066",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 196,
+      "replacement": "/^a\\/(.+) b\\/(.+)/",
+      "status": "Survived"
+    },
+    {
+      "id": "108",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 62,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1086",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 218,
+      "replacement": "lines[i].endsWith('diff --git ')",
+      "status": "Survived"
+    },
+    {
+      "id": "1090",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 221,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1091",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 221,
+      "replacement": "header.endsWith('new file mode')",
+      "status": "Survived"
+    },
+    {
+      "id": "1095",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 222,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1096",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 222,
+      "replacement": "header.endsWith('deleted file mode')",
+      "status": "Survived"
+    },
+    {
+      "id": "1098",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 222,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1100",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 223,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1101",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 223,
+      "replacement": "header.endsWith(RENAME_FROM_PREFIX)",
+      "status": "Survived"
+    },
+    {
+      "id": "1102",
+      "mutator": "BlockStatement",
+      "file": "packages/core/src/patch.ts",
+      "line": 223,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "1104",
+      "mutator": "BooleanLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 225,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1106",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 226,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1107",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 226,
+      "replacement": "header.endsWith(RENAME_TO_PREFIX)",
+      "status": "Survived"
+    },
+    {
+      "id": "1108",
+      "mutator": "BlockStatement",
+      "file": "packages/core/src/patch.ts",
+      "line": 226,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "111",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 62,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1112",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 234,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1115",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 234,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1131",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 241,
+      "replacement": "oldRaw",
+      "status": "Survived"
+    },
+    {
+      "id": "1136",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 242,
+      "replacement": "newLine.slice(4)",
+      "status": "Survived"
+    },
+    {
+      "id": "1144",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 246,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1147",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 247,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1149",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 247,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1150",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 247,
+      "replacement": "acc.op !== 'update'",
+      "status": "Survived"
+    },
+    {
+      "id": "1151",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 247,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1157",
+      "mutator": "CallExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 254,
+      "replacement": ";",
+      "status": "Survived"
+    },
+    {
+      "id": "117",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 64,
+      "replacement": "inner",
+      "status": "Survived"
+    },
+    {
+      "id": "1170",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 269,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1173",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 276,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1175",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 276,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1176",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 276,
+      "replacement": "i <= lines.length",
+      "status": "Survived"
+    },
+    {
+      "id": "1177",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 276,
+      "replacement": "i >= lines.length",
+      "status": "Survived"
+    },
+    {
+      "id": "1179",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 276,
+      "replacement": "lines[i].endsWith('*** Begin Patch')",
+      "status": "Survived"
+    },
+    {
+      "id": "1180",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 276,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1188",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 280,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1189",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 280,
+      "replacement": "line.endsWith('*** End Patch')",
+      "status": "Survived"
+    },
+    {
+      "id": "1191",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 281,
+      "replacement": "/\\*\\*\\* Update File: (.+)$/",
+      "status": "Survived"
+    },
+    {
+      "id": "1192",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 281,
+      "replacement": "/^\\*\\*\\* Update File: (.+)/",
+      "status": "Survived"
+    },
+    {
+      "id": "1194",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 282,
+      "replacement": "/\\*\\*\\* Add File: (.+)$/",
+      "status": "Survived"
+    },
+    {
+      "id": "1195",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 282,
+      "replacement": "/^\\*\\*\\* Add File: (.+)/",
+      "status": "Survived"
+    },
+    {
+      "id": "1197",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 283,
+      "replacement": "/\\*\\*\\* Delete File: (.+)$/",
+      "status": "Survived"
+    },
+    {
+      "id": "1198",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 283,
+      "replacement": "/^\\*\\*\\* Delete File: (.+)/",
+      "status": "Survived"
+    },
+    {
+      "id": "1214",
+      "mutator": "OptionalChaining",
+      "file": "packages/core/src/patch.ts",
+      "line": 288,
+      "replacement": "(update ?? add ?? del)[1]",
+      "status": "Survived"
+    },
+    {
+      "id": "1222",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 291,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1223",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 291,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1224",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 291,
+      "replacement": "del && add",
+      "status": "Survived"
+    },
+    {
+      "id": "1225",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 291,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1226",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 292,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "123",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 74,
+      "replacement": "/([>|])([+-]?)$/",
+      "status": "Survived"
+    },
+    {
+      "id": "1232",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 300,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1234",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 300,
+      "replacement": "acc || line.startsWith('+') || line.startsWith('-') || line.startsWith(' ') || line === '' || line.startsWith('@@')",
+      "status": "Survived"
+    },
+    {
+      "id": "1235",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 301,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "124",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 74,
+      "replacement": "/^([>|])([+-]?)/",
+      "status": "Survived"
+    },
+    {
+      "id": "1244",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 301,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1246",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 302,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1248",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 303,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1249",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 304,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1250",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 304,
+      "replacement": "line !== ''",
+      "status": "Survived"
+    },
+    {
+      "id": "1251",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 304,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1252",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 305,
+      "replacement": "line.endsWith('@@')",
+      "status": "Survived"
+    },
+    {
+      "id": "1253",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 305,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1257",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 307,
+      "replacement": "line.endsWith('@@')",
+      "status": "Survived"
+    },
+    {
+      "id": "1260",
+      "mutator": "CallExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 308,
+      "replacement": ";",
+      "status": "Survived"
+    },
+    {
+      "id": "1270",
+      "mutator": "OptionalChaining",
+      "file": "packages/core/src/patch.ts",
+      "line": 314,
+      "replacement": "cur.lines",
+      "status": "Survived"
+    },
+    {
+      "id": "1278",
+      "mutator": "OptionalChaining",
+      "file": "packages/core/src/patch.ts",
+      "line": 315,
+      "replacement": "cur.lines",
+      "status": "Survived"
+    },
+    {
+      "id": "128",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 74,
+      "replacement": "v",
+      "status": "Survived"
+    },
+    {
+      "id": "1282",
+      "mutator": "OptionalChaining",
+      "file": "packages/core/src/patch.ts",
+      "line": 316,
+      "replacement": "cur.lines",
+      "status": "Survived"
+    },
+    {
+      "id": "1286",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 316,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1305",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 337,
+      "replacement": "l.endsWith('*** Begin Patch')",
+      "status": "Survived"
+    },
+    {
+      "id": "1307",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 338,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1311",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 338,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1315",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 338,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1317",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 338,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1338",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 352,
+      "replacement": "l.endsWith('*** Begin Patch')",
+      "status": "Survived"
+    },
+    {
+      "id": "134",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 80,
+      "replacement": "/[ \\t]*/",
+      "status": "Survived"
+    },
+    {
+      "id": "1340",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 353,
+      "replacement": "lines.every(l => l.startsWith('diff --git ') || l.startsWith('--- ') && lines.some(m => m.startsWith('+++ ')))",
+      "status": "Survived"
+    },
+    {
+      "id": "1347",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 356,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1349",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 356,
+      "replacement": "l.endsWith('--- ')",
+      "status": "Survived"
+    },
+    {
+      "id": "1350",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 356,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1351",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 356,
+      "replacement": "lines.every(m => m.startsWith('+++ '))",
+      "status": "Survived"
+    },
+    {
+      "id": "1352",
+      "mutator": "ArrowFunction",
+      "file": "packages/core/src/patch.ts",
+      "line": 356,
+      "replacement": "() => undefined",
+      "status": "Survived"
+    },
+    {
+      "id": "1353",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 356,
+      "replacement": "m.endsWith('+++ ')",
+      "status": "Survived"
+    },
+    {
+      "id": "1355",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 358,
+      "replacement": "lines.every(l => l.startsWith('@@ -') && l.includes(' @@'))",
+      "status": "Survived"
+    },
+    {
+      "id": "1361",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 358,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1372",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 399,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1375",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 399,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "138",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 86,
+      "replacement": "lines",
+      "status": "Survived"
+    },
+    {
+      "id": "1380",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 405,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1381",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 405,
+      "replacement": "pos < 0 && pos + expected.length > lines.length",
+      "status": "Survived"
+    },
+    {
+      "id": "1382",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 405,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1385",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 405,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1386",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 405,
+      "replacement": "pos + expected.length >= lines.length",
+      "status": "Survived"
+    },
+    {
+      "id": "1388",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 405,
+      "replacement": "pos - expected.length",
+      "status": "Survived"
+    },
+    {
+      "id": "140",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 86,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1403",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 413,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1404",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 413,
+      "replacement": "pos < 0 && pos + expected.length > lines.length",
+      "status": "Survived"
+    },
+    {
+      "id": "1405",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 413,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1408",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 413,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1409",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 413,
+      "replacement": "pos + expected.length >= lines.length",
+      "status": "Survived"
+    },
+    {
+      "id": "1411",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 413,
+      "replacement": "pos - expected.length",
+      "status": "Survived"
+    },
+    {
+      "id": "1423",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 415,
+      "replacement": "expected[i].trimStart()",
+      "status": "Survived"
+    },
+    {
+      "id": "1427",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 430,
+      "replacement": "lines.length + expected.length",
+      "status": "Survived"
+    },
+    {
+      "id": "1429",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 431,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "143",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 86,
+      "replacement": "l",
+      "status": "Survived"
+    },
+    {
+      "id": "1430",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 431,
+      "replacement": "last <= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "1433",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 432,
+      "replacement": "dist < last + 1",
+      "status": "Survived"
+    },
+    {
+      "id": "1435",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 432,
+      "replacement": "last - 1",
+      "status": "Survived"
+    },
+    {
+      "id": "1439",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 433,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "144",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 86,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1443",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 433,
+      "replacement": "hint - dist",
+      "status": "Survived"
+    },
+    {
+      "id": "1447",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 434,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1448",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 434,
+      "replacement": "idx < 0 && idx > last",
+      "status": "Survived"
+    },
+    {
+      "id": "1449",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 434,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "145",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 87,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1452",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 434,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1453",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 434,
+      "replacement": "idx >= last",
+      "status": "Survived"
+    },
+    {
+      "id": "1459",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 438,
+      "replacement": "dist < last + 1",
+      "status": "Survived"
+    },
+    {
+      "id": "1461",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 438,
+      "replacement": "last - 1",
+      "status": "Survived"
+    },
+    {
+      "id": "1464",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 439,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1465",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 439,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1466",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 439,
+      "replacement": "dist !== 0",
+      "status": "Survived"
+    },
+    {
+      "id": "1468",
+      "mutator": "ArrayDeclaration",
+      "file": "packages/core/src/patch.ts",
+      "line": 439,
+      "replacement": "[]",
+      "status": "Survived"
+    },
+    {
+      "id": "1469",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 439,
+      "replacement": "hint - dist",
+      "status": "Survived"
+    },
+    {
+      "id": "147",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 87,
+      "replacement": "nonBlank.length >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "1470",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 439,
+      "replacement": "hint + dist",
+      "status": "Survived"
+    },
+    {
+      "id": "1473",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 440,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1474",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 440,
+      "replacement": "idx < 0 && idx > last",
+      "status": "Survived"
+    },
+    {
+      "id": "1475",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 440,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1478",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 440,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1479",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 440,
+      "replacement": "idx >= last",
+      "status": "Survived"
+    },
+    {
+      "id": "1486",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 456,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1487",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 456,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1488",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 456,
+      "replacement": "file.op !== 'delete'",
+      "status": "Survived"
+    },
+    {
+      "id": "1489",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 456,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1490",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 458,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1491",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 458,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1492",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 458,
+      "replacement": "file.op !== 'delete'",
+      "status": "Survived"
+    },
+    {
+      "id": "1493",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 458,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1494",
+      "mutator": "ArrayDeclaration",
+      "file": "packages/core/src/patch.ts",
+      "line": 459,
+      "replacement": "[\"Stryker was here\"]",
+      "status": "Survived"
+    },
+    {
+      "id": "1495",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 461,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "151",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 88,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1516",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 480,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1518",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 480,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1523",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 484,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1524",
+      "mutator": "ArrayDeclaration",
+      "file": "packages/core/src/patch.ts",
+      "line": 488,
+      "replacement": "[\"Stryker was here\"]",
+      "status": "Survived"
+    },
+    {
+      "id": "153",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 88,
+      "replacement": "l",
+      "status": "Survived"
+    },
+    {
+      "id": "1536",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 494,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1538",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 494,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "154",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 88,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1543",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 498,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1544",
+      "mutator": "ArrayDeclaration",
+      "file": "packages/core/src/patch.ts",
+      "line": 502,
+      "replacement": "[\"Stryker was here\"]",
+      "status": "Survived"
+    },
+    {
+      "id": "1556",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 508,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1558",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 508,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1565",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 514,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1570",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 517,
+      "replacement": "file.hunks.every(h => h.lines.length > 0 && h.lines[h.lines.length - 1].text === '' && h.lines[h.lines.length - 1].type === 'add')",
+      "status": "Survived"
+    },
+    {
+      "id": "1577",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 519,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1578",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 519,
+      "replacement": "h.lines.length >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "1584",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 521,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1589",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 523,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1597",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 525,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1598",
+      "mutator": "ArrowFunction",
+      "file": "packages/core/src/patch.ts",
+      "line": 529,
+      "replacement": "() => undefined",
+      "status": "Survived"
+    },
+    {
+      "id": "1599",
+      "mutator": "ObjectLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 529,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "1600",
+      "mutator": "BooleanLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 529,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1607",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 535,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1609",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 535,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1631",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 562,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1633",
+      "mutator": "BlockStatement",
+      "file": "packages/core/src/patch.ts",
+      "line": 562,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "1643",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 567,
+      "replacement": "pos - replacement.length",
+      "status": "Survived"
+    },
+    {
+      "id": "1644",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 570,
+      "replacement": "Math.min(0, hunk.oldStart - 1)",
+      "status": "Survived"
+    },
+    {
+      "id": "1677",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 606,
+      "replacement": "found.pos + hint",
+      "status": "Survived"
+    },
+    {
+      "id": "1678",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 609,
+      "replacement": "found.pos - spliced.length",
+      "status": "Survived"
+    },
+    {
+      "id": "1680",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 612,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "170",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 96,
+      "replacement": "line",
+      "status": "Survived"
+    },
+    {
+      "id": "1712",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 671,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1715",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 671,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1716",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 671,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1717",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 671,
+      "replacement": "f.op !== 'delete'",
+      "status": "Survived"
+    },
+    {
+      "id": "1718",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 671,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1721",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 672,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1726",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 673,
+      "replacement": "!h.applied || (h.reason ?? '').length > 0",
+      "status": "Survived"
+    },
+    {
+      "id": "1728",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 673,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1729",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 673,
+      "replacement": "(h.reason ?? '').length >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "173",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 97,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "175",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 97,
+      "replacement": "text !== '' || !text.endsWith('\\n')",
+      "status": "Survived"
+    },
+    {
+      "id": "1751",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 680,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "176",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 97,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1766",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 693,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1774",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 745,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1775",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 745,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1776",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 745,
+      "replacement": "opts?.dryRun !== true",
+      "status": "Survived"
+    },
+    {
+      "id": "1778",
+      "mutator": "BooleanLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 745,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "178",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 97,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1797",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 761,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "180",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 97,
+      "replacement": "text.startsWith('\\n')",
+      "status": "Survived"
+    },
+    {
+      "id": "1804",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 761,
+      "replacement": "file.op === 'delete' || file.newPath === ''",
+      "status": "Survived"
+    },
+    {
+      "id": "1805",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 761,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1808",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 761,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1811",
+      "mutator": "OptionalChaining",
+      "file": "packages/core/src/patch.ts",
+      "line": 765,
+      "replacement": "opts?.acceptedHunks.get",
+      "status": "Survived"
+    },
+    {
+      "id": "1827",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 772,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1828",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 772,
+      "replacement": "!result.ok && result.after === null",
+      "status": "Survived"
+    },
+    {
+      "id": "1830",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 772,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1842",
+      "mutator": "Regex",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 33,
+      "replacement": "/[/\\\\]/",
+      "status": "Survived"
+    },
+    {
+      "id": "1851",
+      "mutator": "Regex",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 42,
+      "replacement": "/^[/\\\\]/",
+      "status": "Survived"
+    },
+    {
+      "id": "1856",
+      "mutator": "ArrayDeclaration",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 51,
+      "replacement": "[\"Stryker was here\"]",
+      "status": "Survived"
+    },
+    {
+      "id": "1859",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 53,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1861",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 53,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1867",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 55,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1869",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 55,
+      "replacement": "out.length > 0 || out[out.length - 1] !== '..'",
+      "status": "Survived"
+    },
+    {
+      "id": "1870",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 55,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1871",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 55,
+      "replacement": "out.length >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "1873",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 55,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1875",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 55,
+      "replacement": "out.length + 1",
+      "status": "Survived"
+    },
+    {
+      "id": "1876",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 55,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1879",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 56,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1885",
+      "mutator": "Regex",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 75,
+      "replacement": "/^[/\\\\]/",
+      "status": "Survived"
+    },
+    {
+      "id": "1887",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 75,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "1890",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 78,
+      "replacement": "v.toUpperCase()",
+      "status": "Survived"
+    },
+    {
+      "id": "1892",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 79,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1988",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 192,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1989",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 192,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "1990",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 192,
+      "replacement": "last !== -1",
+      "status": "Survived"
+    },
+    {
+      "id": "1991",
+      "mutator": "UnaryOperator",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 192,
+      "replacement": "+1",
+      "status": "Survived"
+    },
+    {
+      "id": "1992",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 192,
+      "replacement": "cleaned",
+      "status": "Survived"
+    },
+    {
+      "id": "1993",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 192,
+      "replacement": "last - 1",
+      "status": "Survived"
+    },
+    {
+      "id": "1995",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 194,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "1997",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 194,
+      "replacement": "dotIdx >= -1",
+      "status": "Survived"
+    },
+    {
+      "id": "1999",
+      "mutator": "UnaryOperator",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 194,
+      "replacement": "+1",
+      "status": "Survived"
+    },
+    {
+      "id": "2002",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 194,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "2008",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 196,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "2012",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 212,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "203",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 116,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "204",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 116,
+      "replacement": "trimmed === '' && trimmed.startsWith('#')",
+      "status": "Survived"
+    },
+    {
+      "id": "2042",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 218,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "2048",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 219,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "2049",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 219,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "205",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 116,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "2054",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 222,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "2055",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/path-policy.ts",
+      "line": 222,
+      "replacement": "opts.denyGlobs.length >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "2068",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 129,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "207",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 116,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "2079",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 145,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "208",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 116,
+      "replacement": "trimmed.endsWith('#')",
+      "status": "Survived"
+    },
+    {
+      "id": "2080",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 145,
+      "replacement": "secret.length < 8",
+      "status": "Survived"
+    },
+    {
+      "id": "2086",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 148,
+      "replacement": "Math.max(secret.length - 6, 14)",
+      "status": "Survived"
+    },
+    {
+      "id": "2087",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 148,
+      "replacement": "secret.length + 6",
+      "status": "Survived"
+    },
+    {
+      "id": "210",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 117,
+      "replacement": "/([A-Za-z0-9_.-]+):\\s?(.*)$/",
+      "status": "Survived"
+    },
+    {
+      "id": "2104",
+      "mutator": "BlockStatement",
+      "file": "packages/core/src/secrets.ts",
+      "line": 169,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "2105",
+      "mutator": "Regex",
+      "file": "packages/core/src/secrets.ts",
+      "line": 170,
+      "replacement": "/<REDACTED:/i",
+      "status": "Survived"
+    },
+    {
+      "id": "2106",
+      "mutator": "BlockStatement",
+      "file": "packages/core/src/secrets.ts",
+      "line": 173,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "2109",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 175,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "211",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 117,
+      "replacement": "/^([A-Za-z0-9_.-]+):\\s?(.*)/",
+      "status": "Survived"
+    },
+    {
+      "id": "2110",
+      "mutator": "BooleanLiteral",
+      "file": "packages/core/src/secrets.ts",
+      "line": 175,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "2112",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 178,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "2114",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 178,
+      "replacement": "op > 0",
+      "status": "Survived"
+    },
+    {
+      "id": "2120",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 179,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "2124",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/secrets.ts",
+      "line": 179,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "2125",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 179,
+      "replacement": "after.endsWith(\"'\")",
+      "status": "Survived"
+    },
+    {
+      "id": "2126",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/secrets.ts",
+      "line": 179,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "2128",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 181,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "2132",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 182,
+      "replacement": "(/[()]/.test(val) || val.startsWith('${')) && /^[a-zA-Z_$][w$]*.[a-zA-Z_$]/.test(val)",
+      "status": "Survived"
+    },
+    {
+      "id": "2133",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 182,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "2134",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 182,
+      "replacement": "/[()]/.test(val) && val.startsWith('${')",
+      "status": "Survived"
+    },
+    {
+      "id": "2136",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 182,
+      "replacement": "val.endsWith('${')",
+      "status": "Survived"
+    },
+    {
+      "id": "2139",
+      "mutator": "Regex",
+      "file": "packages/core/src/secrets.ts",
+      "line": 182,
+      "replacement": "/^[^a-zA-Z_$][w$]*.[a-zA-Z_$]/",
+      "status": "Survived"
+    },
+    {
+      "id": "2140",
+      "mutator": "Regex",
+      "file": "packages/core/src/secrets.ts",
+      "line": 182,
+      "replacement": "/^[a-zA-Z_$][w$].[a-zA-Z_$]/",
+      "status": "Survived"
+    },
+    {
+      "id": "2141",
+      "mutator": "Regex",
+      "file": "packages/core/src/secrets.ts",
+      "line": 182,
+      "replacement": "/^[a-zA-Z_$][^w$]*.[a-zA-Z_$]/",
+      "status": "Survived"
+    },
+    {
+      "id": "2142",
+      "mutator": "Regex",
+      "file": "packages/core/src/secrets.ts",
+      "line": 182,
+      "replacement": "/^[a-zA-Z_$][w$]*.[^a-zA-Z_$]/",
+      "status": "Survived"
+    },
+    {
+      "id": "2143",
+      "mutator": "BlockStatement",
+      "file": "packages/core/src/secrets.ts",
+      "line": 183,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "2144",
+      "mutator": "BooleanLiteral",
+      "file": "packages/core/src/secrets.ts",
+      "line": 184,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "2147",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 191,
+      "replacement": "(match[1] ?? '').toUpperCase()",
+      "status": "Survived"
+    },
+    {
+      "id": "2148",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 191,
+      "replacement": "match[1] && ''",
+      "status": "Survived"
+    },
+    {
+      "id": "215",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 117,
+      "replacement": "/^([A-Za-z0-9_.-]+):\\S?(.*)$/",
+      "status": "Survived"
+    },
+    {
+      "id": "2156",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 193,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "2157",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 193,
+      "replacement": "pass.length >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "2160",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 193,
+      "replacement": "user === pass && DEFAULT_CREDENTIALS.has(pass)",
+      "status": "Survived"
+    },
+    {
+      "id": "2161",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 193,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "219",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 118,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "22",
+      "mutator": "Regex",
+      "file": "packages/core/src/fence.ts",
+      "line": 44,
+      "replacement": "/(`{3,})[^\\n]*\\n([\\s\\S]*)\\n(`{3,})[ \\t]*$/",
+      "status": "Survived"
+    },
+    {
+      "id": "230",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 127,
+      "replacement": "next",
+      "status": "Survived"
+    },
+    {
+      "id": "232",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 128,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "234",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 128,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "238",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 129,
+      "replacement": "/\\s*-\\s*/",
+      "status": "Survived"
+    },
+    {
+      "id": "24",
+      "mutator": "Regex",
+      "file": "packages/core/src/fence.ts",
+      "line": 44,
+      "replacement": "/^(`)[^\\n]*\\n([\\s\\S]*)\\n(`{3,})[ \\t]*$/",
+      "status": "Survived"
+    },
+    {
+      "id": "242",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 129,
+      "replacement": "/^\\s*-\\S*/",
+      "status": "Survived"
+    },
+    {
+      "id": "249",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 131,
+      "replacement": "/\\s*-\\s?/",
+      "status": "Survived"
+    },
+    {
+      "id": "253",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 131,
+      "replacement": "/^\\s*-\\S?/",
+      "status": "Survived"
+    },
+    {
+      "id": "258",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 135,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "259",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 135,
+      "replacement": "indentOf(next) < indentOf(line)",
+      "status": "Survived"
+    },
+    {
+      "id": "261",
+      "mutator": "CallExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 136,
+      "replacement": ";",
+      "status": "Survived"
+    },
+    {
+      "id": "263",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 140,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "268",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 143,
+      "replacement": "entry.replace(/^\\s*-\\s?/, '')",
+      "status": "Survived"
+    },
+    {
+      "id": "269",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 143,
+      "replacement": "/\\s*-\\s?/",
+      "status": "Survived"
+    },
+    {
+      "id": "273",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 143,
+      "replacement": "/^\\s*-\\S?/",
+      "status": "Survived"
+    },
+    {
+      "id": "293",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 158,
+      "replacement": "next",
+      "status": "Survived"
+    },
+    {
+      "id": "297",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 160,
+      "replacement": "i - 1",
+      "status": "Survived"
+    },
+    {
+      "id": "299",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 160,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "302",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 160,
+      "replacement": "l",
+      "status": "Survived"
+    },
+    {
+      "id": "303",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 160,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "305",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 161,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "306",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 161,
+      "replacement": "following === undefined && indentOf(following) <= indentOf(line)",
+      "status": "Survived"
+    },
+    {
+      "id": "307",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 161,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "309",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 161,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "310",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 161,
+      "replacement": "indentOf(following) < indentOf(line)",
+      "status": "Survived"
+    },
+    {
+      "id": "325",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 180,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "330",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 180,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "332",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 180,
+      "replacement": "lines[i]",
+      "status": "Survived"
+    },
+    {
+      "id": "333",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 180,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "34",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/fence.ts",
+      "line": 44,
+      "replacement": "block",
+      "status": "Survived"
+    },
+    {
+      "id": "342",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 197,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "344",
+      "mutator": "Regex",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 198,
+      "replacement": "/\\uFEFF/",
+      "status": "Survived"
+    },
+    {
+      "id": "351",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 200,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "360",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 204,
+      "replacement": "i <= lines.length",
+      "status": "Survived"
+    },
+    {
+      "id": "387",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 222,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "389",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 222,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "4400",
+      "mutator": "CallExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1771,
+      "replacement": ";",
+      "status": "Survived"
+    },
+    {
+      "id": "4405",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1776,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4409",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1777,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4412",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1779,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4413",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1779,
+      "replacement": "i <= ANCHOR_BITS.length",
+      "status": "Survived"
+    },
+    {
+      "id": "4414",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1779,
+      "replacement": "i >= ANCHOR_BITS.length",
+      "status": "Survived"
+    },
+    {
+      "id": "4416",
+      "mutator": "BlockStatement",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1779,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "4417",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1780,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4418",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1780,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4419",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1780,
+      "replacement": "ANCHOR_BITS[i] !== 1",
+      "status": "Survived"
+    },
+    {
+      "id": "4420",
+      "mutator": "BlockStatement",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1780,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "4423",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1800,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4424",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1800,
+      "replacement": "pathGlob === '*' && pathGlob === ''",
+      "status": "Survived"
+    },
+    {
+      "id": "4425",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1800,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4427",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1800,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "4428",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1800,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4430",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1800,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "4433",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1802,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4437",
+      "mutator": "CallExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1804,
+      "replacement": ";",
+      "status": "Survived"
+    },
+    {
+      "id": "4438",
+      "mutator": "Regex",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1806,
+      "replacement": "/\\.\\//",
+      "status": "Survived"
+    },
+    {
+      "id": "4439",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1806,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "4445",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1821,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4448",
+      "mutator": "Regex",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1822,
+      "replacement": "/\\.\\//",
+      "status": "Survived"
+    },
+    {
+      "id": "4457",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1824,
+      "replacement": "entry.expiresAt < now",
+      "status": "Survived"
+    },
+    {
+      "id": "4474",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1842,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "4482",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1849,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4484",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1849,
+      "replacement": "line.length >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4494",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1857,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4496",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1857,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4497",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1857,
+      "replacement": "slot > 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4498",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1857,
+      "replacement": "slot < 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4504",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1862,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4505",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1862,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4506",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1862,
+      "replacement": "m.index !== re.lastIndex",
+      "status": "Survived"
+    },
+    {
+      "id": "4509",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1864,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4510",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1864,
+      "replacement": "candidate === null && candidate.length === 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4511",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1864,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4513",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1864,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4519",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1866,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4521",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1866,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4522",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1866,
+      "replacement": "rule.entropy >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4523",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1866,
+      "replacement": "rule.entropy <= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4525",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1866,
+      "replacement": "shannonEntropy(candidate) <= rule.entropy",
+      "status": "Survived"
+    },
+    {
+      "id": "4528",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1867,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4530",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1867,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4531",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1867,
+      "replacement": "rule.minLength === undefined",
+      "status": "Survived"
+    },
+    {
+      "id": "4533",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1867,
+      "replacement": "candidate.length <= rule.minLength",
+      "status": "Survived"
+    },
+    {
+      "id": "4535",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1870,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4536",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1870,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4537",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1870,
+      "replacement": "offset >= 0 || (rule.group ?? 1) > 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4538",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1870,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4539",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1870,
+      "replacement": "offset > 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4540",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1870,
+      "replacement": "offset < 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4541",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1870,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4542",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1870,
+      "replacement": "(rule.group ?? 1) >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4543",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1870,
+      "replacement": "(rule.group ?? 1) <= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4544",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1870,
+      "replacement": "rule.group && 1",
+      "status": "Survived"
+    },
+    {
+      "id": "4545",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1871,
+      "replacement": "lineStart + m.index - offset",
+      "status": "Survived"
+    },
+    {
+      "id": "4549",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1874,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "4551",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1875,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4554",
+      "mutator": "CallExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1877,
+      "replacement": ";",
+      "status": "Survived"
+    },
+    {
+      "id": "4565",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1901,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "4573",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1903,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "4574",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1903,
+      "replacement": "value.length >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "4584",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/secrets.ts",
+      "line": 1933,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "480",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 125,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "482",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 125,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "496",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 134,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "497",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/ignore.ts",
+      "line": 134,
+      "replacement": "i + 1 <= n",
+      "status": "Survived"
+    },
+    {
+      "id": "499",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/ignore.ts",
+      "line": 134,
+      "replacement": "i - 1",
+      "status": "Survived"
+    },
+    {
+      "id": "523",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 147,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "524",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 147,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "525",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/ignore.ts",
+      "line": 147,
+      "replacement": "re.endsWith('/') || i + 2 >= n",
+      "status": "Survived"
+    },
+    {
+      "id": "526",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 147,
+      "replacement": "re.startsWith('/')",
+      "status": "Survived"
+    },
+    {
+      "id": "527",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 147,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "528",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 147,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "529",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/ignore.ts",
+      "line": 147,
+      "replacement": "i + 2 > n",
+      "status": "Survived"
+    },
+    {
+      "id": "530",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/ignore.ts",
+      "line": 147,
+      "replacement": "i + 2 < n",
+      "status": "Survived"
+    },
+    {
+      "id": "531",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/ignore.ts",
+      "line": 147,
+      "replacement": "i - 2",
+      "status": "Survived"
+    },
+    {
+      "id": "532",
+      "mutator": "BlockStatement",
+      "file": "packages/core/src/ignore.ts",
+      "line": 147,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "535",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 153,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "536",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 153,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "537",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/ignore.ts",
+      "line": 153,
+      "replacement": "re === '' || n === 2",
+      "status": "Survived"
+    },
+    {
+      "id": "538",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 153,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "539",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/ignore.ts",
+      "line": 153,
+      "replacement": "re !== ''",
+      "status": "Survived"
+    },
+    {
+      "id": "540",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 153,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "541",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 153,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "542",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/ignore.ts",
+      "line": 153,
+      "replacement": "n !== 2",
+      "status": "Survived"
+    },
+    {
+      "id": "543",
+      "mutator": "BlockStatement",
+      "file": "packages/core/src/ignore.ts",
+      "line": 153,
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "id": "563",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/ignore.ts",
+      "line": 172,
+      "replacement": "i - 1",
+      "status": "Survived"
+    },
+    {
+      "id": "577",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 176,
+      "replacement": "inner.endsWith('^')",
+      "status": "Survived"
+    },
+    {
+      "id": "581",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 178,
+      "replacement": "inner",
+      "status": "Survived"
+    },
+    {
+      "id": "582",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 180,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "583",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 180,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "588",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 181,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "599",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 198,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "601",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 198,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "614",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 203,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "622",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 205,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "624",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 205,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "634",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 211,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "636",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 211,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "646",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 217,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "648",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 217,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "656",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 220,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "658",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 220,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "67",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 47,
+      "replacement": "v",
+      "status": "Survived"
+    },
+    {
+      "id": "684",
+      "mutator": "BooleanLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 261,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "688",
+      "mutator": "Regex",
+      "file": "packages/core/src/ignore.ts",
+      "line": 262,
+      "replacement": "/^\\//",
+      "status": "Survived"
+    },
+    {
+      "id": "691",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/ignore.ts",
+      "line": 263,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "693",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/ignore.ts",
+      "line": 263,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "738",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 106,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "740",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 106,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "755",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 114,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "756",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 114,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "759",
+      "mutator": "ArrayDeclaration",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 118,
+      "replacement": "[\"Stryker was here\"]",
+      "status": "Survived"
+    },
+    {
+      "id": "76",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 48,
+      "replacement": "trimmed.endsWith('\"')",
+      "status": "Survived"
+    },
+    {
+      "id": "764",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 119,
+      "replacement": "name",
+      "status": "Survived"
+    },
+    {
+      "id": "77",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 48,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "78",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 48,
+      "replacement": "trimmed.startsWith('\"')",
+      "status": "Survived"
+    },
+    {
+      "id": "79",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 48,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "8",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/fence.ts",
+      "line": 19,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "800",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 219,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "801",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 219,
+      "replacement": "text.length < maxChars",
+      "status": "Survived"
+    },
+    {
+      "id": "817",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 241,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "818",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 241,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "83",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 51,
+      "replacement": "trimmed.length >= 2 && trimmed.startsWith(\"'\") || trimmed.endsWith(\"'\")",
+      "status": "Survived"
+    },
+    {
+      "id": "830",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 246,
+      "replacement": "\"Stryker was here!\"",
+      "status": "Survived"
+    },
+    {
+      "id": "831",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 246,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "832",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 246,
+      "replacement": "stderrTail.trimStart()",
+      "status": "Survived"
+    },
+    {
+      "id": "833",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 246,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "835",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 253,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "839",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 254,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "84",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 51,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "843",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 256,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "846",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 283,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "848",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 283,
+      "replacement": "typeof cap === 'number' && Number.isFinite(cap) || cap > 0",
+      "status": "Survived"
+    },
+    {
+      "id": "849",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 283,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "85",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 51,
+      "replacement": "trimmed.length >= 2 || trimmed.startsWith(\"'\")",
+      "status": "Survived"
+    },
+    {
+      "id": "850",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 283,
+      "replacement": "typeof cap === 'number' || Number.isFinite(cap)",
+      "status": "Survived"
+    },
+    {
+      "id": "851",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 283,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "854",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 283,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "855",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 283,
+      "replacement": "cap >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "86",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 51,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "867",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch-pipeline.ts",
+      "line": 296,
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "id": "87",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 51,
+      "replacement": "trimmed.length > 2",
+      "status": "Survived"
+    },
+    {
+      "id": "885",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 70,
+      "replacement": "raw",
+      "status": "Survived"
+    },
+    {
+      "id": "89",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 51,
+      "replacement": "trimmed.endsWith(\"'\")",
+      "status": "Survived"
+    },
+    {
+      "id": "894",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 71,
+      "replacement": "/[a-zA-Z]:/",
+      "status": "Survived"
+    },
+    {
+      "id": "895",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 71,
+      "replacement": "/^[^a-zA-Z]:/",
+      "status": "Survived"
+    },
+    {
+      "id": "898",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 72,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "90",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 51,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "907",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 77,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "909",
+      "mutator": "LogicalOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 77,
+      "replacement": "check.reason && 'policy'",
+      "status": "Survived"
+    },
+    {
+      "id": "91",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 51,
+      "replacement": "trimmed.startsWith(\"'\")",
+      "status": "Survived"
+    },
+    {
+      "id": "911",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/patch.ts",
+      "line": 77,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "913",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 85,
+      "replacement": "raw.split('\\t')[0]",
+      "status": "Survived"
+    },
+    {
+      "id": "915",
+      "mutator": "Regex",
+      "file": "packages/core/src/patch.ts",
+      "line": 86,
+      "replacement": "/(?:a|b)\\//",
+      "status": "Survived"
+    },
+    {
+      "id": "92",
+      "mutator": "StringLiteral",
+      "file": "packages/core/src/frontmatter.ts",
+      "line": 51,
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "id": "921",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 103,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "922",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 103,
+      "replacement": "acc.current.lines.length >= 0",
+      "status": "Survived"
+    },
+    {
+      "id": "937",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 124,
+      "replacement": "line.endsWith('@@')",
+      "status": "Survived"
+    },
+    {
+      "id": "940",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 126,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "955",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 143,
+      "replacement": "line.endsWith('\\\\ No newline at end of file')",
+      "status": "Survived"
+    },
+    {
+      "id": "970",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 149,
+      "replacement": "line.endsWith('--- ')",
+      "status": "Survived"
+    },
+    {
+      "id": "972",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 150,
+      "replacement": "line.endsWith('+++ ')",
+      "status": "Survived"
+    },
+    {
+      "id": "974",
+      "mutator": "MethodExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 151,
+      "replacement": "line.endsWith('*** ')",
+      "status": "Survived"
+    },
+    {
+      "id": "988",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 154,
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "id": "989",
+      "mutator": "EqualityOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 154,
+      "replacement": "i + 1 <= lines.length",
+      "status": "Survived"
+    },
+    {
+      "id": "991",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 154,
+      "replacement": "i - 1",
+      "status": "Survived"
+    },
+    {
+      "id": "993",
+      "mutator": "ArithmeticOperator",
+      "file": "packages/core/src/patch.ts",
+      "line": 154,
+      "replacement": "i - 1",
+      "status": "Survived"
+    },
+    {
+      "id": "999",
+      "mutator": "ConditionalExpression",
+      "file": "packages/core/src/patch.ts",
+      "line": 160,
+      "replacement": "false",
+      "status": "Survived"
+    }
+  ]
+}
