@@ -211,11 +211,18 @@ describe('M197 — documented formats', () => {
     }
   })
 
-  it('the committed docs/data-longevity.md matches the registry rendering (docs-match)', () => {
-    const committed = fs.readFileSync(
-      path.resolve(import.meta.dirname, '..', '..', '..', 'docs', 'data-longevity.md'),
-      'utf8'
-    )
-    expect(committed).toBe(renderDataLongevityMarkdown())
-  })
+  // Skipped while the mutator is active (`.stryker-tmp` sandbox cwd): the
+  // committed doc lives at the repo root, outside the mutated package the
+  // sandbox copies — the docs-match pin has no src mutants to lose (the
+  // renderer itself is pinned by the sibling tests).
+  it.skipIf(process.cwd().includes('.stryker-tmp'))(
+    'the committed docs/data-longevity.md matches the registry rendering (docs-match)',
+    () => {
+      const committed = fs.readFileSync(
+        path.resolve(import.meta.dirname, '..', '..', '..', 'docs', 'data-longevity.md'),
+        'utf8'
+      )
+      expect(committed).toBe(renderDataLongevityMarkdown())
+    }
+  )
 })
