@@ -20,6 +20,11 @@ node examples/protocol-rpc.mts
   answer's files (inferred paths + headers), the duplicate-target warning,
   the tree skeleton, the atomic batch gate with a crash-injected rollback
   over an in-memory executor, and the zip export matching the inferred tree.
+- `mutation-gate.mts` — the M26 mutation-score gate without a CI room: the
+  committed score artifacts loaded through the same gate the unit suite
+  runs (scores at or above the 75 bar, fresh fingerprints, triaged
+  survivors), the doctored-counters drill rejected before the score is
+  read, and the stale-artifact drill surfaced — `node examples/mutation-gate.mts`.
 - `core-pack.mts` — pack a fixture folder with the same planner the bridge
   `/pack-folder` endpoint and the zero-server FS-Access path use, plus
   collision-safe `fence` and SKILL.md `parseFrontmatter`.
