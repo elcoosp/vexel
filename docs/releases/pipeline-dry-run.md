@@ -47,9 +47,7 @@ publish) behind the failure.
 | actions/checkout@v4 | — (action step, no scripts) | — |
 | pnpm/action-setup@v5 | — (action step, no scripts) | — |
 | actions/setup-node@v4 | — (action step, no scripts) | — |
-| Install pinned extship | — (shell only) | — |
-| Build store archives | pnpm zip:store | yes |
-| Store dry-run (proves token + IDs; skips with a notice without credentials) | — (shell only) | — |
+| Store dry-run (archives + addons-linter always; extship proves the token when credentials exist) | pnpm store:dry-run:ci | yes |
 
 ## Unresolved references
 
