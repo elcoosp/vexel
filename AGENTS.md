@@ -377,11 +377,16 @@ Google AI Mode mutates the DOM dozens of times per second during response stream
   - `release/vexel-extension-firefox.zip` (Firefox AMO)
   - `release/vexel-source-firefox.zip` (Firefox AMO source archive)
   - `docs/assets/store-icon-300x300.png`
-- **Validate / Dry-Run / Publish via `extship`** (requires credentials documented in `docs/store-deploy-env.md`):
+- **Validate / Dry-Run / Publish via the pinned store tooling** (M12; `extship`
+  is Chrome-Web-Store-only with subcommands, `addons-linter` validates the
+  Firefox archive — the credentials live in `docs/store-deploy-env.md`):
   ```bash
-  pnpm store:validate
-  pnpm store:dry-run
-  pnpm store:sync          # or store:sync:chrome / store:sync:edge / store:sync:firefox
+  pnpm store:validate       # local legs only: archives + addons-linter (no build, no credentials)
+  pnpm store:dry-run        # zip:store + all legs; fails closed without the Chrome credential set
+  pnpm store:dry-run:ci     # CI shape: blocked-credential notice instead of failing closed
+  pnpm store:sync:chrome    # real extship publish (credentials required)
+  pnpm store:sync:edge      # fails closed with the Partner Center manual steps
+  pnpm store:sync:firefox   # fails closed with the AMO manual steps (addons-linter first)
   ```
 
 ---
