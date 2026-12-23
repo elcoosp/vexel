@@ -170,15 +170,16 @@ jobs:
           prerelease: ${{ steps.channel.outputs.prerelease }}
 
   # M28 (milestones/M28.md): "Store sync dry-run on every release candidate."
-  # extship's published dry-run ("Read the item's status and stop: proves the
-  # token and the IDs") needs store credentials, so this job proves the
-  # credential set + archive validity when secrets are configured and
-  # degrades to a loud notice when they are not (the byte-identity and full
-  # gate above remain the fail-closed path). The `store:*` npm-script shapes
-  # predate the published extship CLI (0.1.2 exposes subcommands, not
-  # --target/--validate-only) — that drift is reported, not silently papered
-  # over; the job uses the extship 0.1.2 interface directly, pinned like the
-  # other toolchain installs.
+  # M12 (milestones/M12.md): "Store submission dry-run (`pnpm store:dry-run`)
+  # on Chrome, Edge, Firefox." The harness (scripts/store-dry-run.ts over
+  # @vexel/testkit's runStoreDryRun) validates the store archives, lints the
+  # Firefox zip with the pinned addons-linter (the validator AMO itself
+  # runs) and — with credentials — proves the token + IDs through the pinned
+  # extship CLI (0.1.2 subcommands). extship and addons-linter are pinned
+  # devDependencies (dependency policy §2: exact pins in pnpm-lock.yaml, no
+  # ad-hoc npm i -g). Without credentials the Chrome submission leg reports
+  # blocked-credential with a loud notice and the job stays green; with them
+  # it runs the real extship dry-run.
   store-dry-run:
     runs-on: ubuntu-latest
     needs: [build-release]
@@ -190,18 +191,9 @@ jobs:
           node-version: 22
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
-      - name: Install pinned extship
-        run: npm i -g extship@0.1.2
-      - name: Build store archives
-        run: pnpm zip:store
-      - name: Store dry-run (proves token + IDs; skips with a notice without credentials)
+      - name: Store dry-run (archives + addons-linter always; extship proves the token when credentials exist)
         env:
           CHROME_WEB_STORE_ACCESS_TOKEN: ${{ secrets.CHROME_WEB_STORE_ACCESS_TOKEN }}
           EXTSHIP_CHROME_PUBLISHER_ID: ${{ secrets.EXTSHIP_CHROME_PUBLISHER_ID }}
           EXTSHIP_CHROME_ITEM_ID: ${{ secrets.EXTSHIP_CHROME_ITEM_ID }}
-        run: |
-          if [ -z "$CHROME_WEB_STORE_ACCESS_TOKEN" ] || [ -z "$EXTSHIP_CHROME_PUBLISHER_ID" ] || [ -z "$EXTSHIP_CHROME_ITEM_ID" ]; then
-            echo "::notice::store dry-run skipped — extship credentials not configured on this repository (set CHROME_WEB_STORE_ACCESS_TOKEN, EXTSHIP_CHROME_PUBLISHER_ID, EXTSHIP_CHROME_ITEM_ID)"
-            exit 0
-          fi
-          extship chrome publish --dry-run --publisher-id "$EXTSHIP_CHROME_PUBLISHER_ID" --item-id "$EXTSHIP_CHROME_ITEM_ID" --zip release/vexel-extension-store.zip
+        run: pnpm store:dry-run:ci
