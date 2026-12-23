@@ -33,3 +33,34 @@ M26's scope: "fast-check models for ignore matcher, fence, frontmatter, path pol
 - `pnpm mutation` is part of the quality bar for core changes: a drop below 75 fails the command; raising the floor is the ratchet (same pattern as the M25 coverage gates).
 - Static mutants (mostly module-level table wiring) are the dominant runtime cost of the mutation run: measured 2026-12-23 on the 2-core runner, 7,668 static mutants (16% of 51,510) were planned to take ~95% of the wall clock (~45 h projected against the 42 s instrumented suite), so the run no longer fits any budget — `ignoreStatic` is enabled in `packages/core/stryker.config.json` (the lever this ADR documented) and the score is computed over the in-scope non-static mutants, whose logic the typed-data unit suites (mutation-killers + per-module) pin directly.
 - The harness is target-extensible: any parser/policy seam registers with a contract, seeds and a generator; the nightly budget splits across the registry automatically.
+
+## Addendum — 2026-12-23: the gate measured, the score committed
+
+The first fully-scoped core run (the seven M26 goal surfaces, `ignoreStatic`
+on) measured **65.81 %** — Stryker's `break: 75` exit 1, the plan's honest
+RED. The killing work landed as two survivor-killer suites
+(`packages/core/test/m26-killers-patch.test.ts` — 35 tests over the whole
+untested patch surface, including 106 NoCoverage mutants over
+`looksLikePatch`, `renderRejReport`, `planPatchWrites` routing and the
+begin-patch/git-header parsers; `m26-killers-core.test.ts` — 40 tests over
+the glob translator, fence boundary, path-policy matrix, front-matter subset
+and the scanner mechanics). The re-run measured **75.56 %** (4,601 mutants,
+497 survivors, 2 workers, 16 min) — above the bar, exit 0. The committed
+artifact `docs/mutation/core.json` carries the score + a sha256 fingerprint
+of the mutated sources, configs and feeding tests; the gate test
+(`packages/testkit/test/mutation-gate.test.ts`, riding `pnpm test:unit`)
+fails when an artifact is missing, doctored, stale or carries an untriaged
+survivor — a score that only exists on a scheduled run cannot fail a PR,
+so it now lives in the standard suite. All 497 survivors carry verdicts in
+`docs/audits/m26-mutation-triage.md` (334 accepted / 163 noise, cluster
+review recorded in the file).
+
+The repair-primitives target ships wired but **not yet measured**: the
+config (`packages/extension/stryker.config.json`, repo-root run because the
+suites import the shared testkit corpora), the mutation vitest config with
+the instrumented fast-check budget, the root `mutation:repair` script and
+the same gate/artifact contract are in the tree; the run itself (~2,165
+mutants over `src/features/repair/**`, est. 40-90 min on the 2-core runner)
+is the next session's first duty — `pnpm mutation:repair && pnpm mutation:summary repair`, then `node scripts/mutation-triage.ts` to extend the
+triage table. Until then the gate test holds the tree open on the missing
+repair artifact (fail-closed by design).
