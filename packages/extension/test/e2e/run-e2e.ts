@@ -17,6 +17,24 @@ const BRIDGE_TOKEN = randomBytes(32).toString('base64url')
 const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-e2e-profile-'))
 const workspaceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-e2e-ws-'))
 fs.mkdirSync(path.join(workspaceDir, 'src', 'math'), { recursive: true })
+// M23/M24: the palette's skills list comes from the REAL bridge skill
+// inventory (listLocalSkills over the skills dir) — seed one fixture skill
+// so the '/' insert flow exercises the real scan seam end to end.
+const skillsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vexel-e2e-skills-'))
+fs.mkdirSync(path.join(skillsDir, 'sum-helper'), { recursive: true })
+fs.writeFileSync(
+  path.join(skillsDir, 'sum-helper', 'SKILL.md'),
+  [
+    '---',
+    'name: sum-helper',
+    'description: Write a clean TypeScript sum helper for the current buffer.',
+    '---',
+    '',
+    'Insert a typed sum helper with a JSDoc example.',
+    '',
+  ].join('\n')
+)
+
 fs.writeFileSync(
   path.join(workspaceDir, 'src', 'math', 'add.ts'),
   'export const add = (a: number, b: number) => a + b;\n'
@@ -40,6 +58,7 @@ try {
         VEXEL_ROOT_DIR: workspaceDir,
         VEXEL_BRIDGE_TOKEN: BRIDGE_TOKEN,
         VEXEL_STATE_DIR: stateDir,
+        VEXEL_SKILLS_DIR: skillsDir,
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     })
@@ -188,11 +207,15 @@ try {
   // a clean composer.
   const ob = page.locator('#vexel-onboarding-host')
   await ob.waitFor({ state: 'attached', timeout: 8000 })
+  // M25 characterization over the M30/M38 tour rebuild: the chips are vx-chip
+  // primitives (the click listener lives on the shadow `button.chip`, a host
+  // click never reaches it), and skip is the `vx-button.skip` host — its
+  // click listener sits on the host element, so a host click fires it.
   await ob.evaluate((el) => {
-    const chips = Array.from(el.shadowRoot?.querySelectorAll<HTMLButtonElement>('.demo-chip') || [])
-    chips[1]?.click()
+    const chip = el.shadowRoot?.querySelectorAll<HTMLElement>('vx-chip')[1]
+    chip?.shadowRoot?.querySelector<HTMLButtonElement>('button.chip')?.click()
   })
-  await ob.evaluate((el) => el.shadowRoot?.querySelector<HTMLButtonElement>('.skip-btn')?.click())
+  await ob.evaluate((el) => el.shadowRoot?.querySelector<HTMLElement>('vx-button.skip')?.click())
   await ob.waitFor({ state: 'hidden', timeout: 10000 })
 
   logStep('Stage 3: Large paste -> .txt file')
@@ -217,22 +240,40 @@ try {
   await prompt.type('/')
   const pal = page.locator('#vexel-inline-menu-host')
   await pal.waitFor({ state: 'attached', timeout: 3000 })
+  // The palette open + skill rows render asynchronously (dock mount, rAF
+  // render): attached ≠ open, so wait for the open popover with rows before
+  // selecting — the same shadow view the M25 characterization asserts.
+  await page.waitForFunction(
+    () => {
+      const sr = document.querySelector('#vexel-inline-menu-host')?.shadowRoot
+      return (
+        sr?.querySelector('.popover.open') != null &&
+        (sr?.querySelectorAll('.item').length ?? 0) >= 1
+      )
+    },
+    undefined,
+    { timeout: 8000 }
+  )
   await page.keyboard.press('Enter')
   assert.ok((await prompt.inputValue()).length > 30)
 
   await prompt.fill('')
   await prompt.click()
   await prompt.type('@')
+  // '@' re-opens the files mode (trigger rule: after whitespace or input
+  // start); with a paired bridge and no registered workspace the listing is
+  // empty, so the files-mode proof is the open popover + the visible
+  // breadcrumbs, not row content.
   await page.waitForFunction(
     () => {
       const sr = document.querySelector('#vexel-inline-menu-host')?.shadowRoot
-      const items = sr?.querySelectorAll('.item').length || 0
-      const hasFolderBtn = Array.from(sr?.querySelectorAll('button') || []).some((b) =>
-        /Open Local Folder|Ouvrir un dossier local/u.test(b.textContent || '')
+      return (
+        sr?.querySelector('.popover.open') != null &&
+        sr?.querySelector('.breadcrumbs.visible') != null
       )
-      return items >= 1 || hasFolderBtn
     },
-    { timeout: 4000 }
+    undefined,
+    { timeout: 8000 }
   )
   const dlPromise = page.waitForEvent('download')
   await pal.evaluate((el) =>
@@ -727,4 +768,5 @@ try {
   bridgeProc?.kill('SIGTERM')
   fs.rmSync(userDataDir, { recursive: true, force: true })
   fs.rmSync(workspaceDir, { recursive: true, force: true })
+  fs.rmSync(skillsDir, { recursive: true, force: true })
 }
