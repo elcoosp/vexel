@@ -76,3 +76,27 @@ Renovate and Dependabot both propose updates (labels: `dependencies`,
 ("Budgets are features"). Security advisories at high/critical severity
 block the next release until patched or explicitly waived in this file with
 a rationale and an expiry date.
+
+## 7. Release-tooling pins (M12 store submission dry-run)
+
+The store submission tooling is dev-only (never enters the bundles) but
+runs on release day, so it is recorded here per §1's four notes and pinned
+exactly in the root `package.json` + `pnpm-lock.yaml`.
+
+### `extship` 0.1.2 (exact pin)
+
+| Note | Record |
+|---|---|
+| **Size** | dev-only: 0 bytes on every shipped bundle (unpacked 1.1 MB in `node_modules` only); `pnpm size` unaffected |
+| **License** | MIT (allowlisted); verified in the SBOM dev graph |
+| **Maintainer** | github.com/fishballapp/extship (npm: ycm.jason); 4 releases Oct–Nov 2026; **single-maintainer risk** mitigated by the exact pin, the Renovate 3-day soak and the argv-contract test (`packages/testkit/test/store-dry-run.test.ts`) that fails the build if the CLI shape drifts |
+| **Alternatives** | hand-rolled Chrome Web Store API client (lost: re-implementing OAuth/token handling the tool already owns, more trust surface); chrome-web-store-upload derivatives (older, less maintained); manual dashboard upload (lost: no reproducible CI leg, the dry-run cannot prove the token + IDs) |
+
+### `addons-linter` 10.18.0 (exact pin)
+
+| Note | Record |
+|---|---|
+| **Size** | dev-only: 0 bytes on every shipped bundle (unpacked 1.5 MB in `node_modules` only); `pnpm size` unaffected |
+| **License** | MPL-2.0 (allowlisted); Mozilla-maintained |
+| **Maintainer** | mozilla/addons (the AMO team itself — the validator Firefox Add-ons runs at submission); steady release cadence; organizational maintenance, no single-maintainer risk |
+| **Alternatives** | web-ext / web-ext-submit (heavier dependency tree, also needs AMO JWT credentials for the submit half); manual AMO lint page (lost: not scriptable, not in CI); hand-rolled manifest checks (lost: re-implements Mozilla's rule engine poorly — the point of the leg is the REAL store validation) |
