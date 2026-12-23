@@ -301,60 +301,69 @@ describe('the migration planner', () => {
 // "Spec versioned with changelog." (docs-match)
 // ---------------------------------------------------------------------------
 
-describe('the spec document (docs-match-code)', () => {
-  const DOC = fsSync.readFileSync(
-    path.join(import.meta.dirname, '..', '..', '..', 'docs', 'skills-v2.md'),
-    'utf8'
-  )
+// M26: repo-root artifact read at describe scope — absent in the Stryker
+// sandbox, so the whole docs-match describe skips there and is enforced in
+// normal vitest passes + CI (the same rule as the M90/M89 docs pins).
+describe.skipIf(process.cwd().includes('.stryker-tmp'))(
+  'the spec document (docs-match-code)',
+  () => {
+    const readDoc = (): string =>
+      fsSync.readFileSync(
+        path.join(import.meta.dirname, '..', '..', '..', 'docs', 'skills-v2.md'),
+        'utf8'
+      )
 
-  it('declares the pinned spec version and a changelog entry', () => {
-    expect(SKILLS_SPEC_VERSION).toBe('2.0.0')
-    expect(DOC).toContain('spec-version: ' + SKILLS_SPEC_VERSION)
-    expect(DOC).toContain('## Changelog')
-    expect(DOC).toContain('2.0.0')
-  })
+    it('declares the pinned spec version and a changelog entry', () => {
+      const DOC = readDoc()
+      expect(SKILLS_SPEC_VERSION).toBe('2.0.0')
+      expect(DOC).toContain('spec-version: ' + SKILLS_SPEC_VERSION)
+      expect(DOC).toContain('## Changelog')
+      expect(DOC).toContain('2.0.0')
+    })
 
-  it('documents the never-executed script policy and the JSON Schema frontmatter fields', () => {
-    expect(DOC).toContain('never executed')
-    for (const field of [
-      'name',
-      'description',
-      'version',
-      'tags',
-      'triggers',
-      'inputs',
-      'requires',
-      'license',
-    ]) {
-      expect(DOC).toContain('`' + field + '`')
-    }
-  })
+    it('documents the never-executed script policy and the JSON Schema frontmatter fields', () => {
+      const DOC = readDoc()
+      expect(DOC).toContain('never executed')
+      for (const field of [
+        'name',
+        'description',
+        'version',
+        'tags',
+        'triggers',
+        'inputs',
+        'requires',
+        'license',
+      ]) {
+        expect(DOC).toContain('`' + field + '`')
+      }
+    })
 
-  it('ships the JSON Schema beside the doc with the required field list', () => {
-    const schemaPath = path.join(
-      import.meta.dirname,
-      '..',
-      '..',
-      '..',
-      'docs',
-      'skills-v2.schema.json'
-    )
-    const schema = JSON.parse(fsSync.readFileSync(schemaPath, 'utf8')) as {
-      required?: string[]
-      properties?: Record<string, unknown>
-    }
-    expect(schema.required).toEqual(['name', 'description'])
-    for (const field of [
-      'name',
-      'description',
-      'version',
-      'tags',
-      'triggers',
-      'inputs',
-      'requires',
-      'license',
-    ]) {
-      expect(schema.properties?.[field]).toBeDefined()
-    }
-  })
-})
+    it('ships the JSON Schema beside the doc with the required field list', () => {
+      const schemaPath = path.join(
+        import.meta.dirname,
+        '..',
+        '..',
+        '..',
+        'docs',
+        'skills-v2.schema.json'
+      )
+      const schema = JSON.parse(fsSync.readFileSync(schemaPath, 'utf8')) as {
+        required?: string[]
+        properties?: Record<string, unknown>
+      }
+      expect(schema.required).toEqual(['name', 'description'])
+      for (const field of [
+        'name',
+        'description',
+        'version',
+        'tags',
+        'triggers',
+        'inputs',
+        'requires',
+        'license',
+      ]) {
+        expect(schema.properties?.[field]).toBeDefined()
+      }
+    })
+  }
+)
